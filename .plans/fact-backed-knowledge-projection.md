@@ -69,26 +69,26 @@ between Markdown and YAML.
 schema_version: "2.0"
 knowledge:
   - id: K-1A-SARAH-WARNING
-    statement: Jeremiah has recovered Sarah's warning not to trust emergency broadcasts.
-    entity_ids: [jeremiah, sarah, sarah_phone]
-    aliases: [Sarah's warning, emergency broadcast warning]
+    statement: Claire has recovered Josephine's warning not to trust emergency broadcasts.
+    entity_ids: [claire, josephine, josephine_phone]
+    aliases: [Josephine's warning, emergency broadcast warning]
     audience:
       kind: characters
-      character_ids: [jeremiah]
+      character_ids: [claire]
       player_visible: true
     available_in_scenes: [1A]
     requires:
-      - fact_id: sarah_phone_accessible
+      - fact_id: josephine_phone_accessible
         equals: true
     establishes:
       - op: assert
-        fact_id: sarah_warning_known
+        fact_id: josephine_warning_known
         value: true
     source:
       storylet_id: SL-1A-B
       realization_id: SL-1A-B-R1
     relevance:
-      entity_ids: [sarah_phone, sarah]
+      entity_ids: [josephine_phone, josephine]
       priority: 20
 ```
 

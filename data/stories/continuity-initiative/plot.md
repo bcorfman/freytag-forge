@@ -63,14 +63,14 @@ Preston’s 56-year-old wife and the chief executive of a biotechnology and defe
 scene_id: 1A
 location_id: castillo_home
 freytag_phase: exposition
-objective: Find evidence of Josephines disappearance
+objective: Find evidence of Josephine's disappearance
 participant_ids: [claire, josephine]
 item_ids: [memory_card, josephine_phone]
-entry_text: "The house is too quiet. Josephine's phone lies facedown on the kitchen floor beside an overturned chair, while her laptop and work bag are gone."
+entry_text: "Josephine's text buzzed on Claire's phone a little after 11:30am. The text said she had found something but nothing more. Claire spent the next 30 minutes fretting and wondering why Josephine wasn't returning her calls, until she just got in her truck with the thought of covering the normal 5-hour trip in far less time."
 transition_ids: [t_1a_1b]
 ---
 
-**Setting:** Claire and Josephine’s shared home in Los Angeles
+**Setting:** Josephine’s home in Los Angeles
 
 **Characters:**
 
