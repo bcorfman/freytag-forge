@@ -89,8 +89,6 @@ Claire reaches her neighborhood after navigating abandoned vehicles, stalled pub
 * The back door shows signs of forced entry.
 * A small smear of blood appears beside the doorframe.
 
-Claire initially assumes looters entered the house after Josephine vanished, but the blood and missing work materials suggest that she may have still been present when someone arrived.
-
 ### Scene 1A.2 — Josephine’s Last Investigation
 
 Claire finds a hidden memory card taped beneath a drawer. It contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**.
