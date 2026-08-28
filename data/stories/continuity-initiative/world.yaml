@@ -128,6 +128,16 @@ facts:
 - resolution_complete
 - josephine_publishing_archive
 - claire_joined_rescue_efforts
+- janus_known
+- trust_daniel
+- preston_framed_officials_known
+- evidence_ready_to_transmit
+- facility_destruction_threat
+- josephine_selected_for_resistance_influence
+- national_facility_locations_broadcast
+- prisoner_records_corrupted
+- diana_experiment_approval_confronted
+- diana_office_required_for_broadcast
 protected_knowledge:
 - janus_selection_system
 - daniel_history
