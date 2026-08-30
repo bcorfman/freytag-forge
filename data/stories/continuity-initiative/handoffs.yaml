@@ -1,0 +1,214 @@
+deliveries:
+- fact_id: continuity_initiative_known
+  scene_id: 1A
+  source_kind: message
+  source_entity_id: josephine
+  must_convey:
+  - [Josephine's memory card, Josephine's files, Josephine's notes]
+  - [Continuity Initiative, federal emergency program]
+  fallback_text: >-
+    Josephine's memory card identifies the federal emergency program as the Continuity Initiative. The files say the
+    Continuity Initiative was preparing to choose who remains.
+- fact_id: park_pursuit_resolved
+  scene_id: 1B
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [escaped through the storm-drain system, storm-drain system, secured maintenance gate]
+  - [park pursuit ended, tactical team lost their trail, pursuit ended]
+  fallback_text: >-
+    Claire and Daniel escaped through the storm-drain system, and Daniel unlocked the secured maintenance gate.
+    The park pursuit ended behind them when the tactical team lost their trail.
+- fact_id: transport_route_identified
+  scene_id: 1B
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [transit card, handwritten sequence, Josephine's dead drop]
+  - [freight terminal, transport route, evacuation tunnels]
+  fallback_text: >-
+    The transit card and handwritten sequence from Josephine's dead drop identify the transport route. They point Claire
+    toward the supposedly abandoned freight terminal and its evacuation tunnels.
+- fact_id: daniel_identified
+  scene_id: 1B
+  source_kind: npc
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel Voss, Daniel, Josephine's photograph]
+  - [identified himself, person in Josephine's photograph, source in the photograph]
+  costs:
+  - {op: retract, fact_id: trust_daniel, value: true}
+  fallback_text: >-
+    The man identified himself as Daniel Voss, the person in Josephine's photograph. Claire finally knew the source
+    in the photograph had found her in the park.
+- fact_id: missing_may_be_alive
+  scene_id: 1B
+  source_kind: message
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel claims, Daniel says, Daniel's warning]
+  - [missing are still alive, missing people are alive, captives are alive]
+  fallback_text: >-
+    Daniel claims that the missing are still alive, though he refuses to explain how he knows. His warning gives Claire
+    reason to believe the disappeared people are captives rather than casualties.
+- fact_id: facility_proof
+  scene_id: 1C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [fresh tire tracks, humming air vents, heavy electrical service]
+  - [active facility, underground complex, site remains active]
+  fallback_text: >-
+    Fresh tire tracks, humming air vents, and heavy electrical service prove that the supposedly abandoned terminal hides
+    an active facility. The signs point to an underground complex beneath the loading docks.
+- fact_id: captives_confirmed_alive
+  scene_id: 1C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [observation shaft, Claire sees, processing area]
+  - [sedated prisoners, captives are alive, prisoners alive]
+  fallback_text: >-
+    From the observation shaft, Claire sees sedated prisoners moving through the processing area. The captives are alive,
+    even if the view is too brief to confirm whether Josephine is among them.
+- fact_id: false_identities_ready
+  scene_id: 2A
+  source_kind: npc
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel creates false credentials, false credentials, technical inspectors]
+  - [false identities, inspection cover, inspectors' cover]
+  fallback_text: >-
+    Daniel creates false credentials presenting them as technical inspectors. Their inspection cover gives Claire and
+    Daniel the false identities they need to enter the facility.
+- fact_id: janus_evidence
+  scene_id: 2B
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [JANUS files, JANUS records, selection algorithm]
+  - [ranked every American, classification system, selected people]
+  fallback_text: >-
+    Claire opens the JANUS files in the records archive. The JANUS selection algorithm ranked every American for
+    detention, leverage, or control.
+- fact_id: daniel_janus_role_known
+  scene_id: 2B
+  source_kind: message
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel admits, Daniel's confession, Daniel says]
+  - [helped write JANUS, wrote the JANUS software, helped develop the AI]
+  costs:
+  - {op: retract, fact_id: trust_daniel, value: true}
+  fallback_text: >-
+    Daniel admits that he helped write JANUS, the software that selected people for detention. His confession confirms
+    that he helped develop the AI before learning what it would become.
+- fact_id: daniel_claimed_reform_motive
+  scene_id: 2B
+  source_kind: message
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel says, Daniel's explanation, Daniel claims]
+  - [tried to destroy the project, expose the program, stop JANUS]
+  fallback_text: >-
+    Daniel says he tried to destroy the project after he learned its purpose. His explanation is that he meant to expose
+    the program and stop JANUS from becoming a tool of political control.
+- fact_id: josephine_resistance_known
+  scene_id: 2B
+  source_kind: message
+  source_entity_id: josephine
+  must_convey:
+  - [Josephine's coded messages, Josephine's private notes, Josephine's resistance]
+  - [organized prisoners, altering classifications, preparing an uprising]
+  fallback_text: >-
+    Josephine's coded messages and private notes show that she has organized prisoners inside the facility. Her resistance
+    is altering classifications and preparing an uprising.
+- fact_id: purge_clock_started
+  scene_id: 2C
+  source_kind: broadcast
+  must_convey:
+  - [Preston's purge order, Preston orders, command orders]
+  - [purge begins within hours, purge deadline, captives face destruction]
+  fallback_text: >-
+    Preston's purge order moves the transfers and destruction onto a deadline. Command orders make clear that the purge
+    begins within hours, before the captives can be safely moved.
+- fact_id: evidence_ready_to_transmit
+  scene_id: 2C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [Claire and Daniel obtain evidence, evidence in hand, Claire's evidence]
+  - [ready to transmit, transmit the evidence, send proof]
+  fallback_text: >-
+    Claire and Daniel obtain enough evidence to expose the conspiracy, leaving the evidence in hand. It is ready to
+    transmit, but sending proof will reveal their position.
+- fact_id: josephine_reached
+  scene_id: 3A
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [Claire reaches Josephine, reunion with Josephine, Josephine is reached]
+  - [detention sector, holding blocks, Josephine's cell]
+  fallback_text: >-
+    Claire reaches Josephine among the holding blocks in the detention sector. Their reunion is brief, but Josephine is
+    alive and ready to direct the rescue.
+- fact_id: detention_uprising_started
+  scene_id: 3A
+  source_kind: message
+  source_entity_id: josephine
+  must_convey:
+  - [Josephine triggers, Josephine organizes prisoners, coded announcements]
+  - [uprising begins, prisoners rise, detention uprising]
+  fallback_text: >-
+    Josephine triggers coordinated disturbances through coded announcements while she organizes prisoners across the
+    detention sectors. The uprising begins as prisoners rise, disable cameras, and seize internal checkpoints.
+- fact_id: relay_open
+  scene_id: 3B
+  source_kind: observation
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel holds the relay open, Daniel's relay, external communications relay]
+  - [relay is open, relay open, broadcast connection]
+  fallback_text: >-
+    Daniel reaches the external communications relay and disconnects it from JANUS. Daniel holds the relay open so the
+    broadcast connection can carry Josephine's evidence.
+- fact_id: human_security_control
+  scene_id: 3B
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [Claire overloads JANUS, conflicting emergencies, human operators]
+  - [human operators take control, human security control, people control security]
+  fallback_text: >-
+    Claire overloads JANUS with conflicting emergencies until human operators take control. Human security control
+    replaces the system's predictions in the corridors.
+- fact_id: preston_abandoned_diana
+  scene_id: 3B
+  source_kind: message
+  source_entity_id: diana
+  must_convey:
+  - [Preston locks down Diana's office, Preston abandons Diana, Diana understands]
+  - [was expendable, Diana is expendable, Preston left Diana, Diana was abandoned]
+  fallback_text: >-
+    Preston locks down Diana's office and abandons Diana while he transfers control of the national network. Diana
+    finally understands that she was expendable to him.
+- fact_id: detention_locations_secured
+  scene_id: 3B
+  source_kind: message
+  source_entity_id: diana
+  must_convey:
+  - [Diana offers, Diana's location data, Diana offers the locations]
+  - [detention locations, every detention site, locations of every detention site]
+  fallback_text: >-
+    Diana offers the locations of every detention site in exchange for a chance to save herself. Her location data
+    gives Claire and Josephine the detention locations they need for the broadcast.
+- fact_id: daniel_confession_available
+  scene_id: 3B
+  source_kind: message
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel's confession, Daniel admits, Daniel transmits]
+  - [helped create JANUS, role in creating JANUS, authenticate Josephine's evidence]
+  fallback_text: >-
+    Daniel transmits a confession before the electrical surge takes the relay. He admits his role in creating JANUS,
+    and the statement helps authenticate Josephine's evidence.
