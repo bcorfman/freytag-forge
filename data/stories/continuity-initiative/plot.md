@@ -83,14 +83,18 @@ transition_ids: [t_1a_1b]
 
 Claire reaches Josephine's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Josephine is missing, but several details seem somewhat staged:
 
-* Her phone remains on the kitchen floor.
+* Her phone remains on the kitchen floor undamaged, but the battery is dead.
 * Her laptop and work bag are missing and not in their normal spots.
 * The chair at Josie's workstation has been overturned.
 * The back door shows signs of forced entry, but otherwise the house seems to be fine, not burglarized.
 
+Claire notices one of the drawers on Josephine's workstation has Claire's initials 'CJD' newly carved into it, making it worth looking at more closely.
+
 ### Scene 1A.2 — Josephine’s Last Investigation
 
-Claire finds a hidden memory card taped beneath a drawer. It contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**.
+Claire finds a hidden memory card taped beneath a drawer. She plugs the memory card into her laptop out in her truck. 
+
+The memory card contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**.
 
 The files show that private contractors constructed dozens of enormous “population stabilization centers” before the disappearances. Officially, the centers were designed as shelters for natural disasters and biological attacks.
 
@@ -100,7 +104,7 @@ Josephine’s notes contain one alarming sentence:
 
 ### Scene 1A.3 — The Interrupted Message
 
-Claire recovers a damaged voice recording Josephine attempted to send shortly before she disappeared. In it, she says that government officials have been tracking her and that a planned “activation event” is imminent.
+On the memory card, Claire also finds a voice recording Josephine attempted to send shortly before she disappeared. In it, she says that government officials have been tracking her and that a planned “activation event” is imminent.
 
 Before naming her source, Josephine hears someone enter the house. The recording ends after she whispers:
 
@@ -110,7 +114,7 @@ This becomes the story’s **inciting incident**. Claire realizes Josephine’s 
 
 ### Scene 1A.4 — The First Threat
 
-A federal emergency patrol arrives at Claire’s house unusually quickly. The officers claim they are conducting welfare checks, but they search Josephine’s office and ask specifically about her research and findings.
+A federal emergency patrol arrives at Josephine’s house unusually quickly. The officers claim they are conducting welfare checks, but they search Josephine’s office and ask specifically about her research and findings.
 
 Claire conceals the memory card and pretends to know nothing. After the patrol leaves, she notices that one officer has quietly marked her front gate with a strip of reflective tape.
 
