@@ -85,7 +85,7 @@ bridge_text:
 
 ### Scene 1A.1 — Josephine Is Gone
 
-**Details:** kitchen floor phone; dead battery; missing laptop and work bag; overturned workstation chair; forced back door; CJD initials in drawer
+**Details:** kitchen floor phone; missing laptop and work bag; overturned workstation chair; forced back door; CJD initials in drawer
 
 Claire reaches Josephine's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Josephine is missing, but several details seem somewhat staged:
 
