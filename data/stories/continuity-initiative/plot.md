@@ -85,8 +85,6 @@ bridge_text:
 
 ### Scene 1A.1 — Josephine Is Gone
 
-**Details:** kitchen floor phone; missing laptop and work bag; overturned workstation chair; forced back door; CJD initials in drawer
-
 Claire reaches Josephine's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Josephine is missing, but several details seem somewhat staged:
 
 * Her phone remains on the kitchen floor undamaged.
@@ -97,8 +95,6 @@ Claire reaches Josephine's neighborhood after navigating traffic jams, emergency
 Claire notices one of the drawers on Josephine's workstation has Claire's initials 'CJD' newly carved into it, making it worth looking at more closely.
 
 ### Scene 1A.2 — Josephine’s Last Investigation
-
-**Details:** hidden memory card; taped drawer; truck laptop; Continuity Initiative files; population stabilization centers; Josephine’s research notes
 
 Claire finds a hidden memory card taped beneath a drawer. She plugs the memory card into her laptop out in her truck. 
 
@@ -112,8 +108,6 @@ Josephine’s notes contain one alarming sentence:
 
 ### Scene 1A.3 — The Interrupted Message
 
-**Details:** voice recording; government tracking; imminent activation event; someone entering house; Josephine whispers; national catastrophe
-
 On the memory card, Claire also finds a voice recording Josephine attempted to send shortly before she disappeared. In it, she says that government officials have been tracking her and that a planned “activation event” is imminent.
 
 Before naming her source, Josephine hears someone enter the house. The recording ends after she whispers:
@@ -123,8 +117,6 @@ Before naming her source, Josephine hears someone enter the house. The recording
 This becomes the story’s **inciting incident**. Claire realizes Josephine’s disappearance may be connected to the national catastrophe.
 
 ### Scene 1A.4 — The First Threat
-
-**Details:** federal emergency patrol; welfare-check officers; Josephine’s office search; concealed memory card; marked front gate; reflective tape
 
 A federal emergency patrol arrives at Josephine’s house unusually quickly. The officers claim they are conducting welfare checks, but they search Josephine’s office and ask specifically about her research and findings.
 
@@ -161,8 +153,6 @@ bridge_text:
 
 ### Scene 1B.1 — Josephine’s Dead Drop
 
-**Details:** ordinary park bench; transit access card; handwritten number sequence; Josephine photograph; unidentified man; disappearance dates
-
 Josephine’s files reference an ordinary park bench where she exchanged information with a confidential source. Claire travels there while avoiding checkpoints and emergency patrols.
 
 Beneath the bench, she finds:
@@ -176,8 +166,6 @@ The records suggest that the mass disappearance was preceded by years of secret 
 
 ### Scene 1B.2 — The Man Following Her
 
-**Details:** watching man; abandoned service tunnels; emergency patrol; Daniel Voss; Josephine photograph; Continuity Initiative
-
 Claire notices a man watching her from across the park. Believing the man works for the government, Claire attempts to escape through abandoned service tunnels beneath the park.
 
 The man follows but saves Claire when an emergency patrol corners her. He identifies himself as Daniel Voss, the person in Josephine’s photograph.
@@ -185,8 +173,6 @@ The man follows but saves Claire when an emergency patrol corners her. He identi
 Daniel says Josephine contacted him because he had once worked on the Continuity Initiative.
 
 ### Scene 1B.3 — Daniel’s Warning
-
-**Details:** contaminated emergency water; disguised response teams; evacuation tunnels; missing registrations; communications outages; falsified casualty data
 
 Daniel explains that the disappearances were not instantaneous. During the hours before the public became aware of the event, selected people were:
 
@@ -200,8 +186,6 @@ The scale was hidden by communications outages, manufactured panic, and falsifie
 Daniel claims the missing are still alive, but he refuses to explain how he knows.
 
 ### Scene 1B.4 — The Park Ambush
-
-**Details:** tactical team; storm-drain system; specialized codes; secured maintenance gate; government systems; Daniel’s hidden involvement
 
 A tactical team arrives, proving Claire was tracked from her house. Claire and Daniel escape through a storm-drain system, but Daniel is forced to use specialized codes to unlock a secured maintenance gate.
 
@@ -237,8 +221,6 @@ bridge_text:
 
 ### Scene 1C.1 — Following the Transport Route
 
-**Details:** transit card; abandoned freight terminal; structural modifications; underground complex; fresh tire tracks; humming air vents
-
 The transit card from Josephine’s dead drop grants access to a supposedly abandoned freight terminal. Claire recognizes that recent structural modifications conceal a large underground complex.
 
 Fresh tire tracks, air vents, and unusually heavy electrical service confirm that the site remains active.
@@ -247,8 +229,6 @@ Claire and Daniel enter a service level but cannot reach the main facility witho
 
 ### Scene 1C.2 — Proof of the Captives
 
-**Details:** observation shaft; sedated prisoners; processing area; identification numbers; missing-person reports; woman resembling Josephine
-
 From an observation shaft, Claire sees rows of sedated prisoners being moved through a processing area. Their identification numbers correspond to missing-person reports stored in Josephine’s files.
 
 She briefly sees a woman resembling Josephine among a group being transferred, but the view is obscured before she can confirm her identity.
@@ -256,8 +236,6 @@ She briefly sees a woman resembling Josephine among a group being transferred, b
 Claire wants to enter immediately. Daniel stops her, arguing that a reckless rescue attempt would cause the prisoners to be relocated or killed.
 
 ### Scene 1C.3 — The Nationwide Network
-
-**Details:** logistics terminal; regional command center; nationwide facilities; political personnel; resistance organizers; experimental programs
 
 Daniel accesses a logistics terminal and discovers that the Los Angeles site is not where all the missing people are held. It is a regional command center connected to facilities throughout the country.
 
@@ -273,8 +251,6 @@ The missing have been divided into categories:
 The conspiracy did not simply remove random citizens. It removed people who might either help control the country or resist that control.
 
 ### Scene 1C.4 — The Architects Revealed
-
-**Details:** recorded conference; Preston Whitlock; Diana Whitlock; overcrowded facilities; resisting prisoners; emergency authority
 
 A recorded conference shows Preston and Diana Whitlock discussing the next phase of the Continuity Initiative.
 
@@ -326,8 +302,6 @@ bridge_text:
 
 ### Scene 2A.1 — Daniel’s Hideout
 
-**Details:** fortified hideout; abandoned communications center; servers; salvaged hardware; emergency supplies; leaked code
-
 Daniel takes Claire to a fortified hideout inside an abandoned communications center. It contains servers, salvaged hardware, emergency supplies, and years of leaked code and internal documents on the Continuity Initiative.
 
 Claire discovers that Daniel has been preparing for the disappearance event for a long time.
@@ -335,8 +309,6 @@ Claire discovers that Daniel has been preparing for the disappearance event for 
 Daniel explains that he tried to expose the program but was discredited, dismissed, and labeled unstable.
 
 ### Scene 2A.2 — The Infiltration Plan
-
-**Details:** cooling flaw; structural-monitoring systems; underground installation; false credentials; support-column failure; command center records
 
 Claire identifies a flaw in the facility’s cooling and structural-monitoring systems. Because the underground installation was expanded too quickly, parts of it require constant inspection.
 
@@ -353,8 +325,6 @@ Their objectives are:
 
 ### Scene 2A.3 — Entering the Facility
 
-**Details:** security layers; initial identity checks; unscheduled inspection; underground collapse warning; technical explanation; infrastructure corridors
-
 Claire and Daniel pass through several layers of security. Their identities survive the initial checks, but a supervisor questions why their inspection was not scheduled.
 
 Claire improvises, warning that the facility could suffer a progressive underground collapse. Her technical explanation is convincing enough that the supervisor reluctantly permits them to continue.
@@ -362,8 +332,6 @@ Claire improvises, warning that the facility could suffer a progressive undergro
 This gives Claire access to restricted infrastructure corridors that bypass the main security checkpoints.
 
 ### Scene 2A.4 — The First Complication
-
-**Details:** facial-recognition system; former developer; Continuity Initiative contractor; quiet security alert; Diana Whitlock; compromised infiltration
 
 A facial-recognition system identifies Daniel as a former Continuity Initiative developer and contractor. Instead of triggering a general alarm, the system quietly alerts Diana Whitlock.
 
@@ -402,8 +370,6 @@ bridge_text:
 
 ### Scene 2B.1 — The Selection Algorithm
 
-**Details:** records archive; JANUS files; government data; financial data; organized resistance; Josephine’s research
-
 Inside the records archive, Claire discovers files describing an artificial-intelligence system called **JANUS**.
 
 JANUS analyzed government, financial, medical, employment, education, and communications data to classify every American according to:
@@ -421,8 +387,6 @@ Claire was deliberately left behind because the system predicted she would lead 
 
 ### Scene 2B.2 — Claire Was Bait
 
-**Details:** facility discovery; Josephine’s evidence; Daniel’s hidden network; anticipated journey; accessible evidence; security access
-
 The revelation transforms Claire’s understanding of her journey. Her discovery of the facility was not entirely accidental.
 
 Preston expected Claire to seek Daniel. Security allowed portions of Josephine’s evidence to remain accessible so Claire would expose Daniel’s hidden network.
@@ -430,8 +394,6 @@ Preston expected Claire to seek Daniel. Security allowed portions of Josephine�
 Claire realizes that every step she has taken may have been anticipated.
 
 ### Scene 2B.3 — Daniel’s Role
-
-**Details:** JANUS development records; AI software; national emergencies; mass detention; political control; Josephine’s access
 
 Claire finds Daniel’s name in the original JANUS development records. Daniel admits that he helped write the AI software used to identify people at risk during national emergencies.
 
@@ -442,8 +404,6 @@ Josephine knew about Daniel’s involvement but believed his access was the only
 Claire feels betrayed. She suspects Daniel may still be manipulating her to erase evidence of his own guilt.
 
 ### Scene 2B.4 — Josephine’s Hidden Resistance
-
-**Details:** equipment failures; corrupted prisoner files; medical terminal; altered classifications; delayed transfers; maintenance reports
 
 The records reveal unusual equipment failures and corrupted prisoner files throughout the facility. Claire recognizes phrases in the corrupted data that Josephine used in her private notes.
 
@@ -488,8 +448,6 @@ bridge_text:
 
 ### Scene 2C.1 — Diana’s Offer
 
-**Details:** Daniel contact; safe passage; unstable Preston; executive level; release Josephine; Continuity Initiative control
-
 Diana contacts Daniel privately and offers him safe passage. She claims Preston has become unstable and intends to eliminate both prisoners and lower-level conspirators once the new government is established.
 
 She asks Daniel to help her remove Preston and take control of the Continuity Initiative.
@@ -500,8 +458,6 @@ Daniel pretends to consider the offer so he can gain access to the executive lev
 
 ### Scene 2C.2 — The Purge Order
 
-**Details:** corrupted JANUS records; valuable captives; full transfer; destruction order; national broadcast; selected survivors
-
 Preston discovers that Josephine’s resistance network has corrupted JANUS records. Fearing that evidence will escape, he orders a full transfer of the most valuable captives and the destruction of everyone else.
 
 The purge will begin within hours.
@@ -509,8 +465,6 @@ The purge will begin within hours.
 At the same time, Preston prepares a national broadcast in which he will claim to have located survivors of the catastrophe. He plans to release a small number of carefully selected captives and use their return to legitimize his new emergency government.
 
 ### Scene 2C.3 — Evidence or Rescue
-
-**Details:** conspiracy evidence; exposed position; sealed detention sectors; transmitting evidence; thousands of captives; crisis choice
 
 Claire and Daniel obtain enough evidence to expose the conspiracy, but transmitting it will reveal their position and seal the detention sectors.
 
@@ -524,8 +478,6 @@ Their disagreement creates the story’s central **crisis choice**:
 * Attempt a rescue and risk losing both the evidence and their lives
 
 ### Scene 2C.4 — Josephine Changes the Choice
-
-**Details:** coded message; maintenance network; emergency broadcast system; detention sectors; Diana’s secured office; combined mission
 
 Josephine sends a coded message through the maintenance network. She has discovered a way to use the facility’s emergency broadcast system to transmit the evidence while simultaneously opening the detention sectors.
 
@@ -575,8 +527,6 @@ bridge_text:
 
 ### Scene 3A.1 — The Detention Block
 
-**Details:** detention sector; rows of captives; stolen radios; coded announcements; sympathetic facility workers; purge countdown
-
 Claire enters the detention sector expecting rows of helpless captives. Instead, she finds Josephine coordinating prisoners through stolen radios, coded announcements, and sympathetic facility workers.
 
 The reunion between Claire and Josephine is brief because the purge countdown has begun.
@@ -584,8 +534,6 @@ The reunion between Claire and Josephine is brief because the purge countdown ha
 Josephine explains that the facility contains only a fraction of the missing millions. Freeing them will matter only if the broadcast reveals the locations of the remaining sites.
 
 ### Scene 3A.2 — The Experiments
-
-**Details:** medical level; neurological experiments; behavioral experiments; short-term memory; targeted stimulation; false recollections
 
 Josephine leads Claire through a medical level where prisoners have been subjected to neurological and behavioral experiments.
 
@@ -601,8 +549,6 @@ The people Preston intends to “rescue” during his broadcast have already bee
 
 ### Scene 3A.3 — The Unexpected Prisoner
 
-**Details:** senior official; government prisoners; fabricated evidence; authorization codes; emergency military orders; Preston’s broadcast
-
 Among the captives is a senior official publicly blamed for causing the catastrophe. He reveals that Preston imprisoned members of his own government and fabricated evidence against them.
 
 He possesses authorization codes capable of overriding emergency military orders, but the codes will expire once Preston’s new authority is formally activated.
@@ -610,8 +556,6 @@ He possesses authorization codes capable of overriding emergency military orders
 The rescue now has a strict deadline tied to Preston’s broadcast.
 
 ### Scene 3A.4 — The Uprising Begins
-
-**Details:** coordinated disturbances; disabled cameras; isolated guards; internal checkpoints; sealed primary exits; armed response teams
 
 Josephine triggers coordinated disturbances across the detention sectors. Prisoners disable cameras, overwhelm isolated guards, and seize control of several internal checkpoints.
 
@@ -649,8 +593,6 @@ bridge_text:
 
 ### Scene 3B.1 — The Facility Fights Back
 
-**Details:** JANUS movement predictions; opened doors; disabled cameras; structural alarms; flooded corridors; conflicting emergencies
-
 JANUS begins predicting the resistance group’s movements by analyzing doors opened, cameras disabled, and power systems disrupted.
 
 Claire realizes the only way to defeat the system is to behave irrationally. She deliberately creates structural alarms, floods unused corridors, and cuts power to areas that appear unrelated to their route.
@@ -658,8 +600,6 @@ Claire realizes the only way to defeat the system is to behave irrationally. She
 These actions overload JANUS with conflicting emergencies and force human operators to take control.
 
 ### Scene 3B.2 — Diana’s Office
-
-**Details:** Diana’s office; security forces; failing systems; facility collapse; approved experiments; detention site locations
 
 Claire and Josephine reach Diana’s office while Daniel holds off security forces.
 
@@ -671,8 +611,6 @@ Diana attempts to bargain by offering the locations of every detention site.
 
 ### Scene 3B.3 — Preston’s Betrayal
 
-**Details:** Preston appears; locked office; national network; Los Angeles facility; anti-government terrorists; remote command site
-
 Preston appears remotely and locks down Diana’s office. He reveals that he has already transferred control of the national network away from her.
 
 He intends to destroy the Los Angeles facility, killing the captives, Diana, and the infiltrators. He will blame the destruction on anti-government terrorists and proceed with his broadcast from another command site.
@@ -680,8 +618,6 @@ He intends to destroy the Los Angeles facility, killing the captives, Diana, and
 Diana finally understands that Preston always considered her expendable.
 
 ### Scene 3B.4 — Daniel’s Sacrifice
-
-**Details:** broadcast system; communications relay; relay chamber; lethal electrical surge; JANUS confession; electrical override
 
 The broadcast system cannot operate while Preston controls the external communications relay. Daniel reaches the relay chamber and manually disconnects it from JANUS.
 
@@ -717,8 +653,6 @@ transition_ids: []
 
 ### Scene 3C.1 — The National Transmission
 
-**Details:** captive video; JANUS selection records; detention network locations; planning sessions; behavioral experiments; Daniel’s confession
-
 Josephine broadcasts:
 
 * Video of the captives
@@ -737,8 +671,6 @@ The truth can no longer be contained by controlling a single broadcast.
 
 ### Scene 3C.2 — The Final Confrontation
 
-**Details:** portable archive; corporate conspirators; prisoner locations; independent networks; captured Diana; remote command site
-
 Diana attempts to escape with a portable archive containing the identities of corporate and political conspirators.
 
 Claire stops her, but she warns that destroying or surrendering the archive may leave innocent people trapped because it also contains prisoner locations.
@@ -751,8 +683,6 @@ Preston escapes from his remote command site before authorities can locate him, 
 
 ### Scene 3C.3 — The Collapse
 
-**Details:** destruction sequence; facility infrastructure; redirected power; maintenance tunnels; emergency supports; surface gates
-
 Preston activates the facility’s destruction sequence. Claire uses her knowledge of facility infrastructure and operations to redirect power and prevent a complete underground collapse, but she cannot save every section.
 
 Josephine leads the prisoners toward maintenance tunnels while Claire keeps the emergency supports functioning.
@@ -762,8 +692,6 @@ Daniel’s final action opens the surface gates moments before the relay chamber
 Thousands of captives emerge into Los Angeles as news drones, civilians, and local responders begin arriving.
 
 ### Scene 3C.4 — Resolution and New Direction
-
-**Details:** surrendered facilities; released prisoners; Preston’s control; rogue officials; rescue efforts; partially recovered JANUS file
 
 The national detention network begins to fracture:
 
