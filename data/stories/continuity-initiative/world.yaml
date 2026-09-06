@@ -37,6 +37,13 @@ npcs:
   aliases:
   - Daniel
   - Daniel Voss
+  # plot.md states that Daniel conceals his own past involvement in the program.
+  # That is daniel_history, which is protected_knowledge, so the narrator is given
+  # a bio that stops short of it. plot.md remains the canonical characterisation.
+  narrator_bio: A 54-year-old former software developer who now lives as an isolated
+    conspiracy researcher estranged from his family. His warnings about a shadow emergency
+    program were widely dismissed before the disappearances. He helps Claire, though
+    he is guarded about his own past.
 - id: preston
   name: Preston Whitlock
 - id: diana
