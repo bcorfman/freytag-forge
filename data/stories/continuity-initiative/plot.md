@@ -85,11 +85,11 @@ bridge_text:
 
 ### Scene 1A.1 — Josephine Is Gone
 
-**Details:** kitchen floor phone; missing laptop and work bag; overturned workstation chair; forced back door; CJD initials in drawer
+**Details:** Josephine's phone on the kitchen floor; missing laptop and work bag; overturned workstation chair; forced back door; CJD initials in drawer
 
 Claire reaches Josephine's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Josephine is missing, but several details seem somewhat staged:
 
-* Her phone remains on the kitchen floor undamaged.
+* Josephine's phone remains on the kitchen floor undamaged.
 * Her laptop and work bag are missing and not in their normal spots.
 * The chair at Josie's workstation has been overturned.
 * The back door shows signs of forced entry, but otherwise the house seems to be fine, not burglarized.
