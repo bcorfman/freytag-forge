@@ -25,6 +25,9 @@ npcs:
   aliases:
   - Claire
   - Claire Donovan
+  # plot.md gives Claire's expertise a future role in the conspiracy's facilities.
+  # This narrator-safe bio preserves her characterisation and immediate goal without previewing that role.
+  narrator_bio: A 47-year-old former assessment lead for the U.S. Army with a background in Army intelligence, infrastructure, and operations who is practical, persistent, and reluctant to trust conspiracy theories. She wants to find her best friend and longtime roommate, Josephine.
 - id: josephine
   name: Dr. Josephine Castillo
   aliases:
@@ -32,18 +35,35 @@ npcs:
   - Dr. Castillo
   - Josephine Castillo
   - Josie
+  # plot.md gives Josephine's concealed discoveries and captivity to the narrator before the player earns them.
+  # This narrator-safe bio preserves her characterisation while keeping those revelations in plot.md alone.
+  narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is Claire's closest friend and longtime roommate; Claire alone calls her "Josie", while everyone else addresses her as Dr. Castillo.
 - id: daniel
   name: Daniel Voss
   aliases:
   - Daniel
   - Daniel Voss
+  # plot.md states that Daniel conceals his own past involvement in the program.
+  # That is daniel_history, which is protected_knowledge, so the narrator is given
+  # a bio that stops short of it. plot.md remains the canonical characterisation.
+  narrator_bio: A 54-year-old former software developer who now lives as an isolated
+    conspiracy researcher estranged from his family. His warnings about a shadow emergency
+    program were widely dismissed before the disappearances. He helps Claire, though
+    he is guarded about his own past.
 - id: preston
   name: Preston Whitlock
+  # plot.md identifies Preston as the architect of the conspiracy and gives him future political aims.
+  # This narrator-safe bio keeps his public role, competence, temperament, and relationship to Diana without those revelations.
+  narrator_bio: A 58-year-old former senior government official with a forceful, disciplined manner and experience directing complex operations. He is Diana Whitlock's husband.
 - id: diana
   name: Diana Whitlock
+  # This narrator-safe substitution preserves Diana's introduction while withholding later revelations.
+  narrator_bio: Preston's 56-year-old wife and the chief executive of a biotechnology and defense contractor. She is exacting and technically capable.
 items:
 - id: memory_card
   name: Hidden memory card
+  aliases:
+  - memory card
   fallback_ids:
   - josephine_phone
 - id: josephine_phone

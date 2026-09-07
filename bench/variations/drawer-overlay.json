@@ -1,0 +1,11 @@
+{
+  "name": "drawer-overlay",
+  "story_package": "data/stories/continuity-initiative",
+  "overrides": {
+    "plot.md": {
+      "replacements": [
+        {"old": "CJD initials in drawer", "new": "CJD initials carved beneath the drawer"}
+      ]
+    }
+  }
+}
