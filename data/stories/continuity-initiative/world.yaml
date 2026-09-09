@@ -68,6 +68,8 @@ items:
   - josephine_phone
 - id: josephine_phone
   name: Josephine's phone
+- id: claire_laptop
+  name: Claire's laptop computer
 - id: transit_card
   name: Transit access card
 - id: override_codes

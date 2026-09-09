@@ -65,9 +65,10 @@ location_id: castillo_home
 freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
 participant_ids: [claire, josephine]
-item_ids: [memory_card, josephine_phone]
+item_ids: [memory_card, josephine_phone, claire_laptop]
 item_placements:
   josephine_phone: on the kitchen floor
+  claire_laptop: in Claire's truck outside the house
   memory_card:
     placement: taped under a drawer in Josephine's workstation
     while_fact_false: memory_card_in_claires_custody
