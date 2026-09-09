@@ -43,7 +43,7 @@ Each entry below is authoring data, not a player action menu.
 - Dr. Josephine Castillo, only through her possessions and prior presence
 - Josephine’s phone
 - Hidden memory card
-- Josephine’s missing laptop/work bag as absence evidence
+- Josephine’s missing tablet/work bag as absence evidence
 
 **Dramatic purpose**
 - Turn the house from a generic post-disappearance loss into a physical crime scene.
@@ -51,7 +51,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Possible realizations**
 - Claire notices that the disorder is too localized to fit ordinary looting.
-- Handling Josephine’s phone makes the missing laptop and work bag stand out.
+- Handling Josephine’s phone makes the missing tablet and work bag stand out.
 - Inspecting the back door changes Claire’s working theory.
 - A failed or hurried search can leave uncertainty while still increasing suspicion.
 

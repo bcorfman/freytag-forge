@@ -91,12 +91,12 @@ bridge_text:
 
 ### Scene 1A.1 — Josephine Is Gone
 
-**Details:** Josephine's phone on the kitchen floor; missing laptop and work bag; overturned workstation chair; forced back door; CJD initials in drawer
+**Details:** Josephine's phone on the kitchen floor; missing tablet and work bag; overturned workstation chair; forced back door; CJD initials in drawer
 
 Claire reaches Josephine's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Josephine is missing, but several details seem somewhat staged:
 
 * Josephine's phone remains on the kitchen floor undamaged.
-* Josephine's laptop and work bag are missing and not in their normal spots.
+* Josephine's tablet and work bag are missing and not in their normal spots.
 * The chair at Josie's workstation has been overturned.
 * The back door shows signs of forced entry, but otherwise the house seems to be fine, not burglarized.
 
@@ -104,9 +104,9 @@ Claire notices one of the drawers on Josephine's workstation has Claire's initia
 
 ### Scene 1A.2 — Josephine’s Last Investigation
 
-**Details:** hidden memory card; taped drawer; truck laptop; Continuity Initiative files; population stabilization centers; Josephine’s research notes
+**Details:** hidden memory card; taped drawer; Claire's laptop in her truck; Continuity Initiative files; population stabilization centers; Josephine’s research notes
 
-Claire finds a hidden memory card taped beneath a drawer. She plugs the memory card into her laptop out in her truck. 
+Claire finds a hidden memory card taped beneath a drawer. She plugs the memory card into Claire's laptop out in her truck.
 
 The memory card contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**.
 
