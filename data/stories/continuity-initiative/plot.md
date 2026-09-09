@@ -65,9 +65,13 @@ location_id: castillo_home
 freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
 participant_ids: [claire, josephine]
-item_ids: [memory_card, josephine_phone]
+item_ids: [memory_card, josephine_phone, claire_laptop]
 item_placements:
   josephine_phone: on the kitchen floor
+  claire_laptop: in Claire's truck outside the house
+  memory_card:
+    placement: taped under a drawer in Josephine's workstation
+    while_fact_false: memory_card_in_claires_custody
 entry_text: "Josephine's text came in a little after 4:00am. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck with the idea of getting to her best friend's house quickly, but that proved impossible. Police cars, ambulances, and fire trucks were deployed everywhere, causing traffic jams that made her drive take forever.\n\n"
 transition_ids: [t_1a_1b]
 bridge_text:
@@ -87,12 +91,12 @@ bridge_text:
 
 ### Scene 1A.1 — Josephine Is Gone
 
-**Details:** Josephine's phone on the kitchen floor; missing laptop and work bag; overturned workstation chair; forced back door; CJD initials in drawer
+**Details:** Josephine's phone on the kitchen floor; missing tablet and work bag; overturned workstation chair; forced back door; CJD initials in drawer
 
 Claire reaches Josephine's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Josephine is missing, but several details seem somewhat staged:
 
 * Josephine's phone remains on the kitchen floor undamaged.
-* Her laptop and work bag are missing and not in their normal spots.
+* Josephine's tablet and work bag are missing and not in their normal spots.
 * The chair at Josie's workstation has been overturned.
 * The back door shows signs of forced entry, but otherwise the house seems to be fine, not burglarized.
 
@@ -100,9 +104,9 @@ Claire notices one of the drawers on Josephine's workstation has Claire's initia
 
 ### Scene 1A.2 — Josephine’s Last Investigation
 
-**Details:** hidden memory card; taped drawer; truck laptop; Continuity Initiative files; population stabilization centers; Josephine’s research notes
+**Details:** hidden memory card; taped drawer; Claire's laptop in her truck; Continuity Initiative files; population stabilization centers; Josephine’s research notes
 
-Claire finds a hidden memory card taped beneath a drawer. She plugs the memory card into her laptop out in her truck. 
+Claire finds a hidden memory card taped beneath a drawer. Claire plugs the memory card into her laptop out in her truck.
 
 The memory card contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**.
 
@@ -128,7 +132,7 @@ This becomes the story’s **inciting incident**. Claire realizes Josephine’s 
 
 **Details:** federal emergency patrol; welfare-check officers; Josephine’s office search; concealed memory card; marked front gate; reflective tape
 
-A federal emergency patrol arrives at Josephine’s house unusually quickly. The officers claim they are conducting welfare checks, but they search Josephine’s office and ask specifically about her research and findings.
+A federal emergency patrol arrives at Josephine's house unusually quickly. The officers conduct a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. They do not open drawers or search taped undersides, so the concealed card stays concealed; they discover and confiscate nothing.
 
 Claire conceals the memory card and pretends to know nothing. After the patrol leaves, she notices that one officer has quietly marked her front gate with a strip of reflective tape.
 
