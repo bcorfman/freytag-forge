@@ -106,7 +106,7 @@ Claire notices one of the drawers on Josephine's workstation has Claire's initia
 
 **Details:** hidden memory card; taped drawer; Claire's laptop in her truck; Continuity Initiative files; population stabilization centers; Josephine’s research notes
 
-Claire finds a hidden memory card taped beneath a drawer. She plugs the memory card into Claire's laptop out in her truck.
+Claire finds a hidden memory card taped beneath a drawer. Claire plugs the memory card into her laptop out in her truck.
 
 The memory card contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**.
 
