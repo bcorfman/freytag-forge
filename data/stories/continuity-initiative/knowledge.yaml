@@ -1244,7 +1244,7 @@ knowledge:
     entity_ids: []
     priority: 0
 - id: k_sl_2c_c_r1
-  statement: "Josephine's message offers a way to transmit the evidence and open the detention cells through Diana's secured office."
+  statement: "Josephine's encrypted message offers a way to transmit the evidence and open the detention cells through Diana's secured office."
   entity_ids: []
   aliases:
   - combined broadcast rescue plan known
@@ -1281,7 +1281,7 @@ knowledge:
   - [evidence, proof, evidence transmission, transmit proof, evidence for broadcast, the proof]
   - [open the detention cells, open the cells, rescue the prisoners, free the cells, release the prisoners, open detention blocks]
   - [Diana's secured office, Diana's office, secured office, Diana's locked office, office under Diana's control, secured room]
-  - [Josephine's message, coded message, message, Josephine's coded note, her message, message from Josephine]
+  - [Josephine's encrypted message, coded message, message, Josephine's coded note, her encrypted message, encrypted message from Josephine]
 - id: k_sl_2c_c_r2
   statement: 'Josephine’s coded message reveals that Diana’s office can open the cells and broadcast the evidence at once.'
   entity_ids: []
@@ -1311,7 +1311,7 @@ knowledge:
     entity_ids: []
     priority: 0
   must_convey:
-  - [coded message, Josephine's message, message, coded note, message from Josephine, Josephine's note]
+  - [coded message, Josephine's encrypted message, message, coded note, encrypted message from Josephine, Josephine's encrypted note]
   - [Diana's office, secured office, office, Diana's locked office, office under Diana's control, Diana's room]
   - [open the cells, open detention cells, cells, free the cells, release the captives, open detention blocks]
   - [broadcast the evidence, transmit the evidence, broadcast, send the evidence, evidence broadcast, broadcast proof]
