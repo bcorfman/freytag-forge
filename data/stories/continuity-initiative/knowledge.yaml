@@ -329,6 +329,7 @@ knowledge:
   - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Dr. Josephine, Josie]
   - [dead drop, exchange point, place to trade information, the dead-drop, park exchange, drop at the bench]
   - [bench in the park, park bench, bench, park, the park bench, bench near the park]
+  delivery_text: "Josephine's memory card contains a damaged recording and saved files. The card points to a dead drop at a bench in the park."
 - id: k_sl_1a_b_r2
   statement: "Claire finds and secures Josephine's hidden memory card, then plays its damaged recording: do not trust emergency broadcasts."
   earn_when: recovers Josephine's damaged recording and listens to it
