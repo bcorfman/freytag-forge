@@ -7,8 +7,9 @@ deliveries:
   - [Josephine's memory card, Josephine's files, Josephine's notes, Josephine's card, memory card, research files]
   - [Continuity Initiative, federal emergency program, Continuity program, federal Continuity program, Continuity project, population-selection program]
   fallback_text: >-
-    Claire recovers Josephine's memory card and reads the files on it. The card identifies the federal emergency
-    program as the Continuity Initiative, which was preparing to choose who remains.
+    Claire recovers Josephine's memory card from under the drawer carved with her initials, CJD, and reads the files
+    on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to
+    choose who remains.
   costs:
   - {op: assert, fact_id: memory_card_in_claires_custody, value: true}
 - fact_id: park_pursuit_resolved

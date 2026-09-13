@@ -69,9 +69,7 @@ item_ids: [memory_card, josephine_phone, claire_laptop]
 item_placements:
   josephine_phone: on the kitchen floor
   claire_laptop: in Claire's truck outside the house
-  memory_card:
-    placement: taped under a drawer in Josephine's workstation
-    while_fact_false: memory_card_in_claires_custody
+setting_facts: ["Josephine's workstation drawers are shut."]
 entry_text: "Josephine's text came in a little after 4:00am. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck with the idea of getting to her best friend's house quickly, but that proved impossible. Police cars, ambulances, and fire trucks were deployed everywhere, causing traffic jams that made her drive take forever.\n\n"
 transition_ids: [t_1a_1b]
 bridge_text:
@@ -106,9 +104,9 @@ Claire notices one of the drawers on Josephine's workstation has Claire's initia
 
 ### Scene 1A.2 — Josephine’s Last Investigation
 
-**Details:** hidden memory card; taped drawer; Claire's laptop in her truck; Continuity Initiative files; population stabilization centers; Josephine’s research notes
+**Details:** Josephine's memory card; Claire's laptop in her truck; Continuity Initiative files; population stabilization centers; Josephine’s research notes
 
-Claire finds a hidden memory card taped beneath a drawer. Claire plugs the memory card into her laptop out in her truck.
+Claire finds Josephine's memory card. Claire plugs the memory card into her laptop out in her truck.
 
 The memory card contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**.
 
@@ -132,9 +130,9 @@ This becomes the story’s **inciting incident**. Claire realizes Josephine’s 
 
 ### Scene 1A.4 — The First Threat
 
-**Details:** federal emergency patrol; welfare-check officers; Josephine’s office search; concealed memory card; marked front gate; reflective tape
+**Details:** federal emergency patrol; welfare-check officers; Josephine’s office search; Josephine's memory card; marked front gate; reflective tape
 
-A federal emergency patrol arrives at Josephine's house unusually quickly. The officers conduct a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. They do not open drawers or search taped undersides, so the concealed card stays concealed; they discover and confiscate nothing.
+A federal emergency patrol arrives at Josephine's house unusually quickly. The officers conduct a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. They do not open drawers, so the card remains undiscovered; they discover and confiscate nothing.
 
 Claire conceals the memory card and pretends to know nothing. After the patrol leaves, she notices that one officer has quietly marked her front gate with a strip of reflective tape.
 

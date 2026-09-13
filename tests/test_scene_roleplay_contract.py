@@ -33,8 +33,8 @@ def _selection_provider(state: RuntimeState, calls: list[str]) -> Callable[[str]
                 {
                     "kind": "narration",
                     "text": (
-                        "Claire finds Josephine's hidden memory card and damaged recording; the card points to a "
-                        "dead drop at a bench in the park."
+                        "Claire finds Josephine's memory card under the CJD drawer and damaged recording; the card "
+                        "points to a dead drop at a bench in the park."
                     ),
                     "grounding_ids": ["k_sl_1a_b_r1"],
                 }
@@ -72,8 +72,8 @@ def test_storylet_event_cannot_be_reused_after_acceptance() -> None:
             {
                 "kind": "narration",
                 "text": (
-                    "Claire finds and secures Josephine's hidden memory card, then plays its damaged recording: "
-                    "do not trust emergency broadcasts."
+                    "Claire finds and secures Josephine's memory card under the CJD drawer, then plays its damaged "
+                    "recording: do not trust emergency broadcasts."
                 ),
                 "grounding_ids": [knowledge_id],
             }
