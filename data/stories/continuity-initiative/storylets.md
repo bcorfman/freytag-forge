@@ -240,7 +240,7 @@ Each entry below is authoring data, not a player action menu.
 **Participants / items**
 - Claire Donovan
 - Dr. Josephine Castillo through the dead drop
-- Transit access card
+- Transit token
 - Handwritten number sequence
 - Photograph of Josephine with Daniel
 - List of earlier disappearance dates
@@ -252,7 +252,7 @@ Each entry below is authoring data, not a player action menu.
 **Possible realizations**
 - The dates lead Claire to suspect earlier tests.
 - The photograph makes the unknown man personally important.
-- The transit card and handwritten sequence can be correlated into routing information that points toward a freight/industrial destination, rather than merely suggesting physical infrastructure.
+- The transit token and handwritten sequence can be correlated into routing information that points toward a freight/industrial destination, rather than merely suggesting physical infrastructure.
 - The number sequence remains unresolved context for later interpretation.
 
 **Effects**
@@ -390,7 +390,7 @@ Each entry below is authoring data, not a player action menu.
 **Participants / items**
 - Claire Donovan
 - Daniel Voss
-- Transit access card
+- Transit token
 - Freight-terminal infrastructure
 
 **Dramatic purpose**
@@ -399,7 +399,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Possible realizations**
 - Claire compares declared abandonment with electrical load, ventilation, and recent infrastructure work.
-- The transit card opens access that should not exist at a dead facility.
+- The transit token opens access that should not exist at a dead facility.
 - Daniel supplies operational context while Claire supplies infrastructure and operations analysis.
 
 **Effects**

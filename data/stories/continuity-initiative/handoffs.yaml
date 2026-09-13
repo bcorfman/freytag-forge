@@ -29,12 +29,12 @@ deliveries:
   source_kind: observation
   source_entity_id: claire
   must_convey:
-  - [transit card, handwritten sequence, Josephine's dead drop, the card, number sequence, Josephine's drop]
+  - [transit token, handwritten sequence, Josephine's dead drop, number sequence, Josephine's drop]
   - [freight terminal, transport route, evacuation tunnels, freight yard, old freight yard, yard route]
   fallback_text: >-
-    The transit card and handwritten sequence from Josephine's dead drop identify the transport route. They point Claire
+    The transit token and handwritten sequence from Josephine's dead drop identify the transport route. They point Claire
     toward the supposedly abandoned freight terminal and its evacuation tunnels.
-  cue_text: A transit access card and a handwritten number sequence lie beside Josephine's photograph.
+  cue_text: A transit token and a handwritten number sequence lie beside Josephine's photograph.
 - fact_id: daniel_identified
   scene_id: 1B
   source_kind: npc
