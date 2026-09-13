@@ -34,7 +34,7 @@ deliveries:
   fallback_text: >-
     The transit card and handwritten sequence from Josephine's dead drop identify the transport route. They point Claire
     toward the supposedly abandoned freight terminal and its evacuation tunnels.
-  cue_text: The transit card and handwritten sequence lie beside Josephine's photograph. A freight code is printed beside the number sequence.
+  cue_text: A transit access card and a handwritten number sequence lie beside Josephine's photograph.
 - fact_id: daniel_identified
   scene_id: 1B
   source_kind: npc
