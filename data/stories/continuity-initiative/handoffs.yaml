@@ -34,7 +34,7 @@ deliveries:
   fallback_text: >-
     The transit card and handwritten sequence from Josephine's dead drop identify the transport route. They point Claire
     toward the supposedly abandoned freight terminal and its evacuation tunnels.
-  cue_text: The transit card and handwritten sequence lie beside Josephine's photograph on the park bench.
+  cue_text: The transit card and handwritten sequence lie beside Josephine's photograph. A freight code is printed beside the number sequence.
 - fact_id: daniel_identified
   scene_id: 1B
   source_kind: npc
@@ -58,7 +58,7 @@ deliveries:
   fallback_text: >-
     Daniel claims that the missing are still alive, though he refuses to explain how he knows. His warning gives Claire
     reason to believe the disappeared people are captives rather than casualties.
-  cue_text: The list of earlier disappearances lies open beside the bench. Its dates match the pattern in Josephine's files.
+  cue_text: The list of earlier disappearances lies open beside the bench. Its dates match the pattern in the other records.
 - fact_id: facility_proof
   scene_id: 1C
   source_kind: observation
@@ -115,7 +115,7 @@ deliveries:
   fallback_text: >-
     Daniel admits that he helped write JANUS, the software that selected people for detention. His confession confirms
     that he helped develop the AI before learning what it would become.
-  cue_text: A development record on the archive terminal carries Daniel's name beside the system's author list.
+  cue_text: Daniel's hands stop over a record on the archive terminal. He goes quiet as he reads the next line.
 - fact_id: daniel_claimed_reform_motive
   scene_id: 2B
   source_kind: message
@@ -212,7 +212,7 @@ deliveries:
   fallback_text: >-
     Preston locks down Diana's office and abandons Diana while he transfers control of the national network. Diana
     finally understands that she was expendable to him.
-  cue_text: Diana's office screen still carries Preston's remote channel. Security doors are sealing around the room.
+  cue_text: The executive screen still carries a remote channel marked Preston. Security doors are sealing around the room.
 - fact_id: detention_locations_secured
   scene_id: 3B
   source_kind: message
