@@ -1206,7 +1206,8 @@ Each entry below is authoring data, not a player action menu.
 - Diana claims surrender is the only way to save the failing facility.
 - Josephine confronts her with approvals for experiments.
 - Diana offers all detention-site locations.
-- Preston remotely strips Diana of control and locks down the office.
+- Preston remotely strips Diana of control, locks down the office, and starts the destruction sequence.
+- Outer sections begin exploding one by one toward the center.
 
 **Effects**
 - May set `diana_experiment_approval_confronted`.
@@ -1392,7 +1393,7 @@ Each entry below is authoring data, not a player action menu.
 **Allowed scene:** `3C`
 
 **Available when**
-- Preston has activated facility destruction.
+- The facility’s destruction sequence is already running, with blasts moving from outer sections toward the central levels.
 - The prisoners are moving toward escape routes.
 - Claire can still affect structural/power systems.
 
