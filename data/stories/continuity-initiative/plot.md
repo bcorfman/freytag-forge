@@ -89,6 +89,8 @@ bridge_text:
 
 **Plot:** Claire returns home shortly after the mass disappearance and discovers that Josephine is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.
 
+**Hidden canon:** Josephine hid a memory card for Claire, taped beneath the workstation drawer carved with Claire's initials, CJD. It stays hidden until Claire finds it.
+
 ### Scene 1A.1 — Josephine Is Gone
 
 **Details:** Josephine's phone on the kitchen floor; missing tablet and work bag; overturned workstation chair; forced back door; CJD initials in drawer
