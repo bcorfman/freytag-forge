@@ -2,7 +2,7 @@ story_id: continuity_initiative
 protagonist_id: claire
 locations:
 - id: castillo_home
-  name: Josie's house
+  name: Claire and Josephine's shared house
 - id: los_angeles_park
   name: Los Angeles park
 - id: regional_facility
@@ -59,9 +59,16 @@ npcs:
   name: Diana Whitlock
   # This narrator-safe substitution preserves Diana's introduction while withholding later revelations.
   narrator_bio: Preston's 56-year-old wife and the chief executive of a biotechnology and defense contractor. She is exacting and technically capable.
+- id: senior_official
+  name: Imprisoned senior official
+  aliases:
+  - senior official
+  - imprisoned official
+  - government prisoner
+  narrator_bio: A senior government official whom Preston has publicly blamed for the catastrophe. He is exhausted, observant, and has kept one piece of emergency authority out of Preston's hands.
 items:
 - id: memory_card
-  name: Hidden memory card
+  name: Josephine's memory card
   aliases:
   - memory card
   fallback_ids:
@@ -71,9 +78,13 @@ items:
 - id: claire_laptop
   name: Claire's laptop
 - id: transit_card
-  name: Transit access card
+  name: Transit token
 - id: override_codes
   name: Emergency override codes
+- id: portable_archive
+  name: Portable data case
+  aliases:
+  - data case
 facts:
 - scene_1a_entry_known
 - scene_1b_entry_known
@@ -139,6 +150,10 @@ facts:
 - preston_at_large
 - josephine_lead_actionable
 - patrol_return_pressure
+- pursuit_closing_in
+- terminal_security_escalating
+- identity_scrutiny_visible
+- facility_collapse_escalating
 - facility_infiltration_needed
 - detention_uprising_started
 - park_pursuit_resolved
@@ -161,6 +176,15 @@ facts:
 - prisoner_records_corrupted
 - diana_experiment_approval_confronted
 - diana_office_required_for_broadcast
+- home_search_window_narrowing
+- park_lockdown_spreading
+- terminal_sweep_closing
+- inspector_cover_under_review
+- archive_security_sweep
+- purge_transfers_underway
+- detention_lockdown_spreading
+- relay_power_failing
+- escape_routes_collapsing
 protected_knowledge:
 - janus_selection_system
 - daniel_history

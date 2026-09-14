@@ -124,7 +124,8 @@ def test_phase3_knowledge_evidence(tmp_path, monkeypatch) -> None:
             _EvidenceProvider(
                 ["k_sl_1a_b_r2"],
                 ["k_sl_1a_b_r2"],
-                "Josephine's damaged memory card recording warns Claire not to trust emergency broadcasts.",
+                "Josephine's damaged memory card recording was under the CJD drawer and warns Claire not to trust "
+                "emergency broadcasts.",
             ),
         ),
         _run_case(
