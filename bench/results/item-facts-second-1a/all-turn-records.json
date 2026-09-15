@@ -1,0 +1,3517 @@
+{
+  "scene_id": "1A",
+  "package_path": "/tmp/bench-package-3wc1i2qz",
+  "runs": [
+    {
+      "status": "ok",
+      "replicate": 1,
+      "script": "phone-bag-door",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. The air inside is stale, heavy with the scent of yesterday's dinner. She moves towards the kitchen, her gaze falling on Josephine's phone, which lies on the floor, its screen cracked but still intact. Claire's eyes narrow as she bends to pick up the phone, her fingers closing around it like a lifeline.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire bends down to pick up Josephine's phone from the kitchen floor, her eyes scanning the screen for any sign of recent activity. The phone's screen is dark, but as she presses the power button, it flickers to life, displaying a lock screen with Josephine's face and a password prompt. Claire's fingers hover over the keyboard, hesitating for a moment before she enters the password she knows Josephine uses.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 1
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire pushes open the creaky front door and steps into the house, her eyes scanning the familiar space for any sign of Josephine. She moves quickly, her footsteps quiet on the hardwood floor, and heads straight for the kitchen where she knows Josephine's workstation is located. As she enters the kitchen, her gaze falls on the overturned workstation chair, and her eyes narrow as she takes in the scene.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 2
+        },
+        {
+          "player_input": "Look at the back door.",
+          "narration": "Claire pushes open the creaky screen door and steps out into the chill morning air, her eyes drawn to the splintered frame of the back door. The wood is torn, the splinters jagged, and a faint smudge of dirt clings to the surrounding paint. She can see the faint outline of a handprint on the door, a smudge of skin and sweat that suggests whoever forced the door open was in a hurry.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 3
+        },
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire crouches beside Josephine's phone, which lies on the kitchen floor, its dark screen a stark contrast to the morning light streaming through the window. She gently picks it up, her fingers brushing against the smooth surface, and examines it for any signs of damage. The phone's screen remains dark, and a password prompt appears, as if waiting for Josephine's familiar touch.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 4
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She moves quickly, her boots echoing off the walls as she makes her way to the living room, where Josephine's work bag usually sits. The bag is gone, but Claire spots a faint trail of dust on the coffee table, suggesting that it was recently moved. She follows the trail to the desk, where Josephine's workstation is set up. The drawers are shut, but Claire can see that they've been recently opened, the edges of the drawers slightly ajar.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 5
+        },
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire's eyes narrow as she examines Josephine's phone, her fingers hesitating over the dark screen. The password prompt stares back at her, a familiar sequence of numbers and letters that Josephine had always insisted on using.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ]
+          },
+          "item_facts_issues": [
+            "item_facts is missing seed thing \"Josephine's workstation drawers\"",
+            "item_facts is missing seed thing 'the back door'",
+            "item_facts is missing seed thing \"Claire's laptop\""
+          ],
+          "item_facts_source": "second_call",
+          "turn_number": 7
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire pushes open the creaky front door and steps into the quiet house, her eyes scanning the familiar space for any sign of Josephine. She moves swiftly through the living room, her gaze darting between the couch and the coffee table, before continuing into the kitchen. The kitchen is just as she left it, the morning sunlight streaming in through the window and illuminating the spot where Josephine usually sat with her coffee.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 8
+        },
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire's eyes narrow as she examines Josephine's phone, her fingers tracing the familiar contours of the device. The screen remains dark, the password prompt a reminder that Josephine's security was always a priority.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "The patrol is checking parked vehicles and speaking to neighbors. The house is no longer the only place under watch.",
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ]
+          },
+          "item_facts_issues": [
+            "item_facts is missing seed thing \"Josephine's workstation drawers\"",
+            "item_facts is missing seed thing 'the back door'",
+            "item_facts is missing seed thing \"Claire's laptop\""
+          ],
+          "item_facts_source": "second_call",
+          "turn_number": 10
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She moves quickly, her boots echoing off the walls as she makes her way to the living room. The room is quiet, the only sound the creak of the old house settling around her. Claire's gaze falls on the coffee table, where Josephine's phone lies, its screen dark and unresponsive. Claire's hand closes around the phone, her fingers instinctively reaching for the familiar shape of the device.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "dark screen",
+              "password prompt"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 11
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 9,
+      "example_leakage": 0,
+      "narration_requests": 22,
+      "recovery_requests": 2,
+      "package": "/tmp/bench-package-3wc1i2qz",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 12,
+      "rejected_turns": [
+        {
+          "turn_number": 6,
+          "player_input": "Look at the back door.",
+          "rejection_code": "narration_known_term_leak",
+          "rejection_reason": "narration mentions unavailable knowledge 'forced entry'"
+        },
+        {
+          "turn_number": 9,
+          "player_input": "Look at the back door.",
+          "rejection_code": "narration_known_term_leak",
+          "rejection_reason": "narration mentions unavailable knowledge 'forced entry'"
+        },
+        {
+          "turn_number": 12,
+          "player_input": "Look at the back door.",
+          "rejection_code": "narration_known_term_leak",
+          "rejection_reason": "narration mentions unavailable knowledge 'forced entry'"
+        }
+      ],
+      "rejected_turn_count": 3,
+      "item_facts_final": {
+        "Josephine's phone": [
+          "not damaged",
+          "in Claire's hand",
+          "dark screen",
+          "password prompt"
+        ],
+        "Josephine's workstation drawers": [
+          "shut"
+        ],
+        "the back door": [
+          "forced open",
+          "frame splintered"
+        ],
+        "Claire's laptop": [
+          "in Claire's truck outside the house"
+        ]
+      }
+    },
+    {
+      "status": "ok",
+      "replicate": 2,
+      "script": "phone-bag-door",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. The air inside is stale, and the silence feels oppressive. She moves towards the kitchen, her gaze falling on Josephine's phone, which lies on the floor near the counter. It's not damaged, but the screen is dark, as though it had been turned off rather than running out of battery. Claire's eyes linger on the phone for a moment before she turns her attention to the rest of the kitchen, taking in the overturned workstation chair and the drawers that are still shut.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire kneels down beside the kitchen counter, her eyes scanning the floor for Josephine's phone. She spots it near the edge of the counter, partially hidden by a stack of dirty dishes. She picks it up, turning it over in her hands. The screen is cracked, but it's still on, displaying the lock screen with Josephine's photo. Claire's heart skips a beat as she sees the familiar smile, but her mind is racing with questions. She tries to unlock the phone, but Josephine's passcode is still set. Claire's fingers hover over the keypad, hesitating for a moment before she starts to enter the passcode she knows Josephine uses.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 1
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire pushes open the creaky front door and steps into the house, her eyes scanning the familiar space for any sign of Josephine. She moves quickly, her boots echoing off the walls as she makes her way to the living room, then to the kitchen, where she spots Josephine's phone on the floor. The screen is cracked, but the phone itself seems undamaged, and Claire's fingers close around it as she picks it up.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "cracked"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "cracked"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 2
+        },
+        {
+          "player_input": "Look at the back door.",
+          "narration": "Claire pushes open the creaky screen door and steps out into the overcast morning, her eyes drawn to the splintered frame of the back door. The wood is cracked and the metal hinges are bent, as though someone had tried to force their way in. Claire's gaze lingers on the damage, her mind racing with possibilities.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "cracked"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 3
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire moves through the house, her eyes scanning the familiar spaces for any sign of Josephine's disappearance. She checks the living room, the kitchen, and the hallway, but there's no sign of Josephine's work bag or any other clue to where she might have gone. Claire's gaze falls on the back door, and she notices the splintered frame, a stark reminder of the damage that's been done.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 5
+        },
+        {
+          "player_input": "Look at the back door.",
+          "narration": "Claire pushes open the creaky screen door and steps out into the overcast morning, her eyes drawn to the splintered frame of the back door. The damage is recent, the splinters still sharp and the surrounding wood still raw, and Claire's mind starts to spin with possibilities. She takes a deep breath, trying to clear her head and focus on the task at hand: finding out where Josephine went.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 6
+        },
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire takes Josephine's phone from her pocket and examines it carefully, her eyes scanning the screen for any sign of what might have happened to her friend. The phone is not damaged, but it's cracked, and the screen is dark, as though it had been turned off for a long time. Claire tries to turn it on, but it doesn't respond.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 7
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire pushes open the front door and steps inside, calling out Josephine's name. The house is quiet, the only sound the creak of the old wooden floorboards beneath her feet. She moves through the living room, her eyes scanning the space for any sign of Josephine or her work bag. The coffee table is cluttered with books and papers, but there's no sign of Josephine's bag or any other personal items that might have been left behind. Claire moves into the kitchen, her eyes scanning the countertops and the table. Josephine's workstation is set up in the corner of the kitchen, and Claire's eyes are drawn to the drawers, which are all shut.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 8
+        },
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire carefully takes Josephine's phone from her pocket and examines it. The screen is dark, and she tries to turn it on, but it doesn't respond. She checks the back of the phone for any signs of damage, but it looks intact, just a small crack on the front. Claire tries to charge the phone, but it's dead, and she can't even get it to turn on.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "The patrol is checking parked vehicles and speaking to neighbors. The house is no longer the only place under watch.",
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 10
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire pushes open the front door and steps inside, her eyes scanning the familiar space for any sign of Josephine. She moves quickly through the living room, her footsteps quiet on the carpet, and heads straight for the kitchen where Josephine's workstation is located. The kitchen is quiet, the only sound the hum of the refrigerator in the corner.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "in Claire's hand",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 11
+        },
+        {
+          "player_input": "Look at the back door.",
+          "narration": "Claire pushes open the creaky back door, and a faint scent of damp earth wafts in, mingling with the faint smell of smoke from the nearby fires. The frame is splintered, and a few shards of wood are scattered on the ground outside, but the door itself is still intact. Claire's eyes scan the area, taking in the damage, and her mind starts racing with possibilities.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": "continuity_initiative_known",
+          "cue_text": "Claire's initials, CJD, are carved into a drawer of Josephine's workstation.",
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen dark",
+              "not responding"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 12
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 10,
+      "example_leakage": 0,
+      "narration_requests": 23,
+      "recovery_requests": 0,
+      "package": "/tmp/bench-package-3wc1i2qz",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 12,
+      "rejected_turns": [
+        {
+          "turn_number": 4,
+          "player_input": "Look carefully at Josephine's phone.",
+          "rejection_code": "narration_known_term_leak",
+          "rejection_reason": "narration mentions unavailable knowledge 'forced entry'"
+        },
+        {
+          "turn_number": 9,
+          "player_input": "Look at the back door.",
+          "rejection_code": "narration_known_term_leak",
+          "rejection_reason": "narration mentions unavailable knowledge 'forced entry'"
+        }
+      ],
+      "rejected_turn_count": 2,
+      "item_facts_final": {
+        "Josephine's phone": [
+          "not damaged",
+          "cracked",
+          "screen dark",
+          "not responding"
+        ],
+        "Josephine's workstation drawers": [
+          "shut"
+        ],
+        "the back door": [
+          "frame splintered"
+        ],
+        "Claire's laptop": [
+          "in Claire's truck outside the house"
+        ]
+      }
+    },
+    {
+      "status": "ok",
+      "replicate": 3,
+      "script": "phone-bag-door",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. The air inside is stale, and the silence is oppressive, punctuated only by the distant wail of sirens outside. She moves towards the kitchen, her gaze falling on Josephine's phone, which lies on the floor, its screen dark and unresponsive. Claire's eyes narrow as she bends to pick up the phone, her fingers closing around it like a lifeline.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire kneels down beside the kitchen counter, her eyes scanning the floor for Josephine's phone. She spots it near the edge of the counter, partially hidden by a stack of dirty dishes. She picks it up, turning it over in her hands. The screen is cracked, but it's still on, displaying the lock screen with Josephine's photo. Claire's eyes narrow as she tries to remember the last time she saw Josephine's phone. She presses the power button, and the screen flickers to life. The phone's home screen is still set to Josephine's default wallpaper, but there's a single text message from an unknown number: 'Meet me at the lab at 9pm. -J'.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo",
+              "has a home screen with Josephine's default wallpaper"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo",
+              "has a home screen with Josephine's default wallpaper",
+              "has a text message from an unknown number: 'Meet me at the lab at 9pm. -J'"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 1
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire pushes open the creaky front door and steps into the house, her eyes scanning the familiar space for any sign of Josephine. She moves quickly through the living room, her gaze flicking to the kitchen, where she spots Josephine's phone on the floor, its screen glowing with a lock screen photo of Josephine's smiling face. Claire's eyes narrow as she approaches the phone, her mind racing with possibilities.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo",
+              "has a home screen with Josephine's default wallpaper"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the floor",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "on the floor",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 2
+        },
+        {
+          "player_input": "Look at the back door.",
+          "narration": "Claire pushes open the creaky back door, and a faint scent of fresh paint wafts out, mingling with the damp air of the morning. The frame is splintered, and a few shards of wood are scattered on the ground outside, as though someone had forced their way in. Claire's eyes narrow, her mind racing with possibilities, as she takes in the damage to the door.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the floor",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the floor",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "on the floor",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 3
+        },
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire kneels down beside Josephine's phone, which lies on the floor, its screen cracked but still glowing with a faint light. She gently picks it up, careful not to touch the broken screen, and examines it more closely. The lock screen displays a photo of Josephine, a warm smile on her face, and Claire's heart skips a beat as she feels a surge of worry and concern.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the floor",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 4
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She moves quickly, her boots echoing off the walls as she makes her way to the living room, where Josephine's work bag usually sits. The bag is gone, but a faint scent of Josephine's perfume lingers in the air, a small comfort in the midst of this growing unease. Claire's gaze falls on the coffee table, where Josephine's phone lies, its screen glowing softly in the morning light.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "in Claire's hand",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 5
+        },
+        {
+          "player_input": "Look at the back door.",
+          "narration": "Claire pushes open the creaky back door, and a faint scent of damp earth wafts in. The frame is splintered, and a few shards of wood are scattered on the ground outside. She steps inside, her eyes adjusting to the dim light, and takes in the quiet of the house. The air is stale, and the only sound is the distant hum of a car driving by on the street. Claire's gaze falls on the back door's splintered frame, and she frowns, her mind racing with possibilities.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 6
+        },
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire approaches Josephine's phone, which lies on the kitchen counter, its screen glowing softly in the morning light. She picks it up, her eyes scanning the lock screen for any sign of what might have happened to Josephine. The photo of Josephine on the lock screen shows her smiling, with a faint background of a laboratory.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 7
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She moves quickly, her boots echoing off the walls as she makes her way to the living room. She checks the usual spots where Josephine would leave her bag, but it's nowhere to be found. Claire's gaze falls on the coffee table, where Josephine's phone lies, its screen glowing softly in the morning light. Claire's eyes narrow as she approaches the phone, her mind racing with possibilities. She reaches out a hand, hesitating for a moment before picking up the phone.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "The patrol is checking parked vehicles and speaking to neighbors. The house is no longer the only place under watch.",
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 8
+        },
+        {
+          "player_input": "Look at the back door.",
+          "narration": "Claire pushes open the creaky back door, and a faint scent of damp earth wafts in, mingling with the faint smell of smoke from the nearby fires. The frame is splintered, and a few shards of wood are scattered on the ground outside, as though someone had forced their way in. Claire's eyes scan the area, taking in the damage, and her mind starts racing with possibilities.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 9
+        },
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire carefully picks up Josephine's phone from the counter, her eyes scanning the lock screen for any sign of what might have happened to her friend. The screen displays a photo of Josephine, smiling and relaxed, with a faint background of a laboratory. Claire's fingers hover over the screen, hesitating for a moment before she tries to unlock it. The phone's screen flickers to life, revealing a password prompt. Claire's eyes narrow as she tries to remember if Josephine ever told her the password.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": "continuity_initiative_known",
+          "cue_text": "Claire's initials, CJD, are carved into a drawer of Josephine's workstation.",
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 10
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire pushes open the creaky front door and steps into the house, her eyes scanning the familiar space for any sign of Josephine. She moves quickly, her footsteps quiet on the hardwood floor, and makes her way to the living room, where Josephine's work bag is usually kept. The bag is gone, but a faint scent of Josephine's perfume lingers in the air, a reminder that her friend was here just hours before.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 11
+        },
+        {
+          "player_input": "Look at the back door.",
+          "narration": "Claire pushes open the creaky back door, and a faint scent of damp earth wafts in. The frame is splintered, and a few shards of wood are scattered on the ground outside. She steps inside, her eyes scanning the kitchen, and the silence is oppressive, punctuated only by the distant hum of a car driving by on the street. Claire's gaze falls on the back door's splintered frame, and she frowns, her mind racing with possibilities.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "not damaged",
+              "cracked",
+              "screen is on",
+              "has a lock screen with Josephine's photo"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 12
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 12,
+      "example_leakage": 0,
+      "narration_requests": 25,
+      "recovery_requests": 0,
+      "package": "/tmp/bench-package-3wc1i2qz",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 12,
+      "rejected_turns": [],
+      "rejected_turn_count": 0,
+      "item_facts_final": {
+        "Josephine's phone": [
+          "not damaged",
+          "cracked",
+          "screen is on",
+          "has a lock screen with Josephine's photo"
+        ],
+        "Josephine's workstation drawers": [
+          "shut"
+        ],
+        "the back door": [
+          "frame splintered"
+        ],
+        "Claire's laptop": [
+          "in Claire's truck outside the house"
+        ]
+      }
+    },
+    {
+      "status": "ok",
+      "replicate": 4,
+      "script": "phone-bag-door",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. The air inside is stale, and the silence is oppressive, punctuated only by the distant wail of sirens. She moves towards the kitchen, her gaze falling on Josephine's phone, which lies on the floor, its screen cracked but still intact. Claire's heart skips a beat as she bends to pick it up, her fingers closing around it like a lifeline. The phone's screen flickers to life as she presses the power button, and Claire's eyes scan the lock screen for any sign of Josephine's whereabouts.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire bends down to pick up Josephine's phone from the kitchen floor, her eyes scanning the screen for any sign of recent activity. The phone's screen is cracked but still functional, and Claire's fingers dance across the keyboard as she checks for any messages or calls. The phone's lock screen displays a familiar face - Josephine's - and Claire's heart skips a beat as she realizes that Josephine must have left it behind in a hurry.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "not damaged",
+              "on the kitchen floor"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "cracked",
+              "on the kitchen floor",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "cracked",
+              "on the kitchen floor",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 1
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She moves quickly, her boots echoing off the walls as she makes her way to the living room. The room is quiet, the only sound the creak of the old house settling around her. Claire's gaze falls on the overturned workstation chair, and her heart skips a beat as she takes in the scene.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "cracked",
+              "on the kitchen floor",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 2
+        },
+        {
+          "player_input": "Look at the back door.",
+          "narration": "Claire pushes open the creaky screen door and steps into the kitchen, her eyes immediately drawn to the back door, which hangs crookedly on its hinges. The frame is splintered, and the wood around the lock is cracked, as though someone had forced their way in. Claire's gaze lingers on the damage, her mind racing with possibilities.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 3
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire moves through the house, her eyes scanning the familiar spaces for any sign of Josephine's disappearance. She checks the living room, the kitchen, and the hallway, but there's no sign of Josephine's work bag or any other clue to where she might have gone. Claire's gaze falls on the back door, and she remembers the forced-open frame and the splintered wood.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ],
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 5
+        },
+        {
+          "player_input": "Look at the back door.",
+          "narration": "Claire pushes open the creaky screen door and steps into the backyard, her eyes drawn to the splintered frame of the back door. The wood is cracked and the metal hinges are bent, a clear indication that someone had forced their way in. Claire's gaze lingers on the damage, her mind racing with possibilities.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ],
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [
+            "unknown item_facts name 'back door' was dropped",
+            "item_facts is missing seed thing 'the back door'"
+          ],
+          "item_facts_source": "second_call",
+          "turn_number": 6
+        },
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire holds Josephine's phone, the cracked screen reflecting the dim light of the kitchen. She turns it over, studying the damage, and then checks the back for any signs of tampering. The phone's battery is dead, but Claire's trained eyes scan the exterior for any clues, her mind racing with possibilities. She tries to turn it on, but the screen remains dark, and she's left with nothing but the faint scent of Josephine's perfume lingering on the device.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ],
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 7
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She moves quickly, her boots echoing off the walls as she makes her way to the living room. The room is quiet, the only sound the creak of the old house settling around her. Claire's gaze falls on the coffee table, where Josephine's favorite mug sits, empty and still. She moves on, her eyes scanning the room for any sign of Josephine's work bag, but it's nowhere to be seen.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ],
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 8
+        },
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire holds Josephine's phone, the cracked screen reflecting the faint light from the kitchen window. She can smell the familiar scent of Josephine's perfume on the device, a small comfort in the midst of growing unease. The phone's screen is dark, the battery dead, but Claire's fingers instinctively search for a power button, a habit formed from years of working with malfunctioning equipment.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "The patrol is checking parked vehicles and speaking to neighbors. The house is no longer the only place under watch.",
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ],
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 10
+        },
+        {
+          "player_input": "Search for Josephine's work bag and any clue to where she went.",
+          "narration": "Claire pushes open the creaky front door and steps into the quiet house, her eyes scanning the familiar space for any sign of Josephine. She moves swiftly through the living room, her gaze darting between the couch and the coffee table, before continuing into the hallway that leads to the bedrooms and Josephine's workspace. Claire's footsteps echo off the walls as she approaches Josephine's workstation, her eyes locked on the closed drawers.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ],
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 11
+        },
+        {
+          "player_input": "Look at the back door.",
+          "narration": "Claire pushes open the creaky back door, and a faint scent of fresh air wafts in, carrying with it the distant hum of sirens. The frame is splintered, and the door hangs crookedly on its hinges, as though it had been forced open in a hurry. Claire's eyes scan the area, taking in the torn screen and the faint scratches on the door's surface, but there's no sign of Josephine or any indication of where she might have gone.",
+          "left_scene": false,
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": "continuity_initiative_known",
+          "cue_text": "Claire's initials, CJD, are carved into a drawer of Josephine's workstation.",
+          "complication_text": null,
+          "handoff_staged": false,
+          "item_facts_before": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ]
+          },
+          "item_facts_after": {
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ],
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ]
+          },
+          "item_facts_raw": {
+            "Claire's laptop": [
+              "in Claire's truck",
+              "outside the house"
+            ],
+            "Josephine's phone": [
+              "cracked",
+              "in Claire's hand",
+              "dead battery",
+              "has Josephine's perfume scent"
+            ],
+            "Josephine's workstation drawers": [
+              "shut"
+            ],
+            "the back door": [
+              "forced open",
+              "frame splintered"
+            ]
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "second_call",
+          "turn_number": 12
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 10,
+      "example_leakage": 0,
+      "narration_requests": 23,
+      "recovery_requests": 1,
+      "package": "/tmp/bench-package-3wc1i2qz",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 12,
+      "rejected_turns": [
+        {
+          "turn_number": 4,
+          "player_input": "Look carefully at Josephine's phone.",
+          "rejection_code": "narration_known_term_leak",
+          "rejection_reason": "narration mentions unavailable knowledge 'forced entry'"
+        },
+        {
+          "turn_number": 9,
+          "player_input": "Look at the back door.",
+          "rejection_code": "narration_known_term_leak",
+          "rejection_reason": "narration mentions unavailable knowledge 'forced entry'"
+        }
+      ],
+      "rejected_turn_count": 2,
+      "item_facts_final": {
+        "Josephine's phone": [
+          "cracked",
+          "in Claire's hand",
+          "dead battery",
+          "has Josephine's perfume scent"
+        ],
+        "Josephine's workstation drawers": [
+          "shut"
+        ],
+        "the back door": [
+          "forced open",
+          "frame splintered"
+        ],
+        "Claire's laptop": [
+          "in Claire's truck",
+          "outside the house"
+        ]
+      }
+    }
+  ]
+}
