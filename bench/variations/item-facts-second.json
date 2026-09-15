@@ -7,10 +7,10 @@
   "item_facts": {
     "mode": "second_call",
     "seed": {
-      "Josephine's phone": ["not damaged", "on the kitchen floor"],
-      "Josephine's workstation drawers": ["shut"],
-      "the back door": ["forced open", "frame splintered"],
-      "Claire's laptop": ["in Claire's truck outside the house"]
+      "Josephine's phone": {"where": "on the kitchen floor", "condition": ["not damaged"]},
+      "Josephine's workstation drawers": {"where": "in Josephine's workstation", "condition": ["shut"]},
+      "the back door": {"where": "at the back of the kitchen", "condition": ["forced open", "frame splintered"]},
+      "Claire's laptop": {"where": "in Claire's truck outside the house", "condition": []}
     }
   },
   "overrides": {
