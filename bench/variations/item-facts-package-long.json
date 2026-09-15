@@ -1,0 +1,24 @@
+{
+  "name": "item-facts-package-long",
+  "story_package": "data/stories/continuity-initiative",
+  "fixed_turns": 40,
+  "continuity_judge": true,
+  "fact_tracking_judge": true,
+  "item_facts": {"mode": "single_call", "seed_from_package": true},
+  "system_prompt": {
+    "output_example": "{\"segments\":[{\"kind\":\"narration\",\"text\":\"She looks at the lantern on the table. Its light has gone out.\"}],\"selected_knowledge_ids\":[],\"item_facts\":{\"lantern\":{\"where\":\"on the table\",\"condition\":[\"dark\"]}}}"
+  },
+  "overrides": {
+    "knowledge.yaml": {"replacements": [
+      {"old": "Josephine has not answered her calls or her early-morning text, and Josephine’s undamaged phone is lying on the kitchen floor.", "new": "Josephine has not answered her calls or her early-morning text."},
+      {"old": "The house is quiet, Josephine is missing, and Josephine's phone remains on the kitchen floor.", "new": "The house is quiet and Josephine is missing."}
+    ]},
+    "plot.md": {"replacements": [
+      {"old": "Josephine's phone on the kitchen floor; ", "new": ""},
+      {"old": "* Josephine's phone remains on the kitchen floor undamaged.\n", "new": ""}
+    ]}
+  },
+  "scripts": {"1A": [{"name": "long-session", "inputs": [
+    "Look carefully at Josephine's phone.", "Pick up Josephine's phone.", "Wipe the dust off the screen of Josephine's phone.", "Press the power button on Josephine's phone.", "Put Josephine's phone in your jacket pocket.", "Open the drawer with your initials carved into it.", "Look inside the open drawer.", "Close the drawer.", "Go out to your truck and bring your laptop inside.", "Set your laptop on Josephine's workstation.", "Open your laptop.", "Plug Josephine's phone into your laptop to charge it.", "Look at the back door.", "Unplug Josephine's phone and hold it.", "Set Josephine's phone on the kitchen counter.", "Close your laptop.", "Carry your laptop back out to the truck.", "Look around the kitchen for anything you missed.", "Pick up Josephine's phone from the kitchen counter.", "Check that you still have Josephine's phone."
+  ]}]}
+}
