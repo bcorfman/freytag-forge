@@ -1630,8 +1630,8 @@ def test_turn_rules_name_possessive_items_in_the_current_scene() -> None:
     rules = provider._turn_rules()
 
     assert (
-        "Say who owns a thing the first time you name it: Josephine's memory card, Josephine's phone, Claire's laptop."
-        in rules
+        "Say who owns a thing the first time you name it: Josephine's memory card, Josephine's phone, "
+        "Claire's laptop, Josephine's carved drawer." in rules
     )
 
 
@@ -1790,7 +1790,7 @@ def test_real_scene_1a_pre_reveal_prompts_keep_the_card_location_out(monkeypatch
         assert "under the drawer" not in body
         assert "beneath the drawer" not in body
         assert "drawer carved with" not in body
-        assert "Josephine's workstation drawers are shut.".casefold() in body
+        assert "Josephine's carved drawer is shut.".casefold() in body
 
 
 def test_real_scene_1a_accepts_visible_carving_on_turns_one_through_four(monkeypatch) -> None:

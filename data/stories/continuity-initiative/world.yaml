@@ -77,6 +77,8 @@ items:
   name: Josephine's phone
 - id: claire_laptop
   name: Claire's laptop
+- id: josephine_drawer
+  name: Josephine's carved drawer
 - id: transit_card
   name: Transit token
 - id: override_codes
