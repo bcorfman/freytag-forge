@@ -10,7 +10,7 @@ events:
   - when:
     - fact_id: memory_card_in_claires_custody
       equals: false
-    text: An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.
+    text: An officer from the patrol comes back and lingers at the drawer on Josephine's workstation without opening it.
   - when:
     - fact_id: josephine_lead_actionable
       equals: true
