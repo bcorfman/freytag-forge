@@ -217,7 +217,7 @@ An optional `overrides` object patches package files in a temporary effective co
   "overrides": {
     "plot.md": {
       "replacements": [
-        {"old": "CJD initials in drawer", "new": "CJD initials carved beneath the drawer"}
+        {"old": "CJD initials carved in drawer", "new": "CJD initials carved beneath the drawer"}
       ]
     }
   }
