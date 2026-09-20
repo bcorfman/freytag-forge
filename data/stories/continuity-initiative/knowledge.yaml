@@ -62,6 +62,8 @@ facts:
     automatically known to Claire.
 - id: claire_deliberately_left_behind
   purpose: JANUS records show Claire was deliberately left behind.
+- id: claire_was_bait
+  purpose: Claire knows Preston left Josephine’s evidence accessible so she would expose Daniel’s hidden network.
 - id: daniel_janus_role_known
   purpose: Claire knows Daniel wrote JANUS AI software to identify threats.
 - id: daniel_claimed_reform_motive
@@ -1106,6 +1108,32 @@ knowledge:
     kind: storylet_realization
     storylet_id: SL-2B-B
     realization_id: SL-2B-B-R2
+  relevance:
+    entity_ids: []
+    priority: 0
+- id: k_sl_2b_b_r3
+  statement: 'Claire learns Preston expected her to seek Daniel and left Josephine’s evidence accessible so she would expose Daniel’s hidden network.'
+  entity_ids: []
+  aliases:
+  - claire was bait
+  - janus evidence
+  - daniel hidden network
+  audience:
+    kind: public
+    player_visible: true
+  available_in_scenes:
+  - 2B
+  requires:
+  - fact_id: janus_evidence
+    equals: true
+  establishes:
+  - op: assert
+    fact_id: claire_was_bait
+    value: true
+  source:
+    kind: storylet_realization
+    storylet_id: SL-2B-B
+    realization_id: SL-2B-B-R3
   relevance:
     entity_ids: []
     priority: 0
