@@ -1,0 +1,54 @@
+{
+  "name": "item-facts-second",
+  "story_package": "data/stories/continuity-initiative",
+  "fixed_turns": 12,
+  "continuity_judge": true,
+  "fact_tracking_judge": true,
+  "item_facts": {
+    "mode": "second_call",
+    "seed": {
+      "Josephine's phone": {"place": "on the kitchen floor", "condition": ["not damaged"]},
+      "drawer": {"place": "in Josephine's workstation", "condition": ["shut"]},
+      "the back door": {"place": "at the back of the kitchen", "condition": ["forced open", "frame splintered"]},
+      "Claire's laptop": {"place": "in Claire's truck outside the house", "condition": []}
+    }
+  },
+  "overrides": {
+    "knowledge.yaml": {
+      "replacements": [
+        {
+          "old": "Josephine has not answered her calls or her early-morning text, and Josephine’s undamaged phone is lying on the kitchen floor.",
+          "new": "Josephine has not answered her calls or her early-morning text."
+        },
+        {
+          "old": "The house is quiet, Josephine is missing, and Josephine's phone remains on the kitchen floor.",
+          "new": "The house is quiet and Josephine is missing."
+        }
+      ]
+    },
+    "plot.md": {
+      "replacements": [
+        {
+          "old": "Josephine's phone on the kitchen floor; ",
+          "new": ""
+        },
+        {
+          "old": "* Josephine's phone remains on the kitchen floor undamaged.\n",
+          "new": ""
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "1A": [
+      {
+        "name": "phone-bag-door",
+        "inputs": [
+          "Look carefully at Josephine's phone.",
+          "Search for Josephine's work bag and any clue to where she went.",
+          "Look at the back door."
+        ]
+      }
+    ]
+  }
+}

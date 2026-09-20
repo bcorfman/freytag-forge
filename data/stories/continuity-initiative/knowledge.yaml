@@ -233,7 +233,7 @@ facts:
   purpose: The safe opening frame for scene 3C has been established.
 scene_frames:
 - scene_id: 1A
-  situation: 'After an overnight assessment shift, Claire has reached the house she shares with Josephine through emergency-clogged streets. Josephine has not answered her calls or her early-morning text, and Josephine’s undamaged phone is lying on the kitchen floor. Josephine’s tablet and work bag are gone, while the back door frame shows recent damage. Claire needs to find out where her friend went. Josephine’s work area - the desk, the drawers, the places she kept her research - has not been searched yet.'
+  situation: 'After an overnight assessment shift, Claire has reached the house she shares with Josephine through emergency-clogged streets. Josephine has not answered her calls or her early-morning text, and Josephine’s undamaged phone is lying on the kitchen floor. Josephine’s tablet and work bag are gone, while the back door frame shows recent damage. Claire needs to find out where her friend went. Josephine’s work area - the desk, the drawer, the places she kept her research - has not been searched yet.'
   pressure: Find evidence of Josephine's disappearance
 - scene_id: 1B
   situation: A damaged public park with an ordinary bench near the service path. Checkpoints and emergency patrols make a simple search feel exposed.

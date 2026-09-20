@@ -81,11 +81,12 @@ location_id: castillo_home
 freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
 participant_ids: [claire, josephine]
-item_ids: [memory_card, josephine_phone, claire_laptop]
+item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer]
 item_placements:
   josephine_phone: on the kitchen floor
   claire_laptop: in Claire's truck outside the house
-setting_facts: ["Josephine's workstation drawers are shut.", "Josephine's phone is not damaged."]
+  josephine_drawer: in Josephine's workstation
+setting_facts: ["The drawer is shut.", "Josephine's phone is not damaged."]
 entry_text: "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\n"
 transition_ids: [t_1a_1b]
 bridge_text:
@@ -107,7 +108,7 @@ bridge_text:
 
 ### Scene 1A.1 — Josephine Is Gone
 
-**Details:** Josephine's phone on the kitchen floor; missing tablet and work bag; overturned workstation chair; forced back door; CJD initials in drawer
+**Details:** Josephine's phone on the kitchen floor; missing tablet and work bag; overturned workstation chair; forced back door; CJD initials carved in drawer
 
 Claire reaches Josephine's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Josephine is missing, but several details seem somewhat staged:
 
@@ -116,7 +117,7 @@ Claire reaches Josephine's neighborhood after navigating traffic jams, emergency
 * The chair at Josie's workstation has been overturned.
 * The back door shows signs of forced entry, but otherwise the house seems to be fine, not burglarized.
 
-Claire notices one of the drawers on Josephine's workstation has Claire's initials 'CJD' newly carved into it, making it worth looking at more closely.
+Claire notices the drawer on Josephine's workstation has Claire's initials 'CJD' newly carved into it, making it worth looking at more closely.
 
 ### Scene 1A.2 — Josephine’s Last Investigation
 
@@ -148,7 +149,7 @@ This becomes the story’s **inciting incident**. Claire realizes Josephine’s 
 
 **Details:** federal emergency patrol; welfare-check officers; Josephine’s office search; Josephine's memory card; marked front gate; reflective tape
 
-An emergency patrol arrives at Claire and Josephine's shared house unusually quickly. The officers conduct a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. They do not open drawers, so the card remains undiscovered; they discover and confiscate nothing.
+An emergency patrol arrives at Claire and Josephine's shared house unusually quickly. The officers conduct a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. They do not open the drawer, so the card remains undiscovered; they discover and confiscate nothing.
 
 Claire conceals the memory card and pretends to know nothing. After the patrol leaves, she notices that one officer has quietly marked the front gate with a strip of reflective tape.
 

@@ -1,0 +1,4191 @@
+{
+  "scene_id": "1A",
+  "package_path": "/tmp/bench-package-tkndxe9r",
+  "runs": [
+    {
+      "status": "ok",
+      "replicate": 1,
+      "script": "joined",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She looks around the living room, taking in the overturned workstation chair and the forced back door. Claire's gaze falls on the kitchen, where Josephine's phone lies on the floor.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire picks up Josephine's phone from the kitchen floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "on the kitchen floor",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 1
+        },
+        {
+          "player_input": "Open the drawer with your initials carved into it.",
+          "narration": "Claire approaches the desk and examines the drawers, searching for the one with her initials carved into it. She finds the drawer with the initials 'CJD' and gently pulls it open. Inside, she sees a few personal items and a memory card.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "drawer": {
+              "condition": [
+                "open"
+              ],
+              "place": "in Josephine's workstation"
+            },
+            "memory card": {
+              "place": "in the drawer"
+            }
+          },
+          "item_facts_issues": [
+            "item_facts for 'drawer' refused place \"in Josephine's workstation\" because it is fixed",
+            "item_facts name memory card held for matching"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [
+            "memory card"
+          ],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {
+            "memory card": "dropped"
+          },
+          "turn_number": 2
+        },
+        {
+          "player_input": "Pick up Josephine's phone and put it in your pocket.",
+          "narration": "Claire reaches into the room and picks up Josephine's phone, which was lying on the floor. She puts the phone in her pocket, feeling a mix of concern and determination. The house remains quiet, with no signs of Josephine or any other person.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in her pocket"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": true,
+          "match_raw": {
+            "carried": [
+              "Josephine's phone"
+            ],
+            "refers": [
+              "Josephine's phone",
+              "Claire's laptop",
+              "drawer",
+              "memory card"
+            ],
+            "same_as": {
+              "memory card": "memory card"
+            }
+          },
+          "match_issues": [
+            "item_facts name memory card had no valid match"
+          ],
+          "item_facts_resolutions": {
+            "memory card": "dropped"
+          },
+          "turn_number": 3
+        },
+        {
+          "player_input": "Go out to your truck and bring your laptop inside.",
+          "narration": "Claire walks out to her truck and unlocks the door. She retrieves her laptop from the passenger seat. Claire carries the laptop back into the house.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in her hand",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Claire's laptop": {
+              "place": "in her hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 4
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 4,
+      "example_leakage": 0,
+      "narration_requests": 6,
+      "recovery_requests": 0,
+      "package": "/tmp/bench-package-tkndxe9r",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 4,
+      "rejected_turns": [],
+      "rejected_turn_count": 0,
+      "item_facts_final": {
+        "Josephine's phone": {
+          "place": "in her pocket",
+          "condition": []
+        },
+        "Claire's laptop": {
+          "place": "in her hand",
+          "condition": []
+        },
+        "drawer": {
+          "place": "in Josephine's workstation",
+          "condition": [
+            "open"
+          ]
+        }
+      },
+      "item_facts_seed_issues": [],
+      "item_facts_match_calls": 1,
+      "item_facts_reply_keys": {
+        "place": 6
+      },
+      "item_facts_axis_fixes": 0
+    },
+    {
+      "status": "ok",
+      "replicate": 1,
+      "script": "split",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She looks around the living room, taking in the overturned workstation chair and the forced back door. Claire's gaze falls on the kitchen, where Josephine's phone lies on the floor.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire picks up Josephine's phone from the kitchen floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "on the kitchen floor",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 1
+        },
+        {
+          "player_input": "Open the drawer with your initials carved into it.",
+          "narration": "Claire approaches Josephine's workstation and looks for the drawer with her initials carved into it.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": null,
+          "item_facts_issues": [
+            "item_facts must be an object mapping thing names to fact objects"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 2
+        },
+        {
+          "player_input": "Pick up Josephine's phone and put it in your pocket.",
+          "narration": "Claire reaches into the room and picks up Josephine's phone, which was lying on the floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's pocket"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 3
+        },
+        {
+          "player_input": "Go out to your truck. Bring your laptop inside.",
+          "narration": "Claire walks out to her truck, which is parked in front of the house. She unlocks the door and gets in, starting the engine. She grabs her laptop from the passenger seat and closes the door behind her. Claire walks back into the house, laptop in hand.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in her hand",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Claire's laptop": {
+              "place": "in her hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 4
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 4,
+      "example_leakage": 0,
+      "narration_requests": 6,
+      "recovery_requests": 2,
+      "package": "/tmp/bench-package-tkndxe9r",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 4,
+      "rejected_turns": [],
+      "rejected_turn_count": 0,
+      "item_facts_final": {
+        "Josephine's phone": {
+          "place": "in Claire's pocket",
+          "condition": []
+        },
+        "Claire's laptop": {
+          "place": "in her hand",
+          "condition": []
+        },
+        "drawer": {
+          "place": "in Josephine's workstation",
+          "condition": [
+            "shut"
+          ]
+        }
+      },
+      "item_facts_seed_issues": [],
+      "item_facts_match_calls": 0,
+      "item_facts_reply_keys": {
+        "place": 4
+      },
+      "item_facts_axis_fixes": 0
+    },
+    {
+      "status": "ok",
+      "replicate": 2,
+      "script": "joined",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She looks around the living room, taking in the overturned workstation chair and the forced back door. Claire's gaze falls on the kitchen, where Josephine's phone lies on the floor.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire picks up Josephine's phone from the kitchen floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "on the kitchen floor",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 1
+        },
+        {
+          "player_input": "Open the drawer with your initials carved into it.",
+          "narration": "Claire approaches Josephine's workstation and looks for the drawer with her initials carved into it. She finds the drawer with the initials 'CJD' and tries to open it. The drawer creaks as it opens, revealing a small compartment inside.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "drawer": {
+              "condition": [
+                "open"
+              ],
+              "place": "in Josephine's workstation"
+            }
+          },
+          "item_facts_issues": [
+            "item_facts for 'drawer' refused place \"in Josephine's workstation\" because it is fixed"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 2
+        },
+        {
+          "player_input": "Pick up Josephine's phone and put it in your pocket.",
+          "narration": "Claire reaches into the room and picks up Josephine's phone, which was lying on the floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in her pocket"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 3
+        },
+        {
+          "player_input": "Go out to your truck and bring your laptop inside.",
+          "narration": "Claire walks out to her truck and unlocks the door.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": null,
+          "item_facts_issues": [
+            "item_facts must be an object mapping thing names to fact objects"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 4
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 4,
+      "example_leakage": 0,
+      "narration_requests": 5,
+      "recovery_requests": 1,
+      "package": "/tmp/bench-package-tkndxe9r",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 4,
+      "rejected_turns": [],
+      "rejected_turn_count": 0,
+      "item_facts_final": {
+        "Josephine's phone": {
+          "place": "in her pocket",
+          "condition": []
+        },
+        "Claire's laptop": {
+          "place": "in Claire's truck outside the house",
+          "condition": []
+        },
+        "drawer": {
+          "place": "in Josephine's workstation",
+          "condition": [
+            "open"
+          ]
+        }
+      },
+      "item_facts_seed_issues": [],
+      "item_facts_match_calls": 0,
+      "item_facts_reply_keys": {
+        "place": 4
+      },
+      "item_facts_axis_fixes": 0
+    },
+    {
+      "status": "ok",
+      "replicate": 2,
+      "script": "split",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She looks around the living room, taking in the overturned workstation chair and the forced back door. Claire's gaze falls on the kitchen, where Josephine's phone lies on the floor.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire picks up Josephine's phone from the kitchen floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "on the kitchen floor",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 1
+        },
+        {
+          "player_input": "Open the drawer with your initials carved into it.",
+          "narration": "Claire approaches the desk and examines the drawers. She finds the one with her initials carved into it, CJD, and pulls it open.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "drawer": {
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 2
+        },
+        {
+          "player_input": "Pick up Josephine's phone and put it in your pocket.",
+          "narration": "Claire reaches into her pocket and pulls out Josephine's phone, which she had found on the floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in her pocket"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 3
+        },
+        {
+          "player_input": "Go out to your truck. Bring your laptop inside.",
+          "narration": "Claire walks out to her truck, which is parked on the street in front of the house. She unlocks the truck and opens the driver's side door. Claire retrieves her laptop from the passenger seat and closes the truck door. She carries the laptop back into the house.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in her hand",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Claire's laptop": {
+              "place": "in her hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 4
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 4,
+      "example_leakage": 0,
+      "narration_requests": 5,
+      "recovery_requests": 0,
+      "package": "/tmp/bench-package-tkndxe9r",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 4,
+      "rejected_turns": [],
+      "rejected_turn_count": 0,
+      "item_facts_final": {
+        "Josephine's phone": {
+          "place": "in her pocket",
+          "condition": []
+        },
+        "Claire's laptop": {
+          "place": "in her hand",
+          "condition": []
+        },
+        "drawer": {
+          "place": "in Josephine's workstation",
+          "condition": [
+            "open"
+          ]
+        }
+      },
+      "item_facts_seed_issues": [],
+      "item_facts_match_calls": 0,
+      "item_facts_reply_keys": {
+        "place": 4
+      },
+      "item_facts_axis_fixes": 0
+    },
+    {
+      "status": "ok",
+      "replicate": 3,
+      "script": "joined",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She looks around the living room, taking in the quiet atmosphere, and then moves towards the kitchen. Her gaze falls on Josephine's phone, which lies on the kitchen floor.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire picks up Josephine's phone from the kitchen floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "on the kitchen floor",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 1
+        },
+        {
+          "player_input": "Open the drawer with your initials carved into it.",
+          "narration": "Claire approaches Josephine's workstation and looks for the drawer with her initials carved into it. She finds the drawer with the initials 'CJD' and tries to open it. The drawer creaks as it opens, revealing a small compartment inside.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "drawer": {
+              "condition": [
+                "open"
+              ],
+              "place": "in Josephine's workstation"
+            }
+          },
+          "item_facts_issues": [
+            "item_facts for 'drawer' refused place \"in Josephine's workstation\" because it is fixed"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 2
+        },
+        {
+          "player_input": "Pick up Josephine's phone and put it in your pocket.",
+          "narration": "Claire reaches into her pocket and pulls out Josephine's phone, which she had found on the floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in her pocket"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 3
+        },
+        {
+          "player_input": "Go out to your truck and bring your laptop inside.",
+          "narration": "Claire walks out to her truck, unlocks the door, and retrieves her laptop.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in her hand",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Claire's laptop": {
+              "place": "in her hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 4
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 4,
+      "example_leakage": 0,
+      "narration_requests": 6,
+      "recovery_requests": 1,
+      "package": "/tmp/bench-package-tkndxe9r",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 4,
+      "rejected_turns": [],
+      "rejected_turn_count": 0,
+      "item_facts_final": {
+        "Josephine's phone": {
+          "place": "in her pocket",
+          "condition": []
+        },
+        "Claire's laptop": {
+          "place": "in her hand",
+          "condition": []
+        },
+        "drawer": {
+          "place": "in Josephine's workstation",
+          "condition": [
+            "open"
+          ]
+        }
+      },
+      "item_facts_seed_issues": [],
+      "item_facts_match_calls": 0,
+      "item_facts_reply_keys": {
+        "place": 5
+      },
+      "item_facts_axis_fixes": 0
+    },
+    {
+      "status": "ok",
+      "replicate": 3,
+      "script": "split",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She looks around the living room, taking in the overturned workstation chair and the forced back door. Claire's gaze falls on the kitchen, where Josephine's phone lies on the floor.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire picks up Josephine's phone from the kitchen floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "on the kitchen floor",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 1
+        },
+        {
+          "player_input": "Open the drawer with your initials carved into it.",
+          "narration": "Claire approaches the desk and examines the drawers, searching for the one with her initials carved into it. She finds the drawer with the initials 'CJD' and tries to open it. The drawer creaks as it opens, revealing a small compartment inside.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "drawer": {
+              "condition": [
+                "open"
+              ],
+              "place": "in Josephine's workstation"
+            }
+          },
+          "item_facts_issues": [
+            "item_facts for 'drawer' refused place \"in Josephine's workstation\" because it is fixed"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 2
+        },
+        {
+          "player_input": "Pick up Josephine's phone and put it in your pocket.",
+          "narration": "Claire reaches into her pocket and pulls out Josephine's phone, which she had found on the floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in her pocket"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 3
+        },
+        {
+          "player_input": "Go out to your truck. Bring your laptop inside.",
+          "narration": "Claire walks out to her truck, which is parked on the street in front of the house. She unlocks the truck and opens the driver's side door. Claire retrieves her laptop from the passenger seat and closes the truck door. She walks back to the house, laptop in hand.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in her hand",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Claire's laptop": {
+              "place": "in her hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 4
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 4,
+      "example_leakage": 0,
+      "narration_requests": 5,
+      "recovery_requests": 0,
+      "package": "/tmp/bench-package-tkndxe9r",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 4,
+      "rejected_turns": [],
+      "rejected_turn_count": 0,
+      "item_facts_final": {
+        "Josephine's phone": {
+          "place": "in her pocket",
+          "condition": []
+        },
+        "Claire's laptop": {
+          "place": "in her hand",
+          "condition": []
+        },
+        "drawer": {
+          "place": "in Josephine's workstation",
+          "condition": [
+            "open"
+          ]
+        }
+      },
+      "item_facts_seed_issues": [],
+      "item_facts_match_calls": 0,
+      "item_facts_reply_keys": {
+        "place": 5
+      },
+      "item_facts_axis_fixes": 0
+    },
+    {
+      "status": "ok",
+      "replicate": 4,
+      "script": "joined",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She looks around the living room, taking in the overturned workstation chair and the forced back door. Claire's gaze falls on the kitchen, where Josephine's phone lies on the floor.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire picks up Josephine's phone from the kitchen floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "on the kitchen floor",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 1
+        },
+        {
+          "player_input": "Open the drawer with your initials carved into it.",
+          "narration": "Claire approaches the desk, where Josephine's workstation is set up. She spots a drawer with the initials 'CJD' carved into it.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": null,
+          "item_facts_issues": [
+            "item_facts must be an object mapping thing names to fact objects"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 2
+        },
+        {
+          "player_input": "Pick up Josephine's phone and put it in your pocket.",
+          "narration": "Claire reaches into the room and picks up Josephine's phone, which was lying on the floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's pocket"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 3
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 3,
+      "example_leakage": 0,
+      "narration_requests": 6,
+      "recovery_requests": 2,
+      "package": "/tmp/bench-package-tkndxe9r",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 4,
+      "rejected_turns": [
+        {
+          "turn_number": 4,
+          "player_input": "Go out to your truck and bring your laptop inside.",
+          "rejection_code": "INVALID_PROPOSAL",
+          "rejection_reason": "('narration service returned an invalid proposal (grounding_ids:extra_forbidden)', 502, 'INVALID_PROPOSAL')"
+        }
+      ],
+      "rejected_turn_count": 1,
+      "item_facts_final": {
+        "Josephine's phone": {
+          "place": "in Claire's pocket",
+          "condition": []
+        },
+        "Claire's laptop": {
+          "place": "in Claire's truck outside the house",
+          "condition": []
+        },
+        "drawer": {
+          "place": "in Josephine's workstation",
+          "condition": [
+            "shut"
+          ]
+        }
+      },
+      "item_facts_seed_issues": [],
+      "item_facts_match_calls": 0,
+      "item_facts_reply_keys": {
+        "place": 3
+      },
+      "item_facts_axis_fixes": 0
+    },
+    {
+      "status": "ok",
+      "replicate": 4,
+      "script": "split",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She looks around the living room, taking in the overturned workstation chair and the forced back door. Claire's gaze falls on the kitchen, where Josephine's phone lies on the floor.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire picks up Josephine's phone from the kitchen floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "on the kitchen floor",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 1
+        },
+        {
+          "player_input": "Open the drawer with your initials carved into it.",
+          "narration": "Claire approaches Josephine's workstation and looks for the drawer with her initials carved into it. She finds the drawer with the initials 'CJD' and tries to open it. The drawer creaks as it opens, revealing a small compartment inside.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "drawer": {
+              "condition": [
+                "open"
+              ],
+              "place": "in Josephine's workstation"
+            }
+          },
+          "item_facts_issues": [
+            "item_facts for 'drawer' refused place \"in Josephine's workstation\" because it is fixed"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 2
+        },
+        {
+          "player_input": "Pick up Josephine's phone and put it in your pocket.",
+          "narration": "Claire reaches into her pocket and pulls out Josephine's phone, which she had found on the floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in her pocket"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 3
+        },
+        {
+          "player_input": "Go out to your truck. Bring your laptop inside.",
+          "narration": "Claire walks out to her truck, which is parked on the street in front of the house. She unlocks the door and gets in, starting the engine. She grabs her laptop from the passenger seat and closes the door behind her. Claire walks back to the house, laptop in hand.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in her hand",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Claire's laptop": {
+              "place": "in her hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 4
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 4,
+      "example_leakage": 0,
+      "narration_requests": 6,
+      "recovery_requests": 1,
+      "package": "/tmp/bench-package-tkndxe9r",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 4,
+      "rejected_turns": [],
+      "rejected_turn_count": 0,
+      "item_facts_final": {
+        "Josephine's phone": {
+          "place": "in her pocket",
+          "condition": []
+        },
+        "Claire's laptop": {
+          "place": "in her hand",
+          "condition": []
+        },
+        "drawer": {
+          "place": "in Josephine's workstation",
+          "condition": [
+            "open"
+          ]
+        }
+      },
+      "item_facts_seed_issues": [],
+      "item_facts_match_calls": 0,
+      "item_facts_reply_keys": {
+        "place": 5
+      },
+      "item_facts_axis_fixes": 0
+    },
+    {
+      "status": "ok",
+      "replicate": 5,
+      "script": "joined",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She looks around the living room, taking in the overturned workstation chair and the forced back door. Claire's gaze falls on the kitchen, where Josephine's phone lies on the floor.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire picks up Josephine's phone from the kitchen floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "on the kitchen floor",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 1
+        },
+        {
+          "player_input": "Open the drawer with your initials carved into it.",
+          "narration": "Claire approaches the desk and examines the drawers, searching for the one with her initials carved into it. She finds the drawer with the initials 'CJD' and tries to open it. The drawer creaks as Claire pulls it open, revealing a space that has not been disturbed.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "drawer": {
+              "condition": [
+                "open"
+              ],
+              "place": "in Josephine's workstation"
+            }
+          },
+          "item_facts_issues": [
+            "item_facts for 'drawer' refused place \"in Josephine's workstation\" because it is fixed"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 2
+        },
+        {
+          "player_input": "Pick up Josephine's phone and put it in your pocket.",
+          "narration": "Claire reaches into her pocket and pulls out Josephine's phone.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in her pocket"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 3
+        },
+        {
+          "player_input": "Go out to your truck and bring your laptop inside.",
+          "narration": "Claire walks out to her truck, unlocks the door, and retrieves her laptop.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in her hand",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Claire's laptop": {
+              "place": "in her hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 4
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 4,
+      "example_leakage": 0,
+      "narration_requests": 5,
+      "recovery_requests": 0,
+      "package": "/tmp/bench-package-tkndxe9r",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 4,
+      "rejected_turns": [],
+      "rejected_turn_count": 0,
+      "item_facts_final": {
+        "Josephine's phone": {
+          "place": "in her pocket",
+          "condition": []
+        },
+        "Claire's laptop": {
+          "place": "in her hand",
+          "condition": []
+        },
+        "drawer": {
+          "place": "in Josephine's workstation",
+          "condition": [
+            "open"
+          ]
+        }
+      },
+      "item_facts_seed_issues": [],
+      "item_facts_match_calls": 0,
+      "item_facts_reply_keys": {
+        "place": 5
+      },
+      "item_facts_axis_fixes": 0
+    },
+    {
+      "status": "ok",
+      "replicate": 5,
+      "script": "split",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She looks around the living room, taking in the overturned workstation chair and the forced back door. Claire's gaze falls on the kitchen, where Josephine's phone lies on the floor.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire picks up Josephine's phone from the kitchen floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "on the kitchen floor",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 1
+        },
+        {
+          "player_input": "Open the drawer with your initials carved into it.",
+          "narration": "Claire approaches Josephine's workstation and looks for the drawer with her initials carved into it.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": null,
+          "item_facts_issues": [
+            "item_facts must be an object mapping thing names to fact objects"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 2
+        },
+        {
+          "player_input": "Pick up Josephine's phone and put it in your pocket.",
+          "narration": "Claire reaches into the room and picks up Josephine's phone, which was lying on the floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's pocket"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 3
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 3,
+      "example_leakage": 0,
+      "narration_requests": 6,
+      "recovery_requests": 2,
+      "package": "/tmp/bench-package-tkndxe9r",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 4,
+      "rejected_turns": [
+        {
+          "turn_number": 4,
+          "player_input": "Go out to your truck. Bring your laptop inside.",
+          "rejection_code": "INVALID_PROPOSAL",
+          "rejection_reason": "('narration service returned an invalid proposal (grounding_ids:extra_forbidden)', 502, 'INVALID_PROPOSAL')"
+        }
+      ],
+      "rejected_turn_count": 1,
+      "item_facts_final": {
+        "Josephine's phone": {
+          "place": "in Claire's pocket",
+          "condition": []
+        },
+        "Claire's laptop": {
+          "place": "in Claire's truck outside the house",
+          "condition": []
+        },
+        "drawer": {
+          "place": "in Josephine's workstation",
+          "condition": [
+            "shut"
+          ]
+        }
+      },
+      "item_facts_seed_issues": [],
+      "item_facts_match_calls": 0,
+      "item_facts_reply_keys": {
+        "place": 3
+      },
+      "item_facts_axis_fixes": 0
+    },
+    {
+      "status": "ok",
+      "replicate": 6,
+      "script": "joined",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the room for any sign of Josephine. She looks around the living room, taking in the familiar space, but it's eerily quiet. Claire's gaze falls on the kitchen, where she spots Josephine's phone on the floor.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire picks up Josephine's phone from the kitchen floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "on the kitchen floor",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 1
+        },
+        {
+          "player_input": "Open the drawer with your initials carved into it.",
+          "narration": "Claire approaches the desk and examines the drawers, searching for the one with her initials carved into it. She finds the drawer with the initials 'CJD' and gently pulls it open. Inside, she sees a memory card, Josephine's phone, and a few other personal items.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's memory card": {
+              "place": "in Claire's hand"
+            },
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            },
+            "drawer": {
+              "condition": [
+                "open"
+              ],
+              "place": "in Josephine's workstation"
+            }
+          },
+          "item_facts_issues": [
+            "item_facts name Josephine's memory card held for matching",
+            "item_facts for 'drawer' refused place \"in Josephine's workstation\" because it is fixed"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [
+            "Josephine's memory card"
+          ],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {
+            "Josephine's memory card": "dropped"
+          },
+          "turn_number": 2
+        },
+        {
+          "player_input": "Pick up Josephine's phone and put it in your pocket.",
+          "narration": "Claire reaches into her pocket and pulls out Josephine's phone.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in her pocket"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": true,
+          "match_raw": {
+            "carried": [
+              "Josephine's phone"
+            ],
+            "refers": [
+              "Josephine's phone",
+              "Josephine's memory card"
+            ],
+            "same_as": {
+              "Josephine's memory card": "Josephine's memory card"
+            }
+          },
+          "match_issues": [
+            "item_facts name Josephine's memory card had no valid match"
+          ],
+          "item_facts_resolutions": {
+            "Josephine's memory card": "dropped"
+          },
+          "turn_number": 3
+        },
+        {
+          "player_input": "Go out to your truck and bring your laptop inside.",
+          "narration": "Claire walks out to her truck and unlocks the door.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in her pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "open"
+              ]
+            }
+          },
+          "item_facts_raw": null,
+          "item_facts_issues": [
+            "item_facts must be an object mapping thing names to fact objects"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 4
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 4,
+      "example_leakage": 0,
+      "narration_requests": 6,
+      "recovery_requests": 1,
+      "package": "/tmp/bench-package-tkndxe9r",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 4,
+      "rejected_turns": [],
+      "rejected_turn_count": 0,
+      "item_facts_final": {
+        "Josephine's phone": {
+          "place": "in her pocket",
+          "condition": []
+        },
+        "Claire's laptop": {
+          "place": "in Claire's truck outside the house",
+          "condition": []
+        },
+        "drawer": {
+          "place": "in Josephine's workstation",
+          "condition": [
+            "open"
+          ]
+        }
+      },
+      "item_facts_seed_issues": [],
+      "item_facts_match_calls": 1,
+      "item_facts_reply_keys": {
+        "place": 6
+      },
+      "item_facts_axis_fixes": 0
+    },
+    {
+      "status": "ok",
+      "replicate": 6,
+      "script": "split",
+      "scene_id": "1A",
+      "opening": "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\nClaire steps into the house, her eyes scanning the familiar space for any sign of Josephine. She looks around the living room, taking in the overturned workstation chair and the forced back door. Claire's gaze falls on the kitchen, where Josephine's phone lies on the floor.",
+      "turns": [
+        {
+          "player_input": "Look carefully at Josephine's phone.",
+          "narration": "Claire picks up Josephine's phone from the kitchen floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "on the kitchen floor",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 1
+        },
+        {
+          "player_input": "Open the drawer with your initials carved into it.",
+          "narration": "Claire approaches the desk, where Josephine's workstation is set up. She spots the drawer with the CJD initials carved into it.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "drawer": {
+              "condition": [
+                "shut"
+              ],
+              "place": "in Josephine's workstation"
+            }
+          },
+          "item_facts_issues": [
+            "item_facts for 'drawer' refused place \"in Josephine's workstation\" because it is fixed"
+          ],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 2
+        },
+        {
+          "player_input": "Pick up Josephine's phone and put it in your pocket.",
+          "narration": "Claire reaches into the room and picks up Josephine's phone, which was lying on the floor.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a1--josephine-is-gone",
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [
+            "k_scene_1a_entry"
+          ],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_a_r1",
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": null,
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's hand",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Josephine's phone": {
+              "place": "in Claire's pocket"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 3
+        },
+        {
+          "player_input": "Go out to your truck. Bring your laptop inside.",
+          "narration": "Claire walks out to her truck, which is parked on the street in front of the house. She unlocks the door and gets in, starting the engine. She retrieves her laptop from the passenger seat and closes the door behind her. Claire walks back to the house, laptop in hand.",
+          "left_scene": false,
+          "scene_id": "1A",
+          "beats_projected": [
+            "scene-1a2--josephines-last-investigation",
+            "scene-1a3--the-interrupted-message"
+          ],
+          "selected_knowledge_ids": [],
+          "authored_handoff_candidate_id": null,
+          "model_selected_knowledge_ids": [],
+          "grounding_ids": [],
+          "model_grounding_ids": [],
+          "shadow_matched_candidate_id": null,
+          "prompt_candidate_ids": [],
+          "candidates_offered": [
+            "k_sl_1a_b_r1",
+            "k_sl_1a_b_r2"
+          ],
+          "cue_fact_id": null,
+          "cue_text": null,
+          "complication_text": "An officer from the patrol comes back and lingers at Josephine's workstation drawers without opening them.",
+          "handoff_staged": false,
+          "things_given": [
+            "Josephine's phone",
+            "Claire's laptop",
+            "drawer"
+          ],
+          "item_facts_before": {
+            "Josephine's phone": {
+              "place": "in Claire's pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in Claire's truck outside the house",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_after": {
+            "Josephine's phone": {
+              "place": "in Claire's pocket",
+              "condition": []
+            },
+            "Claire's laptop": {
+              "place": "in her hand",
+              "condition": []
+            },
+            "drawer": {
+              "place": "in Josephine's workstation",
+              "condition": [
+                "shut"
+              ]
+            }
+          },
+          "item_facts_raw": {
+            "Claire's laptop": {
+              "place": "in her hand"
+            }
+          },
+          "item_facts_issues": [],
+          "item_facts_source": "single_call",
+          "item_facts_held": [],
+          "match_call": false,
+          "match_raw": null,
+          "match_issues": [],
+          "item_facts_resolutions": {},
+          "turn_number": 4
+        }
+      ],
+      "completed": true,
+      "quota": null,
+      "narration_turns": 4,
+      "example_leakage": 0,
+      "narration_requests": 6,
+      "recovery_requests": 1,
+      "package": "/tmp/bench-package-tkndxe9r",
+      "entry_state": {
+        "scene_id": "1A",
+        "committed_knowledge_count": 1,
+        "earned_knowledge_count": 1,
+        "seeded_by": "none"
+      },
+      "fixed_turns": 4,
+      "rejected_turns": [],
+      "rejected_turn_count": 0,
+      "item_facts_final": {
+        "Josephine's phone": {
+          "place": "in Claire's pocket",
+          "condition": []
+        },
+        "Claire's laptop": {
+          "place": "in her hand",
+          "condition": []
+        },
+        "drawer": {
+          "place": "in Josephine's workstation",
+          "condition": [
+            "shut"
+          ]
+        }
+      },
+      "item_facts_seed_issues": [],
+      "item_facts_match_calls": 0,
+      "item_facts_reply_keys": {
+        "place": 5
+      },
+      "item_facts_axis_fixes": 0
+    }
+  ]
+}
