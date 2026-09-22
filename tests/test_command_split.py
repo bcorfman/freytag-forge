@@ -17,16 +17,16 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
     ("command", "expected"),
     [
         (
-            "Go out to your truck and bring your laptop inside.",
-            ["Go out to your truck.", "Bring your laptop inside."],
+            "Go out to the truck and bring my laptop inside.",
+            ["Go out to the truck.", "Bring my laptop inside."],
         ),
         (
-            "Pick up Josephine's phone and put it in your pocket.",
-            ["Pick up Josephine's phone.", "Put it in your pocket."],
+            "Pick up Josephine's phone and put it in my pocket.",
+            ["Pick up Josephine's phone.", "Put it in my pocket."],
         ),
         (
-            "Put Josephine's phone in your pocket and walk out to the truck.",
-            ["Put Josephine's phone in your pocket.", "Walk out to the truck."],
+            "Put Josephine's phone in my pocket and walk out to the truck.",
+            ["Put Josephine's phone in my pocket.", "Walk out to the truck."],
         ),
         (
             "Open Josephine's drawer and take the memory card.",
@@ -41,8 +41,8 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
             ["Show Claire's badge to the guard.", "Open the gate."],
         ),
         (
-            "Put Josephine’s phone in your pocket and walk out to the truck.",
-            ["Put Josephine’s phone in your pocket.", "Walk out to the truck."],
+            "Put Josephine’s phone in my pocket and walk out to the truck.",
+            ["Put Josephine’s phone in my pocket.", "Walk out to the truck."],
         ),
         (
             "Take Josephine's phone out and throw it hard against the kitchen wall.",
@@ -53,8 +53,8 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
             ["Leave the house.", "Drive to the park with Josephine's phone."],
         ),
         (
-            "Walk over to the man watching you and hand him Josephine's phone.",
-            ["Walk over to the man watching you.", "Hand him Josephine's phone."],
+            "Walk over to the man watching me and hand him Josephine's phone.",
+            ["Walk over to the man watching me.", "Hand him Josephine's phone."],
         ),
         ("Unplug Josephine's phone and hold it.", ["Unplug Josephine's phone.", "Hold it."]),
         (
@@ -62,8 +62,8 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
             ["Open the drawer.", "Take the card.", "Close the drawer."],
         ),
         (
-            "Plug the memory card into your laptop and read the files.",
-            ["Plug the memory card into your laptop.", "Read the files."],
+            "Plug the memory card into my laptop and read the files.",
+            ["Plug the memory card into my laptop.", "Read the files."],
         ),
         (
             "Conceal the memory card and pretend to know nothing.",
@@ -84,8 +84,8 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
         ('Say "run and hide" to Daniel.', ['Say "run and hide" to Daniel.']),
         ("Look carefully at Josephine's phone.", ["Look carefully at Josephine's phone."]),
         (
-            "Go out to your truck. Bring your laptop inside.",
-            ["Go out to your truck. Bring your laptop inside."],
+            "Go out to the truck. Bring my laptop inside.",
+            ["Go out to the truck. Bring my laptop inside."],
         ),
     ],
 )
@@ -110,7 +110,7 @@ def test_engine_provider_receives_split_command() -> None:
         return {"segments": [{"kind": "narration", "text": "The move is clear."}]}
 
     engine = RuntimeEngine(RuntimeState.bootstrap(PACKAGE), provider)
-    engine.turn("Go out to your truck and bring your laptop inside.")
+    engine.turn("Go out to the truck and bring my laptop inside.")
 
-    assert received == ["Go out to your truck. Bring your laptop inside."]
+    assert received == ["Go out to the truck. Bring my laptop inside."]
     assert engine.last_player_command == received[0]
