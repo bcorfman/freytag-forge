@@ -25,6 +25,26 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
             ["Pick up Josephine's phone.", "Put it in your pocket."],
         ),
         (
+            "Put Josephine's phone in your pocket and walk out to the truck.",
+            ["Put Josephine's phone in your pocket.", "Walk out to the truck."],
+        ),
+        (
+            "Open Josephine's drawer and take the memory card.",
+            ["Open Josephine's drawer.", "Take the memory card."],
+        ),
+        (
+            "Hand Josephine's phone to the man and walk back to the bench.",
+            ["Hand Josephine's phone to the man.", "Walk back to the bench."],
+        ),
+        (
+            "Show Claire's badge to the guard and open the gate.",
+            ["Show Claire's badge to the guard.", "Open the gate."],
+        ),
+        (
+            "Put Josephine’s phone in your pocket and walk out to the truck.",
+            ["Put Josephine’s phone in your pocket.", "Walk out to the truck."],
+        ),
+        (
             "Take Josephine's phone out and throw it hard against the kitchen wall.",
             ["Take Josephine's phone out.", "Throw it hard against the kitchen wall."],
         ),
@@ -57,6 +77,9 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
             ["Look around the bench for anything Josephine left."],
         ),
         ("Ask Daniel where he and Josephine met.", ["Ask Daniel where he and Josephine met."]),
+        ("Look at Claire's laptop and Josephine's phone.", ["Look at Claire's laptop and Josephine's phone."]),
+        ("Watch Josephine's car drive away.", ["Watch Josephine's car drive away."]),
+        ("Ask Josephine's neighbor where she went.", ["Ask Josephine's neighbor where she went."]),
         ("Tell Daniel to wait and watch the gate.", ["Tell Daniel to wait and watch the gate."]),
         ('Say "run and hide" to Daniel.', ['Say "run and hide" to Daniel.']),
         ("Look carefully at Josephine's phone.", ["Look carefully at Josephine's phone."]),
