@@ -77,6 +77,45 @@ Each entry below is authoring data, not a player action menu.
 
 ---
 
+### SL-1A-E — The CJD Mark
+
+**Source beats:** [1A.1 — Josephine Is Gone](plot.md#scene-1a1--josephine-is-gone)
+
+**Allowed scene:** `1A`
+
+**Available when**
+- Claire does not yet have Josephine's memory card.
+
+**Participants / items**
+- Claire Donovan
+- Josephine's workstation drawer carved CJD
+- Hidden memory card
+
+**Dramatic purpose**
+- Let the CJD mark reward a careful search of Josephine's workstation before the patrol closes in.
+
+**Possible realizations**
+- Claire searches beneath the CJD drawer, finds Josephine's hidden memory card, and keeps it with her.
+
+**Effects**
+- May set `memory_card_in_claires_custody` when Claire finds the card.
+
+**Completion**
+- Claire has Josephine's memory card.
+
+**Abort**
+- Claire leaves scene 1A.
+
+**Protected boundary**
+- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.
+
+**Pacing window**
+- earliest: `turn 1`
+- target: `turn 3`
+- latest: `turn 12`
+
+---
+
 ### SL-1A-B — Josephine Hid Something for Claire
 
 **Source beats:** [1A.2 — Josephine’s Last Investigation](plot.md#scene-1a2--josephines-last-investigation), [1A.3 — The Interrupted Message](plot.md#scene-1a3--the-interrupted-message)
