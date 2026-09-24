@@ -12,7 +12,6 @@
   },
   "overrides": {
     "knowledge.yaml": {"replacements": [
-      {"old": "Josephine has not answered her calls or her early-morning text, and Josephine’s undamaged phone is lying on the kitchen floor.", "new": "Josephine has not answered her calls or her early-morning text."},
       {"old": "The house is quiet, Josephine is missing, and Josephine's phone remains on the kitchen floor.", "new": "The house is quiet and Josephine is missing."}
     ]},
     "plot.md": {"replacements": [
