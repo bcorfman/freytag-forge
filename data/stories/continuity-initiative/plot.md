@@ -83,17 +83,19 @@ objective: Find evidence of Josephine's disappearance
 participant_ids: [claire, josephine]
 item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair]
 item_placements:
+  memory_card:
+    placement: with Claire
+    while_fact_true: memory_card_in_claires_custody
   josephine_phone: on the kitchen floor
   claire_laptop: in Claire's truck outside the house
   josephine_drawer: in Josephine's workstation
   workstation_chair: at Josephine's workstation
-setting_facts: ["The drawer is shut.", "Claire's laptop is closed.", "The workstation chair is overturned.", "Josephine's phone is not damaged."]
+setting_facts: ["The drawer is shut.", "The drawer holds pens, binder clips, a stapler, and spare batteries.", "Claire's laptop is closed.", "The workstation chair is overturned.", "Josephine's phone is not damaged."]
 entry_text: "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\n"
 transition_ids: [t_1a_1b]
 bridge_text:
   t_1a_1b: >-
-    Josephine's files reference an ordinary park bench where she exchanged information with a confidential source.
-    Claire travels there while avoiding checkpoints and emergency patrols.
+    Claire starts the truck and heads for the park, avoiding checkpoints and emergency patrols.
 ---
 
 **Setting:** Claire and Josephine’s shared home
@@ -124,9 +126,9 @@ Claire notices the drawer on Josephine's workstation has Claire's initials 'CJD'
 
 **Details:** Josephine's memory card; Claire's laptop in her truck; Continuity Initiative files; population stabilization centers; Josephine’s research notes
 
-Claire finds Josephine's memory card. Claire plugs the memory card into her laptop out in her truck.
+Claire finds Josephine's memory card taped beneath the drawer carved with her initials, CJD. She takes the card out to her truck and opens it on her laptop.
 
-The memory card contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**.
+The card contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**.
 
 The files show that private contractors constructed dozens of enormous “population stabilization centers” before the disappearances. Officially, the centers were designed as shelters for natural disasters and biological attacks.
 
@@ -138,7 +140,7 @@ Josephine’s notes contain one alarming sentence:
 
 **Details:** voice recording; government tracking; imminent activation event; someone entering house; Josephine whispers; national catastrophe
 
-On the memory card, Claire also finds a voice recording Josephine attempted to send shortly before she disappeared. In it, she says that government officials have been tracking her and that a planned “activation event” is imminent.
+On the card, Claire finds a damaged voice recording Josephine attempted to send shortly before she disappeared. In it, Josephine says government officials have been tracking her and that a planned “activation event” is imminent.
 
 Before naming her source, Josephine hears someone enter the house. The recording ends after she whispers:
 

@@ -235,7 +235,7 @@ facts:
   purpose: The safe opening frame for scene 3C has been established.
 scene_frames:
 - scene_id: 1A
-  situation: 'After an overnight assessment shift, Claire has reached the house she shares with Josephine through emergency-clogged streets. Josephine has not answered her calls or her early-morning text, and Josephine’s undamaged phone is lying on the kitchen floor. Josephine’s tablet and work bag are gone, while the back door frame shows recent damage. Claire needs to find out where her friend went. Josephine’s work area - the desk, the drawer, the places she kept her research - has not been searched yet.'
+  situation: "After an overnight assessment shift, Claire has reached the house she shares with Josephine through emergency-clogged streets. Josephine has not answered her calls or her early-morning text, and Josephine’s undamaged phone is lying on the kitchen floor. Josephine’s tablet and work bag are gone, while the back door frame shows recent damage. Claire needs to find out where her friend went. Josephine’s work area has not been searched yet. The CJD drawer is worth a look."
   pressure: Find evidence of Josephine's disappearance
 - scene_id: 1B
   situation: A damaged public park with an ordinary bench near the service path. Checkpoints and emergency patrols make a simple search feel exposed.
@@ -294,18 +294,16 @@ knowledge:
   - [chair]
   - [door, forced entry]
   delivery_text: "Josephine's phone is still here, and it is not damaged. Her tablet and work bag are gone. Her chair is tipped over and the back door was forced, but nothing else was taken. This was not looting. Someone came for Josephine."
-- id: k_sl_1a_b_r1
-  statement: "Claire finds and secures Josephine's memory card, then reads its damaged recording and files; the card points to a dead drop at a bench in the park."
-  earn_when: reads the saved files on Josephine's memory card
+- id: k_sl_1a_b_r0
+  statement: "Claire finds Josephine's memory card taped beneath the CJD drawer and takes it with her."
+  earn_when: searches beneath the CJD drawer
   action_evidence:
-  - [recover, retrieve, memory card, the card]
-  - [card files, saved files, files on the card]
-  - [read, inspect]
-  entity_ids: []
+  - [look, search, inspect, check]
+  - [under, beneath, underside]
+  - [drawer, CJD, workstation]
+  entity_ids: [claire, josephine, memory_card, josephine_drawer]
   aliases:
-  - continuity initiative known
-  - josephine abduction suspicion
-  - josephine lead actionable
+  - memory card in claires custody
   audience:
     kind: public
     player_visible: true
@@ -316,6 +314,42 @@ knowledge:
   - op: assert
     fact_id: memory_card_in_claires_custody
     value: true
+  source:
+    kind: storylet_realization
+    storylet_id: SL-1A-E
+    realization_id: SL-1A-E-R1
+  relevance:
+    entity_ids: [memory_card, josephine_drawer]
+    priority: 10
+  must_convey:
+  - [memory card, card, Josephine's card, the card, hidden card, hidden memory card]
+  - [taped]
+  - [beneath the CJD drawer, under the CJD drawer, beneath the drawer]
+  - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Josie]
+  delivery_text: >-
+    Claire finds Josephine's memory card taped beneath the CJD drawer. She takes it with her.
+- id: k_sl_1a_b_r1
+  statement: "Claire reads Josephine's memory card. Its damaged recording warns her not to trust emergency broadcasts, and the Continuity Initiative files point to a dead drop at a bench in the park."
+  earn_when: reads the files on Josephine's recovered memory card
+  action_evidence:
+  - [read, inspect, open, check, review, plug, insert, connect]
+  - [memory card, card]
+  - [file, files, saved file, saved files, card file, card files, laptop]
+  entity_ids: [claire, josephine, memory_card, claire_laptop]
+  aliases:
+  - continuity initiative known
+  - josephine warning known
+  - josephine abduction suspicion
+  - josephine lead actionable
+  audience:
+    kind: public
+    player_visible: true
+  available_in_scenes:
+  - 1A
+  requires:
+  - fact_id: memory_card_in_claires_custody
+    equals: true
+  establishes:
   - op: assert
     fact_id: josephine_warning_known
     value: true
@@ -333,24 +367,27 @@ knowledge:
     storylet_id: SL-1A-B
     realization_id: SL-1A-B-R1
   relevance:
-    entity_ids: []
-    priority: 0
+    entity_ids: [memory_card, claire_laptop]
+    priority: 10
   must_convey:
-  - [memory card, hidden card, card, Josephine's card, hidden memory card, the card]
-  - [under the drawer, taped under the drawer, beneath the drawer, under the CJD drawer]
-  - [damaged recording, voice recording, recording, damaged voice recording, recording from Josephine, broken recording]
-  - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Dr. Josephine, Josie]
-  - [dead drop, exchange point, place to trade information, the dead-drop, park exchange, drop at the bench]
-  - [bench in the park, park bench, bench, park, the park bench, bench near the park]
-  delivery_text: "Josephine's memory card was taped under the drawer carved with Claire's initials, CJD. Josephine's memory card contains a damaged recording and saved files. The card points to a dead drop at a bench in the park."
+  - [memory card, card]
+  - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Josie]
+  - [damaged recording, voice recording, recording]
+  - [emergency broadcasts, broadcast]
+  - [dead drop, exchange point]
+  - [bench in the park, park bench]
+  delivery_text: >-
+    The card holds Josephine's saved files and a damaged recording. The recording warns,
+    "Do not trust the emergency broadcasts." The files name the Continuity Initiative and
+    point to a dead drop at a bench in the park.
 - id: k_sl_1a_b_r2
-  statement: "Claire finds and secures Josephine's memory card, then plays its damaged recording: do not trust emergency broadcasts."
-  earn_when: recovers Josephine's damaged recording and listens to it
+  statement: "Claire plays the damaged recording on Josephine's memory card. It warns her not to trust emergency broadcasts."
+  earn_when: plays Josephine's damaged recording
   action_evidence:
-  - [recover, retrieve, memory card, the card]
-  - [damaged recording, interrupted message, recording]
-  - [listen, play]
-  entity_ids: []
+  - [listen, play, hear]
+  - [damaged recording, interrupted message, recording, message]
+  - [memory card, card]
+  entity_ids: [claire, josephine, memory_card, claire_laptop]
   aliases:
   - josephine warning known
   - josephine abduction suspicion
@@ -359,11 +396,10 @@ knowledge:
     player_visible: true
   available_in_scenes:
   - 1A
-  requires: []
+  requires:
+  - fact_id: memory_card_in_claires_custody
+    equals: true
   establishes:
-  - op: assert
-    fact_id: memory_card_in_claires_custody
-    value: true
   - op: assert
     fact_id: josephine_warning_known
     value: true
@@ -375,18 +411,16 @@ knowledge:
     storylet_id: SL-1A-B
     realization_id: SL-1A-B-R2
   relevance:
-    entity_ids: []
-    priority: 0
+    entity_ids: [memory_card, claire_laptop]
+    priority: 10
   must_convey:
-  - [memory card, hidden card, card, Josephine's card, hidden memory card, the card]
-  - [under the drawer, taped under the drawer, beneath the drawer, under the CJD drawer]
-  - [damaged recording, voice recording, recording, damaged voice recording, recording from Josephine, broken recording]
-  - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Dr. Josephine, Josie]
-  - [emergency broadcasts, warning, do not trust the emergency broadcasts, distrust the broadcasts]
+  - [memory card, card]
+  - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Josie]
+  - [damaged recording, voice recording, recording]
+  - [emergency broadcasts, broadcast]
   delivery_text: >-
-    Josephine's memory card was taped under the drawer carved with Claire's
-    initials, CJD. Josephine's memory card contains a damaged recording. It warns
-    Claire not to trust emergency broadcasts.
+    The card holds a damaged recording. Josephine's voice warns, "Do not trust the
+    emergency broadcasts."
 - id: k_sl_1a_d_r1
   statement: 'Claire reads the remaining files on Josephine''s recovered memory card and learns the place she used to trade information.'
   entity_ids: [claire, josephine, memory_card]
