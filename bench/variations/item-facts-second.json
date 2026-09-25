@@ -6,12 +6,7 @@
   "fact_tracking_judge": true,
   "item_facts": {
     "mode": "second_call",
-    "seed": {
-      "Josephine's phone": {"place": "on the kitchen floor", "condition": ["not damaged"]},
-      "drawer": {"place": "in Josephine's workstation", "condition": ["shut"]},
-      "the back door": {"place": "at the back of the kitchen", "condition": ["forced open", "frame splintered"]},
-      "Claire's laptop": {"place": "in Claire's truck outside the house", "condition": []}
-    }
+    "seed_from_package": true
   },
   "overrides": {
     "knowledge.yaml": {
