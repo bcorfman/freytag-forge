@@ -195,7 +195,7 @@ The records suggest that the mass disappearance was preceded by years of secret 
 
 **Details:** stranger in the park; abandoned service tunnels; emergency patrol; Daniel Voss; Josephine photograph; Continuity Initiative
 
-Claire notices a man watching her from across the park. Believing the man works for the government, Claire attempts to escape through abandoned service tunnels beneath the park.
+Claire notices a man watching her from across the park. Believing the man works for the government, Claire attempts to escape through abandoned service tunnels beneath the park. If Claire speaks to him before he is identified, the man refuses to give his name and tells her to keep her voice down because patrols are nearby.
 
 The man follows but saves Claire when an emergency patrol corners her. He identifies himself as Daniel Voss, the person in Josephine’s photograph.
 
