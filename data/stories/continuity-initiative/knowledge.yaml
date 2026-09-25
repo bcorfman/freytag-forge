@@ -21,8 +21,8 @@ facts:
     secret contracts tied to the Continuity Initiative.
 - id: josephine_warning_known
   purpose: Claire has recovered Josephine’s warning not to trust emergency broadcasts.
-- id: memory_card_in_claires_custody
-  purpose: Claire has recovered Josephine’s memory card and is carrying it.
+- id: memory_card_recovered
+  purpose: Claire has recovered Josephine’s memory card.
 - id: official_interest_in_josephine_known
   purpose: Claire knows the welfare patrol was specifically interested in Josephine’s
     research and findings.
@@ -303,7 +303,7 @@ knowledge:
   - [drawer, CJD, workstation]
   entity_ids: [claire, josephine, memory_card, josephine_drawer]
   aliases:
-  - memory card in claires custody
+  - memory card recovered
   audience:
     kind: public
     player_visible: true
@@ -312,7 +312,7 @@ knowledge:
   requires: []
   establishes:
   - op: assert
-    fact_id: memory_card_in_claires_custody
+    fact_id: memory_card_recovered
     value: true
   source:
     kind: storylet_realization
@@ -347,7 +347,7 @@ knowledge:
   available_in_scenes:
   - 1A
   requires:
-  - fact_id: memory_card_in_claires_custody
+  - fact_id: memory_card_recovered
     equals: true
   establishes:
   - op: assert
@@ -397,7 +397,7 @@ knowledge:
   available_in_scenes:
   - 1A
   requires:
-  - fact_id: memory_card_in_claires_custody
+  - fact_id: memory_card_recovered
     equals: true
   establishes:
   - op: assert
@@ -432,7 +432,7 @@ knowledge:
   available_in_scenes:
   - 1A
   requires:
-  - fact_id: memory_card_in_claires_custody
+  - fact_id: memory_card_recovered
     equals: true
   establishes:
   - op: assert
