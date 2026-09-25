@@ -97,8 +97,9 @@ items:
   kind: vehicle
   owner: claire
 - id: josephine_workstation
-  name: Josephine's workstation
+  name: workstation
   kind: desk
+  owner: josephine
 - id: workstation_chair
   name: workstation chair
 - id: transit_card
