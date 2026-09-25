@@ -98,7 +98,7 @@ Each entry below is authoring data, not a player action menu.
 - Claire searches beneath the CJD drawer, finds Josephine's hidden memory card, and keeps it with her.
 
 **Effects**
-- May set `memory_card_in_claires_custody` when Claire finds the card.
+- May set `memory_card_recovered` when Claire finds the card.
 
 **Completion**
 - Claire has Josephine's memory card.
@@ -144,7 +144,6 @@ Each entry below is authoring data, not a player action menu.
 - The recording can emotionally sharpen the danger without adding facts beyond Josephine’s authored warning.
 
 **Effects**
-- May set `memory_card_in_claires_custody` when Claire secures the card.
 - May set `continuity_initiative_known`.
 - May establish Claire's distrust of the emergency broadcasts as part of the warning's emotional force.
 - May deepen the context for Josephine's investigation.

@@ -81,15 +81,15 @@ location_id: castillo_home
 freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
 participant_ids: [claire, josephine]
-item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair]
+item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair, claire_truck, josephine_workstation]
 item_placements:
-  memory_card:
-    placement: with Claire
-    while_fact_true: memory_card_in_claires_custody
-  josephine_phone: on the kitchen floor
-  claire_laptop: in Claire's truck outside the house
-  josephine_drawer: in Josephine's workstation
-  workstation_chair: at Josephine's workstation
+  memory_card: {parent: josephine_drawer, under: true}
+  josephine_phone: {parent: kitchen, text: on the kitchen floor}
+  claire_laptop: {parent: claire_truck, text: in Claire's truck outside the house}
+  claire_truck: {parent: outside_house}
+  josephine_workstation: {parent: kitchen}
+  josephine_drawer: {parent: josephine_workstation, part_of: true, text: in Josephine's workstation}
+  workstation_chair: {parent: kitchen, text: at Josephine's workstation}
 setting_facts: ["The drawer is shut.", "The drawer holds pens, binder clips, a stapler, and spare batteries.", "Claire's laptop is closed.", "The workstation chair is overturned.", "Josephine's phone is not damaged."]
 entry_text: "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\n"
 transition_ids: [t_1a_1b]
