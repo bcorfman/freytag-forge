@@ -12,7 +12,7 @@
 
 ## Premise
 
-The sudden disappearance of millions of people across the United States throws Claire Donovan’s life into turmoil when her best friend and longtime roommate, molecular biology and biotechnology researcher and author Dr. Josephine Castillo, vanishes. Her search leads her through a fractured, post-disappearance America and into a conspiracy involving government officials, private corporations, secret detention facilities, and a plan to reshape the country through fear and controlled reconstruction.
+The sudden disappearance of millions of people across the United States throws Claire Donovan’s life into turmoil when her best friend, molecular biology and biotechnology researcher and author Dr. Josephine Castillo, vanishes. Her search leads her through a fractured, post-disappearance America and into a conspiracy involving government officials, private corporations, secret detention facilities, and a plan to reshape the country through fear and controlled reconstruction.
 
 ## Overall Setting
 
@@ -26,7 +26,7 @@ Beyond public view, a network of government and corporate facilities operates be
 
 ### Claire Donovan
 
-A 47-year-old former assessment lead for the U.S. Army with a background in Army intelligence, infrastructure, and operations who initially wants only to find her best friend and longtime roommate. She is practical, persistent, and reluctant to trust conspiracy theories. Her knowledge of infrastructure and operations eventually makes her essential to infiltrating the conspirators’ underground facilities.
+A 47-year-old former assessment lead for the U.S. Army with a background in Army intelligence, infrastructure, and operations who initially wants only to find her best friend. She is practical, persistent, and reluctant to trust conspiracy theories. Her knowledge of infrastructure and operations eventually makes her essential to infiltrating the conspirators’ underground facilities.
 
 ### Dr. Josephine Castillo
 
@@ -52,7 +52,7 @@ The story is built for a maximum of 120 accepted player turns. A scene should no
 
 | Scene | Turn ceiling | Player-facing dramatic rhythm |
 |---|---:|---|
-| 1A | 13 | Search the shared home; form a theory; recover and interpret the card; evade a widening patrol search. |
+| 1A | 13 | Search Josephine's house; form a theory; recover and interpret the card; evade a widening patrol search. |
 | 1B | 13 | Work the dead drop; decide what Daniel is; test the route; escape a closing park. |
 | 1C | 11 | Read the terminal as infrastructure; watch the captives; investigate the network; withdraw before the sweep. |
 | 2A | 11 | Build a cover; rehearse it under scrutiny; exploit facility weaknesses; survive a second credential review. |
@@ -81,31 +81,32 @@ location_id: castillo_home
 freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
 participant_ids: [claire, josephine]
-item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair, claire_truck, josephine_workstation]
+item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair, claire_truck, josephine_workstation, back_door]
 item_placements:
   memory_card: {parent: josephine_drawer, under: true}
   josephine_phone: {parent: kitchen, text: on the kitchen floor}
   claire_laptop: {parent: claire_truck, text: in Claire's truck outside the house}
   claire_truck: {parent: outside_house}
   josephine_workstation: {parent: kitchen}
+  back_door: {parent: kitchen}
   josephine_drawer: {parent: josephine_workstation, part_of: true, text: in Josephine's workstation}
   workstation_chair: {parent: kitchen, text: at Josephine's workstation}
 setting_facts: ["The drawer is shut.", "The drawer holds pens, binder clips, a stapler, and spare batteries.", "Claire's laptop is closed.", "Josephine's phone is not damaged."]
-entry_text: "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to get back to the house she shared with her best friend, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\n"
+entry_text: "Josephine's text came in a little after 4:00am, while Claire was finishing an overnight assessment shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to drive to Josephine's house, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\n"
 transition_ids: [t_1a_1b]
 bridge_text:
   t_1a_1b: >-
     Claire starts the truck and heads for the park, avoiding checkpoints and emergency patrols.
 ---
 
-**Setting:** Claire and Josephine’s shared home
+**Setting:** Josephine’s house
 
 **Characters:**
 
 * Claire Donovan
 * Dr. Josephine Castillo
 
-**Plot:** Claire returns to the home she shares with Josephine shortly after the mass disappearance and discovers that Josephine is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.
+**Plot:** Claire returns to Josephine's house shortly after the mass disappearance and discovers that Josephine is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.
 
 **Hidden canon:** Josephine hid a memory card for Claire, taped beneath the workstation drawer carved with Claire's initials, CJD. It stays hidden until Claire finds it.
 
@@ -152,7 +153,7 @@ This becomes the story’s **inciting incident**. Claire realizes Josephine’s 
 
 **Details:** federal emergency patrol; welfare-check officers; Josephine’s office search; Josephine's memory card; marked front gate; reflective tape
 
-An emergency patrol arrives at Claire and Josephine's shared house unusually quickly. The officers conduct a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. They do not open the drawer, so the card remains undiscovered; they discover and confiscate nothing.
+An emergency patrol arrives at Josephine's home unusually quickly. The officers conduct a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. They do not open the drawer, so the card remains undiscovered; they discover and confiscate nothing.
 
 Claire conceals the memory card and pretends to know nothing. After the patrol leaves, she notices that one officer has quietly marked the front gate with a strip of reflective tape.
 
@@ -220,7 +221,7 @@ Daniel claims the missing are still alive, but he refuses to explain how he know
 
 **Details:** tactical team; storm-drain system; specialized codes; secured maintenance gate; government systems; Daniel’s hidden involvement
 
-A tactical team arrives, proving Claire was tracked from her house. Claire and Daniel escape through a storm-drain system, but Daniel is forced to use specialized codes to unlock a secured maintenance gate.
+A tactical team arrives, proving Claire was tracked from Josephine's house. Claire and Daniel escape through a storm-drain system, but Daniel is forced to use specialized codes to unlock a secured maintenance gate.
 
 Claire realizes Daniel retains access to government systems and may be more deeply involved than he admits.
 

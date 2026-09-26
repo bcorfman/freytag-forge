@@ -134,7 +134,7 @@ Each entry below is authoring data, not a player action menu.
 - Damaged voice recording
 
 **Dramatic purpose**
-- Provide a compact investigative situation in which Josephine’s own preparation gives her best friend and longtime roommate Claire direction.
+- Provide a compact investigative situation in which Josephine’s own preparation gives her best friend Claire direction.
 - Reinforce Josephine as an active researcher rather than merely a missing objective.
 
 **Possible realizations**
