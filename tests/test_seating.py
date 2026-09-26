@@ -33,11 +33,12 @@ def test_overturned_chair_is_righted_then_claire_sits():
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
     assert result.steps == (
-        "Set the workstation chair upright.",
-        "Sit in the workstation chair.",
+        "Claire set the workstation chair upright.",
+        "Claire sat down in the workstation chair.",
     )
     assert result.command == (
-        "Set the workstation chair upright. Sit in the workstation chair. Read the files on my laptop."
+        "Claire set the workstation chair upright. Claire sat down in the workstation chair. "
+        "Read the files on my laptop."
     )
     assert "upright" in world.axis_values("workstation_chair").values()
     assert world.parent("claire") == "workstation_chair"
@@ -50,7 +51,7 @@ def test_upright_chair_only_seats_claire():
 
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
-    assert result.steps == ("Sit in the workstation chair.",)
+    assert result.steps == ("Claire sat down in the workstation chair.",)
     assert world.parent("claire") == "workstation_chair"
 
 
@@ -146,8 +147,8 @@ def test_seated_claire_stands_before_leaving():
 
     result = stand_before_leave(world, PACKAGE, "Go out to the truck.", answer)
 
-    assert result.command == "Stand up from the workstation chair. Go out to the truck."
-    assert result.steps == ("Stand up from the workstation chair.",)
+    assert result.command == "Claire stood up from the workstation chair. Go out to the truck."
+    assert result.steps == ("Claire stood up from the workstation chair.",)
     assert result.asked is True
     assert result.issues == ()
     assert world.parent("claire") == "kitchen"
