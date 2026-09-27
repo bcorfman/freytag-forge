@@ -858,7 +858,7 @@ knowledge:
     priority: 0
 - id: k_sl_2a_a_r1
   statement: 'Claire finds years of leaked code, emergency supplies, and Continuity files in Daniel’s fortified hideout.'
-  entity_ids: []
+  entity_ids: [daniel_hideout, hideout_servers]
   aliases:
   - daniel prepared before event
   audience:
