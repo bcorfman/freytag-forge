@@ -107,6 +107,35 @@ def test_item_facts_view_and_things_block_do_not_write_facts():
     assert provider.state.facts.asserted == before
 
 
+def test_structural_place_stays_with_carried_thing_when_holder_moves():
+    provider = _seeded_provider()
+    facts, issues = provider.apply_item_facts(
+        {"Claire's laptop": {"place": "Claire"}}, player_input="Pick up my laptop."
+    )
+    assert not issues
+    assert facts["Claire's laptop"]["place"] == "Claire"
+
+    before = provider.facts_for_names(["Claire's laptop"], structural=True)
+    assert before["Claire's laptop"]["place"] == "Claire"
+
+    world = world_for(PACKAGE, provider.state.facts)
+    assert world.move("claire", "kitchen").ok
+
+    after = provider.facts_for_names(["Claire's laptop"], structural=True)
+    assert after["Claire's laptop"] == before["Claire's laptop"]
+
+
+def test_structural_facts_do_not_change_narrator_view():
+    provider = _seeded_provider()
+    structural = provider.facts_for_names(["Claire's laptop"], structural=True)
+
+    assert structural["Claire's laptop"]["place"] == "Claire's truck"
+    assert (
+        provider.facts_for_names(["Claire's laptop"])["Claire's laptop"]["place"]
+        == "in Claire's truck outside the house"
+    )
+
+
 def test_revealed_hidden_thing_can_move_without_being_hidden_again():
     provider = _seeded_provider()
     world = world_for(PACKAGE, provider.state.facts)
