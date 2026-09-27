@@ -35,9 +35,11 @@ def test_overturned_chair_is_righted_then_claire_sits():
     assert result.steps == (
         "Claire set the workstation chair upright.",
         "Claire sat down in the workstation chair.",
+        "Claire picked up her laptop.",
     )
     assert result.command == (
         "Claire set the workstation chair upright. Claire sat down in the workstation chair. "
+        "Claire picked up her laptop. "
         "Read the files on my laptop."
     )
     assert "upright" in world.axis_values("workstation_chair").values()
@@ -51,7 +53,10 @@ def test_upright_chair_only_seats_claire():
 
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
-    assert result.steps == ("Claire sat down in the workstation chair.",)
+    assert result.steps == (
+        "Claire sat down in the workstation chair.",
+        "Claire picked up her laptop.",
+    )
     assert world.parent("claire") == "workstation_chair"
 
 
@@ -80,12 +85,44 @@ def test_claire_in_an_enterable_thing_gets_no_steps():
 def test_no_seat_nearby_gets_no_steps():
     _, world = _world()
     assert world.move("claire", "outside_house").ok
-    assert world.move("claire_laptop", "outside_house").ok
+    assert world.move("claire_laptop", "kitchen").ok
 
-    result = seat_before_use(world, PACKAGE, "Carry my laptop out to the truck.", lambda *_: True)
+    result = seat_before_use(world, PACKAGE, "Inspect Josephine's phone.", lambda *_: True)
 
     assert result.steps == ()
     assert result.asked is False
+
+
+def test_truck_laptop_uses_driver_seat_and_is_picked_up():
+    _, world = _world()
+    assert world.move("claire", "outside_house").ok
+    assert world.move("claire_laptop", "claire_truck").ok
+
+    result = seat_before_use(
+        world,
+        PACKAGE,
+        "Read the files on Josephine's memory card with my laptop.",
+        lambda *_: True,
+    )
+
+    assert result.steps == (
+        "Claire sat down in the driver's seat.",
+        "Claire picked up her laptop.",
+    )
+    assert world.parent("claire") == "truck_driver_seat"
+    assert world.holder("claire_laptop") == "claire"
+
+
+def test_laptop_on_workstation_is_not_picked_up():
+    _, world = _world()
+    assert world.move("claire", "kitchen").ok
+    assert world.move("claire_laptop", "josephine_workstation").ok
+    world.set_axis("workstation_chair", "upright")
+
+    result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
+
+    assert result.steps == ("Claire sat down in the workstation chair.",)
+    assert world.parent("claire_laptop") == "josephine_workstation"
 
 
 def test_a_no_answer_gets_no_steps():

@@ -92,6 +92,7 @@ items:
 - id: claire_laptop
   name: Claire's laptop
   use_seated: true
+  take_text: Claire picked up her laptop.
 - id: josephine_drawer
   name: drawer
   fixed: true
@@ -119,6 +120,13 @@ items:
   right_text: Claire set the workstation chair upright.
   enter_text: Claire sat down in the workstation chair.
   leave_text: Claire stood up from the workstation chair.
+- id: truck_driver_seat
+  name: driver's seat
+  kind: seat
+  fixed: true
+  seat_for: claire_truck
+  enter_text: Claire sat down in the driver's seat.
+  leave_text: Claire got out of the truck.
 - id: transit_card
   name: Transit token
 - id: override_codes

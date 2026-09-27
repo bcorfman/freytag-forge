@@ -48,6 +48,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "memory_card": ItemPlacement(parent="josephine_drawer", under=True),
         "josephine_phone": ItemPlacement(parent="kitchen", text="on the kitchen floor"),
         "claire_laptop": ItemPlacement(parent="claire_truck", text="in Claire's truck outside the house"),
+        "truck_driver_seat": ItemPlacement(parent="claire_truck"),
         "claire_truck": ItemPlacement(parent="outside_house"),
         "josephine_workstation": ItemPlacement(parent="kitchen"),
         "josephine_drawer": ItemPlacement(parent="josephine_workstation", part_of=True, text="in Josephine's workstation"),
@@ -137,9 +138,9 @@ def test_guarded_item_placement_loads_with_text_and_guard_fact(tmp_path: Path) -
     contents = plot.read_text(encoding="utf-8")
     contents = contents.replace(
         "item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, "
-        "workstation_chair, claire_truck, josephine_workstation, back_door]\n",
+        "workstation_chair, truck_driver_seat, claire_truck, josephine_workstation, back_door]\n",
         "item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, "
-        "workstation_chair, claire_truck, josephine_workstation, back_door, test_item]\n",
+        "workstation_chair, truck_driver_seat, claire_truck, josephine_workstation, back_door, test_item]\n",
         1,
     )
     contents = contents.replace(
