@@ -226,7 +226,10 @@ test("judgeInput uses the protagonist location question only for the protagonist
   const input = {
     runs: [{ turns: [{
       scene_id: "1A",
-      player_input: "Search the room.",
+      player_input: "Engine moves Claire. Search the room.",
+      typed_input: "Search the room.",
+      command_typed: "Search the room.",
+      just_before: "Engine moves Claire.",
       narration: "Claire walks over to the desk.",
       item_facts_before: {
         Claire: { place: "in the room", condition: [] },
@@ -236,6 +239,7 @@ test("judgeInput uses the protagonist location question only for the protagonist
         Claire: { place: "in the room", condition: [] },
         desk: { place: "in the room", condition: [] },
       },
+      place_contents: { "in the room": ["desk"] },
     }]}],
   };
   await judgeInput(input, {
@@ -246,10 +250,15 @@ test("judgeInput uses the protagonist location question only for the protagonist
     fetchImpl: stubFetch(seen),
   });
   const requests = seen.map((entry) => JSON.parse(entry.options.body).input);
-  assert.equal(requests[0].questions.moved.instructions, "Does `narration` show `Claire` leaving the room `Claire` was in during this turn?");
-  assert.equal(requests[0].questions.moved.criteria.true, "`Claire` ends the turn outside the room or area where `Claire` started, for example in another room, in a vehicle, or somewhere else outdoors.");
-  assert.equal(requests[0].questions.moved.criteria.false, "`Claire` stays in the same room or area. Small steps inside it, like walking over to a desk or turning to someone, do not count as leaving it.");
-  assert.equal(requests[1].questions.moved.instructions, "Does `narration` show `desk` moving to a new place or into someone else's hands during this turn?");
+  assert.equal(requests[0].questions.moved.instructions, "At the end of this turn, is `Claire` in a different room or area from the one `Claire` started in? Answer from `narrator_narration` only.");
+  assert.equal(requests[0].questions.moved.criteria.true, "`Claire` ends the turn in another room, in a vehicle, or somewhere else outdoors.");
+  assert.equal(requests[0].questions.moved.criteria.false, "`Claire` ends the turn in the room or area where `Claire` started. Going out and coming back during the turn is not a move. Walking over to something inside the room, like a desk, is not a move.");
+  assert.equal(requests[1].questions.moved.instructions, "At the end of this turn, is `desk` held by a different person, or in a different place, than at the start of this turn? Answer from `narrator_narration` only.");
+  assert.equal(requests[0].state.command, "Search the room.");
+  assert.equal(requests[0].state.just_before, "Engine moves Claire.");
+  assert.equal(requests[0].state.narrator_narration, "Claire walks over to the desk.");
+  assert.deepEqual(requests[0].state.after_place_contains, ["desk"]);
+  assert.match(requests[1].questions.moved.criteria.false, /pocket or a bag/);
   await rm(dir, { recursive: true, force: true });
 });
 
