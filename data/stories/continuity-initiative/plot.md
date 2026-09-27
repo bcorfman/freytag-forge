@@ -339,9 +339,10 @@ freytag_phase: rising_action
 objective: Enter the facility under false identities
 participant_ids: [claire, daniel]
 companions: [daniel]
-item_ids: [transit_card, hideout_servers]
+item_ids: [transit_card, hideout_servers, inspection_console]
 item_placements:
   hideout_servers: {parent: daniel_hideout}
+  inspection_console: {parent: infrastructure_corridors}
 character_placements:
   claire: {parent: daniel_hideout}
   daniel: {parent: daniel_hideout}
@@ -678,7 +679,9 @@ location_id: broadcast_relay
 freytag_phase: climax
 objective: Overload JANUS and seize the broadcast
 participant_ids: [claire, josephine, daniel, diana]
-item_ids: []
+item_ids: [inspection_console]
+item_placements:
+  inspection_console: {parent: infrastructure_corridors}
 entry_text: "Alarms layered over alarms as the facility fought to predict its attackers. Above the fighting, Diana's executive office and the external broadcast relay waited at the end of corridors that JANUS watched move by move.\n\n"
 transition_ids: [t_3b_3c]
 bridge_text:
@@ -752,8 +755,9 @@ location_id: facility_escape
 freytag_phase: resolution
 objective: Expose the network and escape
 participant_ids: [claire, josephine, diana]
-item_ids: [portable_archive]
+item_ids: [portable_archive, inspection_console]
 item_placements:
+  inspection_console: {parent: infrastructure_corridors}
   portable_archive:
     placement: with Diana in her hands
     while_fact_false: portable_archive_secured
