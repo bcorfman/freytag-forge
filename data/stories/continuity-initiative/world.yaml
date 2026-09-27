@@ -120,6 +120,11 @@ items:
   right_text: Claire set the workstation chair upright.
   enter_text: Claire sat down in the workstation chair.
   leave_text: Claire stood up from the workstation chair.
+- id: park_bench
+  name: park bench
+  aliases: [bench]
+  kind: seat
+  fixed: true
 - id: truck_driver_seat
   name: driver's seat
   kind: seat

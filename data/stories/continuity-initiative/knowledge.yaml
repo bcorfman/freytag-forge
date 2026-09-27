@@ -335,7 +335,7 @@ knowledge:
   - [read, inspect, open, check, review, plug, insert, connect]
   - [memory card, card]
   - [file, files, saved file, saved files, card file, card files, laptop]
-  entity_ids: [claire, josephine, memory_card, claire_laptop]
+  entity_ids: [claire, josephine, memory_card, claire_laptop, park_bench]
   aliases:
   - continuity initiative known
   - josephine warning known
