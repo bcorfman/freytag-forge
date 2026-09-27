@@ -3,9 +3,14 @@ protagonist_id: claire
 kinds:
 - id: desk
   is: [furniture, supporter]
+- id: seat
+  is: [furniture, supporter]
+  fixed: false
+  enterable: true
 locations:
 - id: castillo_home
-  name: Claire and Josephine's shared house
+  name: Josephine's house
+  aliases: [Josephine's home, the house]
 - id: kitchen
   name: kitchen
   parent: castillo_home
@@ -35,7 +40,7 @@ npcs:
   - Claire Donovan
   # plot.md gives Claire's expertise a future role in the conspiracy's facilities.
   # This narrator-safe bio preserves her characterisation and immediate goal without previewing that role.
-  narrator_bio: A 47-year-old former assessment lead for the U.S. Army with a background in Army intelligence, infrastructure, and operations who is practical, persistent, and reluctant to trust conspiracy theories. She wants to find her best friend and longtime roommate, Josephine.
+  narrator_bio: A 47-year-old former assessment lead for the U.S. Army with a background in Army intelligence, infrastructure, and operations who is practical, persistent, and reluctant to trust conspiracy theories. She wants to find her best friend, Josephine.
 - id: josephine
   name: Dr. Josephine Castillo
   aliases:
@@ -45,7 +50,7 @@ npcs:
   - Josie
   # plot.md gives Josephine's concealed discoveries and captivity to the narrator before the player earns them.
   # This narrator-safe bio preserves her characterisation while keeping those revelations in plot.md alone.
-  narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is Claire's closest friend and longtime roommate; Claire alone calls her "Josie", while everyone else addresses her as Dr. Castillo.
+  narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is Claire's closest friend; Claire alone calls her "Josie", while everyone else addresses her as Dr. Castillo.
 - id: daniel
   name: Daniel Voss
   aliases:
@@ -86,12 +91,17 @@ items:
   name: Josephine's phone
 - id: claire_laptop
   name: Claire's laptop
+  use_seated: true
+  take_text: Claire picked up her laptop.
 - id: josephine_drawer
   name: drawer
   fixed: true
   kind: container
   openable: true
   contents: [pens, binder clips, stapler, spare batteries]
+- id: back_door
+  name: back door
+  fixed: true
 - id: claire_truck
   name: Claire's truck
   kind: vehicle
@@ -102,6 +112,26 @@ items:
   owner: josephine
 - id: workstation_chair
   name: workstation chair
+  kind: seat
+  axes:
+  - {overturned: [], upright: [standing]}
+  enter_pole: upright
+  seat_for: josephine_workstation
+  right_text: Claire set the workstation chair upright.
+  enter_text: Claire sat down in the workstation chair.
+  leave_text: Claire stood up from the workstation chair.
+- id: park_bench
+  name: park bench
+  aliases: [bench]
+  kind: seat
+  fixed: true
+- id: truck_driver_seat
+  name: driver's seat
+  kind: seat
+  fixed: true
+  seat_for: claire_truck
+  enter_text: Claire sat down in the driver's seat.
+  leave_text: Claire got out of the truck.
 - id: transit_card
   name: Transit token
 - id: override_codes

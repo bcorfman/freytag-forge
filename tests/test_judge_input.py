@@ -1,10 +1,59 @@
 from copy import deepcopy
 from pathlib import Path
 
+from bench.item_facts import declared_axes_for_package
 from bench.judge_input import judge_turns
 from storygame.story_package.loader import load_story_package
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
+
+
+def test_declared_axes_records_carry_axes_and_old_records_fill_them() -> None:
+    state_axes = {"Claire's laptop": {"closed": ["shut"], "open": []}}
+    axes = declared_axes_for_package(
+        PACKAGE,
+        ["drawer", "workstation chair", "Claire's laptop", "Josephine's phone"],
+        state_axes,
+    )
+    assert axes["drawer"] == [["open", "closed"]]
+    assert axes["workstation chair"] == [["overturned", "upright"]]
+    assert axes["Claire's laptop"] == [["closed", "open"]]
+    assert "Josephine's phone" not in axes
+
+    turn = {
+        "narration": "Claire opens the drawer and checks the phone.",
+        "item_facts_before": {
+            "drawer": {"place": "kitchen", "condition": ["closed", "unlocked"]},
+            "Josephine's phone": {"place": "table", "condition": ["undamaged"]},
+        },
+        "item_facts_after": {
+            "drawer": {"place": "kitchen", "condition": ["open", "unlocked"]},
+            "Josephine's phone": {"place": "table", "condition": ["undamaged"]},
+        },
+    }
+    judged = judge_turns([turn], [], PACKAGE, state_axes=state_axes)[0]
+    assert judged["item_facts_axes"] == {
+        "drawer": [["open", "closed"]],
+    }
+    assert judged["item_facts_before"]["drawer"]["condition"] == ["closed"]
+    assert judged["item_facts_after"]["drawer"]["condition"] == ["open"]
+    assert judged["item_facts_before"]["Josephine's phone"]["condition"] == []
+    assert turn["item_facts_before"]["drawer"]["condition"] == ["closed", "unlocked"]
+
+
+def test_declared_axes_strip_undeclared_conditions_from_old_records() -> None:
+    turn = {
+        "narration": "Open the drawer.",
+        "item_facts_before": {"drawer": {"place": "kitchen", "condition": ["closed", "unlocked"]}},
+        "item_facts_after": {"drawer": {"place": "kitchen", "condition": ["open", "unlocked"]}},
+    }
+
+    judged = judge_turns([turn], [], PACKAGE)[0]
+
+    assert judged["item_facts_axes"] == {"drawer": [["open", "closed"]]}
+    assert judged["item_facts_before"]["drawer"]["condition"] == ["closed"]
+    assert judged["item_facts_after"]["drawer"]["condition"] == ["open"]
+    assert turn["item_facts_after"]["drawer"]["condition"] == ["open", "unlocked"]
 
 
 def test_judge_turns_projects_authored_text_and_reveal_visibility() -> None:
@@ -87,3 +136,81 @@ def test_judge_turns_keeps_narration_when_authored_text_is_not_a_suffix() -> Non
     )
 
     assert judged[0]["narrator_narration"] == narration
+
+
+def test_judge_turns_projects_typed_command_and_engine_prefix() -> None:
+    turns = [
+        {
+            "player_input": "The engine walks to the kitchen. Search the workstation.",
+            "typed_input": "Search the workstation.",
+            "narration": "Claire searches the workstation.",
+        },
+        {"player_input": "Search the workstation.", "narration": "Claire searches it."},
+    ]
+
+    judged = judge_turns(turns, [], PACKAGE)
+
+    assert judged[0]["command_typed"] == "Search the workstation."
+    assert judged[0]["just_before"] == "The engine walks to the kitchen."
+    assert judged[1]["command_typed"] == "Search the workstation."
+    assert judged[1]["just_before"] == ""
+    assert "command_typed" not in turns[0]
+
+
+def test_judge_turns_projects_nested_place_contents_and_recorded_override() -> None:
+    turn = {
+        "scene_id": "1A",
+        "narration": "Claire records the workstation.",
+        "item_facts_after": {"workstation": {"place": "outside the house"}},
+    }
+
+    contents = judge_turns([turn], [], PACKAGE)[0]["place_contents"]
+
+    assert "workstation" not in contents["kitchen"]
+    assert "back door" in contents["kitchen"]
+    assert "drawer" not in contents["kitchen"]
+    assert "workstation" in contents["outside the house"]
+    assert "drawer" in contents["outside the house"]
+    assert "Josephine's memory card" not in contents["kitchen"]
+    assert turn["item_facts_after"]["workstation"]["place"] == "outside the house"
+
+
+def test_place_contents_resolves_tracked_names_and_nested_recorded_places() -> None:
+    turn = {
+        "scene_id": "1A",
+        "narration": "Claire checks the phone and moves the truck.",
+        "item_facts_names": {"Claire": ["Claire Donovan", "Claire's pocket"]},
+        "item_facts_after": {
+            "Josephine's phone": {"place": "Claire"},
+            "Claire": {"place": "kitchen"},
+            "note": {"place": "drawer"},
+            "Claire's truck": {"place": "Los Angeles park"},
+        },
+    }
+
+    contents = judge_turns([turn], [], PACKAGE)[0]["place_contents"]
+
+    assert "Josephine's phone" in contents["Claire"]
+    assert "Josephine's phone" in contents["kitchen"]
+    assert "Josephine's phone" in contents["Josephine's house"]
+    assert "Claire" in contents["kitchen"]
+    assert "Claire" in contents["Josephine's house"]
+    assert "Claire Donovan" not in contents["kitchen"]
+    assert "note" in contents["kitchen"]
+    assert "Claire's laptop" in contents["Los Angeles park"]
+
+
+def test_place_contents_tracked_character_place_overrides_authored_item_place() -> None:
+    turn = {
+        "scene_id": "1A",
+        "narration": "Claire checks Josephine's phone.",
+        "item_facts_after": {
+            "Claire": {"place": "Claire's truck"},
+            "Josephine's phone": {"place": "Claire"},
+        },
+    }
+
+    contents = judge_turns([turn], [], PACKAGE)[0]["place_contents"]
+
+    assert "Josephine's phone" in contents["Claire's truck"]
+    assert "Josephine's phone" not in contents["kitchen"]

@@ -48,16 +48,17 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "memory_card": ItemPlacement(parent="josephine_drawer", under=True),
         "josephine_phone": ItemPlacement(parent="kitchen", text="on the kitchen floor"),
         "claire_laptop": ItemPlacement(parent="claire_truck", text="in Claire's truck outside the house"),
+        "truck_driver_seat": ItemPlacement(parent="claire_truck"),
         "claire_truck": ItemPlacement(parent="outside_house"),
         "josephine_workstation": ItemPlacement(parent="kitchen"),
         "josephine_drawer": ItemPlacement(parent="josephine_workstation", part_of=True, text="in Josephine's workstation"),
         "workstation_chair": ItemPlacement(parent="kitchen", text="at Josephine's workstation"),
+        "back_door": ItemPlacement(parent="kitchen"),
     }
     assert package.scenes[0].metadata.setting_facts == (
         "The drawer is shut.",
         "The drawer holds pens, binder clips, a stapler, and spare batteries.",
         "Claire's laptop is closed.",
-        "The workstation chair is overturned.",
         "Josephine's phone is not damaged.",
     )
     pacing_facts = {effect.fact_id for event in package.pacing.events for effect in event.effects}
@@ -125,8 +126,21 @@ def test_loader_rejects_item_placement_for_an_item_not_in_the_scene(tmp_path: Pa
         load_story_package(package)
 
 
-def test_scene_without_item_placements_loads_with_an_empty_mapping() -> None:
-    package = load_story_package(PACKAGE)
+def test_scene_without_item_placements_loads_with_an_empty_mapping(tmp_path: Path) -> None:
+    root = copied_package(tmp_path)
+    plot = root / "plot.md"
+    contents = plot.read_text(encoding="utf-8")
+    item_ids = "item_ids: [memory_card, transit_card, park_bench]\n"
+    placement_block = "item_placements:\n  park_bench: {parent: los_angeles_park}\n"
+    assert contents.count(item_ids) == 1
+    assert contents.count(placement_block) == 1
+    contents = contents.replace(item_ids, "item_ids: [memory_card, transit_card]\n", 1)
+    plot.write_text(contents.replace(placement_block, "", 1), encoding="utf-8")
+
+    copied_contents = plot.read_text(encoding="utf-8")
+    assert placement_block not in copied_contents
+
+    package = load_story_package(root)
 
     assert package.scenes[1].metadata.item_placements == {}
 
@@ -137,9 +151,9 @@ def test_guarded_item_placement_loads_with_text_and_guard_fact(tmp_path: Path) -
     contents = plot.read_text(encoding="utf-8")
     contents = contents.replace(
         "item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, "
-        "workstation_chair, claire_truck, josephine_workstation]\n",
+        "workstation_chair, truck_driver_seat, claire_truck, josephine_workstation, back_door]\n",
         "item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, "
-        "workstation_chair, claire_truck, josephine_workstation, test_item]\n",
+        "workstation_chair, truck_driver_seat, claire_truck, josephine_workstation, back_door, test_item]\n",
         1,
     )
     contents = contents.replace(
@@ -180,7 +194,7 @@ def test_loader_parses_setting_facts_from_synthetic_scene_frontmatter(tmp_path: 
     contents = plot.read_text(encoding="utf-8").replace(
         'setting_facts: ["The drawer is shut.", "The drawer holds pens, binder clips, a stapler, and '
         'spare batteries.", '
-        '"Claire\'s laptop is closed.", "The workstation chair is overturned.", '
+        '"Claire\'s laptop is closed.", '
         '"Josephine\'s phone is not damaged."]',
         'setting_facts: ["The test shutters are closed.", "The test lamp is on."]',
         1,
@@ -198,7 +212,7 @@ def test_loader_parses_setting_facts_from_synthetic_scene_frontmatter(tmp_path: 
         pytest.param(
             'setting_facts: ["The drawer is shut.", "The drawer holds pens, binder clips, a stapler, and '
             'spare batteries.", '
-            '"Claire\'s laptop is closed.", "The workstation chair is overturned.", '
+            '"Claire\'s laptop is closed.", '
             '"Josephine\'s phone is not damaged."]',
             'setting_facts: ["  "]',
             "setting_facts",
@@ -238,7 +252,7 @@ def test_loader_uses_empty_setting_facts_when_unset(tmp_path: Path) -> None:
     contents = plot.read_text(encoding="utf-8").replace(
         'setting_facts: ["The drawer is shut.", "The drawer holds pens, binder clips, a stapler, and '
         'spare batteries.", '
-        '"Claire\'s laptop is closed.", "The workstation chair is overturned.", '
+        '"Claire\'s laptop is closed.", '
         '"Josephine\'s phone is not damaged."]\n',
         "",
         1,
@@ -289,9 +303,8 @@ def test_loader_rejects_a_beat_without_details(tmp_path: Path) -> None:
     plot = package / "plot.md"
     contents = plot.read_text(encoding="utf-8")
     details = (
-        "**Details:** Josephine's phone on the kitchen floor; missing tablet and work bag; overturned workstation "
-        "chair; "
-        "forced back door; CJD initials carved in drawer\n"
+        "**Details:** Josephine's phone on the kitchen floor; missing tablet and work bag; forced back door; "
+        "CJD initials carved in drawer\n"
     )
     plot.write_text(contents.replace(details, "", 1), encoding="utf-8")
 

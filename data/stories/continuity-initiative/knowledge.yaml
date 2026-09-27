@@ -27,7 +27,7 @@ facts:
   purpose: Claire knows the welfare patrol was specifically interested in Josephine’s
     research and findings.
 - id: house_marked_for_return
-  purpose: Claire and Josephine's shared home has been marked by the patrol for a likely return.
+  purpose: Josephine's house has been marked by the patrol for a likely return.
 - id: transport_route_identified
   purpose: Claire and Daniel have enough evidence to follow the removal operation’s
     physical transport route toward a specific industrial/freight destination.
@@ -131,7 +131,7 @@ facts:
     can be followed away from the house.
 - id: patrol_return_pressure
   purpose: Observable signs indicate the federal patrol is likely to return or intensify
-    scrutiny at Claire and Josephine's shared home.
+    scrutiny at Josephine's house.
 - id: pursuit_closing_in
   purpose: The pursuit team is visibly closing in on Claire and Daniel in the park.
 - id: terminal_security_escalating
@@ -198,7 +198,7 @@ facts:
 - id: diana_office_required_for_broadcast
   purpose: Diana's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
 - id: home_search_window_narrowing
-  purpose: The returning patrol is widening its search around Claire and Josephine's shared house, making a careful exit urgent.
+  purpose: The returning patrol is widening its search around Josephine's house, making a careful exit urgent.
 - id: park_lockdown_spreading
   purpose: Emergency teams are closing the park's paths and service exits around Claire and Daniel.
 - id: terminal_sweep_closing
@@ -335,7 +335,7 @@ knowledge:
   - [read, inspect, open, check, review, plug, insert, connect]
   - [memory card, card]
   - [file, files, saved file, saved files, card file, card files, laptop]
-  entity_ids: [claire, josephine, memory_card, claire_laptop]
+  entity_ids: [claire, josephine, memory_card, claire_laptop, park_bench]
   aliases:
   - continuity initiative known
   - josephine warning known

@@ -1,0 +1,32 @@
+{
+  "name": "item-facts-world-two-scene",
+  "story_package": "data/stories/continuity-initiative",
+  "fixed_turns": 13,
+  "continuity_judge": true,
+  "fact_tracking_judge": true,
+  "item_facts": {"mode": "single_call", "seed_from_package": true, "state_axes": {"drawer": {"closed": ["shut"], "open": []}, "Claire's laptop": {"closed": ["shut"], "open": []}, "workstation chair": {"overturned": [], "upright": ["standing"]}}},
+  "continue_to": {"scene": "1B", "fixed_turns": 6, "script": "carry-and-hand-off"},
+  "system_prompt": {
+    "constant_rules_in_system": true,
+    "output_example": "{\"segments\":[{\"kind\":\"narration\",\"text\":\"She picks up the lantern. She carries it out to the porch.\"},{\"kind\":\"narration\",\"text\":\"She lights it with a match, and it glows with a warm light.\"}],\"selected_knowledge_ids\":[],\"item_facts\":{\"lantern\":{\"place\":\"{protagonist}\",\"condition\":[\"lit\"]},\"{protagonist}\":{\"place\":\"porch\"}}}"
+  },
+  "overrides": {
+    "knowledge.yaml": {"replacements": [
+      {"old": "The house is quiet, Josephine is missing, and Josephine's phone remains on the kitchen floor.", "new": "The house is quiet and Josephine is missing."}
+    ]},
+    "plot.md": {"replacements": [
+      {"old": "Josephine's phone on the kitchen floor; ", "new": ""},
+      {"old": "* Josephine's phone remains on the kitchen floor undamaged.\n", "new": ""},
+      {"old": ", \"Josephine's phone is not damaged.\"]", "new": "]"},
+      {"old": "\"The drawer holds pens, binder clips, a stapler, and spare batteries.\", ", "new": ""}
+    ]}
+  },
+  "scripts": {
+    "1A": [{"name": "change-types", "inputs": [
+      "Open the drawer with my initials carved into it.", "Look beneath the CJD drawer.", "Pick up Josephine's phone and put it in my pocket.", "Go out to the truck and bring my laptop inside.", "Set my laptop on Josephine's workstation.", "Open my laptop.", "Stand the overturned chair back up.", "Shut the drawer.", "Carry my laptop back out to the truck.", "Go back into the kitchen and throw Josephine's phone hard against the wall.", "Pick up Josephine's phone from the floor.", "Put Josephine's phone in my pocket and walk out to the truck.", "Read the files on Josephine's memory card with my laptop."
+    ]}],
+    "1B": [{"name": "carry-and-hand-off", "inputs": [
+      "Check that I still have Josephine's phone.", "Look around the bench for anything Josephine left.", "Walk over to the man watching me and hand him Josephine's phone.", "Check who has Josephine's phone now.", "Take Josephine's phone back from the man.", "Ask the man who he is."
+    ]}]
+  }
+}
