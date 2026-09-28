@@ -241,7 +241,7 @@ scene_frames:
   situation: A damaged public park with an ordinary bench near the service path. Checkpoints and emergency patrols make a simple search feel exposed.
   pressure: Follow Josephine's lead and survive the park
 - scene_id: 1C
-  situation: A supposedly abandoned freight terminal whose fresh tire tracks, humming air vents, and heavy electrical service show that it is active. Claire and Daniel are in its lower service level, looking for a way to confirm what lies deeper below.
+  situation: A supposedly abandoned freight terminal whose fresh tire tracks, humming air vents, and heavy electrical service show that it is active. Claire and Daniel are at its loading docks above ground, looking for a way down into its service level.
   pressure: Confirm the facility and its purpose
 - scene_id: 2A
   situation: Daniel's fortified hideout inside an abandoned communications center, stocked with servers and leaked Initiative documents. The facility's strained cooling-water and ventilation systems offer a narrow pretext for an unscheduled inspection.
@@ -535,7 +535,12 @@ knowledge:
   delivery_text: "After the patrol leaves, Claire finds a strip of reflective tape on the front gate. The officers marked the house. They plan to come back."
 - id: k_sl_1b_a_r1
   statement: 'Claire matches the transit token and number sequence to a freight route leading out of the city.'
-  entity_ids: []
+  earn_when: matches the transit token to the handwritten number sequence
+  action_evidence:
+  - [match, compare, line up, check]
+  - [transit token, token]
+  - [handwritten number sequence, number sequence, numbers]
+  entity_ids: [transit_card, number_sequence]
   aliases:
   - transport route identified
   audience:
@@ -555,9 +560,15 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    Claire matches the transit token and handwritten number sequence to a freight route out of the city.
 - id: k_sl_1b_a_r2
   statement: 'A photograph hidden in Josephine’s dead drop gives Claire the face of the man who has been following her.'
-  entity_ids: []
+  earn_when: examines Josephine's photograph beneath the park bench
+  action_evidence:
+  - [look at, inspect, examine, study, check]
+  - [Josephine's photograph, Josephine's photo, photograph, photo, picture]
+  entity_ids: [josephine_photograph]
   aliases:
   - daniel face known
   audience:
@@ -577,8 +588,15 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    Josephine's photograph shows Claire the face of the man who has been following her.
 - id: k_sl_1b_b_r1
   statement: 'Confronted with Josephine’s photograph, Daniel identifies himself and says the missing are being moved alive.'
+  earn_when: confronts the man with Josephine's photograph
+  action_evidence:
+  - [show, confront, hold up, present]
+  - [Josephine's photograph, Josephine's photo, photograph, photo, picture]
+  - [man, watcher, Daniel]
   entity_ids: []
   aliases:
   - daniel identified
@@ -610,8 +628,15 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    The man says his name is Daniel Voss. He says the missing people are being moved alive.
 - id: k_sl_1b_b_r2
   statement: 'Daniel admits he knew Josephine and insists the missing may still be alive, but his evasions leave Claire unsure whether he came to help or watch her.'
+  earn_when: questions Daniel about Josephine
+  action_evidence:
+  - [ask, question, press]
+  - [Daniel, man, watcher]
+  - [Josephine, knew Josephine, know Josephine]
   entity_ids: []
   aliases:
   - daniel identified
@@ -636,8 +661,14 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    Daniel says he knew Josephine. He insists the missing people may still be alive. His vague answers leave Claire unsure whether he came to help or watch her.
 - id: k_sl_1b_c_r1
   statement: 'With patrols closing in, Daniel opens a secured maintenance gate and leads Claire through the escape route.'
+  earn_when: follows Daniel through the maintenance gate
+  action_evidence:
+  - [follow, flee through, escape through, run through]
+  - [maintenance gate, secured gate, gate]
   entity_ids: []
   aliases:
   - daniel retains system access
@@ -670,8 +701,15 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    As patrols close in, Daniel opens a secured maintenance gate. He leads Claire through it.
 - id: k_sl_1b_c_r2
   statement: 'Daniel enters a code no civilian should know, getting them clear toward the freight route while deepening Claire’s suspicion.'
+  earn_when: asks Daniel to use the gate code
+  action_evidence:
+  - [ask, tell, get]
+  - [Daniel, man]
+  - [gate code, access code, enter the code, use the code, key in the code]
   entity_ids: []
   aliases:
   - daniel retains system access
@@ -704,8 +742,14 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    Daniel enters a code no civilian should know. It gets them clear toward the freight route. Claire trusts him less.
 - id: k_sl_1c_a_r1
   statement: 'Claire finds electrical load, fresh ventilation, and recent work that prove the abandoned terminal is still operating.'
+  earn_when: inspects signs of activity at the loading docks
+  action_evidence:
+  - [inspect, examine, check, search, study, look at]
+  - [loading docks, power, electrical load, ventilation, vents, tire tracks]
   entity_ids: []
   aliases:
   - facility proof
@@ -726,8 +770,15 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    Claire finds electrical load, fresh air from the vents, and signs of recent work. The freight terminal is still running.
 - id: k_sl_1c_a_r2
   statement: 'Josephine’s transit token opens a service entrance beneath the terminal, confirming an active facility below. The service schematic marks a dry maintenance ascent that joins the drainage spine, too exposed to use now but worth remembering.'
+  earn_when: uses the transit token at the service entrance
+  action_evidence:
+  - [use, scan, insert, try, open, unlock]
+  - [transit token, token]
+  - [service entrance, service door, entrance below the terminal]
   entity_ids: []
   aliases:
   - facility proof
@@ -752,8 +803,15 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    The transit token opens a service entrance to an active facility below. A service map shows a dry maintenance climb to the drainage spine. Claire sees that route is too exposed to use now.
 - id: k_sl_1c_b_r1
   statement: 'From the processing area, Claire matches sedated prisoners to missing-person records and knows they are alive.'
+  earn_when: compares the prisoners with missing-person records
+  action_evidence:
+  - [compare, match, cross-check, check, read]
+  - [prisoners, captives, people in the processing area]
+  - [missing-person records, missing people records, missing records, records, identification numbers, ID numbers]
   entity_ids: []
   aliases:
   - captives confirmed alive
@@ -776,8 +834,15 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    Claire matches sedated prisoners in the processing area to missing-person records. They are alive.
 - id: k_sl_1c_b_r2
   statement: 'Claire sees sedated captives alive in the processing line and glimpses a woman who could be Josephine before the view vanishes.'
+  earn_when: searches the processing line for Josephine
+  action_evidence:
+  - [look for, search for, scan for, find]
+  - [Josephine, woman who looks like Josephine]
+  - [processing line, processing area, observation shaft]
   entity_ids: []
   aliases:
   - captives confirmed alive
@@ -804,8 +869,14 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    Claire sees sedated captives alive in the processing line. She glimpses a woman who could be Josephine. Then the view vanishes.
 - id: k_sl_1c_c_r1
   statement: 'A logistics terminal shows that Los Angeles is only a regional hub in a detention network spanning the country.'
+  earn_when: reads the logistics terminal
+  action_evidence:
+  - [read, search, inspect, check]
+  - [logistics terminal, terminal computer, computer]
   entity_ids: []
   aliases:
   - national detention network known
@@ -830,8 +901,14 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    The logistics terminal shows Claire that Los Angeles is one regional hub. The detention network spans the country.
 - id: k_sl_1c_c_r2
   statement: 'A recording of Preston and Diana reveals they engineered the crisis to rule as its promised solution.'
+  earn_when: plays the recording of Preston and Diana
+  action_evidence:
+  - [play, listen to, open]
+  - [recording of Preston and Diana, Preston and Diana recording, recording]
   entity_ids: []
   aliases:
   - architects strategy known
@@ -856,9 +933,15 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    A recording shows that Preston and Diana made the crisis. They plan to rule as its promised solution.
 - id: k_sl_2a_a_r1
   statement: 'Claire finds years of leaked code, emergency supplies, and Continuity files in Daniel’s fortified hideout.'
-  entity_ids: []
+  earn_when: searches Daniel's hideout
+  action_evidence:
+  - [search, inspect, examine, look through]
+  - [Daniel's hideout, hideout, servers, leaked documents, Continuity files]
+  entity_ids: [daniel_hideout, hideout_servers]
   aliases:
   - daniel prepared before event
   audience:
@@ -878,8 +961,15 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    Claire finds years of leaked code, emergency supplies, and Continuity files in Daniel's fortified hideout.
 - id: k_sl_2a_a_r2
   statement: 'Daniel says he tried to expose the program before the disappearances, but Claire cannot tell foresight from guilt.'
+  earn_when: questions Daniel about his attempt to expose the program
+  action_evidence:
+  - [ask, question, press]
+  - [Daniel, Daniel Voss]
+  - [expose the program, warn about the program, before the disappearances]
   entity_ids: []
   aliases:
   - daniel prepared before event
@@ -900,8 +990,14 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    Daniel says he tried to expose the program before the disappearances. Claire cannot tell whether he saw them coming or feels guilty.
 - id: k_sl_2a_b_r1
   statement: 'Claire turns the facility’s cooling weakness into a credible inspection emergency, and Daniel builds their cover around it.'
+  earn_when: checks the facility's cooling weakness
+  action_evidence:
+  - [inspect, test, check, investigate, pull, read, study]
+  - [cooling system, cooling water, cooling weakness, water pressure]
   entity_ids: []
   aliases:
   - false identities ready
@@ -924,8 +1020,14 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    Claire finds a cooling weakness she can use for a real inspection warning. Daniel builds their cover around it.
 - id: k_sl_2a_b_r2
   statement: 'Daniel prepares technical credentials while Claire chooses how much of the real cooling-water and ventilation risk to put in their lie.'
+  earn_when: prepares the inspector credentials with Daniel
+  action_evidence:
+  - [prepare, draft, assemble, review, build, make, create, forge]
+  - [technical credentials, inspector credentials, inspection credentials, credentials]
   entity_ids: []
   aliases:
   - false identities ready
@@ -948,8 +1050,14 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
+  delivery_text: >-
+    Daniel prepares technical credentials. Claire weighs how much of the real cooling-water and ventilation risk to put in their lie.
 - id: k_sl_2a_c_r1
   statement: 'Claire persuades a doubtful supervisor that a cooling-water imbalance and ventilation fault could disable the service level, gaining corridor access.'
+  earn_when: warns the supervisor about cooling and ventilation faults
+  action_evidence:
+  - [tell the supervisor, warn the supervisor, convince the supervisor, explain to the supervisor, tell the security officer, warn the security officer]
+  - [cooling, cooling water, water pressure, water system, ventilation, vent, air sensor]
   entity_ids: []
   aliases:
   - restricted corridor access
@@ -980,9 +1088,15 @@ knowledge:
   - [ventilation fault, ventilation monitor, service-level shutdown, sensor fault, ventilation warning]
   - [corridor access, access, restricted access, infrastructure access, corridor entrance]
   - [supervisor, security supervisor, facility supervisor, the supervisor, security officer, inspection supervisor]
+  delivery_text: >-
+    Claire convinces the supervisor that a cooling-water imbalance and ventilation fault could shut down the service level. He grants corridor access.
 - id: k_sl_2a_c_r2
   statement: Claire and Daniel have opened a restricted infrastructure corridor, gaining access to the facility and its limited inspection console.
-  entity_ids: [claire, daniel, regional_facility]
+  earn_when: enters the restricted infrastructure corridor
+  action_evidence:
+  - [enter, go into, walk into, access]
+  - [restricted infrastructure corridor, infrastructure corridor, service corridor, access corridor, restricted infrastructure corridors, infrastructure corridors, service corridors]
+  entity_ids: [claire, daniel, regional_facility, infrastructure_corridors, inspection_console]
   aliases:
   - infrastructure corridor
   audience:
@@ -1008,6 +1122,8 @@ knowledge:
   - [opened, open, access, gained access, opened access, corridor opened]
   - [restricted infrastructure corridor, infrastructure corridor, service corridor, access corridor, restricted passage]
   - [gaining access to the facility, access to the facility, facility access gained]
+  delivery_text: >-
+    Claire and Daniel open a restricted infrastructure corridor. They have access to the facility and its limited inspection console.
 - id: k_sl_2a_c_r2_diana_observes
   statement: Diana has ordered the infiltrators watched.
   entity_ids: [diana, claire, daniel, regional_facility]
