@@ -1897,7 +1897,7 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Josephine launches the prepared uprising because the emergency-gate authorization is about to expire under Preston's new authority."
+  delivery_text: "Claire warns Josephine that the emergency-gate authorization is about to expire. Josephine launches the prepared uprising rather than wait."
 - id: k_sl_3b_a_r1
   statement: 'Claire feeds JANUS false water-pressure and ventilation alarms in empty service corridors until human operators must take control.'
   entity_ids: []
