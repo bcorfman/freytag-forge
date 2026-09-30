@@ -1,0 +1,37 @@
+{
+  "name": "item-facts-world-3b",
+  "story_package": "data/stories/continuity-initiative",
+  "fixed_turns": 12,
+  "entry_state": "thorough",
+  "continuity_judge": true,
+  "fact_tracking_judge": true,
+  "item_facts": {
+    "mode": "single_call",
+    "seed_from_package": true
+  },
+  "system_prompt": {
+    "constant_rules_in_system": true,
+    "output_example": "{\"segments\":[{\"kind\":\"narration\",\"text\":\"She picks up the lantern. She carries it out to the porch.\"},{\"kind\":\"narration\",\"text\":\"She lights it with a match, and it glows with a warm light.\"}],\"selected_knowledge_ids\":[],\"item_facts\":{\"lantern\":{\"place\":\"{protagonist}\",\"condition\":[\"lit\"]},\"{protagonist}\":{\"place\":\"porch\"}}}"
+  },
+  "scripts": {
+    "3B": [
+      {
+        "name": "battle-for-the-broadcast",
+        "inputs": [
+          "Trigger false water-pressure alarms from the inspection console.",
+          "Cycle the doors and lights in the empty corridors.",
+          "Lead Josephine into the executive office.",
+          "Show Diana the experiment approvals.",
+          "Copy Diana's list of detention sites.",
+          "Ask Diana whether Preston will come for her.",
+          "Read Preston's remote order.",
+          "Tell Daniel to cut the relay off from JANUS.",
+          "Start the broadcast with Josephine.",
+          "Warn Josephine about the rising water.",
+          "Radio Daniel at the relay.",
+          "Lock the office door behind Diana."
+        ]
+      }
+    ]
+  }
+}
