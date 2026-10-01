@@ -92,6 +92,8 @@ facts:
 - id: human_security_control
   purpose: JANUS can no longer reliably predict the group’s route and human operators
     have taken direct control.
+- id: diana_office_reached
+  purpose: Claire and Josephine have reached Diana’s office.
 - id: detention_locations_offer_known
   purpose: Diana has offered detention-site location information as leverage.
 - id: preston_abandoned_diana
@@ -1952,6 +1954,26 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: "Claire makes the emergencies impossible to predict. Security leaves JANUS's guidance."
+- id: k_sl_3b_e_r1
+  statement: 'Claire and Josephine enter Diana’s office while Daniel holds off security forces.'
+  earn_when: "enters Diana's office"
+  action_evidence:
+  - ["go into", "walk into", "head into", "get into", "move into", "step into", "lead", "take", "bring", "guide", "enter", "break into", "slip into", "push into", "escort", "go to", "walk to", "head to"]
+  - ["executive office", "executive offices", "executive suite", "executive suites", "Diana's office", "Diana's offices", "Diana office", "Diana offices", "Diana's suite", "Diana's suites", "Diana suite", "Diana suites", "her office", "her offices", "her suite", "her suites", "CEO's office", "CEO's offices", "CEO office", "CEO offices", "the CEO's office", "the CEO's offices", "CEO's suite", "CEO's suites", "CEO suite", "CEO suites", "the CEO's suite", "the CEO's suites", "chief executive's office", "chief executive's offices"]
+  entity_ids: []
+  aliases: [diana office reached]
+  audience: {kind: public, player_visible: true}
+  available_in_scenes: [3B]
+  requires:
+  - fact_id: human_security_control
+    equals: true
+  establishes:
+  - op: assert
+    fact_id: diana_office_reached
+    value: true
+  source: {kind: storylet_realization, storylet_id: SL-3B-E, realization_id: SL-3B-E-R1}
+  relevance: {entity_ids: [], priority: 0}
+  delivery_text: "Claire and Josephine enter Diana's office. Daniel holds off the security forces."
 - id: k_sl_3b_b_r1
   statement: 'Josephine confronts Diana with the experiment approvals, and Diana offers every detention-site location as leverage.'
   earn_when: "confronts Diana with approvals"
@@ -1969,6 +1991,8 @@ knowledge:
   - 3B
   requires:
   - fact_id: human_security_control
+    equals: true
+  - fact_id: diana_office_reached
     equals: true
   establishes:
   - op: assert
@@ -2005,6 +2029,8 @@ knowledge:
   - 3B
   requires:
   - fact_id: human_security_control
+    equals: true
+  - fact_id: diana_office_reached
     equals: true
   establishes:
   - op: assert

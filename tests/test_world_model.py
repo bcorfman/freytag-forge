@@ -277,5 +277,6 @@ def test_shipped_package_declares_no_world_effects() -> None:
         "daniel_identified",
         "false_identities_ready",
         "relay_open",
+        "diana_office_reached",
         "military_override_codes_available",
     }
