@@ -1732,6 +1732,16 @@ fix it. In "with Claire" the card was already on Claire: the reply
 restates no change. Across all recorded place mapping checks, 50 had the
 thing already at the match target (Jev yes 41, no 9: "with Claire",
 r2's "Diana's office"); 34 did not (yes 26, no 8).
+**Daniel chose the no-change skip (2026-10-01), then building it found
+the real source.** "with Claire" is authored: world.yaml
+`memory_card_recovered` has `{move: memory_card, parent: claire, text:
+with Claire}` (from S1 task 4, 89b1eea). The THINGS line shows
+`Josephine's memory card. Place: with Claire.` (3B owner run 5/6 card
+lines, 3A 4/4, 2C 9/10) and replies copy it (3, 3, 2 turns). The other
+held-thing move (`override_codes`) has no text and shows "Claire". The
+skip trial also missed r2's "Diana's office", because "Diana" is
+resolved only later by the thing mapping. Skip build paused for
+Daniel's call: remove the authored text first (fix at the source).
 
 ### Narration leak diagnosis (2026-09-28, offline)
 
