@@ -772,12 +772,15 @@ scene_id: 3C
 location_id: facility_escape
 freytag_phase: resolution
 objective: Expose the network and escape
-participant_ids: [claire, josephine, diana]
+participant_ids: [claire, josephine, diana, daniel]
+companions: [josephine]
 item_ids: [portable_archive]
 item_placements:
-  portable_archive:
-    placement: with Diana in her hands
-    while_fact_false: portable_archive_secured
+  portable_archive: {parent: diana, text: with Diana in her hands}
+character_placements:
+  claire: {parent: broadcast_chamber}
+  diana: {parent: executive_office}
+  daniel: {parent: broadcast_relay}
 entry_text: "The broadcast chamber lights steadied as Daniel's relay held open. Outside, Preston's emergency deluge was filling the outer access level and forcing water toward the maintenance routes; inside, the evidence was ready to leave for good.\n\n"
 transition_ids: []
 ---
