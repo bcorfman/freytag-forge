@@ -694,7 +694,9 @@ freytag_phase: climax
 objective: Overload JANUS and seize the broadcast
 participant_ids: [claire, josephine, daniel, diana]
 companions: [daniel, josephine]
-item_ids: []
+item_ids: [diana_desk]
+item_placements:
+  diana_desk: {parent: executive_office}
 character_placements:
   claire: {parent: security_corridors}
   diana: {parent: executive_office}
