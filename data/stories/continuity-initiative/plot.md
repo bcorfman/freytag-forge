@@ -694,9 +694,9 @@ freytag_phase: climax
 objective: Overload JANUS and seize the broadcast
 participant_ids: [claire, josephine, daniel, diana]
 companions: [daniel, josephine]
-item_ids: [inspection_console]
+item_ids: [diana_desk]
 item_placements:
-  inspection_console: {parent: infrastructure_corridors}
+  diana_desk: {parent: executive_office}
 character_placements:
   claire: {parent: security_corridors}
   diana: {parent: executive_office}
@@ -773,9 +773,8 @@ location_id: facility_escape
 freytag_phase: resolution
 objective: Expose the network and escape
 participant_ids: [claire, josephine, diana]
-item_ids: [portable_archive, inspection_console]
+item_ids: [portable_archive]
 item_placements:
-  inspection_console: {parent: infrastructure_corridors}
   portable_archive:
     placement: with Diana in her hands
     while_fact_false: portable_archive_secured
