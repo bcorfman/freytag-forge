@@ -913,7 +913,7 @@ knowledge:
   action_evidence:
   - [play, listen to, open]
   - [recording of Preston and Diana, Preston and Diana recording, recording]
-  entity_ids: []
+  entity_ids: [diana]
   aliases:
   - architects strategy known
   audience:

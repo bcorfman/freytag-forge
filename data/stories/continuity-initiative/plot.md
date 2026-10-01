@@ -781,6 +781,7 @@ character_placements:
   claire: {parent: broadcast_chamber}
   diana: {parent: executive_office}
   daniel: {parent: broadcast_relay}
+  captives: {parent: maintenance_network}
 entry_text: "The broadcast chamber lights steadied as Daniel's relay held open. Outside, Preston's emergency deluge was filling the outer access level and forcing water toward the maintenance routes; inside, the evidence was ready to leave for good.\n\n"
 transition_ids: []
 ---
