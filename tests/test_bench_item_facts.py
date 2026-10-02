@@ -111,6 +111,17 @@ def test_item_facts_view_and_things_block_do_not_write_facts():
     assert provider.state.facts.asserted == before
 
 
+def test_things_block_hides_axis_for_claire_but_shows_laptop_state():
+    provider = _seeded_provider(state_axes={"Claire's laptop": {"closed": ["shut"], "open": []}})
+    provider._selected_names = ["Claire", "Claire's laptop"]
+    block = provider._things_block()
+    claire_line = next(line for line in block.splitlines() if line.startswith("- Claire."))
+    laptop_line = next(line for line in block.splitlines() if line.startswith("- Claire's laptop."))
+
+    assert "State:" not in claire_line
+    assert "State: closed. It can be: open." in laptop_line
+
+
 def test_item_facts_view_uses_josephine_for_a_thing_she_holds():
     provider = _seeded_provider()
     world = provider._world()
@@ -2671,7 +2682,7 @@ def test_prepare_turn_adds_referred_people_and_places_only_to_narration_things()
 
     assert provider._things_block(narration=True).splitlines() == [
         "THINGS:",
-        "- Claire. Place: security corridors. State: free. It can be: captive. With Claire: Daniel, Josephine.",
+        "- Claire. Place: security corridors. With Claire: Daniel, Josephine.",
         "- Josephine. Place: security corridors.",
         "- executive office. This is a place.",
     ]
@@ -2685,7 +2696,7 @@ def test_with_line_drops_a_companion_in_another_place():
     assert apply_world_effects(PACKAGE, provider.state.facts) == ()
 
     line = next(line for line in provider._things_block(narration=True).splitlines() if line.startswith("- Claire."))
-    assert line == "- Claire. Place: security corridors. State: free. It can be: captive. With Claire: Josephine."
+    assert line == "- Claire. Place: security corridors. With Claire: Josephine."
 
 
 def test_with_line_is_absent_when_no_companion_is_present():
@@ -2695,7 +2706,7 @@ def test_with_line_is_absent_when_no_companion_is_present():
     assert provider._world().move("josephine", "broadcast_relay").ok
 
     line = next(line for line in provider._things_block(narration=True).splitlines() if line.startswith("- Claire."))
-    assert line == "- Claire. Place: security corridors. State: free. It can be: captive."
+    assert line == "- Claire. Place: security corridors."
 
 
 def test_prepare_turn_does_not_refer_to_a_distant_person():
