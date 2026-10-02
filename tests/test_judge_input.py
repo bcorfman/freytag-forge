@@ -83,6 +83,26 @@ def test_judge_turns_projects_location_aliases_for_fact_places() -> None:
     }
 
 
+def test_judge_turns_projects_character_place_labels_without_changing_turn() -> None:
+    turn = {
+        "narration": "Claire checks the phone.",
+        "item_facts_before": {
+            "phone": {"place": "claire"},
+            "note": {"place": "table"},
+        },
+        "item_facts_after": {
+            "phone": {"place": "Josephine"},
+            "note": {"place": "TABLE"},
+        },
+    }
+    original = deepcopy(turn)
+
+    judged = judge_turns([turn], [], PACKAGE)[0]
+
+    assert judged["person_places"] == ["Josephine", "claire"]
+    assert turn == original
+
+
 def test_judge_turns_projects_authored_text_and_reveal_visibility() -> None:
     reveal = PACKAGE.knowledge_indexes.by_id["k_sl_1a_b_r0"]
     turns = [
