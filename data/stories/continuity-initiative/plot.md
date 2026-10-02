@@ -774,9 +774,10 @@ freytag_phase: resolution
 objective: Expose the network and escape
 participant_ids: [claire, josephine, diana, daniel]
 companions: [josephine]
-item_ids: [portable_archive]
+item_ids: [portable_archive, drainage_pump_controls]
 item_placements:
   portable_archive: {parent: diana, text: with Diana in her hands}
+  drainage_pump_controls: {parent: maintenance_network}
 character_placements:
   claire: {parent: broadcast_chamber}
   diana: {parent: executive_office}
