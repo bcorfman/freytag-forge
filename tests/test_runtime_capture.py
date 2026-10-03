@@ -87,6 +87,21 @@ def test_pickup_reaches_next_prompt(monkeypatch: pytest.MonkeyPatch) -> None:
     assert "Held by: Claire" in provider._things_block(narration=True)
 
 
+def test_after_commit_records_facts_after(monkeypatch: pytest.MonkeyPatch) -> None:
+    _stub_request(monkeypatch)
+    state = RuntimeState.bootstrap(PACKAGE)
+    provider = _provider(
+        state,
+        {"refers": ["Josephine's phone"], "same_as": {}},
+        {**_turn("Claire finds Josephine's phone."), "item_facts": {"Josephine's phone": {"place": "kitchen"}}},
+    )
+    capture = _capture(state, provider)
+
+    RuntimeEngine(state, provider, capture=capture).turn("Inspect Josephine's phone.")
+
+    assert capture.last_after["facts_after"]["Josephine's phone"]["place"] == "kitchen"
+
+
 def test_rejected_turn_changes_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
     _stub_request(monkeypatch)
     state = RuntimeState.bootstrap(PACKAGE)
