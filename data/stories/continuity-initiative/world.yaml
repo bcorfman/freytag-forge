@@ -192,6 +192,9 @@ items:
   fixed: true
 - id: transit_card
   name: Transit token
+  axes:
+  - {intact: [], destroyed: [broken, snapped, crushed]}
+  unavailable: destroyed
 - id: josephine_photograph
   name: Josephine's photograph
   aliases: [photograph, photo]
