@@ -103,6 +103,9 @@ npcs:
   - Daniel Voss
   unnamed_label: the man watching Claire
   named_by: daniel_identified
+  axes:
+  - {conscious: [awake], unconscious: [knocked out]}
+  unavailable: unconscious
   # plot.md states that Daniel conceals his own past involvement in the program.
   # That is daniel_history, which is protected_knowledge, so the narrator is given
   # a bio that stops short of it. plot.md remains the canonical characterisation.
