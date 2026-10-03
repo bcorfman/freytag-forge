@@ -26,6 +26,15 @@ def _put_player_and_laptop_in_kitchen(world):
     assert world.move("claire_laptop", "kitchen").ok
 
 
+def test_passenger_seat_resolves_in_1a():
+    _, world = _world()
+
+    assert world.resolve("passenger seat") == "truck_passenger_seat"
+    assert world.parent("truck_passenger_seat") == "claire_truck"
+    assert world.move("claire_laptop", "truck_passenger_seat").ok
+    assert world.parent("claire_laptop") == "truck_passenger_seat"
+
+
 def test_overturned_chair_is_righted_then_claire_sits():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
