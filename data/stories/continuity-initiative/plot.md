@@ -168,7 +168,7 @@ freytag_phase: rising_action
 objective: Follow Josephines lead and survive the park
 participant_ids: [claire, daniel, josephine]
 character_placements:
-  daniel: {parent: los_angeles_park, text: across the park from Claire}
+  daniel: {parent: los_angeles_park, text: watching Claire in the park}
 item_ids: [memory_card, transit_card, number_sequence, josephine_photograph, park_bench, claire_truck]
 item_placements:
   park_bench: {parent: los_angeles_park}
