@@ -633,7 +633,7 @@ def test_match_payload_gives_placed_character_place_from_real_package():
         include_places=True,
     )
 
-    assert "- Daniel. Place: watching Claire in the park." in payload["user"].splitlines()
+    assert "- the man watching Claire. Place: watching Claire in the park." in payload["user"].splitlines()
 
 
 def _scene_1b_provider():
@@ -710,6 +710,54 @@ def test_place_kind_mapping_to_character_keeps_on_question(monkeypatch):
     assert questions[0].startswith('Is the place called "man"')
 
 
+def test_match_answer_resolving_to_offered_thing_is_kept(monkeypatch):
+    provider = _scene_1b_provider()
+    monkeypatch.setattr(
+        CloudflareTurnProvider,
+        "_request",
+        lambda *_args: {"kind": {"man": "person"}, "refers": [], "same_as": {"man": "Daniel"}},
+    )
+
+    _, issues = provider.apply_item_facts(
+        {"Claire": {"place": "man"}},
+        player_input="Walk over to the man watching me.",
+    )
+
+    assert not any("which was not in THINGS" in issue for issue in issues)
+
+
+def test_match_answer_with_unnamed_label_maps_to_character(monkeypatch):
+    provider = _scene_1b_provider()
+    questions = []
+    monkeypatch.setattr(
+        CloudflareTurnProvider,
+        "_request",
+        lambda *_args: {
+            "kind": {"man": "person"},
+            "refers": [],
+            "same_as": {"man": "the man watching Claire"},
+        },
+    )
+
+    def confirm(*args):
+        questions.append(args[2])
+        return True
+
+    provider.apply_item_facts(
+        {
+            "Claire": {"place": "man"},
+            "Josephine's phone": {"place": "man"},
+        },
+        player_input="Walk over to the man watching me and hand him Josephine's phone.",
+        confirm=confirm,
+    )
+
+    world = provider._world()
+    daniel = world.resolve("Daniel")
+    assert len(questions) == 1
+    assert world.parent(world.resolve("Josephine's phone")) == daniel
+
+
 def test_character_at_character_lands_in_its_area(monkeypatch):
     provider = _scene_1b_provider()
     monkeypatch.setattr(
@@ -732,6 +780,31 @@ def test_character_at_character_lands_in_its_area(monkeypatch):
     assert world.area(world.resolve("Claire")) == world.area(world.resolve("Daniel"))
     assert provider.last_item_facts_unplaced() == []
     assert any("placed in" in issue for issue in issues)
+
+
+def test_unnamed_label_shown_until_named():
+    provider = _scene_1b_provider()
+    provider.apply_item_facts({"Josephine's phone": {"held_by": "Daniel"}})
+    provider._selected_names = ["Josephine's phone", "Claire"]
+
+    before = provider._things_block()
+    assert "the man watching Claire" in before
+    assert "Daniel" not in before
+
+    provider.state.facts.assert_fact(Fact(predicate="daniel_identified", subject="story", value="true"))
+    after = provider._things_block()
+    assert "Daniel" in after
+    assert "the man watching Claire" not in after
+
+
+def test_unnamed_label_resolves_to_character():
+    provider = _scene_1b_provider()
+    provider.apply_item_facts({"Josephine's phone": {"held_by": "the man watching Claire"}})
+
+    world = provider._world()
+    assert world.resolve("the man watching Claire") == "daniel"
+    assert world.parent("josephine_phone") == "daniel"
+    assert not world.resolve("the man watching Claire").startswith("item_")
 
 
 def test_seat_given_when_its_furniture_holds_a_given_thing():
@@ -2881,7 +2954,7 @@ def test_prepare_turn_adds_referred_people_and_places_only_to_narration_things()
 
     assert provider._things_block(narration=True).splitlines() == [
         "THINGS:",
-        "- Claire. Place: security corridors. With Claire: Daniel, Josephine.",
+        "- Claire. Place: security corridors. With Claire: the man watching Claire, Josephine.",
         "- Josephine. Place: security corridors.",
         "- executive office. This is a place.",
     ]
@@ -2968,7 +3041,7 @@ def test_entity_label_keeps_shortest_name():
     provider = _scene_provider("3B")
 
     assert provider._entity_label(provider._world(), "josephine") == "Josie"
-    assert "With Claire: Daniel, Josephine." in provider._things_block(narration=True)
+    assert "With Claire: the man watching Claire, Josephine." in provider._things_block(narration=True)
 
 
 def test_group_member_player_follows_with_companion_and_new_thing_uses_group_place(monkeypatch):
