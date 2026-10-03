@@ -293,7 +293,42 @@ stays for now; rerun the paired arms after the 1A fixes below.
        `s3-fixes-with-rule-x3`); "Claire's pocket" unplaced 1/56.
    - **Fix (scoped, not new):** the seat is given only when the listed
      thing rests on its furniture (`relation == "on"`), the wording
-     Daniel approved. Build and x3 rerun below.
+     Daniel approved. **Built as b2fcce3** (Ringer, Luna, one attempt;
+     suite and ruff clean; shipped payloads byte-identical).
+   - **x3 on b2fcce3 (`bench/results/seat-on-with-rule-x3`;
+     `compare-seat-on.txt`).** 57/57 turns, no leak rejection. t7 right
+     3/3 and the chair is never righted early. Restarts 1 (t10, a
+     commanded move), so real 0. Facts after the turn 48/57, but the
+     misses moved. Read by hand:
+     - t1 r2, r3 (identical prose): the drawer opens in the prose, and
+       the reply gives `"drawer": {"place": "Claire", "under": true}`
+       with no `state`, so it stays closed. The old t1 weak spot.
+     - t12 r2, r3: the reply names the phone "Claire's phone" (the
+       hand rule's probe side effect, 2/15 there). Josephine's phone
+       stays right with Claire. A phantom "Claire's phone" is made in
+       "Claire's pocket": r3's match said it is Josephine's phone, but
+       the name was still kept as new; r2's match was asked about bare
+       "phone". The prose is right but formulaic ("takes Josephine's
+       phone out of her hand and puts it in her pocket").
+     - r3 t4 the reply opens the laptop unasked; r1 t6 the reply moves
+       the chair "on floor" (the chair line still shows at t6, by
+       design), and r1 t11 inherits that "on floor".
+     - r1 t4 and r2 t8 are judge scores at 0.52 (noise).
+     The bar still reads below 55/57. Not accepted yet.
+   - **Unnamed-man probe (Daniel chose to probe before deciding;
+     Ringer; 9 recorded t17-t19 prompts from `slips-with-rule-x3` x 5;
+     `probe_unnamed.txt`).** Narration says "Daniel": recorded 42/45;
+     THINGS and PLAYER lines only, with "Daniel" shown as "the man
+     watching Claire", 0/45; also CHARACTERS and the may-say line,
+     0/45. So the THINGS holder line is the whole cause. t19 then
+     refuses or deflects ("I'm just a concerned citizen") instead of
+     giving his name, which fits 1B.2. Recorded r1 and r3 t19 had him
+     say "I'm Daniel Voss". Side effect: at t18 the man holds the
+     phone back more often (the prose ends with Claire holding it 6/15
+     recorded, 2/15 THINGS-only, 3/15 all). Under the NPC-refusal rule,
+     a refusal is clean when Claire acts. The reply then names the man
+     "the man watching Claire" (or without "the"), which capture
+     would have to resolve to Daniel.
    - **New finding: THINGS names Daniel before he is identified.** A
      held thing renders its holder with `person_label` (the first alias,
      "Daniel"). Every run where t16 resolved to Daniel (2 older, the
