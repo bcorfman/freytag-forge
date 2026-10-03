@@ -143,6 +143,8 @@ items:
   name: Josephine's phone
 - id: claire_laptop
   name: Claire's laptop
+  axes:
+  - {closed: [shut], open: []}
   use_seated: true
   take_text: Claire picked up her laptop.
 - id: josephine_drawer
