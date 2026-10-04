@@ -241,10 +241,11 @@ freytag_phase: rising_action
 objective: Confirm the facility and its purpose
 participant_ids: [claire, daniel, josephine]
 companions: [daniel]
-item_ids: [transit_card, claire_truck, logistics_terminal]
+item_ids: [transit_card, claire_truck, logistics_terminal, service_entrance]
 item_placements:
   claire_truck: {parent: freight_terminal}
   logistics_terminal: {parent: freight_terminal}
+  service_entrance: {parent: loading_docks}
 entry_text: "Josephine's lead brought Claire and Daniel to a freight terminal that was supposed to be abandoned. Fresh tire tracks, humming air vents, and unusually heavy electrical service said otherwise. They kept to the shadow of the loading docks, looking for a way into whatever lay below.\n\n"
 transition_ids: [t_1c_2a]
 bridge_text:
