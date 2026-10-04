@@ -109,7 +109,7 @@ bridge_text:
 
 **Plot:** Claire arrives at Josephine's house shortly after the mass disappearance and discovers that Josephine is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.
 
-**Hidden canon:** Josephine hid a memory card for Claire, taped beneath the workstation drawer carved with Claire's initials, CJD. It stays hidden until Claire finds it.
+**Hidden canon:** Josephine hid a memory card for Claire, taped beneath the drawer in Josephine's workstation. It stays hidden until Claire finds it.
 
 ### Scene 1A.1 — Josephine Is Gone
 
@@ -129,7 +129,7 @@ The drawer rides high in its frame, leaving a thin gap along its lower edge.
 
 **Details:** Josephine's memory card; Claire's laptop in her truck; Continuity Initiative files; population stabilization centers; Josephine’s research notes
 
-Claire finds Josephine's memory card taped beneath the drawer carved with her initials, CJD. She takes the card out to her truck and opens it on her laptop.
+Claire finds Josephine's memory card taped beneath the drawer. She takes the card out to her truck and opens it on her laptop.
 
 The card contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**.
 
