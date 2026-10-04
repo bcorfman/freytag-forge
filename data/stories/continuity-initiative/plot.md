@@ -123,6 +123,8 @@ Claire reaches Josephine's neighborhood after navigating traffic jams, emergency
 
 Claire notices the drawer on Josephine's workstation has Claire's initials 'CJD' newly carved into it, making it worth looking at more closely.
 
+The drawer sits crooked in its frame, as if someone shoved it back in a hurry.
+
 ### Scene 1A.2 — Josephine’s Last Investigation
 
 **Details:** Josephine's memory card; Claire's laptop in her truck; Continuity Initiative files; population stabilization centers; Josephine’s research notes

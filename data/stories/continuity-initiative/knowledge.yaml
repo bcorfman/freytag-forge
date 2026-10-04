@@ -299,7 +299,7 @@ knowledge:
   delivery_text: "Josephine's phone is still here, and it is not damaged. Her tablet and work bag are gone. Her chair is tipped over and the back door was forced, but nothing else was taken. This was not looting. Someone came for Josephine."
 - id: k_sl_1a_b_r0
   statement: "Claire finds Josephine's memory card taped beneath the CJD drawer and takes it with her."
-  earn_when: searches beneath the CJD drawer
+  earn_when: searches the CJD drawer or the space beneath it
   action_evidence:
   - [look, search, inspect, check]
   - [under, beneath, underside]
@@ -329,8 +329,7 @@ knowledge:
   - [taped]
   - [beneath the CJD drawer, under the CJD drawer, beneath the drawer]
   - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Josie]
-  delivery_text: >-
-    Claire finds Josephine's memory card taped beneath the CJD drawer. She takes it with her.
+  delivery_text: "Claire finds Josephine's memory card taped beneath the CJD drawer. She takes it with her. Her laptop is in her truck outside."
 - id: k_sl_1a_b_r1
   statement: "Claire reads Josephine's memory card. Its damaged recording warns her not to trust emergency broadcasts, and the Continuity Initiative files point to a dead drop at a bench in the park."
   earn_when: reads the files on Josephine's recovered memory card

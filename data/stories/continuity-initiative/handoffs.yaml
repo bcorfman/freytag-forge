@@ -10,7 +10,7 @@ deliveries:
     Claire recovers Josephine's memory card from under the drawer carved with her initials, CJD, and reads the files
     on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to
     choose who remains.
-  cue_text: Claire's initials, CJD, are carved into a drawer of Josephine's workstation.
+  cue_text: "Claire's initials, CJD, are carved into a drawer of Josephine's workstation. The drawer sits crooked in its frame, as if someone shoved it back in a hurry. Claire's laptop is in her truck outside."
   costs:
   - {op: assert, fact_id: memory_card_recovered, value: true}
 - fact_id: park_pursuit_resolved
