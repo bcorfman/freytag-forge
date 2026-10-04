@@ -523,7 +523,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Available when**
 - The active facility and living captives have been credibly confirmed.
-- Daniel can access the logistics terminal or equivalent authored records.
+- Daniel can access the logistics computer or equivalent authored records.
 - Claire knows captives are present but does not yet know the operation’s scale.
 
 **Participants / items**
