@@ -594,11 +594,11 @@ knowledge:
     Josephine's photograph shows Claire the face of the man who has been following her.
 - id: k_sl_1b_b_r1
   statement: 'Confronted with Josephine’s photograph, Daniel identifies himself and says the missing are being moved alive.'
-  earn_when: confronts the man with Josephine's photograph
+  earn_when: shows, holds up, hands, asks, questions, approaches, or confronts the man, watcher, or stranger with Josephine's photograph
   action_evidence:
-  - [show, confront, hold up, present]
+  - [show, hold up, hand, give, ask, question, approach, confront]
   - [Josephine's photograph, Josephine's photo, photograph, photo, picture]
-  - [man, watcher, Daniel]
+  - [man, watcher, stranger, him]
   entity_ids: []
   aliases:
   - daniel identified
@@ -631,14 +631,14 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    The man says his name is Daniel Voss. He says the missing people are being moved alive.
+    The man says his name is Daniel Voss. He says the missing people are being moved alive. A tactical team is closing across the park, and Daniel points to a secured maintenance gate beside the storm drain.
 - id: k_sl_1b_b_r2
   statement: 'Daniel admits he knew Josephine and insists the missing may still be alive, but his evasions leave Claire unsure whether he came to help or watch her.'
-  earn_when: questions Daniel about Josephine
+  earn_when: asks, questions, or presses the man, watcher, or stranger about Josephine
   action_evidence:
   - [ask, question, press]
-  - [Daniel, man, watcher]
-  - [Josephine, knew Josephine, know Josephine]
+  - [man, watcher, stranger, him]
+  - [about Josephine]
   entity_ids: []
   aliases:
   - daniel identified
@@ -664,13 +664,13 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    Daniel says he knew Josephine. He insists the missing people may still be alive. His vague answers leave Claire unsure whether he came to help or watch her.
+    Daniel says he knew Josephine. He insists the missing people may still be alive. His vague answers leave Claire unsure whether he came to help or watch her. A tactical team is closing across the park, and Daniel points to a secured maintenance gate beside the storm drain.
 - id: k_sl_1b_c_r1
   statement: 'With patrols closing in, Daniel opens a secured maintenance gate and leads Claire through the escape route.'
-  earn_when: follows Daniel through the maintenance gate
+  earn_when: follows Daniel, flees or escapes through the maintenance gate, or goes into the storm drain or the tunnel
   action_evidence:
-  - [follow, flee through, escape through, run through]
-  - [maintenance gate, secured gate, gate]
+  - [follow, flee, escape, run, run through, head into, go into, climb into, descend into, go through the gate, go through the storm drain, go through the drain, go through the tunnel, enter the gate, enter the storm drain, enter the drain, enter the tunnel, take the tunnel, take the storm drain]
+  - [maintenance gate, secured gate, gate, storm drain, drain, tunnel, Daniel]
   entity_ids: []
   aliases:
   - daniel retains system access
@@ -707,11 +707,11 @@ knowledge:
     As patrols close in, Daniel opens a secured maintenance gate. He leads Claire through it.
 - id: k_sl_1b_c_r2
   statement: 'Daniel enters a code no civilian should know, getting them clear toward the freight route while deepening Claire’s suspicion.'
-  earn_when: asks Daniel to use the gate code
+  earn_when: asks or tells Daniel to use the gate code or to open the gate
   action_evidence:
   - [ask, tell, get]
-  - [Daniel, man]
-  - [gate code, access code, enter the code, use the code, key in the code]
+  - [Daniel]
+  - [gate code, access code, the code, open the gate, unlock the gate]
   entity_ids: []
   aliases:
   - daniel retains system access

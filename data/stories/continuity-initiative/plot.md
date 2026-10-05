@@ -170,9 +170,11 @@ objective: Follow Josephines lead and survive the park
 participant_ids: [claire, daniel, josephine]
 character_placements:
   daniel: {parent: los_angeles_park, text: watching Claire in the park}
-item_ids: [memory_card, transit_card, number_sequence, josephine_photograph, park_bench, claire_truck]
+item_ids: [memory_card, transit_card, number_sequence, josephine_photograph, park_bench, maintenance_gate, storm_drain, claire_truck]
 item_placements:
   park_bench: {parent: los_angeles_park}
+  maintenance_gate: {parent: los_angeles_park}
+  storm_drain: {parent: los_angeles_park}
   transit_card: {parent: park_bench, under: true}
   number_sequence: {parent: park_bench, under: true}
   josephine_photograph: {parent: park_bench, under: true}
@@ -207,6 +209,8 @@ The records suggest that the mass disappearance was preceded by years of secret 
 **Details:** stranger in the park; abandoned service tunnels; emergency patrol; Daniel Voss; Josephine photograph; Continuity Initiative
 
 Claire notices a man watching her from across the park. Believing the man works for the government, Claire attempts to escape through abandoned service tunnels beneath the park. If Claire speaks to him before he is identified, the man refuses to give his name and tells her to keep her voice down because patrols are nearby.
+
+The man watching Claire waits near the service path, close enough for Claire to show him Josephine's photograph.
 
 The man follows but saves Claire when an emergency patrol corners her. He identifies himself as Daniel Voss, the person in Josephine’s photograph.
 
