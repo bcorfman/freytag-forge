@@ -170,10 +170,10 @@ objective: Follow Josephines lead and survive the park
 participant_ids: [claire, daniel, josephine]
 character_placements:
   daniel: {parent: los_angeles_park, text: watching Claire in the park}
-item_ids: [memory_card, transit_card, number_sequence, josephine_photograph, park_bench, maintenance_gate, storm_drain, claire_truck]
+item_ids: [memory_card, transit_card, number_sequence, josephine_photograph, park_bench, service_gate, storm_drain, claire_truck]
 item_placements:
   park_bench: {parent: los_angeles_park}
-  maintenance_gate: {parent: los_angeles_park}
+  service_gate: {parent: los_angeles_park}
   storm_drain: {parent: los_angeles_park}
   transit_card: {parent: park_bench, under: true}
   number_sequence: {parent: park_bench, under: true}
@@ -233,9 +233,9 @@ Daniel claims the missing are still alive, but he refuses to explain how he know
 
 ### Scene 1B.4 — The Park Ambush
 
-**Details:** tactical team; storm-drain system; specialized codes; secured maintenance gate; government systems; Daniel’s hidden involvement
+**Details:** tactical team; storm-drain system; specialized codes; secured service gate; government systems; Daniel’s hidden involvement
 
-A tactical team arrives, proving Claire was tracked from Josephine's house. Claire and Daniel escape through a storm-drain system, but Daniel is forced to use specialized codes to unlock a secured maintenance gate.
+A tactical team arrives, proving Claire was tracked from Josephine's house. Claire and Daniel escape through a storm-drain system, but Daniel is forced to use specialized codes to unlock a secured service gate.
 
 Claire realizes Daniel retains access to government systems and may be more deeply involved than he admits.
 

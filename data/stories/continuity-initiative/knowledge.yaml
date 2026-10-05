@@ -631,7 +631,7 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    The man says his name is Daniel Voss. He says the missing people are being moved alive. A tactical team is closing across the park. Daniel says he can open the secured maintenance gate beside the storm drain. He tells Claire to follow him.
+    The man says his name is Daniel Voss. He says the missing people are being moved alive. A tactical team is closing across the park. Daniel says he can open the secured service gate beside the storm drain. He tells Claire to follow him.
 - id: k_sl_1b_b_r2
   statement: 'Daniel admits he knew Josephine and insists the missing may still be alive, but his evasions leave Claire unsure whether he came to help or watch her.'
   earn_when: asks, questions, or presses the man, watcher, or stranger about Josephine
@@ -664,13 +664,13 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    Daniel says he knew Josephine. He insists the missing people may still be alive. His vague answers leave Claire unsure whether he came to help or watch her. A tactical team is closing across the park. Daniel says he can open the secured maintenance gate beside the storm drain. He tells Claire to follow him.
+    Daniel says he knew Josephine. He insists the missing people may still be alive. His vague answers leave Claire unsure whether he came to help or watch her. A tactical team is closing across the park. Daniel says he can open the secured service gate beside the storm drain. He tells Claire to follow him.
 - id: k_sl_1b_c_r1
-  statement: 'With patrols closing in, Daniel opens a secured maintenance gate and leads Claire through the escape route.'
-  earn_when: follows Daniel, flees or escapes through the maintenance gate, opens or unlocks the gate, or goes into the storm drain or the tunnel
+  statement: 'With patrols closing in, Daniel opens a secured service gate and leads Claire through the escape route.'
+  earn_when: follows Daniel, flees or escapes through the service gate, opens or unlocks the gate, or goes into the storm drain or the tunnel
   action_evidence:
   - [follow, flee, escape, run, run through, head into, go into, climb into, descend into, go through the gate, go through the storm drain, go through the drain, go through the tunnel, enter the gate, enter the storm drain, enter the drain, enter the tunnel, take the tunnel, take the storm drain, open, unlock, pick]
-  - [maintenance gate, secured gate, gate, storm drain, drain, tunnel, Daniel, lock]
+  - [service gate, secured gate, gate, storm drain, drain, tunnel, Daniel, lock]
   entity_ids: []
   aliases:
   - daniel retains system access
@@ -704,7 +704,7 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    As patrols close in, Daniel opens a secured maintenance gate. He leads Claire through it.
+    As patrols close in, Daniel opens a secured service gate. He leads Claire through it.
 - id: k_sl_1b_c_r2
   statement: 'Daniel enters a code no civilian should know, getting them clear toward the freight route while deepening Claire’s suspicion.'
   earn_when: asks or tells Daniel to use the gate code or to open the gate
