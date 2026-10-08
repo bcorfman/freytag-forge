@@ -638,7 +638,7 @@ transition_ids: [t_3a_3b]
 bridge_text:
   t_3a_3b: >-
     Josephine's uprising disabled cameras and seized checkpoints, while Preston sealed the primary exits and sent armed
-    teams downward. Claire, Josephine, and Daniel fought upward toward Diana's office and the broadcast levels.
+    teams downward. Claire, Josephine, and Daniel fought upward through the security corridors.
 ---
 
 **Setting:** Detention sectors and experimental laboratories within the facility
@@ -703,7 +703,7 @@ Claire, Josephine, and Daniel must fight upward toward Diana’s office while th
 scene_id: 3B
 location_id: broadcast_relay
 freytag_phase: climax
-objective: Overload JANUS and seize the broadcast
+objective: Overload JANUS with false alarms
 participant_ids: [claire, josephine, daniel, diana]
 companions: [daniel, josephine]
 item_ids: [diana_desk]
