@@ -472,6 +472,8 @@ Josephine was not taken merely because she discovered the conspiracy. JANUS pred
 
 Claire was deliberately left behind because the system predicted she would lead investigators to Daniel.
 
+Josephine's file gives no further lead. The development records and the medical terminal hold the next evidence.
+
 ### Scene 2B.2 — Claire Was Bait
 
 **Details:** facility discovery; Josephine’s evidence; Daniel’s hidden network; anticipated journey; accessible evidence; security access
@@ -658,7 +660,7 @@ Claire follows Josephine's maintenance route into one partly unsecured detention
 
 The reunion between Claire and Josephine is brief because the purge countdown has begun.
 
-Josephine explains that the facility contains only a fraction of the missing millions. Freeing them will matter only if the broadcast reveals the locations of the remaining sites.
+Josephine explains that the facility contains only a fraction of the missing millions. Freeing them will matter only if the broadcast reveals the locations of the remaining sites. Josephine points toward the medical level, where the experiment records wait.
 
 ### Scene 3A.2 — The Experiments
 
@@ -674,7 +676,7 @@ Diana’s company has been testing methods for:
 * Conditioning released captives to support official explanations
 * Predicting resistance before it occurs
 
-The people Preston intends to “rescue” during his broadcast have already been conditioned to endorse his version of events.
+The people Preston intends to “rescue” during his broadcast have already been conditioned to endorse his version of events. The senior official waits among the government prisoners.
 
 ### Scene 3A.3 — The Unexpected Prisoner
 
@@ -684,7 +686,7 @@ Among the captives is a senior official publicly blamed for causing the catastro
 
 He possesses authorization codes that can release the facility's emergency surface gates once, but the codes will expire when Preston’s new authority is formally activated.
 
-The rescue now has a strict deadline tied to Preston’s broadcast.
+The rescue now has a strict deadline tied to Preston’s broadcast. Josephine turns toward the prisoners at the checkpoints.
 
 ### Scene 3A.4 — The Uprising Begins
 
@@ -738,7 +740,7 @@ JANUS begins predicting the resistance group’s movements by analyzing doors op
 
 Claire realizes the only way to defeat the system is to feed it a convincing lie. Using the inspection console she accessed under the false cover, she creates false water-pressure and ventilation alarms in empty outer service corridors, then cycles unused doors and lights to support the deception. She does not damage the detention levels or the escape path.
 
-These actions overload JANUS with conflicting emergencies and force human operators to take control.
+These actions overload JANUS with conflicting emergencies and force human operators to take control. Diana’s executive office waits beyond the security corridors.
 
 ### Scene 3B.2 — Diana’s Office
 
@@ -750,7 +752,7 @@ Diana claims that she never supported Preston’s plan to kill the captives. She
 
 Josephine reveals that Diana personally approved the experiments and selected which prisoners would be used.
 
-Diana attempts to bargain by offering the locations of every detention site.
+Diana attempts to bargain by offering the locations of every detention site. Diana’s experiment approvals lie near the marked site list. The executive screen carries a remote channel marked Preston.
 
 ### Scene 3B.3 — Preston’s Betrayal
 
@@ -774,7 +776,7 @@ Doing so leaves him isolated in a relay chamber that security can lock down and 
 
 Before completing the override, Daniel transmits a confession describing his role in creating JANUS. His statement authenticates Josephine’s evidence and prevents Preston from dismissing it as fabricated.
 
-Daniel remains behind to keep the relay open while Claire and Josephine begin the broadcast.
+Daniel remains behind to keep the relay open while Claire and Josephine begin the broadcast. Daniel waits beside the broadcast controls.
 
 ## Scene 3C — Exposure and Escape
 ---
