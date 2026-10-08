@@ -622,7 +622,7 @@ scene_id: 3A
 location_id: detention_level
 freytag_phase: crisis
 objective: Reach Josephine and join the uprising
-participant_ids: [claire, josephine, daniel, senior_official]
+participant_ids: [claire, josephine, daniel, senior_official, diana]
 companions: [daniel]
 item_ids: [override_codes, stolen_radio, gate_status_panel]
 item_placements:
