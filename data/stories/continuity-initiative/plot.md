@@ -520,7 +520,7 @@ scene_id: 2C
 location_id: purge_chamber
 freytag_phase: crisis
 objective: Survive the purge clock and choose a combined mission
-participant_ids: [claire, daniel, josephine]
+participant_ids: [claire, daniel, josephine, diana]
 companions: [daniel]
 item_ids: []
 entry_text: "The command levels tightened around them. Somewhere above, orders were already moving - transfers, schedules, contingency plans measured in hours instead of days. Whatever Claire and Daniel did next had to count.\n\n"

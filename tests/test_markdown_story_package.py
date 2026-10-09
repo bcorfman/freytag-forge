@@ -222,8 +222,8 @@ def test_group_member_package_declares_group_and_places_member(tmp_path: Path) -
     plot_path = destination / "plot.md"
     plot = plot_path.read_text()
     plot = plot.replace(
-        "participant_ids: [claire, daniel, josephine]\ncompanions: [daniel]\nitem_ids: []",
-        "participant_ids: [claire, daniel, josephine]\n"
+        "participant_ids: [claire, daniel, josephine, diana]\ncompanions: [daniel]\nitem_ids: []",
+        "participant_ids: [claire, daniel, josephine, diana]\n"
         "character_placements:\n  prisoners: {parent: purge_chamber}\n  josephine: {parent: prisoners}\n"
         "companions: [daniel]\nitem_ids: []",
         1,
