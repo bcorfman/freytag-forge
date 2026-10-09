@@ -22,6 +22,12 @@ CASES = {
     "Copy the JANUS evidence to my laptop.": {"c_r1"},
     "Verify my portable drive.": {"c_r1"},
     "Check the copied files.": {"c_r1"},
+    "Trace Josephine's transfer order.": {"b_r1"},
+    "Identify Josephine's transfer destination.": {"b_r1"},
+    "Locate Josephine's transfer carts.": {"b_r1"},
+    "Review Preston's contingency plan.": {"b_r1"},
+    "Examine my copied JANUS records.": {"c_r1"},
+    "Analyze my copied JANUS records.": {"c_r1"},
     "Open Preston's Project Purge files.": {"b_r1"},
     "Read Preston's Project Purge files.": {"b_r1"},
     "Read Preston's command record.": {"b_r1"},
@@ -39,6 +45,8 @@ CASES = {
     "Search Josephine's holding block.": set(),
     "Follow Josephine's maintenance access route into her holding block.": set(),
     "Enter Josephine's holding block.": set(),
+    "Follow Daniel to the lower levels.": set(),
+    "Open the Detention Level 3 door.": set(),
 }
 
 bad = 0
