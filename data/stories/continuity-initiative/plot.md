@@ -706,9 +706,10 @@ freytag_phase: climax
 objective: Overload JANUS with false alarms
 participant_ids: [claire, josephine, daniel, diana]
 companions: [daniel, josephine]
-item_ids: [diana_desk]
+item_ids: [diana_desk, inspection_console]
 item_placements:
   diana_desk: {parent: executive_office}
+  inspection_console: {parent: infrastructure_corridors}
 character_placements:
   claire: {parent: security_corridors}
   diana: {parent: executive_office}
