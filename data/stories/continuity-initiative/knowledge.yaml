@@ -2255,7 +2255,7 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Josephine broadcasts video of the captives, JANUS records, planning sessions, and detention locations to independent networks."
+  delivery_text: "Josephine broadcasts video of the captives, JANUS records, planning sessions, and detention locations to independent networks. Diana is leaving the executive office with the Portable data case."
 - id: k_sl_3c_a_r2
   statement: 'When Preston calls her a terrorist, Josephine answers with live revolts that make the truth impossible to contain.'
   earn_when: answers Preston's terrorist claim
@@ -2284,7 +2284,7 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "When Preston calls Josephine a terrorist, she answers with live revolts. The truth is impossible to contain."
+  delivery_text: "When Preston calls Josephine a terrorist, she answers with live revolts. The truth is impossible to contain. Diana still holds the Portable data case in her hands."
 - id: k_sl_3c_b_r1
   statement: 'Claire stops Diana fleeing with the archive, and Josephine sends its prisoner locations to independent networks.'
   earn_when: takes the data case from Diana
@@ -2328,7 +2328,7 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Claire stops Diana from fleeing with the data case. Josephine sends its prisoner locations to independent networks."
+  delivery_text: "Claire stops Diana from fleeing with the data case. Josephine sends its prisoner locations to independent networks. Water rises around the drainage pump controls."
 - id: k_sl_3c_b_r2
   statement: 'The prisoners capture Diana after her archive is copied beyond her reach, while Preston escapes his remote command site.'
   earn_when: copies the archive beyond Diana's reach
@@ -2372,7 +2372,7 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "The prisoners capture Diana after the archive is copied beyond her reach. Preston escapes his remote command site."
+  delivery_text: "The prisoners capture Diana after the archive is copied beyond her reach. Preston escapes his remote command site. The gates at the surface remain shut."
 - id: k_sl_3c_c_r1
   statement: 'Claire restores power to drainage pumps and holds one watertight barrier while Josephine leads captives through the maintenance tunnel.'
   earn_when: restores power to the drainage pumps
@@ -2407,7 +2407,7 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Claire restores power to the drainage pumps and holds a watertight barrier. Josephine leads the captives through the maintenance tunnel."
+  delivery_text: "Claire restores power to the drainage pumps and holds a watertight barrier. Josephine leads the captives through the maintenance tunnel. The gates at the surface remain shut."
 - id: k_sl_3c_c_r2
   statement: 'Josephine uses the senior official’s authorization to release the surface gates while Daniel keeps the relay open and water closes the facility around them.'
   earn_when: releases the emergency surface gates
@@ -2442,7 +2442,7 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Josephine uses the senior official's authorization to release the surface gates. Daniel keeps the relay open while water closes the facility around them."
+  delivery_text: "Josephine uses the senior official's authorization to release the surface gates. Daniel keeps the relay open while water closes the facility around them. Water keeps rising around the drainage pump controls."
 - id: k_sl_3c_d_r1
   statement: 'Across the country, detention sites begin to surrender or release prisoners as the national network fractures.'
   earn_when: checks reports from detention sites
@@ -2473,7 +2473,7 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Across the country, detention sites begin to surrender or release prisoners. The national network fractures."
+  delivery_text: "Across the country, detention sites begin to surrender or release prisoners. The national network fractures. Families of the missing are calling for word."
 - id: k_sl_3c_d_r2
   statement: 'Families and communities organize independent rescue efforts after learning that many of the missing are still alive.'
   earn_when: calls the families of the missing
@@ -2504,7 +2504,7 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  delivery_text: "Families and communities organize independent rescue efforts. Many of the missing are still alive."
+  delivery_text: "Families and communities organize independent rescue efforts. Many of the missing are still alive. Reports from detention sites still reach the broadcast chamber."
 - id: k_sl_3c_e_r1
   statement: 'A recovered JANUS file names the disappearances Phase One and reveals that Phase Two was meant to provoke conflict among survivors.'
   earn_when: opens the recovered JANUS file
