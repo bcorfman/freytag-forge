@@ -623,7 +623,7 @@ The apparent choice between exposure and rescue becomes a far more dangerous com
 scene_id: 3A
 location_id: detention_level
 freytag_phase: crisis
-objective: Reach Josephine and join the uprising
+objective: Reach Josephine
 participant_ids: [claire, josephine, daniel, senior_official, diana]
 companions: [daniel]
 item_ids: [override_codes, stolen_radio, gate_status_panel]
@@ -659,6 +659,8 @@ bridge_text:
 **Details:** detention sector; rows of captives; scattered radios; coded announcements; tightening security
 
 Claire follows Josephine's maintenance route into one partly unsecured detention sector, not a mass release. She expects rows of helpless captives. Instead, Josephine speaks into a stolen radio, coordinating prisoners through coded announcements and sympathetic facility workers.
+
+Josephine is beside the captives.
 
 The reunion between Claire and Josephine is brief because the purge countdown has begun.
 
