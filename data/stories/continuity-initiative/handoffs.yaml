@@ -170,7 +170,7 @@ deliveries:
   fallback_text: >-
     Claire and Daniel obtain enough evidence to expose the conspiracy, leaving the evidence in hand. It is ready to
     transmit, but sending proof will reveal their position.
-  cue_text: In the command levels, Claire notices the copied files close at hand, yet using them could expose her and Daniel.
+  cue_text: The copied files are close at hand. Claire can check the copied files. Sending them could expose her and Daniel.
 - fact_id: diana_office_required_for_broadcast
   scene_id: 2C
   source_kind: message
