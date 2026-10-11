@@ -67,6 +67,10 @@ def test_josephines_encrypted_message_terms_no_longer_collide_with_ordinary_phon
     assert set(leak_term_to_knowledge.get("josephine's encrypted message", ())) == set()
     assert set(leak_term_to_knowledge.get("encrypted message from josephine", ())) == set()
     assert set(leak_term_to_knowledge.get("coded message", ())) == set()
+    assert set(leak_term_to_knowledge.get("rescue efforts", ())) == set()
+    assert set(leak_term_to_knowledge.get("security officer", ())) == set()
+    assert set(term_to_knowledge.get("rescue efforts", ())) == {"k_resolution_claire_rescue"}
+    assert set(term_to_knowledge.get("security officer", ())) == {"k_sl_2a_c_r1"}
 
 
 @pytest.mark.parametrize(
