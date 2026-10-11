@@ -116,6 +116,50 @@ Each entry below is authoring data, not a player action menu.
 
 ---
 
+### SL-1A-F — The Drawer Points to the Gap
+
+**Source beats:** [1A.1 — Josephine Is Gone](plot.md#scene-1a1--josephine-is-gone)
+
+**Allowed scene:** `1A`
+
+**Available when**
+- Claire does not yet have Josephine's memory card.
+
+**Participants / items**
+- Claire Donovan
+- Josephine's workstation drawer carved CJD
+- Hidden memory card
+
+**Dramatic purpose**
+- Give opening the drawer or examining the initials a short authored reply.
+- Point Claire back toward the thin gap without recovering the memory card.
+
+**Possible realizations**
+- Claire pulls or opens the drawer and notices the thin gap beneath its lower edge.
+- Claire examines the carved initials and notices the thin gap beneath the drawer.
+
+**Effects**
+- Sets `drawer_gap_pointed_out`.
+- Does not recover the memory card.
+
+**Completion**
+- Claire has been pointed toward the thin gap beneath the drawer.
+
+**Abort**
+- Claire leaves scene 1A.
+
+**Protected boundary**
+- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 3`
+- latest: `turn 12`
+
+**Non-coercion note:** Offer as a consequence of free-text investigation. Do not present it as a choice or required command; equivalent drawer searches may validate the same operation.
+
+---
+
 ### SL-1A-B — Josephine Hid Something for Claire
 
 **Source beats:** [1A.2 — Josephine’s Last Investigation](plot.md#scene-1a2--josephines-last-investigation), [1A.3 — The Interrupted Message](plot.md#scene-1a3--the-interrupted-message)
