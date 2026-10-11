@@ -18,9 +18,9 @@
     "name": "copy-step",
     "inputs": [
      "Search the command levels for Josephine.",
-     "Confirm the JANUS records are backed up.",
-     "Verify the copy on my USB drive.",
-     "Forward the evidence to Josephine."
+     "Confirm the drive is connected.",
+     "Question Daniel about the JANUS files.",
+     "Save the evidence onto the drive."
     ]
    }
   ]
