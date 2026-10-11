@@ -424,10 +424,6 @@ new_fact_ids:
   definition: Claire missed copying the development record bearing Daniel's name when time ran out.
   used_by_storylets: []
   used_by_transitions: []
-- id: evidence_gap_copy_check
-  definition: Claire missed checking the copied evidence against the original files when time ran out.
-  used_by_storylets: []
-  used_by_transitions: []
 - id: evidence_gap_marked_site_list
   definition: Claire missed copying Diana's marked site list when time ran out.
   used_by_storylets: []
