@@ -144,6 +144,14 @@ facts:
   purpose: Facility staff are visibly scrutinizing Claire’s inspector identity.
 - id: facility_collapse_escalating
   purpose: Preston's emergency deluge is visibly spreading through the outer access level toward the escape route.
+- id: evidence_gap_processing_numbers
+  purpose: Claire missed copying the full set of prisoner numbers from the processing line when time ran out.
+- id: evidence_gap_development_record
+  purpose: Claire missed copying the development record bearing Daniel's name when time ran out.
+- id: evidence_gap_copy_check
+  purpose: Claire missed checking the copied evidence against the original files when time ran out.
+- id: evidence_gap_marked_site_list
+  purpose: Claire missed copying Diana's marked site list when time ran out.
 - id: facility_infiltration_needed
   purpose: Claire and Daniel understand that direct rescue or observation is insufficient
     and that controlled deeper access to the facility is necessary.
