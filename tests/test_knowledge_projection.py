@@ -57,11 +57,16 @@ def test_josephines_encrypted_message_terms_no_longer_collide_with_ordinary_phon
         }
         & term_to_knowledge.keys()
     )
-    assert set(term_to_knowledge.get("josephine's encrypted message", ())) == set()
+    assert set(term_to_knowledge.get("josephine's encrypted message", ())) == {"k_sl_2c_d_r1"}
     assert set(term_to_knowledge.get("her encrypted message", ())) == set()
-    assert set(term_to_knowledge.get("encrypted message from josephine", ())) == set()
+    assert set(term_to_knowledge.get("encrypted message from josephine", ())) == {"k_sl_2c_d_r1"}
     assert set(term_to_knowledge.get("josephine's encrypted note", ())) == set()
-    assert set(term_to_knowledge.get("coded message", ())) == set()
+    assert set(term_to_knowledge.get("coded message", ())) == {"k_sl_2c_d_r1", "k_sl_2c_d_r2"}
+
+    leak_term_to_knowledge = PACKAGE.knowledge_indexes.leak_term_to_knowledge
+    assert set(leak_term_to_knowledge.get("josephine's encrypted message", ())) == set()
+    assert set(leak_term_to_knowledge.get("encrypted message from josephine", ())) == set()
+    assert set(leak_term_to_knowledge.get("coded message", ())) == set()
 
 
 @pytest.mark.parametrize(
