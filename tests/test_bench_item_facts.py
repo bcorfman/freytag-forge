@@ -1495,10 +1495,10 @@ def test_echo_keeps_authored_place_text(monkeypatch):
     monkeypatch.setattr(CloudflareTurnProvider, "_request", lambda _provider, payload: calls.append(payload))
     provider = _seeded_provider()
     facts, issues = provider.apply_item_facts(
-        {"Claire's laptop": {"place": "Claire's truck"}}, player_input="Look at my laptop."
+        {"Claire's laptop": {"place": "passenger seat"}}, player_input="Look at my laptop."
     )
     assert not issues
-    assert facts["Claire's laptop"]["place"] == "Claire's truck"
+    assert facts["Claire's laptop"]["place"] == "on the passenger seat of Claire's truck"
     assert calls == []
 
 
