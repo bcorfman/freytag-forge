@@ -153,6 +153,7 @@ items:
   - {closed: [shut], open: []}
   use_seated: true
   take_text: Claire picked up her laptop.
+  notice_text: Claire's laptop sat on the passenger seat.
 - id: josephine_drawer
   name: drawer
   fixed: true

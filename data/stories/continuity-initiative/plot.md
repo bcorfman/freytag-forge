@@ -85,7 +85,7 @@ item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workst
 item_placements:
   memory_card: {parent: josephine_drawer, under: true}
   josephine_phone: {parent: kitchen, text: on the kitchen floor}
-  claire_laptop: {parent: claire_truck, text: in Claire's truck outside the house}
+  claire_laptop: {parent: truck_passenger_seat, text: on the passenger seat of Claire's truck}
   truck_driver_seat: {parent: claire_truck}
   truck_passenger_seat: {parent: claire_truck}
   claire_truck: {parent: outside_house}
