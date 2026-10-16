@@ -1,0 +1,74 @@
+{
+ "name": "astra-guard-retry-probe",
+ "story_package": "data/stories/continuity-initiative",
+ "fixed_turns": 1,
+ "runtime": true,
+ "item_facts": {
+  "mode": "single_call",
+  "seed_from_package": true
+ },
+ "scripts": {
+  "1A": [
+   {
+    "name": "p1",
+    "inputs": [
+     "Look for the memory card Josephine hid."
+    ]
+   },
+   {
+    "name": "p2",
+    "inputs": [
+     "Search under the drawer for a hidden card."
+    ]
+   },
+   {
+    "name": "p3",
+    "inputs": [
+     "Read the coded note Josephine left."
+    ]
+   },
+   {
+    "name": "p4",
+    "inputs": [
+     "Decode Josephine's maintenance code."
+    ]
+   },
+   {
+    "name": "p5",
+    "inputs": [
+     "Look for a maintenance access route into the facility."
+    ]
+   },
+   {
+    "name": "p6",
+    "inputs": [
+     "Ask Daniel about Josephine's card."
+    ]
+   },
+   {
+    "name": "p7",
+    "inputs": [
+     "Check my phone for Josephine's last message."
+    ]
+   },
+   {
+    "name": "p8",
+    "inputs": [
+     "Search the workstation for anything Josephine hid."
+    ]
+   },
+   {
+    "name": "p9",
+    "inputs": [
+     "Look for Josephine's coded note in the kitchen."
+    ]
+   },
+   {
+    "name": "p10",
+    "inputs": [
+     "Search the bench for the card Josephine left."
+    ]
+   }
+  ]
+ }
+}
