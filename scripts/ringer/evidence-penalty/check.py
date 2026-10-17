@@ -39,7 +39,7 @@ expect = copy.deepcopy(old)
 for d in expect["deliveries"]:
     if d["fact_id"] == "evidence_ready_to_transmit":
         d["fallback_text"] = (
-            "Claire and Daniel obtain enough evidence to expose the conspiracy, leaving the evidence in hand. "
+            "Claire and Daniel have enough evidence to expose the conspiracy, leaving the evidence in hand. "
             "It is ready to transmit, but sending proof will reveal their position."
         )
         d.pop("costs", None)
