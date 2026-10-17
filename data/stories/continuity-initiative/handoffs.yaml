@@ -165,10 +165,10 @@ deliveries:
   source_kind: observation
   source_entity_id: claire
   must_convey:
-  - [Claire and Daniel obtain evidence, evidence in hand, Claire's evidence, they have the evidence, proof in hand, the gathered evidence]
+  - [Claire and Daniel have evidence, evidence in hand, Claire's evidence, they have the evidence, proof in hand, the gathered evidence]
   - [ready to transmit, transmit the evidence, send proof, ready for broadcast, send the evidence, broadcast the proof]
   fallback_text: >-
-    Claire and Daniel obtain enough evidence to expose the conspiracy, leaving the evidence in hand. It is ready to
+    Claire and Daniel have enough evidence to expose the conspiracy, leaving the evidence in hand. It is ready to
     transmit, but sending proof will reveal their position.
   cue_text: The copied files are close at hand. Claire can check the copied files. Sending them could expose her and Daniel.
 - fact_id: diana_office_required_for_broadcast

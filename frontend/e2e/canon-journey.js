@@ -15,6 +15,7 @@ export const scenePrompts = {
   "1A": [
     "Search the kitchen and the back door for concrete signs of what happened here - the overturned chair, the forced lock, her phone left on the floor.",
     "Search under the drawer in her workstation.",
+    "Read the remaining research fragments on Josephine's memory card.",
     "Read the files on Josephine's memory card.",
     "Play the damaged recording on Josephine's memory card.",
     "Hide what you found from the official asking questions about Josephine's work, then watch what they do at the gate as they leave.",
