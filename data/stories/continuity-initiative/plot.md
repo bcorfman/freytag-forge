@@ -81,7 +81,7 @@ location_id: castillo_home
 freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
 participant_ids: [claire, josephine]
-item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, claire_truck, josephine_workstation, back_door]
+item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, claire_truck, josephine_workstation, back_door, house_gate]
 item_placements:
   memory_card: {parent: josephine_drawer, under: true}
   josephine_phone: {parent: kitchen, text: on the kitchen floor}
@@ -91,6 +91,7 @@ item_placements:
   claire_truck: {parent: outside_house}
   josephine_workstation: {parent: kitchen}
   back_door: {parent: kitchen}
+  house_gate: {parent: outside_house, text: at the front of the house}
   josephine_drawer: {parent: josephine_workstation, part_of: true, text: in Josephine's workstation}
   workstation_chair: {parent: kitchen, text: at Josephine's workstation}
 entry_text: "Josephine's text came in a little after 4:00am, while Claire was finishing a late-night shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to drive to Josephine's house, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\n"
@@ -349,10 +350,11 @@ freytag_phase: rising_action
 objective: Enter the facility under false identities
 participant_ids: [claire, daniel]
 companions: [daniel]
-item_ids: [transit_card, hideout_servers, inspection_console]
+item_ids: [transit_card, hideout_servers, inspection_console, facility_gate]
 item_placements:
   hideout_servers: {parent: daniel_hideout}
   inspection_console: {parent: infrastructure_corridors}
+  facility_gate: {parent: facility_perimeter, text: at the facility perimeter}
 character_placements:
   claire: {parent: daniel_hideout}
   daniel: {parent: daniel_hideout}
