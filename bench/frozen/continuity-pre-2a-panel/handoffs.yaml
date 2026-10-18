@@ -1,0 +1,342 @@
+deliveries:
+- fact_id: continuity_initiative_known
+  scene_id: 1A
+  source_kind: message
+  source_entity_id: josephine
+  must_convey:
+  - [Josephine's memory card, Josephine's files, Josephine's notes, Josephine's card, memory card, research files]
+  - [Continuity Initiative, federal emergency program, Continuity program, federal Continuity program, Continuity project, population-selection program]
+  fallback_text: >-
+    Claire recovers Josephine's memory card from beneath the drawer and reads the files
+    on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to
+    choose who remains.
+  cue_text: "Claire's initials, CJD, are carved into a drawer of Josephine's workstation. The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for Claire's fingers."
+  costs:
+  - {op: assert, fact_id: memory_card_recovered, value: true}
+- fact_id: park_pursuit_resolved
+  scene_id: 1B
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [escaped through the storm-drain system, storm-drain system, secured service gate, escaped through the storm drains, storm drains, service gate]
+  - [park pursuit ended, tactical team lost their trail, pursuit ended, the pursuit was over, they lost the tactical team, the ambush was behind them]
+  fallback_text: >-
+    Claire and Daniel escaped through the storm-drain system, and Daniel unlocked the secured service gate.
+    The park pursuit ended behind them when the tactical team lost their trail.
+  cue_text: A tactical team is closing across the damaged park.
+- fact_id: transport_route_identified
+  scene_id: 1B
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [transit token, handwritten sequence, Josephine's dead drop, number sequence, Josephine's drop]
+  - [freight terminal, transport route, evacuation tunnels, freight yard, old freight yard, yard route]
+  fallback_text: >-
+    The transit token and handwritten sequence from Josephine's dead drop identify the transport route. They point Claire
+    toward the supposedly abandoned freight terminal and its evacuation tunnels.
+  cue_text: A transit token and a handwritten number sequence lie beside Josephine's photograph.
+- fact_id: daniel_identified
+  scene_id: 1B
+  source_kind: npc
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel Voss, Daniel, Josephine's photograph, Josephine's photo, photo of Josephine, picture of Josephine]
+  - [identified himself, person in Josephine's photograph, source in the photograph, Daniel introduced himself, the man in Josephine's photo, identified the man in the photo, admitted he was the one in Josephine's photo]
+  costs:
+  - {op: retract, fact_id: trust_daniel, value: true}
+  fallback_text: >-
+    The man identified himself as Daniel Voss, the person in Josephine's photograph. Claire finally knew the source
+    in the photograph had found her in the park.
+  cue_text: The man watching Claire waits near the service path. Josephine's photograph may be worth showing him.
+- fact_id: missing_may_be_alive
+  scene_id: 1B
+  source_kind: message
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel claims, Daniel says, Daniel's warning, Daniel's claim, Daniel maintains, Daniel's account]
+  - [missing are still alive, missing people are alive, captives are alive, the disappeared are alive, people were taken alive, living survivors]
+  fallback_text: >-
+    Daniel claims that the missing are still alive, though he refuses to explain how he knows. His warning gives Claire
+    reason to believe the disappeared people are captives rather than casualties.
+- fact_id: facility_proof
+  scene_id: 1C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [fresh tire tracks, humming air vents, heavy electrical service, recent tire tracks, working air vents, electrical load]
+  - [active facility, underground complex, site remains active, the terminal is operating, working facility, operation beneath the terminal]
+  fallback_text: >-
+    Fresh tire tracks, humming air vents, and heavy electrical service prove that the supposedly abandoned terminal hides
+    an active facility. The signs point to an underground complex beneath the loading docks.
+  cue_text: Fresh tire tracks cross the loading area. The air vents are still humming.
+- fact_id: captives_confirmed_alive
+  scene_id: 1C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [observation shaft, Claire sees, processing area, the observation shaft, saw the processing line, prisoner processing area]
+  - [sedated prisoners, captives are alive, prisoners alive, living prisoners, prisoners are alive, living captives]
+  fallback_text: >-
+    From the observation shaft, Claire sees sedated prisoners moving through the processing area. The captives are alive,
+    even if the view is too brief to confirm whether Josephine is among them. Time runs out before Claire can copy the full set of prisoner numbers from the processing line.
+  costs:
+  - {op: assert, fact_id: evidence_gap_processing_numbers, value: true}
+  cue_text: The observation shaft overlooks a processing line. Identification numbers are visible on the uniforms below.
+- fact_id: national_detention_network_known
+  scene_id: 1C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [logistics computer]
+  - [regional hub, detention network]
+  fallback_text: >-
+    The logistics computer shows Claire that Los Angeles is one regional hub. The detention network spans the country.
+  cue_text: A logistics computer hums by the service entrance. It may be worth reading.
+- fact_id: false_identities_ready
+  scene_id: 2A
+  source_kind: npc
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel creates false credentials, false credentials, technical inspectors, Daniel builds their credentials, inspector credentials, fake credentials]
+  - [false identities, inspection cover, inspectors' cover, technical-inspection cover, fake identities, inspector cover]
+  fallback_text: >-
+    Daniel creates false credentials presenting them as technical inspectors. Their inspection cover gives Claire and
+    Daniel the false identities they need to enter the facility.
+  cue_text: Daniel has laid out blank inspector forms beside the servers in the hideout.
+- fact_id: janus_evidence
+  scene_id: 2B
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [JANUS files, JANUS records, selection algorithm, JANUS archive, JANUS selection records, the selection files]
+  - [ranked every American, classification system, selected people, everyone was ranked, Americans were classified, the ranking system]
+  fallback_text: >-
+    Claire opens the JANUS files in the records archive. The JANUS selection algorithm ranked every American for
+    detention, leverage, or control.
+  cue_text: Selection files fill the archive terminals. Government and financial records sit open beside them.
+- fact_id: daniel_janus_role_known
+  scene_id: 2B
+  source_kind: message
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel admits, Daniel's confession, Daniel says, Daniel confessed, Daniel acknowledges it, Daniel's admission]
+  - [helped write JANUS, wrote the JANUS software, helped develop the AI, helped build JANUS, created the JANUS system, wrote part of JANUS]
+  costs:
+  - {op: retract, fact_id: trust_daniel, value: true}
+  - {op: assert, fact_id: evidence_gap_development_record, value: true}
+  fallback_text: >-
+    Daniel admits that he helped write JANUS, the software that selected people for detention. His confession confirms
+    that he helped develop the AI before learning what it would become. Time runs out before Claire can copy the development record bearing Daniel's name.
+  cue_text: Daniel waits beside the development records, ready to answer a question.
+- fact_id: daniel_claimed_reform_motive
+  scene_id: 2B
+  source_kind: message
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel says, Daniel's explanation, Daniel claims, Daniel's claim, Daniel explains, Daniel's account]
+  - [tried to destroy the project, expose the program, stop JANUS, wanted to bring down JANUS, tried to expose JANUS, break up the project]
+  fallback_text: >-
+    Daniel says he tried to destroy the project after he learned its purpose. His explanation is that he meant to expose
+    the program and stop JANUS from becoming a tool of political control.
+  cue_text: Daniel's earlier messages about the project remain open on the remote terminal.
+- fact_id: josephine_resistance_known
+  scene_id: 2B
+  source_kind: message
+  source_entity_id: josephine
+  must_convey:
+  - [Josephine's coded messages, Josephine's private notes, Josephine's resistance, Josephine's coded notes, her private messages, the resistance notes]
+  - [altering classifications, delaying transfers, sabotaging the facility, altered records, delayed transfers, resistance link]
+  fallback_text: >-
+    Josephine's coded messages and private notes show active sabotage and a small, hidden resistance link inside the
+    facility. It is altering classifications and delaying transfers.
+  cue_text: The medical terminal shows corrupted prisoner files and a warning message.
+- fact_id: purge_clock_started
+  scene_id: 2C
+  source_kind: broadcast
+  must_convey:
+  - [Preston's purge order, Preston orders, command orders, Preston's order, the purge command, Preston's command]
+  - [purge begins within hours, purge deadline, captives face killing, killing is due within hours, hours remain before the purge, the purge is imminent]
+  fallback_text: >-
+    Preston's purge order moves the transfers and killings onto a deadline. Command orders make clear that the purge
+    begins within hours, before the captives can be safely moved.
+  cue_text: Transfer orders sit open in the command levels. They may be worth checking.
+- fact_id: evidence_ready_to_transmit
+  scene_id: 2C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [Claire and Daniel have evidence, evidence in hand, Claire's evidence, they have the evidence, proof in hand, the gathered evidence]
+  - [ready to transmit, transmit the evidence, send proof, ready for broadcast, send the evidence, broadcast the proof]
+  fallback_text: >-
+    Claire and Daniel have enough evidence to expose the conspiracy, leaving the evidence in hand. It is ready to
+    transmit, but sending proof will reveal their position.
+  cue_text: The copied files are close at hand. Claire can check the copied files. Sending them could expose her and Daniel.
+- fact_id: diana_office_required_for_broadcast
+  scene_id: 2C
+  source_kind: message
+  source_entity_id: josephine
+  must_convey:
+  - [Josephine's encrypted message, Josephine's coded message, maintenance message, Josephine's note]
+  - [maintenance access route, maintenance path, local access route, route to Josephine]
+  - [Diana's secured office, Diana's office, secured office, Diana's locked office]
+  - [open the detention cells, open the cells, release the prisoners, open detention blocks]
+  - [broadcast the evidence, transmit the evidence, send the evidence, broadcast proof]
+  fallback_text: >-
+    Josephine's encrypted maintenance message marks a maintenance access route into her partly unsecured holding block
+    and identifies Diana's secured office as the manual point that can broadcast the evidence and open the detention
+    cells in the sealed sectors. Reaching the office before the purge closes the route will be dangerous.
+  cue_text: A maintenance report repeats a route marker that Josephine used in her private notes.
+- fact_id: josephine_reached
+  scene_id: 3A
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [Claire reaches Josephine, reunion with Josephine, Josephine is reached, Claire finds Josephine, they are reunited, Claire reaches her]
+  - [detention sector, holding blocks, Josephine's cell, prisoner block, detention holding block, the cell block]
+  fallback_text: >-
+    Claire reaches Josephine among the holding blocks in the detention sector. Their reunion is brief, but Josephine is
+    alive and ready to direct the rescue.
+  cue_text: Josephine speaks into a stolen radio beside the captives.
+- fact_id: military_override_codes_available
+  scene_id: 3A
+  source_kind: npc
+  source_entity_id: senior_official
+  must_convey:
+  - [framed official, senior official, imprisoned official, government prisoner]
+  - [emergency surface gates, surface gates, emergency gates]
+  - [authorization code, gate authorization, one-use authorization, override code]
+  - [expires, deadline, new authority, time limit]
+  fallback_text: >-
+    The senior official Preston framed gives Claire one-use authorization for the emergency surface gates. It will
+    expire when Preston activates his new authority, so it creates a narrow escape window rather than a solution.
+  cue_text: A prisoner with an official access seal watches the gate-status panel cycle toward expiry.
+- fact_id: detention_uprising_started
+  scene_id: 3A
+  source_kind: message
+  source_entity_id: josephine
+  must_convey:
+  - [Josephine triggers, Josephine organizes prisoners, coded announcements, Josephine sets it off, Josephine starts the disturbances, her coded announcements]
+  - [uprising begins, prisoners rise, detention uprising, the prisoners revolt, the uprising is underway, prisoners seize checkpoints]
+  fallback_text: >-
+    Josephine triggers coordinated disturbances through coded announcements while she organizes prisoners across the
+    detention sectors. The uprising begins as prisoners rise, disable cameras, and seize internal checkpoints.
+  cue_text: Josephine turns toward prisoners gathering at the checkpoints. Several cameras show no picture.
+- fact_id: relay_open
+  scene_id: 3B
+  source_kind: observation
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel holds the relay open, Daniel's relay, external communications relay, Daniel kept the relay open, Daniel held the relay open, Daniel leaves the relay open]
+  - [relay is open, relay open, broadcast connection, open communications relay, the connection stays open, relay remains open]
+  fallback_text: >-
+    Daniel reaches the external communications relay and disconnects it from JANUS. Daniel holds the relay open so the
+    broadcast connection can carry Josephine's evidence.
+  cue_text: The relay chamber lies beyond the broadcast controls. Its access panel shows fresh tool marks.
+- fact_id: human_security_control
+  scene_id: 3B
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [Claire overloads JANUS, conflicting emergencies, human operators, JANUS is overloaded, too many emergencies, security emergencies conflict]
+  - [human operators take control, human security control, people control security, humans take over security, operators control the corridors, manual security takes over]
+  fallback_text: >-
+    Claire overloads JANUS with conflicting emergencies until human operators take control. Human security control
+    replaces the system's predictions in the corridors.
+  cue_text: The cameras track Claire move by move. The inspection console in the infrastructure corridors can send false water-pressure alarms into empty service corridors.
+- fact_id: preston_abandoned_diana
+  scene_id: 3B
+  source_kind: message
+  source_entity_id: diana
+  must_convey:
+  - [Preston locks down Diana's office, Preston abandons Diana, Diana understands, Preston cuts Diana off, Diana learns he abandoned her, Preston seals her office]
+  - [was expendable, Diana is expendable, Preston left Diana, Diana was abandoned, Preston discarded Diana, he left her to die]
+  fallback_text: >-
+    Preston locks down Diana's office and abandons Diana while he transfers control of the national network. Diana
+    finally understands that she was expendable to him.
+  cue_text: The executive screen still carries a remote channel marked Preston. Security doors are sealing around the room.
+- fact_id: detention_locations_secured
+  scene_id: 3B
+  source_kind: message
+  source_entity_id: diana
+  must_convey:
+  - [Diana offers, Diana's location data, Diana offers the locations, Diana gives, Diana's site list, the locations Diana offers]
+  - [detention locations, every detention site, locations of every detention site, detention-site locations, the prison sites, all detention facilities]
+  fallback_text: >-
+    Diana offers the locations of every detention site in exchange for a chance to save herself. Her location data
+    gives Claire and Josephine the detention locations they need for the broadcast. Time runs out before Claire can copy Diana's marked site list.
+  costs:
+  - {op: assert, fact_id: evidence_gap_marked_site_list, value: true}
+  cue_text: A marked site list lies beside Diana's national network controls.
+- fact_id: daniel_confession_available
+  scene_id: 3B
+  source_kind: message
+  source_entity_id: daniel
+  must_convey:
+  - [Daniel's confession, Daniel admits, Daniel transmits, Daniel's admission, Daniel confesses, Daniel sends his confession]
+  - [helped create JANUS, role in creating JANUS, authenticate Josephine's evidence, helped build the AI, JANUS development role, his part in JANUS]
+  fallback_text: >-
+    Daniel transmits a confession before security can lock down the relay chamber. He admits his role in creating JANUS,
+    and the statement helps authenticate Josephine's evidence.
+  cue_text: A voice channel marked Daniel is queued beside the broadcast controls.
+- fact_id: truth_no_longer_containable
+  scene_id: 3C
+  source_kind: broadcast
+  must_convey:
+  - [national broadcast, evidence package]
+  - [Preston speaks over Josephine, Preston's voice over Josephine]
+  fallback_text: The national broadcast stays live while Preston speaks over Josephine.
+  cue_text: The national broadcast is live. Preston speaks over Josephine while her evidence package waits to be sent.
+- fact_id: diana_captured
+  scene_id: 3C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [Diana leaves the executive office, Diana is leaving the executive office]
+  - [Portable data case, data case]
+  fallback_text: Diana leaves the executive office with the Portable data case.
+  cue_text: Diana is leaving the executive office with the Portable data case in her hands.
+- fact_id: evacuation_route_open
+  scene_id: 3C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [water rises, rising water]
+  - [drainage pump controls, pump controls]
+  fallback_text: Water rises around the drainage pump controls.
+  cue_text: Water rises around the drainage pump controls.
+- fact_id: los_angeles_facility_lost
+  scene_id: 3C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [surface gates, emergency surface gates]
+  - [senior official's authorization, gate authorization]
+  fallback_text: The surface gates remain shut as the senior official's authorization nears expiry.
+  cue_text: The surface gates are shut above the waiting captives. The gate authorization is close to expiry.
+- fact_id: national_network_fragmenting
+  scene_id: 3C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [reports from other detention sites, detention site reports]
+  - [broadcast chamber, Josephine's broadcast]
+  fallback_text: Reports from other detention sites reach the broadcast chamber.
+  cue_text: Reports from other detention sites reach the broadcast chamber.
+- fact_id: community_rescue_efforts_begun
+  scene_id: 3C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [families of the missing, missing families]
+  - [ask, for word]
+  fallback_text: Families of the missing ask the broadcast chamber for word.
+  cue_text: Families of the missing ask the broadcast chamber for word.
+- fact_id: phase_two_conflict_plan_known
+  scene_id: 3C
+  source_kind: observation
+  source_entity_id: claire
+  must_convey:
+  - [recovered document, recovered file]
+  - [Preston's signal, Preston's last remote channel]
+  fallback_text: A recovered document remains closed while Preston's signal runs through his last remote channel.
+  cue_text: A recovered document remains closed. Preston's signal still runs through his last remote channel.
