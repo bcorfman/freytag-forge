@@ -175,7 +175,7 @@ deliveries:
     Preston expected Claire to seek Daniel.
     He left Josephine's evidence where she could find it and expose Daniel's hidden network.
     Corrupted files flicker on the medical terminal.
-  cue_text: Corrupted files flicker on the medical terminal.
+  cue_text: The medical terminal shows files you have not examined.
   costs: []
 - fact_id: purge_clock_started
   scene_id: 2C
