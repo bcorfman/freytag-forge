@@ -16,6 +16,7 @@ from three_c_probe import (
     CARRIED_LABEL,
     COMMAND_TURNS,
     DE_R1,
+    CLAIRE_PLACES,
     POST8_ATTEMPT_CAP,
     POST8_LABEL,
     POST8_REVEALS,
@@ -107,6 +108,19 @@ def check(out: Path, n: int, mode: str) -> list[str]:
         errors.append("source and plan must record the same semantic setting (on or off)")
     if start not in {"entry", "posta", "post8", "postc", "carried"} or plan_start != start:
         errors.append("source and plan must record the same start arm")
+    source_claire_place = source.get("claire_place")
+    plan_claire_place = plan.get("claire_place")
+    if source_claire_place is None and plan_claire_place is None:
+        claire_place = "chamber"
+    elif source_claire_place == plan_claire_place and source_claire_place in CLAIRE_PLACES[1:]:
+        claire_place = source_claire_place
+    else:
+        claire_place = source_claire_place or plan_claire_place
+        errors.append("source and plan must record the same valid non-default claire_place")
+    if claire_place != "chamber" and start != "postc":
+        errors.append("claire_place is only valid with postc start")
+    if start == "postc" and claire_place == "chamber" and (source_claire_place or plan_claire_place):
+        errors.append("default chamber artifacts must omit claire_place")
     if start == "carried":
         if source.get("start_label") != CARRIED_LABEL or plan.get("start_label") != CARRIED_LABEL:
             errors.append("carried start label is missing or incorrect")
@@ -267,6 +281,11 @@ def check(out: Path, n: int, mode: str) -> list[str]:
             errors.append("row semantic setting does not match source")
         if any(row.get("start") != start for row in rows):
             errors.append("row start does not match plan start")
+        if claire_place != "chamber":
+            if any(row.get("claire_place_start") != claire_place for row in rows):
+                errors.append("non-default rows must record Claire's requested starting parent")
+        elif any("claire_place_start" in row for row in rows):
+            errors.append("default chamber rows must omit claire_place_start")
         attempt_cap = (
             POSTA_ATTEMPT_CAP
             if start == "posta"
