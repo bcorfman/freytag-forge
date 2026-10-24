@@ -54,7 +54,7 @@ The story is built for a maximum of 120 accepted player turns. A scene should no
 |---|---:|---|
 | 1A | 13 | Search Josephine's house; form a theory; recover and interpret the card; evade a widening patrol search. |
 | 1B | 13 | Work the dead drop; decide what Daniel is; test the route; escape a closing park. |
-| 1C | 11 | Read the terminal as infrastructure; watch the captives; investigate the network; withdraw before the sweep. |
+| 1C | Choice closes at 5; recovery remains open | Inspect the terminal; observe the captives; choose copying the numbers or asking Daniel about the route; follow Daniel at greater risk if the window closes. |
 | 2A | 11 | Build a cover; rehearse it under scrutiny; exploit facility weaknesses; survive a second credential review. |
 | 2B | 15 | Gather JANUS evidence; confront Daniel; trace Josephine's sabotage; leave as an archive audit closes in. |
 | 2C | 16 | Receive Diana's offer; face the purge; live with the evidence-or-rescue conflict; learn Josephine's harder third path. |
@@ -245,7 +245,7 @@ Claire realizes Daniel retains access to government systems and may be more deep
 scene_id: 1C
 location_id: freight_terminal
 freytag_phase: rising_action
-objective: Confirm the facility and its purpose
+objective: Observe the transfer and choose what to secure
 participant_ids: [claire, daniel, josephine]
 companions: [daniel]
 item_ids: [transit_card, claire_truck, service_entrance, prisoner_number_record]
@@ -255,23 +255,25 @@ item_placements:
   claire_truck: {parent: freight_terminal}
   service_entrance: {parent: freight_terminal}
   prisoner_number_record: {parent: processing_line}
-entry_text: "Josephine's lead brought Claire and Daniel to a freight terminal that was supposed to be abandoned. Fresh tire tracks, humming air vents, and unusually heavy electrical service said otherwise. They kept to the shadow of the loading docks, looking for a way into whatever lay below.\n\n"
+entry_text: >-
+  Josephine's lead brought Claire and Daniel to the freight terminal.
+  It was supposed to be abandoned. Fresh tire tracks crossed the loading docks.
+  The air vents hummed. Daniel said, "Check the loading docks for signs of activity.
+  The observation shaft gives us a view below. Let's find out what is happening
+  before we try to get inside."
 transition_ids: [t_1c_2a]
 bridge_text:
   t_1c_2a: >-
     Claire and Daniel withdraw from the terminal to prepare a way inside.
 ---
 
-**Setting:** Industrial outskirts of Los Angeles and an underground Continuity Initiative installation
+**Setting:** The freight terminal, its loading docks, and the observation shaft above the processing line
 
 **Characters:**
 
 * Claire Donovan
 * Daniel Voss
-* Preston Whitlock, through surveillance footage
-* Diana Whitlock, through surveillance footage
-
-**Plot:** Claire and Daniel locate one of the secret facilities and discover that it is only one part of a nationwide network.
+**Plot:** Claire and Daniel investigate an active freight terminal. Daniel points Claire toward the observation shaft. Once she has studied the captives, he offers a choice: copy their numbers or ask him about the transfer route. If the transfer leaves first, he offers a riskier attempt through the service entrance.
 
 ### Scene 1C.1 — Following the Transport Route
 
@@ -281,19 +283,21 @@ Josephine’s lead brings Claire and Daniel to a supposedly abandoned freight te
 
 Fresh tire tracks, air vents, and unusually heavy electrical service confirm that the site remains active.
 
-Claire and Daniel search for a route into the service level without triggering security.
+Daniel points Claire toward the observation shaft. He asks her to study the people on the processing line before they try to enter.
 
 ### Scene 1C.2 — Proof of the Captives
 
-**Details:** observation shaft; sedated prisoners; processing area; identification numbers; missing-person reports; woman resembling Josephine; chance to copy the prisoner numbers
+**Details:** observation shaft; sedated prisoners; processing line; identification numbers; woman resembling Josephine; service entrance
 
-From an observation shaft, Claire sees rows of sedated prisoners being moved through a processing area. Their identification numbers correspond to missing-person reports stored in Josephine’s files.
+Through the observation shaft, Claire can study the sedated prisoners moving along the processing line. Studying them confirms that they are alive. If she looks for Josephine, she glimpses a woman who could be her. The woman's face slips from sight before Claire can be certain. The transfer is still moving.
 
-Claire can copy the visible prisoner numbers and match them to missing-person records. She can also ask Daniel about the transfer route or have him open the service entrance with the transit token.
+Daniel offers two ways to use the remaining time. Claire can copy the prisoner numbers for stronger proof. She can instead ask him about the transfer route. His help gives them a service approach, but costs Claire the chance to copy the full number set. There is time for one choice.
 
-She briefly sees a woman resembling Josephine among a group being transferred, but the view is obscured before she can confirm her identity.
+Copying the numbers produces the prisoner number record. Asking Daniel earns the service approach. Either choice gives them a reason to pull back and prepare their entry into the facility.
 
-Claire wants to enter immediately. Daniel stops her, arguing that a reckless rescue attempt would cause the prisoners to be relocated or killed.
+If the window closes first, the view down the observation shaft goes dark. Daniel offers to lead Claire through the service entrance at greater risk. His offer does not open the entrance, establish the route, or move Claire. Following him earns the service approach. Claire loses the number set. The sweep closes in. They then withdraw to prepare their entry.
+
+The closure alone grants no proof, confirmed sighting, copied numbers, route, or decision to infiltrate. Josephine's identity remains uncertain. Daniel says nothing about his past work or the wider conspiracy.
 
 ### Scene 1C.3 — Relocated
 
