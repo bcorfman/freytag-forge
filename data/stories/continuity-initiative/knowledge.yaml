@@ -147,6 +147,16 @@ facts:
 - id: patrol_return_pressure
   purpose: Observable signs indicate the federal patrol is likely to return or intensify
     scrutiny at Josephine's house.
+- id: patrol_on_scene
+  purpose: A federal emergency patrol has arrived at Josephine's house.
+- id: patrol_in_house
+  purpose: A patrol officer is inside Josephine's house.
+- id: patrol_departed
+  purpose: The federal emergency patrol has left Josephine's house.
+- id: card_challenged
+  purpose: A patrol officer saw Claire take Josephine's memory card and challenged her.
+- id: claire_marked_by_patrol
+  purpose: The patrol has Claire marked as someone to watch.
 - id: pursuit_closing_in
   purpose: The pursuit team is visibly closing in on Claire and Daniel in the park.
 - id: identity_scrutiny_visible

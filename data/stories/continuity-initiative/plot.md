@@ -80,7 +80,7 @@ scene_id: 1A
 location_id: castillo_home
 freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
-participant_ids: [claire, josephine]
+participant_ids: [claire, josephine, patrol_officer]
 item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, claire_truck, josephine_workstation, back_door, house_gate]
 item_placements:
   memory_card: {parent: josephine_drawer, under: true}
