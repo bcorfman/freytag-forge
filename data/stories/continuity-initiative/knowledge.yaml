@@ -49,14 +49,17 @@ facts:
     facility.
 - id: captives_confirmed_alive
   purpose: Claire has directly confirmed living captives inside the regional facility.
-- id: josephine_possible_sighting
-  purpose: Claire has an obscured, unconfirmed possible sighting of Josephine inside
-    the facility.
 - id: national_detention_network_known
   purpose: Claire knows the Los Angeles site is part of a national detention network.
 - id: architects_strategy_known
-  purpose: Claire knows Preston and Diana intend to leverage the manufactured
-    catastrophe for political reconstruction/control.
+  purpose: Claire knows Preston and Diana intend to leverage the manufactured catastrophe for political reconstruction/control.
+- id: processing_numbers_copied
+  purpose: Claire copied the visible prisoner numbers from the processing line.
+- id: transfer_window_missed
+  purpose: The transfer window closed before Claire resolved the incident.
+- id: josephine_possible_sighting
+  purpose: Claire has an obscured, unconfirmed possible sighting of Josephine inside
+    the facility.
 - id: daniel_prepared_before_event
   purpose: Claire knows Daniel prepared for the disappearance before it occurred.
 - id: restricted_corridor_access
@@ -140,8 +143,6 @@ facts:
     scrutiny at Josephine's house.
 - id: pursuit_closing_in
   purpose: The pursuit team is visibly closing in on Claire and Daniel in the park.
-- id: terminal_security_escalating
-  purpose: Security around the terminal is visibly escalating.
 - id: identity_scrutiny_visible
   purpose: Facility staff are visibly scrutinizing Claire’s inspector identity.
 - id: facility_collapse_escalating
@@ -214,7 +215,7 @@ facts:
 - id: park_lockdown_spreading
   purpose: Emergency teams are closing the park's paths and service exits around Claire and Daniel.
 - id: terminal_sweep_closing
-  purpose: Security teams are beginning a methodical sweep of the terminal's service levels.
+  purpose: The terminal sweep is reaching the upper level.
 - id: inspector_cover_under_review
   purpose: The facility is checking Claire and Daniel's inspection cover closely enough that a second mistake will expose them.
 - id: archive_security_sweep
@@ -864,46 +865,12 @@ knowledge:
     priority: 0
   delivery_text: >-
     Claire finds electrical load, fresh air from the vents, and signs of recent work. The freight terminal is still running. The observation shaft overlooks the processing line. Claire can read the identification numbers on the uniforms below.
-- id: k_sl_1c_a_r2
-  statement: 'Josephine’s transit token opens a service entrance beneath the terminal, confirming an active facility below. The service schematic marks a dry maintenance ascent that joins the drainage spine, too exposed to use now but worth remembering.'
-  earn_when: uses the transit token at the service entrance
-  action_evidence:
-  - [use, scan, insert, try, open, unlock]
-  - [transit token, token]
-  - [service entrance, service door, entrance below the terminal]
-  entity_ids: []
-  aliases:
-  - facility proof
-  - service level access known
-  audience:
-    kind: public
-    player_visible: true
-  available_in_scenes:
-  - 1C
-  requires: []
-  establishes:
-  - op: assert
-    fact_id: facility_proof
-    value: true
-  - op: assert
-    fact_id: service_level_access_known
-    value: true
-  source:
-    kind: storylet_realization
-    storylet_id: SL-1C-A
-    realization_id: SL-1C-A-R2
-  relevance:
-    entity_ids: []
-    priority: 0
-  delivery_text: >-
-    The transit token opens a service entrance to an active facility below. A service map shows a dry maintenance climb to the drainage spine. Claire sees that route is too exposed to use now. The observation shaft overlooks the processing line. Claire can read the identification numbers on the uniforms below.
 - id: k_sl_1c_b_r1
   statement: 'From the processing area, Claire matches sedated prisoners to missing-person records and knows they are alive.'
-  earn_when: compares the prisoners with missing-person records or reads, examines, records, copies, photographs, captures, writes down, or logs the identification numbers on the prisoners' uniforms
+  earn_when: studies the prisoners and watches the shaft view
   action_evidence:
-  - [compare, match, cross-check, check, read, examine, inspect, observe, look at, record, copy, photograph, capture, write down, log]
-  - [prisoners, captives, people in the processing area, uniforms, uniform, workers' uniforms, identification numbers, ID numbers]
-  - [missing-person records, missing people records, missing records, records, identification numbers, ID numbers, numbers]
+  - [study, watch, observe, look at, inspect, examine]
+  - [prisoners, captives, people in the processing area, processing line, shaft view, observation shaft]
   entity_ids: []
   aliases:
   - captives confirmed alive
@@ -927,12 +894,12 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    Claire matches sedated prisoners in the processing area to missing-person records. They are alive. The logistics computer waits beside the service entrance.
+    Claire studies the sedated prisoners through the observation shaft. They are alive.
 - id: k_sl_1c_b_r2
   statement: 'Claire sees sedated captives alive in the processing line and glimpses a woman who could be Josephine before the view vanishes.'
-  earn_when: searches the processing line for Josephine
+  earn_when: watches the processing line for Josephine
   action_evidence:
-  - [look for, search for, scan for, find, search, look, check]
+  - [watch, observe, look at, study, inspect, examine]
   - [Josephine, woman who looks like Josephine]
   - [processing line, processing area, observation shaft]
   entity_ids: []
@@ -962,21 +929,21 @@ knowledge:
     entity_ids: []
     priority: 0
   delivery_text: >-
-    Claire sees sedated captives alive in the processing line. She glimpses a woman who could be Josephine. Then the view vanishes. The logistics computer waits beside the service entrance.
-- id: k_sl_1c_c_r1
-  statement: 'A logistics computer shows that Los Angeles is only a regional hub in a detention network spanning the country.'
-  earn_when: reads, accesses, or uses the logistics computer
+    Claire watches the sedated captives in the processing line. She glimpses a woman who could be Josephine. Then the view vanishes.
+- id: k_sl_1c_c_copy_numbers
+  statement: Claire copies the visible prisoner numbers and matches them to missing-person records.
+  earn_when: copies the prisoner numbers
   action_evidence:
-  - [read, search, inspect, check, access, use, open, activate, examine, look at]
-  - [logistics computer, terminal computer, computer]
-  entity_ids: []
-  aliases:
-  - national detention network known
-  audience:
-    kind: public
-    player_visible: true
-  available_in_scenes:
-  - 1C
+  - [copy, write down, record, photograph]
+  - [prisoner numbers, identification numbers, numbers]
+  entity_ids: [prisoner_number_record]
+  aliases: [copy the prisoner numbers]
+  leak_terms: []
+  audience: {kind: public, player_visible: true}
+  must_convey:
+  - [prisoner numbers, identification numbers]
+  - [missing-person records, missing records]
+  available_in_scenes: [1C]
   requires:
   - fact_id: facility_proof
     equals: true
@@ -984,31 +951,27 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: national_detention_network_known
+    fact_id: processing_numbers_copied
     value: true
-  source:
-    kind: storylet_realization
-    storylet_id: SL-1C-C
-    realization_id: SL-1C-C-R1
-  relevance:
-    entity_ids: []
-    priority: 0
-  delivery_text: >-
-    The logistics computer shows Claire that Los Angeles is one regional hub. The detention network spans the country.
-- id: k_sl_1c_c_r2
-  statement: 'A recording of Preston and Diana reveals they engineered the crisis to rule as its promised solution.'
-  earn_when: plays the recording of Preston and Diana
+  - op: assert
+    fact_id: facility_infiltration_needed
+    value: true
+  source: {kind: storylet_realization, storylet_id: SL-1C-C, realization_id: SL-1C-C-R1}
+  relevance: {entity_ids: [], priority: 0}
+  delivery_text: Claire copies the visible prisoner numbers and matches them to missing-person records.
+- id: k_sl_1c_c_secure_route
+  statement: Daniel explains the transfer route and opens the service entrance with the transit token.
+  earn_when: asks Daniel about the transfer route or opens the service entrance with the transit token
   action_evidence:
-  - [play, listen to, open]
-  - [recording of Preston and Diana, Preston and Diana recording, recording]
-  entity_ids: [diana]
-  aliases:
-  - architects strategy known
-  audience:
-    kind: public
-    player_visible: true
-  available_in_scenes:
-  - 1C
+  - [ask, talk to, question, open, unlock, use]
+  - [Daniel, transfer route, service entrance, transit token]
+  aliases: [ask Daniel about the transfer route]
+  leak_terms: []
+  audience: {kind: public, player_visible: true}
+  must_convey:
+  - [Daniel, Daniel's help]
+  - [transfer route, service entrance]
+  available_in_scenes: [1C]
   requires:
   - fact_id: facility_proof
     equals: true
@@ -1016,17 +979,52 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: architects_strategy_known
+    fact_id: service_level_access_known
     value: true
-  source:
-    kind: storylet_realization
-    storylet_id: SL-1C-C
-    realization_id: SL-1C-C-R2
-  relevance:
-    entity_ids: []
-    priority: 0
-  delivery_text: >-
-    A recording shows that Preston and Diana made the crisis. They plan to rule as its promised solution.
+  - op: assert
+    fact_id: evidence_gap_processing_numbers
+    value: true
+  - op: assert
+    fact_id: facility_infiltration_needed
+    value: true
+  - op: assert
+    fact_id: trust_daniel
+    value: true
+  source: {kind: storylet_realization, storylet_id: SL-1C-C, realization_id: SL-1C-C-R2}
+  relevance: {entity_ids: [daniel, service_entrance], priority: 0}
+  delivery_text: Daniel explains the transfer route and opens the service entrance with the transit token.
+- id: k_sl_1c_d_r1
+  statement: Daniel leads Claire through the service entrance while the sweep closes in.
+  earn_when: follows Daniel through the service entrance as the sweep closes in
+  action_evidence:
+  - [follow, enter, use, open, move through]
+  - [Daniel, service entrance, service level, sweep]
+  aliases: [follow Daniel through the service entrance]
+  leak_terms: []
+  audience: {kind: public, player_visible: true}
+  must_convey:
+  - [Daniel leads, follow Daniel]
+  - [service entrance, service level]
+  available_in_scenes: [1C]
+  establishes:
+  - op: assert
+    fact_id: service_level_access_known
+    value: true
+  - op: assert
+    fact_id: evidence_gap_processing_numbers
+    value: true
+  - op: assert
+    fact_id: facility_infiltration_needed
+    value: true
+  - op: assert
+    fact_id: trust_daniel
+    value: true
+  - op: assert
+    fact_id: terminal_sweep_closing
+    value: true
+  source: {kind: storylet_realization, storylet_id: SL-1C-D, realization_id: SL-1C-D-R1}
+  relevance: {entity_ids: [daniel, service_entrance], priority: 0}
+  delivery_text: Daniel leads Claire through the service entrance while the sweep closes in.
 - id: k_sl_2a_a_r1
   statement: 'Claire finds years of leaked code, emergency supplies, and Continuity files in Daniel’s fortified hideout.'
   earn_when: reviews, reads, or studies Continuity Initiative documents, Daniel's documents, or documents in Daniel's hideout
