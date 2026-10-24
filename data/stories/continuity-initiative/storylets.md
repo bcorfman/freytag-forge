@@ -482,18 +482,14 @@ Each entry below is authoring data, not a player action menu.
 
 **Possible realizations**
 - Claire compares declared abandonment with electrical load, ventilation, and recent infrastructure work.
-- The transit token opens access that should not exist at a dead facility.
-- Claire maps a dry maintenance ascent into the drainage spine, then leaves it alone because it is too exposed to use now.
 - Daniel supplies operational context while Claire supplies infrastructure and operations analysis.
 
 **Effects**
 - May set `facility_proof`.
 - May reveal evidence of continuing facility activity.
-- May establish safe service-level access.
-- May set `facility_infiltration_needed` when the main installation cannot be reached safely from the service level.
 
 **Completion**
-- Claire and Daniel have a credible route into the service level.
+- Claire and Daniel have proof that the terminal is active.
 
 **Abort**
 - The facility becomes openly alerted and the subtle-entry situation ends.
@@ -531,17 +527,15 @@ Each entry below is authoring data, not a player action menu.
 - Intensify Claire’s rescue impulse while preserving uncertainty about Josephine.
 
 **Possible realizations**
-- Claire matches prisoner identifiers to missing-person records.
-- She sees a woman who might be Josephine but cannot obtain certainty.
+- Claire studies the prisoners through the observation shaft.
+- She watches a woman who might be Josephine but cannot obtain certainty.
 - Daniel physically or verbally stops an impulsive move into the processing area.
 - Claire can resent Daniel’s restraint even if it is strategically sound.
 
 **Effects**
 - May set `captives_confirmed_alive`.
 - May make rescue more urgent.
-- May change `trust_daniel`.
 - May set `josephine_possible_sighting` without confirming Josephine's location.
-- May set `facility_infiltration_needed` when an impulsive rescue would endanger or relocate the captives.
 
 **Completion**
 - Claire accepts that living captives are being held here.
@@ -559,53 +553,85 @@ Each entry below is authoring data, not a player action menu.
 
 ---
 
-### SL-1C-C — A Regional Hub, Not the Prison
+### SL-1C-C — The Transfer Window
 
-**Source beats:** [1C.3 — The Nationwide Network](plot.md#scene-1c3--the-nationwide-network), [1C.4 — The Architects Revealed](plot.md#scene-1c4--the-architects-revealed)
+**Source beats:** [1C.2 — Proof of the Captives](plot.md#scene-1c2--proof-of-the-captives)
 
 **Allowed scene:** `1C`
 
 **Available when**
 - The active facility and living captives have been credibly confirmed.
-- Daniel can access the logistics computer or equivalent authored records.
-- Claire knows captives are present but does not yet know the operation’s scale.
+- Claire knows captives are present.
 
 **Participants / items**
 - Claire Donovan
 - Daniel Voss
-- Preston Whitlock through recorded conference material
-- Diana Whitlock through recorded conference material
-- Logistics records / recorded conference
+- Prisoner number record
+- Service entrance
 
 **Dramatic purpose**
-- Deliver the scene’s scale reversal in stages: regional facility → national network → deliberate political strategy.
-- Allow the player to absorb operational and ideological evidence separately.
+- Force a meaningful choice while the transfer window remains open.
 
 **Possible realizations**
-- Logistics categories reveal why different people were selected.
-- Claire focuses on Josephine’s category before recognizing the national pattern.
-- The Preston/Diana recording clarifies the reconstruction strategy.
-- Daniel’s reactions can create additional suspicion without disclosing his later confession.
+- Claire copies the visible prisoner numbers and matches them to missing-person records.
+- Claire asks Daniel about the transfer route or has him open the service entrance with the transit token.
 
 **Effects**
-- May set `national_detention_network_known`.
-- May reveal the selection categories.
-- May set `architects_strategy_known`.
-- May convey the conspiracy's national scope.
-- May establish `facility_infiltration_needed` once Claire understands that observation or a direct local rescue is insufficient.
+- The copy outcome establishes `processing_numbers_copied` and `facility_infiltration_needed`.
+- The route outcome establishes `service_level_access_known`, `evidence_gap_processing_numbers`, `facility_infiltration_needed`, and `trust_daniel`.
 
 **Completion**
-- Claire understands that the disappearances were engineered to remove, classify, and later leverage people at national scale.
+- Claire has chosen proof or a route into the facility.
 
 **Abort**
-- Required records become inaccessible and no declared fallback remains; use dependency/game-break handling rather than silently rewriting the plot.
+- The transfer window closes.
 
 **Protected boundary**
-- JANUS itself, Claire-as-bait, Daniel’s development role, and Josephine’s resistance network remain protected for Scene 2B.
+- The national network and the architects’ strategy remain for a later scene.
 
 **Pacing window**
 - earliest: `turn 0`
 - target: `turn 9`
+- latest: `turn 10`
+
+---
+
+### SL-1C-D — The Sweep Closes In
+
+**Source beats:** [1C.2 — Proof of the Captives](plot.md#scene-1c2--proof-of-the-captives)
+
+**Allowed scene:** `1C`
+
+**Available when**
+- The transfer window has been missed.
+
+**Participants / items**
+- Claire Donovan
+- Daniel Voss
+- Service entrance
+
+**Dramatic purpose**
+- Turn the missed window into a costly final chance to enter.
+
+**Possible realizations**
+- Daniel leads Claire through the service entrance while the sweep closes in.
+
+**Effects**
+- Reuses the secure-route outcome.
+- Establishes `terminal_sweep_closing` as the recovery cost.
+
+**Completion**
+- Claire reaches the next scene.
+
+**Abort**
+- Claire leaves the scene.
+
+**Protected boundary**
+- The national network and the architects’ strategy remain undisclosed.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 6`
 - latest: `turn 10`
 
 ---
