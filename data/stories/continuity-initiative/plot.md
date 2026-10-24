@@ -156,9 +156,9 @@ This becomes the story’s **inciting incident**. Claire realizes Josephine’s 
 
 **Details:** federal emergency patrol; welfare-check officers; Josephine’s office search; Josephine's memory card; marked front gate; reflective tape
 
-An emergency patrol arrives at Josephine's home unusually quickly. The officers conduct a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. They do not open the drawer, so the card remains undiscovered; they discover and confiscate nothing.
+An emergency patrol arrives at Josephine's home unusually quickly. The officers conduct a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. They do not open the drawer. If Claire has not taken the card, or takes it out of their sight, they find nothing. If she takes it while an officer is watching, the officer challenges her, and the patrol's suspicion follows her out of the house.
 
-Claire conceals the memory card and pretends to know nothing. After the patrol leaves, she notices that one officer has quietly marked the front gate with a strip of reflective tape.
+After the patrol leaves, Claire notices that one officer has quietly marked the front gate with a strip of reflective tape.
 
 She understands that the authorities intend to return.
 
