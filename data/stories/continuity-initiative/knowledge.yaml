@@ -61,6 +61,8 @@ facts:
   purpose: Claire used the known service approach in the supervisor confrontation.
 - id: transfer_window_missed
   purpose: The transfer window closed before Claire resolved the incident.
+- id: daniel_urges_retreat
+  purpose: Daniel urged Claire to take the service entrance before the sweep closed in.
 - id: josephine_possible_sighting
   purpose: Claire has an obscured, unconfirmed possible sighting of Josephine inside
     the facility.
