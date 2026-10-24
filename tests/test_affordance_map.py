@@ -199,7 +199,6 @@ def test_whole_package_findings_match_recorded_gaps():
             "josephine_phone",
             "josephine_photograph",
             "daniel_hideout",
-            "service_entrance",
             "transit_card",
         )
     ]
