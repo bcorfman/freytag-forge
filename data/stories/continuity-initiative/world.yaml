@@ -359,6 +359,8 @@ facts:
 - daniel_prepared_before_event
 - restricted_corridor_access
 - diana_observing_infiltrators
+- processing_numbers_used_in_confrontation
+- service_route_used_in_confrontation
 - claire_deliberately_left_behind
 - claire_was_bait
 - daniel_janus_role_known
