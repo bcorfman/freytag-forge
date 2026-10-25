@@ -577,8 +577,8 @@ def test_reply_moving_a_seated_claire_is_kept():
     )
 
     assert issues == []
-    assert facts["Claire"]["place"] == "Claire's truck"
-    assert world_for(PACKAGE, provider.state.facts).parent("claire") == "claire_truck"
+    assert facts["Claire"]["place"] == "driver's seat"
+    assert world_for(PACKAGE, provider.state.facts).parent("claire") == "truck_driver_seat"
 
 
 def test_self_named_place_is_a_no_op():
