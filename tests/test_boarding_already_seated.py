@@ -52,8 +52,8 @@ def test_repeated_boarding_is_consumed_without_repeating_entry(command: str) -> 
 
     result = board_vehicle(world, PACKAGE, command, boards, lambda *_: True)
 
-    assert result.command == "Claire Donovan is already in the driver's seat."
-    assert result.steps == ("Claire Donovan is already in the driver's seat.",)
+    assert result.command == "Claire is already in the driver's seat."
+    assert result.steps == ("Claire is already in the driver's seat.",)
     assert result.command_consumed is True
     assert result.issues == ()
     assert asked == [(command, "Claire's truck")]
@@ -118,6 +118,8 @@ def test_boarding_a_different_visible_vehicle_keeps_normal_path() -> None:
 
 def test_synthetic_story_uses_its_vehicle_name_for_repeated_boarding() -> None:
     package = _synthetic_package()
+    protagonist = package.world.npcs[0].model_copy(update={"name": "Ariadne Longname", "aliases": ("Ari",)})
+    package = package.model_copy(update={"world": package.world.model_copy(update={"npcs": (protagonist,)})})
     state = RuntimeState.bootstrap(package)
     world = world_for(package, state.facts)
     assert world.move("hero", "driver_seat").ok
@@ -198,7 +200,7 @@ def test_boarding_sequence_uses_engine_text_for_both_turns(monkeypatch: pytest.M
     assert first.narration.startswith(
         "Claire sat down in the driver's seat. Claire's laptop sat on the passenger seat."
     )
-    assert second.narration == "Claire Donovan is already in the driver's seat."
+    assert second.narration == "Claire is already in the driver's seat."
     assert world.parent("claire") == "truck_driver_seat"
     assert world.parent("claire_laptop") == "truck_passenger_seat"
     assert calls == []
