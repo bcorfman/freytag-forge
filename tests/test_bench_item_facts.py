@@ -569,8 +569,8 @@ def test_owner_possessive_name_resolves(monkeypatch):
 def test_reply_moving_a_seated_claire_is_kept():
     provider = _seeded_provider()
     world = world_for(PACKAGE, provider.state.facts)
-    assert world.move("claire", "kitchen").ok
-    assert world.move("claire", "workstation_chair").ok
+    assert world.move("claire", "outside_house").ok
+    assert world.move("claire", "truck_driver_seat").ok
 
     facts, issues = provider.apply_item_facts(
         {"Claire": {"place": "Claire's truck"}}, player_input="Go out to the truck."
