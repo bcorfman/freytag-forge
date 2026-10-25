@@ -333,7 +333,7 @@ knowledge:
   action_evidence:
   - [look, search, inspect, check]
   - [under, beneath, underside, gap, lower edge, bottom edge]
-  - [drawer, CJD, workstation, "drawer's", the gap, that gap]
+  - [drawer, CJD, workstation, "drawer's"]
   entity_ids: [claire, josephine, memory_card, josephine_drawer]
   aliases:
   - memory card recovered
@@ -379,7 +379,7 @@ knowledge:
   action_evidence:
   - [look, search, inspect, check]
   - [under, beneath, underside, gap, lower edge, bottom edge]
-  - [drawer, CJD, workstation, "drawer's", the gap, that gap]
+  - [drawer, CJD, workstation, "drawer's"]
   entity_ids: [claire, josephine, memory_card, josephine_drawer]
   aliases:
   - memory card recovered in sight of the patrol
