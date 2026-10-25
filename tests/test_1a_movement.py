@@ -82,6 +82,9 @@ def test_location_aliases_resolve() -> None:
     assert world.resolve("driveway") == "outside_house"
     assert world.resolve("outside") == "outside_house"
     assert world.resolve("inside") == "castillo_home"
+    assert world.resolve("the living room") == "castillo_home"
+    assert world.resolve("the front room") == "castillo_home"
+    assert world.resolve("the hallway") == "castillo_home"
 
 
 def test_scene_entry_bootstraps_claire_in_the_house_and_connections_load() -> None:

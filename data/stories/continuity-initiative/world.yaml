@@ -10,7 +10,7 @@ kinds:
 locations:
 - id: castillo_home
   name: Josephine's house
-  aliases: [Josephine's home, the house, inside, indoors]
+  aliases: [Josephine's home, the house, inside, indoors, the living room, the front room, the hallway]
 - id: kitchen
   name: kitchen
   parent: castillo_home
