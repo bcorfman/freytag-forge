@@ -155,6 +155,8 @@ facts:
   purpose: The federal emergency patrol has left Josephine's house.
 - id: card_challenged
   purpose: A patrol officer saw Claire take Josephine's memory card and challenged her.
+- id: officer_demanded_card
+  purpose: The officer has demanded the card from Claire.
 - id: claire_marked_by_patrol
   purpose: The patrol has Claire marked as someone to watch.
 - id: pursuit_closing_in

@@ -101,6 +101,7 @@ Each entry below is authoring data, not a player action menu.
 **Effects**
 - May set `memory_card_recovered` when Claire finds the card.
 - May set `card_challenged` and `claire_marked_by_patrol` when an officer sees Claire take the card.
+- The officer then demands the card (`officer_demanded_card`), and the departure line acknowledges the demand; custody remains the player's choice.
 
 **Completion**
 - Claire has Josephine's memory card.
