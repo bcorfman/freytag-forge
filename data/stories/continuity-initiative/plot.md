@@ -80,7 +80,7 @@ scene_id: 1A
 location_id: castillo_home
 freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
-participant_ids: [claire, josephine]
+participant_ids: [claire, josephine, patrol_officer]
 item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, claire_truck, josephine_workstation, back_door, house_gate]
 item_placements:
   memory_card: {parent: josephine_drawer, under: true}
@@ -94,7 +94,7 @@ item_placements:
   house_gate: {parent: outside_house, text: at the front of the house}
   josephine_drawer: {parent: josephine_workstation, part_of: true, text: in Josephine's workstation}
   workstation_chair: {parent: kitchen, text: at Josephine's workstation}
-entry_text: "Josephine's text came in a little after 4:00am, while Claire was finishing a late-night shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to drive to Josephine's house, but police cars, ambulances, and blocked intersections turned the drive into an ordeal.\n\n"
+entry_text: "Josephine's text came in a little after 4:00am, while Claire was finishing a late-night shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to drive to Josephine's house, but police cars, ambulances, and blocked intersections turned the drive into an ordeal. She found the back door forced and let herself in.\n\n"
 transition_ids: [t_1a_1b]
 bridge_text:
   t_1a_1b: >-
@@ -156,9 +156,9 @@ This becomes the story’s **inciting incident**. Claire realizes Josephine’s 
 
 **Details:** federal emergency patrol; welfare-check officers; Josephine’s office search; Josephine's memory card; marked front gate; reflective tape
 
-An emergency patrol arrives at Josephine's home unusually quickly. The officers conduct a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. They do not open the drawer, so the card remains undiscovered; they discover and confiscate nothing.
+An emergency patrol arrives at Josephine's home unusually quickly. The officers conduct a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. They do not open the drawer. If Claire has not taken the card, or takes it out of their sight, they find nothing. If she takes it while an officer is watching, the officer challenges her, and the patrol's suspicion follows her out of the house.
 
-Claire conceals the memory card and pretends to know nothing. After the patrol leaves, she notices that one officer has quietly marked the front gate with a strip of reflective tape.
+After the patrol leaves, Claire notices that one officer has quietly marked the front gate with a strip of reflective tape.
 
 She understands that the authorities intend to return.
 

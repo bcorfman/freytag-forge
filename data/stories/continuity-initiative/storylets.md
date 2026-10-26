@@ -96,9 +96,12 @@ Each entry below is authoring data, not a player action menu.
 
 **Possible realizations**
 - Claire searches beneath the CJD drawer, finds Josephine's hidden memory card, and keeps it with her.
+- While a patrol officer is in the house, Claire finds the card in plain sight of the officer, who challenges her.
 
 **Effects**
 - May set `memory_card_recovered` when Claire finds the card.
+- May set `card_challenged` and `claire_marked_by_patrol` when an officer sees Claire take the card.
+- The officer then demands the card (`officer_demanded_card`), and the departure line acknowledges the demand; custody remains the player's choice.
 
 **Completion**
 - Claire has Josephine's memory card.

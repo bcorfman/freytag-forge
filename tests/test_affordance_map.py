@@ -194,7 +194,6 @@ def test_whole_package_findings_match_recorded_gaps():
     ] + [
         {"check": 3, "scene_id": "1C", "gate": "t_1c_2a:facility_infiltration_needed", "subject": subject}
         for subject in (
-            "castillo_home",
             "memory_card",
             "josephine_phone",
             "josephine_photograph",
@@ -260,7 +259,15 @@ def test_affordances_and_scene_location_include_aliases():
     assert scene["location"] == {
         "id": "castillo_home",
         "name": "Josephine's house",
-        "aliases": ["Josephine's home", "the house"],
+        "aliases": [
+            "Josephine's home",
+            "the house",
+            "inside",
+            "indoors",
+            "the living room",
+            "the front room",
+            "the hallway",
+        ],
     }
     assert all("aliases" in affordance for gate in scene["gates"] for affordance in gate["affordances"])
 
