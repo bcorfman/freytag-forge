@@ -197,21 +197,25 @@ bridge_text:
 
 **Plot:** Claire follows clues left by Josephine and discovers that the disappearances were coordinated through disguised emergency operations.
 
+**Hidden canon:** Josephine left a transit token, a handwritten number sequence and her photograph under the park bench. All three stay hidden until Claire searches beneath the bench. She retrieves them together and keeps them with her. Finding them does not identify the transport route or the man in the photograph.
+
 ### Scene 1B.1 — Josephine’s Dead Drop
 
 **Details:** ordinary park bench; damaged grounds; service path; checkpoints; emergency patrols
 
-Josephine’s files reference an ordinary park bench where she exchanged information with a confidential source. Claire travels there while avoiding checkpoints and emergency patrols. The bench could be nothing, or it could hold the only lead Josephine prepared for her.
+Josephine’s files reference an ordinary park bench where she exchanged information with a confidential source. Claire travels there while avoiding checkpoints and emergency patrols. The bench could be nothing, or it could hold the only lead Josephine prepared for her. Looking the bench over shows the shadowed space beneath it, deep enough for Claire to reach under.
+
+Claire searches beneath the park bench and retrieves Josephine's transit token, handwritten number sequence and photograph. She keeps all three with her. Comparing the token with the sequence identifies a freight route out of the city. Studying the photograph reveals that it shows the man watching her. Showing it to him gives him a reason to identify himself.
 
 The records suggest that the mass disappearance was preceded by years of secret tests.
 
 ### Scene 1B.2 — The Man Following Her
 
-**Details:** stranger in the park; abandoned service tunnels; emergency patrol; Daniel Voss; Josephine photograph; Continuity Initiative
+**Details:** stranger in the park; abandoned service tunnels; emergency patrol; Daniel Voss; Continuity Initiative
 
 Claire notices a man watching her from across the park. Believing the man works for the government, Claire attempts to escape through abandoned service tunnels beneath the park. If Claire speaks to him before he is identified, the man refuses to give his name and tells her to keep her voice down because patrols are nearby.
 
-The man watching Claire waits near the service path, close enough for Claire to show him Josephine's photograph.
+The man watching Claire waits near the service path. Once Claire has recovered Josephine's photograph, she can show it to him. She can also question him about Josephine.
 
 The man follows but saves Claire when an emergency patrol corners her. He identifies himself as Daniel Voss, the person in Josephine’s photograph.
 

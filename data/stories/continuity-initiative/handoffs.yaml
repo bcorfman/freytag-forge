@@ -29,25 +29,23 @@ deliveries:
   source_kind: observation
   source_entity_id: claire
   must_convey:
-  - [transit token, handwritten sequence, Josephine's dead drop, number sequence, Josephine's drop]
-  - [freight terminal, transport route, evacuation tunnels, freight yard, old freight yard, yard route]
+  - [transport route, freight route]
+  - [freight terminal, freight yard, old freight yard]
   fallback_text: >-
-    The transit token and handwritten sequence from Josephine's dead drop identify the transport route. They point Claire
-    toward the supposedly abandoned freight terminal and its evacuation tunnels.
-  cue_text: A transit token and a handwritten number sequence lie beside Josephine's photograph.
+    The transport route leads toward the supposedly abandoned freight terminal and its evacuation tunnels.
+  cue_text: Josephine's trail points past this park, if Claire can work out where.
 - fact_id: daniel_identified
   scene_id: 1B
   source_kind: npc
   source_entity_id: daniel
   must_convey:
-  - [Daniel Voss, Daniel, Josephine's photograph, Josephine's photo, photo of Josephine, picture of Josephine]
-  - [identified himself, person in Josephine's photograph, source in the photograph, Daniel introduced himself, the man in Josephine's photo, identified the man in the photo, admitted he was the one in Josephine's photo]
+  - [Daniel Voss, Daniel]
+  - [identified himself, introduced himself, says his name is, said his name was]
   costs:
   - {op: retract, fact_id: trust_daniel, value: true}
   fallback_text: >-
-    The man identified himself as Daniel Voss, the person in Josephine's photograph. Claire finally knew the source
-    in the photograph had found her in the park.
-  cue_text: The man watching Claire waits near the service path. Josephine's photograph may be worth showing him.
+    The man identified himself as Daniel Voss, Josephine's contact.
+  cue_text: The man watching Claire waits near the service path.
 - fact_id: missing_may_be_alive
   scene_id: 1B
   source_kind: message
