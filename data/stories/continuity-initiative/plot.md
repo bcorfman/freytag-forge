@@ -532,7 +532,12 @@ item_placements:
   transfer_carts: {parent: purge_chamber, text: at the other end of the command corridor}
 character_placements:
   diana: {parent: purge_chamber, text: standing between her guards in the command corridor}
-entry_text: "Guards closed the command corridor at both ends. Then a woman in an executive's suit walked between them, unhurried, a tablet under her arm. She looked at Daniel first. \"I wondered when you'd come back,\" said Diana Whitlock. \"Preston means to kill everyone below us, my people too. Help me remove him, and I will give you Josephine.\" Her tablet chimed. She read it and her face changed. \"The purge order. It starts within hours.\" Daniel looked at Claire, then said, \"Yes.\" The guards stood down, and Diana left to move against Preston. Claire still carried the copied JANUS files. Daniel said, \"There is no time to argue. The broadcast uplink is at one end of this corridor, and we can send the evidence now. The transfer carts are at the other end, and you can free a cart of captives before the guards react. Pick one, Claire.\"\n\n"
+entry_text: "Guards closed the command corridor at both ends. Then a woman in an executive's suit walked between them, unhurried, a tablet under her arm. She looked at Daniel first. \"I wondered when you'd come back,\" said Diana Whitlock. \"Preston means to kill everyone below us, my people too. Help me remove him, Daniel, and I will give you Josephine.\" Claire still carried the copied JANUS files.\n\n"
+entry_variants:
+- requires: [daniel_name_kept]
+  text: "Daniel did not look at Claire."
+- requires: [daniel_name_erased]
+  text: "Daniel's eyes found Claire's and stayed there a moment too long."
 transition_ids: [t_2c_3a]
 bridge_text:
   t_2c_3a: >-

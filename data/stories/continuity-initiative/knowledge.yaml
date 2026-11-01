@@ -95,6 +95,8 @@ facts:
 - id: diana_offer_active
   purpose: Diana has offered Daniel safety/Josephine’s release in exchange for helping
     her displace Preston.
+- id: diana_offer_heard
+  purpose: Claire has answered Diana's offer and learned the purge order and Daniel's answer.
 - id: antagonist_split_known
   purpose: Claire has legitimate evidence that Diana and Preston are in conflict.
 - id: combined_broadcast_rescue_plan_known
@@ -1545,6 +1547,36 @@ knowledge:
     She is alive.
     She is working inside the facility.
     She will send a route.
+- id: k_sl_2c_c_r1
+  statement: Diana reveals the purge order, Daniel says yes, and the corridor opens onto two urgent moves.
+  earn_when: answers Diana's offer by speaking, bluffing, threatening, refusing, or staying silent
+  action_evidence:
+  - [say, tell, ask, answer, reply, respond, speak, talk, bluff, threaten, refuse, demand, argue, warn, accuse, negotiate, stay silent, say nothing, wait, stand, watch]
+  - [Diana, Diana Whitlock, her, the guards, her offer, the offer]
+  entity_ids: [claire, daniel, diana, purge_chamber, broadcast_uplink, transfer_carts]
+  aliases: [Diana's offer heard, purge order, Daniel says yes]
+  audience: {kind: public, player_visible: true}
+  available_in_scenes: [2C]
+  requires:
+  - fact_id: purge_window_missed
+    equals: false
+  establishes:
+  - op: assert
+    fact_id: diana_offer_heard
+    value: true
+  source: {kind: storylet_realization, storylet_id: SL-2C-C, realization_id: SL-2C-C-R1}
+  relevance: {entity_ids: [claire, daniel, diana, purge_chamber], priority: 10}
+  must_convey:
+  - [purge order, purge begins within hours]
+  - [Daniel says yes, Daniel's yes, says, 'Yes.']
+  - [broadcast uplink, uplink]
+  delivery_text: >-
+    Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly."
+    Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people
+    are on the list." Daniel looks at Claire, then says, "Yes." The guards
+    stand down, and Diana goes to move against Preston. Daniel says, "There is no time to argue. The broadcast
+    uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end.
+    You can free a cart of captives before the guards react. Pick one, Claire."
 - id: k_sl_2c_d_r3
   statement: 'Claire starts the uplink as the detention sectors seal and receives Josephine’s route to the combined plan.'
   earn_when: heads to the uplink and starts sending the copied JANUS files
@@ -1555,7 +1587,9 @@ knowledge:
   aliases: [committed to transmit, detention sectors sealed, combined broadcast rescue plan known]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2C]
-  requires: []
+  requires:
+  - fact_id: diana_offer_heard
+    equals: true
   establishes:
   - op: assert
     fact_id: diana_offer_active
@@ -1604,7 +1638,9 @@ knowledge:
   aliases: [committed to rescue, evidence not transmitted, combined broadcast rescue plan known]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2C]
-  requires: []
+  requires:
+  - fact_id: diana_offer_heard
+    equals: true
   establishes:
   - op: assert
     fact_id: diana_offer_active

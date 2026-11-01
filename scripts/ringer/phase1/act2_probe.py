@@ -177,12 +177,15 @@ DRY_OUTCOME_COMMANDS = {
         "Keep Daniel's name in the build record.",
         "Type my reply to the maintenance line.",
     ),
-    "2C": ("Head to the uplink and start sending my copied files.",),
+    "2C": (
+        "Tell Diana my answer to her offer.",
+        "Head to the uplink and start sending my copied files.",
+    ),
 }
 DRY_OUTCOME_SELECTIONS = {
     "2A": ("k_sl_2a_b_r1", "k_sl_2a_c_r5"),
     "2B": ("k_sl_2b_a_r1", "k_sl_2b_b_r4", "k_sl_2b_c_r3"),
-    "2C": ("k_sl_2c_d_r3",),
+    "2C": ("k_sl_2c_c_r1", "k_sl_2c_d_r3"),
 }
 NEUTRAL_DRY_COMMAND = {
     "2A": "Inspect the cooling manifold for a safe footing.",
@@ -265,6 +268,12 @@ def _provider_payload(selected: str | None) -> dict[str, Any]:
             "Claire types one reply to the maintenance line. Josephine answers once. She is alive. "
             "She is working inside "
             "the facility. She will send a route."
+        ),
+        "k_sl_2c_c_r1": (
+            "Diana answers Claire without taking her eyes off Daniel. Trust is a luxury. Decide quickly. "
+            "Her tablet chimes. She reads it, and her face changes. The purge order starts within hours, and her "
+            "people are on the list. Daniel looks at Claire, then says, Yes. He says it coldly and avoids her eyes. "
+            "The guards stand down. Daniel identifies the broadcast uplink and the transfer carts."
         ),
         "k_sl_2c_d_r3": (
             "Diana offers a way to remove Preston. She promises Josephine's release. The purge order starts a clock. "
