@@ -50,7 +50,7 @@ export const scenePrompts = {
   ],
   // 2C incident: Diana's offer and the purge order -> commit by acting -> Josephine's route widens the options
   "2C": [
-    "Ask Daniel why Diana turned against Preston.",
+    "Tell Diana my answer to her offer.",
     "Head to the broadcast uplink and transmit the copied JANUS files.",
     "Reach the transfer carts and rescue the prisoners.",
   ],
