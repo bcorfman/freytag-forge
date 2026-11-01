@@ -533,11 +533,6 @@ item_placements:
 character_placements:
   diana: {parent: purge_chamber, text: standing between her guards in the command corridor}
 entry_text: "Guards closed the command corridor at both ends. Then a woman in an executive's suit walked between them, unhurried, a tablet under her arm. She looked at Daniel first. \"I wondered when you'd come back,\" said Diana Whitlock. \"Preston means to kill everyone below us, my people too. Help me remove him, Daniel, and I will give you Josephine.\" Claire still carried the copied JANUS files.\n\n"
-entry_variants:
-- requires: [daniel_name_kept]
-  text: "Daniel did not look at Claire."
-- requires: [daniel_name_erased]
-  text: "Daniel's eyes found Claire's and stayed there a moment too long."
 transition_ids: [t_2c_3a]
 bridge_text:
   t_2c_3a: >-

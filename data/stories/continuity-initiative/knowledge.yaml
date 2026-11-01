@@ -1577,6 +1577,23 @@ knowledge:
     stand down, and Diana goes to move against Preston. Daniel says, "There is no time to argue. The broadcast
     uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end.
     You can free a cart of captives before the guards react. Pick one, Claire."
+  delivery_variants:
+  - requires: [daniel_name_kept]
+    text: >-
+      Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly." Her tablet
+      chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the
+      list." Daniel says, "Yes." He says it coldly and avoids Claire's eyes. The guards stand down, and Diana goes
+      to move against Preston. Daniel says, "There is no time to argue. The broadcast uplink is at one end of this
+      corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives
+      before the guards react. Pick one, Claire."
+  - requires: [daniel_name_erased]
+    text: >-
+      Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly." Her tablet
+      chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the
+      list." Daniel says, "Yes." He glances at Claire as he says it. The guards stand down, and Diana goes to move
+      against Preston. Daniel says, "There is no time to argue. The broadcast uplink is at one end of this corridor.
+      We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before
+      the guards react. Pick one, Claire."
 - id: k_sl_2c_d_r3
   statement: 'Claire starts the uplink as the detention sectors seal and receives Josephine’s route to the combined plan.'
   earn_when: heads to the uplink and starts sending the copied JANUS files
