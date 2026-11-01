@@ -9,7 +9,7 @@ const expectedOneA = [
   "Read the remaining research fragments on Josephine's memory card.",
   "Read the files on Josephine's memory card.",
   "Play the damaged recording on Josephine's memory card.",
-  "Hide what you found from the official asking questions about Josephine's work, then watch what they do at the gate as they leave.",
+  "Watch the officers ask about Josephine's research.",
 ];
 
 test("keeps the canon journey scene prompts available and scene-aware", () => {

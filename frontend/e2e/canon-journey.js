@@ -18,7 +18,7 @@ export const scenePrompts = {
     "Read the remaining research fragments on Josephine's memory card.",
     "Read the files on Josephine's memory card.",
     "Play the damaged recording on Josephine's memory card.",
-    "Hide what you found from the official asking questions about Josephine's work, then watch what they do at the gate as they leave.",
+    "Watch the officers ask about Josephine's research.",
   ],
   // 1B.1 dead drop -> 1B.2 the man following -> 1B.3 his warning -> 1B.4 ambush and escape
   "1B": [
