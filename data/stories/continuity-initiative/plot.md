@@ -55,9 +55,9 @@ The story is built for a maximum of 120 accepted player turns. A scene should no
 | 1A | 13 | Search Josephine's house; form a theory; recover and interpret the card; evade a widening patrol search. |
 | 1B | 13 | Work the dead drop; decide what Daniel is; test the route; escape a closing park. |
 | 1C | Choice closes at 5; recovery open until 8, then withdrawal | Inspect the terminal; observe the captives; choose copying the numbers or asking Daniel about the route; follow Daniel at greater risk if the window closes. |
-| 2A | 11 | Build a cover; rehearse it under scrutiny; exploit facility weaknesses; survive a second credential review. |
-| 2B | 15 | Gather JANUS evidence; confront Daniel; trace Josephine's sabotage; leave as an archive audit closes in. |
-| 2C | 16 | Receive Diana's offer; face the purge; live with the evidence-or-rescue conflict; learn Josephine's harder third path. |
+| 2A | 11 | Face the supervisor at the gate; prove the cooling fault is real; get inside cleanly or under watch. |
+| 2B | 15 | Learn she was bait; confront Daniel in whispers as the audit passes; decide whether he may erase his name; hear from Josephine. |
+| 2C | 16 | Face Diana in person; watch the purge order land; commit to transmit or rescue by acting; learn Josephine's harder third path. |
 | 3A | 13 | Reach Josephine; document the experiments; prepare prisoners and codes; launch before the lockdown wins. |
 | 3B | 14 | Confuse JANUS; force Diana's reckoning; survive Preston's betrayal; hold the relay through failing power. |
 | 3C | 14 | Win the broadcast contest; secure the archive; guide the evacuation; absorb the national consequences and Phase Two. |
@@ -330,8 +330,8 @@ Scenes 1C.3 and 1C.4 await relocation to a later scene. Candidate homes are 2C.1
 scene_id: 2A
 location_id: facility_perimeter
 freytag_phase: rising_action
-objective: Enter the facility under false identities
-participant_ids: [claire, daniel]
+objective: Get inside by proving the cooling fault is real
+participant_ids: [claire, daniel, shift_supervisor]
 companions: [daniel]
 item_ids: [transit_card, hideout_servers, inspection_console, facility_gate, cooling_service_archive_panel]
 item_placements:
@@ -350,122 +350,121 @@ setting_facts:
 - The cooling-service archive panel has no screen.
 - Using the cooling-service archive panel requires no further credentials.
 character_placements:
-  claire: {parent: daniel_hideout}
-  daniel: {parent: daniel_hideout}
-entry_text: "Daniel's hideout was buried inside a dead communications center: servers, salvaged hardware, and years of leaked Continuity Initiative documents. Somewhere beneath the city the facility waited, and its unstable cooling-water and ventilation readings were exactly the kind of flaw a pair of outside inspectors might be sent to examine.\n\n"
+  claire: {parent: facility_perimeter}
+  daniel: {parent: facility_perimeter}
+  shift_supervisor: {parent: facility_perimeter, text: walking out from the facility gate with a tablet and the work order}
+entry_text: "One night in Daniel's hideout had turned years of leaked Continuity Initiative documents into two inspector badges and a work order for a cooling-water fault. Now the badges had to work. Claire and Daniel stood at the facility gate while a shift supervisor walked out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he said.\n\n"
 entry_variants:
 - requires: [processing_numbers_copied]
-  text: "Claire still has the copied prisoner numbers. She needs a way into the facility."
+  text: "Claire still has the copied prisoner numbers. The codes on the supervisor's work orders look like the same system."
 - requires: [service_level_access_known]
-  text: "Claire and Daniel know the service approach. Their proof is weaker, but it may still get them inside."
+  text: "Daniel knows the service approach. If they get past this man, he can take them around the second checkpoint."
 transition_ids: [t_2a_2b]
 bridge_text:
   t_2a_2b: >-
-    Claire and Daniel gained access to the infrastructure corridors under their inspection cover.
-    They continued into the records archive.
+    The supervisor left them at the inspection console in the infrastructure corridors. Behind it, the cooling-service
+    panel led into the records archive.
 ---
 
-**Setting:** Daniel’s hidden operations base and the secret facility
+**Setting:** The facility gate, its cooling manifold, and the infrastructure corridors beyond
 
 **Characters:**
 
 * Claire Donovan
 * Daniel Voss
+* The shift supervisor
 
-**Plot:** Daniel uses old contacts from his software and security circles to create identities that will allow him and Claire to enter the facility as technical inspectors.
+**Plot:** Claire and Daniel arrive at the facility as outside cooling-water inspectors. A doubtful shift supervisor will not accept their paperwork and makes Claire prove the fault. The fault is real. Claire's Army infrastructure experience, not the forged credentials, gets them inside. Unknown to them, a camera has already marked Daniel.
 
 ### Scene 2A.1 — Daniel’s Hideout
 
-**Details:** fortified hideout; abandoned communications center; servers; salvaged hardware; emergency supplies; leaked code
+**Details:** abandoned communications center; leaked documents; inspector badges; forged work order; one night
 
-Daniel takes Claire to a fortified hideout inside an abandoned communications center. It contains servers, salvaged hardware, emergency supplies, and years of leaked code and internal documents on the Continuity Initiative.
+The scene does not play in the hideout. Daniel's hideout sits inside an abandoned communications center, full of servers, salvaged hardware and years of leaked Continuity Initiative documents. He was preparing for this long before the disappearances, after he tried to expose the program and was dismissed as unstable. In one night there, he and Claire built two inspector badges and a work order for a cooling-water fault.
 
-Claire discovers that Daniel has been preparing for the disappearance event for a long time.
-
-Daniel explains that he tried to expose the program but was discredited, dismissed, and labeled unstable.
+The hideout is backstory Claire can ask Daniel about. It is not a place the player must work through.
 
 ### Scene 2A.2 — The Infiltration Plan
 
-**Details:** cooling-water readings; ventilation monitors; underground installation; false credentials; inspection console; command center records
+**Details:** facility gate; shift supervisor; unscheduled inspection; cooling-water readings; ventilation readings
 
-Claire identifies unstable cooling-water and ventilation readings in the facility's overextended service systems. The installation needs outside inspectors to distinguish a genuine leak from a sensor fault.
+The scene opens at the facility gate. The facility's cooling-water and ventilation readings have been unstable for weeks, which is why an outside inspection is believable. The plan is simple: get past the gate, reach the infrastructure corridors, and find the records.
 
-Daniel creates false credentials presenting them as specialists sent to investigate a dangerous cooling-water fault.
-
-Their objectives are:
-
-1. Enter without raising an alarm.
-2. Copy the command center’s records.
-3. Locate Josephine and the other captives.
-4. Discover how prisoners are being transported.
-5. Transmit the evidence to independent news and emergency networks.
-6. Escape before Preston orders the facility purged.
+A shift supervisor comes out to meet them. He has no record of the inspection and does not trust paperwork he did not ask for. He is the person in the way.
 
 ### Scene 2A.3 — Entering the Facility
 
-**Details:** security layers; initial identity checks; unscheduled inspection; cooling-water warning; technical explanation; infrastructure corridors
+**Details:** cooling manifold; real fault; Claire's expertise; supervisor's test; infrastructure corridors; inspection console
 
-Claire and Daniel pass through several layers of security. Their identities survive the initial checks, but a supervisor questions why their inspection was not scheduled.
+The supervisor will not argue at the gate. He walks them to the cooling manifold and says, "Show me."
 
-Claire improvises, warning that a cooling-water fault could disable the underground service level. Her technical explanation is convincing enough that the supervisor reluctantly permits them to continue.
+The fault is real. A pressure problem in the cooling water is getting worse, and the ventilation is masking it. Claire finds it the way she would have in the Army, by feel, by gauge and by tracing the lines, and she explains in her own words what will fail if nobody fixes it. The supervisor has been blamed for alarms he could not explain. Hearing the real cause changes his manner.
 
-This gives Claire access to restricted infrastructure corridors that bypass the main security checkpoints.
+If Claire has the copied prisoner numbers, she recognizes the processing-line codes on his work orders. If she knows the service approach, Daniel steers them around the second checkpoint, and the supervisor notices the shortcut.
 
-The corridor inspection console accepts the temporary credentials long enough to display water-pressure, ventilation, door, and lighting diagnostics. Claire notes its limits before they move on: it can report faults and cycle noncritical systems, but it cannot open detention cells or alter the main flood controls.
+A convincing explanation earns them restricted access to the infrastructure corridors. A vague or overlong one still gets them in, but the supervisor logs them for a follow-up audit and keeps an eye on them. If Claire stalls, his patience runs out and he escorts them in himself, to watch. Every path reaches the corridors.
+
+The corridor inspection console accepts their temporary credentials long enough to show water-pressure, ventilation, door and lighting diagnostics. Claire notes its limits before they move on: it can report faults and cycle noncritical systems, but it cannot open detention cells or change the main flood controls.
 
 ### Scene 2A.4 — The First Complication
 
-**Details:** facial-recognition system; former developer; Continuity Initiative contractor; quiet security alert; Diana Whitlock; compromised infiltration
+**Details:** security camera; facial recognition; former developer; quiet alert; Diana Whitlock
 
-A facial-recognition system identifies Daniel as a former Continuity Initiative developer and contractor. Instead of triggering a general alarm, the system quietly alerts Diana Whitlock.
+While Claire works the manifold, a security camera turns toward Daniel and stays on him. The narration may show the camera. Neither Claire nor Daniel remarks on it.
 
-Diana orders security to observe Daniel rather than arrest him. She wants to know why he has returned and whom he has brought with him.
+Facial recognition has identified Daniel as a former Continuity Initiative developer and contractor. Instead of raising a general alarm, the system quietly alerts Diana Whitlock. Diana orders security to watch Daniel rather than arrest him. She wants to know why he has returned and whom he has brought.
 
-Claire and Daniel remain unaware that their infiltration has already been compromised.
+Claire and Daniel do not know their infiltration has been compromised.
 
 ## Scene 2B — Evidence and Betrayal
 ---
 scene_id: 2B
 location_id: janus_archive
 freytag_phase: rising_action
-objective: Find evidence in the records archive
-participant_ids: [claire, daniel, josephine]
+objective: Find the truth in the archive before the audit finds them
+participant_ids: [claire, daniel, josephine, shift_supervisor]
 companions: [daniel]
 item_ids: [archive_terminals, medical_terminal, cooling_service_archive_panel]
 item_placements:
   archive_terminals: {parent: janus_archive}
   medical_terminal: {parent: janus_archive}
   cooling_service_archive_panel: {parent: infrastructure_corridors}
+character_placements:
+  shift_supervisor: {parent: janus_archive, text: leading the audit sweep between the archive stacks}
 setting_facts:
 - The cooling-service archive panel connects the infrastructure corridors to the records archive.
 - The cooling-service archive panel opens with a push.
 - Claire has already reached the records archive.
 - The archive terminals are available for investigation.
-entry_text: "Inside the records archive, the archive terminals are ready to search. They hold the Initiative's selection files, including Josephine's file.\n\n"
+entry_text: "Claire and Daniel came through the cooling-service panel into the records archive just as the lights came up at the far end. An audit sweep had started. Voices and footsteps were working their way down the aisles toward them. They had a few minutes among the archive terminals.\n\n"
+entry_variants:
+- requires: [cover_suspected]
+  text: "The supervisor had logged them at the gate, and the audit sweep had started early because of it. The voices were already close, working down the nearest aisle. Claire and Daniel had barely a minute among the archive terminals."
 transition_ids: [t_2b_2c]
 bridge_text:
   t_2b_2c: >-
-    The JANUS evidence in the archive showed what the system was built to do. Claire and Daniel understood how much
-    danger that evidence put them in.
+    Claire and Daniel slipped out of the archive with the copied files. In the command corridor beyond, doors were
+    already closing at both ends.
 ---
 
-**Setting:** The facility’s records archive, medical levels, and Daniel’s hideout through a remote connection
+**Setting:** The facility’s records archive, its stacks and terminals, during an audit sweep
 
 **Characters:**
 
 * Claire Donovan
 * Daniel Voss
-* Preston Whitlock
-* Diana Whitlock
-* Dr. Josephine Castillo
+* The shift supervisor, leading the audit
+* Dr. Josephine Castillo, through the medical terminal
 
-**Plot:** Claire and Daniel uncover the true purpose of the experiments. Claire also learns that Daniel helped design the system used to select the missing.
+**Plot:** Claire and Daniel reach the archive as an audit sweep begins. One file tells Claire that she was left behind as bait and that Daniel built the system that chose the missing. She confronts him in whispers while the audit passes. Then Josephine answers her.
 
 ### Scene 2B.1 — The Selection Algorithm
 
-**Details:** restricted records archive; Josephine’s research; the Initiative’s selection files
+**Details:** audit sweep; records archive; archive terminals; Claire's own file
 
-Inside the records archive, Claire discovers files describing an artificial-intelligence system called **JANUS**.
+The audit sweep is the pressure. The shift supervisor and his staff are working down the aisles. If he logged Claire and Daniel for a follow-up audit in 2A, the sweep starts closer and moves faster.
+
+Claire does not have to search file after file. The first thing she pulls is her own record. It names the system that made it: an artificial-intelligence system called **JANUS**.
 
 JANUS analyzed government, financial, medical, employment, education, and communications data to classify every American according to:
 
@@ -476,143 +475,130 @@ JANUS analyzed government, financial, medical, employment, education, and commun
 * Family and social connections
 * Potential value as leverage over others
 
-Josephine was not taken merely because she discovered the conspiracy. JANUS predicted that her research and public credibility could unite opposition groups after the disappearance.
-
-Claire was deliberately left behind because the system predicted she would lead investigators to Daniel.
-
-Josephine's file gives no further lead. The development records and the medical terminal hold the next evidence.
+Josephine was taken because JANUS predicted that her research and public credibility could unite opposition after the disappearance.
 
 ### Scene 2B.2 — Claire Was Bait
 
-**Details:** facility discovery; Josephine’s evidence; Daniel’s hidden network; anticipated journey; accessible evidence; security access
+**Details:** Claire's classification; RETAINED; predicted to lead investigators to Voss; anticipated journey; accessible evidence
 
-The revelation transforms Claire’s understanding of her journey. Her discovery of the facility was not entirely accidental.
+Claire's record is short. It reads: **RETAINED — predicted to lead investigators to VOSS.**
 
-Preston expected Claire to seek Daniel. Security allowed portions of Josephine’s evidence to remain accessible so Claire would expose Daniel’s hidden network.
+She was left behind on purpose. Preston expected her to look for Josephine, find Daniel and lead security to his hidden network. Security left parts of Josephine's evidence where Claire could find them.
 
-Claire realizes that every step she has taken may have been anticipated.
+Claire realizes that every step she has taken may have been anticipated. Directly below her record is the JANUS build record. Its author is Daniel Voss.
 
 ### Scene 2B.3 — Daniel’s Role
 
-**Details:** JANUS development records; AI software; national emergencies; mass detention; political control; Josephine’s access
+**Details:** JANUS build record; whispered confrontation; the stacks; Daniel's request; his name
 
-Claire finds Daniel’s name in the original JANUS development records. Daniel admits that he helped write the AI software used to identify people at risk during national emergencies.
+The audit is coming down the aisle. Claire confronts Daniel crouched between the shelves, in whispers, while footsteps pass on the other side. A raised voice or a sudden move could give them away.
 
-When he discovered that Preston intended to use it for mass detention and political control, he attempted to destroy the project. He failed and fled.
+Daniel admits that he helped write the AI software used to identify people at risk during national emergencies. When he learned that Preston meant to use it for mass detention and political control, he tried to destroy the project. He failed and fled. Josephine knew about his involvement and believed his access was the only way to expose the program.
 
-Josephine knew about Daniel’s involvement but believed his access was the only way to expose the program.
+Claire feels betrayed. She suspects he may still be manipulating her to erase evidence of his own guilt.
 
-Claire feels betrayed. She suspects Daniel may still be manipulating her to erase evidence of his own guilt.
+Then Daniel asks for exactly that. Before they copy the files, he wants to delete his name from the build record. "Let me fix this one thing."
+
+* If Claire refuses, Daniel complies, stung. The evidence stays intact, and trust between them is colder.
+* If Claire lets him, trust warms, but his name is gone from the record. Only his own word can prove his role later.
+
+Either way, Claire copies the JANUS files and keeps them with her. If the audit reaches them before she decides, Daniel's name stays.
 
 ### Scene 2B.4 — Josephine’s Hidden Resistance
 
-**Details:** equipment failures; corrupted prisoner files; medical terminal; altered classifications; delayed transfers; maintenance reports
+**Details:** medical terminal; maintenance line; Josie; one reply; Josephine alive; the shift supervisor
 
-The records reveal unusual equipment failures and corrupted prisoner files throughout the facility. Claire recognizes phrases in the corrupted data that Josephine used in her private notes.
+As they move to leave, the medical terminal in the archive prints a maintenance line. It is in Josephine's private phrasing, and it ends with "Josie," the name only Claire uses for her. Josephine has been using her access to the medical terminal to alter prisoner classifications, delay transfers and send coded messages through maintenance reports.
 
-Josephine has built a small covert network among prisoners and sympathetic workers. Using her access to a medical terminal, she has been:
+Claire can type one reply. Josephine answers once. She is alive. She is working against the facility from inside. She will send a route when she can. She says nothing about an uprising or the broadcast system.
 
-* Altering prisoner classifications
-* Delaying transfers
-* Hiding vulnerable captives from experimental programs
-* Sending coded messages through maintenance reports
-* Preparing prisoners for an organized uprising
+Josephine is not waiting to be rescued. That changes how Claire leaves the archive.
 
-The records prove that Josephine is active inside, but they cannot yet show how far her hidden network reaches.
-
-A decoded message reads: “The prisoners are ready to rise up.”
-
-Josephine is not passively waiting to be rescued. She has already begun dismantling the facility from within.
+If the audit reaches them first, the shift supervisor sees them and does not raise the alarm. He lets them go. He is one of the workers Josephine has quietly recruited, though Claire does not learn that here.
 
 ## Scene 2C — The Trap Closes
 ---
 scene_id: 2C
 location_id: purge_chamber
 freytag_phase: crisis
-objective: Choose the next move under growing pressure
+objective: Get free of Diana and commit to a move before the purge
 participant_ids: [claire, daniel, josephine, diana]
 companions: [daniel]
 item_ids: [copied_janus_files]
 item_placements:
   copied_janus_files: {parent: claire}
-entry_text: "The command levels tightened around them. Somewhere above, orders were already moving - transfers, schedules, contingency plans measured in hours instead of days. Whatever Claire and Daniel did next had to count. Claire carried the copied JANUS files. She could check them now.\n\n"
+character_placements:
+  diana: {parent: purge_chamber, text: standing between her guards in the command corridor}
+entry_text: "Guards closed the command corridor at both ends. Then a woman in an executive's suit walked between them, unhurried, a tablet under her arm. She looked at Daniel first. \"I wondered when you'd come back,\" said Diana Whitlock. Claire still carried the copied JANUS files.\n\n"
 transition_ids: [t_2c_3a]
 bridge_text:
   t_2c_3a: >-
-    The purge clock was running, and the evidence was ready to transmit. Claire and Daniel committed to one combined
-    mission: broadcast the truth and rescue the captives.
+    The purge clock was running. Josephine's route led down into the detention levels, and the plan was now one combined
+    mission: broadcast the truth and free the captives.
 ---
 
-**Setting:** The facility’s command levels and detention sectors
+**Setting:** A command corridor on the facility’s command levels, above the detention sectors
 
 **Characters:**
 
 * Claire Donovan
 * Daniel Voss
-* Dr. Josephine Castillo
-* Preston Whitlock
 * Diana Whitlock
+* Dr. Josephine Castillo, through the maintenance network
+* Preston Whitlock, through his orders
 
-**Plot:** Diana exposes the infiltrators, Preston accelerates his plans, and Claire must choose between escaping with evidence or remaining to rescue the captives.
+**Plot:** Diana corners Claire and Daniel in person and makes her offer face to face. Preston's purge order arrives in the middle of it. Daniel's apparent acceptance gets them free. Claire commits to sending the evidence or rescuing captives by acting on it, and Josephine then shows her a way to do both.
 
 ### Scene 2C.1 — Diana’s Offer
 
-**Details:** private executive channels; upper command corridors; live transfer traffic; an invitation addressed to Daniel
+**Details:** command corridor; Diana in person; guards at both ends; offer to Daniel; Josephine's release
 
-Diana contacts Daniel privately and offers him safe passage. She claims Preston has become unstable and intends to eliminate both prisoners and lower-level conspirators once the new government is established.
+Diana has watched them since the camera turned toward Daniel in 2A. She comes herself. Guards hold both ends of the corridor.
 
-She asks Daniel to help her remove Preston and take control of the Continuity Initiative.
+She makes her offer to Daniel in front of Claire. Preston has become unstable, she says. He means to kill the prisoners and the lower-level conspirators once the new government is in place. If Daniel helps her remove Preston and take control of the Continuity Initiative, she will release Josephine.
 
-In exchange, she promises to release Josephine.
-
-Daniel pretends to consider the offer so he can gain access to the executive level.
+Claire can speak, bluff, threaten or stay silent. Diana answers her, but she is negotiating with Daniel.
 
 ### Scene 2C.2 — The Purge Order
 
-**Details:** corrupted JANUS records; valuable captives; full transfer; destruction order; national broadcast; selected survivors
+**Details:** Diana's tablet; purge order; corrupted JANUS records; her own people; Preston's broadcast; Daniel's yes
 
-Preston discovers that Josephine’s resistance network has corrupted JANUS records. Fearing that evidence will escape, he orders a full transfer of the most valuable captives and the destruction of everyone else.
+Mid-conversation, Diana's tablet chimes. Preston has learned that Josephine's network corrupted the JANUS records. He has ordered a full transfer of the most valuable captives and the destruction of everyone else. The purge begins within hours. The order includes Diana's own staff. Her face changes.
 
-The purge will begin within hours.
+At the same time, Preston is preparing a national broadcast claiming he has found survivors of the catastrophe. He will release a few selected captives to give his new emergency government legitimacy.
 
-The transfer orders lie open in the command levels.
-
-At the same time, Preston prepares a national broadcast in which he will claim to have located survivors of the catastrophe. He plans to release a small number of carefully selected captives and use their return to legitimize his new emergency government.
+Daniel says yes to Diana. The guards stand down, and Diana leaves for her office to move against Preston. Claire cannot tell whether Daniel means it. If she refused to let him erase his name in 2B, he says yes coldly and avoids her eyes. If she let him, he glances at her as he says it.
 
 ### Scene 2C.3 — Evidence or Rescue
 
-**Details:** conspiracy evidence; exposed position; sealed detention sectors; transmitting evidence; thousands of captives; crisis choice
+**Details:** copied evidence; uplink; transfer carts; detention sectors; Claire's commitment
 
-Claire and Daniel have enough evidence to expose the conspiracy, but transmitting it will reveal their position and seal the detention sectors.
+Free in the corridor, with the purge running, Claire has to act. There is no time to argue it out. Daniel says they must send the evidence now, even if that makes a rescue impossible. Claire will not abandon Josephine and thousands of captives.
 
-Daniel argues that they must send the evidence immediately, even if doing so makes a rescue impossible. Without proof, freeing one group of prisoners will not stop the national operation.
+Claire commits by doing one of these:
 
-Claire refuses to abandon Josephine and thousands of other captives.
+* **Transmit.** She heads for the uplink and starts sending the evidence. The outside world gets proof. The facility detects the transmission and seals the detention sectors.
+* **Rescue.** She heads for the transfer carts and frees one cart of captives before the guards react. Those prisoners are free, but nothing has been sent; the outside world still knows nothing.
 
-Their disagreement creates the story’s central **crisis choice**:
-
-* Escape with the evidence and expose the conspiracy
-* Attempt a rescue and risk losing both the evidence and their lives
+If she does neither before the purge alarm sounds, the alarm drives them from the corridor and nothing is gained or lost.
 
 ### Scene 2C.4 — Living With the Choice
 
-**Details:** copied evidence; sealed detention sectors; transfer carts; Daniel's guilt; Diana's offer; maintenance network
+**Details:** sealed detention sectors; freed captives; Daniel's guilt; Diana's offer; distrust
 
-The apparent choice cannot be solved by a quick argument. Claire and Daniel have time to test what each path would cost, but not enough time to pretend the costs are theoretical.
+Whatever Claire chose stays chosen. If she transmitted, the sectors are sealed and the evidence is out. If she rescued, the freed captives are with them and the evidence is still only in Claire's hands.
 
-Sending the evidence would make the national case harder for Preston to bury, yet it would expose their position while transfer carts begin moving below. A direct rescue might save Josephine and the nearby captives, yet it could leave Preston free to repeat the operation elsewhere.
-
-Diana's offer makes the distrust worse. Daniel can use the contact to seek a route upward, but Claire cannot know whether he is buying time for the captives or protecting himself.
+Daniel's yes to Diana still hangs between them. He may be buying time for the captives, or protecting himself. Claire cannot know yet.
 
 ### Scene 2C.5 — Josephine Changes the Choice
 
-**Details:** coded message; maintenance network; emergency broadcast system; detention sectors; Diana’s secured office; combined mission
+**Details:** coded message; maintenance network; holding block route; emergency broadcast system; Diana’s secured office; combined mission
 
-Josephine sends a coded message through the maintenance network. It marks a route into her partly unsecured holding block and explains that the facility’s emergency broadcast system can transmit the evidence while opening the sealed detention sectors.
+Josephine's second message arrives through the maintenance network, as she promised in the archive. It marks a route into her partly unsecured holding block. It explains that the facility's emergency broadcast system can transmit the evidence and open the sealed detention sectors at the same time.
 
-However, the broadcast system can only be activated manually from Diana’s secured office.
+The broadcast system can only be activated by hand from Diana's secured office.
 
-The apparent choice between exposure and rescue becomes a far more dangerous combined mission.
+Josephine does not undo Claire's choice. Its cost and its gain carry forward. She widens the options into one far more dangerous combined mission.
 
 # Scene 3 — The Captives
 
@@ -648,6 +634,9 @@ character_placements:
   senior_official: {parent: captives}
   josephine: {parent: detention_level}
 entry_text: "A partly unsecured detention sector opened onto rows of captives. Coded announcements crackled through stolen radios, and the prisoners moved with a discipline no captor had taught them - someone inside had been organizing this long before rescue arrived.\n\n"
+entry_variants:
+- requires: [committed_to_rescue]
+  text: "The captives Claire had freed from the transfer carts were already on this level. They stood among the organized rows as if they had always belonged there."
 transition_ids: [t_3a_3b]
 bridge_text:
   t_3a_3b: >-
@@ -674,7 +663,9 @@ Claire follows Josephine's maintenance route into one partly unsecured detention
 
 Josephine is beside the captives.
 
-The reunion between Claire and Josephine is brief because the purge countdown has begun.
+The reunion gets one unhurried moment before the purge countdown takes over again. Claire and Josephine can speak to each other before anyone asks either of them for anything.
+
+Claire's choice in 2C shows here. If she freed a cart of captives, they came down with her, and they join Josephine's people. If she transmitted the evidence, the outside world already has it, the sectors are sealed, and Josephine's route was the only way in.
 
 Josephine explains that the facility contains only a fraction of the missing millions. Freeing them will matter only if the broadcast reveals the locations of the remaining sites. Josephine points toward the medical level, where the experiment records wait.
 
@@ -708,7 +699,7 @@ The rescue now has a strict deadline tied to Preston’s broadcast. Josephine tu
 
 **Details:** coordinated disturbances; disabled cameras; isolated guards; internal checkpoints; sealed primary exits; armed response teams
 
-Josephine triggers coordinated disturbances across the detention sectors. Prisoners disable cameras, overwhelm isolated guards, and seize control of several internal checkpoints.
+Josephine hands Claire the stolen radio. Claire gives the signal. Coordinated disturbances break out across the detention sectors. Prisoners disable cameras, overwhelm isolated guards, and seize control of several internal checkpoints.
 
 The uprising succeeds initially, but Preston seals the primary exits and redirects armed response teams toward the detention levels.
 
@@ -732,6 +723,9 @@ character_placements:
   claire: {parent: security_corridors}
   diana: {parent: executive_office}
 entry_text: "Alarms layered over alarms as the facility fought to predict its attackers. Water-pressure warnings flashed on the inspection console while doors opened and closed in empty service corridors that JANUS watched move by move.\n\n"
+entry_variants:
+- requires: [daniel_name_erased]
+  text: "Daniel had deleted his name from the build record in the archive. Now only his own word could show what he had built, and he knew it."
 transition_ids: [t_3b_3c]
 bridge_text:
   t_3b_3c: >-
@@ -794,6 +788,8 @@ The broadcast system cannot operate while Preston controls the external communic
 Doing so leaves him isolated in a relay chamber that security can lock down and flood once Preston understands what he has done.
 
 Before completing the override, Daniel transmits a confession describing his role in creating JANUS. His statement authenticates Josephine’s evidence and prevents Preston from dismissing it as fabricated.
+
+Claire's choice in 2B shapes this moment. If she refused to let him erase his name, the build record already proves his role, and his confession confirms it; he tells her she was right not to let him hide. If she let him erase it, his confession is the only proof of his role, and he tells her he is giving back what she let him take.
 
 Daniel remains behind to keep the relay open while Claire and Josephine begin the broadcast. Daniel waits beside the broadcast controls.
 

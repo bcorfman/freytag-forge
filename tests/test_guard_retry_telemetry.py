@@ -9,7 +9,7 @@ from storygame.story_package.loader import load_story_package
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 LEAK = "Diana's secured office can broadcast the evidence."
-CLEAN = "Claire considers whether to transmit the evidence."
+CLEAN = "Claire waits for Diana's next move."
 
 
 def _scene_2c_state() -> RuntimeState:
