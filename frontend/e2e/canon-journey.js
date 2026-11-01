@@ -37,12 +37,13 @@ export const scenePrompts = {
   "2A": [
     "Drive to the facility perimeter.",
     "Meet the shift supervisor at the facility gate.",
-    "Inspect the cooling manifold and ventilation grille.",
+    "Feel the cooling lines and read the gauge at the cooling manifold.",
     "Diagnose the real cooling-water pressure fault and ventilation problem to the supervisor.",
   ],
   // 2B incident: Claire's own file and the build record -> the whispered name choice -> Josephine's one reply
   "2B": [
-    "Pull Claire's own JANUS file first and keep Daniel's name in the build record.",
+    "Pull my own file at the archive terminals.",
+    "Keep Daniel's name in the build record.",
     "Type one reply to Josephine on the medical terminal.",
     "Read the archive situation and wait for Josephine's route.",
     "Study the medical terminal's maintenance line again.",
