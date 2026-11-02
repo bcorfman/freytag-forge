@@ -80,10 +80,11 @@ scene_id: 1A
 location_id: castillo_home
 freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
-participant_ids: [claire, josephine, patrol_officer]
-item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, claire_truck, josephine_workstation, back_door, house_gate]
+participant_ids: [claire, josephine, patrol_officer, frank_tillman]
+item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, claire_truck, josephine_workstation, back_door, house_gate, josephine_tea_mug, josephine_reading_glasses, manuscript_pages, kitchen_calendar, lake_snapshot, back_door_splinters, back_door_deadbolt, truck_radio]
 character_placements:
   claire: {parent: kitchen}
+  frank_tillman: {parent: outside_house, text: at the fence between the yards}
 item_placements:
   memory_card: {parent: josephine_drawer, under: true}
   josephine_phone: {parent: kitchen, text: on the kitchen floor}
@@ -96,6 +97,17 @@ item_placements:
   house_gate: {parent: outside_house, text: at the front of the house}
   josephine_drawer: {parent: josephine_workstation, part_of: true, text: in Josephine's workstation}
   workstation_chair: {parent: kitchen, text: at Josephine's workstation}
+  josephine_tea_mug: {parent: josephine_workstation, text: on Josephine's workstation}
+  josephine_reading_glasses: {parent: josephine_workstation, text: folded on her manuscript pages}
+  manuscript_pages: {parent: josephine_workstation, text: marked in red pen}
+  kitchen_calendar: {parent: kitchen, text: on the wall by the refrigerator}
+  lake_snapshot: {parent: kitchen, text: held to the refrigerator by a pear-shaped magnet}
+  back_door_splinters: {parent: kitchen, text: around the back door frame}
+  back_door_deadbolt: {parent: kitchen, text: on the back door}
+  truck_radio: {parent: claire_truck}
+setting_facts:
+- Sirens carry from the next street.
+- A dog barks behind the empty house next door.
 entry_text: "Josephine's text came in a little after 4:00am, while Claire was finishing a late-night shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to drive to Josephine's house, but police cars, ambulances, and blocked intersections turned the drive into an ordeal. She found the back door forced and let herself into the kitchen.\n\n"
 transition_ids: [t_1a_1b]
 bridge_text:

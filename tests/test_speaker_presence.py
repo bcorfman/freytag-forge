@@ -50,7 +50,7 @@ def test_inherited_skip_is_not_transitive() -> None:
 
 
 EXPECTED_PRESENCE = {
-    "1A": {"claire": True, "josephine": False, "patrol_officer": False},
+    "1A": {"claire": True, "josephine": False, "patrol_officer": False, "frank_tillman": False},
     "1B": {"claire": True, "daniel": True, "josephine": False},
     "1C": {"claire": True, "daniel": True, "josephine": False},
     "2A": {"claire": True, "daniel": False, "shift_supervisor": True},
