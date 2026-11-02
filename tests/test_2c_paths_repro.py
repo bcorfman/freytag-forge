@@ -106,8 +106,9 @@ def _continue_3a(state: RuntimeState, engine: RuntimeEngine) -> tuple[tuple[str,
 def test_2c_static_requires_establishes_and_bridges() -> None:
     knowledge = PACKAGE.knowledge_indexes.by_id
     expected_2c = {
+        "k_sl_2c_c_r1": (("purge_window_missed",), ("diana_offer_heard",)),
         "k_sl_2c_d_r3": (
-            (),
+            ("diana_offer_heard",),
             (
                 "diana_offer_active",
                 "antagonist_split_known",
@@ -120,7 +121,7 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
             ),
         ),
         "k_sl_2c_d_r4": (
-            (),
+            ("diana_offer_heard",),
             (
                 "diana_offer_active",
                 "antagonist_split_known",
