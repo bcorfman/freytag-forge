@@ -52,7 +52,7 @@ The story is built for a maximum of 120 accepted player turns. A scene should no
 
 | Scene | Turn ceiling | Player-facing dramatic rhythm |
 |---|---:|---|
-| 1A | 13 | Search Josephine's house; form a theory; recover and interpret the card; evade a widening patrol search. |
+| 1A | 13 | Search Josephine's house and read what the kitchen shows; form a theory; recover and interpret the card; optionally test the broadcast and hear the neighbor; evade a widening patrol search. |
 | 1B | 13 | Work the dead drop; decide what Daniel is; test the route; escape a closing park. |
 | 1C | Choice closes at 5; recovery open until 8, then withdrawal | Inspect the terminal; observe the captives; choose copying the numbers or asking Daniel about the route; follow Daniel at greater risk if the window closes. |
 | 2A | 11 | Face the supervisor at the gate; prove the cooling fault is real; get inside cleanly or under watch. |
@@ -114,19 +114,25 @@ bridge_text:
 
 **Hidden canon:** Josephine hid a memory card for Claire, taped beneath the drawer in Josephine's workstation. It stays hidden until Claire finds it.
 
+**Established timeline:** Around midnight, once she knew she was being watched, Josephine carved Claire's initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted Claire ("Come to the house. Don't call.") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as "removable media, not recovered."
+
 ### Scene 1A.1 — Josephine Is Gone
 
-**Details:** missing tablet and work bag; forced back door; CJD initials carved in drawer
+**Details:** missing tablet and work bag; splintered back door frame; deadbolt; lukewarm mug of tea; folded reading glasses on manuscript pages; wall calendar; lake photograph on the refrigerator; CJD initials carved in drawer
 
-Claire reaches Josephine's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Josephine is missing, but several details seem somewhat staged:
+Claire reaches Josephine's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Josephine is missing, but the house does not read as a burglary. It reads as a person's last hour:
 
 * Josephine's tablet and work bag are missing and not in their normal spots.
 * The chair at Josie's workstation has been overturned.
-* The back door shows signs of forced entry, but otherwise the house seems to be fine, not burglarized.
+* A mug of tea sits on the workstation with the bag still in it, faintly warm. Josephine made it near the end.
+* Her reading glasses lie folded on a stack of manuscript pages marked in red pen. She never goes anywhere without them.
+* The wall calendar has Saturday circled in her handwriting: *K — lemon cake.* It is Claire's birthday.
+* On the refrigerator, held by a pear-shaped magnet, a photograph of the two of them at a lake.
+* The back door shows signs of forced entry, but the splinters around the frame point outward, and the deadbolt is thrown. Nobody forced it from outside. The house is otherwise undisturbed, not burglarized.
 
 Claire knows Josephine would not leave her kitchen like this.
 
-Claire notices the drawer on Josephine's workstation has Claire's initials 'CJD' newly carved into it, making it worth looking at more closely. Claire did not carve them.
+Claire notices the drawer on Josephine's workstation has Claire's initials 'CJD' newly carved into it, making it worth looking at more closely. Claire did not carve them. In college they hid notes beneath desk drawers, and Josephine has always known where Claire would look.
 
 The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for Claire's fingers.
 
@@ -136,7 +142,7 @@ The drawer rides high in its frame. A thin gap beneath its lower edge is wide en
 
 Claire finds Josephine's memory card taped beneath the drawer. She takes the card out to her truck and opens it on her laptop.
 
-The card contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**.
+The card contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**. Josephine titled the folders after their old dorm, so only Claire would read them as a message.
 
 The files show that private contractors constructed dozens of enormous “population stabilization centers” before the disappearances. Officially, the centers were designed as shelters for natural disasters and biological attacks.
 
@@ -146,7 +152,7 @@ Josephine’s notes contain one alarming sentence:
 
 ### Scene 1A.3 — The Interrupted Message
 
-**Details:** voice recording; government tracking; imminent activation event; someone entering house; Josephine whispers; national catastrophe
+**Details:** voice recording; government tracking; imminent activation event; someone entering house; Josephine whispers; national catastrophe; truck radio; looping emergency broadcast
 
 On the card, Claire finds a damaged voice recording Josephine attempted to send shortly before she disappeared. In it, Josephine says government officials have been tracking her and that a planned “activation event” is imminent.
 
@@ -156,11 +162,15 @@ Before naming her source, Josephine hears someone enter the house. The recording
 
 This becomes the story’s **inciting incident**. Claire realizes Josephine’s disappearance may be connected to the national catastrophe.
 
+Claire can test the warning with her own skills. The truck radio carries the same emergency statement every few minutes. If she listens and times two passes, it is the same ninety seconds, word for word. It is a loop, not a live voice. This is optional and costs two turns.
+
 ### Scene 1A.4 — The First Threat
 
-**Details:** federal emergency patrol; welfare-check officers; Josephine’s office search; Josephine's memory card; marked front gate; reflective tape
+**Details:** federal emergency patrol; Officer Delgado; welfare-check officers; Josephine’s office search; Josephine's memory card; Frank Tillman at the fence; marked front gate; reflective tape
 
-An emergency patrol arrives at Josephine's home unusually quickly. The officers conduct a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. They do not open the drawer. If Claire has not taken the card, or takes it out of their sight, they find nothing. If she takes it while an officer is watching, the officer challenges her, and the patrol's suspicion follows her out of the house.
+Frank Tillman, a retired bus driver in his seventies, stands at the fence between the yards. His wife is one of the missing. He saw county vans near 3:40 with no markings Claire can read, and two men with a clipboard checking the addresses on the street. They skipped the house next door. He is not sure what he saw, and he says so. He will not repeat it to the patrol.
+
+An emergency patrol arrives at Josephine's home unusually quickly. Officer Delgado, young and polite, works from a printed list. He conducts a quick welfare check and a targeted look at Josephine's work area, asking specifically about her research and findings. He studies the lake photograph on the refrigerator a beat too long. He does not open the drawer. If Claire has not taken the card, or takes it out of his sight, he finds nothing. If she takes it while he is watching, he challenges her, and the patrol's suspicion follows her out of the house.
 
 After the patrol leaves, Claire notices that one officer has quietly marked the front gate with a strip of reflective tape.
 
