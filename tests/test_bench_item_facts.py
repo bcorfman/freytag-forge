@@ -561,7 +561,7 @@ def test_owner_possessive_name_resolves(monkeypatch):
     facts, issues = provider.apply_item_facts({"Claire": {"place": "Josephine's workstation"}})
 
     assert issues == []
-    assert facts["Claire"]["place"] == "kitchen"
+    assert facts["Claire"]["place"] == "Josephine's kitchen"
     assert world_for(PACKAGE, provider.state.facts).parent("claire") == "kitchen"
     assert provider.item_facts_match_calls == 0
 
@@ -682,8 +682,8 @@ def test_protagonist_is_always_selected_and_given(monkeypatch):
     provider.prepare_turn("Search the drawer.")
 
     assert provider._selected_names == ["Claire"]
-    assert "- Claire. Place: Josephine's house." in provider._things_block()
-    assert "Claire. Place: Josephine's house." in provider._player_lines(
+    assert "- Claire. Place: Josephine's kitchen." in provider._things_block()
+    assert "Claire. Place: Josephine's kitchen." in provider._player_lines(
         {"scene_setting": "The house is quiet.", "player_input": "Search the drawer."}
     )
 
@@ -1400,7 +1400,7 @@ def test_protagonist_at_furniture_lands_in_its_area():
     )
     assert not any("refused" in issue for issue in issues)
     assert world_for(PACKAGE, provider.state.facts).parent("claire") == "kitchen"
-    assert facts["Claire"]["place"] == "kitchen"
+    assert facts["Claire"]["place"] == "Josephine's kitchen"
 
 
 def test_unresolved_place_joins_the_single_match_call(monkeypatch):
@@ -2248,7 +2248,7 @@ def test_package_seed_scene_1a_matches_authored_things():
     state._assert_scene_entry_fact("1A")
     things, issues = package_seed(PACKAGE, state, "1A")
     assert things == {
-        "Claire": {"place": "Josephine's house", "condition": []},
+        "Claire": {"place": "Josephine's kitchen", "condition": []},
         "Josephine's phone": {"place": "on the kitchen floor", "condition": []},
         "Claire's laptop": {"place": "on the passenger seat of Claire's truck", "condition": ["closed"]},
         "drawer": {
@@ -2266,8 +2266,8 @@ def test_package_seed_scene_1a_matches_authored_things():
         "driver's seat": {"place": "Claire's truck", "condition": []},
         "passenger seat": {"place": "Claire's truck", "condition": []},
         "Claire's truck": {"place": "outside the house", "condition": []},
-        "workstation": {"place": "kitchen", "condition": []},
-        "back door": {"place": "kitchen", "condition": []},
+        "workstation": {"place": "across the kitchen from the back door", "condition": []},
+        "back door": {"place": "Josephine's kitchen", "condition": []},
         "house gate": {"place": "at the front of the house", "condition": []},
     }
     assert issues == []
@@ -2279,7 +2279,7 @@ def test_package_seed_tracks_protagonist_at_each_scene_location():
     things_1a, _ = package_seed(PACKAGE, state, "1A")
     things_1b, _ = package_seed(PACKAGE, state, "1B")
 
-    assert things_1a["Claire"] == {"place": "Josephine's house", "condition": []}
+    assert things_1a["Claire"] == {"place": "Josephine's kitchen", "condition": []}
     assert things_1b["Claire"] == {"place": "Los Angeles park", "condition": []}
 
 
@@ -2304,7 +2304,7 @@ def test_live_run_state_is_seeded_and_placed():
     _, state = core.package_and_state(variation, "1A")
     world = world_for(state.package, state.facts)
 
-    assert world.parent("claire") == "castillo_home"
+    assert world.parent("claire") == "kitchen"
     assert world.parent("josephine_workstation") == "kitchen"
     things, _ = package_seed(state.package, state, "1A")
     assert things["workstation chair"]["condition"] == ["overturned"]
@@ -2314,7 +2314,7 @@ def test_prompt_preview_places_the_protagonist():
     variation = load_variation(WORLD_TWO_SCENE)
     prompt = core.prompt_for(variation, "1A", "Look around the kitchen.")
 
-    assert "- Claire. Place: Josephine's house." in prompt["user"]
+    assert "- Claire. Place: Josephine's kitchen." in prompt["user"]
 
 
 def test_sitting_in_the_chair_rights_it():
@@ -3229,8 +3229,8 @@ def test_apply_skips_match_when_all_reply_names_are_tracked(monkeypatch):
         ("thing_other", 'Are "Artifact" and "back door" the same thing?'),
         (
             "place_area",
-            'Claire Donovan is in "Josephine\'s house". Is the place called "checkpoint" really '
-            '"Daniel\'s hideout", rather than a spot in "Josephine\'s house"?',
+            'Claire Donovan is in "Josephine\'s kitchen". Is the place called "checkpoint" really '
+            '"Daniel\'s hideout", rather than a spot in "Josephine\'s kitchen"?',
         ),
         ("place_character", 'Is the place called "checkpoint" on "Daniel Voss"?'),
         ("place_other", 'Is the place called "in front of metal door" at "back door"?'),
@@ -3372,7 +3372,7 @@ def test_mapping_check_related_areas_keep_old_question():
 
     child_area = next(area_id for area_id in world.entity_ids() if world.parent(area_id) == player_area)
     question, _statement = provider._mapping_prompt(world, "checkpoint", child_area, is_place=True)
-    assert question == expected.format(world.name(child_area))
+    assert question == f'Is the place called "checkpoint" at "{world.name(child_area)}"?'
 
 
 def test_mapping_check_accepted_place_keeps_mapping(monkeypatch):
