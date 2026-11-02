@@ -363,8 +363,8 @@ deliveries:
   - [Claire reaches Josephine, reunion with Josephine, Josephine is reached, Claire finds Josephine, they are reunited, Claire reaches her]
   - [detention sector, holding blocks, Josephine's cell, prisoner block, detention holding block, the cell block]
   fallback_text: >-
-    Claire reaches Josephine among the holding blocks in the detention sector. Their reunion is brief, but Josephine is
-    alive and ready to direct the rescue.
+    Claire reaches Josephine among the holding blocks in the detention sector. They share one unhurried moment before
+    Josephine turns back to the radio and the rescue.
   cue_text: Josephine speaks into a stolen radio beside the captives.
 - fact_id: military_override_codes_available
   scene_id: 3A
@@ -384,11 +384,11 @@ deliveries:
   source_kind: message
   source_entity_id: josephine
   must_convey:
-  - [Josephine triggers, Josephine organizes prisoners, coded announcements, Josephine sets it off, Josephine starts the disturbances, her coded announcements]
+  - [Josephine triggers, Josephine organizes prisoners, coded announcements, Josephine sets it off, Josephine starts the disturbances, her coded announcements, Claire gives the signal, Claire signals the prisoners, Josephine hands Claire the stolen radio, Claire radios the prisoners]
   - [uprising begins, prisoners rise, detention uprising, the prisoners revolt, the uprising is underway, prisoners seize checkpoints]
   fallback_text: >-
-    Josephine triggers coordinated disturbances through coded announcements while she organizes prisoners across the
-    detention sectors. The uprising begins as prisoners rise, disable cameras, and seize internal checkpoints.
+    Josephine hands Claire the stolen radio and Claire gives the signal. The uprising begins as prisoners rise,
+    disable cameras, and seize internal checkpoints.
   cue_text: Josephine turns toward prisoners gathering at the checkpoints. Several cameras show no picture.
 - fact_id: relay_open
   scene_id: 3B
