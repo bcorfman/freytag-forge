@@ -101,7 +101,7 @@ item_placements:
   josephine_reading_glasses: {parent: josephine_workstation, text: folded on her manuscript pages}
   manuscript_pages: {parent: josephine_workstation, text: marked in red pen}
   kitchen_calendar: {parent: kitchen, text: on the wall by the refrigerator}
-  lake_photograph: {parent: kitchen, text: held to the refrigerator by a pear-shaped magnet}
+  lake_photograph: {parent: kitchen, text: "held to the refrigerator by a pear-shaped magnet, showing Claire and Josephine at a lake"}
   back_door_splinters: {parent: kitchen, text: around the back door frame}
   back_door_deadbolt: {parent: kitchen, text: on the back door}
   truck_radio: {parent: claire_truck}
