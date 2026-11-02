@@ -292,7 +292,9 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "josephine_tea_mug": ItemPlacement(parent="josephine_workstation", text="on Josephine's workstation"),
         "josephine_reading_glasses": ItemPlacement(parent="josephine_workstation", text="folded on her manuscript pages"),
         "manuscript_pages": ItemPlacement(parent="josephine_workstation", text="marked in red pen"),
-        "kitchen_calendar": ItemPlacement(parent="kitchen", text="on the wall by the refrigerator"),
+        "kitchen_calendar": ItemPlacement(
+            parent="kitchen", text="a paper calendar hanging on the wall by the refrigerator"
+        ),
         "lake_photograph": ItemPlacement(
             parent="kitchen",
             text="held to the refrigerator by a pear-shaped magnet, showing Claire and Josephine at a lake",
