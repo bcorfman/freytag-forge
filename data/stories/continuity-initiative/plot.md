@@ -82,6 +82,8 @@ freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
 participant_ids: [claire, josephine, patrol_officer]
 item_ids: [memory_card, josephine_phone, claire_laptop, josephine_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, claire_truck, josephine_workstation, back_door, house_gate]
+character_placements:
+  claire: {parent: kitchen}
 item_placements:
   memory_card: {parent: josephine_drawer, under: true}
   josephine_phone: {parent: kitchen, text: on the kitchen floor}
@@ -89,12 +91,12 @@ item_placements:
   truck_driver_seat: {parent: claire_truck}
   truck_passenger_seat: {parent: claire_truck}
   claire_truck: {parent: outside_house}
-  josephine_workstation: {parent: kitchen}
+  josephine_workstation: {parent: kitchen, text: across the kitchen from the back door}
   back_door: {parent: kitchen}
   house_gate: {parent: outside_house, text: at the front of the house}
   josephine_drawer: {parent: josephine_workstation, part_of: true, text: in Josephine's workstation}
   workstation_chair: {parent: kitchen, text: at Josephine's workstation}
-entry_text: "Josephine's text came in a little after 4:00am, while Claire was finishing a late-night shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to drive to Josephine's house, but police cars, ambulances, and blocked intersections turned the drive into an ordeal. She found the back door forced and let herself in.\n\n"
+entry_text: "Josephine's text came in a little after 4:00am, while Claire was finishing a late-night shift. It came in during all the other emergency alerts, and Claire had missed it by minutes. Trying to call Josephine back was hopeless - calls stopped going through. Claire jumped in her truck to drive to Josephine's house, but police cars, ambulances, and blocked intersections turned the drive into an ordeal. She found the back door forced and let herself into the kitchen.\n\n"
 transition_ids: [t_1a_1b]
 bridge_text:
   t_1a_1b: >-
@@ -122,7 +124,9 @@ Claire reaches Josephine's neighborhood after navigating traffic jams, emergency
 * The chair at Josie's workstation has been overturned.
 * The back door shows signs of forced entry, but otherwise the house seems to be fine, not burglarized.
 
-Claire notices the drawer on Josephine's workstation has Claire's initials 'CJD' newly carved into it, making it worth looking at more closely.
+Claire knows Josephine would not leave her kitchen like this.
+
+Claire notices the drawer on Josephine's workstation has Claire's initials 'CJD' newly carved into it, making it worth looking at more closely. Claire did not carve them.
 
 The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for Claire's fingers.
 

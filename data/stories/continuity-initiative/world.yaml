@@ -12,7 +12,8 @@ locations:
   name: Josephine's house
   aliases: [Josephine's home, the house, inside, indoors, the living room, the front room, the hallway]
 - id: kitchen
-  name: kitchen
+  name: Josephine's kitchen
+  aliases: [kitchen, the kitchen]
   parent: castillo_home
 - id: outside_house
   name: outside the house

@@ -20,8 +20,9 @@ CARD_STORYLET = "SL-1A-E"
 SITUATION = (
     "Josephine's home is otherwise untouched, but the back door has been forced. "
     "The lock is splintered out of the wood. Josephine is missing, and her tablet and "
-    "work bag are gone. A drawer on Josephine's workstation has Claire's initials, "
-    "CJD, newly carved into it."
+    "work bag are gone. Claire knows Josephine would not leave her kitchen like this. "
+    "A drawer on Josephine's workstation has Claire's initials, "
+    "CJD, newly carved into it. Claire did not carve them."
 )
 CARD_DELIVERY = (
     "Claire's fingers find something taped beneath the drawer. She peels it loose. "

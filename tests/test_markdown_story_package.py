@@ -284,7 +284,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "truck_driver_seat": ItemPlacement(parent="claire_truck"),
         "truck_passenger_seat": ItemPlacement(parent="claire_truck"),
         "claire_truck": ItemPlacement(parent="outside_house"),
-        "josephine_workstation": ItemPlacement(parent="kitchen"),
+        "josephine_workstation": ItemPlacement(parent="kitchen", text="across the kitchen from the back door"),
         "josephine_drawer": ItemPlacement(parent="josephine_workstation", part_of=True, text="in Josephine's workstation"),
         "workstation_chair": ItemPlacement(parent="kitchen", text="at Josephine's workstation"),
         "back_door": ItemPlacement(parent="kitchen"),

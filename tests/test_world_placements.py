@@ -102,7 +102,7 @@ def test_bootstrap_applies_structural_scene_placements(tmp_path):
     world = world_for(package, state.facts)
 
     assert world.parent("josephine_phone") == "kitchen"
-    assert world.place_label("josephine_phone") == "kitchen"
+    assert world.place_label("josephine_phone") == "Josephine's kitchen"
     assert world.parent("memory_card") == "josephine_drawer"
     assert world.relation("memory_card") == "under"
     assert world.parent("josephine_drawer") == "josephine_workstation"
