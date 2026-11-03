@@ -53,7 +53,7 @@ EXPECTED_PRESENCE = {
     "1A": {"claire": True, "josephine": False, "patrol_officer": False, "frank_tillman": False},
     "1B": {"claire": True, "daniel": True, "josephine": False},
     "1C": {"claire": True, "daniel": True, "josephine": False},
-    "2A": {"claire": True, "daniel": False, "shift_supervisor": True},
+    "2A": {"claire": True, "daniel": True, "shift_supervisor": True},
     "2B": {"claire": True, "daniel": True, "josephine": False, "shift_supervisor": False},
     "2C": {"claire": True, "daniel": True, "josephine": True, "diana": False},
     "3A": {
