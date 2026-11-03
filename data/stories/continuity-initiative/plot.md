@@ -342,7 +342,7 @@ Daniel points Claire toward the observation shaft. He asks her to study the peop
 
 **Details:** observation shaft; sedated prisoners; processing line; identification numbers; woman resembling Josephine; service entrance; Daniel watching the door
 
-Through the observation shaft, Claire can study the sedated prisoners moving along the processing line. Studying them confirms that they are alive. If she looks for Josephine, she glimpses a woman who could be her. Twice the woman presses two fingers to her wrist, as if counting her own pulse. Her face slips from sight before Claire can be certain. The transfer is still moving.
+Through the observation shaft, Claire can study the sedated prisoners moving along the processing line. Studying them confirms that they are alive. If she looks for Josephine, she glimpses a woman who could be her. Her face slips from sight before Claire can be certain. The transfer is still moving.
 
 While Claire studies the line, Daniel stays at the top of the stairs with his back to it. He watches the door. If she looks at him, he says only, "Somebody has to watch the door." He does not say what he knows about the line.
 
@@ -716,6 +716,8 @@ bridge_text:
 Claire follows Josephine's maintenance route into one partly unsecured detention sector, not a mass release. She expects rows of helpless captives. Instead, Josephine speaks into a stolen radio, coordinating prisoners through coded announcements and sympathetic facility workers.
 
 Josephine is beside the captives.
+
+They are awake. The dose they were given is for the trip, and it wears off in the detention block. Josephine says waking them was the easy part. Getting them to trust the announcements took longer.
 
 The reunion gets one unhurried moment before the purge countdown takes over again. Claire and Josephine can speak to each other before anyone asks either of them for anything.
 
