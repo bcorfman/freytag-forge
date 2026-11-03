@@ -305,4 +305,7 @@ def test_shipped_package_declares_no_world_effects() -> None:
         "patrol_departed",
         "daniel_name_kept",
         "daniel_name_erased",
+        "dock_water_matched",
+        "daniel_watches_door",
+        "line_broadcast_heard",
     }

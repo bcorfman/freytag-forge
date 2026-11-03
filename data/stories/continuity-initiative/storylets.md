@@ -960,6 +960,117 @@ Each entry below is authoring data, not a player action menu.
 
 ---
 
+### SL-1C-E — Water at the Dock
+
+**Source beats:** [1C.1 — Following the Transport Route](plot.md#scene-1c1--following-the-transport-route)
+
+**Allowed scene:** `1C`
+
+**Available when**
+- The transfer window remains open.
+- Claire has read the emergency-water label.
+
+**Participants / items**
+- Claire Donovan
+- Water pallets
+
+**Dramatic purpose**
+- Tie the park's emergency water to the active terminal.
+
+**Possible realizations**
+- Claire inspects the water pallets, their bottles, or their label.
+
+**Effects**
+- Sets `dock_water_matched`.
+
+**Completion**
+- Claire has matched the dock's water pallets to the thermos lot number.
+
+**Abort**
+- Claire leaves scene 1C.
+
+**Protected boundary**
+- Does not reveal the protected system, Daniel's history, or the later phase.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 2`
+- latest: `turn 3`
+
+### SL-1C-F — He Watches the Door
+
+**Source beats:** [1C.2 — Proof of the Captives](plot.md#scene-1c2--proof-of-the-captives)
+
+**Allowed scene:** `1C`
+
+**Available when**
+- The facility has been credibly confirmed.
+- The transfer window remains open.
+
+**Participants / items**
+- Claire Donovan
+- Daniel Voss
+
+**Dramatic purpose**
+- Show Daniel keeping watch while Claire studies the processing line.
+
+**Possible realizations**
+- Claire watches Daniel while the shaft view is open.
+
+**Effects**
+- Sets `daniel_watches_door`.
+
+**Completion**
+- Claire has noticed Daniel watching the door.
+
+**Abort**
+- Claire leaves scene 1C.
+
+**Protected boundary**
+- Does not reveal the protected system, Daniel's history, or the later phase.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 2`
+- latest: `turn 3`
+
+### SL-1C-G — The Same Statement
+
+**Source beats:** [1C.1 — Following the Transport Route](plot.md#scene-1c1--following-the-transport-route)
+
+**Allowed scene:** `1C`
+
+**Available when**
+- The transfer window remains open.
+
+**Participants / items**
+- Claire Donovan
+- Overhead speaker
+- Air vents
+
+**Dramatic purpose**
+- Connect the terminal's broadcast to the park's emergency statement.
+
+**Possible realizations**
+- Claire listens to the air vents, the speaker, or the sound from below.
+
+**Effects**
+- Sets `line_broadcast_heard`.
+
+**Completion**
+- Claire has heard the park's emergency statement over the processing line.
+
+**Abort**
+- Claire leaves scene 1C.
+
+**Protected boundary**
+- Does not reveal the protected system, Daniel's history, or the later phase.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 2`
+- latest: `turn 3`
+
 # Scene 2 — The Infiltration
 
 ## Storylets for [Scene 2A — False Identities](plot.md#scene-2a--false-identities)
