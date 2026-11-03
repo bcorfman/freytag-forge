@@ -50,7 +50,7 @@ def test_inherited_skip_is_not_transitive() -> None:
 
 
 EXPECTED_PRESENCE = {
-    "1A": {"claire": True, "josephine": False, "patrol_officer": False},
+    "1A": {"claire": True, "josephine": False, "patrol_officer": False, "frank_tillman": False},
     "1B": {"claire": True, "daniel": True, "josephine": False},
     "1C": {"claire": True, "daniel": True, "josephine": False},
     "2A": {"claire": True, "daniel": False, "shift_supervisor": True},
@@ -119,7 +119,7 @@ def test_1a_officer_placed_elsewhere_is_not_present(monkeypatch: pytest.MonkeyPa
     monkeypatch.delenv("CLOUDFLARE_WORKER_TOKEN", raising=False)
     state = _patrol_in_house_state()
     world = world_for(PACKAGE, state.facts)
-    assert world.area("claire") == "castillo_home"
+    assert world.area("claire") == "kitchen"
     assert world.move("patrol_officer", "outside_house").ok
     provider = build_capture_provider(state)
 

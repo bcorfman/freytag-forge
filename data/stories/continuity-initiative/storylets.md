@@ -77,6 +77,125 @@ Each entry below is authoring data, not a player action menu.
 
 ---
 
+### SL-1A-G — What the Kitchen Kept
+
+**Source beats:** [1A.1 — Josephine Is Gone](plot.md#scene-1a1--josephine-is-gone)
+
+**Allowed scene:** `1A`
+
+**Available when**
+- Claire is at the house.
+- The patrol is not in the house.
+
+**Participants / items**
+- Claire Donovan
+- Josephine's workstation
+- Mug of tea, reading glasses, manuscript pages, wall calendar, and lake photograph
+
+**Dramatic purpose**
+- Let the kitchen read as a person's last hour so Josephine's disappearance feels like a loss.
+
+**Possible realizations**
+- Claire reads the workstation as Josephine's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages.
+- Claire reads the kitchen walls as a life interrupted: the calendar with Saturday circled and the photograph of the two of them at a lake.
+
+**Effects**
+- Sets `kitchen_last_hour_read` and preserves the existing abduction suspicion.
+
+**Completion**
+- Claire has read the kitchen as Josephine's last hour.
+
+**Abort**
+- Claire leaves scene 1A.
+
+**Protected boundary**
+- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 4`
+- latest: `turn 11`
+
+---
+
+### SL-1A-H — The Same Ninety Seconds
+
+**Source beats:** [1A.3 — The Interrupted Message](plot.md#scene-1a3--the-interrupted-message)
+
+**Allowed scene:** `1A`
+
+**Available when**
+- `josephine_warning_known` is true.
+- Claire is at or near her truck.
+
+**Participants / items**
+- Claire Donovan
+- Truck radio
+
+**Dramatic purpose**
+- Let Claire test Josephine's warning with her own skills.
+
+**Possible realizations**
+- Claire turns up the truck radio, times two passes, and confirms the same ninety seconds repeat word for word.
+
+**Effects**
+- Sets `broadcast_loop_confirmed`.
+
+**Completion**
+- Claire has timed the repeating broadcast.
+
+**Abort**
+- Claire leaves scene 1A.
+
+**Protected boundary**
+- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.
+
+**Pacing window**
+- earliest: `turn 2`
+- target: `turn 6`
+- latest: `turn 11`
+
+---
+
+### SL-1A-I — The Neighbor at the Fence
+
+**Source beats:** [1A.4 — The First Threat](plot.md#scene-1a4--the-first-threat)
+
+**Allowed scene:** `1A`
+
+**Available when**
+- Claire is outside the house.
+- Claire has not yet heard the neighbor.
+
+**Participants / items**
+- Claire Donovan
+- Frank Tillman
+
+**Dramatic purpose**
+- Give the player a human witness who is unsure and frightened, and plant the sense that something went door to door.
+
+**Possible realizations**
+- Frank Tillman recounts what he saw when Claire talks to Frank Tillman or asks the neighbor, while admitting he is not sure what he saw.
+
+**Effects**
+- Sets `neighbor_account_heard`.
+
+**Completion**
+- Claire has heard Frank Tillman's account.
+
+**Abort**
+- Claire leaves scene 1A.
+
+**Protected boundary**
+- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.
+
+**Pacing window**
+- earliest: `turn 4`
+- target: `turn 5`
+- latest: `turn 10`
+
+---
+
 ### SL-1A-E — The CJD Mark
 
 **Source beats:** [1A.1 — Josephine Is Gone](plot.md#scene-1a1--josephine-is-gone)
@@ -444,6 +563,123 @@ Each entry below is authoring data, not a player action menu.
 
 ---
 
+### SL-1B-F — Left Behind
+
+**Source beats:** [1B.1 — Josephine’s Dead Drop](plot.md#scene-1b1--josephines-dead-drop)
+
+**Allowed scene:** `1B`
+
+**Available when**
+- No conditions.
+
+**Participants / items**
+- Claire Donovan
+- Picnic blanket
+- Bicycle
+- Dog leash
+
+**Dramatic purpose**
+- Let Claire read the abandoned park as a moment cut short.
+
+**Possible realizations**
+- The park is abandoned: a bicycle and a picnic were left behind.
+
+**Effects**
+- Sets `park_left_behind_read`.
+
+**Completion**
+- Claire has read the abandoned park as a moment cut short.
+
+**Abort**
+- Claire leaves scene 1B.
+
+**Protected boundary**
+- Does not reveal JANUS, Daniel's history, or JANUS Phase Two.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 3`
+- latest: `turn 12`
+
+---
+
+### SL-1B-G — The Stranger Knows the Words
+
+**Source beats:** [1B.2 — The Man Following Her](plot.md#scene-1b2--the-man-following-her)
+
+**Allowed scene:** `1B`
+
+**Available when**
+- Daniel has not yet been identified.
+
+**Participants / items**
+- Claire Donovan
+- Daniel Voss
+- Park loudspeaker
+
+**Dramatic purpose**
+- Let Claire notice that the stranger knows the looping emergency statement.
+
+**Possible realizations**
+- The stranger mouths the loudspeaker's emergency statement along with it.
+
+**Effects**
+- Sets `stranger_knows_script`.
+
+**Completion**
+- Claire has seen the stranger mouth the emergency statement ahead of the loudspeaker.
+
+**Abort**
+- Claire leaves scene 1B.
+
+**Protected boundary**
+- Does not reveal JANUS, Daniel's history, or JANUS Phase Two.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 4`
+- latest: `turn 8`
+
+---
+
+### SL-1B-H — The Emergency Water
+
+**Source beats:** [1B.3 — Daniel’s Warning](plot.md#scene-1b3--daniels-warning)
+
+**Allowed scene:** `1B`
+
+**Available when**
+- Claire has credible reason to believe at least some missing people are alive.
+
+**Participants / items**
+- Claire Donovan
+- Picnic thermos
+
+**Dramatic purpose**
+- Let Claire connect the picnic's emergency water to Daniel's warning.
+
+**Possible realizations**
+- The thermos carries a county emergency-water label.
+
+**Effects**
+- Sets `emergency_water_label_read`.
+
+**Completion**
+- Claire has read the emergency-water label on the picnic thermos.
+
+**Abort**
+- Claire leaves scene 1B.
+
+**Protected boundary**
+- Does not reveal JANUS, Daniel's history, or JANUS Phase Two.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 6`
+- latest: `turn 12`
+
+---
+
 ### SL-1B-B — Is Daniel Hunter or Rescuer?
 
 **Source beats:** [1B.2 — The Man Following Her](plot.md#scene-1b2--the-man-following-her), [1B.3 — Daniel’s Warning](plot.md#scene-1b3--daniels-warning)
@@ -515,7 +751,7 @@ Each entry below is authoring data, not a player action menu.
 - Let Daniel solve an immediate problem in a way that creates a larger trust problem.
 
 **Possible realizations**
-- Daniel uses specialized codes only after ordinary access fails.
+- Daniel opens a secured service gate without looking at its keypad.
 - Claire notices how practiced Daniel is with the system.
 - Daniel minimizes the significance of his access.
 - The escape succeeds but the player can press him afterward.
@@ -723,6 +959,117 @@ Each entry below is authoring data, not a player action menu.
 - latest: `turn 10`
 
 ---
+
+### SL-1C-E — Water at the Dock
+
+**Source beats:** [1C.1 — Following the Transport Route](plot.md#scene-1c1--following-the-transport-route)
+
+**Allowed scene:** `1C`
+
+**Available when**
+- The transfer window remains open.
+- Claire has read the emergency-water label.
+
+**Participants / items**
+- Claire Donovan
+- Water pallets
+
+**Dramatic purpose**
+- Tie the park's emergency water to the active terminal.
+
+**Possible realizations**
+- Claire inspects the water pallets, their bottles, or their label.
+
+**Effects**
+- Sets `dock_water_matched`.
+
+**Completion**
+- Claire has matched the dock's water pallets to the thermos lot number.
+
+**Abort**
+- Claire leaves scene 1C.
+
+**Protected boundary**
+- Does not reveal the protected system, Daniel's history, or the later phase.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 2`
+- latest: `turn 4`
+
+### SL-1C-F — He Watches the Door
+
+**Source beats:** [1C.2 — Proof of the Captives](plot.md#scene-1c2--proof-of-the-captives)
+
+**Allowed scene:** `1C`
+
+**Available when**
+- The facility has been credibly confirmed.
+- The transfer window remains open.
+
+**Participants / items**
+- Claire Donovan
+- Daniel Voss
+
+**Dramatic purpose**
+- Show Daniel keeping watch while Claire studies the processing line.
+
+**Possible realizations**
+- Claire watches Daniel while the shaft view is open.
+
+**Effects**
+- Sets `daniel_watches_door`.
+
+**Completion**
+- Claire has noticed Daniel watching the door.
+
+**Abort**
+- Claire leaves scene 1C.
+
+**Protected boundary**
+- Does not reveal the protected system, Daniel's history, or the later phase.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 2`
+- latest: `turn 4`
+
+### SL-1C-G — The Same Statement
+
+**Source beats:** [1C.1 — Following the Transport Route](plot.md#scene-1c1--following-the-transport-route)
+
+**Allowed scene:** `1C`
+
+**Available when**
+- The transfer window remains open.
+
+**Participants / items**
+- Claire Donovan
+- Overhead speaker
+- Air vents
+
+**Dramatic purpose**
+- Connect the terminal's broadcast to the park's emergency statement.
+
+**Possible realizations**
+- Claire listens to the air vents, the speaker, or the sound from below.
+
+**Effects**
+- Sets `line_broadcast_heard`.
+
+**Completion**
+- Claire has heard the park's emergency statement over the processing line.
+
+**Abort**
+- Claire leaves scene 1C.
+
+**Protected boundary**
+- Does not reveal the protected system, Daniel's history, or the later phase.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 2`
+- latest: `turn 4`
 
 # Scene 2 — The Infiltration
 
@@ -2083,7 +2430,7 @@ These do **not** create a new playable scene after `3C`. The storylets themselve
 
 | Playable scene | Storylets | Primary function |
 |---|---|---|
-| [1A](plot.md#scene-1a--josephines-disappearance) | `SL-1A-A` … `SL-1A-D` | Crime-scene inference, Josephine’s evidence, first authority pressure |
+| [1A](plot.md#scene-1a--josephines-disappearance) | `SL-1A-A` … `SL-1A-I` | Crime-scene inference, kitchen details, Josephine’s evidence, witness, first authority pressure |
 | [1B](plot.md#scene-1b--the-lead-in-the-park) | `SL-1B-A` … `SL-1B-E` | Hidden clue recovery, bench lead, clue interpretation, Daniel trust, pursuit |
 | [1C](plot.md#scene-1c--discovery-of-the-facility) | `SL-1C-A` … `SL-1C-D` | Facility discovery, living captives, one advantage, costly recovery after a missed window |
 | [2A](plot.md#scene-2a--false-identities) | `SL-2A-B`, `SL-2A-C`, `SL-2A-D` | Manifold observation, real fault diagnosis, watched entry, recovery under supervision |
