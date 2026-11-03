@@ -322,9 +322,9 @@ items:
   - {intact: [], destroyed: [broken, snapped, crushed]}
   unavailable: destroyed
 - id: josephine_photograph
-  name: Josephine's photograph
+  name: photograph of an unknown person
   hidden: true
-  scoped_aliases: [photograph, photo]
+  scoped_aliases: [photograph, photo, "Josephine's photograph", "Josephine's photo"]
 - id: number_sequence
   name: handwritten number sequence
   hidden: true

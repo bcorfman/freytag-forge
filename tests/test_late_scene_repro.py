@@ -111,6 +111,8 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "tunnel": "storm_drain",
         "photograph": "josephine_photograph",
         "photo": "josephine_photograph",
+        "Josephine's photograph": "josephine_photograph",
+        "Josephine's photo": "josephine_photograph",
     },
     "1C": {"captives": "captives", "captive": "captives", "prisoner": "captives", "prisoners": "captives"},
     "2A": {
