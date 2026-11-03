@@ -1836,6 +1836,25 @@ knowledge:
   - [Daniel's name, Daniel Voss, author's name, name in the build record, his name, name in the record, the record]
   entity_ids: [claire, daniel, janus_archive, archive_terminals, copied_janus_files]
   aliases: [Daniel's name kept, Claire was bait, JANUS evidence]
+  leak_terms:
+  - Daniel's name kept
+  - Claire was bait
+  - JANUS evidence
+  - Claire's own file
+  - Claire's file
+  - predicted to lead investigators to VOSS
+  - JANUS build record
+  - Daniel Voss
+  - built JANUS
+  - helped write JANUS
+  - was bait
+  - left behind as bait
+  - expected to lead investigators
+  - keeps his name
+  - name stays
+  - keep Daniel's name
+  - JANUS files copied
+  - copied files
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
   requires:
@@ -1869,17 +1888,11 @@ knowledge:
   source: {kind: storylet_realization, storylet_id: SL-2B-B, realization_id: SL-2B-B-R4}
   relevance: {entity_ids: [claire, daniel, janus_archive, archive_terminals, copied_janus_files], priority: 10}
   must_convey:
-  - [Claire's own file, Claire's file, RETAINED, predicted to lead investigators to VOSS]
   - [JANUS, JANUS build record, Daniel Voss, built JANUS, helped write JANUS]
-  - [was bait, left behind as bait, expected to lead investigators]
   - [keeps his name, name stays, keep Daniel's name]
   - [JANUS files copied, copied files, JANUS evidence]
   delivery_text: >-
-    Claire pulls her own file first.
-    It says she was retained to lead investigators to Voss.
-    Claire was bait.
     The file names the system JANUS.
-    The build record names Daniel Voss as an author.
     Daniel admits that he helped write JANUS.
     He says he tried to stop it after he learned its purpose.
     Claire keeps his name in the record.
@@ -1896,6 +1909,28 @@ knowledge:
   - [Daniel's name, Daniel Voss, author's name, name in the build record, his name, name in the record, the record]
   entity_ids: [claire, daniel, janus_archive, archive_terminals, copied_janus_files]
   aliases: [Daniel's name erased, Claire was bait, JANUS evidence]
+  leak_terms:
+  - Daniel's name erased
+  - Claire was bait
+  - JANUS evidence
+  - Claire's own file
+  - Claire's file
+  - predicted to lead investigators to VOSS
+  - JANUS build record
+  - Daniel Voss
+  - built JANUS
+  - helped write JANUS
+  - was bait
+  - left behind as bait
+  - expected to lead investigators
+  - erase his name
+  - name is gone
+  - delete his name
+  - JANUS files copied
+  - copied files
+  - record now has a gap
+  - development record gap
+  - missing name from the development record
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
   requires:
@@ -1932,18 +1967,12 @@ knowledge:
   source: {kind: storylet_realization, storylet_id: SL-2B-B, realization_id: SL-2B-B-R5}
   relevance: {entity_ids: [claire, daniel, janus_archive, archive_terminals, copied_janus_files], priority: 10}
   must_convey:
-  - [Claire's own file, Claire's file, RETAINED, predicted to lead investigators to VOSS]
   - [JANUS, JANUS build record, Daniel Voss, built JANUS, helped write JANUS]
-  - [was bait, left behind as bait, expected to lead investigators]
   - [erase his name, name is gone, delete his name]
   - [JANUS files copied, copied files, JANUS evidence]
   - [record now has a gap, development record gap, missing name from the development record]
   delivery_text: >-
-    Claire pulls her own file first.
-    It says she was retained to lead investigators to Voss.
-    Claire was bait.
     The file names the system JANUS.
-    The build record names Daniel Voss as an author.
     Daniel admits that he helped write JANUS.
     He says he tried to stop it after he learned its purpose.
     Claire lets him erase his name from the record.
