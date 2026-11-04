@@ -630,9 +630,9 @@ bridge_text:
 
 ### Scene 2C.1 — Diana’s Offer
 
-**Details:** command corridor; Diana in person; guards at both ends; offer to Daniel; Josephine's release
+**Details:** command corridor; Diana in person; guards at both ends; offer to Daniel; Josephine's release; the corridor camera
 
-Diana has watched them since the camera turned toward Daniel in 2A. She comes herself. Guards hold both ends of the corridor.
+Diana has watched them since the camera turned toward Daniel in 2A. She comes herself. Guards hold both ends of the corridor. A camera over the guards has the same slow turn as the one at the manifold, and it stays on Daniel the whole time she talks.
 
 She makes her offer to Daniel in front of Claire. Preston has become unstable, she says. He means to kill the prisoners and the lower-level conspirators once the new government is in place. If Daniel helps her remove Preston and take control of the Continuity Initiative, she will release Josephine.
 
@@ -640,19 +640,21 @@ Claire can speak, bluff, threaten or stay silent. Diana answers her, but she is 
 
 ### Scene 2C.2 — The Purge Order
 
-**Details:** Diana's tablet; purge order; corrupted JANUS records; her own people; Preston's broadcast; Daniel's yes
+**Details:** Diana's tablet; purge order; corrupted JANUS records; her own people; Preston's broadcast; Daniel's yes; the camera lets go
 
 Mid-conversation, Diana's tablet chimes. Preston has learned that Josephine's network corrupted the JANUS records. He has ordered a full transfer of the most valuable captives and the destruction of everyone else. The purge begins within hours. The order includes Diana's own staff. Her face changes.
 
 At the same time, Preston is preparing a national broadcast claiming he has found survivors of the catastrophe. He will release a few selected captives to give his new emergency government legitimacy.
 
-Daniel says yes to Diana. The guards stand down, and Diana leaves for her office to move against Preston. Claire cannot tell whether Daniel means it. If she refused to let him erase his name in 2B, he says yes coldly and avoids her eyes. If she let him, he glances at her as he says it.
+Daniel says yes to Diana. The guards stand down, and the corridor camera, which has held on him through the whole offer, swings back to its slow sweep. Diana has called off the watch. If Claire looks up, she sees it let go; Daniel does not. Diana leaves for her office to move against Preston. Claire cannot tell whether Daniel means it. If she refused to let him erase his name in 2B, he says yes coldly and avoids her eyes. If she let him, he glances at her as he says it.
 
 ### Scene 2C.3 — Evidence or Rescue
 
-**Details:** copied evidence; uplink; transfer carts; detention sectors; Claire's commitment
+**Details:** copied evidence; uplink; the uplink's monitor light; transfer carts; the cart tags; detention sectors; Claire's commitment
 
-Free in the corridor, with the purge running, Claire has to act. There is no time to argue it out. Daniel says they must send the evidence now, even if that makes a rescue impossible. Claire will not abandon Josephine and thousands of captives.
+Free in the corridor, with the purge running, Claire has to act. There is no time to argue it out.
+
+A player who looks first learns what each choice will cost. The uplink has one outbound channel, and a monitor light beside it burns steady amber: the facility's eye on its own traffic. Whatever goes out will be seen. Along the other wall the carts stand loaded and strapped, each with a tag on the rail. The tags carry a transfer date a week old and the closing code, sensor fault. If Claire has seen the held transfers, she knows the code: these are the transfers that were held, and Preston's order moves them first. If she also matched the ticket header in the archive, she knows who held them. Daniel says they must send the evidence now, even if that makes a rescue impossible. Claire will not abandon Josephine and thousands of captives.
 
 Claire commits by doing one of these:
 
@@ -671,9 +673,9 @@ Daniel's yes to Diana still hangs between them. He may be buying time for the ca
 
 ### Scene 2C.5 — Josephine Changes the Choice
 
-**Details:** coded message; maintenance network; holding block route; emergency broadcast system; Diana’s secured office; combined mission
+**Details:** coded message; maintenance network; holding block route; emergency broadcast system; Diana’s secured office; combined mission; the ticket header
 
-Josephine's second message arrives through the maintenance network, as she promised in the archive. It marks a route into her partly unsecured holding block. It explains that the facility's emergency broadcast system can transmit the evidence and open the sealed detention sectors at the same time.
+Josephine's second message arrives through the maintenance network, as she promised in the archive. It comes as a maintenance ticket on the nearest panel: the uplink's status panel if Claire went to the uplink, the cart's latch display if she went to the carts, a wall panel if the alarm drove them out first. It carries the same ticket header and the same closing code, sensor fault, as the held transfers. Claire, if she matched the header in the archive, knows whose it is. It marks a route into her partly unsecured holding block. It explains that the facility's emergency broadcast system can transmit the evidence and open the sealed detention sectors at the same time.
 
 The broadcast system can only be activated by hand from Diana's secured office.
 
