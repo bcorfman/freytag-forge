@@ -27,3 +27,11 @@ def test_a_participant_standing_in_the_scene_is_still_introduced():
     assert "Diana Whitlock" in characters
     assert "Claire Donovan" in characters
     assert "Daniel Voss" in characters
+
+
+def test_an_absent_character_the_player_names_is_introduced_for_that_turn():
+    state, _engine = test_richer_3a._engine()
+    named = _characters(state, "Ask Josephine about Diana.")
+    assert "Diana Whitlock" in named
+    unnamed = _characters(state, "Ask Josephine about the radio.")
+    assert "Diana Whitlock" not in unnamed
