@@ -744,7 +744,7 @@ bridge_text:
 
 ### Scene 3A.1 — The Detention Block
 
-**Details:** detention sector; rows of captives; scattered radios; coded announcements; tightening security; the wrist tags; the loop in the radios
+**Details:** detention sector; rows of captives; scattered radios; coded announcements; tightening security
 
 Claire follows Josephine's maintenance route into one partly unsecured detention sector, not a mass release. She expects rows of helpless captives. Instead, Josephine speaks into a stolen radio, coordinating prisoners through coded announcements and sympathetic facility workers.
 
@@ -764,7 +764,7 @@ Josephine explains that the facility contains only a fraction of the missing mil
 
 ### Scene 3A.2 — The Experiments
 
-**Details:** medical level; neurological experiments; behavioral experiments; short-term memory; targeted stimulation; false recollections; Josephine's private proof
+**Details:** medical level; neurological experiments; behavioral experiments; short-term memory; targeted stimulation; false recollections
 
 Josephine leads Claire through a medical level where prisoners have been subjected to neurological and behavioral experiments.
 
@@ -792,7 +792,7 @@ The rescue now has a strict deadline tied to Preston’s broadcast. Josephine tu
 
 ### Scene 3A.4 — The Uprising Begins
 
-**Details:** coordinated disturbances; disabled cameras; isolated guards; internal checkpoints; sealed primary exits; armed response teams; Daniel at the checkpoint reader
+**Details:** coordinated disturbances; disabled cameras; isolated guards; internal checkpoints; sealed primary exits; armed response teams
 
 Josephine hands Claire the stolen radio. Claire gives the signal. Coordinated disturbances break out across the detention sectors. Prisoners disable cameras, overwhelm isolated guards, and seize control of several internal checkpoints.
 
