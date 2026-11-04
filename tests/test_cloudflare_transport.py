@@ -2905,7 +2905,7 @@ def test_sections_prompt_introduces_only_the_characters_this_scene_involves() ->
     characters = user.split("SCENE:")[0]
 
     assert _rendered_character_line("claire") in characters
-    assert _rendered_character_line("josephine") not in characters
+    assert _rendered_character_line("josephine") in characters
     for absent in ("Preston Whitlock", "Diana Whitlock", "Daniel Voss"):
         assert absent not in characters, f"{absent} does not appear in Scene 1A"
 
