@@ -606,11 +606,12 @@ item_placements:
   copied_janus_files: {parent: claire}
   broadcast_uplink: {parent: purge_chamber, text: at the end of the command corridor}
   transfer_carts: {parent: purge_chamber, text: at the other end of the command corridor}
-  corridor_camera: {parent: purge_chamber, text: over the guards at the near end of the command corridor}
-  monitor_light: {parent: purge_chamber, text: beside the outbound channel on the broadcast uplink}
+  corridor_camera: {parent: purge_chamber, text: over the guards at the near end of the command corridor, its lens held on Daniel}
+  monitor_light: {parent: purge_chamber, text: burning steady amber beside the one outbound channel on the broadcast uplink}
   cart_tags: {parent: purge_chamber, text: on the rails of the transfer carts}
 character_placements:
   diana: {parent: purge_chamber, text: standing between her guards in the command corridor}
+  corridor_guards: {parent: purge_chamber, text: holding both ends of the command corridor}
 entry_text: "Guards closed the command corridor at both ends. Then a woman in an executive's suit walked between them, unhurried, a tablet under her arm. She looked at Daniel first. \"I wondered when you'd come back,\" said Diana Whitlock. \"Preston means to kill everyone below us, my people too. Help me remove him, Daniel, and I will give you Josephine.\" Claire still carried the copied JANUS files.\n\n"
 transition_ids: [t_2c_3a]
 bridge_text:
@@ -633,7 +634,7 @@ bridge_text:
 
 ### Scene 2C.1 — Diana’s Offer
 
-**Details:** command corridor; Diana in person; guards at both ends; offer to Daniel; Josephine's release; the corridor camera
+**Details:** command corridor; Diana in person; guards at both ends; offer to Daniel; Josephine's release
 
 Diana has watched them since the camera turned toward Daniel in 2A. She comes herself. Guards hold both ends of the corridor. A camera over the guards has the same slow turn as the one at the manifold, and it stays on Daniel the whole time she talks.
 
@@ -643,7 +644,7 @@ Claire can speak, bluff, threaten or stay silent. Diana answers her, but she is 
 
 ### Scene 2C.2 — The Purge Order
 
-**Details:** Diana's tablet; purge order; corrupted JANUS records; her own people; Preston's broadcast; Daniel's yes; the camera lets go
+**Details:** Diana's tablet; purge order; corrupted JANUS records; her own people; Preston's broadcast; Daniel's yes
 
 Mid-conversation, Diana's tablet chimes. Preston has learned that Josephine's network corrupted the JANUS records. He has ordered a full transfer of the most valuable captives and the destruction of everyone else. The purge begins within hours. The order includes Diana's own staff. Her face changes.
 
@@ -653,7 +654,7 @@ Daniel says yes to Diana. The guards stand down, and the corridor camera, which 
 
 ### Scene 2C.3 — Evidence or Rescue
 
-**Details:** copied evidence; uplink; the uplink's monitor light; transfer carts; the cart tags; detention sectors; Claire's commitment
+**Details:** copied evidence; uplink; transfer carts; detention sectors; Claire's commitment
 
 Free in the corridor, with the purge running, Claire has to act. There is no time to argue it out.
 
@@ -676,7 +677,7 @@ Daniel's yes to Diana still hangs between them. He may be buying time for the ca
 
 ### Scene 2C.5 — Josephine Changes the Choice
 
-**Details:** coded message; maintenance network; holding block route; emergency broadcast system; Diana’s secured office; combined mission; the ticket header
+**Details:** coded message; maintenance network; holding block route; emergency broadcast system; Diana’s secured office; combined mission
 
 Josephine's second message arrives through the maintenance network, as she promised in the archive. It comes as a maintenance ticket on the nearest panel: the uplink's status panel if Claire went to the uplink, the cart's latch display if she went to the carts, a wall panel if the alarm drove them out first. It carries the same ticket header and the same closing code, sensor fault, as the held transfers. Claire, if she matched the header in the archive, knows whose it is. It marks a route into her partly unsecured holding block. It explains that the facility's emergency broadcast system can transmit the evidence and open the sealed detention sectors at the same time.
 
