@@ -345,7 +345,7 @@ Daniel points Claire toward the observation shaft. He asks her to study the peop
 
 ### Scene 1C.2 — Proof of the Captives
 
-**Details:** observation shaft; sedated prisoners; processing line; identification numbers; woman resembling Josephine; service entrance; Daniel watching the door
+**Details:** observation shaft; sedated prisoners; processing line; identification numbers; woman resembling Josephine; service entrance; Daniel at the top of the stairs with his back to the processing line, watching the door
 
 Through the observation shaft, Claire can study the sedated prisoners moving along the processing line. Studying them confirms that they are alive. If she looks for Josephine, she glimpses a woman who could be her. Her face slips from sight before Claire can be certain. The transfer is still moving.
 
