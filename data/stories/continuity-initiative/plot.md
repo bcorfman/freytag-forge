@@ -347,7 +347,7 @@ Daniel points Claire toward the observation shaft. He asks her to study the peop
 
 **Details:** observation shaft; sedated prisoners; processing line; identification numbers; woman resembling Josephine; service entrance; Daniel at the top of the stairs with his back to the processing line, watching the door
 
-Through the observation shaft, Claire can study the sedated prisoners moving along the processing line. Studying them confirms that they are alive. If she looks for Josephine, she glimpses a woman who could be her. Her face slips from sight before Claire can be certain. The transfer is still moving.
+Through the observation shaft, Claire can study the sedated prisoners moving along the processing line. Studying them confirms that they are alive. If she looks for Josephine, she spots someone in the line who looks like Josephine, but she can't be sure. The woman goes around the corner out of sight before Claire can be certain, and guards standing over the prisoners block her from investigating further. The transfer is still moving.
 
 While Claire studies the line, Daniel stays at the top of the stairs with his back to it. He watches the door. If she looks at him, he says only, "Somebody has to watch the door." He does not say what he knows about the line.
 
@@ -704,16 +704,18 @@ Josephine does not undo Claire's choice. Its cost and its gain carry forward. Sh
 scene_id: 3A
 location_id: detention_level
 freytag_phase: crisis
-objective: Reach Josephine
+objective: Join the uprising
 participant_ids: [claire, josephine, daniel, senior_official, diana]
 companions: [daniel]
-item_ids: [copied_janus_files, override_codes, stolen_radio, gate_status_panel, emergency_surface_gates]
+item_ids: [copied_janus_files, override_codes, stolen_radio, gate_status_panel, emergency_surface_gates, wrist_tags, checkpoint_reader]
 item_placements:
   copied_janus_files: {parent: claire}
   override_codes: {parent: senior_official}
-  stolen_radio: {parent: detention_level}
+  stolen_radio: {parent: detention_level, text: "tuned to the facility's own message, played on repeat"}
   gate_status_panel: {parent: detention_level}
   emergency_surface_gates: {parent: facility_escape}
+  wrist_tags: {parent: detention_level, text: "on the wrists of the captives, each stamped with the same transfer date, a week old"}
+  checkpoint_reader: {parent: detention_level, text: beside the checkpoint door at the top of the block}
 character_placements:
   captives: {parent: detention_level}
   senior_official: {parent: captives}
@@ -750,6 +752,10 @@ Josephine is beside the captives.
 
 They are awake. The dose they were given is for the trip, and it wears off in the detention block. Josephine says waking them was the easy part. Getting them to trust the announcements took longer.
 
+Each captive wears a plastic tag on the wrist, and every tag carries the same transfer date, a week old. They were all due out a week ago. They are alive because Josephine held them, one ticket at a time, from the medical terminal in the archive; she could reach nothing else. If Claire has seen the held transfers, she knows the closing code on the tags, and she knows who wrote the tickets she could not place in 2B. If she freed a cart in 2C, the tags on the cart's captives are the same.
+
+The stolen radios are tuned to the facility's own loop, the same ninety seconds that played in the park and at the freight terminal. Josephine's coded announcements ride inside it and change one word. The captives know the loop by heart, and the guards have stopped hearing it, so it is the one voice upstairs does not listen to. That is how she taught them to trust a voice they could not see. When the loop stops, Josephine says, everyone will know.
+
 The reunion gets one unhurried moment before the purge countdown takes over again. Claire and Josephine can speak to each other before anyone asks either of them for anything.
 
 Claire's choice in 2C shows here. If she freed a cart of captives, they came down with her, and they join Josephine's people. If she transmitted the evidence, the outside world already has it, the sectors are sealed, and Josephine's route was the only way in.
@@ -772,6 +778,8 @@ Diana’s company has been testing methods for:
 
 The people Preston intends to “rescue” during his broadcast have already been conditioned to endorse his version of events. The senior official waits among the government prisoners.
 
+Claire has just seen what the program can do to a memory, and she cannot be sure what was done to Josephine. If she read the calendar in Josephine's kitchen, she can ask for something no record holds. Josephine answers without a pause: Saturday, circled, K, lemon cake. Then she says she is sorry she missed the birthday. The facility never saw that wall. Claire stops watching her for a flaw.
+
 ### Scene 3A.3 — The Unexpected Prisoner
 
 **Details:** senior official; government prisoners; fabricated evidence; authorization codes; emergency surface gates; Preston’s broadcast
@@ -789,6 +797,8 @@ The rescue now has a strict deadline tied to Preston’s broadcast. Josephine tu
 Josephine hands Claire the stolen radio. Claire gives the signal. Coordinated disturbances break out across the detention sectors. Prisoners disable cameras, overwhelm isolated guards, and seize control of several internal checkpoints.
 
 The uprising succeeds initially, but Preston seals the primary exits and redirects armed response teams toward the detention levels.
+
+At the first checkpoint the door still answers to a guard's badge. Daniel does not wait for one. He runs a card through the reader, and the door opens on the first pass. Josephine's people watch him instead of the door. It is the same ease he showed at the facility gate, when he said the readers check only three things.
 
 Claire, Josephine, and Daniel must fight upward toward Diana’s office while the prisoners hold the lower levels.
 

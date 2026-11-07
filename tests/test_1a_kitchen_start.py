@@ -56,7 +56,7 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
     assert len(captured) == 2
     required_sentences = (
         "Josephine's home is otherwise untouched, but the back door has been forced.",
-        "The lock is splintered out of the wood.",
+        "The deadbolt is still thrown.",
         "Josephine is missing, and her tablet and work bag are gone.",
         "Claire knows Josephine would not leave her kitchen like this.",
         "A drawer on Josephine's workstation has Claire's initials, CJD, newly carved into it.",
