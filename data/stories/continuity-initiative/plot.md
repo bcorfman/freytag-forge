@@ -347,7 +347,7 @@ Daniel points Claire toward the observation shaft. He asks her to study the peop
 
 **Details:** observation shaft; sedated prisoners; processing line; identification numbers; woman resembling Josephine; service entrance; Daniel at the top of the stairs with his back to the processing line, watching the door
 
-Through the observation shaft, Claire can study the sedated prisoners moving along the processing line. Studying them confirms that they are alive. If she looks for Josephine, she glimpses a woman who could be her. Her face slips from sight before Claire can be certain. The transfer is still moving.
+Through the observation shaft, Claire can study the sedated prisoners moving along the processing line. Studying them confirms that they are alive. If she looks for Josephine, she spots someone in the line who looks like Josephine, but she can't be sure. The woman goes around the corner out of sight before Claire can be certain, and guards standing over the prisoners block her from investigating further. The transfer is still moving.
 
 While Claire studies the line, Daniel stays at the top of the stairs with his back to it. He watches the door. If she looks at him, he says only, "Somebody has to watch the door." He does not say what he knows about the line.
 
