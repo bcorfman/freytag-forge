@@ -44,6 +44,10 @@ A 58-year-old former senior government official and the principal architect of t
 
 Preston’s 56-year-old wife and the chief executive of a biotechnology and defense contractor. She oversees the technical operation that made the disappearances possible. Unlike Preston, she is motivated less by ideology than by survival, influence, and the opportunity to control the rebuilding of the country.
 
+### Imprisoned senior official
+
+A senior government official whom Preston has publicly blamed for the catastrophe. He is exhausted, observant, and has kept one piece of emergency authority out of Preston's hands.
+
 # Expanded Scene Outline
 
 ## Interactive pacing contract
