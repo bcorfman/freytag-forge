@@ -107,13 +107,14 @@ def test_no_other_unique_1c_handoff_changes():
 def test_3a_reunion_says_the_captives_are_awake():
     entry = _entries()["k_sl_3a_a_r1"]
     planned_text = (
-        "Claire joins Josephine beside the captives. They are awake: the dose "
-        "they were given is for the trip, and it wears off in the detention block. For one unhurried moment the two "
-        "of them talk to each other and nobody asks anything of either. Then Josephine turns back to her coded "
-        "announcements and points toward the medical level, where the experiment records wait."
+        "Claire joins Josephine beside the captives. They are awake: the dose they were given is for the trip, and it "
+        "wears off in the detention block. Josephine looks up, goes completely still, and then pulls Claire into a "
+        'tight embrace. "You\'re here," she says, her voice breaking. "You\'re really here." Claire holds on just '
+        "as hard, and for one unhurried moment nobody asks anything of either of them. Then Josephine wipes her eyes, "
+        "turns back to her secret messages, and points toward the medical level, where the experiment records wait."
     )
     assert re.sub(r"\s+", " ", entry.delivery_text).strip() == planned_text
     assert entry.statement == (
-        "Claire and Josephine have reunited. Josephine coordinates the prisoners through stolen radios and coded "
-        "announcements."
+        "Claire and Josephine have reunited. Josephine coordinates the prisoners through stolen radios and secret "
+        "messages."
     )
