@@ -1,0 +1,7 @@
+package.characters: ['claire', 'josephine', 'daniel', 'preston', 'diana', 'senior_official']
+in-scope things for 1A resolver: [('josephine_phone', ('phone', 'phones')), ('claire_laptop', ('laptop', 'laptops')), ('josephine_drawer', ('drawer', 'drawers')), ('back_door', ('door', 'doors')), ('house_gate', ('gate', 'gates')), ('claire_truck', ('truck', 'trucks')), ('josephine_workstation', ('workstation', 'workstations')), ('workstation_chair', ('chair', 'chairs')), ('josephine_tea_mug', ('mug', 'mugs', 'tea', 'teas')), ('josephine_reading_glasses', ('glasse', 'glasses')), ('manuscript_pages', ('page', 'pages', 'paper', 'papers')), ('kitchen_calendar', ('calendar', 'calendars')), ('lake_photograph', ('photo', 'photograph', 'photographs', 'photos')), ('back_door_splinters', ('frame', 'frames')), ('back_door_deadbolt', ('deadbolt', 'deadbolts', 'lock', 'locks')), ('truck_radio', ('radio', 'radios')), ('truck_driver_seat', ('seat', 'seats')), ('truck_passenger_seat', ('seat', 'seats')), ('frank_tillman', ('tillman', 'tillmans'))]
+'Whitlock' anywhere in assembled turn prompt payload: False
+'Whitlock' in system prompt: False
+type in the password -> passthrough () None
+type in the laptop password -> resolved (('laptop', 'claire_laptop'),) None
+unlock the laptop -> resolved (('laptop', 'claire_laptop'),) None
