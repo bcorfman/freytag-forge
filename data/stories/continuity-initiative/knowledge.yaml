@@ -29,10 +29,20 @@ facts:
   purpose: Claire has timed the emergency broadcast and knows it repeats word for word.
 - id: neighbor_account_heard
   purpose: Claire has heard what Frank Tillman saw before dawn.
+- id: josephine_text_read
+  purpose: Claire has read Josephine's 4:07am text on her phone.
+- id: claire_calls_read
+  purpose: Claire has seen her own unanswered calls to Josephine on the phone.
+- id: drawer_opened
+  purpose: Claire has opened Josephine's workstation drawer.
+- id: delgado_watched_text
+  purpose: Claire has read the text with the officer near.
 - id: memory_card_recovered
   purpose: Claire has recovered Josephine’s memory card.
 - id: drawer_gap_pointed_out
   purpose: Claire has been pointed toward the thin gap beneath Josephine’s workstation drawer.
+- id: drawer_gap_rechecked
+  purpose: Claire has looked the drawer over again after finding the gap.
 - id: bench_underside_pointed_out
   purpose: Claire has been pointed toward the shadowed space beneath the park bench.
 - id: park_left_behind_read
@@ -404,7 +414,7 @@ scene_frames:
   pressure: Expose the network and escape
 knowledge:
 - id: k_sl_1a_a_r1
-  statement: 'Claire traces the forced entry, overturned chair, missing tablet and work bag, and Josephine’s undamaged phone to a removal too deliberate to be looting. The splinters point outward.'
+  statement: 'Claire traces the forced entry, overturned chair, missing tablet and work bag, and Josephine’s undamaged phone to a removal too deliberate to be looting. The splinters point outward, so it looks staged.'
   reach_entity_ids: [back_door]
   earn_when: searches the kitchen or back door for signs of what happened
   action_evidence:
@@ -437,7 +447,7 @@ knowledge:
   - [chair]
   - [door, forced entry]
   - [outward, from inside]
-  delivery_text: "Josephine's phone is still here, and it is not damaged. Her tablet and work bag are gone. Her chair is tipped over. The back door looks forced, but the splinters around the frame point outward, away from the house, so it was broken from inside. Nothing else was taken. This was not looting. Someone came for Josephine."
+  delivery_text: "Claire makes herself breathe and look. Josephine's phone is still here, undamaged. Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged."
 - id: k_sl_1a_g_r1
   statement: "Claire reads the workstation as Josephine's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages."
   reach_entity_ids: [josephine_workstation]
@@ -553,6 +563,109 @@ knowledge:
   - [Frank, neighbor, Tillman]
   earn_when: talks to Frank Tillman or asks the neighbor
   delivery_text: "Frank Tillman stands at the fence with his hands in his jacket. His wife is one of the missing, and he has not slept. Near 3:40 he saw two vans with no markings he could read, and two men with a clipboard checking the addresses up and down the street. They skipped the house next door. He says he is not sure what he saw, and he asks Claire not to tell the patrol he talked."
+- id: k_sl_1a_j_r1
+  statement: "Claire read Josephine's 4:07am text."
+  voiceable: false
+  reach_entity_ids: [josephine_phone]
+  entity_ids: [claire, josephine_phone]
+  aliases: [Josephine's 4:07am text, phone text read]
+  audience: {kind: public, player_visible: true}
+  available_in_scenes: [1A]
+  requires:
+  - fact_id: patrol_in_house
+    equals: false
+  establishes:
+  - op: assert
+    fact_id: josephine_text_read
+    value: true
+  source:
+    kind: storylet_realization
+    storylet_id: SL-1A-J
+    realization_id: SL-1A-J-R1
+  relevance: {entity_ids: [josephine_phone], priority: -1}
+  must_convey:
+  - [passcode]
+  - [phone]
+  - [single text, text]
+  - [Josephine]
+  - [4:07am]
+  - ["Come to the house. Don't call."]
+  action_evidence:
+  - [unlock, enter, type, read, open, check, view, scroll, look at]
+  - [phone, phone's, message, messages, text, texts, thread, passcode, password]
+  earn_when: reads Josephine's text on her phone
+  delivery_text: 'Claire enters Josephine''s passcode, the one she has known for years, and the phone opens on a single text from Josephine, sent at 4:07am: "Come to the house. Don''t call."'
+- id: k_sl_1a_j_r2
+  statement: "Claire read the text while watched."
+  voiceable: false
+  reach_entity_ids: [josephine_phone]
+  entity_ids: [claire, josephine_phone]
+  aliases: [Josephine's 4:07am text with the patrol present, officer watches phone]
+  audience: {kind: public, player_visible: true}
+  available_in_scenes: [1A]
+  requires:
+  - fact_id: patrol_in_house
+    equals: true
+  establishes:
+  - op: assert
+    fact_id: josephine_text_read
+    value: true
+  - op: assert
+    fact_id: delgado_watched_text
+    value: true
+  source:
+    kind: storylet_realization
+    storylet_id: SL-1A-J
+    realization_id: SL-1A-J-R2
+  relevance: {entity_ids: [josephine_phone], priority: -1}
+  must_convey:
+  - [passcode]
+  - [phone]
+  - [single text, text]
+  - [Josephine]
+  - [4:07am]
+  - ["Come to the house. Don't call."]
+  - [Officer Delgado, officer]
+  - [printed list]
+  - [watching, eyes stay]
+  - [uneasy]
+  action_evidence:
+  - [unlock, enter, type, read, open, check, view, scroll, look at]
+  - [phone, phone's, message, messages, text, texts, thread, passcode, password]
+  earn_when: reads Josephine's text on her phone while the patrol is present
+  delivery_text: 'Claire enters Josephine''s passcode, the one she has known for years, and the phone opens on a single text from Josephine, sent at 4:07am: "Come to the house. Don''t call." Officer Delgado lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. Claire turns the screen toward herself, uneasy.'
+- id: k_sl_1a_j_r3
+  statement: "Claire saw her unanswered calls."
+  voiceable: false
+  reach_entity_ids: [josephine_phone]
+  entity_ids: [claire, josephine_phone]
+  aliases: [Claire's unanswered calls, calls to Josephine read]
+  audience: {kind: public, player_visible: true}
+  available_in_scenes: [1A]
+  requires:
+  - fact_id: josephine_text_read
+    equals: true
+  establishes:
+  - op: assert
+    fact_id: claire_calls_read
+    value: true
+  source:
+    kind: storylet_realization
+    storylet_id: SL-1A-J
+    realization_id: SL-1A-J-R3
+  relevance: {entity_ids: [josephine_phone], priority: -1}
+  must_convey:
+  - [below the text]
+  - [Claire's own calls, calls]
+  - [Josephine]
+  - [fill the log, log]
+  - [one after another]
+  - [none of them were answered, unanswered]
+  action_evidence:
+  - [check, look at, open, read, view, scroll, see]
+  - [calls, call, call log, call history, missed calls, recent calls]
+  earn_when: checks the call log on Josephine's phone
+  delivery_text: "Below the text, Claire's own calls to Josephine fill the log, one after another, and none of them were answered."
 - id: k_sl_1a_b_r0
   statement: "Claire finds Josephine's memory card taped beneath the drawer and pockets it."
   voiceable: false
@@ -653,7 +766,7 @@ knowledge:
   - [Josephine, Josephine's, Dr. Castillo, Josephine Castillo, Josie]
   delivery_text: 'Claire''s fingers find something taped beneath the drawer. She peels it loose. It is Josephine''s memory card, and she pockets it. The officer turns at the sound. "What have you got there?" His hand is already out.'
 - id: k_sl_1a_f_r1
-  statement: "Claire opens the drawer and is pointed toward the thin gap beneath its lower edge."
+  statement: "Claire opens the drawer."
   voiceable: false
   reach_entity_ids: [josephine_drawer]
   earn_when: pulls or opens the drawer
@@ -673,7 +786,7 @@ knowledge:
     equals: false
   establishes:
   - op: assert
-    fact_id: drawer_gap_pointed_out
+    fact_id: drawer_opened
     value: true
   source:
     kind: storylet_realization
@@ -682,9 +795,9 @@ knowledge:
   relevance:
     entity_ids: [claire, josephine_drawer]
     priority: 0
-  delivery_text: "The drawer slides out. It holds a stapler, spare batteries, pens, and binder clips. A thin gap beneath its lower edge is wide enough for Claire's fingers."
+  delivery_text: "The drawer slides out. It holds a stapler, spare batteries, pens, and binder clips."
 - id: k_sl_1a_f_r2
-  statement: "Claire looks over the drawer and is pointed toward the thin gap beneath its lower edge."
+  statement: "Claire looks over the drawer."
   voiceable: false
   reach_entity_ids: [josephine_drawer]
   earn_when: examines, inspects, searches or checks the drawer without going underneath it
@@ -701,11 +814,13 @@ knowledge:
   available_in_scenes:
   - 1A
   requires:
+  - fact_id: drawer_gap_pointed_out
+    equals: true
   - fact_id: memory_card_recovered
     equals: false
   establishes:
   - op: assert
-    fact_id: drawer_gap_pointed_out
+    fact_id: drawer_gap_rechecked
     value: true
   source:
     kind: storylet_realization
@@ -715,6 +830,39 @@ knowledge:
     entity_ids: [claire, josephine_drawer]
     priority: 0
   delivery_text: "The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for Claire's fingers."
+- id: k_sl_1a_f_r3
+  statement: "Claire closes the drawer and finds a gap."
+  voiceable: false
+  reach_entity_ids: [josephine_drawer]
+  earn_when: closes or shuts the drawer
+  action_evidence:
+  - [close, shut, push in, push back, slide in, slide shut, push closed, push it closed, push the drawer closed]
+  - [drawer]
+  entity_ids: [claire, josephine_drawer]
+  aliases:
+  - drawer gap found by closing
+  audience:
+    kind: public
+    player_visible: true
+  available_in_scenes:
+  - 1A
+  requires:
+  - fact_id: drawer_opened
+    equals: true
+  - fact_id: memory_card_recovered
+    equals: false
+  establishes:
+  - op: assert
+    fact_id: drawer_gap_pointed_out
+    value: true
+  source:
+    kind: storylet_realization
+    storylet_id: SL-1A-F
+    realization_id: SL-1A-F-R3
+  relevance:
+    entity_ids: [claire, josephine_drawer]
+    priority: 0
+  delivery_text: "Claire slides the drawer shut. It rides high in its frame. A thin gap beneath its lower edge is wide enough for Claire's fingers."
 - id: k_sl_1a_b_r1
   statement: "Claire reads Josephine's memory card. Its damaged recording warns her not to trust emergency broadcasts, and the Continuity Initiative files point to a dead drop at a bench in the park."
   earn_when: reads the files on Josephine's recovered memory card
@@ -854,7 +1002,7 @@ knowledge:
   - [files, rest of the files, remaining files, research files, fragments]
   delivery_text: "The rest of the files on Josephine's memory card hold her research. They name the exchange point where she traded information."
 - id: k_sl_1a_c_r1
-  statement: 'The patrol’s interest in Josephine’s research makes Claire doubt that its welfare check is innocent.'
+  statement: 'The patrol’s interest in her research makes Claire doubt their "welfare check".'
   entity_ids: []
   aliases:
   - official interest in josephine known
