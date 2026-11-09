@@ -194,6 +194,47 @@ Each entry below is authoring data, not a player action menu.
 - target: `turn 5`
 - latest: `turn 10`
 
+### SL-1A-J — What Josephine's Phone Kept
+
+**Source beats:** [1A.2 — Josephine’s Last Investigation](plot.md#scene-1a2--josephines-last-investigation)
+
+**Allowed scene:** `1A`
+
+**Available when**
+- No additional condition beyond being in scene 1A.
+
+**Participants / items**
+- Claire Donovan
+- Josephine's phone
+- Officer Delgado, if the patrol is in the house
+
+**Dramatic purpose**
+- Let Josephine's phone preserve a private warning and Claire's unanswered attempts to reach her, while an officer's watching makes the discovery uneasy.
+
+**Possible realizations**
+- Claire enters Josephine's passcode and reads the 4:07am text while the patrol is not in the house.
+- Claire enters Josephine's passcode and reads the 4:07am text while Officer Delgado watches from the kitchen.
+- Claire scrolls below the text and sees her own unanswered calls to Josephine.
+
+**Effects**
+- Sets `josephine_text_read` when Claire reads the text.
+- Sets `claire_calls_read` when Claire sees her unanswered calls.
+- Preserves the existing abduction suspicion without revealing what happened to Josephine.
+
+**Completion**
+- Claire has seen her own unanswered calls to Josephine on the phone.
+
+**Abort**
+- Claire leaves scene 1A.
+
+**Protected boundary**
+- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.
+
+**Pacing window**
+- earliest: `turn 0`
+- target: `turn 5`
+- latest: `turn 11`
+
 ### SL-2C-F — The Camera Lets Go
 
 **Source beats:** [2C.2 — The Purge Order](plot.md#scene-2c2--the-purge-order)
@@ -351,7 +392,7 @@ Each entry below is authoring data, not a player action menu.
 
 ---
 
-### SL-1A-F — The Drawer Points to the Gap
+### SL-1A-F — Opening and Closing the Drawer
 
 **Source beats:** [1A.1 — Josephine Is Gone](plot.md#scene-1a1--josephine-is-gone)
 
@@ -366,15 +407,17 @@ Each entry below is authoring data, not a player action menu.
 - Hidden memory card
 
 **Dramatic purpose**
-- Give opening the drawer or examining the initials a short authored reply.
-- Point Claire back toward the thin gap without recovering the memory card.
+- Let opening the drawer show its contents without revealing the gap.
+- Let closing the opened drawer point Claire toward the thin gap without recovering the memory card.
 
 **Possible realizations**
-- Claire pulls or opens the drawer and notices the thin gap beneath its lower edge.
-- Claire examines the carved initials and notices the thin gap beneath the drawer.
+- Claire pulls or opens the drawer and sees a stapler, spare batteries, pens, and binder clips.
+- Claire examines the carved initials after the gap has been found and repeats what she sees beneath the drawer.
+- Claire closes the opened drawer and finds the thin gap beneath its lower edge.
 
 **Effects**
-- Sets `drawer_gap_pointed_out`.
+- Opening the drawer sets `drawer_opened`.
+- Closing the opened drawer sets `drawer_gap_pointed_out`.
 - Does not recover the memory card.
 
 **Completion**
