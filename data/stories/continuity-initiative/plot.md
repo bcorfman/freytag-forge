@@ -86,6 +86,7 @@ The story is built for a maximum of 122 accepted player turns. A scene should no
 ---
 scene_id: 1A
 location_id: castillo_home
+scripted_opening: true
 freytag_phase: exposition
 objective: Find evidence of Josephine's disappearance
 participant_ids: [claire, josephine, patrol_officer, frank_tillman]
