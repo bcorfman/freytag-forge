@@ -435,6 +435,41 @@ reveals:
   from_outline:
   - 1A.1
   - 1A.2
+  notes:
+    available_when: '- Claire is at the house.
+
+      - The forced entry, missing work materials, or overturned chair have not yet been meaningfully reconciled.
+
+      - The federal patrol has not made the house unsafe.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo, only through her possessions and prior presence
+
+      - Josephine’s phone
+
+      - Hidden memory card
+
+      - Josephine’s missing tablet/work bag as absence evidence'
+    dramatic_purpose: '- Turn the house from a generic post-disappearance loss into a physical crime scene.
+
+      - Let player curiosity accumulate toward the authored conclusion that Josephine was probably taken.'
+    possible_realizations: '- Claire notices that the disorder is too localized to fit ordinary looting.
+
+      - Handling Josephine’s phone makes the missing tablet and work bag stand out.
+
+      - Inspecting the back door changes Claire’s working theory.
+
+      - A failed or hurried search can leave uncertainty while still increasing suspicion.'
+    effects: '- May increase `josephine_abduction_suspicion`.
+
+      - May establish one or more already-authored evidence facts as noticed.
+
+      - May make the memory card easier to discover without making this storylet the only route to it.'
+    completion: '- Claire has enough physical evidence to treat forced removal as a serious possibility.'
+    abort: '- Claire leaves the house after the scene transition becomes valid.
+
+      - The federal patrol forces the immediate threat situation to dominate.'
+    protected_boundary: '- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-A-R1
@@ -477,6 +512,23 @@ reveals:
     - janus_phase_two
   from_outline:
   - 1A.1
+  notes:
+    available_when: '- Claire is at the house.
+
+      - The patrol is not in the house.'
+    participants: '- Claire Donovan
+
+      - Josephine''s workstation
+
+      - Mug of tea, reading glasses, manuscript pages, wall calendar, and lake photograph'
+    dramatic_purpose: '- Let the kitchen read as a person''s last hour so Josephine''s disappearance feels like a loss.'
+    possible_realizations: '- Claire reads the workstation as Josephine''s last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages.
+
+      - Claire reads the kitchen walls as a life interrupted: the calendar with Saturday circled and the photograph of the two of them at a lake.'
+    effects: '- Sets `kitchen_last_hour_read` and preserves the existing abduction suspicion.'
+    completion: '- Claire has read the kitchen as Josephine''s last hour.'
+    abort: '- Claire leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-G-R1
@@ -561,6 +613,19 @@ reveals:
     - janus_phase_two
   from_outline:
   - 1A.3
+  notes:
+    available_when: '- `josephine_warning_known` is true.
+
+      - Claire is at or near her truck.'
+    participants: '- Claire Donovan
+
+      - Truck radio'
+    dramatic_purpose: '- Let Claire test Josephine''s warning with her own skills.'
+    possible_realizations: '- Claire turns up the truck radio, times two passes, and confirms the same ninety seconds repeat word for word.'
+    effects: '- Sets `broadcast_loop_confirmed`.'
+    completion: '- Claire has timed the repeating broadcast.'
+    abort: '- Claire leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-H-R1
@@ -605,6 +670,19 @@ reveals:
     - janus_phase_two
   from_outline:
   - 1A.4
+  notes:
+    available_when: '- Claire is outside the house.
+
+      - Claire has not yet heard the neighbor.'
+    participants: '- Claire Donovan
+
+      - Frank Tillman'
+    dramatic_purpose: '- Give the player a human witness who is unsure and frightened, and plant the sense that something went door to door.'
+    possible_realizations: '- Frank Tillman recounts what he saw when Claire talks to Frank Tillman or asks the neighbor, while admitting he is not sure what he saw.'
+    effects: '- Sets `neighbor_account_heard`.'
+    completion: '- Claire has heard Frank Tillman''s account.'
+    abort: '- Claire leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-I-R1
@@ -648,6 +726,27 @@ reveals:
     - janus_phase_two
   from_outline:
   - 1A.2
+  notes:
+    available_when: '- No additional condition beyond being in scene 1A.'
+    participants: '- Claire Donovan
+
+      - Josephine''s phone
+
+      - Officer Delgado, if the patrol is in the house'
+    dramatic_purpose: '- Let Josephine''s phone preserve a private warning and Claire''s unanswered attempts to reach her, while an officer''s watching makes the discovery uneasy.'
+    possible_realizations: '- Claire enters Josephine''s passcode and reads the 4:07am text while the patrol is not in the house.
+
+      - Claire enters Josephine''s passcode and reads the 4:07am text while Officer Delgado watches from the kitchen.
+
+      - Claire scrolls below the text and sees her own unanswered calls to Josephine.'
+    effects: '- Sets `josephine_text_read` when Claire reads the text.
+
+      - Sets `claire_calls_read` when Claire sees her unanswered calls.
+
+      - Preserves the existing abduction suspicion without revealing what happened to Josephine.'
+    completion: '- Claire has seen her own unanswered calls to Josephine on the phone.'
+    abort: '- Claire leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-J-R1
@@ -754,6 +853,25 @@ reveals:
     - janus_phase_two
   from_outline:
   - 1A.1
+  notes:
+    available_when: '- Claire does not yet have Josephine''s memory card.'
+    participants: '- Claire Donovan
+
+      - Josephine''s workstation drawer carved CJD
+
+      - Hidden memory card'
+    dramatic_purpose: '- Let the CJD mark reward a careful search of Josephine''s workstation before the patrol closes in.'
+    possible_realizations: '- Claire searches beneath the CJD drawer, finds Josephine''s hidden memory card, and keeps it with her.
+
+      - While a patrol officer is in the house, Claire finds the card in plain sight of the officer, who challenges her.'
+    effects: '- May set `memory_card_recovered` when Claire finds the card.
+
+      - May set `card_challenged` and `claire_marked_by_patrol` when an officer sees Claire take the card.
+
+      - The officer then demands the card (`officer_demanded_card`), and the departure line acknowledges the demand; custody remains the player''s choice.'
+    completion: '- Claire has Josephine''s memory card.'
+    abort: '- Claire leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-E-R1
@@ -840,6 +958,31 @@ reveals:
     - janus_phase_two
   from_outline:
   - 1A.1
+  notes:
+    available_when: '- Claire does not yet have Josephine''s memory card.'
+    participants: '- Claire Donovan
+
+      - Josephine''s workstation drawer carved CJD
+
+      - Hidden memory card'
+    dramatic_purpose: '- Let opening the drawer show its contents without revealing the gap.
+
+      - Let closing the opened drawer point Claire toward the thin gap without recovering the memory card.'
+    possible_realizations: '- Claire pulls or opens the drawer and sees a stapler, spare batteries, pens, and binder clips.
+
+      - Claire examines the carved initials after the gap has been found and repeats what she sees beneath the drawer.
+
+      - Claire closes the opened drawer and finds the thin gap beneath its lower edge.'
+    effects: '- Opening the drawer sets `drawer_opened`.
+
+      - Closing the opened drawer sets `drawer_gap_pointed_out`.
+
+      - Does not recover the memory card.'
+    completion: '- Claire has been pointed toward the thin gap beneath the drawer.'
+    abort: '- Claire leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took Josephine, JANUS, Daniel’s role, the detention network, or the true mechanics of the disappearances.'
+    non_coercion_note: Offer as a consequence of free-text investigation. Do not present it as a choice or required command; equivalent drawer searches may validate the same operation.
+    storylet_title: Opening and Closing the Drawer
   variants:
     r1:
       realization_id: SL-1A-F-R1
@@ -952,6 +1095,41 @@ reveals:
   from_outline:
   - 1A.2
   - 1A.3
+  notes:
+    available_when: '- Claire remains able to search Josephine’s work area.
+
+      - The memory card has not been destroyed or permanently lost.
+
+      - Josephine’s investigation is not yet understood.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo through research notes, author drafts, and recordings
+
+      - Hidden memory card
+
+      - Damaged voice recording'
+    dramatic_purpose: '- Provide a compact investigative situation in which Josephine’s own preparation gives her best friend Claire direction.
+
+      - Reinforce Josephine as an active researcher rather than merely a missing objective.'
+    possible_realizations: '- Claire discovers and secures the memory card through careful searching before reading its files.
+
+      - Claire then reads the damaged recording and card files in either authored order, but the recording is never heard before the card is secured.
+
+      - Claire may initially mistrust the material and only later connect it to the forced entry.
+
+      - The recording can emotionally sharpen the danger without adding facts beyond Josephine’s authored warning.'
+    effects: '- May set `memory_card_recovered` when Claire secures the card.
+
+      - May set `continuity_initiative_known`.
+
+      - May establish Claire''s distrust of the emergency broadcasts as part of the warning''s emotional force.
+
+      - May deepen the context for Josephine''s investigation.
+
+      - May set `josephine_lead_actionable` once Claire has a concrete lead she can follow away from the house.'
+    completion: '- Claire possesses or has securely copied the relevant evidence and understands that Josephine expected danger.'
+    abort: '- The evidence becomes inaccessible through a player-caused destructive proposal; if it is a required future dependency with no fallback, normal game-break handling applies.'
+    protected_boundary: '- “Continuity Initiative” may be known as Josephine’s suspicious emergency program, but its actual national purpose remains protected.'
   variants:
     r1:
       realization_id: SL-1A-B-R1
@@ -1040,6 +1218,45 @@ reveals:
     - janus_phase_two
   from_outline:
   - 1A.4
+  notes:
+    available_when: '- Claire is still at or immediately around the house.
+
+      - The federal emergency patrol has arrived.
+
+      - Josephine''s recovered warning has established the immediate danger.
+
+      - Claire has not openly surrendered Josephine’s investigation materials.'
+    participants: '- Claire Donovan
+
+      - Federal emergency patrol officers
+
+      - Josephine’s office/work materials
+
+      - Hidden memory card, if currently carried or concealed
+
+      - Reflective gate tape'
+    dramatic_purpose: '- Add pressure and force Claire to interpret official behavior without requiring a scripted confrontation.
+
+      - Establish that the search is dangerous before the park sequence.'
+    possible_realizations: '- Claire deflects questions while observing what the officers care about.
+
+      - An officer’s attention to Josephine’s research becomes more revealing than the stated welfare-check purpose.
+
+      - Claire notices the reflective marker only after the patrol leaves.
+
+      - Open defiance may raise pressure without automatically forcing combat.'
+    effects: '- May establish `house_marked_for_return` through the marked gate.
+
+      - May set `house_marked_for_return`.
+
+      - May make the official story less credible.
+
+      - May create immediate pressure to leave the house.'
+    completion: '- The patrol departs or the interaction otherwise resolves without ending the authored story.'
+    abort: '- Claire is no longer at the house.
+
+      - A larger validated game-break consequence supersedes the storylet.'
+    protected_boundary: '- Patrol officers do not know or disclose the later JANUS bait revelation.'
   variants:
     r1:
       realization_id: SL-1A-C-R1
@@ -1104,6 +1321,31 @@ reveals:
     - janus_phase_two
   from_outline:
   - 1A.4
+  notes:
+    available_when: '- Josephine''s lead is actionable.'
+    participants: '- Claire Donovan
+
+      - Claire''s truck
+
+      - Park bench'
+    dramatic_purpose: '- When Claire tries to drive to the park before the street is clear, answer in the fiction and hold her for a moment instead of ignoring the command.'
+    possible_realizations: '- Claire tries to leave for the park, but holds back when the street is not clear.'
+    effects: '- Sets `departure_held`.
+
+      - Does not change pacing, transition, or the scene floor.'
+    completion: '- Claire has held back from driving to the park while the street is not clear.'
+    abort: '- Claire leaves scene 1A.'
+    protected_boundary: '- Does not reveal JANUS, Daniel, detention, or dead-drop contents.
+
+      - Does not set `memory_card_recovered`, `josephine_lead_actionable`, `patrol_return_pressure`, `patrol_departed`, or any transition trigger.'
+    pacing_window: '- earliest: `turn 4`
+
+      - target: `turn 10`
+
+      - latest: `turn 12`
+
+
+      ## Storylets for [Scene 1B — The Lead in the Park](plot.md#scene-1b--the-lead-in-the-park)'
   variants:
     r1:
       realization_id: SL-1A-K-R1
@@ -1161,6 +1403,33 @@ reveals:
     - janus_phase_two
   from_outline:
   - 1A.2
+  notes:
+    available_when: '- Claire has recovered Josephine’s damaged warning but not yet read all of her research files.
+
+      - Claire is already carrying the recovered memory card.
+
+      - Claire remains able to search Josephine’s work area.
+
+      - The memory card has not been destroyed or permanently lost.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo through her research notes
+
+      - Recovered memory card in Claire''s custody'
+    dramatic_purpose: '- Guarantee that the concrete lead away from the house stays earnable when Claire reads the damaged recording before the remaining research files.
+
+      - Keep the already-recovered memory card''s remaining files, not the damaged recording alone, as the thing that names where Josephine was working.'
+    possible_realizations: '- Claire reads enough of the remaining files on the card she is carrying to know where Josephine was pointing.
+
+      - Claire reads only fragments of the research on the card she is carrying, but they still name the exchange point Josephine used.'
+    effects: '- Sets `continuity_initiative_known`.
+
+      - Sets `josephine_lead_actionable` once Claire has a concrete lead she can follow away from the house.
+
+      - May set `josephine_abduction_suspicion`.'
+    completion: '- Claire holds or has copied Josephine’s research and knows where to go next.'
+    abort: '- The card becomes inaccessible through a player-caused destructive proposal; if it is a required future dependency with no fallback, normal game-break handling applies.'
+    protected_boundary: '- “Continuity Initiative” may be known as Josephine’s suspicious emergency program, but its actual national purpose remains protected.'
   variants:
     r1:
       realization_id: SL-1A-D-R1

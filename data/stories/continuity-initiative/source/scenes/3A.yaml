@@ -287,6 +287,49 @@ reveals:
     - janus_phase_two
   from_outline:
   - 3A.1
+  notes:
+    available_when: '- Claire reaches Josephine’s detention sector.
+
+      - Josephine is active and the purge countdown is running.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo
+
+      - Daniel Voss
+
+      - Prisoners
+
+      - Sympathetic facility workers
+
+      - Stolen radios'
+    dramatic_purpose: '- Pay off Josephine’s agency with an in-person reversal of Claire’s rescue expectations.
+
+      - Pay off the earlier evidence of a small hidden resistance by showing what it has become in person.
+
+      - Reframe the immediate goal from “get Josephine out” to “help the organized captives expose the whole network.”'
+    possible_realizations: '- Claire and Josephine share one unhurried moment before Josephine turns back to directing others.
+
+      - Claire tries to prioritize Josephine; she redirects her to the national stakes.
+
+      - Prisoners treat Josephine as an organizer rather than a victim.
+
+      - Before this storylet, Josephine is reachable only through the coded route and must not be a direct dialogue speaker.
+
+      - The reunion can establish that Josephine is ready to launch coordinated disturbances, but the canonical launch waits until the experiment stakes and expiring-code deadline have been established (or equivalent validated free-text realizations occur).
+
+      - Daniel’s arrival may be met with distrust because of his history.'
+    effects: '- May set `josephine_reached`.
+
+      - May set `uprising_prepared`.
+
+      - May establish that the uprising is prepared; the canonical launch is gated later in the scene.
+
+      - May establish that national facility locations are required for the broadcast.
+
+      - May change relationship/trust facts consistent with the reunion.'
+    completion: '- Claire accepts Josephine as an operational partner and understands the larger rescue requirement.'
+    abort: '- Scene pressure escalates directly into the uprising before the interaction fully resolves.'
+    protected_boundary: '- The final outcome of the broadcast and Daniel’s fate remain unknown.'
   variants:
     r1:
       realization_id: SL-3A-A-R1
@@ -355,6 +398,35 @@ reveals:
     - janus_phase_two
   from_outline:
   - 3A.2
+  notes:
+    available_when: '- Claire has reached Josephine and can move with her resistance network.
+
+      - Claire and Josephine can pass through or access evidence from the medical level.
+
+      - The experiment program is not yet fully understood.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo
+
+      - Medical/behavioral experiment records or equipment already present in the authored setting'
+    dramatic_purpose: '- Raise the moral and political stakes of Preston’s planned broadcast.
+
+      - Show that simply releasing selected prisoners could strengthen the conspiracy.'
+    possible_realizations: '- Josephine explains what she has observed while Claire sees corroborating evidence.
+
+      - A conditioned “rescue” plan becomes visible through records or treatment setup.
+
+      - Claire recognizes that public testimony itself has been engineered.'
+    effects: '- May set `behavioral_experiments_known`.
+
+      - May set `conditioned_release_plan_known`.
+
+      - May make the broadcast evidence more compelling.
+
+      - May increase danger or moral urgency.'
+    completion: '- Claire understands why exposing the experiments must be part of the broadcast evidence.'
+    abort: '- Immediate security pressure makes the medical level inaccessible.'
+    protected_boundary: '- Do not invent successful mind control beyond the specific authored methods and goals.'
   variants:
     r1:
       realization_id: SL-3A-B-R1
@@ -430,6 +502,29 @@ reveals:
     - janus_phase_two
   from_outline:
   - 3A.2
+  notes:
+    available_when: '- Claire has reached Josephine.
+
+      - Claire knows the facility ran behavioral experiments.
+
+      - Claire does not yet know the conditioning plan for released captives.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo
+
+      - Detention medical records in the medical level'
+    dramatic_purpose: '- Keep the records as an optional second look after the medical level is entered.
+
+      - Show that the planned survivors were prepared to support Preston’s story.'
+    possible_realizations: '- Claire reads the detention medical records with Josephine.
+
+      - The records confirm the conditioning plan without replaying the medical-level discovery.'
+    effects: '- Sets `conditioned_release_plan_known`.
+
+      - Does not move the group or repeat the medical-level discovery.'
+    completion: '- Claire understands that the planned survivors were conditioned to support Preston’s story.'
+    abort: '- The conditioning plan is already known.'
+    protected_boundary: '- Do not invent successful mind control beyond the specific authored methods and goals.'
   variants:
     r1:
       realization_id: SL-3A-E-R1
@@ -479,6 +574,36 @@ reveals:
     - janus_phase_two
   from_outline:
   - 3A.3
+  notes:
+    available_when: '- Claire has reached Josephine.
+
+      - The experiment stakes are understood.
+
+      - The imprisoned senior official can be reached.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo
+
+      - The imprisoned senior official
+
+      - One-use emergency surface-gate authorization'
+    dramatic_purpose: '- Turn the political evidence into a human encounter with someone Preston framed and buried.
+
+      - Give the group a narrow escape resource early enough to react to its cost and deadline.'
+    possible_realizations: '- The official explains why Preston framed and detained him.
+
+      - He gives Claire authorization that can release the emergency surface gates once.
+
+      - A limited system response makes the expiry tied to Preston’s authority activation visible.'
+    effects: '- May set `military_override_codes_available`.
+
+      - May set `preston_framed_officials_known`.
+
+      - May set `override_codes_deadline_known`.'
+    completion: '- The group has a one-use escape authorization and understands that it is a shrinking window, not a general solution.'
+    abort: '- The authority activation voids the code before it can be secured, requiring a declared alternate escape path.'
+    protected_boundary: '- The authorization cannot open the sealed detention sectors or replace the later broadcast controls.'
+    storylet_title: The Framed Official’s Window
   variants:
     r1:
       realization_id: SL-3A-D-R1
@@ -557,6 +682,35 @@ reveals:
     - janus_phase_two
   from_outline:
   - 3A.4
+  notes:
+    available_when: '- Claire has reached Josephine.
+
+      - Josephine’s uprising preparation is in place.
+
+      - The one-use emergency surface-gate authorization is secured.
+
+      - Preston’s planned authority activation remains pending.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo
+
+      - Daniel Voss
+
+      - Organized prisoners across the detention sectors'
+    dramatic_purpose: '- Convert the expiring authorization deadline into forward motion toward the command levels.
+
+      - Commit the resistance to the coordinated assault that carries the story into Scene 3B.'
+    possible_realizations: '- Josephine hands Claire the stolen radio, Claire gives the signal, and the freed checkpoints become a route upward.
+
+      - The expiring authorization window itself forces the resistance to launch while the codes retain value.'
+    effects: '- Sets `detention_uprising_started`.
+
+      - May advance `override_codes_deadline_known` when the deadline forces the launch.
+
+      - Helps the Scene 3A → 3B transition under declared package rules.'
+    completion: '- The uprising is underway and the group is committed to fighting toward the command and broadcast levels.'
+    abort: '- Immediate security lockdown pins the resistance before the disturbances can begin.'
+    protected_boundary: '- The uprising does not by itself defeat JANUS, seize the broadcast, or resolve the national conspiracy.'
   variants:
     r1:
       realization_id: SL-3A-C-R1
@@ -634,6 +788,19 @@ reveals:
     - janus_phase_two
   from_outline:
   - 3A.1
+  notes:
+    available_when: '- Josephine has been reached.'
+    participants: '- Claire Donovan
+
+      - Wrist tags
+
+      - Detention captives'
+    dramatic_purpose: '- Let Claire read the wrist tags and learn what happened to the captives.'
+    possible_realizations: '- Claire reads the wrist tags.'
+    effects: '- Sets `wrist_tags_read`.'
+    completion: '- Claire knows the wrist tags'' transfer date.'
+    abort: '- The scene is no longer `3A`.'
+    protected_boundary: '- JANUS''s later phase remains undisclosed.'
   variants:
     r1:
       realization_id: SL-3A-F-R1
@@ -685,6 +852,19 @@ reveals:
     - janus_phase_two
   from_outline:
   - 3A.1
+  notes:
+    available_when: '- Josephine has been reached.'
+    participants: '- Claire Donovan
+
+      - Stolen radio
+
+      - Dr. Josephine Castillo'
+    dramatic_purpose: '- Let Claire listen to the stolen radio and learn what the captives hear.'
+    possible_realizations: '- Claire listens to the stolen radio.'
+    effects: '- Sets `radio_loop_known`.'
+    completion: '- Claire knows what the captives hear on repeat.'
+    abort: '- The scene is no longer `3A`.'
+    protected_boundary: '- JANUS''s later phase remains undisclosed.'
   variants:
     r1:
       realization_id: SL-3A-G-R1
@@ -737,6 +917,17 @@ reveals:
     - janus_phase_two
   from_outline:
   - 3A.2
+  notes:
+    available_when: '- Josephine has been reached, the experiment program is known, and the kitchen calendar has been read.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo'
+    dramatic_purpose: '- Let Claire ask Josephine about the lemon cake or the calendar.'
+    possible_realizations: '- Claire asks Josephine about the lemon cake or the calendar.'
+    effects: '- Sets `josephine_private_proof`.'
+    completion: '- Claire has Josephine''s private answer.'
+    abort: '- The scene is no longer `3A`.'
+    protected_boundary: '- JANUS''s later phase remains undisclosed.'
   variants:
     r1:
       realization_id: SL-3A-H-R1
@@ -783,6 +974,27 @@ reveals:
     - janus_phase_two
   from_outline:
   - 3A.4
+  notes:
+    available_when: '- Josephine has been reached.'
+    participants: '- Claire Donovan
+
+      - Daniel Voss
+
+      - Checkpoint reader'
+    dramatic_purpose: '- Let Claire watch the checkpoint reader and Daniel''s first pass.'
+    possible_realizations: '- Claire watches the checkpoint reader.'
+    effects: '- Sets `checkpoint_opened`.'
+    completion: '- Claire knows the checkpoint reader opened on the first pass.'
+    abort: '- The scene is no longer `3A`.'
+    protected_boundary: '- JANUS''s later phase remains undisclosed.'
+    pacing_window: '- earliest: `turn 0`
+
+      - target: `turn 8`
+
+      - latest: `turn 9`
+
+
+      ## Storylets for [Scene 3B — The Battle for the Broadcast](plot.md#scene-3b--the-battle-for-the-broadcast)'
   variants:
     r1:
       realization_id: SL-3A-I-R1

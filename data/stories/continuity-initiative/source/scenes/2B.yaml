@@ -325,6 +325,25 @@ reveals:
   from_outline:
   - 2B.1
   - 2B.2
+  notes:
+    available_when: '- `audit_window_missed` is false.'
+    participants: '- Claire Donovan
+
+      - Daniel Voss
+
+      - Archive terminals
+
+      - Claire''s personnel file'
+    dramatic_purpose: '- Let Claire pull her own file and learn why she was selected before Daniel offers the name choice.'
+    possible_realizations: '- Claire pulls her own file at the archive terminals.
+
+      - The file says she was retained to lead investigators to Voss and names Daniel as an author.
+
+      - Daniel whispers the choice about keeping or erasing his name.'
+    effects: '- May set `claire_file_read`.'
+    completion: '- Claire has pulled and read her own file.'
+    abort: '- The scene is no longer `2B`.'
+    protected_boundary: '- The full JANUS history and the final name choice remain unresolved until the observation is complete.'
   variants:
     r1:
       realization_id: SL-2B-A-R1
@@ -377,6 +396,53 @@ reveals:
   - 2B.1
   - 2B.2
   - 2B.3
+  notes:
+    available_when: '- Claire and Daniel are in the records archive.
+
+      - The audit sweep is moving through the stacks.
+
+      - `claire_file_read` is true.'
+    participants: '- Claire Donovan
+
+      - Daniel Voss
+
+      - The shift supervisor
+
+      - Archive terminals
+
+      - Copied JANUS files'
+    dramatic_purpose: '- Make one file pull reveal Claire’s bait status, JANUS, and Daniel’s role.
+
+      - Turn the audit into a whispered confrontation.'
+    possible_realizations: '- Claire pulls her own file first.
+
+      - The record reads, “RETAINED — predicted to lead investigators to VOSS.”
+
+      - The build record below it names Daniel as JANUS’s author.
+
+      - Claire confronts Daniel between the shelves while the audit passes.
+
+      - Daniel admits that he wrote the software and claims he broke with Preston.
+
+      - Daniel asks Claire to remove his name before they copy the files.
+
+      - Claire keeps his name or lets him erase it.'
+    effects: '- May set `janus_known`.
+
+      - May set `janus_evidence`.
+
+      - May set `claire_was_bait`.
+
+      - May set `josephine_selected_for_resistance_influence`.
+
+      - May set `daniel_janus_role_known`.
+
+      - May set `daniel_claimed_reform_motive`.
+
+      - May set `archive_crisis_understood`.'
+    completion: '- Claire has confronted Daniel and resolved whether his name stays in the build record.'
+    abort: '- The scene is no longer `2B`.'
+    protected_boundary: '- Josephine’s uprising and the broadcast solution remain undisclosed.'
   variants:
     r4:
       realization_id: SL-2B-B-R4
@@ -494,6 +560,37 @@ reveals:
     - janus_phase_two
   from_outline:
   - 2B.4
+  notes:
+    available_when: '- Claire and Daniel have completed the archive discovery.
+
+      - The medical terminal is available.'
+    participants: '- Claire Donovan
+
+      - Daniel Voss
+
+      - Dr. Josephine Castillo through the medical terminal
+
+      - Medical terminal'
+    dramatic_purpose: '- Let Josephine answer after the betrayal.
+
+      - Show that she is alive and active without revealing the uprising plan.'
+    possible_realizations: '- The medical terminal prints a maintenance line in Josephine’s private phrasing.
+
+      - The line ends with “Josie.”
+
+      - Claire types one reply.
+
+      - Josephine answers once.
+
+      - She says she is alive, active, and will send a route.'
+    effects: '- Sets `josephine_resistance_known`.
+
+      - Sets `josephine_reply_received`.
+
+      - Sets `archive_crisis_understood`.'
+    completion: '- Claire receives Josephine’s single reply.'
+    abort: '- The scene is no longer `2B`.'
+    protected_boundary: '- The uprising and broadcast solution remain undisclosed.'
   variants:
     r3:
       realization_id: SL-2B-C-R3
@@ -548,6 +645,53 @@ reveals:
   - 2B.2
   - 2B.3
   - 2B.4
+  notes:
+    available_when: '- `audit_window_missed` is true.'
+    participants: '- Claire Donovan
+
+      - Daniel Voss
+
+      - The shift supervisor
+
+      - Archive terminals
+
+      - Medical terminal
+
+      - Copied JANUS files'
+    dramatic_purpose: '- Complete the archive crisis when the audit closes the normal choice.'
+    possible_realizations: '- The audit reaches the stacks.
+
+      - The shift supervisor sees Claire and Daniel but does not raise the alarm.
+
+      - Claire keeps Daniel’s name in the build record.
+
+      - They leave with the copied JANUS files.
+
+      - Josephine’s maintenance line prints as they leave.
+
+      - Claire receives Josephine’s one reply.'
+    effects: '- Sets `daniel_name_kept`.
+
+      - Sets `janus_known`.
+
+      - Sets `janus_evidence`.
+
+      - Sets `claire_was_bait`.
+
+      - Sets `josephine_selected_for_resistance_influence`.
+
+      - Sets `daniel_janus_role_known`.
+
+      - Sets `daniel_claimed_reform_motive`.
+
+      - Sets `josephine_resistance_known`.
+
+      - Sets `josephine_reply_received`.
+
+      - Sets `archive_crisis_understood`.'
+    completion: '- Claire and Daniel leave the archive with the files and the audit has passed.'
+    abort: '- The scene is no longer `2B`.'
+    protected_boundary: '- The uprising and broadcast solution remain undisclosed.'
   variants:
     r1:
       realization_id: SL-2B-D-R1
@@ -628,6 +772,23 @@ reveals:
     - janus_phase_two
   from_outline:
   - 2B.3
+  notes:
+    available_when: '- `audit_window_missed` is false.
+
+      - `claire_file_read` is true.'
+    participants: '- Claire Donovan
+
+      - Daniel Voss
+
+      - Build record
+
+      - Archive terminals'
+    dramatic_purpose: '- Let Claire confirm the three checks Daniel knew at the gate.'
+    possible_realizations: '- Claire reads the access section of the build record or checks what the badge readers check.'
+    effects: '- Sets `badge_checks_read`.'
+    completion: '- Claire has read the access section of the build record.'
+    abort: '- The scene is no longer `2B`.'
+    protected_boundary: '- The protected system, Daniel’s past, and Diana’s interest remain undisclosed.'
   variants:
     r1:
       realization_id: SL-2B-E-R1
@@ -677,6 +838,19 @@ reveals:
     - janus_phase_two
   from_outline:
   - 2B.2
+  notes:
+    available_when: '- `audit_window_missed` is false.'
+    participants: '- Claire Donovan
+
+      - Transfer queue
+
+      - Archive terminals'
+    dramatic_purpose: '- Let Claire see the held transfers and the repeated maintenance excuse.'
+    possible_realizations: '- Claire opens or reads the transfer queue on the archive terminals.'
+    effects: '- Sets `held_transfers_seen`.'
+    completion: '- Claire has read the transfer queue.'
+    abort: '- The scene is no longer `2B`.'
+    protected_boundary: '- The protected system, Daniel’s past, and Diana’s interest remain undisclosed.'
   variants:
     r1:
       realization_id: SL-2B-F-R1
@@ -724,6 +898,21 @@ reveals:
     - janus_phase_two
   from_outline:
   - 2B.4
+  notes:
+    available_when: '- `archive_crisis_understood` is true.
+
+      - `held_transfers_seen` is true.'
+    participants: '- Claire Donovan
+
+      - Medical terminal
+
+      - Transfer queue'
+    dramatic_purpose: '- Let Claire match the maintenance line to the held transfers.'
+    possible_realizations: '- Claire reads or compares the maintenance line on the medical terminal with the held transfers.'
+    effects: '- Sets `ticket_header_matched`.'
+    completion: '- Claire has matched the maintenance line to the held transfers.'
+    abort: '- The scene is no longer `2B`.'
+    protected_boundary: '- The protected system, Daniel’s past, and Diana’s interest remain undisclosed.'
   variants:
     r1:
       realization_id: SL-2B-G-R1
