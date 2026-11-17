@@ -1,0 +1,1216 @@
+schema: 1
+scene: 1A
+location: castillo_home
+objective: Find evidence of Josephine's disappearance
+freytag_phase: exposition
+situation: Josephine's home is otherwise untouched, but the back door has been forced. The deadbolt is still thrown. Josephine is missing, and her tablet and work bag are gone. Claire knows Josephine would not leave her kitchen like this. A drawer on Josephine's workstation has Claire's initials, CJD, newly carved into it. Claire did not carve them.
+pressure: Find evidence of Josephine's disappearance
+turns:
+  min: 13
+  nudge: 14
+  handoff: 15
+scripted_opening: true
+companions: []
+participants:
+- claire
+- josephine
+- patrol_officer
+- frank_tillman
+items:
+- memory_card
+- josephine_phone
+- claire_laptop
+- josephine_drawer
+- workstation_chair
+- truck_driver_seat
+- truck_passenger_seat
+- claire_truck
+- josephine_workstation
+- back_door
+- house_gate
+- josephine_tea_mug
+- josephine_reading_glasses
+- manuscript_pages
+- kitchen_calendar
+- lake_photograph
+- back_door_splinters
+- back_door_deadbolt
+- truck_radio
+setting:
+- Sirens carry from the next street.
+- A dog barks behind the empty house next door.
+- The rest of the house is quiet. Josephine is not in it.
+prop_pool: []
+entry: 'Josephine''s text came in a little after 4:00am, lost among the emergency alerts while Claire finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed. Claire ran for her truck and drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain. Was she hurt? Taken? Gone? Not knowing was the worst of it. She found the back door forced and let herself into the kitchen.
+
+
+  The kitchen was wrong at a glance. Josephine''s chair lay tipped over at her workstation across the room, and her tablet and work bag were nowhere in sight. A mug sat on the workstation beside a stack of manuscript pages. The calendar and the lake photograph hung by the refrigerator, where they always had. Claire was too frantic to read any of it yet. She called Josephine''s name.
+
+
+  '
+entry_additions: []
+entry_claims:
+- claim_id: k_scene_1a_entry
+  says: Josephine is missing.
+  entities:
+  - claire
+  - josephine
+  - josephine_phone
+  reach: []
+  relevance:
+    entity_ids: []
+    priority: 0
+  audience:
+    kind: public
+    character_ids: []
+    player_visible: true
+  voiceable: true
+  repeatable: false
+brief: '**Setting:** Josephine’s house
+
+
+  **Characters:**
+
+
+  * Claire Donovan
+
+  * Dr. Josephine Castillo
+
+
+  **Plot:** Claire arrives at Josephine''s house shortly after the mass disappearance and discovers that Josephine is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.
+
+
+  **Hidden canon:** Josephine hid a memory card for Claire, taped beneath the drawer in Josephine''s workstation. It stays hidden until Claire finds it.
+
+
+  **Established timeline:** Around midnight, once she knew she was being watched, Josephine carved Claire''s initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted Claire ("Come to the house. Don''t call.") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as "removable media, not recovered."'
+outline:
+- id: 1A.1
+  anchor: scene-1a1--josephine-is-gone
+  title: Josephine Is Gone
+  details:
+  - missing tablet and work bag
+  - splintered back door frame and thrown deadbolt
+  - lukewarm mug of tea
+  - folded reading glasses on manuscript pages
+  - wall calendar and lake photograph
+  - CJD initials carved in drawer
+  prose: 'Claire reaches Josephine''s neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Claire takes in the room at a glance on arrival but is too frantic to read it yet. A few turns in, once she steadies herself, she reads the back door properly. Josephine is missing, but the house does not read as a burglary. It reads as a person''s last hour:
+
+
+    * Josephine''s tablet and work bag are missing and not in their normal spots.
+
+    * The chair at Josie''s workstation has been overturned.
+
+    * A mug of tea sits on the workstation with the bag still in it, faintly warm. Josephine made it near the end.
+
+    * Her reading glasses lie folded on a stack of manuscript pages marked in red pen. She never goes anywhere without them.
+
+    * The wall calendar has Saturday circled in her handwriting: *K — lemon cake.* It is Claire''s birthday.
+
+    * On the refrigerator, held by a pear-shaped magnet, a photograph of the two of them at a lake.
+
+    * The back door shows signs of forced entry, but the splinters around the frame point outward, away from the house. It was broken from inside. The deadbolt is still thrown. The house is otherwise undisturbed, not burglarized.
+
+
+    The rest of the house is quiet and empty; Josephine is not in it.
+
+
+    Claire knows Josephine would not leave her kitchen like this.
+
+
+    Claire notices the drawer on Josephine''s workstation has Claire''s initials ''CJD'' newly carved into it, making it worth looking at more closely. Claire did not carve them. In college they hid notes beneath desk drawers, and Josephine has always known where Claire would look.
+
+
+    When Claire opens the drawer, it slides out to reveal a stapler, spare batteries, pens, and binder clips. When she closes it again, it rides high in its frame, leaving a thin gap beneath its lower edge wide enough for Claire''s fingers.'
+- id: 1A.2
+  anchor: scene-1a2--josephines-last-investigation
+  title: Josephine’s Last Investigation
+  details:
+  - Josephine's memory card
+  - Claire's laptop in her truck
+  - Continuity Initiative files
+  - population stabilization centers
+  - Josephine’s research notes
+  prose: 'Josephine''s phone uses a passcode. Claire knows it because Josephine is her best friend. Claire''s own phone unlocks when it recognizes her face. It has no passcode. Claire''s laptop needs no password.
+
+
+    On Josephine''s phone, Claire finds the 4:07am text and then her own unanswered calls. If Officer Delgado is in the kitchen, his watching makes her uneasy.
+
+
+    Claire searches beneath the drawer and finds Josephine''s memory card taped there. She takes the card out to her truck and opens it on her laptop.
+
+
+    The card contains fragments of Josephine’s research into a federal emergency program called the **Continuity Initiative**. Josephine titled the folders after their old dorm, so only Claire would read them as a message.
+
+
+    The files show that private contractors constructed dozens of enormous “population stabilization centers” before the disappearances. Officially, the centers were designed as shelters for natural disasters and biological attacks.
+
+
+    Josephine’s notes contain one alarming sentence:
+
+
+    > They are not preparing to protect people. They are preparing to choose who remains.'
+- id: 1A.3
+  anchor: scene-1a3--the-interrupted-message
+  title: The Interrupted Message
+  details:
+  - voice recording
+  - government tracking
+  - imminent activation event
+  - someone entering house
+  - Josephine whispers
+  - national catastrophe
+  - radio and looping emergency broadcast
+  prose: 'On the card, Claire finds a damaged voice recording Josephine attempted to send shortly before she disappeared. In it, Josephine says government officials have been tracking her and that a planned “activation event” is imminent.
+
+
+    Before naming her source, Josephine hears someone enter the house. The recording ends after she whispers:
+
+
+    > Claire, do not trust the emergency broadcasts.
+
+
+    This becomes the story’s **inciting incident**. Claire realizes Josephine’s disappearance may be connected to the national catastrophe.
+
+
+    Claire can test the warning with her own skills. The truck radio carries the same emergency statement every few minutes. If she listens and times two passes, it is the same ninety seconds, word for word. It is a loop, not a live voice. This is optional and costs two turns.'
+- id: 1A.4
+  anchor: scene-1a4--the-first-threat
+  title: The First Threat
+  details:
+  - federal emergency patrol led by Officer Delgado
+  - Josephine’s office search
+  - Josephine's memory card
+  - Frank Tillman at the fence
+  - marked front gate
+  - reflective tape
+  prose: 'Frank Tillman, a retired bus driver in his seventies, stands at the fence between the yards. His wife is one of the missing. He saw county vans near 3:40 with no markings Claire can read, and two men with a clipboard checking the addresses on the street. They skipped the house next door. He is not sure what he saw, and he says so. He will not repeat it to the patrol.
+
+
+    An emergency patrol arrives at Josephine''s home unusually quickly. Officer Delgado, young and polite, works from a printed list. He conducts a quick welfare check and a targeted look at Josephine''s work area, asking specifically about her research and findings. He studies the lake photograph on the refrigerator a beat too long. He does not open the drawer. If Claire has not taken the card, or takes it out of his sight, he finds nothing. If she takes it while he is watching, he challenges her, and the patrol''s suspicion follows her out of the house.
+
+
+    After the patrol leaves, Claire notices that one officer has quietly marked the front gate with a strip of reflective tape.
+
+
+    She understands that the authorities intend to return.'
+facts:
+  josephine_abduction_suspicion:
+    purpose: Claire has enough signs of forced entry and missing work materials to reasonably suspect Josephine might have been abducted.
+  kitchen_last_hour_read:
+    purpose: Claire has read the kitchen as Josephine's last hour.
+  broadcast_loop_confirmed:
+    purpose: Claire has timed the emergency broadcast and knows it repeats word for word.
+  neighbor_account_heard:
+    purpose: Claire has heard what Frank Tillman saw before dawn.
+  josephine_text_read:
+    purpose: Claire has read Josephine's 4:07am text on her phone.
+  claire_calls_read:
+    purpose: Claire has seen her own unanswered calls to Josephine on the phone.
+  drawer_opened:
+    purpose: Claire has opened Josephine's workstation drawer.
+  delgado_watched_text:
+    purpose: Claire has read the text with the officer near.
+  continuity_initiative_known:
+    purpose: Claire knows Josephine’s research into genetics led her to investigate suspicious secret contracts tied to the Continuity Initiative.
+    delivery:
+      source_kind: message
+      source_entity: josephine
+      fallback_text: Claire recovers Josephine's memory card from beneath the drawer and reads the files on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
+      cue_text: Claire's initials, CJD, are carved into a drawer of Josephine's workstation.
+      costs:
+        memory_card_recovered: true
+  josephine_warning_known:
+    purpose: Claire has recovered Josephine’s warning not to trust emergency broadcasts.
+  memory_card_recovered:
+    purpose: Claire has recovered Josephine’s memory card.
+    on_assert:
+    - move: memory_card
+      parent: claire
+      text: with Claire
+    - reveal: memory_card
+  drawer_gap_pointed_out:
+    purpose: Claire has been pointed toward the thin gap beneath Josephine’s workstation drawer.
+  drawer_gap_rechecked:
+    purpose: Claire has looked the drawer over again after finding the gap.
+  official_interest_in_josephine_known:
+    purpose: Claire knows the welfare patrol was specifically interested in Josephine’s research and findings.
+  house_marked_for_return:
+    purpose: Josephine's house has been marked by the patrol for a likely return.
+  departure_held:
+    purpose: Claire tried to drive to the park before the street was clear and held back.
+  lemon_cake_calendar_read:
+    purpose: Claire has read the lemon cake note on the kitchen calendar.
+    on_assert: []
+  josephine_lead_actionable:
+    purpose: Claire has a concrete, credible lead from Josephine’s research that can be followed away from the house.
+  patrol_return_pressure:
+    purpose: Observable signs indicate the federal patrol is likely to return or intensify scrutiny at Josephine's house.
+  patrol_on_scene:
+    purpose: A federal emergency patrol has arrived at Josephine's house.
+    on_assert:
+    - move: patrol_officer
+      parent: outside_house
+      text: by the front door
+  patrol_in_house:
+    purpose: A patrol officer is inside Josephine's house.
+    on_assert:
+    - move: patrol_officer
+      parent: kitchen
+      text: at Josephine's workstation
+  patrol_departed:
+    purpose: The federal emergency patrol has left Josephine's house.
+    on_assert:
+    - move: patrol_officer
+      parent: patrol_staging
+  card_challenged:
+    purpose: A patrol officer saw Claire take Josephine's memory card and challenged her.
+  officer_demanded_card:
+    purpose: The officer has demanded the card from Claire.
+  claire_marked_by_patrol:
+    purpose: The patrol has Claire marked as someone to watch.
+  home_search_window_narrowing:
+    purpose: The returning patrol is widening its search around Josephine's house, making a careful exit urgent.
+placements:
+  memory_card:
+    parent: josephine_drawer
+    under: true
+  josephine_phone:
+    parent: kitchen
+    text: on the kitchen floor
+  claire_laptop:
+    parent: truck_passenger_seat
+    text: on the passenger seat of Claire's truck
+  truck_driver_seat:
+    parent: claire_truck
+  truck_passenger_seat:
+    parent: claire_truck
+  claire_truck:
+    parent: outside_house
+  josephine_workstation:
+    parent: kitchen
+    text: across the kitchen from the back door
+  back_door:
+    parent: kitchen
+  house_gate:
+    parent: outside_house
+    text: at the front of the house
+  josephine_drawer:
+    parent: josephine_workstation
+    text: in Josephine's workstation
+    part_of: true
+  workstation_chair:
+    parent: kitchen
+    text: at Josephine's workstation
+  josephine_tea_mug:
+    parent: josephine_workstation
+    text: on Josephine's workstation
+  josephine_reading_glasses:
+    parent: josephine_workstation
+    text: folded on her manuscript pages
+  manuscript_pages:
+    parent: josephine_workstation
+    text: marked in red pen
+  kitchen_calendar:
+    parent: kitchen
+    text: a paper calendar hanging on the wall by the refrigerator
+  lake_photograph:
+    parent: kitchen
+    text: held to the refrigerator by a pear-shaped magnet, showing Claire and Josephine at a lake
+  back_door_splinters:
+    parent: kitchen
+    text: around the back door frame
+  back_door_deadbolt:
+    parent: kitchen
+    text: on the back door
+  truck_radio:
+    parent: claire_truck
+  claire:
+    parent: kitchen
+  frank_tillman:
+    parent: outside_house
+    text: the elderly neighbor from next door, at the fence between the yards
+beats:
+- id: claire_steadies_1a
+  at_turn: 3
+  sets:
+    josephine_abduction_suspicion: true
+  say:
+  - text: Claire makes herself stop and look properly. Josephine's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
+    verbatim: true
+  when:
+    josephine_abduction_suspicion: false
+  trailing: true
+- id: patrol_arrives_1a
+  at_turn: 6
+  sets:
+    patrol_on_scene: true
+  say:
+  - text: A federal emergency patrol pulls up outside Josephine's house. Two officers get out. One walks to the front door. The other looks over the street.
+    verbatim: true
+  trailing: true
+- id: patrol_enters_1a
+  at_turn: 7
+  sets:
+    patrol_in_house: true
+  say:
+  - text: The front door opens. An officer walks in and heads straight for Josephine's workstation.
+    verbatim: true
+  when:
+    patrol_on_scene: true
+  trailing: true
+- id: officer_presses_1a
+  at_turn: 7
+  sets:
+    officer_demanded_card: true
+  say:
+  - text: The officer plants himself between her and the front door and holds out a gloved hand. "Whatever you just took from that desk. Let's see it, ma'am. Right now."
+    verbatim: true
+  when:
+    card_challenged: true
+    patrol_in_house: true
+- id: delgado_rams_drawer_1a
+  at_turn: 8
+  sets:
+    drawer_gap_pointed_out: true
+  say:
+  - text: Delgado tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for Claire's fingers. Delgado never looks down. Only Claire sees it.
+    verbatim: true
+  when:
+    patrol_in_house: true
+    drawer_gap_pointed_out: false
+    memory_card_recovered: false
+  trailing: true
+- id: patrol_leaves_1a
+  at_turn: 10
+  sets:
+    patrol_departed: true
+    patrol_on_scene: false
+    patrol_in_house: false
+  say:
+  - when:
+      officer_demanded_card: true
+    text: The officer's radio crackles with a description that is hers. He backs out through the front door, eyes on her the whole way, and the patrol pulls away from the curb.
+    verbatim: true
+  - text: The patrol pulls away from the curb.
+    verbatim: true
+  when:
+    patrol_on_scene: true
+  trailing: true
+- id: patrol_returns_1a
+  at_turn: 13
+  sets:
+    patrol_return_pressure: true
+  say:
+  - when:
+      patrol_departed: true
+    text: The patrol is coming back to the house.
+    verbatim: true
+  - text: A federal emergency patrol turns onto Josephine's street.
+    verbatim: true
+- id: home_search_narrows_1a
+  at_turn: 11
+  sets:
+    home_search_window_narrowing: true
+  say:
+  - text: The patrol is checking parked vehicles and speaking to neighbors. The house is no longer the only place under watch.
+    verbatim: false
+reveals:
+- id: sl_1a_a
+  storylet_id: SL-1A-A
+  title: The House Does Not Look Abandoned
+  guidance:
+    pressure_role: If Claire searches slowly or treats the disappearance as generic chaos, foreground contradictory physical evidence so curiosity naturally tightens into abduction suspicion.
+    window:
+      earliest_turn: 0
+      target_turn: 2
+      latest_turn: 3
+    available_while:
+      josephine_abduction_suspicion: false
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1A.1
+  - 1A.2
+  variants:
+    r1:
+      realization_id: SL-1A-A-R1
+      intent: Connect forced entry, blood, missing work materials, or localized disorder into a credible forced-removal theory.
+      commits:
+        josephine_abduction_suspicion: true
+      helps_exit: []
+      from_outline:
+      - 1A.1
+      claim_id: k_sl_1a_a_r1
+      says: Claire traces the forced entry, overturned chair, missing tablet and work bag, and Josephine’s undamaged phone to a removal too deliberate to be looting. The splinters point outward, so it looks staged.
+      entities: []
+      reach:
+      - back_door
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      text: Claire makes herself breathe and look. Josephine's phone is still here - damaged a bit but still working. Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
+      earn_when: searches the kitchen or back door for signs of what happened
+- id: sl_1a_g
+  storylet_id: SL-1A-G
+  title: What the Kitchen Kept
+  guidance:
+    pressure_role: Let the kitchen read as a person's last hour so Josephine's disappearance feels like a loss.
+    window:
+      earliest_turn: 0
+      target_turn: 4
+      latest_turn: 11
+    available_while:
+      patrol_in_house: false
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1A.1
+  variants:
+    r1:
+      realization_id: SL-1A-G-R1
+      intent: Claire reads the workstation as Josephine's last hour through the warm tea, glasses, and marked pages.
+      commits:
+        kitchen_last_hour_read: true
+        josephine_abduction_suspicion: true
+      helps_exit: []
+      from_outline:
+      - 1A.1
+      claim_id: k_sl_1a_g_r1
+      says: 'Claire reads the workstation as Josephine''s last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages.'
+      entities:
+      - claire
+      - josephine_workstation
+      reach:
+      - josephine_workstation
+      relevance:
+        entity_ids:
+        - josephine_workstation
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        patrol_in_house: false
+      text: A mug of tea sits on Josephine's workstation, the bag still in it, faintly warm. Her reading glasses lie folded on her manuscript pages, which are marked in red pen. She never goes anywhere without them. Josephine did not plan to be gone.
+      earn_when: looks closely at the workstation, the mug, the reading glasses or the manuscript pages
+    r2:
+      realization_id: SL-1A-G-R2
+      intent: Claire reads the kitchen walls as a life interrupted through the calendar and lake photograph.
+      commits:
+        kitchen_last_hour_read: true
+        josephine_abduction_suspicion: true
+        lemon_cake_calendar_read: true
+      helps_exit: []
+      from_outline:
+      - 1A.1
+      claim_id: k_sl_1a_g_r2
+      says: 'Claire reads the kitchen walls as a life interrupted: the calendar with Saturday circled and the photograph of the two of them at a lake.'
+      entities:
+      - claire
+      - josephine_workstation
+      - kitchen_calendar
+      - lake_photograph
+      reach:
+      - kitchen_calendar
+      - lake_photograph
+      relevance:
+        entity_ids:
+        - josephine_workstation
+        - kitchen_calendar
+        - lake_photograph
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        patrol_in_house: false
+      text: 'On the wall calendar Saturday is circled in her handwriting: K, lemon cake. It is Claire''s birthday. The photograph beside it shows the two of them laughing at a lake.'
+      earn_when: looks closely at the wall calendar, the photograph or the refrigerator
+- id: sl_1a_h
+  storylet_id: SL-1A-H
+  title: The Same Ninety Seconds
+  guidance:
+    pressure_role: Let Claire test Josephine's warning with her own skills.
+    window:
+      earliest_turn: 2
+      target_turn: 6
+      latest_turn: 11
+    available_while:
+      josephine_warning_known: true
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1A.3
+  variants:
+    r1:
+      realization_id: SL-1A-H-R1
+      intent: Claire times two passes of the emergency broadcast on the truck radio and confirms it is a loop.
+      commits:
+        broadcast_loop_confirmed: true
+      helps_exit: []
+      from_outline:
+      - 1A.3
+      claim_id: k_sl_1a_h_r1
+      says: On the truck radio the emergency broadcast repeats the same ninety seconds word for word; timed twice, it is a loop, not a live voice.
+      entities:
+      - claire
+      - truck_radio
+      reach: []
+      relevance:
+        entity_ids:
+        - truck_radio
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        josephine_warning_known: true
+      text: Claire turns up the truck radio. The emergency statement ends, and a few minutes later it begins again. She times two passes on her watch. It is the same ninety seconds, word for word, down to the same breath before the last line. This is a recording on a loop, not a live voice. Josephine was right not to trust it.
+- id: sl_1a_i
+  storylet_id: SL-1A-I
+  title: The Neighbor at the Fence
+  guidance:
+    pressure_role: Give the player a human witness who is unsure and frightened, and plant the sense that something went door to door.
+    window:
+      earliest_turn: 4
+      target_turn: 5
+      latest_turn: 10
+    available_while: {}
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1A.4
+  variants:
+    r1:
+      realization_id: SL-1A-I-R1
+      intent: Frank Tillman recounts what he saw when Claire talks to Frank Tillman or asks the neighbor, without claiming certainty.
+      commits:
+        neighbor_account_heard: true
+      helps_exit: []
+      from_outline:
+      - 1A.4
+      claim_id: k_sl_1a_i_r1
+      says: Frank Tillman saw unmarked vans near 3:40 and two men with a clipboard checking the addresses on the street; they skipped the house next door, and he is not sure what he saw.
+      entities:
+      - claire
+      - frank_tillman
+      reach: []
+      relevance:
+        entity_ids:
+        - frank_tillman
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      text: Frank Tillman stands at the fence with his hands in his jacket. His wife is one of the missing, and he has not slept. Near 3:40 he saw two vans with no markings he could read, and two men with a clipboard checking the addresses up and down the street. They skipped the house next door. He says he is not sure what he saw, and he asks Claire not to tell the patrol he talked.
+      earn_when: talks to Frank Tillman or asks the neighbor
+- id: sl_1a_j
+  storylet_id: SL-1A-J
+  title: What Josephine's Phone Kept
+  guidance:
+    pressure_role: Let Josephine's phone preserve a private warning and Claire's unanswered attempts to reach her, while an officer's watching makes the discovery uneasy.
+    window:
+      earliest_turn: 0
+      target_turn: 5
+      latest_turn: 11
+    available_while: {}
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1A.2
+  variants:
+    r1:
+      realization_id: SL-1A-J-R1
+      intent: Claire enters Josephine's passcode and reads the 4:07am text while the patrol is not in the house.
+      commits:
+        josephine_text_read: true
+      helps_exit: []
+      from_outline:
+      - 1A.2
+      claim_id: k_sl_1a_j_r1
+      says: Claire read Josephine's 4:07am text.
+      entities:
+      - claire
+      - josephine_phone
+      reach:
+      - josephine_phone
+      relevance:
+        entity_ids:
+        - josephine_phone
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        patrol_in_house: false
+      text: 'Claire enters Josephine''s passcode, the one she has known for years, and the phone opens on a single text from Josephine, sent at 4:07am: "Come to the house. Don''t call."'
+      earn_when: reads Josephine's text on her phone
+    r2:
+      realization_id: SL-1A-J-R2
+      intent: Claire enters Josephine's passcode and reads the 4:07am text while Officer Delgado watches from the kitchen.
+      commits:
+        josephine_text_read: true
+        delgado_watched_text: true
+      helps_exit: []
+      from_outline:
+      - 1A.2
+      claim_id: k_sl_1a_j_r2
+      says: Claire read the text while watched.
+      entities:
+      - claire
+      - josephine_phone
+      reach:
+      - josephine_phone
+      relevance:
+        entity_ids:
+        - josephine_phone
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        patrol_in_house: true
+      text: 'Claire enters Josephine''s passcode, the one she has known for years, and the phone opens on a single text from Josephine, sent at 4:07am: "Come to the house. Don''t call." Officer Delgado lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. Claire turns the screen toward herself, uneasy.'
+      earn_when: reads Josephine's text on her phone while the patrol is present
+    r3:
+      realization_id: SL-1A-J-R3
+      intent: Claire scrolls below the text and sees her own unanswered calls to Josephine.
+      commits:
+        claire_calls_read: true
+      helps_exit: []
+      from_outline:
+      - 1A.2
+      claim_id: k_sl_1a_j_r3
+      says: Claire saw her unanswered calls.
+      entities:
+      - claire
+      - josephine_phone
+      reach:
+      - josephine_phone
+      relevance:
+        entity_ids:
+        - josephine_phone
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        josephine_text_read: true
+      text: Below the text, Claire's own calls to Josephine fill the log, one after another, and none of them were answered.
+      earn_when: checks the call log on Josephine's phone
+- id: sl_1a_e
+  storylet_id: SL-1A-E
+  title: The CJD Mark
+  guidance:
+    pressure_role: Let the CJD mark reward a careful search of Josephine's workstation before the patrol closes in.
+    window:
+      earliest_turn: 1
+      target_turn: 3
+      latest_turn: 12
+    available_while:
+      memory_card_recovered: false
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1A.1
+  variants:
+    r1:
+      realization_id: SL-1A-E-R1
+      intent: Claire searches beneath the CJD drawer, finds Josephine's hidden memory card, and keeps it with her.
+      commits:
+        memory_card_recovered: true
+      helps_exit:
+      - t_1a_1b
+      from_outline:
+      - 1A.1
+      claim_id: k_sl_1a_b_r0
+      says: Claire finds Josephine's memory card taped beneath the drawer and pockets it.
+      entities:
+      - claire
+      - josephine
+      - memory_card
+      - josephine_drawer
+      reach:
+      - josephine_drawer
+      relevance:
+        entity_ids:
+        - memory_card
+        - josephine_drawer
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        patrol_in_house: false
+      text: Claire's fingers find something taped beneath the drawer. She peels it loose. It is Josephine's memory card, and she pockets it. Her laptop is still out in her truck.
+      earn_when: searches the drawer, the gap in the drawer, or the space beneath it
+    r2:
+      realization_id: SL-1A-E-R2
+      intent: Claire finds the hidden card while a patrol officer is in the house, and the officer challenges her.
+      commits:
+        memory_card_recovered: true
+        card_challenged: true
+        claire_marked_by_patrol: true
+      helps_exit:
+      - t_1a_1b
+      from_outline:
+      - 1A.1
+      claim_id: k_sl_1a_b_r0w
+      says: An officer saw Claire take Josephine's memory card and asked what it is.
+      entities:
+      - claire
+      - josephine
+      - memory_card
+      - josephine_drawer
+      reach:
+      - josephine_drawer
+      relevance:
+        entity_ids:
+        - memory_card
+        - josephine_drawer
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        patrol_in_house: true
+      text: Claire's fingers find something taped beneath the drawer. She peels it loose. It is Josephine's memory card, and she pockets it. The officer turns at the sound. "What have you got there?" His hand is already out.
+      earn_when: searches the drawer, the gap in the drawer, or the space beneath it
+- id: sl_1a_f
+  storylet_id: SL-1A-F
+  title: The Drawer Points to the Gap
+  guidance:
+    pressure_role: Let opening the drawer or examining its carved initials point Claire back to the thin gap without recovering the memory card.
+    window:
+      earliest_turn: 0
+      target_turn: 3
+      latest_turn: 12
+    available_while:
+      memory_card_recovered: false
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1A.1
+  variants:
+    r1:
+      realization_id: SL-1A-F-R1
+      intent: Claire pulls or opens the drawer and notices the thin gap beneath its lower edge without finding the memory card.
+      commits:
+        drawer_opened: true
+      helps_exit: []
+      from_outline:
+      - 1A.1
+      claim_id: k_sl_1a_f_r1
+      says: Claire opens the drawer.
+      entities:
+      - claire
+      - josephine_drawer
+      reach:
+      - josephine_drawer
+      relevance:
+        entity_ids:
+        - claire
+        - josephine_drawer
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        memory_card_recovered: false
+      text: The drawer slides out. It holds a stapler, spare batteries, pens, and binder clips.
+      earn_when: pulls or opens the drawer
+    r2:
+      realization_id: SL-1A-F-R2
+      intent: Claire examines the carved initials and notices the thin gap beneath the drawer without finding the memory card.
+      commits:
+        drawer_gap_rechecked: true
+      helps_exit: []
+      from_outline:
+      - 1A.1
+      claim_id: k_sl_1a_f_r2
+      says: Claire looks over the drawer.
+      entities:
+      - claire
+      - josephine_drawer
+      reach:
+      - josephine_drawer
+      relevance:
+        entity_ids:
+        - claire
+        - josephine_drawer
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: true
+      when:
+        drawer_gap_pointed_out: true
+        memory_card_recovered: false
+      text: The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for Claire's fingers.
+      earn_when: examines, inspects, searches or checks the drawer without going underneath it
+    r3:
+      realization_id: SL-1A-F-R3
+      intent: Claire closes the drawer after opening it and finds the thin gap beneath its lower edge.
+      commits:
+        drawer_gap_pointed_out: true
+      helps_exit: []
+      from_outline:
+      - 1A.1
+      claim_id: k_sl_1a_f_r3
+      says: Claire closes the drawer and finds a gap.
+      entities:
+      - claire
+      - josephine_drawer
+      reach:
+      - josephine_drawer
+      relevance:
+        entity_ids:
+        - claire
+        - josephine_drawer
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        drawer_opened: true
+        memory_card_recovered: false
+      text: Claire slides the drawer shut. It rides high in its frame. A thin gap beneath its lower edge is wide enough for Claire's fingers.
+      earn_when: closes or shuts the drawer
+- id: sl_1a_b
+  storylet_id: SL-1A-B
+  title: Josephine Hid Something for Claire
+  guidance:
+    pressure_role: Once Claire has the card, let its files or recording reveal Josephine's lead without requiring one fixed command.
+    window:
+      earliest_turn: 2
+      target_turn: 5
+      latest_turn: 6
+    available_while:
+      memory_card_recovered: true
+      continuity_initiative_known: false
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1A.2
+  - 1A.3
+  variants:
+    r1:
+      realization_id: SL-1A-B-R1
+      intent: Claire reads the recovered card's files and damaged recording. They point to a dead drop at a bench in the park.
+      commits:
+        continuity_initiative_known: true
+        josephine_abduction_suspicion: true
+        josephine_warning_known: true
+        josephine_lead_actionable: true
+      helps_exit:
+      - t_1a_1b
+      from_outline:
+      - 1A.2
+      - 1A.3
+      claim_id: k_sl_1a_b_r1
+      says: Claire reads Josephine's memory card. Its damaged recording warns her not to trust emergency broadcasts, and the Continuity Initiative files point to a dead drop at a bench in the park.
+      entities:
+      - claire
+      - josephine
+      - memory_card
+      - claire_laptop
+      - park_bench
+      reach:
+      - claire_laptop
+      relevance:
+        entity_ids:
+        - memory_card
+        - claire_laptop
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        memory_card_recovered: true
+      text: The card holds Josephine's saved files and a damaged recording. The recording warns, "Do not trust the emergency broadcasts." The files name the Continuity Initiative and point to a dead drop at a bench in the park.
+      earn_when: reads the files on Josephine's recovered memory card
+    r2:
+      realization_id: SL-1A-B-R2
+      intent: Claire plays the recovered card's damaged warning before reading the remaining files.
+      commits:
+        josephine_warning_known: true
+        josephine_abduction_suspicion: true
+      helps_exit: []
+      from_outline:
+      - 1A.3
+      claim_id: k_sl_1a_b_r2
+      says: Claire plays the damaged recording on Josephine's memory card. It warns her not to trust emergency broadcasts.
+      entities:
+      - claire
+      - josephine
+      - memory_card
+      - claire_laptop
+      reach: []
+      relevance:
+        entity_ids:
+        - memory_card
+        - claire_laptop
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        memory_card_recovered: true
+      text: The card holds a damaged recording. Josephine's voice warns, "Do not trust the emergency broadcasts."
+      earn_when: plays Josephine's damaged recording
+- id: sl_1a_c
+  storylet_id: SL-1A-C
+  title: The Welfare Check Feels Like a Search
+  guidance:
+    pressure_role: If Claire stalls after finding evidence, official scrutiny raises urgency and makes staying costly without dictating whether she hides, lies, argues, or leaves.
+    window:
+      earliest_turn: 6
+      target_turn: 8
+      latest_turn: 9
+    available_while:
+      josephine_warning_known: true
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1A.4
+  variants:
+    r1:
+      realization_id: SL-1A-C-R1
+      intent: Observe that the patrol is specifically interested in Dr. Castillo’s research; this corroborates targeted removal without revealing who ordered it.
+      commits:
+        official_interest_in_josephine_known: true
+        josephine_abduction_suspicion: true
+      helps_exit: []
+      claim_id: k_sl_1a_c_r1
+      says: The patrol’s interest in her research makes Claire doubt their "welfare check".
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        josephine_warning_known: true
+      text: The officers ask about Josephine's research and what she found. Officer Delgado studies the lake photograph on the refrigerator a moment too long before he asks about her research. This is not a normal welfare check.
+    r2:
+      realization_id: SL-1A-C-R2
+      intent: Notice the gate marker after the patrol leaves, establishing a concrete return threat and a reason to move on.
+      commits:
+        house_marked_for_return: true
+        patrol_return_pressure: true
+      helps_exit: []
+      claim_id: k_sl_1a_c_r2
+      says: After the patrol leaves, Claire finds reflective tape on the gate, a warning that the house will be watched.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        josephine_warning_known: true
+      text: After the patrol leaves, Claire finds a strip of reflective tape on the front gate. The officers marked the house. They plan to come back.
+- id: sl_1a_k
+  storylet_id: SL-1A-K
+  title: The Street Is Not Clear
+  guidance:
+    pressure_role: If Claire tries to leave for the park before the street is clear, the story holds her for a moment without ending the scene.
+    window:
+      earliest_turn: 4
+      target_turn: 10
+      latest_turn: 12
+    available_while:
+      josephine_lead_actionable: true
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1A.4
+  variants:
+    r1:
+      realization_id: SL-1A-K-R1
+      intent: Claire tries to drive to the park before the street is clear and holds back.
+      commits:
+        departure_held: true
+      helps_exit: []
+      claim_id: k_sl_1a_k_r1
+      says: Claire tries to drive to the park before the street is clear and holds back.
+      entities:
+      - claire
+      - claire_truck
+      - park_bench
+      reach:
+      - claire_truck
+      relevance:
+        entity_ids:
+        - claire
+        - claire_truck
+        - park_bench
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: true
+      when:
+        josephine_lead_actionable: true
+      text: Claire does not pull away yet. If anyone is watching the street, driving to the park now would lead them straight to the bench. She waits to see what the street does.
+      text_when:
+      - when:
+        - patrol_on_scene
+        text: Claire does not pull away yet. The patrol is still at the house, and the truck would be the first thing they follow. If she drives to the park now, she leads them straight to the bench. She waits to see what the patrol does.
+      - when:
+        - patrol_departed
+        text: Claire does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she drives to the park now, she may lead it straight to the bench. She waits to see what the street does.
+      earn_when: tries to drive or head to the park before the street is clear
+- id: sl_1a_d
+  storylet_id: SL-1A-D
+  title: The Rest of Josephine's Files
+  guidance:
+    pressure_role: When Claire reaches the damaged recording before the files, let her read the remaining files on the memory card she is already carrying; the warning tells her Josephine hid something deliberately, so the files can reveal what it points to without repeating the recovery.
+    window:
+      earliest_turn: 0
+      target_turn: 8
+      latest_turn: 9
+    available_while:
+      continuity_initiative_known: false
+      josephine_warning_known: true
+      memory_card_recovered: true
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1A.2
+  variants:
+    r1:
+      realization_id: SL-1A-D-R1
+      intent: Claire reads the remaining files on the memory card she is already carrying and learns where Josephine was pointing her.
+      commits:
+        continuity_initiative_known: true
+        josephine_abduction_suspicion: true
+        josephine_lead_actionable: true
+      helps_exit:
+      - t_1a_1b
+      claim_id: k_sl_1a_d_r1
+      says: Claire reads the remaining files on Josephine's recovered memory card and learns the place she used to trade information.
+      entities:
+      - claire
+      - josephine
+      - memory_card
+      reach: []
+      relevance:
+        entity_ids:
+        - memory_card
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        memory_card_recovered: true
+      text: The rest of the files on Josephine's memory card hold her research. They name the exchange point where she traded information.
+bridge:
+- id: bridge_1a_actionable_lead
+  kind: bridge
+  when:
+  - continuity_initiative_known
+  commits:
+    josephine_lead_actionable: true
+  realized_by:
+  - sl_1a_b
+  - sl_1a_d
+incidents: []
+exit:
+  id: t_1a_1b
+  to: 1B
+  priority: 10
+  when_all:
+  - josephine_lead_actionable
+  - patrol_return_pressure
+  - memory_card_recovered
+  needs:
+  - item: memory_card
+    relation: exists
+  bridge: Claire starts the truck and heads for the park, avoiding checkpoints and emergency patrols.

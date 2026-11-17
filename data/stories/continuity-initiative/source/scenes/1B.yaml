@@ -1,0 +1,824 @@
+schema: 1
+scene: 1B
+location: los_angeles_park
+objective: Follow Josephines lead and survive the park
+freytag_phase: rising_action
+situation: A damaged public park with an ordinary bench near the service path. Checkpoints and emergency patrols make a simple search feel exposed.
+pressure: Follow Josephine's lead and survive the park
+turns:
+  min: 8
+  nudge: 10
+  handoff: 13
+scripted_opening: false
+companions: []
+participants:
+- claire
+- daniel
+- josephine
+items:
+- memory_card
+- transit_card
+- number_sequence
+- josephine_photograph
+- park_bench
+- service_gate
+- storm_drain
+- claire_truck
+- park_bicycle
+- picnic_blanket
+- picnic_thermos
+- picnic_cups
+- park_fence
+- dog_leash
+- park_loudspeaker
+- checkpoint_barrier
+- gate_keypad
+setting:
+- Dry leaves skitter across the empty paths.
+prop_pool: []
+entry: 'The park was quieter than the streets around it. The clues led Claire to an ordinary bench near the service path. She crossed the damaged grounds, kept clear of the checkpoints, and knelt beside the bench.
+
+
+  '
+entry_additions: []
+entry_claims:
+- claim_id: k_scene_1b_entry
+  says: The park is an immediate place of pursuit and uncertainty.
+  entities:
+  - claire
+  - los_angeles_park
+  reach: []
+  relevance:
+    entity_ids: []
+    priority: 0
+  audience:
+    kind: public
+    character_ids: []
+    player_visible: true
+  voiceable: true
+  repeatable: false
+- claim_id: k_1b_stranger_evasion
+  says: I won't tell you that. Keep your voice down; patrols are nearby.
+  entities: []
+  reach: []
+  relevance:
+    entity_ids: []
+    priority: 0
+  audience:
+    kind: characters
+    character_ids:
+    - daniel
+    player_visible: false
+  voiceable: true
+  repeatable: false
+brief: '**Setting:** Claire’s neighborhood and a damaged public park in Los Angeles
+
+
+  **Characters:**
+
+
+  * Claire Donovan
+
+  * Daniel Voss
+
+  * Dr. Josephine Castillo, through recordings and evidence
+
+
+  **Plot:** Claire follows clues left by Josephine and discovers that the disappearances were coordinated through disguised emergency operations.
+
+
+  **Hidden canon:** Josephine left a transit token, a handwritten number sequence and her photograph under the park bench. All three stay hidden until Claire searches beneath the bench. She retrieves them together and keeps them with her. Finding them does not identify the transport route or the man in the photograph.
+
+
+  **Established timeline:** For months Josephine used this bench to meet her confidential source, Daniel. She left the cache the night before she was taken, and she put Daniel''s photograph in it so that Claire would know him on sight and not mistake him for the enemy. The loudspeaker on the pole by the service path has repeated one ninety-second emergency statement since the morning of the disappearances. The people who sat on the picnic blanket drank emergency water from a county distribution point, and only one of them was taken.'
+outline:
+- id: 1B.1
+  anchor: scene-1b1--josephines-dead-drop
+  title: Josephine’s Dead Drop
+  details:
+  - ordinary park bench
+  - damaged grounds
+  - service path
+  - checkpoints
+  - emergency patrols
+  - abandoned picnic and bicycle
+  - loudspeaker on its pole
+  prose: 'Josephine’s files reference an ordinary park bench where she exchanged information with a confidential source. Claire travels there while avoiding checkpoints and emergency patrols. The bench could be nothing, or it could hold the only lead Josephine prepared for her. Looking the bench over shows the shadowed space beneath it, deep enough for Claire to reach under.
+
+
+    Claire searches beneath the park bench and retrieves Josephine''s transit token, handwritten number sequence and photograph. She keeps all three with her. Comparing the token with the sequence identifies a freight route out of the city. Studying the photograph reveals that it shows the man watching her. Showing it to him gives him a reason to identify himself.
+
+
+    The records suggest that the mass disappearance was preceded by years of secret tests.
+
+
+    The park reads as a moment cut short. A bicycle stands on its kickstand where no one will ride it. A dog leash is still tied to the fence, its loop empty. On a picnic blanket two cups sit beside a thermos: one cup is tipped over, and the other is still half full. A loudspeaker on a pole near the service path repeats the same emergency statement, and at the park entrance a checkpoint barrier stands with no one at it. Nothing here is a clue yet. It shows how many people were taken from ordinary afternoons, and that someone was left sitting beside each of them.'
+- id: 1B.2
+  anchor: scene-1b2--the-man-following-her
+  title: The Man Following Her
+  details:
+  - stranger in the park
+  - abandoned service tunnels
+  - emergency patrol
+  - Daniel Voss
+  - Continuity Initiative
+  - the stranger mouthing the broadcast
+  prose: 'Claire notices a man watching her from across the park. Believing the man works for the government, Claire attempts to escape through abandoned service tunnels beneath the park. If Claire speaks to him before he is identified, the man refuses to give his name and tells her to keep her voice down because patrols are nearby.
+
+
+    When the loudspeaker starts its statement again, the man mouths the words a half-beat ahead of it. He stops when he sees Claire watching. If she asks, he says that anyone made to repeat something long enough learns it.
+
+
+    The man watching Claire waits near the service path. Once Claire has recovered Josephine''s photograph, she can show it to him. She can also question him about Josephine.
+
+
+    The man follows but saves Claire when an emergency patrol corners her. He identifies himself as Daniel Voss, the person in Josephine’s photograph.
+
+
+    Daniel says Josephine contacted him because he had once worked on the Continuity Initiative.'
+- id: 1B.3
+  anchor: scene-1b3--daniels-warning
+  title: Daniel’s Warning
+  details:
+  - contaminated emergency water
+  - disguised response teams
+  - evacuation tunnels
+  - missing registrations
+  - communications outages
+  - falsified casualty data
+  - the thermos on the picnic blanket
+  prose: 'Daniel explains that the disappearances were not instantaneous. During the hours before the public became aware of the event, selected people were:
+
+
+    * Drugged through contaminated emergency water supplies
+
+    * Removed by disguised response teams
+
+    * Transported through evacuation tunnels
+
+    * Registered as missing before local authorities understood what had occurred
+
+
+    The scale was hidden by communications outages, manufactured panic, and falsified casualty data.
+
+
+    Daniel claims the missing are still alive, but he refuses to explain how he knows.
+
+
+    The thermos on the picnic blanket carries a county emergency-water label, and a lot number is stamped on its cap. Its twin cup sits beside it, still half full. Someone sat here, drank, and was taken, and the person beside them was not.'
+- id: 1B.4
+  anchor: scene-1b4--the-park-ambush
+  title: The Park Ambush
+  details:
+  - tactical team
+  - storm-drain system
+  - specialized codes
+  - secured service gate
+  - government systems
+  - Daniel’s hidden involvement
+  - gate keypad
+  prose: 'A tactical team arrives, proving Claire was tracked from Josephine''s house. Claire and Daniel escape through a storm-drain system, but Daniel is forced to use specialized codes to unlock a secured service gate.
+
+
+    At the secured service gate Daniel does not look at the keypad. His fingers know it. The storm-drain grate lifts without a sound, its latch freshly oiled, as if someone prepared this way out ahead of time.
+
+
+    Claire realizes Daniel retains access to government systems and may be more deeply involved than he admits.'
+facts:
+  bench_underside_pointed_out:
+    purpose: Claire has been pointed toward the shadowed space beneath the park bench.
+  bench_clues_recovered:
+    purpose: Claire has recovered the three clues hidden under the park bench.
+    on_assert:
+    - move: transit_card
+      parent: claire
+      text: with Claire
+    - reveal: transit_card
+    - move: number_sequence
+      parent: claire
+      text: with Claire
+    - reveal: number_sequence
+    - move: josephine_photograph
+      parent: claire
+      text: with Claire
+    - reveal: josephine_photograph
+  transport_route_identified:
+    purpose: Claire and Daniel have enough evidence to follow the removal operation’s physical transport route toward a specific industrial/freight destination.
+    delivery:
+      source_kind: observation
+      source_entity: claire
+      fallback_text: The transport route leads toward the supposedly abandoned freight terminal and its evacuation tunnels.
+      cue_text: Josephine's trail points past this park, if Claire can work out where.
+  daniel_face_known:
+    purpose: Claire recognizes Daniel as the unidentified man in Josephine’s photograph.
+  daniel_identified:
+    purpose: Claire knows the follower is Daniel Voss, Josephine’s contact.
+    on_assert:
+    - accompany: daniel
+      with: claire
+    delivery:
+      source_kind: npc
+      source_entity: daniel
+      fallback_text: The man identified himself as Daniel Voss, Josephine's contact.
+      cue_text: The man watching Claire waits near the service path.
+      costs:
+        trust_daniel: retract
+  missing_may_be_alive:
+    purpose: Claire has credible reason to believe at least some missing people are alive.
+    delivery:
+      source_kind: message
+      source_entity: daniel
+      fallback_text: Daniel claims that the missing are still alive, though he refuses to explain how he knows. His warning gives Claire reason to believe the disappeared people are captives rather than casualties.
+  daniel_retains_system_access:
+    purpose: Claire has observed Daniel using retained Continuity-system access.
+  pursuit_closing_in:
+    purpose: The pursuit team is visibly closing in on Claire and Daniel in the park.
+  park_pursuit_resolved:
+    purpose: Claire and Daniel have survived or otherwise resolved the park pursuit and can depart together.
+    delivery:
+      source_kind: observation
+      source_entity: claire
+      fallback_text: Claire and Daniel escaped through the storm-drain system, and Daniel unlocked the secured service gate. The park pursuit ended behind them when the tactical team lost their trail.
+      cue_text: A tactical team is closing across the damaged park.
+  park_left_behind_read:
+    purpose: Claire has read the abandoned park as a moment cut short.
+  stranger_knows_script:
+    purpose: Claire has seen the stranger mouth the emergency statement ahead of the loudspeaker.
+  emergency_water_label_read:
+    purpose: Claire has read the emergency-water label on the picnic thermos.
+  transport_route_departure_ready:
+    purpose: Claire and Daniel have the transport lead, have resolved the park pursuit, have identified Daniel's connection to it, and can proceed to the industrial destination.
+  trust_daniel:
+    purpose: Claire's trust in Daniel is a durable relationship state across his warning, betrayal, and confession.
+  park_lockdown_spreading:
+    purpose: Emergency teams are closing the park's paths and service exits around Claire and Daniel.
+placements:
+  park_bench:
+    parent: los_angeles_park
+  park_bicycle:
+    parent: los_angeles_park
+    text: on its kickstand beside the path
+  picnic_blanket:
+    parent: los_angeles_park
+    text: spread on the grass
+  picnic_thermos:
+    parent: picnic_blanket
+    text: beside the cups
+  picnic_cups:
+    parent: picnic_blanket
+    text: one tipped over and one still half full
+  park_fence:
+    parent: los_angeles_park
+    text: along the edge of the grass
+  dog_leash:
+    parent: park_fence
+    text: tied to the fence with its loop empty
+  park_loudspeaker:
+    parent: los_angeles_park
+    text: on a pole near the service path
+  checkpoint_barrier:
+    parent: los_angeles_park
+    text: at the park entrance
+  gate_keypad:
+    parent: los_angeles_park
+    text: beside the service gate
+  service_gate:
+    parent: los_angeles_park
+  storm_drain:
+    parent: los_angeles_park
+  transit_card:
+    parent: park_bench
+    under: true
+  number_sequence:
+    parent: park_bench
+    under: true
+  josephine_photograph:
+    parent: park_bench
+    under: true
+  claire_truck:
+    parent: los_angeles_park
+  daniel:
+    parent: los_angeles_park
+    text: watching Claire in the park
+beats:
+- id: pursuit_1b
+  at_turn: 4
+  sets:
+    pursuit_closing_in: true
+  say:
+  - when:
+      claire_marked_by_patrol: true
+    text: The pursuers already have a description of Claire. They are closing in through the park.
+    verbatim: false
+  - text: The pursuers are closing in through the park. The pursuit is not over.
+    verbatim: false
+- id: park_lockdown_1b
+  at_turn: 8
+  sets:
+    park_lockdown_spreading: true
+  say:
+  - text: Emergency teams close the footpaths one by one. The service exits are becoming the only way out of the park.
+    verbatim: false
+reveals:
+- id: sl_1b_d
+  storylet_id: SL-1B-D
+  title: Beneath the Park Bench
+  guidance:
+    pressure_role: Let a search beneath the park bench recover Josephine's clues before the park closes.
+    window:
+      earliest_turn: 0
+      target_turn: 2
+      latest_turn: 12
+    available_while:
+      bench_clues_recovered: false
+    boundaries:
+    - daniel_history
+    - janus_selection_system
+    - janus_phase_two
+  from_outline:
+  - 1B.1
+  variants:
+    r1:
+      realization_id: SL-1B-D-R1
+      intent: Claire searches beneath the park bench and keeps the transit token, handwritten number sequence and Josephine's photograph.
+      commits:
+        bench_clues_recovered: true
+      helps_exit: []
+      from_outline:
+      - 1B.1
+      claim_id: k_sl_1b_d_r1
+      says: Claire finds Josephine's transit token, handwritten number sequence and photograph under the park bench and keeps them with her.
+      entities:
+      - claire
+      - park_bench
+      - transit_card
+      - number_sequence
+      - josephine_photograph
+      reach:
+      - park_bench
+      relevance:
+        entity_ids:
+        - park_bench
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      text: Claire reaches beneath the park bench. She retrieves a transit token, a handwritten number sequence and Josephine's photograph. She keeps all three with her.
+      earn_when: looks, searches, inspects or checks beneath the park bench
+- id: sl_1b_a
+  storylet_id: SL-1B-A
+  title: The Dead Drop Has More Than One Meaning
+  guidance:
+    pressure_role: Turn lingering investigation into several converging leads—tests, a man in Josephine’s photo, and physical transport infrastructure—without making one clue the required interaction.
+    window:
+      earliest_turn: 0
+      target_turn: 2
+      latest_turn: 3
+    available_while:
+      bench_clues_recovered: true
+    boundaries:
+    - daniel_history
+    - janus_selection_system
+    - janus_phase_two
+  from_outline:
+  - 1B.1
+  variants:
+    r1:
+      realization_id: SL-1B-A-R1
+      intent: Correlate the transit token with Josephine’s handwritten sequence/dates so the encoded routing information points to a specific freight/industrial destination used by the removal operation.
+      commits:
+        transport_route_identified: true
+      helps_exit:
+      - t_1b_1c
+      claim_id: k_sl_1b_a_r1
+      says: Claire matches the transit token and number sequence to a freight route leading out of the city.
+      entities:
+      - transit_card
+      - number_sequence
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        bench_clues_recovered: true
+      text: Claire matches the transit token and handwritten number sequence to a freight route out of the city.
+      earn_when: matches the transit token to the handwritten number sequence
+    r2:
+      realization_id: SL-1B-A-R2
+      intent: Identify the photographed stranger as a live lead while preserving uncertainty about his allegiance.
+      commits:
+        daniel_face_known: true
+      helps_exit: []
+      claim_id: k_sl_1b_a_r2
+      says: The photograph recovered from Josephine’s dead drop gives Claire the face of the man who has been following her.
+      entities:
+      - josephine_photograph
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        bench_clues_recovered: true
+      text: Josephine's photograph shows Claire the face of the man who has been following her.
+      earn_when: examines Josephine's recovered photograph
+- id: sl_1b_e
+  storylet_id: SL-1B-E
+  title: The Bench Points Beneath
+  guidance:
+    pressure_role: Let a plain look at the park bench point Claire toward the space beneath the bench without recovering the clues.
+    window:
+      earliest_turn: 0
+      target_turn: 3
+      latest_turn: 12
+    available_while:
+      bench_clues_recovered: false
+    boundaries:
+    - daniel_history
+    - janus_selection_system
+    - janus_phase_two
+  from_outline:
+  - 1B.1
+  variants:
+    r1:
+      realization_id: SL-1B-E-R1
+      intent: Claire looks the park bench over and notices the shadowed space beneath it without finding anything.
+      commits:
+        bench_underside_pointed_out: true
+      helps_exit: []
+      from_outline:
+      - 1B.1
+      claim_id: k_sl_1b_e_r1
+      says: Claire looks over the park bench and is pointed toward the shadowed space beneath it.
+      entities:
+      - claire
+      - park_bench
+      reach:
+      - park_bench
+      relevance:
+        entity_ids:
+        - claire
+        - park_bench
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: true
+      when:
+        bench_clues_recovered: false
+      text: The bench is ordinary. The space beneath it is shadowed and deep enough for Claire to reach under.
+      earn_when: examines, inspects, searches or checks the park bench without going underneath it
+- id: sl_1b_b
+  storylet_id: SL-1B-B
+  title: Is Daniel Hunter or Rescuer?
+  guidance:
+    pressure_role: When the player resists trusting Daniel, let behavior under pressure earn only provisional cooperation while keeping his deeper history unresolved.
+    window:
+      earliest_turn: 0
+      target_turn: 6
+      latest_turn: 7
+    available_while: {}
+    boundaries:
+    - daniel_history
+    - janus_selection_system
+    - janus_phase_two
+  from_outline:
+  - 1B.2
+  - 1B.3
+  variants:
+    r1:
+      realization_id: SL-1B-B-R1
+      intent: Daniel intervenes against the patrol, identifies himself as Josephine’s contact, and credibly connects her transit clue to a route used by the removal operation without revealing the facility itself.
+      commits:
+        trust_daniel: true
+        daniel_identified: true
+        missing_may_be_alive: true
+        transport_route_identified: true
+      helps_exit:
+      - t_1b_1c
+      from_outline:
+      - 1B.2
+      - 1B.3
+      claim_id: k_sl_1b_b_r1
+      says: Confronted with Josephine’s photograph, Daniel identifies himself and says the missing are being moved alive.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        bench_clues_recovered: true
+      text: The man says his name is Daniel Voss. He says the missing people are being moved alive. A tactical team is closing across the park. Daniel says he can open the secured service gate beside the storm drain. He tells Claire to follow him.
+      earn_when: shows, holds up, hands, asks, questions, approaches, or confronts the man, watcher, or stranger with Josephine's photograph
+    r2:
+      realization_id: SL-1B-B-R2
+      intent: Claire questions the man about Josephine; Daniel admits he knew her and that the missing may still be alive, but withholds the protected JANUS role.
+      commits:
+        daniel_identified: true
+        missing_may_be_alive: true
+      helps_exit: []
+      from_outline:
+      - 1B.2
+      - 1B.3
+      claim_id: k_sl_1b_b_r2
+      says: Daniel admits he knew Josephine and insists the missing may still be alive, but his evasions leave Claire unsure whether he came to help or watch her.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      text: Daniel says he knew Josephine. He insists the missing people may still be alive. His vague answers leave Claire unsure whether he came to help or watch her. A tactical team is closing across the park. Daniel says he can open the secured service gate beside the storm drain. He tells Claire to follow him.
+      earn_when: asks, questions, or presses the man, watcher, or stranger about Josephine
+- id: sl_1b_c
+  storylet_id: SL-1B-C
+  title: The Gate Code Gives Daniel Away
+  guidance:
+    pressure_role: 'Convert pursuit into both forward motion and suspicion: Daniel can solve the immediate escape problem, but doing so exposes unexplained retained access.'
+    window:
+      earliest_turn: 0
+      target_turn: 10
+      latest_turn: 11
+    available_while:
+      daniel_identified: true
+      missing_may_be_alive: true
+    boundaries:
+    - daniel_history
+    - janus_selection_system
+    - janus_phase_two
+  from_outline:
+  - 1B.4
+  variants:
+    r1:
+      realization_id: SL-1B-C-R1
+      intent: Daniel opens a secured service gate without looking at its keypad; the storm-drain grate lifts without a sound, its latch freshly oiled.
+      commits:
+        daniel_retains_system_access: true
+        transport_route_identified: true
+        park_pursuit_resolved: true
+      helps_exit:
+      - t_1b_1c
+      claim_id: k_sl_1b_c_r1
+      says: With patrols closing in, Daniel opens a secured service gate and leads Claire through the storm drain.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        daniel_identified: true
+        missing_may_be_alive: true
+      text: As patrols close in, Daniel opens a secured service gate without looking at its keypad. The storm-drain grate lifts without a sound, its latch freshly oiled. He leads Claire through it.
+      earn_when: follows Daniel, flees or escapes through the service gate, opens or unlocks the gate, or goes into the storm drain or the tunnel
+    r2:
+      realization_id: SL-1B-C-R2
+      intent: Claire notices Daniel’s practiced system access during the maintenance-route escape and carries that unresolved suspicion forward while the transport route toward the freight terminal becomes clear.
+      commits:
+        daniel_retains_system_access: true
+        transport_route_identified: true
+        park_pursuit_resolved: true
+      helps_exit: []
+      claim_id: k_sl_1b_c_r2
+      says: Daniel enters a code no civilian should know, getting them clear toward the freight route while deepening Claire’s suspicion.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        daniel_identified: true
+        missing_may_be_alive: true
+      text: Daniel enters a code no civilian should know, his fingers moving without a glance at the keypad. It gets them clear toward the freight route. Claire trusts him less.
+      earn_when: asks or tells Daniel to use the gate code or to open the gate
+- id: sl_1b_f
+  storylet_id: SL-1B-F
+  title: Left Behind
+  guidance:
+    pressure_role: Let Claire read the abandoned park as a moment cut short.
+    window:
+      earliest_turn: 0
+      target_turn: 3
+      latest_turn: 12
+    available_while: {}
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1B.1
+  variants:
+    r1:
+      realization_id: SL-1B-F-R1
+      intent: 'The park is abandoned: a bicycle and a picnic were left behind.'
+      commits:
+        park_left_behind_read: true
+      helps_exit: []
+      from_outline:
+      - 1B.1
+      claim_id: k_sl_1b_f_r1
+      says: 'The park is abandoned: a bicycle and a picnic were left behind.'
+      entities:
+      - claire
+      - picnic_blanket
+      - park_bicycle
+      - dog_leash
+      reach:
+      - picnic_blanket
+      - park_bicycle
+      - dog_leash
+      relevance:
+        entity_ids:
+        - picnic_blanket
+        - park_bicycle
+        - dog_leash
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      text: 'A bicycle stands on its kickstand where no one will ride it. Whoever held the dog leash let go in a hurry. On a picnic blanket two cups sit beside a thermos: one is tipped over, and the other is still half full.'
+      earn_when: looks closely at the picnic blanket, the cups, the bicycle or the dog leash
+- id: sl_1b_g
+  storylet_id: SL-1B-G
+  title: The Stranger Knows the Words
+  guidance:
+    pressure_role: Let Claire notice that the stranger knows the looping emergency statement.
+    window:
+      earliest_turn: 0
+      target_turn: 4
+      latest_turn: 8
+    available_while:
+      daniel_identified: false
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1B.2
+  variants:
+    r1:
+      realization_id: SL-1B-G-R1
+      intent: The stranger mouths the loudspeaker's emergency statement along with it.
+      commits:
+        stranger_knows_script: true
+      helps_exit: []
+      from_outline:
+      - 1B.2
+      claim_id: k_sl_1b_g_r1
+      says: The stranger mouths the loudspeaker's emergency statement along with it.
+      entities:
+      - claire
+      - park_loudspeaker
+      - daniel
+      reach:
+      - park_loudspeaker
+      - daniel
+      relevance:
+        entity_ids:
+        - park_loudspeaker
+        - daniel
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        daniel_identified: false
+      text: The loudspeaker on its pole starts the emergency statement again. The man by the service path mouths the words a half-beat ahead of it. When he sees Claire watching, he stops.
+      earn_when: listens to the loudspeaker or watches the stranger while the broadcast plays
+- id: sl_1b_h
+  storylet_id: SL-1B-H
+  title: The Emergency Water
+  guidance:
+    pressure_role: Let Claire connect the picnic's emergency water to Daniel's warning.
+    window:
+      earliest_turn: 0
+      target_turn: 6
+      latest_turn: 12
+    available_while:
+      missing_may_be_alive: true
+    boundaries:
+    - janus_selection_system
+    - daniel_history
+    - janus_phase_two
+  from_outline:
+  - 1B.3
+  variants:
+    r1:
+      realization_id: SL-1B-H-R1
+      intent: The thermos carries a county emergency-water label.
+      commits:
+        emergency_water_label_read: true
+      helps_exit: []
+      from_outline:
+      - 1B.3
+      claim_id: k_sl_1b_h_r1
+      says: The thermos carries a county emergency-water label.
+      entities:
+      - claire
+      - picnic_thermos
+      reach:
+      - picnic_thermos
+      relevance:
+        entity_ids:
+        - picnic_thermos
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        missing_may_be_alive: true
+      text: The thermos carries a county emergency-water label, and a lot number is stamped on its cap. Its twin cup sits beside it, still half full. Someone sat here, drank, and was taken. The person beside them was not.
+      earn_when: examines the thermos, its label or its cap
+bridge:
+- id: bridge_1b_departure
+  kind: bridge
+  when:
+  - park_pursuit_resolved
+  - transport_route_identified
+  - daniel_identified
+  - missing_may_be_alive
+  commits:
+    transport_route_departure_ready: true
+  realized_by:
+  - sl_1b_a
+  - sl_1b_b
+  - sl_1b_c
+  claim:
+    claim_id: k_bridge_1b_departure
+    says: Claire and Daniel can depart along the identified transport route.
+    entities:
+    - claire
+    - daniel
+    - transit_card
+    reach: []
+    relevance:
+      entity_ids: []
+      priority: 0
+    audience:
+      kind: public
+      character_ids: []
+      player_visible: true
+    voiceable: true
+    repeatable: false
+    commits_subset:
+      transport_route_departure_ready: true
+incidents: []
+exit:
+  id: t_1b_1c
+  to: 1C
+  priority: 10
+  when_all:
+  - transport_route_departure_ready
+  needs:
+  - item: transit_card
+    relation: exists
+  - item: daniel
+    relation: exists
+  bridge: The park pursuit was behind them. Claire and Daniel headed for the freight terminal along the transport route.
