@@ -576,6 +576,7 @@ facts:
 - id: alarm_log_read
 - id: return_line_traced
 - id: camera_on_daniel_seen
+- processing_numbers_copied
 - transfer_window_missed
 - daniel_urges_retreat
 - josephine_possible_sighting
