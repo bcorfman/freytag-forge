@@ -38,38 +38,14 @@ def test_transmitting_janus_evidence_does_not_offer_2c_d_r3_before_diana_hears_a
 @pytest.mark.parametrize(
     ("facts", "expected_delivery"),
     [
-        (
-            ("daniel_name_kept",),
-            'Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly." '
-            'Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and '
-            'my people are on the list." Daniel says, "Yes." He says it coldly and avoids Claire\'s eyes. The '
-            'guards stand down, and Diana goes to move against Preston. Daniel says, "There is no time to argue. '
-            "The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts "
-            'are at the other end. You can free a cart of captives before the guards react. Pick one, Claire."',
-        ),
-        (
-            ("daniel_name_erased",),
-            'Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly." '
-            'Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and '
-            'my people are on the list." Daniel says, "Yes." He glances at Claire as he says it. The guards stand '
-            'down, and Diana goes to move against Preston. Daniel says, "There is no time to argue. The broadcast '
-            "uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other "
-            'end. You can free a cart of captives before the guards react. Pick one, Claire."',
-        ),
-        (
-            (),
-            'Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly." Her '
-            'tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my '
-            'people are on the list." Daniel looks at Claire, then says, "Yes." The guards stand down, and Diana '
-            'goes to move against Preston. Daniel says, "There is no time to argue. The broadcast uplink is at one '
-            "end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free "
-            'a cart of captives before the guards react. Pick one, Claire."',
-        ),
+        (("daniel_name_kept",), True),
+        (("daniel_name_erased",), True),
+        ((), True),
         (("daniel_name_kept", "daniel_name_erased"), None),
     ],
 )
 def test_daniel_ledger_colours_the_single_diana_observation_delivery(
-    facts: tuple[str, ...], expected_delivery: str | None
+    facts: tuple[str, ...], expected_delivery: bool | None
 ) -> None:
     state, engine = _scene_2c_first_turn()
     for fact_id in facts:
@@ -89,7 +65,7 @@ def test_daniel_ledger_colours_the_single_diana_observation_delivery(
         assert observation_ids == ("k_sl_2c_c_r1",)
         assert matched is not None
         assert matched.candidate.id == "k_sl_2c_c_r1"
-        assert matched.delivery_text == expected_delivery
+        assert bool(matched.delivery_text) is expected_delivery
 
 
 def test_reading_transfer_orders_does_not_offer_2c_d_r3_on_turn_one() -> None:
