@@ -1,0 +1,975 @@
+schema: 1
+scene: 2C
+location: purge_chamber
+objective: Get free of Diana and commit to a move before the purge
+freytag_phase: crisis
+situation: A command corridor on the command levels, closed at both ends by guards. Transfer orders for the captives are moving, and a maintenance network runs through the walls. Security activity is rising faster than Claire can explain.
+pressure: Decide what to do before the purge begins
+turns:
+  min: 8
+  nudge: 9
+  handoff: 16
+scripted_opening: false
+companions:
+- daniel
+participants:
+- claire
+- daniel
+- josephine
+- diana
+items:
+- copied_janus_files
+- broadcast_uplink
+- transfer_carts
+- corridor_camera
+- monitor_light
+- cart_tags
+setting: []
+prop_pool: []
+entry: 'Guards closed the command corridor at both ends. Then a woman in an executive''s suit walked between them, unhurried, a tablet under her arm. She looked at Daniel first. "I wondered when you''d come back," said Diana Whitlock. "Preston means to kill everyone below us, my people too. Help me remove him, Daniel, and I will give you Josephine." Claire still carried the copied JANUS files.
+
+
+  '
+entry_additions: []
+entry_claims:
+- claim_id: k_scene_2c_entry
+  says: Claire fears a possible purge. She must choose her next move.
+  entities:
+  - claire
+  - purge_chamber
+  reach: []
+  relevance:
+    entity_ids: []
+    priority: 0
+  audience:
+    kind: public
+    character_ids: []
+    player_visible: true
+  voiceable: true
+  repeatable: false
+brief: '**Setting:** A command corridor on the facility’s command levels, above the detention sectors
+
+
+  **Characters:**
+
+
+  * Claire Donovan
+
+  * Daniel Voss
+
+  * Diana Whitlock
+
+  * Dr. Josephine Castillo, through the maintenance network
+
+  * Preston Whitlock, through his orders
+
+
+  **Plot:** Diana corners Claire and Daniel in person and makes her offer face to face. Preston''s purge order arrives in the middle of it. Daniel''s apparent acceptance gets them free. Claire commits to sending the evidence or rescuing captives by acting on it, and Josephine then shows her a way to do both.'
+outline:
+- id: 2C.1
+  anchor: scene-2c1--dianas-offer
+  title: Diana’s Offer
+  details:
+  - command corridor
+  - Diana in person
+  - guards at both ends
+  - offer to Daniel
+  - Josephine's release
+  prose: 'Diana has watched them since the camera turned toward Daniel in 2A. She comes herself. Guards hold both ends of the corridor. A camera over the guards has the same slow turn as the one at the manifold, and it stays on Daniel the whole time she talks.
+
+
+    She makes her offer to Daniel in front of Claire. Preston has become unstable, she says. He means to kill the prisoners and the lower-level conspirators once the new government is in place. If Daniel helps her remove Preston and take control of the Continuity Initiative, she will release Josephine.
+
+
+    Claire can speak, bluff, threaten or stay silent. Diana answers her, but she is negotiating with Daniel.'
+- id: 2C.2
+  anchor: scene-2c2--the-purge-order
+  title: The Purge Order
+  details:
+  - Diana's tablet
+  - purge order
+  - corrupted JANUS records
+  - her own people
+  - Preston's broadcast
+  - Daniel's yes
+  prose: 'Mid-conversation, Diana''s tablet chimes. Preston has learned that Josephine''s network corrupted the JANUS records. He has ordered a full transfer of the most valuable captives and the destruction of everyone else. The purge begins within hours. The order includes Diana''s own staff. Her face changes.
+
+
+    At the same time, Preston is preparing a national broadcast claiming he has found survivors of the catastrophe. He will release a few selected captives to give his new emergency government legitimacy.
+
+
+    Daniel says yes to Diana. The guards stand down, and the corridor camera, which has held on him through the whole offer, swings back to its slow sweep. Diana has called off the watch. If Claire looks up, she sees it let go; Daniel does not. Diana leaves for her office to move against Preston. Claire cannot tell whether Daniel means it. If she refused to let him erase his name in 2B, he says yes coldly and avoids her eyes. If she let him, he glances at her as he says it.'
+- id: 2C.3
+  anchor: scene-2c3--evidence-or-rescue
+  title: Evidence or Rescue
+  details:
+  - copied evidence
+  - uplink
+  - transfer carts
+  - detention sectors
+  - Claire's commitment
+  prose: 'Free in the corridor, with the purge running, Claire has to act. There is no time to argue it out.
+
+
+    A player who looks first learns what each choice will cost. The uplink has one outbound channel, and a monitor light beside it burns steady amber: the facility''s eye on its own traffic. Whatever goes out will be seen. Along the other wall the carts stand loaded and strapped, each with a tag on the rail. The tags carry a transfer date a week old and the closing code, sensor fault. If Claire has seen the held transfers, she knows the code: these are the transfers that were held, and Preston''s order moves them first. If she also matched the ticket header in the archive, she knows who held them. Daniel says they must send the evidence now, even if that makes a rescue impossible. Claire will not abandon Josephine and thousands of captives.
+
+
+    Claire commits by doing one of these:
+
+
+    * **Transmit.** She heads for the uplink and starts sending the evidence. The outside world gets proof. The facility detects the transmission and seals the detention sectors.
+
+    * **Rescue.** She heads for the transfer carts and frees one cart of captives before the guards react. Those prisoners are free, but nothing has been sent; the outside world still knows nothing.
+
+
+    If she does neither before the purge alarm sounds, the alarm drives them from the corridor and nothing is gained or lost.'
+- id: 2C.4
+  anchor: scene-2c4--living-with-the-choice
+  title: Living With the Choice
+  details:
+  - sealed detention sectors
+  - freed captives
+  - Daniel's guilt
+  - Diana's offer
+  - distrust
+  prose: 'Whatever Claire chose stays chosen. If she transmitted, the sectors are sealed and the evidence is out. If she rescued, the freed captives are with them and the evidence is still only in Claire''s hands.
+
+
+    Daniel''s yes to Diana still hangs between them. He may be buying time for the captives, or protecting himself. Claire cannot know yet.'
+- id: 2C.5
+  anchor: scene-2c5--josephine-changes-the-choice
+  title: Josephine Changes the Choice
+  details:
+  - coded message
+  - maintenance network
+  - holding block route
+  - emergency broadcast system
+  - Diana’s secured office
+  - combined mission
+  prose: 'Josephine''s second message arrives through the maintenance network, as she promised in the archive. It comes as a maintenance ticket on the nearest panel: the uplink''s status panel if Claire went to the uplink, the cart''s latch display if she went to the carts, a wall panel if the alarm drove them out first. It carries the same ticket header and the same closing code, sensor fault, as the held transfers. Claire, if she matched the header in the archive, knows whose it is. It marks a route into her partly unsecured holding block. It explains that the facility''s emergency broadcast system can transmit the evidence and open the sealed detention sectors at the same time.
+
+
+    The broadcast system can only be activated by hand from Diana''s secured office.
+
+
+    Josephine does not undo Claire''s choice. Its cost and its gain carry forward. She widens the options into one far more dangerous combined mission.
+
+
+    # Scene 3 — The Captives
+
+
+    **Freytag Function:** Final rise, climax, falling action, and resolution
+
+
+    **Central Plot:** Claire, Daniel, and Josephine coordinate an uprising, expose the Continuity Initiative, and confront Preston and Diana as Preston turns a false emergency into a real flood.
+
+
+    **Primary Characters:**
+
+
+    * Claire Donovan
+
+    * Dr. Josephine Castillo
+
+    * Daniel Voss
+
+    * Preston Whitlock
+
+    * Diana Whitlock'
+facts:
+  purge_clock_started:
+    purpose: Preston has ordered valuable captives transferred and the rest destroyed within hours after Josephine corrupts the records.
+    delivery:
+      source_kind: message
+      source_entity: diana
+      fallback_text: Diana's tablet shows Preston's purge order. The purge begins within hours.
+  corridor_watch_lifted:
+    purpose: The corridor camera has returned from watching Daniel to its normal sweep.
+    on_assert: []
+  uplink_eye_seen:
+    purpose: Claire has seen the uplink's monitor light over its one outbound channel.
+    on_assert: []
+  held_carts_known:
+    purpose: Claire knows the transfer carts carry the held transfers.
+    on_assert: []
+  diana_offer_active:
+    purpose: Diana has offered Daniel safety/Josephine’s release in exchange for helping her displace Preston.
+  diana_offer_heard:
+    purpose: Claire has answered Diana's offer and learned the purge order and Daniel's answer.
+  antagonist_split_known:
+    purpose: Claire has legitimate evidence that Diana and Preston are in conflict.
+  combined_broadcast_rescue_plan_known:
+    purpose: Claire and Daniel know Josephine’s plan to enter her detention sector through local maintenance access, then combine evidence transmission with opening sealed detention sectors via Diana’s office.
+    delivery:
+      source_kind: message
+      source_entity: josephine
+      fallback_text: Josephine says that Diana's office can broadcast the evidence. It can also open the detention cells.
+  committed_to_transmit:
+    purpose: Claire physically committed to sending the JANUS evidence through the uplink.
+    delivery:
+      source_kind: observation
+      source_entity: claire
+      fallback_text: Claire heads to the uplink and starts sending the copied files.
+  committed_to_rescue:
+    purpose: Claire physically committed to freeing captives from the transfer carts.
+    delivery:
+      source_kind: observation
+      source_entity: claire
+      fallback_text: Claire heads to the transfer carts and frees a cart of captives.
+  detention_sectors_sealed:
+    purpose: The detention sectors sealed when Claire began transmitting the evidence.
+    delivery:
+      source_kind: observation
+      source_entity: claire
+      fallback_text: The detention sectors seal as transmission starts from the uplink.
+  evidence_not_transmitted:
+    purpose: Claire rescued captives before sending the copied evidence.
+    delivery:
+      source_kind: observation
+      source_entity: claire
+      fallback_text: Evidence not transmitted. The evidence in Claire's hands remains with her. Claire keeps the copied files with her.
+  purge_window_missed:
+    purpose: The purge alarm forced the group out before Claire made a commitment.
+    delivery:
+      source_kind: observation
+      source_entity: diana
+      fallback_text: The purge alarm forces Claire and Daniel out of the command corridor.
+  purge_recovery_ready:
+    purpose: The purge alarm has lasted long enough for the neutral route recovery to move the group onward.
+  purge_alarm_active:
+    purpose: The purge alarm is active while Josephine's neutral route remains open.
+  evidence_ready_to_transmit:
+    purpose: The protagonists have enough authenticated evidence to attempt the combined exposure-and-rescue mission.
+    delivery:
+      source_kind: observation
+      source_entity: claire
+      fallback_text: Claire carries the copied JANUS files. The evidence is ready to transmit.
+  diana_office_required_for_broadcast:
+    purpose: Diana's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
+    delivery:
+      source_kind: message
+      source_entity: josephine
+      fallback_text: Josephine's route leads to Diana's secured office. The office contains the manual command controls.
+placements:
+  copied_janus_files:
+    parent: claire
+  broadcast_uplink:
+    parent: purge_chamber
+    text: at the end of the command corridor
+  transfer_carts:
+    parent: purge_chamber
+    text: at the other end of the command corridor
+  corridor_camera:
+    parent: purge_chamber
+    text: over the guards at the near end of the command corridor, its lens held on Daniel
+  monitor_light:
+    parent: purge_chamber
+    text: burning steady amber beside the one outbound channel on the broadcast uplink
+  cart_tags:
+    parent: purge_chamber
+    text: on the rails of the transfer carts
+  diana:
+    parent: purge_chamber
+    text: standing between her guards in the command corridor
+  corridor_guards:
+    parent: purge_chamber
+    text: holding both ends of the command corridor
+beats:
+- id: purge_window_2c
+  at_turn: 5
+  sets:
+    purge_window_missed: true
+  say:
+  - text: The purge alarm forces Claire and Daniel out. A maintenance ticket scrolls across the nearest wall panel and opens a way forward.
+    verbatim: false
+- id: purge_nudge_2c
+  at_turn: 6
+  sets:
+    purge_alarm_active: true
+  say:
+  - text: The purge alarm is active. A maintenance channel is open. Claire must follow it without making a commitment here.
+    verbatim: false
+  when:
+    purge_window_missed: true
+    committed_to_transmit: false
+    committed_to_rescue: false
+- id: purge_recovery_2c
+  at_turn: 6
+  sets:
+    purge_recovery_ready: true
+  when:
+    purge_window_missed: true
+    purge_alarm_active: true
+reveals:
+- id: sl_2c_c
+  storylet_id: SL-2C-C
+  title: Diana Hears Her Answer
+  guidance:
+    pressure_role: Let Diana's offer become a live negotiation after Claire answers in her own way.
+    window:
+      earliest_turn: 0
+      target_turn: 1
+      latest_turn: 2
+    available_while:
+      purge_window_missed: false
+    boundaries:
+    - janus_phase_two
+  from_outline:
+  - 2C.1
+  - 2C.2
+  - 2C.3
+  notes:
+    available_when: '- `purge_window_missed` is false.'
+    participants: '- Claire Donovan
+
+      - Daniel Voss
+
+      - Diana Whitlock
+
+      - Diana’s tablet
+
+      - Broadcast uplink
+
+      - Transfer carts'
+    dramatic_purpose: '- Let Claire answer Diana’s offer before the purge order and Daniel’s yes become known.'
+    possible_realizations: '- Claire answers Diana by speaking, bluffing, threatening, refusing, or staying silent.
+
+      - Diana’s tablet reveals the purge order and that her people are on the list.
+
+      - Daniel says yes.
+
+      - The guards stand down and Daniel identifies the broadcast uplink and transfer carts.'
+    effects: '- Sets `diana_offer_heard`.'
+    completion: '- Claire has answered Diana and learned the purge order and Daniel’s answer.'
+    abort: '- The scene is no longer `2C`.'
+    protected_boundary: '- The uprising, Daniel’s sacrifice, and Preston’s deluge remain undisclosed.'
+  variants:
+    r1:
+      realization_id: SL-2C-C-R1
+      intent: Diana reveals the purge order and Daniel says yes after Claire answers her offer.
+      commits:
+        diana_offer_heard: true
+      helps_exit: []
+      from_outline:
+      - 2C.1
+      - 2C.2
+      claim_id: k_sl_2c_c_r1
+      says: Diana reveals the purge order, Daniel says yes, and the corridor opens onto two urgent moves.
+      entities:
+      - claire
+      - daniel
+      - diana
+      - purge_chamber
+      - broadcast_uplink
+      - transfer_carts
+      reach: []
+      relevance:
+        entity_ids:
+        - claire
+        - daniel
+        - diana
+        - purge_chamber
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        purge_window_missed: false
+      text: Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly." Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the list." Daniel looks at Claire, then says, "Yes." The guards stand down, and Diana goes to move against Preston. Daniel says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, Claire."
+      text_when:
+      - when:
+        - daniel_name_kept
+        text: Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly." Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the list." Daniel says, "Yes." He says it coldly and avoids Claire's eyes. The guards stand down, and Diana goes to move against Preston. Daniel says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, Claire."
+      - when:
+        - daniel_name_erased
+        text: Diana answers Claire without taking her eyes off Daniel. "Trust is a luxury. Decide quickly." Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the list." Daniel says, "Yes." He glances at Claire as he says it. The guards stand down, and Diana goes to move against Preston. Daniel says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, Claire."
+      earn_when: answers Diana's offer by speaking, bluffing, threatening, refusing, or staying silent
+- id: sl_2c_d
+  storylet_id: SL-2C-D
+  title: Josephine Changes the Choice
+  guidance:
+    pressure_role: Let Diana’s offer, the purge, the physical commitment, and Josephine’s route unfold as one live crisis.
+    window:
+      earliest_turn: 0
+      target_turn: 13
+      latest_turn: 14
+    available_while:
+      diana_offer_heard: true
+    boundaries:
+    - janus_phase_two
+  from_outline:
+  - 2C.1
+  - 2C.2
+  - 2C.3
+  - 2C.4
+  - 2C.5
+  notes:
+    available_when: '- Claire and Daniel are in the command corridor.
+
+      - Diana has come to meet them.
+
+      - `diana_offer_heard` is true.'
+    participants: '- Claire Donovan
+
+      - Daniel Voss
+
+      - Diana Whitlock
+
+      - Dr. Josephine Castillo through the maintenance network
+
+      - Copied JANUS files
+
+      - Diana’s tablet
+
+      - Diana’s secured office'
+    dramatic_purpose: '- Make Diana’s offer, the purge, and the physical commitment one live confrontation.
+
+      - Let Josephine widen the choice without erasing its cost.'
+    possible_realizations: '- Diana offers Daniel Josephine’s release if he helps remove Preston.
+
+      - Her tablet shows the purge order during the negotiation.
+
+      - The order includes Diana’s people.
+
+      - Daniel says yes and the guards stand down.
+
+      - Claire commits by heading for the uplink or the transfer carts.
+
+      - Josephine sends a route through the maintenance network.
+
+      - The route reaches Josephine’s holding block and Diana’s secured office.
+
+      - The office can broadcast the evidence and open the sealed detention sectors.'
+    effects: '- May set `diana_offer_active`.
+
+      - May set `antagonist_split_known`.
+
+      - May set `purge_clock_started`.
+
+      - May set `evidence_ready_to_transmit`.
+
+      - May set `diana_office_required_for_broadcast`.
+
+      - May set `combined_broadcast_rescue_plan_known`.'
+    completion: '- Josephine’s route makes the combined broadcast and rescue plan known.'
+    abort: '- The scene is no longer `2C`.'
+    protected_boundary: '- The uprising, Daniel’s sacrifice, and Preston’s deluge remain undisclosed.'
+  variants:
+    r3:
+      realization_id: SL-2C-D-R3
+      intent: Claire commits to the uplink after Diana’s offer and Josephine’s route reveal. The detention sectors seal.
+      commits:
+        diana_offer_active: true
+        antagonist_split_known: true
+        committed_to_transmit: true
+        detention_sectors_sealed: true
+        purge_clock_started: true
+        evidence_ready_to_transmit: true
+        combined_broadcast_rescue_plan_known: true
+        diana_office_required_for_broadcast: true
+      helps_exit:
+      - t_2c_3a
+      from_outline:
+      - 2C.1
+      - 2C.2
+      - 2C.3
+      - 2C.5
+      outcome:
+        id: committed_to_transmit
+        advantages:
+        - committed_to_transmit
+        costs:
+        - detention_sectors_sealed
+      claim_id: k_sl_2c_d_r3
+      says: Claire starts the uplink as the detention sectors seal and receives Josephine’s route to the combined plan.
+      entities:
+      - claire
+      - daniel
+      - josephine
+      - diana
+      - purge_chamber
+      - copied_janus_files
+      reach: []
+      relevance:
+        entity_ids:
+        - claire
+        - daniel
+        - josephine
+        - diana
+        - purge_chamber
+        - copied_janus_files
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        diana_offer_heard: true
+      text: Claire heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel. Josephine's route leads to Diana's secured office. The office can broadcast the evidence and open the detention cells.
+      text_when:
+      - when:
+        - ticket_header_matched
+        text: Claire heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel with the archive header and the code sensor fault. Josephine's route leads to Diana's secured office. The office can broadcast the evidence and open the detention cells.
+      earn_when: heads to the uplink and starts sending the copied JANUS files
+    r4:
+      realization_id: SL-2C-D-R4
+      intent: Claire commits to the transfer carts after Diana’s offer and Josephine’s route reveal. The evidence stays unsent.
+      commits:
+        diana_offer_active: true
+        antagonist_split_known: true
+        committed_to_rescue: true
+        evidence_not_transmitted: true
+        purge_clock_started: true
+        evidence_ready_to_transmit: true
+        combined_broadcast_rescue_plan_known: true
+        diana_office_required_for_broadcast: true
+      helps_exit:
+      - t_2c_3a
+      from_outline:
+      - 2C.1
+      - 2C.2
+      - 2C.3
+      - 2C.5
+      outcome:
+        id: committed_to_rescue
+        advantages:
+        - committed_to_rescue
+        costs:
+        - evidence_not_transmitted
+      claim_id: k_sl_2c_d_r4
+      says: Claire commits to rescue, accepts that the evidence is not transmitted, and receives Josephine’s route to the combined plan.
+      entities:
+      - claire
+      - daniel
+      - josephine
+      - diana
+      - purge_chamber
+      - copied_janus_files
+      reach: []
+      relevance:
+        entity_ids:
+        - claire
+        - daniel
+        - josephine
+        - diana
+        - purge_chamber
+        - copied_janus_files
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        diana_offer_heard: true
+      text: Claire heads to the transfer carts and frees a cart of captives. The evidence is not transmitted. A maintenance ticket scrolls across the cart's latch display. Josephine's route leads to Diana's secured office. The office can broadcast the evidence and open the detention cells.
+      text_when:
+      - when:
+        - ticket_header_matched
+        text: Claire heads to the transfer carts and frees a cart of captives. The evidence is not transmitted. A maintenance ticket scrolls across the cart's latch display with the archive header and the code sensor fault. Josephine's route leads to Diana's secured office. The office can broadcast the evidence and open the detention cells.
+      earn_when: heads to the transfer carts and frees a cart of captives
+- id: sl_2c_e
+  storylet_id: SL-2C-E
+  title: Josephine’s Route Arrives
+  guidance:
+    pressure_role: Let the missed purge window force the group onto Josephine’s route without deciding Claire’s commitment.
+    window:
+      earliest_turn: 5
+      target_turn: 6
+      latest_turn: 10
+    available_while:
+      purge_window_missed: true
+    boundaries:
+    - janus_phase_two
+  from_outline:
+  - 2C.1
+  - 2C.2
+  - 2C.5
+  notes:
+    available_when: '- `purge_window_missed` is true.'
+    participants: '- Claire Donovan
+
+      - Daniel Voss
+
+      - Diana Whitlock
+
+      - Dr. Josephine Castillo through the maintenance network
+
+      - Copied JANUS files
+
+      - Diana’s tablet'
+    dramatic_purpose: '- Let the purge force the group onto Josephine’s route without deciding Claire’s commitment.'
+    possible_realizations: '- The purge alarm forces Claire and Daniel out of the command corridor before Claire has chosen between sending and rescuing.
+
+      - Diana’s offer and the purge order remain unresolved behind them.
+
+      - Josephine’s route arrives through the maintenance network.
+
+      - It leads toward her holding block and Diana’s secured office.
+
+      - The group learns that the office can broadcast the evidence and open the detention sectors.'
+    effects: '- Sets `diana_offer_active`.
+
+      - Sets `antagonist_split_known`.
+
+      - Sets `purge_clock_started`.
+
+      - Sets `evidence_ready_to_transmit`.
+
+      - Sets `diana_office_required_for_broadcast`.
+
+      - Sets `combined_broadcast_rescue_plan_known`.
+
+      - Sets `purge_alarm_active`.
+
+      - Does not set `committed_to_transmit`.
+
+      - Does not set `committed_to_rescue`.'
+    completion: '- Josephine’s route is known and neither commitment has been asserted.'
+    abort: '- The scene is no longer `2C`.'
+    protected_boundary: '- The uprising, Daniel’s sacrifice, and Preston’s deluge remain undisclosed.'
+  variants:
+    r1:
+      realization_id: SL-2C-E-R1
+      intent: The purge alarm forces the group out of the corridor before Claire commits. Josephine’s route identifies Diana’s office and widens the options without crediting a commitment.
+      commits:
+        diana_offer_active: true
+        antagonist_split_known: true
+        purge_clock_started: true
+        evidence_ready_to_transmit: true
+        diana_office_required_for_broadcast: true
+        combined_broadcast_rescue_plan_known: true
+        purge_alarm_active: true
+        purge_recovery_ready: true
+      helps_exit:
+      - t_2c_3a
+      from_outline:
+      - 2C.1
+      - 2C.2
+      - 2C.5
+      claim_id: k_purge_recovery_ready
+      says: The purge alarm is ready for the neutral route recovery.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: world_only
+        character_ids: []
+        player_visible: false
+      voiceable: true
+      repeatable: false
+      commits_subset:
+        purge_recovery_ready: true
+      extra_claims:
+      - claim_id: k_sl_2c_e_route_effects
+        says: The missed-window purge recovery carries its route effects.
+        entities: []
+        reach: []
+        relevance:
+          entity_ids: []
+          priority: 0
+        audience:
+          kind: characters
+          character_ids:
+          - preston
+          player_visible: false
+        voiceable: true
+        repeatable: false
+        commits_subset:
+          diana_offer_active: true
+          antagonist_split_known: true
+          purge_clock_started: true
+          evidence_ready_to_transmit: true
+          diana_office_required_for_broadcast: true
+          combined_broadcast_rescue_plan_known: true
+          purge_alarm_active: true
+- id: sl_2c_f
+  storylet_id: SL-2C-F
+  title: The Camera Lets Go
+  guidance:
+    pressure_role: Let Claire notice when the corridor camera stops watching Daniel.
+    window:
+      earliest_turn: 0
+      target_turn: 6
+      latest_turn: 6
+    available_while:
+      purge_window_missed: false
+      diana_offer_heard: true
+    boundaries:
+    - janus_phase_two
+  from_outline:
+  - 2C.2
+  notes:
+    available_when: '- `purge_window_missed` is false.
+
+      - `diana_offer_heard` is true.'
+    participants: '- Claire Donovan
+
+      - Daniel Voss
+
+      - Corridor camera'
+    dramatic_purpose: '- Let Claire notice when the corridor camera stops watching Daniel.'
+    possible_realizations: '- Claire looks up at or watches the corridor camera.'
+    effects: '- Sets `corridor_watch_lifted`.'
+    completion: '- The corridor camera has returned to its sweep.'
+    abort: '- The scene is no longer `2C`.'
+    protected_boundary: '- The uprising, Daniel’s sacrifice, and Preston’s deluge remain undisclosed.'
+  variants:
+    r1:
+      realization_id: SL-2C-F-R1
+      intent: Claire notices the corridor camera return to its sweep.
+      commits:
+        corridor_watch_lifted: true
+      helps_exit: []
+      from_outline:
+      - 2C.2
+      claim_id: k_sl_2c_f_r1
+      says: The corridor camera lets go of Daniel and returns to its sweep.
+      entities:
+      - claire
+      - daniel
+      - corridor_camera
+      reach:
+      - corridor_camera
+      relevance:
+        entity_ids:
+        - corridor_camera
+        - daniel
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        purge_window_missed: false
+        diana_offer_heard: true
+      text: The corridor camera over the guards swings off Daniel and goes back to its slow sweep. Daniel does not look up.
+      earn_when: looks up at or watches the corridor camera
+- id: sl_2c_g
+  storylet_id: SL-2C-G
+  title: The Cart Tags
+  guidance:
+    pressure_role: Let Claire connect the held transfer records to the carts in the chamber.
+    window:
+      earliest_turn: 0
+      target_turn: 6
+      latest_turn: 6
+    available_while:
+      purge_window_missed: false
+      held_transfers_seen: true
+    boundaries:
+    - janus_phase_two
+  from_outline:
+  - 2C.3
+  notes:
+    available_when: '- `purge_window_missed` is false.
+
+      - `held_transfers_seen` is true.'
+    participants: '- Claire Donovan
+
+      - Cart tags
+
+      - Transfer carts'
+    dramatic_purpose: '- Let Claire connect the held transfer records to the carts in the chamber.'
+    possible_realizations: '- Claire reads the tags on the transfer carts.'
+    effects: '- Sets `held_carts_known`.'
+    completion: '- Claire knows the carts carry held transfers.'
+    abort: '- The scene is no longer `2C`.'
+    protected_boundary: '- The uprising, Daniel’s sacrifice, and Preston’s deluge remain undisclosed.'
+  variants:
+    r1:
+      realization_id: SL-2C-G-R1
+      intent: Claire reads the tags on the transfer carts.
+      commits:
+        held_carts_known: true
+      helps_exit: []
+      from_outline:
+      - 2C.3
+      claim_id: k_sl_2c_g_r1
+      says: The cart tags carry a week-old date and the code sensor fault.
+      entities:
+      - claire
+      - cart_tags
+      - transfer_carts
+      reach:
+      - cart_tags
+      relevance:
+        entity_ids:
+        - cart_tags
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        purge_window_missed: false
+        held_transfers_seen: true
+      text: The tags on the carts carry a transfer date a week old and the closing code, sensor fault. These are the transfers that were held.
+      earn_when: reads the tags on the transfer carts
+- id: sl_2c_h
+  storylet_id: SL-2C-H
+  title: The Monitor Light
+  guidance:
+    pressure_role: Let Claire read the uplink’s visible warning about its outbound channel.
+    window:
+      earliest_turn: 0
+      target_turn: 6
+      latest_turn: 6
+    available_while:
+      purge_window_missed: false
+    boundaries:
+    - janus_phase_two
+  from_outline:
+  - 2C.3
+  notes:
+    available_when: '- `purge_window_missed` is false.'
+    participants: '- Claire Donovan
+
+      - Monitor light
+
+      - Broadcast uplink'
+    dramatic_purpose: '- Let Claire read the uplink’s visible warning about its outbound channel.'
+    possible_realizations: '- Claire checks the monitor light on the uplink.'
+    effects: '- Sets `uplink_eye_seen`.'
+    completion: '- Claire has seen the uplink’s monitor light.'
+    abort: '- The scene is no longer `2C`.'
+    protected_boundary: '- The uprising, Daniel’s sacrifice, and Preston’s deluge remain undisclosed.'
+  variants:
+    r1:
+      realization_id: SL-2C-H-R1
+      intent: Claire checks the monitor light on the uplink.
+      commits:
+        uplink_eye_seen: true
+      helps_exit: []
+      from_outline:
+      - 2C.3
+      claim_id: k_sl_2c_h_r1
+      says: The uplink's monitor light burns amber over its one outbound channel.
+      entities:
+      - claire
+      - monitor_light
+      - broadcast_uplink
+      reach:
+      - monitor_light
+      relevance:
+        entity_ids:
+        - monitor_light
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      when:
+        purge_window_missed: false
+      text: Whatever goes out will be seen.
+      earn_when: checks the monitor light on the uplink
+bridge:
+- id: bridge_2c_combined_plan
+  kind: bridge
+  when:
+  - purge_clock_started
+  - evidence_ready_to_transmit
+  - diana_office_required_for_broadcast
+  commits:
+    combined_broadcast_rescue_plan_known: true
+  realized_by:
+  - sl_2c_d
+  - sl_2c_e
+- id: bridge_2c_missed_window_recovery
+  kind: bridge
+  when:
+  - purge_window_missed
+  - purge_recovery_ready
+  commits:
+    purge_window_missed: true
+    diana_offer_active: true
+    antagonist_split_known: true
+    purge_clock_started: true
+    evidence_ready_to_transmit: true
+    diana_office_required_for_broadcast: true
+    combined_broadcast_rescue_plan_known: true
+    purge_alarm_active: true
+  realized_by:
+  - sl_2c_e
+  claim:
+    claim_id: k_purge_window_missed
+    says: The purge window closed before Claire resolved the command-corridor incident.
+    entities: []
+    reach: []
+    relevance:
+      entity_ids: []
+      priority: 0
+    audience:
+      kind: public
+      character_ids: []
+      player_visible: true
+    voiceable: true
+    repeatable: false
+    commits_subset:
+      purge_window_missed: true
+incidents:
+- id: i_2c_diana_corridor
+  reveal: sl_2c_d
+  outcomes:
+  - r3
+  - r4
+  recovery: sl_2c_e
+  missed_window: purge_window_2c
+  observed_by:
+  - k_sl_2c_c_r1
+  - k_sl_2c_d_r3
+  - k_sl_2c_d_r4
+  successor: t_2c_3a
+exit:
+  id: t_2c_3a
+  to: 3A
+  priority: 10
+  when_all:
+  - combined_broadcast_rescue_plan_known
+  needs:
+  - item: daniel
+    relation: exists
+  bridge: 'The purge clock was running. Josephine''s route led down into the detention levels, and the plan was now one combined mission: broadcast the truth and free the captives.'
+order:
+  storylets:
+  - SL-2C-F
+  - SL-2C-G
+  - SL-2C-H
+  - SL-2C-C
+  - SL-2C-D
+  - SL-2C-E
+  deliveries:
+  - purge_clock_started
+  - purge_window_missed
+  - evidence_ready_to_transmit
+  - diana_office_required_for_broadcast
+  - combined_broadcast_rescue_plan_known
+  - committed_to_transmit
+  - detention_sectors_sealed
+  - committed_to_rescue
+  - evidence_not_transmitted
+  knowledge:
+  - k_sl_2c_c_r1
+  - k_sl_2c_d_r3
+  - k_sl_2c_d_r4
+  - k_sl_2c_f_r1
+  - k_sl_2c_g_r1
+  - k_sl_2c_h_r1
+  - k_scene_2c_entry
+  - k_purge_recovery_ready
+  - k_sl_2c_e_route_effects
+  - k_purge_window_missed

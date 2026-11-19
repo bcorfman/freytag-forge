@@ -1,0 +1,744 @@
+schema: 1
+scene: 3B
+location: broadcast_relay
+objective: Reach the broadcast controls
+freytag_phase: climax
+situation: JANUS is tracking Claire's moves.
+pressure: Reach the broadcast controls
+turns:
+  min: 9
+  nudge: 10
+  handoff: 14
+scripted_opening: false
+companions:
+- daniel
+- josephine
+participants:
+- claire
+- josephine
+- daniel
+- diana
+- preston
+items:
+- copied_janus_files
+- diana_desk
+- inspection_console
+- emergency_surface_gates
+setting: []
+prop_pool: []
+entry: 'Alarms layered over alarms as the facility fought to predict its attackers. Water-pressure warnings flashed on the inspection console while doors opened and closed in empty service corridors that JANUS watched move by move.
+
+
+  '
+entry_additions:
+- when:
+  - daniel_name_erased
+  text: Daniel had deleted his name from the build record in the archive. Now only his own word could show what he had built, and he knew it.
+- when:
+  - evidence_not_transmitted
+  text: The evidence had never been sent. It was still with Claire, and the broadcast was the first chance to get it out.
+entry_claims:
+- claim_id: k_scene_3b_entry
+  says: JANUS is tracking Claire's group through the security corridors.
+  entities:
+  - claire
+  - security_corridors
+  reach: []
+  relevance:
+    entity_ids: []
+    priority: 0
+  audience:
+    kind: public
+    character_ids: []
+    player_visible: true
+  voiceable: true
+  repeatable: false
+brief: '**Setting:** Security corridors, command center, and Diana Whitlock’s executive office
+
+
+  **Characters:**
+
+
+  * Claire Donovan
+
+  * Dr. Josephine Castillo
+
+  * Daniel Voss
+
+  * Diana Whitlock
+
+  * Preston Whitlock
+
+
+  **Plot:** The protagonists attempt to transmit the evidence while Preston and Diana turn against one another.'
+outline:
+- id: 3B.1
+  anchor: scene-3b1--the-facility-fights-back
+  title: The Facility Fights Back
+  details:
+  - JANUS movement predictions
+  - security corridors
+  - cameras
+  - doors
+  - limited inspection console
+  prose: 'JANUS begins predicting the resistance group’s movements by analyzing doors opened, cameras disabled, and power systems disrupted.
+
+
+    Claire realizes the only way to defeat the system is to feed it a convincing lie. Using the inspection console she accessed under the false cover, she creates false water-pressure and ventilation alarms in empty outer service corridors, then cycles unused doors and lights to support the deception. She does not damage the detention levels or the escape path.
+
+
+    These actions overload JANUS with conflicting emergencies and force human operators to take control. Diana’s executive office waits beyond the security corridors.'
+- id: 3B.2
+  anchor: scene-3b2--dianas-office
+  title: Diana’s Office
+  details:
+  - Diana’s office
+  - security forces
+  - false emergency reports
+  - approved experiments
+  - detention site locations
+  prose: 'Claire and Josephine enter Diana’s office while Daniel holds off security forces.
+
+
+    Diana claims that she never supported Preston’s plan to kill the captives. She argues that surrendering to her is the only way to regain control before the false emergency exposes the breach.
+
+
+    Josephine reveals that Diana personally approved the experiments and selected which prisoners would be used.
+
+
+    Diana attempts to bargain by offering the locations of every detention site. Diana’s experiment approvals lie near the marked site list. The executive screen carries a remote channel marked Preston.'
+- id: 3B.3
+  anchor: scene-3b3--prestons-betrayal
+  title: Preston’s Betrayal
+  details:
+  - Preston appears
+  - locked office
+  - national network
+  - emergency deluge
+  - anti-government terrorists
+  - remote command site
+  prose: 'Preston appears remotely and locks down Diana’s office. He reveals that he has already transferred control of the national network away from her.
+
+
+    He has already transferred national control away from Los Angeles. He intends to drown the local witnesses, captives, Diana, and infiltrators, then blame the catastrophe on anti-government terrorists who sabotaged the water system.
+
+
+    He turns Claire''s false emergency into a real one, opening the emergency deluge into the outer access level and sealing the public exits. Water begins to force its way toward the command and detention routes.
+
+
+    Diana finally understands that Preston always considered her expendable.'
+- id: 3B.4
+  anchor: scene-3b4--daniels-sacrifice
+  title: Daniel’s Sacrifice
+  details:
+  - broadcast system
+  - communications relay
+  - relay chamber
+  - security lockdown
+  - JANUS confession
+  - manual bypass
+  prose: 'The broadcast system cannot operate while Preston controls the external communications relay. Daniel reaches the relay chamber and manually disconnects it from JANUS.
+
+
+    Doing so leaves him isolated in a relay chamber that security can lock down and flood once Preston understands what he has done.
+
+
+    Before completing the override, Daniel transmits a confession describing his role in creating JANUS. His statement authenticates Josephine’s evidence and prevents Preston from dismissing it as fabricated.
+
+
+    Claire''s choice in 2B shapes this moment. If she refused to let him erase his name, the build record already proves his role, and his confession confirms it; he tells her she was right not to let him hide. If she let him erase it, his confession is the only proof of his role, and he tells her he is giving back what she let him take.
+
+
+    Daniel remains behind to keep the relay open while Claire and Josephine begin the broadcast. Daniel waits beside the broadcast controls.'
+facts:
+  relay_open:
+    purpose: Daniel has manually disconnected the external communications relay from JANUS so the emergency broadcast can proceed.
+    on_assert:
+    - move: daniel
+      parent: broadcast_relay
+    delivery:
+      source_kind: observation
+      source_entity: daniel
+      fallback_text: Daniel reaches the external communications relay and disconnects it from JANUS. Daniel holds the relay open so the broadcast connection can carry Josephine's evidence.
+      cue_text: The relay chamber lies beyond the broadcast controls. Its access panel shows fresh tool marks.
+  broadcast_started:
+    purpose: Claire and Josephine have begun transmitting evidence of the detention network through the opened emergency broadcast system.
+  human_security_control:
+    purpose: JANUS can no longer reliably predict the group’s route and human operators have taken direct control.
+    delivery:
+      source_kind: observation
+      source_entity: claire
+      fallback_text: Claire overloads JANUS with conflicting emergencies until human operators take control. Human security control replaces the system's predictions in the corridors.
+      cue_text: The cameras track Claire move by move. The inspection console can send false water-pressure alarms into empty service corridors.
+  diana_office_reached:
+    purpose: Claire and Josephine have reached Diana’s office.
+    on_assert:
+    - move: claire
+      parent: executive_office
+    - move: daniel
+      parent: security_corridors
+  detention_locations_offer_known:
+    purpose: Diana has offered detention-site location information as leverage.
+  preston_abandoned_diana:
+    purpose: Preston has stripped Diana of local control and treated her as expendable.
+    delivery:
+      source_kind: message
+      source_entity: diana
+      fallback_text: Preston locks down Diana's office and abandons Diana while he transfers control of the national network. Diana finally understands that she was expendable to him.
+      cue_text: The executive screen still carries a remote channel marked Preston. Security doors are sealing around the room.
+  daniel_confession_available:
+    purpose: Daniel’s confession authenticating his JANUS role is available for the broadcast.
+    delivery:
+      source_kind: message
+      source_entity: daniel
+      fallback_text: Daniel transmits a confession before security can lock down the relay chamber. He admits his role in creating JANUS, and the statement helps authenticate Josephine's evidence.
+      cue_text: A voice channel marked Daniel is queued beside the broadcast controls.
+  evidence_gap_marked_site_list:
+    purpose: Claire missed copying Diana's marked site list when time ran out.
+  detention_locations_secured:
+    purpose: The protagonists have secured exact detention-site location information for the national broadcast without treating Diana’s claims as trusted merely because she offered them.
+    delivery:
+      source_kind: message
+      source_entity: diana
+      fallback_text: Diana offers the locations of every detention site in exchange for a chance to save herself. Her location data gives Claire and Josephine the detention locations they need for the broadcast. Time runs out before Claire can copy Diana's marked site list.
+      cue_text: A marked site list lies beside Diana's national network controls.
+      costs:
+        evidence_gap_marked_site_list: true
+  facility_destruction_threat:
+    purpose: Preston has turned Claire's false water emergency into a real deluge, making escape urgent.
+  diana_experiment_approval_confronted:
+    purpose: Diana's personal approval of the experiments has been confronted before her capture.
+  relay_power_failing:
+    purpose: The relay's power path is failing under Preston's countermeasures, shortening the time available to begin the broadcast.
+placements:
+  copied_janus_files:
+    parent: claire
+  diana_desk:
+    parent: executive_office
+  inspection_console:
+    parent: infrastructure_corridors
+  emergency_surface_gates:
+    parent: facility_escape
+  claire:
+    parent: security_corridors
+  diana:
+    parent: executive_office
+beats:
+- id: destruction_3b
+  at_turn: 9
+  sets:
+    facility_destruction_threat: true
+  say:
+  - text: Preston has opened the emergency deluge in the outer access level. Water is spreading toward the command routes.
+    verbatim: false
+  when:
+    preston_abandoned_diana: true
+- id: relay_power_3b
+  at_turn: 9
+  sets:
+    relay_power_failing: true
+  say:
+  - text: Preston's countermeasures make the relay lights flicker. The open connection will not hold much longer.
+    verbatim: false
+reveals:
+- id: sl_3b_a
+  storylet_id: SL-3B-A
+  title: Give JANUS Too Many Emergencies
+  guidance:
+    pressure_role: When predictive security blocks obvious routes, reward Claire for feeding it harmless but convincing utility alarms; failed attempts can worsen local pressure without prescribing a single puzzle answer.
+    window:
+      earliest_turn: 0
+      target_turn: 3
+      latest_turn: 4
+    available_while: {}
+    boundaries:
+    - janus_phase_two
+  from_outline:
+  - 3B.1
+  notes:
+    available_when: '- JANUS is predicting resistance movement.
+
+      - Claire can affect facility infrastructure.
+
+      - The group is trying to reach Diana’s office/broadcast controls.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo
+
+      - Daniel Voss
+
+      - JANUS as system
+
+      - Facility doors, cameras, diagnostic readings, and empty service corridors'
+    dramatic_purpose: '- Make Claire’s Army operations mindset the counter to predictive security.
+
+      - Encourage creative free-form disruption rather than one prescribed puzzle solution.'
+    possible_realizations: '- Claire creates false water-pressure and ventilation alarms from the inspection console.
+
+      - Harmless door and light cycles make the group’s true route less legible.
+
+      - The group intentionally chooses tactically irrational movement.
+
+      - A failed disruption can still raise pressure while teaching what JANUS is using.'
+    effects: '- May force `human_security_control` when enough conflicting emergencies overload JANUS.
+
+      - May increase local infrastructure pressure as a cost.'
+    completion: '- JANUS can no longer reliably predict the group’s route and human operators take over.'
+    abort: '- JANUS is already disconnected or the group has reached Diana’s office.'
+    protected_boundary: '- The disruption does not itself disconnect the external relay; that remains Daniel’s later task.'
+  variants:
+    r1:
+      realization_id: SL-3B-A-R1
+      intent: Feed JANUS false water-pressure and ventilation readings in empty service corridors until humans must take control.
+      commits:
+        human_security_control: true
+      helps_exit: []
+      claim_id: k_sl_3b_a_r1
+      says: Claire feeds JANUS false water-pressure and ventilation alarms in empty service corridors until human operators must take control.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      text: Claire feeds JANUS false alarms. Human operators take control. Diana's executive office waits beyond the security corridors.
+      earn_when: feeds JANUS false alarms, uses the inspection console, or traces, follows, or inspects water-pressure warnings
+    r2:
+      realization_id: SL-3B-A-R2
+      intent: Pair deliberately irrational movement with harmless door and light cycles to reach the same human-control threshold.
+      commits:
+        human_security_control: true
+      helps_exit: []
+      claim_id: k_sl_3b_a_r2
+      says: By making the facility’s emergencies impossible to predict, Claire forces security to abandon JANUS’s guidance.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      text: Claire makes the emergencies impossible to predict. Security leaves JANUS's guidance. Diana's executive office waits beyond the security corridors.
+      earn_when: makes JANUS guidance useless
+- id: sl_3b_e
+  storylet_id: SL-3B-E
+  title: Reach Diana’s Office
+  guidance:
+    pressure_role: If the player stalls in the corridors, bring Claire and Josephine into Diana’s office while Daniel holds off security forces.
+    window:
+      earliest_turn: 0
+      target_turn: 5
+      latest_turn: 6
+    available_while:
+      human_security_control: true
+    boundaries:
+    - janus_phase_two
+  from_outline:
+  - 3B.2
+  notes:
+    available_when: '- JANUS has been overloaded enough that human security has taken direct control.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo
+
+      - Daniel Voss'
+    dramatic_purpose: '- Bring Claire and Josephine into Diana’s office while Daniel holds off security forces.'
+    possible_realizations: '- Claire and Josephine enter Diana’s office while Daniel holds off security forces.'
+    effects: '- May set `diana_office_reached`.'
+    completion: '- Claire and Josephine have reached Diana’s office.'
+    abort: '- The group leaves the scene before reaching Diana’s office.'
+    protected_boundary: '- Reaching the office does not confront Diana; that remains `SL-3B-B`.'
+  variants:
+    r1:
+      realization_id: SL-3B-E-R1
+      intent: Claire and Josephine enter Diana’s office while Daniel holds off security forces.
+      commits:
+        diana_office_reached: true
+      helps_exit: []
+      claim_id: k_sl_3b_e_r1
+      says: Claire and Josephine are in the executive office. Daniel stays in the security corridors and holds off the security forces.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        human_security_control: true
+      text: Claire and Josephine enter the executive office. Daniel stays behind in the corridors and holds off the security forces. Diana's experiment approvals lie near the marked site list.
+      earn_when: enters, reaches, goes or proceeds to, or makes their way to the executive office
+- id: sl_3b_b
+  storylet_id: SL-3B-B
+  title: Diana Bargains With the Only Thing She Still Has
+  guidance:
+    pressure_role: If the player stalls in Diana’s office, force the confrontation and her bargain into the open before Preston makes the facility emergency real.
+    window:
+      earliest_turn: 0
+      target_turn: 7
+      latest_turn: 8
+    available_while:
+      human_security_control: true
+      diana_office_reached: true
+    boundaries:
+    - janus_phase_two
+  from_outline:
+  - 3B.2
+  notes:
+    available_when: '- JANUS has been overloaded enough that human security has taken direct control.
+
+      - Claire and Josephine have reached Diana’s office.
+
+      - Diana is present and has not yet escaped.
+
+      - Preston has not fully destroyed the local situation.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo
+
+      - Diana Whitlock
+
+      - Preston Whitlock through remote communication
+
+      - Detention-site location information available to Diana'
+    dramatic_purpose: '- Put Diana’s self-preservation against Josephine’s evidence of her direct responsibility.
+
+      - Let the player evaluate Diana’s bargain before Preston collapses her position.'
+    possible_realizations: '- Diana claims surrender is the only way to save the failing facility.
+
+      - Josephine confronts her with approvals for experiments.
+
+      - Diana offers all detention-site locations.'
+    effects: '- May set `diana_experiment_approval_confronted`.
+
+      - May set `detention_locations_offer_known`.'
+    completion: '- The group has secured Diana’s detention-site information while deciding how much of her word to trust.'
+    abort: '- Diana escapes before the confrontation or a non-canonical branch supersedes it.'
+    protected_boundary: '- Diana’s offer is not automatically trusted; later archive evidence remains independently valuable.'
+  variants:
+    r1:
+      realization_id: SL-3B-B-R1
+      intent: Josephine confronts Diana with experiment approvals; Diana yields exact detention-site locations as leverage, leaving the group to decide whether her information is usable.
+      commits:
+        diana_experiment_approval_confronted: true
+        detention_locations_offer_known: true
+        detention_locations_secured: true
+      helps_exit: []
+      claim_id: k_sl_3b_b_r1
+      says: Josephine confronts Diana with the experiment approvals, and Diana offers every detention-site location as leverage.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        human_security_control: true
+        diana_office_reached: true
+      text: Josephine confronts Diana with the experiment approvals. Diana offers the detention-site locations as leverage. The executive screen carries a remote channel marked Preston.
+      earn_when: confronts Diana with approvals
+    r2:
+      realization_id: SL-3B-B-R2
+      intent: Diana tries to bargain before the confrontation is complete, offering the national detention-site locations; Josephine secures them without treating Diana as trustworthy.
+      commits:
+        detention_locations_offer_known: true
+        detention_locations_secured: true
+      helps_exit: []
+      claim_id: k_sl_3b_b_r2
+      says: Diana offers the detention-site locations before the confrontation is complete, and Josephine secures them without treating Diana as trustworthy.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        human_security_control: true
+        diana_office_reached: true
+      text: Diana offers the detention-site locations. Josephine secures them without trusting Diana. The executive screen carries a remote channel marked Preston.
+      earn_when: examines, inspects, reads, checks, studies, or secures the marked site list
+- id: sl_3b_d
+  storylet_id: SL-3B-D
+  title: Preston Makes the Deluge Real
+  guidance:
+    pressure_role: Give the group a beat to absorb Diana's exposure before Preston answers it by sacrificing the local facility and her with it.
+    window:
+      earliest_turn: 0
+      target_turn: 9
+      latest_turn: 10
+    available_while:
+      human_security_control: true
+      detention_locations_secured: true
+    boundaries:
+    - janus_phase_two
+  from_outline:
+  - 3B.3
+  notes:
+    available_when: '- Human security control has replaced JANUS’s predictions.
+
+      - The group has secured the detention-site locations.
+
+      - Diana remains in the office under pressure.'
+    participants: '- Claire Donovan
+
+      - Dr. Josephine Castillo
+
+      - Diana Whitlock
+
+      - Preston Whitlock through remote communication
+
+      - The office security system and outer access-level water controls'
+    dramatic_purpose: '- Give Diana’s exposure room to land before Preston demonstrates that she is expendable.
+
+      - Turn Preston’s strategic retreat into a real, contained physical danger rather than an arbitrary disaster.'
+    possible_realizations: '- Preston locks down the office and abandons Diana while transferring national control.
+
+      - He turns the harmless diagnostic false alarm into a real deluge in the outer access level.
+
+      - Rising water cuts off routes and makes the already-earned drainage and surface-gate resources urgent.'
+    effects: '- May set `preston_abandoned_diana`.
+
+      - May set `facility_destruction_threat`.
+
+      - May change Diana from an antagonist in control to a trapped, self-preserving antagonist.'
+    completion: '- Preston has committed to flooding the outer access level, and the group has time to react before the relay climax.'
+    abort: '- The deluge has already begun through a validated alternate event, and the relay crisis takes priority.'
+    protected_boundary: '- The deluge does not destroy the facility, cause explosions, or decide Daniel’s fate.'
+  variants:
+    r1:
+      realization_id: SL-3B-D-R1
+      intent: Preston locks down Diana's office, abandons her, and turns the harmless water emergency into a real deluge through the outer access level.
+      commits:
+        preston_abandoned_diana: true
+        facility_destruction_threat: true
+      helps_exit: []
+      claim_id: k_sl_3b_d_r1
+      says: Preston locks down Diana's office, abandons her, and turns the harmless water emergency into a real deluge through the outer access level.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        human_security_control: true
+        detention_locations_secured: true
+      text: Preston locks down Diana's office. He turns the harmless water emergency into a real deluge through the outer access level.
+      earn_when: accesses, examines, inspects, reads, or checks Preston's remote channel or executive screen and learns he abandons Diana
+    r2:
+      realization_id: SL-3B-D-R2
+      intent: A remote order proves Preston has chosen to flood the access level rather than lose control of the evidence, leaving Diana trapped with the people she endangered.
+      commits:
+        preston_abandoned_diana: true
+        facility_destruction_threat: true
+      helps_exit: []
+      claim_id: k_sl_3b_d_r2
+      says: A remote order shows Preston has chosen to flood the outer access level rather than lose control of the evidence, trapping Diana with the people she endangered.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        human_security_control: true
+        detention_locations_secured: true
+      text: Preston orders the outer access level flooded rather than lose control of the evidence. This traps Diana with the people she endangered.
+      earn_when: finds Preston's flood order
+- id: sl_3b_c
+  storylet_id: SL-3B-C
+  title: Daniel Holds the Relay Open
+  guidance:
+    pressure_role: When the broadcast is otherwise ready, make the relay the concrete final bottleneck; Daniel’s accountability and danger create climax pressure without scripting Claire’s response.
+    window:
+      earliest_turn: 0
+      target_turn: 11
+      latest_turn: 12
+    available_while:
+      human_security_control: true
+      preston_abandoned_diana: true
+      detention_locations_secured: true
+    boundaries:
+    - janus_phase_two
+  from_outline:
+  - 3B.4
+  notes:
+    available_when: '- JANUS predictive control has been defeated.
+
+      - Preston has stripped Diana of control and the protagonists have secured exact detention-site locations.
+
+      - The broadcast is ready except for Preston’s control of the external communications relay.
+
+      - Daniel is still capable of reaching/operating the relay chamber.'
+    participants: '- Daniel Voss
+
+      - Claire Donovan and Dr. Josephine Castillo through communication where justified
+
+      - External communications relay
+
+      - Daniel’s confession recording/transmission'
+    dramatic_purpose: '- Resolve Daniel’s guilt arc through an action that is both operationally necessary and personally accountable.
+
+      - Create the final condition for the national transmission without scripting Claire’s emotional response.'
+    possible_realizations: '- Daniel chooses the relay because his old access makes him the viable operator.
+
+      - He transmits a confession that authenticates Josephine’s evidence.
+
+      - Security lockdown and rising water make continued relay control costly.
+
+      - Claire or Josephine may argue against him, but the authored situation keeps the relay problem concrete.'
+    effects: '- May set `relay_open`.
+
+      - May set `daniel_confession_available`.
+
+      - May set `relay_open`.
+
+      - May set `broadcast_started` once Josephine/Claire activate the transmission through the opened relay.
+
+      - May critically worsen `daniel_health/status` only through validated effects consistent with the authored sacrifice.
+
+      - `broadcast_started` is the Scene 3B → 3C bridge.'
+    completion: '- The relay remains open long enough for Josephine and Claire to begin the broadcast.'
+    abort: '- A declared fallback solves the relay dependency instead; otherwise incapacitating Daniel beforehand may be game-breaking and must be handled explicitly.'
+    protected_boundary: '- Daniel’s final survival/fate remains unresolved until the authored flood-and-escape outcome permits it.'
+  variants:
+    r1:
+      realization_id: SL-3B-C-R1
+      intent: Daniel disconnects the external relay from JANUS and holds it open; Josephine and Claire use the opening to activate the national transmission.
+      commits:
+        relay_open: true
+        daniel_confession_available: true
+      helps_exit:
+      - t_3b_3c
+      claim_id: k_sl_3b_c_r1
+      says: Daniel disconnects the external relay from JANUS and sends a confession that authenticates Josephine’s evidence.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        human_security_control: true
+        preston_abandoned_diana: true
+        detention_locations_secured: true
+      text: Daniel disconnects the external relay from JANUS. He sends a confession that authenticates Josephine's evidence.
+      earn_when: accesses, opens, activates, or uses Daniel's voice channel to have Daniel send a confession
+    r2:
+      realization_id: SL-3B-C-R2
+      intent: Daniel opens the relay and transmits his confession as authentication; Josephine and Claire immediately begin the broadcast while he keeps the path open.
+      commits:
+        relay_open: true
+        daniel_confession_available: true
+      helps_exit:
+      - t_3b_3c
+      claim_id: k_sl_3b_c_r2
+      says: Daniel holds the relay open against the security lockdown so Claire and Josephine can begin the broadcast.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        human_security_control: true
+        preston_abandoned_diana: true
+        detention_locations_secured: true
+      text: Daniel holds the relay open against the security lockdown. Claire and Josephine can begin the broadcast.
+      earn_when: begins the public broadcast
+bridge:
+- id: bridge_3b_broadcast
+  kind: bridge
+  when:
+  - relay_open
+  - daniel_confession_available
+  - detention_locations_secured
+  commits:
+    broadcast_started: true
+  realized_by:
+  - sl_3b_a
+  - sl_3b_b
+  - sl_3b_d
+  - sl_3b_c
+  when_any:
+  - human_security_control
+  - preston_abandoned_diana
+  at_least: 1
+  claim:
+    claim_id: k_bridge_3b_broadcast
+    says: The national broadcast has begun.
+    entities:
+    - claire
+    - josephine
+    - broadcast_relay
+    reach: []
+    relevance:
+      entity_ids: []
+      priority: 0
+    audience:
+      kind: public
+      character_ids: []
+      player_visible: true
+    voiceable: true
+    repeatable: false
+    commits_subset:
+      broadcast_started: true
+incidents: []
+exit:
+  id: t_3b_3c
+  to: 3C
+  priority: 10
+  when_all:
+  - broadcast_started
+  needs: []
+  bridge: Daniel disconnected the relay from JANUS and held it open while Claire and Josephine began the broadcast. The evidence was moving beyond Preston's control as water rose through the outer access level.
+order:
+  deliveries:
+  - relay_open
+  - human_security_control
+  - preston_abandoned_diana
+  - detention_locations_secured
+  - daniel_confession_available
