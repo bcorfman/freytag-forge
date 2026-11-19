@@ -735,3 +735,10 @@ exit:
   - broadcast_started
   needs: []
   bridge: Daniel disconnected the relay from JANUS and held it open while Claire and Josephine began the broadcast. The evidence was moving beyond Preston's control as water rose through the outer access level.
+order:
+  deliveries:
+  - relay_open
+  - human_security_control
+  - preston_abandoned_diana
+  - detention_locations_secured
+  - daniel_confession_available
