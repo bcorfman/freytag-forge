@@ -981,11 +981,37 @@ def test_held_by_flag_shows_held_by_in_things():
     assert "Place:" in claire
 
 
-def test_held_by_pocket_place_keeps_holder():
+@pytest.mark.parametrize(
+    ("item_name", "facts", "entity_id", "expected_parent"),
+    [
+        pytest.param(
+            "Josephine's phone",
+            {"held_by": "Claire", "place": "Claire's pocket"},
+            "josephine_phone",
+            "claire",
+            id="held_by_pocket_place_keeps_holder",
+        ),
+        pytest.param(
+            "stapler",
+            {"held_by": "Claire", "place": "in drawer"},
+            "josephine_drawer_stapler",
+            "josephine_drawer",
+            id="held_by_place_with_prefix_resolves",
+        ),
+        pytest.param(
+            "Claire's laptop",
+            {"held_by": "Claire", "place": "kitchen"},
+            "claire_laptop",
+            "claire",
+            id="held_by_holders_area_keeps_holder",
+        ),
+    ],
+)
+def test_held_by_place_resolution_keeps_expected_parent(item_name, facts, entity_id, expected_parent):
     provider = _scene_provider("1A")
     provider.held_by = True
-    provider.apply_item_facts({"Josephine's phone": {"held_by": "Claire", "place": "Claire's pocket"}})
-    assert provider._world().parent("josephine_phone") == "claire"
+    provider.apply_item_facts({item_name: facts})
+    assert provider._world().parent(entity_id) == expected_parent
 
 
 def test_held_by_naming_itself_keeps_place():
@@ -1002,13 +1028,6 @@ def test_held_by_naming_itself_alone_is_ignored():
     _facts, issues = provider.apply_item_facts({"Claire": {"held_by": "Claire"}})
     assert provider._world().parent("claire") == old_parent
     assert not any("to a character" in issue for issue in issues)
-
-
-def test_held_by_place_with_prefix_resolves():
-    provider = _scene_provider("1A")
-    provider.held_by = True
-    provider.apply_item_facts({"stapler": {"held_by": "Claire", "place": "in drawer"}})
-    assert provider._world().parent("josephine_drawer_stapler") == "josephine_drawer"
 
 
 def test_held_by_place_is_holders_own_place_keeps_holder():
@@ -1041,13 +1060,6 @@ def test_held_by_place_elsewhere_wins():
     provider.apply_item_facts({"Claire's laptop": {"place": "Claire"}})
     provider.apply_item_facts({"Claire's laptop": {"held_by": "Claire", "place": "workstation"}})
     assert provider._world().parent("claire_laptop") == "josephine_workstation"
-
-
-def test_held_by_holders_area_keeps_holder():
-    provider = _scene_provider("1A")
-    provider.held_by = True
-    provider.apply_item_facts({"Claire's laptop": {"held_by": "Claire", "place": "kitchen"}})
-    assert provider._world().parent("claire_laptop") == "claire"
 
 
 def test_held_by_alone_places_with_holder():
