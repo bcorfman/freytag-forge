@@ -64,9 +64,19 @@ def _run_accepted(text: str, *, beats: tuple[str, ...] = (), package=PACKAGE):
 @pytest.mark.parametrize(
     ("command", "text", "expected_code", "expected_term"),
     [
-        ("Look for Daniel.", "Daniel waits beside the door.", None, None),
+        (
+            "Look for Daniel.",
+            "Daniel waits beside the door.",
+            "narration_known_term_leak",
+            "daniel",
+        ),
         ("Listen to the damaged recording.", "Claire hears the damaged recording.", None, None),
-        ("Look for Daniel's office.", "Daniel waits beside the door.", None, None),
+        (
+            "Look for Daniel's office.",
+            "Daniel waits beside the door.",
+            "narration_known_term_leak",
+            "daniel",
+        ),
         ("Search the desk drawer.", "Daniel waits beside the door.", "narration_known_term_leak", "daniel"),
         (
             "Listen to the damaged recording.",
