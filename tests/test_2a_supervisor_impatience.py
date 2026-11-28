@@ -52,9 +52,16 @@ def _payload(text: str = "Kristin studies the gate.", selected: tuple[str, ...] 
 
 def _engine(monkeypatch: pytest.MonkeyPatch, state: RuntimeState, payloads: list[dict[str, str]]) -> RuntimeEngine:
     responses = iter(payloads)
+
+    def open_request(request, **_kwargs: object) -> _Response:
+        payload = json.loads(request.data)
+        if "\nTARGETS:\n" in payload.get("user", ""):
+            return _Response({"narration": '{"reference": {"status": "none"}}'})
+        return _Response(next(responses))
+
     monkeypatch.setattr(
         "storygame.runtime.cloudflare.urlopen",
-        lambda *_args, **_kwargs: _Response(next(responses)),
+        open_request,
     )
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
     return RuntimeEngine(state, provider)

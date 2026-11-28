@@ -240,23 +240,38 @@ def test_overlay_changes_effective_package_hash_and_assembled_prompt(tmp_path) -
     compiled_root = compiled_story_copy(tmp_path)
     example = core.resolve_variation({"name": "example", "story_package": str(compiled_root)}, OVERLAY_VARIATION)
     overlay_source = json.loads(OVERLAY_VARIATION.read_text(encoding="utf-8"))
-    override = next(iter(overlay_source["overrides"].values()))
+    override = {
+        "replacements": [
+            {
+                "old": (
+                    "Michelle's home is otherwise untouched, but the back door has been forced. "
+                    "The deadbolt is still thrown. Michelle is missing, and her tablet and work bag are gone. "
+                    "Kristin knows Michelle would not leave her kitchen like this."
+                ),
+                "new": (
+                    "Michelle's home is otherwise untouched, but the back door has been forced. "
+                    "The deadbolt is definitely still thrown. Michelle is missing, and her tablet "
+                    "and work bag are gone. "
+                    "Kristin knows Michelle would not leave her kitchen like this."
+                ),
+            }
+        ]
+    }
     overlay_source["story_package"] = str(compiled_root)
     overlay_source["overrides"] = {"source/scenes/1A.yaml": override}
     overlay = core.resolve_variation(overlay_source, OVERLAY_VARIATION)
     assert overlay["_package_hash"] != example["_package_hash"]
     package = load_compiled_copy(compiled_root)
-    assert any(
-        "KMS initials carved in drawer" in detail
+    assert all(
+        "KMS initials carved in drawer" not in detail
         for scene in package.scenes
-        if scene.metadata.scene_id == "1A"
         for beat in scene.beats.values()
         for detail in beat.details
     )
 
     prompt = prompt_for(overlay, "1A", PLAYER_INPUT, "1A.1")
-    assert "- KMS initials carved beneath the drawer" in prompt["user"]
-    assert "- KMS initials carved in drawer" not in prompt["user"]
+    assert "The deadbolt is definitely still thrown." in prompt["user"]
+    assert "The deadbolt is still thrown." not in prompt["user"]
 
 
 def test_ledger_rows_round_trip_through_log(tmp_path, capsys) -> None:

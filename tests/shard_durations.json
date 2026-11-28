@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "tests/test_reference_binding.py": 10.0,
     "tests/test_report_telemetry.py": 2.0,
     "tests/test_review_outcomes.py": 2.16,
     "tests/test_review_risk.py": 2.46,

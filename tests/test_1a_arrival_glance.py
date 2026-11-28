@@ -163,7 +163,9 @@ def test_the_drawer_hint_names_only_the_carving(monkeypatch) -> None:
     delivery = next(
         item for item in PACKAGE.deliveries if item.scene_id == "1A" and item.fact_id == "continuity_initiative_known"
     )
-    assert delivery.cue_text == "Kristin's initials, KMS, are carved into a drawer of Michelle's workstation."
+    assert delivery.cue_text == (
+        "Kristin's initials, KMS, are newly carved into a drawer of Michelle's workstation. Kristin did not carve them."
+    )
     assert "gap" not in delivery.cue_text
     assert "lower edge" not in delivery.cue_text
     _, engine = _engine(monkeypatch)
