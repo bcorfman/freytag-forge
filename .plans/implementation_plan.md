@@ -786,6 +786,12 @@ targeted phase, not to broad prompt tuning or a new architecture by default.
 
 Sources: Astra Phases 5–6; assessment Step E; design-review Step 8 correction.
 
+2026-11-27: a two-arm version of this experiment is drafted in
+[outcome-prototype/](outcome-prototype/contract.md). 2026-11-28: the owner accepted its budget, pass
+bar and current-engine comparison, and answered the six design choices; contract, cases and arms are
+revised. Open: three per-line defaults, the live screens (not approved, not run) and the build.
+The documents and offline probes are on branch `outcome-prototype`. Nothing built; $0 billed.
+
 **Hold until measurement is trustworthy and numeric keep/drop margins are
 written.** Cheap correctness fixes and evidence collection precede this work.
 
