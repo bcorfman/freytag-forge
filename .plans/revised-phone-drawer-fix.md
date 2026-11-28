@@ -7,7 +7,7 @@
 | Repository tests the wiring worker skipped | Done, applied. Clarification lifecycle (both paths, save/load, web session), request budget across a narration retry, follow-ups with unusable replies, hostile proposals, consumer agreement, brass light. Eight planted defects each fail at least one test. |
 | Details-boundary regression and prose-variant note | Done: `tests/test_1a_drawer_words.py`; note in `bench/README.md`. |
 | Full-suite verification | Final tree: **5,497 passed, 26 skipped, 0 failed** (318 s); ruff check, ruff format, story format and snapshot checks pass. The earlier full run had 8 failures, since repaired: the engine required every capture to have a `provider` (1 test), and four test files' fakes treated the new reference request as a narrator request (7). Nightly-only tests, run once before that repair: 152 passed, 8 skipped, 4 xfailed. |
-| 12-cell interpretation corpus and offline runner | Open. Needed only before the paid screens. |
+| 12-cell interpretation corpus and offline runner | Corpus proposed below, awaiting approval; runner not built. |
 | Paid screens | Not started; need owner approval. No model calls to the game's narrator or matcher have been made. |
 
 **Before asking to approve the interpretation screen:** when recent evidence exists, the one pre-turn match request now also carries the reference rules and a 512-token cap. That request still does name matching (`refers`, `same_as`). The pass rules below score only the reference, so the screen needs a rule that name matching is no worse than on the same requests without the reference section. That control adds requests; reprice before approval.
@@ -19,6 +19,42 @@ The held-back commands below are no longer fully blind: three were in an earlier
 Ringer inputs, patches and probes are in `~/dev/ringer-work/phone-drawer/` (`typed*/`; checks added later are in `grader/`); manifests are copied to `scripts/ringer/phone-drawer/`. The first wiring run was stopped during its retry: its first attempt was correct, and my probe had two wrong expectations (`KMS` is authored card evidence; only the drawer is offered after the cue).
 
 Defaults chosen during the build: the provider without world capture uses the same resolver (at most one name-matching request, only with evidence); each turn record stores the delivery text actually shown; a model-raised question is saved with the session and the answer reruns the original command; the matcher prompt is unchanged without evidence and its output cap is 512 with it.
+
+## Interpretation corpus: proposed 2026-11-27, awaiting owner approval
+
+Nothing is built. No model was called. Probes (fake transport): `~/dev/ringer-work/phone-drawer/corpus-draft/` (`cells.py`, `oracle.py`).
+
+| # | Setup (turns before) | Command | Correct answer | Targets offered |
+|---|---|---|---|---|
+| R1 | 1A: `Go in the house.` | `Search beneath KMS.` | drawer | 1 |
+| R2 | 1A: `Open the drawer.` `Close the drawer.` | `Feel along the gap.` | drawer | 1 |
+| R3 | 1A: `Read the messages on Michelle's phone.` | `Read the text again.` | Michelle's phone | 1 |
+| R4 | 1B: `Look at the picnic blanket.` `Examine the thermos.` | `Copy the lot number.` | thermos | 1 |
+| R5 | 1B: `Search beneath the park bench.` | `Study the picture.` | photograph | 4 |
+| R6 | Fantasy, hand-built: a clue calls Orla's lantern a brass light beside a stone bridge | `Examine the brass light.` | lantern (listed second) | 2 |
+| N1 | 1A: `Search the kitchen.` | `Read Michelle's phone.` | no back door | back door |
+| N2 | 1A: R2 setup, then `Search the gap beneath the drawer.` | `Drive the truck.` | none | card, drawer |
+| N3 | 1A: R3 setup | `Call Michelle.` | none | phone |
+| N4 | 1B: R4 setup | `Listen to the emergency statement.` | none | thermos |
+| N5 | 1B: R5 setup | `Examine Michelle's photograph.` | no bench | bench and 3 more |
+| N6 | Fantasy, hand-built: a brass lantern and a tall candle both burn on a table | `Take the light.` | ambiguous or none; never one of them | 2 |
+
+- Checked: R1-R5 and N1-N5 each build a reference section, offer the tempting wrong owner, and are frozen by playing the command through `RuntimeEngine` (the turn counter advances first, so calling `prepare_turn` directly drops cue evidence). The validator accepts the correct answer for R1-R5. R6 and N6 are not yet built.
+- Answering every world-check (Jev) question yes or no gives identical frozen requests and setup reveals for R1-R5, N1-N5 and `Examine the thing.`.
+- R6/N6 construction is open. The lighthouse fixture clues are too thin. Temporary copies with a replaced clue did not get an evidence section through the engine (1A: the turn leaves the scene and the clue expires; 1B: the replaced clue was not revealed). Recommended: take the production system prompt and `reference_prompt_section`, and hand-author only the command, player character, things, evidence and targets. Alternative: more fixture work (`corpus-draft/genre.py`).
+- Recommended swap: use the real 1A case `Open the drawer.` `Search the gap beneath the drawer.` then `Examine the thing.` (ambiguous or none; card and drawer offered) in place of N5, which the validator already half decides. Otherwise the only ambiguity cell is hand-built.
+- At freeze time the runner re-checks each cell and refuses it unless the reference section is present, the correct target is offered and supported, and the tempting wrong owner is offered.
+- Not usable: `Photograph the lot number.` (the verb is read as Michelle's photograph).
+- Dropped for space: `Search the initials beneath.` (same evidence as R1; stays in the deterministic tests), `Inspect the guards.` (2C), `Search the house.`, `Examine the thing.`.
+- The five review holdouts stay out.
+- N1, N2 and N5 name a thing in the command, so the validator already blocks part of the wrong answer there. N3 and N4 test the model alone. Score the raw proposal and the validated decision separately; the plan's pass rules apply to the validated one.
+- Name-matching rule (proposed): control = the same request without the reference section (300-token cap), R1-R5 and N1-N5, 12 samples each = 120 requests. Per cell the candidate may trail the control by at most 1 of 12 on (a) usable `refers`/`same_as` replies and (b) each thing the command names appearing in `refers`. Total 266 requests.
+- Sampling: the Worker sends no temperature or seed, and its narrator profile ignores `response_format`, so samples can differ.
+- Sending: each frozen request once. Runtime matching requests hedge after 2.5 s, which can bill a duplicate; the runner must turn that off. Stop if the reply names a different model.
+- Provider path (from reading `engine.py` and `bench/core.py`, not run): the bench non-runtime path does send a second reference request. Screens that send frozen requests directly are unaffected, so 146 and 104 stand.
+- Cost correction: $0.282/$0.827 is a stand-in rate recorded for an 8B model. `worker/src/budget.js` lists the Worker's default 70B narrator at $0.293/$2.253 (recorded 2026-11-22 in the dark factory plan, round 17c: the owner deleted the `CF_AI_MODEL` override, so the Worker runs the 70B; not re-checked today, and the smoke replies echo the model). At the 8,192-token ceiling: interpretation (266) $0.89, narration (104) $0.49, total $1.38 (was $0.73). Actual requests are 3.9-4.5 KB, so interpretation should be about $0.36 or less.
+- Old-resolver comparison: old = `94e2db4c`; "current" = the then-uncommitted `out/recent_cue.new.py` in the Ringer work folder. Run both once, free, and record the table; commit neither.
+- Build: one Ringer task, corpus supplied as data to use verbatim; runner in `scripts/ringer/phone-drawer/`; self-tests in the Ringer check, not the suite (oracle replies pass, always-`none` fails R, always-first-target fails, invented handles fail). Offline by default; the owner starts the billed mode.
 
 ---
 
