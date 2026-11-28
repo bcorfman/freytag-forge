@@ -1,7 +1,8 @@
 # Transaction examples
 
 Worked examples of [the contract](../contract.md), written before any code. They are the test data
-for the [test-first ladder](../tdd.md). **No scorer or engine exists, so none has been run.** On
+for the [test-first ladder](../tdd.md). **No engine exists, and the scorer's first slice has scored only fake
+records for six cases.** On
 2026-11-28 an offline script checked only this: each compound line splits as `pieces` says with the
 unchanged splitter ([script](../reconciliation-checks/check_examples.py)), each name in the Continuity Initiative drafts exists at entry or is introduced by
 an example, and each cited screen reply is on disk.
@@ -16,8 +17,8 @@ These commands are examples. They are **not** to be copied into any prompt. They
 with the held-out file, which was not opened; the evaluation's setup check must confirm, without
 showing the held-out text, that none of them matches a held-out command.
 
-The reply-parsing tests use a copy in `tests/fixtures/draft_turn/cases.json`, identical on 2026-11-28. If
-an example changes, update the copy with it.
+The tests use copies in `tests/fixtures/draft_turn/` of `cases.json` and `scorer-bad-examples.json`, identical
+on 2026-11-28. If an example changes, update its copy with it.
 
 ## A case
 

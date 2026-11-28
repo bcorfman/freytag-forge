@@ -6,7 +6,7 @@ Revised 2026-11-28 after the outcome screens and the owner's clarification.
 
 The model should be allowed to invent people, things and developments. Once accepted, those inventions become part of the world, with the same persistence and constraints as authored elements. The bridge is a validated transaction containing both the proposed fiction and its durable consequences. It is not another word matcher, and it cannot make semantic judgment deterministic.
 
-Status (2026-11-28): the contract is frozen. Step 1b is **partly done** and work is stopped (see [Resume here](#resume-here)). Two standalone modules are built and uncommitted; nothing in the game uses them. This document authorizes no story edits, deployment or billed run, and no build beyond what the owner has approved. The latest user direction supersedes the earlier prototype restriction that the narrator creates nothing. This file supersedes its own earlier recommendation to build the six-operation interpreter unchanged. The companion [contract](outcome-prototype/contract.md), [evaluation](outcome-prototype/evaluation.md) and [test-first ladder](outcome-prototype/tdd.md) were reconciled with this design on 2026-11-28.
+Status (2026-11-28): the contract is frozen. Step 1b is **nearly done** (see [Resume here](#resume-here)). Three standalone modules are built; nothing in the game uses them. This document authorizes no story edits, deployment or billed run, and no build beyond what the owner has approved. The latest user direction supersedes the earlier prototype restriction that the narrator creates nothing. This file supersedes its own earlier recommendation to build the six-operation interpreter unchanged. The companion [contract](outcome-prototype/contract.md), [evaluation](outcome-prototype/evaluation.md) and [test-first ladder](outcome-prototype/tdd.md) were reconciled with this design on 2026-11-28.
 
 ## 1. What the screens actually establish
 
@@ -194,7 +194,7 @@ The scorer is proven on spoiled results first: it must fail each one for the sta
 | Order | Concrete work | May start when | Boundary and stop condition |
 | --- | --- | --- | --- |
 | 1. Freeze the contract offline | [Contract](outcome-prototype/contract.md), [evaluation](outcome-prototype/evaluation.md) and [transaction examples](outcome-prototype/transactions/README.md): written. Then answer the contract's open questions. Freeze the fun bounds and caps (proposed). | now (documents only) | No code in this step. No story-specific command rules. |
-| 1b. First code | E0, E1 and the scorer's first bad examples, test first, through Ringer. | the contract is frozen, and the build is approved (**approved 2026-11-28**) | Do not build past these until the examples and full-path scorer agree. **They have not yet been run against each other.** |
+| 1b. First code | E0, E1 and the scorer's first bad examples, test first, through Ringer. | the contract is frozen, and the build is approved (**approved 2026-11-28**) | Do not build past these until the examples and full-path scorer agree. Agreement is needed on the terms the scorer covers; **its repository tests do not yet prove it** ([Resume here](#resume-here)). |
 | 2. Implement the mechanical bridge | A new draft-turn provider/validator in `storygame/runtime/`; adapt to World through `runtime/world_model.py`. W1–W4 and W9; E2–E5, E9, E10. | step 1b is proven | Replay captured replies through it. It must reject the wrong shapes without silently salvaging their clues. Names and graph validation do not depend on LLM judges. |
 | 3. Add persistent creativity | One new thing, one new NPC and one bounded detour end to end, with revisits, save/load and a changed objective. W5–W8, W10 and S1 (the protected list); E6–E8, E11–E13. Store commitments as facts; project them by explicit entity and scene links. | E3 is proven | No new searchable prose memory authority, arbitrary executable rules, or broad story rewrite. If minimal persistence requires a large new subsystem, stop and rescope. |
 | 4. Wire one model proposal and bounded review | Replace the draft interpreter; retire lexical matching, command rewriting and post-prose capture from this isolated path. Then M1–M6, each alone with its own pass rule. | E0–E14 are proven; the owner approves the billed proofs | Any added player-verb or story-word exception fails the experiment. Review must not override World or independently mutate facts. A failed proof stops what depends on it. |
@@ -283,21 +283,45 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**Stopped on 2026-11-28 at the owner's word**, after the first two build tasks passed.
+**State on 2026-11-28 after the resumed build.** Round 1 is committed (`84ab5254`); rounds 2 and 3 are committed after it, not pushed.
 
 | Item | State |
-| --- | --- |
+|---|---|
 | Fun design, contract, evaluation, test-first ladder, 32 examples, 16 spoiled results, 6 old-format replies | written; contract **frozen** |
 | Protected list (warns before harm by the player character; Michelle first) | designed; **not built**, and not yet in the story |
-| E1 reply parsing | **proven**: `storygame/runtime/draft_reply.py` (36 of its 38 tests are in the failing run saved before the code; 2 rows changed during the retry, and were checked afterwards: all 38 fail against an accept-all stand-in) |
-| E0 turn record | built and its tests pass (`storygame/runtime/draft_record.py`), but **not counted as proven**: see below |
-| Scorer's first rejection tests (rest of step 1b) | **not started**. No scorer exists, so the examples and a scorer have not been shown to agree |
+| E1 reply parsing | **proven**: `storygame/runtime/draft_reply.py` |
+| E0 turn record | **proven**: the seven kinds of nested entry are named fields that refuse unknown keys and position-only forms |
+| E14 scorer, first slice | built: `factory/draft_scorer.py`. **Not counted as proven** (below) |
 | Everything else in the ladder | not started |
 
-**E0 defect to fix first, test first.** Seven kinds of nested entry (refusals, additions, changes, cues, thread events, review conflicts, model calls) are stored as position-only lists. Labelled entries are refused, and the labelled definitions in the module are unused. Entries must be named fields that refuse unknown keys. The task instructions described them as bracketed lists, and neither the worker's tests nor the independent check filled one in. Nothing may build on the record until this is fixed.
+**Why E14 is not proven.** The scorer itself passed an independent check: for B02, B06, B07, B09, B11, B12 and B14, each unspoiled result has no failure and each spoil fails exactly its own terms. The worker's **tests in the repository** do not show this. They build no unspoiled twin, although the task required one, and my check did not enforce it. The B02 spoil uses the fixed-refusal stop instead of a failed piece, the B11 spoil is not a warning stop, and the B06 spoil also empties the call log. The scorer also ignores case when it counts delivery text, which was asked only of `not_published`.
 
-**Checks run after adding both changes to the working copy:** 68 tests (the two new files and the shard-list test), 105 independent cases and ruff, all passing. The five planted faults were caught during each task's check. No other code imports the new modules, and the pacing classifier is unchanged. `tests/shard_durations.json` was regenerated for the new test files. **The full test suite was not run.** Nothing is committed.
+**The one open item in step 1b is the scorer's tests.** The [ladder](outcome-prototype/tdd.md#what-each-later-step-waits-for) lets step 2 start when step 1b is proven and the scorer agrees with the examples **it covers**. On the terms it scores, the independent check found it agrees for all six cases. Only T10 scores `pass`; the other five score `incomplete`, which is expected at this stage and is not a disagreement. An unscored term never counts as passed. Each needs an input that a later rung supplies:
 
-**Build record:** run `draft-turn-bridge`, 2 tasks side by side, Codex `gpt-5.6-luna`, both passed on attempt 2, 238k tokens, about 9 minutes (estimate: 200 to 400k tokens, 10 to 25 minutes). No Workers AI calls. Each retry was shown part of the independent check that had failed it, so those checks were less independent on the second attempt. Manifest: `scripts/ringer/draft-turn/`; inputs and checks: `~/dev/ringer-work/draft-turn-bridge/` (outside the repository).
+| Case | Unscored terms | Input comes with |
+|---|---|---|
+| T11 | who holds the card; the review saw the delivery | world state (W1 to W4, E3); request log (E5) |
+| T25 | nothing changed; what the fallback names | world state (E3); fallback text (E9) |
+| T22 | line restored; who holds the phone | world state (E3, E8) |
+| T24 | the boat was not created | world state (E3, E6) |
+| T08 | the created driver, commitment, thread and secrets | E6, E11 |
 
-**Next, when the owner says:** fix E0, then the scorer's first rejection tests. Not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits. The pacing bounds and invention caps stay proposed until the pacing rung (E10).
+How the scorer reads world state is defined together with W1 to W4 and E3.
+
+**Rows not built, and what each needs first:**
+
+| Rows | Needs |
+|---|---|
+| B01, B03, B04, B16 | a defined way to read world state before and after. B04 also needs a new expected term: the T01 terms it points to say nothing about where Kristin is, so they cannot catch the wrong actor |
+| B05, B13 | the text of each model request, including the repair message |
+| B08 | the fun-state checkpoint |
+| B10 | names for recorded additions; goes with rung E6 |
+| B15 | the stall count after a failed piece: a record holds counts at turn start, so a one-line case cannot show it |
+
+**Record formats the scorer now assumes** (the engine rungs must match): `discovery.requested` is the offered handle; `deliveries` lists reveal ids; `repair.repair_dropped` lists a dropped addition by name; the runner's call log has `kind`, `piece` and `usable` for every call, transport errors included.
+
+**Checks run:** 173 focused tests (the three draft files, the pacing classifier, the shard list and the architecture boundaries), 222 independent cases, and ruff over the repository, all passing. `tests/shard_durations.json` gained the new test file. Before the commit, the full suite passed: 5609 passed, 26 skipped.
+
+**Builds** (Codex `gpt-5.6-luna`, no Workers AI calls): E0 fix 58k tokens, about 4 minutes; scorer 135k tokens, about 9 minutes; both passed on attempt 1. Manifests: `scripts/ringer/draft-turn/`; inputs and checks: `~/dev/ringer-work/draft-turn-bridge/` (outside the repository). Round 3 ran on the fixed record before it was committed: its setup copied the file in, and its check confirmed it was unchanged.
+
+**Next, when the owner says:** one small build (estimate 80 to 150k tokens, 5 to 10 minutes; not approved) that rewrites the scorer's bad-example tests as pairs and makes delivery-text counting case-sensitive. Spoils to correct: B02 is a failed piece, B11 is a warning stop, and B06 drops the unusable calls from the records while the runner's log keeps them. The check enforces the pairs with one planted fault for each of T08, T10, T11, T22, T24 and T25, which adds a failure only when that case would otherwise have none, so only a real unspoiled twin can catch it. Before launch, confirm that today's tests catch none of the six. Then step 2. Not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits. The pacing bounds and invention caps stay proposed until the pacing rung (E10).

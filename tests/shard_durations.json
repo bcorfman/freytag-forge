@@ -182,6 +182,7 @@
     "tests/test_door_ask_player_cap.py": 0.14,
     "tests/test_draft_record.py": 0.4,
     "tests/test_draft_reply.py": 0.09,
+    "tests/test_draft_scorer.py": 0.46,
     "tests/test_drain_condition_corpus.py": 0.01,
     "tests/test_drain_condition_heldout.py": 0.45,
     "tests/test_drain_scene_state_payload.py": 0.02,

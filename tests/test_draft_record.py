@@ -143,9 +143,15 @@ def test_consistency_rules(overrides, reason):
 def test_nested_records_and_collection_items_are_strict_and_extra_forbidden():
     expect_invalid(recovery={"cost_committed": "yes", "cost_shown": False})
     expect_invalid(recovery={"cost_committed": False, "cost_shown": False, "extra": 1})
-    expect_invalid(refusals=[(0, "bad")])
-    expect_invalid(cues=[("wrong", "thread", "entity", None)])
-    expect_invalid(model_calls=[("draft", True, "1", 2, 3)])
+    assert PieceRecord(**base(refusals=[{"step": 1, "code": "bad"}])).refusals[0].code == "bad"
+    expect_invalid(refusals=[{"step": 0, "code": "bad"}])
+    assert PieceRecord(**base(cues=[{"kind": "pressure"}])).cues[0].kind == "pressure"
+    expect_invalid(cues=[{"kind": "wrong"}])
+    valid_model_call = {"kind": "draft", "usable": True, "input_tokens": 1, "output_tokens": 2, "latency_ms": 3}
+    assert PieceRecord(**base(model_calls=[valid_model_call])).model_calls[0].kind == "draft"
+    expect_invalid(
+        model_calls=[{"kind": "draft", "usable": True, "input_tokens": "1", "output_tokens": 2, "latency_ms": 3}]
+    )
     expect_invalid(
         warning={
             "sources": [],
@@ -156,6 +162,150 @@ def test_nested_records_and_collection_items_are_strict_and_extra_forbidden():
             "branch_objective_id": None,
         }
     )
+
+
+@pytest.mark.parametrize(
+    ("field", "entry", "entry_with_extra", "positional", "readback"),
+    [
+        (
+            "refusals",
+            {"step": 1, "code": "bad"},
+            {"step": 1, "code": "bad", "extra": True},
+            (1, "bad"),
+            {"step": 1, "code": "bad"},
+        ),
+        (
+            "additions",
+            {"ref": "r", "id": "i", "kind": "k", "role": "r", "origin_turn": 1},
+            {
+                "ref": "r",
+                "id": "i",
+                "kind": "k",
+                "role": "r",
+                "origin_turn": 1,
+                "extra": True,
+            },
+            ("r", "i", "k", "r", None, False, 1),
+            {"ref": "r", "id": "i", "kind": "k", "role": "r", "points_to": None, "downgraded": False, "origin_turn": 1},
+        ),
+        (
+            "changes",
+            {"op": "set", "thing": "t", "by": "b"},
+            {"op": "set", "thing": "t", "by": "b", "extra": True},
+            ("set", "t", "b", None, None, False),
+            {"op": "set", "thing": "t", "by": "b", "to": None, "value": None, "under": False},
+        ),
+        (
+            "cues",
+            {"kind": "pressure"},
+            {"kind": "pressure", "extra": True},
+            ("pressure", None, None, None),
+            {"kind": "pressure", "thread_id": None, "entity_id": None, "opportunity_id": None},
+        ),
+        (
+            "thread_events",
+            {"thread_id": "thread", "event": "opened"},
+            {"thread_id": "thread", "event": "opened", "extra": True},
+            ("thread", "opened", None, None),
+            {"thread_id": "thread", "event": "opened", "promiser": None, "deadline_turn": None},
+        ),
+        (
+            "model_calls",
+            {"kind": "draft", "usable": True, "input_tokens": 1, "output_tokens": 2, "latency_ms": 3},
+            {"kind": "draft", "usable": True, "input_tokens": 1, "output_tokens": 2, "latency_ms": 3, "extra": True},
+            ("draft", True, 1, 2, 3),
+            {"kind": "draft", "usable": True, "input_tokens": 1, "output_tokens": 2, "latency_ms": 3},
+        ),
+        (
+            "review",
+            {
+                "requested": True,
+                "required_because": [],
+                "answers_command": None,
+                "changes_match": None,
+                "conflicts": [{"caused_by": "draft", "fact": "f", "uncertain": False}],
+            },
+            {
+                "requested": True,
+                "required_because": [],
+                "answers_command": None,
+                "changes_match": None,
+                "conflicts": [{"caused_by": "draft", "fact": "f", "uncertain": False, "extra": True}],
+            },
+            None,
+            None,
+        ),
+    ],
+)
+def test_named_nested_records_are_strict_and_position_is_rejected(field, entry, entry_with_extra, positional, readback):
+    if field == "review":
+        valid = {"review": entry}
+        invalid_extra = {"review": entry_with_extra}
+        assert PieceRecord(**base(**valid)).review.model_dump() == entry
+        with pytest.raises(ValidationError):
+            PieceRecord(**base(**invalid_extra))
+        with pytest.raises(ValidationError):
+            PieceRecord(**base(review={**entry, "conflicts": [("draft", "f", False)]}))
+        return
+
+    assert PieceRecord(**base(**{field: [entry]})).model_dump()[field][0] == readback
+    with pytest.raises(ValidationError):
+        PieceRecord(**base(**{field: [entry_with_extra]}))
+    with pytest.raises(ValidationError):
+        PieceRecord(**base(**{field: [positional]}))
+
+
+@pytest.mark.parametrize(
+    ("cue", "valid"),
+    [
+        ({"kind": "pressure"}, True),
+        ({"kind": "pressure", "thread_id": "thread", "entity_id": "entity", "opportunity_id": "opportunity"}, True),
+        ({"kind": "goal", "entity_id": "entity"}, True),
+        ({"kind": "closing", "thread_id": "thread"}, True),
+        ({"kind": "remembered", "entity_id": "entity"}, True),
+        ({"kind": "near_miss", "opportunity_id": "opportunity", "entity_id": "entity"}, True),
+        ({"kind": "goal"}, False),
+        ({"kind": "closing"}, False),
+        ({"kind": "remembered"}, False),
+        ({"kind": "near_miss", "opportunity_id": "opportunity"}, False),
+    ],
+)
+def test_cue_kind_requires_only_its_declared_ids(cue, valid):
+    if valid:
+        assert PieceRecord(**base(cues=[cue])).cues[0].kind == cue["kind"]
+    else:
+        expect_invalid(cues=[cue])
+
+
+def test_all_nested_record_kinds_round_trip_with_every_field_filled():
+    record = PieceRecord(
+        **base(
+            refusals=[{"step": 1, "code": "bad"}],
+            additions=[
+                {
+                    "ref": "ref",
+                    "id": "id",
+                    "kind": "kind",
+                    "role": "role",
+                    "points_to": "target",
+                    "downgraded": True,
+                    "origin_turn": 2,
+                }
+            ],
+            changes=[{"op": "set", "thing": "thing", "by": "by", "to": "new", "value": "value", "under": True}],
+            cues=[{"kind": "near_miss", "thread_id": "thread", "entity_id": "entity", "opportunity_id": "opportunity"}],
+            thread_events=[{"thread_id": "thread", "event": "opened", "promiser": "promiser", "deadline_turn": 4}],
+            model_calls=[{"kind": "review", "usable": True, "input_tokens": 1, "output_tokens": 2, "latency_ms": 3}],
+            review={
+                "requested": True,
+                "required_because": ["reason"],
+                "answers_command": "yes",
+                "changes_match": "no",
+                "conflicts": [{"caused_by": "command", "fact": "fact", "uncertain": True}],
+            },
+        )
+    )
+    assert PieceRecord.model_validate_json(record.model_dump_json()) == record
 
 
 def test_classifier_view_is_plain_complete_and_does_not_mutate():

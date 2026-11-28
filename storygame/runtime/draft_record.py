@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Annotated, Any, Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -27,8 +27,8 @@ class _Addition(_RecordModel):
     id: str
     kind: str
     role: str
-    points_to: str | None
-    downgraded: bool
+    points_to: str | None = None
+    downgraded: bool = False
     origin_turn: int
 
 
@@ -36,23 +36,36 @@ class _Change(_RecordModel):
     op: str
     thing: str
     by: str
-    to: str | None
-    value: str | None
+    to: str | None = None
+    value: str | None = None
     under: bool = False
 
 
 class _Cue(_RecordModel):
     kind: Literal["pressure", "goal", "closing", "remembered", "near_miss"]
-    thread_id: str
-    entity_id: str
-    opportunity_id: str | None
+    thread_id: str | None = None
+    entity_id: str | None = None
+    opportunity_id: str | None = None
+
+    @model_validator(mode="after")
+    def _check_required_ids(self) -> _Cue:
+        required = {
+            "goal": ("entity_id",),
+            "closing": ("thread_id",),
+            "remembered": ("entity_id",),
+            "near_miss": ("opportunity_id", "entity_id"),
+        }
+        missing = [name for name in required.get(self.kind, ()) if getattr(self, name) is None]
+        if missing:
+            raise ValueError(f"{self.kind} cue requires {', '.join(missing)}")
+        return self
 
 
 class _ThreadEvent(_RecordModel):
     thread_id: str
     event: Literal["opened", "pursued_without_result", "closing_cue_sent", "paid_off", "closed_empty", "dangling"]
-    promiser: str | None
-    deadline_turn: int | None
+    promiser: str | None = None
+    deadline_turn: int | None = None
 
 
 class _Discovery(_RecordModel):
@@ -72,7 +85,7 @@ class _Review(_RecordModel):
     required_because: list[str]
     answers_command: Literal["yes", "no"] | None
     changes_match: Literal["yes", "no"] | None
-    conflicts: list[tuple[Literal["command", "draft"], str, bool]]
+    conflicts: list[_Conflict]
 
 
 class _Repair(_RecordModel):
@@ -132,25 +145,18 @@ class PieceRecord(_RecordModel):
 
     raw_replies: list[str] = []
     parsed_reply: dict[str, Any] | None = None
-    refusals: list[tuple[Annotated[int, Field(ge=1, le=14)], str]] = []
-    additions: list[tuple[str, str, str, str, str | None, bool, int]] = []
-    changes: list[tuple[str, str, str, str | None, str | None, bool]] = []
+    refusals: list[_Refusal] = []
+    additions: list[_Addition] = []
+    changes: list[_Change] = []
     facts_added: list[dict[str, Any]] = []
     facts_removed: list[dict[str, Any]] = []
 
     quiet_count: int = Field(default=0, ge=0)
     stall_count: int = Field(default=0, ge=0)
-    cues: list[tuple[Literal["pressure", "goal", "closing", "remembered", "near_miss"], str, str, str | None]] = []
+    cues: list[_Cue] = []
     pressure_source: Literal["authored_beat", "npc_move", "clock"] | None = None
     npc_move_actor: str | None = None
-    thread_events: list[
-        tuple[
-            str,
-            Literal["opened", "pursued_without_result", "closing_cue_sent", "paid_off", "closed_empty", "dangling"],
-            str | None,
-            int | None,
-        ]
-    ] = []
+    thread_events: list[_ThreadEvent] = []
     progress: bool = False
     progress_kind: Literal["reveal", "exploration", "change", "commitment", "thread", "objective"] | None = None
     fact_origins: dict[str, Literal["before_play", "during_play"]] = {}
@@ -166,15 +172,7 @@ class PieceRecord(_RecordModel):
     repeated_delivery: bool = False
     witnesses: dict[str, list[str]] = {}
     tentpole_fired: str | None = None
-    model_calls: list[
-        tuple[
-            Literal["draft", "review"],
-            bool,
-            Annotated[int, Field(ge=0)],
-            Annotated[int, Field(ge=0)],
-            Annotated[int, Field(ge=0)],
-        ]
-    ] = []
+    model_calls: list[_ModelCall] = []
     draft_prose: str | None = None
 
     @model_validator(mode="after")
