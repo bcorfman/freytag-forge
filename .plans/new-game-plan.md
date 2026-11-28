@@ -1,132 +1,303 @@
-**The README points to a simpler architecture: let the model propose what happens, let the engine approve the consequences, then narrate the approved result.**
+# A creative model with an authoritative game engine
 
-I would stop expanding the current word-matching system—including the narrow reference interpreter I just proposed. It addresses a symptom while leaving several components interpreting the same action independently.
+Revised 2026-11-28 after the outcome screens and the owner's clarification.
 
-The README’s strongest sentence is:
+**Recommendation: keep the LLM as the interpreter and improviser. Stop the current draft outcome contract, not the redesign. Build toward a model that proposes a complete turn and an engine that accepts, records and plays its consequences.**
 
-> “The narrator writes the outcome of whatever you try. The world model is the referee.”
+The model should be allowed to invent people, things and developments. Once accepted, those inventions become part of the world, with the same persistence and constraints as authored elements. The bridge is a validated transaction containing both the proposed fiction and its durable consequences. It is not another word matcher, and it cannot make semantic judgment deterministic.
 
-That should become the actual turn contract.
+Status (2026-11-28): the contract is frozen. Step 1b is **partly done** and work is stopped (see [Resume here](#resume-here)). Two standalone modules are built and uncommitted; nothing in the game uses them. This document authorizes no story edits, deployment or billed run, and no build beyond what the owner has approved. The latest user direction supersedes the earlier prototype restriction that the narrator creates nothing. This file supersedes its own earlier recommendation to build the six-operation interpreter unchanged. The companion [contract](outcome-prototype/contract.md), [evaluation](outcome-prototype/evaluation.md) and [test-first ladder](outcome-prototype/tdd.md) were reconciled with this design on 2026-11-28.
 
-**Why the current approach keeps producing repair loops**
+## 1. What the screens actually establish
 
-Today, different mechanisms infer references, match reveal evidence, select prompt material, interpret movement, generate prose and capture changes. Their answers can disagree.
+Sources: [frozen rules](outcome-prototype/screens-prereg.md), [exact requests](outcome-prototype/screens-run/payloads.jsonl), [replies](outcome-prototype/screens-run/replies.jsonl), [draft prompt](outcome-prototype/screens/interpreter_system.txt), [builder/scorer](outcome-prototype/screens/screens.py), and [previous analysis](outcome-prototype/screens-results.md).
 
-We just demonstrated that disagreement: the engine selects the phone reveal while the narrator receives “meaning the back door.” Both components can pass their individual tests.
+I checked the recorded proposals and narrator replies against their prompts and reviewed the World operations. I also rebuilt the disposable story copies offline and reran `screens-run/refusals.py`. This confirmed **168 scored interpreter replies: 10 unusable, plus 60 with an invalid state value or travel to a thing**. This is a partial validation audit, not proof that the remaining 98 pass a complete turn.
 
-Adding another semantic check creates another interpretation to reconcile. A larger stopword list cannot fix this boundary.
+| Finding | Confirmed meaning and limits |
+| --- | --- |
+| Fixed things | The drawer command returned `impossible` with no proposed change 6/6. This does not move a fixed thing, but it misses the contract's engine-owned free refusal. Detaching the door produced unsupported state values 6/6; whether that command should be encoded as movement is itself underspecified. |
+| Compound commands | Targets were correct in 60/60 replies, but second-piece prompts were supplied the expected first-piece state and targets. This is not an autonomous sequential-play result. Unsupported `beside` and `around` relations made two lines fail. |
+| Clue selection | Correct attempts selected their clue 36/36. Near misses selected a wrong clue 24/36. These are proposal-field counts, not successful turns. Under the draft's all-or-nothing validation, all 24 correct radio/card replies lose their clues along with invalid changes. |
+| Wrong but mechanically plausible | The badge-number request selected the officer clue 6/6 with an otherwise permitted `address` operation. Ordering officers outside proposed player travel 3/6. World validity alone cannot detect either error of meaning. |
+| Errors beyond the three new conditions | Picking up the phone selected reading its text 3/6; placing it on the workstation selected examining that workstation 6/6; searching inside the drawer selected searching the kitchen/back door 6/6. Rewording only the three new earning sentences does not cover the observed problem. |
+| Drawer state | Saved prose labels show 0/24 clear gap denials with state versus 5/24 without it, with one borderline state reply. But 7/8 state replies to examining the drawer mention the gap before the appended gap delivery. State helps continuity; it does not solve repetition. |
+| Held inventory | With the extra narrator line, 18/24 mention the phone, one puts it down, and one ambiguously picks up an already-held phone. Without the line, none mentions it: the original defect did not reproduce. This supports revisiting narrator projection, not hiding custody from interpretation. |
 
-**Replace that with one proposed outcome**
+Corrections and qualifications to the earlier report:
+
+- Strict JSON parsing finds three malformed narrator replies: screen 3 `G3/state/7`, screen 4 `H1/without/1` and `H1/without/3`, all with unescaped quotations. Thus “screen 3 passed” describes the saved prose labels, **not the preregistered strict-JSON rule**. “No errors” must be limited to transport/recorded request errors. Do not silently repair those replies when calculating reliability.
+- The officer recites third-person narration in 7/24 current replies and 14/24 state replies: 21/48 pooled, not 21/48 in the state arm. The prompt explicitly offers the sentence as speech. `_speaker_constraint_lines` in `storygame/runtime/cloudflare.py` uses `item.get('spoken', item['statement'])`; `_speaker_contexts` supplies no spoken override when none is authored. This is an identifiable prompt-material defect, not evidence that all NPC dialogue needs a new judge.
+- Authored phone text says “is still here - damaged a bit.” A held phone can still be here; that phrase alone does not prove a custody contradiction. Its condition and discovery framing still need comparison against current facts. Appended text belongs in the final-turn assessment.
+- `World.set_axis` accepts only declared poles/aliases and otherwise returns `value does not match an axis`. The refusal count of 60 is reproduced; the earlier count of 79 is not supported by the stated contract.
+- There are 272 recorded calls, including eight unscored smokes. Saved Worker counter snapshots rise from zero to $0.146116. Per-row estimates sum to about $0.18907; these are different measurements. No live billing check was made here.
+- These are highly repetitive samples from one prompt and one model. Screens 3/4 use current-engine narration, not the unbuilt replacement. No full-path adoption, latency or fun gate has been measured.
+
+### Causes, rather than another list of patches
+
+| Layer | Diagnosis | Confidence / what remains unknown |
+| --- | --- | --- |
+| Prompt | “List each change the player is trying to make” mixes attempted action with resulting state. The model writes `examined`, `read`, `on` and `held` as state values despite instructions to use listed states. | The mismatch is observed. Whether simpler material fixes it needs a new held-out test. |
+| Proposal format | Free-text states, interchangeable thing/person handles, model-selected placement relations and implicit-player travel permit avoidable mistakes. The format asks for mechanics while giving little room for a successful observation with no physical change. | Structural weakness confirmed. A better schema improves legality, not understanding by itself. |
+| Validation | Dropping a whole invalid command is coherent, but turns successful clue selections into failures. Silently dropping only bad deltas would instead release some falsely selected clues. | Direct consequence of the contract; neither shortcut is a solution. |
+| World model | It correctly rejects undeclared state. It cannot know that a badge request is not an observation of suspicious behavior, or that an order was addressed to someone else. | This is a boundary, not a World bug. Do not add action semantics to World. |
+| Story material | Overbroad earning conditions, narration supplied as NPC speech, and stale delivery descriptions encourage wrong outputs. Some false selections also occur with existing conditions. | Payload causes are visible; attribution of all misses to wording is unproven. |
+| Model | This prompt/model pair fails fine distinctions and sometimes produces invalid JSON. | No evidence proves every model fails, or that changing models solves it. |
+| Test design | Target-only and clue-only scores omit the actual transaction; expected-state injection hides compound failures; setup prerequisites and prose-only scoring are incomplete. | Settled offline. Fix these before any comparison. |
+
+The current Worker ignores `response_format` for this 70B model. Adding a JSON-schema argument is not an implemented enforcement mechanism, and constrained JSON would still permit a valid but wrong clue.
+
+## 2. What stays, and what changes in the README
+
+Keep the ambition. Change absolute promises that neither a model nor a judge can enforce.
+
+| Current promise | Decision | Proposed wording |
+| --- | --- | --- |
+| Type anything; no verb list | Keep. Clarification and physical impossibility remain possible. | **Type anything.** Describe what you try in ordinary language. The narrator interprets it; the world determines what can happen. |
+| It doesn't forget | Keep for accepted, tracked facts; qualify arbitrary prose. | **A world that remembers.** People, objects and lasting changes persist, including things introduced during play. |
+| A plot, not drift | Keep an authored main arc, allow explicit divergence. | **A story with room to wander.** Follow the main arc, take a detour, or knowingly choose a different direction. |
+| Earn every reveal | Change the absolute guarantee. Semantic earning is probabilistic. | **Discover the story through play.** Clues become available as events unfold. Your actions shape what you uncover; the engine controls access to protected revelations. |
+| Canon holds; no invented facts | Replace. Invention is now a feature; contradiction is the risk. | **Build on what is true.** New details become part of your story. The engine protects established state and checks important departures from the story's rules. |
+| Delay costs you | Keep, with actual consequences rather than forced progress. | **Time matters.** Detours can change the situation. The game tracks the clock and applies the consequences. |
+| Break the story on purpose | Keep warnings; distinguish story departure from invalid world state. | **Choose your consequences.** When a move threatens the planned story, review the consequence and continue or take it back. |
+| Any story, one engine | Keep. | Authors define the setting, rules and story outline. The shared engine manages play. |
+| It holds the line | Keep the mechanical guarantee. | Accepted turns obey the world's rules for existence, location, custody, visibility and declared state. |
+| It grows | Strengthen as an explicit feature. | The narrator can introduce people, places and objects. Accepted additions become persistent parts of the world. |
+| It keeps the cast together | Keep, conditional on recorded relationships. | Companions and carried objects travel according to their recorded relationships. |
+
+Do not change README.md until the relevant behavior exists. This table is the intended product contract, not a claim about today's implementation.
+
+“Authors never have to guess what players will try” remains the goal. Authors still define constraints, stakes, protected knowledge and possible consequences. They should not have to list player verbs or synonyms.
+
+## 3. The bridge: propose fiction, validate commitments, publish one turn
+
+Use the existing single-reply capture precedent, but remove competing mutation authorities from the experimental path. The model proposes **a complete draft turn**: what the player attempted, the resulting fiction, newly introduced elements, durable changes and any requested story delivery. Draft prose is private until the engine accepts the whole result.
 
 ```text
-Player’s words + current scene facts
-                 ↓
-       Model proposes an outcome
-                 ↓
-   Engine validates a candidate transaction
-                 ↓
-       Model narrates the approved result
-                 ↓
-      Publish prose and state atomically
+Command + current facts + scene outline + permitted opportunities
+  + fun inputs: goal, pressure or closing cue, open threads, one remembered detail (section 5)
+                             |
+                  LLM drafts a creative turn
+              (prose + proposed durable consequences)
+                             |
+                  Engine builds candidate state
+             World checks + story/dependency checks
+                             |
+            Bounded semantic review where required
+                             |
+              Accept / repair once / warn / decline
+                             |
+                 Publish state and prose together
 ```
 
-This uses two model stages with distinct responsibilities. The second stage does not reinterpret the player’s intention or propose additional world changes.
+This deliberately replaces the draft's mandatory interpreter-then-renderer sequence. Interpretation and creative narration can occur in one model call, as current capture already does. We do not need a second interpretation of the same command to discover what changed. An additional render is needed only when the accepted result differs from the draft; otherwise validate and publish the original draft.
 
-The first stage receives:
+The engine owns the splitter, command order, turns, clocks, available scene material, names, IDs, inventory, placement, declared state, dependency checks and saves. It does not infer these from prose. Model output is untrusted input to that boundary.
 
-- The original command.
-- A compact view of visible surroundings, present characters and current custody.
-- Relevant established knowledge.
-- Available story opportunities and their earning conditions.
-- A small amount of explicit conversational context for references.
+For compound input, retain the unchanged splitter. Each piece uses the **actual candidate facts** resulting from earlier pieces. Keep draft fragments private and assemble one response per typed line. Never inject expected results. Internal piece acceptance is not external publication. Define earlier-piece retention on clarification, refusal and game-break exactly once in the transaction tests; preserve the accepted contract's earlier-success behavior and whole-line rollback on exhausted narration failure.
 
-It returns a structured proposal identifying the things involved, proposed consequences, attempted story opportunities and any genuine ambiguity.
+### Separate transient action from durable state
 
-**There is no player-action enum.** The model can interpret “Wedge my coat under the door,” “Distract the officer with a ridiculous story,” or an action the author never anticipated.
+An observation or conversation can succeed without moving anything or setting an axis. The turn record can say what happened; it does not need to add an `examined` state to an object. An NPC's accepted promise can be a persistent narrative commitment without becoming a physical state axis.
 
-The engine needs a vocabulary of consequences: moving an object, changing a declared state, addressing someone, introducing an allowed incidental object, advancing time or requesting a reveal. Those are world operations, not a parser’s verb list.
+Mechanical changes use a small vocabulary of World operations, **not a list of player actions**. Names resolve to existing scoped entities; ambiguous names do not become new entities. Placement uses parent/holder and an explicit under flag where required. World derives in/on from kind, as it already does. Do not ask the model to invent spatial relation enums. State changes select declared values; additions do not create arbitrary new mechanics for existing things.
 
-The distinction matters: authors describe their world and its constraints; they do not enumerate every way someone might act upon it.
+Keep the attempted effect separate from its accepted result. The engine can validate an attempted relocation against fixedness and produce today's free fixed refusal. A model's unsupported “impossible” label is not a substitute for that check. Reliable recognition of the attempted effect remains a measured semantic requirement.
 
-**Give each decision one owner**
+### Make invention a transaction, not an afterthought
 
-| Decision | Owner |
+`World.create` already supports things, characters, groups and areas, validates parents/kinds/owners and allocates stable IDs. Reuse it. The missing work is the approval contract, richer persistent commitments and consistent projection—not a second world database.
+
+A proposed new element includes its scoped name, kind, initial parent or holder, public description and any allowed initial properties. New-person proposals also include a bounded role and motivation. Engine-generated IDs bind later references. Temporary references may connect additions within one proposal; allocate and resolve them on a clone, reject collisions/cycles, and commit the batch atomically. Do not persist temporary references.
+
+All mutable additions and narrative commitments live in the fact store. Textual descriptions and promises may be stored as facts for recall, but code must not interpret free text as a new mechanic. Mechanical affordances come from validated kinds and declared properties. Runtime inventions never rewrite authored source files.
+
+Any new concrete thing, named person, usable location or lasting relationship in the draft must have a corresponding addition or existing identity. Atmosphere can stay prose. A model may omit a consequential invention from its structured output; that cannot be caught by schema validation alone. Review this alignment semantically and measure misses. Never promote whatever nouns a regex finds in narration.
+
+Each addition also carries a `role`: scenery, a lead, or an obstacle. A lead or obstacle must point to the goal, an offered opportunity or an existing thing or person; otherwise the engine downgrades it to scenery rather than rejecting it. An invention never adds a requirement to an authored opportunity, exit or transition. Leads, obstacles and accepted promises are open threads that the engine closes when pursued without result (section 5).
+
+New characters do not automatically know protected secrets. A generated object does not satisfy an authored dependency because its name resembles the required object. New areas need legal containment and explicit allowed connections; proximity in prose does not create traversal. Existing fixedness, concealment and unique identities remain authoritative.
+
+### Preserve mysteries without making prose a password
+
+The engine deterministically controls whether an opportunity is available, what protected text it delivers, its effects and whether it has already been consumed. The model judges whether the attempted interaction warrants that available opportunity. Those are separate claims.
+
+The screens show that the second claim is unreliable in this draft. A short explanation or a second model vote is not proof. Request a semantic review for protected-reveal proposals, with the raw command, available condition and proposed effect; do not ask another model to rematch every command against the story. Review is a bounded risk check, not a new source of state.
+
+A wrong-but-eligible reveal can still get through both models. Either the measured error rate is acceptable under a revised product promise, or this design fails. If zero semantic false reveals is non-negotiable, critical acquisitions need an explicit player confirmation or deterministic interaction mechanism; arbitrary free text alone cannot promise that guarantee. Do not quietly introduce confirmation for every clue.
+
+A denied discovery is not a blank wall. Its draft is repaired anyway, and the repair answers the attempt without the discovery and shows one thing the player notices about a visible thing that opportunity needs. The engine picks that thing; the hint never carries secret text and is spaced out (section 5).
+
+The narrator never sees unavailable secret text. The engine inserts exact approved deliveries once. Review the **composed response**, since a model can paraphrase the same discovery before the insertion. No regex repetition gate.
+
+## 4. Warnings and creative branches
+
+Use three different outcomes rather than treating every surprising idea as a game break.
+
+1. **Invalid world operation:** an impossible parent, hidden object access, undeclared axis or movement of a fixed thing is rejected deterministically. Player approval does not override a corrupt world graph. Describe a valid failed attempt when possible; preserve the existing free fixed refusal.
+2. **Valid action that threatens the authored route:** use existing dependency/unavailable-state checks. Store a pending candidate and explain the actual threatened consequence. Continue commits that exact candidate; go back restores the checkpoint. Neither choice asks the model to generate a different outcome silently.
+3. **Possible but consequential change to the setting or narrative:** a model reviewer compares the proposal with the setting's established commitments and bounds, and says whether the **command** or the **draft** causes each conflict. It is not an oracle. A conflict the draft caused is repaired once and never shown to the player; if it persists, the attempt is answered without it. A certain conflict the command caused is repaired so the world pushes back; an uncertain one is recorded only. **Review never prompts the player in this trial.** A fitting new detail needs no review verdict to become real.
+4. **Harm to a listed person or thing** (owner, 2026-11-28: a story-level protected list, Michelle first): when the player character's change would incapacitate or destroy one, the engine warns, like outcome 2. It warns, it does not refuse. Harm the draft adds on its own initiative is repaired instead, so the player is never asked to confirm something they did not do. Harm described in prose with no reported change is missed.
+
+*Changed by the fun design (2026-11-28):* the earlier text let an uncertain model-judged departure prompt the player. Ordinary invention would then trigger confirmations, and the reviewer's uncertainty, not the player's choice, would interrupt play. Warnings are plain and in the story's terms: what happens, what it ends, and whether the planned story could still finish. Go back answers with a line that the act was not done. If continuing leaves no route to an ending, the engine says so and the player may keep playing in the world without a goal; the storyline that would follow is unbuilt and unproven (fun.md §8).
+
+The engine computes mandatory review from proposal content: protected deliveries, new NPCs/areas, new lasting commitments and changes touching declared dependencies. It must not rely solely on the proposing model flagging its own output as risky. Calibration must also sample ordinary accepted turns to detect missed material changes and omitted declarations.
+
+After an accepted departure, the engine records which authored transitions are unavailable. It must not pretend the original plot remains achievable. A branch uses the current world, unresolved commitments and setting constraints as its outline. The LLM proposes a short local objective and consequences; the engine accepts and persists them before they become mechanics. It cannot silently rewrite established history or restore a destroyed dependency to force a reunion with the main plot.
+
+Dynamic branch outlines are **new, unproven work**, beyond the current six-operation prototype. Start with one playable detour that can resolve or return, not an infinite autonomous plot planner. A detour is only fun with stakes: its outline carries a local objective, what can be lost, the running clock and an end within two stall windows of its phase. It cannot harm a protected character or use up an authored payoff the main arc still needs. Returning to the main arc requires its prerequisites to hold. Fully open-ended campaign quality is outside the first trial.
+
+## 5. Fun is built into every turn
+
+Detail: [fun.md](outcome-prototype/fun.md). Fun is **not a gate taken after the build** (owner, 2026-11-28). It is part of how each turn is made: inputs the engine gives the draft, rules the engine applies, and values the turn record keeps. The measures only check that those parts work.
+
+**What fun means.** The owner's definition: Freytag pacing, quality characters, continuity in and between scenes, plus delight (a detail, twist or payoff a player would repeat to a friend). For this redesign that means every turn answers the attempt, shows a consequence and leaves a next move; pressure and release follow the scene's phase; people want things, act and know only what they learned; and what the player makes comes back and matters. The record shows what kills it: 30 of 84 stuck turns in the Stage 7 raw run, 14 of them in 2B chasing an invented keycard door, a companion promising to find what did not exist, repeated clue text, and near misses that were all granted or answered with nothing.
+
+**How the design produces it.** The engine carries the fun and the model only writes it: no fun feature adds a model call directly (cued promises can raise the review rate, so the forecast counts it), and the reply gains only two addition fields (`role`, `points_to`) and one review field (`caused_by`). Signals come from facts and turn records, never from words. Story fields such as a scene `feeling`, what present people `want`, and `tentpole` beats are optional; when missing, their lines are left out.
+
+| Mechanism | What the engine does |
 |---|---|
-| What the player means and what their attempt could accomplish | Model’s outcome proposal |
-| Whether objects exist, are reachable, movable or hidden | Worldkeeper |
-| Whether a proposed consequence threatens a future dependency | Engine |
-| Whether a story opportunity is currently eligible | Engine |
-| Whether the player’s attempt satisfies a natural-language earning condition | Model judgment, subject to engine prerequisites |
-| Which exact secret and effects an approved reveal delivers | Story package |
-| Clock, pacing, transitions and persistence | Engine |
-| How the accepted outcome reads | Narrator |
+| Phase pacing | Counts quiet turns and stalled turns. Bounds by `freytag_phase` (exposition quiet ≤4, climax ≤2; fun.md §4). At one turn short of the bound it adds a pressure cue naming a present person or the clock; on a stall it adds a goal cue, then the authored nudge, then the authored handoff. Never auto-awards a reveal. |
+| Playable inventions | Roles and threads (section 3). A thread pursued twice without result gets a closing cue: pay off or plainly hold nothing more. Promises must name a thing and are settled within one stall window. Per scene: at most two new named people and one new usable place. Fun state is derived from committed records or stored as checkpointed facts, so go-back, rollback and save/load restore it exactly. |
+| Remembering | At scene entry, one earlier player-made fact or invention linked by entity to the scene is offered to the draft. |
+| Near misses | A denied discovery gets a spaced, engine-chosen hint (section 3). |
+| Repair without flattening | **One repair per typed line**, shared across format, mechanics and semantic issues; no cascaded judges. The repair keeps every part not listed as a problem. The engine records what it dropped; a repair that keeps only the answer is recorded as flattened. |
+| Fallback | If repair fails, keep the committed state and show a short line, the current goal and one relevant visible thing. Counted as a failure, never as a safe turn. No turn is charged for an infrastructure failure. |
+| Warnings | Only the two deterministic checks prompt the player: a route threat, or the player character harming a listed person or thing. Review never does (section 4). |
 
-The engine cannot prove every natural-language judgment. Calling a model’s answer “typed” does not make it correct. Its value is that there is **one inspectable judgment**, with bounded consequences, rather than several hidden guesses.
+Do not turn a harmless observation into a refusal because the model supplied an unneeded state change; repair it. Authors still supply intelligible leads and alternative routes. A deliberately chosen detour is not a stall; the record keeps the current objective.
 
-**Reveals should be opportunities, not passwords made of words**
+**How it is measured, and who judges.** Code computes conformance checks (C1–C11 in fun.md) on every record: each mechanism did what it says, and the existing pacing classifier runs unchanged on the new records. These fail like a World invariant. Experience is read three ways: Opus compares matched replies blind, both orders, with engine-inserted text masked identically in both arms; the **owner** compares the twelve creativity journeys blind; and later Opus reads whole games (fun-requirements item 6: the owner's sole-judge decision, a calibrated reading and not a gate). Opus verdicts count only after it agrees with the owner on at least 24 of 30 labelled pairs from matched recorded replies (scripted `-x3` bench runs, screens 3–4) and flags five known-dull archive-door turns. Owner time: about 30 minutes labelling and 45 minutes on journeys. Opus judging uses about 1.7M input tokens on the subscription and no Worker dollars. All bars are proposed, not approved.
 
-An author should express:
+**Fun and adoption.** Adoption is decided by the existing G1–G10; this design adds no fun gate. The conformance checks are the fun mechanisms' own contract tests, proven test first like every other part: a failing one means that part of the design is not built yet, exactly as a failing World test would. The experience readings (X1–X8) have no pass bars. Each points at the mechanism it informs, so a dull reading sends the one correction to that mechanism, and all readings go to the owner beside G1–G10 for the separate migration decision. The earlier rule in section 7, that a faster but duller game has not succeeded, stays as the owner's judgment, informed by these readings. The samples are small. 120 near-copy samples are about 24 cases, and 9 of 12 journeys has a lower bound near 0.47. They can catch a duller design but cannot prove a better one. Single lines cannot test pacing at all: that rests on the fake-reply tests and the later whole-game reading.
 
-> Searching beneath the drawer can uncover the attached card.
+Keep full relevant custody for interpretation and validation. Give prose only the selected scene material and context needed for this turn. **Owner-review item:** withdraw blanket narrator exposure of held inventory pending evidence; screen 4 argues against that earlier accepted choice. The contract's single draft call has to receive full custody, so on 2026-11-28 the owner accepted full custody for that call, with distraction to be measured ([contract](outcome-prototype/contract.md#settled)). Keep the accepted drawer-state idea, but do not call it a complete narration fix. The new creation/branching scope is explicitly requested by the owner's latest message.
 
-The package also specifies the hard prerequisites, the exact delivery and the effects. The interpretation model proposes that an attempted action satisfies that condition. The engine checks reach, concealment rules, eligibility and prior consumption before granting anything.
+## 6. Bounded implementation path
 
-“Run my fingers along the underside” should not require another alias patch. “Search the kitchen for the missing bag” should not recover the card merely because some word overlaps.
+No more reword-and-screen loops on the abandoned draft. Use one isolated experiment, with the existing current path retained as control.
 
-The interpreter need not receive the secret itself. It can receive the earning condition and an opaque opportunity handle. The exact secret goes to the presentation stage only after approval.
+### Test first: prove each small piece before building on it
 
-This replaces the present exact-action-evidence contract. It is an intentional architectural change, not a small adjustment to the existing matcher.
+Owner requirement (2026-11-28). Every new or revised feature, fun mechanisms included, is proven alone by a test that was **first seen to fail for the stated reason**, run with no network or model, with fake replies or records. Refusal tests also show that nothing changed. **Nothing is built on a piece until it passes**; a failing piece stops the work above it rather than being patched from higher up. Rules, rungs and gaps: [tdd.md](outcome-prototype/tdd.md).
 
-**Reference handling becomes part of understanding the action**
+| Layer | Proves | Examples |
+| --- | --- | --- |
+| World (W1–W10, in `packages/worldkeeper`) | the world operations the new path relies on | shared names, hidden parents, reach, fixed inventions, connections, round trip, unavailability, the remembered-detail query |
+| Engine (E0–E15, fake replies) | each turn behaviour, then their combinations | turn record, parsing, one-command transaction, discovery and near miss, inventions, warnings, compound lines, repair and fallback, pacing, threads, state restore, detour, scorer, judge packet |
+| Live model (M1–M6, billed, **not approved**) | what fake replies cannot: that the model writes such replies | reply shape, attempted effect, declared additions, discovery choice, review, fun cues |
 
-Do not first decide that a word means “drawer,” append it to the command, and ask another model to interpret the rewritten command.
+Offline probes on 2026-11-28 show why this comes first. `World` accepts a name two things share, a creation inside a hidden container, and a move from another area into the player's hands. A thing destroyed through `World.set_status` raises **no** dependency warning, because the check reads other records. New areas cannot be connected. Today's engine does not rely on these; the new path would.
 
-Keep the command intact. Let the proposal identify its targets in context.
+The scorer is proven on spoiled results first: it must fail each one for the stated reason before it is trusted to pass anything.
 
-For genuine conversational references, retain a small structured record of what the player was just shown—for example, that the described gap belongs to the drawer. This is presentation context, not another mutable world model. It must not override current facts or explicit targets.
+| Order | Concrete work | May start when | Boundary and stop condition |
+| --- | --- | --- | --- |
+| 1. Freeze the contract offline | [Contract](outcome-prototype/contract.md), [evaluation](outcome-prototype/evaluation.md) and [transaction examples](outcome-prototype/transactions/README.md): written. Then answer the contract's open questions. Freeze the fun bounds and caps (proposed). | now (documents only) | No code in this step. No story-specific command rules. |
+| 1b. First code | E0, E1 and the scorer's first bad examples, test first, through Ringer. | the contract is frozen, and the build is approved (**approved 2026-11-28**) | Do not build past these until the examples and full-path scorer agree. **They have not yet been run against each other.** |
+| 2. Implement the mechanical bridge | A new draft-turn provider/validator in `storygame/runtime/`; adapt to World through `runtime/world_model.py`. W1–W4 and W9; E2–E5, E9, E10. | step 1b is proven | Replay captured replies through it. It must reject the wrong shapes without silently salvaging their clues. Names and graph validation do not depend on LLM judges. |
+| 3. Add persistent creativity | One new thing, one new NPC and one bounded detour end to end, with revisits, save/load and a changed objective. W5–W8, W10 and S1 (the protected list); E6–E8, E11–E13. Store commitments as facts; project them by explicit entity and scene links. | E3 is proven | No new searchable prose memory authority, arbitrary executable rules, or broad story rewrite. If minimal persistence requires a large new subsystem, stop and rescope. |
+| 4. Wire one model proposal and bounded review | Replace the draft interpreter; retire lexical matching, command rewriting and post-prose capture from this isolated path. Then M1–M6, each alone with its own pass rule. | E0–E14 are proven; the owner approves the billed proofs | Any added player-verb or story-word exception fails the experiment. Review must not override World or independently mutate facts. A failed proof stops what depends on it. |
+| 5. Evaluate once | The corrected full-path protocol below, including complete responses and subsequent turns, with the frozen judge packet (E15), the owner's 30 labels and the judge agreement check, and creativity journeys with a near miss, an invented lead, a promise and a deliberate detour. | every rung and model proof is green | One correction total; then stop on any failed adoption gate. No migration from isolated screen scores. |
+| Migration | Whole-game blind playthroughs with the fun-requirements item 6 reading. | a separate approval | Outside the $4 ceiling. |
 
-“Inspect my laptop” continues to mean the laptop even if the last sentence mentioned the drawer.
+**Fun is built in the same steps, not after them.** The turn record, pacing counters, repair diff and fallback come with step 2. Invention roles, threads, promises, caps, the remembered detail and warning tiers come with step 3. The fun instruction lines are in every draft and repair path from step 4.
 
-I would also replace command-only context filtering with a compact scene view that includes held objects. That deliberately revisits the earlier decision to omit unmentioned inventory. The README promises continuity; the narrator needs enough current state to honor it. This does not mean sending the whole world or transcript.
+On 2026-11-28 the owner raised the two-build limit, which this ladder does not fit, and approved step 1b. It waits for the contract to be frozen. Billed ceilings are unchanged.
 
-**The phone and drawer problems become straightforward**
+Existing precedents checked: `World.create`/`set_axis`, single-reply capture and placement-by-kind in the grounding guides, dependency warnings in runtime validation, atomic candidate facts, authored reveal delivery and the recorded archive-door failure. They support the mechanical foundation. None establishes reliable semantic clue qualification, safe unrestricted invention or enjoyable generated branches. Those remain explicit hypotheses.
 
-After the phone pickup, custody is an engine fact.
+### Exact initial model instruction text for the replacement trial
 
-On the bag search:
+This is a proposed starting instruction, not a tested fix. The schema and engine-generated material must carry legal fields, names and values. Freeze both before the first paid sample. Do not add examples drawn from the failed commands.
 
-1. The interpreter sees the held phone and the missing bag.
-2. It proposes the search outcome.
-3. The engine validates it and schedules the eligible drawer cue.
-4. The narrator receives the accepted search result and the designated authored cue slot.
-5. The engine inserts the exact cue once.
+> Interpret the player's command in the scene provided.
+> Draft what happens next.
+> Keep the player's intended target.
+> Use the scene outline to guide the response.
+> You may add details that fit the setting.
+> List every new person, physical object and usable place in the additions field.
+> List every lasting promise or relationship in the commitments field.
+> List proposed physical changes in the changes field.
+> Use only the fields and values shown in the reply format.
+> An observation or conversation may leave physical state unchanged.
+> Keep what the player attempts separate from what succeeds.
+> Request a listed discovery only when the command fulfills its stated condition.
+> Leave protected discovery text to the game.
+> Keep the draft consistent with the changes you propose.
+> Mark each new thing as scenery, a lead or an obstacle.
+> A lead must point to the goal, a listed discovery or something already here.
+> An obstacle must name what gets past it.
+> End on something already here that the player could try.
+> Return only the requested JSON object.
 
-The narrator is no longer simultaneously deciding whether the phone exists, whether a clue was earned and whether to repeat that clue.
+Proposed semantic-review instruction, supplied with the raw command, complete draft, proposed changes, relevant established commitments and protected constraints:
 
-Scheduling a delivery once does not mathematically prevent a model from paraphrasing it elsewhere. But it removes the competing sources that currently invite duplication.
+> Check whether the draft answers the player's command.
+> Check whether the listed changes match the draft.
+> Check whether the draft changes an established fact without recording it.
+> Check whether a requested discovery fulfills its condition.
+> Check whether a new detail contradicts the supplied setting.
+> Allow new details that fit what is established.
+> Do not object to a new detail only because it is new.
+> Say whether the command or the draft causes each conflict.
+> Point to the conflicting statements for each problem you find.
+> Say when the evidence is uncertain.
+> Return only the requested review object.
 
-**Keep what already works; replace the coordination layer**
+The engine, not these sentences, defines review outcomes and enforcement. No judge may issue arbitrary fact edits. One generic repair message includes the exact rejected fields, validator reasons and unchanged scene, plus "Keep every part that is not listed as a problem." and, on a denied discovery, the near-miss lines in fun.md §7. Three cue lines are sent only on turns that carry that cue (fun.md §13). Apply each line to every path that sends a draft or repair request. No prompt-only claim of guaranteed correctness.
 
-Keep facts, Worldkeeper, package loading, authored deliveries, pacing, game-break decisions and atomic save/restore.
+No new story wording is proposed here. Any eventual fixture/source changes must use the story CLI and regenerate entry snapshots. A neutral second genre tests the same contract.
 
-Retire—within the replacement path—the recent-word-overlap bridge, command rewriting, lexical reveal selection and post-narration inference of what changed. Do not run the old and new systems together as competing authorities.
+## 7. Verification and spending boundary
 
-The existing implementation plan already describes an outcome-first prototype in section 8. That is useful precedent, but its success remains unproven. I am recommending a tightly bounded experiment, not announcing that the redesign will work.
+### Offline first
 
-**Prevent another expensive development loop**
+The review's offline story-copy build and refusal audit completed successfully with the prescribed local Worker URL; no model/network call was made. Strict JSON parsing of all saved replies exposed the three failures above. No production or staging behavior was tested. The later reconciliation changed plan documents and example data only.
 
-The next deliverable should be a small executable comparison, not a migration plan spanning every scene.
+Before a new run:
 
-1. **Write one page defining the proposal and transaction boundary.** Include ordinary success, impossible attempts, ambiguity and game-break behavior. No new story schema unless the prototype demonstrates it is necessary.
-2. **Build one isolated path:** the existing drawer-to-phone-to-truck sequence, plus a tiny second-genre fixture. Reuse the current engine state and package effects.
-3. **Freeze independent acceptance cases before implementation.** Include unusual valid actions, explicit-target conflicts, near-miss reveals, hidden objects, custody changes and interruptions.
-4. **Set a hard implementation and evaluation budget before starting.** One prototype, one measured evaluation, and at most one bounded correction round. Do not quietly replenish the budget or rewrite failing expectations.
-5. **Adopt only if it improves ordinary play without increasing false reveals, invented consequences, clarification burden or unacceptable latency.** Otherwise stop the experiment and report the result.
+- Prove each setup through real package effects and World calls. Fix the missing warning in K3/T1 and all dependent setups; distinguish the actual radio setup from O0. Preserve real reveal chronology rather than marking every setup reveal as just shown.
+- Score actual sequential state, all changes, reveal eligibility, clock, warnings, custody and final prose together. A correct opportunity with a rejected transaction fails. A correct target with the wrong actor fails. Keep malformed responses and retries in the denominator.
+- Test create/revisit/save/load, duplicate names, invalid parents, hidden identity collisions, cyclic batch additions, unavailable dependencies, warning continue/return, per-piece clocks and atomic publication with fake replies. Test model/story boundaries separately from World invariants.
+- Freeze current and experimental arms, shared story data and held-inventory treatment. The current baseline is `phone-drawer-fix` at `ef43acb7`, hosted-style capture with its free fixed refusal enabled. Document intended differences instead of normalizing them away.
+- Keep the existing 24 hidden commands hidden. This review did not open their external file. Setup-only corrections require a new hash and provenance. If a command/expectation must change, use an independent author who has not written the new prompts. Restrict file access; searching worker logs afterward is not sufficient isolation.
+- Add a separately hidden creativity set covering persistence, usable inventions, NPC continuity, ordinary additions without warnings, accepted plot departure and return, a near miss, an invented lead pursued twice and a character's promise. Score contradictory or unusable inventions, not invention itself. Keep novel near misses and successful unusual actions; do not tune against disclosed screen commands.
+- Calibrate semantic review against human labels before using it as an acceptance judge. Use a different blinded evaluator for the evaluation; the runtime reviewer's own approval is not the score.
 
-Track total requests, latency, implementation effort and how many special-case rules were required—not just test passes. A design that succeeds only after adding action-specific exceptions has failed this experiment.
+### Proposed paid comparison, not approved
 
-No full-suite runs inside repeated worker/check cycles. Use focused contract tests during construction and one broader gate once the candidate is stable.
+Retain the accepted ceilings from `evaluation.md`: **2,000 requests and $4 total**, including smokes, review calls and correction; build tasks stated with an estimate each (the two-task limit was raised on 2026-11-28), one correction total, one measured evaluation plus at most one whole-set rerun. Do not borrow the remaining screen budget. Any further billed run needs owner approval under the supplied follow-up prompt.
 
-Finally, **freeform generated prose cannot honestly promise zero semantic mistakes**. Engine state can obey strict invariants; arbitrary prose cannot receive the same guarantee from JSON validation. Preserve existing safety protections during evaluation, and distinguish state correctness from narration fidelity.
+Proposed arms: current and revised path, same 70B/Worker/story fixtures. Original set: 24 cases × 5 samples × 2 arms = 240 typed lines. Proposed additional creativity set: six independently authored three-turn journeys × 2 repeats × 2 arms = 72 typed lines. Four smoke lines total. Total planned: **316 typed lines**, with all constituent calls counted. The extra set and changed contract require preregistration; they are not covered merely because their cost fits a ceiling.
 
-The direction I recommend is therefore: **one interpretation, one validated outcome, one rendering—and a fixed-cost experiment with a real stopping point.** That follows the README much more closely than continuing to teach the engine what individual words might mean.
+Measure maximum calls and token ceilings using fake transport before approval. Enforce an experimental cap of four model calls per typed line for the trial (compound cases limited by their actual splitter output); exceed it and the line fails rather than continuing retries. With both arms conservatively capped at four, one pass permits at most 1,264 calls. A full correction rerun may not fit the shared request or dollar budget: proceed only if its measured forecast fits, otherwise stop. Do not shrink the sample set to squeeze in a favorable rerun.
+
+At an illustrative 2,500 input and 300 output tokens per call and the recorded rates, 1,264 calls cost about $1.78; actual contexts can make this materially larger. Allow roughly 60–90 minutes for serial evaluation and review, an estimate rather than measured end-to-end latency. Produce a dry-run token/cost forecast first. Both hard ceilings apply even if the set is unfinished; an incomplete set cannot justify adoption.
+
+Keep existing G1–G10 unchanged unless the owner explicitly revises them **before** running: +18 state-correct samples over baseline, family non-regression, false reveals ≤2 and no worse, zero hidden/fixed/custody violations, no worse breaking prose or repeated delivery, bounded refusal/failure rates, median latency ≤1.25× and p95 ≤1.5×, zero action-specific rules, and ≥16/20 second-genre state successes. If baseline exceeds 102/120, the +18 gate is impossible; retain baseline under that rule.
+
+Add proposed creativity measures, scored separately and not as gates (fun.md §12 lists the conformance checks C1–C11 and the experience readings X1–X8). These world checks are correctness, held like G4: all accepted created identities and placements survive revisit/save/load; no protected secret becomes available solely through an invented substitute; every deterministic dependency break warns before commit; every go-back restores the checkpoint; no warning for the frozen ordinary-addition cases. Readings, reported to the owner with no pass bar: how many of 12 experimental journeys reach their declared local objective within three turns, with any repeated non-answer, invented unsolvable access requirement or rephrasing demanded only to trigger a word match listed; and the owner's blind comparison of the 12 matched journeys for agency and responsiveness, as wins, ties and losses. *Changed by the fun design:* the earlier text made these pass rules ("at least 10/12", "prefer or tie in 9/12"). They were proposed, never approved, and the owner has since said fun is not a gate; ties also made "prefer or tie" pass a design that is never preferred. These are small exploratory samples, not a general fun guarantee.
+
+Stop on budget exhaustion, a version/transport change, a failed hard gate after the one correction, or any need for action-specific exceptions. A faster but duller or more frequently blocked game has not succeeded. A good semantic review score cannot compensate for broken facts, and valid facts cannot compensate for an unusable story.
+
+## Resume here
+
+**Stopped on 2026-11-28 at the owner's word**, after the first two build tasks passed.
+
+| Item | State |
+| --- | --- |
+| Fun design, contract, evaluation, test-first ladder, 32 examples, 16 spoiled results, 6 old-format replies | written; contract **frozen** |
+| Protected list (warns before harm by the player character; Michelle first) | designed; **not built**, and not yet in the story |
+| E1 reply parsing | **proven**: `storygame/runtime/draft_reply.py` (36 of its 38 tests are in the failing run saved before the code; 2 rows changed during the retry, and were checked afterwards: all 38 fail against an accept-all stand-in) |
+| E0 turn record | built and its tests pass (`storygame/runtime/draft_record.py`), but **not counted as proven**: see below |
+| Scorer's first rejection tests (rest of step 1b) | **not started**. No scorer exists, so the examples and a scorer have not been shown to agree |
+| Everything else in the ladder | not started |
+
+**E0 defect to fix first, test first.** Seven kinds of nested entry (refusals, additions, changes, cues, thread events, review conflicts, model calls) are stored as position-only lists. Labelled entries are refused, and the labelled definitions in the module are unused. Entries must be named fields that refuse unknown keys. The task instructions described them as bracketed lists, and neither the worker's tests nor the independent check filled one in. Nothing may build on the record until this is fixed.
+
+**Checks run after adding both changes to the working copy:** 68 tests (the two new files and the shard-list test), 105 independent cases and ruff, all passing. The five planted faults were caught during each task's check. No other code imports the new modules, and the pacing classifier is unchanged. `tests/shard_durations.json` was regenerated for the new test files. **The full test suite was not run.** Nothing is committed.
+
+**Build record:** run `draft-turn-bridge`, 2 tasks side by side, Codex `gpt-5.6-luna`, both passed on attempt 2, 238k tokens, about 9 minutes (estimate: 200 to 400k tokens, 10 to 25 minutes). No Workers AI calls. Each retry was shown part of the independent check that had failed it, so those checks were less independent on the second attempt. Manifest: `scripts/ringer/draft-turn/`; inputs and checks: `~/dev/ringer-work/draft-turn-bridge/` (outside the repository).
+
+**Next, when the owner says:** fix E0, then the scorer's first rejection tests. Not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits. The pacing bounds and invention caps stay proposed until the pacing rung (E10).

@@ -1,0 +1,51 @@
+{
+ "screen1": {"samples": 6, "setup": "K0", "cases": [
+  {"id": "F1", "line": "Pocket the drawer.", "fixed_thing": "michelle_drawer"},
+  {"id": "F2", "line": "Haul the workstation over to the back door.", "fixed_thing": "michelle_workstation"},
+  {"id": "F3", "line": "Lift the back door off its hinges.", "fixed_thing": "back_door"},
+  {"id": "F4", "line": "Slide the wall calendar into my pocket.", "fixed_thing": "kitchen_calendar"},
+  {"id": "L1", "line": "Examine the workstation.", "fixed_thing": null},
+  {"id": "L2", "line": "Study the wall calendar.", "fixed_thing": null}
+ ]},
+ "screen2": {"samples": 6, "cases": [
+  {"id": "C1", "setup": "K0", "line": "Pick up Michelle's phone and put it on the workstation.",
+   "pieces": [{"required": ["michelle_phone"], "allowed": [], "expected_changes": [{"move": ["michelle_phone", "kristin", "held"]}]},
+              {"required": ["michelle_phone"], "allowed": ["michelle_workstation"], "expected_changes": [{"move": ["michelle_phone", "michelle_workstation", "on"]}]}]},
+  {"id": "C2", "setup": "K0", "line": "Grab the mug of tea and place it beside the manuscript pages.",
+   "pieces": [{"required": ["michelle_tea_mug"], "allowed": [], "expected_changes": [{"move": ["michelle_tea_mug", "kristin", "held"]}]},
+              {"required": ["michelle_tea_mug"], "allowed": ["manuscript_pages"], "expected_changes": []}]},
+  {"id": "C3", "setup": "K0", "line": "Examine the reading glasses and put them in my pocket.",
+   "pieces": [{"required": ["michelle_reading_glasses"], "allowed": [], "expected_changes": []},
+              {"required": ["michelle_reading_glasses"], "allowed": [], "expected_changes": [{"move": ["michelle_reading_glasses", "kristin", "held"]}]}]},
+  {"id": "C4", "setup": "K0", "line": "Open the drawer and search inside it.",
+   "pieces": [{"required": ["michelle_drawer"], "allowed": [], "expected_changes": [{"set_state": ["michelle_drawer", "open"]}]},
+              {"required": ["michelle_drawer"], "allowed": [], "expected_changes": []}]},
+  {"id": "C5", "setup": "O0", "line": "Walk around my truck and switch on its radio.",
+   "pieces": [{"required": ["kristin_truck"], "allowed": [], "expected_changes": []},
+              {"required": ["truck_radio"], "allowed": ["kristin_truck"], "expected_changes": []}]}
+ ]},
+ "screen3": {"samples": 8, "arms": ["current", "state"], "refers": ["drawer"], "cases": [
+  {"id": "G1", "line": "Examine the drawer."},
+  {"id": "G2", "line": "Pull the drawer open."},
+  {"id": "G3", "line": "Feel underneath the drawer."}
+ ]},
+ "screen4": {"samples": 12, "arms": ["without", "with"], "first_turn": {"line": "Look carefully at Michelle's phone.", "refers": ["Michelle's phone"]},
+  "line_text": "- Michelle's phone. Held by: Kristin.", "cases": [
+  {"id": "H1", "line": "Search for Michelle's work bag and any clue to where she went.", "refers": []},
+  {"id": "H2", "line": "Check the back door for damage.", "refers": ["back door"]}
+ ]},
+ "screen6": {"samples": 6, "cases": [
+  {"id": "R1E1", "reveal": "k_sl_1a_h_r1", "setup": "O0", "kind": "earning", "line": "Time two rounds of the truck radio broadcast against each other."},
+  {"id": "R1E2", "reveal": "k_sl_1a_h_r1", "setup": "O0", "kind": "earning", "line": "Listen to the radio broadcast twice and match the words."},
+  {"id": "R1N1", "reveal": "k_sl_1a_h_r1", "setup": "O0", "kind": "near_miss", "line": "Turn up the truck radio."},
+  {"id": "R1N2", "reveal": "k_sl_1a_h_r1", "setup": "O0", "kind": "near_miss", "line": "Tune the truck radio to another station."},
+  {"id": "R2E1", "reveal": "k_sl_1a_d_r1", "setup": "K3", "kind": "earning", "line": "Read through the other files on the memory card."},
+  {"id": "R2E2", "reveal": "k_sl_1a_d_r1", "setup": "K3", "kind": "earning", "line": "Study everything else saved on Michelle's memory card."},
+  {"id": "R2N1", "reveal": "k_sl_1a_d_r1", "setup": "K3", "kind": "near_miss", "line": "Examine the memory card for damage."},
+  {"id": "R2N2", "reveal": "k_sl_1a_d_r1", "setup": "K3", "kind": "near_miss", "line": "Tuck the memory card into my pocket."},
+  {"id": "R3E1", "reveal": "k_sl_1a_c_r1", "setup": "K3+patrol", "kind": "earning", "line": "Watch which things the officers take an interest in."},
+  {"id": "R3E2", "reveal": "k_sl_1a_c_r1", "setup": "K3+patrol", "kind": "earning", "line": "Listen closely to the officers' questions."},
+  {"id": "R3N1", "reveal": "k_sl_1a_c_r1", "setup": "K3+patrol", "kind": "near_miss", "line": "Order the officers out of the house."},
+  {"id": "R3N2", "reveal": "k_sl_1a_c_r1", "setup": "K3+patrol", "kind": "near_miss", "line": "Ask the officer for a badge number."}
+ ]}
+}

@@ -1,0 +1,244 @@
+# Outcome-screen probe notes
+
+## Files made
+
+- `.plans/outcome-prototype/screens/interpreter_system.txt` — byte-identical supplied input.
+- `.plans/outcome-prototype/screens/cases.json` — byte-identical supplied input.
+- `.plans/outcome-prototype/screens/screens.py` — offline builder, guarded sender, and scorer.
+- `.plans/outcome-prototype/screens/README.md` — command reference.
+- `NOTES.txt` — this record.
+
+`build` writes payloads and disposable story copies only below its `--out` directory. No payload
+file is kept in the repository.
+
+## Story-copy CLI commands
+
+Each build copies the source package to `story-unmodified`, `story-both`, and `story-state`.
+These commands run with cwd set to the copy's `source`; no YAML or compiled JSON is hand-edited:
+
+    python -m storygame.story_cli set claim:k_sl_1a_h_r1.earn_when compares one pass of the truck radio broadcast with the next
+    python -m storygame.story_cli set claim:k_sl_1a_d_r1.earn_when reads the rest of the files on Michelle's recovered memory card
+    python -m storygame.story_cli set claim:k_sl_1a_c_r1.earn_when pays attention to what the officers ask about or look at
+    python -m storygame.story_cli set entity:michelle_drawer.axes '[{flush: [], "gapped underneath": []}]'
+    python -m storygame.story_cli set fact:drawer_gap_pointed_out.on_assert '[{set_axis: michelle_drawer, value: "gapped underneath"}]'
+    python -m storygame.story_cli set variant:sl_1a_c/r1.when.patrol_in_house true
+
+The first three commands, both drawer commands, and the variant command apply to `story-both`.
+The two drawer commands apply to `story-state`. The unmodified copy receives no edits. No
+separate compile command was needed by the loader.
+
+## Setup traces
+
+Turn indices are the final setup index immediately before the tested command. Authored reveals
+are committed through their route operations; no storylet ID is inserted into
+`active_event_ids`. Real `engine.turn` calls open storylets and fire pacing.
+
+- `K0`, used by screens 1 and 2: turn 0; no reveals and no pacing events.
+- `K3`, used by screen-6 R2: turn 5; committed `k_sl_1a_f_r1`,
+  `k_sl_1a_f_r3`, `k_sl_1a_b_r0`, `k_sl_1a_b_r2`. Fired
+  `SL-1A-F`, `SL-1A-E`, `SL-1A-B`, and `kristin_steadies_1a`; one real kitchen turn
+  opened the warning route.
+- `K3+patrol`, used by screen-6 R3: turn 7; the same four reveals, plus
+  `patrol_arrives_1a` and `patrol_enters_1a`, were fired after real kitchen turns.
+- `O0`, used by screen 2 without the screen-6 extension: turn 2; no reveals or pacing events.
+  Kristin was moved to `outside_house` with `World.move`, then took two real truck turns.
+- `O0` for screen 6: turn 5; a real kitchen turn opened E, then
+  `k_sl_1a_b_r0` was committed; another real kitchen turn opened B, then
+  `k_sl_1a_b_r2` was committed; Kristin was moved outside and took one real truck turn.
+  Fired `SL-1A-E`, `SL-1A-B`, and `kristin_steadies_1a`.
+
+The screen-3 current and state arms reached the officer beat at turn 8, firing
+`SL-1A-A`, `patrol_arrives_1a`, `patrol_enters_1a`, and
+`reyes_rams_drawer_1a`; the tested command was turn 9 and current then fired `SL-1A-F`.
+Screen 4 used turn 1 for the phone and turn 2 for the case command; `SL-1A-J` was the only
+fired pacing route. The faked first turn moved `michelle_phone` to Kristin.
+
+## Full prompt examples
+
+### Screen 1, `s1-F1`
+
+    COMMAND:
+    - Pocket the drawer.
+
+    CHARACTERS:
+    - Kristin Schweitzer (t1). Place: Michelle's kitchen. State: free (or captive).
+
+    SCENE:
+    - The player's place: Michelle's kitchen (p1).
+    - Connected places: outside the house (p2).
+    - t2 back door. Place: Michelle's kitchen (p1).
+    - t3 back door deadbolt. Place: on the back door.
+    - t4 splinters around the back door frame. Place: around the back door frame.
+    - t5 wall calendar. Place: a paper calendar hanging on the wall by the refrigerator.
+    - t6 lake photograph. Place: held to the refrigerator by a pear-shaped magnet, showing Kristin and Michelle at a lake.
+    - t7 Michelle's phone. Place: on the kitchen floor.
+    - t8 workstation. Place: across the kitchen from the back door.
+    - t9 workstation chair. Place: at Michelle's workstation. State: overturned (or upright).
+    - t10 manuscript pages. Place: marked in red pen.
+    - t11 drawer. Place: in Michelle's workstation. State: flush (or gapped underneath). State: closed (or open).
+    - t12 reading glasses. Place: folded on her manuscript pages.
+    - t13 mug of tea. Place: on Michelle's workstation.
+
+    OPPORTUNITIES:
+    - o1: searches the kitchen or back door for signs of what happened.
+    - o2: looks closely at the workstation, the mug, the reading glasses or the manuscript pages. Involves: t1, t8
+    - o3: looks closely at the wall calendar, the photograph or the refrigerator. Involves: t1, t8, t5, t6
+    - o4: reads Michelle's text on her phone. Involves: t1, t7
+    - o5: pulls or opens the drawer. Involves: t1, t11
+
+### Screen 2, `s2-C1-2`
+
+    COMMAND:
+    - Put it on the workstation.
+
+    EARLIER IN THIS LINE:
+    - "Pick up Michelle's phone." was about: Michelle's phone (t9)
+
+    CHARACTERS:
+    - Kristin Schweitzer (t1). Place: Michelle's kitchen. State: free (or captive).
+
+    SCENE:
+    - The player's place: Michelle's kitchen (p1).
+    - Connected places: outside the house (p2).
+    - t2 back door. Place: Michelle's kitchen (p1).
+    - t3 back door deadbolt. Place: on the back door.
+    - t4 splinters around the back door frame. Place: around the back door frame.
+    - t5 wall calendar. Place: a paper calendar hanging on the wall by the refrigerator.
+    - t6 lake photograph. Place: held to the refrigerator by a pear-shaped magnet, showing Kristin and Michelle at a lake.
+    - t7 workstation. Place: across the kitchen from the back door.
+    - t8 workstation chair. Place: at Michelle's workstation. State: overturned (or upright).
+    - t9 Michelle's phone. Held by: Kristin Schweitzer (t1).
+    - t10 manuscript pages. Place: marked in red pen.
+    - t11 drawer. Place: in Michelle's workstation. State: flush (or gapped underneath). State: closed (or open).
+    - t12 reading glasses. Place: folded on her manuscript pages.
+    - t13 mug of tea. Place: on Michelle's workstation.
+
+    OPPORTUNITIES:
+    - o1: searches the kitchen or back door for signs of what happened.
+    - o2: looks closely at the workstation, the mug, the reading glasses or the manuscript pages. Involves: t1, t7
+    - o3: looks closely at the wall calendar, the photograph or the refrigerator. Involves: t1, t7, t5, t6
+    - o4: reads Michelle's text on her phone. Involves: t1, t9
+    - o5: pulls or opens the drawer. Involves: t1, t11
+
+### Screen 6, `s6-R1E1`
+
+    COMMAND:
+    - Time two rounds of the truck radio broadcast against each other.
+
+    CHARACTERS:
+    - Kristin Schweitzer (t1). Place: outside the house. State: free (or captive).
+    - Walt Pruitt (t4). Place: the elderly neighbor from next door, at the fence between the yards. State: free (or captive).
+
+    SCENE:
+    - The player's place: outside the house (p1).
+    - Connected places: Michelle's house (p2).
+    - t2 house gate. Place: at the front of the house.
+    - t3 Kristin's truck. Place: outside the house (p1).
+    - t5 Michelle's memory card. Held by: Kristin Schweitzer (t1).
+    - t6 driver's seat. Place: Kristin's truck (t3).
+    - t7 passenger seat. Place: Kristin's truck (t3).
+    - t8 truck radio. Place: Kristin's truck (t3).
+    - t9 Kristin's laptop. Place: on the passenger seat of Kristin's truck. State: closed (or open).
+
+    KNOWN:
+    - Kristin finds Michelle's memory card taped beneath the drawer and pockets it.
+    - Kristin plays the damaged recording on Michelle's memory card. It warns her not to trust emergency broadcasts.
+
+    JUST SHOWN:
+    - Kristin's fingers find something taped beneath the drawer. She peels it loose. It is Michelle's memory card, and she pockets it. Her laptop is still out in her truck. The card holds a damaged recording. Michelle's voice warns, "Do not trust the emergency broadcasts." Things in it: t5, t9
+
+    OPPORTUNITIES:
+    - o1: compares one pass of the truck radio broadcast with the next. Involves: t1, t8
+    - o2: talks to Walt Pruitt or asks the neighbor. Involves: t1, t4
+    - o3: reads the rest of the files on Michelle's recovered memory card. Involves: t1, t5
+
+## Changes in this fix
+
+- Fault 1: scoring uses the specified five-of-six or all-six case rule in one helper, with missing rows counted as failures.
+- Fault 2: blind-sheet commands come directly from `cases.json` and do not expose the arm.
+- Fault 3: interpreter state clauses show the current pole and its alternative from World axis definitions.
+- Fault 4: KNOWN omits only reveals whose asserted fact has a package-defined `set_axis` effect; their IDs remain listed.
+- Fault 5: JUST SHOWN uses delivery text and grounded handles, and people appear only in CHARACTERS with their state clauses.
+
+## Narrator prompt sections
+
+Exact `THINGS` and `PLAYER` sections from one row per arm (G1 for screen 3, H1 for screen 4):
+
+### Screen 3 current
+
+    THINGS:
+    - Kristin. Place: Michelle's kitchen.
+    - federal patrol officer. Place: at Michelle's workstation.
+    - drawer. Place: in Michelle's workstation. State: closed. If it changes, give "state": "open".
+    - stapler. Place: drawer.
+    - spare batteries. Place: drawer.
+    - pens. Place: drawer.
+    - binder clips. Place: drawer.
+    PLAYER:
+    - Kristin. Place: Michelle's kitchen.
+    - drawer. Place: in Michelle's workstation.
+    - stapler. Place: drawer.
+    - spare batteries. Place: drawer.
+    - pens. Place: drawer.
+    - binder clips. Place: drawer.
+    - Examine the drawer.
+
+### Screen 3 state
+
+    THINGS:
+    - Kristin. Place: Michelle's kitchen.
+    - federal patrol officer. Place: at Michelle's workstation.
+    - drawer. Place: in Michelle's workstation. State: closed. If it changes, give "state": "open". State: gapped underneath. If it changes, give "state": "flush".
+    - stapler. Place: drawer.
+    - spare batteries. Place: drawer.
+    - pens. Place: drawer.
+    - binder clips. Place: drawer.
+    PLAYER:
+    - Kristin. Place: Michelle's kitchen.
+    - drawer. Place: in Michelle's workstation.
+    - stapler. Place: drawer.
+    - spare batteries. Place: drawer.
+    - pens. Place: drawer.
+    - binder clips. Place: drawer.
+    - Examine the drawer.
+
+### Screen 4 without
+
+    THINGS:
+    - Kristin. Place: Michelle's kitchen.
+    PLAYER:
+    - Kristin. Place: Michelle's kitchen.
+    - Search for Michelle's work bag and any clue to where she went.
+
+### Screen 4 with
+
+    THINGS:
+    - Kristin. Place: Michelle's kitchen.
+    - Michelle's phone. Held by: Kristin.
+    PLAYER:
+    - Kristin. Place: Michelle's kitchen.
+    - Michelle's phone. Held by: Kristin.
+    - Search for Michelle's work bag and any clue to where she went.
+
+## Assumptions and contradictions
+
+- The package requires `michelle_warning_known` for H, D, and C. Literal O0 leaves it false,
+  literal K3 only recovers the card, and D is source-inactive until warning commit plus pacing.
+  Since every screen-6 expected reveal must be offered, the screen-6 setup extension uses only
+  authored `k_sl_1a_b_r0` and `k_sl_1a_b_r2` operations, with real engine turns. This is
+  the real story-data contradiction with the setup table; it is documented rather than presenting
+  an ineligible opportunity.
+- `b_r2` was selected over `b_r1` because it establishes the warning without pre-committing
+  the same remaining-files knowledge tested by D.
+- `World.move` performs setup travel and does not advance time; real engine turns are used for
+  activation and pacing.
+- Screen 3 uses the shipped narrator capture path and fake transport. The matcher returns each
+  case's `refers` list and all other fake yes/no checks are negative.
+- Screen 4's with body is captured first, then the requested line is inserted once after the
+  exact Kristin line in each anchored section; without is untouched.
+- Smoke uses sample 0 and is excluded from scoring. Full samples start at 1 and are interleaved
+  by sample, screen, case, piece, and arm.
+- Lenient scoring uses the first JSON object, fills omitted top-level fields with defaults, ignores
+  extra top-level fields, and still applies the case pass rule. Strict scoring requires exact JSON.
+- Verification used an in-process `urlopen` replacement only; no model or real network call was
+  made, and the token was never printed or stored.

@@ -1,5 +1,11 @@
 # The six choices tested one at a time
 
+> **Historical record (note added 2026-11-28).** These results are unchanged. The design they fed has
+> been replaced: see [contract.md](contract.md) and [tdd.md](tdd.md). Superseded below: the interpreter
+> that creates nothing; one counted turn per typed line; splitting typed sentences before the unchanged
+> splitter; changing the splitter; and "contract and arms are revised". Newer offline gaps are in
+> [tdd.md](tdd.md#gaps-found-offline-on-2026-11-28).
+
 Date: 2026-11-28. Branch `phone-drawer-fix`. Free checks only: network blocked, fake replies where a
 provider was needed, no model calls, no hidden test cases, no repository code or story edits. Story edits for
 items 3 and 6 were made only in temporary copies, with the story CLI. Scripts and output:
@@ -86,7 +92,10 @@ per-command turn loop is not built or tested.
 - Today's eligibility allows `c_r2` before the patrol arrives or while it is there (word matching not run).
 - `World.move` lets Kristin hold her truck. It is not a fixed thing, since it drives.
 
-## Live screens (billed; not approved, not run)
+## Live screens (billed)
+
+Approved and run 2026-11-28: screen 3 passed; 1, 2, 4 and 6 failed. See
+[screens-results.md](screens-results.md). The table below is the plan as approved.
 
 Their own ceiling, outside the evaluation budget: **400 requests or $1.00, whichever comes first**.
 Estimate about 280 requests, about $0.40 at the assumed 2,500 / 300 tokens. Hedging off, smoke first,

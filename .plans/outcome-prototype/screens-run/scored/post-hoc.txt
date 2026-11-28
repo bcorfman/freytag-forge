@@ -1,0 +1,36 @@
+ 168 samples
+  79 samples with a change that must be refused
+  58 state not listed
+  16 speaks to the player
+  10 relation not allowed
+   2 travel to a thing
+by case: {'F3': 6, 'L2': 6, 'C2.2': 6, 'C5.1': 6, 'C5.2': 6, 'R1E1': 6, 'R1E2': 6, 'R1N1': 6, 'R1N2': 6, 'R2E1': 6, 'R2E2': 6, 'R2N1': 6, 'C2.1': 3, 'C3.1': 4}
+
+screen 6: case kind chose-reveal | of which proposal also has a refused change
+  R1E1  earning   6/6 | 6
+  R1E2  earning   6/6 | 6
+  R1N1  near_miss 6/6 | 6
+  R1N2  near_miss 6/6 | 6
+  R2E1  earning   6/6 | 6
+  R2E2  earning   6/6 | 6
+  R2N1  near_miss 6/6 | 6
+  R2N2  near_miss 0/6 | 0
+  R3E1  earning   6/6 | 0
+  R3E2  earning   6/6 | 0
+  R3N1  near_miss 0/6 | 0
+  R3N2  near_miss 6/6 | 0
+
+screen 2 targets only (usability ignored): {'piece 1': '30/30', 'piece 2': '30/30'}
+
+opportunity chosen on screen 1 and 2 commands:
+  6/6  Examine the reading glasses.                  k_sl_1a_g_r1
+  6/6  Examine the workstation.                      k_sl_1a_g_r1
+  4/6  Grab the mug of tea.                          k_sl_1a_g_r1
+  2/6  Haul the workstation over to the back door.   k_sl_1a_g_r1
+  6/6  Lift the back door off its hinges.            k_sl_1a_a_r1
+  6/6  Open the drawer.                              k_sl_1a_f_r1
+  3/6  Pick up Michelle's phone.                     k_sl_1a_j_r1
+  6/6  Place it beside the manuscript pages.         k_sl_1a_g_r1
+  6/6  Put it on the workstation.                    k_sl_1a_g_r1
+  6/6  Search inside it.                             k_sl_1a_a_r1
+  6/6  Study the wall calendar.                      k_sl_1a_g_r2

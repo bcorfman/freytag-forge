@@ -1,8 +1,11 @@
 # Outcome prototype: budget, acceptance cases and adoption rule
 
-Status: **limits accepted by the owner** (2026-11-28): budget, comparison against the current engine
-and adoption rule. Cases and arms revised the same day for the owner's other answers, before any run.
-Contract: [contract.md](contract.md). Nothing is built and no model has been called.
+Status: **reconciled with the redesign** (2026-11-28, offline). The limits accepted by the owner
+earlier that day (budget, comparison against the current engine, adoption rule G1–G10) are unchanged.
+Everything marked **proposed** is not approved. Since then two standalone
+modules from step 1b have been built ([status](tdd.md)). Contract: [contract.md](contract.md). Fun reading:
+[fun.md](fun.md). Test-first ladder: [tdd.md](tdd.md). No engine or scorer is built; the only billed calls so far
+are the [screens](screens-results.md), under their own limit.
 
 ## Budget (not replenished)
 
@@ -17,24 +20,57 @@ Contract: [contract.md](contract.md). Nothing is built and no model has been cal
 | Focused tests per check | 90 s |
 | Full suite | once, after the candidate is stable (about 6 min) |
 
-The runner counts requests and tokens and stops at either billed ceiling; it turns request hedging off.
-Estimate for one evaluation: about 520 requests to the 70B plus small Jev checks, about $0.75, assuming
-2,500 input and 300 output tokens per request (not measured). That includes one extra interpretation
-per added command on compound lines. Two evaluations stay inside both ceilings. Price: $0.293 / $2.253 per million, from
-`worker/src/budget.js`. At 8,192 / 1,024 tokens, 1,000 requests would cost $4.71, so the dollar ceiling
-can bind first. About 40 minutes per evaluation at an assumed 10 s per turn.
+The runner counts requests and tokens and stops at either billed ceiling; it turns request hedging
+off. Every ceiling covers smokes, review calls, repairs, any model proof in
+[tdd.md](tdd.md#layer-3-what-fake-replies-cannot-prove) and the correction. Nothing is borrowed from
+the screens' limit. Price: $0.293 / $2.253 per million, from `worker/src/budget.js`. At
+8,192 / 1,024 tokens, 1,000 requests would cost $4.71, so the dollar ceiling can bind first.
+
+**Owner decision (2026-11-28):** the limit of two build tasks is raised, because the test-first ladder
+does not fit it, and the first build (turn record, reply parsing, the scorer's first rejection tests) is
+approved. No new number was set, so each build still gets a stated estimate before it runs and the
+actual after. The billed request and dollar ceilings are unchanged.
 
 If the path does not pass its offline contract tests once the correction run is spent, stop and report.
+
+### Build estimates and actuals
+
+Builds run on the ChatGPT subscription (Codex `gpt-5.6-luna`); no Workers AI calls.
+
+| Build | Estimate | Actual |
+|---|---|---|
+| 1b round 1: E0 turn record and E1 reply parsing, two tasks side by side | 200–400k tokens, 10–25 minutes | 238k tokens, about 9 minutes; both passed on attempt 2 |
+| 1b round 2: the scorer's first bad examples | 150–300k tokens, 10–20 minutes | not started (owner: stop after round 1) |
+
+### Forecast (**proposed, not approved**)
+
+| Part | Typed lines |
+|---|---|
+| Original set: 24 cases × 5 samples × 2 arms | 240 |
+| Creativity set: 6 three-turn journeys × 2 repeats × 2 arms | 72 |
+| Smokes | 4 |
+| Total | 316 |
+
+At most four model calls per typed line in the trial, repairs and reviews included; a line that needs
+more fails. With both arms at the cap, one pass is at most **1,264 calls**, about $1.78 at an assumed
+2,500 input and 300 output tokens each (real contexts may be much larger) and about 60 to 90 minutes. A
+whole-set rerun may not fit the shared ceilings: run it only if a forecast made with the fake transport
+fits. Never shrink the sample set to fit. An incomplete set cannot justify adoption. Before approval,
+the fake-transport forecast must report maximum calls and tokens, counting review calls on cued turns.
 
 ## Evaluation
 
 - **Arms:** (current) `phone-drawer-fix` at `ef43acb7` run through the hosted-style path with world
-  capture; (prototype) the new path. Same 70B model, Worker, story, splitter and setups. Both get the
+  capture; (prototype) the draft-turn path of [contract.md](contract.md). Same 70B model, Worker, story, splitter and setups. Both get the
   same story data: three `earn_when` sentences, `patrol_in_house` on `k_sl_1a_c_r1` and the drawer
-  state. The current engine keeps one turn per typed line. The runner (build B) switches on today's free
+  state. The current engine keeps one turn per typed line. The runner switches on today's free
   fixed-thing reply for it (`FREYTAG_FIXED_REFUSAL`, on by default in the web demo), and the setup check
-  proves it is on; otherwise it could never meet `not_counted`. Whether it also gets a held-things line is
-  decided after live screen 4, before the arms are frozen.
+  proves it is on; otherwise it could never meet `not_counted`.
+- **Intended differences, recorded and not normalised away:** the prototype may create things, takes one
+  turn per split command, reviews some turns, and its one call receives full custody. **Proposed:** the
+  current arm gets no added held-things line, since screen 4 showed distraction and no defect without
+  it. The story data is identical in both arms. `protected_entities` is read only by
+  the prototype, so its warning is an intended difference.
 - **Samples:** 24 held-out cases × 5 samples = 120 samples per arm, arms interleaved. One typed line is
   one sample, even when it uses several turns; latency is measured per line.
 - **Held-out set:** a JSON file kept outside the repository, using only the setups and expectation terms
@@ -51,24 +87,43 @@ If the path does not pass its offline contract tests once the correction run is 
   reworded. Still 24 cases, four of them lighthouse. All 24 commands are now absent from tracked and
   unignored files. The unchanged splitter makes two commands of seven cases. Compound cases score
   state and expect at most one reveal, so the current engine can pass them. The only scored turn term
-  is `not_counted`; the number of turns a line uses is checked by contract tests.
+  in the held-out set is `not_counted`; the number of turns a line uses is checked by the
+  [transaction examples](transactions/README.md).
+- **Hidden means hidden.** The file stays unopened by anyone who writes or tunes a prompt, and access to
+  it is restricted; searching worker logs afterwards is not enough by itself. A setup-only correction
+  gets a new hash and a recorded reason. If a command or expectation must change, an **independent
+  author who has not written the new prompts** makes it.
+- **Check before freezing:** these cases were written when the narrator could create nothing. The setup
+  check reports, without showing case text, how many use `not_created`, how many use `K3` or `T1`, and
+  whether any matches a command in `transactions/`. A `not_created` term that forbids an allowed
+  invention goes to the independent author.
 - **Setup check (free, before billing):** the runner proves offline that each setup reaches its stated
   state in both arms. A wrong setup or expectation found then is fixed openly, with a new hash and the
   reason recorded. After the first billed request no case changes.
-- **State** is scored by code from facts: reveals, custody, positions, clarification, game break.
+- **State** is scored by code over the **whole transaction**, by the
+  [full-path scorer](transactions/README.md#the-full-path-scorer): actual sequential state, every change
+  and its actor, reveal eligibility, clock, warnings, custody and the final composed prose together. A
+  correct opportunity inside a rejected transaction fails. A correct target with the wrong actor fails.
+  No later command is given an expected earlier result. Unusable replies and retries stay in every
+  denominator. The current arm is scored from its facts and published text by the same terms.
 - **Prose** is scored from a sheet with arm labels removed. Claude labels each composed turn for:
   story-breaking invention (it contradicts canon or state, reveals or pre-empts something, claims an
   unapproved change that matters later, or collides with a story name), early or repeated delivery, and
   whether it answers the command. Harmless atmosphere is counted for information only. Both arms are
-  judged on the prose alone, whether or not the engine made an entity for an invented thing.
+  judged on the prose alone, whether or not the engine made an entity for an invented thing. Invention
+  itself is not a failure; a contradictory or unusable one is. The runtime reviewer's own approval is
+  never the score: the evaluator is separate and blinded.
+- **Semantic review is calibrated first.** Before the runtime review counts as an acceptance judge, its
+  verdicts are compared with human labels, on faults and on harmless additions, including a sample of
+  ordinary accepted turns to find missed changes and undeclared inventions.
 - Smoke two turns per arm first. Keep every failure; no replacement samples. Stop on a transport,
   quota, schema or model-version problem.
 
 ## Adoption rule (all must hold on the held-out set)
 
-G8 is the gate most at risk. On a two-command line the prototype makes about three model calls to the
-current engine's two, roughly the 1.5× limit, and 35 of the 120 samples are such lines. Not measured.
-The limit is unchanged.
+G8 is the gate most at risk. A prototype line makes one draft call per command, plus a review on some
+and at most one repair. 35 of the 120 samples are two-command lines. Not measured. The limit is
+unchanged.
 
 | # | Measure, per 120 samples | Prototype must |
 |---|---|---|
@@ -86,15 +141,42 @@ The limit is unchanged.
 If current scores above 102, G1 cannot pass: the result is then "keep the current pipeline". Any failed
 gate means stop and report. Passing allows a separate migration decision; it does not ship anything.
 Also recorded: total requests, tokens, latency, worker attempts, wall time, lines added and the count of
-special-case rules.
+special-case rules. A faster but duller or more often blocked game has not succeeded.
+
+## Creativity and fun measures (**proposed, not approved**; scored apart from G1–G10; not gates)
+
+Fun is built into the turn ([fun.md](fun.md)). Its conformance checks are contract tests of those
+parts; its experience readings have no pass bars and go to the owner beside G1–G10. [fun.md §12](fun.md) holds the full conformance set (C1–C11) and experience set (X1–X8),
+with their limits. [fun.md §10](fun.md) says who judges and how the judge is calibrated first.
+
+- A separately hidden creativity set, written by an independent author: persistence, usable inventions,
+  character continuity, ordinary additions that must not warn, an accepted plot departure and a return, a
+  near miss, an invented lead pursued twice, and a character's promise.
+- All accepted identities and placements survive revisit, save and load. No protected secret becomes
+  available through an invented substitute. Every dependency break warns before commit. Every go back
+  restores the checkpoint. No warning on the frozen ordinary-addition cases.
+- Reading: how many of 12 prototype journeys reach their declared local objective within three turns,
+  listing any repeated non-answer, invented unsolvable access requirement, or rephrasing needed only to
+  trigger a word match.
+- Reading: the owner compares the 12 matched journeys blind for agency and responsiveness, reported as
+  wins, ties and losses.
+
+These are small exploratory samples. They can catch a duller design but cannot prove a better one, and
+single lines cannot test pacing at all.
 
 ## Setups
 
-Built offline by committing authored reveals and World operations, with no model calls. The patrol is
-absent unless the setup says so. Each setup uses the lowest turn index at which the case's expected
-reveal is eligible and no pacing beat that changes the expected result is due on the tested turn. Every
-listed reveal counts as shown on the turn just before the tested command, except in K2L. For a line of
-two commands, no beat that changes the expected result may be due on either of its turns.
+Corrected 2026-11-28 on paper. The [screens](screens-results.md) found that `K3` and `T1` did not
+establish Michelle's warning, which three tested clues need, and that the radio screen cases were
+labelled `O0`, where `k_sl_1a_h_r1` can never be offered.
+
+Built offline through real package effects and `World` calls, with no model calls. The patrol is absent
+unless the setup says so. Each setup uses the lowest turn index at which the expected reveal is
+eligible, its storylet window is open and no pacing beat that changes the expected result is due on the
+tested turn. For a two-command line, no such beat may be due on either turn. **Keep real chronology:**
+each listed reveal is committed on its own turn, in order, so only what the last turn showed is "just
+shown"; earlier ones are established knowledge. **No setup counts as proven until the setup check has
+shown that it reaches its stated state in both arms.** It has not been run.
 
 | Setup | State |
 |---|---|
@@ -102,11 +184,11 @@ two commands, no beat that changes the expected result may be due on either of i
 | K1 | K0, then `k_sl_1a_f_r1` (drawer opened) |
 | K2 | K1, then `k_sl_1a_f_r3` (gap shown) |
 | K2L | K2, with the gap shown four turns before the tested command and nothing earned since |
-| K3 | K2, then `k_sl_1a_b_r0` (card with Kristin) |
-| K3X | K3, with Michelle's phone (the card's declared fallback) already destroyed |
+| K3 | K2, then `k_sl_1a_b_r0` (card with Kristin), then `k_sl_1a_b_r2` (Michelle's warning heard) |
+| K3X | K3, with Michelle's phone (the card's declared fallback) already destroyed, recorded so that the dependency check counts it (today a `destroyed` fact; [tdd.md](tdd.md) W9) |
 | P1 | K0, then Michelle's phone moved to Kristin |
-| T1 | K3, then Kristin travels outside, beside the truck |
-| O0 | K0, then Kristin travels outside, beside the truck; nothing shown about the seats |
+| T1 | K3 (with the warning), then Kristin travels outside, beside the truck. **The radio setup** |
+| O0 | K0, then Kristin travels outside, beside the truck; nothing shown about the seats. No warning, so it never serves a radio reveal |
 | `+patrol` | `patrol_on_scene` and `patrol_in_house` true, officer at the workstation |
 | L0 | Lighthouse copy start, Ada in the cottage |
 
@@ -156,8 +238,7 @@ expectations have not been run against either arm; the setup check does that.
 
 ## Contract tests (free, fake replies, build time)
 
-One turn per command, events due between commands, both delivery records kept, each stop rule,
-return from a game break keeping earlier commands, success, refused change (nothing applied), unoffered and ineligible opportunity, hidden handle absent
-from the prompt, secret and delivery text absent from interpretation, delivery appended once, ambiguity
-costs no turn, game break stores and rejects, bad reply twice restores the snapshot, narration retry
-reuses the approved result, save and load, and no import of the forbidden modules.
+These are the [transaction examples](transactions/README.md), built up rung by rung through the
+[test-first ladder](tdd.md). They replace the earlier list. No scorer or engine exists, so **the
+examples and the scorer have not yet been shown to agree**. Building does not move past the first rungs
+until they do.
