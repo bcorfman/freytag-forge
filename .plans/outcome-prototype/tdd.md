@@ -1,12 +1,12 @@
 # Test-first ladder: prove each small feature before building on it
 
-Status (2026-11-28): **stopped at the owner's word** after the first two build tasks.
+Status (2026-11-28): resumed. E0 is fixed and proven. The scorer's first slice is built; E14 is **not** counted as proven.
 
 | Rung | State |
 |---|---|
 | E1 reply parsing | **proven** (`storygame/runtime/draft_reply.py`); 36 of its 38 tests are in the failing run saved before the code; 2 rows changed during the retry, and were checked afterwards: all 38 fail against an accept-all stand-in |
-| E0 turn record | tests pass; **not proven**: nested entries are position-only lists, not named fields that refuse unknown keys. Fix test-first before anything uses the record |
-| E14 scorer, first bad examples | not started |
+| E0 turn record | **proven** (`storygame/runtime/draft_record.py`): nested entries are named and refuse unknown keys and position-only forms. A cue needs only the ids its kind uses |
+| E14 scorer, first bad examples | built (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14). **Not proven**: the repository tests have no unspoiled twins ([plan](../new-game-plan.md#resume-here)) |
 | All other rungs | not started |
 
 Details: [the plan's Resume here](../new-game-plan.md#resume-here). Source: [new-game-plan.md](../new-game-plan.md).

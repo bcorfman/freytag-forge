@@ -2,9 +2,9 @@
 
 Status: **reconciled with the redesign** (2026-11-28, offline). The limits accepted by the owner
 earlier that day (budget, comparison against the current engine, adoption rule G1–G10) are unchanged.
-Everything marked **proposed** is not approved. Since then two standalone
+Everything marked **proposed** is not approved. Since then three standalone
 modules from step 1b have been built ([status](tdd.md)). Contract: [contract.md](contract.md). Fun reading:
-[fun.md](fun.md). Test-first ladder: [tdd.md](tdd.md). No engine or scorer is built; the only billed calls so far
+[fun.md](fun.md). Test-first ladder: [tdd.md](tdd.md). No engine is built and only the scorer's first slice; the only billed calls so far
 are the [screens](screens-results.md), under their own limit.
 
 ## Budget (not replenished)
@@ -40,7 +40,8 @@ Builds run on the ChatGPT subscription (Codex `gpt-5.6-luna`); no Workers AI cal
 | Build | Estimate | Actual |
 |---|---|---|
 | 1b round 1: E0 turn record and E1 reply parsing, two tasks side by side | 200–400k tokens, 10–25 minutes | 238k tokens, about 9 minutes; both passed on attempt 2 |
-| 1b round 2: the scorer's first bad examples | 150–300k tokens, 10–20 minutes | not started (owner: stop after round 1) |
+| 1b E0 fix: nested record entries become named fields, one task | 100–200k tokens, 5–15 minutes | 58k tokens, about 4 minutes; passed on attempt 1 |
+| 1b round 2: the scorer's first bad examples | 150–300k tokens, 10–20 minutes | 135k tokens, about 9 minutes; passed on attempt 1 (its tests lack the unspoiled twins; see [tdd.md](tdd.md)) |
 
 ### Forecast (**proposed, not approved**)
 
@@ -239,6 +240,6 @@ expectations have not been run against either arm; the setup check does that.
 ## Contract tests (free, fake replies, build time)
 
 These are the [transaction examples](transactions/README.md), built up rung by rung through the
-[test-first ladder](tdd.md). They replace the earlier list. No scorer or engine exists, so **the
-examples and the scorer have not yet been shown to agree**. Building does not move past the first rungs
+[test-first ladder](tdd.md). They replace the earlier list. Only the scorer's first slice exists, so **agreement
+covers only the terms it scores**, and its repository tests do not yet prove it ([plan](../new-game-plan.md#resume-here)). Building does not move past the first rungs
 until they do.
