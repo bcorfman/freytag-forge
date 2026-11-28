@@ -1,0 +1,35 @@
+== ITEM 3
+
+-- A: Claire found the gap, 4 turns ago | 'Look around the kitchen.'
+   - Claire closes the drawer and finds a gap.
+
+-- B: Delgado-rams-drawer beat only (Claire never opened or closed it) | 'Look around the kitchen.'
+   - Claire closes the drawer and finds a gap.
+
+   move outside ok: True
+
+-- C: same as A, Claire now outside | 'Look around.'
+   (nothing about: gap, initials, cjd)
+
+   scene now: 1B
+
+-- D1: next scene, unrelated command | 'Look around the park.'
+   (nothing about: gap, initials, cjd)
+
+-- D2: next scene, command names the drawer | 'Describe the drawer.'
+   (nothing about: gap, initials, cjd)
+
+-- E: before any clue (control) | 'Look around the kitchen.'
+   (nothing about: gap, initials, cjd)
+
+== ITEM 4: is the held phone in the narrator prompt?
+   move phone ok: True
+   'Search the kitchen for the work bag.': total chars=4317
+       - Right after your story, the game will add this: Claire makes herself breathe and look. Josephine's phone is still here - damaged a bit but still working. Her tablet and work bag are gone, and her chair is tipped over. Then she s
+      same command with phone NOT held: total chars=4383
+   "Read the messages on Josephine's phone.": total chars=4213
+       - Right after your story, the game will add this: Claire enters Josephine's passcode, the one she has known for years, and the phone opens on a single text from Josephine, sent at 4:07am: "Come to the house. Don't call."
+       - Read the messages on Josephine's phone.
+      same command with phone NOT held: total chars=4279
+   World.contents(claire) at P1: ["Josephine's phone"]
+   World.contents(claire) with card+phone: ["Josephine's memory card", "Josephine's phone"]
