@@ -1,0 +1,25 @@
+{
+  "run_name": "phone-drawer-fix",
+  "workdir": "/home/bcorfman/dev/ringer-work/phone-drawer/genre",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-forge",
+  "tasks": [
+    {
+      "key": "synthetic-genre-tests",
+      "task_type": "code-fix",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=low"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 600,
+      "check_timeout_s": 200,
+      "spec": "You are a test engineer. Your current directory (pwd) is a detached git worktree. Work only here. NEVER git commit, never call a model, never use the network, never run `uv`, never pass --cov, never touch any other checkout.\n\nSETUP. Run `[ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv`, then `git apply /home/bcorfman/dev/ringer-work/phone-drawer/out/cue.patch`. That patch is already reviewed and accepted.\n\nTASK. You may edit ONLY tests/test_recent_cue_unit.py. The patch added three tests: test_shared_character_possessive_name_returns_empty, test_shared_subject_pronoun_returns_empty and test_shared_descriptive_word_still_returns_owner. Their synthetic packages reuse names from the real story. The point of a synthetic package is to prove the engine works for a DIFFERENT genre. Rewrite only those three tests as a small fantasy setting: protagonist id \"bryn\"; characters Bryn, and Orla Vale (aliases \"Orla\", \"the ferrywoman\"); items \"brass lantern\" and \"satchel\". Share one small helper that builds the state from an evidence sentence, to remove the copied setup. Required cases, each asserting the exact result:\n1. evidence \"Orla's lantern flickers as she hums a tide song.\" (owner: the lantern): \"Find Orla's satchel.\" returns \"\" (shared character possessive name).\n2. same evidence: \"Ask what she wants.\" returns \"\" (shared subject pronoun only; this must use a natural command in which the pronoun is the only shared word).\n3. same evidence: \"Follow the tide.\" returns \"brass lantern\" (shared descriptive word still works).\nKeep the three test names. Change nothing else in the file.\n\nRUN. `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp timeout 120 .venv/bin/python -m pytest -q -p no:cacheprovider -n 4 -m \"\" tests/test_recent_cue_unit.py tests/test_recent_cue_reference.py`. Run ONLY those two files; do NOT run the full test suite. Budget: under 60 seconds. Then `.venv/bin/python -m ruff format tests/test_recent_cue_unit.py` and `.venv/bin/python -m ruff check tests/test_recent_cue_unit.py`. Leave changes uncommitted and write a short NOTES.txt.\n",
+      "check": "set -e\nOUT=/home/bcorfman/dev/ringer-work/phone-drawer/out\nCHECKS=/home/bcorfman/dev/ringer-work/phone-drawer/checks\nmkdir -p \"$OUT\"\n[ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv\ngit reset -q\ngit add -A\ngit reset -q -- NOTES.txt .serena .venv 2>/dev/null || true\nbad=$(git diff --cached --name-only | grep -vE '^(storygame/runtime/recent_cue\\.py|tests/test_recent_cue_unit\\.py|tests/test_recent_cue_reference\\.py)$' || true)\n[ -z \"$bad\" ] || { echo \"files outside ownership staged: $bad\"; exit 1; }\ncmp storygame/runtime/recent_cue.py \"$CHECKS/recent_cue.py\" || { echo \"engine file differs from the accepted version\"; exit 1; }\ncmp tests/test_recent_cue_reference.py \"$CHECKS/test_recent_cue_reference.py\" || { echo \"reference test differs from the accepted version\"; exit 1; }\n.venv/bin/python - <<'PY'\nimport ast\nsrc = open(\"tests/test_recent_cue_unit.py\").read()\ntree = ast.parse(src)\nfns = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}\nnames = [\"test_shared_character_possessive_name_returns_empty\", \"test_shared_subject_pronoun_returns_empty\", \"test_shared_descriptive_word_still_returns_owner\"]\nfor name in names:\n    assert name in fns, \"missing \" + name\n    body = ast.get_source_segment(src, fns[name])\n    assert not any(w in body.lower() for w in (\"michelle\", \"kristin\", \"drawer\", \"phone\")), name + \" still uses real-story words\"\nassert \"Orla\" in src and \"brass lantern\" in src, \"fantasy setting missing\"\nPY\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\nstart=$(date +%s)\ntimeout 120 .venv/bin/python -m pytest -q -p no:cacheprovider -n 4 -m \"\" tests/test_recent_cue_unit.py tests/test_recent_cue_reference.py > \"$OUT/genre-pytest.txt\" 2>&1 || { tail -30 \"$OUT/genre-pytest.txt\"; exit 1; }\necho \"wall time $(( $(date +%s) - start ))s\"; tail -1 \"$OUT/genre-pytest.txt\"\n.venv/bin/python -m ruff check tests/test_recent_cue_unit.py\n.venv/bin/python -m ruff format --check tests/test_recent_cue_unit.py\ncp tests/test_recent_cue_unit.py \"$OUT/test_recent_cue_unit.final.py\"\n",
+      "verified": "The synthetic cue tests use a fantasy setting and the two cue test files pass."
+    }
+  ]
+}

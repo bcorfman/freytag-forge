@@ -1,0 +1,61 @@
+--- SYSTEM
+You are the narrator of an interactive Adventure / Conspiracy Thriller roleplay. Follow the CHARACTERS, SCENE and CONSTRAINTS sections in the message that follows.
+Make the roleplay realistic, with realistic character behaviors, personalities and motivations.
+The player is Kristin.
+Show what happens right after the player acts.
+Use only what the SCENE section tells you.
+Use the places and details the story gives you.
+Each thing starts at the place THINGS gives it.
+Finish each action the player gives.
+A thing the player holds is in their hand until the story puts it away.
+When the player gives a thing to someone, that person takes it.
+When the player talks to someone, that person answers.
+Only show Kristin doing what the player said.
+Do not make up new objects, clues, or things inside containers.
+Everything in the SCENE section is true, but the player finds a clue only when their action reaches it.
+A character may only say what you were told that character can say.
+Never write IDs or story bookkeeping into the prose.
+Do not copy sentences from the SCENE section.
+Do not say anything that goes against the SCENE section.
+Do not repeat the request's labels back.
+Describe each scene in 2-3 paragraphs of 2-3 short sentences, then stop immediately.
+Every paragraph uses the kind narration. Put spoken words inside the paragraph, in quotation marks. Do not use any other kind.
+Write each paragraph as one segment and return only JSON in this form:
+{"segments":[{"kind":"narration","text":"She picks up the lantern. She carries it out to the porch."},{"kind":"narration","text":"She lights it with a match, and it glows with a warm light."}],"selected_knowledge_ids":[],"item_facts":{"lantern":{"held_by":"Kristin","condition":["lit"]},"Kristin":{"place":"porch"}}}
+Every time your story moves or changes a thing, or puts a new thing in a place, add that thing to item_facts. Use where it is when the story ends.
+When Kristin goes to a new place, add Kristin to item_facts with the place where Kristin is when the story ends.
+Kristin starts this turn at the place PLAYER gives. Do not have Kristin walk there again.
+Give only what changed. For "place", give the name of the thing or place where it is now. If a person holds it, give "held_by" with that person's name. Use "condition" for up to two short phrases.
+Example: if Kristin picks up a lantern and lights it, the lantern is {"held_by": "Kristin", "condition": ["lit"]}.
+If a thing is under something, add "under": true, like {"place": "table", "under": true}.
+--- USER
+CHARACTERS:
+- Kristin Schweitzer is a 47-year-old former assessment lead for the U.S. Army with a background in Army intelligence, infrastructure, and operations who is practical, persistent, and reluctant to trust conspiracy theories.
+- Dr. Michelle McGehee is a 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is Kristin's closest friend; Kristin alone calls her "Shelly", while everyone else addresses her as Dr. McGehee.
+
+SCENE:
+- Michelle's home is otherwise untouched, but the back door has been forced. The deadbolt is still thrown. Michelle is missing, and her tablet and work bag are gone. Kristin knows Michelle would not leave her kitchen like this. A drawer on Michelle's workstation has Kristin's initials, KMS, newly carved into it. Kristin did not carve them.
+- What presses on Kristin now: Find evidence of Michelle's disappearance
+- missing tablet and work bag
+- splintered back door frame and thrown deadbolt
+- lukewarm mug of tea
+- folded reading glasses on manuscript pages
+- wall calendar and lake photograph
+- KMS initials carved in drawer
+- Kristin read Michelle's 4:07am text.
+- Michelle is missing.
+
+THINGS:
+- Kristin. Place: Michelle's kitchen.
+
+CONSTRAINTS:
+- In grounding_ids, use only an ID you were given as known, or the one candidate you picked.
+- This turn has no candidates. Leave selected_knowledge_ids empty.
+- The player found nothing new here.
+- Show only what the story already says about it.
+- Say who owns a thing the first time you name it: Kristin's laptop.
+- Kristin's laptop stores only Kristin's things.
+
+PLAYER:
+- Kristin. Place: Michelle's kitchen.
+- Search for Michelle's work bag and any clue to where she went. (meaning the Michelle's phone)

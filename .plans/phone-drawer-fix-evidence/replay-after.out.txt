@@ -1,0 +1,9 @@
+phone 200 
+   [narration] Kristin bends down to examine Michelle's phone, which lies on the kitchen floor. The screen is dark, but it looks undamaged, and she wonders what might be on it. She picks up Michelle's phone, feeling a sense of trepidation about what she might find.
+   [narration] Kristin enters Michelle's passcode, the one she has known for years, and the phone opens on a single text from Michelle, sent at 4:07am: "Come to the house. Don't call."
+   phone: {'place': 'Kristin Schweitzer', 'held_by': 'Kristin Schweitzer'}
+bag 200 
+   [narration] Kristin looks around Michelle's kitchen for her work bag, but it's nowhere to be seen.
+   [narration] Kristin's initials, KMS, are newly carved into a drawer of Michelle's workstation. Kristin did not carve them.
+   phone: {'place': 'Kristin Schweitzer', 'held_by': 'Kristin Schweitzer'}
+requests: [('phone', 'jev'), ('phone', 'model'), ('phone', 'model'), ('bag', 'model'), ('bag', 'jev'), ('bag', 'model')]

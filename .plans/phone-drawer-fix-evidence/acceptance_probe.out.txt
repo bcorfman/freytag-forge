@@ -1,0 +1,11 @@
+ok   recorded bag command: got '', want ''
+ok   name only: got '', want ''
+ok   shared pronoun only: got '', want ''
+ok   descriptive word still works: got "Michelle's phone", want "Michelle's phone"
+ok   explicit owner already named: got '', want ''
+ok   gap follow-up: got 'drawer', want 'drawer'
+ok   synthetic possessive name: got '', want ''
+ok   synthetic plain name vs possessive: got '', want ''
+ok   synthetic alias role word: got '', want ''
+ok   synthetic pronoun: got '', want ''
+ok   synthetic descriptive word: got 'brass lantern', want 'brass lantern'

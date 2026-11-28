@@ -1,0 +1,6 @@
+clue shown=True | '- Search beneath KMS. (meaning the drawer)'                   reveals=('k_sl_1a_b_r0',) card_taken=True
+clue shown=True | '- Do not open the back door. (meaning the drawer)'            reveals=() card_taken=False
+clue shown=True | '- Ask what Walt did. (meaning the drawer)'                    reveals=() card_taken=False
+clue shown=True | '- Do not leave. (meaning the drawer)'                         reveals=() card_taken=False
+clue shown=True | '- Ask if she did it. (meaning the drawer)'                    reveals=() card_taken=False
+clue shown=True | '- Search the kitchen.'                                        reveals=('k_sl_1a_a_r1',) card_taken=False
