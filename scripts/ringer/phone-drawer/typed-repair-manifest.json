@@ -1,0 +1,25 @@
+{
+ "run_name": "phone-drawer-typed-reference",
+ "workdir": "/home/bcorfman/dev/ringer-work/phone-drawer/typed-repair/wiring",
+ "max_parallel": 1,
+ "worktrees": true,
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "tasks": [
+  {
+   "key": "reference-repair",
+   "task_type": "code-fix",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "engine_args": [
+    "-c",
+    "model_reasoning_effort=medium"
+   ],
+   "max_attempts": 2,
+   "timeout_s": 1200,
+   "check_timeout_s": 720,
+   "verified": "The eight full-suite failures pass with no assertion loosened; eight planted reference defects are still caught.",
+   "check": "sh /home/bcorfman/dev/ringer-work/phone-drawer/grader/check_repair.sh",
+   "spec": "You are an engine engineer. Your current working directory (pwd) is a detached git worktree of a Python 3.12 story-game engine. Edit files here directly. NEVER run git add or git commit, never call a model, never use the network, never run `uv`, never pass --cov, and never touch any checkout other than your current directory.\n\nSETUP (first): `sh /home/bcorfman/dev/ringer-work/phone-drawer/typed-repair/inputs/setup.sh`. It applies accepted, uncommitted work. Do not revert any of it. Run every Python command as `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp .venv/bin/python ...`.\n\nYou may edit ONLY: storygame/runtime/engine.py, tests/test_1a_pacing_timeline.py, tests/test_2a_supervisor_impatience.py, tests/test_scene_2a_grounding.py, tests/test_trailing_pacing_events.py.\n\nEight tests fail after a recent change. There are exactly two causes.\n\nCAUSE 1 (engine bug, 1 test): tests/test_runtime_capture.py::test_provider_gets_typed_command_not_added_steps. In RuntimeEngine._turn_active the reference-handling branch for a capture reads `self.capture.provider`, but a capture object is not required to have a `provider` attribute. Fix it with the smallest story-agnostic guard: when the capture has no provider, skip the capture-provider reference handling without error. Check every other new `capture.provider` access in engine.py too. Behaviour for captures that do have a provider must not change. Do not edit the failing test.\n\nCAUSE 2 (stale test fakes, 7 tests). The change is intended: a CloudflareTurnProvider used WITHOUT a world capture now sends one extra model request, before the narrator request, whenever the previous turn showed a clue. That request's user text contains \"\\nTARGETS:\\n\" and it asks only which thing a command refers to; it is not a narrator request. The fakes in the four test files treat every transport request as a narrator request, so they consume a scripted narrator reply or record the wrong request. Update only the fakes: for a request whose user text contains \"\\nTARGETS:\\n\", return a reply whose \"narration\" value is the JSON string {\"reference\": {\"status\": \"none\"}}, WITHOUT consuming a scripted narrator reply and WITHOUT recording an observation. All other requests behave as before. Do NOT remove, rewrite or loosen any existing assert line, do not change list indexes in assertions, and do not add skip, xfail, nightly, slow or heavy marks. The existing assertions must pass as written. If one does not after the fake is corrected, that is a real engine fault: report it in NOTES.txt with the output and do not work around it.\n\nVERIFY: run tests/test_1a_pacing_timeline.py tests/test_2a_supervisor_impatience.py tests/test_scene_2a_grounding.py tests/test_runtime_capture.py tests/test_trailing_pacing_events.py tests/test_recent_cue_unit.py tests/test_recent_cue_reference.py tests/test_reference_binding.py tests/test_reference_clarification.py tests/test_web_demo_clarification.py tests/test_1a_drawer_words.py with `-q -p no:cacheprovider -n 4 -m \"\"`, plus ruff check and ruff format --check on the files you touched. Do not run the whole suite. Write NOTES.txt at the worktree root: files changed, what you changed and why, commands and results, and anything you could not do.\n"
+  }
+ ]
+}
