@@ -40,7 +40,16 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.hedged_request import HedgedResult, configured_hedge_delay, hedged_call
 from storygame.runtime.knowledge import KnowledgeProjector, RevealCandidate, TurnKnowledgeContext
 from storygame.runtime.narration_json import escape_stray_quotes, extract_json_object
-from storygame.runtime.recent_cue import named_entity_ids, recent_cue_referent_text
+from storygame.runtime.recent_cue import named_entity_ids
+from storygame.runtime.reference_binding import (
+    REFERENCE_RULES,
+    ReferenceDecision,
+    build_reference_request,
+    reference_prompt_section,
+    resolved_referent,
+    unresolved_reference,
+    validate_reference_reply,
+)
 from storygame.runtime.reference_resolution import resolved_reference_names
 from storygame.runtime.reveal_eligibility import together_or_unplaced
 from storygame.runtime.state import RuntimeState
@@ -334,6 +343,7 @@ class CloudflareTurnProvider:
         projector: KnowledgeProjector | None = None,
         prompt_variant: Mapping[str, object] | None = None,
         semantic_ask: Callable[[object, object], dict | None] | None = None,
+        reference_ask: Callable[[dict], object] | None = None,
     ) -> None:
         self.worker_url = worker_url
         self.token = token
@@ -350,6 +360,8 @@ class CloudflareTurnProvider:
         self.prompt_candidate_ids: tuple[str, ...] = ()
         self._example_player_input = ""
         self.recent_cue_referent_owner: str | None = None
+        self.turn_reference: ReferenceDecision | None = None
+        self.turn_reference_request = None
         self.prompt_variant = prompt_variant
         self.request_count = 0
         self.recovery_count = 0
@@ -360,6 +372,7 @@ class CloudflareTurnProvider:
         self.last_item_facts_hedge: HedgedResult[object] | None = None
         self.reply_keys_dropped: dict[str, int] = {}
         self.semantic_ask = semantic_ask
+        self.reference_ask = reference_ask or self._request_item_facts
         self.semantic_fallback_calls = 0
         self.contract_shadow_calls = 0
         self._rejection_note: str | None = None
@@ -449,6 +462,35 @@ class CloudflareTurnProvider:
 
         self._turn_request_count = None
         self._turn_item_facts_request_count = None
+
+    def resolve_turn_reference(self, command: str) -> ReferenceDecision:
+        request = build_reference_request(self.state, command) if command.strip() else None
+        self.turn_reference_request = request
+        if request is None:
+            decision = unresolved_reference(self.state, command)
+            self.turn_reference = decision
+            return decision
+        payload = {
+            "system": "Return JSON only. COMMAND is the player's command. " + REFERENCE_RULES,
+            "user": f"COMMAND:\n- {command}\n\n{reference_prompt_section(request)}",
+            "max_tokens": 512,
+            "response_format": {"type": "json_object"},
+        }
+        try:
+            reply = self.reference_ask(payload)
+        except NarrationProviderError as error:
+            if error.error_code == "ITEM_FACTS_REQUEST_BUDGET_EXHAUSTED":
+                raise
+            decision = unresolved_reference(self.state, command, "transport")
+        except Exception:
+            decision = unresolved_reference(self.state, command, "transport")
+        else:
+            if not isinstance(reply, dict):
+                decision = unresolved_reference(self.state, command, "malformed")
+            else:
+                decision = validate_reference_reply(request, reply.get("reference"))
+        self.turn_reference = decision
+        return decision
 
     def request_budget_remaining(self) -> int:
         """Return the number of inference sends still allowed in this turn."""
@@ -552,7 +594,7 @@ class CloudflareTurnProvider:
     def _evidence_input(self, player_input: str) -> str:
         scoped_input = negation_scoped_command(player_input)
         reference_names = resolved_reference_names(self.state, player_input)
-        owner = recent_cue_referent_text(self.state, player_input)
+        owner = resolved_referent(self.state, player_input, self.turn_reference)
         appended = [*reference_names]
         if owner and owner.casefold() not in {name.casefold() for name in appended}:
             appended.append(owner)

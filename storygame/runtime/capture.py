@@ -178,6 +178,8 @@ class WorldCapture:
         self._turn_origin: tuple[str | None, str] | None = None
 
     def before_turn(self, command: str) -> dict[str, Any]:
+        self.provider.turn_reference = None
+        self.provider.turn_reference_request = None
         self.provider.pickup_ids = frozenset()
         self._pending_preview = None
         self._pending_preview_scene_state = False

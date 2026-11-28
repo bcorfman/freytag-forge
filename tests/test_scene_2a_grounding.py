@@ -157,10 +157,14 @@ def test_warning_the_supervisor_earns_corridor_access_by_handoff(monkeypatch: py
             },
         ]
     )
-    monkeypatch.setattr(
-        "storygame.runtime.cloudflare.urlopen",
-        lambda *_args, **_kwargs: _Response({"narration": json.dumps(next(narrations))}),
-    )
+
+    def open_request(request, **_kwargs: object) -> _Response:
+        payload = json.loads(request.data)
+        if "\nTARGETS:\n" in payload.get("user", ""):
+            return _Response({"narration": '{"reference": {"status": "none"}}'})
+        return _Response({"narration": json.dumps(next(narrations))})
+
+    monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
 
     engine = RuntimeEngine(state, provider)

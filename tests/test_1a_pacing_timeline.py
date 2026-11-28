@@ -39,7 +39,9 @@ def test_scene_1a_clock_delivers_trailing_patrol_timeline(monkeypatch) -> None:
     state = RuntimeState.bootstrap(PACKAGE)
 
     def open_request(request, **_kwargs: object) -> _Response:
-        del request
+        payload = json.loads(request.data)
+        if "\nTARGETS:\n" in payload.get("user", ""):
+            return _Response({"narration": '{"reference": {"status": "none"}}'})
         parents_at_narrator_request.append(world_for(PACKAGE, state.facts).parent("patrol_officer"))
         return _Response({"narration": '{"segments":[{"kind":"narration","text":"The house remains quiet."}]}'})
 

@@ -3,7 +3,7 @@ scene: 1A
 location: castillo_home
 objective: Find evidence of Josephine's disappearance
 freytag_phase: exposition
-situation: Josephine's home is otherwise untouched, but the back door has been forced. The deadbolt is still thrown. Josephine is missing, and her tablet and work bag are gone. Claire knows Josephine would not leave her kitchen like this. A drawer on Josephine's workstation has Claire's initials, CJD, newly carved into it. Claire did not carve them.
+situation: Josephine's home is otherwise untouched, but the back door has been forced. The deadbolt is still thrown. Josephine is missing, and her tablet and work bag are gone. Claire knows Josephine would not leave her kitchen like this.
 pressure: Find evidence of Josephine's disappearance
 turns:
   min: 13
@@ -94,7 +94,6 @@ outline:
   - lukewarm mug of tea
   - folded reading glasses on manuscript pages
   - wall calendar and lake photograph
-  - CJD initials carved in drawer
   prose: 'Claire reaches Josephine''s neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Claire takes in the room at a glance on arrival but is too frantic to read it yet. A few turns in, once she steadies herself, she reads the back door properly. Josephine is missing, but the house does not read as a burglary. It reads as a person''s last hour:
 
 
@@ -218,7 +217,7 @@ facts:
       source_kind: message
       source_entity: josephine
       fallback_text: Claire recovers Josephine's memory card from beneath the drawer and reads the files on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
-      cue_text: Claire's initials, CJD, are carved into a drawer of Josephine's workstation.
+      cue_text: Claire's initials, CJD, are newly carved into a drawer of Josephine's workstation. Claire did not carve them.
       costs:
         memory_card_recovered: true
   josephine_warning_known:
