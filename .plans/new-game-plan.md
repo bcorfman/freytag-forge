@@ -30,7 +30,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 5. Evaluate once | not started |
 | Moving players over | not started; needs a separate approval |
 
-Not covered by any step: travel in the new turn, and building the model's request. The new turn path is off for players.
+Not covered by any approved step: travel in the new turn ([designed](outcome-prototype/travel.md), not approved), and building the model's request. The new turn path is off for players.
 
 ## 1. What the screens actually establish
 
@@ -532,13 +532,23 @@ Building the check also showed that the 3a rule treated an actor **under** a clo
 
 **Test cleanup (owner asked, 2026-11-29; not started).** 5,928 tests are collected, against 2,423 after the [consolidation](test-suite-consolidation-plan.md)'s first batch (2026-10-23). By what their files import: 400 test the new turn; 1,892 are in files that import a module to be removed at cut-over (an import does not show that they test only it); about 1,300 test factory, build scripts, the bench, or no project module. 62 files naming `scripts/ringer` hold 499 tests. Nothing here is verified as safe to delete.
 
-**Travel (answered the owner 2026-11-29; the test step is proposed, not approved).** Designed in the [contract](outcome-prototype/contract.md#changes) (a reported `move` of a character, committed by today's travel code), not built, and no step owns it: my miss. Replace today's verb matcher (`match_traversal_command`) with the reported move; reuse `resolve_traversal` and the route consequences inside the draft turn. To settle: how authored arrival text sits with draft prose (my proposal: departure from the model, arrival text appended verbatim, untested); free fixed reply or repair for a blocked route; non-player travel (`follow_connection` moves only the protagonist); order tests for "open, then go through". **Not checked:** `follow_connection` uses `World.place`, while `World.move` carries recorded companions, which may clash with "nobody travels without being named". Proposed as its own step after E3 and before a real model.
+**Travel (designed 2026-11-29 by Opus, proposed, not approved; [travel.md](outcome-prototype/travel.md)).** The open feel and smooth scene changes come from narrated moves and authored bridge and entry text, not from declared routes. The story has two routes; the design reports that since they were added only a scripted "Go outside." has used them (14 of 1,284 recorded turns). So travel is a `move` to any place in the scene's ground or through an open route, committed with `World.move`. Companions follow as engine-added moves, and walking up to something is not a move. A later scene's place is never listed, and a move to it is repaired into an in-story answer with a lead. Scene changes stay as they are. The contract's "existing traversal commit" is to be dropped: `follow_connection` uses `World.place`, which leaves companions behind (checked in code). Steps: TW (`World`) beside round 27; TR1 after E3 3b; TR2 after E9 and E10b; TR3 in step 3; all before M1. Guess: 290k to 550k Codex tokens, likely over, and probably not inside what is left with the rest of step 2. Open owner questions: early travel, the 3B and 3C exits, characters who walk off.
 
 **Left alone from round 26:** `containers_to_open_for_move` works out "the actor is inside" itself instead of reusing `_closed_containers_surrounding`, which `World.move` uses. The two agree today; fold them together with the older `containers_to_open` duplication in the next `World` task.
 
 Round 27's check must be run both ways before launch: pass on a throwaway version, fail on the unchanged tree for the stated reasons.
 
 **Owner, 2026-11-29: "yes to decisions 1 and 2 also".** (1) List the finished experiments for approval, earlier plans included; a Ringer worker then deletes only what is approved: [candidates](test-cleanup-candidates.md), **not yet approved**. (2) Round 27 may go past the E3 stop. Travel: the owner asked for an Opus design that keeps today's open-world feel and the smooth flow between scenes (in progress).
+
+**Slow tests, measured 2026-11-29 (owner asked; trials only, no file changed).** Full suite today 326 s (16 threads). 519 tests of 1 s or more hold 80% of summed test time.
+
+| Trial | Result |
+|---|---|
+| Story reader (`story_source/reader.py`) on `yaml.CSafeLoader` (installed) instead of the pure-Python loader | full suite **208 s**, 5902 passed, 26 skipped. Same output on the valid story; on 9 broken files, 6 differ in message wording (the examples show the same line and column) |
+| Same, plus skipping the real carry matrix, which three `free_gates` tests run by omitting `"carry_matrix": False` | full suite **200 s**; that file alone 68 s to 18 s |
+| Cache `World` name matching | 20 s to 17 s on the audit tests: not worth it alone |
+
+Largest left (untried): the prompt-snapshot round trip, 74 s under the full run (18 capture subprocesses); the CLI beat-position test over every scene, 47 s; `audit_budget` determinism, 24 s. **Neither fix is built or approved.**
 
 **Open:** travel is refused (`travel_not_built`) and no rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9.
 
