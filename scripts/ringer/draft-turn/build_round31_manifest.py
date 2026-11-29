@@ -125,6 +125,7 @@ MANIFEST = {
     ],
 }
 
-out = Path(__file__).with_name("round31-manifest.json")
-out.write_text(json.dumps(MANIFEST, indent=2) + "\n")
-print(out)
+if __name__ == "__main__":
+    out = Path(__file__).with_name("round31-manifest.json")
+    out.write_text(json.dumps(MANIFEST, indent=2) + "\n")
+    print(out)
