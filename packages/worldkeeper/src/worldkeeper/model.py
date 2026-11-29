@@ -989,7 +989,10 @@ class World(IncidentalWorldMixin):
             return None
         if actor_id == target_id:
             return True, frozenset(), frozenset()
-        if self.status(target_id) == "missing":
+        if any(
+            candidate != actor_id and self.status(candidate) == "missing"
+            for candidate in (target_id, *self.chain(target_id))
+        ):
             return None
         if any(
             candidate != actor_id and self.is_hidden(candidate) for candidate in (target_id, *self.chain(target_id))
@@ -1042,6 +1045,46 @@ class World(IncidentalWorldMixin):
                 if container_id in blocked and container_id not in ordered:
                     ordered.append(container_id)
         return tuple(ordered) if set(ordered) == blocked else None
+
+    def _closed_containers_surrounding(self, entity_id):
+        return {self.parent(current) for current in (entity_id, *self.chain(entity_id)) if self._closed_in(current)}
+
+    def containers_to_open_for_move(self, actor_id, thing_id, parent_id, *, under=False):
+        """Return closed containers that must be opened before a move."""
+        thing_openings = self.containers_to_open(actor_id, thing_id)
+        destination_openings = self.containers_to_open(actor_id, parent_id)
+        if thing_openings is None or destination_openings is None:
+            return None
+
+        ordered = list(dict.fromkeys((*thing_openings, *destination_openings)))
+        relation = self._relation(parent_id, under)
+        actor_inside = any(
+            self.parent(current) == parent_id and self.relation(current) == "in"
+            for current in (actor_id, *self.chain(actor_id))
+        )
+        if (
+            relation == "in"
+            and parent_id not in ordered
+            and self.is_openable(parent_id)
+            and self.axis_values(parent_id).get("open") == "closed"
+            and parent_id != actor_id
+            and not actor_inside
+        ):
+            ordered.append(parent_id)
+
+        changed = True
+        while changed:
+            changed = False
+            for index, inner in enumerate(ordered):
+                for outer_index in range(index + 1, len(ordered)):
+                    outer = ordered[outer_index]
+                    if outer in self.chain(inner):
+                        ordered[index], ordered[outer_index] = outer, inner
+                        changed = True
+                        break
+                if changed:
+                    break
+        return tuple(ordered)
 
     def given_with(self, entity_id):
         """Return visible direct contents of containers and supporters."""
@@ -1257,7 +1300,7 @@ class World(IncidentalWorldMixin):
         new_relation = self._relation(parent_id, under)
         skipped = ()
         if by is not None and by != entity_id:
-            skipped = {self.parent(current) for current in (by, *self.chain(by)) if self._closed_in(current)}
+            skipped = self._closed_containers_surrounding(by)
         if self._is_a(entity_id, "character"):
             self._move_companions(entity_id, old_parent, parent_id)
         self._write_placement(entity_id, parent_id, new_relation)
@@ -1406,18 +1449,29 @@ class World(IncidentalWorldMixin):
                 unavailable.add(entity_id)
         return frozenset(unavailable)
 
+    def axis_for_value(self, entity_id, value) -> tuple[str, str] | None:
+        """Return the axis and pole named by a text value, if declared."""
+        if not self.exists(entity_id) or not isinstance(value, str):
+            return None
+        query = value.strip().casefold()
+        for axis in self._axes(entity_id):
+            for pole in axis["poles"]:
+                if pole.casefold() == query:
+                    return axis["name"], pole
+            for alias, pole in axis["aliases"].items():
+                if alias.casefold() == query:
+                    return axis["name"], pole
+        return None
+
     def set_axis(self, entity_id, value):
         """Set one axis pole while preserving all other axes."""
         if not self.exists(entity_id):
             return self._bad("unknown entity")
-        query = value.strip().lower()
-        for axis in self._axes(entity_id):
-            pole = next((candidate for candidate in axis["poles"] if candidate.lower() == query), None) or next(
-                (mapped for alias, mapped in axis["aliases"].items() if alias.lower() == query), None
-            )
-            if pole:
-                self._replace_axis(entity_id, axis["name"], pole)
-                return OpResult(True, id=entity_id)
+        match = self.axis_for_value(entity_id, value)
+        if match:
+            axis_name, pole = match
+            self._replace_axis(entity_id, axis_name, pole)
+            return OpResult(True, id=entity_id)
         return self._bad("value does not match an axis")
 
     def set_conditions(self, entity_id, phrases):

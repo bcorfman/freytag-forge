@@ -28,28 +28,6 @@ def _bound(state: RuntimeState, name: str, field: str, index: int):
     return binding.entity_id, None
 
 
-def _axis_for(world, entity_id: str, value: str) -> tuple[str | None, str | None]:
-    lowered = value.casefold()
-    for definition in world.axis_definitions(entity_id):
-        if any(pole.casefold() == lowered for pole in definition["poles"]):
-            return definition["name"], next(pole for pole in definition["poles"] if pole.casefold() == lowered)
-        for alias, pole in definition["aliases"].items():
-            if alias.casefold() == lowered:
-                return definition["name"], pole
-    return None, None
-
-
-def _closed_destination(world, by: str, thing: str, to: str, under: bool) -> bool:
-    return (
-        not under
-        and world.is_openable(to)
-        and world.axis_values(to).get("open") == "closed"
-        and by != to
-        and not world.contains(to, by)
-        and world.parent(thing) != to
-    )
-
-
 def _apply_one(state: RuntimeState, change: Change, index: int) -> tuple[dict | None, dict | None]:
     world = world_for(state.package, state.facts)
     thing, refusal = _bound(state, change.thing, "thing", index)
@@ -71,11 +49,13 @@ def _apply_one(state: RuntimeState, change: Change, index: int) -> tuple[dict | 
         return None, _refusal(7, "travel_not_built", [f"changes.{index}"])
 
     targets = (thing, to) if to is not None else (thing,)
-    openings = [world.containers_to_open(by, target) for target in targets]
-    if any(opening is None for opening in openings):
+    if change.op == "move":
+        openings = world.containers_to_open_for_move(by, thing, to, under=bool(change.under))
+    else:
+        openings = world.containers_to_open(by, thing)
+    if openings is None:
         return None, _refusal(7, "out_of_reach", [f"changes.{index}"])
-    closed = change.op == "move" and _closed_destination(world, by, thing, to, bool(change.under))
-    if closed or any(opening for opening in openings):
+    if openings:
         code = "opening_not_built" if by == state.package.world.protagonist_id else "container_closed"
         return None, _refusal(7, code, [f"changes.{index}"])
     if any(not world.can_reach(by, target).ok for target in targets):
@@ -96,7 +76,8 @@ def _apply_one(state: RuntimeState, change: Change, index: int) -> tuple[dict | 
             "previous_under": previous_relation == "under",
         }, None
     if change.op == "state":
-        axis, _ = _axis_for(world, thing, change.value or "")
+        match = world.axis_for_value(thing, change.value or "")
+        axis = match[0] if match else None
         previous = world.axis_values(thing).get(axis) if axis else None
         result = world.set_axis(thing, change.value or "")
         if not result.ok:
