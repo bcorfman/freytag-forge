@@ -7,8 +7,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-import yaml
-
+from storygame import fast_yaml
 from storygame.story_source.yamlio import dumps_document, load_document
 
 
@@ -29,7 +28,7 @@ def _paths(root: Path, scene: str | None) -> list[Path]:
 
 
 def _values_equal(old_text: str, new_text: str) -> bool:
-    return yaml.safe_load(old_text) == yaml.safe_load(new_text)
+    return fast_yaml.load(old_text) == fast_yaml.load(new_text)
 
 
 def _format_path(path: Path, root: Path) -> str:
@@ -41,11 +40,22 @@ def _format_paths(paths: list[Path], root: Path, *, check: bool) -> tuple[list[s
     refused: list[str] = []
     for path in paths:
         old_text = path.read_text(encoding="utf-8")
-        new_text = dumps_document(load_document(path))
+        relative = _format_path(path, root)
+        try:
+            new_text = dumps_document(load_document(path))
+        except Exception as error:
+            print(f"{relative}: {error}", file=sys.stderr)
+            refused.append(relative)
+            continue
         if old_text == new_text:
             continue
-        relative = _format_path(path, root)
-        if not _values_equal(old_text, new_text):
+        try:
+            values_equal = _values_equal(old_text, new_text)
+        except Exception as error:
+            print(f"{relative}: {error}", file=sys.stderr)
+            refused.append(relative)
+            continue
+        if not values_equal:
             refused.append(relative)
             continue
         changed.append(relative)

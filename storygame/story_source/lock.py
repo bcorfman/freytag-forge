@@ -10,6 +10,8 @@ from typing import Any
 
 import yaml
 
+from storygame import fast_yaml
+
 from .c_lexicon import resolve_match_value
 
 _FIELDS = ("action_evidence", "must_convey", "leak_terms", "aliases")
@@ -228,8 +230,7 @@ def _load(path: Path) -> object:
 
     if not path.is_file():
         return None
-    with path.open(encoding="utf-8") as stream:
-        return yaml.safe_load(stream)
+    return fast_yaml.load(path.read_text(encoding="utf-8"), str(path))
 
 
 def _source(root: Path, scene: str) -> tuple[dict[str, Any], object, object]:

@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from storygame import fast_yaml
 from storygame.story_source import check_source_tree
 from storygame.story_source.compiler import compile_source_tree
 from storygame.story_source.diagnostics import SourceError
@@ -75,7 +76,7 @@ def _walk_strings(value: Any) -> set[str]:
 def _used_ids(root: Path) -> set[str]:
     used: set[str] = set()
     for path in root.rglob("*.yaml"):
-        used.update(_walk_strings(load_document(path)))
+        used.update(_walk_strings(fast_yaml.load(path.read_text(encoding="utf-8"), str(path))))
     return used
 
 

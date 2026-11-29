@@ -11,7 +11,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
-import yaml
+from storygame import fast_yaml
 
 _SCENE = re.compile(r"(?:scenes|scene_frames|pacing|deliveries)\[([^]]+)\]")
 _SCENE_ID = re.compile(r"(?:^|[^A-Z0-9])([1-9][A-Z])(?:[^A-Z0-9]|$)")
@@ -41,8 +41,8 @@ _MAPPING_FIELDS = {
 def load_review_file(path: Path) -> dict[str, Any]:
     """Load and validate one schema-1 YAML parity review mapping."""
 
-    with Path(path).open(encoding="utf-8") as stream:
-        review = yaml.safe_load(stream)
+    path = Path(path)
+    review = fast_yaml.load(path.read_text(encoding="utf-8"), str(path))
     if not isinstance(review, dict) or review.get("schema") != 1:
         raise ValueError("parity review must be a schema-1 mapping")
     if not isinstance(review.get("scene"), str):
