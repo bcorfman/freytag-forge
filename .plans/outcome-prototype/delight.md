@@ -1,9 +1,9 @@
 # Scene 1A: designing for a lot of fun
 
 Opus design pass, 2026-11-28, asked for by the owner. Brief: "What would make a player tell a friend
-about this scene?" **Partly approved, nothing built or measured.** Approved on 2026-11-28
+about this scene?" **Partly approved. P1 and P2 are built (2026-11-28); nothing is measured.** Approved on 2026-11-28
 ([decisions](../new-game-plan.md#owner-decisions-after-e2-and-e10a-2026-11-28)): P1 and P2; P3 as a
-discovery Kr earns; P4, with a hint if she sees or remembers the photo first, and the 1B photo rename;
+discovery Kr earns; P4, with a hint added only to the text Kr earns by looking, and the 1B photo rename;
 `wants` and `feeling` in 1A. Not asked or approved: P5, `tentpole`, the delight check, and ideas 5
 and 6. The last three owner questions below still wait. This is a shortened
 copy of the report. Its main story claims were checked against the story files; its other claims were
