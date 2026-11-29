@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from io import StringIO
 from typing import Any
 
@@ -13,6 +14,9 @@ if not getattr(yaml, "__with_libyaml__", False) or not hasattr(yaml, "CSafeLoade
 
 class StoryYamlError(yaml.MarkedYAMLError):
     """YAML text violates a story-source parser safety rule."""
+
+
+_DOCUMENT_MARKER = re.compile(r"(?:\A|[\n\r\x85\u2028\u2029\ufeff])(?:---|\.\.\.)")
 
 
 def _line_at(text: str, index: int) -> int:
@@ -29,13 +33,34 @@ def _header_is_terminated(text: str, index: int) -> bool:
 def find_problem(text: str) -> tuple[int, str] | None:
     """Return the first forbidden YAML construct and its zero-based line."""
 
-    character_problems = [
-        (index, "tab characters are not allowed") for index, character in enumerate(text) if character == "\t"
-    ]
-    character_problems.extend(
-        (index, "byte-order marks are not allowed") for index, character in enumerate(text) if character == "\ufeff"
-    )
+    tab_index = text.find("\t")
+    bom_index = text.find("\ufeff")
+    character_problems = []
+    if tab_index >= 0:
+        character_problems.append((tab_index, "tab characters are not allowed"))
+    if bom_index >= 0:
+        character_problems.append((bom_index, "byte-order marks are not allowed"))
     first_character_problem = min(character_problems, default=None)
+
+    if first_character_problem is None:
+        has_event_candidate = "!" in text
+        if not has_event_candidate:
+            has_event_candidate = _DOCUMENT_MARKER.search(text) is not None
+        if not has_event_candidate:
+            for indicator in "|>":
+                index = text.find(indicator)
+                while index >= 0:
+                    header_end = index + 1
+                    while header_end < len(text) and text[header_end] in "+-0123456789":
+                        header_end += 1
+                    if header_end < len(text) and text[header_end] not in " \n\r":
+                        has_event_candidate = True
+                        break
+                    index = text.find(indicator, index + 1)
+                if has_event_candidate:
+                    break
+        if not has_event_candidate and not ("&" in text and ("|" in text or ">" in text)):
+            return None
 
     try:
         events = yaml.parse(text, Loader=yaml.CSafeLoader)

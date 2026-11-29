@@ -150,6 +150,11 @@ def parser() -> argparse.ArgumentParser:
         action="store_true",
         help="print the scene's authored beats and storylets and exit, instead of assembling a prompt",
     )
+    prompt.add_argument(
+        "--capture-dir",
+        type=Path,
+        help="write the scene entry and every authored beat prompt as text files in DIR",
+    )
     prompt.add_argument("--text", action="store_true", help="print the two prompts as readable text instead of JSON")
     prompt.add_argument(
         "--package",
@@ -179,6 +184,16 @@ def parser() -> argparse.ArgumentParser:
 
 def _json(value: object) -> None:
     print(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
+
+
+def _text_prompt(prompts: dict[str, str]) -> str:
+    return (
+        "---------------- SYSTEM ----------------\n"
+        f"{prompts['system']}\n"
+        "\n"
+        "---------------- USER ----------------\n"
+        f"{prompts['user']}\n"
+    )
 
 
 def _score(args: argparse.Namespace) -> int:
@@ -213,13 +228,20 @@ def _prompt(args: argparse.Namespace) -> int:
             presents = ", ".join(anchors.get(link, link) for link in storylet.source_links)
             print(f"{storylet.id}  {storylet.title}  (presents {presents})")
         return 0
+    if args.capture_dir is not None:
+        package, _ = package_and_state(variation, args.scene)
+        args.capture_dir.mkdir(parents=True, exist_ok=True)
+        captures = [(f"{args.scene}.entry.txt", None)] + [
+            (f"{args.scene}.beat-{beat.id}.txt", beat.id) for beat in beats_for(package, args.scene)
+        ]
+        for name, beat_id in captures:
+            prompts = prompt_for(variation, args.scene, args.player_input, beat_id, args.storylet)
+            (args.capture_dir / name).write_text(_text_prompt(prompts), encoding="utf-8")
+            print(name)
+        return 0
     prompts = prompt_for(variation, args.scene, args.player_input, args.beat, args.storylet)
     if args.text:
-        print("---------------- SYSTEM ----------------")
-        print(prompts["system"])
-        print()
-        print("---------------- USER ----------------")
-        print(prompts["user"])
+        print(_text_prompt(prompts), end="")
         return 0
     _json(prompts)
     return 0

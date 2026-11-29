@@ -10,7 +10,6 @@ from pathlib import Path
 from typing import Any
 
 from storygame import fast_yaml
-from storygame.story_source import check_source_tree
 from storygame.story_source.compiler import compile_source_tree
 from storygame.story_source.diagnostics import SourceError
 from storygame.story_source.yamlio import dumps_document, load_document
@@ -166,13 +165,6 @@ def _make_claim(args: Any, scene: dict[str, Any], match: dict[str, Any]) -> None
 def _write_and_check(root: Path, changes: dict[Path, tuple[bytes, str]]) -> tuple[int, str]:
     for path, (_, text) in changes.items():
         path.write_text(text, encoding="utf-8")
-    diagnostics = check_source_tree(root)
-    if diagnostics:
-        for path, (original, _) in changes.items():
-            path.write_bytes(original)
-        for diagnostic in diagnostics:
-            print(_diagnostic_text(diagnostic), file=sys.stderr)
-        return 1, ""
     try:
         compile_source_tree(root)
     except SourceError as error:

@@ -10,20 +10,27 @@ __all__ = [
     "Diagnostic",
     "SourceError",
     "SourceTree",
+    "check_read_tree",
     "check_source_tree",
     "read_source_tree",
 ]
+
+
+def check_read_tree(tree: SourceTree, reader_diagnostics: list[Diagnostic]) -> list[Diagnostic]:
+    """Validate a previously read source tree and its reader diagnostics."""
+
+    checks.discover()
+    diagnostics = [*reader_diagnostics, *checks.run_layer1(tree)]
+    if not any(diagnostic.name in {"L1.syntax", "L1.duplicate_key"} for diagnostic in reader_diagnostics):
+        diagnostics.extend(checks.run_layer2(tree))
+    return sorted(diagnostics, key=lambda diagnostic: (diagnostic.file, diagnostic.address, diagnostic.name))
 
 
 def check_source_tree(root: Path) -> list[Diagnostic]:
     """Read and validate a source tree, returning stable, sorted diagnostics."""
 
     tree, reader_diagnostics = read_source_tree(root)
-    checks.discover()
-    diagnostics = [*reader_diagnostics, *checks.run_layer1(tree)]
-    if not any(diagnostic.name in {"L1.syntax", "L1.duplicate_key"} for diagnostic in reader_diagnostics):
-        diagnostics.extend(checks.run_layer2(tree))
-    return sorted(diagnostics, key=lambda diagnostic: (diagnostic.file, diagnostic.address, diagnostic.name))
+    return check_read_tree(tree, reader_diagnostics)
 
 
 from .compiler import COMPILER_VERSION, compile_source_tree  # noqa: E402

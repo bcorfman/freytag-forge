@@ -39,14 +39,14 @@ Not covered by any approved step: travel in the new turn ([designed](outcome-pro
 
 ## Resume here
 
-**Updated 2026-11-29.** Rounds 29, 29b and 30 are done: story files are read only by the fast YAML parser, after validation ([record](new-game-plan/fast-yaml-only.md)). `draft-turn-step2` is being merged to `main` by PR on the owner's word; start new work on a new branch from `main`.
+**Updated 2026-11-29.** Rounds 29, 29b and 30 are done: story files are read only by the fast YAML parser, after validation ([record](new-game-plan/fast-yaml-only.md)). Merged to `main` as PR #846 (`c18955a0`); `tests` passed there and staging was deployed. `draft-turn-step2` is deleted; start new work on a new branch from `main`.
 
 1. **Round 27** (the game opens containers, E3 task 3b) is approved and not started ([rulings and split](new-game-plan/e3-rounds-22-26.md)).
 2. [travel.md](outcome-prototype/travel.md) was updated by Opus with the owner's answers. **I have not reviewed that update**, and its steps are not approved. One owner question is open: two story-text edits (present tense; place-aware 1A beats).
-3. Slow tests: nine tests still take about 10 s or more for reasons other than YAML; the owner has narrowed the speed work to the YAML parser ([record](new-game-plan/fast-yaml-only.md)).
+3. Slow tests: done as far as possible without checking less. Three are still over 10 s; whether to reduce what they check is an **open owner question** ([record](new-game-plan/slow-tests.md)).
 4. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-Used: about **2.08 million** Codex tokens; by my reading of "raise to 2M", about **1.81 million** left.
+Used: about **2.57 million** Codex tokens; by my reading of "raise to 2M", about **1.32 million** left.
 
 **Open:** travel is refused (`travel_not_built`) and no rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9.
 
@@ -82,3 +82,4 @@ Used: about **2.08 million** Codex tokens; by my reading of "raise to 2M", about
 - [Step 2: approvals and finished work](new-game-plan/step2-approvals.md): read this when checking the 2026-11-28 rulings, or reusing the audit grader.
 - [Step 2: order and notes for specs](new-game-plan/step2-order-and-specs.md): read this when writing a spec for any remaining step 2 rung.
 - [One fast YAML parser, validated first](new-game-plan/fast-yaml-only.md): read this when changing how story YAML is read, or working on slow tests.
+- [Tests that take ten seconds or more](new-game-plan/slow-tests.md): read this when working on slow tests.
