@@ -284,7 +284,7 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**Stopped on the owner's word on 2026-11-28**, after their budget and delight answers were recorded ("after you record these choices in the plan, stop"). E2 (name matching) and E10a (pacing counters) are proven and committed on the local branch `draft-turn-step2`; nothing is pushed. The pull request that carried the earlier work (#845) is merged, and CI passed on the merge, the new Worldkeeper step included. **No build is running, and nothing in the answers is started:** no story edit, no code and no test since them. **To resume, start at [the owner decisions](#owner-decisions-after-e2-and-e10a-2026-11-28) and the [Scene 1A design](outcome-prototype/delight.md).**
+**Stopped at my own E3 spending stop (2026-11-29).** Since resuming: P1 and P2 are in today's game (local commits), the missing turn-record tests exist, `World.move` keeps shut what surrounds the mover, and the scorer reads world state ([built since resuming](#built-since-resuming)). **Of E3 only the first of three tasks is done: no new engine code runs yet.** About 313k of the 1.6 million is left. Nothing is pushed. **To resume, start at [the stop](#e3-stop-2026-11-29).** The table below predates this session.
 
 | Item | State |
 |---|---|
@@ -428,6 +428,25 @@ P1's "the find" is in both ways of finding the card by hand, not the game's hand
 **Remaining story work, not started:** P3 (the officer's list), P4 with the photo rename and the look hint (new engine rung), and `wants` and `feeling`. Mine: E3 is built first, since the check-in follows it; the rest is priced again at that check-in.
 
 The four rulings E3 needed are [dated in the contract](outcome-prototype/contract.md#e3-rulings): containers, the `engine_added` mark, parts not yet built, and names that cannot be bound.
+
+### E3 stop (2026-11-29)
+
+| Round | What | Result | Codex tokens (estimate) |
+|---|---|---|---|
+| 19 | The scorer reads world state | **failed**, two attempts. The worker re-made its saved failing run after the code. With a real one, my cases found two kinds of bug: a correct "nothing was created" result failed, and checks with missing saved states passed | 240k (80 to 150k) |
+| 20 | Fix, starting from round 19's files; the check makes the failing run itself | **failed** on one repository architecture test: a private `World` read already in round 19's code. My spec did not tell either worker to run that test | 129k (50 to 80k) |
+| 21 | Replace that one private read | passed; full suite 5858 passed, 26 skipped; Worldkeeper 248 | 17k |
+
+**State reader:** 386k against 80 to 150k. It passes every case, term and missing-evidence check I have; its code is more tangled than it needs to be.
+
+**Used: about 1.287 million of 1.6 million; 313k left.** E3 has used 386k of my 450k stop, and the next task (100 to 180k) would pass it.
+
+| E3 left | Estimate |
+|---|---|
+| The transaction on a copy with private prose, and the fake model seam | 100 to 180k |
+| Names, changes, reach, engine openings and the clarification | 100 to 180k |
+
+For the next specs: tell the worker to run `tests/test_architecture_boundaries.py`, and have the check make the failing run itself (round 20's way). The E3 rulings and the stopgap for a rejected piece are [dated in the contract](outcome-prototype/contract.md#e3-rulings). The state reader's keys and reasons are in the [round 19 spec](../scripts/ringer/draft-turn/build_round19_manifest.py).
 
 ### Settled on 2026-11-28
 

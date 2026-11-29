@@ -1,7 +1,8 @@
 # How the scorer reads world state
 
-Status: **approved** (owner, 2026-11-28). Sent with the World-rung build. It is
-built with E3. Until then these terms stay `unscored`, and an unscored term never counts as passed.
+Status: **approved** (owner, 2026-11-28) and **built** (2026-11-29, `factory/draft_state.py`). A term whose
+saved state is missing stays `unscored`, and an unscored term never counts as passed. Terms in the
+last table below are still unscored.
 
 ## Where state comes from
 
