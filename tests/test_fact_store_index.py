@@ -72,6 +72,27 @@ def test_deepcopy_shares_facts_but_changes_independently() -> None:
     assert original.matching("lead_known") == (asserted,)
 
 
+def test_deep_model_copy_shares_facts_but_changes_independently() -> None:
+    asserted = fact("lead_known")
+    original = FactStore(asserted={asserted})
+    copied = original.model_copy(deep=True)
+
+    assert copied is not original
+    assert copied.asserted is not original.asserted
+    assert next(iter(copied.asserted)) is asserted
+    assert copied.version == original.version + 2
+
+    added_to_original = fact("original_only")
+    original.asserted.add(added_to_original)
+    assert original.matching("original_only") == (added_to_original,)
+    assert copied.matching("original_only") == ()
+
+    copied_only = fact("copy_only")
+    copied.asserted.add(copied_only)
+    assert copied.matching("copy_only") == (copied_only,)
+    assert original.matching("copy_only") == ()
+
+
 def test_boolean_assertion_replaces_true_with_false_and_updates_index() -> None:
     true_fact = fact("patrol_in_house", value="true")
     false_fact = fact("patrol_in_house", value="false")
