@@ -284,7 +284,7 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**Stopped at my own E3 spending stop (2026-11-29).** Since resuming: P1 and P2 are in today's game (local commits), the missing turn-record tests exist, `World.move` keeps shut what surrounds the mover, and the scorer reads world state ([built since resuming](#built-since-resuming)). **Of E3 only the first of three tasks is done: no new engine code runs yet.** About 313k of the 1.6 million is left. Nothing is pushed. **The owner set the cap to 2.5 million and step 2 continues ([decision](#after-the-e3-stop-owner-2026-11-29)): about 1.213 million is left. No E3 task has started since the stop. To resume, start at [the stop](#e3-stop-2026-11-29).** The table below predates this session.
+**Resumed on 2026-11-29: E3's first two tasks are done, the third is next ([progress](#e3-resumed-2026-11-29)).** Before that, **stopped at my own E3 spending stop (2026-11-29).** Since resuming: P1 and P2 are in today's game (local commits), the missing turn-record tests exist, `World.move` keeps shut what surrounds the mover, and the scorer reads world state ([built since resuming](#built-since-resuming)). **Of E3 only the first of three tasks is done: no new engine code runs yet.** About 313k of the 1.6 million is left. Nothing is pushed. **The owner set the cap to 2.5 million and step 2 continues ([decision](#after-the-e3-stop-owner-2026-11-29)): about 1.213 million is left. No E3 task has started since the stop. To resume, start at [the stop](#e3-stop-2026-11-29).** The table below predates this session.
 
 | Item | State |
 |---|---|
@@ -446,7 +446,7 @@ The four rulings E3 needed are [dated in the contract](outcome-prototype/contrac
 | The transaction on a copy with private prose, and the fake model seam | 100 to 180k |
 | Names, changes, reach, engine openings and the clarification | 100 to 180k |
 
-**Open fault in a repository test:** `test_state_bad_examples_have_pairs` writes B01 backwards (it reveals the card and checks `hidden`). The row means the clue is granted while the card stays hidden, so `holder(Michelle's memory card, Kristin)` must fail with `wrong_holder`. My hidden cases show the scorer fails that term when the card is not held; the repository does not prove B01. Fix it in the next task that touches the scorer, before E3 claims B01.
+**Fixed in round 22 (was an open fault in a repository test):** `test_state_bad_examples_have_pairs` writes B01 backwards (it reveals the card and checks `hidden`). The row means the clue is granted while the card stays hidden, so `holder(Michelle's memory card, Kristin)` must fail with `wrong_holder`. My hidden cases show the scorer fails that term when the card is not held; the repository does not prove B01. Fix it in the next task that touches the scorer, before E3 claims B01.
 
 For the next specs: tell the worker to run `tests/test_architecture_boundaries.py`, and have the check make the failing run itself (round 20's way). The E3 rulings and the stopgap for a rejected piece are [dated in the contract](outcome-prototype/contract.md#e3-rulings). The state reader's keys and reasons are in the [round 19 spec](../scripts/ringer/draft-turn/build_round19_manifest.py).
 
@@ -464,6 +464,13 @@ What the cap has to cover (estimates at face value; some tasks have run two to f
 ### E3 resumed (2026-11-29)
 
 Resumed on "Resume". **Round 22** (E3's second task: the transaction on a copy with private prose, and the fake model seam): estimate **100 to 180k**, one Codex Luna task, no Workers AI calls. Before launch, a throwaway version passed all 24 hidden cases, and each of the 33 stand-ins that break one rule makes a case fail on an assertion. A [dated note](outcome-prototype/contract.md#e3-rulings) says what this task leaves to the third.
+
+| Round | What | Result | Codex tokens (estimate) |
+|---|---|---|---|
+| 22 | The transaction and fake model seam; T01's two missing scorer terms; the backwards B01 test fixed | passed on attempt 2. **T01 now scores `pass` end to end.** My review found a defect that my cases missed: each accepted turn copied the whole loaded story | 215k (100 to 180k) |
+| 23 | That defect, test first | passed on attempt 1; full suite 5877 passed, 26 skipped; Worldkeeper 248; ruff clean | 28k |
+
+**Used: about 1.530 million of 2.5 million; 970k left.** E3 has used 243k of the 700k stop set after the cap was raised. Only E3's third task is left.
 
 ### Settled on 2026-11-28
 

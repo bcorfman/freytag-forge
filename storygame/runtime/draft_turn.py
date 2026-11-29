@@ -258,5 +258,5 @@ def run_draft_line(
     record_values["npc_move_actor"] = npc_move_actor(record, baseline)
     record_values["npc_move"] = record_values["npc_move_actor"] is not None
     record = PieceRecord(**record_values)
-    object.__setattr__(state, "__dict__", deepcopy(starting.__dict__))
+    state.restore_snapshot(starting.snapshot())
     return DraftLineResult(finished.narration, (record,))
