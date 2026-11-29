@@ -8,6 +8,30 @@ The model should be allowed to invent people, things and developments. Once acce
 
 Status (2026-11-28): the contract is frozen. Step 1b is **done**, and the World rungs of step 2 are proven (see [Resume here](#resume-here)). Of the new code, today's game uses only the shared unavailability query and the wider snapshot import. This document authorizes no story edits, deployment or billed run, and no build beyond what the owner has approved. The latest user direction supersedes the earlier prototype restriction that the narrator creates nothing. This file supersedes its own earlier recommendation to build the six-operation interpreter unchanged. The companion [contract](outcome-prototype/contract.md), [evaluation](outcome-prototype/evaluation.md) and [test-first ladder](outcome-prototype/tdd.md) were reconciled with this design on 2026-11-28.
 
+## Progress
+
+**About 30% of the 32 test steps** (updated 2026-11-29). Update this section after each completed and tested feature.
+
+How it is counted: one step is one piece of the [test-first ladder](outcome-prototype/tdd.md), proven by its own tests. All steps count equally, so this is not a share of the effort or the budget. Partial credit is a judgment. A round that is running or failed adds nothing.
+
+| Test steps | Fully proven | Partly done |
+|---|---|---|
+| World (W1–W10) | 5 of 10: W1–W4, W9 | W8 |
+| Game engine (E0–E15) | 3 of 16: E0–E2 | E3 (all but task 3b), E10 (counters only), E14 (first slice) |
+| Live model (M1–M6) | 0 of 6 | none |
+| **Total** | **8 of 32 (25%)** | **about 30% with partial credit** |
+
+| Stage ([section 6](#6-bounded-implementation-path)) | Status |
+|---|---|
+| 1. Freeze the contract; 1b. First code | done |
+| **2. Mechanical bridge (current)** | **about 65%.** Left: E3 task 3b, E4, E5, E9, E10's cue choice |
+| 3. Persistent creativity | step not started |
+| 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
+| 5. Evaluate once | not started |
+| Moving players over | not started; needs a separate approval |
+
+Not covered by any step: travel in the new turn, and building the model's request. The new turn path is off for players.
+
 ## 1. What the screens actually establish
 
 Sources: [frozen rules](outcome-prototype/screens-prereg.md), [exact requests](outcome-prototype/screens-run/payloads.jsonl), [replies](outcome-prototype/screens-run/replies.jsonl), [draft prompt](outcome-prototype/screens/interpreter_system.txt), builder/scorer ([retired](../docs/retired-code.md)), and [previous analysis](outcome-prototype/screens-results.md).
