@@ -180,6 +180,7 @@
     "tests/test_disclosure_matrix.py": 0.01,
     "tests/test_discovery_continuity.py": 2.1,
     "tests/test_door_ask_player_cap.py": 0.14,
+    "tests/test_draft_names.py": 0.5,
     "tests/test_draft_pacing.py": 0.63,
     "tests/test_draft_record.py": 0.4,
     "tests/test_draft_reply.py": 0.09,
