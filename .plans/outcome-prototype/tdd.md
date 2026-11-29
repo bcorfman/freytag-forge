@@ -55,7 +55,7 @@ The owner raised the two-build limit on 2026-11-28 and approved the first build
 
 ## Gaps found offline on 2026-11-28
 
-Probe on the unmodified story: no model and no network ([scripts](reconciliation-checks/README.md)). These are what today's code does, not defects
+Probe on the unmodified story: no model and no network (scripts: [retired](../../docs/retired-code.md)). These are what today's code does, not defects
 in today's game: they matter because the new path would rely on these calls.
 
 | Probe | Today |
