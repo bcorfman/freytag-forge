@@ -82,3 +82,4 @@ Used: about **2.08 million** Codex tokens; by my reading of "raise to 2M", about
 - [Step 2: approvals and finished work](new-game-plan/step2-approvals.md): read this when checking the 2026-11-28 rulings, or reusing the audit grader.
 - [Step 2: order and notes for specs](new-game-plan/step2-order-and-specs.md): read this when writing a spec for any remaining step 2 rung.
 - [One fast YAML parser, validated first](new-game-plan/fast-yaml-only.md): read this when changing how story YAML is read, or working on slow tests.
+- [Tests that take ten seconds or more](new-game-plan/slow-tests.md): read this when working on slow tests.
