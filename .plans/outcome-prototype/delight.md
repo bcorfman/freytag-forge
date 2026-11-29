@@ -2,7 +2,7 @@
 
 Opus design pass, 2026-11-28, asked for by the owner. Brief: "What would make a player tell a friend
 about this scene?" **Partly approved. P1 and P2 are built (2026-11-28); nothing is measured.** Approved on 2026-11-28
-([decisions](../new-game-plan.md#owner-decisions-after-e2-and-e10a-2026-11-28)): P1 and P2; P3 as a
+([decisions](../new-game-plan/decisions-2026-11-28-budget.md#owner-decisions-after-e2-and-e10a-2026-11-28)): P1 and P2; P3 as a
 discovery Kr earns; P4, with a hint added only to the text Kr earns by looking, and the 1B photo rename;
 `wants` and `feeling` in 1A. Not asked or approved: P5, `tentpole`, the delight check, and ideas 5
 and 6. The last three owner questions below still wait. This is a shortened

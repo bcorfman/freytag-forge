@@ -242,5 +242,5 @@ expectations have not been run against either arm; the setup check does that.
 
 These are the [transaction examples](transactions/README.md), built up rung by rung through the
 [test-first ladder](tdd.md). They replace the earlier list. Only the scorer's first slice exists, so **agreement
-covers only the terms it scores** ([plan](../new-game-plan.md#resume-here)). Building does not move past the first rungs
+covers only the terms it scores** ([plan](../new-game-plan/first-slice-proof.md)). Building does not move past the first rungs
 until they do.
