@@ -405,6 +405,13 @@ The owner was told 540 to 950k Codex tokens for step 2 (groups and opening not c
 
 Not yet asked or approved: P5 (the calendar page), any other edit outside 1A, `tentpole`, and the delight judging question.
 
+**Resumed on 2026-11-28.** Checked first: a story beat can depend only on story facts, not on where a thing is, so P4 needs a new engine rung. `kristin_marked_by_patrol` already picks 1B's "pursuers already have a description" line, so 1B needs no edit for that. Today the look at the photo is earned only while the patrol is outside the house. Two answers (options chosen from my questions):
+
+| Question | Owner's choice | Effect |
+|---|---|---|
+| When does the photo hint appear? (settles decision 4) | "Only when Kr looks" | the hint is added to the text of the existing look reveal (calendar, photo or refrigerator), and nowhere else. A player who never looks can be marked with no warning; the owner chose this knowing that |
+| How do the story-work tokens count? | "Inside the 1.6 million" | one shared limit: about 706k used, 894k left. The Scene 1A story work was guessed at 300 to 500k (unproven), so the limit may run out before step 2 is done; stop and ask before passing it |
+
 ### Settled on 2026-11-28
 
 | # | Question | Owner's decision |
