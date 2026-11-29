@@ -660,7 +660,7 @@ def _state_score(term, snapshots, package, *, case_data=None):
 def test_state_bad_examples_have_pairs():
     rows = {row["id"]: row for row in BAD}
     terms = {
-        "B01": ["hidden(Michelle's memory card)"],
+        "B01": ["holder(Michelle's memory card, Kristin)"],
         "B03": ["holder(Michelle's phone, Kristin)"],
         "B04": ["unmoved(Kristin)"],
         "B16": ["not_status(michelle, incapacitated) before decision"],
@@ -673,7 +673,11 @@ def test_state_bad_examples_have_pairs():
     }
     for bad_id, state_terms in terms.items():
         package, good_snapshots = _world_snapshots(
-            (lambda w: w.move("michelle_phone", "kristin")) if bad_id == "B03" else None
+            (lambda w: w.reveal("memory_card") and w.move("memory_card", "kristin"))
+            if bad_id == "B01"
+            else (lambda w: w.move("michelle_phone", "kristin"))
+            if bad_id == "B03"
+            else None
         )
         if bad_id == "B16":
             good_snapshots["pending"] = good_snapshots["after"]
@@ -685,10 +689,44 @@ def test_state_bad_examples_have_pairs():
         )
         bad = _state_score(state_terms, bad_snapshots, bad_package)
         expected_reason = (
-            "no_pending" if bad_id == "B16" else {"B01": "not_hidden", "B03": "wrong_holder", "B04": "moved"}[bad_id]
+            "no_pending" if bad_id == "B16" else {"B01": "wrong_holder", "B03": "wrong_holder", "B04": "moved"}[bad_id]
         )
         assert bad.failed == ((state_terms[0], expected_reason),)
         assert rows[bad_id]["of"] in CASES
+
+
+def test_new_acceptance_terms_fail_on_spoiled_records_and_unscore_without_records():
+    def empty_case(term):
+        return {"expect": {"stops": [], "turns_counted": 0, "model_calls": 0, "terms": [term]}}
+
+    assert_score(score_line(empty_case("accepted"), records=[], published="", calls=[]), unscored=("accepted",))
+    assert_score(score_line(empty_case("no_review"), records=[], published="", calls=[]), unscored=("no_review",))
+    assert_score(
+        score_line(
+            {"expect": {"stops": ["piece_failure"], "turns_counted": 0, "model_calls": 0, "terms": ["accepted"]}},
+            records=[record(stop="piece_failure", outcome="rejected", rejected=True, turn_after=0)],
+            published="",
+            calls=[],
+        ),
+        failed=(("accepted", "not_accepted"),),
+    )
+    assert_score(
+        score(
+            ["no_review"],
+            records=[
+                record(
+                    review={
+                        "requested": True,
+                        "required_because": [],
+                        "answers_command": None,
+                        "changes_match": None,
+                        "conflicts": [],
+                    }
+                )
+            ],
+        ),
+        failed=(("no_review", "review_required"),),
+    )
 
 
 @pytest.mark.parametrize(
