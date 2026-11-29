@@ -148,6 +148,22 @@ def score_line(
                 fail(term, "warning_raised")
             continue
 
+        if term == "accepted":
+            if not records:
+                unknown(term)
+            elif any(
+                record.stop is not None or record.outcome != "committed" or record.line_restored for record in records
+            ):
+                fail(term, "not_accepted")
+            continue
+
+        if term == "no_review":
+            if not records:
+                unknown(term)
+            elif any(record.review is not None and record.review.requested for record in records):
+                fail(term, "review_required")
+            continue
+
         match = repair_pattern.fullmatch(term)
         if match:
             reason = match.group(1).strip()

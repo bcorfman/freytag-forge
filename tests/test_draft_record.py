@@ -167,6 +167,14 @@ def test_nested_records_and_collection_items_are_strict_and_extra_forbidden():
     )
 
 
+def test_refusal_fields_are_a_strict_list_of_strings():
+    assert PieceRecord(**base(refusals=[{"step": 5, "code": "bad", "fields": ["clarify"]}])).refusals[0].fields == [
+        "clarify"
+    ]
+    expect_invalid(refusals=[{"step": 5, "code": "bad", "fields": ("clarify",)}])
+    expect_invalid(refusals=[{"step": 5, "code": "bad", "fields": [1]}])
+
+
 @pytest.mark.parametrize(
     ("field", "entry", "entry_with_extra", "positional", "readback"),
     [

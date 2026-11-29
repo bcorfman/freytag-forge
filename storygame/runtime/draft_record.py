@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
 
 
 class _RecordModel(BaseModel):
@@ -20,6 +20,7 @@ class _Recovery(_RecordModel):
 class _Refusal(_RecordModel):
     step: int = Field(ge=1, le=14)
     code: str
+    fields: list[StrictStr] = Field(default_factory=list, exclude_if=lambda value: value == [])
 
 
 class _Addition(_RecordModel):
