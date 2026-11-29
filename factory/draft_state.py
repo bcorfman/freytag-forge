@@ -207,7 +207,3 @@ def _load(payload: str, package: StoryPackage) -> RuntimeState:
 
 def _json(payload: str) -> object:
     return json.loads(payload)
-
-
-def _looks_like_state_term(term: str) -> bool:
-    return _parse_term(term, {}) is not None
