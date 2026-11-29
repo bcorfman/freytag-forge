@@ -5,20 +5,21 @@ and tests replace and subsume old ones, delete the old ones in the same work. Th
 finished build steps and one-off probes. Do not keep them for reference: add a bookmark here and use
 git. Raw run results and design records are evidence, not code, and stay.
 
-To read a retired file: `git show <commit>:<path>`. GitHub has a commit only after it is pushed.
+To read a retired file: `git show <commit>:<path>`. GitHub has a commit only after it is pushed; keep an unmerged
+branch that a row names, and merge it with a merge commit so the commits survive.
 
 ## Removed
 
 | What it was for | Paths | Last commit with it | On GitHub |
 |---|---|---|---|
 | Ringer manifests for draft-turn build rounds 1 to 10: reply parsing, turn record, first scorer, World rungs, groups and opening, the must-not audit | `scripts/ringer/draft-turn/` | `6f1725a8` | yes |
-| Ringer manifests for rounds 11 to 23: name binding, pacing counters, story edits, the world-state reader, the one-piece transaction. The round 19 spec lists the state reader's snapshot keys and failure reasons | `scripts/ringer/draft-turn/` | `6f1725a8` | **no, local only** |
+| Ringer manifests for rounds 11 to 23: name binding, pacing counters, story edits, the world-state reader, the one-piece transaction. The round 19 spec lists the state reader's snapshot keys and failure reasons | `scripts/ringer/draft-turn/` | `6f1725a8` | yes, on branch `draft-turn-step2` |
 | One-off offline probes of six design choices, their output and write-up (a design since replaced by the contract) | `.plans/outcome-prototype/isolation/`, `isolation-tests.md` | `6f1725a8` | yes |
 | One-off probes behind the gaps listed in `tdd.md`, and the check of the examples' line splits | `.plans/outcome-prototype/reconciliation-checks/` | `6f1725a8` | yes |
 | The live screens' builder, sender and scorer, and their labelling and post-hoc scripts. Inputs and raw results stay | `.plans/outcome-prototype/screens/screens.py`, `screens/README.md`, `screens-run/*.py` | `6f1725a8` | yes |
 | The finished ChatGPT prompt that asked for the screen design | `.plans/chatgpt-outcome-screens-prompt.md` | `6f1725a8` | yes |
-| Manifests for rounds 24 and 25: names, changes and reach in the draft turn, and their tests | `scripts/ringer/draft-turn/` | `aa5265ef` | **no, local only** |
-| The `changes_not_built` stopgap and its test case, replaced by real changes | `storygame/runtime/draft_turn.py`, `tests/test_draft_turn.py` | `a1641e0c` | **no, local only** |
+| Manifests for rounds 24 and 25: names, changes and reach in the draft turn, and their tests | `scripts/ringer/draft-turn/` | `aa5265ef` | yes, on branch `draft-turn-step2` |
+| The `changes_not_built` stopgap and its test case, replaced by real changes | `storygame/runtime/draft_turn.py`, `tests/test_draft_turn.py` | `a1641e0c` | yes, on branch `draft-turn-step2` |
 
 Ringer's hidden checks and build inputs live outside git in `~/dev/ringer-work/draft-turn-bridge/`.
 They cannot be recovered from GitHub.
