@@ -11,6 +11,7 @@ from typing import Any
 
 import yaml
 
+from storygame import fast_yaml
 from storygame.story_source import check_source_tree
 from storygame.story_source.compiler import compile_source_tree
 from storygame.story_source.yamlio import dumps_document, load_document
@@ -316,7 +317,7 @@ def run(args: Any, root: Path) -> int:
             if not isinstance(value, list):
                 raise _Refused("--add and --drop require a list field")
             item_text = args.add if args.add is not None else args.drop
-            item = yaml.safe_load(item_text)
+            item = fast_yaml.load(item_text)
             if args.add is not None:
                 if item in value:
                     print(f"value already present at {args.address}", file=sys.stderr)
@@ -329,7 +330,7 @@ def run(args: Any, root: Path) -> int:
                     print(f"value not present at {args.address}", file=sys.stderr)
                     return 1
         else:
-            location.value = yaml.safe_load(args.yaml_value)
+            location.value = fast_yaml.load(args.yaml_value)
         new_text = dumps_document(location.document)
         location.path.write_text(new_text, encoding="utf-8")
         diagnostics = _diagnostics(root)

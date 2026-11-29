@@ -7,8 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
 
-import yaml
-
+from storygame import fast_yaml
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.validation import unconveyed_terms
 
@@ -47,7 +46,7 @@ def check_examples(root: Path, examples_path: Path) -> list[ExampleFailure]:
 def _load_examples(path: Path) -> dict[str, Any]:
     """Read the small, external examples document."""
 
-    value = yaml.safe_load(path.read_text(encoding="utf-8"))
+    value = fast_yaml.load(path.read_text(encoding="utf-8"), str(path))
     return value if isinstance(value, dict) else {}
 
 
