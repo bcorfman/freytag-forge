@@ -532,6 +532,12 @@ Building the check also showed that the 3a rule treated an actor **under** a clo
 
 **Test cleanup (owner asked, 2026-11-29; not started).** 5,928 tests are collected, against 2,423 after the [consolidation](test-suite-consolidation-plan.md)'s first batch (2026-10-23). By what their files import: 400 test the new turn; 1,892 are in files that import a module to be removed at cut-over (an import does not show that they test only it); about 1,300 test factory, build scripts, the bench, or no project module. 62 files naming `scripts/ringer` hold 499 tests. Nothing here is verified as safe to delete.
 
+**Travel (answered the owner 2026-11-29; the test step is proposed, not approved).** Designed in the [contract](outcome-prototype/contract.md#changes) (a reported `move` of a character, committed by today's travel code), not built, and no step owns it: my miss. Replace today's verb matcher (`match_traversal_command`) with the reported move; reuse `resolve_traversal` and the route consequences inside the draft turn. To settle: how authored arrival text sits with draft prose (my proposal: departure from the model, arrival text appended verbatim, untested); free fixed reply or repair for a blocked route; non-player travel (`follow_connection` moves only the protagonist); order tests for "open, then go through". **Not checked:** `follow_connection` uses `World.place`, while `World.move` carries recorded companions, which may clash with "nobody travels without being named". Proposed as its own step after E3 and before a real model.
+
+**Left alone from round 26:** `containers_to_open_for_move` works out "the actor is inside" itself instead of reusing `_closed_containers_surrounding`, which `World.move` uses. The two agree today; fold them together with the older `containers_to_open` duplication in the next `World` task.
+
+Round 27's check must be run both ways before launch: pass on a throwaway version, fail on the unchanged tree for the stated reasons.
+
 **Open:** travel is refused (`travel_not_built`) and no rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9.
 
 **Cap raised to 3 million (owner, 2026-11-29: "raise the cap to 3M").** About 1.767 million used, **1.233 million left**. As before, it covers all of step 2 and the Scene 1A story work. My E3 stop is unchanged (about 1.99 million in all, 220k left), since the message did not mention it.
