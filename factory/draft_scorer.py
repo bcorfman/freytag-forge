@@ -6,7 +6,9 @@ import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
+from factory.draft_state import UNSCORED, score_state_term
 from storygame.runtime.draft_record import PieceRecord
+from storygame.story_package.models import StoryPackage
 
 
 @dataclass(frozen=True)
@@ -27,6 +29,8 @@ def score_line(
     calls: Sequence[Mapping],
     handles: Mapping[str, str] | None = None,
     delivery_texts: Mapping[str, str] | None = None,
+    snapshots: Mapping[str, str] | None = None,
+    package: StoryPackage | None = None,
 ) -> Score:
     """Score only the evidence represented by the typed records and call log."""
     expect = case["expect"]
@@ -192,6 +196,14 @@ def score_line(
         if term == "counted_failure":
             if not any(record.stop == "piece_failure" and record.rejected for record in records):
                 fail(term, "not_counted_failure")
+            continue
+
+        handled, reason = score_state_term(term, case=case, snapshots=snapshots, package=package)
+        if handled:
+            if reason == UNSCORED:
+                unknown(term)
+            elif reason is not None:
+                fail(term, reason)
             continue
 
         unknown(term)
