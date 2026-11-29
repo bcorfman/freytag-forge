@@ -1029,6 +1029,15 @@ class World(IncidentalWorldMixin):
 
     def resolve(self, name):
         """Resolve names, aliases, part forms, or a resolver-selected ambiguity."""
+        unique_matches = self._matching_ids(name)
+        if len(unique_matches) == 1:
+            return unique_matches[0]
+        if self.resolver:
+            selected = self.resolver(name, tuple(unique_matches) if unique_matches else tuple(self._ids()))
+            return selected if selected in self._ids() else None
+        return None
+
+    def _matching_ids(self, name):
         query = self._normalize(name)
         matches = []
         for entity_id in self._ids():
@@ -1060,13 +1069,7 @@ class World(IncidentalWorldMixin):
                 for candidate in names
             ):
                 matches.append(entity_id)
-        unique_matches = list(dict.fromkeys(matches))
-        if len(unique_matches) == 1:
-            return unique_matches[0]
-        if self.resolver:
-            selected = self.resolver(name, tuple(unique_matches) if unique_matches else tuple(self._ids()))
-            return selected if selected in self._ids() else None
-        return None
+        return list(dict.fromkeys(matches))
 
     def add_alias(self, entity_id, name):
         """Record a learned name for an entity, refusing conflicting names."""
@@ -1216,11 +1219,14 @@ class World(IncidentalWorldMixin):
         self._replace("wk_moved", entity_id, "true")
         return OpResult(True, id=entity_id)
 
-    def create(self, name, parent=None, *, kind="thing", under=False, owner=None):
+    def create(self, name, parent=None, *, kind="thing", under=False, owner=None, fixed=False, player_turn=False):
         """Create a thing, refusing invalid names, kinds, owners, and parents."""
         if not name or len(name) > 80:
             return self._bad("name must be 1 to 80 characters")
-        if self.resolve(name):
+        if player_turn:
+            if self._matching_ids(name):
+                return self._bad("that name is not available")
+        elif self.resolve(name):
             return self._bad("an entity already has that name")
         if kind not in self.schema.kinds:
             return self._bad("kind must be a kind of thing")
@@ -1246,6 +1252,8 @@ class World(IncidentalWorldMixin):
         if parent is not None:
             if not self.exists(parent):
                 return self._bad("unknown entity")
+            if player_turn and any(self.is_hidden(ancestor) for ancestor in (parent, *self.chain(parent))):
+                return self._bad("that place is not available")
             if kind == "area" or kind in ("character", "group"):
                 pass
             elif not any(
@@ -1260,11 +1268,48 @@ class World(IncidentalWorldMixin):
         entity_id = f"{base_id}{suffix}"
         self._replace("wk_name", entity_id, value=name)
         self._replace("wk_kind", entity_id, value=kind)
+        if fixed:
+            self._replace("wk_fixed", entity_id, value="true")
         if owner:
             self._replace("wk_owner", entity_id, value=owner)
         if parent:
             self._write_placement(entity_id, parent, "in" if kind == "area" else self._relation(parent, under))
         return OpResult(True, id=entity_id)
+
+    def stays_shut_away(self, parent_id, before, *, under=False):
+        """Return whether a new placement is closed away in both world states."""
+        if not before.exists(parent_id):
+            return False
+
+        def shut_away(world):
+            relation = world._relation(parent_id, under)
+            for current in (parent_id, *world.chain(parent_id)):
+                if (
+                    relation == "in"
+                    and world.is_openable(current)
+                    and world.axis_values(current).get("open") == "closed"
+                ):
+                    return True
+                relation = world.relation(current)
+            return False
+
+        return shut_away(before) and shut_away(self)
+
+    def unavailable_ids(self, unavailable_poles=None):
+        """Return entities unavailable by facts, status, or declared unavailable poles."""
+        unavailable = {
+            fact.subject for predicate in ("destroyed", "incapacitated") for fact in self.backend.matching(predicate)
+        }
+        unavailable |= {
+            entity_id for entity_id in self._ids() if self.status(entity_id) in {"destroyed", "incapacitated"}
+        }
+        for entity_id, pole in (unavailable_poles or {}).items():
+            if any(
+                pole in axis["poles"] and self.axis_values(entity_id).get(axis["name"]) == pole
+                for axis in self.axis_definitions(entity_id)
+            ):
+                unavailable.add(entity_id)
+        return frozenset(unavailable)
 
     def set_axis(self, entity_id, value):
         """Set one axis pole while preserving all other axes."""
