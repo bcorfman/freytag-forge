@@ -216,7 +216,7 @@ facts:
     delivery:
       source_kind: message
       source_entity: josephine
-      fallback_text: Claire recovers Josephine's memory card from beneath the drawer and reads the files on it. Josephine always knew where Claire would look. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
+      fallback_text: Claire recovers Josephine's memory card from beneath the drawer and reads the files on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
       cue_text: Claire's initials, CJD, are newly carved into a drawer of Josephine's workstation. Claire did not carve them. In college they left notes for each other under desk drawers.
       costs:
         memory_card_recovered: true

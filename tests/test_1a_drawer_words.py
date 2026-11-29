@@ -23,7 +23,6 @@ JOSEPHINE_KNEW_SENTENCE = "Josephine always knew where Claire would look."
 @pytest.mark.parametrize(
     "address",
     [
-        "delivery:continuity_initiative_known.fallback_text",
         "claim:k_sl_1a_b_r0.text",
         "claim:k_sl_1a_b_r0w.text",
     ],
@@ -33,6 +32,12 @@ def test_1a_josephine_codes_reach_the_player(address: str) -> None:
     assert (
         "Josephine titled the folders after their old dorm, so only Claire would read them as a message."
         in story_text("claim:k_sl_1a_b_r1.text", package=PACKAGE)
+    )
+
+
+def test_1a_handoff_does_not_repeat_the_card_find() -> None:
+    assert JOSEPHINE_KNEW_SENTENCE not in story_text(
+        "delivery:continuity_initiative_known.fallback_text", package=PACKAGE
     )
 
 
