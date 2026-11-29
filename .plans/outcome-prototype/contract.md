@@ -384,6 +384,19 @@ rejected `fields`. Until a story has objective IDs, `objective_id` is the scene 
 removes the two stopgaps; before it is built, it needs a ruling for a change that needs review or
 threatens a dependency.
 
+**E3's third task, split in two** (2026-11-29, mine, before building; each row came from an offline
+probe or from the frozen examples).
+
+| Question | Ruling |
+|---|---|
+| Split | 3a: binding, `move`, `state` and `status`, reach, record fields, stopgaps. 3b: engine openings, published order, the clarification stop. Until 3b, a needed opening by the player character is refused as `opening_not_built`, anyone else's as `container_closed`, and an unbound or shared name is `name_not_available` |
+| Travel | A character moved to an area it is not directly in is refused as `travel_not_built`. The traversal commit also carries consequences, access and arrival text, which no E3 example needs. **No rung owns travel yet**; it is needed before play |
+| "Touching" a dependency | Review is needed when a change's thing is a remaining transition dependency itself, or when it sets the status of a dependency's fallback or leaves that fallback unavailable. Picking up the fallback needs none: T17 takes Michelle's phone and leaves room for only the discovery review |
+| Review and warnings | Until built: `review_not_built` (step 12) and, when the candidate newly leaves a dependency unavailable, `warning_not_built` (step 13). The protected list stays inactive until S1 |
+| A `World` refusal | `move_refused` or `change_refused`. E4 later turns a fixed one into the free stop |
+| Storing the clarification (3b) | 3b publishes the engine's question and stores nothing. Storing it and rerunning on the answer are E8 (T18) |
+| The lighthouse L0 | Ada is moved into the parlour with `World.move`: the sea chest is there, and areas inside one another are not the same place |
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention

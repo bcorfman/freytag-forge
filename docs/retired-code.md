@@ -1,0 +1,38 @@
+# Retired code, tests and build steps
+
+Owner rule (2026-11-29), for work under [the new game plan](../.plans/new-game-plan.md): when new code
+and tests replace and subsume old ones, delete the old ones in the same work. The same applies to
+finished build steps and one-off probes. Do not keep them for reference: add a bookmark here and use
+git. Raw run results and design records are evidence, not code, and stay.
+
+To read a retired file: `git show <commit>:<path>`. GitHub has a commit only after it is pushed.
+
+## Removed
+
+| What it was for | Paths | Last commit with it | On GitHub |
+|---|---|---|---|
+| Ringer manifests for draft-turn build rounds 1 to 10: reply parsing, turn record, first scorer, World rungs, groups and opening, the must-not audit | `scripts/ringer/draft-turn/` | `6f1725a8` | yes |
+| Ringer manifests for rounds 11 to 23: name binding, pacing counters, story edits, the world-state reader, the one-piece transaction. The round 19 spec lists the state reader's snapshot keys and failure reasons | `scripts/ringer/draft-turn/` | `6f1725a8` | **no, local only** |
+| One-off offline probes of six design choices, their output and write-up (a design since replaced by the contract) | `.plans/outcome-prototype/isolation/`, `isolation-tests.md` | `6f1725a8` | yes |
+| One-off probes behind the gaps listed in `tdd.md`, and the check of the examples' line splits | `.plans/outcome-prototype/reconciliation-checks/` | `6f1725a8` | yes |
+| The live screens' builder, sender and scorer, and their labelling and post-hoc scripts. Inputs and raw results stay | `.plans/outcome-prototype/screens/screens.py`, `screens/README.md`, `screens-run/*.py` | `6f1725a8` | yes |
+| The finished ChatGPT prompt that asked for the screen design | `.plans/chatgpt-outcome-screens-prompt.md` | `6f1725a8` | yes |
+
+Ringer's hidden checks and build inputs live outside git in `~/dev/ringer-work/draft-turn-bridge/`.
+They cannot be recovered from GitHub.
+
+## Still in today's game, to remove at cut-over
+
+The new turn path is off for players, so it has replaced nothing yet. Each item below goes, with its
+tests, in the change that moves players onto its replacement. The
+[contract](../.plans/outcome-prototype/contract.md#isolation) forbids the new path from calling them.
+
+| Old piece | Replaced by |
+|---|---|
+| `reference_resolution` (except the question text it renders), `reference_binding`, `recent_cue` | draft reply names bound by `draft_names`; the contract's clarification |
+| `match_traversal_command` | `move` changes (travel is not built, and no rung owns it yet) |
+| `seating`, `taking`, boarding and standing command steps | proposed changes with `World` reach and engine-added openings |
+| the command matching in `fixed_refusal` (its reply text stays) | the fixed check on attempted effects (E4) |
+| `item_facts` capture | `additions` and `changes` (E3, E6) |
+| `candidate_matcher` and model reveal matching | discovery handles and review (E5) |
+| today's `RuntimeEngine.turn` narration path | the draft turn, once the evaluation passes |

@@ -1,9 +1,0 @@
-== 2c retest: re-activate the storylet between the two commits
-  ('k_sl_1a_f_r1', 'k_sl_1a_f_r3') applied
-  ('k_sl_1a_j_r1', 'k_sl_1a_j_r3') applied
-== 1: today's free-reply candidates in the kitchen and at the truck
-  workstation in candidates: True | drawer: True
-  kitchen candidates: ['back_door', 'back_door_deadbolt', 'back_door_splinters', 'kitchen_calendar', 'michelle_drawer', 'michelle_workstation']
-== 2a extra: pieces already written as sentences
-  'Open the drawer. Close it.' split_command -> ['Open the drawer. Close it.'] | sentences -> ['Open the drawer.', 'Close it.']
-  'Pick up the phone. Take the drawer with me.' split_command -> ['Pick up the phone. Take the drawer with me.'] | sentences -> ['Pick up the phone.', 'Take the drawer with me.']
