@@ -538,6 +538,8 @@ Building the check also showed that the 3a rule treated an actor **under** a clo
 
 Round 27's check must be run both ways before launch: pass on a throwaway version, fail on the unchanged tree for the stated reasons.
 
+**Owner, 2026-11-29: "yes to decisions 1 and 2 also".** (1) List the finished experiments for approval, earlier plans included; a Ringer worker then deletes only what is approved: [candidates](test-cleanup-candidates.md), **not yet approved**. (2) Round 27 may go past the E3 stop. Travel: the owner asked for an Opus design that keeps today's open-world feel and the smooth flow between scenes (in progress).
+
 **Open:** travel is refused (`travel_not_built`) and no rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9.
 
 **Cap raised to 3 million (owner, 2026-11-29: "raise the cap to 3M").** About 1.767 million used, **1.233 million left**. As before, it covers all of step 2 and the Scene 1A story work. My E3 stop is unchanged (about 1.99 million in all, 220k left), since the message did not mention it.
