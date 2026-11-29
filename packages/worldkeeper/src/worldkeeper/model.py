@@ -1072,18 +1072,6 @@ class World(IncidentalWorldMixin):
         ):
             ordered.append(parent_id)
 
-        changed = True
-        while changed:
-            changed = False
-            for index, inner in enumerate(ordered):
-                for outer_index in range(index + 1, len(ordered)):
-                    outer = ordered[outer_index]
-                    if outer in self.chain(inner):
-                        ordered[index], ordered[outer_index] = outer, inner
-                        changed = True
-                        break
-                if changed:
-                    break
         return tuple(ordered)
 
     def given_with(self, entity_id):

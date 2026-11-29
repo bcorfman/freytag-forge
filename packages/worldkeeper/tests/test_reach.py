@@ -607,9 +607,10 @@ def test_move_openings_must_not_answer_when_the_thing_is_blocked():
 
 def test_move_openings_must_not_answer_when_the_destination_is_blocked():
     world = make_world()
-    place(world, "alice", "crate")
-    assert world.set_axis("open_box", "closed").ok
-    assert world.containers_to_open_for_move("alice", "thing", "open_box") is None
+    place(world, "thing", "alice")
+    assert world.containers_to_open("alice", "thing") is not None
+    assert world.containers_to_open("alice", "other") is None
+    assert world.containers_to_open_for_move("alice", "thing", "other") is None
 
 
 def test_move_openings_must_not_list_a_container_twice():
