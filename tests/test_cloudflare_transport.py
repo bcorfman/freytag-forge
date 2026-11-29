@@ -2484,7 +2484,9 @@ def test_real_scene_1a_pre_reveal_prompts_keep_the_card_location_out(monkeypatch
 
 
 def test_real_scene_1a_accepts_visible_carving_on_turns_one_through_four(monkeypatch) -> None:
-    visible_carving = "Claire's initials, CJD, are carved into a drawer of Josephine's workstation."
+    visible_carving = (
+        "Claire's initials, CJD, are newly carved into a drawer of Josephine's workstation. Claire did not carve them."
+    )
 
     def open_request(_request, **_kwargs: object) -> _Response:
         return _Response({"narration": json.dumps({"segments": [{"kind": "narration", "text": visible_carving}]})})

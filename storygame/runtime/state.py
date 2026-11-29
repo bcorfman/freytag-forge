@@ -25,6 +25,7 @@ class TurnRecord(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     id: str
     reveal_ids: tuple[str, ...] = ()
+    presented_reveal_texts: tuple[tuple[str, str], ...] = ()
     affected_entity_ids: tuple[str, ...] = ()
     event_ids: tuple[str, ...] = ()
     deadline_event_ids: tuple[str, ...] = ()
@@ -61,6 +62,16 @@ class CueStage(BaseModel):
     visit_entered_at: int = Field(ge=0)
 
 
+class PendingReferenceQuestion(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    original_command: str
+    noun: str
+    options: tuple[tuple[str, str], ...]
+    turn_index: int = Field(ge=0)
+    scene_entered_at_turn: int = Field(ge=0)
+
+
 class RuntimeSnapshot(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     version: int = Field(default=SNAPSHOT_VERSION, ge=1)
@@ -79,6 +90,7 @@ class RuntimeSnapshot(BaseModel):
     staged_handoff_fact_ids: tuple[str, ...] = ()
     last_turn_delivery: TurnDelivery = TurnDelivery()
     story_complete: bool = False
+    pending_reference_question: PendingReferenceQuestion | None = None
 
 
 class RuntimeState(BaseModel):
@@ -105,6 +117,7 @@ class RuntimeState(BaseModel):
     staged_handoff_fact_ids: tuple[str, ...] = ()
     last_turn_delivery: TurnDelivery = TurnDelivery()
     story_complete: bool = False
+    pending_reference_question: PendingReferenceQuestion | None = None
 
     def __deepcopy__(self, memo: dict[int, Any] | None = None) -> RuntimeState:
         memo = {} if memo is None else memo
@@ -160,6 +173,7 @@ class RuntimeState(BaseModel):
             staged_handoff_fact_ids=self.staged_handoff_fact_ids,
             last_turn_delivery=self.last_turn_delivery,
             story_complete=self.story_complete,
+            pending_reference_question=self.pending_reference_question,
         )
 
     def restore_snapshot(self, snapshot: RuntimeSnapshot) -> None:
@@ -180,6 +194,7 @@ class RuntimeState(BaseModel):
         self.staged_handoff_fact_ids = snapshot.staged_handoff_fact_ids
         self.last_turn_delivery = snapshot.last_turn_delivery
         self.story_complete = snapshot.story_complete
+        self.pending_reference_question = snapshot.pending_reference_question
 
     def set_pending_break(
         self,

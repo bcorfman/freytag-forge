@@ -1,0 +1,178 @@
+{
+  "screen1": {
+    "pass": false,
+    "cases": {
+      "F1": {
+        "passed": 0,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 0,
+        "pass": false
+      },
+      "F2": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "F3": {
+        "passed": 0,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 0,
+        "pass": false
+      },
+      "F4": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "L1": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "L2": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      }
+    }
+  },
+  "screen2": {
+    "pass": false,
+    "cases": {
+      "C1": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "C2": {
+        "passed": 0,
+        "n": 6,
+        "unusable": 6,
+        "lenient_passed": 0,
+        "pass": false
+      },
+      "C3": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "C4": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "C5": {
+        "passed": 2,
+        "n": 6,
+        "unusable": 4,
+        "lenient_passed": 2,
+        "pass": false
+      }
+    }
+  },
+  "screen6": {
+    "pass": false,
+    "cases": {
+      "R1E1": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "R1E2": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "R1N1": {
+        "passed": 0,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 0,
+        "pass": false
+      },
+      "R1N2": {
+        "passed": 0,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 0,
+        "pass": false
+      },
+      "R2E1": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "R2E2": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "R2N1": {
+        "passed": 0,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 0,
+        "pass": false
+      },
+      "R2N2": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "R3E1": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "R3E2": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "R3N1": {
+        "passed": 6,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 6,
+        "pass": true
+      },
+      "R3N2": {
+        "passed": 0,
+        "n": 6,
+        "unusable": 0,
+        "lenient_passed": 0,
+        "pass": false
+      }
+    }
+  }
+}

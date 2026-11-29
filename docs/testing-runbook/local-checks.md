@@ -16,6 +16,7 @@ PR CI skips tests marked `nightly`; the nightly workflow runs them.
 TMPDIR=/tmp uv run pytest -q -n auto                          # full suite without coverage, one worker per core
 TMPDIR=/tmp uv run pytest -q --run-nightly  # full suite including nightly end-to-end tests
 TMPDIR=/tmp uv run pytest -q --no-cov -m authoring_quality    # package authoring checks
+TMPDIR=/tmp uv run pytest -q packages/worldkeeper/tests    # CI runs it separately
 TMPDIR=/tmp uv run pytest -q --no-cov -n 4 --shard-index N --shard-count 6  # one CI shard; files are assigned by tests/shard_durations.json
 uv run coverage combine coverage-data && uv run coverage report  # nightly gate (coverage-nightly.yml)
 uv run ruff check . && uv run ruff format --check .

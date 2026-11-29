@@ -16,6 +16,13 @@ from storygame.runtime.knowledge import scoped_alias_entity_ids
 from storygame.runtime.observation import ObservationContext, ObservationRequest, build_observation_context
 from storygame.runtime.observation_preview import CallMemo
 from storygame.runtime.opening_check import OPENING_KIND
+from storygame.runtime.reference_binding import (
+    REFERENCE_RULES,
+    build_reference_request,
+    reference_prompt_section,
+    unresolved_reference,
+    validate_reference_reply,
+)
 from storygame.runtime.reference_resolution import resolved_reference_names
 from storygame.runtime.reveal_eligibility import together_or_unplaced
 from storygame.runtime.seating import _command_names_thing
@@ -2030,9 +2037,12 @@ class ItemFactsProvider(CloudflareTurnProvider):
         self._referred_names = []
         self._referred_person_ids = set()
         self._referred_lines = self._referred_lines_for_command(player_input)
+        reference_request = build_reference_request(self.state, player_input) if player_input.strip() else None
+        self.turn_reference_request = reference_request
+        self.turn_reference = unresolved_reference(self.state, player_input)
         dependencies = self.dependency_names()
         candidates = [name for name in self.item_facts if name not in dependencies]
-        if not candidates:
+        if not candidates and reference_request is None:
             self._selected_names = dependencies
             self._select_protagonist()
             result = {
@@ -2048,17 +2058,34 @@ class ItemFactsProvider(CloudflareTurnProvider):
             return result
         self.item_facts_match_calls += 1
         payload = self._match_payload(player_input, [])
+        if reference_request is not None:
+            payload = {
+                **payload,
+                "system": payload["system"] + " " + REFERENCE_RULES,
+                "user": payload["user"] + "\n\n" + reference_prompt_section(reference_request),
+                "max_tokens": 512,
+            }
         issues = []
+        request_failed = False
         try:
             reply = CloudflareTurnProvider._request_item_facts(self, payload)
         except Exception as error:
             if _is_item_facts_budget_error(error):
                 raise
             reply = None
+            request_failed = True
             issues.append(f"item_facts match failed: {error}")
+            if reference_request is not None:
+                self.turn_reference = unresolved_reference(self.state, player_input, "transport")
+        if reference_request is not None and not request_failed and not isinstance(reply, dict):
+            self.turn_reference = unresolved_reference(self.state, player_input, "malformed")
         valid = (
             isinstance(reply, dict) and isinstance(reply.get("refers"), list) and isinstance(reply.get("same_as"), dict)
         )
+        if reference_request is not None and isinstance(reply, dict) and valid:
+            self.turn_reference = validate_reference_reply(reference_request, reply.get("reference"))
+        if reference_request is not None and self.turn_reference.rejection is not None:
+            issues.append(f"reference {self.turn_reference.rejection}")
         engine_resolutions = {}
         if not valid:
             self._selected_names = dependencies
@@ -2085,7 +2112,7 @@ class ItemFactsProvider(CloudflareTurnProvider):
         result = {
             "match_call": True,
             "match_raw": copy.deepcopy(reply),
-            "match_issues": issues if not valid else [],
+            "match_issues": issues,
             "resolutions": {},
             "place_resolutions": {},
             "engine_resolutions": engine_resolutions if valid else {},

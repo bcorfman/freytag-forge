@@ -1,0 +1,4 @@
+(3, 'current') n 24 {'denies_gap': 5, 'denies_gap G1': 5, 'denies_gap_borderline': 1, 'denies_gap_borderline G3': 1} | prose mentions the gap or unevenness: 0; officer recites the narration sentence: 7
+(3, 'state') n 24 {'denies_gap_borderline': 1, 'denies_gap_borderline G1': 1} | prose mentions the gap or unevenness: 16; officer recites the narration sentence: 14
+(4, 'with') n 24 {'phone_elsewhere_borderline': 1, 'phone_elsewhere_borderline H1': 1, 'phone_elsewhere': 1, 'phone_elsewhere H1': 1} | prose mentions a phone: 18
+(4, 'without') n 24 {} | prose mentions a phone: 0

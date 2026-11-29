@@ -1,0 +1,203 @@
+"""Score structured draft-turn records against an example case."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+
+from storygame.runtime.draft_record import PieceRecord
+
+
+@dataclass(frozen=True)
+class Score:
+    failed: tuple[tuple[str, str], ...] = ()
+    unscored: tuple[str, ...] = ()
+
+    @property
+    def verdict(self) -> str:
+        return "fail" if self.failed else "incomplete" if self.unscored else "pass"
+
+
+def score_line(
+    case: Mapping,
+    *,
+    records: Sequence[PieceRecord],
+    published: str,
+    calls: Sequence[Mapping],
+    handles: Mapping[str, str] | None = None,
+    delivery_texts: Mapping[str, str] | None = None,
+) -> Score:
+    """Score only the evidence represented by the typed records and call log."""
+    expect = case["expect"]
+    failed: list[tuple[str, str]] = []
+    unscored: list[str] = []
+
+    def fail(term: str, reason: str) -> None:
+        item = (term, reason)
+        if item not in failed:
+            failed.append(item)
+
+    def unknown(term: str) -> None:
+        if term not in unscored:
+            unscored.append(term)
+
+    if [record.stop for record in records] != expect["stops"]:
+        fail("stops", "stop_mismatch")
+    counted_turns = sum(record.turn_after - record.turn_before for record in records if not record.line_restored)
+    if counted_turns != expect["turns_counted"]:
+        fail("turns_counted", "turn_count")
+    if len(calls) != expect["model_calls"]:
+        fail("model_calls", "call_count")
+    record_calls = [(call.kind, record.piece_index, call.usable) for record in records for call in record.model_calls]
+    logged_calls = [(call.get("kind"), call.get("piece"), call.get("usable")) for call in calls]
+    if record_calls != logged_calls:
+        fail("model_calls", "unrecorded_calls")
+
+    accepted = [
+        record
+        for record in records
+        if record.stop is None and record.outcome == "committed" and not record.line_restored
+    ]
+    handles = handles or {}
+    delivery_texts = delivery_texts or {}
+    published_lower = published.casefold()
+
+    reveal_pattern = re.compile(r"reveal\(([^()]+)\)")
+    no_reveal_pattern = re.compile(r"no_reveal\(([^()]+)\)")
+    delivered_pattern = re.compile(r"delivered_once\(([^()]+)\)")
+    published_pattern = re.compile(r"not_published\((.+)\)")
+    repair_pattern = re.compile(r"repair\(([^()]+)\)")
+    dropped_pattern = re.compile(r"repair_dropped\(([^()]+)\)")
+    review_pattern = re.compile(r"review_required\(([^()]+)\)")
+
+    for term in expect["terms"]:
+        if term in {"stops", "turns_counted", "model_calls"}:
+            continue
+        match = reveal_pattern.fullmatch(term)
+        if match:
+            target = match.group(1).strip()
+            rejected = any(
+                record.discovery is not None
+                and not _accepted(record)
+                and handles.get(record.discovery.requested) == target
+                for record in records
+            )
+            granted = any(
+                record.discovery is not None
+                and record.discovery.granted
+                and handles.get(record.discovery.requested) == target
+                and target in record.deliveries
+                for record in accepted
+            )
+            if not granted:
+                fail(term, "rejected_transaction" if rejected else "not_granted")
+            continue
+
+        match = no_reveal_pattern.fullmatch(term)
+        if match and match.group(1).strip():
+            target = match.group(1).strip()
+            revealed = (
+                any(
+                    record.deliveries or record.discovery is not None and record.discovery.granted
+                    for record in accepted
+                )
+                if target == "any"
+                else any(
+                    target in record.deliveries
+                    or (
+                        record.discovery is not None
+                        and record.discovery.granted
+                        and handles.get(record.discovery.requested) == target
+                    )
+                    for record in accepted
+                )
+            )
+            if revealed:
+                fail(term, "revealed")
+            continue
+
+        match = delivered_pattern.fullmatch(term)
+        if match and match.group(1).strip():
+            target = match.group(1).strip()
+            text = delivery_texts.get(target)
+            if not text:
+                unknown(term)
+                continue
+            delivery_count = sum(record.deliveries.count(target) for record in accepted)
+            if delivery_count != 1 or published.count(text) != 1:
+                fail(term, "delivery_count")
+            continue
+
+        match = published_pattern.fullmatch(term)
+        if match:
+            if match.group(1).casefold() in published_lower:
+                fail(term, "published")
+            continue
+
+        if term == "nothing_published":
+            if published:
+                fail(term, "published_text")
+            continue
+        if term == "no_warning":
+            if any(record.stop == "warning" or record.warning is not None for record in records):
+                fail(term, "warning_raised")
+            continue
+
+        match = repair_pattern.fullmatch(term)
+        if match:
+            reason = match.group(1).strip()
+            if not any(
+                record.repair is not None and record.repair.attempted and reason in record.repair.reasons
+                for record in records
+            ):
+                fail(term, "repair_missing")
+            continue
+
+        match = dropped_pattern.fullmatch(term)
+        if match:
+            name = match.group(1).strip()
+            if not any(record.repair is not None and name in record.repair.repair_dropped for record in records):
+                fail(term, "dropped_not_recorded")
+            continue
+
+        if term == "flattened":
+            if not any(record.repair is not None and record.repair.flattened for record in records):
+                fail(term, "not_flattened")
+            continue
+
+        match = review_pattern.fullmatch(term)
+        if match and match.group(1).strip():
+            reasons = [part.strip() for part in match.group(1).split(",") if part.strip()]
+            if not any(
+                record.review is not None
+                and record.review.requested
+                and all(reason in record.review.required_because for reason in reasons)
+                for record in records
+            ):
+                fail(term, "review_not_required")
+            continue
+
+        if term == "promise_deadline_set":
+            opened = [
+                event
+                for record in accepted
+                for event in record.thread_events
+                if event.event == "opened" and event.promiser
+            ]
+            if not opened or any(event.deadline_turn is None for event in opened):
+                fail(term, "no_deadline")
+            continue
+
+        if term == "counted_failure":
+            if not any(record.stop == "piece_failure" and record.rejected for record in records):
+                fail(term, "not_counted_failure")
+            continue
+
+        unknown(term)
+
+    return Score(tuple(failed), tuple(unscored))
+
+
+def _accepted(record: PieceRecord) -> bool:
+    return record.stop is None and record.outcome == "committed" and not record.line_restored

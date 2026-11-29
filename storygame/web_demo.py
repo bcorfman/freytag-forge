@@ -471,6 +471,7 @@ def create_demo_app(
                 )
             raise HTTPException(status_code=500, detail=REJECTED_TURN_MESSAGE) from error
         if isinstance(proposal, ClarificationTurn):
+            store.save(body.session_id, state)
             payload = _turn_payload(state, proposal)
             payload["clarification"] = {
                 "original_command": proposal.clarification.original_command,

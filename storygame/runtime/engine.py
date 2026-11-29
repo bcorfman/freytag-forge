@@ -42,9 +42,16 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.incidents import resolved_incident_outcome
 from storygame.runtime.knowledge import KnowledgeProjector, TurnKnowledgeContext
 from storygame.runtime.narration_safety import NarrationSafetyValidator
+from storygame.runtime.reference_binding import (
+    build_reference_request,
+    choose_reference,
+    decision_applies,
+    unresolved_reference,
+)
 from storygame.runtime.reference_resolution import (
     Clarification,
     ReferenceResult,
+    _answer_option,
     clarification_text,
     resolve_references,
 )
@@ -55,7 +62,7 @@ from storygame.runtime.reveal_eligibility import (
     is_follow_up_realization,
 )
 from storygame.runtime.state import CueStage as RuntimeCueStage
-from storygame.runtime.state import RuntimeState, TurnDelivery, TurnRecord
+from storygame.runtime.state import PendingReferenceQuestion, RuntimeState, TurnDelivery, TurnRecord
 from storygame.runtime.traversal import match_traversal_command, resolve_traversal
 from storygame.runtime.validation import (
     ProgressionValidator,
@@ -178,6 +185,7 @@ class RuntimeEngine(CanonicalEventMixin):
         self.last_attempt: AttemptBundle | None = None
         self.last_guard_rejections: list[dict[str, object]] = []
         self.last_reference_resolution: ReferenceResult | None = None
+        self._pending_reference_choice: str | None = None
 
     def _provider_handoff(self) -> TurnProviderHandoff | None:
         return self.provider if isinstance(self.provider, TurnProviderHandoff) else None
@@ -201,9 +209,23 @@ class RuntimeEngine(CanonicalEventMixin):
         return handoff is not None and handoff.authored_handoff is not None
 
     def _clear_provider_handoff(self) -> None:
-        handoff = self._provider_handoff()
-        if handoff is not None:
-            handoff.clear_authored_handoff()
+        providers = (self.provider, getattr(self.capture, "provider", None))
+        seen: set[int] = set()
+        for provider in providers:
+            if provider is None or id(provider) in seen:
+                continue
+            seen.add(id(provider))
+            handoff = provider if isinstance(provider, TurnProviderHandoff) else None
+            if handoff is not None:
+                handoff.clear_authored_handoff()
+
+    def _clear_turn_reference(self) -> None:
+        for provider in (self.provider, getattr(self.capture, "provider", None)):
+            if provider is not None:
+                if hasattr(provider, "turn_reference"):
+                    provider.turn_reference = None
+                if hasattr(provider, "turn_reference_request"):
+                    provider.turn_reference_request = None
 
     def _restore_capture_provider_fields(self, fields: dict[str, object] | None) -> None:
         if fields is None:
@@ -298,12 +320,38 @@ class RuntimeEngine(CanonicalEventMixin):
 
         self.last_guard_rejections = []
         self.last_reference_resolution = None
+        self._pending_reference_choice = None
+        pending_answer = False
+        pending = self.state.pending_reference_question
+        if pending is not None:
+            current_context = (
+                pending.turn_index == self.state.turn_index
+                and pending.scene_entered_at_turn == self.state.scene_entered_at_turn
+            )
+            if clarifies == pending.original_command and current_context:
+                answer = _answer_option(
+                    Clarification(pending.original_command, pending.noun, pending.options, 0), player_input
+                )
+                if answer is not None:
+                    player_input = pending.original_command
+                    self._pending_reference_choice = answer[0]
+                    pending_answer = True
+                else:
+                    self.state.pending_reference_question = None
+                    clarifies = None
+            else:
+                self.state.pending_reference_question = None
+                clarifies = None
         if not self.state.story_complete and not self.state.has_pending_break:
-            reference = resolve_references(
-                self.state,
-                player_input,
-                clarifies=clarifies,
-                clarification_round=clarification_round,
+            reference = (
+                ReferenceResult(player_input, None, "answered", player_input, ())
+                if pending_answer
+                else resolve_references(
+                    self.state,
+                    player_input,
+                    clarifies=clarifies,
+                    clarification_round=clarification_round,
+                )
             )
             self.last_reference_resolution = reference
             if reference.question is not None:
@@ -317,11 +365,21 @@ class RuntimeEngine(CanonicalEventMixin):
                 player_input,
             )
             if destination_id is not None:
-                return self.follow_connection(destination_id)
+                result = self.follow_connection(destination_id)
+                if pending_answer and not isinstance(result, EngineRefusalTurn):
+                    self.state.pending_reference_question = None
+                return result
         budget = self._provider_budget()
         try:
             self._begin_provider_turn()
-            return self._turn_active(player_input, clock_seconds=clock_seconds)
+            result = self._turn_active(player_input, clock_seconds=clock_seconds)
+            if (
+                pending_answer
+                and not isinstance(result, (EngineRefusalTurn, ClarificationTurn))
+                and getattr(result, "game_break", None) is None
+            ):
+                self.state.pending_reference_question = None
+            return result
         finally:
             if budget is not None:
                 budget.end_turn()
@@ -492,6 +550,7 @@ class RuntimeEngine(CanonicalEventMixin):
         try:
             self.state.last_turn_delivery = TurnDelivery()
             self.state.turn_index += 1
+            self._clear_turn_reference()
             if self._enforcing():
                 pre_turn_context = self.capture.context()
                 pre_turn_provider_fields = {
@@ -506,6 +565,7 @@ class RuntimeEngine(CanonicalEventMixin):
                     self.capture.discard()
                 self.state.restore_snapshot(before)
                 self._clear_provider_handoff()
+                self._clear_turn_reference()
                 result = EngineRefusalTurn(refusal)
                 self._record_attempt(
                     player_input,
@@ -514,6 +574,61 @@ class RuntimeEngine(CanonicalEventMixin):
                     outcome="rejected",
                 )
                 return result
+            if self.capture is None:
+                resolver = getattr(self.provider, "resolve_turn_reference", None)
+                if callable(resolver):
+                    if self._pending_reference_choice is None:
+                        resolver(command_text)
+                    else:
+                        request = build_reference_request(self.state, command_text)
+                        decision = (
+                            choose_reference(request, self._pending_reference_choice)
+                            if request is not None
+                            else unresolved_reference(self.state, command_text)
+                        )
+                        self.provider.turn_reference_request = request
+                        self.provider.turn_reference = decision
+            else:
+                capture_provider = getattr(self.capture, "provider", None)
+                if capture_provider is not None:
+                    if self._pending_reference_choice is not None:
+                        request = build_reference_request(self.state, command_text)
+                        decision = (
+                            choose_reference(request, self._pending_reference_choice)
+                            if request is not None
+                            else unresolved_reference(self.state, command_text)
+                        )
+                        capture_provider.turn_reference_request = request
+                        capture_provider.turn_reference = decision
+                    if capture_provider is not self.provider and hasattr(capture_provider, "turn_reference"):
+                        self.provider.turn_reference = capture_provider.turn_reference
+                        self.provider.turn_reference_request = getattr(capture_provider, "turn_reference_request", None)
+            decision = getattr(self.provider, "turn_reference", None)
+            if (
+                decision is not None
+                and decision.status == "ambiguous"
+                and decision_applies(self.state, command_text, decision)
+            ):
+                if self.capture:
+                    self.capture.discard()
+                self.state.restore_snapshot(before)
+                self._clear_provider_handoff()
+                self._clear_turn_reference()
+                self.state.pending_reference_question = PendingReferenceQuestion(
+                    original_command=command_text,
+                    noun=decision.expression or "",
+                    options=tuple((binding.entity_id, binding.name) for binding in decision.bindings),
+                    turn_index=self.state.turn_index,
+                    scene_entered_at_turn=self.state.scene_entered_at_turn,
+                )
+                return ClarificationTurn(
+                    Clarification(
+                        original_command=command_text,
+                        noun=decision.expression or "",
+                        options=tuple((binding.entity_id, binding.name) for binding in decision.bindings),
+                        round=0,
+                    )
+                )
             if self.capture:
                 self.state.last_turn_delivery = self.state.last_turn_delivery.model_copy(
                     update={
@@ -1176,6 +1291,22 @@ class RuntimeEngine(CanonicalEventMixin):
                 f"storylet:{event.event_id}:{event.realization_id}", ()
             )
         )
+        segment_texts = {segment.text for segment in proposal.segments}
+        presented_reveal_texts_list = []
+        seen_presented_reveals: set[tuple[str, str]] = set()
+        for knowledge_id in reveal_ids:
+            entry = self.state.package.knowledge_indexes.by_id.get(knowledge_id)
+            if entry is None:
+                continue
+            for authored_text in (
+                entry.delivery_text,
+                *(variant.text for variant in getattr(entry, "delivery_variants", ())),
+            ):
+                pair = (knowledge_id, authored_text)
+                if authored_text is not None and authored_text in segment_texts and pair not in seen_presented_reveals:
+                    seen_presented_reveals.add(pair)
+                    presented_reveal_texts_list.append(pair)
+        presented_reveal_texts = tuple(presented_reveal_texts_list)
         fact_keys = tuple(
             sorted(
                 {operation.fact.predicate for operation in proposal.operations}
@@ -1198,6 +1329,7 @@ class RuntimeEngine(CanonicalEventMixin):
             TurnRecord(
                 id=f"turn_{len(self.state.turn_records) + 1}",
                 reveal_ids=reveal_ids,
+                presented_reveal_texts=presented_reveal_texts,
                 affected_entity_ids=affected_entity_ids,
                 event_ids=event_ids,
                 transition_id=proposal.transition.transition_id if proposal.transition else None,

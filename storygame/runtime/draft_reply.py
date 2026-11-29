@@ -1,0 +1,349 @@
+"""Strict, standalone parsing for draft and review replies."""
+
+import json
+import re
+from collections.abc import Collection
+from dataclasses import dataclass
+from typing import Any, NamedTuple
+
+
+class ReplyRefused(ValueError):
+    def __init__(self, code: str, field: str = "") -> None:
+        super().__init__(code)
+        self.code = code
+        self.field = field
+
+
+@dataclass(frozen=True)
+class Person:
+    part: str
+    motivation: str
+
+
+@dataclass(frozen=True)
+class Addition:
+    ref: str
+    name: str
+    kind: str
+    parent: str
+    under: bool
+    fixed: bool
+    description: str
+    role: str
+    points_to: str | None
+    person: Person | None
+    connects_to: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Change:
+    op: str
+    thing: str
+    by: str
+    to: str | None
+    under: bool | None
+    value: str | None
+
+
+@dataclass(frozen=True)
+class Commitment:
+    kind: str
+    by: str
+    to: str | None
+    about: tuple[str, ...]
+    text: str
+
+
+class Attempt(NamedTuple):
+    about: tuple[str, ...]
+    relocates: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class DraftReply:
+    prose: str
+    attempt: Attempt
+    clarify: tuple[str, ...]
+    additions: tuple[Addition, ...]
+    changes: tuple[Change, ...]
+    commitments: tuple[Commitment, ...]
+    discovery: str | None
+
+
+@dataclass(frozen=True)
+class Conflict:
+    caused_by: str
+    draft_words: str
+    fact: str
+    uncertain: bool
+
+
+@dataclass(frozen=True)
+class ReviewReply:
+    answers_command: str
+    changes_match: str
+    discovery_met: str | None
+    conflicts: tuple[Conflict, ...]
+
+
+class _Pairs(list):
+    pass
+
+
+def _refuse(code: str, field: str = "") -> None:
+    raise ReplyRefused(code, field)
+
+
+def _load(raw: str) -> dict[str, Any]:
+    try:
+        parsed = json.loads(raw, object_pairs_hook=_Pairs, parse_constant=lambda _: _refuse("bad_json"))
+    except ReplyRefused:
+        raise
+    except (TypeError, ValueError, json.JSONDecodeError):
+        _refuse("bad_json")
+    value = _materialize(parsed, "")
+    if not isinstance(value, dict):
+        _refuse("not_object")
+    return value
+
+
+def _materialize(value: Any, path: str) -> Any:
+    if isinstance(value, _Pairs):
+        result: dict[str, Any] = {}
+        for key, child in value:
+            child_path = f"{path}.{key}" if path else key
+            if key in result:
+                _refuse("duplicate_key", child_path)
+            result[key] = _materialize(child, child_path)
+        return result
+    if isinstance(value, list):
+        return [_materialize(child, f"{path}.{i}") for i, child in enumerate(value)]
+    return value
+
+
+def _object(value: Any, field: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        _refuse("bad_type", field)
+    return value
+
+
+def _keys(value: dict[str, Any], allowed: set[str], field: str) -> None:
+    for key in value:
+        if key not in allowed:
+            _refuse("unknown_field", f"{field}.{key}" if field else key)
+
+
+def _required(value: dict[str, Any], required: set[str], field: str) -> None:
+    for key in required:
+        if key not in value:
+            _refuse("missing_field", f"{field}.{key}" if field else key)
+
+
+def _string(value: Any, field: str, *, nonempty: bool = False, limit: int | None = None) -> str:
+    if not isinstance(value, str):
+        _refuse("bad_type", field)
+    if nonempty and not value:
+        _refuse("bad_value", field)
+    if limit is not None and len(value) > limit:
+        _refuse("too_long", field)
+    return value
+
+
+def _list(value: Any, field: str) -> list[Any]:
+    if not isinstance(value, list):
+        _refuse("bad_type", field)
+    return value
+
+
+def _bool(value: Any, field: str) -> bool:
+    if not isinstance(value, bool):
+        _refuse("bad_type", field)
+    return value
+
+
+def _enum(value: Any, field: str, choices: set[str]) -> str:
+    value = _string(value, field)
+    if value not in choices:
+        _refuse("bad_value", field)
+    return value
+
+
+def _attempt(value: Any) -> Attempt:
+    obj = _object(value, "attempt")
+    _keys(obj, {"about", "relocates"}, "attempt")
+    _required(obj, {"about", "relocates"}, "attempt")
+    result = []
+    for key in ("about", "relocates"):
+        items = _list(obj[key], f"attempt.{key}")
+        result.append(
+            tuple(_string(item, f"attempt.{key}.{i}", nonempty=True, limit=80) for i, item in enumerate(items))
+        )
+    return Attempt(*result)
+
+
+def _addition(value: Any, index: int, refs: set[str]) -> Addition:
+    field = f"additions.{index}"
+    obj = _object(value, field)
+    allowed = {
+        "ref",
+        "name",
+        "kind",
+        "parent",
+        "under",
+        "fixed",
+        "description",
+        "role",
+        "points_to",
+        "person",
+        "connects_to",
+    }
+    _keys(obj, allowed, field)
+    _required(obj, {"ref", "name", "kind", "parent", "description"}, field)
+    ref = _string(obj["ref"], f"{field}.ref")
+    if not re.fullmatch(r"new\d+", ref):
+        _refuse("bad_value", f"{field}.ref")
+    if ref in refs:
+        _refuse("duplicate_ref", f"{field}.ref")
+    refs.add(ref)
+    name = _string(obj["name"], f"{field}.name", nonempty=True, limit=80)
+    kind = _enum(obj["kind"], f"{field}.kind", {"thing", "container", "supporter", "character", "group", "area"})
+    parent = _string(obj["parent"], f"{field}.parent", nonempty=True, limit=80)
+    description = _string(obj["description"], f"{field}.description", limit=300)
+    under = _bool(obj.get("under", False), f"{field}.under")
+    fixed = _bool(obj.get("fixed", False), f"{field}.fixed")
+    role = _enum(obj.get("role", "scenery"), f"{field}.role", {"scenery", "lead", "obstacle"})
+    points_to = obj.get("points_to") if isinstance(obj.get("points_to"), str) else None
+    if kind == "character" and "person" not in obj:
+        _refuse("missing_field", f"{field}.person")
+    if kind != "character" and "person" in obj:
+        _refuse("bad_value", f"{field}.person")
+    person = None
+    if "person" in obj:
+        person_obj = _object(obj["person"], f"{field}.person")
+        _keys(person_obj, {"part", "motivation"}, f"{field}.person")
+        _required(person_obj, {"part", "motivation"}, f"{field}.person")
+        person = Person(
+            _string(person_obj["part"], f"{field}.person.part", limit=200),
+            _string(person_obj["motivation"], f"{field}.person.motivation", limit=200),
+        )
+    if kind != "area" and "connects_to" in obj:
+        _refuse("bad_value", f"{field}.connects_to")
+    connects = tuple()
+    if "connects_to" in obj:
+        connects = tuple(
+            _string(item, f"{field}.connects_to.{i}", nonempty=True, limit=80)
+            for i, item in enumerate(_list(obj["connects_to"], f"{field}.connects_to"))
+        )
+    return Addition(ref, name, kind, parent, under, fixed, description, role, points_to, person, connects)
+
+
+def _change(value: Any, index: int) -> Change:
+    field = f"changes.{index}"
+    obj = _object(value, field)
+    _required(obj, {"op", "thing", "by"}, field)
+    op = _enum(obj["op"], f"{field}.op", {"move", "state", "status"})
+    allowed = {"op", "thing", "by"} | ({"to", "under"} if op == "move" else {"value"})
+    _keys(obj, allowed, field)
+    thing = _string(obj["thing"], f"{field}.thing", nonempty=True, limit=80)
+    by = _string(obj["by"], f"{field}.by", nonempty=True, limit=80)
+    if op == "move":
+        if "to" not in obj:
+            _refuse("missing_field", f"{field}.to")
+        return Change(
+            op,
+            thing,
+            by,
+            _string(obj["to"], f"{field}.to", nonempty=True, limit=80),
+            _bool(obj.get("under", False), f"{field}.under"),
+            None,
+        )
+    if "value" not in obj:
+        _refuse("missing_field", f"{field}.value")
+    value_text = _string(obj["value"], f"{field}.value", nonempty=True)
+    if op == "status" and value_text not in {"destroyed", "incapacitated"}:
+        _refuse("bad_value", f"{field}.value")
+    return Change(op, thing, by, None, None, value_text)
+
+
+def _commitment(value: Any, index: int) -> Commitment:
+    field = f"commitments.{index}"
+    obj = _object(value, field)
+    _keys(obj, {"kind", "by", "to", "about", "text"}, field)
+    _required(obj, {"kind", "by", "about", "text"}, field)
+    kind = _enum(obj["kind"], f"{field}.kind", {"promise", "relationship"})
+    by = _string(obj["by"], f"{field}.by", nonempty=True, limit=80)
+    to = None if "to" not in obj or obj["to"] is None else _string(obj["to"], f"{field}.to", limit=80)
+    about = tuple(
+        _string(item, f"{field}.about.{i}", nonempty=True, limit=80)
+        for i, item in enumerate(_list(obj["about"], f"{field}.about"))
+    )
+    if kind == "promise" and not about:
+        _refuse("bad_value", f"{field}.about")
+    return Commitment(kind, by, to, about, _string(obj["text"], f"{field}.text", nonempty=True, limit=300))
+
+
+def parse_draft_reply(raw: str, *, opportunity_handles: Collection[str] = ()) -> DraftReply:
+    obj = _load(raw)
+    required = {"prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"}
+    _keys(obj, required, "")
+    _required(obj, required, "")
+    clarify_items = _list(obj["clarify"], "clarify")
+    clarify = tuple(_string(item, f"clarify.{i}", nonempty=True, limit=80) for i, item in enumerate(clarify_items))
+    if len(clarify) == 1:
+        _refuse("bad_value", "clarify")
+    additions = _list(obj["additions"], "additions")
+    if len(additions) > 4:
+        _refuse("too_many", "additions")
+    changes = _list(obj["changes"], "changes")
+    if len(changes) > 6:
+        _refuse("too_many", "changes")
+    commitments = _list(obj["commitments"], "commitments")
+    if len(commitments) > 2:
+        _refuse("too_many", "commitments")
+    refs: set[str] = set()
+    return DraftReply(
+        _string(obj["prose"], "prose"),
+        _attempt(obj["attempt"]),
+        clarify,
+        tuple(_addition(item, i, refs) for i, item in enumerate(additions)),
+        tuple(_change(item, i) for i, item in enumerate(changes)),
+        tuple(_commitment(item, i) for i, item in enumerate(commitments)),
+        _discovery(obj["discovery"], opportunity_handles),
+    )
+
+
+def _discovery(value: Any, handles: Collection[str]) -> str | None:
+    if value is None:
+        return None
+    value = _string(value, "discovery", nonempty=True, limit=80)
+    if value not in handles:
+        _refuse("unknown_handle", "discovery")
+    return value
+
+
+def parse_review_reply(raw: str, *, fact_handles: Collection[str] = ()) -> ReviewReply:
+    obj = _load(raw)
+    required = {"answers_command", "changes_match", "discovery_met", "conflicts"}
+    _keys(obj, required, "")
+    _required(obj, required, "")
+    answers = _enum(obj["answers_command"], "answers_command", {"yes", "no"})
+    changes_match = _enum(obj["changes_match"], "changes_match", {"yes", "no"})
+    discovery_met = (
+        None
+        if obj["discovery_met"] is None
+        else _enum(obj["discovery_met"], "discovery_met", {"yes", "no", "uncertain"})
+    )
+    conflicts_value = _list(obj["conflicts"], "conflicts")
+    conflicts = []
+    for i, value in enumerate(conflicts_value):
+        field = f"conflicts.{i}"
+        item = _object(value, field)
+        _keys(item, {"caused_by", "draft_words", "fact", "uncertain"}, field)
+        _required(item, {"caused_by", "draft_words", "fact", "uncertain"}, field)
+        caused_by = _enum(item["caused_by"], f"{field}.caused_by", {"command", "draft"})
+        draft_words = _string(item["draft_words"], f"{field}.draft_words")
+        fact = _string(item["fact"], f"{field}.fact", nonempty=True, limit=80)
+        if fact not in fact_handles:
+            _refuse("unknown_handle", f"{field}.fact")
+        conflicts.append(Conflict(caused_by, draft_words, fact, _bool(item["uncertain"], f"{field}.uncertain")))
+    return ReviewReply(answers, changes_match, discovery_met, tuple(conflicts))
