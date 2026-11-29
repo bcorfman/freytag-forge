@@ -101,6 +101,46 @@ def test_allowed_text_and_yaml_features_are_accepted(tmp_path: Path) -> None:
     assert tree.files["allowed.yaml"]["alias"] is True
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "a: &x |\n  y\n",
+        "a: &x\n  |\n    y\n",
+        "a: &x # comment containing | and >\n  |\n    y\n",
+        "a: &x >-\n  y\n",
+        "a: &x |2\n    y\n",
+    ],
+)
+def test_anchored_block_scalars_are_accepted(tmp_path: Path, text: str) -> None:
+    story_source = require_story_source()
+    root = tmp_path / "source"
+    root.mkdir()
+    (root / "anchored.yaml").write_text(text, encoding="utf-8")
+
+    tree, diagnostics = story_source.read_source_tree(root)
+
+    assert diagnostics == []
+    assert tree.files["anchored.yaml"]["a"].strip() == "y"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "a: &x |#\n  y\n",
+        "a: &1 |#\n  y\n",
+    ],
+)
+def test_anchored_run_on_block_scalar_headers_are_refused(tmp_path: Path, text: str) -> None:
+    story_source = require_story_source()
+    root = tmp_path / "source"
+    root.mkdir()
+    (root / "anchored.yaml").write_text(text, encoding="utf-8")
+
+    _, diagnostics = story_source.read_source_tree(root)
+
+    assert [diagnostic.name for diagnostic in diagnostics] == ["L1.syntax"]
+
+
 def test_ruamel_writer_output_with_special_strings_round_trips(tmp_path: Path) -> None:
     from storygame.story_source.yamlio import dumps_document
 

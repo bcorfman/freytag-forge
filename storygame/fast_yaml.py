@@ -30,6 +30,22 @@ def _header_is_terminated(text: str, index: int) -> bool:
     return index == len(text) or text[index] in " \n\r"
 
 
+def _block_scalar_indicator(text: str, index: int) -> int:
+    """Find an anchored scalar's indicator after its anchor and comments."""
+
+    index += 1
+    while index < len(text) and text[index] not in " \n\r\x85\u2028\u2029#":
+        index += 1
+    while index < len(text):
+        while index < len(text) and text[index] in " \n\r\x85\u2028\u2029":
+            index += 1
+        if index >= len(text) or text[index] != "#":
+            return index
+        while index < len(text) and text[index] not in "\n\r\x85\u2028\u2029":
+            index += 1
+    return index
+
+
 def find_problem(text: str) -> tuple[int, str] | None:
     """Return the first forbidden YAML construct and its zero-based line."""
 
@@ -59,7 +75,7 @@ def find_problem(text: str) -> tuple[int, str] | None:
                     index = text.find(indicator, index + 1)
                 if has_event_candidate:
                     break
-        if not has_event_candidate and not ("&" in text and ("|" in text or ">" in text)):
+        if not has_event_candidate:
             return None
 
     try:
@@ -73,7 +89,12 @@ def find_problem(text: str) -> tuple[int, str] | None:
             if (
                 isinstance(event, yaml.events.ScalarEvent)
                 and event.style in {"|", ">"}
-                and not _header_is_terminated(text, event.start_mark.index)
+                and not _header_is_terminated(
+                    text,
+                    _block_scalar_indicator(text, event.start_mark.index)
+                    if event.anchor is not None
+                    else event.start_mark.index,
+                )
             ):
                 event_problems.append((event.start_mark.index, "block scalar header must be followed by whitespace"))
     except yaml.YAMLError:
