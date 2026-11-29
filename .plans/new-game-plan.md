@@ -284,7 +284,7 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**Paused again by the owner on 2026-11-28** ("stop after you write the rules and the Ringer task is complete"). All of step 2 is approved. Groups and opening (`b9a08862`), the pacing rules (`c9137f52`) and the missing must-not tests (`25e304e5`) are committed. **No build is running.** On the owner's word the branch was then pushed as a pull request to `main`. It also carries the earlier [phone and drawer fix](revised-phone-drawer-fix.md), which changes today's game and has not been tried with a live model. **To resume, start at [Step 2: where to resume](#step-2-where-to-resume): next are E2 and E10.**
+**Stopped for a budget decision on 2026-11-28.** E2 (name matching) and E10a (pacing counters) are proven and committed on the local branch `draft-turn-step2`; nothing is pushed. The pull request that carried the earlier work (#845) is merged, and CI passed on the merge, the new Worldkeeper step included. Step 2 would now pass its approved token total, so **E3 is not started** ([budget](#budget-stop-after-e2-and-e10a)). An Opus design pass on making Scene 1A a lot of fun, which the owner asked for, is in [delight.md](outcome-prototype/delight.md): a proposal, not approved. **To resume: get the owner's budget and delight decisions, then spec E3.**
 
 | Item | State |
 |---|---|
@@ -294,7 +294,9 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 | E0 turn record | **proven**: the seven kinds of nested entry are named fields that refuse unknown keys and position-only forms |
 | E14 scorer, first slice | **proven**: `factory/draft_scorer.py`, seven spoiled results. E14 as a whole is complete only after E12 |
 | W1, W2, W3, W4, W9 World rungs, and the part of W8 that W4 needs | **proven**, with every must-not rule tested ([build record](#world-rung-build)) |
-| Everything else in the ladder | not started |
+| E2 name binding | **proven** at the binder level: `storygame/runtime/draft_names.py`, with `World.matching_ids` and `World.perceivable_ids`. T04 and T05 pass end to end only with E3, E6 and E9 |
+| E10a pacing counters | **proven**: `storygame/runtime/draft_pacing.py`; the turn record gained bound targets, accepted commitments, objective change and each change's earlier value |
+| E10b cue choice, and everything else in the ladder | not started |
 
 **How the first slice was proven.** For B02, B06, B07, B09, B11, B12 and B14, the repository tests score an unspoiled result, which has no failure, and the same result with only that row's spoil, which fails exactly its own terms. Round 3 passed without those pairs because my check did not require them. Round 4 added them, corrected the B02, B06 and B11 spoils, and made delivery-text counting case-sensitive. Its check used 13 planted faults. Before the build, the old tests caught the four earlier faults and none of the nine new ones; one new fault per case fails only an unspoiled result, and one each for B02, B06 and B11 hides a failure only when the spoil has the described shape. The pair test also fails against a scorer that does nothing.
 
@@ -351,6 +353,40 @@ Approved on 2026-11-28 and started on the owner's word the same day. W3 followed
 
 **Known and left alone** (changing them changes today's game): `is_visible` ignores a hidden parent, so a thing inside a hidden container is visible (W2 stops a player turn from creating one). `takeable_items` and `fixed_visible_items` read only the declared fixed flag, so **E4 needs a query that also reads a created thing's mark**. The mark is stored in two shapes: `create` writes it as the fact's value, incidental props as its object. Both read as fixed today, and E4's query must accept either.
 
+### E2 and E10a build
+
+| Rounds | What happened | Codex tokens |
+|---|---|---|
+| 11, E2 | Failed. **A real bug the hidden cases caught:** authored things outside four of the story's lists counted as made during play, so the stapler in the closed drawer was "known". Six rules also had no test | 202k |
+| 12, E10a | Failed. The code was right. An old hidden check I reused still expected the old record fields (my fault), and 11 of 60 rules had no test | 146k |
+| 13 | E10a tests **passed** first time. E2: bug fixed, test first; three rules still uncaught, **all from my faults** (a stand-in too narrow; the spec offered `set_status`, which unplaces a thing, so such a test cannot see the rule) | 24k + 130k |
+| 14, two E2 tests | Ringer recorded **failed**: 41 of 42, the one miss a second bug in my stand-in. Corrected, the full check passed on the worker's unchanged files, and my cases still catch all 42 | 66k |
+
+Proof: 42 name rules and 60 counting rules, each with a worker test that fails on its assertion when the rule is switched off; hidden cases pass. Full suite 5812 passed, 26 skipped; Worldkeeper 240; ruff and both story gates clean. Manifests: rounds 11 to 14 (all Luna). Patches, notes and checks: `~/dev/ringer-work/draft-turn-bridge/out/`, `grader/e2/`, `grader/e10a/`.
+
+**Choices made in E2** (mine, within step 2; for the owner's awareness). "Known to the player" is: what the protagonist can see or holds; their area, the areas above it and connected places; whatever told, player-visible knowledge names; and things created during play. Nothing hidden, or below anything hidden, ever binds. An unnamed person ("the man watching Kristin") binds only by that label until named.
+
+**For E3 to handle:**
+- **A leak in the step order.** Clarification (step 5) and the fixed check (step 6) run before names are bound (step 7), so a `clarify` naming the hidden card would be published in the engine's question. E3 needs a rule for each reply field's unbindable name, as a dated contract note: at least `clarify` (repair, never published), `attempt.about` and `relocates` (ignored), changes, parents and commitments (repair), `points_to` (downgrade).
+- `World.create` does not know unnamed labels: call `new_name_available` before creating.
+- E3 must write bound ids into the record's `about_ids`, changes (with `previous` and `axis`) and commitments, and give the counters the ids and start values that existed before play.
+- Known limit: name checks are exact (W1 as approved), so a new "truck" or "Michelle's drawer" is accepted beside "Kristin's truck" and "drawer".
+
+**For E10b:** [fun.md §4 and §5](outcome-prototype/fun.md) as changed by the third pacing review. The caller supplies "an authored beat or nudge fires now" and "a beat is due next piece"; an authored beat is a pacing event that shows text. A phase with no bounds is an error. E11 still needs the `lapsed` thread event.
+
+### Budget stop after E2 and E10a
+
+The owner was told 540 to 950k Codex tokens for step 2 (groups and opening not counted), with a stop before going over. **Used: about 706k** (audit 137k; E2 399k against 60 to 90k; E10a 170k, against 80 to 130k for all of E10). My check and spec faults caused part of it: round 14 and part of round 13.
+
+| Remaining | Old estimate |
+|---|---|
+| E3 (three tasks) | 150 to 300k |
+| E4, E5 | 130 to 200k |
+| E9 | 80 to 150k |
+| E10b (new line) | 150 to 250k |
+
+**Forecast total: about 1.2 to 1.6 million**, and the two finished rungs ran at two to four times their estimates, so the upper end is the safer guess. Not started until the owner agrees.
+
 ### Settled on 2026-11-28
 
 | # | Question | Owner's decision |
@@ -390,8 +426,8 @@ Local commits as pieces are proven are needed, because each build starts from th
 |---|---|---|---|
 | 1 | Groups and `containers_to_open` (World) | 60 to 100k | **59k**, done |
 | 1, alongside | Audit E0, E1 and E14's first slice: one stand-in per must-not rule against the existing tests, then a task for the gaps (and the E1 bug). E2 to E5 build on E0 and E1 | 40 to 80k | **137k** (two attempts), done: over, because 89 rules were untested |
-| 2 | E2 name binding | 60 to 90k | |
-| 2, alongside | E10 pacing to the adopted [fun.md §4](outcome-prototype/fun.md) ([ladder row](outcome-prototype/tdd.md)); tests do not hard-code the bounds. The estimate predates the review's rule changes and is likely low: re-estimate before building | 80 to 130k | |
+| 2 | E2 name binding | 60 to 90k | **399k** (rounds 11, 13, 14), done |
+| 2, alongside | **E10a done, 170k; E10b not started.** E10 pacing to the adopted [fun.md §4](outcome-prototype/fun.md) ([ladder row](outcome-prototype/tdd.md)); tests do not hard-code the bounds. The estimate predates the review's rule changes and is likely low: re-estimate before building | 80 to 130k | |
 | 3 | E3, **split into three tasks**: the transaction on a copy with private prose; names and changes, with reach and engine-added opens; the record and the [scorer state reader](outcome-prototype/scorer-world-state.md) | 150 to 300k | |
 | 4 | E4 fixed refusal; E5 discovery and near miss | 50 to 80k; 80 to 120k | |
 | 5 | E9 repair, fallback, call limit | 80 to 150k | |
