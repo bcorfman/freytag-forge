@@ -481,6 +481,10 @@ Resumed on "Resume". **Round 22** (E3's second task: the transaction on a copy w
 | 24 | 3a: `move`, `state` and `status` changes in the draft turn | **failed**, two attempts: the code passed all 50 hidden cases, but the worker wrote none of the required turn tests | 127k |
 | 25 | Those tests, on round 24's unchanged code | passed on attempt 1; full suite 5902 passed, 26 skipped; Worldkeeper 248; ruff clean | 110k |
 
+Checked afterwards: against the code from before 3a, 21 of the 137 turn and record tests fail, all on assertions. They were written after the code, so this is not test-first.
+
+Before 3b is launched: split it in two (the `World` rules with openings and published order, then the clarification stop) with an estimate each, since the 80 to 180k price predates the `World` move. Its check makes the failing run itself, first confirms new tests exist, and allows the tests of replaced stopgaps to change. The three name and question helpers it needs sit in modules due for removal, so they move to a module that stays. Probe first: where the opening lines survive the end of turn, and whether a container to be opened can be one the player does not know.
+
 **Used: about 1.767 million of 2.5 million; 733k left.** E3 has used 480k of the 700k stop; **220k is left before it**.
 
 **Left in E3: task 3b** (the game opens containers for the player, published order, the "Do you mean…?" stop), estimate **80 to 180k**. It must also fix a fault in 3a that my spec caused: two rules that read only world state (which axis a value belongs to, and whether a closed destination must open) sit in `storygame`; they become `World` methods with their tests there.
