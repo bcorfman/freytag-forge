@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 from storygame.runtime.command_split import split_command
 from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal
+from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progress_kind, quiet_count, stall_count
 from storygame.runtime.draft_record import PieceRecord
@@ -17,7 +18,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.validation import ProposalValidationError
-from storygame.runtime.world_model import world_schema_for
+from storygame.runtime.world_model import world_for, world_schema_for
 
 
 class DraftTransportError(Exception):
@@ -51,7 +52,22 @@ def _base_record(
     scene = next(item.metadata for item in state.package.scenes if item.metadata.scene_id == state.current_scene_id)
     schema = world_schema_for(state.package)
     character_ids = frozenset(entity.id for entity in schema.entities.values() if entity.kind == "character")
-    baseline = SceneBaseline(frozenset(schema.entities), character_ids, state.package.world.protagonist_id)
+    bootstrap = RuntimeState.bootstrap(state.package)
+    baseline_world = world_for(bootstrap.package, bootstrap.facts)
+    start_values = {}
+    for entity_id in schema.entities:
+        start_values[(entity_id, "place")] = (
+            baseline_world.parent(entity_id),
+            baseline_world.relation(entity_id) == "under",
+        )
+        for axis, value in baseline_world.axis_values(entity_id).items():
+            start_values[(entity_id, axis)] = value
+        status = baseline_world.status(entity_id)
+        if status is not None:
+            start_values[(entity_id, "status")] = status
+    baseline = SceneBaseline(
+        frozenset(schema.entities), character_ids, state.package.world.protagonist_id, start_values=start_values
+    )
     return {
         "line_index": line_index,
         "piece_index": 1,
@@ -164,8 +180,6 @@ def run_draft_line(
         refusals.append(_refusal(5, "clarification_not_built", ["clarify"]))
     if reply.additions:
         refusals.append(_refusal(7, "additions_not_built", ["additions"]))
-    if reply.changes:
-        refusals.append(_refusal(7, "changes_not_built", ["changes"]))
     if reply.commitments:
         refusals.append(_refusal(7, "commitments_not_built", ["commitments"]))
     if refusals:
@@ -176,6 +190,22 @@ def run_draft_line(
                     base,
                     stop="piece_failure",
                     refusals=refusals,
+                    raw_replies=[raw],
+                    parsed=parsed,
+                    prose=reply.prose,
+                    usable=True,
+                ),
+            ),
+        )
+    change_result = apply_changes(starting, reply.changes)
+    if change_result.refusals:
+        return DraftLineResult(
+            "",
+            (
+                _finish_refusal(
+                    base,
+                    stop="piece_failure",
+                    refusals=change_result.refusals,
                     raw_replies=[raw],
                     parsed=parsed,
                     prose=reply.prose,
@@ -251,6 +281,7 @@ def run_draft_line(
         story_complete=starting.story_complete,
         ending_latched=starting.story_complete,
         progress_kind=None,
+        changes=list(change_result.records),
     )
     record = PieceRecord(**record_values)
     record_values["progress_kind"] = progress_kind(record, earlier, baseline)

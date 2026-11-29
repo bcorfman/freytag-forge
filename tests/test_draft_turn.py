@@ -10,6 +10,7 @@ from storygame.runtime import draft_turn
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState, RuntimeStateError
+from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 
 ROOT = Path(__file__).parents[1]
@@ -40,6 +41,382 @@ def payload(state: RuntimeState) -> str:
     return RuntimeStateSqliteStore._payload(state)
 
 
+def _change_reply(changes):
+    return reply("Kristin changes the scene.", attempt={"about": [], "relocates": []}, changes=changes)
+
+
+def assert_refused_piece(setup, changes, expected):
+    state = state_for()
+    setup(state)
+    before = payload(state)
+    world = world_for(state.package, state.facts)
+    open_before = {
+        entity_id: world.axis_values(entity_id) for entity_id in world.entity_ids() if world.is_openable(entity_id)
+    }
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _change_reply(changes)}])
+
+    result = run_draft_line(state, "Make the proposed change.", fake)
+
+    assert len(result.records) == 1
+    record = result.records[0]
+    assert result.published == ""
+    assert record.stop == "piece_failure"
+    assert record.outcome == "rejected"
+    assert [refusal.model_dump(mode="json") for refusal in record.refusals] == expected
+    assert record.changes == []
+    assert payload(state) == before
+    after_world = world_for(state.package, state.facts)
+    assert {entity_id: after_world.axis_values(entity_id) for entity_id in open_before} == open_before
+
+
+def assert_accepted_piece(
+    setup, changes, expected_records, expected_state, *, progress=True, progress_kind="exploration"
+):
+    state = state_for()
+    setup(state)
+    world = world_for(state.package, state.facts)
+    open_before = {
+        entity_id: world.axis_values(entity_id) for entity_id in world.entity_ids() if world.is_openable(entity_id)
+    }
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _change_reply(changes)}])
+
+    result = run_draft_line(state, "Make the proposed change.", fake)
+
+    assert len(result.records) == 1
+    record = result.records[0]
+    assert result.published == "Kristin changes the scene."
+    assert record.stop is None
+    assert len(record.changes) == len(expected_records)
+    assert [change.model_dump(mode="json") for change in record.changes] == expected_records
+    assert all(change.engine_added is False for change in record.changes)
+    assert record.progress is progress
+    assert record.progress_kind == progress_kind
+    after_world = world_for(state.package, state.facts)
+    for entity_id, expected in expected_state.items():
+        assert after_world.parent(entity_id) == expected["parent"]
+        assert after_world.axis_values(entity_id) == expected["axis_values"]
+        assert after_world.status(entity_id) == expected["status"]
+    recorded_state_changes = {
+        change["thing"]: change["value"]
+        for change in expected_records
+        if change["op"] == "state" and change["axis"] is not None
+    }
+    for entity_id, before_axes in open_before.items():
+        expected_axes = dict(before_axes)
+        if entity_id in recorded_state_changes:
+            expected_axes["open"] = recorded_state_changes[entity_id]
+        assert after_world.axis_values(entity_id) == expected_axes
+
+
+def test_changes_pick_up_phone_records_ids_and_every_move_field():
+    assert_accepted_piece(
+        lambda _state: None,
+        [{"op": "move", "thing": "Michelle's phone", "to": "Kristin", "by": "Kristin"}],
+        [
+            {
+                "op": "move",
+                "thing": "michelle_phone",
+                "by": "kristin",
+                "to": "kristin",
+                "value": None,
+                "under": False,
+                "axis": None,
+                "previous": "kitchen",
+                "previous_under": False,
+            }
+        ],
+        {"michelle_phone": {"parent": "kristin", "axis_values": {}, "status": None}},
+        progress_kind="change",
+    )
+
+
+def test_changes_open_drawer_records_axis_and_previous_value():
+    assert_accepted_piece(
+        lambda _state: None,
+        [{"op": "state", "thing": "drawer", "value": "open", "by": "Kristin"}],
+        [
+            {
+                "op": "state",
+                "thing": "michelle_drawer",
+                "by": "kristin",
+                "to": None,
+                "value": "open",
+                "under": False,
+                "axis": "open",
+                "previous": "closed",
+                "previous_under": False,
+            }
+        ],
+        {"michelle_drawer": {"parent": "michelle_workstation", "axis_values": {"open": "open"}, "status": None}},
+        progress_kind="change",
+    )
+
+
+def test_repeating_drawer_values_is_not_progress():
+    state = state_for()
+    world = world_for(state.package, state.facts)
+    world.set_axis("michelle_drawer", "open")
+    result = run_draft_line(
+        state,
+        "Open it again.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": _change_reply([{"op": "state", "thing": "drawer", "value": "open", "by": "Kristin"}]),
+                }
+            ]
+        ),
+    )
+    assert len(result.records) == 1
+    assert result.records[0].progress is False
+    assert result.records[0].progress_kind is None
+
+
+def test_changes_apply_in_order_and_under_closed_container_stays_closed():
+    assert_accepted_piece(
+        lambda _state: None,
+        [
+            {"op": "state", "thing": "drawer", "value": "open", "by": "Kristin"},
+            {"op": "move", "thing": "Michelle's phone", "to": "drawer", "by": "Kristin"},
+        ],
+        [
+            {
+                "op": "state",
+                "thing": "michelle_drawer",
+                "by": "kristin",
+                "to": None,
+                "value": "open",
+                "under": False,
+                "axis": "open",
+                "previous": "closed",
+                "previous_under": False,
+            },
+            {
+                "op": "move",
+                "thing": "michelle_phone",
+                "by": "kristin",
+                "to": "michelle_drawer",
+                "value": None,
+                "under": False,
+                "axis": None,
+                "previous": "kitchen",
+                "previous_under": False,
+            },
+        ],
+        {
+            "michelle_drawer": {"parent": "michelle_workstation", "axis_values": {"open": "open"}, "status": None},
+            "michelle_phone": {"parent": "michelle_drawer", "axis_values": {}, "status": None},
+        },
+        progress_kind="change",
+    )
+    assert_accepted_piece(
+        lambda _state: None,
+        [{"op": "move", "thing": "Michelle's phone", "to": "drawer", "by": "Kristin", "under": True}],
+        [
+            {
+                "op": "move",
+                "thing": "michelle_phone",
+                "by": "kristin",
+                "to": "michelle_drawer",
+                "value": None,
+                "under": True,
+                "axis": None,
+                "previous": "kitchen",
+                "previous_under": False,
+            }
+        ],
+        {
+            "michelle_drawer": {"parent": "michelle_workstation", "axis_values": {"open": "closed"}, "status": None},
+            "michelle_phone": {"parent": "michelle_drawer", "axis_values": {}, "status": None},
+        },
+        progress_kind="change",
+    )
+
+
+@pytest.mark.parametrize(
+    ("name", "setup", "changes", "expected"),
+    [
+        (
+            "hidden thing",
+            lambda _s: None,
+            [{"op": "move", "thing": "Michelle's memory card", "to": "Kristin", "by": "Kristin"}],
+            [{"step": 7, "code": "name_not_available", "fields": ["changes.0.thing"]}],
+        ),
+        (
+            "unknown name",
+            lambda _s: None,
+            [{"op": "move", "thing": "not real", "to": "Kristin", "by": "Kristin"}],
+            [{"step": 7, "code": "name_not_available", "fields": ["changes.0.thing"]}],
+        ),
+        (
+            "bad destination",
+            lambda _s: None,
+            [{"op": "move", "thing": "Michelle's phone", "to": "not real", "by": "Kristin"}],
+            [{"step": 7, "code": "name_not_available", "fields": ["changes.0.to"]}],
+        ),
+        (
+            "bad actor",
+            lambda _s: None,
+            [{"op": "move", "thing": "Michelle's phone", "to": "Kristin", "by": "not real"}],
+            [{"step": 7, "code": "name_not_available", "fields": ["changes.0.by"]}],
+        ),
+        (
+            "second change",
+            lambda _s: None,
+            [
+                {"op": "move", "thing": "Michelle's phone", "to": "Kristin", "by": "Kristin"},
+                {"op": "move", "thing": "not real", "to": "Kristin", "by": "Kristin"},
+            ],
+            [{"step": 7, "code": "name_not_available", "fields": ["changes.1.thing"]}],
+        ),
+        (
+            "actor invalid",
+            lambda _s: None,
+            [{"op": "move", "thing": "Michelle's phone", "to": "Kristin", "by": "back door"}],
+            [{"step": 7, "code": "actor_invalid", "fields": ["changes.0"]}],
+        ),
+        (
+            "holder invalid",
+            lambda s: s.facts and None,
+            [{"op": "move", "thing": "Michelle's phone", "to": "a group", "by": "Kristin"}],
+            [{"step": 7, "code": "holder_invalid", "fields": ["changes.0"]}],
+        ),
+        (
+            "travel not built",
+            lambda _s: None,
+            [{"op": "move", "thing": "Kristin", "to": "outside the house", "by": "Kristin"}],
+            [{"step": 7, "code": "travel_not_built", "fields": ["changes.0"]}],
+        ),
+        (
+            "opening not built",
+            lambda _s: None,
+            [{"op": "move", "thing": "Michelle's phone", "to": "drawer", "by": "Kristin"}],
+            [{"step": 7, "code": "opening_not_built", "fields": ["changes.0"]}],
+        ),
+        (
+            "container closed",
+            lambda s: world_for(s.package, s.facts).move("michelle", "kitchen", by="kristin"),
+            [{"op": "move", "thing": "Michelle's phone", "to": "drawer", "by": "Michelle"}],
+            [{"step": 7, "code": "container_closed", "fields": ["changes.0"]}],
+        ),
+        (
+            "out of reach",
+            lambda _s: None,
+            [{"op": "move", "thing": "Michelle's phone", "to": "workstation", "by": "Michelle"}],
+            [{"step": 7, "code": "out_of_reach", "fields": ["changes.0"]}],
+        ),
+        (
+            "move refused",
+            lambda _s: None,
+            [{"op": "move", "thing": "drawer", "to": "Kristin", "by": "Kristin"}],
+            [{"step": 7, "code": "move_refused", "fields": ["changes.0"]}],
+        ),
+        (
+            "change refused",
+            lambda _s: None,
+            [{"op": "state", "thing": "drawer", "value": "nonsense", "by": "Kristin"}],
+            [{"step": 7, "code": "change_refused", "fields": ["changes.0"]}],
+        ),
+    ],
+)
+def test_each_change_refusal_is_atomic(name, setup, changes, expected):
+    if name == "holder invalid":
+
+        def setup_with_group(state):
+            result = world_for(state.package, state.facts).create("a group", "kitchen", kind="group")
+            assert result.ok
+
+        setup = setup_with_group
+    assert_refused_piece(setup, changes, expected)
+
+
+def test_opening_not_built_when_taking_from_closed_drawer():
+    def setup(state):
+        world = world_for(state.package, state.facts)
+        assert world.place("michelle_phone", "michelle_drawer")
+
+    assert_refused_piece(
+        setup,
+        [{"op": "move", "thing": "Michelle's phone", "to": "Kristin", "by": "Kristin"}],
+        [{"step": 7, "code": "opening_not_built", "fields": ["changes.0"]}],
+    )
+
+
+def test_review_refusal_does_not_destroy_phone():
+    assert_refused_piece(
+        lambda s: None,
+        [{"op": "status", "thing": "Michelle's phone", "value": "destroyed", "by": "Kristin"}],
+        [{"step": 12, "code": "review_not_built", "fields": ["changes"]}],
+    )
+
+
+def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
+    def setup(state):
+        world = world_for(state.package, state.facts)
+        assert world.set_status("michelle_phone", "destroyed").ok
+        assert world.reveal("memory_card").ok
+        assert world.move("memory_card", "kristin", by="kristin").ok
+
+    assert_refused_piece(
+        setup,
+        [{"op": "status", "thing": "Michelle's memory card", "value": "destroyed", "by": "Kristin"}],
+        [
+            {"step": 12, "code": "review_not_built", "fields": ["changes"]},
+            {"step": 13, "code": "warning_not_built", "fields": ["changes"]},
+        ],
+    )
+
+
+def test_npc_move_is_recorded_with_actor():
+    def setup(state):
+        assert world_for(state.package, state.facts).move("michelle", "kitchen", by="kristin").ok
+
+    assert_accepted_piece(
+        setup,
+        [{"op": "move", "thing": "Michelle's phone", "to": "workstation", "by": "Michelle"}],
+        [
+            {
+                "op": "move",
+                "thing": "michelle_phone",
+                "by": "michelle",
+                "to": "michelle_workstation",
+                "value": None,
+                "under": False,
+                "axis": None,
+                "previous": "kitchen",
+                "previous_under": False,
+            }
+        ],
+        {"michelle_phone": {"parent": "michelle_workstation", "axis_values": {}, "status": None}},
+        progress_kind="change",
+    )
+
+
+def test_lighthouse_l01_moves_ada_before_scoring():
+    from factory.draft_scorer import score_line
+
+    case = next(
+        case for case in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()) if case["id"] == "L01"
+    )
+    state = state_for("lighthouse-keeper")
+    world = world_for(state.package, state.facts)
+    assert world.move("ada", "parlour", by="ada").ok
+    before = payload(state)
+    fake = FakeModel(case["calls"])
+    result = run_draft_line(state, case["line"], fake)
+    score = score_line(
+        case,
+        records=result.records,
+        published=result.published,
+        calls=fake.log,
+        snapshots={"line": before, "piece:1": before, "after": payload(state)},
+        package=state.package,
+    )
+    assert score.verdict == "pass"
+
+
 def test_t01_end_to_end_scores_and_publishes():
     from factory.draft_scorer import score_line
 
@@ -65,7 +442,6 @@ def test_t01_end_to_end_scores_and_publishes():
     [
         ("clarify", 5, "clarification_not_built"),
         ("additions", 7, "additions_not_built"),
-        ("changes", 7, "changes_not_built"),
         ("commitments", 7, "commitments_not_built"),
     ],
 )

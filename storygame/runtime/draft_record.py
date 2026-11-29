@@ -43,6 +43,13 @@ class _Change(_RecordModel):
     axis: str | None = None
     previous: str | None = None
     previous_under: bool = False
+    engine_added: bool = Field(default=False, exclude_if=lambda value: value is False)
+
+    @model_validator(mode="after")
+    def _check_engine_added(self) -> _Change:
+        if self.engine_added and (self.op != "state" or self.value != "open"):
+            raise ValueError("engine_added is only valid for an open state change")
+        return self
 
 
 class _Commitment(_RecordModel):

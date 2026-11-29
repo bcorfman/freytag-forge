@@ -120,6 +120,19 @@ def test_unknown_keys_are_forbidden():
 
 
 @pytest.mark.parametrize(
+    "change",
+    [
+        {"op": "move", "thing": "t", "by": "b", "engine_added": True},
+        {"op": "state", "thing": "t", "by": "b", "value": "closed", "engine_added": True},
+        {"op": "status", "thing": "t", "by": "b", "value": "destroyed", "engine_added": True},
+        {"op": "state", "thing": "t", "by": "b", "value": "open", "engine_added": "true"},
+    ],
+)
+def test_engine_added_is_strict_and_only_open_state(change):
+    expect_invalid(changes=[change])
+
+
+@pytest.mark.parametrize(
     ("overrides", "reason"),
     [
         ({"stop": None, "outcome": "rejected"}, "free records must commit"),
