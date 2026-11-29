@@ -954,6 +954,37 @@ class World(IncidentalWorldMixin):
             and self.axis_values(parent_id).get("open") == "closed"
         )
 
+    def can_reach(self, actor_id, target_id):
+        """Return whether an actor can act on a target from its current state."""
+        reason = "that is out of reach"
+        if not self.exists(actor_id) or not self.exists(target_id) or not self.is_a(actor_id, "character"):
+            return OpResult(False, reason)
+        if actor_id == target_id:
+            return OpResult(True)
+        if self.status(target_id) == "missing":
+            return OpResult(False, reason)
+        if any(
+            candidate != actor_id and self.is_hidden(candidate) for candidate in (target_id, *self.chain(target_id))
+        ):
+            return OpResult(False, reason)
+
+        target_is_held = actor_id in self.chain(target_id)
+        if self.is_a(target_id, "area"):
+            if self.area(actor_id) != target_id:
+                return OpResult(False, reason)
+        elif not target_is_held:
+            actor_area, target_area = self.area(actor_id), self.area(target_id)
+            if actor_area is None or target_area is None or actor_area != target_area:
+                return OpResult(False, reason)
+
+        def closed_containers(entity_id):
+            return {self.parent(current) for current in (entity_id, *self.chain(entity_id)) if self._closed_in(current)}
+
+        actor_closed, target_closed = closed_containers(actor_id), closed_containers(target_id)
+        if (actor_closed - {target_id}) != target_closed:
+            return OpResult(False, reason)
+        return OpResult(True)
+
     def given_with(self, entity_id):
         """Return visible direct contents of containers and supporters."""
         if self._is_a(entity_id, "supporter"):

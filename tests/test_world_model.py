@@ -120,6 +120,15 @@ def test_w9_progression_dependencies_honor_world_status_unavailability() -> None
     assert "memory_card" in validator.unsatisfied_dependencies("1A", state.facts)
 
 
+def test_w9_progression_dependencies_must_not_name_missing_fallback_dependency() -> None:
+    state = RuntimeState.bootstrap(PACKAGE)
+    world = world_for(PACKAGE, state.facts)
+    assert world.set_status("memory_card", "missing").ok
+    assert world.set_status("michelle_phone", "missing").ok
+
+    assert "memory_card" not in ProgressionValidator(PACKAGE).unsatisfied_dependencies("1A", state.facts)
+
+
 @pytest.mark.component
 def test_every_world_effect_shape_is_applied() -> None:
     package = effect_package(

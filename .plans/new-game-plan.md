@@ -6,7 +6,7 @@ Revised 2026-11-28 after the outcome screens and the owner's clarification.
 
 The model should be allowed to invent people, things and developments. Once accepted, those inventions become part of the world, with the same persistence and constraints as authored elements. The bridge is a validated transaction containing both the proposed fiction and its durable consequences. It is not another word matcher, and it cannot make semantic judgment deterministic.
 
-Status (2026-11-28): the contract is frozen. Step 1b is **done**, and the first World rungs of step 2 are built (see [Resume here](#resume-here)). Of the new code, today's game uses only the shared unavailability query and the wider snapshot import. This document authorizes no story edits, deployment or billed run, and no build beyond what the owner has approved. The latest user direction supersedes the earlier prototype restriction that the narrator creates nothing. This file supersedes its own earlier recommendation to build the six-operation interpreter unchanged. The companion [contract](outcome-prototype/contract.md), [evaluation](outcome-prototype/evaluation.md) and [test-first ladder](outcome-prototype/tdd.md) were reconciled with this design on 2026-11-28.
+Status (2026-11-28): the contract is frozen. Step 1b is **done**, and the World rungs of step 2 are proven (see [Resume here](#resume-here)). Of the new code, today's game uses only the shared unavailability query and the wider snapshot import. This document authorizes no story edits, deployment or billed run, and no build beyond what the owner has approved. The latest user direction supersedes the earlier prototype restriction that the narrator creates nothing. This file supersedes its own earlier recommendation to build the six-operation interpreter unchanged. The companion [contract](outcome-prototype/contract.md), [evaluation](outcome-prototype/evaluation.md) and [test-first ladder](outcome-prototype/tdd.md) were reconciled with this design on 2026-11-28.
 
 ## 1. What the screens actually establish
 
@@ -284,9 +284,9 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**State on 2026-11-28 after the World-rung build.** Everything up to `35f0a3df` is committed; nothing is pushed. The World-rung build is in the working tree, **not committed**.
+**State on 2026-11-28 after the World rungs were finished.** The first part of the World-rung build is committed (`827ecebc`). W3, the must-not tests, the CI step and the recorded decisions are in the working tree, **not committed**. Nothing is pushed.
 
-**Next: the owner's answers to [the open decisions](#open-decisions).** W3 waits for the first one. No build is running.
+**Next: step 2's engine rungs (E2 to E5, E9, E10), which need a new approval.** No build is running.
 
 | Item | State |
 |---|---|
@@ -295,8 +295,7 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 | E1 reply parsing | **proven**: `storygame/runtime/draft_reply.py` |
 | E0 turn record | **proven**: the seven kinds of nested entry are named fields that refuse unknown keys and position-only forms |
 | E14 scorer, first slice | **proven**: `factory/draft_scorer.py`, seven spoiled results. E14 as a whole is complete only after E12 |
-| W1, W2, W4, W9 World rungs, and the part of W8 that W4 needs | **built**; failing run re-made against stand-ins after the build; **owner to accept** as proven ([build record](#world-rung-build)) |
-| W3 actor reach | **not built**: waits for the reach rule |
+| W1, W2, W3, W4, W9 World rungs, and the part of W8 that W4 needs | **proven**, with every must-not rule tested ([build record](#world-rung-build)) |
 | Everything else in the ladder | not started |
 
 **How the first slice was proven.** For B02, B06, B07, B09, B11, B12 and B14, the repository tests score an unspoiled result, which has no failure, and the same result with only that row's spoil, which fails exactly its own terms. Round 3 passed without those pairs because my check did not require them. Round 4 added them, corrected the B02, B06 and B11 spoils, and made delivery-text counting case-sensitive. Its check used 13 planted faults. Before the build, the old tests caught the four earlier faults and none of the nine new ones; one new fault per case fails only an unspoiled result, and one each for B02, B06 and B11 hides a failure only when the spoil has the described shape. The pair test also fails against a scorer that does nothing.
@@ -331,34 +330,45 @@ How the scorer reads world state is defined together with W1 to W4 and E3 ([prop
 
 ### World-rung build
 
-Approved on 2026-11-28 and started on the owner's word the same day, except W3.
+Approved on 2026-11-28 and started on the owner's word the same day. W3 followed once the owner settled its reach rule.
 
 | Piece | What exists |
 |---|---|
 | W1 | `World.create(..., player_turn=True)` refuses a name that matches any entity, shared names included. **Limited to player turns**, as approved: today's narrated capture calls `create` whenever `resolve` finds nothing, which includes shared names, so refusing everywhere would change what it records. The default is unchanged |
 | W2 | The same flag refuses a hidden place, or one inside something hidden. `World.stays_shut_away(parent, before, under=...)` is the two-state check: shut away before **and** after, even by a different container. E3 calls it |
+| W3 | `World.can_reach(actor, target)`: only a character acts; held, or in the exact same area; nothing hidden or missing; the containers shutting in both must match, apart from a container the actor is inside. One refusal reason, "that is out of reach". It writes nothing and `move` is unchanged |
 | W4 | `create(..., fixed=True)` writes the mark `World` already enforced |
 | W8, part | `import_state` accepts a created entity whose kind and name are in the same snapshot |
 | W9 | `World.unavailable_ids(poles)` counts status, `destroyed` and `incapacitated` facts, and declared poles; `missing` is not counted. `validation.unavailable_entity_ids` calls it, and destroying the card and the phone with `set_status` now names the memory card |
 
-**Proof.** The first task failed both attempts: first, the player-turn name check still consulted a custom resolver; then its tests did not check that `missing` is not counted. Its saved failing run also did not count. All 7 `World` tests in it failed on a broken test setup (`SchemaError`), and my check let that through. I ran the final tests against do-nothing stand-ins instead: 8 fail on assertions about W1, W2, W4, W8 and W9. Tests for what must **not** happen pass on stand-ins and are proven by 13 planted faults. My review found a regression my cases had missed: a snapshot with a non-text subject or kind crashed `import_state` where it was refused before. The follow-up task fixed it test first and passed on attempt 1: its 4 import tests were run before the fix and failed on that crash, a true test-first run. The full suite passed (5611 passed, 26 skipped), with Worldkeeper's 168 tests run separately; ruff, the story format check and the entry-snapshot check are clean.
+**Proof.** The first task failed both attempts: first, the player-turn name check still consulted a custom resolver; then its tests did not check that `missing` is not counted. Its saved failing run also did not count. All 7 `World` tests in it failed on a broken test setup (`SchemaError`), and my check let that through. I ran the final tests against do-nothing stand-ins instead: 8 fail on assertions about W1, W2, W4, W8 and W9. Tests for what must **not** happen pass on do-nothing stand-ins. The first record credited them to 13 planted faults, but those only showed that some test failed; the per-rule check below found rules with no test. My review found a regression my cases had missed: a snapshot with a non-text subject or kind crashed `import_state` where it was refused before. The follow-up task fixed it test first and passed on attempt 1: its 4 import tests were run before the fix and failed on that crash, a true test-first run. The full suite passed (5611 passed, 26 skipped), with Worldkeeper's 168 tests run separately; ruff, the story format check and the entry-snapshot check are clean.
 
 **Builds** (Codex `gpt-5.6-luna`, no Workers AI calls): 135k tokens in about 9 minutes, then 57k in about 4 minutes: 192k, inside the 200 to 400k estimate. Manifests: `scripts/ringer/draft-turn/` rounds 5 and 6. Patch, notes and the verified failing run: `~/dev/ringer-work/draft-turn-bridge/out/world/`. The first worker twice tried to index the repository with a code-index tool from its own Codex setup; Codex's approval check refused both calls.
 
+**Must-not tests and W3** (after the owner's condition). I wrote one stand-in per must-not rule for W1, W2, W4, W8 and W9, each breaking only that rule, and ran the existing tests against them: **12 of 44 rules had no test that failed**. One task added the missing tests, with no source change; all 44 now have a test that fails on its assertion. W3 was built with two-sided failing runs (a stand-in that allows everything and one that refuses everything), and the check also ran one stand-in per must-not rule. It passed, but my review found a hole that its tests and my cases both missed: someone shut in a closed container inside another closed container could reach the outer one. It also had two refusals with no test (a non-character acting, and two unplaced things). A follow-up fixed the hole test first, added the three tests, and a comparison over 24,000 random reach questions now agrees with the rules. The checks for these three tasks read why each test failed. The final tree passes the full suite (5612 passed, 26 skipped), the 211 Worldkeeper tests with the command CI now runs, ruff and both story checks. **CI itself is unverified until a push.**
+
+**Builds for this part:** must-not tests with the CI step, runbook line and T01 term, 68k tokens, about 5 minutes; W3, 75k, about 5 minutes (run in parallel); the W3 fix, 43k, about 3 minutes; all passed on attempt 1. With the first two tasks, the whole World build used **378k** tokens, inside the 200 to 400k estimate. Manifests: rounds 7 and 8. Stand-ins, proof tables and checks: `~/dev/ringer-work/draft-turn-bridge/grader/` and `out/`.
+
+**For E3 to handle:** `can_reach` lets only a character act, so a change made `by` a group is refused. It refuses any area but the actor's own: travel goes through the existing traversal code. It judges the state it is given, so a draft must open a drawer before taking from it.
+
 **Known and left alone** (changing them changes today's game): `is_visible` ignores a hidden parent, so a thing inside a hidden container is visible (W2 stops a player turn from creating one). `takeable_items` and `fixed_visible_items` read only the declared fixed flag, so **E4 needs a query that also reads a created thing's mark**. The mark is stored in two shapes: `create` writes it as the fact's value, incidental props as its object. Both read as fixed today, and E4's query must accept either.
 
-### Open decisions
+### Settled on 2026-11-28
 
-| # | Decision | Recommendation |
+| # | Question | Owner's decision |
 |---|---|---|
-| 0 | Accept W1, W2, W4 and W9 as proven, given that their valid failing run was made after the build, against stand-ins (rule 1 asks for it before) | accept: each behaviour has a test that fails without it, and planted faults cover the rest |
-| 1a | W3: does "same place" mean the exact area, or nested areas too, as `together()` does? | exact area. Scene 1A is unaffected; the later facility nests many areas under one |
-| 1b | W3: is a thing held by **another** present person within reach? | yes. The draft and review decide whether the person lets go |
-| 1c | W3: can the player reach across a vehicle's edge, such as the truck radio from outside? | yes unless the thing is hidden or shut in by a closed state, as for visibility |
-| 2 | [How the scorer reads world state](outcome-prototype/scorer-world-state.md) (built with E3) | approve |
-| 3 | B04 takes its expected terms from T01, which say nothing about where Kristin is. Add `unmoved(Kristin)` to T01 (a frozen example; both copies of `cases.json` change together) | yes, with a dated note |
-| 4 | CI does not run `packages/worldkeeper/tests` (`testpaths` is `tests/`), and this predates the build. Add them to CI | yes; they take under a second |
+| 0 | Are W1, W2, W4 and W9 proven, given the failing run re-made after the build? | "You also must test things that must not happen." Read as: they count once every must-not rule has a test seen to fail. Now [rule 1 of the ladder](outcome-prototype/tdd.md#the-rule-for-every-rung) |
+| 1a | W3: same place | the exact area; areas inside one another are not the same place |
+| 1b | W3: a thing another present person holds | within reach |
+| 1c | W3: across a vehicle's edge | within reach unless hidden or shut in by a closed state |
+| 2 | [How the scorer reads world state](outcome-prototype/scorer-world-state.md) | approved; built with E3 |
+| 3 | `unmoved(Kristin)` in T01 | approved |
+| 4 | CI runs the Worldkeeper tests | approved |
+| 5 | Commit the World-rung work | approved and done (`827ecebc`); not pushed |
 
-W3 is one more task, estimated at 60 to 100k tokens, with no Workers AI calls. It keeps the whole World build within 200 to 400k.
+**Open for that approval:**
+- **Audit E0, E1 and E14's first slice** against the two-sided rule, which is newer than their proof: one stand-in per must-not rule against the existing tests, then a tests-only task for any gap. E2 to E5 build on E0 and E1.
+- **Opening a closed container.** As built and as the frozen contract reads, a draft that takes from a closed drawer without an open change is refused and repaired. `World.move` itself already opens a closed container, and the owner's seat ruling had the engine perform the missing step (limited to cases the owner names). An engine-added open would be a dated contract change.
+- **Groups as actors.** `can_reach` refuses a change made `by` a group. The owner has not ruled on this; a test now holds it.
 
-**After W3:** the rest of step 2, E2 to E5, E9 and E10, which needs a new approval. Not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits. The pacing bounds and invention caps stay proposed until the pacing rung (E10).
+**Next:** the rest of step 2, E2 to E5, E9 and E10, which needs a new approval. Not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits. The pacing bounds and invention caps stay proposed until the pacing rung (E10).

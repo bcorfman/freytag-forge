@@ -1,6 +1,6 @@
 # How the scorer reads world state
 
-Status: **proposed** (2026-11-28), not approved. Sent with the World-rung build, as approved. It is
+Status: **approved** (owner, 2026-11-28). Sent with the World-rung build. It is
 built with E3. Until then these terms stay `unscored`, and an unscored term never counts as passed.
 
 ## Where state comes from
@@ -54,5 +54,4 @@ Comparing whole snapshots also covers fun state, since it is stored as facts or 
 
 ## Rows this unblocks
 
-B01, B03 and B16 can be built with E3. B04 can only after the T01 decision in the
-[plan](../new-game-plan.md#resume-here). B05, B08, B10, B13 and B15 need other inputs.
+B01, B03 and B16 can be built with E3, and so can B04, now that T01 expects Kristin not to move. B05, B08, B10, B13 and B15 need other inputs.

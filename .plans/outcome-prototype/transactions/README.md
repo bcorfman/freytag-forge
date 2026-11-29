@@ -17,6 +17,9 @@ These commands are examples. They are **not** to be copied into any prompt. They
 with the held-out file, which was not opened; the evaluation's setup check must confirm, without
 showing the held-out text, that none of them matches a held-out command.
 
+**Changed 2026-11-28 (owner approved):** T01 also expects `unmoved(Kristin)`. B04 takes its terms from
+T01, and without this one it could not catch a result that moves Kristin.
+
 The tests use copies in `tests/fixtures/draft_turn/` of `cases.json` and `scorer-bad-examples.json`, identical
 on 2026-11-28. If an example changes, update its copy with it.
 
