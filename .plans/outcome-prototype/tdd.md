@@ -1,6 +1,6 @@
 # Test-first ladder: prove each small feature before building on it
 
-Status (2026-11-28): step 1b is complete. W1, W2, W3, W4, W9 and part of W8 are proven. No engine rung of step 2 is started.
+Status (2026-11-28): **paused** with all of step 2 approved ([where to resume](../new-game-plan.md#step-2-where-to-resume)). W1, W2, W3, W4, W9 and part of W8 are proven. No engine rung of step 2 is started.
 
 | Rung | State |
 |---|---|

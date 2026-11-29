@@ -284,9 +284,7 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**State on 2026-11-28 after the World rungs were finished.** The first part of the World-rung build is committed (`827ecebc`). W3, the must-not tests, the CI step and the recorded decisions are in the working tree, **not committed**. Nothing is pushed.
-
-**Next: step 2's engine rungs (E2 to E5, E9, E10), which need a new approval.** No build is running.
+**Paused by the owner on 2026-11-28, early in the step 2 build.** All of step 2 is approved. The World rungs are committed (`78f9c589`); this pause record and the contract's dated changes are committed after it. Nothing is pushed. No build is running. **To resume, start at [Step 2: where to resume](#step-2-where-to-resume).**
 
 | Item | State |
 |---|---|
@@ -366,9 +364,48 @@ Approved on 2026-11-28 and started on the owner's word the same day. W3 followed
 | 4 | CI runs the Worldkeeper tests | approved |
 | 5 | Commit the World-rung work | approved and done (`827ecebc`); not pushed |
 
-**Open for that approval:**
-- **Audit E0, E1 and E14's first slice** against the two-sided rule, which is newer than their proof: one stand-in per must-not rule against the existing tests, then a tests-only task for any gap. E2 to E5 build on E0 and E1.
-- **Opening a closed container.** As built and as the frozen contract reads, a draft that takes from a closed drawer without an open change is refused and repaired. `World.move` itself already opens a closed container, and the owner's seat ruling had the engine perform the missing step (limited to cases the owner names). An engine-added open would be a dated contract change.
-- **Groups as actors.** `can_reach` refuses a change made `by` a group. The owner has not ruled on this; a test now holds it.
+### Step 2: where to resume
 
-**Next:** the rest of step 2, E2 to E5, E9 and E10, which needs a new approval. Not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits. The pacing bounds and invention caps stay proposed until the pacing rung (E10).
+**Owner's answers, 2026-11-28** (they answer the five questions put after the World rungs):
+
+| # | Question | Owner's words | Read as |
+|---|---|---|---|
+| 1 | Does the game open a closed container for the player? | "yes" | the engine opens it ([contract change](outcome-prototype/contract.md#changes-since-the-freeze)) |
+| 2 | Must each action be done by one person? | "an item can only be held by one person, but a group like \"the officers\" can move an item" | groups may act; only a person holds |
+| 3 | Fix the pacing limits? | "You can redo pacing limits as needed. However, this should be run through Opus to make sure the fun factor stays intact" | limits may change; every change gets an Opus fun review first |
+| 4 | Approve the rest of step 2? | "I approve whatever you need to finish out step 2 including my changes" | all of step 2, with these changes; no billed game-model calls are in it |
+| 5 | Commit the new work? | "yes" | done: `78f9c589`; not pushed |
+
+Local commits as pieces are proven are needed, because each build starts from the last commit. Pushing is not approved.
+
+**Done since that approval:**
+- The three rulings are dated notes in the contract. The engine publishing one plain line of its own for each container it opens is my choice there; tell the owner.
+- **Opus pacing review:** started as a read-only agent (section 4 bounds, section 5 caps, the stall and progress rules). **Its result is not recorded yet.** If it is lost with the session, run it again before E10. Record it in fun.md with a dated note.
+- **Groups and opening (not built):** grader drafted in `~/dev/ringer-work/draft-turn-bridge/grader/reach9/` (`faults9.py`, `rules9.py`, `prove9.py`, `accept9.py`). Checked so far: only that `accept9.py` passes against a throwaway reference (`ref9_validation_only.py`), 7 tests. **Still to do:** confirm each stand-in is caught by a test written under its `rules9.py` name, write the check and manifest, dry-run them, then build. Probe: every route that would give a group a thing is already refused, so "one holder" needs tests only.
+
+**What that build must do:** `can_reach` accepts a group as actor, reaching from its area; the held shortcut is for a person only. New `World.containers_to_open(actor, target)`: the closed containers to open, outermost first; `()` if already in reach; `None` if anything else blocks (hidden, far, missing, unknown, not an actor, or the actor shut in). It writes nothing. Must-not tests: a thing cannot be moved to or created in a group.
+
+**Order of the rest, with estimates (Codex tokens):**
+
+| Order | Work | Estimate | Actual |
+|---|---|---|---|
+| 1 | Groups and `containers_to_open` (World) | 60 to 100k | |
+| 1, alongside | Audit E0, E1 and E14's first slice: one stand-in per must-not rule against the existing tests, then a tests-only task for gaps. E2 to E5 build on E0 and E1 | 40 to 80k | |
+| 2 | E2 name binding | 60 to 90k | |
+| 2, alongside | E10 pacing, after the Opus review; it reads its bounds from one table, so tests do not hard-code them | 80 to 130k | |
+| 3 | E3, **split into three tasks**: the transaction on a copy with private prose; names and changes, with reach and engine-added opens; the record and the [scorer state reader](outcome-prototype/scorer-world-state.md) | 150 to 300k | |
+| 4 | E4 fixed refusal; E5 discovery and near miss | 50 to 80k; 80 to 120k | |
+| 5 | E9 repair, fallback, call limit | 80 to 150k | |
+
+The owner was told 540 to 950k for everything but item 1's first line, and that I would stop and say so before going over.
+
+**Settle in the specs, before building:**
+- **E3:** the engine opens containers only for a change `by` the player character; anyone else is repaired. The turn record needs an `engine_added` mark on a change. Decide what E3 does with a reply that has `additions` or `commitments` before W5 and E6 exist (for example a named repair reason). E3 is proven when the full-path scorer passes T01 and fails B01, B03 and B04.
+- **E2:** what can be seen is a `World` query; what the player knows stays in `storygame`.
+- **Shared once:** a fake model-call seam that plays a case's `calls` and writes the scorer's call log, transport errors included (E3, E5, E9). In every engine rung's check, an import scan showing the new modules never call what the [contract](outcome-prototype/contract.md#isolation) forbids.
+- **Second story** (ladder rule 6): the lighthouse fixture is at `tests/fixtures/stories/lighthouse-keeper`. L01 needs the contract's copy with `earn_when` and placements, made with the story CLI.
+- **Every check:** two-sided stand-ins and one per must-not rule, reading why each test failed; for rule-shaped queries, also a randomized comparison.
+
+**Open on E4:** it needs a fixed-thing query that also reads a created thing's mark, in either stored shape ([build record](#world-rung-build)).
+
+**Later:** not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits. The invention caps stay proposed until the Opus review is recorded.
