@@ -355,6 +355,25 @@ thing. No string from a refused or unbound name is ever published.
 | `additions.parent`, `commitments` `by`, `to`, `about` | repair (once built) | repair |
 | `points_to` | the role is downgraded (unchanged) | downgraded |
 
+**A rejected piece, until E9** (2026-11-28; repair and the fallback depend on E3). Wherever the rules
+say "repair", E3 records the step, a code and the rejected fields, restores the piece checkpoint,
+publishes nothing for that piece and records `piece_failure`. It makes no second call. E9 replaces
+this.
+
+**Published order** (2026-11-28). The engine's "opens" lines, then the draft prose, then what the turn
+adds as today: a verbatim complication and anything the end of the turn appends. When today's handoff
+step replaces the narration with its fallback text, it replaces the draft prose and complication; the
+"opens" lines stay first, since the openings happened. The narration safety check reads the draft
+prose (and complication), not the engine's own lines.
+
+**No command words in the scene view** (2026-11-28). Today's knowledge projection ranks reveals by
+matching the command text, which [Isolation](#isolation) forbids. The new path builds the projection
+with an empty command, as the opening does. Every E3 test runs with the forbidden functions replaced
+by ones that raise.
+
+**The lighthouse case** (2026-11-28). For E3 the L0 layout is set up in the test with `World` calls,
+as other setups are proven; no story file is edited. Its `earn_when` sentence is still needed by E5.
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
