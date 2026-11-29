@@ -369,7 +369,9 @@ prose (and complication), not the engine's own lines.
 **No command words in the scene view** (2026-11-28). Today's knowledge projection ranks reveals by
 matching the command text, which [Isolation](#isolation) forbids. The new path builds the projection
 with an empty command, as the opening does. Every E3 test runs with the forbidden functions replaced
-by ones that raise.
+by ones that raise. One shared helper is still called on that path: `candidate_matcher._matches_all`,
+from the projection's ranking. With an empty command it matches nothing, whatever the reveal, so the
+test trap raises only when it is given a non-empty command.
 
 **The lighthouse case** (2026-11-28). For E3 the L0 layout is set up in the test with `World` calls,
 as other setups are proven; no story file is edited. Its `earn_when` sentence is still needed by E5.
