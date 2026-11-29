@@ -21,8 +21,8 @@ class _DuplicateKey:
     repeated_line: int
 
 
-class _TrackingLoader(yaml.SafeLoader):
-    """SafeLoader variant that converts nodes while recording source positions."""
+class _TrackingLoaderMixin:
+    """Loader mixin that converts nodes while recording source positions."""
 
     def __init__(self, stream: Any) -> None:
         super().__init__(stream)
@@ -76,6 +76,18 @@ class _TrackingLoader(yaml.SafeLoader):
         return self.construct_object(node, deep=True)
 
 
+class _TrackingLoader(_TrackingLoaderMixin, yaml.SafeLoader):
+    """SafeLoader variant that converts nodes while recording source positions."""
+
+
+_FAST_LOADER = (
+    type("_FastTrackingLoader", (_TrackingLoaderMixin, yaml.CSafeLoader), {})
+    if getattr(yaml, "CSafeLoader", None) is not None
+    else None
+)
+_SLOW_ONLY = ("\t", "!", "|", "\ufeff")
+
+
 @dataclass
 class SourceTree:
     """Parsed source files and their line locations."""
@@ -122,11 +134,24 @@ def read_source_tree(root: Path) -> tuple[SourceTree, list[Diagnostic]]:
     diagnostics: list[Diagnostic] = []
     for path in sorted(root.rglob("*.yaml")):
         relative = path.relative_to(root).as_posix()
-        loader: _TrackingLoader | None = None
+        loader: _TrackingLoaderMixin | None = None
         try:
-            with path.open(encoding="utf-8") as stream:
-                loader = _TrackingLoader(stream)
-                files[relative] = loader.get_single_data()
+            if _FAST_LOADER is not None:
+                try:
+                    text = path.read_text(encoding="utf-8")
+                    if not any(character in text for character in _SLOW_ONLY):
+                        loader = _FAST_LOADER(text)
+                        files[relative] = loader.get_single_data()
+                    else:
+                        raise ValueError("slow-only YAML text")
+                except Exception:
+                    if loader is not None:
+                        loader.dispose()
+                    loader = None
+            if loader is None:
+                with path.open(encoding="utf-8") as stream:
+                    loader = _TrackingLoader(stream)
+                    files[relative] = loader.get_single_data()
             lines[relative] = loader.lines
             diagnostics.extend(
                 Diagnostic(

@@ -234,6 +234,7 @@ def test_free_gates_can_skip_journey_reachability(tmp_path: Path) -> None:
         "anchors": [anchor],
         "entry_snapshots": False,
         "story_format": False,
+        "carry_matrix": False,
         "journey_reachability": False,
         "paths": ["changed.py"],
         "tests": ["tests/test_factory_line.py"],
@@ -269,6 +270,7 @@ def test_free_gates_journey_failure_stops_before_ruff_and_tests(tmp_path: Path) 
         "anchors": [anchor],
         "entry_snapshots": False,
         "story_format": False,
+        "carry_matrix": False,
         "journey_reachability": True,
         "paths": ["changed.py"],
         "tests": ["tests/test_factory_line.py"],
@@ -290,6 +292,7 @@ def test_free_gates_journey_timeout_is_failure(tmp_path: Path) -> None:
         "anchors": [anchor],
         "entry_snapshots": False,
         "story_format": False,
+        "carry_matrix": False,
         "journey_reachability": True,
     }
 
