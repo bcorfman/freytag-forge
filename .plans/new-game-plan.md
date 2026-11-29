@@ -366,7 +366,11 @@ Proof: 42 name rules and 60 counting rules, each with a worker test that fails o
 
 **Choices made in E2** (mine, within step 2; for the owner's awareness). "Known to the player" is: what the protagonist can see or holds; their area, the areas above it and connected places; whatever told, player-visible knowledge names; and things created during play. Nothing hidden, or below anything hidden, ever binds. An unnamed person ("the man watching Kristin") binds only by that label until named.
 
+**Gap (E0):** the fields E10a added to the turn record do not all have must-not repository tests ([ladder](outcome-prototype/tdd.md)). A small test task, about 25k tokens, would close it; it waits with the budget decision.
+
 **For E3 to handle:**
+- Set `progress` and `progress_kind` from `progress_kind()`, and `npc_move` and `npc_move_actor` from `npc_move_actor()`: the stall and quiet counts read the stored values, so any other source would drift.
+- Scoped aliases (such as "photograph" for the lake photograph) are not World name forms, so they do not bind. The request must show exact names; measure how often a shortened name costs the repair.
 - **A leak in the step order.** Clarification (step 5) and the fixed check (step 6) run before names are bound (step 7), so a `clarify` naming the hidden card would be published in the engine's question. E3 needs a rule for each reply field's unbindable name, as a dated contract note: at least `clarify` (repair, never published), `attempt.about` and `relocates` (ignored), changes, parents and commitments (repair), `points_to` (downgrade).
 - `World.create` does not know unnamed labels: call `new_name_available` before creating.
 - E3 must write bound ids into the record's `about_ids`, changes (with `previous` and `axis`) and commitments, and give the counters the ids and start values that existed before play.
@@ -375,6 +379,8 @@ Proof: 42 name rules and 60 counting rules, each with a worker test that fails o
 **For E10b:** [fun.md §4 and §5](outcome-prototype/fun.md) as changed by the third pacing review. The caller supplies "an authored beat or nudge fires now" and "a beat is due next piece"; an authored beat is a pacing event that shows text. A phase with no bounds is an error. E11 still needs the `lapsed` thread event.
 
 ### Budget stop after E2 and E10a
+
+For the next rungs: run **every** hidden file of a check, reused ones included, against the reference before launch; write each stand-in against the rule, not the reference's shape, and try it on a second, differently built test; and offer a worker only setups that were probed to expose the rule.
 
 The owner was told 540 to 950k Codex tokens for step 2 (groups and opening not counted), with a stop before going over. **Used: about 706k** (audit 137k; E2 399k against 60 to 90k; E10a 170k, against 80 to 130k for all of E10). My check and spec faults caused part of it: round 14 and part of round 13.
 
