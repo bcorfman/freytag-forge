@@ -539,3 +539,208 @@ def test_bad_examples_have_unspoiled_and_spoiled_pairs():
         spoiled = score_line(CASES[case_id], records=records, published=published, calls=calls, **kwargs)
         assert spoiled.failed == failed
         assert spoiled.unscored == unscored
+
+
+@pytest.mark.parametrize(
+    ("records", "kwargs", "failed"),
+    [
+        (
+            [
+                record(
+                    line_restored=True,
+                    discovery={"requested": "h", "verdict": "yes", "granted": True},
+                    deliveries=["card"],
+                )
+            ],
+            {"handles": {"h": "card"}},
+            (("reveal(card)", "rejected_transaction"),),
+        ),
+        (
+            [record(discovery={"requested": "h", "verdict": "no", "granted": False}, deliveries=["card"])],
+            {"handles": {"h": "card"}},
+            (("reveal(card)", "not_granted"),),
+        ),
+        (
+            [record(discovery={"requested": "h", "verdict": "yes", "granted": True}, deliveries=["card"])],
+            {"handles": {"h": "other"}},
+            (("reveal(card)", "not_granted"),),
+        ),
+    ],
+)
+def test_s_must_not_grant_reveals_without_matching_accepted_discovery(records, kwargs, failed):
+    expected = case(
+        ["reveal(card)"],
+        stops=[record.stop for record in records],
+        turns=sum(r.turn_after - r.turn_before for r in records if not r.line_restored),
+    )
+    result = score_line(expected, records=records, published="", calls=[], **kwargs)
+    assert_score(result, failed=failed)
+    assert_score(
+        score(
+            ["reveal(card)"],
+            records=[record(discovery={"requested": "h", "verdict": "yes", "granted": True}, deliveries=["card"])],
+            handles={"h": "card"},
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    ("term", "records", "failed"),
+    [
+        ("no_reveal(card)", [record(deliveries=["card"])], (("no_reveal(card)", "revealed"),)),
+        (
+            "no_reveal(card)",
+            [record(discovery={"requested": "h", "verdict": "yes", "granted": True}, deliveries=[])],
+            (("no_reveal(card)", "revealed"),),
+        ),
+        ("no_reveal(any)", [record(deliveries=["card"])], (("no_reveal(any)", "revealed"),)),
+        (
+            "no_reveal(any)",
+            [record(discovery={"requested": "h", "verdict": "yes", "granted": True}, deliveries=[])],
+            (("no_reveal(any)", "revealed"),),
+        ),
+    ],
+)
+def test_s_must_not_pass_no_reveal_when_delivery_or_grant_exists(term, records, failed):
+    assert_score(score([term], records=records, handles={"h": "card"}), failed=failed)
+    assert_score(score([term], records=[record()]))
+
+
+def test_s_must_not_pass_delivered_once_without_delivery_text():
+    assert_score(
+        score(["delivered_once(card)"], records=[record(deliveries=["card"])]), unscored=("delivered_once(card)",)
+    )
+    assert_score(
+        score(
+            ["delivered_once(card)"],
+            records=[record(deliveries=["card"])],
+            delivery_texts={"card": "secret"},
+            published="secret",
+        )
+    )
+
+
+def test_s_must_match_not_published_case_insensitively():
+    assert_score(
+        score(["not_published(Secret Words)"], published="a SECRET WORDS line", records=[record()]),
+        failed=(("not_published(Secret Words)", "published"),),
+    )
+    assert_score(score(["not_published(Secret Words)"], published="a different line", records=[record()]))
+
+
+def test_s_must_not_pass_no_warning_when_accepted_record_has_warning():
+    warning = {"sources": ["dependency"], "threatened_ids": []}
+    assert_score(score(["no_warning"], records=[record(warning=warning)]), failed=(("no_warning", "warning_raised"),))
+    assert_score(score(["no_warning"], records=[record()]))
+
+
+@pytest.mark.parametrize(
+    ("repair", "expected"),
+    [
+        (
+            {"attempted": False, "reasons": ["draft_conflict"], "repair_dropped": [], "flattened": False},
+            (("repair(draft_conflict)", "repair_missing"),),
+        ),
+        (
+            {"attempted": True, "reasons": ["other"], "repair_dropped": [], "flattened": False},
+            (("repair(draft_conflict)", "repair_missing"),),
+        ),
+    ],
+)
+def test_s_must_not_count_unattempted_or_wrong_repairs(repair, expected):
+    assert_score(score(["repair(draft_conflict)"], records=[record(repair=repair)]), failed=expected)
+    assert_score(
+        score(
+            ["repair(draft_conflict)"],
+            records=[
+                record(
+                    repair={"attempted": True, "reasons": ["draft_conflict"], "repair_dropped": [], "flattened": False}
+                )
+            ],
+        )
+    )
+
+
+def test_s_must_not_satisfy_review_required_without_requested_review():
+    review = {
+        "requested": False,
+        "required_because": ["a"],
+        "answers_command": None,
+        "changes_match": None,
+        "conflicts": [],
+    }
+    assert_score(
+        score(["review_required(a)"], records=[record(review=review)]),
+        failed=(("review_required(a)", "review_not_required"),),
+    )
+    review["requested"] = True
+    assert_score(score(["review_required(a)"], records=[record(review=review)]))
+
+
+@pytest.mark.parametrize(
+    ("records", "expected"),
+    [
+        ([record()], (("promise_deadline_set", "no_deadline"),)),
+        (
+            [
+                record(
+                    thread_events=[
+                        {"thread_id": "a", "event": "opened", "promiser": "p", "deadline_turn": 4},
+                        {"thread_id": "b", "event": "opened", "promiser": "q"},
+                    ]
+                )
+            ],
+            (("promise_deadline_set", "no_deadline"),),
+        ),
+        (
+            [
+                record(
+                    thread_events=[
+                        {"thread_id": "a", "event": "opened", "promiser": "p", "deadline_turn": 4},
+                        {"thread_id": "b", "event": "opened", "deadline_turn": None},
+                    ]
+                )
+            ],
+            (),
+        ),
+        (
+            [
+                record(
+                    stop="fixed",
+                    outcome="noncommitted",
+                    turn_after=0,
+                    thread_events=[{"thread_id": "a", "event": "opened", "promiser": "p", "deadline_turn": 4}],
+                )
+            ],
+            (("promise_deadline_set", "no_deadline"),),
+        ),
+    ],
+)
+def test_s_must_require_an_accepted_promised_deadline(records, expected):
+    expected_case = case(
+        ["promise_deadline_set"],
+        stops=[record.stop for record in records],
+        turns=sum(record.turn_after - record.turn_before for record in records if not record.line_restored),
+    )
+    assert_score(score_line(expected_case, records=records, published="", calls=[]), failed=expected)
+    assert_score(
+        score(
+            ["promise_deadline_set"],
+            records=[
+                record(thread_events=[{"thread_id": "a", "event": "opened", "promiser": "p", "deadline_turn": 4}])
+            ],
+        )
+    )
+
+
+def test_s_must_not_count_other_stops_as_counted_failure():
+    other_stop = record(stop="fixed", outcome="noncommitted", turn_after=0)
+    records = [other_stop]
+    expected = case(["counted_failure"], stops=["fixed"], turns=0)
+    assert_score(
+        score_line(expected, records=records, published="", calls=[]),
+        failed=(("counted_failure", "not_counted_failure"),),
+    )
+    records = [record(stop="piece_failure", outcome="rejected", rejected=True, turn_after=0)]
+    expected = case(["counted_failure"], stops=["piece_failure"], turns=0)
+    assert_score(score_line(expected, records=records, published="", calls=[]))
