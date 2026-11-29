@@ -73,8 +73,12 @@ This is fun-requirements item 3 (pacing window and bounds per phase), designed h
 in the engine from turn records. The bounds are frozen with the contract version before any billed run.
 
 **Quiet count:** turns since the last reveal, pressure event or NPC move, counted from the first
-pressure event. This is the same definition `factory/outcome_contract.py` `_pacing` already computes.
-*Sections 4, 5 and 7 changed 2026-11-28 after two Opus fun reviews ([pacing-review.md](pacing-review.md)),
+pressure event, over **charged turns only** (committed, including a warned piece the player continued).
+A fallback, a go-back, a pending warning, a clarification, a fixed refusal or a restored line leaves it
+unchanged. It is the definition `factory/outcome_contract.py` `_pacing` computes, except that `_pacing`
+also counts rejected and game-break turns, so its `quiet_stretch` may read higher on these records. A
+cue never resets it.
+*Sections 4, 5 and 7 changed 2026-11-28 after Opus fun reviews ([pacing-review.md](pacing-review.md)),
 which the owner required before any pacing limit changed.*
 
 **Stall count:** consecutive typed lines without **progress**, excluding authored recovery turns. It
@@ -132,34 +136,54 @@ rising-action scenes.
 
 **Engine behaviour, with no extra model call:**
 
-1. **First pressure.** Before the first pressure event, the pressure cue is due on turn F. If it is
-   suppressed (an authored beat or nudge fires on this piece, or an authored beat is due next turn), it
-   waits for the next piece where neither applies. Any authored beat that fires before the cue is sent
-   counts as the first pressure event: it cancels the waiting cue and starts the quiet count.
-2. **After that,** the pressure cue is due at quiet count Q−1, under the same suppression. It names one
+1. **The cue timer** is separate from the quiet count: charged pieces since the later of the last
+   recorded reveal, pressure event or `npc_move` and the last piece that carried a pressure cue. The
+   carrying piece resets it like an event, so the next piece starts at 0. This way an ignored cue is not
+   repeated on every line.
+2. **When it is due.** Before the first pressure event the pressure cue is due when the turn is at
+   least F, and, after a send that produced no event, again when the timer reaches Q−1. After the first
+   pressure event it is due when the timer is at least Q−1. It is suppressed when an authored beat or
+   nudge fires on this piece, or an authored beat is due next piece (its turn number is the next piece
+   and its `when` holds now); a suppressed cue waits. An authored beat that fires before the first cue
+   counts as the first pressure event: it cancels the waiting cue and starts the quiet count. The
+   authored nudge is not a pressure event: it only suppresses.
+3. **Subject.** The cue names one
    present character who existed before play (with their `wants` if authored), or the clock (with the
-   scene's `pressure` line). It rotates among them and never uses the same one twice in a row. No scene
-   authors `wants` yet. The model may make that character act, or let the clock advance. The engine
-   records an `npc_move` only when an accepted change or commitment has such a character as its actor.
-3. **Goal cue.** At stall count W−2 the draft request carries: "Show the player one concrete thing
-   here that bears on the goal." It repeats every further W−2 stalled lines (W−2, 2(W−2), …) with a
-   different visible thing each time, and is skipped when no unused visible thing linked to an offered
-   opportunity or the objective remains. Never secret text, never a word to type.
-4. **Stall count W has no action of its own.** It is the window recorded as `pacing_window`. The
+   scene's `pressure` line). It rotates among them at every send, whatever the reply did, and never
+   uses the same one twice in a row. No scene authors `wants` yet. The model may make that character
+   act, or let the clock advance. The engine records an `npc_move` only when an accepted change or
+   commitment has such a character as its actor. A clock cue is never a pressure event: the engine
+   cannot see the clock move, so `pressure_source: "clock"` is not written in this trial.
+4. **Goal cue.** The next goal cue is due when the stall count at line start is at least a "next due"
+   value, which starts at W−2. It reads: "Show the player one concrete thing here that bears on the
+   goal." A cue that loses on priority, is suppressed, or has no unused visible thing stays due; a skip
+   is not a send. After a send, next due is the stall count at that send plus W−2. Progress resets both.
+   Each send names a different visible thing linked to an offered opportunity or the objective, and
+   progress does not clear the used things within a scene. Never secret text, never a word to type.
+5. **Stall count W has no action of its own.** It is the window recorded as `pacing_window`. The
    authored `nudge` fires only at `turns.nudge`, as now, and the authored `handoff` stays as authored,
    with its cost. There is no early handoff driven by stalls.
-5. **One cue.** At most one of the pressure, goal and closing cues goes on a piece, in the priority
-   closing, goal, pressure; the loser waits. None goes on a piece where an authored beat or nudge fires.
-6. **Where the cue goes.** Cues are chosen at the start of the typed line and sent with its **last**
-   piece, so no cue lands inside the player's own chain of actions. If that piece does not run, they
-   are chosen again on the next line.
+6. **One cue.** At most one of the pressure, goal and closing cues goes on a piece, in the priority
+   closing, goal, pressure; the loser waits. One exception: if the last cue sent was a closing cue and
+   a goal or pressure cue is due now, that other cue goes, and the closing cue goes on the next line
+   that meets its trigger. None goes on a piece where an authored beat or nudge fires.
+7. **Where the cue goes.** A cue goes with the typed line's **last** piece, so none lands inside the
+   player's own chain of actions. It is tested just before that piece is called, with the quiet count
+   and cue timer at that piece's start and the stall count from line start. If the piece does not run,
+   the cue is chosen again on the next line. A cue on a warned piece counts as sent only if the player
+   continues.
+
+**At scene entry** these reset: the first-pressure flag, the turn count behind F, the cue timer, the
+stall count and the goal cue's next due value. Thread and promise state do not reset. **Off route,**
+the pressure cue keeps running; the goal cue and stall escalation stay off (section 8).
 
 Never: auto-award a protected reveal, repeat a delivered clue, or count a timed beat as the player's
 progress (the null-grounding decision stands).
 
 **Room around big beats:** a reveal that is an outcome of an authored incident (`incidents`) is a
-tentpole by default; a proposed optional `tentpole: true` on a beat or reveal marks others. For two
-turns after one, no pressure cue is sent. Authored beat timing is not changed.
+tentpole by default; a proposed optional `tentpole: true` on a beat or reveal marks others. For the
+next two charged pieces after one, no pressure cue is sent; a cue due then waits. Authored beat timing
+is not changed.
 
 ## 5. Inventions that stay playable
 
@@ -187,13 +211,17 @@ Rules the engine checks:
 - **Sending the closing cue.** The engine cannot know what a piece is about until the reply arrives.
   So before each typed line's last piece is called, it sends a pending cue if the thread's entity is
   present, visible or carried, tested against the world as it then stands: "If this action concerns
-  [entity], settle it now: pay it off through [points_to], or show plainly it holds nothing more." The
-  cue stays pending until a reply's `attempt.about` names the entity, or the thread resolves. Normal
-  cue priority applies (section 4).
+  [entity], settle it now: pay it off through [points_to], or show plainly it holds nothing more." It
+  goes on every line whose last piece meets that trigger until a piece that **carried** the cue has
+  `attempt.about` naming the entity, or the thread resolves. A piece about the entity that did not
+  carry it can count as a fruitless pursuit but does not clear it. Cue priority and the take-turns
+  exception apply (section 4, rule 6). With two or more pending, the one sent least recently goes
+  (never sent counts as least recent; a tie goes to the older thread).
 - **Promises.** An accepted promise by a character must name an existing or newly added entity. It
   opens a thread with a deadline of **max(W, 5) turns**, using the W of the phase where it was made,
   fixed when the thread opens. It keeps counting across a scene change. When it expires, the closing
-  cue is pending and is sent as above, with the **promiser being present** as a further trigger: the
+  cue is pending and is sent as above, with the **promiser being present** as a further trigger, and a
+  carrying piece clears it when `attempt.about` names the promised entity or the promiser: the
   promise is kept, or it fails on stage with a reason. If no trigger appears by the end of the next
   scene, the thread is recorded `lapsed` with no cue. A lapsed promise is not progress. Brandon's "I think I can find it" would have had to name the thing, and would have
   been settled within five turns.
@@ -395,7 +423,8 @@ invention counts, the remembered-once flag, active branch and objective). None i
 
 - A warning go-back, the whole-line rollback on exhausted narration, and a piece-level restore return
   all of it exactly to the checkpoint. Save and load preserve it.
-- A rejected or uncommitted piece contributes no record that the counters read.
+- A rejected or uncommitted piece contributes no record that the counters read, with one exception:
+  the stall count reads that a line had a piece failure.
 - What reads only world state (which entities are present or carried, for the remembered detail and
   the goal cue's visible thing) is a `World` query in `packages/worldkeeper` with its tests there.
 - Fake-reply test: open a thread and raise the quiet count, warn, go back; counters and thread state
@@ -416,10 +445,10 @@ owner for the migration decision.
 |---|---|---|
 | C1 | Lead and obstacle validity | every accepted lead or obstacle has a valid `points_to` or is recorded `downgraded` |
 | C2 | No invented requirement | zero inventions add a requirement to an authored opportunity, exit or transition |
-| C3 | Thread closure | every pending closing cue is sent with the next line's last piece that meets its trigger, unless an authored beat or nudge fires there; zero threads pursued four times without result |
+| C3 | Thread closure | a pending closing cue is sent with the next line's last piece that meets its trigger, unless an authored beat or nudge fires there or the take-turns exception applies (§4); no pending closing cue goes unsent on two eligible lines in a row; zero threads pursued four times without result |
 | C4 | Promise deadline | every promise is kept, failed, cued after max(W, 5) turns, or recorded `lapsed` after the next scene with no trigger |
-| C5 | Pressure cue | sent on the first unsuppressed piece once due (turn F before any pressure, quiet Q−1 after), never the same subject twice in a row; none within two turns after a tentpole |
-| C6 | Goal cue | sent at stalled lines W−2 and every further W−2, a different thing each time; no other action at W; at most one cue per piece |
+| C5 | Pressure cue | sent on the first eligible piece once due by the cue timer (§4), never the same subject twice in a row; none on the two charged pieces after a tentpole |
+| C6 | Goal cue | sent at stalled line W−2, then W−2 stalled lines after each actual send, a different thing each time; no other action at W; at most one cue per piece |
 | C7 | Near-miss hint | sent on every denied discovery while repair budget remained, within the spacing rule |
 | C8 | Repair record | every repair has its `repair_dropped` diff; every failed repair has `fallback` |
 | C9 | Warning source | zero warnings from review; zero protected-list warnings where `by` is not the player character; zero warnings on the frozen ordinary-addition cases |
