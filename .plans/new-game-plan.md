@@ -284,7 +284,7 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**Stopped for a budget decision on 2026-11-28.** E2 (name matching) and E10a (pacing counters) are proven and committed on the local branch `draft-turn-step2`; nothing is pushed. The pull request that carried the earlier work (#845) is merged, and CI passed on the merge, the new Worldkeeper step included. Step 2 would now pass its approved token total, so **E3 is not started** ([budget](#budget-stop-after-e2-and-e10a)). An Opus design pass on making Scene 1A a lot of fun, which the owner asked for, is in [delight.md](outcome-prototype/delight.md): a proposal, not approved. **To resume: get the owner's budget and delight decisions, then spec E3.**
+**Stopped on the owner's word on 2026-11-28**, after their budget and delight answers were recorded ("after you record these choices in the plan, stop"). E2 (name matching) and E10a (pacing counters) are proven and committed on the local branch `draft-turn-step2`; nothing is pushed. The pull request that carried the earlier work (#845) is merged, and CI passed on the merge, the new Worldkeeper step included. **No build is running, and nothing in the answers is started:** no story edit, no code and no test since them. **To resume, start at [the owner decisions](#owner-decisions-after-e2-and-e10a-2026-11-28) and the [Scene 1A design](outcome-prototype/delight.md).**
 
 | Item | State |
 |---|---|
@@ -366,7 +366,7 @@ Proof: 42 name rules and 60 counting rules, each with a worker test that fails o
 
 **Choices made in E2** (mine, within step 2; for the owner's awareness). "Known to the player" is: what the protagonist can see or holds; their area, the areas above it and connected places; whatever told, player-visible knowledge names; and things created during play. Nothing hidden, or below anything hidden, ever binds. An unnamed person ("the man watching Kristin") binds only by that label until named.
 
-**Gap (E0):** the fields E10a added to the turn record do not all have must-not repository tests ([ladder](outcome-prototype/tdd.md)). A small test task, about 25k tokens, would close it; it waits with the budget decision.
+**Gap (E0):** the fields E10a added to the turn record do not all have must-not repository tests ([ladder](outcome-prototype/tdd.md)). A small test task, about 25k tokens, would close it; approved with the budget, not started.
 
 **For E3 to handle:**
 - Set `progress` and `progress_kind` from `progress_kind()`, and `npc_move` and `npc_move_actor` from `npc_move_actor()`: the stall and quiet counts read the stored values, so any other source would drift.
@@ -391,7 +391,19 @@ The owner was told 540 to 950k Codex tokens for step 2 (groups and opening not c
 | E9 | 80 to 150k |
 | E10b (new line) | 150 to 250k |
 
-**Forecast total: about 1.2 to 1.6 million**, and the two finished rungs ran at two to four times their estimates, so the upper end is the safer guess. Not started until the owner agrees.
+**Forecast total: about 1.2 to 1.6 million**, and the two finished rungs ran at two to four times their estimates, so the upper end is the safer guess. **Cap of 1.6 million approved on 2026-11-28**, the missing E0 tests included, with a check-in after E3.
+
+### Owner decisions after E2 and E10a (2026-11-28)
+
+| # | Question | Owner's words | Read as |
+|---|---|---|---|
+| 1 | Budget cap of 1.6 million with the missing tests, and a check-in after E3 | "yes" | approved; stop and report after E3. No billed game-model run is in it |
+| 2 | Michelle's code story edit ([delight.md](outcome-prototype/delight.md) P1, P2) | "yes" | approved. It changes today's game |
+| 3 | The officer's list | "discover it" | Kr earns it; the near-miss risk and uncovering that hidden line are accepted |
+| 4 | Reyes takes the photo (P4), with the 1B photo rename | "yes, although it would be nice to get a hint if Kristin sees or remembers the photo first" | approved, with a hint. My reading, **not yet confirmed**: if Kr looks at the photo, or thinks of it, before Reyes takes it, she gets a hint that it shows her face and someone could use it. Confirm before building |
+| 5 | `wants` and `feeling` in Scene 1A | "yes" | approved. New story fields: added test first, data only through the story CLI |
+
+Not yet asked or approved: P5 (the calendar page), any other edit outside 1A, `tentpole`, and the delight judging question.
 
 ### Settled on 2026-11-28
 

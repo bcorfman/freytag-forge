@@ -1,6 +1,6 @@
 # Test-first ladder: prove each small feature before building on it
 
-Status (2026-11-28): **stopped for a budget decision** ([plan](../new-game-plan.md#budget-stop-after-e2-and-e10a)). W1, W2, W3, W4, W9 and part of W8 are proven, groups and opening included, and so are E2 and E10a. E3 is not started. An audit found 89 must-not rules of E0, E1 and E14's first slice with no repository test; all are tested since `25e304e5`. E10's rules changed with the adopted [pacing review](pacing-review.md).
+Status (2026-11-28): **stopped on the owner's word**; the new budget cap is approved ([plan](../new-game-plan.md#resume-here)). W1, W2, W3, W4, W9 and part of W8 are proven, groups and opening included, and so are E2 and E10a. E3 is not started. An audit found 89 must-not rules of E0, E1 and E14's first slice with no repository test; all are tested since `25e304e5`. E10's rules changed with the adopted [pacing review](pacing-review.md).
 
 | Rung | State |
 |---|---|

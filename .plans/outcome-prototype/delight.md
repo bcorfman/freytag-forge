@@ -1,7 +1,11 @@
 # Scene 1A: designing for a lot of fun
 
 Opus design pass, 2026-11-28, asked for by the owner. Brief: "What would make a player tell a friend
-about this scene?" **A proposal only: nothing is approved, built or measured.** This is a shortened
+about this scene?" **Partly approved, nothing built or measured.** Approved on 2026-11-28
+([decisions](../new-game-plan.md#owner-decisions-after-e2-and-e10a-2026-11-28)): P1 and P2; P3 as a
+discovery Kr earns; P4, with a hint if she sees or remembers the photo first, and the 1B photo rename;
+`wants` and `feeling` in 1A. Not asked or approved: P5, `tentpole`, the delight check, and ideas 5
+and 6. The last three owner questions below still wait. This is a shortened
 copy of the report. Its main story claims were checked against the story files; its other claims were
 not rechecked. Part of [new-game-plan.md](../new-game-plan.md); extends [fun.md](fun.md).
 
