@@ -625,3 +625,60 @@ def test_e0_must_not_accept_committed_facts_on_a_free_stop():
     valid = base(stop="clarification", outcome="noncommitted", turn_before=0, turn_after=0)
     assert PieceRecord(**valid)
     expect_invalid(**dict(valid, committed_facts=["fact"]))
+
+
+@pytest.mark.parametrize(
+    ("invalid", "valid"),
+    [
+        (
+            {"commitments": [{"kind": "other", "by": "actor", "to": None, "about": ["topic"]}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"by": "actor", "to": None, "about": ["topic"]}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"kind": "promise", "to": None, "about": ["topic"]}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"kind": "promise", "by": 1, "to": None, "about": ["topic"]}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"kind": "promise", "by": "actor", "to": 1, "about": ["topic"]}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": "topic"}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": [1]}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        ({"about_ids": "id"}, {"about_ids": ["id"]}),
+        ({"about_ids": [1]}, {"about_ids": ["id"]}),
+        ({"objective_changed": "yes"}, {"objective_changed": True}),
+        (
+            {"changes": [{"op": "set", "thing": "thing", "by": "actor", "previous_under": "yes"}]},
+            {"changes": [{"op": "set", "thing": "thing", "by": "actor", "previous_under": False}]},
+        ),
+        (
+            {"changes": [{"op": "set", "thing": "thing", "by": "actor", "axis": 1}]},
+            {"changes": [{"op": "set", "thing": "thing", "by": "actor", "axis": None}]},
+        ),
+        (
+            {"changes": [{"op": "set", "thing": "thing", "by": "actor", "previous": 1}]},
+            {"changes": [{"op": "set", "thing": "thing", "by": "actor", "previous": None}]},
+        ),
+    ],
+)
+def test_e0_must_not_accept_invalid_commitment_about_or_change_fields(invalid, valid):
+    expect_invalid(**invalid)
+    assert PieceRecord(**base(**valid))
