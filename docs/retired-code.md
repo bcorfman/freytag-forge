@@ -25,6 +25,8 @@ branch that a row names, and merge it with a merge commit so the commits survive
 | Manifests for rounds 29 and 29b: the C story-YAML loader, the carry-matrix switch in three station tests, and the loader comparison test | `scripts/ringer/draft-turn/` | `fd87aed0` | yes, in `main` since PR #846 |
 | The manifest for round 30: one validated libyaml reader for story files | `scripts/ringer/draft-turn/` | `4f421b9e` | yes, in `main` since PR #846 |
 | The pure-Python story YAML loader, the fallback to it and the test comparing the two, replaced by `storygame/fast_yaml.py` | `storygame/story_source/reader.py`, `tests/story_source/test_reader.py` | `73ce953f` | yes |
+| Manifests for rounds 31 and 32: the speed-ups behind the tests over ten seconds, and the deep `model_copy` fix | `scripts/ringer/draft-turn/` | `953bb766` | yes, once this branch's PR is merged |
+| The second whole-tree read in story compile, and one capture process per prompt (`--list-beats` then one call per beat) | `storygame/story_source/compiler.py`, `factory/stations/prompt_snapshot.py` | `c18955a0` | yes, in `main` |
 
 Ringer's hidden checks and build inputs live outside git in `~/dev/ringer-work/draft-turn-bridge/`.
 They cannot be recovered from GitHub.
