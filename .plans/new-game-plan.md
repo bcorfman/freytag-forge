@@ -157,8 +157,8 @@ Detail: [fun.md](outcome-prototype/fun.md). Fun is **not a gate taken after the 
 
 | Mechanism | What the engine does |
 |---|---|
-| Phase pacing | Counts quiet turns and stalled turns. Bounds by `freytag_phase` (exposition quiet ≤4, climax ≤2; fun.md §4). At one turn short of the bound it adds a pressure cue naming a present person or the clock; on a stall it adds a goal cue, then the authored nudge, then the authored handoff. Never auto-awards a reveal. |
-| Playable inventions | Roles and threads (section 3). A thread pursued twice without result gets a closing cue: pay off or plainly hold nothing more. Promises must name a thing and are settled within one stall window. Per scene: at most two new named people and one new usable place. Fun state is derived from committed records or stored as checkpointed facts, so go-back, rollback and save/load restore it exactly. |
+| Phase pacing | Counts quiet turns and stalled turns. Bounds by `freytag_phase` (exposition quiet ≤4, climax ≤2; fun.md §4). At one turn short of the bound it adds a pressure cue naming a present person or the clock; on stalled lines it adds a repeating goal cue. The authored nudge and handoff keep their own timing. Never auto-awards a reveal. |
+| Playable inventions | Roles and threads (section 3). A thread pursued twice without result gets a closing cue: pay off or plainly hold nothing more. Threads cross scene changes. Promises must name a thing and are due after the longer of one stall window and five turns. Per scene: at most two new named people and one new usable place (none in the climax). Fun state is derived from committed records or stored as checkpointed facts, so go-back, rollback and save/load restore it exactly. |
 | Remembering | At scene entry, one earlier player-made fact or invention linked by entity to the scene is offered to the draft. |
 | Near misses | A denied discovery gets a spaced, engine-chosen hint (section 3). |
 | Repair without flattening | **One repair per typed line**, shared across format, mechanics and semantic issues; no cascaded judges. The repair keeps every part not listed as a problem. The engine records what it dropped; a repair that keeps only the answer is recorded as flattened. |
@@ -284,7 +284,7 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**Paused by the owner on 2026-11-28, early in the step 2 build.** All of step 2 is approved. The World rungs are committed (`78f9c589`); this pause record and the contract's dated changes are committed after it. Nothing is pushed. No build is running. **To resume, start at [Step 2: where to resume](#step-2-where-to-resume).**
+**Paused again by the owner on 2026-11-28** ("stop after you write the rules and the Ringer task is complete"). All of step 2 is approved. Groups and opening are committed (`b9a08862`) and the pacing rules are adopted. **One Ringer task is still running: round 10**, the missing must-not tests. Nothing else is to be started. Nothing is pushed. **To resume, start at [Step 2: where to resume](#step-2-where-to-resume).**
 
 | Item | State |
 |---|---|
@@ -380,19 +380,18 @@ Local commits as pieces are proven are needed, because each build starts from th
 
 **Done since that approval:**
 - The three rulings are dated notes in the contract. The engine publishing one plain line of its own for each container it opens is my choice there; tell the owner.
-- **Opus pacing review:** received and saved in [pacing-review.md](outcome-prototype/pacing-review.md). **Not adopted yet**, and its claims are unchecked. It keeps most numbers, changes three values and the climax place cap, and changes several rules. Before E10: check its claims, adopt what holds up with dated notes in fun.md and the contract, and give E10 the code shape its last section describes (more than one table of numbers). Counting stalls per typed line and holding cues to a line's last piece change the contract's per-piece steps. The 80 to 130k E10 estimate was made before these changes and is likely low.
-- **Groups and opening (not built):** grader drafted in `~/dev/ringer-work/draft-turn-bridge/grader/reach9/` (`faults9.py`, `rules9.py`, `prove9.py`, `accept9.py`). Checked so far: only that `accept9.py` passes against a throwaway reference (`ref9_validation_only.py`), 7 tests. **Still to do:** confirm each stand-in is caught by a test written under its `rules9.py` name, write the check and manifest, dry-run them, then build. Probe: every route that would give a group a thing is already refused, so "one holder" needs tests only.
-
-**What that build must do:** `can_reach` accepts a group as actor, reaching from its area; the held shortcut is for a person only. New `World.containers_to_open(actor, target)`: the closed containers to open, outermost first; `()` if already in reach; `None` if anything else blocks (hidden, far, missing, unknown, not an actor, or the actor shut in). It writes nothing. Must-not tests: a thing cannot be moved to or created in a group.
+- **Pacing rules: adopted** (2026-11-28). I checked the review's claims against the story files, the splitter, the engine and the recorded Stage 7 run. All held but one (there are four rising-action scenes, not five). A second read-only Opus review ruled on what I would change: rising-action first pressure stays at turn 3; there is no second nudge at the stall limit; promises carry across scene changes and can lapse; and finding 10 could not be built as written ([the rulings](outcome-prototype/pacing-review.md#follow-up-and-adoption)). The current rules are in [fun.md](outcome-prototype/fun.md) §4, §5 and §7. Nothing is measured in play.
+- **Audit of E0, E1 and the scorer's first slice:** I switched off one must-not rule at a time. **Only 72 of 161 rules had a repository test that failed; 89 had none.** The code obeyed them, but under [ladder rule 1](outcome-prototype/tdd.md#the-rule-for-every-rung) those three were not fully proven. It also found **one bug in E1**: the parser refused the whole reply for an empty, over-long or non-text `points_to`, which the contract says is not a parsing failure. Round 10 adds the tests and fixes the bug ([manifest](../scripts/ringer/draft-turn/build_round10_manifest.py)). Stand-ins: `~/dev/ringer-work/draft-turn-bridge/grader/audit/`.
+- **Groups and opening: proven** (`b9a08862`; round 9, one Codex Luna task, passed on attempt 1, 59k tokens against 60 to 100k, about 5 minutes). A group can reach but never holds. `World.containers_to_open(actor, target)` returns the closed containers to open, outermost first; `()` if already in reach; `None` if anything else blocks. Each of 18 may and must-not tests was seen to fail on its assertion; 229 Worldkeeper tests pass. The grader was run against a throwaway reference first ([manifest](../scripts/ringer/draft-turn/build_round9_manifest.py)). **Left alone:** `containers_to_open` repeats `can_reach`'s hidden, place and closed-container checks instead of sharing them. The two agree on random layouts but could drift: fold in a shared helper with the next World task.
 
 **Order of the rest, with estimates (Codex tokens):**
 
 | Order | Work | Estimate | Actual |
 |---|---|---|---|
-| 1 | Groups and `containers_to_open` (World) | 60 to 100k | |
-| 1, alongside | Audit E0, E1 and E14's first slice: one stand-in per must-not rule against the existing tests, then a tests-only task for gaps. E2 to E5 build on E0 and E1 | 40 to 80k | |
+| 1 | Groups and `containers_to_open` (World) | 60 to 100k | **59k**, done |
+| 1, alongside | Audit E0, E1 and E14's first slice: one stand-in per must-not rule against the existing tests, then a task for the gaps (and the E1 bug). E2 to E5 build on E0 and E1 | 40 to 80k | round 10 running |
 | 2 | E2 name binding | 60 to 90k | |
-| 2, alongside | E10 pacing, after the [Opus review](outcome-prototype/pacing-review.md) is checked and adopted; tests do not hard-code the bounds | 80 to 130k | |
+| 2, alongside | E10 pacing to the adopted [fun.md §4](outcome-prototype/fun.md) ([ladder row](outcome-prototype/tdd.md)); tests do not hard-code the bounds. The estimate predates the review's rule changes and is likely low: re-estimate before building | 80 to 130k | |
 | 3 | E3, **split into three tasks**: the transaction on a copy with private prose; names and changes, with reach and engine-added opens; the record and the [scorer state reader](outcome-prototype/scorer-world-state.md) | 150 to 300k | |
 | 4 | E4 fixed refusal; E5 discovery and near miss | 50 to 80k; 80 to 120k | |
 | 5 | E9 repair, fallback, call limit | 80 to 150k | |
@@ -400,12 +399,16 @@ Local commits as pieces are proven are needed, because each build starts from th
 The owner was told 540 to 950k for everything but item 1's first line, and that I would stop and say so before going over.
 
 **Settle in the specs, before building:**
+- **E3, closed destination:** `World.move` already opens a closed container that something is moved into or out of, for **any** mover and without saying so (probed 2026-11-28). `containers_to_open(actor, box)` is `()` when the closed box is itself the destination, so "put it in the box" passes reach and the box then opens silently: no `engine_added` mark, no published line, and no repair when someone else does it. E3 needs its own rule for a closed destination (and for a closed source), applied before it calls `move`.
 - **E3:** the engine opens containers only for a change `by` the player character; anyone else is repaired. The turn record needs an `engine_added` mark on a change. Decide what E3 does with a reply that has `additions` or `commitments` before W5 and E6 exist (for example a named repair reason). E3 is proven when the full-path scorer passes T01 and fails B01, B03 and B04.
 - **E2:** what can be seen is a `World` query; what the player knows stays in `storygame`.
 - **Shared once:** a fake model-call seam that plays a case's `calls` and writes the scorer's call log, transport errors included (E3, E5, E9). In every engine rung's check, an import scan showing the new modules never call what the [contract](outcome-prototype/contract.md#isolation) forbids.
 - **Second story** (ladder rule 6): the lighthouse fixture is at `tests/fixtures/stories/lighthouse-keeper`. L01 needs the contract's copy with `earn_when` and placements, made with the story CLI.
 - **Every check:** two-sided stand-ins and one per must-not rule, reading why each test failed; for rule-shaped queries, also a randomized comparison.
 
+- **E10 code shape** ([review](outcome-prototype/pacing-review.md), "Rule changes that need more than a table"): needs the scene's history of entity, field and value changes, each fact's origin, pre-play actors, paid-off told apart from `closed_empty`, the authored beat schedule for the one-turn lookahead, and checkpointed cue history. The quiet count stays per piece; stalls and the cue are per typed line.
+- **E11:** the turn record's thread events lack `lapsed`; adding it changes E0.
+
 **Open on E4:** it needs a fixed-thing query that also reads a created thing's mark, in either stored shape ([build record](#world-rung-build)).
 
-**Later:** not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits. The invention caps stay proposed until the Opus review is adopted.
+**Later:** not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits.

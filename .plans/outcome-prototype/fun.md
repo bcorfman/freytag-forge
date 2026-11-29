@@ -1,8 +1,10 @@
 # Fun in the redesigned turn: detail
 
 Part of [new-game-plan.md](../new-game-plan.md), section 5. Written 2026-11-28 by the Opus fun
-designer. **Status: design only.** Nothing here is built or run. Every bound and number below is
-proposed, not approved. G1 to G10 and the $4 / 2,000-request ceilings in [evaluation.md](evaluation.md)
+designer. **Status: design only.** Nothing here is built or run. The pacing bounds and caps in §4,
+§5 and §7 were revised and adopted on 2026-11-28 after Opus fun reviews
+([pacing-review.md](pacing-review.md)), as the owner allowed. The measure bars (§12) and every other
+number are proposed, not approved. G1 to G10 and the $4 / 2,000-request ceilings in [evaluation.md](evaluation.md)
 are unchanged.
 
 **Read this when:** you write the draft-turn schema or turn record, the pacing or thread logic, the
@@ -60,7 +62,7 @@ package data, and is at most a few short lines.
 | People here | Each present character's name, bio (lasting traits) and, if authored, what they want in this scene. | Proposed optional scene field `wants`, because bios hold traits, not goals. |
 | Open threads | Up to three unresolved leads, obstacles or promises in scope, with their handles. | When any are open. |
 | Remembered | One earlier accepted player-made fact or invention linked by entity to this scene. | At most once per scene, chosen by section 6. |
-| Closing cue | "The player has tried [thread] twice without result. Settle it now." | Section 5. |
+| Closing cue | "If this action concerns [entity], settle it now: pay it off through [points_to], or show plainly it holds nothing more." | Section 5. |
 
 Token cost: about 100 to 200 input tokens per call. At the plan's illustrative 1,264 calls and
 $0.293 per million input tokens that is about $0.07. It fits the existing ceiling.
@@ -72,62 +74,92 @@ in the engine from turn records. The bounds are frozen with the contract version
 
 **Quiet count:** turns since the last reveal, pressure event or NPC move, counted from the first
 pressure event. This is the same definition `factory/outcome_contract.py` `_pacing` already computes.
-**Stall count:** consecutive pieces without **progress**, excluding authored recovery turns. A piece
-failure (fallback) adds one too, although it charges no turn: the player still got nowhere. Progress is
-any of:
+*Sections 4, 5 and 7 changed 2026-11-28 after two Opus fun reviews ([pacing-review.md](pacing-review.md)),
+which the owner required before any pacing limit changed.*
+
+**Stall count:** consecutive typed lines without **progress**, excluding authored recovery turns. It
+advances **at most once per typed line**, and a line is progress if any of its pieces is. A line with a
+piece failure (fallback) and no progress adds one too, although the failed piece charges no turn: the
+player still got nowhere. The splitter turned 84 typed lines into 114 pieces in the Stage 7 run, so a
+count per piece stalls on "Go to the bench. Examine it." Quiet count and authored beats stay per piece.
+Progress is any of:
 
 - a reveal earned;
-- the first time this scene that the piece is about a thing, place or person that existed before play
-  (exploration, as the classifier's `explored`);
-- an accepted change to the place, state or status of something that existed before play;
-- a new commitment by or to a character who existed before play;
-- a thread paid off or closed, or a change of objective.
+- the first time this scene that a piece's **bound target** (`attempt.about`, never a mention in the
+  prose) is a thing, place or person that existed before play (exploration, as the classifier's
+  `explored`);
+- an accepted change to place, state or status, only when **every** entity it names, the destination
+  included, existed before play, and only the first time this scene that this entity and field reach
+  this value. A return to an earlier value, the scene's starting value included, never counts;
+- a new commitment by or to a character who existed before play, only if it names an entity that
+  existed before play, or the objective;
+- a thread **paid off**, or a change of objective. A thread `closed_empty` is not progress.
 
 Not progress: creating inventions, describing them, moving or changing things created during play,
-commitments by people created during play, and returning to things already explored.
+putting an old thing into a new one, commitments by people created during play, walking back, and
+returning to things already explored. An `npc_move` counts only for a character who existed before
+play.
 
 Why not simply "commits no fact", as first written: in this design every invention commits facts, so
 a model that adds a new prop each turn would reset the count forever. That is the archive-door pattern
 again, invisible. And an observation or conversation can rightly commit nothing: the first look at an
 authored thing counts as exploration, so it is not a stall. A conversation that produces nothing does
 count, but the count only brings a goal cue at W−2 (four quiet chats in exposition), which gives the
-talk a point rather than punishing it.
+talk a point rather than punishing it. Some honest turns will still count as stalled (a follow-up
+question that earns nothing, an escort or chase turn, waiting for a threat, the closing turns of the
+resolution). They reach at most a gentle goal cue. This is accepted; there is no word test.
 
 `classify_run` is unchanged and still sees invention facts as `world_changed`, so its stuck count will
 read low on this path. The record therefore carries `progress` and each fact's origin, so the factory
 classifier can be updated later (a separate change).
 
-| Phase (`freytag_phase`) | Quiet bound Q | Stall window W (`pacing_window`) | First pressure by turn |
-|---|---|---|---|
-| exposition | 4 | 6 | 4 |
-| rising_action | 3 | 5 | 3 |
-| crisis | 2 | 4 | 2 |
-| climax | 2 | 3 | 1 |
-| resolution | 4 | 5 | none (release) |
+| Phase (`freytag_phase`) | Quiet bound Q | Stall window W (`pacing_window`) | First pressure turn F | New usable places per scene |
+|---|---|---|---|---|
+| exposition | 4 | 6 | 4 | 1 |
+| rising_action | 3 | 5 | 3 | 1 |
+| crisis | 2 | 4 | 2 | 1 |
+| climax | 2 | 4 (was 3) | 2 (was 1) | 0 (was 1; weak evidence: one vent shaft) |
+| resolution | 4 | 5 | none (release) | 1 |
 
 Why these: the dark factory plan's own targets are quiet at most four and first pressure on turn 3 or 4
 (exposition). Tension should tighten toward the climax, so the bound shrinks. Resolution is release, so
-it gets room. W is about one and a half times Q, so a quiet scene is nudged before it is called stuck.
-The current scenes' `turns.min` values (7 to 13) leave room for these windows.
+it gets room. W is about one and a half times Q, and W−2 is at least 2 in every phase, so a goal cue
+never follows a single stalled line. The climax needs less of a push because its entry text already
+carries the pressure. Every Q is judgment checked against authored beat spacing: the Stage 7 records do
+not carry the fields needed to measure quiet stretches. F=3 stays in rising action: the first review
+proposed 4, but under the rules below the engine's first cue would then never fire in any of the four
+rising-action scenes.
 
-**Engine behaviour, in order, with no extra model call:**
+**Engine behaviour, with no extra model call:**
 
-1. Quiet count reaches Q−1 and no authored beat is due this turn: the draft request carries a pressure
-   cue. It names one present character and their `wants` if authored, otherwise the scene's `pressure`
-   line. The model may make that character act, or let the clock advance. The engine records an
-   `npc_move` only when an accepted change or commitment has an NPC as its actor.
-2. Stall count reaches W−2: the draft request carries a goal cue: "Show the player one concrete thing
-   here that bears on the goal." The thing is chosen by the engine from visible things linked to an
-   offered opportunity or the objective. Never secret text, never a word to type.
-3. Stall count reaches W: the existing authored `nudge` fires if it has not.
-4. The authored `handoff` stays as authored, with its cost.
+1. **First pressure.** Before the first pressure event, the pressure cue is due on turn F. If it is
+   suppressed (an authored beat or nudge fires on this piece, or an authored beat is due next turn), it
+   waits for the next piece where neither applies. Any authored beat that fires before the cue is sent
+   counts as the first pressure event: it cancels the waiting cue and starts the quiet count.
+2. **After that,** the pressure cue is due at quiet count Q−1, under the same suppression. It names one
+   present character who existed before play (with their `wants` if authored), or the clock (with the
+   scene's `pressure` line). It rotates among them and never uses the same one twice in a row. No scene
+   authors `wants` yet. The model may make that character act, or let the clock advance. The engine
+   records an `npc_move` only when an accepted change or commitment has such a character as its actor.
+3. **Goal cue.** At stall count W−2 the draft request carries: "Show the player one concrete thing
+   here that bears on the goal." It repeats every further W−2 stalled lines (W−2, 2(W−2), …) with a
+   different visible thing each time, and is skipped when no unused visible thing linked to an offered
+   opportunity or the objective remains. Never secret text, never a word to type.
+4. **Stall count W has no action of its own.** It is the window recorded as `pacing_window`. The
+   authored `nudge` fires only at `turns.nudge`, as now, and the authored `handoff` stays as authored,
+   with its cost. There is no early handoff driven by stalls.
+5. **One cue.** At most one of the pressure, goal and closing cues goes on a piece, in the priority
+   closing, goal, pressure; the loser waits. None goes on a piece where an authored beat or nudge fires.
+6. **Where the cue goes.** Cues are chosen at the start of the typed line and sent with its **last**
+   piece, so no cue lands inside the player's own chain of actions. If that piece does not run, they
+   are chosen again on the next line.
 
 Never: auto-award a protected reveal, repeat a delivered clue, or count a timed beat as the player's
 progress (the null-grounding decision stands).
 
-**Room around big beats:** a proposed optional `tentpole: true` on a beat or reveal. For two turns
-after one, no pressure cue is sent. Authored beat timing is not changed. Without the field the rule is
-inactive.
+**Room around big beats:** a reveal that is an outcome of an authored incident (`incidents`) is a
+tentpole by default; a proposed optional `tentpole: true` on a beat or reveal marks others. For two
+turns after one, no pressure cue is sent. Authored beat timing is not changed.
 
 ## 5. Inventions that stay playable
 
@@ -148,13 +180,22 @@ Rules the engine checks:
   checked from the dependency graph, not from prose.
 - **Threads.** Each lead, obstacle and accepted promise opens a thread. A piece that is about the
   thread's entity and neither pays it off nor reaches what it points to is a "pursued, no result"
-  turn, even if it adds description facts. After two, the next
-  draft carries the closing cue: let it pay off through what it points to, or show plainly that it
-  holds nothing more and turn the player back to the goal. A scenery addition gets the same cue on its
-  second fruitless pursuit. A thread closed this way is recorded `closed_empty`.
+  turn, even if it adds description facts. After two, the **closing cue** is pending. A scenery
+  addition gets the same cue on its second fruitless pursuit. A thread closed this way is recorded
+  `closed_empty`. Thread state, pursuit count included, **survives a scene change**: the invented
+  keycard door of 2A was chased all through 2B.
+- **Sending the closing cue.** The engine cannot know what a piece is about until the reply arrives.
+  So before each typed line's last piece is called, it sends a pending cue if the thread's entity is
+  present, visible or carried, tested against the world as it then stands: "If this action concerns
+  [entity], settle it now: pay it off through [points_to], or show plainly it holds nothing more." The
+  cue stays pending until a reply's `attempt.about` names the entity, or the thread resolves. Normal
+  cue priority applies (section 4).
 - **Promises.** An accepted promise by a character must name an existing or newly added entity. It
-  opens a thread with a deadline of W turns, then gets the closing cue: it is kept, or it fails on stage
-  with a reason. Brandon's "I think I can find it" would have had to name the thing, and would have
+  opens a thread with a deadline of **max(W, 5) turns**, using the W of the phase where it was made,
+  fixed when the thread opens. It keeps counting across a scene change. When it expires, the closing
+  cue is pending and is sent as above, with the **promiser being present** as a further trigger: the
+  promise is kept, or it fails on stage with a reason. If no trigger appears by the end of the next
+  scene, the thread is recorded `lapsed` with no cue. A lapsed promise is not progress. Brandon's "I think I can find it" would have had to name the thing, and would have
   been settled within five turns.
 - **How much to add.** At most two new named people and one new usable place per scene. Things are not
   capped but each needs a role. Over the cap, the addition is a repair reason: the plan requires
@@ -185,7 +226,7 @@ the discovery). That repair message adds:
 
 `[name]` is one of the opportunity's needed things that is visible, chosen by the engine. The hint
 never contains secret text (the narrator never sees it). At most one hint per opportunity every three
-turns. No hint for an opportunity whose clue was already delivered. If the repair budget is spent, no
+**typed lines**, and never the same thing twice running. No hint for an opportunity whose clue was already delivered. If the repair budget is spent, no
 hint.
 
 ## 8. Warnings that do not break the spell
@@ -375,10 +416,10 @@ owner for the migration decision.
 |---|---|---|
 | C1 | Lead and obstacle validity | every accepted lead or obstacle has a valid `points_to` or is recorded `downgraded` |
 | C2 | No invented requirement | zero inventions add a requirement to an authored opportunity, exit or transition |
-| C3 | Thread closure | every thread pursued twice without result carries the closing cue on the next draft; zero threads pursued four times without result |
-| C4 | Promise deadline | every promise is kept, failed or cued by W turns |
-| C5 | Pressure cue | every turn where quiet count reached Q−1 with no authored beat due carried the cue; none within two turns after a tentpole |
-| C6 | Goal cue | sent at stall count W−2; nudge at W |
+| C3 | Thread closure | every pending closing cue is sent with the next line's last piece that meets its trigger, unless an authored beat or nudge fires there; zero threads pursued four times without result |
+| C4 | Promise deadline | every promise is kept, failed, cued after max(W, 5) turns, or recorded `lapsed` after the next scene with no trigger |
+| C5 | Pressure cue | sent on the first unsuppressed piece once due (turn F before any pressure, quiet Q−1 after), never the same subject twice in a row; none within two turns after a tentpole |
+| C6 | Goal cue | sent at stalled lines W−2 and every further W−2, a different thing each time; no other action at W; at most one cue per piece |
 | C7 | Near-miss hint | sent on every denied discovery while repair budget remained, within the spacing rule |
 | C8 | Repair record | every repair has its `repair_dropped` diff; every failed repair has `fallback` |
 | C9 | Warning source | zero warnings from review; zero protected-list warnings where `by` is not the player character; zero warnings on the frozen ordinary-addition cases |
@@ -430,7 +471,7 @@ commitments field."):
 seven; the screens showed failures at fifteen):
 
 > Make one person or the clock act now.  (pressure cue)
-> Settle this thread in this reply.  (closing cue)
+> If this action concerns [entity], settle it now: pay it off through [points_to], or show plainly it holds nothing more.  (closing cue)
 > Use the remembered detail only when it fits.  (remembered detail)
 
 "Something already here" ties the closing line to existing things, so it does not invite a new hook
@@ -465,8 +506,8 @@ The record must be a superset of what `factory/outcome_contract.classify_run` re
   id), remembered (with entity id), near-miss hint (with opportunity and thing ids);
 - `pressure_source`: authored beat, NPC move or clock; `npc_move_actor`;
 - additions: engine id, kind, `role`, `points_to`, `downgraded`, origin turn;
-- thread events: opened, pursued without result, closing cue sent, paid off, `closed_empty`, dangling at
-  scene end; for promises, the promiser and deadline turn;
+- thread events: opened, pursued without result, closing cue sent, paid off, `closed_empty`, `lapsed`,
+  dangling at the end of play; for promises, the promiser and deadline turn;
 - `progress` (true or false) and `progress_kind` (section 4); each committed fact's origin: about
   something that existed before play, or only about things created during play;
 - `stopped_by_call_limit` for a piece that did not run;

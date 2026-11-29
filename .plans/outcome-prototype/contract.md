@@ -24,7 +24,7 @@ added a protected list ([Settled](#settled)). Later changes are dated in
 
 | # | Step | Failure goes to |
 |---|---|---|
-| 1 | **Piece checkpoint.** Start the turn as today: count it, run the pacing pass that holds back trailing and guarded events, stage any due cue or handoff. Compute quiet and stall counts and choose any cue | |
+| 1 | **Piece checkpoint.** Start the turn as today: count it, run the pacing pass that holds back trailing and guarded events, stage any due cue or handoff. Compute the quiet count. The stall count and the line's cue are worked out at the start of the typed line and the cue goes with its **last** piece ([fun.md §4](fun.md)) | |
 | 2 | Build the request | |
 | 3 | **Draft call** | infrastructure failure |
 | 4 | Parse strict JSON; unknown fields and values refused | repair |
@@ -139,10 +139,10 @@ with a deadline ([fun.md §5](fun.md)).
 | Ambiguity | A name the engine cannot resolve to one entity is never created and never guessed. The engine's own "Do you mean X or Y?" stays |
 | Fixed | If an attempted relocation names a visible fixed thing, discard the draft and give today's fixed reply, with no turn, whatever else the draft says. The reply says nothing else was done when other changes or pieces are dropped |
 | Pacing | Cue order and per-phase bounds: [fun.md §4](fun.md). Never auto-award a reveal |
-| Threads | Opened by a lead, obstacle or promise. A counted piece that is about the thread's entity and neither pays it off nor reaches what it points to is a fruitless pursuit, even if it adds description facts; after two, the next draft carries the closing cue ([fun.md §5](fun.md)) |
-| Stall | Counted from **progress**, not from "any fact committed": inventions and their descriptions do not reset it; a piece failure adds one ([fun.md §4](fun.md)) |
-| Caps | Two new named people and one new usable place per scene (**proposed**) |
-| Near miss | On a denied discovery with repair left, the engine picks a visible needed thing for the hint, at most once per opportunity every three turns ([fun.md §7](fun.md)) |
+| Threads | Opened by a lead, obstacle or promise. A counted piece that is about the thread's entity and neither pays it off nor reaches what it points to is a fruitless pursuit, even if it adds description facts; after two, the closing cue is pending, and goes before a line's last piece when the thing is present, visible or carried ([fun.md §5](fun.md)) |
+| Stall | Counted from **progress**, not from "any fact committed", at most once per typed line: inventions and their descriptions do not reset it; a line with a piece failure and no progress adds one ([fun.md §4](fun.md)) |
+| Caps | Per scene: two new named people and one new usable place, none in the climax. A cap repair uses the line's only repair, so watch `flattened` |
+| Near miss | On a denied discovery with repair left, the engine picks a visible needed thing for the hint, at most once per opportunity every three typed lines, never the same thing twice running ([fun.md §7](fun.md)) |
 
 ## Review
 
@@ -313,6 +313,7 @@ Owner, 2026-11-28, on approving the rest of step 2.
 | The engine opens a closed container | For a `move` or `state` whose `by` is the **player character**: if closed openable containers are the only reason the thing or the destination is out of reach, and each of them is itself within reach and not hidden, the engine opens them, outermost first, as changes of its own before that change. The record marks each `engine_added`. The engine publishes one plain line of its own for each, before the draft prose, since an accepted draft is never rendered again (the line is this design's choice, following the owner's earlier ruling that added steps are told to the player). Anything else that blocks reach (hidden, distant, missing, the actor shut in) is still refused, and anyone else's change is still repaired |
 | Groups can act | `by` may name a person or a group, such as the officers. A group reaches from where it is |
 | One holder | Only one person holds a thing. No change moves a thing to a group, and no addition places one in a group |
+| Pacing (two Opus fun reviews, [pacing-review.md](pacing-review.md)) | The rules are [fun.md §4, §5 and §7](fun.md). They change step 1: stalls count once per typed line, and the one cue goes with the line's last piece. Climax: W 4, F 2, no new usable place. Stall count W triggers nothing; the authored nudge and handoff keep their timing. Thread state crosses scene changes. A promise is due after max(W, 5) turns and can be recorded `lapsed` |
 
 ## Known limits
 
@@ -325,7 +326,8 @@ are in scope.
 ## Settled
 
 The owner accepted these defaults on 2026-11-28. The pacing bounds and invention caps in
-[fun.md](fun.md) are separate: they stay proposed and are frozen before the pacing rung (E10).
+[fun.md](fun.md) are separate: they were adopted on 2026-11-28 after Opus fun reviews
+([changes since the freeze](#changes-since-the-freeze)).
 
 | # | Question | Decision |
 |---|---|---|
