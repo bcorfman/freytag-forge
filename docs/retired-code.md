@@ -17,6 +17,8 @@ To read a retired file: `git show <commit>:<path>`. GitHub has a commit only aft
 | One-off probes behind the gaps listed in `tdd.md`, and the check of the examples' line splits | `.plans/outcome-prototype/reconciliation-checks/` | `6f1725a8` | yes |
 | The live screens' builder, sender and scorer, and their labelling and post-hoc scripts. Inputs and raw results stay | `.plans/outcome-prototype/screens/screens.py`, `screens/README.md`, `screens-run/*.py` | `6f1725a8` | yes |
 | The finished ChatGPT prompt that asked for the screen design | `.plans/chatgpt-outcome-screens-prompt.md` | `6f1725a8` | yes |
+| Manifests for rounds 24 and 25: names, changes and reach in the draft turn, and their tests | `scripts/ringer/draft-turn/` | `aa5265ef` | **no, local only** |
+| The `changes_not_built` stopgap and its test case, replaced by real changes | `storygame/runtime/draft_turn.py`, `tests/test_draft_turn.py` | `a1641e0c` | **no, local only** |
 
 Ringer's hidden checks and build inputs live outside git in `~/dev/ringer-work/draft-turn-bridge/`.
 They cannot be recovered from GitHub.

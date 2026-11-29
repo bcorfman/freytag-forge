@@ -286,7 +286,7 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**Resumed on 2026-11-29: E3's first two tasks are done, the third is next ([progress](#e3-resumed-2026-11-29)).** Before that, **stopped at my own E3 spending stop (2026-11-29).** Since resuming: P1 and P2 are in today's game (local commits), the missing turn-record tests exist, `World.move` keeps shut what surrounds the mover, and the scorer reads world state ([built since resuming](#built-since-resuming)). **Of E3 only the first of three tasks is done: no new engine code runs yet.** About 313k of the 1.6 million is left. Nothing is pushed. **The owner set the cap to 2.5 million and step 2 continues ([decision](#after-the-e3-stop-owner-2026-11-29)): about 1.213 million is left. No E3 task has started since the stop. To resume, start at [the stop](#e3-stop-2026-11-29).** The table below predates this session.
+**Resumed on 2026-11-29: E3 is done except task 3b ([progress](#e3-resumed-2026-11-29)).** Before that, **stopped at my own E3 spending stop (2026-11-29).** Since resuming: P1 and P2 are in today's game (local commits), the missing turn-record tests exist, `World.move` keeps shut what surrounds the mover, and the scorer reads world state ([built since resuming](#built-since-resuming)). **Of E3 only the first of three tasks is done: no new engine code runs yet.** About 313k of the 1.6 million is left. Nothing is pushed. **The owner set the cap to 2.5 million and step 2 continues ([decision](#after-the-e3-stop-owner-2026-11-29)): about 1.213 million is left. No E3 task has started since the stop. To resume, start at [the stop](#e3-stop-2026-11-29).** The table below predates this session.
 
 | Item | State |
 |---|---|
@@ -474,7 +474,18 @@ Resumed on "Resume". **Round 22** (E3's second task: the transaction on a copy w
 
 **Used: about 1.530 million of 2.5 million; 970k left.** E3 has used 243k of the 700k stop set after the cap was raised. Only E3's third task is left.
 
-**Third task, split** ([rulings](outcome-prototype/contract.md#e3-rulings)): **round 24** (3a: names, changes, reach, stopgaps) estimate **150 to 280k**; **round 25** (3b: engine openings and the clarification) estimate **80 to 180k**. Both fit inside the 457k left of the E3 stop.
+**Third task, split** ([rulings](outcome-prototype/contract.md#e3-rulings)). **Task 3a (names, changes, reach) is done:** estimate 150 to 280k, used **237k**.
+
+| Round | What | Result | Codex tokens |
+|---|---|---|---|
+| 24 | 3a: `move`, `state` and `status` changes in the draft turn | **failed**, two attempts: the code passed all 50 hidden cases, but the worker wrote none of the required turn tests | 127k |
+| 25 | Those tests, on round 24's unchanged code | passed on attempt 1; full suite 5902 passed, 26 skipped; Worldkeeper 248; ruff clean | 110k |
+
+**Used: about 1.767 million of 2.5 million; 733k left.** E3 has used 480k of the 700k stop; **220k is left before it**.
+
+**Left in E3: task 3b** (the game opens containers for the player, published order, the "Do you mean…?" stop), estimate **80 to 180k**. It must also fix a fault in 3a that my spec caused: two rules that read only world state (which axis a value belongs to, and whether a closed destination must open) sit in `storygame`; they become `World` methods with their tests there.
+
+**Open:** travel is refused (`travel_not_built`) and no rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9.
 
 ### Settled on 2026-11-28
 
