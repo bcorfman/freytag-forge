@@ -43,20 +43,11 @@ def _command(
     scene: str,
     *,
     package: str | None,
-    beat: str | None = None,
-    list_beats: bool = False,
-    capture_dir: Path | None = None,
+    capture_dir: Path,
 ) -> list[str]:
     command = [sys.executable, "-m", "bench", "prompt"]
     command.extend(["--scene", scene])
-    if capture_dir is not None:
-        command.extend(["--capture-dir", str(capture_dir)])
-    elif list_beats:
-        command.append("--list-beats")
-    elif beat is None:
-        command.append("--text")
-    else:
-        command.extend(["--beat", beat, "--text"])
+    command.extend(["--capture-dir", str(capture_dir)])
     if package is not None:
         command.extend(["--package", str(package)])
     return command

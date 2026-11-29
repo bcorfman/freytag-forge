@@ -197,7 +197,9 @@ class FactStore(BaseModel):
         copied.asserted = set(copied.asserted)
         return copied
 
-    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
+    def __deepcopy__(self, memo: dict[int, Any] | None = None) -> Self:
+        if memo is None:
+            memo = {}
         if id(self) in memo:
             return memo[id(self)]
         copied = type(self)(asserted=set(self.asserted))

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from io import StringIO
 from typing import Any
 
@@ -13,6 +14,9 @@ if not getattr(yaml, "__with_libyaml__", False) or not hasattr(yaml, "CSafeLoade
 
 class StoryYamlError(yaml.MarkedYAMLError):
     """YAML text violates a story-source parser safety rule."""
+
+
+_DOCUMENT_MARKER = re.compile(r"(?:\A|[\n\r\x85\u2028\u2029\ufeff])(?:---|\.\.\.)")
 
 
 def _line_at(text: str, index: int) -> int:
@@ -41,19 +45,7 @@ def find_problem(text: str) -> tuple[int, str] | None:
     if first_character_problem is None:
         has_event_candidate = "!" in text
         if not has_event_candidate:
-            line_start = 0
-            line_breaks = "\n\r\x85\u2028\u2029\ufeff"
-            while line_start < len(text):
-                if text.startswith("---", line_start) or text.startswith("...", line_start):
-                    has_event_candidate = True
-                    break
-                next_break = min(
-                    (position for char in line_breaks if (position := text.find(char, line_start)) >= 0),
-                    default=-1,
-                )
-                if next_break < 0:
-                    break
-                line_start = next_break + 1
+            has_event_candidate = _DOCUMENT_MARKER.search(text) is not None
         if not has_event_candidate:
             for indicator in "|>":
                 index = text.find(indicator)
