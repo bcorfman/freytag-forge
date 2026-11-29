@@ -446,6 +446,8 @@ The four rulings E3 needed are [dated in the contract](outcome-prototype/contrac
 | The transaction on a copy with private prose, and the fake model seam | 100 to 180k |
 | Names, changes, reach, engine openings and the clarification | 100 to 180k |
 
+**Open fault in a repository test:** `test_state_bad_examples_have_pairs` writes B01 backwards (it reveals the card and checks `hidden`). The row means the clue is granted while the card stays hidden, so `holder(Michelle's memory card, Kristin)` must fail with `wrong_holder`. My hidden cases show the scorer fails that term when the card is not held; the repository does not prove B01. Fix it in the next task that touches the scorer, before E3 claims B01.
+
 For the next specs: tell the worker to run `tests/test_architecture_boundaries.py`, and have the check make the failing run itself (round 20's way). The E3 rulings and the stopgap for a rejected piece are [dated in the contract](outcome-prototype/contract.md#e3-rulings). The state reader's keys and reasons are in the [round 19 spec](../scripts/ringer/draft-turn/build_round19_manifest.py).
 
 ### Settled on 2026-11-28
