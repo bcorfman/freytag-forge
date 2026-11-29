@@ -376,6 +376,14 @@ test trap raises only when it is given a non-empty command.
 **The lighthouse case** (2026-11-28). For E3 the L0 layout is set up in the test with `World` calls,
 as other setups are proven; no story file is edited. Its `earn_when` sentence is still needed by E5.
 
+**The transaction task alone** (2026-11-29, mine, so E3's second and third tasks do not overlap). Until
+the third task, a non-empty `changes` or `clarify` is also a stopgap refusal (`changes_not_built`,
+`clarification_not_built`). Steps 6, 11, 12 and 13 do not run: with no change, none can apply. A line
+of two or more pieces is refused before any model call until E8. A refusal in the record gains the
+rejected `fields`. Until a story has objective IDs, `objective_id` is the scene ID. The third task
+removes the two stopgaps; before it is built, it needs a ruling for a change that needs review or
+threatens a dependency.
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
