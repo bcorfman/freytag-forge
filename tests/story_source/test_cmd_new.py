@@ -5,6 +5,8 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
+import pytest
+
 from factory.stations.wiring import beat_position_error
 from storygame.story_cli import main
 from storygame.story_source import check_source_tree
@@ -12,6 +14,7 @@ from storygame.story_source.compiler import compile_source_tree
 from storygame.story_source.yamlio import load_document
 
 SOURCE = Path(__file__).resolve().parents[2] / "data" / "stories" / "continuity-initiative" / "source"
+SCENE_IDS = load_document(SOURCE / "story.yaml")["scenes"]
 
 
 def copy_source(tmp_path: Path) -> Path:
@@ -93,37 +96,37 @@ def test_new_beat_at_turn_goes_after_equal_turns(tmp_path: Path, monkeypatch) ->
     assert_fmt_clean(root, monkeypatch)
 
 
-def test_new_beat_at_turn_passes_compiled_position_for_every_story_scene(tmp_path: Path, monkeypatch) -> None:
-    story = load_document(SOURCE / "story.yaml")
-    scene_ids = story["scenes"]
-    for scene_id in scene_ids:
-        root = tmp_path / str(scene_id)
-        shutil.copytree(SOURCE, root)
-        original = load_document(root / "scenes" / f"{scene_id}.yaml")
-        turns = sorted({beat["at_turn"] for beat in original["beats"]})
-        monkeypatch.chdir(root)
-        beat_ids = []
-        for index, at_turn in enumerate(turns):
-            beat_id = f"position_probe_{str(scene_id).lower()}_{index}"
-            assert (
-                main(
-                    [
-                        "new",
-                        "beat",
-                        str(scene_id),
-                        beat_id,
-                        "--say",
-                        "A position probe.",
-                        "--at-turn",
-                        str(at_turn),
-                    ]
-                )
-                == 0
+@pytest.mark.parametrize("scene_id", SCENE_IDS)
+def test_new_beat_at_turn_passes_compiled_position_for_every_story_scene(
+    tmp_path: Path, monkeypatch, scene_id: str
+) -> None:
+    root = tmp_path / str(scene_id)
+    shutil.copytree(SOURCE, root)
+    original = load_document(root / "scenes" / f"{scene_id}.yaml")
+    turns = sorted({beat["at_turn"] for beat in original["beats"]})
+    monkeypatch.chdir(root)
+    beat_ids = []
+    for index, at_turn in enumerate(turns):
+        beat_id = f"position_probe_{str(scene_id).lower()}_{index}"
+        assert (
+            main(
+                [
+                    "new",
+                    "beat",
+                    str(scene_id),
+                    beat_id,
+                    "--say",
+                    "A position probe.",
+                    "--at-turn",
+                    str(at_turn),
+                ]
             )
-            beat_ids.append(beat_id)
-        package = compile_source_tree(root)
-        for beat_id in beat_ids:
-            assert beat_position_error(package.pacing.events, beat_id, str(scene_id)) is None
+            == 0
+        )
+        beat_ids.append(beat_id)
+    package = compile_source_tree(root)
+    for beat_id in beat_ids:
+        assert beat_position_error(package.pacing.events, beat_id, str(scene_id)) is None
 
 
 def test_new_claim_adds_claim_and_match_entry_for_realization_only_variant(tmp_path: Path, monkeypatch) -> None:

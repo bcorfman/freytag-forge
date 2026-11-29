@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from copy import deepcopy
 from pathlib import Path
 
 from storygame.runtime.facts import Fact, FactStore
@@ -31,6 +32,44 @@ def test_index_tracks_assert_retract_and_direct_replacement() -> None:
     assert isinstance(store.asserted, set)
     assert store.matching("lead_known") == ()
     assert store.matching("other_fact") == (replacement,)
+
+
+def test_matching_cache_updates_for_all_and_subject_queries() -> None:
+    first = fact("lead_known")
+    second = fact("lead_known", "rebecca")
+    store = FactStore(asserted={first})
+
+    assert store.matching("lead_known") == (first,)
+    assert store.matching("lead_known", "rebecca") == ()
+
+    store.asserted.add(second)
+    assert store.matching("lead_known") == (second, first)
+    assert store.matching("lead_known", "rebecca") == (second,)
+
+    store.asserted.discard(second)
+    assert store.matching("lead_known") == (first,)
+    assert store.matching("lead_known", "rebecca") == ()
+
+
+def test_deepcopy_shares_facts_but_changes_independently() -> None:
+    asserted = fact("lead_known")
+    original = FactStore(asserted={asserted})
+    copied = deepcopy(original)
+
+    assert copied is not original
+    assert copied.asserted is not original.asserted
+    assert next(iter(copied.asserted)) is asserted
+    assert copied.version == original.version + 1
+
+    added_to_original = fact("original_only")
+    original.asserted.add(added_to_original)
+    assert original.matching("original_only") == (added_to_original,)
+    assert copied.matching("original_only") == ()
+
+    copied.asserted.add(fact("copy_only"))
+    copied.asserted.discard(asserted)
+    assert copied.matching("lead_known") == ()
+    assert original.matching("lead_known") == (asserted,)
 
 
 def test_boolean_assertion_replaces_true_with_false_and_updates_index() -> None:

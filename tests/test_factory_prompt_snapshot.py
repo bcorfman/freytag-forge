@@ -35,12 +35,12 @@ def scripted_run(entry: str = "entry\n", beats: dict[str, str] | None = None):
 
     def run(command: list[str], **kwargs):
         calls.append((command, kwargs))
-        if "--list-beats" in command:
-            stdout = "1A.1  First\n1A.2  Second\n\nSL-1A-A  Storylet\n"
-        elif "--beat" in command:
-            stdout = beats[command[command.index("--beat") + 1]]
-        else:
-            stdout = entry
+        capture_dir = Path(command[command.index("--capture-dir") + 1])
+        capture_dir.mkdir(parents=True, exist_ok=True)
+        (capture_dir / "1A.entry.txt").write_text(entry, encoding="utf-8")
+        for beat_id, text in beats.items():
+            (capture_dir / f"1A.beat-{beat_id}.txt").write_text(text, encoding="utf-8")
+        stdout = "1A.entry.txt\n" + "\n".join(f"1A.beat-{beat_id}.txt" for beat_id in beats) + "\n"
         return subprocess.CompletedProcess(command, 0, stdout=stdout, stderr="")
 
     return run, calls
@@ -55,9 +55,11 @@ def test_capture_scene_writes_entry_and_beats_and_passes_package(tmp_path: Path)
     assert (tmp_path / "captures/1A.entry.txt").read_text() == "entry\n"
     assert (tmp_path / "captures/1A.beat-1A.1.txt").read_text() == "beat one\n"
     assert (tmp_path / "captures/1A.beat-1A.2.txt").read_text() == "beat two\n"
-    assert len(calls) == 4
-    assert all(command[command.index("--package") + 1] == "packages/custom" for command, _ in calls)
-    assert all(kwargs == {"cwd": ROOT, "capture_output": True, "text": True, "timeout": 120} for _, kwargs in calls)
+    assert len(calls) == 1
+    command, kwargs = calls[0]
+    assert command[command.index("--package") + 1] == "packages/custom"
+    assert Path(command[command.index("--capture-dir") + 1]) == (tmp_path / "captures").resolve()
+    assert kwargs == {"cwd": ROOT, "capture_output": True, "text": True, "timeout": 120}
 
 
 @pytest.mark.parametrize("failure", ["returncode", "timeout"])
@@ -175,7 +177,8 @@ def test_handler_uses_ticket_tree_for_capture_root(tmp_path: Path, monkeypatch) 
 
     assert result.passed
     assert calls
-    assert all(kwargs["cwd"] == tree for _, kwargs in calls)
+    assert len(calls) == 1
+    assert calls[0][1]["cwd"] == tree
 
 
 def test_handler_fails_with_exact_unintended_line_and_caps_output(tmp_path: Path) -> None:

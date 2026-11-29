@@ -16,7 +16,6 @@ from storygame.story_package.models import (
     StoryPackage,
 )
 
-from . import check_source_tree
 from .c_knowledge import build_events, build_incidents, build_knowledge, build_routes, contexts
 from .c_scene import (
     build_ending,
@@ -31,7 +30,7 @@ from .c_scene import (
 from .c_world import build_connections, build_fact_models, build_facts, build_world
 from .diagnostics import Diagnostic, SourceError
 from .lookup import register_source_tree
-from .reader import SourceTree
+from .reader import SourceTree, read_source_tree
 
 COMPILER_VERSION = "1"
 
@@ -39,26 +38,18 @@ COMPILER_VERSION = "1"
 def compile_source_tree(root: Path) -> StoryPackage:
     """Compile a validated source tree into a checked StoryPackage."""
 
-    diagnostics = check_source_tree(root)
+    from . import check_read_tree
+
+    tree, reader_diagnostics = read_source_tree(root)
+    diagnostics = check_read_tree(tree, reader_diagnostics)
     if diagnostics:
         raise SourceError(diagnostics)
-    tree, reader_diagnostics = _read_validated(root)
-    if reader_diagnostics:
-        raise SourceError(reader_diagnostics)
     try:
         package = _build_package(tree)
         _run_loader_checks(package)
     except Exception as error:
         raise SourceError([_loader_diagnostic(error)]) from error
     return package
-
-
-def _read_validated(root: Path) -> tuple[SourceTree, list[Diagnostic]]:
-    """Read source files after the public validation pass."""
-
-    from .reader import read_source_tree
-
-    return read_source_tree(root)
 
 
 def _build_package(tree: SourceTree) -> StoryPackage:
