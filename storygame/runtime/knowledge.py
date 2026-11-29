@@ -41,6 +41,19 @@ def is_narrated(item: KnowledgeDefinition, facts: FactStore) -> bool:
     return any(fact.value == "true" for fact in facts.matching("knowledge_narrated", item.id))
 
 
+def player_known_entity_ids(state: RuntimeState) -> frozenset[str]:
+    """Return entity IDs named by established, player-visible knowledge."""
+    return frozenset(
+        entity_id
+        for item in state.package.knowledge.knowledge
+        if any(operation.op == "assert" for operation in item.establishes)
+        and KnowledgeProjector._established(item, state)
+        and KnowledgeProjector._visible_to(item, "player")
+        and (item.source.kind != "storylet_realization" or is_narrated(item, state.facts))
+        for entity_id in item.entity_ids
+    )
+
+
 class TurnKnowledgeContext(_KnowledgeModel):
     """The complete fact-derived provider contract for one audience.
 

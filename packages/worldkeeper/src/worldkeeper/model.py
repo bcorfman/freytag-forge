@@ -494,6 +494,32 @@ class World(IncidentalWorldMixin):
         """Return all declared and dynamically created entity IDs in order."""
         return tuple(sorted(self._ids()))
 
+    def matching_ids(self, name) -> tuple[str, ...]:
+        """Return every entity whose name forms match without consulting a resolver."""
+        if not isinstance(name, str) or not name.strip():
+            return ()
+        return tuple(self._matching_ids(name))
+
+    def perceivable_ids(self, observer_id) -> frozenset[str]:
+        """Return the entities available to a character observer."""
+        if not self.exists(observer_id) or not self.is_a(observer_id, "character"):
+            return frozenset()
+        visible = set()
+        for entity_id in self.entity_ids():
+            if entity_id != observer_id and not (
+                self.can_reach(observer_id, entity_id).ok or observer_id in self.chain(entity_id)
+            ):
+                continue
+            if entity_id != observer_id and any(
+                self.is_hidden(ancestor) or self.status(ancestor) == "missing"
+                for ancestor in (entity_id, *self.chain(entity_id))
+                if ancestor != observer_id
+            ):
+                continue
+            visible.add(entity_id)
+        visible.add(observer_id)
+        return frozenset(visible)
+
     def axis_definitions(self, entity_id):
         """Return the named axes, poles, and aliases declared for an entity."""
         return tuple(
