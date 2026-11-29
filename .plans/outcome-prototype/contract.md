@@ -377,12 +377,9 @@ test trap raises only when it is given a non-empty command.
 as other setups are proven; no story file is edited. Its `earn_when` sentence is still needed by E5.
 
 **The transaction task alone** (2026-11-29, mine, so E3's second and third tasks do not overlap). Until
-the third task, a non-empty `changes` or `clarify` is also a stopgap refusal (`changes_not_built`,
-`clarification_not_built`). Steps 6, 11, 12 and 13 do not run: with no change, none can apply. A line
+task 3b, a non-empty `clarify` is also a stopgap refusal (`clarification_not_built`). Steps 6, 11, 12 and 13 do not run: with no change, none can apply. A line
 of two or more pieces is refused before any model call until E8. A refusal in the record gains the
-rejected `fields`. Until a story has objective IDs, `objective_id` is the scene ID. The third task
-removes the two stopgaps; before it is built, it needs a ruling for a change that needs review or
-threatens a dependency.
+rejected `fields`. Until a story has objective IDs, `objective_id` is the scene ID.
 
 **E3's third task, split in two** (2026-11-29, mine, before building; each row came from an offline
 probe or from the frozen examples).
