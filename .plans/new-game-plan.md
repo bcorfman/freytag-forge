@@ -418,8 +418,9 @@ Not yet asked or approved: P5 (the calendar page), any other edit outside 1A, `t
 |---|---|---|---|
 | 15 | The missing turn-record tests (E0) | passed on attempt 1; 14 must-not rules, none tested before, now each fail a test when switched off | 41k (25k) |
 | 16 | P1 and P2, story data through the story CLI | passed on attempt 1; the compiled story differs by exactly the approved wording; both story gates, ruff and the full suite pass (5829 passed, 26 skipped). **Changes today's game.** One test hunk rejected in review: it lengthened a must-not-appear sentence, which weakens the check. No billed scene probe | 63k (60 to 100k) |
+| 17 | A defect in round 16: the game's handoff could repeat "Michelle always knew where Kristin would look" after the player had found the card | passed on attempt 1; full suite 5829 passed | 37k |
 
-P1's "the find" is in three places: both ways of finding the card by hand and the game's own handoff. P2's dorm sentence is on the card text only. **Used: about 810k of 1.6 million; 790k left.**
+P1's "the find" is in both ways of finding the card by hand, not the game's handoff (round 17). The owner has not yet read the composed 1A text. P2's dorm sentence is on the card text only. **Used: about 847k of 1.6 million; 753k left.**
 
 **Remaining story work, not started:** P3 (the officer's list), P4 with the photo rename and the look hint (new engine rung), and `wants` and `feeling`. Mine: E3 is built first, since the check-in follows it; the rest is priced again at that check-in.
 
