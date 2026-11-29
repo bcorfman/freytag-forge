@@ -284,7 +284,7 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**Stopped at my own E3 spending stop (2026-11-29).** Since resuming: P1 and P2 are in today's game (local commits), the missing turn-record tests exist, `World.move` keeps shut what surrounds the mover, and the scorer reads world state ([built since resuming](#built-since-resuming)). **Of E3 only the first of three tasks is done: no new engine code runs yet.** About 313k of the 1.6 million is left. Nothing is pushed. **To resume, start at [the stop](#e3-stop-2026-11-29).** The table below predates this session.
+**Stopped at my own E3 spending stop (2026-11-29).** Since resuming: P1 and P2 are in today's game (local commits), the missing turn-record tests exist, `World.move` keeps shut what surrounds the mover, and the scorer reads world state ([built since resuming](#built-since-resuming)). **Of E3 only the first of three tasks is done: no new engine code runs yet.** About 313k of the 1.6 million is left. Nothing is pushed. **The owner is raising the cap and step 2 continues ([decision](#after-the-e3-stop-owner-2026-11-29)); the new amount is not set yet. To resume, start at [the stop](#e3-stop-2026-11-29).** The table below predates this session.
 
 | Item | State |
 |---|---|
@@ -449,6 +449,16 @@ The four rulings E3 needed are [dated in the contract](outcome-prototype/contrac
 **Open fault in a repository test:** `test_state_bad_examples_have_pairs` writes B01 backwards (it reveals the card and checks `hidden`). The row means the clue is granted while the card stays hidden, so `holder(Michelle's memory card, Kristin)` must fail with `wrong_holder`. My hidden cases show the scorer fails that term when the card is not held; the repository does not prove B01. Fix it in the next task that touches the scorer, before E3 claims B01.
 
 For the next specs: tell the worker to run `tests/test_architecture_boundaries.py`, and have the check make the failing run itself (round 20's way). The E3 rulings and the stopgap for a rejected piece are [dated in the contract](outcome-prototype/contract.md#e3-rulings). The state reader's keys and reasons are in the [round 19 spec](../scripts/ringer/draft-turn/build_round19_manifest.py).
+
+### After the E3 stop (owner, 2026-11-29)
+
+| Owner's words | Recorded as |
+|---|---|
+| "Record that I'm raising the cap, and that I'm not stopping step 2." | The 1.6 million cap is being raised. **No new amount has been given.** Step 2 is not stopped. My recommendation (2.0 million, for E3 only) was not taken up as stated, so neither the figure nor the E3-only limit is assumed |
+
+Still in force, since nothing said otherwise: the report after E3. My 450k E3 stop came from the old cap and is to be reset with the new amount. This request was to record only: no build was started.
+
+For setting the amount (estimates at face value; some tasks have run two to five times over, others under): used 1.287 million; E3 left 200 to 360k; E4 and E5 130 to 200k, E9 80 to 150k, E10b 150 to 250k. That is **about 1.85 to 2.25 million to finish those rungs**, before any overrun and without the remaining Scene 1A story work (officer's list, photo rule, `wants` and `feeling`), which also counts against the cap. The request-building work no rung owns is not estimated.
 
 ### Settled on 2026-11-28
 
