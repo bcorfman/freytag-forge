@@ -129,10 +129,17 @@ class WorldSchema:
     def __init__(self, kinds, entities, kind_enterable=None):
         self.kinds, self.entities = kinds, entities
         self.kind_enterable = dict(kind_enterable or {})
+        self._ancestor_cache = {}
+
+    def ancestors(self, kind: str) -> frozenset[str]:
+        """Return the kind and all of its ancestors, cached for this schema."""
+        if kind not in self._ancestor_cache:
+            self._ancestor_cache[kind] = frozenset(_ancestors(self.kinds, kind))
+        return self._ancestor_cache[kind]
 
     def kind_is(self, kind: str, ancestor: str) -> bool:
         """Return whether a known kind is or descends from an ancestor kind."""
-        return kind in self.kinds and ancestor in _ancestors(self.kinds, kind)
+        return kind in self.kinds and ancestor in self.ancestors(kind)
 
     def can_represent(self, relation: str, subject_kind: str, object_kind: str | None = None) -> OpResult:
         """Return whether the schema can represent a relation between entities of the given kinds."""
@@ -256,8 +263,9 @@ class WorldSchema:
 
         for kind in kinds:
             visit(kind)
+        schema = cls(kinds, {}, kind_enterable)
         for kind, enterable in kind_enterable.items():
-            if enterable and not any(ancestor in _ancestors(kinds, kind) for ancestor in ("container", "supporter")):
+            if enterable and not any(ancestor in schema.ancestors(kind) for ancestor in ("container", "supporter")):
                 raise SchemaError("enterable kinds must be containers or supporters")
         entities = {}
         raw_entities = list(data.get("entities", []))
@@ -318,7 +326,7 @@ class WorldSchema:
 
                 fixed = declared_fixed(kind)
             if fixed is None:
-                fixed = any(default_kind in _ancestors(kinds, kind) for default_kind in ("furniture", "opening"))
+                fixed = any(default_kind in schema.ancestors(kind) for default_kind in ("furniture", "opening"))
             entities[entity_id] = _Entity(
                 entity_id,
                 entity_data.get("name", ""),
@@ -340,25 +348,25 @@ class WorldSchema:
             )
         for entity in list(entities.values()):
             if entity.parent and (
-                "area" not in _ancestors(kinds, entity.kind)
+                "area" not in schema.ancestors(entity.kind)
                 or entity.parent not in entities
-                or "area" not in _ancestors(kinds, entities[entity.parent].kind)
+                or "area" not in schema.ancestors(entities[entity.parent].kind)
             ):
                 raise SchemaError("area parent is not an area")
             if entity.owner and (
-                entity.owner not in entities or "character" not in _ancestors(kinds, entities[entity.owner].kind)
+                entity.owner not in entities or "character" not in schema.ancestors(entities[entity.owner].kind)
             ):
                 raise SchemaError("unknown owner")
             source = next(item for item in raw_entities if item.get("id") == entity.id)
             if entity.enterable is True and not any(
-                entity_kind in _ancestors(kinds, entity.kind) for entity_kind in ("container", "supporter")
+                entity_kind in schema.ancestors(entity.kind) for entity_kind in ("container", "supporter")
             ):
                 raise SchemaError("enterable entities must be containers or supporters")
             if entity.enter_pole is not None:
                 if not (
                     entity.enterable
                     if entity.enterable is not None
-                    else any(kind_enterable.get(ancestor, False) for ancestor in _ancestors(kinds, entity.kind))
+                    else any(kind_enterable.get(ancestor, False) for ancestor in schema.ancestors(entity.kind))
                 ):
                     raise SchemaError("enter_pole requires an enterable entity")
                 if entity.enter_pole not in {pole for axis in entity.axes for pole in axis["poles"]}:
@@ -369,7 +377,7 @@ class WorldSchema:
                 if not (
                     entity.enterable
                     if entity.enterable is not None
-                    else any(kind_enterable.get(ancestor, False) for ancestor in _ancestors(kinds, entity.kind))
+                    else any(kind_enterable.get(ancestor, False) for ancestor in schema.ancestors(entity.kind))
                 ):
                     raise SchemaError("seat_for requires an enterable entity")
             for content_name in source.get("contents", []):
@@ -397,7 +405,8 @@ class WorldSchema:
                         raise SchemaError(f"view blocked_by references unknown axis: {axis_name}")
                     if pole not in axis_poles[axis_name]:
                         raise SchemaError(f"view blocked_by references unknown pole: {pole}")
-        return cls(kinds, entities, kind_enterable)
+        schema.entities = entities
+        return schema
 
 
 class World(IncidentalWorldMixin):
@@ -405,6 +414,9 @@ class World(IncidentalWorldMixin):
 
     def __init__(self, schema, backend, *, make_fact=Fact, resolver: Callable | None = None):
         self.schema, self.backend, self.make_fact, self.resolver = schema, backend, make_fact, resolver
+        self._name_index_cache = None
+        self._name_index_cache_backend = None
+        self._name_index_cache_version = None
 
     def export_state(self) -> dict:
         """Return the deterministic, world-only state snapshot."""
@@ -470,7 +482,7 @@ class World(IncidentalWorldMixin):
 
     def _is_a(self, entity_id, kind):
         entity = self._entity(entity_id)
-        return bool(entity and kind in _ancestors(self.schema.kinds, entity.kind))
+        return bool(entity and kind in self.schema.ancestors(entity.kind))
 
     def _fact_ids(self):
         return {fact.subject for fact in self._facts("wk_kind")}
@@ -607,7 +619,7 @@ class World(IncidentalWorldMixin):
             return False
         if entity.enterable is not None:
             return entity.enterable
-        return any(self.schema.kind_enterable.get(kind, False) for kind in _ancestors(self.schema.kinds, entity.kind))
+        return any(self.schema.kind_enterable.get(kind, False) for kind in self.schema.ancestors(entity.kind))
 
     def seats(self, entity_id):
         """Return visible enterable entities declared as seats for an entity."""
@@ -1159,37 +1171,56 @@ class World(IncidentalWorldMixin):
 
     def _matching_ids(self, name):
         query = self._normalize(name)
-        matches = []
+        return list(self._name_index().get(query, ()))
+
+    def _name_index(self):
+        version = getattr(self.backend, "version", None)
+        if version is None:
+            self._name_index_cache = None
+            self._name_index_cache_backend = None
+            self._name_index_cache_version = None
+        if (
+            version is not None
+            and self._name_index_cache_backend is self.backend
+            and self._name_index_cache_version == version
+        ):
+            return self._name_index_cache
+
+        index = {}
+
+        def add(form, entity_id):
+            normalized = self._normalize(form)
+            ids = index.setdefault(normalized, [])
+            if entity_id not in ids:
+                ids.append(entity_id)
+
         for entity_id in self._ids():
-            entity = self._entity(entity_id)
-            names = (
-                (entity.name,)
-                + entity.aliases
-                + tuple(fact.value for fact in self._facts("wk_alias", entity_id) if fact.value)
-            )
-            if any(self._normalize(candidate) == query for candidate in names):
-                matches.append(entity_id)
+            names = self.names(entity_id)
+            for candidate in names:
+                add(candidate, entity_id)
             owner_id = self.owner(entity_id)
             if owner_id:
                 owner = self._entity(owner_id)
                 owner_names = (owner.name,) + owner.aliases
-                if any(
-                    self._normalize(f"{owner_name}'s {candidate}") == query
-                    for owner_name in owner_names
-                    for candidate in names
-                ):
-                    matches.append(entity_id)
-            if self._is_a(entity_id, "area") and any(
-                query in (self._normalize(candidate) + " floor", "floor of " + self._normalize(candidate))
-                for candidate in names
-            ):
-                matches.append(entity_id)
-            if self._is_a(entity_id, "character") and any(
-                query in (self._normalize(candidate) + "'s hand", self._normalize(candidate) + "'s hands")
-                for candidate in names
-            ):
-                matches.append(entity_id)
-        return list(dict.fromkeys(matches))
+                for owner_name in owner_names:
+                    for candidate in names:
+                        add(f"{owner_name}'s {candidate}", entity_id)
+            if self._is_a(entity_id, "area"):
+                for candidate in names:
+                    normalized = self._normalize(candidate)
+                    add(normalized + " floor", entity_id)
+                    add("floor of " + normalized, entity_id)
+            if self._is_a(entity_id, "character"):
+                for candidate in names:
+                    normalized = self._normalize(candidate)
+                    add(normalized + "'s hand", entity_id)
+                    add(normalized + "'s hands", entity_id)
+
+        if version is not None:
+            self._name_index_cache = index
+            self._name_index_cache_backend = self.backend
+            self._name_index_cache_version = version
+        return index
 
     def add_alias(self, entity_id, name):
         """Record a learned name for an entity, refusing conflicting names."""
@@ -1371,7 +1402,7 @@ class World(IncidentalWorldMixin):
         elif kind == "group":
             if parent is not None and not (self._is_a(parent, "area") or self.is_enterable(parent)):
                 return self._bad("characters can only be in areas or enterable things")
-        elif "thing" not in _ancestors(self.schema.kinds, kind):
+        elif "thing" not in self.schema.ancestors(kind):
             return self._bad("kind must be a kind of thing")
         if owner is not None and not self._is_a(owner, "character"):
             return self._bad("owner must be a character")

@@ -45,10 +45,13 @@ def _command(
     package: str | None,
     beat: str | None = None,
     list_beats: bool = False,
+    capture_dir: Path | None = None,
 ) -> list[str]:
     command = [sys.executable, "-m", "bench", "prompt"]
     command.extend(["--scene", scene])
-    if list_beats:
+    if capture_dir is not None:
+        command.extend(["--capture-dir", str(capture_dir)])
+    elif list_beats:
         command.append("--list-beats")
     elif beat is None:
         command.append("--text")
@@ -85,24 +88,9 @@ def capture_scene(
     """Capture the entry prompt and every authored beat prompt for a scene."""
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    listing = _run_capture(run, _command(scene, package=package, list_beats=True), root)
-    beat_ids: list[str] = []
-    for line in listing.splitlines():
-        if not line.strip():
-            break
-        beat_ids.append(line.split()[0])
-
-    written: list[str] = []
-    entry_name = f"{scene}.entry.txt"
-    (out_dir / entry_name).write_text(_run_capture(run, _command(scene, package=package), root), encoding="utf-8")
-    written.append(entry_name)
-    for beat_id in beat_ids:
-        name = f"{scene}.beat-{beat_id}.txt"
-        (out_dir / name).write_text(
-            _run_capture(run, _command(scene, package=package, beat=beat_id), root), encoding="utf-8"
-        )
-        written.append(name)
-    return sorted(written)
+    capture_dir = out_dir.resolve()
+    output = _run_capture(run, _command(scene, package=package, capture_dir=capture_dir), root)
+    return sorted(line for line in output.splitlines() if line)
 
 
 def _capture_files(directory: Path) -> dict[str, Path]:
