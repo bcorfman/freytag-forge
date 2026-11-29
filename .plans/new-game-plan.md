@@ -17,14 +17,14 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | Test steps | Fully proven | Partly done |
 |---|---|---|
 | World (W1–W10) | 5 of 10: W1–W4, W9 | W8 |
-| Game engine (E0–E15) | 3 of 16: E0–E2 | E3 (all but task 3b), E10 (counters only), E14 (first slice) |
+| Game engine (E0–E15) | 3 of 16: E0–E2 | E3 (all but the rest of task 3b), E10 (counters only), E14 (first slice) |
 | Live model (M1–M6) | 0 of 6 | none |
 | **Total** | **8 of 32 (25%)** | **about 30% with partial credit** |
 
 | Stage ([section 6](#6-bounded-implementation-path)) | Status |
 |---|---|
 | 1. Freeze the contract; 1b. First code | done |
-| **2. Mechanical bridge (current)** | **about 65%.** Left: E3 task 3b, E4, E5, E9, E10's cue choice |
+| **2. Mechanical bridge (current)** | **about 65%.** Left: the rest of E3 task 3b (its `World` part is done), E4, E5, E9, E10's cue choice |
 | 3. Persistent creativity | step not started |
 | 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
 | 5. Evaluate once | not started |
@@ -310,7 +310,7 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**Resumed on 2026-11-29: E3 is done except task 3b ([progress](#e3-resumed-2026-11-29)).** Before that, **stopped at my own E3 spending stop (2026-11-29).** Since resuming: P1 and P2 are in today's game (local commits), the missing turn-record tests exist, `World.move` keeps shut what surrounds the mover, and the scorer reads world state ([built since resuming](#built-since-resuming)). **Of E3 only the first of three tasks is done: no new engine code runs yet.** About 313k of the 1.6 million is left. Nothing was pushed then; the branch was pushed on 2026-11-29, unmerged. The owner then set the cap to 2.5 million and step 2 continued ([decision](#after-the-e3-stop-owner-2026-11-29)); it is **now 3 million, with about 1.233 million left**. **To resume, start at [E3 resumed](#e3-resumed-2026-11-29).** The table below predates this session.
+**Resumed on 2026-11-29: E3 is done except task 3b, whose `World` part is done (rounds 26 and 26b; round 27 is next, [progress](#e3-resumed-2026-11-29)).** Before that, **stopped at my own E3 spending stop (2026-11-29).** Since resuming: P1 and P2 are in today's game (local commits), the missing turn-record tests exist, `World.move` keeps shut what surrounds the mover, and the scorer reads world state ([built since resuming](#built-since-resuming)). **Of E3 only the first of three tasks is done: no new engine code runs yet.** About 313k of the 1.6 million is left. Nothing was pushed then; the branch was pushed on 2026-11-29, unmerged. The owner then set the cap to 2.5 million and step 2 continued ([decision](#after-the-e3-stop-owner-2026-11-29)); it is **now 3 million, with about 1.109 million left**. **To resume, start at [E3 resumed](#e3-resumed-2026-11-29).** The table below predates this session.
 
 | Item | State |
 |---|---|
@@ -522,6 +522,15 @@ Before 3b is launched: split it in two (the `World` rules with openings and publ
 | 28 | 3b-ii: the "Do you mean…?" stop | 50 to 100k |
 
 In all **200 to 390k, against 220k left before the E3 stop**: round 26 fits; the rest may not. The 3 million cap has room. Before launch, round 26's check passed a throwaway version (8 hidden cases, 21 required rules each caught by a stand-in; the check makes the old-code failing run itself).
+
+| Round | Result (2026-11-29) | Codex tokens |
+|---|---|---|
+| 26 | passed on attempt 1. My review then found one required test that did not prove its rule (**my check's fault**: its stand-in was too narrow) and an unneeded ordering loop | 70k (60 to 110k) |
+| 26b | Ringer recorded **failed**, two attempts, **my check's fault**: it rejected the one test the worker was told to rewrite. With that line corrected, the full check passed on the worker's unchanged files. Full suite 5902 passed, 26 skipped; Worldkeeper 269; ruff clean | 54k (none) |
+
+Building the check also showed that the 3a rule treated an actor **under** a closed box as inside it, so a move could open the box with no record. Fixed. **Used: about 1.891 million of 3 million; 1.109 million left.** E3 has used about 604k of the 700k stop; **96k left, so round 27 (90 to 180k) would likely pass it.** Round 27 has not started.
+
+**Test cleanup (owner asked, 2026-11-29; not started).** 5,928 tests are collected, against 2,423 after the [consolidation](test-suite-consolidation-plan.md)'s first batch (2026-10-23). By what their files import: 400 test the new turn; 1,892 are in files that import a module to be removed at cut-over (an import does not show that they test only it); about 1,300 test factory, build scripts, the bench, or no project module. 62 files naming `scripts/ringer` hold 499 tests. Nothing here is verified as safe to delete.
 
 **Open:** travel is refused (`travel_not_built`) and no rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9.
 
