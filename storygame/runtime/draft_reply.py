@@ -212,9 +212,7 @@ def _addition(value: Any, index: int, refs: set[str]) -> Addition:
     under = _bool(obj.get("under", False), f"{field}.under")
     fixed = _bool(obj.get("fixed", False), f"{field}.fixed")
     role = _enum(obj.get("role", "scenery"), f"{field}.role", {"scenery", "lead", "obstacle"})
-    points_to = (
-        None if "points_to" not in obj else _string(obj["points_to"], f"{field}.points_to", nonempty=True, limit=80)
-    )
+    points_to = obj.get("points_to") if isinstance(obj.get("points_to"), str) else None
     if kind == "character" and "person" not in obj:
         _refuse("missing_field", f"{field}.person")
     if kind != "character" and "person" in obj:

@@ -411,3 +411,204 @@ def test_classifier_view_covers_telemetry_and_interleaved_free_stops():
         "free stops do not corrupt telemetry"
     )
     assert result["turns"][0]["action_outcome"] == "game_break", "warning is a game break"
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"turn_before": -1},
+        {"turn_after": -1},
+        {"quiet_count": -1},
+        {"stall_count": -1},
+        {"model_calls": [{"kind": "draft", "usable": True, "input_tokens": -1, "output_tokens": 0, "latency_ms": 0}]},
+        {"model_calls": [{"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": -1, "latency_ms": 0}]},
+        {"model_calls": [{"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": -1}]},
+        {"refusals": [{"step": 15, "code": "bad"}]},
+    ],
+)
+def test_e0_must_not_accept_negative_counters_or_late_refusals(overrides):
+    expect_invalid(**overrides)
+
+
+@pytest.mark.parametrize(
+    ("overrides", "valid"),
+    [
+        ({"outcome": "other"}, {"outcome": "committed"}),
+        ({"pressure_source": "other", "pressure_event": True}, {"pressure_source": "clock"}),
+        ({"progress_kind": "other", "progress": True}, {"progress_kind": "reveal"}),
+        (
+            {"thread_events": [{"thread_id": "t", "event": "other"}]},
+            {"thread_events": [{"thread_id": "t", "event": "opened"}]},
+        ),
+        (
+            {"discovery": {"requested": "h", "verdict": "other", "granted": False}},
+            {"discovery": {"requested": "h", "verdict": "no", "granted": False}},
+        ),
+        (
+            {
+                "review": {
+                    "requested": True,
+                    "required_because": [],
+                    "answers_command": "other",
+                    "changes_match": None,
+                    "conflicts": [],
+                }
+            },
+            {
+                "review": {
+                    "requested": True,
+                    "required_because": [],
+                    "answers_command": "yes",
+                    "changes_match": None,
+                    "conflicts": [],
+                }
+            },
+        ),
+        (
+            {
+                "review": {
+                    "requested": True,
+                    "required_because": [],
+                    "answers_command": None,
+                    "changes_match": "other",
+                    "conflicts": [],
+                }
+            },
+            {
+                "review": {
+                    "requested": True,
+                    "required_because": [],
+                    "answers_command": None,
+                    "changes_match": "no",
+                    "conflicts": [],
+                }
+            },
+        ),
+        (
+            {
+                "review": {
+                    "requested": True,
+                    "required_because": [],
+                    "answers_command": None,
+                    "changes_match": None,
+                    "conflicts": [{"caused_by": "other", "fact": "f", "uncertain": False}],
+                }
+            },
+            {
+                "review": {
+                    "requested": True,
+                    "required_because": [],
+                    "answers_command": None,
+                    "changes_match": None,
+                    "conflicts": [{"caused_by": "draft", "fact": "f", "uncertain": False}],
+                }
+            },
+        ),
+        (
+            {"warning": {"sources": ["other"], "threatened_ids": []}},
+            {"warning": {"sources": ["dependency"], "threatened_ids": []}},
+        ),
+        (
+            {
+                "stop": "warning",
+                "outcome": "noncommitted",
+                "game_break": {},
+                "warning": {"sources": ["dependency"], "threatened_ids": [], "choice": "other"},
+            },
+            {
+                "stop": "warning",
+                "outcome": "noncommitted",
+                "game_break": {},
+                "warning": {"sources": ["dependency"], "threatened_ids": [], "choice": "continue"},
+            },
+        ),
+        (
+            {
+                "model_calls": [
+                    {"kind": "other", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0}
+                ]
+            },
+            {
+                "model_calls": [
+                    {"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0}
+                ]
+            },
+        ),
+    ],
+)
+def test_e0_must_not_accept_values_outside_allowed_sets(overrides, valid):
+    expect_invalid(**overrides)
+    assert PieceRecord(**base(**valid))
+
+
+def test_e0_must_not_accept_near_miss_without_opportunity():
+    expect_invalid(cues=[{"kind": "near_miss", "entity_id": "entity"}])
+    assert PieceRecord(**base(cues=[{"kind": "near_miss", "entity_id": "entity", "opportunity_id": "opportunity"}]))
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"stop": "piece_failure", "outcome": "committed", "rejected": True, "turn_after": 0},
+        {"stop": "piece_failure", "outcome": "rejected", "rejected": False, "turn_after": 0},
+    ],
+)
+def test_e0_must_not_accept_malformed_piece_failures(overrides):
+    expect_invalid(**overrides)
+    assert PieceRecord(**base(stop="piece_failure", outcome="rejected", rejected=True, turn_after=0))
+
+
+@pytest.mark.parametrize("stop", ["clarification", "fixed", "infrastructure", "composed_rejected"])
+def test_e0_must_not_accept_free_stops_with_wrong_outcome_or_facts(stop):
+    expect_invalid(stop=stop, outcome="committed")
+    expect_invalid(stop=stop, outcome="noncommitted", committed_facts=["fact"])
+    assert PieceRecord(**base(stop=stop, outcome="noncommitted", turn_after=0))
+
+
+def test_e0_must_not_accept_warning_without_game_break_or_warning():
+    warning = {"sources": ["dependency"], "threatened_ids": []}
+    kwargs = {"stop": "warning", "outcome": "committed", "turn_before": 10, "turn_after": 99}
+    expect_invalid(**kwargs, warning=warning)
+    expect_invalid(**kwargs, game_break={})
+    assert PieceRecord(**base(**kwargs, game_break={}, warning=warning))
+
+
+@pytest.mark.parametrize("overrides", [{"rejected": True}, {"stopped_by_call_limit": True}])
+def test_e0_must_not_accept_failure_flags_on_non_failures(overrides):
+    expect_invalid(**overrides)
+    assert PieceRecord(
+        **base(stop="piece_failure", outcome="rejected", rejected=True, stopped_by_call_limit=True, turn_after=0)
+    )
+
+
+def test_e0_must_not_classify_line_restored_records():
+    record = PieceRecord(**base(line_restored=True))
+    assert classifier_run([record])["turns"] == []
+
+
+@pytest.mark.parametrize("field", ["turn_before", "turn_after"])
+def test_e0_must_not_accept_negative_turns_on_a_warning_stop(field):
+    warning = {"sources": ["dependency"], "threatened_ids": []}
+    valid = base(stop="warning", outcome="noncommitted", turn_before=0, turn_after=0, game_break={}, warning=warning)
+    assert PieceRecord(**valid)
+    invalid = dict(valid, **{field: -1})
+    expect_invalid(**invalid)
+
+
+def test_e0_must_not_accept_an_outcome_outside_the_allowed_set_on_a_warning_stop():
+    warning = {"sources": ["dependency"], "threatened_ids": []}
+    valid = base(stop="warning", outcome="noncommitted", turn_before=0, turn_after=0, game_break={}, warning=warning)
+    assert PieceRecord(**valid)
+    expect_invalid(**dict(valid, outcome="other"))
+
+
+def test_e0_must_not_accept_a_free_stop_with_a_committing_outcome():
+    valid = base(stop="clarification", outcome="noncommitted", turn_before=0, turn_after=0)
+    assert PieceRecord(**valid)
+    expect_invalid(**dict(valid, outcome="committed"))
+
+
+def test_e0_must_not_accept_committed_facts_on_a_free_stop():
+    valid = base(stop="clarification", outcome="noncommitted", turn_before=0, turn_after=0)
+    assert PieceRecord(**valid)
+    expect_invalid(**dict(valid, committed_facts=["fact"]))
