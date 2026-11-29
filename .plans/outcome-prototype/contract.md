@@ -8,7 +8,8 @@ Status: **frozen** (2026-11-28). A change now needs a dated note saying why. Not
 
 Fun is part of this contract, not a later check: it appears in the inputs, the reply, the engine
 steps, repair, rollback and the record. On 2026-11-28 the owner accepted the contract's defaults and
-added a protected list ([Settled](#settled)).
+added a protected list ([Settled](#settled)). Later changes are dated in
+[Changes since the freeze](#changes-since-the-freeze).
 
 ## One typed line
 
@@ -302,6 +303,16 @@ fact. `k_sl_1a_c_r2` gets no sentence. A copy of the lighthouse fixture gets `ea
 placements. The screens showed that near misses can select these sentences; this contract relies on
 review, not rewording, and that is unproven. Optional `feeling`, `wants` and `tentpole` fields are not
 added without the owner.
+
+## Changes since the freeze
+
+Owner, 2026-11-28, on approving the rest of step 2.
+
+| Change | Rule |
+|---|---|
+| The engine opens a closed container | For a `move` or `state` whose `by` is the **player character**: if closed openable containers are the only reason the thing or the destination is out of reach, and each of them is itself within reach and not hidden, the engine opens them, outermost first, as changes of its own before that change. The record marks each `engine_added`. The engine publishes one plain line of its own for each, before the draft prose, since an accepted draft is never rendered again (the line is this design's choice, following the owner's earlier ruling that added steps are told to the player). Anything else that blocks reach (hidden, distant, missing, the actor shut in) is still refused, and anyone else's change is still repaired |
+| Groups can act | `by` may name a person or a group, such as the officers. A group reaches from where it is |
+| One holder | Only one person holds a thing. No change moves a thing to a group, and no addition places one in a group |
 
 ## Known limits
 
