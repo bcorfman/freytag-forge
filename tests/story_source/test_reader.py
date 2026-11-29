@@ -55,7 +55,7 @@ def test_fast_and_slow_loaders_have_the_same_results(tmp_path: Path, monkeypatch
     )
 
     fast_tree, fast_diagnostics = story_source.read_source_tree(root)
-    monkeypatch.setattr(story_source, "_FAST_LOADER", None)
+    monkeypatch.setattr("storygame.story_source.reader._FAST_LOADER", None)
     slow_tree, slow_diagnostics = story_source.read_source_tree(root)
 
     assert fast_tree.files == slow_tree.files
