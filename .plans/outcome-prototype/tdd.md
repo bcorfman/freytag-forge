@@ -1,6 +1,6 @@
 # Test-first ladder: prove each small feature before building on it
 
-Status (2026-11-28): **paused** with all of step 2 approved ([where to resume](../new-game-plan.md#step-2-where-to-resume)). W1, W2, W3, W4, W9 and part of W8 are proven, groups and opening included. No engine rung of step 2 is started. An audit found 89 must-not rules of E0, E1 and E14's first slice with no repository test; all are tested since `25e304e5`. E10's rules changed with the adopted [pacing review](pacing-review.md).
+Status (2026-11-28): **stopped for a budget decision** ([plan](../new-game-plan.md#budget-stop-after-e2-and-e10a)). W1, W2, W3, W4, W9 and part of W8 are proven, groups and opening included, and so are E2 and E10a. E3 is not started. An audit found 89 must-not rules of E0, E1 and E14's first slice with no repository test; all are tested since `25e304e5`. E10's rules changed with the adopted [pacing review](pacing-review.md).
 
 | Rung | State |
 |---|---|
@@ -9,7 +9,9 @@ Status (2026-11-28): **paused** with all of step 2 approved ([where to resume](.
 | E14 scorer, first bad examples | **first slice proven** (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14, each paired with an unspoiled result). E14 as a whole is complete only after E12 ([plan](../new-game-plan.md#resume-here)) |
 | W1 to W4, W9 | **proven**, every must-not rule tested ([build record](../new-game-plan.md#world-rung-build)) |
 | W8 | **part proven**: import accepts a created thing after W4. The round trip after W5 to W7 waits for them |
-| All other rungs | not started |
+| E2 name binding | **proven** at the binder level ([build record](../new-game-plan.md#e2-and-e10a-build)); T04 and T05 end to end wait for E3, E6 and E9 |
+| E10a pacing counters | **proven** ([build record](../new-game-plan.md#e2-and-e10a-build)) |
+| All other rungs, E10b included | not started |
 
 Details: [the plan's Resume here](../new-game-plan.md#resume-here). Source: [new-game-plan.md](../new-game-plan.md).
 Contract: [contract.md](contract.md). Fun design: [fun.md](fun.md). Test data:
