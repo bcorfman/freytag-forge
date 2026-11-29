@@ -249,3 +249,139 @@ def test_w3_must_not_tell_the_cause():
     far = world.can_reach("alice", "thing")
     assert not hidden.ok and not far.ok
     assert hidden.reason == far.reason == REASON
+
+
+def group_world():
+    world = make_world()
+    result = world.create("group", kind="group")
+    assert result.ok
+    place(world, result.id, "house")
+    return world, result.id
+
+
+def test_w3_may_reach_as_a_group():
+    world, group_id = group_world()
+    assert world.can_reach(group_id, "thing").ok
+
+
+def test_w3_may_open_nothing_when_already_reachable():
+    world = make_world()
+    assert world.containers_to_open("alice", "thing") == ()
+
+
+def test_w3_may_open_one_closed_container():
+    world = make_world()
+    place(world, "thing", "crate")
+    assert world.containers_to_open("alice", "thing") == ("crate",)
+
+
+def test_w3_may_open_nested_containers_outermost_first():
+    world = make_world()
+    place(world, "open_box", "crate")
+    assert world.set_axis("open_box", "closed").ok
+    place(world, "thing", "open_box")
+    assert world.containers_to_open("alice", "thing") == ("crate", "open_box")
+
+
+def test_w3_may_open_a_closed_container_the_actor_holds():
+    world = make_world()
+    assert world.move("crate", "alice").ok
+    place(world, "thing", "crate")
+    assert world.containers_to_open("alice", "thing") == ("crate",)
+
+
+def test_w3_may_open_for_a_group():
+    world, group_id = group_world()
+    place(world, "thing", "crate")
+    assert world.containers_to_open(group_id, "thing") == ("crate",)
+
+
+def test_w3_must_not_reach_with_a_thing_or_area_as_actor():
+    world = make_world()
+    refused(world, "thing", "crate")
+    refused(world, "crate", "thing")
+    refused(world, "house", "thing")
+
+
+def test_w3_must_not_let_a_group_reach_as_a_holder():
+    world, group_id = group_world()
+    assert world.move("alice", group_id).ok
+    assert world.move("thing", "alice").ok
+    assert world.set_unplaced(group_id, "the road").ok
+    refused(world, group_id, "thing")
+
+
+def test_w3_must_not_move_a_thing_to_a_group():
+    world, group_id = group_world()
+    before = world.export_state()
+    result = world.move("thing", group_id)
+    assert not result.ok
+    assert world.export_state() == before
+    result = world.place("thing", group_id)
+    assert not result.ok
+    assert world.export_state() == before
+
+
+def test_w3_must_not_create_a_thing_in_a_group():
+    world, group_id = group_world()
+    before = world.export_state()
+    assert not world.create("new thing", group_id).ok
+    assert world.export_state() == before
+    assert not world.create("another thing", group_id, player_turn=True).ok
+    assert world.export_state() == before
+
+
+def test_w3_must_not_open_for_an_unknown_id():
+    world = make_world()
+    assert world.containers_to_open("alice", "unknown") is None
+    assert world.containers_to_open("unknown", "thing") is None
+
+
+def test_w3_must_not_open_for_a_non_actor():
+    world = make_world()
+    place(world, "thing", "crate")
+    assert world.containers_to_open("vehicle", "thing") is None
+
+
+def test_w3_must_not_open_for_a_hidden_thing():
+    world = make_world()
+    place(world, "hidden_box", "crate")
+    assert world.containers_to_open("alice", "hidden_box") is None
+
+
+def test_w3_must_not_open_for_a_far_thing():
+    world = make_world()
+    assert world.move("crate", "other").ok
+    place(world, "thing", "crate")
+    assert world.containers_to_open("alice", "thing") is None
+
+
+def test_w3_must_not_open_for_a_missing_thing():
+    world = make_world()
+    place(world, "thing", "crate")
+    assert world.set_status("thing", "missing").ok
+    assert world.containers_to_open("alice", "thing") is None
+
+
+def test_w3_must_not_open_for_an_actor_who_is_shut_in():
+    world = make_world()
+    place(world, "alice", "crate")
+    place(world, "thing", "open_box")
+    assert world.set_axis("open_box", "closed").ok
+    assert world.containers_to_open("alice", "thing") is None
+
+
+def test_w3_must_not_open_inner_before_outer():
+    world = make_world()
+    place(world, "open_box", "crate")
+    assert world.set_axis("open_box", "closed").ok
+    place(world, "thing", "open_box")
+    assert world.containers_to_open("alice", "thing") == ("crate", "open_box")
+
+
+def test_w3_must_not_write_when_asked_what_to_open():
+    world = make_world()
+    place(world, "thing", "crate")
+    before = world.export_state()
+    assert world.containers_to_open("alice", "thing") == ("crate",)
+    assert world.export_state() == before

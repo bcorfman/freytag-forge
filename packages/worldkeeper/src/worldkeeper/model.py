@@ -957,7 +957,11 @@ class World(IncidentalWorldMixin):
     def can_reach(self, actor_id, target_id):
         """Return whether an actor can act on a target from its current state."""
         reason = "that is out of reach"
-        if not self.exists(actor_id) or not self.exists(target_id) or not self.is_a(actor_id, "character"):
+        if (
+            not self.exists(actor_id)
+            or not self.exists(target_id)
+            or not any(self.is_a(actor_id, kind) for kind in ("character", "group"))
+        ):
             return OpResult(False, reason)
         if actor_id == target_id:
             return OpResult(True)
@@ -968,7 +972,7 @@ class World(IncidentalWorldMixin):
         ):
             return OpResult(False, reason)
 
-        target_is_held = actor_id in self.chain(target_id)
+        target_is_held = self.is_a(actor_id, "character") and actor_id in self.chain(target_id)
         if self.is_a(target_id, "area"):
             if self.area(actor_id) != target_id:
                 return OpResult(False, reason)
@@ -984,6 +988,49 @@ class World(IncidentalWorldMixin):
         if (actor_closed - {target_id}) != target_closed:
             return OpResult(False, reason)
         return OpResult(True)
+
+    def containers_to_open(self, actor_id, target_id):
+        """Return closed containers that block an otherwise reachable target."""
+        if self.can_reach(actor_id, target_id).ok:
+            return ()
+        if (
+            not self.exists(actor_id)
+            or not self.exists(target_id)
+            or not any(self.is_a(actor_id, kind) for kind in ("character", "group"))
+        ):
+            return None
+        if self.status(target_id) == "missing":
+            return None
+        if any(
+            candidate != actor_id and self.is_hidden(candidate) for candidate in (target_id, *self.chain(target_id))
+        ):
+            return None
+
+        target_is_held = self.is_a(actor_id, "character") and actor_id in self.chain(target_id)
+        if self.is_a(target_id, "area"):
+            if self.area(actor_id) != target_id:
+                return None
+        elif not target_is_held:
+            actor_area, target_area = self.area(actor_id), self.area(target_id)
+            if actor_area is None or target_area is None or actor_area != target_area:
+                return None
+
+        def closed_containers(entity_id):
+            return {self.parent(current) for current in (entity_id, *self.chain(entity_id)) if self._closed_in(current)}
+
+        actor_closed = closed_containers(actor_id)
+        target_closed = closed_containers(target_id)
+        if not (actor_closed - {target_id}).issubset(target_closed):
+            return None
+
+        blocked = target_closed - actor_closed
+        ordered = []
+        for current in reversed((target_id, *self.chain(target_id))):
+            if self._closed_in(current):
+                container_id = self.parent(current)
+                if container_id in blocked and container_id not in ordered:
+                    ordered.append(container_id)
+        return tuple(ordered) if set(ordered) == blocked else None
 
     def given_with(self, entity_id):
         """Return visible direct contents of containers and supporters."""
