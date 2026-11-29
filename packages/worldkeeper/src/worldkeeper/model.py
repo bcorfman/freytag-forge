@@ -980,37 +980,45 @@ class World(IncidentalWorldMixin):
             and self.axis_values(parent_id).get("open") == "closed"
         )
 
-    def can_reach(self, actor_id, target_id):
-        """Return whether an actor can act on a target from its current state."""
-        reason = "that is out of reach"
+    def _reach_context(self, actor_id, target_id):
         if (
             not self.exists(actor_id)
             or not self.exists(target_id)
             or not any(self.is_a(actor_id, kind) for kind in ("character", "group"))
         ):
-            return OpResult(False, reason)
+            return None
         if actor_id == target_id:
-            return OpResult(True)
+            return True, frozenset(), frozenset()
         if self.status(target_id) == "missing":
-            return OpResult(False, reason)
+            return None
         if any(
             candidate != actor_id and self.is_hidden(candidate) for candidate in (target_id, *self.chain(target_id))
         ):
-            return OpResult(False, reason)
+            return None
 
         target_is_held = self.is_a(actor_id, "character") and actor_id in self.chain(target_id)
         if self.is_a(target_id, "area"):
             if self.area(actor_id) != target_id:
-                return OpResult(False, reason)
+                return None
         elif not target_is_held:
             actor_area, target_area = self.area(actor_id), self.area(target_id)
             if actor_area is None or target_area is None or actor_area != target_area:
-                return OpResult(False, reason)
+                return None
 
         def closed_containers(entity_id):
             return {self.parent(current) for current in (entity_id, *self.chain(entity_id)) if self._closed_in(current)}
 
-        actor_closed, target_closed = closed_containers(actor_id), closed_containers(target_id)
+        return False, closed_containers(actor_id), closed_containers(target_id)
+
+    def can_reach(self, actor_id, target_id):
+        """Return whether an actor can act on a target from its current state."""
+        reason = "that is out of reach"
+        context = self._reach_context(actor_id, target_id)
+        if context is None:
+            return OpResult(False, reason)
+        actor_is_target, actor_closed, target_closed = context
+        if actor_is_target:
+            return OpResult(True)
         if (actor_closed - {target_id}) != target_closed:
             return OpResult(False, reason)
         return OpResult(True)
@@ -1019,33 +1027,10 @@ class World(IncidentalWorldMixin):
         """Return closed containers that block an otherwise reachable target."""
         if self.can_reach(actor_id, target_id).ok:
             return ()
-        if (
-            not self.exists(actor_id)
-            or not self.exists(target_id)
-            or not any(self.is_a(actor_id, kind) for kind in ("character", "group"))
-        ):
+        context = self._reach_context(actor_id, target_id)
+        if context is None:
             return None
-        if self.status(target_id) == "missing":
-            return None
-        if any(
-            candidate != actor_id and self.is_hidden(candidate) for candidate in (target_id, *self.chain(target_id))
-        ):
-            return None
-
-        target_is_held = self.is_a(actor_id, "character") and actor_id in self.chain(target_id)
-        if self.is_a(target_id, "area"):
-            if self.area(actor_id) != target_id:
-                return None
-        elif not target_is_held:
-            actor_area, target_area = self.area(actor_id), self.area(target_id)
-            if actor_area is None or target_area is None or actor_area != target_area:
-                return None
-
-        def closed_containers(entity_id):
-            return {self.parent(current) for current in (entity_id, *self.chain(entity_id)) if self._closed_in(current)}
-
-        actor_closed = closed_containers(actor_id)
-        target_closed = closed_containers(target_id)
+        _, actor_closed, target_closed = context
         if not (actor_closed - {target_id}).issubset(target_closed):
             return None
 
@@ -1250,27 +1235,33 @@ class World(IncidentalWorldMixin):
         self._replace("wk_relation", entity_id, value=relation)
         self._replace("wk_moved", entity_id, "true")
 
-    def _transfer_open(self, old_parent, new_parent, old_relation, new_relation):
+    def _transfer_open(self, old_parent, new_parent, old_relation, new_relation, skipped=()):
         for parent_id, relation in ((old_parent, old_relation), (new_parent, new_relation)):
             if (
                 relation == "in"
                 and parent_id
+                and parent_id not in skipped
                 and self._entity(parent_id).openable
                 and self.axis_values(parent_id).get("open") == "closed"
             ):
                 self._replace_axis(parent_id, "open", "open")
 
-    def move(self, entity_id, parent_id, *, under=False):
+    def move(self, entity_id, parent_id, *, under=False, by=None):
         """Move a normal entity, refusing invalid, hidden, fixed, or cyclic moves."""
+        if by is not None and not self.exists(by):
+            return self._bad("unknown entity")
         reason = self._check(entity_id, parent_id, under)
         if reason:
             return self._bad(reason)
         old_parent, old_relation = self.parent(entity_id), self.relation(entity_id)
         new_relation = self._relation(parent_id, under)
+        skipped = ()
+        if by is not None and by != entity_id:
+            skipped = {self.parent(current) for current in (by, *self.chain(by)) if self._closed_in(current)}
         if self._is_a(entity_id, "character"):
             self._move_companions(entity_id, old_parent, parent_id)
         self._write_placement(entity_id, parent_id, new_relation)
-        self._transfer_open(old_parent, parent_id, old_relation, new_relation)
+        self._transfer_open(old_parent, parent_id, old_relation, new_relation, skipped)
         if self._is_a(entity_id, "character"):
             self._enter(parent_id)
         return OpResult(True, id=entity_id)
