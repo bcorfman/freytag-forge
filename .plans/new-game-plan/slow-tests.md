@@ -32,3 +32,5 @@ Part of [the new game plan](../new-game-plan.md).
 | Story CLI: rename a frozen claim | 10.0 | 9.9 | nothing aimed at it: it is the slow rewriting parser. 4 s alone |
 
 **Three tests are still over 10 s.** Getting them under would mean checking less, which needs the owner's yes: in each free-gates test, drop the final repeat of the snapshot check the station has just passed; in the audit test, prove determinism on fewer scenes.
+
+**Owner, 2026-11-29:** "drop each test's final snapshot recheck. Audit is fine as-is; 2. fix the bug". **Round 33** does both, estimate **40 to 90k**. Building its check showed the bug cuts both ways: besides refusing valid labelled block text, today's validator lets through a damaged header after a label such as `&1`, which the original reader refuses (a gap since round 30; no story file has a labelled block).
