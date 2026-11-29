@@ -34,3 +34,5 @@ Part of [the new game plan](../new-game-plan.md).
 **Three tests are still over 10 s.** Getting them under would mean checking less, which needs the owner's yes: in each free-gates test, drop the final repeat of the snapshot check the station has just passed; in the audit test, prove determinism on fewer scenes.
 
 **Owner, 2026-11-29:** "drop each test's final snapshot recheck. Audit is fine as-is; 2. fix the bug". **Round 33** does both, estimate **40 to 90k**. Building its check showed the bug cuts both ways: besides refusing valid labelled block text, today's validator lets through a damaged header after a label such as `&1`, which the original reader refuses (a gap since round 30; no story file has a labelled block).
+
+**Round 33 result:** passed on attempt 1, **56k** (estimate 40 to 90k). Full suite **5930 passed, 26 skipped in 141 s**. In the full run the free-gates snapshot test went from 12.7 to **9.7 s** and the format-then-refresh test from 15.5 to **12.3 s** (still over: it also reformats the whole story). The audit test stays as it is by the owner's choice (11.0 s). The labelled-block bug above is fixed in both directions.
