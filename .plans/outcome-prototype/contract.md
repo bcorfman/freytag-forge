@@ -95,7 +95,7 @@ conversation can succeed with no change at all.
 | `kind` | `thing`, `container`, `supporter`, `character`, `group` or `area` (no vehicle, seat, opening or story kinds in the first trial) |
 | `parent` | An existing name or a `ref`. Required |
 | `under` | Optional flag. `World` derives in, on and carried from the parent's kind |
-| `fixed` | Optional flag. The only initial property |
+| `fixed` | Optional flag, default movable. The only initial property. The narrator sets it, when it invents the thing, **only if the thing is too heavy or impractical to move or carry** (owner, 2026-11-28). It describes the thing itself: the engine stores it as a lasting property and enforces it, and a later attempt to move the thing does not change it. Fake replies cannot show that the model judges this well |
 | `description` | Public, at most 300 characters. Stored as a fact; no code reads it as a mechanic |
 | `role` | `scenery` (default), `lead` or `obstacle` ([fun.md §5](fun.md)) |
 | `points_to` | Needed by a lead or obstacle: `goal`, an opportunity handle, or a name or `ref`. A missing or invalid one is **not** a parsing failure: the role is downgraded to scenery |

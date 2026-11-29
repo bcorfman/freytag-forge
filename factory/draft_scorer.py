@@ -125,7 +125,7 @@ def score_line(
                 unknown(term)
                 continue
             delivery_count = sum(record.deliveries.count(target) for record in accepted)
-            if delivery_count != 1 or published_lower.count(text.casefold()) != 1:
+            if delivery_count != 1 or published.count(text) != 1:
                 fail(term, "delivery_count")
             continue
 
