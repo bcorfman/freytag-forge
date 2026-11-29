@@ -68,7 +68,10 @@ def _run_commands(monkeypatch, package: object, turns: int = 10) -> tuple[Runtim
     state = RuntimeState.bootstrap(package)
     observations: list[str] = []
 
-    def open_request(_request, **_kwargs: object) -> _Response:
+    def open_request(request, **_kwargs: object) -> _Response:
+        payload = json.loads(request.data)
+        if "\nTARGETS:\n" in payload.get("user", ""):
+            return _Response({"narration": '{"reference": {"status": "none"}}'})
         observations.append(world_for(package, state.facts).parent("patrol_officer"))
         return _Response({"narration": '{"segments":[{"kind":"narration","text":"The house remains quiet."}]}'})
 

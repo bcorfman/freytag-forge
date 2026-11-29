@@ -3,7 +3,7 @@ scene: 1A
 location: mcgehee_home
 objective: Find evidence of Michelle's disappearance
 freytag_phase: exposition
-situation: Michelle's home is otherwise untouched, but the back door has been forced. The deadbolt is still thrown. Michelle is missing, and her tablet and work bag are gone. Kristin knows Michelle would not leave her kitchen like this. A drawer on Michelle's workstation has Kristin's initials, KMS, newly carved into it. Kristin did not carve them.
+situation: Michelle's home is otherwise untouched, but the back door has been forced. The deadbolt is still thrown. Michelle is missing, and her tablet and work bag are gone. Kristin knows Michelle would not leave her kitchen like this.
 pressure: Find evidence of Michelle's disappearance
 turns:
   min: 13
@@ -94,7 +94,6 @@ outline:
   - lukewarm mug of tea
   - folded reading glasses on manuscript pages
   - wall calendar and lake photograph
-  - KMS initials carved in drawer
   prose: 'Kristin reaches Michelle''s neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Kristin takes in the room at a glance on arrival but is too frantic to read it yet. A few turns in, once she steadies herself, she reads the back door properly. Michelle is missing, but the house does not read as a burglary. It reads as a person''s last hour:
 
 
@@ -218,7 +217,7 @@ facts:
       source_kind: message
       source_entity: michelle
       fallback_text: Kristin recovers Michelle's memory card from beneath the drawer and reads the files on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
-      cue_text: Kristin's initials, KMS, are carved into a drawer of Michelle's workstation.
+      cue_text: Kristin's initials, KMS, are newly carved into a drawer of Michelle's workstation. Kristin did not carve them.
       costs:
         memory_card_recovered: true
   michelle_warning_known:

@@ -1,0 +1,25 @@
+{
+ "run_name": "phone-drawer-typed-reference",
+ "workdir": "/home/bcorfman/dev/ringer-work/phone-drawer/typed-tests3/wiring",
+ "max_parallel": 1,
+ "worktrees": true,
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "tasks": [
+  {
+   "key": "reference-tests-kms",
+   "task_type": "test-hardening",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "engine_args": [
+    "-c",
+    "model_reasoning_effort=medium"
+   ],
+   "max_attempts": 2,
+   "timeout_s": 900,
+   "check_timeout_s": 720,
+   "verified": "Unusable replies earn nothing the command's own words do not; eight planted defects are caught.",
+   "check": "sh /home/bcorfman/dev/ringer-work/phone-drawer/grader/check_tests3.sh",
+   "spec": "You are a test engineer. Your current working directory (pwd) is a detached git worktree of a Python 3.12 story-game engine. Edit files here directly. NEVER run git add or git commit, never call a model, never use the network, never run `uv`, never pass --cov, and never touch any checkout other than your current directory.\n\nSETUP (first): `sh /home/bcorfman/dev/ringer-work/phone-drawer/typed-tests3/inputs/setup.sh`. It applies accepted work plus nearly finished test changes. Keep all of it except what this task corrects. Run every Python command as `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp .venv/bin/python ...`.\n\nYou may edit ONLY tests/test_recent_cue_reference.py. This task is one small correction in the function test_unusable_recent_reference_stays_plain_and_earns_no_reference_only_reveal. Change nothing else.\n\nTHE CORRECTION. The memory card clue has written action evidence: the command needs a search verb, AND a word such as \"beneath\" or \"gap\", AND one of \"drawer\", \"KMS\" or \"workstation\". \"Search beneath KMS.\" has all three in its own words, so it correctly earns the card even when the model's reference reply is unusable. That is designed behaviour, not an engine bug. \"Search the initials beneath.\" and the three gap commands do not meet that evidence alone, so with an unusable reference they must NOT earn the card.\n\n1. In the \"initials\" seed branch, delete the added `engine.turn(\"Search the kitchen.\")`. It expires the clue before the follow-up, so the case would test nothing. The follow-up must run on the turn immediately after \"Go in the house.\".\n2. Make the assertions say this, keeping all six commands, all three unusable modes and both consumers: for the three gap commands and \"Search the initials beneath.\", CARD_REVEAL is not selected and memory_card_recovered is not committed; for \"Search beneath KMS.\", CARD_REVEAL IS selected and memory_card_recovered is committed, with a one-line comment saying the command's own words meet the written action evidence. Every one of the six commands must still assert that there is no \"(meaning the \" note (capture) or no \"recent_cue_owner\" (without capture). Keep the existing assertion for \"Read the text again.\". Choose the expectation by command, not only by seed.\n\nVERIFY: run tests/test_recent_cue_unit.py tests/test_recent_cue_reference.py tests/test_reference_binding.py tests/test_reference_clarification.py tests/test_web_demo_clarification.py tests/test_1a_drawer_words.py with `-q -p no:cacheprovider -n 4 -m \"\"` (all must pass, under 60 seconds), plus ruff check and ruff format --check on that file. Do not run the whole suite. Write NOTES.txt at the worktree root: what you changed, commands and results.\n"
+  }
+ ]
+}

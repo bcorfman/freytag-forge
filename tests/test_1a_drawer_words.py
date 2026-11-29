@@ -1,13 +1,20 @@
+import json
 from pathlib import Path
 
 import pytest
 
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
+from storygame.runtime.capture import build_capture_provider, capture_prompt_variant
+from storygame.runtime.cloudflare import CloudflareTurnProvider
+from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
+CUE_TEXT = (
+    "Kristin's initials, KMS, are newly carved into a drawer of Michelle's workstation. Kristin did not carve them."
+)
 
 
 def _projected_handoff(player_input: str):
@@ -15,6 +22,37 @@ def _projected_handoff(player_input: str):
     state.active_event_ids.add("SL-1A-E")
     projection = KnowledgeProjector().project(state, "player", "")
     return uniquely_matched_authored_handoff(player_input, projection.candidates)
+
+
+class _Response:
+    def __init__(self, payload: object) -> None:
+        self.payload = payload
+
+    def __enter__(self) -> "_Response":
+        return self
+
+    def __exit__(self, *_args: object) -> None:
+        return None
+
+    def read(self) -> bytes:
+        return json.dumps(self.payload).encode()
+
+
+def _captured_engine(monkeypatch) -> tuple[RuntimeEngine, list[dict[str, object]]]:
+    captured: list[dict[str, object]] = []
+
+    def open_request(request, **_kwargs: object) -> _Response:
+        captured.append(json.loads(request.data))
+        return _Response({"narration": '{"segments":[{"kind":"narration","text":"The house remains quiet."}]}'})
+
+    monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
+    state = RuntimeState.bootstrap(PACKAGE)
+    engine = RuntimeEngine(
+        state,
+        CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state),
+    )
+    engine.opening()
+    return engine, captured
 
 
 @pytest.mark.parametrize(
@@ -71,5 +109,56 @@ def test_1a_other_places_do_not_select_drawer_reveal(player_input: str) -> None:
 def test_1a_handoff_cue_mentions_lower_edge_gap() -> None:
     handoff = next(handoff for handoff in PACKAGE.deliveries if handoff.scene_id == "1A")
 
-    assert handoff.cue_text == "Kristin's initials, KMS, are carved into a drawer of Michelle's workstation."
+    assert handoff.cue_text == CUE_TEXT
     assert "gap" not in handoff.cue_text
+
+
+def test_1a_drawer_cue_is_only_composed_once_at_the_provider_boundary(monkeypatch) -> None:
+    engine, captured = _captured_engine(monkeypatch)
+
+    first_turn = engine.turn("Look around.")
+    second_turn = engine.turn("Look around.")
+
+    for payload in captured:
+        user_prompt = payload["user"]
+        if "SCENE:\n" not in user_prompt:
+            continue
+        scene_material = user_prompt.split("SCENE:\n", 1)[1].split("\n\nCONSTRAINTS:", 1)[0]
+        assert "newly carved into it" not in scene_material
+        assert "KMS initials carved in drawer" not in scene_material
+        assert CUE_TEXT not in user_prompt
+        guarded = user_prompt.casefold()
+        assert "memory card" not in guarded
+        assert "gap" not in guarded
+        assert "taped" not in guarded
+        assert "under the drawer" not in guarded
+        assert "beneath the drawer" not in guarded
+
+    assert sum(segment.text == CUE_TEXT for segment in first_turn.segments) == 1
+    assert sum(segment.text == CUE_TEXT for segment in second_turn.segments) == 0
+
+
+@pytest.mark.parametrize("player_input", ("Search the kitchen.", "Read the messages on Michelle's phone."))
+def test_shipped_capture_prompt_delivers_1a_beat_details_not_prose(
+    monkeypatch: pytest.MonkeyPatch, player_input: str
+) -> None:
+    monkeypatch.setenv("CLOUDFLARE_WORKER_URL", "https://worker.example/turn")
+    state = RuntimeState.bootstrap(PACKAGE)
+    state.active_event_ids.add("SL-1A-E")
+    shipped_variant = capture_prompt_variant(PACKAGE)
+    provider = build_capture_provider(state)
+
+    assert provider.prompt_variant["beat_delivery"] == shipped_variant["beat_delivery"]
+    shipped_prompt = provider.assemble_turn_prompt(player_input)
+    whole_shipped_prompt = "\n".join(
+        (str(shipped_prompt["system"]), provider._section_user_prompt(shipped_prompt["context"]))
+    )
+    assert "newly carved into" not in whole_shipped_prompt
+
+    prose_provider = build_capture_provider(state)
+    prose_provider.prompt_variant = {**shipped_variant, "beat_delivery": "prose"}
+    prose_prompt = prose_provider.assemble_turn_prompt(player_input)
+    whole_prose_prompt = "\n".join(
+        (str(prose_prompt["system"]), prose_provider._section_user_prompt(prose_prompt["context"]))
+    )
+    assert "newly carved into" in whole_prose_prompt

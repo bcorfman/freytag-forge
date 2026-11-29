@@ -1,0 +1,344 @@
+# The draft turn: proposal and transaction contract
+
+Status: **frozen** (2026-11-28). A change now needs a dated note saying why. Nothing is built. It implements
+[new-game-plan.md](../new-game-plan.md) and replaces the six-operation interpreter contract (git
+`a2c03249`), including its rule that the narrator creates nothing. Companions:
+[fun.md](fun.md) (fun design), [tdd.md](tdd.md) (what is proven first),
+[evaluation.md](evaluation.md), [transactions/](transactions/README.md) (worked examples).
+
+Fun is part of this contract, not a later check: it appears in the inputs, the reply, the engine
+steps, repair, rollback and the record. On 2026-11-28 the owner accepted the contract's defaults and
+added a protected list ([Settled](#settled)). Later changes are dated in
+[Changes since the freeze](#changes-since-the-freeze).
+
+## One typed line
+
+1. Save the **line checkpoint**.
+2. Split with the existing splitter, **unchanged**. Each piece it returns is one command and uses one
+   turn. There is no earlier sentence split.
+3. Run the pieces in order. Each sees the **actual** candidate facts left by the pieces before it.
+   Drafts stay private.
+4. Check the composed line, then **publish prose and state together, once**.
+
+## One piece, in order
+
+| # | Step | Failure goes to |
+|---|---|---|
+| 1 | **Piece checkpoint.** Start the turn as today: count it, run the pacing pass that holds back trailing and guarded events, stage any due cue or handoff. Compute the quiet count. The stall count and the line's cue are worked out at the start of the typed line and the cue goes with its **last** piece ([fun.md §4](fun.md)) | |
+| 2 | Build the request | |
+| 3 | **Draft call** | infrastructure failure |
+| 4 | Parse strict JSON; unknown fields and values refused | repair |
+| 5 | Non-empty `clarify` | free stop: clarification |
+| 6 | **Fixed check** on `attempt.relocates` and on any `move` change | free stop: fixed refusal |
+| 7 | On a copy of state: bind names, apply `additions` as one batch, then `changes` in order, then `commitments` | repair |
+| 8 | If `discovery` is set: it was offered and is still eligible on the copy | repair |
+| 9 | Fun rules: role downgrade, no invented requirement, invention caps, promises name a thing, no harm to a listed entity unless `by` is the player character | repair (caps, requirement, harm by someone else); downgrade is not a failure |
+| 10 | Existing narration safety checks on the draft prose | repair |
+| 11 | Apply the granted reveal: the **package** supplies delivery text and effects, inserted once | |
+| 12 | **Review**, when required, of the composed piece (prose plus appended delivery) | repair, or warning |
+| 13 | **Dependency and protected-list checks** on the copy, after effects | warning |
+| 14 | Commit the copy internally. End the turn as today: clock, pacing passes, route events, scene transition, deadline | |
+
+Pacing events, beats, transitions, deliveries and endings stay engine-owned. A staged handoff keeps
+today's rule per piece: if the piece earned no reveal, the engine's handoff step applies. Each piece
+has its own delivery record.
+
+## What the draft call receives
+
+| Section | Content | Source |
+|---|---|---|
+| Command | The player's words for this piece | input |
+| Earlier in this line | Earlier pieces, what they were about, and their accepted prose | turn records |
+| Scene view | The protagonist's place, connected places, visible things with place and condition, **full custody**, present characters | `World` queries |
+| Known | Established player-visible knowledge in this scene | facts |
+| Just shown | Text published on the previous accepted turn. Current facts override it | turn record |
+| Scene outline | Goal (always); `feeling`, `pressure` and present people's bios and `wants` when authored | package, branch facts |
+| Opportunities | An opaque handle, the authored `earn_when` sentence and the things it needs; only entries `explain_reveal` calls eligible | package |
+| Open threads | Up to three, each with a handle | facts |
+| Remembered | At most once per scene, one earlier player-made fact or invention | `World` query by entity link |
+| Cue | At most the cues due this turn: pressure, goal, closing | turn records |
+
+Each optional story field is left out when absent. Things, places and people are given **by name**, as
+the [grounding guide](../../docs/world-model-grounding.md) requires. Only opportunities and threads have
+handles. The call never sees hidden things, secret text, delivery text that has not been shown, or
+effects. An opportunity without `earn_when` is not offered: its statement is never used as a substitute.
+No authored narration sentence is offered as something a character may say.
+
+Because one call now reads the command and writes the prose, it must receive custody. See [Settled 1](#settled).
+
+## Reply (one JSON object)
+
+Parsing is strict: the whole reply is one JSON object with no repeated key and no unknown field at any
+level. All seven fields below are required. In an addition, `ref`, `name`, `kind`, `parent` and
+`description` are required, `role` defaults to scenery, `under` and `fixed` to false, and `person` is
+required for a character and refused otherwise. `connects_to` is for areas only. An unoffered
+opportunity handle is refused. `clarify` is empty or has two or more names.
+
+| Field | Content |
+|---|---|
+| `prose` | The draft narration for this piece. Private until accepted |
+| `attempt` | `about`: names of the things and people the command is about. `relocates`: names the player tries to move, **whether or not it succeeds** |
+| `clarify` | Empty, or two or more names the command could mean |
+| `additions` | New people, groups, things and usable places |
+| `changes` | Proposed physical changes, in order. May be empty |
+| `commitments` | Lasting promises and relationships |
+| `discovery` | One opportunity handle, or null. One per piece |
+
+There is no success or `impossible` verdict. The engine decides what is accepted. An observation or a
+conversation can succeed with no change at all.
+
+### Additions
+
+| Field | Rule |
+|---|---|
+| `ref` | Temporary (`new1`), unique in the reply, never stored |
+| `name` | 1 to 80 characters. Refused if it matches **any** entity, including hidden and out-of-scene ones, or a name that several share |
+| `kind` | `thing`, `container`, `supporter`, `character`, `group` or `area` (no vehicle, seat, opening or story kinds in the first trial) |
+| `parent` | An existing name or a `ref`. Required |
+| `under` | Optional flag. `World` derives in, on and carried from the parent's kind |
+| `fixed` | Optional flag, default movable. The only initial property. The narrator sets it, when it invents the thing, **only if the thing is too heavy or impractical to move or carry** (owner, 2026-11-28). It describes the thing itself: the engine stores it as a lasting property and enforces it, and a later attempt to move the thing does not change it. Fake replies cannot show that the model judges this well |
+| `description` | Public, at most 300 characters. Stored as a fact; no code reads it as a mechanic |
+| `role` | `scenery` (default), `lead` or `obstacle` ([fun.md §5](fun.md)) |
+| `points_to` | Needed by a lead or obstacle: `goal`, an opportunity handle, or a name or `ref`. A missing or invalid one is **not** a parsing failure: the role is downgraded to scenery |
+| `person` | Characters only: `part` (who they are here) and `motivation`, each at most 200 characters |
+| `connects_to` | Areas only: existing areas this one connects to. Nearness in prose connects nothing |
+
+The batch resolves temporary references on a copy and is all or nothing. Cycles, collisions and unknown
+references are refused. A new thing has no state axes. A new character has only the engine's usual
+ones, knows no protected secret and is never a companion. An invention never satisfies an authored
+dependency and never adds a requirement to an authored opportunity, exit or transition. Authored
+source files are never written.
+
+### Changes
+
+| `op` | Fields | Check |
+|---|---|---|
+| `move` | `thing`, `to`, optional `under`, `by` | New actor-reach query for `by` over `thing` and `to`, then `World.move` (fixed, hidden, kind, cycle) |
+| `state` | `thing`, `value`, `by` | `World.set_axis`: a declared value only; same reach check |
+| `status` | `thing`, `value` (`destroyed` or `incapacitated`), `by` | `World.set_status`; same reach check. The dependency check **must see it**: today it reads other facts, so this is a required fix ([tdd.md](tdd.md) W9). `missing` is excluded |
+
+`by` names who does it. Holding is a `move` to a person. Going somewhere is a `move` of a character to
+a connected area, using the existing traversal commit, so nobody travels without being named. These
+operations name changes to the world, not player verbs. A protagonist change the reply does not
+attribute to the command is a review question, not a word rule.
+
+`World.move` today does not check reach, and `create` accepts shared names and hidden parents
+([tdd.md](tdd.md)). Reach is a new query, because authored effects also use `move`.
+
+### Commitments
+
+`kind` (`promise` or `relationship`), `by`, optional `to`, `about` (at least one name or `ref` for a
+promise), `text` (at most 300 characters). Stored as facts for recall by entity and scene link. Text
+creates no mechanic: no companion, access, knowledge or exit comes from it. A promise opens a thread
+with a deadline ([fun.md §5](fun.md)).
+
+## Engine rules that need no model
+
+| Rule | Behaviour |
+|---|---|
+| Ambiguity | A name the engine cannot resolve to one entity is never created and never guessed. The engine's own "Do you mean X or Y?" stays |
+| Fixed | If an attempted relocation names a visible fixed thing, discard the draft and give today's fixed reply, with no turn, whatever else the draft says. The reply says nothing else was done when other changes or pieces are dropped |
+| Pacing | Cue order and per-phase bounds: [fun.md §4](fun.md). Never auto-award a reveal |
+| Threads | Opened by a lead, obstacle or promise. A counted piece that is about the thread's entity and neither pays it off nor reaches what it points to is a fruitless pursuit, even if it adds description facts; after two, the closing cue is pending, and goes before a line's last piece when the thing is present, visible or carried ([fun.md §5](fun.md)) |
+| Stall | Counted from **progress**, not from "any fact committed", at most once per typed line: inventions and their descriptions do not reset it; a line with a piece failure and no progress adds one ([fun.md §4](fun.md)) |
+| Caps | Per scene: two new named people and one new usable place, none in the climax. A cap repair uses the line's only repair, so watch `flattened` |
+| Near miss | On a denied discovery with repair left, the engine picks a visible needed thing for the hint, at most once per opportunity every three typed lines, never the same thing twice running ([fun.md §7](fun.md)) |
+
+## Review
+
+**Required** when the piece has any of: a discovery; a new character, group or area; a new commitment;
+a change touching a remaining transition dependency, its fallback or a protected entity. The engine decides this from the
+reply's contents, never from the model flagging itself. A review is not a second reading of the command
+against the story, and it writes no facts.
+
+Reply: `answers_command` (yes or no); `changes_match` (yes or no); `discovery_met` (yes, no,
+uncertain, or null); `conflicts`, each with `caused_by` (`command` or `draft`), the draft words, the
+cited fact handle and `uncertain`.
+
+| Result | Engine action |
+|---|---|
+| `discovery_met` is not yes | Discovery denied; repair |
+| `answers_command` or `changes_match` is no | Repair |
+| Conflict, `draft`, certain | Repair. Never shown to the player. If it persists, fallback |
+| Conflict, `command`, certain, with an established fact | Repair, so the world pushes back: the attempt is answered and fails or partly succeeds in the fiction. No warning (fun design: recording it only would let the draft play along with a contradiction) |
+| Any uncertain conflict | Recorded only, so doubt never strips a turn |
+| Unusable review reply | The one repair is a second review call. Still unusable: the piece fails |
+
+Review never raises a warning. Only the two deterministic checks do: the dependency check and the
+[protected list](#protected-list). Protecting written facts, such as that a person is alive, is not in
+this trial.
+
+## Repair, failure and the call limit
+
+- **One repair per typed line**, shared by format, mechanics, safety and review. The repair redrafts
+  the failing piece (or, for an unusable review, repeats that review). No second repair anywhere on
+  the line.
+- The repair message lists the exact rejected fields and reasons, the unchanged scene, "Keep every
+  part that is not listed as a problem.", and on a denied discovery the near-miss lines.
+- A reason never names a hidden or unmet thing. A refused name always reads "that name is not
+  available", whether the clash is hidden, out of scene or shared.
+- The engine diffs draft and repair. Dropped parts that were not rejected go to `repair_dropped`; a
+  repair keeping only the answer is `flattened` ([fun.md §9](fun.md)).
+- An accepted draft is not rendered again.
+- **At most four model calls per typed line** in the trial. See [Settled 2](#settled).
+- **Piece failure** (repair spent or unavailable): restore the piece checkpoint; publish earlier
+  pieces, then a fallback line with the current goal and one visible thing that bears on it. With no
+  earlier piece, only the fallback. It counts as a failure and adds to the stall count. A piece stopped
+  by the call limit gets a fallback that says plainly this part was not done, so the player can type it
+  again.
+
+## Where a line stops, and what is kept
+
+This is the one definition. Later pieces never run after a stop and use no turn.
+
+| At piece k | Piece k | Earlier pieces |
+|---|---|---|
+| Clarification | Free. Restore piece checkpoint, store the question. The answer reruns only k | Kept and published |
+| Fixed refusal | Free. Restore piece checkpoint; fixed reply | Kept and published |
+| Accepted attempt that changes nothing | Accepted; counts a turn | Kept; later pieces **do** run |
+| Warning | Pending (below) | Kept and published with the warning |
+| Piece failure | Restored; fallback; counted as failure. Whether it costs a turn: no | Kept and published |
+| Infrastructure failure (transport, quota, timeout) | No turn is charged | **Whole line restored** to the line checkpoint |
+| Composed line rejected by the final safety check | No turn is charged | **Whole line restored** |
+| Scene change or story end after k | Accepted | Kept; the rest does not run |
+
+## Warnings and detours
+
+| Case | Decided by | Player sees |
+|---|---|---|
+| Invalid world operation | `World` | A repaired, valid failed attempt, or the free fixed reply. Approval never overrides the world |
+| The candidate leaves a required dependency unavailable | existing dependency check | Warning |
+| Draft conflicts with an established fact | review | Nothing; repair |
+| The candidate harms or destroys a [protected](#protected-list) person or thing | protected-list check | Warning |
+| A new detail that fits | | Nothing; it becomes real |
+
+**Pending state** holds: the warning, the piece checkpoint, and the **exact candidate** (its facts,
+fired events, delivery record and published prose for this piece). It survives save and load. The
+warning is in the story's voice and built from package text: the concrete loss and what continuing
+opens. No new turn is accepted while it is pending. It says, in plain words with no game terms: what
+happens; for a dependency, what it ends; whether any authored route to an ending would remain,
+computed on the candidate; and the choice ([fun.md §8](fun.md)).
+
+- **Continue:** the candidate becomes current with **no model call**, then step 14 runs once.
+- **Go back:** restore the piece checkpoint. Earlier pieces stay, since the checkpoint holds them. The
+  published text is the earlier pieces plus one engine line that the act was not done. No turn is
+  charged and the stall count is unchanged.
+- **Continue with no route left:** the engine says in one line that the planned story can no longer
+  finish, and play goes on in the world with no goal cue or stall escalation, recorded `off_route`,
+  until the detour rung exists.
+
+Continue must restore the stored candidate itself. Re-applying fact operations and replaying world
+capture, as today, is not enough.
+
+After a continued departure the engine records which authored transitions are unavailable. A detour
+gets a proposed local objective, what can be lost, the clock and an end within two stall windows; the
+engine accepts and stores it as facts before it matters. It cannot rewrite history, restore a destroyed
+dependency, harm a protected person or thing, or use up a payoff the main arc needs. The first trial has one
+detour. Its reply fields are **not defined yet**: they are written when the detour rung is reached.
+
+## Protected list
+
+Owner, 2026-11-28. A story may list people and things the player should be warned before harming:
+`protected_entities`, a story-level list of entity IDs. Continuity Initiative starts with `michelle`.
+
+| Rule | Behaviour |
+|---|---|
+| Trigger | A change in the candidate whose `by` is the player character leaves a listed entity destroyed, incapacitated or on its declared unavailable pole, where it was not so before. This is the same unavailability query as the dependency check ([tdd.md](tdd.md) W9) |
+| Someone else's change | If `by` is anyone else, the change is a repair reason, not a warning: the draft may not harm a listed one on its own initiative ([fun.md §8](fun.md)) |
+| Needs a later scene? | No. Unlike a dependency, it warns even when nothing needs the entity, and a fallback does not cancel it |
+| Result | The same pending state, **continue** and **go back** as a dependency warning. It warns; it does not refuse. One candidate that triggers both gets one warning naming both |
+| Not covered | The story's own authored effects. Harm the prose describes but no change reports: only review's `changes_match` can catch that, and only on a reviewed piece. Written facts |
+| Missing list | The rule is inactive. A listed ID that does not exist is a package load error |
+
+The decision uses declared IDs and world state only, never a word in the command or the prose. The
+field is new story schema: it is added test-first, and the story data only with the story CLI.
+
+## Rollback points
+
+| Checkpoint | Taken | Restored by |
+|---|---|---|
+| Line | before splitting | infrastructure failure; composed-line rejection; a failed save at publish |
+| Piece | before step 1 counts the turn | clarification; fixed refusal; piece failure; go back |
+| Candidate copy | at step 7 | discarded on any refusal; a repair starts a new copy from the state after step 1 |
+| Pending candidate | when a warning is raised | continue (adopted); go back (discarded) |
+
+Every restore returns scene, facts, fired events, turn index, cues, handoffs, delivery record,
+pending question and **all fun state**. Fun state is derived from committed records or stored as
+checkpointed facts; there is no separate counter ([fun.md §11](fun.md)). A repair keeps the turn count
+and cue of step 1. Publishing writes state and prose together or neither.
+
+## The record
+
+One record per piece, plus line totals. It holds every field in [fun.md §14](fun.md), and also:
+the command and piece index; the parsed reply (or the raw text if unusable); each refusal with its
+step; accepted additions with engine IDs and temporary refs; accepted changes with `by`; the stop kind
+from the table above; turn count before and after; facts before and after (or their diff); review
+requirement reasons; calls and tokens including retries. Unusable replies and repairs stay in the
+record and in every denominator.
+
+The record is a superset of what `factory/outcome_contract.classify_run` reads, including `text`,
+`ending_latched` and `matched_candidate`. The classifier treats a repeated turn number as bad data, so it
+is given its own view of the records: counted pieces, warnings and piece failures (marked `rejected`),
+numbered 1, 2, 3 in order. Pieces stopped by clarification, the fixed reply, an infrastructure failure
+or a rejected composed line are left out of that view, as is every piece of a line that was restored
+whole (`line_restored`). They stay in the record and in every
+denominator of the evaluation.
+
+## Isolation
+
+New code beside the current engine, off for players. It **reuses** facts, Worldkeeper, package loading,
+the command splitter, `explain_reveal`, dependency and effect validation, the per-turn pacing and
+handoff steps, authored delivery, narration safety and save/restore. It **never calls**
+`resolve_references`, `reference_binding`, `recent_cue`, `match_traversal_command`, the standing,
+boarding, taking, seating and fixed-refusal command-matching steps, `item_facts` capture, or lexical or
+model reveal matching. The fixed reply **text** is reused; the check that triggers it is new. No code or
+prompt line may name a player verb or a story word to decide an outcome. Narration safety is reused as
+it is; no new word or pattern gate is added.
+
+## Story data (both evaluation arms)
+
+As before, added with the story CLI: `earn_when` on `k_sl_1a_h_r1`, `k_sl_1a_d_r1` and
+`k_sl_1a_c_r1` (plus `patrol_in_house` on the last), and the drawer's two-value state set by the gap
+fact. `k_sl_1a_c_r2` gets no sentence. A copy of the lighthouse fixture gets `earn_when` and
+placements. The screens showed that near misses can select these sentences; this contract relies on
+review, not rewording, and that is unproven. Optional `feeling`, `wants` and `tentpole` fields are not
+added without the owner.
+
+## Changes since the freeze
+
+Owner, 2026-11-28, on approving the rest of step 2.
+
+| Change | Rule |
+|---|---|
+| The engine opens a closed container | For a `move` or `state` whose `by` is the **player character**: if closed openable containers are the only reason the thing or the destination is out of reach, and each of them is itself within reach and not hidden, the engine opens them, outermost first, as changes of its own before that change. The record marks each `engine_added`. The engine publishes one plain line of its own for each, before the draft prose, since an accepted draft is never rendered again (the line is this design's choice, following the owner's earlier ruling that added steps are told to the player). Anything else that blocks reach (hidden, distant, missing, the actor shut in) is still refused, and anyone else's change is still repaired |
+| Groups can act | `by` may name a person or a group, such as the officers. A group reaches from where it is |
+| One holder | Only one person holds a thing. No change moves a thing to a group, and no addition places one in a group |
+| Pacing (two Opus fun reviews, [pacing-review.md](pacing-review.md)) | The rules are [fun.md §4, §5 and §7](fun.md). They change step 1: stalls count once per typed line, and the one cue goes with the line's last piece. Climax: W 4, F 2, no new usable place. Stall count W triggers nothing; the authored nudge and handoff keep their timing. Thread state crosses scene changes. A promise is due after max(W, 5) turns and can be recorded `lapsed` |
+
+## Known limits
+
+A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
+out of its lists; only review can notice. Prose can claim what state does not hold. The splitter keeps
+some lines whole; such a line is one command, one turn and at most one discovery. A false or missing
+`attempt.relocates` changes whether the fixed reply is free. Only Scene 1A and the lighthouse fixture
+are in scope.
+
+## Settled
+
+The owner accepted these defaults on 2026-11-28. The pacing bounds and invention caps in
+[fun.md](fun.md) are separate: they were adopted on 2026-11-28 after Opus fun reviews
+([changes since the freeze](#changes-since-the-freeze)).
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | One call both reads the command and writes the prose | It receives full custody; distraction is measured. Screen 4 saw it |
+| 2 | Four calls per line: two reviewed pieces use all four, and three cannot all be reviewed | Four stays. Pieces that would exceed it do not run, use no turn, and the line counts as failed |
+| 3 | Scene change or ending in mid-line | The rest does not run |
+| 4 | Commands per line | No limit beyond the call cap |
+| 5 | Protection | The [protected list](#protected-list): warns, does not refuse; Michelle first. Written facts are not covered |
+| 6 | `status: missing` | Excluded until the dependency check counts it |
+| 7 | New kinds and per-piece list sizes | The listed kinds; 4 additions, 6 changes, 2 commitments |
+| 8 | Uncertain conflicts, and certain command conflicts with established facts | Uncertain: recorded only. Certain: repaired to a failed or partial attempt, never warned ([fun.md §8](fun.md)) |
+| 9 | Which model reviews | The same 70B through the Worker, uncalibrated until measured |
+
+The detour's reply fields are still undefined; they are written when that rung is reached.

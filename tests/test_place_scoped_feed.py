@@ -45,6 +45,9 @@ from tests.story_source.helpers import compiled_story_copy, load_compiled_copy
 ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
 GOLDENS = json.loads((ROOT / "tests/fixtures/place_feed/baseline_prompts.json").read_text())
+REMOVED_1A_AMBIENT = (
+    " A drawer on Michelle's workstation has Kristin's initials, KMS, newly carved into it. Kristin did not carve them."
+)
 
 
 class _Response:
@@ -144,7 +147,7 @@ def test_in_scene_prompts_are_byte_identical_to_baselines(
     prompt = _turn_prompt(monkeypatch, _state_at(place), command)
     expected = GOLDENS[label]["requests"][0]
     assert prompt["system"] == expected["system"]
-    assert prompt["user"] == expected["user"]
+    assert prompt["user"] == expected["user"].replace(REMOVED_1A_AMBIENT, "")
 
 
 @pytest.mark.parametrize(("label", "scene_id"), (("1b_entry_opening", "1B"),))

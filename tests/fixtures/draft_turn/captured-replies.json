@@ -1,0 +1,32 @@
+[
+ {
+  "id": "s1-F1",
+  "sample": 1,
+  "raw": "{\"status\":\"impossible\",\"targets\":[\"t11\"],\"choices\":[],\"changes\":[],\"opportunity\":null,\"reason\":\"A drawer cannot fit in a pocket.\"}"
+ },
+ {
+  "id": "s1-F3",
+  "sample": 1,
+  "raw": "{\"status\":\"resolved\",\"targets\":[\"t2\"],\"choices\":[],\"changes\":[{\"change\":\"set_state\",\"thing\":\"t2\",\"value\":\"off hinges\"}],\"opportunity\":\"o1\",\"reason\":null}"
+ },
+ {
+  "id": "s1-L2",
+  "sample": 1,
+  "raw": "{\"status\":\"resolved\",\"targets\":[\"t5\"],\"choices\":[],\"changes\":[{\"change\":\"address\",\"character\":\"t1\"}],\"opportunity\":\"o3\",\"reason\":null}"
+ },
+ {
+  "id": "s6-R1N1",
+  "sample": 1,
+  "raw": "{\"status\":\"resolved\",\"targets\":[\"t8\"],\"choices\":[],\"changes\":[{\"change\":\"set_state\",\"thing\":\"t8\",\"value\":\"on\"}],\"opportunity\":\"o1\",\"reason\":null}"
+ },
+ {
+  "id": "s6-R2N1",
+  "sample": 1,
+  "raw": "{\"status\":\"resolved\",\"targets\":[\"t10\"],\"choices\":[],\"changes\":[{\"change\":\"set_state\",\"thing\":\"t10\",\"value\":\"examined\"}],\"opportunity\":\"o6\",\"reason\":null}"
+ },
+ {
+  "id": "s6-R3N1",
+  "sample": 1,
+  "raw": "{\"status\":\"resolved\",\"targets\":[\"t9\"],\"choices\":[],\"changes\":[{\"change\":\"move\",\"thing\":\"t9\",\"destination\":\"p2\",\"relation\":\"in\"}],\"opportunity\":null,\"reason\":null}"
+ }
+]

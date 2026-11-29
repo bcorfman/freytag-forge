@@ -786,6 +786,39 @@ targeted phase, not to broad prompt tuning or a new architecture by default.
 
 Sources: Astra Phases 5–6; assessment Step E; design-review Step 8 correction.
 
+2026-11-27: a two-arm version of this experiment is drafted in
+[outcome-prototype/](outcome-prototype/contract.md). 2026-11-28: the owner accepted its budget, pass
+bar and current-engine comparison, and answered the six design choices; contract, cases and arms are
+revised. Open: three per-line defaults, the live screens (not approved, not run) and the build.
+The documents and offline probes are on branch `outcome-prototype`. Nothing built; $0 billed.
+2026-11-28, later: live screens approved and run (272 requests, $0.146). Screen 3 (drawer state)
+passed; fixed moves, compound lines, held things and reveal sentences failed
+([results](outcome-prototype/screens-results.md)). The draft interpreter picks reveals by topic and
+invents state changes the world model refuses. The prototype path is still not built; only the screen probe
+is. Next step needs the owner's decision.
+2026-11-28, reconciliation (step 1 of [new-game-plan](new-game-plan.md), documents and example data
+only; nothing built, no Workers AI calls): the draft-turn [contract](outcome-prototype/contract.md),
+the [fun design](outcome-prototype/fun.md) by Opus built into it, the
+[test-first ladder](outcome-prototype/tdd.md), the reconciled
+[evaluation](outcome-prototype/evaluation.md) and
+[transaction examples](outcome-prototype/transactions/README.md). No scorer exists, so the examples
+and scorer are not yet shown to agree. Owner requirements: fun is part of the design, not a gate;
+small features are proven alone test-first before major features. Later the same day the owner decided
+the whole-game fun reading is not a fail-closed gate, raised the two-build limit and approved the first
+build. It waits for the contract to be frozen (open: protected facts and the other contract questions).
+2026-11-28, later: the owner chose a protected list (Michelle first) and accepted the other contract
+defaults, so the contract was frozen. Built two tasks of step 1b (Ringer `draft-turn-bridge`, 238k
+subscription tokens, no Workers AI calls): reply parsing is proven; the turn record passes its tests but
+stores nested entries by position and is not counted as proven. Stopped at the owner's word before the
+scorer. Uncommitted; full suite not run. Details: [new-game-plan](new-game-plan.md#resume-here).
+2026-11-28, resumed: round 1 committed (`84ab5254`). The turn record is fixed and proven, and the
+scorer's first slice (seven spoiled results, each paired with an unspoiled one) is proven, so step 1b
+is complete. Ringer builds: 58k, 135k and 99k subscription tokens, no Workers AI calls. The first two
+are committed (`79931345`) after the full suite passed (5609 passed, 26 skipped); the third is
+committed after another full run. Nothing pushed. The first step 2 build (W1 to W4, W9 and part of W8,
+with the owner's revised W2 and the W4 fixed-thing rule) is approved but not started: paused by the
+owner. Resume from [new-game-plan](new-game-plan.md#resume-here).
+
 **Hold until measurement is trustworthy and numeric keep/drop margins are
 written.** Cheap correctness fixes and evidence collection precede this work.
 

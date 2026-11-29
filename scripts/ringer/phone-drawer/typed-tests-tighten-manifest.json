@@ -1,0 +1,25 @@
+{
+ "run_name": "phone-drawer-typed-reference",
+ "workdir": "/home/bcorfman/dev/ringer-work/phone-drawer/typed-tests2/wiring",
+ "max_parallel": 1,
+ "worktrees": true,
+ "repo": "/home/bcorfman/dev/freytag-forge",
+ "tasks": [
+  {
+   "key": "reference-tests-tighten",
+   "task_type": "test-hardening",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "engine_args": [
+    "-c",
+    "model_reasoning_effort=medium"
+   ],
+   "max_attempts": 2,
+   "timeout_s": 1500,
+   "check_timeout_s": 720,
+   "verified": "Six weak assertions are tightened; eight planted reference defects are each caught.",
+   "check": "sh /home/bcorfman/dev/ringer-work/phone-drawer/grader/check_tests2.sh",
+   "spec": "You are a test engineer. Your current working directory (pwd) is a detached git worktree of a Python 3.12 story-game engine. Edit files here directly. NEVER run git add or git commit, never call a model, never use the network, never run `uv`, never pass --cov, and never touch any checkout other than your current directory.\n\nSETUP (first): `sh /home/bcorfman/dev/ringer-work/phone-drawer/typed-tests2/inputs/setup.sh`. It applies accepted, uncommitted work. Do not revert it. Run every Python command as `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp .venv/bin/python ...`.\n\nYou may edit ONLY tests/test_recent_cue_reference.py and tests/test_web_demo_clarification.py. Do not edit storygame/. This is a small tightening task: do not add new test families, do not refactor, and extend the existing tests instead of copying them. No skip, xfail, nightly, slow or heavy marks. If a tightened assertion fails because the engine is really wrong, do not weaken it: report it in NOTES.txt with the output.\n\nReview found six places where a test passes without proving its claim. Fix each:\n\n1. test_ambiguous_answer_runs_original_command_for_chosen_target: on the path WITHOUT world capture nothing checks that the chosen target is applied. (Making the engine ignore the player's choice on that path leaves every test passing.) For both choices on both paths, assert the chosen name is the one bound: `engine.provider.last_reveal_selection[\"recent_cue_owner\"]` after the answered turn.\n\n2. The web-app answer test in tests/test_web_demo_clarification.py: also assert that the chosen target is what the answered turn used. Observe it through the provider instances the factory built (keep a list of them) rather than by adding engine code.\n\n3. test_reference_budget_is_one_match_per_capture_turn_and_one_plain_reference_only_with_evidence: it never checks that a narration retry happened, so it does not prove the counts hold across a retry. Assert that the narrator was called exactly twice for the measured turn, and make the scripted first reply cause that retry on all four parameter cases.\n\n4. test_hostile_reference_proposals_stay_plain_for_both_consumers: it never checks that the hostile fake was actually asked. For \"Drive the truck.\" and for \"Read Michelle's phone.\", assert that the turn sent a request whose user text contains \"\\nTARGETS:\\n\", and that the provider's `turn_reference.rejection` shows the proposal was refused (read the validator in storygame/runtime/reference_binding.py for the codes; read it right after the turn). If a case sends no reference request, change the setup so that it does.\n\n5. test_skipped_matcher_turn_has_no_reference_binding is vacuous: it runs on the first turn, when there is no earlier clue at all. Rewrite it so that recent evidence exists and a follow-up that would normally resolve (\"Search the gap.\") runs on a turn where the pre-turn matcher is skipped: use ItemFactsProvider with mode=\"second_call\", which never sends the pre-turn match request. Assert no pre-turn reference was sent, no \"(meaning the \" on the narrator's player line and no \"recent_cue_owner\".\n\n6. test_unusable_recent_reference_stays_plain_and_earns_no_reference_only_reveal: for the two \"initials\" cases it asserts nothing about the reveal. Assert that the memory card reveal (CARD_REVEAL) is not selected and memory_card_recovered is not committed for every drawer and initials case. Also, in test_invalid_or_different_command_drops_pending_reference_without_reusing_old_command, after the question has been dropped, send \"drawer\" with clarifies=<the old original command> and assert the old command does not run.\n\nVERIFY: run tests/test_recent_cue_unit.py tests/test_recent_cue_reference.py tests/test_reference_binding.py tests/test_reference_clarification.py tests/test_web_demo_clarification.py tests/test_1a_drawer_words.py with `-q -p no:cacheprovider -n 4 -m \"\"` (they must pass in under 60 seconds), plus ruff check and ruff format --check on the files you touched. Do not run the whole suite. Write NOTES.txt at the worktree root: what you changed for each of the six items, commands and results, and anything you could not do.\n"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+axis copy loads: yes
+turn  1 gap fact=False drawer states={'flush': 'flush', 'open': 'closed'}
+turn  2 gap fact=False drawer states={'flush': 'flush', 'open': 'closed'}
+turn  3 gap fact=False drawer states={'flush': 'flush', 'open': 'closed'}
+turn  4 gap fact=False drawer states={'flush': 'flush', 'open': 'closed'}
+turn  5 gap fact=False drawer states={'flush': 'flush', 'open': 'closed'}
+turn  6 gap fact=False drawer states={'flush': 'flush', 'open': 'closed'}
+turn  7 gap fact=False drawer states={'flush': 'flush', 'open': 'closed'}
+turn  8 gap fact=True  drawer states={'flush': 'gapped underneath', 'open': 'closed'}
+
+'Feel along the gap under the drawer.' refers=['drawer']
+  THINGS: - Kristin. Place: Michelle's kitchen. | - federal patrol officer. Place: at Michelle's workstation. | - drawer. Place: in Michelle's workstation. State: closed. If it changes, give "state": "open". State: gapped underneath. If it changes, give "state": "flush". | - stapler. Place: drawer. | - spare batteries. Place: drawer. | - pens. Place: drawer. | - binder clips. Place: drawer.
+  clue sentence also present: False
+
+'Look around the kitchen.' refers=[]
+  THINGS: - Kristin. Place: Michelle's kitchen. | - federal patrol officer. Place: at Michelle's workstation.
+  clue sentence also present: False

@@ -1,0 +1,38 @@
+move phone to Kristin: True
+
+== "Read the messages on Michelle's phone.", matcher reply refers=["Michelle's phone"]
+THINGS:
+- Kristin. Place: Michelle's kitchen.
+- Michelle's phone. Held by: Kristin.
+
+CONSTRAINTS:
+- Show what happens right after the player acts.
+- Use only what the SCENE section tells you.
+- Use the places and details the story gives you.
+- Each thing starts at the place THINGS gives it.
+- Finish each action the player gives.
+- A thing the player holds is in their hand until the story puts it away.
+- When the player gives a thing to someone, that person takes it.
+- When the player talks to someone, that person answers.
+- Only show Kristin doing what the player said.
+- Do not make up new objects, clues, or things inside containers.
+- Everything in the SCENE section is true, but the player finds a clue only when their action reaches it.
+- Right after your story, the game will add this: Kristin enters Michelle's passcode, the one she has known for years, and the phone opens on a single t
+
+== 'Search the kitchen for the work bag.', matcher reply refers=[]
+THINGS:
+- Kristin. Place: Michelle's kitchen.
+
+CONSTRAINTS:
+- Show what happens right after the player acts.
+- Use only what the SCENE section tells you.
+- Use the places and details the story gives you.
+- Each thing starts at the place THINGS gives it.
+- Finish each action the player gives.
+- A thing the player holds is in their hand until the story puts it away.
+- When the player gives a thing to someone, that person takes it.
+- When the player talks to someone, that person answers.
+- Only show Kristin doing what the player said.
+- Do not make up new objects, clues, or things inside containers.
+- Everything in the SCENE section is true, but the player finds a clue only when their action reaches it.
+- Right after your story, the game will add this: Kristin makes herself breathe and look. Michelle's phone is still here - damaged a bit but still working. Her tablet and work bag are gone, 

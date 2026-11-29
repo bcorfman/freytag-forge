@@ -59,6 +59,8 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
         "The deadbolt is still thrown.",
         "Michelle is missing, and her tablet and work bag are gone.",
         "Kristin knows Michelle would not leave her kitchen like this.",
+    )
+    removed_ambient_sentences = (
         "A drawer on Michelle's workstation has Kristin's initials, KMS, newly carved into it.",
         "Kristin did not carve them.",
     )
@@ -67,6 +69,7 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
         assert "workstation is across the kitchen from the back door" in user_prompt
         assert all(sentence in user_prompt for sentence in required_sentences)
         scene_prompt = user_prompt.split("SCENE:\n", 1)[1].split("\n\nCONSTRAINTS:", 1)[0]
+        assert all(sentence not in scene_prompt for sentence in removed_ambient_sentences)
         assert "phone" not in scene_prompt.casefold()
         phone_lines = {line.strip() for line in user_prompt.splitlines() if "phone" in line.casefold()}
         assert phone_lines <= {

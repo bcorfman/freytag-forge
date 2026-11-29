@@ -66,19 +66,13 @@ class ProposalValidationError(RuntimeStateError):
 
 def unavailable_entity_ids(package: StoryPackage, facts: FactStore) -> set[str]:
     """Return entities made unavailable by facts or their declared axis pole."""
-
-    unavailable = {fact.subject for fact in facts.matching("destroyed")} | {
-        fact.subject for fact in facts.matching("incapacitated")
-    }
     world = world_for(package, facts)
-    for entity in (*package.world.npcs, *package.world.items):
-        axis_values = world.axis_values(entity.id)
-        if entity.unavailable is not None and any(
-            entity.unavailable in axis["poles"] and axis_values.get(axis["name"]) == entity.unavailable
-            for axis in world.axis_definitions(entity.id)
-        ):
-            unavailable.add(entity.id)
-    return unavailable
+    unavailable_poles = {
+        entity.id: entity.unavailable
+        for entity in (*package.world.npcs, *package.world.items)
+        if entity.unavailable is not None
+    }
+    return set(world.unavailable_ids(unavailable_poles))
 
 
 def unconveyed_terms(groups: tuple[tuple[str, ...], ...], text: str) -> tuple[str, ...]:

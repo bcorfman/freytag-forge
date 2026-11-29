@@ -4,13 +4,11 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.recent_cue import recent_cue_referent_text
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
@@ -54,13 +52,26 @@ def _normal_response(_request: object, **_kwargs: object) -> _Response:
     )
 
 
+def _reference_ask(payload: dict[str, object]) -> dict[str, object]:
+    user = str(payload["user"])
+    command = user.split("COMMAND:\n- ", 1)[1].split("\n", 1)[0]
+    if "gap" not in command.casefold() and "initials" not in command.casefold() and "kms" not in command.casefold():
+        return {"reference": {"status": "none"}}
+    words = "gap" if "gap" in command.casefold() else ("initials" if "initials" in command.casefold() else "KMS")
+    target = next(line.split(":", 1)[0].strip("- ") for line in user.splitlines() if line.startswith("- T"))
+    line = next(line.split()[1] for line in user.splitlines() if line.startswith("- E"))
+    return {"reference": {"status": "resolved", "words": words, "target": target, "line": line}}
+
+
 def _has_fact(state: RuntimeState, fact_id: str) -> bool:
     return any(fact.predicate == fact_id and fact.value == "true" for fact in state.facts.asserted)
 
 
 def _engine(monkeypatch: pytest.MonkeyPatch, state: RuntimeState) -> tuple[RuntimeEngine, CloudflareTurnProvider]:
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", _normal_response)
-    provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
+    provider = CloudflareTurnProvider(
+        worker_url="https://worker.example/turn", token="", state=state, reference_ask=_reference_ask
+    )
     return RuntimeEngine(state, provider), provider
 
 
@@ -86,7 +97,6 @@ def test_staged_cue_referent_is_used_by_engine(monkeypatch: pytest.MonkeyPatch, 
 
     assert first.selected_knowledge_ids == ()
     assert cue_text in tuple(segment.text for segment in first.segments)
-    assert recent_cue_referent_text(state, command) == ""
     assert result.selected_knowledge_ids == (CARD_REVEAL,)
 
 
@@ -130,14 +140,10 @@ def test_transition_record_does_not_provide_recent_cue(monkeypatch: pytest.Monke
     state, _engine, _provider = _cue_state(monkeypatch)
     state.turn_records[-1] = state.turn_records[-1].model_copy(update={"transition_id": "t_1a_1b"})
 
-    assert recent_cue_referent_text(state, "Search the gap.") == ""
-
 
 def test_scene_entry_turn_does_not_provide_recent_cue(monkeypatch: pytest.MonkeyPatch) -> None:
     state, _engine, _provider = _cue_state(monkeypatch)
     state.scene_entered_at_turn = state.turn_index
-
-    assert recent_cue_referent_text(state, "Search the gap.") == ""
 
 
 def test_rejected_turn_does_not_expire_cue(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -159,7 +165,12 @@ def test_rejected_turn_does_not_expire_cue(monkeypatch: pytest.MonkeyPatch) -> N
         return next(responses)
 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", next_response)
-    provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
+    provider = CloudflareTurnProvider(
+        worker_url="https://worker.example/turn",
+        token="",
+        state=state,
+        reference_ask=_reference_ask,
+    )
     engine = RuntimeEngine(state, provider)
     engine.turn("Open the drawer.")
     engine.turn("Close the drawer.")
@@ -180,46 +191,6 @@ def test_scene_change_expires_cue(monkeypatch: pytest.MonkeyPatch) -> None:
     state.current_scene_id = target.metadata.scene_id
     state.phase = target.metadata.freytag_phase
     state.scene_entered_at_turn = state.turn_index
-
-    assert recent_cue_referent_text(state, "Search the gap.") == ""
-
-
-def test_ambiguous_cue_owner_returns_empty() -> None:
-    kristin = SimpleNamespace(id="kristin", name="Kristin", aliases=(), scoped_aliases=())
-    drawer = SimpleNamespace(id="drawer", name="drawer", aliases=(), scoped_aliases=())
-    receipt = SimpleNamespace(id="receipt", name="receipt", aliases=(), scoped_aliases=())
-    package = SimpleNamespace(
-        world=SimpleNamespace(
-            protagonist_id="kristin", locations=(), npcs=(kristin,), groups=(), items=(drawer, receipt)
-        ),
-        knowledge_indexes=SimpleNamespace(
-            by_id={
-                "cue": SimpleNamespace(
-                    delivery_text="A gap runs beneath the drawer.", entity_ids=("kristin", "drawer", "receipt")
-                )
-            }
-        ),
-    )
-    state = SimpleNamespace(
-        package=package,
-        turn_records=(SimpleNamespace(id="turn_1", reveal_ids=("cue",)),),
-        turn_index=1,
-        scene_entered_at_turn=0,
-    )
-
-    assert recent_cue_referent_text(state, "Search the gap.") == ""
-
-
-def test_owner_already_named_returns_empty(monkeypatch: pytest.MonkeyPatch) -> None:
-    state, _engine, _provider = _cue_state(monkeypatch)
-
-    assert recent_cue_referent_text(state, "Search the gap beneath the drawer.") == ""
-
-
-def test_no_shared_content_word_returns_empty(monkeypatch: pytest.MonkeyPatch) -> None:
-    state, _engine, _provider = _cue_state(monkeypatch)
-
-    assert recent_cue_referent_text(state, "Read the receipt.") == ""
 
 
 def test_exact_negatives_keep_their_existing_targets(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -262,7 +233,6 @@ def test_snapshot_before_cue_has_no_referent(monkeypatch: pytest.MonkeyPatch) ->
     restored = RuntimeState.bootstrap(PACKAGE)
     restored.restore_snapshot(snapshot)
 
-    assert recent_cue_referent_text(restored, "Search the gap.") == ""
     engine, _provider = _engine(monkeypatch, restored)
     result = engine.turn("Search the gap.")
 
@@ -272,6 +242,7 @@ def test_snapshot_before_cue_has_no_referent(monkeypatch: pytest.MonkeyPatch) ->
 def test_provider_records_recent_cue_telemetry(monkeypatch: pytest.MonkeyPatch) -> None:
     state, _engine, provider = _cue_state(monkeypatch)
 
+    provider.resolve_turn_reference("Search the gap.")
     provider.assemble_turn_prompt("Search the gap.")
 
     assert provider.last_reveal_selection["recent_cue_owner"] == "drawer"

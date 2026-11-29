@@ -1,0 +1,11 @@
+after the new clue:
+  '- Do not open the back door.'                                     card_taken=False
+  '- Ask what Walt did.'                                             card_taken=False
+  '- Do not leave.'                                                  card_taken=False
+  '- Ask if she did it.'                                             card_taken=False
+  '- Search beneath KMS. (meaning the drawer)'                       card_taken=True
+  '- Search the initials beneath. (meaning the drawer)'              card_taken=True
+gap follow-ups after opening and closing the drawer:
+  '- Search the gap. (meaning the drawer)'                           card_taken=True
+  '- Feel along the gap. (meaning the drawer)'                       card_taken=True
+  '- Check the gap. (meaning the drawer)'                            card_taken=True
