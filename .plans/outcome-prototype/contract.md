@@ -314,6 +314,96 @@ Owner, 2026-11-28, on approving the rest of step 2.
 | Groups can act | `by` may name a person or a group, such as the officers. A group reaches from where it is |
 | One holder | Only one person holds a thing. No change moves a thing to a group, and no addition places one in a group |
 | Pacing (two Opus fun reviews, [pacing-review.md](pacing-review.md)) | The rules are [fun.md §4, §5 and §7](fun.md). They change step 1: stalls count once per typed line, and the one cue goes with the line's last piece. Climax: W 4, F 2, no new usable place. Stall count W triggers nothing; the authored nudge and handoff keep their timing. Thread state crosses scene changes. A promise is due after max(W, 5) turns and can be recorded `lapsed` |
+| Pacing gaps (third Opus fun review, [pacing-review.md](pacing-review.md)) | The quiet count moves only on charged turns. A cue timer, separate from it, spaces pressure cues. Cues are tested just before the line's last piece, not at line start as step 1 says. A pending closing cue takes turns with a due goal or pressure cue. This replaces the Threads and Stall wording above where they differ |
+
+## E3 rulings
+
+2026-11-28, mine, made before building E3 within the owner's approval of step 2. Why: the freeze left
+these four open, and each was a hole found while building World, E1 and E2 (probes and code reading).
+
+**Containers.** Today `World.move` opens a closed container at either end of a move, for any mover,
+and says nothing. So `containers_to_open(by, box)` is empty when the closed box is itself the
+destination, and the box would open unrecorded.
+
+| Case | Rule |
+|---|---|
+| Invariant | No accepted change opens or closes anything that the record does not list as a change |
+| What must be open | The closed containers `containers_to_open` returns for the thing and for the destination, plus the destination itself when it is a closed openable container and the thing goes **in** it (not under it) |
+| `by` the player character | The engine opens each, outermost first, as `engine_added` `state` changes with one published line each: the protagonist's name, "opens", and the thing's name with the fixed reply's article rule, then a full stop. Reach rules are unchanged: one that is hidden or out of reach is a repair |
+| `by` anyone else | Repair, unless an earlier change in the same reply already opened it |
+| The actor is inside the closed container | It stays closed: no open change, no line, no repair. `World` needs a way to move without opening it; that is built with E3 |
+| `state` or `status` on the destination or source itself | No extra rule |
+
+**Record.** A change gains `engine_added` (default false). It is true only for a `state` change to
+"open" that the engine added for the player character.
+
+**Parts built later.** Until their rungs exist, E3 treats a non-empty `additions`, `commitments` or
+`discovery` as a refusal with the reasons `additions_not_built`, `commitments_not_built` and
+`discovery_not_built`: nothing changes and the piece goes to repair. E5, E6 and E11 remove them.
+
+**A name the engine cannot bind.** The free clarification stop raised from `changes` amends the step table above, where a step 7 failure goes to repair. Binding is E2's: only what the player can know, never a hidden
+thing. No string from a refused or unbound name is ever published.
+
+| Reply field | Unbound (unknown, hidden or out of what the player knows) | Shared by two or more known things |
+|---|---|---|
+| `clarify` (step 5) | repair; never published | repair. Every entry must bind to one thing, all different. The published question is the engine's own `clarification_text`, built from the engine's names, never the reply's strings |
+| `attempt.about` | ignored; the record keeps only bound IDs | ignored |
+| `attempt.relocates` (step 6) | ignored | ignored |
+| `changes`: `thing` | repair, "that name is not available" | a free clarification stop with the engine's question, when the candidates' shown names all differ; otherwise repair, "that name is not available". No repair is spent on the free stop |
+| `changes`: `to` | repair | the same free stop, but only when that same string is also in `attempt.about` or `attempt.relocates` (reply fields compared with each other, never with the command); otherwise repair |
+| `changes`: `by` | repair | repair: who acts is the model's own choice, so the player is not asked about it |
+| `additions.parent`, `commitments` `by`, `to`, `about` | repair (once built) | repair |
+| `points_to` | the role is downgraded (unchanged) | downgraded |
+
+**A rejected piece, until E9** (2026-11-28; repair and the fallback depend on E3). Wherever the rules
+say "repair", E3 records the step, a code and the rejected fields, restores the piece checkpoint,
+publishes nothing for that piece and records `piece_failure`. It makes no second call. E9 replaces
+this.
+
+**Published order** (2026-11-28). The engine's "opens" lines, then the draft prose, then what the turn
+adds as today: a verbatim complication and anything the end of the turn appends. When today's handoff
+step replaces the narration with its fallback text, it replaces the draft prose and complication; the
+"opens" lines stay first, since the openings happened. The narration safety check reads the draft
+prose (and complication), not the engine's own lines.
+
+**No command words in the scene view** (2026-11-28). Today's knowledge projection ranks reveals by
+matching the command text, which [Isolation](#isolation) forbids. The new path builds the projection
+with an empty command, as the opening does. Every E3 test runs with the forbidden functions replaced
+by ones that raise. One shared helper is still called on that path: `candidate_matcher._matches_all`,
+from the projection's ranking. With an empty command it matches nothing, whatever the reveal, so the
+test trap raises only when it is given a non-empty command.
+
+**The lighthouse case** (2026-11-28). For E3 the L0 layout is set up in the test with `World` calls,
+as other setups are proven; no story file is edited. Its `earn_when` sentence is still needed by E5.
+
+**The transaction task alone** (2026-11-29, mine, so E3's second and third tasks do not overlap). Until
+task 3b, a non-empty `clarify` is also a stopgap refusal (`clarification_not_built`). Steps 6, 11, 12 and 13 do not run: with no change, none can apply. A line
+of two or more pieces is refused before any model call until E8. A refusal in the record gains the
+rejected `fields`. Until a story has objective IDs, `objective_id` is the scene ID.
+
+**E3's third task, split in two** (2026-11-29, mine, before building; each row came from an offline
+probe or from the frozen examples).
+
+| Question | Ruling |
+|---|---|
+| Split | 3a: binding, `move`, `state` and `status`, reach, record fields, stopgaps. 3b: engine openings, published order, the clarification stop. Until 3b, a needed opening by the player character is refused as `opening_not_built`, anyone else's as `container_closed`, and an unbound or shared name is `name_not_available` |
+| Travel | A character moved to an area it is not directly in is refused as `travel_not_built`. The traversal commit also carries consequences, access and arrival text, which no E3 example needs. **No rung owns travel yet**; it is needed before play |
+| "Touching" a dependency | Review is needed when a change's thing is a remaining transition dependency itself, or when it sets the status of a dependency's fallback or leaves that fallback unavailable. Picking up the fallback needs none: T17 takes Michelle's phone and leaves room for only the discovery review |
+| Review and warnings | Until built: `review_not_built` (step 12) and, when the candidate newly leaves a dependency unavailable, `warning_not_built` (step 13). The protected list stays inactive until S1 |
+| A `World` refusal | `move_refused` or `change_refused`. E4 later turns a fixed one into the free stop |
+| Storing the clarification (3b) | 3b publishes the engine's question and stores nothing. Storing it and rerunning on the answer are E8 (T18) |
+| The lighthouse L0 | Ada is moved into the parlour with `World.move`: the sea chest is there, and areas inside one another are not the same place |
+
+**Before task 3b** (2026-11-29, mine; both came from offline probes).
+
+| Question | Ruling |
+|---|---|
+| A missing container | A thing is out of reach when it, or anything around or holding it, is `missing` (W3 already says "nothing hidden or missing"; only the target itself was checked). `set_status` takes a missing thing out of its place, so the hole needed a later move to put it back |
+| Can an opening name a thing the player does not know? | No extra rule. With the missing fix, a random probe (21,315 cases, one actor, no hidden things, vehicles or views) found each container perceivable when its turn comes, opening outermost first |
+| "Inside" the destination | Only an "in" step counts. An actor **under** a closed box is not inside it, so the box is listed to open; the 3a rule skipped it and `World.move` then opened it with no record |
+| Where the rules live | Which axis a value belongs to, and which containers a move needs open, are `World` methods |
+| 3b, split again | 3b-i in two tasks (`World`, then openings, the "opens" lines and the text helpers), then 3b-ii, the clarification |
+| Where the "opens" lines go in | At the front of the proposal given to the end of the turn: after the handoff step and the narration safety check. Probed offline: the line stays first and appears once, through the handoff fallback and a scene change |
 
 ## Known limits
 

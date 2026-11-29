@@ -44,7 +44,7 @@ prop_pool: []
 entry: 'Michelle''s text came in a little after 4:00am, lost among the emergency alerts while Kristin finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed. Kristin ran for her truck and drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain. Was she hurt? Taken? Gone? Not knowing was the worst of it. She found the back door forced and let herself into the kitchen.
 
 
-  The kitchen was wrong at a glance. Michelle''s chair lay tipped over at her workstation across the room, and her tablet and work bag were nowhere in sight. A mug sat on the workstation beside a stack of manuscript pages. The calendar and the lake photograph hung by the refrigerator, where they always had. Kristin was too frantic to read any of it yet. She called Michelle''s name.
+  The kitchen was wrong at a glance. Michelle''s chair lay tipped over at her workstation across the room, and her tablet and work bag were nowhere in sight. A mug sat on the workstation beside a stack of manuscript pages. The calendar and the lake photograph hung by the refrigerator, where they always had. Kristin was too frantic to read any of it yet. She called for Shelly.
 
 
   '
@@ -217,7 +217,7 @@ facts:
       source_kind: message
       source_entity: michelle
       fallback_text: Kristin recovers Michelle's memory card from beneath the drawer and reads the files on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
-      cue_text: Kristin's initials, KMS, are newly carved into a drawer of Michelle's workstation. Kristin did not carve them.
+      cue_text: Kristin's initials, KMS, are newly carved into a drawer of Michelle's workstation. Kristin did not carve them. In college they left notes for each other under desk drawers.
       costs:
         memory_card_recovered: true
   michelle_warning_known:
@@ -942,7 +942,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: Kristin's fingers find something taped beneath the drawer. She peels it loose. It is Michelle's memory card, and she pockets it. Her laptop is still out in her truck.
+      text: Kristin's fingers find something taped beneath the drawer. She peels it loose. It is Michelle's memory card, and she pockets it. Michelle always knew where Kristin would look. Her laptop is still out in her truck.
       earn_when: searches the drawer, the gap in the drawer, or the space beneath it
     r2:
       realization_id: SL-1A-E-R2
@@ -977,7 +977,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: true
-      text: Kristin's fingers find something taped beneath the drawer. She peels it loose, and the tape rasps. It is Michelle's memory card, and she pockets it. Her laptop is still out in her truck. The officer turns at the sound. "What have you got there?" His hand is already out.
+      text: Kristin's fingers find something taped beneath the drawer. She peels it loose, and the tape rasps. It is Michelle's memory card, and she pockets it. Michelle always knew where Kristin would look. Her laptop is still out in her truck. The officer turns at the sound. "What have you got there?" His hand is already out.
       earn_when: searches the drawer, the gap in the drawer, or the space beneath it
 - id: sl_1a_f
   storylet_id: SL-1A-F
@@ -1205,7 +1205,7 @@ reveals:
       repeatable: false
       when:
         memory_card_recovered: true
-      text: The card holds Michelle's saved files and a damaged recording. The recording warns, "Do not trust the emergency broadcasts." The files name the Continuity Initiative and point to a dead drop at a bench in the park.
+      text: The card holds Michelle's saved files and a damaged recording. Michelle titled the folders after their old dorm, so only Kristin would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the Continuity Initiative and point to a dead drop at a bench in the park.
       earn_when: reads the files on Michelle's recovered memory card
     r2:
       realization_id: SL-1A-B-R2

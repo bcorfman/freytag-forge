@@ -314,10 +314,11 @@ elif plan["kind"] == "edit_claim_evidence":
     )
     if before.returncode:
         raise SystemExit(before.stderr or "git show failed for the owned match file")
-    import yaml
+    from storygame import fast_yaml
 
-    before_document = yaml.safe_load(before.stdout)
-    after_document = yaml.safe_load(Path(match_path).read_text(encoding="utf-8"))
+    before_document = fast_yaml.load(before.stdout)
+    after_path = Path(match_path)
+    after_document = fast_yaml.load(after_path.read_text(encoding="utf-8"), str(after_path))
     edit = plan["claim_edit"]
     failure = claim_evidence_change_error(
         before_document, after_document, edit["claim_id"], edit["group"], edit["phrase"]

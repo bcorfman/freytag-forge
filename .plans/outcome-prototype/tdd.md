@@ -1,15 +1,17 @@
 # Test-first ladder: prove each small feature before building on it
 
-Status (2026-11-28): **paused** with all of step 2 approved ([where to resume](../new-game-plan.md#step-2-where-to-resume)). W1, W2, W3, W4, W9 and part of W8 are proven, groups and opening included. No engine rung of step 2 is started. An audit found 89 must-not rules of E0, E1 and E14's first slice with no repository test; all are tested since `25e304e5`. E10's rules changed with the adopted [pacing review](pacing-review.md).
+Status (2026-11-28): **stopped on the owner's word**; the new budget cap is approved ([plan](../new-game-plan.md#resume-here)). W1, W2, W3, W4, W9 and part of W8 are proven, groups and opening included, and so are E2 and E10a. E3 is not started. An audit found 89 must-not rules of E0, E1 and E14's first slice with no repository test; all are tested since `25e304e5`. E10's rules changed with the adopted [pacing review](pacing-review.md).
 
 | Rung | State |
 |---|---|
 | E1 reply parsing | **proven** (`storygame/runtime/draft_reply.py`); 36 of its first 38 tests are in the failing run saved before the code; 2 rows changed during the retry, and were checked afterwards: all 38 fail against an accept-all stand-in. Every must-not rule has since been tested, and an invalid `points_to` no longer refuses a reply |
-| E0 turn record | **proven** (`storygame/runtime/draft_record.py`): nested entries are named and refuse unknown keys and position-only forms. A cue needs only the ids its kind uses |
-| E14 scorer, first bad examples | **first slice proven** (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14, each paired with an unspoiled result). E14 as a whole is complete only after E12 ([plan](../new-game-plan.md#resume-here)) |
-| W1 to W4, W9 | **proven**, every must-not rule tested ([build record](../new-game-plan.md#world-rung-build)) |
+| E0 turn record | **proven** (`storygame/runtime/draft_record.py`): nested entries are named and refuse unknown keys and position-only forms. A cue needs only the ids its kind uses. The fields E10a added are tested too since round 15 (14 rules, each shown to fail a test when switched off) |
+| E14 scorer, first bad examples | **first slice proven** (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14, each paired with an unspoiled result). E14 as a whole is complete only after E12 ([plan](../new-game-plan/first-slice-proof.md)) |
+| W1 to W4, W9 | **proven**, every must-not rule tested ([build record](../new-game-plan/world-rung-build.md#world-rung-build)) |
 | W8 | **part proven**: import accepts a created thing after W4. The round trip after W5 to W7 waits for them |
-| All other rungs | not started |
+| E2 name binding | **proven** at the binder level ([build record](../new-game-plan/e2-e10a-build.md#e2-and-e10a-build)); T04 and T05 end to end wait for E3, E6 and E9 |
+| E10a pacing counters | **proven** ([build record](../new-game-plan/e2-e10a-build.md#e2-and-e10a-build)) |
+| All other rungs, E10b included | not started |
 
 Details: [the plan's Resume here](../new-game-plan.md#resume-here). Source: [new-game-plan.md](../new-game-plan.md).
 Contract: [contract.md](contract.md). Fun design: [fun.md](fun.md). Test data:
@@ -53,7 +55,7 @@ The owner raised the two-build limit on 2026-11-28 and approved the first build
 
 ## Gaps found offline on 2026-11-28
 
-Probe on the unmodified story: no model and no network ([scripts](reconciliation-checks/README.md)). These are what today's code does, not defects
+Probe on the unmodified story: no model and no network (scripts: [retired](../../docs/retired-code.md)). These are what today's code does, not defects
 in today's game: they matter because the new path would rely on these calls.
 
 | Probe | Today |
@@ -108,7 +110,7 @@ replayed separately.
 | S1 protected list data | | `protected_entities` loads; an unknown ID is a load error; a story without it loads unchanged; the story CLI can set it. `michelle` is added to the real story only then, and entry snapshots are regenerated | |
 | E8 compound line | E3, E4, E7 | each piece sees the real candidate facts; clock and due events per piece; one case per rollback point; publication is all or nothing | T15, T17, T18, T21, T22, T27 |
 | E9 repair, fallback, call limit | E3, E5 | one repair per line; at most four calls; dropped parts and `flattened` recorded; fallback shows the goal and one visible thing; an infrastructure failure charges no turn; the repair message names nothing hidden | T06, T23, T24, T25, T26, T28 |
-| E10 pacing | E0 | everything in [fun.md §4](fun.md), tests not hard-coding the numbers: stalls counted once per typed line from progress (an invention, a return to an earlier value, a change naming an invented thing and `closed_empty` do not reset it; a first look at a pre-existing thing and a pre-play change reached first do); first pressure due at turn F, waiting while suppressed and cancelled by an authored beat; then quiet Q−1 with one-turn beat lookahead and rotating subject; goal cue at W−2 and every further W−2 with a new thing, skipped when none is left; one cue per piece (closing, goal, pressure), on the line's last piece, never with an authored beat or nudge; nothing at W; authored nudge and handoff unchanged; none for two turns after a tentpole, incident outcomes included; nothing auto-awarded | fake record runs |
+| E10 pacing | E0 | everything in [fun.md §4](fun.md), tests not hard-coding the numbers. Two halves. **E10a counters:** stalls counted once per typed line from progress (an invention, a return to an earlier value, a change naming an invented thing and `closed_empty` do not reset it; a first look at a pre-existing thing and a pre-play change reached first do); quiet count on charged turns only. **E10b cue choice, on E10a:** first pressure due at turn F, waiting while suppressed and cancelled by an authored beat; then the cue timer at Q−1 with one-piece beat lookahead and rotating subject; goal cue at W−2, then W−2 stalled lines after each send, with a new thing, kept due when skipped; one cue per piece (closing, goal, pressure, with the closing take-turns exception), on the line's last piece, never with an authored beat or nudge; nothing at W; authored nudge and handoff unchanged; none on two charged pieces after a tentpole, incident outcomes included; nothing auto-awarded. A phase with no bounds (`inciting_incident`, `falling_action`; no story uses either) is an error, not a guess | fake record runs |
 | E11 threads and promises | E6, E10 | closing cue pending after two fruitless pursuits, sent before a line's last piece when the thing is present, visible or carried (or the promiser present), pending until `attempt.about` names it or it resolves; thread state crosses scene changes; a promise is due after max(W, 5) turns and is `lapsed` if never triggered by the end of the next scene (the turn record needs that new thread event); remembered detail at most once a scene | fake record runs |
 | E12 fun state restore | E8, E10, E11 | go back, line restore and save/load return counts, threads, caps and cue history to the checkpoint | T20 and record runs |
 | E13 detour | E6, E7, E11, W7 | a created area can be entered and left, and one detour with stakes and an end can finish. **Write its reply fields first** | to be written |

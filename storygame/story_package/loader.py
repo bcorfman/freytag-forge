@@ -14,6 +14,7 @@ import yaml
 from pydantic import ValidationError
 from worldkeeper import BASE_KINDS, MemoryBackend, SchemaError, World, WorldSchema
 
+from storygame import fast_yaml
 from storygame.story_package.models import (
     Character,
     Connection,
@@ -74,7 +75,7 @@ _OWNERSHIP_SCENE_ID = re.compile(r"^[1-9][A-Z]$")
 
 @cache
 def _parse_yaml(text: str) -> object:
-    return yaml.safe_load(text)
+    return fast_yaml.load(text)
 
 
 def _yaml(path: Path) -> dict[str, Any]:
@@ -243,7 +244,7 @@ def _parse_scenes(text: str) -> tuple[Scene, ...]:
 
 def _parse_scene_metadata(scene_id: str, source: str) -> SceneMetadata:
     try:
-        return SceneMetadata.model_validate(yaml.safe_load(source))
+        return SceneMetadata.model_validate(fast_yaml.load(source))
     except (ValidationError, yaml.YAMLError) as exc:
         raise StoryPackageError(f"invalid frontmatter for scene {scene_id}: {exc}") from exc
 
@@ -1530,7 +1531,7 @@ def _read_ownership(root: Path) -> tuple[str, dict[str, str]] | None:
     if not path.exists():
         return None
     try:
-        value = yaml.safe_load(path.read_text(encoding="utf-8"))
+        value = fast_yaml.load(path.read_text(encoding="utf-8"), str(path))
     except (OSError, yaml.YAMLError) as exc:
         raise _ownership_error({"ownership.yaml"}) from exc
     if not isinstance(value, dict):
@@ -1565,7 +1566,8 @@ def _source_scene_ids(root: Path) -> set[str] | None:
     """Read source scene IDs when possible, leaving malformed source to the compiler."""
 
     try:
-        value = yaml.safe_load((root / "source" / "story.yaml").read_text(encoding="utf-8"))
+        path = root / "source" / "story.yaml"
+        value = fast_yaml.load(path.read_text(encoding="utf-8"), str(path))
     except (OSError, yaml.YAMLError):
         return None
     if not isinstance(value, dict) or not isinstance(value.get("scenes"), list):

@@ -1,7 +1,7 @@
 # Live screens: frozen before the first billed request
 
 2026-11-28. Owner approved the live screens in chat. Screens are defined in
-[isolation-tests.md](isolation-tests.md#live-screens-billed-not-approved-not-run). This approval
+`isolation-tests.md` ([retired](../../docs/retired-code.md)). This approval
 does not cover the prototype build or the evaluation.
 
 ## Frozen inputs

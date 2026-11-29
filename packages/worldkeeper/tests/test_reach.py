@@ -385,3 +385,251 @@ def test_w3_must_not_write_when_asked_what_to_open():
     before = world.export_state()
     assert world.containers_to_open("alice", "thing") == ("crate",)
     assert world.export_state() == before
+
+
+def test_w3_must_not_open_a_closed_destination_the_mover_is_inside():
+    world = make_world()
+    place(world, "alice", "crate")
+    assert world.move("thing", "alice").ok
+
+    result = world.move("thing", "crate", by="alice")
+
+    assert result.ok
+    assert world.parent("thing") == "crate"
+    assert world.axis_values("crate")["open"] == "closed"
+
+
+def test_w3_must_not_open_a_closed_source_the_mover_is_inside():
+    world = make_world()
+    place(world, "alice", "crate")
+    place(world, "thing", "crate")
+
+    result = world.move("thing", "house", by="alice")
+
+    assert result.ok
+    assert world.parent("thing") == "house"
+    assert world.axis_values("crate")["open"] == "closed"
+
+
+def test_w3_must_not_open_an_outer_closed_container_the_mover_is_inside():
+    world = make_world()
+    place(world, "vehicle", "crate")
+    place(world, "alice", "vehicle")
+    assert world.move("thing", "alice").ok
+
+    result = world.move("thing", "crate", by="alice")
+
+    assert result.ok
+    assert world.parent("thing") == "crate"
+    assert world.axis_values("crate")["open"] == "closed"
+
+
+def test_w3_must_not_move_for_an_unknown_mover():
+    world = make_world()
+    before = world.parent("thing")
+
+    result = world.move("thing", "crate", by="unknown")
+
+    assert not result.ok
+    assert result.reason == "unknown entity"
+    assert world.parent("thing") == before
+
+
+def test_w3_may_open_a_closed_destination_the_mover_is_outside():
+    world = make_world()
+    assert world.move("thing", "alice").ok
+
+    result = world.move("thing", "crate", by="alice")
+
+    assert result.ok
+    assert world.parent("thing") == "crate"
+    assert world.axis_values("crate")["open"] == "open"
+
+
+def test_w3_may_open_another_closed_container_while_inside_one():
+    world = make_world()
+    place(world, "alice", "crate")
+    place(world, "open_box", "house")
+    assert world.set_axis("open_box", "closed").ok
+    assert world.move("thing", "alice").ok
+
+    result = world.move("thing", "open_box", by="alice")
+
+    assert result.ok
+    assert world.parent("thing") == "open_box"
+    assert world.axis_values("crate")["open"] == "closed"
+    assert world.axis_values("open_box")["open"] == "open"
+
+
+def test_w3_may_open_when_the_mover_moves_itself():
+    world = make_world()
+    place(world, "alice", "crate")
+
+    result = world.move("alice", "house", by="alice")
+
+    assert result.ok
+    assert world.parent("alice") == "house"
+    assert world.axis_values("crate")["open"] == "open"
+
+
+def test_w3_may_open_without_a_mover():
+    world = make_world()
+    place(world, "alice", "crate")
+    assert world.move("thing", "alice").ok
+
+    result = world.move("thing", "crate")
+
+    assert result.ok
+    assert world.parent("thing") == "crate"
+    assert world.axis_values("crate")["open"] == "open"
+
+
+def test_w3_must_not_reach_inside_a_missing_container():
+    world = make_world()
+    place(world, "thing", "open_box")
+    assert world.set_status("open_box", "missing").ok
+    assert world.move("open_box", "house").ok
+    assert world.can_reach("alice", "thing").ok is False
+
+
+def test_w3_must_not_reach_inside_a_missing_outer_container():
+    world = make_world()
+    assert world.set_axis("crate", "open").ok
+    place(world, "open_box", "crate")
+    place(world, "thing", "open_box")
+    assert world.set_status("crate", "missing").ok
+    assert world.move("crate", "house").ok
+    assert world.can_reach("alice", "thing").ok is False
+
+
+def test_w3_must_not_reach_what_a_missing_person_holds():
+    world = make_world()
+    assert world.move("thing", "bob").ok
+    assert world.set_status("bob", "missing").ok
+    assert world.move("bob", "house").ok
+    assert world.can_reach("alice", "thing").ok is False
+
+
+def test_w3_must_not_open_a_missing_container():
+    world = make_world()
+    place(world, "thing", "crate")
+    assert world.set_status("crate", "missing").ok
+    assert world.move("crate", "house").ok
+    assert world.containers_to_open("alice", "thing") is None
+
+
+def test_w3_may_reach_inside_a_destroyed_container():
+    world = make_world()
+    place(world, "thing", "open_box")
+    assert world.set_status("open_box", "destroyed").ok
+    assert world.can_reach("alice", "thing").ok
+
+
+def test_w3_may_reach_held_while_the_actor_is_missing():
+    world = make_world()
+    assert world.move("thing", "alice").ok
+    assert world.set_status("alice", "missing").ok
+    assert world.move("alice", "house").ok
+    assert world.can_reach("alice", "thing").ok
+
+
+def test_axis_for_value_may_match_a_pole_or_alias_in_any_case():
+    world = make_world()
+    world.schema.entities["thing"].axes = ({"name": "mood", "poles": ("Calm", "Alert"), "aliases": {"ready": "Alert"}},)
+    assert world.axis_for_value("thing", "cAlM") == ("mood", "Calm")
+    assert world.axis_for_value("thing", "READY") == ("mood", "Alert")
+
+
+def test_axis_for_value_may_ignore_surrounding_space():
+    world = make_world()
+    world.schema.entities["thing"].axes = ({"name": "mood", "poles": ("calm", "alert"), "aliases": {}},)
+    assert world.axis_for_value("thing", "  alert  ") == ("mood", "alert")
+
+
+def test_axis_for_value_must_not_match_an_undeclared_value():
+    world = make_world()
+    world.schema.entities["crate"].axes = ({"name": "open", "poles": ("open", "closed"), "aliases": {"ajar": "open"}},)
+    assert world.axis_for_value("crate", "shut") is None
+
+
+def test_axis_for_value_must_not_match_an_unknown_entity_or_non_text():
+    world = make_world()
+    assert world.axis_for_value("unknown", "open") is None
+    assert world.axis_for_value("crate", 42) is None
+
+
+def test_move_openings_may_be_empty_when_nothing_is_closed():
+    world = make_world()
+    assert world.containers_to_open_for_move("alice", "thing", "house") == ()
+
+
+def test_move_openings_may_add_a_closed_destination_last():
+    world = make_world()
+    assert world.move("thing", "alice").ok
+    assert world.containers_to_open_for_move("alice", "thing", "crate") == ("crate",)
+
+
+def test_move_openings_may_list_outer_first_across_both_ends():
+    world = make_world()
+    place(world, "open_box", "crate")
+    assert world.set_axis("open_box", "closed").ok
+    place(world, "thing", "crate")
+    assert world.containers_to_open_for_move("alice", "thing", "open_box") == ("crate", "open_box")
+
+
+def test_move_openings_must_not_include_a_destination_for_a_thing_going_under_it():
+    world = make_world()
+    assert world.move("thing", "alice").ok
+    assert world.containers_to_open_for_move("alice", "thing", "crate", under=True) == ()
+
+
+def test_move_openings_must_not_include_a_closed_destination_the_actor_is_inside():
+    world = make_world()
+    place(world, "alice", "crate")
+    assert world.move("thing", "alice").ok
+    assert world.containers_to_open_for_move("alice", "thing", "crate") == ()
+
+
+def test_move_openings_must_not_include_an_open_or_unopenable_destination():
+    world = make_world()
+    assert world.move("thing", "alice").ok
+    assert world.containers_to_open_for_move("alice", "thing", "open_box") == ()
+    assert world.containers_to_open_for_move("alice", "thing", "plain_box") == ()
+
+
+def test_move_openings_must_not_answer_when_the_thing_is_blocked():
+    world = make_world()
+    place(world, "alice", "crate")
+    assert world.set_axis("open_box", "closed").ok
+    place(world, "thing", "open_box")
+    assert world.containers_to_open_for_move("alice", "thing", "crate") is None
+
+
+def test_move_openings_must_not_answer_when_the_destination_is_blocked():
+    world = make_world()
+    place(world, "thing", "alice")
+    assert world.containers_to_open("alice", "thing") is not None
+    assert world.containers_to_open("alice", "other") is None
+    assert world.containers_to_open_for_move("alice", "thing", "other") is None
+
+
+def test_move_openings_must_not_list_a_container_twice():
+    world = make_world()
+    place(world, "thing", "crate")
+    assert world.containers_to_open_for_move("alice", "thing", "crate") == ("crate",)
+
+
+def test_move_openings_must_not_change_the_world():
+    world = make_world()
+    assert world.move("thing", "alice").ok
+    before = world.export_state()
+    assert world.containers_to_open_for_move("alice", "thing", "crate") == ("crate",)
+    assert world.export_state() == before
+    assert world.axis_values("crate")["open"] == "closed"
+
+
+def test_move_openings_may_include_a_closed_destination_the_actor_is_only_under():
+    world = make_world()
+    place(world, "alice", "crate", under=True)
+    assert world.move("thing", "alice").ok
+    assert world.containers_to_open_for_move("alice", "thing", "crate") == ("crate",)

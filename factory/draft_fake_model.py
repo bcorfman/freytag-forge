@@ -1,0 +1,31 @@
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from storygame.runtime.draft_turn import DraftRequest, DraftTransportError
+
+
+class FakeModel:
+    def __init__(self, calls: list[dict[str, Any]]) -> None:
+        self.calls = calls
+        self.log: list[dict[str, Any]] = []
+        self.requests: list[DraftRequest] = []
+
+    def __call__(self, request: DraftRequest) -> str:
+        self.requests.append(request)
+        index = len(self.log)
+        if index >= len(self.calls):
+            raise AssertionError("fake model called after the case entries")
+        entry = self.calls[index]
+        expected_kind = entry.get("kind")
+        if expected_kind not in {request.kind, "error"} or entry.get("piece") != request.piece:
+            raise AssertionError("fake model request does not match the next case entry")
+        if entry["kind"] == "error":
+            self.log.append({"kind": request.kind, "piece": request.piece, "usable": False})
+            raise DraftTransportError(entry.get("error", "transport failure"))
+        raw = entry.get("raw")
+        if raw is None:
+            raw = json.dumps(entry["reply"])
+        self.log.append({"kind": request.kind, "piece": request.piece, "usable": "reply" in entry})
+        return raw
