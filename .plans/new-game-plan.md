@@ -284,13 +284,13 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**Paused again by the owner on 2026-11-28** ("stop after you write the rules and the Ringer task is complete"). All of step 2 is approved. Groups and opening are committed (`b9a08862`) and the pacing rules are adopted. **One Ringer task is still running: round 10**, the missing must-not tests. Nothing else is to be started. Nothing is pushed. **To resume, start at [Step 2: where to resume](#step-2-where-to-resume).**
+**Paused again by the owner on 2026-11-28** ("stop after you write the rules and the Ringer task is complete"). All of step 2 is approved. Groups and opening (`b9a08862`), the pacing rules (`c9137f52`) and the missing must-not tests (`25e304e5`) are committed. **No build is running.** Nothing is pushed. **To resume, start at [Step 2: where to resume](#step-2-where-to-resume): next are E2 and E10.**
 
 | Item | State |
 |---|---|
 | Fun design, contract, evaluation, test-first ladder, 32 examples, 16 spoiled results, 6 old-format replies | written; contract **frozen** |
 | Protected list (warns before harm by the player character; Michelle first) | designed; **not built**, and not yet in the story |
-| E1 reply parsing | **proven**: `storygame/runtime/draft_reply.py` |
+| E1 reply parsing | **proven**, every must-not rule tested since round 10: `storygame/runtime/draft_reply.py` |
 | E0 turn record | **proven**: the seven kinds of nested entry are named fields that refuse unknown keys and position-only forms |
 | E14 scorer, first slice | **proven**: `factory/draft_scorer.py`, seven spoiled results. E14 as a whole is complete only after E12 |
 | W1, W2, W3, W4, W9 World rungs, and the part of W8 that W4 needs | **proven**, with every must-not rule tested ([build record](#world-rung-build)) |
@@ -381,7 +381,7 @@ Local commits as pieces are proven are needed, because each build starts from th
 **Done since that approval:**
 - The three rulings are dated notes in the contract. The engine publishing one plain line of its own for each container it opens is my choice there; tell the owner.
 - **Pacing rules: adopted** (2026-11-28). I checked the review's claims against the story files, the splitter, the engine and the recorded Stage 7 run. All held but one (there are four rising-action scenes, not five). A second read-only Opus review ruled on what I would change: rising-action first pressure stays at turn 3; there is no second nudge at the stall limit; promises carry across scene changes and can lapse; and finding 10 could not be built as written ([the rulings](outcome-prototype/pacing-review.md#follow-up-and-adoption)). The current rules are in [fun.md](outcome-prototype/fun.md) §4, §5 and §7. Nothing is measured in play.
-- **Audit of E0, E1 and the scorer's first slice:** I switched off one must-not rule at a time. **Only 72 of 161 rules had a repository test that failed; 89 had none.** The code obeyed them, but under [ladder rule 1](outcome-prototype/tdd.md#the-rule-for-every-rung) those three were not fully proven. It also found **one bug in E1**: the parser refused the whole reply for an empty, over-long or non-text `points_to`, which the contract says is not a parsing failure. Round 10 adds the tests and fixes the bug ([manifest](../scripts/ringer/draft-turn/build_round10_manifest.py)). Stand-ins: `~/dev/ringer-work/draft-turn-bridge/grader/audit/`.
+- **Audit of E0, E1 and the scorer's first slice:** I switched off one must-not rule at a time. **Only 72 of 161 rules had a repository test that failed; 89 had none.** The code obeyed them, but under [ladder rule 1](outcome-prototype/tdd.md#the-rule-for-every-rung) those three were not fully proven. It also found **one bug in E1**: the parser refused the whole reply for an empty, over-long or non-text `points_to`, which the contract says is not a parsing failure. **Round 10 added the tests and fixed the bug** (`25e304e5`; [manifest](../scripts/ringer/draft-turn/build_round10_manifest.py)): all 161 rules now have a test that fails on its assertion. Ringer recorded it as **failed** after two attempts. The one rule left over was my check's fault: its stand-in for the invented thing's role only let through two particular values, and the worker had fairly tested a third. I made the stand-in switch the whole rule off and reran the full check on the worker's unchanged files: it passed. The final tree passes the full suite (5735 passed, 26 skipped), the 229 Worldkeeper tests and ruff. Stand-ins: `~/dev/ringer-work/draft-turn-bridge/grader/audit/`.
 - **Groups and opening: proven** (`b9a08862`; round 9, one Codex Luna task, passed on attempt 1, 59k tokens against 60 to 100k, about 5 minutes). A group can reach but never holds. `World.containers_to_open(actor, target)` returns the closed containers to open, outermost first; `()` if already in reach; `None` if anything else blocks. Each of 18 may and must-not tests was seen to fail on its assertion; 229 Worldkeeper tests pass. The grader was run against a throwaway reference first ([manifest](../scripts/ringer/draft-turn/build_round9_manifest.py)). **Left alone:** `containers_to_open` repeats `can_reach`'s hidden, place and closed-container checks instead of sharing them. The two agree on random layouts but could drift: fold in a shared helper with the next World task.
 
 **Order of the rest, with estimates (Codex tokens):**
@@ -389,14 +389,14 @@ Local commits as pieces are proven are needed, because each build starts from th
 | Order | Work | Estimate | Actual |
 |---|---|---|---|
 | 1 | Groups and `containers_to_open` (World) | 60 to 100k | **59k**, done |
-| 1, alongside | Audit E0, E1 and E14's first slice: one stand-in per must-not rule against the existing tests, then a task for the gaps (and the E1 bug). E2 to E5 build on E0 and E1 | 40 to 80k | round 10 running |
+| 1, alongside | Audit E0, E1 and E14's first slice: one stand-in per must-not rule against the existing tests, then a task for the gaps (and the E1 bug). E2 to E5 build on E0 and E1 | 40 to 80k | **137k** (two attempts), done: over, because 89 rules were untested |
 | 2 | E2 name binding | 60 to 90k | |
 | 2, alongside | E10 pacing to the adopted [fun.md §4](outcome-prototype/fun.md) ([ladder row](outcome-prototype/tdd.md)); tests do not hard-code the bounds. The estimate predates the review's rule changes and is likely low: re-estimate before building | 80 to 130k | |
 | 3 | E3, **split into three tasks**: the transaction on a copy with private prose; names and changes, with reach and engine-added opens; the record and the [scorer state reader](outcome-prototype/scorer-world-state.md) | 150 to 300k | |
 | 4 | E4 fixed refusal; E5 discovery and near miss | 50 to 80k; 80 to 120k | |
 | 5 | E9 repair, fallback, call limit | 80 to 150k | |
 
-The owner was told 540 to 950k for everything but item 1's first line, and that I would stop and say so before going over.
+The owner was told 540 to 950k for everything but item 1's first line, and that I would stop and say so before going over. **Used so far against that total: 137k.** E10's line is likely low (above).
 
 **Settle in the specs, before building:**
 - **E3, closed destination:** `World.move` already opens a closed container that something is moved into or out of, for **any** mover and without saying so (probed 2026-11-28). `containers_to_open(actor, box)` is `()` when the closed box is itself the destination, so "put it in the box" passes reach and the box then opens silently: no `engine_added` mark, no published line, and no repair when someone else does it. E3 needs its own rule for a closed destination (and for a closed source), applied before it calls `move`.
