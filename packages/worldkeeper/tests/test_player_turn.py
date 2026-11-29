@@ -284,3 +284,156 @@ def test_w2_stays_shut_away_accepts_nested_containers_and_supporters():
     assert world.stays_shut_away("open_inner", before)
     assert world.stays_shut_away("plain_inner", before)
     assert world.stays_shut_away("supporter", before)
+
+
+def test_w1_player_turn_must_not_create_with_declared_alias():
+    world = make_world()
+    assert "P" in world.schema.entities["pat"].aliases
+    assert not world.is_hidden("pat")
+
+    assert_refusal_is_unchanged(
+        world, lambda: world.create("P", "room", player_turn=True), "that name is not available"
+    )
+
+
+def test_w1_player_turn_must_not_create_with_learned_alias():
+    world = make_world()
+    assert world.add_alias("key", "spark").ok
+    assert world.resolve("spark") == "key"
+    assert not world.is_hidden("key")
+
+    assert_refusal_is_unchanged(
+        world, lambda: world.create("spark", "room", player_turn=True), "that name is not available"
+    )
+
+
+def test_w1_default_create_must_not_change_existing_name_reason():
+    world = make_world()
+
+    assert_refusal_is_unchanged(world, lambda: world.create("key", "room"), "an entity already has that name")
+
+
+def test_w2_default_create_must_not_refuse_hidden_parent_or_hidden_parent_chain():
+    world = make_world()
+
+    assert world.create("beside hidden room", "hidden_room").ok
+    assert world.create("inside nested room", "nested_room").ok
+
+
+def test_w2_stays_shut_away_must_not_write_either_world():
+    later = make_world()
+    assert later.set_axis("box", "closed").ok
+    before = World(later.schema, later.backend.clone())
+    later_state = later.export_state()
+    before_state = before.export_state()
+
+    assert later.stays_shut_away("box", before)
+    assert later.export_state() == later_state
+    assert before.export_state() == before_state
+
+
+def test_w2_stays_shut_away_must_not_loop_on_parent_cycle():
+    schema = WorldSchema.from_data(
+        {
+            "entities": [
+                {"id": "room", "name": "Room", "kind": "area"},
+                {"id": "first", "name": "first", "kind": "container"},
+                {"id": "second", "name": "second", "kind": "container"},
+            ]
+        }
+    )
+    later = World(schema, MemoryBackend())
+    assert later.seed().ok
+    for world in (later, World(schema, later.backend.clone())):
+        world.backend.assert_fact(world._fact("wk_parent", "first", value="second"))
+        world.backend.assert_fact(world._fact("wk_parent", "second", value="first"))
+    before = World(schema, later.backend.clone())
+
+    assert later.stays_shut_away("first", before) is False
+
+
+def test_w8_import_must_not_accept_created_entity_without_kind():
+    world = make_world()
+    created = world.create("missing kind", "room")
+    assert created.ok
+    snapshot = world.export_state()
+    malformed = {
+        **snapshot,
+        "facts": [
+            fact for fact in snapshot["facts"] if not (fact["subject"] == created.id and fact["predicate"] == "wk_kind")
+        ],
+    }
+    before = world.export_state()
+
+    result = world.import_state(malformed)
+
+    assert not result.ok
+    assert world.export_state() == before
+
+
+def test_w8_import_must_not_accept_created_entity_with_unknown_kind():
+    world = make_world()
+    created = world.create("unknown kind", "room")
+    assert created.ok
+    snapshot = world.export_state()
+    malformed = {
+        **snapshot,
+        "facts": [
+            {**fact, "value": "not-a-kind"}
+            if fact["subject"] == created.id and fact["predicate"] == "wk_kind"
+            else fact
+            for fact in snapshot["facts"]
+        ],
+    }
+    before = world.export_state()
+
+    result = world.import_state(malformed)
+
+    assert not result.ok
+    assert world.export_state() == before
+
+
+def test_w8_import_must_not_accept_created_entity_with_valid_and_unknown_kinds():
+    world = make_world()
+    created = world.create("duplicate kind", "room")
+    assert created.ok
+    snapshot = world.export_state()
+    malformed = {
+        **snapshot,
+        "facts": snapshot["facts"]
+        + [{"predicate": "wk_kind", "subject": created.id, "object": None, "value": "not-a-kind"}],
+    }
+    before = world.export_state()
+
+    result = world.import_state(malformed)
+
+    assert not result.ok
+    assert world.export_state() == before
+
+
+def test_w8_import_must_not_accept_created_entity_with_empty_name():
+    world = make_world()
+    created = world.create("empty name", "room")
+    assert created.ok
+    snapshot = world.export_state()
+    malformed = {
+        **snapshot,
+        "facts": [
+            {**fact, "value": ""} if fact["subject"] == created.id and fact["predicate"] == "wk_name" else fact
+            for fact in snapshot["facts"]
+        ],
+    }
+    before = world.export_state()
+
+    result = world.import_state(malformed)
+
+    assert not result.ok
+    assert world.export_state() == before
+
+
+def test_w9_unavailable_ids_must_not_count_the_other_axis_pole():
+    world = make_world()
+    assert world.set_axis("box", "open").ok
+    assert any("closed" in axis["poles"] for axis in world.axis_definitions("box"))
+
+    assert "box" not in world.unavailable_ids({"box": "closed"})

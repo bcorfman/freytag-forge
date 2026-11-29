@@ -37,6 +37,8 @@ jobs:
         run: uv run python -m storygame.story_cli fmt --check
       - name: Scene-entry snapshots match the story source (fix with `entry_snapshots write`)
         run: uv run python -m storygame.runtime.entry_snapshots check
+      - name: Worldkeeper tests
+        run: uv run pytest -q packages/worldkeeper/tests
 
   test-shard:
     name: Test shard ${{ matrix.shard }}

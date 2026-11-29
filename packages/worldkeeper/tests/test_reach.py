@@ -1,0 +1,251 @@
+from worldkeeper import MemoryBackend, World, WorldSchema
+
+REASON = "that is out of reach"
+
+
+def make_world():
+    schema = WorldSchema.from_data(
+        {
+            "entities": [
+                {"id": "house", "name": "house", "kind": "area"},
+                {"id": "inner", "name": "inner", "kind": "area", "parent": "house"},
+                {"id": "other", "name": "other", "kind": "area"},
+                {"id": "alice", "name": "Alice", "kind": "character"},
+                {"id": "bob", "name": "Bob", "kind": "character"},
+                {"id": "vehicle", "name": "vehicle", "kind": "vehicle"},
+                {
+                    "id": "crate",
+                    "name": "crate",
+                    "kind": "container",
+                    "openable": True,
+                    "open": False,
+                    "enterable": True,
+                },
+                {"id": "open_box", "name": "open box", "kind": "container", "openable": True, "open": True},
+                {"id": "plain_box", "name": "plain box", "kind": "container"},
+                {"id": "shelf", "name": "shelf", "kind": "supporter"},
+                {"id": "hidden_box", "name": "hidden box", "kind": "container", "hidden": True},
+                {"id": "thing", "name": "thing", "kind": "thing"},
+            ]
+        }
+    )
+    world = World(schema, MemoryBackend())
+    assert world.seed().ok
+    for entity_id in ("alice", "bob", "vehicle", "crate", "open_box", "plain_box", "shelf", "thing"):
+        assert world.move(entity_id, "house").ok
+    assert world.place("hidden_box", "house").ok
+    return world
+
+
+def place(world, entity_id, parent_id, *, under=False):
+    assert world.place(entity_id, parent_id, under=under).ok
+
+
+def refused(world, actor_id, target_id):
+    result = world.can_reach(actor_id, target_id)
+    assert not result.ok
+    assert result.reason == REASON
+
+
+def test_w3_may_reach_held():
+    world = make_world()
+    assert world.move("thing", "alice").ok
+    assert world.can_reach("alice", "thing").ok
+
+
+def test_w3_may_reach_held_while_unplaced():
+    world = make_world()
+    assert world.set_unplaced("alice", "the road").ok
+    assert world.move("thing", "alice").ok
+    assert world.can_reach("alice", "thing").ok
+
+
+def test_w3_may_reach_same_place():
+    world = make_world()
+    assert world.can_reach("alice", "thing").ok
+
+
+def test_w3_may_reach_own_area():
+    world = make_world()
+    assert world.can_reach("alice", "house").ok
+
+
+def test_w3_may_reach_itself():
+    world = make_world()
+    assert world.can_reach("alice", "alice").ok
+
+
+def test_w3_may_reach_what_another_person_here_holds():
+    world = make_world()
+    assert world.move("thing", "bob").ok
+    assert world.can_reach("alice", "thing").ok
+
+
+def test_w3_may_reach_into_a_vehicle_from_outside():
+    world = make_world()
+    assert world.move("thing", "vehicle").ok
+    assert world.can_reach("alice", "thing").ok
+
+
+def test_w3_may_reach_out_of_a_vehicle():
+    world = make_world()
+    assert world.move("alice", "vehicle").ok
+    assert world.can_reach("alice", "thing").ok
+
+
+def test_w3_may_reach_into_an_open_container():
+    world = make_world()
+    place(world, "thing", "open_box")
+    assert world.can_reach("alice", "thing").ok
+
+
+def test_w3_may_reach_a_closed_container_itself():
+    world = make_world()
+    assert world.can_reach("alice", "crate").ok
+
+
+def test_w3_may_reach_the_closed_container_the_actor_is_in():
+    world = make_world()
+    place(world, "alice", "crate")
+    assert world.can_reach("alice", "crate").ok
+
+
+def test_w3_may_reach_inside_the_same_closed_container():
+    world = make_world()
+    place(world, "alice", "crate")
+    place(world, "thing", "crate")
+    assert world.can_reach("alice", "thing").ok
+
+
+def test_w3_may_reach_under_a_closed_container():
+    world = make_world()
+    place(world, "thing", "crate", under=True)
+    assert world.can_reach("alice", "thing").ok
+
+
+def test_w3_must_not_reach_an_unknown_id():
+    world = make_world()
+    refused(world, "alice", "unknown")
+    refused(world, "unknown", "thing")
+
+
+def test_w3_must_not_reach_a_far_thing():
+    world = make_world()
+    assert world.move("thing", "other").ok
+    refused(world, "alice", "thing")
+
+
+def test_w3_must_not_reach_a_thing_held_far_away():
+    world = make_world()
+    assert world.move("bob", "other").ok and world.move("thing", "bob").ok
+    refused(world, "alice", "thing")
+
+
+def test_w3_must_not_reach_into_an_inner_area():
+    world = make_world()
+    assert world.move("thing", "inner").ok
+    refused(world, "alice", "thing")
+
+
+def test_w3_must_not_reach_into_an_outer_area():
+    world = make_world()
+    assert world.move("alice", "inner").ok
+    refused(world, "alice", "thing")
+
+
+def test_w3_must_not_reach_another_area():
+    world = make_world()
+    refused(world, "alice", "other")
+
+
+def test_w3_must_not_reach_an_unplaced_thing():
+    world = make_world()
+    assert world.set_unplaced("thing", "somewhere").ok
+    refused(world, "alice", "thing")
+
+
+def test_w3_must_not_reach_a_hidden_thing():
+    world = make_world()
+    assert world.is_hidden("hidden_box")
+    refused(world, "alice", "hidden_box")
+
+
+def test_w3_must_not_reach_inside_something_hidden():
+    world = make_world()
+    place(world, "thing", "hidden_box")
+    refused(world, "alice", "thing")
+
+
+def test_w3_must_not_reach_a_missing_thing():
+    world = make_world()
+    assert world.set_status("thing", "missing").ok
+    refused(world, "alice", "thing")
+
+
+def test_w3_must_not_reach_a_shut_in_thing():
+    world = make_world()
+    place(world, "thing", "crate")
+    refused(world, "alice", "thing")
+
+
+def test_w3_must_not_reach_a_nested_shut_in_thing():
+    world = make_world()
+    place(world, "open_box", "crate")
+    place(world, "thing", "open_box")
+    refused(world, "alice", "thing")
+
+
+def test_w3_must_not_reach_a_shut_in_thing_it_holds():
+    world = make_world()
+    assert world.move("crate", "alice").ok
+    place(world, "thing", "crate")
+    refused(world, "alice", "thing")
+
+
+def test_w3_must_not_reach_out_of_a_closed_container():
+    world = make_world()
+    place(world, "alice", "crate")
+    refused(world, "alice", "thing")
+
+
+def test_w3_must_not_reach_the_outer_container_through_a_closed_inner_one():
+    world = make_world()
+    place(world, "crate", "open_box")
+    place(world, "alice", "crate")
+    assert world.set_axis("open_box", "closed").ok
+
+    assert world.can_reach("alice", "crate").ok
+    refused(world, "alice", "open_box")
+
+    assert world.set_axis("crate", "open").ok
+    assert world.can_reach("alice", "open_box").ok
+
+
+def test_w3_must_not_reach_with_a_non_character():
+    world = make_world()
+    refused(world, "vehicle", "thing")
+    refused(world, "vehicle", "vehicle")
+
+
+def test_w3_must_not_reach_between_two_unplaced():
+    world = make_world()
+    assert world.set_unplaced("alice", "the road").ok
+    assert world.set_unplaced("thing", "somewhere else").ok
+    refused(world, "alice", "thing")
+
+
+def test_w3_must_not_write():
+    world = make_world()
+    before = world.export_state()
+    world.can_reach("alice", "unknown")
+    world.can_reach("alice", "thing")
+    assert world.export_state() == before
+
+
+def test_w3_must_not_tell_the_cause():
+    world = make_world()
+    hidden = world.can_reach("alice", "hidden_box")
+    assert world.move("thing", "other").ok
+    far = world.can_reach("alice", "thing")
+    assert not hidden.ok and not far.ok
+    assert hidden.reason == far.reason == REASON
