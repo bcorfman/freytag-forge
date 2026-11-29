@@ -550,6 +550,8 @@ Round 27's check must be run both ways before launch: pass on a throwaway versio
 
 Largest left (untried): the prompt-snapshot round trip, 74 s under the full run (18 capture subprocesses); the CLI beat-position test over every scene, 47 s; `audit_budget` determinism, 24 s. **Neither fix is built or approved.**
 
+**Two gaps the travel design reported, both confirmed by an offline probe (2026-11-29).** (1) Sub-areas of the player's own area do not bind (for example the holding block from the detention level), while the area above does. It follows the "known to the player" rule I chose for E2, so the rule has the gap; travel (TR1) needs it closed. (2) A recorded companion follows the player into the truck's only seat, leaving both in it: a `World` defect for travel's `World` step (TW). Neither step is approved. The cause of about 100 s of full-run wall time beyond evenly shared test time is unknown; collection takes about 6 s.
+
 **Open:** travel is refused (`travel_not_built`) and no rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9.
 
 **Cap raised to 3 million (owner, 2026-11-29: "raise the cap to 3M").** About 1.767 million used, **1.233 million left**. As before, it covers all of step 2 and the Scene 1A story work. My E3 stop is unchanged (about 1.99 million in all, 220k left), since the message did not mention it.
