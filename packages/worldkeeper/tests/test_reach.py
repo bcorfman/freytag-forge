@@ -385,3 +385,100 @@ def test_w3_must_not_write_when_asked_what_to_open():
     before = world.export_state()
     assert world.containers_to_open("alice", "thing") == ("crate",)
     assert world.export_state() == before
+
+
+def test_w3_must_not_open_a_closed_destination_the_mover_is_inside():
+    world = make_world()
+    place(world, "alice", "crate")
+    assert world.move("thing", "alice").ok
+
+    result = world.move("thing", "crate", by="alice")
+
+    assert result.ok
+    assert world.parent("thing") == "crate"
+    assert world.axis_values("crate")["open"] == "closed"
+
+
+def test_w3_must_not_open_a_closed_source_the_mover_is_inside():
+    world = make_world()
+    place(world, "alice", "crate")
+    place(world, "thing", "crate")
+
+    result = world.move("thing", "house", by="alice")
+
+    assert result.ok
+    assert world.parent("thing") == "house"
+    assert world.axis_values("crate")["open"] == "closed"
+
+
+def test_w3_must_not_open_an_outer_closed_container_the_mover_is_inside():
+    world = make_world()
+    place(world, "vehicle", "crate")
+    place(world, "alice", "vehicle")
+    assert world.move("thing", "alice").ok
+
+    result = world.move("thing", "crate", by="alice")
+
+    assert result.ok
+    assert world.parent("thing") == "crate"
+    assert world.axis_values("crate")["open"] == "closed"
+
+
+def test_w3_must_not_move_for_an_unknown_mover():
+    world = make_world()
+    before = world.parent("thing")
+
+    result = world.move("thing", "crate", by="unknown")
+
+    assert not result.ok
+    assert result.reason == "unknown entity"
+    assert world.parent("thing") == before
+
+
+def test_w3_may_open_a_closed_destination_the_mover_is_outside():
+    world = make_world()
+    assert world.move("thing", "alice").ok
+
+    result = world.move("thing", "crate", by="alice")
+
+    assert result.ok
+    assert world.parent("thing") == "crate"
+    assert world.axis_values("crate")["open"] == "open"
+
+
+def test_w3_may_open_another_closed_container_while_inside_one():
+    world = make_world()
+    place(world, "alice", "crate")
+    place(world, "open_box", "house")
+    assert world.set_axis("open_box", "closed").ok
+    assert world.move("thing", "alice").ok
+
+    result = world.move("thing", "open_box", by="alice")
+
+    assert result.ok
+    assert world.parent("thing") == "open_box"
+    assert world.axis_values("crate")["open"] == "closed"
+    assert world.axis_values("open_box")["open"] == "open"
+
+
+def test_w3_may_open_when_the_mover_moves_itself():
+    world = make_world()
+    place(world, "alice", "crate")
+
+    result = world.move("alice", "house", by="alice")
+
+    assert result.ok
+    assert world.parent("alice") == "house"
+    assert world.axis_values("crate")["open"] == "open"
+
+
+def test_w3_may_open_without_a_mover():
+    world = make_world()
+    place(world, "alice", "crate")
+    assert world.move("thing", "alice").ok
+
+    result = world.move("thing", "crate")
+
+    assert result.ok
+    assert world.parent("thing") == "crate"
+    assert world.axis_values("crate")["open"] == "open"
