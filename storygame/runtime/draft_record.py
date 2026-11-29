@@ -39,6 +39,16 @@ class _Change(_RecordModel):
     to: str | None = None
     value: str | None = None
     under: bool = False
+    axis: str | None = None
+    previous: str | None = None
+    previous_under: bool = False
+
+
+class _Commitment(_RecordModel):
+    kind: Literal["promise", "relationship"]
+    by: str
+    to: str | None = None
+    about: list[str]
 
 
 class _Cue(_RecordModel):
@@ -142,6 +152,9 @@ class PieceRecord(_RecordModel):
     transition_cause: Literal["none", "earned", "play", "forced", "timer"] = "none"
     text: str = ""
     matched_candidate: str | None = None
+    about_ids: list[str] = []
+    commitments: list[_Commitment] = []
+    objective_changed: bool = False
 
     raw_replies: list[str] = []
     parsed_reply: dict[str, Any] | None = None
