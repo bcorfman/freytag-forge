@@ -6,11 +6,11 @@ Status (2026-11-28): **stopped on the owner's word**; the new budget cap is appr
 |---|---|
 | E1 reply parsing | **proven** (`storygame/runtime/draft_reply.py`); 36 of its first 38 tests are in the failing run saved before the code; 2 rows changed during the retry, and were checked afterwards: all 38 fail against an accept-all stand-in. Every must-not rule has since been tested, and an invalid `points_to` no longer refuses a reply |
 | E0 turn record | **proven** (`storygame/runtime/draft_record.py`): nested entries are named and refuse unknown keys and position-only forms. A cue needs only the ids its kind uses. The fields E10a added are tested too since round 15 (14 rules, each shown to fail a test when switched off) |
-| E14 scorer, first bad examples | **first slice proven** (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14, each paired with an unspoiled result). E14 as a whole is complete only after E12 ([plan](../new-game-plan.md#resume-here)) |
-| W1 to W4, W9 | **proven**, every must-not rule tested ([build record](../new-game-plan.md#world-rung-build)) |
+| E14 scorer, first bad examples | **first slice proven** (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14, each paired with an unspoiled result). E14 as a whole is complete only after E12 ([plan](../new-game-plan/first-slice-proof.md)) |
+| W1 to W4, W9 | **proven**, every must-not rule tested ([build record](../new-game-plan/world-rung-build.md#world-rung-build)) |
 | W8 | **part proven**: import accepts a created thing after W4. The round trip after W5 to W7 waits for them |
-| E2 name binding | **proven** at the binder level ([build record](../new-game-plan.md#e2-and-e10a-build)); T04 and T05 end to end wait for E3, E6 and E9 |
-| E10a pacing counters | **proven** ([build record](../new-game-plan.md#e2-and-e10a-build)) |
+| E2 name binding | **proven** at the binder level ([build record](../new-game-plan/e2-e10a-build.md#e2-and-e10a-build)); T04 and T05 end to end wait for E3, E6 and E9 |
+| E10a pacing counters | **proven** ([build record](../new-game-plan/e2-e10a-build.md#e2-and-e10a-build)) |
 | All other rungs, E10b included | not started |
 
 Details: [the plan's Resume here](../new-game-plan.md#resume-here). Source: [new-game-plan.md](../new-game-plan.md).
