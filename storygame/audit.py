@@ -20,6 +20,8 @@ from typing import Any
 
 import yaml
 
+from storygame import fast_yaml
+
 _WORD = re.compile(r"[A-Za-z][A-Za-z'-]{2,}")
 _STOPWORDS = set(  # noqa: SIM905
     """  # noqa: SIM905
@@ -146,7 +148,7 @@ _DELIVERY_STOPWORDS = {
 
 
 def _read_yaml(path: Path) -> dict[str, Any]:
-    value = yaml.safe_load(path.read_text(encoding="utf-8"))
+    value = fast_yaml.load(path.read_text(encoding="utf-8"), str(path))
     return value if isinstance(value, dict) else {}
 
 
@@ -228,7 +230,7 @@ def _scene_item_placements(body: str) -> dict[str, Any]:
     front_matter = re.search(r"^---\s*$\n(.*?)^---\s*$", body, re.MULTILINE | re.DOTALL)
     if not front_matter:
         return {}
-    metadata = yaml.safe_load(front_matter.group(1))
+    metadata = fast_yaml.load(front_matter.group(1))
     placements = metadata.get("item_placements", {}) if isinstance(metadata, dict) else {}
     return placements if isinstance(placements, dict) else {}
 

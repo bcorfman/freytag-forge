@@ -10,11 +10,35 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from storygame.story_source.lookup import story_text
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 CUE_TEXT = (
-    "Claire's initials, CJD, are newly carved into a drawer of Josephine's workstation. Claire did not carve them."
+    "Claire's initials, CJD, are newly carved into a drawer of Josephine's workstation. Claire did not carve them. "
+    "In college they left notes for each other under desk drawers."
 )
+JOSEPHINE_KNEW_SENTENCE = "Josephine always knew where Claire would look."
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        "claim:k_sl_1a_b_r0.text",
+        "claim:k_sl_1a_b_r0w.text",
+    ],
+)
+def test_1a_josephine_codes_reach_the_player(address: str) -> None:
+    assert JOSEPHINE_KNEW_SENTENCE in story_text(address, package=PACKAGE)
+    assert (
+        "Josephine titled the folders after their old dorm, so only Claire would read them as a message."
+        in story_text("claim:k_sl_1a_b_r1.text", package=PACKAGE)
+    )
+
+
+def test_1a_handoff_does_not_repeat_the_card_find() -> None:
+    assert JOSEPHINE_KNEW_SENTENCE not in story_text(
+        "delivery:continuity_initiative_known.fallback_text", package=PACKAGE
+    )
 
 
 def _projected_handoff(player_input: str):

@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from io import StringIO
 from pathlib import Path
 from typing import Any
 
 import yaml
+
+from storygame import fast_yaml
 
 from .diagnostics import Diagnostic
 
@@ -21,8 +24,8 @@ class _DuplicateKey:
     repeated_line: int
 
 
-class _TrackingLoader(yaml.SafeLoader):
-    """SafeLoader variant that converts nodes while recording source positions."""
+class _TrackingLoaderMixin:
+    """Loader mixin that converts nodes while recording source positions."""
 
     def __init__(self, stream: Any) -> None:
         super().__init__(stream)
@@ -76,6 +79,10 @@ class _TrackingLoader(yaml.SafeLoader):
         return self.construct_object(node, deep=True)
 
 
+class _TrackingLoader(_TrackingLoaderMixin, yaml.CSafeLoader):
+    """CSafeLoader variant that converts nodes while recording source positions."""
+
+
 @dataclass
 class SourceTree:
     """Parsed source files and their line locations."""
@@ -122,11 +129,14 @@ def read_source_tree(root: Path) -> tuple[SourceTree, list[Diagnostic]]:
     diagnostics: list[Diagnostic] = []
     for path in sorted(root.rglob("*.yaml")):
         relative = path.relative_to(root).as_posix()
-        loader: _TrackingLoader | None = None
+        loader: _TrackingLoaderMixin | None = None
         try:
-            with path.open(encoding="utf-8") as stream:
-                loader = _TrackingLoader(stream)
-                files[relative] = loader.get_single_data()
+            text = path.read_text(encoding="utf-8")
+            fast_yaml.check(text, str(path))
+            stream = StringIO(text)
+            stream.name = str(path)
+            loader = _TrackingLoader(stream)
+            files[relative] = loader.get_single_data()
             lines[relative] = loader.lines
             diagnostics.extend(
                 Diagnostic(

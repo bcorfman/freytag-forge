@@ -59,6 +59,9 @@ def test_all_record_fields_exist_and_round_trip_strictly():
         "text",
         "ending_latched",
         "matched_candidate",
+        "about_ids",
+        "commitments",
+        "objective_changed",
         "raw_replies",
         "parsed_reply",
         "refusals",
@@ -117,6 +120,19 @@ def test_unknown_keys_are_forbidden():
 
 
 @pytest.mark.parametrize(
+    "change",
+    [
+        {"op": "move", "thing": "t", "by": "b", "engine_added": True},
+        {"op": "state", "thing": "t", "by": "b", "value": "closed", "engine_added": True},
+        {"op": "status", "thing": "t", "by": "b", "value": "destroyed", "engine_added": True},
+        {"op": "state", "thing": "t", "by": "b", "value": "open", "engine_added": "true"},
+    ],
+)
+def test_engine_added_is_strict_and_only_open_state(change):
+    expect_invalid(changes=[change])
+
+
+@pytest.mark.parametrize(
     ("overrides", "reason"),
     [
         ({"stop": None, "outcome": "rejected"}, "free records must commit"),
@@ -164,6 +180,14 @@ def test_nested_records_and_collection_items_are_strict_and_extra_forbidden():
     )
 
 
+def test_refusal_fields_are_a_strict_list_of_strings():
+    assert PieceRecord(**base(refusals=[{"step": 5, "code": "bad", "fields": ["clarify"]}])).refusals[0].fields == [
+        "clarify"
+    ]
+    expect_invalid(refusals=[{"step": 5, "code": "bad", "fields": ("clarify",)}])
+    expect_invalid(refusals=[{"step": 5, "code": "bad", "fields": [1]}])
+
+
 @pytest.mark.parametrize(
     ("field", "entry", "entry_with_extra", "positional", "readback"),
     [
@@ -193,7 +217,17 @@ def test_nested_records_and_collection_items_are_strict_and_extra_forbidden():
             {"op": "set", "thing": "t", "by": "b"},
             {"op": "set", "thing": "t", "by": "b", "extra": True},
             ("set", "t", "b", None, None, False),
-            {"op": "set", "thing": "t", "by": "b", "to": None, "value": None, "under": False},
+            {
+                "op": "set",
+                "thing": "t",
+                "by": "b",
+                "to": None,
+                "value": None,
+                "under": False,
+                "axis": None,
+                "previous": None,
+                "previous_under": False,
+            },
         ),
         (
             "cues",
@@ -612,3 +646,60 @@ def test_e0_must_not_accept_committed_facts_on_a_free_stop():
     valid = base(stop="clarification", outcome="noncommitted", turn_before=0, turn_after=0)
     assert PieceRecord(**valid)
     expect_invalid(**dict(valid, committed_facts=["fact"]))
+
+
+@pytest.mark.parametrize(
+    ("invalid", "valid"),
+    [
+        (
+            {"commitments": [{"kind": "other", "by": "actor", "to": None, "about": ["topic"]}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"by": "actor", "to": None, "about": ["topic"]}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"kind": "promise", "to": None, "about": ["topic"]}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"kind": "promise", "by": 1, "to": None, "about": ["topic"]}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"kind": "promise", "by": "actor", "to": 1, "about": ["topic"]}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": "topic"}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        (
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": [1]}]},
+            {"commitments": [{"kind": "promise", "by": "actor", "to": None, "about": ["topic"]}]},
+        ),
+        ({"about_ids": "id"}, {"about_ids": ["id"]}),
+        ({"about_ids": [1]}, {"about_ids": ["id"]}),
+        ({"objective_changed": "yes"}, {"objective_changed": True}),
+        (
+            {"changes": [{"op": "set", "thing": "thing", "by": "actor", "previous_under": "yes"}]},
+            {"changes": [{"op": "set", "thing": "thing", "by": "actor", "previous_under": False}]},
+        ),
+        (
+            {"changes": [{"op": "set", "thing": "thing", "by": "actor", "axis": 1}]},
+            {"changes": [{"op": "set", "thing": "thing", "by": "actor", "axis": None}]},
+        ),
+        (
+            {"changes": [{"op": "set", "thing": "thing", "by": "actor", "previous": 1}]},
+            {"changes": [{"op": "set", "thing": "thing", "by": "actor", "previous": None}]},
+        ),
+    ],
+)
+def test_e0_must_not_accept_invalid_commitment_about_or_change_fields(invalid, valid):
+    expect_invalid(**invalid)
+    assert PieceRecord(**base(**valid))

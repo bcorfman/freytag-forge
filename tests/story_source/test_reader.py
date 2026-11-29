@@ -2,6 +2,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
+from storygame import fast_yaml
 from tests.story_source.helpers import copy_fixture, require_story_source
 
 
@@ -43,6 +46,94 @@ def test_duplicate_key_is_reported_with_lines(tmp_path: Path) -> None:
     assert "intent" in diagnostic.message
     assert "line" in diagnostic.message
     assert str(duplicate_line) in diagnostic.message
+
+
+def test_broken_yaml_reports_libyaml_syntax_error_with_file_and_line(tmp_path: Path) -> None:
+    story_source = require_story_source()
+    root = tmp_path / "source"
+    root.mkdir()
+    (root / "broken.yaml").write_text("a: b: c", encoding="utf-8")
+
+    _, diagnostics = story_source.read_source_tree(root)
+
+    assert len(diagnostics) == 1
+    assert diagnostics[0].name == "L1.syntax"
+    assert "mapping values are not allowed in this context" in diagnostics[0].message
+    assert "broken.yaml" in diagnostics[0].message
+    assert "line 1" in diagnostics[0].message
+
+
+@pytest.mark.parametrize(
+    ("name", "text"),
+    [
+        ("tab.yaml", 'value: "a\tb"\n'),
+        ("bom.yaml", 'value: "a\ufeffb"\n'),
+        ("tag.yaml", "value: !!str bar\n"),
+        ("marker.yaml", "---\nvalue: one\n"),
+        ("scalar.yaml", "value: |#comment\n  text\n"),
+    ],
+)
+def test_forbidden_fast_yaml_constructs_are_syntax_diagnostics(tmp_path: Path, name: str, text: str) -> None:
+    story_source = require_story_source()
+    root = tmp_path / "source"
+    root.mkdir()
+    (root / name).write_text(text, encoding="utf-8")
+
+    _, diagnostics = story_source.read_source_tree(root)
+
+    assert [diagnostic.name for diagnostic in diagnostics] == ["L1.syntax"]
+
+
+def test_allowed_text_and_yaml_features_are_accepted(tmp_path: Path) -> None:
+    story_source = require_story_source()
+    root = tmp_path / "source"
+    root.mkdir()
+    path = root / "allowed.yaml"
+    path.write_text(
+        'title: Café\nquestion: [Who?]\nshout: Stop!\npipe: "a|b"\n'
+        "original: &answer yes\nalias: *answer\nprose: |\n  A normal block scalar.\n",
+        encoding="utf-8",
+    )
+
+    tree, diagnostics = story_source.read_source_tree(root)
+
+    assert diagnostics == []
+    assert tree.files["allowed.yaml"]["alias"] is True
+
+
+def test_ruamel_writer_output_with_special_strings_round_trips(tmp_path: Path) -> None:
+    from storygame.story_source.yamlio import dumps_document
+
+    document = {"tab": "a\tb", "bom": "a\ufeffb", "bang": "!"}
+    text = dumps_document(document)
+
+    story_source = require_story_source()
+    root = tmp_path / "source"
+    root.mkdir()
+    (root / "written.yaml").write_text(text, encoding="utf-8")
+
+    tree, diagnostics = story_source.read_source_tree(root)
+
+    assert diagnostics == []
+    assert tree.files["written.yaml"] == document
+
+
+def test_check_calls_module_level_problem_finder(monkeypatch) -> None:
+    monkeypatch.setattr(fast_yaml, "find_problem", lambda text: (2, "independent test problem"))
+
+    with pytest.raises(fast_yaml.StoryYamlError, match="independent test problem"):
+        fast_yaml.check("valid: text\nvalid: text\nvalid: text\n", "test.yaml")
+
+
+def test_tab_after_scalar_is_a_syntax_diagnostic(tmp_path: Path) -> None:
+    story_source = require_story_source()
+    root = tmp_path / "source"
+    root.mkdir()
+    (root / "tab.yaml").write_text("- 3A\t\n", encoding="utf-8")
+
+    _, diagnostics = story_source.read_source_tree(root)
+
+    assert [diagnostic.name for diagnostic in diagnostics] == ["L1.syntax"]
 
 
 def test_yaml_syntax_error_is_a_diagnostic(tmp_path: Path) -> None:

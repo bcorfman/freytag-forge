@@ -4,7 +4,7 @@ Worked examples of [the contract](../contract.md), written before any code. They
 for the [test-first ladder](../tdd.md). **No engine exists, and the scorer's first slice has scored only fake
 records for six cases.** On
 2026-11-28 an offline script checked only this: each compound line splits as `pieces` says with the
-unchanged splitter ([script](../reconciliation-checks/check_examples.py)), each name in the Continuity Initiative drafts exists at entry or is introduced by
+unchanged splitter (script: [retired](../../../docs/retired-code.md)), each name in the Continuity Initiative drafts exists at entry or is introduced by
 an example, and each cited screen reply is on disk.
 
 | File | Content |

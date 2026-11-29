@@ -24,7 +24,7 @@ GLANCE = (
     "The kitchen was wrong at a glance. Josephine's chair lay tipped over at her workstation across the room, and her tablet "  # noqa: E501
     "and work bag were nowhere in sight. A mug sat on the workstation beside a stack of manuscript pages. The calendar and "  # noqa: E501
     "the lake photograph hung by the refrigerator, where they always had. Claire was too frantic to read any of it yet. "  # noqa: E501
-    "She called Josephine's name."
+    "She called for Josie."
 )
 
 
@@ -164,7 +164,9 @@ def test_the_drawer_hint_names_only_the_carving(monkeypatch) -> None:
         item for item in PACKAGE.deliveries if item.scene_id == "1A" and item.fact_id == "continuity_initiative_known"
     )
     assert delivery.cue_text == (
-        "Claire's initials, CJD, are newly carved into a drawer of Josephine's workstation. Claire did not carve them."
+        "Claire's initials, CJD, are newly carved into a drawer of "
+        "Josephine's workstation. Claire did not carve them. "
+        "In college they left notes for each other under desk drawers."
     )
     assert "gap" not in delivery.cue_text
     assert "lower edge" not in delivery.cue_text

@@ -14,6 +14,7 @@ from typing import Any
 
 import yaml
 
+from storygame import fast_yaml
 from storygame.story_cmds import discover
 
 _DEFAULT_STORY = "continuity-initiative"
@@ -75,8 +76,8 @@ def _require_source_root(story: str) -> Path | None:
 
 
 def _load_story_yaml(root: Path) -> dict[str, Any]:
-    with (root / "story.yaml").open(encoding="utf-8") as stream:
-        value = yaml.safe_load(stream)
+    path = root / "story.yaml"
+    value = fast_yaml.load(path.read_text(encoding="utf-8"), str(path))
     return value if isinstance(value, dict) else {}
 
 
@@ -139,8 +140,7 @@ def _source_references(root: Path, identifier: str) -> list[dict[str, str]]:
         file_references: list[dict[str, str]] = []
         references = file_references
         try:
-            with path.open(encoding="utf-8") as stream:
-                collect(yaml.safe_load(stream))
+            collect(fast_yaml.load(path.read_text(encoding="utf-8"), str(path)))
         except (OSError, yaml.YAMLError):
             continue
         for reference in file_references:
