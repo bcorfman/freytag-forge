@@ -284,7 +284,7 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**Paused again by the owner on 2026-11-28** ("stop after you write the rules and the Ringer task is complete"). All of step 2 is approved. Groups and opening (`b9a08862`), the pacing rules (`c9137f52`) and the missing must-not tests (`25e304e5`) are committed. **No build is running.** Nothing is pushed. **To resume, start at [Step 2: where to resume](#step-2-where-to-resume): next are E2 and E10.**
+**Paused again by the owner on 2026-11-28** ("stop after you write the rules and the Ringer task is complete"). All of step 2 is approved. Groups and opening (`b9a08862`), the pacing rules (`c9137f52`) and the missing must-not tests (`25e304e5`) are committed. **No build is running.** On the owner's word the branch was then pushed as a pull request to `main`. It also carries the earlier [phone and drawer fix](revised-phone-drawer-fix.md), which changes today's game and has not been tried with a live model. **To resume, start at [Step 2: where to resume](#step-2-where-to-resume): next are E2 and E10.**
 
 | Item | State |
 |---|---|
