@@ -20,8 +20,9 @@ branch that a row names, and merge it with a merge commit so the commits survive
 | The finished ChatGPT prompt that asked for the screen design | `.plans/chatgpt-outcome-screens-prompt.md` | `6f1725a8` | yes |
 | Manifests for rounds 24 and 25: names, changes and reach in the draft turn, and their tests | `scripts/ringer/draft-turn/` | `aa5265ef` | yes, on branch `draft-turn-step2` |
 | The `changes_not_built` stopgap and its test case, replaced by real changes | `storygame/runtime/draft_turn.py`, `tests/test_draft_turn.py` | `a1641e0c` | yes, on branch `draft-turn-step2` |
-| Manifests for rounds 26 and 26b: the missing-container fix, the axis and move-opening `World` methods, and the test that proves the blocked-destination rule | `scripts/ringer/draft-turn/` | `4f8cda73` | no (local, on branch `draft-turn-step2`) |
+| Manifests for rounds 26 and 26b: the missing-container fix, the axis and move-opening `World` methods, and the test that proves the blocked-destination rule | `scripts/ringer/draft-turn/` | `4f8cda73` | yes, on branch `draft-turn-step2` |
 | `_axis_for` and `_closed_destination`, replaced by `World.axis_for_value` and `World.containers_to_open_for_move` | `storygame/runtime/draft_changes.py` | `2c9b14e7` | yes, on branch `draft-turn-step2` |
+| Manifests for rounds 29 and 29b: the C story-YAML loader, the carry-matrix switch in three station tests, and the loader comparison test | `scripts/ringer/draft-turn/` | `fd87aed0` | yes, on branch `draft-turn-step2` |
 
 Ringer's hidden checks and build inputs live outside git in `~/dev/ringer-work/draft-turn-bridge/`.
 They cannot be recovered from GitHub.
