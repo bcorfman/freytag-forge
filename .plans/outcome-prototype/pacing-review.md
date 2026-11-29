@@ -1,9 +1,32 @@
 # Opus fun review of the pacing limits
 
 Received 2026-11-28, during the pause. The owner required this review before the limits change.
-**Nothing here is adopted yet:** [fun.md](fun.md) and the [contract](contract.md) are unchanged. Its
-claims about play records, authored beat turns and engine code have **not been checked** by the session
-that asked for it. Check each one before relying on it.
+**Checked and adopted 2026-11-28**, with the changes in [the follow-up](#follow-up-and-adoption).
+[fun.md](fun.md) is the current rule; the text below the follow-up is the first review as received.
+
+## Follow-up and adoption
+
+**Checked, and true:** the splitter turns the 84 Stage 7 lines into 114 pieces (29 split; 3A 10 to 17,
+3C 12 to 19); the stuck-turn pattern; 14 of 15 turns in 2B following the invented keycard reader; the
+3B vent shaft carried into 3C; first authored beats in 1A, 2C, 3A and 3B; `turns.nudge` 8 to 14; no
+scene authors `wants`, `feeling` or `tentpole`; no handoff is staged in resolution; the authored nudge
+fires on turns since entry; 3B's entry text carries pressure; five scenes author an incident.
+
+**False:** "F=3 would put the engine's cue right before the authored beat in three of the five
+scenes". There are **four** rising-action scenes, with first beats at turns 4, 5, 3 and 5.
+
+A second Opus review (read-only) ruled on the departures:
+
+| Point | Ruling |
+|---|---|
+| Rising-action F | **Keep 3.** At 4, with the review's own suppression rules, the engine's first cue would never fire in any rising-action scene. A suppressed first cue waits; an authored beat cancels it |
+| Finding 6, "stall ≥ W and turns ≥ `turns.nudge`" | **Drop it, and the old "nudge at W" step.** The extra trigger could never fire before the turn trigger had. W has no action of its own |
+| Promise deadline against threads that cross scenes | **The deadline crosses the scene change.** "Never past the scene's end" is deleted; an untriggered promise is `lapsed` at the end of the next scene |
+| Finding 10, cue "on the next piece about that entity" | **Cannot be built as written:** what a piece is about arrives in the reply. Send it, worded "if this action concerns [entity]", when the entity is present, visible or carried; it stays pending until `attempt.about` names it |
+
+Everything else below is adopted as written. Nothing here is measured in play.
+
+## The first review, as received
 
 **Reviewer's verdict:** every number can stay except two climax values and the rising-action first
 pressure. The bigger risks are in the wording and order of the rules.
