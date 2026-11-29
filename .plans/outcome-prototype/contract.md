@@ -394,6 +394,17 @@ probe or from the frozen examples).
 | Storing the clarification (3b) | 3b publishes the engine's question and stores nothing. Storing it and rerunning on the answer are E8 (T18) |
 | The lighthouse L0 | Ada is moved into the parlour with `World.move`: the sea chest is there, and areas inside one another are not the same place |
 
+**Before task 3b** (2026-11-29, mine; both came from offline probes).
+
+| Question | Ruling |
+|---|---|
+| A missing container | A thing is out of reach when it, or anything around or holding it, is `missing` (W3 already says "nothing hidden or missing"; only the target itself was checked). `set_status` takes a missing thing out of its place, so the hole needed a later move to put it back |
+| Can an opening name a thing the player does not know? | No extra rule. With the missing fix, a random probe (21,315 cases, one actor, no hidden things, vehicles or views) found each container perceivable when its turn comes, opening outermost first |
+| "Inside" the destination | Only an "in" step counts. An actor **under** a closed box is not inside it, so the box is listed to open; the 3a rule skipped it and `World.move` then opened it with no record |
+| Where the rules live | Which axis a value belongs to, and which containers a move needs open, are `World` methods |
+| 3b, split again | 3b-i in two tasks (`World`, then openings, the "opens" lines and the text helpers), then 3b-ii, the clarification |
+| Where the "opens" lines go in | At the front of the proposal given to the end of the turn: after the handoff step and the narration safety check. Probed offline: the line stays first and appears once, through the handoff fallback and a scene change |
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
