@@ -39,7 +39,7 @@ Not covered by any approved step: travel in the new turn ([designed](outcome-pro
 
 ## Resume here
 
-**Updated 2026-11-29.** Rounds 29, 29b and 30 are done: story files are read only by the fast YAML parser, after validation ([record](new-game-plan/fast-yaml-only.md)). `draft-turn-step2` is being merged to `main` by PR on the owner's word; start new work on a new branch from `main`.
+**Updated 2026-11-29.** Rounds 29, 29b and 30 are done: story files are read only by the fast YAML parser, after validation ([record](new-game-plan/fast-yaml-only.md)). Merged to `main` as PR #846 (`c18955a0`); `tests` passed there and staging was deployed. `draft-turn-step2` is deleted; start new work on a new branch from `main`.
 
 1. **Round 27** (the game opens containers, E3 task 3b) is approved and not started ([rulings and split](new-game-plan/e3-rounds-22-26.md)).
 2. [travel.md](outcome-prototype/travel.md) was updated by Opus with the owner's answers. **I have not reviewed that update**, and its steps are not approved. One owner question is open: two story-text edits (present tense; place-aware 1A beats).
