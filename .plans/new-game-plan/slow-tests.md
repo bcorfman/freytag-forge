@@ -13,3 +13,22 @@ Part of [the new game plan](../new-game-plan.md).
 **Round 31 result:** story loading (64k, attempt 1), fact store (51k, attempt 1) and one-call captures (88k, attempt 2) passed. World name matching was recorded **failed** after two attempts (139k), **my check's fault**: it counted calls to a method and assumed the caching sat outside it. With the check counting the actual walks, it passed on the worker's unchanged files. In all **343k** (estimate 260 to 480k).
 
 **Round 32**, estimate **40 to 90k**: the deep `model_copy` of the fact store (owner: "yes, fix it and include it in the same PR"), and two fixes from my review: round 31's validator cost grew with the square of the file size (8 times the largest story file: 0.047 s before, 0.274 s after), and two unused command options.
+
+**Round 32 result:** both passed: the deep copy (99k, attempt 2) and the review fixes (47k, attempt 1), **146k** (estimate 40 to 90k).
+
+**Final (2026-11-29):** full suite **5923 passed, 26 skipped in 145 s** (326 s before round 29); Worldkeeper 272; ruff and both story gates clean. Before is the first full run after round 29.
+
+| Test | Full run before (s) | Now (s) | What changed |
+|---|---|---|---|
+| Story CLI: beat position, every scene | 47.5 | 5.2 (slowest of 9) | fewer story reads, cheaper validator; **split into one case per scene** |
+| Prompt snapshot round trip | 39.6 | 7.5 | one process per scene capture instead of one per prompt |
+| Budget audit is deterministic | 24.9 | 10.7 | name index, fact store. **Still over:** it builds every scene's prompt twice on purpose |
+| Free gates format, then refresh snapshots | 17.1 | 15.5 | small gain. **Still over:** 147 game turns run three times, plus a whole-story reformat |
+| Free gates refresh snapshots in the ticket tree | 13.7 | 12.7 | small gain. **Still over:** 147 game turns run three times |
+| Narration corpus, scene 3C | 12.3 | 5.3 | cheaper state copies |
+| Budget pins control | 11.6 | 4.3 | name index, fact store |
+| Budget ratchet | 10.9 | 4.7 | name index, fact store |
+| Frozen prompt capture twice | 10.0 | 6.7 | name index, fact store |
+| Story CLI: rename a frozen claim | 10.0 | 9.9 | nothing aimed at it: it is the slow rewriting parser. 4 s alone |
+
+**Three tests are still over 10 s.** Getting them under would mean checking less, which needs the owner's yes: in each free-gates test, drop the final repeat of the snapshot check the station has just passed; in the audit test, prove determinism on fewer scenes.
