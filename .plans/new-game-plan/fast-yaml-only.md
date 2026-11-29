@@ -16,3 +16,7 @@ Part of [the new game plan](../new-game-plan.md).
 **Round 30**, one Codex Luna task, no Workers AI calls: estimate **100 to 200k**. Before launch a throwaway version passed the check; the hidden checks failed on the unchanged tree and on a version that accepts tabs; each rule switched off made a repository test fail.
 
 **Slow tests, from the throwaway version:** only the CLI beat-position test is limited by YAML (47.5 to 27.2 s in the full run; the full run 196 to 179 s). The other nine over 10 s spend their time elsewhere (profiled): 18 prompt-capture subprocesses; `World` name matching in the three budget audits; engine turns, with a fact index rebuilt on every change, in the snapshot, corpus and frozen-prompt tests; and ruamel rewrites in the rename test. None of those is changed.
+
+**Result (2026-11-29):** passed on attempt 2, **123k tokens** (estimate 100 to 200k). Attempt 1 had no repository test that failed with the tag rule off. Applied: full suite **5912 passed, 26 skipped in 179 s** (326 s before round 29); Worldkeeper 269; ruff and both story gates clean. Every runtime that reads a story installs PyYAML from the lock file (CI and Railway; the Cloudflare worker is JavaScript); the locked Linux wheel has libyaml, and importing without it now fails loudly. The Railway server itself was not inspected.
+
+**Left alone:** for a file `fmt --check` cannot read, it prints the real error and then also the older "value changed, not written" line.

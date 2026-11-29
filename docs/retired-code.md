@@ -23,6 +23,8 @@ branch that a row names, and merge it with a merge commit so the commits survive
 | Manifests for rounds 26 and 26b: the missing-container fix, the axis and move-opening `World` methods, and the test that proves the blocked-destination rule | `scripts/ringer/draft-turn/` | `4f8cda73` | yes, on branch `draft-turn-step2` |
 | `_axis_for` and `_closed_destination`, replaced by `World.axis_for_value` and `World.containers_to_open_for_move` | `storygame/runtime/draft_changes.py` | `2c9b14e7` | yes, on branch `draft-turn-step2` |
 | Manifests for rounds 29 and 29b: the C story-YAML loader, the carry-matrix switch in three station tests, and the loader comparison test | `scripts/ringer/draft-turn/` | `fd87aed0` | yes, on branch `draft-turn-step2` |
+| The manifest for round 30: one validated libyaml reader for story files | `scripts/ringer/draft-turn/` | `4f421b9e` | yes, on branch `draft-turn-step2` |
+| The pure-Python story YAML loader, the fallback to it and the test comparing the two, replaced by `storygame/fast_yaml.py` | `storygame/story_source/reader.py`, `tests/story_source/test_reader.py` | `73ce953f` | yes |
 
 Ringer's hidden checks and build inputs live outside git in `~/dev/ringer-work/draft-turn-bridge/`.
 They cannot be recovered from GitHub.
