@@ -5,7 +5,7 @@ Status (2026-11-28): **stopped for a budget decision** ([plan](../new-game-plan.
 | Rung | State |
 |---|---|
 | E1 reply parsing | **proven** (`storygame/runtime/draft_reply.py`); 36 of its first 38 tests are in the failing run saved before the code; 2 rows changed during the retry, and were checked afterwards: all 38 fail against an accept-all stand-in. Every must-not rule has since been tested, and an invalid `points_to` no longer refuses a reply |
-| E0 turn record | **proven** (`storygame/runtime/draft_record.py`): nested entries are named and refuse unknown keys and position-only forms. A cue needs only the ids its kind uses |
+| E0 turn record | **proven** (`storygame/runtime/draft_record.py`): nested entries are named and refuse unknown keys and position-only forms. A cue needs only the ids its kind uses. **Except the fields E10a added:** a commitment's unknown key and position-only form are tested, but no repository test refuses a bad `kind`, a missing `kind`, `by` or `about`, a non-list `about_ids`, a non-boolean `objective_changed` or `previous_under` (hidden cases check some of these; not audited) |
 | E14 scorer, first bad examples | **first slice proven** (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14, each paired with an unspoiled result). E14 as a whole is complete only after E12 ([plan](../new-game-plan.md#resume-here)) |
 | W1 to W4, W9 | **proven**, every must-not rule tested ([build record](../new-game-plan.md#world-rung-build)) |
 | W8 | **part proven**: import accepts a created thing after W4. The round trip after W5 to W7 waits for them |
