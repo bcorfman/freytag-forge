@@ -380,7 +380,7 @@ Local commits as pieces are proven are needed, because each build starts from th
 
 **Done since that approval:**
 - The three rulings are dated notes in the contract. The engine publishing one plain line of its own for each container it opens is my choice there; tell the owner.
-- **Opus pacing review:** started as a read-only agent (section 4 bounds, section 5 caps, the stall and progress rules). **Its result is not recorded yet.** If it is lost with the session, run it again before E10. Record it in fun.md with a dated note.
+- **Opus pacing review:** received and saved in [pacing-review.md](outcome-prototype/pacing-review.md). **Not adopted yet**, and its claims are unchecked. It keeps most numbers, changes three values and the climax place cap, and changes several rules. Before E10: check its claims, adopt what holds up with dated notes in fun.md and the contract, and give E10 the code shape its last section describes (more than one table of numbers). Counting stalls per typed line and holding cues to a line's last piece change the contract's per-piece steps. The 80 to 130k E10 estimate was made before these changes and is likely low.
 - **Groups and opening (not built):** grader drafted in `~/dev/ringer-work/draft-turn-bridge/grader/reach9/` (`faults9.py`, `rules9.py`, `prove9.py`, `accept9.py`). Checked so far: only that `accept9.py` passes against a throwaway reference (`ref9_validation_only.py`), 7 tests. **Still to do:** confirm each stand-in is caught by a test written under its `rules9.py` name, write the check and manifest, dry-run them, then build. Probe: every route that would give a group a thing is already refused, so "one holder" needs tests only.
 
 **What that build must do:** `can_reach` accepts a group as actor, reaching from its area; the held shortcut is for a person only. New `World.containers_to_open(actor, target)`: the closed containers to open, outermost first; `()` if already in reach; `None` if anything else blocks (hidden, far, missing, unknown, not an actor, or the actor shut in). It writes nothing. Must-not tests: a thing cannot be moved to or created in a group.
@@ -392,7 +392,7 @@ Local commits as pieces are proven are needed, because each build starts from th
 | 1 | Groups and `containers_to_open` (World) | 60 to 100k | |
 | 1, alongside | Audit E0, E1 and E14's first slice: one stand-in per must-not rule against the existing tests, then a tests-only task for gaps. E2 to E5 build on E0 and E1 | 40 to 80k | |
 | 2 | E2 name binding | 60 to 90k | |
-| 2, alongside | E10 pacing, after the Opus review; it reads its bounds from one table, so tests do not hard-code them | 80 to 130k | |
+| 2, alongside | E10 pacing, after the [Opus review](outcome-prototype/pacing-review.md) is checked and adopted; tests do not hard-code the bounds | 80 to 130k | |
 | 3 | E3, **split into three tasks**: the transaction on a copy with private prose; names and changes, with reach and engine-added opens; the record and the [scorer state reader](outcome-prototype/scorer-world-state.md) | 150 to 300k | |
 | 4 | E4 fixed refusal; E5 discovery and near miss | 50 to 80k; 80 to 120k | |
 | 5 | E9 repair, fallback, call limit | 80 to 150k | |
@@ -408,4 +408,4 @@ The owner was told 540 to 950k for everything but item 1's first line, and that 
 
 **Open on E4:** it needs a fixed-thing query that also reads a created thing's mark, in either stored shape ([build record](#world-rung-build)).
 
-**Later:** not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits. The invention caps stay proposed until the Opus review is recorded.
+**Later:** not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits. The invention caps stay proposed until the Opus review is adopted.
