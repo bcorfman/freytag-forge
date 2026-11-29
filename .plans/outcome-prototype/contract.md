@@ -341,7 +341,7 @@ destination, and the box would open unrecorded.
 `discovery` as a refusal with the reasons `additions_not_built`, `commitments_not_built` and
 `discovery_not_built`: nothing changes and the piece goes to repair. E5, E6 and E11 remove them.
 
-**A name the engine cannot bind.** Binding is E2's: only what the player can know, never a hidden
+**A name the engine cannot bind.** The free clarification stop raised from `changes` amends the step table above, where a step 7 failure goes to repair. Binding is E2's: only what the player can know, never a hidden
 thing. No string from a refused or unbound name is ever published.
 
 | Reply field | Unbound (unknown, hidden or out of what the player knows) | Shared by two or more known things |
@@ -349,7 +349,9 @@ thing. No string from a refused or unbound name is ever published.
 | `clarify` (step 5) | repair; never published | repair. Every entry must bind to one thing, all different. The published question is the engine's own `clarification_text`, built from the engine's names, never the reply's strings |
 | `attempt.about` | ignored; the record keeps only bound IDs | ignored |
 | `attempt.relocates` (step 6) | ignored | ignored |
-| `changes`: `thing`, `to`, `by` | repair, "that name is not available" | a free clarification stop with the engine's question, when the candidates' shown names all differ; otherwise repair, "that name is not available". No repair is spent on the free stop |
+| `changes`: `thing` | repair, "that name is not available" | a free clarification stop with the engine's question, when the candidates' shown names all differ; otherwise repair, "that name is not available". No repair is spent on the free stop |
+| `changes`: `to` | repair | the same free stop, but only when that same string is also in `attempt.about` or `attempt.relocates` (reply fields compared with each other, never with the command); otherwise repair |
+| `changes`: `by` | repair | repair: who acts is the model's own choice, so the player is not asked about it |
 | `additions.parent`, `commitments` `by`, `to`, `about` | repair (once built) | repair |
 | `points_to` | the role is downgraded (unchanged) | downgraded |
 
