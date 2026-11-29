@@ -245,3 +245,15 @@ def test_lighthouse_keeper_accepts_prose_only_piece():
     result = run_draft_line(state, "Open the sea chest.", fake)
     assert result.records[0].outcome == "committed"
     assert result.published == "Ada studies the sea chest."
+
+
+def test_publishing_keeps_the_loaded_story_object():
+    state = state_for()
+    package = state.package
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply()}])
+
+    result = run_draft_line(state, "Examine the back door.", fake)
+
+    assert result.records[0].outcome == "committed"
+    assert state.package is package
+    assert state.turn_index == 1
