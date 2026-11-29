@@ -316,6 +316,43 @@ Owner, 2026-11-28, on approving the rest of step 2.
 | Pacing (two Opus fun reviews, [pacing-review.md](pacing-review.md)) | The rules are [fun.md §4, §5 and §7](fun.md). They change step 1: stalls count once per typed line, and the one cue goes with the line's last piece. Climax: W 4, F 2, no new usable place. Stall count W triggers nothing; the authored nudge and handoff keep their timing. Thread state crosses scene changes. A promise is due after max(W, 5) turns and can be recorded `lapsed` |
 | Pacing gaps (third Opus fun review, [pacing-review.md](pacing-review.md)) | The quiet count moves only on charged turns. A cue timer, separate from it, spaces pressure cues. Cues are tested just before the line's last piece, not at line start as step 1 says. A pending closing cue takes turns with a due goal or pressure cue. This replaces the Threads and Stall wording above where they differ |
 
+## E3 rulings
+
+2026-11-28, mine, made before building E3 within the owner's approval of step 2. Why: the freeze left
+these four open, and each was a hole found while building World, E1 and E2 (probes and code reading).
+
+**Containers.** Today `World.move` opens a closed container at either end of a move, for any mover,
+and says nothing. So `containers_to_open(by, box)` is empty when the closed box is itself the
+destination, and the box would open unrecorded.
+
+| Case | Rule |
+|---|---|
+| Invariant | No accepted change opens or closes anything that the record does not list as a change |
+| What must be open | The closed containers `containers_to_open` returns for the thing and for the destination, plus the destination itself when it is a closed openable container and the thing goes **in** it (not under it) |
+| `by` the player character | The engine opens each, outermost first, as `engine_added` `state` changes with one published line each: the protagonist's name, "opens", and the thing's name with the fixed reply's article rule, then a full stop. Reach rules are unchanged: one that is hidden or out of reach is a repair |
+| `by` anyone else | Repair, unless an earlier change in the same reply already opened it |
+| The actor is inside the closed container | It stays closed: no open change, no line, no repair. `World` needs a way to move without opening it; that is built with E3 |
+| `state` or `status` on the destination or source itself | No extra rule |
+
+**Record.** A change gains `engine_added` (default false). It is true only for a `state` change to
+"open" that the engine added for the player character.
+
+**Parts built later.** Until their rungs exist, E3 treats a non-empty `additions`, `commitments` or
+`discovery` as a refusal with the reasons `additions_not_built`, `commitments_not_built` and
+`discovery_not_built`: nothing changes and the piece goes to repair. E5, E6 and E11 remove them.
+
+**A name the engine cannot bind.** Binding is E2's: only what the player can know, never a hidden
+thing. No string from a refused or unbound name is ever published.
+
+| Reply field | Unbound (unknown, hidden or out of what the player knows) | Shared by two or more known things |
+|---|---|---|
+| `clarify` (step 5) | repair; never published | repair. Every entry must bind to one thing, all different. The published question is the engine's own `clarification_text`, built from the engine's names, never the reply's strings |
+| `attempt.about` | ignored; the record keeps only bound IDs | ignored |
+| `attempt.relocates` (step 6) | ignored | ignored |
+| `changes`: `thing`, `to`, `by` | repair, "that name is not available" | a free clarification stop with the engine's question, when the candidates' shown names all differ; otherwise repair, "that name is not available". No repair is spent on the free stop |
+| `additions.parent`, `commitments` `by`, `to`, `about` | repair (once built) | repair |
+| `points_to` | the role is downgraded (unchanged) | downgraded |
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention

@@ -412,6 +412,19 @@ Not yet asked or approved: P5 (the calendar page), any other edit outside 1A, `t
 | When does the photo hint appear? (settles decision 4) | "Only when Kr looks" | the hint is added to the text of the existing look reveal (calendar, photo or refrigerator), and nowhere else. A player who never looks can be marked with no warning; the owner chose this knowing that |
 | How do the story-work tokens count? | "Inside the 1.6 million" | one shared limit: about 706k used, 894k left. The Scene 1A story work was guessed at 300 to 500k (unproven), so the limit may run out before step 2 is done; stop and ask before passing it |
 
+### Built since resuming
+
+| Round | What | Result | Codex tokens (estimate) |
+|---|---|---|---|
+| 15 | The missing turn-record tests (E0) | passed on attempt 1; 14 must-not rules, none tested before, now each fail a test when switched off | 41k (25k) |
+| 16 | P1 and P2, story data through the story CLI | passed on attempt 1; the compiled story differs by exactly the approved wording; both story gates, ruff and the full suite pass (5829 passed, 26 skipped). **Changes today's game.** One test hunk rejected in review: it lengthened a must-not-appear sentence, which weakens the check. No billed scene probe | 63k (60 to 100k) |
+
+P1's "the find" is in three places: both ways of finding the card by hand and the game's own handoff. P2's dorm sentence is on the card text only. **Used: about 810k of 1.6 million; 790k left.**
+
+**Remaining story work, not started:** P3 (the officer's list), P4 with the photo rename and the look hint (new engine rung), and `wants` and `feeling`. Mine: E3 is built first, since the check-in follows it; the rest is priced again at that check-in.
+
+The four rulings E3 needed are [dated in the contract](outcome-prototype/contract.md#e3-rulings): containers, the `engine_added` mark, parts not yet built, and names that cannot be bound.
+
 ### Settled on 2026-11-28
 
 | # | Question | Owner's decision |
