@@ -1,12 +1,15 @@
 # Test-first ladder: prove each small feature before building on it
 
-Status (2026-11-28): resumed. E0 is fixed and proven. The scorer's first slice is proven, so step 1b is complete.
+Status (2026-11-28): step 1b is complete. W1, W2, W4, W9 and part of W8 are built; the owner is to accept them as proven. W3 waits for its reach rule.
 
 | Rung | State |
 |---|---|
 | E1 reply parsing | **proven** (`storygame/runtime/draft_reply.py`); 36 of its 38 tests are in the failing run saved before the code; 2 rows changed during the retry, and were checked afterwards: all 38 fail against an accept-all stand-in |
 | E0 turn record | **proven** (`storygame/runtime/draft_record.py`): nested entries are named and refuse unknown keys and position-only forms. A cue needs only the ids its kind uses |
 | E14 scorer, first bad examples | **first slice proven** (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14, each paired with an unspoiled result). E14 as a whole is complete only after E12 ([plan](../new-game-plan.md#resume-here)) |
+| W1, W2, W4, W9 | **built**; failing run re-made against stand-ins after the build; owner to accept ([build record](../new-game-plan.md#world-rung-build)) |
+| W8 | **part built**: import accepts a created thing after W4 (same acceptance as W4). The round trip after W5 to W7 waits for them |
+| W3 | not built |
 | All other rungs | not started |
 
 Details: [the plan's Resume here](../new-game-plan.md#resume-here). Source: [new-game-plan.md](../new-game-plan.md).

@@ -108,6 +108,18 @@ def test_bootstrap_seeds_world_facts() -> None:
     assert any(fact.predicate.startswith("wk_") for fact in state.facts.asserted)
 
 
+def test_w9_progression_dependencies_honor_world_status_unavailability() -> None:
+    state = RuntimeState.bootstrap(PACKAGE)
+    world = world_for(PACKAGE, state.facts)
+    assert world.set_status("memory_card", "destroyed").ok
+
+    validator = ProgressionValidator(PACKAGE)
+    assert "memory_card" not in validator.unsatisfied_dependencies("1A", state.facts)
+
+    assert world.set_status("michelle_phone", "destroyed").ok
+    assert "memory_card" in validator.unsatisfied_dependencies("1A", state.facts)
+
+
 @pytest.mark.component
 def test_every_world_effect_shape_is_applied() -> None:
     package = effect_package(

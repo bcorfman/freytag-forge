@@ -6,7 +6,7 @@ Revised 2026-11-28 after the outcome screens and the owner's clarification.
 
 The model should be allowed to invent people, things and developments. Once accepted, those inventions become part of the world, with the same persistence and constraints as authored elements. The bridge is a validated transaction containing both the proposed fiction and its durable consequences. It is not another word matcher, and it cannot make semantic judgment deterministic.
 
-Status (2026-11-28): the contract is frozen. Step 1b is **done** (see [Resume here](#resume-here)). Three standalone modules are built; nothing in the game uses them. This document authorizes no story edits, deployment or billed run, and no build beyond what the owner has approved. The latest user direction supersedes the earlier prototype restriction that the narrator creates nothing. This file supersedes its own earlier recommendation to build the six-operation interpreter unchanged. The companion [contract](outcome-prototype/contract.md), [evaluation](outcome-prototype/evaluation.md) and [test-first ladder](outcome-prototype/tdd.md) were reconciled with this design on 2026-11-28.
+Status (2026-11-28): the contract is frozen. Step 1b is **done**, and the first World rungs of step 2 are built (see [Resume here](#resume-here)). Of the new code, today's game uses only the shared unavailability query and the wider snapshot import. This document authorizes no story edits, deployment or billed run, and no build beyond what the owner has approved. The latest user direction supersedes the earlier prototype restriction that the narrator creates nothing. This file supersedes its own earlier recommendation to build the six-operation interpreter unchanged. The companion [contract](outcome-prototype/contract.md), [evaluation](outcome-prototype/evaluation.md) and [test-first ladder](outcome-prototype/tdd.md) were reconciled with this design on 2026-11-28.
 
 ## 1. What the screens actually establish
 
@@ -284,9 +284,9 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 
 ## Resume here
 
-**State on 2026-11-28 after the resumed build.** Round 1 is committed (`84ab5254`); rounds 2 and 3 are committed in `79931345`. Round 4 (the scorer's paired tests and one case rule) and the decisions below are committed after it. Nothing is pushed.
+**State on 2026-11-28 after the World-rung build.** Everything up to `35f0a3df` is committed; nothing is pushed. The World-rung build is in the working tree, **not committed**.
 
-**Paused by the owner on 2026-11-28, before the step 2 build.** No step 2 code exists and no build is running.
+**Next: the owner's answers to [the open decisions](#open-decisions).** W3 waits for the first one. No build is running.
 
 | Item | State |
 |---|---|
@@ -295,6 +295,8 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 | E1 reply parsing | **proven**: `storygame/runtime/draft_reply.py` |
 | E0 turn record | **proven**: the seven kinds of nested entry are named fields that refuse unknown keys and position-only forms |
 | E14 scorer, first slice | **proven**: `factory/draft_scorer.py`, seven spoiled results. E14 as a whole is complete only after E12 |
+| W1, W2, W4, W9 World rungs, and the part of W8 that W4 needs | **built**; failing run re-made against stand-ins after the build; **owner to accept** as proven ([build record](#world-rung-build)) |
+| W3 actor reach | **not built**: waits for the reach rule |
 | Everything else in the ladder | not started |
 
 **How the first slice was proven.** For B02, B06, B07, B09, B11, B12 and B14, the repository tests score an unspoiled result, which has no failure, and the same result with only that row's spoil, which fails exactly its own terms. Round 3 passed without those pairs because my check did not require them. Round 4 added them, corrected the B02, B06 and B11 spoils, and made delivery-text counting case-sensitive. Its check used 13 planted faults. Before the build, the old tests caught the four earlier faults and none of the nine new ones; one new fault per case fails only an unspoiled result, and one each for B02, B06 and B11 hides a failure only when the spoil has the described shape. The pair test also fails against a scorer that does nothing.
@@ -309,13 +311,13 @@ Stop on budget exhaustion, a version/transport change, a failed hard gate after 
 | T24 | the boat was not created | world state (E3, E6) |
 | T08 | the created driver, commitment, thread and secrets | E6, E11 |
 
-How the scorer reads world state is defined together with W1 to W4 and E3.
+How the scorer reads world state is defined together with W1 to W4 and E3 ([proposal](outcome-prototype/scorer-world-state.md)).
 
 **Rows not built, and what each needs first:**
 
 | Rows | Needs |
 |---|---|
-| B01, B03, B04, B16 | a defined way to read world state before and after. B04 also needs a new expected term: the T01 terms it points to say nothing about where Kristin is, so they cannot catch the wrong actor |
+| B01, B03, B04, B16 | a defined way to read world state before and after ([proposal](outcome-prototype/scorer-world-state.md)). B04 also needs a new expected term: the T01 terms it points to say nothing about where Kristin is, so they cannot catch the wrong actor |
 | B05, B13 | the text of each model request, including the repair message |
 | B08 | the fun-state checkpoint |
 | B10 | names for recorded additions; goes with rung E6 |
@@ -327,18 +329,36 @@ How the scorer reads world state is defined together with W1 to W4 and E3.
 
 **Builds** (Codex `gpt-5.6-luna`, no Workers AI calls): E0 fix 58k tokens, about 4 minutes; scorer 135k tokens, about 9 minutes; paired tests 99k tokens, about 5 minutes; all passed on attempt 1. Manifests: `scripts/ringer/draft-turn/`; inputs and checks: `~/dev/ringer-work/draft-turn-bridge/` (outside the repository). Round 3 ran on the fixed record before it was committed: its setup copied the file in, and its check confirmed it was unchanged.
 
-**Approved on 2026-11-28, not started** (start it on the owner's word to resume):
+### World-rung build
 
-| Item | What was approved |
+Approved on 2026-11-28 and started on the owner's word the same day, except W3.
+
+| Piece | What exists |
 |---|---|
-| Build | W1, W2, W3, W4 and W9, plus the part of W8 that W4 needs (import accepts created things). In `packages/worldkeeper` with tests there. Estimate 200 to 400k subscription tokens, 15 to 30 minutes, no Workers AI calls; if it needs more than one Codex task, keep the total inside the estimate or say so first |
-| Today's game | W1 and W9 touch code the current game uses. The check must show existing tests pass unchanged. If refusing shared names everywhere would change how narrated things are recorded, limit W1 to player turns. `missing` stays outside W9 |
-| W2 (revised) | Refuse a new thing in an undiscovered place. Refuse one in a closed container only if it is closed both before and after the turn's changes. The check therefore needs both states: the contract adds new things **before** it applies changes such as opening |
-| W4 | Fixed only if too heavy or impractical to move or carry; the narrator judges this when it invents the thing ([contract](outcome-prototype/contract.md#additions)) |
-| With the build | Send the owner a proposal for how the scorer reads world state (defined with W1 to W4 and E3) |
+| W1 | `World.create(..., player_turn=True)` refuses a name that matches any entity, shared names included. **Limited to player turns**, as approved: today's narrated capture calls `create` whenever `resolve` finds nothing, which includes shared names, so refusing everywhere would change what it records. The default is unchanged |
+| W2 | The same flag refuses a hidden place, or one inside something hidden. `World.stays_shut_away(parent, before, under=...)` is the two-state check: shut away before **and** after, even by a different container. E3 calls it |
+| W4 | `create(..., fixed=True)` writes the mark `World` already enforced |
+| W8, part | `import_state` accepts a created entity whose kind and name are in the same snapshot |
+| W9 | `World.unavailable_ids(poles)` counts status, `destroyed` and `incapacitated` facts, and declared poles; `missing` is not counted. `validation.unavailable_entity_ids` calls it, and destroying the card and the phone with `set_status` now names the memory card |
 
-Behind W2, tested offline on 2026-11-28: a thing created inside a closed drawer stays unseen until the drawer opens, but a thing created inside a container marked hidden **is visible** although its container is not.
+**Proof.** The first task failed both attempts: first, the player-turn name check still consulted a custom resolver; then its tests did not check that `missing` is not counted. Its saved failing run also did not count. All 7 `World` tests in it failed on a broken test setup (`SchemaError`), and my check let that through. I ran the final tests against do-nothing stand-ins instead: 8 fail on assertions about W1, W2, W4, W8 and W9. Tests for what must **not** happen pass on stand-ins and are proven by 13 planted faults. My review found a regression my cases had missed: a snapshot with a non-text subject or kind crashed `import_state` where it was refused before. The follow-up task fixed it test first and passed on attempt 1: its 4 import tests were run before the fix and failed on that crash, a true test-first run. The full suite passed (5611 passed, 26 skipped), with Worldkeeper's 168 tests run separately; ruff, the story format check and the entry-snapshot check are clean.
 
-**Still open, not blocking:** B04 ("Order the officers out of the house." with a fake result that moves Kristin out instead) takes its expected terms from T01, which say nothing about where Kristin is, so the scorer cannot catch it. Adding that term changes a frozen example and needs the owner's yes.
+**Builds** (Codex `gpt-5.6-luna`, no Workers AI calls): 135k tokens in about 9 minutes, then 57k in about 4 minutes: 192k, inside the 200 to 400k estimate. Manifests: `scripts/ringer/draft-turn/` rounds 5 and 6. Patch, notes and the verified failing run: `~/dev/ringer-work/draft-turn-bridge/out/world/`. The first worker twice tried to index the repository with a code-index tool from its own Codex setup; Codex's approval check refused both calls.
 
-**After this build:** the rest of step 2, E2 to E5, E9 and E10. Not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits. The pacing bounds and invention caps stay proposed until the pacing rung (E10).
+**Known and left alone** (changing them changes today's game): `is_visible` ignores a hidden parent, so a thing inside a hidden container is visible (W2 stops a player turn from creating one). `takeable_items` and `fixed_visible_items` read only the declared fixed flag, so **E4 needs a query that also reads a created thing's mark**. The mark is stored in two shapes: `create` writes it as the fact's value, incidental props as its object. Both read as fixed today, and E4's query must accept either.
+
+### Open decisions
+
+| # | Decision | Recommendation |
+|---|---|---|
+| 0 | Accept W1, W2, W4 and W9 as proven, given that their valid failing run was made after the build, against stand-ins (rule 1 asks for it before) | accept: each behaviour has a test that fails without it, and planted faults cover the rest |
+| 1a | W3: does "same place" mean the exact area, or nested areas too, as `together()` does? | exact area. Scene 1A is unaffected; the later facility nests many areas under one |
+| 1b | W3: is a thing held by **another** present person within reach? | yes. The draft and review decide whether the person lets go |
+| 1c | W3: can the player reach across a vehicle's edge, such as the truck radio from outside? | yes unless the thing is hidden or shut in by a closed state, as for visibility |
+| 2 | [How the scorer reads world state](outcome-prototype/scorer-world-state.md) (built with E3) | approve |
+| 3 | B04 takes its expected terms from T01, which say nothing about where Kristin is. Add `unmoved(Kristin)` to T01 (a frozen example; both copies of `cases.json` change together) | yes, with a dated note |
+| 4 | CI does not run `packages/worldkeeper/tests` (`testpaths` is `tests/`), and this predates the build. Add them to CI | yes; they take under a second |
+
+W3 is one more task, estimated at 60 to 100k tokens, with no Workers AI calls. It keeps the whole World build within 200 to 400k.
+
+**After W3:** the rest of step 2, E2 to E5, E9 and E10, which needs a new approval. Not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits. The pacing bounds and invention caps stay proposed until the pacing rung (E10).

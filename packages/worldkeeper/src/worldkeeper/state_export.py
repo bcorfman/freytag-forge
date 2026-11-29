@@ -71,6 +71,20 @@ def import_state(world: "World", state: dict):
 
     parsed = []
     declared_ids = set(world.schema.entities)
+    snapshot_facts = [item for item in facts if isinstance(item, dict)]
+    snapshot_subjects = {item.get("subject") for item in snapshot_facts if isinstance(item.get("subject"), str)}
+    created_subjects = snapshot_subjects - declared_ids - {_WORLD_MARKER}
+    for subject in created_subjects:
+        subject_facts = [item for item in snapshot_facts if item.get("subject") == subject]
+        kinds = [item.get("value") for item in subject_facts if item.get("predicate") == "wk_kind"]
+        names = [item.get("value") for item in subject_facts if item.get("predicate") == "wk_name"]
+        if (
+            not kinds
+            or not names
+            or any(not isinstance(kind, str) or kind not in world.schema.kinds for kind in kinds)
+            or not any(isinstance(name, str) and name for name in names)
+        ):
+            return _refusal(f"unknown world subject: {subject}")
     for item in facts:
         if not isinstance(item, dict):
             return _refusal("state fact must be an object")
@@ -78,7 +92,9 @@ def import_state(world: "World", state: dict):
         subject = item.get("subject")
         if predicate not in WORLD_PREDICATES:
             return _refusal(f"unknown world predicate: {predicate}")
-        if not isinstance(subject, str) or (subject not in declared_ids and subject != _WORLD_MARKER):
+        if not isinstance(subject, str) or (
+            subject not in declared_ids and subject not in created_subjects and subject != _WORLD_MARKER
+        ):
             return _refusal(f"unknown world subject: {subject}")
         if any(item.get(field) is not None and not isinstance(item.get(field), str) for field in ("object", "value")):
             return _refusal("world fact fields must be strings or null")
