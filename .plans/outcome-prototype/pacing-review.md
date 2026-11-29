@@ -26,6 +26,26 @@ A second Opus review (read-only) ruled on the departures:
 
 Everything else below is adopted as written. Nothing here is measured in play.
 
+## Third review: three gaps and one block (2026-11-28)
+
+Found while preparing the counters; ruled by a read-only Opus review before building. No Q, W, F or cap
+changed. The current wording is in [fun.md](fun.md) §4, §5, §11 and §12. Nothing is measured in play.
+
+| Gap | Ruling |
+|---|---|
+| An ignored pressure cue (or a clock cue, which records nothing) | A **cue timer** separate from the quiet count: the piece carrying the cue resets it like an event. The measured quiet count is never reset by a cue. A clock cue is never a pressure event |
+| Turns that charge nothing | The quiet count and cue timer move only on **charged** turns. A fallback or a go-back changes neither (the stall count still adds one for a fallback, on purpose). A continued warning is an ordinary turn |
+| A goal cue that loses or is suppressed | It stays due. The next one is due W−2 stalled lines after each actual send. Progress does not clear the things already used in the scene |
+| A pending closing cue about a carried thing would win every line forever (blocking) | It takes turns: after a closing cue, a due goal or pressure cue goes first. It is cleared only by a piece that carried it and is about the thing. Two pending ones go least-recently-sent first. A promise cue is the same |
+
+Also ruled: every cue is tested just before the line's last piece (quiet count and cue timer at that
+piece, stall count from line start); the per-scene counters reset at scene entry and threads do not; "a
+beat due next turn" means its turn number is the next piece and its `when` holds now; the tentpole rest
+is two charged pieces and a due cue waits; off route the pressure cue keeps running; the authored nudge
+is not a pressure event (read from the engine code, not run). **Unproven:** that the model leaves a
+conditional closing cue alone when the action is about something else. It belongs in fun.md §13's
+model proof.
+
 ## The first review, as received
 
 **Reviewer's verdict:** every number can stay except two climax values and the rising-action first

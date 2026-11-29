@@ -314,6 +314,7 @@ Owner, 2026-11-28, on approving the rest of step 2.
 | Groups can act | `by` may name a person or a group, such as the officers. A group reaches from where it is |
 | One holder | Only one person holds a thing. No change moves a thing to a group, and no addition places one in a group |
 | Pacing (two Opus fun reviews, [pacing-review.md](pacing-review.md)) | The rules are [fun.md §4, §5 and §7](fun.md). They change step 1: stalls count once per typed line, and the one cue goes with the line's last piece. Climax: W 4, F 2, no new usable place. Stall count W triggers nothing; the authored nudge and handoff keep their timing. Thread state crosses scene changes. A promise is due after max(W, 5) turns and can be recorded `lapsed` |
+| Pacing gaps (third Opus fun review, [pacing-review.md](pacing-review.md)) | The quiet count moves only on charged turns. A cue timer, separate from it, spaces pressure cues. Cues are tested just before the line's last piece, not at line start as step 1 says. A pending closing cue takes turns with a due goal or pressure cue. This replaces the Threads and Stall wording above where they differ |
 
 ## Known limits
 
