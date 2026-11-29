@@ -42,6 +42,7 @@ Builds run on the ChatGPT subscription (Codex `gpt-5.6-luna`); no Workers AI cal
 | 1b round 1: E0 turn record and E1 reply parsing, two tasks side by side | 200–400k tokens, 10–25 minutes | 238k tokens, about 9 minutes; both passed on attempt 2 |
 | 1b E0 fix: nested record entries become named fields, one task | 100–200k tokens, 5–15 minutes | 58k tokens, about 4 minutes; passed on attempt 1 |
 | 1b round 2: the scorer's first bad examples | 150–300k tokens, 10–20 minutes | 135k tokens, about 9 minutes; passed on attempt 1 (its tests lack the unspoiled twins; see [tdd.md](tdd.md)) |
+| 1b scorer tests: unspoiled and spoiled pairs, case-sensitive delivery text, one task | 80–150k tokens, 5–10 minutes | 99k tokens, about 5 minutes; passed on attempt 1 |
 
 ### Forecast (**proposed, not approved**)
 
@@ -241,5 +242,5 @@ expectations have not been run against either arm; the setup check does that.
 
 These are the [transaction examples](transactions/README.md), built up rung by rung through the
 [test-first ladder](tdd.md). They replace the earlier list. Only the scorer's first slice exists, so **agreement
-covers only the terms it scores**, and its repository tests do not yet prove it ([plan](../new-game-plan.md#resume-here)). Building does not move past the first rungs
+covers only the terms it scores** ([plan](../new-game-plan.md#resume-here)). Building does not move past the first rungs
 until they do.

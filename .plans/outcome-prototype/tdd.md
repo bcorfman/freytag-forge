@@ -1,12 +1,12 @@
 # Test-first ladder: prove each small feature before building on it
 
-Status (2026-11-28): resumed. E0 is fixed and proven. The scorer's first slice is built; E14 is **not** counted as proven.
+Status (2026-11-28): resumed. E0 is fixed and proven. The scorer's first slice is proven, so step 1b is complete.
 
 | Rung | State |
 |---|---|
 | E1 reply parsing | **proven** (`storygame/runtime/draft_reply.py`); 36 of its 38 tests are in the failing run saved before the code; 2 rows changed during the retry, and were checked afterwards: all 38 fail against an accept-all stand-in |
 | E0 turn record | **proven** (`storygame/runtime/draft_record.py`): nested entries are named and refuse unknown keys and position-only forms. A cue needs only the ids its kind uses |
-| E14 scorer, first bad examples | built (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14). **Not proven**: the repository tests have no unspoiled twins ([plan](../new-game-plan.md#resume-here)) |
+| E14 scorer, first bad examples | **first slice proven** (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14, each paired with an unspoiled result). E14 as a whole is complete only after E12 ([plan](../new-game-plan.md#resume-here)) |
 | All other rungs | not started |
 
 Details: [the plan's Resume here](../new-game-plan.md#resume-here). Source: [new-game-plan.md](../new-game-plan.md).
@@ -74,9 +74,9 @@ replayed separately.
 | Rung | Test first | Proven when |
 |---|---|---|
 | W1 shared names | create with a name two things share | refused; no fact written |
-| W2 concealed parent | create inside a hidden or shut-away parent | refused for a player turn |
+| W2 concealed parent | create inside an undiscovered place, and inside a container that stays closed | refused for a player turn when the place is undiscovered (hidden, or inside something hidden). A closed container, or a place inside one, is refused only if it is closed **both** before and after the turn's changes, so opening it and finding something, or putting something in and shutting it, is allowed (revised, owner, 2026-11-28) |
 | W3 actor reach | can the actor act on this thing or destination? | far, hidden and shut-in cases refused; held, same-place and open-container cases allowed |
-| W4 created fixedness | create a fixed thing, then move it | fixed move refused, also after export and import |
+| W4 created fixedness | create a fixed thing, then move it | fixed move refused, also after export and import; a thing is movable unless marked. The world only stores and enforces the mark; when to set it is the [contract's rule](contract.md#additions). Needs the part of W8 that lets import accept created things |
 | W5 additions batch | several additions that refer to each other by temporary names | applied on a copy, all or none; cycles, collisions and unknown references refused; no temporary name stored |
 | W6 descriptions and commitments | store, read back by linked entity and by place | returned only through those links; text changes no mechanic |
 | W7 runtime connections | add a connection to a created area | both areas must exist; nearness alone creates none |

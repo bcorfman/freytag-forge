@@ -811,10 +811,13 @@ defaults, so the contract was frozen. Built two tasks of step 1b (Ringer `draft-
 subscription tokens, no Workers AI calls): reply parsing is proven; the turn record passes its tests but
 stores nested entries by position and is not counted as proven. Stopped at the owner's word before the
 scorer. Uncommitted; full suite not run. Details: [new-game-plan](new-game-plan.md#resume-here).
-2026-11-28, resumed: round 1 committed (`84ab5254`). The turn record is fixed and proven. The scorer's
-first slice (seven spoiled results) passes an independent check but is not counted as proven: its
-repository tests lack unspoiled twins. Ringer builds: 58k and 135k subscription tokens, no Workers AI
-calls. Committed after the full suite passed (5609 passed, 26 skipped); not pushed.
+2026-11-28, resumed: round 1 committed (`84ab5254`). The turn record is fixed and proven, and the
+scorer's first slice (seven spoiled results, each paired with an unspoiled one) is proven, so step 1b
+is complete. Ringer builds: 58k, 135k and 99k subscription tokens, no Workers AI calls. The first two
+are committed (`79931345`) after the full suite passed (5609 passed, 26 skipped); the third is
+committed after another full run. Nothing pushed. The first step 2 build (W1 to W4, W9 and part of W8,
+with the owner's revised W2 and the W4 fixed-thing rule) is approved but not started: paused by the
+owner. Resume from [new-game-plan](new-game-plan.md#resume-here).
 
 **Hold until measurement is trustworthy and numeric keep/drop margins are
 written.** Cheap correctness fixes and evidence collection precede this work.
