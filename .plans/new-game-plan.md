@@ -6,8 +6,6 @@ Revised 2026-11-28 after the outcome screens and the owner's clarification.
 
 The model should be allowed to invent people, things and developments. Once accepted, those inventions become part of the world, with the same persistence and constraints as authored elements. The bridge is a validated transaction containing both the proposed fiction and its durable consequences. It is not another word matcher, and it cannot make semantic judgment deterministic.
 
-Status (2026-11-28): the contract is frozen. Step 1b is **done**, and the World rungs of step 2 are proven (see [Resume here](#resume-here)). Of the new code, today's game uses only the shared unavailability query and the wider snapshot import. This document authorizes no story edits, deployment or billed run, and no build beyond what the owner has approved. The latest user direction supersedes the earlier prototype restriction that the narrator creates nothing. This file supersedes its own earlier recommendation to build the six-operation interpreter unchanged. The companion [contract](outcome-prototype/contract.md), [evaluation](outcome-prototype/evaluation.md) and [test-first ladder](outcome-prototype/tdd.md) were reconciled with this design on 2026-11-28.
-
 ## Progress
 
 **About 30% of the 32 test steps** (updated 2026-11-29). Update this section after each completed and tested feature.
@@ -41,15 +39,14 @@ Not covered by any approved step: travel in the new turn ([designed](outcome-pro
 
 ## Resume here
 
-**Paused after round 29 (owner, 2026-11-29: "Pause after Ringer finishes"). Resume here.**
+**Updated 2026-11-29.** Rounds 29, 29b and 30 are done: story files are read only by the fast YAML parser, after validation ([record](new-game-plan/fast-yaml-only.md)). `draft-turn-step2` is being merged to `main` by PR on the owner's word; start new work on a new branch from `main`.
 
-1. **Round 29 passed on attempt 1** (44k tokens against 60 to 130k), **but is not applied.** Patch: `~/dev/ringer-work/draft-turn-bridge/out/speed/change.patch`. My review found that one new test, `test_fast_and_slow_loaders_have_the_same_results`, **always skips**: it patches `_FAST_LOADER` on the `require_story_source()` proxy, which skips for a missing name. It must patch `storygame.story_source.reader`. **My check's fault:** it did not refuse skipped new tests. The hidden comparison with the old reader passed, so the reader is checked apart from that test. Fix it through Ringer (one test, a check that fails on a skip).
-2. Then: apply, regenerate `tests/shard_durations.json`, run the full suite once, add the retired-code row, and remove the round 29 build files.
-3. **Push `draft-turn-step2`** (owner allowed: "whenever you're ready"). **Nothing has been pushed yet.** The retired-code rows that say "no (local)" change after it.
-4. [travel.md](outcome-prototype/travel.md) was updated by Opus with the owner's answers and a fix per defect. **I have not reviewed that update.** One owner question is open: two story-text edits (present tense; place-aware 1A beats).
-5. Round 27 is approved and not started.
+1. **Round 27** (the game opens containers, E3 task 3b) is approved and not started ([rulings and split](new-game-plan/e3-rounds-22-26.md)).
+2. [travel.md](outcome-prototype/travel.md) was updated by Opus with the owner's answers. **I have not reviewed that update**, and its steps are not approved. One owner question is open: two story-text edits (present tense; place-aware 1A beats).
+3. Slow tests: nine tests still take about 10 s or more for reasons other than YAML; the owner has narrowed the speed work to the YAML parser ([record](new-game-plan/fast-yaml-only.md)).
+4. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-Used: about 1.935 million Codex tokens; by my reading of "raise to 2M", about 1.956 million left.
+Used: about **2.08 million** Codex tokens; by my reading of "raise to 2M", about **1.81 million** left.
 
 **Open:** travel is refused (`travel_not_built`) and no rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9.
 
