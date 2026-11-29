@@ -216,7 +216,7 @@ facts:
     delivery:
       source_kind: message
       source_entity: michelle
-      fallback_text: Kristin recovers Michelle's memory card from beneath the drawer and reads the files on it. Michelle always knew where Kristin would look. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
+      fallback_text: Kristin recovers Michelle's memory card from beneath the drawer and reads the files on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
       cue_text: Kristin's initials, KMS, are newly carved into a drawer of Michelle's workstation. Kristin did not carve them. In college they left notes for each other under desk drawers.
       costs:
         memory_card_recovered: true
