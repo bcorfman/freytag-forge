@@ -38,17 +38,14 @@ Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; ap
 - Replaced work is deleted and bookmarked in [retired code](../docs/retired-code.md).
 - No billed game-model run is approved. Nothing is merged without the owner's word.
 - Claude writes all story text (owner, 2026-11-30).
-- **Finishing Step 2: do not stop to report cost.** Stop only if a task passes 3x its estimate ([owner](new-game-plan/owner-finish-step2.md)).
 
 ## Resume here
 
 **Updated 2026-11-30.** On the owner's word, [PR #852](https://github.com/bcorfman/freytag-forge/pull/852) (travel TW and TR1, seats, center console) was merged into `draft-turn-e4`, then [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (that branch, with E4) into `main` (`96c39001`). The `main` run passed: tests, staging deploy and staging evaluation.
 
-**The model's request is built** ([record](new-game-plan/model-request-rounds-47.md)).
+**Step 2 is built** on branch `draft-turn-request` ([record](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): the model's [request](new-game-plan/model-request-rounds-47.md), [trimmed](new-game-plan/instruction-trimming.md) to what a turn needs; [TB and TB-s](new-game-plan/travel-tb-round-49.md); [E5](outcome-prototype/contract.md#e5-rulings), [E9](outcome-prototype/contract.md#e9-rulings), [E10b](outcome-prototype/contract.md#e10b-rulings), NPC wants and [TR2](outcome-prototype/contract.md#tr2-rulings). The owner approved one PR, merged once its checks pass ([answers](new-game-plan/owner-finish-step2.md)).
 
-**The request now sends [only what a turn needs](new-game-plan/instruction-trimming.md)** (built).
-
-**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB and TB-s are [done](new-game-plan/travel-tb-round-49.md); **E5** is built ([E5a and E5b](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs), [rulings](outcome-prototype/contract.md#e5-rulings)). E9 is built ([rulings](outcome-prototype/contract.md#e9-rulings)). E10b is built ([rulings](outcome-prototype/contract.md#e10b-rulings)). NPC wants are written and sent, and TR2 is built. **Step 2 is built** ([record](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)). **Next: step 3** (persistent creativity), which has no approval or budget yet. Restructure the turn's retry code before E8.
+**Next: step 3** (persistent creativity): no approval or budget yet. **Before E8:** restructure the retry code in `draft_turn.py`. It works and is tested, but it reruns itself with stand-in model calls.
 
 Used: about **7.29 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
