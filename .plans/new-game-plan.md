@@ -39,16 +39,13 @@ Not covered by any approved step: travel in the new turn ([designed](outcome-pro
 
 ## Resume here
 
-**Updated 2026-11-29.** E4 and the present-tense story text are done on local branch `draft-turn-e4` ([record](new-game-plan/e4-rounds-35-37.md)). `main` has up to PR #850. Full suite 5965 passed, 26 skipped. **Not pushed or merged:** waits for the owner's word. The story text changes today's game once merged.
+**Updated 2026-11-29.** E4, the actor-naming fix and the present-tense text are in [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (branch `draft-turn-e4`). **Merge waits for the owner's word.** Further work is on `draft-turn-travel`, stacked on it.
 
-1. **Next: E5** (discovery and near miss), not started; **waits for the owner's yes** and for item 3. Last estimate 80 to 120k; recent engine rungs ran over.
-2. **Owner decision: TB** (80 to 150k, changes today's game), needed for the approved place-aware 1A beats.
-3. **Owner decision: what to drop.** Travel plus step 2 no longer fit the budget ([travel review](new-game-plan/travel-review.md)). No travel step is approved.
-4. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+**Now, in order** (owner approved all; [answers and cap](new-game-plan/owner-after-e4.md)): TW, TR1, the model's request, TB, TB-s, then E5. TR2 follows E9 and E10b, which are not started.
 
-Used: about **3.18 million** Codex tokens; by my reading of "raise to 2M", about **0.72 million** left.
+Used: about **3.29 million** Codex tokens of a 5.8 million cap, about **2.5 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-**Open:** travel is refused (`travel_not_built`) and no ladder rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8.
+**Open:** travel is refused (`travel_not_built`) until TR1. A change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8.
 
 ## Detail files
 
@@ -85,3 +82,4 @@ Used: about **3.18 million** Codex tokens; by my reading of "raise to 2M", about
 - [Tests that take ten seconds or more](new-game-plan/slow-tests.md): read this when working on slow tests.
 - [E4 and the present-tense text, rounds 35 to 37](new-game-plan/e4-rounds-35-37.md): read this when checking the fixed-thing stop or the story tense edit.
 - [Review of the travel design](new-game-plan/travel-review.md): read this before approving or building any travel step.
+- [Owner answers after E4, and the new cap](new-game-plan/owner-after-e4.md): read this when checking what was approved after E4, or the budget.
