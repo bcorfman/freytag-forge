@@ -7,6 +7,7 @@
 ## Running Tests
 
 - Follow the [testing runbook](docs/testing-runbook.md) for commands and verification procedures.
+- Any test over 10 seconds must be checked as a candidate for speeding up. Whenever you write a new Pytest test, [time it](docs/testing-runbook/local-checks.md#timing-new-tests) and report any over 10 seconds, with what you found. This does not cover E2E tests.
 
 ## Tooling
 
