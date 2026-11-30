@@ -41,7 +41,7 @@ Not covered by any approved step: travel in the new turn ([designed](outcome-pro
 
 **Updated 2026-11-29.** E4 and the present-tense story text are done on local branch `draft-turn-e4` ([record](new-game-plan/e4-rounds-35-37.md)). `main` has up to PR #850. Full suite 5965 passed, 26 skipped. **Not pushed or merged:** waits for the owner's word. The story text changes today's game once merged.
 
-1. **Next: E5** (discovery and near miss), not started. Last estimate 80 to 120k; recent engine rungs ran over.
+1. **Next: E5** (discovery and near miss), not started; **waits for the owner's yes** and for item 3. Last estimate 80 to 120k; recent engine rungs ran over.
 2. **Owner decision: TB** (80 to 150k, changes today's game), needed for the approved place-aware 1A beats.
 3. **Owner decision: what to drop.** Travel plus step 2 no longer fit the budget ([travel review](new-game-plan/travel-review.md)). No travel step is approved.
 4. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
