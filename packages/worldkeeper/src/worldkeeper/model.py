@@ -900,6 +900,46 @@ class World(IncidentalWorldMixin):
                 return candidate
         return None
 
+    def reachable_areas(self, root_id, routes, mover_id) -> tuple[frozenset[str], frozenset[str]]:
+        """Return areas reachable from a root and gated areas currently shut."""
+        if not self.is_a(root_id, "area"):
+            return frozenset(), frozenset()
+
+        valid_routes = tuple(
+            (from_id, to_id, state)
+            for from_id, to_id, state in routes
+            if state in {"free", "open", "shut"} and self.is_a(from_id, "area") and self.is_a(to_id, "area")
+        )
+        gated = {to_id for _, to_id, state in valid_routes if state in {"open", "shut"}}
+        unlocked_by_mover = {area_id for area_id in gated if self.exists(mover_id) and self.contains(area_id, mover_id)}
+        reachable: set[str] = set()
+        unlocked: set[str] = set(unlocked_by_mover)
+        while True:
+            candidates = set(self.areas_within(root_id))
+            candidates.update(
+                area_id
+                for from_id, to_id, state in valid_routes
+                if state in {"free", "open"} and from_id in reachable
+                for area_id in self.areas_within(to_id)
+            )
+            unlocked = set(unlocked_by_mover)
+            unlocked.update(to_id for from_id, to_id, state in valid_routes if state == "open" and from_id in reachable)
+            next_reachable = {
+                area_id for area_id in candidates if not ({area_id, *self.chain(area_id)} & gated - unlocked)
+            }
+            if next_reachable == reachable:
+                break
+            reachable = next_reachable
+
+        shut = {
+            area_id
+            for from_id, to_id, state in valid_routes
+            if state == "shut" and from_id in reachable and to_id not in unlocked
+            for area_id in self.areas_within(to_id)
+            if area_id not in reachable
+        }
+        return frozenset(reachable), frozenset(shut)
+
     def spot(self, entity_id):
         """Return the nearest area or container containing an entity."""
         if self._is_a(entity_id, "area"):
