@@ -536,6 +536,24 @@ pass end to end: T12, T13 and T26 need the second call that E9 adds.
 | Near miss | A pure choice from state and earlier records. A denial with no repair sent does not count towards spacing; E9 records and sends the hint |
 | Second story | Shown on a copy of the lighthouse package with `earn_when` added in the test; no story file is edited |
 
+## E9 rulings
+
+2026-11-30, mine, before and during E9 (why: the contract leaves these open).
+
+| Question | Ruling |
+|---|---|
+| Which failures get the repair | Steps 4, 5, 7, 8, 10 and 12. `review_not_built` and `warning_not_built` fail at once: a reason would tell the model which thing is a dependency |
+| What the repair sends | The first request unchanged, plus the two repair lines, the model's previous reply and `{field, problem}` rows. One fixed sentence per code, with no names |
+| Review conflicts | One row per certain conflict, with the cited fact. The reviewer's words are quoted only if they are in the model's own prose: the reviewer sees secret delivery text |
+| A denied discovery asked again | Refused at step 8 (`discovery_denied_before`), no review |
+| Near miss | After a denial the first two lines always go; the third, and the cue record, only when a visible needed thing is picked |
+| Dropped parts | Parts: additions by name, changes by op and thing, commitments, the discovery. "Rejected" means a refusal names the group or that index. `flattened`: some part was not rejected and the repair has no parts |
+| Call limit | A call that would be the fifth is not made. One command can use at most four, so earlier pieces' calls come in as `calls_used`, and a spent repair as `repair_used` (both for E8) |
+| State value not listed in `can_be` | New code `undeclared_state` |
+| Fallback: the visible thing | First visible, known thing from: the offered discoveries' needed things, this scene's exit dependencies, then the needs of this scene's untold clues. Things before people. With none, the goal alone |
+| Fallback wording | "That did not work." (call limit: "That part was not done. Type it again."), "Goal: ...", "[Protagonist] can see [thing]." |
+| Cases | T06, T12, T13, T25 and T26 pass end to end. T24 waits for E6 (its addition is refused first); T23 and T28 wait for E8 |
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
