@@ -482,7 +482,21 @@ two travel lines clashed with the change list).
 | Relations and held things (grounding guide) | No relation is sent. A held thing says `held_by` instead of a place; `under: true` marks a thing under its place |
 | Pressure | Left out when its words are the goal's words (6 of 9 scenes today) |
 
-## Known limits
+## Trimming the request
+
+2026-11-30. Owner: apply only the instructions for the scene, the state of its things and, where
+possible, the command ([design](../new-game-plan/instruction-trimming.md); building approved with
+"Resume building"). Why this changes the contract: what the request holds now depends on the command.
+
+| Question | Ruling |
+|---|---|
+| What the command may change | Which conditional instruction lines, which `can_be` lists and which conditional reply-format parts are sent. Nothing else, and no outcome |
+| How it is read | Only for **names** of things, people and places the request already shows, including scene-scoped short names. No verb list and no story word in code. A named thing brings what is in or on it, and a named person what they hold |
+| Ends | The rule of the first request build that nothing but the command text varies with the command. The empty-command knowledge projection is unchanged |
+| Reply format | All seven reply fields are still required; additions and commitments must be empty lists. Their sections and the limits are not sent |
+| People's states | The model may set them, so the state-change part is sent whenever the request shows any `can_be` list |
+| Companions | Their lines are sent when someone is with the player character and a place can be reached now **or** a seat or vehicle in view has a free place |
+
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
 out of its lists; only review can notice. Prose can claim what state does not hold. The splitter keeps

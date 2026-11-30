@@ -1,7 +1,7 @@
 # Send only the instructions a turn needs
 
-Part of [the new game plan](../new-game-plan.md). 2026-11-30. **In the plan; not built.** Building it
-needs the owner's yes.
+Part of [the new game plan](../new-game-plan.md). 2026-11-30. **Approved** ("Resume building"); being built.
+[Contract note](../outcome-prototype/contract.md#trimming-the-request). Estimate: 80 to 150k Codex tokens.
 
 **Owner, 2026-11-30:** "you still need to be aggressive about applying only the instructions regarding
 that scene and, if possible, the user's commands." Then: "the state of the items should apply. For
