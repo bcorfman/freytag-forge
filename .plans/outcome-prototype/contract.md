@@ -511,6 +511,7 @@ from the code).
 | When it may fire | Only in the pass after the turn is committed that shows beat text. The pass before narration and the later pass with no text leave it waiting |
 | "In `where`" | The player character is in that area or anywhere inside it, judged on the committed world |
 | One text per turn | If another beat's text is already set that turn, it waits |
+| Order among beats (found by TB-s) | Beats without `where` first; then placed beats that are not `trailing`; then placed trailing ones. Without this the officer's demand, which used to fire before narration, could fall behind an older placed beat |
 | Load rules, only when `where` is set | Every line verbatim; `elsewhere` on every line or none; a beat that ends a scene needs `elsewhere`, so it cannot wait for ever |
 | `elsewhere` without `where` | Allowed and unused: `story set` checks the whole package after each edit, so the lines must be writable first. Write `elsewhere` first and `where` last |
 
