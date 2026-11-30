@@ -571,6 +571,19 @@ pass end to end: T12, T13 and T26 need the second call that E9 adds.
 | Tentpole | A newly told clue that is an authored incident outcome. It holds back pressure cues only |
 
 
+## TR2 rulings
+
+2026-11-30, mine, applying [travel.md](travel.md) §3.5.
+
+| Question | Ruling |
+|---|---|
+| A later scene's place (1A and the park) | The name is not known yet, so the refusal is `name_not_available`, not `place_unreachable`. For a move's destination, the retry gets only "Show one thing the player notices about [thing]." and never repeats the name |
+| Who cannot get there | The protagonist if they move or are carried; otherwise the mover, as the player knows them |
+| Shut way | "The way to [place] is shut." and the lead line |
+| The lead's thing | The goal cue's picker, skipping things goal cues already used in this scene, this line's included. It records no cue. With none, the line is left out |
+
+## Known limits
+
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
 out of its lists; only review can notice. Prose can claim what state does not hold. The splitter keeps
 some lines whole; such a line is one command, one turn and at most one discovery. A false or missing

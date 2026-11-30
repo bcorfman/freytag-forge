@@ -22,13 +22,13 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | Stage ([section 6](new-game-plan/implementation-path.md#6-bounded-implementation-path)) | Status |
 |---|---|
 | 1. Freeze the contract; 1b. First code | done |
-| **2. Mechanical bridge (current)** | **about 97%.** Left: E9's cases that wait for E6 and E8 |
+| 2. Mechanical bridge | built; E9's last cases wait for E6 and E8 |
 | 3. Persistent creativity | step not started |
 | 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
 | 5. Evaluate once | not started |
 | Moving players over | not started; needs a separate approval |
 
-Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW, TR1, TB and TB-s done; TR2 later) and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). The new turn path is off for players.
+Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; approved 2026-11-29), scene wants and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). The new turn path is off for players.
 
 ## Rules for every session
 
@@ -44,13 +44,13 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW, TR1, TB a
 
 **Updated 2026-11-30.** On the owner's word, [PR #852](https://github.com/bcorfman/freytag-forge/pull/852) (travel TW and TR1, seats, center console) was merged into `draft-turn-e4`, then [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (that branch, with E4) into `main` (`96c39001`). The `main` run passed: tests, staging deploy and staging evaluation.
 
-**The model's request is built** ([record](new-game-plan/model-request-rounds-47.md)) on local branch `draft-turn-request`, not pushed; its base is now in `main`.
+**The model's request is built** ([record](new-game-plan/model-request-rounds-47.md)).
 
 **The request now sends [only what a turn needs](new-game-plan/instruction-trimming.md)** (built).
 
-**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB and TB-s are [done](new-game-plan/travel-tb-round-49.md); **E5** is built ([E5a and E5b](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs), [rulings](outcome-prototype/contract.md#e5-rulings)). E9 is built ([rulings](outcome-prototype/contract.md#e9-rulings)). E10b is built ([rulings](outcome-prototype/contract.md#e10b-rulings)). NPC wants are written and sent. **Now TR2**, the last piece.
+**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB and TB-s are [done](new-game-plan/travel-tb-round-49.md); **E5** is built ([E5a and E5b](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs), [rulings](outcome-prototype/contract.md#e5-rulings)). E9 is built ([rulings](outcome-prototype/contract.md#e9-rulings)). E10b is built ([rulings](outcome-prototype/contract.md#e10b-rulings)). NPC wants are written and sent, and TR2 is built. **Step 2 is built** ([record](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)). **Next: step 3** (persistent creativity), which has no approval or budget yet. Restructure the turn's retry code before E8.
 
-Used: about **7.10 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **7.29 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** scene-only short names ("armrest", "bench", "chair") do not bind in the new path (they are read only to choose what the request sends). A change that needs review or a warning is refused until E7. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
