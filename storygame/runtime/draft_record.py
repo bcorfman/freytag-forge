@@ -152,6 +152,7 @@ class PieceRecord(_RecordModel):
     grounding_ids: list[str] = []
     null_grounding_ids: list[str] = []
     candidates_offered: list[str] = []
+    offered: dict[str, str] = Field(default_factory=dict, exclude_if=lambda value: value == {})
     pressure_event: bool = False
     npc_move: bool = False
     story_complete: bool = False

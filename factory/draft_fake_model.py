@@ -26,6 +26,13 @@ class FakeModel:
             raise DraftTransportError(entry.get("error", "transport failure"))
         raw = entry.get("raw")
         if raw is None:
-            raw = json.dumps(entry["reply"])
+            reply = dict(entry["reply"])
+            discovery = reply.get("discovery")
+            if isinstance(discovery, str) and discovery.startswith("o:"):
+                reveal_id = discovery[2:]
+                reply["discovery"] = next(
+                    (handle for handle, offered_id in request.handles.items() if offered_id == reveal_id), discovery
+                )
+            raw = json.dumps(reply)
         self.log.append({"kind": request.kind, "piece": request.piece, "usable": "reply" in entry})
         return raw

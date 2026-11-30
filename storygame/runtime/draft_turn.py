@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from collections.abc import Callable, Mapping, Sequence
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from types import SimpleNamespace
 
 from storygame.runtime.character_names import short_name
@@ -16,7 +16,7 @@ from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progress_kind, quiet_count, stall_count
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply
-from storygame.runtime.draft_request import build_draft_payload
+from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.engine_text import clarification_text, fixed_article_name, fixed_refusal_text, protagonist_name
 from storygame.runtime.facts import Fact
@@ -34,6 +34,7 @@ class DraftRequest:
     kind: str
     piece: int
     payload: Mapping
+    handles: Mapping[str, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -308,6 +309,7 @@ def run_draft_line(
         update={"cue_fact_id": starting.staged_cue_fact_id, "handoff_staged": bool(starting.staged_handoff_fact_ids)}
     )
     engine.last_projection = engine.projector.project(starting, "player", "")
+    handles = offered_opportunities(engine.last_projection)
     request = DraftRequest(
         "draft",
         1,
@@ -318,7 +320,9 @@ def run_draft_line(
             earlier=earlier,
             line_index=line_index,
         ),
+        handles,
     )
+    base["offered"] = dict(handles)
     try:
         raw = model(request)
     except DraftTransportError:
@@ -326,13 +330,13 @@ def run_draft_line(
             "", (_finish_refusal(base, stop="infrastructure", raw_replies=(), usable=False, line_restored=True),)
         )
     try:
-        reply = parse_draft_reply(raw)
+        reply = parse_draft_reply(raw, opportunity_handles=request.handles)
     except ReplyRefused as error:
         if error.code == "unknown_handle" and error.field == "discovery":
             record = _finish_refusal(
                 base,
                 stop="piece_failure",
-                refusals=[_refusal(8, "discovery_not_built", ["discovery"])],
+                refusals=[_refusal(8, "unknown_handle", ["discovery"])],
                 raw_replies=[raw],
                 usable=True,
             )
@@ -346,6 +350,8 @@ def run_draft_line(
         return DraftLineResult("", (record,))
     parsed = _json_reply(reply, raw)
     refusals = []
+    if reply.discovery is not None:
+        refusals.append(_refusal(8, "discovery_not_built", ["discovery"]))
     if reply.clarify:
         options = []
         unavailable = []

@@ -51,6 +51,7 @@ def test_all_record_fields_exist_and_round_trip_strictly():
         "grounding_ids",
         "null_grounding_ids",
         "candidates_offered",
+        "offered",
         "pressure_event",
         "npc_move",
         "story_complete",
