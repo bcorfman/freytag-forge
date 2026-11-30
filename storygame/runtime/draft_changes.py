@@ -18,6 +18,20 @@ class AppliedChanges:
     clarification_options: tuple[tuple[str, str], ...] = ()
 
 
+@dataclass(frozen=True)
+class _ChangeQuestion:
+    options: tuple[tuple[str, str], ...]
+    refusal: dict | None
+    field: str
+
+
+@dataclass(frozen=True)
+class _ApplyOneResult:
+    records: list[dict] | None
+    refusal: dict | None
+    question: _ChangeQuestion | None
+
+
 def _refusal(step: int, code: str, fields: list[str]) -> dict:
     return {"step": step, "code": code, "fields": fields}
 
@@ -37,36 +51,36 @@ def _ambiguous_options(state: RuntimeState, candidates: tuple[str, ...], field: 
     return tuple(sorted(zip(candidates, names, strict=True), key=lambda item: (item[1].casefold(), item[0]))), None
 
 
-def _apply_one(state: RuntimeState, change: Change, index: int) -> tuple[list[dict] | None, dict | None]:
+def _apply_one(state: RuntimeState, change: Change, index: int) -> _ApplyOneResult:
     world = world_for(state.package, state.facts)
     thing_binding, refusal = _bound(state, change.thing, "thing", index)
     if refusal:
-        return None, refusal
+        return _ApplyOneResult(None, refusal, None)
     if thing_binding.status == "ambiguous":
         options, option_refusal = _ambiguous_options(state, thing_binding.candidates, "thing", index)
-        return None, (options, option_refusal, "thing")
+        return _ApplyOneResult(None, None, _ChangeQuestion(options, option_refusal, "thing"))
     thing = thing_binding.entity_id
     to = None
     if change.op == "move":
         to_binding, refusal = _bound(state, change.to or "", "to", index)
         if refusal:
-            return None, refusal
+            return _ApplyOneResult(None, refusal, None)
         if to_binding.status == "ambiguous":
             options, option_refusal = _ambiguous_options(state, to_binding.candidates, "to", index)
-            return None, (options, option_refusal, "to")
+            return _ApplyOneResult(None, None, _ChangeQuestion(options, option_refusal, "to"))
         to = to_binding.entity_id
     by_binding, refusal = _bound(state, change.by, "by", index)
     if refusal:
-        return None, refusal
+        return _ApplyOneResult(None, refusal, None)
     if by_binding.status == "ambiguous":
-        return None, _refusal(7, "name_not_available", [f"changes.{index}.by"])
+        return _ApplyOneResult(None, _refusal(7, "name_not_available", [f"changes.{index}.by"]), None)
     by = by_binding.entity_id
     if not (world.is_a(by, "character") or world.is_a(by, "group")):
-        return None, _refusal(7, "actor_invalid", [f"changes.{index}"])
+        return _ApplyOneResult(None, _refusal(7, "actor_invalid", [f"changes.{index}"]), None)
     if change.op == "move" and world.is_a(to, "group"):
-        return None, _refusal(7, "holder_invalid", [f"changes.{index}"])
+        return _ApplyOneResult(None, _refusal(7, "holder_invalid", [f"changes.{index}"]), None)
     if change.op == "move" and world.is_a(thing, "character") and world.is_a(to, "area") and world.parent(thing) != to:
-        return None, _refusal(7, "travel_not_built", [f"changes.{index}"])
+        return _ApplyOneResult(None, _refusal(7, "travel_not_built", [f"changes.{index}"]), None)
 
     targets = (thing, to) if to is not None else (thing,)
     if change.op == "move":
@@ -74,18 +88,18 @@ def _apply_one(state: RuntimeState, change: Change, index: int) -> tuple[list[di
     else:
         openings = world.containers_to_open(by, thing)
     if openings is None:
-        return None, _refusal(7, "out_of_reach", [f"changes.{index}"])
+        return _ApplyOneResult(None, _refusal(7, "out_of_reach", [f"changes.{index}"]), None)
     added: list[dict] = []
     if openings:
         if by != state.package.world.protagonist_id or change.op == "status":
-            return None, _refusal(7, "container_closed", [f"changes.{index}"])
+            return _ApplyOneResult(None, _refusal(7, "container_closed", [f"changes.{index}"]), None)
         for container in openings:
             if not world.can_reach(by, container).ok:
-                return None, _refusal(7, "out_of_reach", [f"changes.{index}"])
+                return _ApplyOneResult(None, _refusal(7, "out_of_reach", [f"changes.{index}"]), None)
             previous = world.axis_values(container).get("open")
             result = world.set_axis(container, "open")
             if not result.ok:
-                return None, _refusal(7, "change_refused", [f"changes.{index}"])
+                return _ApplyOneResult(None, _refusal(7, "change_refused", [f"changes.{index}"]), None)
             added.append(
                 {
                     "op": "state",
@@ -98,47 +112,61 @@ def _apply_one(state: RuntimeState, change: Change, index: int) -> tuple[list[di
                 }
             )
     if any(not world.can_reach(by, target).ok for target in targets):
-        return None, _refusal(7, "out_of_reach", [f"changes.{index}"])
+        return _ApplyOneResult(None, _refusal(7, "out_of_reach", [f"changes.{index}"]), None)
 
     if change.op == "move":
         previous, previous_relation = world.parent(thing), world.relation(thing)
         result = world.move(thing, to, under=bool(change.under), by=by)
         if not result.ok:
-            return None, _refusal(7, "move_refused", [f"changes.{index}"])
-        return added + [
-            {
-                "op": "move",
-                "thing": thing,
-                "by": by,
-                "to": to,
-                "under": bool(change.under),
-                "previous": previous,
-                "previous_under": previous_relation == "under",
-            }
-        ], None
+            return _ApplyOneResult(None, _refusal(7, "move_refused", [f"changes.{index}"]), None)
+        return _ApplyOneResult(
+            added
+            + [
+                {
+                    "op": "move",
+                    "thing": thing,
+                    "by": by,
+                    "to": to,
+                    "under": bool(change.under),
+                    "previous": previous,
+                    "previous_under": previous_relation == "under",
+                }
+            ],
+            None,
+            None,
+        )
     if change.op == "state":
         match = world.axis_for_value(thing, change.value or "")
         axis = match[0] if match else None
         previous = world.axis_values(thing).get(axis) if axis else None
         result = world.set_axis(thing, change.value or "")
         if not result.ok:
-            return None, _refusal(7, "change_refused", [f"changes.{index}"])
+            return _ApplyOneResult(None, _refusal(7, "change_refused", [f"changes.{index}"]), None)
         values = world.axis_values(thing)
-        return added + [
-            {
-                "op": "state",
-                "thing": thing,
-                "by": by,
-                "value": values.get(axis),
-                "axis": axis,
-                "previous": previous,
-            }
-        ], None
+        return _ApplyOneResult(
+            added
+            + [
+                {
+                    "op": "state",
+                    "thing": thing,
+                    "by": by,
+                    "value": values.get(axis),
+                    "axis": axis,
+                    "previous": previous,
+                }
+            ],
+            None,
+            None,
+        )
     previous = world.status(thing)
     result = world.set_status(thing, change.value or "")
     if not result.ok:
-        return None, _refusal(7, "change_refused", [f"changes.{index}"])
-    return added + [{"op": "status", "thing": thing, "by": by, "value": change.value, "previous": previous}], None
+        return _ApplyOneResult(None, _refusal(7, "change_refused", [f"changes.{index}"]), None)
+    return _ApplyOneResult(
+        added + [{"op": "status", "thing": thing, "by": by, "value": change.value, "previous": previous}],
+        None,
+        None,
+    )
 
 
 def apply_changes(
@@ -151,18 +179,18 @@ def apply_changes(
     before = state.facts.clone()
     records: list[dict] = []
     for index, change in enumerate(changes):
-        change_records, refusal = _apply_one(state, change, index)
-        if refusal:
-            if isinstance(refusal, tuple) and len(refusal) == 3:
-                options, option_refusal, field = refusal
-                if option_refusal is not None:
-                    return AppliedChanges((), (option_refusal,))
-                name = change.thing if field == "thing" else change.to
-                if field == "thing" or name in attempt_about or name in attempt_relocates:
-                    return AppliedChanges((), (), options)
-                return AppliedChanges((), (_refusal(7, "name_not_available", [f"changes.{index}.{field}"]),))
-            return AppliedChanges((), (refusal,))
-        records.extend(change_records or ())
+        result = _apply_one(state, change, index)
+        if result.question is not None:
+            question = result.question
+            if question.refusal is not None:
+                return AppliedChanges((), (question.refusal,))
+            name = change.thing if question.field == "thing" else change.to
+            if question.field == "thing" or name in attempt_about or name in attempt_relocates:
+                return AppliedChanges((), (), question.options)
+            return AppliedChanges((), (_refusal(7, "name_not_available", [f"changes.{index}.{question.field}"]),))
+        if result.refusal:
+            return AppliedChanges((), (result.refusal,))
+        records.extend(result.records or ())
 
     validator = ProgressionValidator(state.package)
     required = {
