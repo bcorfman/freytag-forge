@@ -1,7 +1,9 @@
 # Send only the instructions a turn needs
 
-Part of [the new game plan](../new-game-plan.md). 2026-11-30. **Approved** ("Resume building"); being built.
-[Contract note](../outcome-prototype/contract.md#trimming-the-request). Estimate: 80 to 150k Codex tokens.
+Part of [the new game plan](../new-game-plan.md). 2026-11-30. **Built 2026-11-30** (round 48, passed on attempt 1), on branch `draft-turn-request`.
+[Contract note](../outcome-prototype/contract.md#trimming-the-request). **107k Codex tokens** against 80 to
+150k. Full run, nightly tests included: 6159 passed, 34 skipped, 4 expected failures; Worldkeeper 302;
+ruff clean. Frontend unchanged. The counts below came out the same from the built code.
 
 **Owner, 2026-11-30:** "you still need to be aggressive about applying only the instructions regarding
 that scene and, if possible, the user's commands." Then: "the state of the items should apply. For
@@ -65,7 +67,7 @@ reports, but cannot catch one it leaves out. Make such commands live-model test 
   when a discovery is offered. Lines about new things are harder to limit, because the model decides when
   to invent; settle that with E6.
 
-## Building it
+## As built
 
 - **Lines at the nine scene entries, real triggers** (offline throwaway, 2026-11-30), for a command
   that names nothing: 1A 16, 1B 13, 1C 17, 2A 12, 2B 11, 2C, 3A, 3B and 3C 16. "Open the drawer." 10,
@@ -75,11 +77,3 @@ reports, but cannot catch one it leaves out. Make such commands live-model test 
 - **Names that fail:** "truck", "laptop" and "transit card" are not recognised names in this story (the
   card is "Transit token"). Such a command is not narrowed unless it also names another thing; then
   the lines for the unrecognised thing can be lost. Story short names would reduce this.
-- **Needs a dated contract note:** it ends the rule that nothing but the command text varies with the
-  command ([request rulings](../outcome-prototype/contract.md#request-rulings)), and lets the new path
-  match names in the command. It still never matches verbs or story words, and no outcome is decided by
-  the command's words.
-- **Queries** that read only world state (free place, change of hands, has a state to change) are
-  `World` methods.
-- **Estimate:** 80 to 150k Codex tokens, the top more likely with the state tests. **Place:** before TB
-  (proposed).
