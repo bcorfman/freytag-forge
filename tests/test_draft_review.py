@@ -56,7 +56,7 @@ def test_grant_publishes_delivery_once():
             {"kind": "review", "piece": 1, "reply": _review()},
         ]
     )
-    result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake)
+    result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake, repair_used=True)
 
     record = result.records[0]
     assert record.discovery.granted is True
@@ -75,7 +75,7 @@ def test_denied_discovery_changes_nothing():
             {"kind": "review", "piece": 1, "reply": _review("no")},
         ]
     )
-    result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake)
+    result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake, repair_used=True)
 
     assert result.published == result.records[0].text
     assert result.published.startswith("That did not work.")

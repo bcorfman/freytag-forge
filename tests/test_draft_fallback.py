@@ -13,7 +13,7 @@ def _bad_json(_request):
 
 def test_rejected_piece_publishes_goal_and_visible_thing():
     state = state_for()
-    result = run_draft_line(state, "Examine the back door.", _bad_json)
+    result = run_draft_line(state, "Examine the back door.", _bad_json, repair_used=True)
 
     record = result.records[0]
     assert record.stop == "piece_failure"
@@ -104,7 +104,7 @@ def test_fallback_scorer_terms_are_two_sided():
 
 def test_lighthouse_keeper_rejected_piece_has_fallback():
     state = state_for("lighthouse-keeper")
-    result = run_draft_line(state, "Examine the lantern.", _bad_json)
+    result = run_draft_line(state, "Examine the lantern.", _bad_json, repair_used=True)
 
     assert result.records[0].fallback is True
     assert result.published == result.records[0].text

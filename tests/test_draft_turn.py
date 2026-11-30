@@ -56,7 +56,7 @@ def assert_refused_piece(setup, changes, expected):
     }
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _change_reply(changes)}])
 
-    result = run_draft_line(state, "Make the proposed change.", fake)
+    result = run_draft_line(state, "Make the proposed change.", fake, repair_used=True)
 
     assert len(result.records) == 1
     record = result.records[0]
@@ -82,7 +82,7 @@ def assert_accepted_piece(
     }
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _change_reply(changes)}])
 
-    result = run_draft_line(state, "Make the proposed change.", fake)
+    result = run_draft_line(state, "Make the proposed change.", fake, repair_used=True)
 
     assert len(result.records) == 1
     record = result.records[0]
@@ -313,7 +313,7 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
             "change refused",
             lambda _s: None,
             [{"op": "state", "thing": "drawer", "value": "nonsense", "by": "Kristin"}],
-            [{"step": 7, "code": "change_refused", "fields": ["changes.0"]}],
+            [{"step": 7, "code": "undeclared_state", "fields": ["changes.0"]}],
         ),
     ],
 )
@@ -431,6 +431,7 @@ def test_engine_does_not_open_for_a_status_change():
                 }
             ]
         ),
+        repair_used=True,
     )
     assert [refusal.code for refusal in result.records[0].refusals] == ["container_closed"]
     assert result.published == result.records[0].text
@@ -457,8 +458,9 @@ def test_engine_openings_are_discarded_when_a_later_change_is_refused():
                 }
             ]
         ),
+        repair_used=True,
     )
-    assert [refusal.code for refusal in result.records[0].refusals] == ["change_refused"]
+    assert [refusal.code for refusal in result.records[0].refusals] == ["undeclared_state"]
     assert result.records[0].changes == []
     assert payload(state) == before
 
@@ -634,7 +636,7 @@ def test_unbuilt_reply_fields_fail_without_mutating(field, step, code):
         "commitments": [{"kind": "relationship", "by": "Kristin", "about": ["back door"], "text": "x"}],
     }
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(**{field: values[field]})}])
-    result = run_draft_line(state, "Examine the back door.", fake)
+    result = run_draft_line(state, "Examine the back door.", fake, repair_used=True)
     assert result.published == result.records[0].text
     assert result.records[0].stop == "piece_failure"
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
@@ -648,7 +650,7 @@ def test_bad_json_reply_is_not_accepted():
     before = payload(state)
     fake = FakeModel([{"kind": "draft", "piece": 1, "raw": "not json"}])
 
-    result = run_draft_line(state, "Examine the back door.", fake)
+    result = run_draft_line(state, "Examine the back door.", fake, repair_used=True)
 
     assert len(result.records) == 1
     record = result.records[0]
@@ -670,7 +672,7 @@ def test_discovery_reply_is_not_accepted():
     before = payload(state)
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(discovery="unknown-handle")}])
 
-    result = run_draft_line(state, "Examine the back door.", fake)
+    result = run_draft_line(state, "Examine the back door.", fake, repair_used=True)
 
     assert len(result.records) == 1
     record = result.records[0]
@@ -714,7 +716,7 @@ def test_transport_error_is_restored_and_logged():
     state = state_for()
     before = payload(state)
     fake = FakeModel([{"kind": "error", "piece": 1, "error": "timeout"}])
-    result = run_draft_line(state, "Examine the back door.", fake)
+    result = run_draft_line(state, "Examine the back door.", fake, repair_used=True)
     record = result.records[0]
     assert result.published == "" and record.stop == "infrastructure"
     assert record.turn_before == record.turn_after and record.line_restored
@@ -727,7 +729,7 @@ def test_unsafe_hidden_prose_is_rejected():
     state = state_for()
     before = payload(state)
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply("Michelle's memory card lies here.")}])
-    result = run_draft_line(state, "Examine the back door.", fake)
+    result = run_draft_line(state, "Examine the back door.", fake, repair_used=True)
     record = result.records[0]
     assert result.published == record.text and record.stop == "piece_failure"
     assert record.refusals[0].step == 10
@@ -833,7 +835,7 @@ def _clarify_result(state, names, *, attempt=None, changes=()):
             }
         ]
     )
-    return before, run_draft_line(state, "Do that.", fake)
+    return before, run_draft_line(state, "Do that.", fake, repair_used=True)
 
 
 def _add_shared(state, entries, *, shared=None):
@@ -1024,7 +1026,7 @@ def _fixed_turn(state, *, attempt=None, changes=(), clarify=(), additions=(), co
             }
         ]
     )
-    result = run_draft_line(state, "Move the fixed thing.", fake)
+    result = run_draft_line(state, "Move the fixed thing.", fake, repair_used=True)
     return result, before, fake
 
 

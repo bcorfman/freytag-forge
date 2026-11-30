@@ -220,6 +220,8 @@ def _apply_one(
         return _ApplyOneResult(added + [mover_record] + companion_records)
     if change.op == "state":
         match = world.axis_for_value(thing, change.value or "")
+        if match is None:
+            return _ApplyOneResult(refusal=_refusal(7, "undeclared_state", [f"changes.{index}"]))
         axis = match[0] if match else None
         previous = world.axis_values(thing).get(axis) if axis else None
         result = world.set_axis(thing, change.value or "")
