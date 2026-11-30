@@ -464,6 +464,22 @@ E3 ruling's `travel_not_built`.
 | New turn record | A move into a vehicle records the seat actually taken |
 | What counts as sitting, in today's game | Any seat inside a vehicle, as well as the seats that counted before |
 
+## Request rulings
+
+2026-11-30, mine, before building the draft request (why: the input table does not settle these, and
+two travel lines clashed with the change list).
+
+| Question | Ruling |
+|---|---|
+| Two travel instruction lines ([travel.md](travel.md) §3.3) | Taking a thing and getting into a vehicle are `move` changes, so "Going into or through something here is not a move" and "Report a move only when someone goes to a place in PLACES" would tell the model to leave them out. Their meaning was travel only. Now: "Going through an opening here is not a move." and "Report that someone goes to another place only when PLACES lists it.", plus "When a person ends up holding a thing, report a move of the thing to that person." and "When a person ends up on a seat or in a vehicle, report a move to it." Untested wording |
+| Seat sides | The scene view lists each seat's positions and who holds each; the reply format says a side is a free one listed there. No new instruction line |
+| Scene view | What the player character can perceive. People carry their bios; a person still shown by a label gets no bio |
+| Full custody | Every held thing among those the player knows, with its holder |
+| Places away from here | A person or thing today's narrator still protects is left out. Things and people here are not filtered this way |
+| Just shown | The last accepted piece's published text; before any, the scene's entry text |
+| `feeling`, `wants`, opportunities, cues, threads, remembered | Absent until their story fields or rungs exist. `discovery` is null in the reply format until E5 |
+| Additions and commitments | Listed in the request now, still refused until E6 and E11 |
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
