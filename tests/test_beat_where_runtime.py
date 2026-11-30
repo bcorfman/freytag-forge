@@ -84,6 +84,25 @@ def test_where_beat_is_judged_after_the_move() -> None:
     assert state.last_turn_delivery.complication_text is None
 
 
+def test_beat_realization_effect_guard_is_consistent_with_where() -> None:
+    realizations = (
+        PacingRealization(
+            text="The guarded pressure arrives.",
+            when=(FactPredicate(fact_id="where_pressure", equals=True),),
+            verbatim=True,
+        ),
+        PacingRealization(text="The fallback pressure arrives.", verbatim=True),
+    )
+
+    for where in (None, "kitchen"):
+        state = RuntimeState.bootstrap(_package(where=where, realizations=realizations))
+        RuntimeEngine(
+            state, lambda _command: {"segments": [{"kind": "narration", "text": "The house is quiet."}]}
+        ).turn("Search the kitchen.")
+
+        assert state.last_turn_delivery.complication_text == "The guarded pressure arrives."
+
+
 def test_where_beat_shows_elsewhere() -> None:
     package = _package(
         realizations=(
