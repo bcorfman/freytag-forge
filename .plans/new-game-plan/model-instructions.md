@@ -4,6 +4,7 @@ Part of [the new game plan](../new-game-plan.md).
 
 2026-11-30: the draft lines the code sends are in `storygame/runtime/draft_request.py`, with the
 [request rulings](../outcome-prototype/contract.md#request-rulings). The text below is the proposal.
+**Not every line goes every turn:** see [send only the instructions a turn needs](instruction-trimming.md).
 
 ### Exact initial model instruction text for the replacement trial
 
