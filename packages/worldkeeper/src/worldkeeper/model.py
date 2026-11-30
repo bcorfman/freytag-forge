@@ -31,6 +31,19 @@ class Fact:
     value: str | None = None
 
 
+@dataclass(frozen=True)
+class ViewEntry:
+    """Read-only presentation of one entity in an observer's scene."""
+
+    entity_id: str
+    parent_id: str | None
+    relation: str | None
+    axes: tuple[tuple[str, str, tuple[str, ...]], ...]
+    status: str | None
+    conditions: tuple[str, ...]
+    seats: tuple[tuple[str | None, str | None], ...]
+
+
 class FactLike(Protocol):
     predicate: str
     subject: str
@@ -544,6 +557,73 @@ class World(IncidentalWorldMixin):
             visible.add(entity_id)
         visible.add(observer_id)
         return frozenset(visible)
+
+    def scene_view(self, observer_id) -> tuple[ViewEntry, ...]:
+        """Return the sorted, non-area scene entries available to an observer."""
+        entries = []
+        for entity_id in sorted(self.perceivable_ids(observer_id)):
+            if self.is_a(entity_id, "area"):
+                continue
+            values = self.axis_values(entity_id)
+            axes = tuple(
+                (axis["name"], values[axis["name"]], axis["poles"])
+                for axis in sorted(self.axis_definitions(entity_id), key=lambda axis: axis["name"])
+                if axis["name"] in values
+            )
+            seats = ()
+            if self._is_seat(entity_id):
+                occupants = sorted(self._seat_occupants(entity_id))
+                seats = tuple(
+                    (position, next((occupant for occupant in occupants if self.seat_side(occupant) == position), None))
+                    for position in self._seat_slots(entity_id)
+                )
+            entries.append(
+                ViewEntry(
+                    entity_id,
+                    self.parent(entity_id),
+                    self.relation(entity_id),
+                    axes,
+                    self.status(entity_id),
+                    self.conditions(entity_id),
+                    seats,
+                )
+            )
+        return tuple(entries)
+
+    def custody(self, entity_ids) -> tuple[tuple[str, str], ...]:
+        """Return visible, held things and their containing character."""
+        result = {}
+        for entity_id in entity_ids:
+            if (
+                not self.exists(entity_id)
+                or self.is_a(entity_id, "character")
+                or self.is_a(entity_id, "area")
+                or any(
+                    self.is_hidden(item) or self.status(item) == "missing"
+                    for item in (entity_id, *self.chain(entity_id))
+                )
+            ):
+                continue
+            holder = self.holder(entity_id)
+            if holder is not None:
+                result[entity_id] = holder
+        return tuple(sorted(result.items()))
+
+    def areas_by_closeness(self, origin_id, area_ids) -> tuple[str, ...]:
+        """Return candidate areas ordered by their tree distance from an origin area."""
+        if not self.is_a(origin_id, "area"):
+            return ()
+        origin_path = (origin_id,) + self.chain(origin_id)
+        candidates = {area_id for area_id in area_ids if self.is_a(area_id, "area") and area_id != origin_id}
+        distances = []
+        for candidate in candidates:
+            candidate_path = (candidate,) + self.chain(candidate)
+            common = next((index for index, ancestor in enumerate(origin_path) if ancestor in candidate_path), None)
+            if common is None:
+                distances.append((float("inf"), candidate))
+            else:
+                distances.append((common + candidate_path.index(origin_path[common]), candidate))
+        return tuple(candidate for _, candidate in sorted(distances, key=lambda item: (item[0], item[1])))
 
     def axis_definitions(self, entity_id):
         """Return the named axes, poles, and aliases declared for an entity."""
