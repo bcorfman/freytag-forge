@@ -1497,7 +1497,8 @@ class RuntimeEngine(CanonicalEventMixin):
             ):
                 self.state.active_event_ids.add(storylet.id)
         self._apply_world_actions()
-        for event in self.state.package.pacing.events:
+        events = tuple(sorted(self.state.package.pacing.events, key=lambda event: event.where is not None))
+        for event in events:
             if (
                 event.scene_id == self.state.current_scene_id
                 and event.id not in self.state.fired_event_ids
@@ -1509,24 +1510,49 @@ class RuntimeEngine(CanonicalEventMixin):
                     event.trailing or any(predicate.equals is False for predicate in event.when)
                 ):
                     continue
+                realization = None
+                if event.where is not None:
+                    if not realize_complications or defer_guarded_events:
+                        continue
+                    world = world_for(self.state.package, self.state.facts)
+                    protagonist_id = self.state.package.world.protagonist_id
+                    in_where = world.area(protagonist_id) == event.where or world.contains(event.where, protagonist_id)
+                    if event.realizations:
+                        if self.state.last_turn_delivery.complication_text is not None:
+                            continue
+                        realization = next(
+                            (
+                                candidate
+                                for candidate in event.realizations
+                                if all(self._predicate_matches(predicate) for predicate in candidate.when)
+                            ),
+                            None,
+                        )
+                        if not in_where and (realization is None or realization.elsewhere is None):
+                            continue
+                    elif not in_where:
+                        continue
                 for effect in event.effects:
                     self.state.facts.assert_fact(
                         Fact(predicate=effect.fact_id, subject="story", value=str(effect.equals).lower())
                     )
                 self.state.fired_event_ids.add(event.id)
                 if realize_complications and self.state.last_turn_delivery.complication_text is None:
-                    realization = next(
-                        (
-                            realization
-                            for realization in event.realizations
-                            if all(self._predicate_matches(predicate) for predicate in realization.when)
-                        ),
-                        None,
-                    )
+                    if realization is None:
+                        realization = next(
+                            (
+                                candidate
+                                for candidate in event.realizations
+                                if all(self._predicate_matches(predicate) for predicate in candidate.when)
+                            ),
+                            None,
+                        )
                     if realization is not None:
                         self.state.last_turn_delivery = self.state.last_turn_delivery.model_copy(
                             update={
-                                "complication_text": realization.text,
+                                "complication_text": (
+                                    realization.text if event.where is None or in_where else realization.elsewhere
+                                ),
                                 "complication_verbatim": realization.verbatim,
                             }
                         )
