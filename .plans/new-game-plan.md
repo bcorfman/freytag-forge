@@ -39,7 +39,7 @@ Not covered by any approved step: travel in the new turn ([designed](outcome-pro
 
 ## Resume here
 
-**Updated 2026-11-29.** Rounds 29, 29b and 30 are done: story files are read only by the fast YAML parser, after validation ([record](new-game-plan/fast-yaml-only.md)). Merged to `main` as PR #846 (`c18955a0`); `tests` passed there and staging was deployed. `draft-turn-step2` is deleted; start new work on a new branch from `main`.
+**Updated 2026-11-29.** Rounds 27 and 27b are done on local branch `draft-turn-round27`: full suite 5933 passed, 26 skipped. Stopped here for the owner. `main` has everything up to PR #848.
 
 1. **Round 27 is done** (with 27b): the game opens containers for the player ([record](new-game-plan/e3-rounds-22-26.md)). It is on local branch `draft-turn-round27`, not pushed or merged. **Round 28** (the "Do you mean…?" stop, 50 to 100k) is next; it would run past my E3 stop, so it waits for the owner's yes.
 2. [travel.md](outcome-prototype/travel.md) was updated by Opus with the owner's answers. **I have not reviewed that update**, and its steps are not approved. One owner question is open: two story-text edits (present tense; place-aware 1A beats).
