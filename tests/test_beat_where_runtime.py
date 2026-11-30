@@ -3,9 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from storygame.runtime.capture import WorldCapture
+from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
+from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
@@ -147,3 +150,56 @@ def test_where_beat_works_in_todays_game() -> None:
     assert EFFECT in state.facts.asserted
     assert state.last_turn_delivery.complication_text == "The kitchen pressure arrives."
     assert proposal.segments[-1].text == "The kitchen pressure arrives."
+
+
+def test_narrated_move_out_of_where_makes_a_beat_wait(monkeypatch) -> None:
+    state = RuntimeState.bootstrap(_package())
+    narrator = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
+    capture_provider = ItemFactsProvider(
+        worker_url="https://worker.example/turn",
+        token="",
+        state=state,
+        item_facts={},
+        mode="single_call",
+        seed_from_package=True,
+        held_by=True,
+    )
+
+    class _Response:
+        def __init__(self, payload):
+            self.payload = json.dumps(payload).encode()
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return None
+
+        def read(self):
+            return self.payload
+
+    def open_request(request, **_kwargs):
+        payload = json.loads(request.data)
+        system = payload["system"]
+        if "You match names in a story game." in system:
+            reply = {"refers": [], "same_as": {}}
+        elif "You keep track of things in a story." in system:
+            reply = {
+                "segments": [{"kind": "narration", "text": "Kristin walks outside."}],
+                "item_facts": {"Kristin": {"place": "outside the house"}},
+            }
+        else:
+            reply = {"segments": [{"kind": "narration", "text": "Kristin walks outside."}]}
+        return _Response(reply)
+
+    monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
+    capture = WorldCapture(
+        capture_provider,
+        lambda _state, questions: {question: True for question in questions},
+    )
+    proposal = RuntimeEngine(state, narrator, capture=capture).turn("Walk outside.")
+
+    assert world_for(state.package, state.facts).area("kristin") == "outside_house"
+    assert "where_pressure" not in state.fired_event_ids
+    assert EFFECT not in state.facts.asserted
+    assert all(segment.text != "The kitchen pressure arrives." for segment in proposal.segments)

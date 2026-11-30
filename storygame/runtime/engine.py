@@ -1497,7 +1497,12 @@ class RuntimeEngine(CanonicalEventMixin):
             ):
                 self.state.active_event_ids.add(storylet.id)
         self._apply_world_actions()
-        events = tuple(sorted(self.state.package.pacing.events, key=lambda event: event.where is not None))
+        events = tuple(
+            sorted(
+                self.state.package.pacing.events,
+                key=lambda event: (event.where is not None, event.trailing if event.where is not None else False),
+            )
+        )
         for event in events:
             if (
                 event.scene_id == self.state.current_scene_id

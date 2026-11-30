@@ -20,6 +20,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.incidents import resolved_incident_outcome
 from storygame.runtime.state import RuntimeState
+from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.obligations import required_storylet_ids
 
@@ -52,6 +53,14 @@ def _satisfy(state: RuntimeState, predicates) -> None:
         state.facts.assert_fact(Fact(predicate=predicate.fact_id, subject="story", value=str(predicate.equals).lower()))
 
 
+def _prepare_event(state: RuntimeState, event) -> None:
+    state.fired_event_ids.update(
+        other.id for other in EVENTS if other.scene_id == event.scene_id and other.id != event.id
+    )
+    if event.where is not None:
+        assert world_for(state.package, state.facts).move(state.package.world.protagonist_id, event.where).ok
+
+
 def _is_true(state: RuntimeState, fact_id: str) -> bool:
     matching = state.facts.matching(fact_id)
     return bool(matching) and str(matching[0].value).lower() == "true"
@@ -70,9 +79,10 @@ EVENTS = [event for event in PACKAGE.pacing.events if event.transition_id is Non
 @pytest.mark.parametrize("offset", [-1, 0, 1])
 def test_pressure_event_fires_at_its_turn_when_its_conditions_hold(event, offset) -> None:
     state = _in_scene(event.scene_id, max(event.at_turn + offset, 0))
+    _prepare_event(state, event)
     _satisfy(state, event.when)
 
-    _engine(state)._activate_pacing()
+    _engine(state)._activate_pacing(realize_complications=True)
 
     should_fire = event.at_turn + offset >= event.at_turn
     assert (event.id in state.fired_event_ids) is should_fire
@@ -80,25 +90,29 @@ def test_pressure_event_fires_at_its_turn_when_its_conditions_hold(event, offset
         if should_fire:
             assert _has_value(state, effect.fact_id, effect.equals)
         else:
-            assert _is_true(state, effect.fact_id) is not effect.equals
+            if event.where is not None:
+                assert not _has_value(state, effect.fact_id, effect.equals)
+            else:
+                assert _is_true(state, effect.fact_id) is not effect.equals
 
 
 @pytest.mark.parametrize("event", [event for event in EVENTS if event.when], ids=lambda event: event.id)
 def test_pressure_event_with_missing_conditions_waits_then_fires_once_they_arrive(event) -> None:
     state = _in_scene(event.scene_id, event.at_turn + 3)
+    _prepare_event(state, event)
     state.fired_event_ids.update(
         prior.id for prior in EVENTS if prior.scene_id == event.scene_id and prior.at_turn < event.at_turn
     )
     engine = _engine(state)
 
-    engine._activate_pacing()
+    engine._activate_pacing(realize_complications=True)
     unmet = [p for p in event.when if p.equals is True]
     if unmet:
         assert event.id not in state.fired_event_ids
 
     _satisfy(state, event.when)
     state.turn_index += 1
-    engine._activate_pacing()
+    engine._activate_pacing(realize_complications=True)
 
     assert event.id in state.fired_event_ids
     for effect in event.effects:
@@ -122,10 +136,11 @@ def test_pressure_event_with_missing_conditions_waits_then_fires_once_they_arriv
 @pytest.mark.parametrize("event", EVENTS, ids=lambda event: event.id)
 def test_pressure_event_fires_only_once(event) -> None:
     state = _in_scene(event.scene_id, event.at_turn)
+    _prepare_event(state, event)
     _satisfy(state, event.when)
     engine = _engine(state)
 
-    engine._activate_pacing()
+    engine._activate_pacing(realize_complications=True)
     effect = event.effects[0]
     first = [
         fact
@@ -133,7 +148,7 @@ def test_pressure_event_fires_only_once(event) -> None:
         if fact.predicate == effect.fact_id and str(fact.value).lower() == str(effect.equals).lower()
     ]
     state.turn_index += 2
-    engine._activate_pacing()
+    engine._activate_pacing(realize_complications=True)
     second = [
         fact
         for fact in state.facts.asserted

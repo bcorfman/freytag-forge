@@ -344,6 +344,7 @@ beats:
   when:
     michelle_abduction_suspicion: false
   trailing: true
+  where: kitchen
 - id: patrol_arrives_1a
   at_turn: 6
   sets:
@@ -359,9 +360,11 @@ beats:
   say:
   - text: The front door opens. An officer walks in and heads straight for Michelle's workstation.
     verbatim: true
+    elsewhere: An officer opens Michelle's front door and walks inside, toward the kitchen.
   when:
     patrol_on_scene: true
   trailing: true
+  where: mcgehee_home
 - id: officer_presses_1a
   at_turn: 7
   sets:
@@ -369,9 +372,11 @@ beats:
   say:
   - text: The officer plants himself between her and the front door and holds out a gloved hand. "Whatever you just took from that desk. Let's see it, ma'am. Right now."
     verbatim: true
+    elsewhere: The officer's voice carries out from inside Michelle's house. "Whatever you just took from that desk. I want to see it, ma'am. Get back in here. Right now."
   when:
     card_challenged: true
     patrol_in_house: true
+  where: mcgehee_home
 - id: reyes_rams_drawer_1a
   at_turn: 8
   sets:
@@ -384,6 +389,7 @@ beats:
     drawer_gap_pointed_out: false
     memory_card_recovered: false
   trailing: true
+  where: kitchen
 - id: patrol_leaves_1a
   at_turn: 10
   sets:
@@ -395,11 +401,14 @@ beats:
       officer_demanded_card: true
     text: The officer's radio crackles with a description that is hers. He backs out through the front door, eyes on her the whole way, and the patrol pulls away from the curb.
     verbatim: true
+    elsewhere: The officer comes out of the house as his radio crackles with a description that is hers. He walks to the patrol car with his eyes on her the whole way, and the patrol pulls away from the curb.
   - text: The patrol pulls away from the curb.
     verbatim: true
+    elsewhere: The patrol pulls away from the curb.
   when:
     patrol_on_scene: true
   trailing: true
+  where: mcgehee_home
 - id: patrol_returns_1a
   at_turn: 13
   sets:
@@ -430,6 +439,7 @@ beats:
   - text: With the patrol gone, the kitchen goes quiet. The workstation drawer has crept open an inch, and the dark space beneath it is wide enough for Kristin's fingers.
     verbatim: true
   trailing: true
+  where: kitchen
 reveals:
 - id: sl_1a_a
   storylet_id: SL-1A-A
