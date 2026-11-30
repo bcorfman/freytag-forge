@@ -515,6 +515,27 @@ from the code).
 | Load rules, only when `where` is set | Every line verbatim; `elsewhere` on every line or none; a beat that ends a scene needs `elsewhere`, so it cannot wait for ever |
 | `elsewhere` without `where` | Allowed and unused: `story set` checks the whole package after each edit, so the lines must be writable first. Write `elsewhere` first and `where` last |
 
+## E5 rulings
+
+2026-11-30, mine, before building E5 (why: the contract leaves these open; some come from the code).
+Built in two tasks: E5a (offering and handles), E5b (review, grant, denial, scorer). Only T11 can
+pass end to end: T12, T13 and T26 need the second call that E9 adds.
+
+| Question | Ruling |
+|---|---|
+| What is offered | The empty-command projection's capped candidates (at most four, by priority) that have both `earn_when` and delivery text. Never narrowed by the command |
+| Handles | `o1`, `o2` in offer order. Never IDs. The handle-to-reveal map travels beside the request, not in what the model reads, and is kept in the piece record |
+| Needed things | The reveal's `reach_entity_ids` that the player knows and that are not hidden, by name |
+| Trimming | The opportunities section, the two discovery lines and the discovery reply part are sent only when something is offered |
+| A handle not offered | Refused at step 8 as `unknown_handle` |
+| Still eligible (step 8) | It was offered, and `explain_reveal` passes on the copy. Not membership in the copy's capped list |
+| Safety check (step 10) | Runs on a candidate with the requested reveal applied, as today's game does |
+| Grant (step 11) | The route realization's own effects, and the package delivery text as the engine's own grounded segment. Published order: "opens" lines, draft prose, delivery, complication |
+| Review scope in E5 | Only for a discovery. A change touching a dependency stays `review_not_built` until E7 |
+| Any result that means repair, or an unusable review | Until E9: `piece_failure` with a code. A transport error on the review restores the whole line |
+| Near miss | A pure choice from state and earlier records. A denial with no repair sent does not count towards spacing; E9 records and sends the hint |
+| Second story | Shown on a copy of the lighthouse package with `earn_when` added in the test; no story file is edited |
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
