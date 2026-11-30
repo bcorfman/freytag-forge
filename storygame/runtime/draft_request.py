@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
 
 from storygame.runtime.draft_names import known_ids
@@ -53,6 +54,10 @@ def _name(state: RuntimeState, world, entity_id: str) -> str:
     return display_name(state.package, state.facts, world, entity_id)
 
 
+def _outline_words(text: str) -> list[str]:
+    return re.sub(r"[^A-Za-z0-9\s]", "", text.casefold()).split()
+
+
 def _scene(state: RuntimeState) -> dict:
     world = world_for(state.package, state.facts)
     protagonist_id = state.package.world.protagonist_id
@@ -60,10 +65,18 @@ def _scene(state: RuntimeState) -> dict:
     rows = {"things": [], "people": []}
     for entry in world.scene_view(protagonist_id):
         row = {"name": _name(state, world, entry.entity_id)}
-        if entry.parent_id is not None:
+        is_thing = not (world.is_a(entry.entity_id, "character") or world.is_a(entry.entity_id, "group"))
+        held_by = (
+            entry.parent_id
+            if is_thing and entry.parent_id is not None and world.is_a(entry.parent_id, "character")
+            else None
+        )
+        if held_by is not None:
+            row["held_by"] = _name(state, world, held_by)
+        elif entry.parent_id is not None:
             row["place"] = _name(state, world, entry.parent_id)
-        if entry.relation is not None:
-            row["relation"] = entry.relation
+        if entry.relation == "under" and held_by is None:
+            row["under"] = True
         if entry.axes:
             row["conditions"] = [{"now": now, "can_be": list(poles)} for _, now, poles in entry.axes]
         if entry.status is not None:
@@ -266,7 +279,8 @@ def build_draft_payload(
         },
         "PLACES": _places(state),
     }
-    if projection.pressure:
+    goal = payload["outline"]["goal"]
+    if projection.pressure and _outline_words(projection.pressure) != _outline_words(goal):
         payload["outline"]["pressure"] = projection.pressure
     committed = [item.statement for item in projection.committed_knowledge]
     if committed:
