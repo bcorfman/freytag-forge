@@ -27,9 +27,9 @@ branch that a row names, and merge it with a merge commit so the commits survive
 | The pure-Python story YAML loader, the fallback to it and the test comparing the two, replaced by `storygame/fast_yaml.py` | `storygame/story_source/reader.py`, `tests/story_source/test_reader.py` | `73ce953f` | yes |
 | Manifests for rounds 31 and 32: the speed-ups behind the tests over ten seconds, and the deep `model_copy` fix | `scripts/ringer/draft-turn/` | `953bb766` | yes, in `main` since PR #847 |
 | The second whole-tree read in story compile, and one capture process per prompt (`--list-beats` then one call per beat) | `storygame/story_source/compiler.py`, `factory/stations/prompt_snapshot.py` | `c18955a0` | yes, in `main` |
-| The manifest for round 33, and the two free-gates tests' final re-run of the snapshot check the station had just passed | `scripts/ringer/draft-turn/`, `tests/test_factory_stations.py` | `a3674dd9` for the rechecks; `1089f449~1` for the manifest | the rechecks yes, in `main`; the manifest once this branch is merged |
+| The manifest for round 33, and the two free-gates tests' final re-run of the snapshot check the station had just passed | `scripts/ringer/draft-turn/`, `tests/test_factory_stations.py` | `a3674dd9` for the rechecks; `1089f449~1` for the manifest | the rechecks yes, in `main`; the manifest once the PR from `slow-tests-recheck-anchor` is merged |
 | Tests of code we do not own or customise: two `ruamel` round-trip tests, and assertions on `libyaml` and `argparse` error wording | `tests/story_source/test_yamlio.py`, `tests/story_source/test_reader.py`, `tests/test_environment_smoke_direct.py` | `a3674dd9` | yes, in `main` |
-| The manifest for round 34, which removed them | `scripts/ringer/draft-turn/` | `8d410e06~1` | once this branch is merged |
+| The manifest for round 34, which removed them | `scripts/ringer/draft-turn/` | `8d410e06~1` | yes, once the PR from `slow-tests-recheck-anchor` is merged |
 
 Ringer's hidden checks and build inputs live outside git in `~/dev/ringer-work/draft-turn-bridge/`.
 They cannot be recovered from GitHub.
