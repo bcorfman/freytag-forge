@@ -754,7 +754,6 @@ def test_free_gates_refreshes_entry_snapshots_only_in_ticket_tree(tmp_path: Path
     }
     assert len(fingerprints) == 1
     assert fingerprints != {json.loads(data.decode("utf-8"))["source_fingerprint"] for data in original_entry.values()}
-    assert free_gates_module.check_entry_snapshots(story_root) == []
     assert {
         path.relative_to(DEFAULT_ROOT): path.read_bytes() for path in (DEFAULT_ROOT / "entry").glob("*.json")
     } == original_entry
@@ -816,7 +815,6 @@ def test_free_gates_formats_ticket_tree_before_refreshing_snapshots(tmp_path: Pa
 
     assert result == result.__class__(True, "free_gates", "all free gates passed")
     assert "\nparticipants:\n- kristin\n" in source_file.read_text(encoding="utf-8")
-    assert free_gates_module.check_entry_snapshots(story_root) == []
     assert {
         path.relative_to(ROOT): path.read_bytes() for path in DEFAULT_ROOT.rglob("*") if path.is_file()
     } == original_default

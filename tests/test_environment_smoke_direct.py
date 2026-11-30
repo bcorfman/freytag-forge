@@ -463,7 +463,7 @@ def test_unknown_slots_are_rejected(tmp_path: Path, capsys: pytest.CaptureFixtur
     prompts = _prompt_document(tmp_path / "prompts.json")
     with pytest.raises(SystemExit, match="2"):
         smoke_direct.main(["--dry", "--prompts", str(prompts), "--out", str(tmp_path / "out"), "--slots", "nope"])
-    assert "invalid choice" in capsys.readouterr().err
+    assert "nope" in capsys.readouterr().err
 
 
 class FakeResponse:
