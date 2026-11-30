@@ -837,7 +837,7 @@ class World(IncidentalWorldMixin):
     def fixed_in_view(self, entity_id, observer_id, fixed_ids: Collection[str] = ()) -> bool:
         """Return whether a fixed non-area entity is visible in the observer's area."""
         entity = self._entity(entity_id)
-        if entity is None or entity.kind == "area" or not self.is_visible(entity_id):
+        if entity is None or self.is_a(entity_id, "area") or not self.is_visible(entity_id):
             return False
         if not self.exists(observer_id):
             return False

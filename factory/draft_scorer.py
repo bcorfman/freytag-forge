@@ -171,8 +171,9 @@ def score_line(
             if second is not None and second.strip() != "says_nothing_else_done":
                 unknown(term)
                 continue
-            fixed = next((record for record in records if record.stop == "fixed"), None)
-            if len([record for record in records if record.stop == "fixed"]) != 1:
+            fixed_records = [record for record in records if record.stop == "fixed"]
+            fixed = fixed_records[0] if fixed_records else None
+            if len(fixed_records) != 1:
                 fail(term, "no_fixed_stop")
                 continue
             if not fixed.text or fixed.text not in published:
@@ -199,9 +200,8 @@ def score_line(
         if term == "no_repair":
             if not records:
                 unknown(term)
-            elif (
-                any(record.repair is not None and record.repair.attempted for record in records)
-                or sum(call.get("kind") == "draft" for call in calls) > 1
+            elif any(record.repair is not None and record.repair.attempted for record in records) or any(
+                sum(call.kind == "draft" for call in record.model_calls) > 1 for record in records
             ):
                 fail(term, "repaired")
             continue
