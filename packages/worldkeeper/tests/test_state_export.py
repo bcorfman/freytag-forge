@@ -69,6 +69,7 @@ def test_export_lists_every_known_world_fact_and_drift_is_visible():
         "wk_place_text",
         "wk_relation",
         "wk_seeded",
+        "wk_side",
         "wk_status",
         "wk_unplaced",
     }
