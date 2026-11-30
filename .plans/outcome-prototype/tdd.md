@@ -106,6 +106,7 @@ replayed separately.
 | E0 turn record | | the new record is a superset of what `factory/outcome_contract.classify_run` reads, shown by running it **unchanged** on fake records | |
 | E1 reply parsing | | strict JSON; unknown fields, values and handles refused; no clue is kept from a refused reply | T13, captured rejects |
 | E2 name binding | W1 | names resolve only within what the player can know; a shared name never creates | T04, T05 |
+| E2b short and shown names | E2, RF | [as planned](../new-game-plan/step3-order-and-specs.md#e2b-short-names-and-shown-names-bind): every name the request shows binds to its thing; eligible short forms bind; shared ones ask; hidden ones never bind | all nine scene starts and the lighthouse story |
 | E3 one-command transaction | E0 to E2, W2, W3 | all or nothing on a copy; draft prose is never visible before acceptance; an observation succeeds with no change | T01, L01 |
 | E4 fixed refusal | E3 | computed from the attempted effect or a refused move; today's free reply; no model verdict | T14, T15, T16 |
 | E5 discovery and near miss | E3 | only an offered, still-eligible opportunity; text inserted once; a denial builds the hint with a visible needed thing, spaced, without secret text | T11, T12, T26 |
@@ -152,6 +153,6 @@ set yet.
 |---|---|
 | 1b first code: E0, E1 and the scorer's first bad examples | the contract and examples are frozen, and the build is approved (**done 2026-11-28**) |
 | 2 mechanical bridge | step 1b proven and the scorer agrees with the examples it covers. Then W1 to W4, W9, E2 to E5, E9, E10 |
-| 3 persistent creativity | E3 proven; then W5 to W8, W10, S1, E6 to E8, E11 to E13 |
+| 3 persistent creativity | E3 proven; then RF, E2b, W5 to W8, W10, S1, SD, E6 to E8, TR3, E11 to E13 ([order and notes](../new-game-plan/step3-order-and-specs.md)) |
 | 4 one model proposal and review | E0 to E14 proven; then M1 to M6 |
 | 5 evaluation | every rung and model proof green; E15; the owner's 30 calibration labels and the judge agreement check |
