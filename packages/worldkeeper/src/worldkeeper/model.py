@@ -834,6 +834,20 @@ class World(IncidentalWorldMixin):
         ]
         return tuple(sorted(candidates))
 
+    def fixed_in_view(self, entity_id, observer_id, fixed_ids: Collection[str] = ()) -> bool:
+        """Return whether a fixed non-area entity is visible in the observer's area."""
+        entity = self._entity(entity_id)
+        if entity is None or entity.kind == "area" or not self.is_visible(entity_id):
+            return False
+        if not self.exists(observer_id):
+            return False
+        observer_area = self.area(observer_id)
+        return (
+            observer_area is not None
+            and self.area(entity_id) == observer_area
+            and (entity.fixed or entity_id in fixed_ids)
+        )
+
     def visible_vehicle_seats(self, vehicle_ids: Iterable[str]) -> tuple[tuple[str, tuple[str, ...]], ...]:
         """Return visible vehicles and their visible declared seats."""
         return tuple(

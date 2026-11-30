@@ -26,6 +26,17 @@ def fixed_article_name(name: str) -> str:
     return with_article(name)
 
 
+def fixed_refusal_text(package, names: tuple[str, ...], other_action: bool | None = False) -> str:
+    things = " and ".join(fixed_article_name(name) for name in names)
+    if len(names) == 1:
+        text = f"{protagonist_name(package)} tries to move {things}, but it is fixed in place and does not budge."
+    else:
+        text = f"{protagonist_name(package)} tries to move {things}, but they are fixed in place and do not budge."
+    if other_action is not False:
+        text += " Nothing else in that command was done. Say what you want to do next."
+    return text
+
+
 def _render_option(name: str) -> str:
     if name and name[0].islower():
         return fixed_article_name(name)

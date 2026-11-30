@@ -46,6 +46,96 @@ def assert_score(result: Score, *, failed=(), unscored=()):
     assert result.unscored == tuple(unscored)
 
 
+def _fixed_score(
+    term,
+    *,
+    text="Kristin tries to move the drawer, but it is fixed in place and does not budge.",
+    published=None,
+    record_stop="fixed",
+    repair=None,
+):
+    outcome = "committed" if record_stop is None else "noncommitted"
+    turn_after = 1 if record_stop is None else 0
+    item = record(
+        stop=record_stop,
+        outcome=outcome,
+        turn_after=turn_after,
+        text=text,
+        repair=repair,
+    )
+    return score_line(
+        case([term], stops=[record_stop], turns=turn_after, calls=0),
+        records=[item],
+        published=text if published is None else published,
+        calls=[],
+    )
+
+
+def test_fixed_reply_term_passes_a_published_fixed_reply():
+    assert_score(_fixed_score("fixed_reply(drawer)"))
+    assert_score(
+        _fixed_score(
+            "fixed_reply(drawer, says_nothing_else_done)",
+            text=(
+                "Kristin tries to move the drawer, but it is fixed in place and does not budge. "
+                "Nothing else in that command was done. Say what you want to do next."
+            ),
+        )
+    )
+
+
+def test_fixed_reply_term_fails_without_a_fixed_stop():
+    result = _fixed_score("fixed_reply(drawer)", record_stop=None)
+    assert_score(result, failed=(("fixed_reply(drawer)", "no_fixed_stop"),))
+
+
+def test_fixed_reply_term_fails_when_not_published():
+    result = _fixed_score("fixed_reply(drawer)", published="")
+    assert_score(result, failed=(("fixed_reply(drawer)", "not_published"),))
+
+
+def test_fixed_reply_term_fails_for_another_thing():
+    result = _fixed_score(
+        "fixed_reply(drawer)",
+        text="Kristin tries to move the back door, but it is fixed in place and does not budge.",
+    )
+    assert_score(result, failed=(("fixed_reply(drawer)", "other_thing"),))
+
+
+def test_fixed_reply_term_checks_the_nothing_else_sentence():
+    result = _fixed_score(
+        "fixed_reply(drawer, says_nothing_else_done)",
+    )
+    assert_score(result, failed=(("fixed_reply(drawer, says_nothing_else_done)", "nothing_else_sentence"),))
+    result = _fixed_score(
+        "fixed_reply(drawer)",
+        text=(
+            "Kristin tries to move the drawer, but it is fixed in place and does not budge. "
+            "Nothing else in that command was done. Say what you want to do next."
+        ),
+    )
+    assert_score(result, failed=(("fixed_reply(drawer)", "nothing_else_sentence"),))
+
+
+def test_no_repair_term_passes_a_line_without_repair():
+    assert_score(_fixed_score("no_repair"))
+
+
+def test_no_repair_term_fails_a_repaired_line():
+    call = {"kind": "draft", "piece": 1, "usable": True}
+    item = record(
+        model_calls=[{"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0}],
+        repair={"attempted": True, "reasons": ["draft_conflict"], "repair_dropped": [], "flattened": False},
+    )
+    result = score_line(
+        case(["no_repair"], calls=1),
+        records=[item],
+        published="",
+        calls=[call],
+    )
+    assert_score(result, failed=(("no_repair", "repaired"),))
+
+
 def test_score_shape_and_verdicts():
     assert Score().verdict == "pass"
     assert Score(unscored=("unknown",)).verdict == "incomplete"

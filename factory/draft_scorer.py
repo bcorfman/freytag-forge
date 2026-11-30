@@ -74,6 +74,7 @@ def score_line(
     repair_pattern = re.compile(r"repair\(([^()]+)\)")
     dropped_pattern = re.compile(r"repair_dropped\(([^()]+)\)")
     review_pattern = re.compile(r"review_required\(([^()]+)\)")
+    fixed_reply_pattern = re.compile(r"fixed_reply\(([^(),]+)(?:,\s*([^()]+))?\)")
 
     for term in expect["terms"]:
         if term in {"stops", "turns_counted", "model_calls"}:
@@ -162,6 +163,47 @@ def score_line(
                 unknown(term)
             elif any(record.review is not None and record.review.requested for record in records):
                 fail(term, "review_required")
+            continue
+
+        match = fixed_reply_pattern.fullmatch(term)
+        if match:
+            second = match.group(2)
+            if second is not None and second.strip() != "says_nothing_else_done":
+                unknown(term)
+                continue
+            fixed = next((record for record in records if record.stop == "fixed"), None)
+            if len([record for record in records if record.stop == "fixed"]) != 1:
+                fail(term, "no_fixed_stop")
+                continue
+            if not fixed.text or fixed.text not in published:
+                fail(term, "not_published")
+                continue
+            text_match = re.search(
+                r"\btries to move (?P<things>.+?), but (?:it is|they are) fixed in place\b",
+                fixed.text,
+                re.IGNORECASE,
+            )
+            name = match.group(1).strip()
+            if text_match is None:
+                fail(term, "other_thing")
+                continue
+            name_match = re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text_match.group("things"), re.IGNORECASE)
+            if name_match is None:
+                fail(term, "other_thing")
+                continue
+            has_sentence = "Nothing else in that command was done." in fixed.text
+            if has_sentence != (second is not None):
+                fail(term, "nothing_else_sentence")
+            continue
+
+        if term == "no_repair":
+            if not records:
+                unknown(term)
+            elif (
+                any(record.repair is not None and record.repair.attempted for record in records)
+                or sum(call.get("kind") == "draft" for call in calls) > 1
+            ):
+                fail(term, "repaired")
             continue
 
         match = repair_pattern.fullmatch(term)
