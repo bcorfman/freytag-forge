@@ -47,7 +47,7 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 Used: about **3.73 million** Codex tokens of a 5.8 million cap, about **2.07 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-**Open:** a change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8.
+**Open:** a change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
 ## Detail files
 
