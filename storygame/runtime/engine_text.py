@@ -26,12 +26,21 @@ def fixed_article_name(name: str) -> str:
     return with_article(name)
 
 
-def fixed_refusal_text(package, names: tuple[str, ...], other_action: bool | None = False) -> str:
+def fixed_refusal_text(
+    package,
+    names: tuple[str, ...],
+    other_action: bool | None = False,
+    *,
+    actor_name: str | None = None,
+    group_verb: bool = False,
+) -> str:
     things = " and ".join(fixed_article_name(name) for name in names)
+    actor = protagonist_name(package) if actor_name is None else actor_name
+    verb = "try" if group_verb else "tries"
     if len(names) == 1:
-        text = f"{protagonist_name(package)} tries to move {things}, but it is fixed in place and does not budge."
+        text = f"{actor} {verb} to move {things}, but it is fixed in place and does not budge."
     else:
-        text = f"{protagonist_name(package)} tries to move {things}, but they are fixed in place and do not budge."
+        text = f"{actor} {verb} to move {things}, but they are fixed in place and do not budge."
     if other_action is not False:
         text += " Nothing else in that command was done. Say what you want to do next."
     return text

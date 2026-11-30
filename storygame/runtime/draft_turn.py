@@ -8,6 +8,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from types import SimpleNamespace
 
+from storygame.runtime.character_names import short_name
 from storygame.runtime.command_split import split_command
 from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal
 from storygame.runtime.draft_changes import apply_changes
@@ -165,18 +166,47 @@ def _fixed_ids(state: RuntimeState) -> set[str]:
     return {item.id for item in state.package.world.items if item.fixed}
 
 
-def _fixed_candidates(state: RuntimeState, reply: DraftReply, fixed_ids: set[str]) -> tuple[str, ...]:
+def _fixed_actor(state: RuntimeState, reply: DraftReply, thing_id: str) -> str | None:
+    world = world_for(state.package, state.facts)
+    moves = []
+    for change in reply.changes:
+        if change.op != "move":
+            continue
+        binding = bind_name(state, change.thing)
+        if binding.status == "bound" and binding.entity_id == thing_id:
+            moves.append(change)
+    if moves:
+        binding = bind_name(state, moves[0].by)
+        if binding.status == "bound":
+            actor_id = binding.entity_id
+            if actor_id == state.package.world.protagonist_id:
+                return actor_id
+            if (world.is_a(actor_id, "character") or world.is_a(actor_id, "group")) and world.can_reach(
+                actor_id, thing_id
+            ).ok:
+                return actor_id
+        if not any(
+            binding.status == "bound" and binding.entity_id == thing_id
+            for binding in (bind_name(state, name) for name in reply.attempt.relocates)
+        ):
+            return None
+    return state.package.world.protagonist_id
+
+
+def _fixed_candidates(state: RuntimeState, reply: DraftReply, fixed_ids: set[str]) -> tuple[tuple[str, str], ...]:
     world = world_for(state.package, state.facts)
     candidates = (*reply.attempt.relocates, *(change.thing for change in reply.changes if change.op == "move"))
-    found: list[str] = []
+    found: list[tuple[str, str]] = []
     for name in candidates:
         binding = bind_name(state, name)
         if (
             binding.status == "bound"
-            and binding.entity_id not in found
+            and binding.entity_id not in {thing_id for thing_id, _actor_id in found}
             and world.fixed_in_view(binding.entity_id, state.package.world.protagonist_id, fixed_ids)
         ):
-            found.append(binding.entity_id)
+            actor_id = _fixed_actor(state, reply, binding.entity_id)
+            if actor_id is not None:
+                found.append((binding.entity_id, actor_id))
     return tuple(found)
 
 
@@ -197,22 +227,51 @@ def _fixed_other_dropped(state: RuntimeState, reply: DraftReply, refused: set[st
 def _fixed_stop(
     base: dict,
     state: RuntimeState,
-    names: tuple[str, ...],
+    actors_and_names: tuple[tuple[str, tuple[str, ...]], ...],
     other_dropped: bool,
     raw: str,
     parsed: dict,
     prose: str,
 ) -> PieceRecord:
     world = world_for(state.package, state.facts)
-    rendered = tuple(display_name(state.package, state.facts, world, entity_id) for entity_id in names)
+    sentences = []
+    for index, (actor_id, names) in enumerate(actors_and_names):
+        rendered = tuple(display_name(state.package, state.facts, world, entity_id) for entity_id in names)
+        actor_display = _fixed_actor_name(state, actor_id)
+        sentences.append(
+            fixed_refusal_text(
+                state.package,
+                rendered,
+                other_dropped and index == len(actors_and_names) - 1,
+                actor_name=actor_display,
+                group_verb=world.is_a(actor_id, "group"),
+            )
+        )
     return _free_stop(
         base,
         stop="fixed",
-        text=fixed_refusal_text(state.package, rendered, other_dropped),
+        text=" ".join(sentences),
         raw=raw,
         parsed=parsed,
         prose=prose,
     )
+
+
+def _fixed_actor_name(state: RuntimeState, actor_id: str) -> str:
+    world = world_for(state.package, state.facts)
+    if actor_id == state.package.world.protagonist_id:
+        return protagonist_name(state.package)
+    shown = display_name(state.package, state.facts, world, actor_id)
+    if shown == world.name(actor_id):
+        npc = next((npc for npc in state.package.world.npcs if npc.id == actor_id), None)
+        if npc is not None:
+            shown = short_name(npc)
+    if shown and shown[0].islower():
+        first = shown.split(maxsplit=1)[0]
+        if first.casefold() not in {"a", "an", "the"}:
+            shown = f"the {shown}"
+        shown = shown[0].upper() + shown[1:]
+    return shown
 
 
 def _json_reply(reply: DraftReply, raw: str) -> dict:
@@ -305,11 +364,19 @@ def run_draft_line(
     fixed_ids = _fixed_ids(starting)
     fixed_candidates = _fixed_candidates(starting, reply, fixed_ids)
     if fixed_candidates:
+        grouped: list[tuple[str, list[str]]] = []
+        for thing_id, actor_id in fixed_candidates:
+            for existing_actor, things in grouped:
+                if existing_actor == actor_id:
+                    things.append(thing_id)
+                    break
+            else:
+                grouped.append((actor_id, [thing_id]))
         record = _fixed_stop(
             base,
             starting,
-            fixed_candidates,
-            _fixed_other_dropped(starting, reply, set(fixed_candidates)),
+            tuple((actor_id, tuple(things)) for actor_id, things in grouped),
+            _fixed_other_dropped(starting, reply, {thing_id for thing_id, _actor_id in fixed_candidates}),
             raw,
             parsed,
             reply.prose,
@@ -364,7 +431,7 @@ def run_draft_line(
         record = _fixed_stop(
             base,
             before_changes,
-            (change_result.fixed_thing,),
+            ((change_result.fixed_actor, (change_result.fixed_thing,)),),
             _fixed_other_dropped(before_changes, reply, {change_result.fixed_thing}),
             raw,
             parsed,
