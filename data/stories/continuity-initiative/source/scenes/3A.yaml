@@ -1074,3 +1074,7 @@ exit:
   - command_levels_assault_underway
   needs: []
   bridge: Josephine's uprising disables cameras and seizes checkpoints, while Preston seals the primary exits and sends armed teams downward. Claire, Josephine, and Daniel fight upward through the security corridors.
+wants:
+  josephine: To keep the captives calm and ready to move together before security closes in.
+  daniel: To get through the locked doors ahead before the guards can regroup.
+  senior_official: To get out, and to be believed when he says he was blamed for something he did not do.

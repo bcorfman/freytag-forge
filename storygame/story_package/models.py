@@ -640,6 +640,7 @@ class SceneMetadata(_Model):
     bridge_text: Mapping[str, str] = {}
     item_placements: Mapping[str, str | ItemPlacement] = {}
     companions: tuple[str, ...] = ()
+    wants: Mapping[str, StrictStr] = {}
     character_placements: Mapping[str, CharacterPlacement] = {}
     setting_facts: tuple[str, ...] = ()
     prop_pool: tuple[str, ...] = ()

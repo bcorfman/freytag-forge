@@ -112,6 +112,24 @@ def _strings(value: object, address: str, field: str, issue: Issue, ids: bool = 
             _id(item, f"{address}[{index}]", field, _SNAKE, issue)
 
 
+def _wants(value: object, address: str, issue: Issue) -> None:
+    """Check the scene-local person-to-want mapping."""
+
+    if not isinstance(value, dict):
+        return
+    for character_id, want in value.items():
+        if not isinstance(character_id, str):
+            issue("L1.type", address, "wants", "want character IDs must be strings")
+        else:
+            _id(character_id, address, "wants", _SNAKE, issue)
+        if not isinstance(want, str):
+            issue("L1.type", address, "wants", "want text must be a string")
+        elif not want.strip():
+            issue("L1.value", address, "wants", "want text must not be empty or whitespace-only")
+        elif "\n" in want or "\r" in want:
+            issue("L1.value", address, "wants", "want text must be a single line")
+
+
 def _cardinality(
     value: object, address: str, field: str, issue: Issue, minimum: int, maximum: int | None = None
 ) -> None:
@@ -881,6 +899,7 @@ def _check_scene_file(file: str, data: object, issue: Issue) -> None:
         "turns": _rule("mapping", True),
         "scripted_opening": _rule("bool"),
         "companions": _rule("list"),
+        "wants": _rule("mapping"),
         "participants": _rule("list"),
         "items": _rule("list"),
         "setting": _rule("list"),
@@ -903,6 +922,8 @@ def _check_scene_file(file: str, data: object, issue: Issue) -> None:
     record = _record(data, f"scene:{file}", root_rules, issue)
     if record is None:
         return
+    if "wants" in record:
+        _wants(record["wants"], f"scene:{file}.wants", issue)
     scene = record.get("scene") if isinstance(record.get("scene"), str) else "unknown"
     scene_address = f"scene:{scene}"
     _check_header(record, scene_address, issue)
