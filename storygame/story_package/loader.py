@@ -944,6 +944,19 @@ def _validate(package: StoryPackage) -> None:
             package.world.facts
         ):
             raise StoryPackageError(f"pacing event '{event.id}' has an unknown realization predicate")
+        if event.where is not None:
+            location_ids = {location.id for location in package.world.locations}
+            if event.where not in location_ids:
+                raise StoryPackageError(f"pacing event '{event.id}' has an unknown where location '{event.where}'")
+            if any(not realization.verbatim for realization in event.realizations):
+                raise StoryPackageError(f"pacing event '{event.id}' where entries must be verbatim")
+            elsewhere_flags = [realization.elsewhere is not None for realization in event.realizations]
+            if elsewhere_flags and any(flag != elsewhere_flags[0] for flag in elsewhere_flags):
+                raise StoryPackageError(f"pacing event '{event.id}' where entries must all have elsewhere or none")
+            if event.transition_id and (not event.realizations or not all(elsewhere_flags)):
+                raise StoryPackageError(
+                    f"pacing event '{event.id}' with a transition must have elsewhere on every entry"
+                )
         window = windows[event.scene_id]
         if not 0 <= event.at_turn <= window.handoff_after_turns:
             raise StoryPackageError(f"pacing event '{event.id}' escapes its scene pacing window")

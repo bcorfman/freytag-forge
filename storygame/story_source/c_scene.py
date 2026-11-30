@@ -211,6 +211,7 @@ def build_events(scene: Mapping[str, Any]) -> tuple[PacingEvent, ...]:
                 when=predicates(record.get("when")),
                 effects=predicates(record["sets"]),
                 transition_id=record.get("exit"),
+                where=record.get("where"),
                 realizations=realizations,
                 delivers=tuple(record.get("delivers", ())),
                 trailing=record.get("trailing", False),
@@ -240,6 +241,7 @@ def _realization(record: Mapping[str, Any], default_verbatim: bool) -> PacingRea
         when=predicates(record.get("when")),
         text=record["text"],
         verbatim=record.get("verbatim", default_verbatim),
+        elsewhere=record.get("elsewhere"),
     )
 
 

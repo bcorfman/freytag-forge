@@ -258,10 +258,20 @@ def _passage_entries(value: object, address: str, field: str, issue: Issue) -> N
     for index, entry in enumerate(value):
         entry_address = f"{address}[{index}]"
         record = _record(
-            entry, entry_address, {"when": _rule("any"), "text": _rule("str", True), "verbatim": _rule("bool")}, issue
+            entry,
+            entry_address,
+            {
+                "when": _rule("any"),
+                "text": _rule("str", True),
+                "verbatim": _rule("bool"),
+                "elsewhere": _rule("str"),
+            },
+            issue,
         )
         if record is None:
             continue
+        if "elsewhere" in record and isinstance(record["elsewhere"], str) and not record["elsewhere"].strip():
+            issue("L1.type", entry_address, "elsewhere", "key 'elsewhere' must not be blank")
         guarded = "when" in record
         if guarded:
             _condition(record["when"], entry_address, "when", issue)
@@ -507,6 +517,7 @@ def _check_beats(value: object, address: str, issue: Issue) -> None:
         "verbatim": _rule("bool"),
         "say": _rule("any"),
         "exit": _rule("str"),
+        "where": _rule("str"),
         "note": _rule("str"),
     }
     for index, item in enumerate(value):
@@ -516,6 +527,8 @@ def _check_beats(value: object, address: str, issue: Issue) -> None:
         event_id = record.get("id")
         event_address = f"beat:{event_id}" if isinstance(event_id, str) else f"{address}[{index}]"
         _id(event_id, event_address, "id", _SNAKE, issue)
+        if "where" in record:
+            _id(record["where"], event_address, "where", _SNAKE, issue)
         if "when" in record:
             _condition(record["when"], event_address, "when", issue)
         if "sets" in record:
