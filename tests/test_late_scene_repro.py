@@ -102,10 +102,14 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "lock": "back_door_deadbolt",
         "door lock": "back_door_deadbolt",
         "radio": "truck_radio",
+        "armrest": "truck_center_console",
+        "center armrest": "truck_center_console",
         "photograph": "lake_photograph",
         "photo": "lake_photograph",
     },
     "1B": {
+        "armrest": "truck_center_console",
+        "center armrest": "truck_center_console",
         "bench": "park_bench",
         "drain": "storm_drain",
         "tunnel": "storm_drain",
@@ -115,6 +119,8 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "Michelle's photo": "michelle_photograph",
     },
     "1C": {
+        "armrest": "truck_center_console",
+        "center armrest": "truck_center_console",
         "captives": "captives",
         "captive": "captives",
         "prisoner": "captives",

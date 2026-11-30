@@ -149,6 +149,14 @@ def _copy_package(
     source: Path, target: Path, *, add_view: bool = False, complete_drawer: bool = False, ids: dict[str, str]
 ) -> None:
     shutil.copytree(source, target)
+    scene_path = target / "source/scenes/1A.yaml"
+    scene = yaml.safe_load(scene_path.read_text(encoding="utf-8"))
+    placements = scene.get("placements", {}) if isinstance(scene, dict) else {}
+    laptop = placements.get(ids["laptop"]) if isinstance(placements, dict) else None
+    _assert(isinstance(laptop, dict), "copied package lost the laptop placement")
+    laptop["parent"] = ids["passenger_seat"]
+    laptop["text"] = "on the passenger seat of Kristin's truck"
+    scene_path.write_text(yaml.safe_dump(scene, sort_keys=False), encoding="utf-8")
     package_path = target / "world.yaml"
     package = yaml.safe_load(package_path.read_text(encoding="utf-8")) if package_path.exists() else None
     if package is None:
@@ -343,32 +351,37 @@ def _build_start(boarding_probe: ModuleType, start_spec: tuple[str, ...]) -> dic
     from storygame.story_package.loader import load_story_package
 
     start_id, label, command, kind, focus_key, place_key = start_spec
-    shipped = load_story_package(PACKAGE_ROOT)
-    ids = _ids(shipped)
-    shipped_world = __import__("storygame.runtime.world_model", fromlist=["world_for"])
-    if place_key == "drawer_area":
-        state = _assert_start_facts(shipped, ids["kitchen"], start_id, ids, boarding_probe)
-        place_id = shipped_world.world_for(shipped, state.facts).area(ids["drawer"])
-        _assert(place_id is not None, "S4 drawer has no containing house room")
-    else:
-        place_id = ids[place_key]
-    focus_id = ids[focus_key]
-    request = ObservationRequest(command, kind, focus_id)
-    expected = _expected(start_id, ids)
-
     with TemporaryDirectory(prefix=f"environment-screen-{start_id}-") as temporary:
         temporary_root = Path(temporary)
-        copy_path: Path | None = None
-        copy_hash = _package_hash(PACKAGE_ROOT)
+        reference_package = load_story_package(PACKAGE_ROOT)
+        ids = _ids(reference_package)
+        baseline_path = temporary_root / "baseline"
+        _copy_package(PACKAGE_ROOT, baseline_path, ids=ids)
+        proposed_path: Path | None = None
         if start_id in {"S2", "S5"}:
-            copy_path = temporary_root / "package"
+            proposed_path = temporary_root / "proposed"
             _copy_package(
                 PACKAGE_ROOT,
-                copy_path,
+                proposed_path,
                 add_view=start_id == "S2",
                 complete_drawer=start_id == "S5",
                 ids=ids,
             )
+        copy_path = proposed_path or baseline_path
+
+        existing_package = load_story_package(baseline_path)
+        proposed_package = load_story_package(proposed_path) if proposed_path else existing_package
+        shipped_world = __import__("storygame.runtime.world_model", fromlist=["world_for"])
+        if place_key == "drawer_area":
+            state = _assert_start_facts(existing_package, ids["kitchen"], start_id, ids, boarding_probe)
+            place_id = shipped_world.world_for(existing_package, state.facts).area(ids["drawer"])
+            _assert(place_id is not None, "S4 drawer has no containing house room")
+        else:
+            place_id = ids[place_key]
+        focus_id = ids[focus_key]
+        request = ObservationRequest(command, kind, focus_id)
+        expected = _expected(start_id, ids)
+        copy_hash = _package_hash(copy_path)
 
         def make_setup(package: Any) -> dict[str, Any]:
             package_ids = _ids(package)
@@ -388,8 +401,6 @@ def _build_start(boarding_probe: ModuleType, start_spec: tuple[str, ...]) -> dic
 
             return {"ids": package_ids, "prepare_state": prepare_state}
 
-        existing_package = shipped
-        proposed_package = load_story_package(copy_path) if copy_path else shipped
         existing_setup = make_setup(existing_package)
         proposed_setup = make_setup(proposed_package)
         existing = _capture_prompt(
@@ -424,10 +435,12 @@ def _build_start(boarding_probe: ModuleType, start_spec: tuple[str, ...]) -> dic
     )
     contexts = {}
     for name, capture in (("existing", existing), ("proposed", proposed)):
-        focus_name = next(item.name for item in (*shipped.world.items, *shipped.world.locations) if item.id == focus_id)
+        focus_name = next(
+            item.name for item in (*reference_package.world.items, *reference_package.world.locations) if item.id == focus_id
+        )
         contexts[name] = {
             **capture,
-            "package_hash": _package_hash(PACKAGE_ROOT) if name == "existing" else copy_hash,
+            "package_hash": _package_hash(baseline_path) if name == "existing" else copy_hash,
             "request": {"action": command, "kind": kind, "focus": focus_id, "focus_name": focus_name},
             "expected_observations": expected,
         }

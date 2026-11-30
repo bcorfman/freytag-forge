@@ -99,10 +99,10 @@ def test_real_package_facts_cover_observation_cases():
         "memory_card": "memory_card",
     }
     assert world.parent(ids["truck"]) == "outside_house"
-    assert world.parent(ids["laptop"]) == ids["passenger_seat"]
+    assert world.parent(ids["laptop"]) == "truck_center_console"
     assert world.relation(ids["laptop"]) == "on"
     assert world.holder(ids["laptop"]) is None
-    assert world.place_label(ids["laptop"]) == "on the passenger seat of Kristin's truck"
+    assert world.place_label(ids["laptop"]) == "on the center console of Kristin's truck"
     assert world.axis_values(ids["drawer"])["open"] == "closed"
     assert world.parent(ids["memory_card"]) == ids["drawer"]
     assert world.relation(ids["memory_card"]) == "under"
@@ -161,7 +161,7 @@ def test_enter_truck_projects_laptop_and_separates_completed_step():
     _, world = _real_world()
     ids = _real_ids(world)
     assert world.move(ids["observer"], ids["driver_seat"]).ok
-    assert world.parent(ids["laptop"]) == ids["passenger_seat"]
+    assert world.parent(ids["laptop"]) == "truck_center_console"
     assert world.parent(ids["observer"]) == ids["driver_seat"]
 
     _, ObservationRequest, _, _, build = _observation_api()
@@ -175,7 +175,7 @@ def test_enter_truck_projects_laptop_and_separates_completed_step():
 
     laptop = [thing for thing in context.visible_things if thing.name == "Kristin's laptop"]
     assert len(laptop) == 1
-    assert laptop[0].place == "passenger seat"
+    assert laptop[0].place == "center console"
     assert laptop[0].holder is None
     assert context.required == ("Kristin's laptop", "truck radio")
     assert context.action == "Enter the truck."
@@ -189,7 +189,7 @@ def test_approach_truck_stays_outside_and_does_not_require_laptop():
     ids = _real_ids(world)
     assert world.move(ids["observer"], "outside_house").ok
     assert world.parent(ids["observer"]) == "outside_house"
-    assert world.parent(ids["laptop"]) == ids["passenger_seat"]
+    assert world.parent(ids["laptop"]) == "truck_center_console"
 
     _, ObservationRequest, _, _, build = _observation_api()
     context = build(
@@ -313,7 +313,7 @@ def test_compound_enter_and_inspect_preserves_original_action():
     _, world = _real_world()
     ids = _real_ids(world)
     assert world.move(ids["observer"], ids["driver_seat"]).ok
-    assert world.parent(ids["laptop"]) == ids["passenger_seat"]
+    assert world.parent(ids["laptop"]) == "truck_center_console"
 
     _, ObservationRequest, _, _, build = _observation_api()
     action = "Enter the truck and inspect my laptop."
@@ -335,7 +335,7 @@ def test_examine_kitchen_does_not_expand_to_other_area_or_text_only_things():
     _, world = _real_world()
     ids = _real_ids(world)
     assert world.move(ids["observer"], ids["kitchen"]).ok
-    assert world.parent(ids["laptop"]) == ids["passenger_seat"]
+    assert world.parent(ids["laptop"]) == "truck_center_console"
     assert world.area(ids["laptop"]) == "outside_house"
     assert world.resolve("kitchen") == ids["kitchen"]
     assert world.is_a(ids["kitchen"], "area")
@@ -471,7 +471,7 @@ def test_observation_projection_is_deterministic():
     _, world = _real_world()
     ids = _real_ids(world)
     assert world.move(ids["observer"], "outside_house").ok
-    assert world.parent(ids["laptop"]) == ids["passenger_seat"]
+    assert world.parent(ids["laptop"]) == "truck_center_console"
 
     _, ObservationRequest, _, _, build = _observation_api()
     request = ObservationRequest("Approach the truck.", "none", ids["truck"])

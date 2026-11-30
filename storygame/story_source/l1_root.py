@@ -72,6 +72,7 @@ _ITEM_KEYS = _ENTITY_KEYS | {
     "enter_pole",
     "unavailable",
     "seat_for",
+    "positions",
     "use_seated",
     "right_text",
     "enter_text",
@@ -420,9 +421,19 @@ def _validate_entity(
     _unknown_keys(diagnostics, file, address, record, fields)
     _required(diagnostics, file, address, record, ("name",))
     _field(diagnostics, file, address, record, "name", str)
-    for name in ("aliases", "scoped_aliases", "fallback_ids", "contents"):
+    for name in ("aliases", "scoped_aliases", "fallback_ids", "contents", "positions"):
         if name in record:
             _string_list(diagnostics, file, address, name, record[name])
+    if isinstance(record.get("positions"), list):
+        positions = record["positions"]
+        if not positions:
+            diagnostics.append(_diagnostic("L1.positions", file, address, "positions", "positions must not be empty"))
+        elif any(not isinstance(position, str) or not position.strip() for position in positions):
+            diagnostics.append(
+                _diagnostic("L1.positions", file, address, "positions", "positions must be non-empty strings")
+            )
+        elif len(set(positions)) != len(positions):
+            diagnostics.append(_diagnostic("L1.positions", file, address, "positions", "positions must be distinct"))
     _field(diagnostics, file, address, record, "disclosure", str, enum={"legacy", "public"})
     for name in (
         "unnamed_label",

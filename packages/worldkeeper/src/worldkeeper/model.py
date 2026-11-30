@@ -108,6 +108,7 @@ class _Entity:
     enterable: bool | None = None
     enter_pole: str | None = None
     seat_for: str | None = None
+    positions: tuple[str, ...] = ()
     view: tuple[dict[str, Any], ...] = ()
     contents_complete: bool = False
 
@@ -343,6 +344,7 @@ class WorldSchema:
                 entity_data.get("enterable"),
                 entity_data.get("enter_pole"),
                 entity_data.get("seat_for"),
+                (),
                 tuple(view),
                 contents_complete,
             )
@@ -358,6 +360,17 @@ class WorldSchema:
             ):
                 raise SchemaError("unknown owner")
             source = next(item for item in raw_entities if item.get("id") == entity.id)
+            if "positions" in source:
+                positions = source["positions"]
+                if (
+                    not isinstance(positions, (list, tuple))
+                    or not positions
+                    or any(not isinstance(position, str) or not position for position in positions)
+                    or len(set(positions)) != len(positions)
+                    or not schema.kind_is(entity.kind, "supporter")
+                ):
+                    raise SchemaError("invalid seat positions")
+                entity.positions = tuple(positions)
             if entity.enterable is True and not any(
                 entity_kind in schema.ancestors(entity.kind) for entity_kind in ("container", "supporter")
             ):
@@ -621,6 +634,112 @@ class World(IncidentalWorldMixin):
             return entity.enterable
         return any(self.schema.kind_enterable.get(kind, False) for kind in self.schema.ancestors(entity.kind))
 
+    def _is_seat(self, entity_id):
+        return self._is_a(entity_id, "supporter") and self.is_enterable(entity_id)
+
+    def seat_positions(self, seat_id) -> tuple[str, ...]:
+        """Return explicitly named positions on a seat."""
+        entity = self.schema.entities.get(seat_id)
+        return tuple(entity.positions) if entity is not None and self._is_seat(seat_id) else ()
+
+    def _seat_slots(self, seat_id):
+        positions = self.seat_positions(seat_id)
+        return positions or (None,)
+
+    def _seat_occupants(self, seat_id):
+        return tuple(
+            entity_id
+            for entity_id in self._ids()
+            if (self._is_a(entity_id, "character") or self._is_a(entity_id, "group"))
+            and self.parent(entity_id) == seat_id
+        )
+
+    def has_room(self, target_id, entity_id) -> bool:
+        """Return whether an entity can take a position at a seat."""
+        if self._is_a(target_id, "vehicle") and self._all_vehicle_seats(target_id):
+            if self._is_a(entity_id, "character") and self.vehicle_aboard(entity_id) == target_id:
+                return self.current_seat(entity_id) is not None
+            return self._free_vehicle_seat(target_id, entity_id) is not None
+        if not self._is_seat(target_id) or not (self._is_a(entity_id, "character") or self._is_a(entity_id, "group")):
+            return True
+        if self.parent(entity_id) == target_id:
+            return True
+        return len(self._seat_occupants(target_id)) < len(self._seat_slots(target_id))
+
+    def _free_seat(self, holder_id, *, exclude_operating=False):
+        candidates = []
+        for seat_id in self.descendants(holder_id):
+            if not self._is_seat(seat_id) or self.is_hidden(seat_id):
+                continue
+            if len(self._seat_occupants(seat_id)) >= len(self._seat_slots(seat_id)):
+                continue
+            if exclude_operating and self.declared_seat_of(seat_id) == holder_id:
+                continue
+            candidates.append(seat_id)
+        return min(candidates) if candidates else None
+
+    def _all_vehicle_seats(self, vehicle_id):
+        return tuple(entity_id for entity_id in self.descendants(vehicle_id) if self._is_seat(entity_id))
+
+    def _free_vehicle_seat(self, vehicle_id, entity_id, *, companions=False):
+        seats = [seat for seat in self._all_vehicle_seats(vehicle_id) if not self.is_hidden(seat)]
+        free = [
+            seat
+            for seat in seats
+            if (
+                self.has_room(seat, entity_id)
+                if self.exists(entity_id)
+                else len(self._seat_occupants(seat)) < len(self._seat_slots(seat))
+            )
+        ]
+        operator = [seat for seat in free if self.declared_seat_of(seat) == vehicle_id]
+        passengers = [seat for seat in free if self.declared_seat_of(seat) != vehicle_id]
+        if companions or (self.owner(vehicle_id) is not None and self.owner(vehicle_id) != entity_id):
+            ordered = sorted(passengers) + sorted(operator)
+        else:
+            ordered = sorted(operator) + sorted(passengers)
+        return ordered[0] if ordered else None
+
+    def seat_destination(self, entity_id, target_id) -> str | None:
+        """Return a companion's best destination when a seat is full."""
+        if self._is_a(target_id, "vehicle") and self._all_vehicle_seats(target_id):
+            current = self.current_seat(entity_id)
+            if current and self.vehicle_aboard(entity_id) == target_id:
+                return current
+            return self._free_vehicle_seat(target_id, entity_id) or self.area(target_id)
+        if not self._is_seat(target_id) or self.has_room(target_id, entity_id):
+            return target_id
+        holder = next(
+            (
+                ancestor
+                for ancestor in self.chain(target_id)
+                if not self._is_seat(ancestor) and (self._is_a(ancestor, "area") or self.is_enterable(ancestor))
+            ),
+            None,
+        )
+        if holder is None or self._is_a(holder, "area"):
+            return holder
+        current = self.current_seat(entity_id)
+        if self._is_a(holder, "vehicle") and current and self.vehicle_aboard(entity_id) == holder:
+            return current
+        destination = self._free_seat(holder, exclude_operating=True) or self._free_seat(holder)
+        if destination:
+            return destination
+        return self.area(holder) if self._is_a(holder, "vehicle") else holder
+
+    def vehicle_aboard(self, entity_id) -> str | None:
+        """Return the nearest vehicle containing an entity."""
+        if not self.exists(entity_id):
+            return None
+        return next((ancestor for ancestor in self.chain(entity_id) if self._is_a(ancestor, "vehicle")), None)
+
+    def seat_side(self, entity_id) -> str | None:
+        """Return the named side occupied by an entity, if it is seated."""
+        seat_id = self.parent(entity_id)
+        if not self._is_seat(seat_id):
+            return None
+        return next((fact.value for fact in self._facts("wk_side", entity_id) if fact.object == seat_id), None)
+
     def seats(self, entity_id):
         """Return visible enterable entities declared as seats for an entity."""
         return tuple(
@@ -628,6 +747,11 @@ class World(IncidentalWorldMixin):
             for candidate in self.schema.entities.values()
             if candidate.seat_for == entity_id and self.is_visible(candidate.id)
         )
+
+    def vehicle_seats(self, vehicle_id):
+        """Return visible enterable supporter seats inside a vehicle."""
+        seats = [entity_id for entity_id in self._all_vehicle_seats(vehicle_id) if self.is_visible(entity_id)]
+        return tuple(sorted(seats, key=lambda seat: (self.declared_seat_of(seat) != vehicle_id, seat)))
 
     def name(self, entity_id):
         """Return an entity name, or empty text for an unknown ID."""
@@ -684,6 +808,18 @@ class World(IncidentalWorldMixin):
             found.append(child_id)
             pending.extend(self.contents(child_id))
         return tuple(found)
+
+    def carried_characters(self, thing_id) -> tuple[str, ...]:
+        """Return every character or group nested inside an entity."""
+        if not self.exists(thing_id):
+            return ()
+        return tuple(
+            sorted(
+                candidate
+                for candidate in self.descendants(thing_id)
+                if self._is_a(candidate, "character") or self._is_a(candidate, "group")
+            )
+        )
 
     def contains(self, ancestor_id, entity_id) -> bool:
         """Return whether an entity is the ancestor itself or below it."""
@@ -766,25 +902,36 @@ class World(IncidentalWorldMixin):
         return tuple(sorted(set(moved), key=lambda current: (self.name(current), current)))
 
     def current_seat(self, entity_id) -> str | None:
-        """Return the declared seat currently holding an entity, if any."""
+        """Return the seat currently holding an entity, if any."""
         seat_id = self.parent(entity_id)
-        seat = self.schema.entities.get(seat_id) if seat_id else None
-        return seat_id if seat is not None and seat.seat_for else None
+        if seat_id and self._is_seat(seat_id) and self.seat_anchor(seat_id) is not None:
+            return seat_id
+        return None
+
+    def seat_anchor(self, seat_id) -> str | None:
+        """Return the declared or containing-vehicle anchor for a seat."""
+        declared = self.declared_seat_of(seat_id)
+        if declared:
+            return declared
+        return (
+            next(
+                (ancestor for ancestor in self.chain(seat_id) if self._is_a(ancestor, "vehicle")),
+                None,
+            )
+            if self._is_seat(seat_id)
+            else None
+        )
 
     def reachable_from_seat(self, seat_id, holder_id) -> tuple[str, ...]:
         """Return entity IDs reachable from a seat for a holder's departure question."""
-        seat = self.schema.entities.get(seat_id)
-        if seat is None or not seat.seat_for:
+        anchor = self.seat_anchor(seat_id)
+        if anchor is None:
             return ()
-        seat_for = seat.seat_for
         return tuple(
             entity_id
             for entity_id in self.entity_ids()
-            if entity_id in {seat_id, seat_for}
-            or (
-                self.is_visible(entity_id)
-                and (seat_for in self.chain(entity_id) or self.holder(entity_id) == holder_id)
-            )
+            if entity_id in {seat_id, anchor}
+            or (self.is_visible(entity_id) and (anchor in self.chain(entity_id) or self.holder(entity_id) == holder_id))
         )
 
     def takeable_items(
@@ -863,6 +1010,70 @@ class World(IncidentalWorldMixin):
             if self._is_a(entity_id, "area")
             else next((ancestor for ancestor in self.chain(entity_id) if self._is_a(ancestor, "area")), None)
         )
+
+    def areas_within(self, area_id) -> tuple[str, ...]:
+        """Return an area and every descendant area, in sorted order."""
+        if not self._is_a(area_id, "area"):
+            return ()
+        return tuple(
+            sorted(
+                candidate
+                for candidate in self._ids()
+                if self._is_a(candidate, "area") and (candidate == area_id or area_id in self.chain(candidate))
+            )
+        )
+
+    def smallest_common_area(self, first_id, second_id) -> str | None:
+        """Return the nearest area on the first entity's chain containing the second."""
+        if not self.exists(first_id) or not self.exists(second_id):
+            return None
+        first_area, second_area = self.area(first_id), self.area(second_id)
+        if first_area is None or second_area is None:
+            return None
+        for candidate in (first_area, *self.chain(first_area)):
+            if candidate == second_area or candidate in self.chain(second_area):
+                return candidate
+        return None
+
+    def reachable_areas(self, root_id, routes, mover_id) -> tuple[frozenset[str], frozenset[str]]:
+        """Return areas reachable from a root and gated areas currently shut."""
+        if not self.is_a(root_id, "area"):
+            return frozenset(), frozenset()
+
+        valid_routes = tuple(
+            (from_id, to_id, state)
+            for from_id, to_id, state in routes
+            if state in {"free", "open", "shut"} and self.is_a(from_id, "area") and self.is_a(to_id, "area")
+        )
+        gated = {to_id for _, to_id, state in valid_routes if state in {"open", "shut"}}
+        unlocked_by_mover = {area_id for area_id in gated if self.exists(mover_id) and self.contains(area_id, mover_id)}
+        reachable: set[str] = set()
+        unlocked: set[str] = set(unlocked_by_mover)
+        while True:
+            candidates = set(self.areas_within(root_id))
+            candidates.update(
+                area_id
+                for from_id, to_id, state in valid_routes
+                if state in {"free", "open"} and from_id in reachable
+                for area_id in self.areas_within(to_id)
+            )
+            unlocked = set(unlocked_by_mover)
+            unlocked.update(to_id for from_id, to_id, state in valid_routes if state == "open" and from_id in reachable)
+            next_reachable = {
+                area_id for area_id in candidates if not ({area_id, *self.chain(area_id)} & gated - unlocked)
+            }
+            if next_reachable == reachable:
+                break
+            reachable = next_reachable
+
+        shut = {
+            area_id
+            for from_id, to_id, state in valid_routes
+            if state == "shut" and from_id in reachable and to_id not in unlocked
+            for area_id in self.areas_within(to_id)
+            if area_id not in reachable
+        }
+        return frozenset(reachable), frozenset(shut)
 
     def spot(self, entity_id):
         """Return the nearest area or container containing an entity."""
@@ -1297,6 +1508,27 @@ class World(IncidentalWorldMixin):
             return "that parent cannot hold things"
         return None
 
+    def _placement_reason(self, entity_id, parent_id, under=False, side=None):
+        positions = self.seat_positions(parent_id)
+        if side is not None and side not in positions:
+            return "invalid seat position"
+        if (
+            under
+            or not self._is_seat(parent_id)
+            or not (self._is_a(entity_id, "character") or self._is_a(entity_id, "group"))
+        ):
+            return None
+        if not self.has_room(parent_id, entity_id):
+            return "seat has no free position"
+        if side is not None:
+            occupant = next(
+                (occupant for occupant in self._seat_occupants(parent_id) if self.seat_side(occupant) == side),
+                None,
+            )
+            if occupant is not None and occupant != entity_id:
+                return "seat position is occupied"
+        return None
+
     def _relation(self, parent_id, under=False):
         if under:
             return "under"
@@ -1306,9 +1538,24 @@ class World(IncidentalWorldMixin):
             return "on"
         return "in"
 
-    def _write_placement(self, entity_id, parent_id, relation):
+    def _write_placement(self, entity_id, parent_id, relation, side=None):
+        old_parent = self.parent(entity_id)
+        old_side = self.seat_side(entity_id)
         self._replace("wk_parent", entity_id, value=parent_id)
         self._replace("wk_relation", entity_id, value=relation)
+        for fact in self._facts("wk_side", entity_id):
+            self.backend.retract_fact(fact)
+        if self._is_seat(parent_id) and (self._is_a(entity_id, "character") or self._is_a(entity_id, "group")):
+            positions = self.seat_positions(parent_id)
+            if positions:
+                chosen = side if side is not None else old_side if old_parent == parent_id else None
+                if chosen is None:
+                    chosen = next(
+                        position
+                        for position in positions
+                        if not any(self.seat_side(occupant) == position for occupant in self._seat_occupants(parent_id))
+                    )
+                self._replace("wk_side", entity_id, object_value=parent_id, value=chosen)
         self._replace("wk_moved", entity_id, "true")
 
     def _transfer_open(self, old_parent, new_parent, old_relation, new_relation, skipped=()):
@@ -1322,11 +1569,30 @@ class World(IncidentalWorldMixin):
             ):
                 self._replace_axis(parent_id, "open", "open")
 
-    def move(self, entity_id, parent_id, *, under=False, by=None):
+    def _seated_destination(self, entity_id, parent_id, *, under=False):
+        if (
+            not under
+            and self._is_a(entity_id, "character")
+            and self._is_a(parent_id, "vehicle")
+            and self._all_vehicle_seats(parent_id)
+        ):
+            destination = self.current_seat(entity_id)
+            if not destination or self.vehicle_aboard(entity_id) != parent_id:
+                destination = self._free_vehicle_seat(parent_id, entity_id)
+            return destination
+        return parent_id
+
+    def move(self, entity_id, parent_id, *, under=False, by=None, leave=(), side=None):
         """Move a normal entity, refusing invalid, hidden, fixed, or cyclic moves."""
         if by is not None and not self.exists(by):
             return self._bad("unknown entity")
+        parent_id = self._seated_destination(entity_id, parent_id, under=under)
+        if parent_id is None:
+            return self._bad("vehicle has no free seat")
         reason = self._check(entity_id, parent_id, under)
+        if reason:
+            return self._bad(reason)
+        reason = self._placement_reason(entity_id, parent_id, under, side)
         if reason:
             return self._bad(reason)
         old_parent, old_relation = self.parent(entity_id), self.relation(entity_id)
@@ -1334,25 +1600,66 @@ class World(IncidentalWorldMixin):
         skipped = ()
         if by is not None and by != entity_id:
             skipped = self._closed_containers_surrounding(by)
+        followers = ()
         if self._is_a(entity_id, "character"):
-            self._move_companions(entity_id, old_parent, parent_id)
-        self._write_placement(entity_id, parent_id, new_relation)
+            excluded = set(leave)
+            followers = tuple(
+                companion_id
+                for companion_id in self.companions(entity_id)
+                if companion_id not in excluded and self.alongside(companion_id, entity_id)
+            )
+        self._write_placement(entity_id, parent_id, new_relation, side)
+        if followers:
+            self._move_companions(entity_id, old_parent, parent_id, leave, followers)
         self._transfer_open(old_parent, parent_id, old_relation, new_relation, skipped)
         if self._is_a(entity_id, "character"):
             self._enter(parent_id)
         return OpResult(True, id=entity_id)
 
-    def _move_companions(self, entity_id, old_parent, parent_id):
+    def _move_companions(self, entity_id, old_parent, parent_id, leave=(), followers=None):
         if old_parent is None:
             return
-        for companion_id in self.companions(entity_id):
-            if self.alongside(companion_id, entity_id):
-                self._write_placement(companion_id, parent_id, self._relation(parent_id))
+        excluded = set(leave)
+        for companion_id in followers if followers is not None else self.companions(entity_id):
+            if companion_id in excluded:
+                continue
+            if self._is_seat(parent_id):
+                holder = next(
+                    (
+                        ancestor
+                        for ancestor in self.chain(parent_id)
+                        if not self._is_seat(ancestor) and (self._is_a(ancestor, "area") or self.is_enterable(ancestor))
+                    ),
+                    None,
+                )
+                if holder and self.contains(holder, companion_id) and self._is_seat(self.parent(companion_id)):
+                    continue
+                destination = self.seat_destination(companion_id, parent_id)
+            elif self._is_a(parent_id, "vehicle") and self._all_vehicle_seats(parent_id):
+                if self.contains(parent_id, companion_id) and self.current_seat(companion_id):
+                    continue
+                destination = self._free_vehicle_seat(parent_id, companion_id, companions=True)
+                if destination is None:
+                    destination = self.area(parent_id) if self.area(companion_id) != self.area(parent_id) else None
+            elif self.is_enterable(parent_id) and not self._is_a(parent_id, "area"):
+                if self.contains(parent_id, companion_id):
+                    continue
+                destination = self._free_seat(parent_id, exclude_operating=True) or parent_id
+            else:
+                destination = parent_id
+            if destination is None:
+                continue
+            if self.parent(companion_id) == destination:
+                continue
+            self._write_placement(companion_id, destination, self._relation(destination))
 
-    def place(self, entity_id, parent_id, *, text=None, under=False, part_of=False):
+    def place(self, entity_id, parent_id, *, text=None, under=False, part_of=False, side=None):
         """Place setup content, permitting fixed and hidden entities."""
         if not self.exists(entity_id) or not self.exists(parent_id):
             return self._bad("unknown entity")
+        parent_id = self._seated_destination(entity_id, parent_id, under=under)
+        if parent_id is None:
+            return self._bad("vehicle has no free seat")
         if self._is_a(entity_id, "area"):
             return self._bad("areas cannot be placed")
         if part_of and not self._is_a(parent_id, "thing"):
@@ -1360,10 +1667,14 @@ class World(IncidentalWorldMixin):
         reason = self._check(entity_id, parent_id, under, True)
         if reason:
             return self._bad(reason)
+        reason = self._placement_reason(entity_id, parent_id, under, side)
+        if reason:
+            return self._bad(reason)
         self._write_placement(
             entity_id,
             parent_id,
             "part_of" if part_of else self._relation(parent_id, under),
+            side,
         )
         if text is not None:
             self._replace("wk_place_text", entity_id, value=text)
@@ -1386,6 +1697,8 @@ class World(IncidentalWorldMixin):
         for predicate in ("wk_parent", "wk_relation"):
             for fact in self._facts(predicate, entity_id):
                 self.backend.retract_fact(fact)
+        for fact in self._facts("wk_side", entity_id):
+            self.backend.retract_fact(fact)
         self._replace("wk_unplaced", entity_id, value=place_name)
         self._replace("wk_moved", entity_id, "true")
         return OpResult(True, id=entity_id)
@@ -1433,6 +1746,11 @@ class World(IncidentalWorldMixin):
                 return self._bad("that parent cannot hold things")
             if under and not self._is_a(parent, "thing"):
                 return self._bad("under needs a thing parent")
+            if kind == "character" and not under and self._is_a(parent, "vehicle") and self._all_vehicle_seats(parent):
+                destination = self._free_vehicle_seat(parent, owner or "")
+                if destination is None:
+                    return self._bad("vehicle has no free seat")
+                parent = destination
         base_id, suffix = f"n_{_slug(name)}_", 1
         while f"{base_id}{suffix}" in self._ids():
             suffix += 1
@@ -1575,15 +1893,33 @@ class World(IncidentalWorldMixin):
         return results
 
     def _effect_move(self, effect):
-        entity_id, parent_id, under = effect["move"], effect["parent"], effect.get("under", False)
+        entity_id, parent_id, under, side = (
+            effect["move"],
+            effect["parent"],
+            effect.get("under", False),
+            effect.get("side"),
+        )
+        if not self.exists(entity_id) or not self.exists(parent_id):
+            return self._bad("unknown entity")
+        parent_id = self._seated_destination(entity_id, parent_id, under=under)
+        if parent_id is None:
+            return self._bad("vehicle has no free seat")
         reason = self._check(entity_id, parent_id, under, True)
         if reason:
             return self._bad(reason)
+        reason = self._placement_reason(entity_id, parent_id, under, side)
+        if reason:
+            return self._bad(reason)
         old_parent, old_relation = self.parent(entity_id), self.relation(entity_id)
+        followers = ()
         new_relation = self._relation(parent_id, under)
         if self._is_a(entity_id, "character"):
-            self._move_companions(entity_id, old_parent, parent_id)
-        self._write_placement(entity_id, parent_id, new_relation)
+            followers = tuple(
+                companion_id for companion_id in self.companions(entity_id) if self.alongside(companion_id, entity_id)
+            )
+        self._write_placement(entity_id, parent_id, new_relation, side)
+        if followers:
+            self._move_companions(entity_id, old_parent, parent_id, followers=followers)
         self._transfer_open(old_parent, parent_id, old_relation, new_relation)
         if self._is_a(entity_id, "character"):
             self._enter(parent_id)

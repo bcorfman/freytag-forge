@@ -286,9 +286,9 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
         ),
         (
             "travel not built",
-            lambda _s: None,
-            [{"op": "move", "thing": "Kristin", "to": "outside the house", "by": "Kristin"}],
-            [{"step": 7, "code": "travel_not_built", "fields": ["changes.0"]}],
+            lambda s: world_for(s.package, s.facts).create("far cellar", "los_angeles_park", kind="area"),
+            [{"op": "move", "thing": "Kristin", "to": "far cellar", "by": "Kristin"}],
+            [{"step": 7, "code": "place_unreachable", "fields": ["changes.0"]}],
         ),
         (
             "container closed",
