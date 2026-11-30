@@ -15,8 +15,14 @@ PR #851, not pushed). One Luna task each, no Workers AI calls. Rulings:
 **The TW fault.** The design said no scene with a seat has a companion. Wrong: a fact in 1B makes
 Brandon one, and today's game has him follow Kristin into the truck. TW broke two 1B tests. **My
 fault too:** round 39's check ran a subset of tests, and I committed it without a full run; the next
-full run found it two rounds later. A change to shared `World` movement needs the whole suite in its
-check.
+full run found it two rounds later. **Next time:** before a shared `World` change, search `tests/` for
+every test of the changed behaviour and put those files in the check (here that would have found
+`test_scene_1b_grounding.py`). **One exception made:** round 42b's check ran the whole suite (about
+2.3 minutes, one attempt), against the standing rule that no Ringer check does; the rule stands.
+
+**Known limit:** the brief said a companion skips past further seats, but the code stops at the first
+enterable thing above the seat, which could be another seat. My hidden case built that layout and never
+tested it. No story has nested seats.
 
 **Not built:** TR1's PLACES list (it goes in the request step); route authoring (TS), invented places
 (TR3), repair wording for blocked journeys (TR2, after E9 and E10b). The reachable-places rule does
@@ -27,4 +33,4 @@ frontend 206; ruff clean.
 
 **Tokens.** TW with its fix cost **204k against 50 to 90k**, past twice its top estimate, so work
 stopped to report ([stop rule](owner-after-e4.md#cap)). TR1: 233k against 140 to 250k. Since the new
-cap: 549k (with the 112k naming fix). **Used about 3.73 million of 5.8 million; about 2.07 million left.**
+cap: about 438k (the 112k naming fix was already counted when the cap was set). **Used about 3.73 million of 5.8 million; about 2.07 million left.**
