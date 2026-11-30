@@ -24,6 +24,9 @@ holder as a "place" (fixed in 47d).
 - "The place is the authored placement text while still true": the request sends the parent's name.
 
 **Open:**
+- **Owner, 2026-11-30:** "you still need to be aggressive about applying only the instructions
+  regarding that scene and, if possible, the user's commands." The trimming design is proposed to the
+  owner; **not built, awaiting a yes.**
 - The instruction lines are untested wording, and there are **29 sent every turn**.
   [fun.md §13](../outcome-prototype/fun.md#13-model-instruction-text) says the screens showed failures
   at fifteen. Weigh this before the text is frozen for M1.
