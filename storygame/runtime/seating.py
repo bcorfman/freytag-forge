@@ -6,7 +6,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from storygame.runtime.character_names import short_name
+from storygame.runtime.engine_text import protagonist_name as _protagonist_name
 
 
 @dataclass(frozen=True)
@@ -19,13 +19,6 @@ class SeatingResult:
     notice_steps: tuple[str, ...] = ()
     vehicle_id: str | None = None
     already_aboard: bool = False
-
-
-def _protagonist_name(package) -> str:
-    protagonist = next((npc for npc in package.world.npcs if npc.id == package.protagonist_id), None)
-    if protagonist is None:
-        return package.protagonist_id
-    return short_name(protagonist)
 
 
 def _command_names_thing(command: str, names: tuple[str, ...]) -> bool:

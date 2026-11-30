@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 
-from storygame.runtime.fixed_refusal import _fixed_article_name
+from storygame.runtime.engine_text import clarification_text as clarification_text
 from storygame.runtime.knowledge import _entity_in_scene_scope, entity_is_protected, knowledge_guards_for
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import display_name, world_for
@@ -236,22 +236,6 @@ def _answer_option(clarification: Clarification, answer: str) -> tuple[str, str]
     if ordinal is not None and ordinal < len(clarification.options):
         return clarification.options[ordinal]
     return None
-
-
-def _render_option(name: str) -> str:
-    if name and name[0].islower():
-        return _fixed_article_name(name)
-    if "'s " in name:
-        return _fixed_article_name(name)
-    return name
-
-
-def clarification_text(clarification: Clarification) -> str:
-    """Render the fixed Inform-style question without asking the narrator."""
-
-    rendered = tuple(_render_option(name) for _entity_id, name in clarification.options)
-    choices = " or ".join(rendered) if len(rendered) == 2 else ", ".join(rendered[:-1]) + f", or {rendered[-1]}"
-    return f"Do you mean {choices}?"
 
 
 def resolve_references(
