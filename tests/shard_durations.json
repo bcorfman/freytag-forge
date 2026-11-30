@@ -133,6 +133,8 @@
     "tests/test_audit_copied_prose.py": 4.36,
     "tests/test_audit_unbound_item.py": 4.53,
     "tests/test_authoring_view.py": 3.04,
+    "tests/test_beat_where_format.py": 5.17,
+    "tests/test_beat_where_runtime.py": 2.58,
     "tests/test_bench.py": 7.86,
     "tests/test_bench_item_facts.py": 24.6,
     "tests/test_bench_runtime_mode.py": 6.77,

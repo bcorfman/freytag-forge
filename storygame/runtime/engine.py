@@ -1520,15 +1520,7 @@ class RuntimeEngine(CanonicalEventMixin):
                     if event.realizations:
                         if self.state.last_turn_delivery.complication_text is not None:
                             continue
-                        realization = next(
-                            (
-                                candidate
-                                for candidate in event.realizations
-                                if all(self._predicate_matches(predicate) for predicate in candidate.when)
-                            ),
-                            None,
-                        )
-                        if not in_where and (realization is None or realization.elsewhere is None):
+                        if not in_where and event.realizations[0].elsewhere is None:
                             continue
                     elif not in_where:
                         continue
