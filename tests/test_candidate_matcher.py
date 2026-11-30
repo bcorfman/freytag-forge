@@ -302,7 +302,7 @@ def test_scene_2c_rescue_matches_natural_player_actions(player_input: str) -> No
 def test_scene_2c_entry_text_hands_off_the_copied_files() -> None:
     scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "2C")
 
-    assert "Kristin still carried the copied JANUS files." in scene.metadata.entry_text
+    assert "Kristin still carries the copied JANUS files." in scene.metadata.entry_text
 
 
 def test_scene_2c_d_r3_matches_sending_the_copied_files() -> None:

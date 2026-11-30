@@ -85,7 +85,7 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
 def test_1a_entry_text_ends_with_kitchen_entry() -> None:
     entry_text = PACKAGE.scenes[0].metadata.entry_text.rstrip()
     assert "let herself into the kitchen." in entry_text
-    assert entry_text.endswith("She called for Shelly.")
+    assert entry_text.endswith("She calls for Shelly.")
 
 
 def test_1a_boarding_from_the_kitchen_seats_kristin_and_leaves_truck_outside() -> None:
