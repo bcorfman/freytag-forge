@@ -36,7 +36,7 @@ items:
 setting:
 - Dry leaves skitter across the empty paths.
 prop_pool: []
-entry: 'The park was quieter than the streets around it. The clues led Kristin to an ordinary bench near the service path. She crossed the damaged grounds, kept clear of the checkpoints, and knelt beside the bench.
+entry: 'The park is quieter than the streets around it. The clues have led Kristin to an ordinary bench near the service path. She crosses the damaged grounds, keeps clear of the checkpoints, and kneels beside the bench.
 
 
   '
@@ -990,7 +990,7 @@ exit:
     relation: exists
   - item: brandon
     relation: exists
-  bridge: The park pursuit was behind them. Kristin and Brandon headed for the freight terminal along the transport route.
+  bridge: The park pursuit is behind them. Kristin and Brandon head for the freight terminal along the transport route.
 order:
   storylets:
   - SL-1B-D

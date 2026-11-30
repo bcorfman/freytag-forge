@@ -29,14 +29,14 @@ setting:
 - Kristin has already reached the records archive.
 - The archive terminals are available for investigation.
 prop_pool: []
-entry: 'Kristin and Brandon came through the cooling-service panel into the records archive just as the lights came up at the far end. An audit sweep had started. Voices and footsteps were working their way down the aisles toward them. They had a few minutes among the archive terminals. Brandon whispered, "Use the archive terminals. Pull your own file first. My name may be on whatever you find. If it is, let me delete it before we copy the files, or tell me to leave it. Your call."
+entry: 'Kristin and Brandon come through the cooling-service panel into the records archive just as the lights come up at the far end. An audit sweep has started. Voices and footsteps are working their way down the aisles toward them. They have a few minutes among the archive terminals. Brandon whispers, "Use the archive terminals. Pull your own file first. My name may be on whatever you find. If it is, let me delete it before we copy the files, or tell me to leave it. Your call."
 
 
   '
 entry_additions:
 - when:
   - cover_suspected
-  text: The supervisor had logged them at the gate, and the audit sweep had started early because of it. The voices were already close, working down the nearest aisle. Kristin and Brandon had barely a minute among the archive terminals.
+  text: The supervisor logged them at the gate, and the audit sweep has started early because of it. The voices are already close, working down the nearest aisle. Kristin and Brandon have barely a minute among the archive terminals.
 entry_claims:
 - claim_id: k_scene_2b_entry
   says: The archive crisis is immediate and evidence must be secured.
@@ -1042,7 +1042,7 @@ exit:
   needs:
   - item: brandon
     relation: exists
-  bridge: Kristin and Brandon slipped out of the archive with the copied files. In the command corridor beyond, doors were already closing at both ends.
+  bridge: Kristin and Brandon slip out of the archive with the copied files. In the command corridor beyond, doors are already closing at both ends.
 order:
   deliveries:
   - janus_evidence

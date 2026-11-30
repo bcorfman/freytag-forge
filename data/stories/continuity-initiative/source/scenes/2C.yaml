@@ -26,7 +26,7 @@ items:
 - cart_tags
 setting: []
 prop_pool: []
-entry: 'Guards closed the command corridor at both ends. Then a woman in an executive''s suit walked between them, unhurried, a tablet under her arm. She looked at Brandon first. "I wondered when you''d come back," said Rebecca Jenkins. "Charles means to kill everyone below us, my people too. Help me remove him, Brandon, and I will give you Michelle." Kristin still carried the copied JANUS files.
+entry: 'Guards close the command corridor at both ends. Then a woman in an executive''s suit walks between them, unhurried, a tablet under her arm. She looks at Brandon first. "I wondered when you''d come back," says Rebecca Jenkins. "Charles means to kill everyone below us, my people too. Help me remove him, Brandon, and I will give you Michelle." Kristin still carries the copied JANUS files.
 
 
   '
@@ -949,7 +949,7 @@ exit:
   needs:
   - item: brandon
     relation: exists
-  bridge: 'The purge clock was running. Michelle''s route led down into the detention levels, and the plan was now one combined mission: broadcast the truth and free the captives.'
+  bridge: 'The purge clock is running. Michelle''s route leads down into the detention levels, and the plan is now one combined mission: broadcast the truth and free the captives.'
 order:
   storylets:
   - SL-2C-F

@@ -26,17 +26,17 @@ items:
 - emergency_surface_gates
 setting: []
 prop_pool: []
-entry: 'Alarms layered over alarms as the facility fought to predict its attackers. Water-pressure warnings flashed on the inspection console while doors opened and closed in empty service corridors that JANUS watched move by move.
+entry: 'Alarms layer over alarms as the facility fights to predict its attackers. Water-pressure warnings flash on the inspection console while doors open and close in empty service corridors that JANUS watches move by move.
 
 
   '
 entry_additions:
 - when:
   - brandon_name_erased
-  text: Brandon had deleted his name from the build record in the archive. Now only his own word could show what he had built, and he knew it.
+  text: Brandon deleted his name from the build record in the archive. Now only his own word can show what he built, and he knows it.
 - when:
   - evidence_not_transmitted
-  text: The evidence had never been sent. It was still with Kristin, and the broadcast was the first chance to get it out.
+  text: The evidence was never sent. It is still with Kristin, and the broadcast is the first chance to get it out.
 entry_claims:
 - claim_id: k_scene_3b_entry
   says: JANUS is tracking Kristin's group through the security corridors.
@@ -734,7 +734,7 @@ exit:
   when_all:
   - broadcast_started
   needs: []
-  bridge: Brandon disconnected the relay from JANUS and held it open while Kristin and Michelle began the broadcast. The evidence was moving beyond Charles's control as water rose through the outer access level.
+  bridge: Brandon disconnects the relay from JANUS and holds it open while Kristin and Michelle begin the broadcast. The evidence is moving beyond Charles's control as water rises through the outer access level.
 order:
   deliveries:
   - relay_open

@@ -36,7 +36,7 @@ setting:
 - The cooling-service archive panel has no screen.
 - Using the cooling-service archive panel requires no further credentials.
 prop_pool: []
-entry: 'One night in Brandon''s hideout had turned years of leaked Continuity Initiative documents into two inspector badges and a work order for a cooling-water fault. Now the badges had to work. Kristin and Brandon stood at the facility gate while a shift supervisor walked out to meet them, reading the work order with a frown. "Nobody scheduled you," he said. "If there is a fault, show me. The cooling manifold is just inside the gate. Put your hands on the lines, read the gauge, trace the vent, and tell me exactly what is failing." Brandon murmured, "This is your field, Kristin. Be precise."
+entry: 'One night in Brandon''s hideout has turned years of leaked Continuity Initiative documents into two inspector badges and a work order for a cooling-water fault. Now the badges have to work. Kristin and Brandon stand at the facility gate while a shift supervisor walks out to meet them, reading the work order with a frown. "Nobody scheduled you," he says. "If there is a fault, show me. The cooling manifold is just inside the gate. Put your hands on the lines, read the gauge, trace the vent, and tell me exactly what is failing." Brandon murmurs, "This is your field, Kristin. Be precise."
 
 
   '
@@ -942,7 +942,7 @@ exit:
   when_all:
   - restricted_corridor_access
   needs: []
-  bridge: The supervisor left them at the inspection console in the infrastructure corridors. Behind it, the cooling-service panel led into the records archive.
+  bridge: The supervisor leaves them at the inspection console in the infrastructure corridors. Behind it, the cooling-service panel leads into the records archive.
 order:
   deliveries:
   - processing_numbers_copied

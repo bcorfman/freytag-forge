@@ -28,17 +28,17 @@ items:
 - checkpoint_reader
 setting: []
 prop_pool: []
-entry: 'A partly unsecured detention sector opened onto rows of captives. Secret messages crackled through stolen radios, and the prisoners moved with a discipline no captor had taught them - someone inside had been organizing this long before rescue arrived.
+entry: 'A partly unsecured detention sector opens onto rows of captives. Secret messages crackle through stolen radios, and the prisoners move with a discipline no captor has taught them - someone inside has been organizing this long before rescue arrived.
 
 
   '
 entry_additions:
 - when:
   - committed_to_rescue
-  text: The captives Kristin had freed from the transfer carts were already on this level. They stood among the organized rows as if they had always belonged there.
+  text: The captives Kristin freed from the transfer carts are already on this level. They stand among the organized rows as if they have always belonged there.
 - when:
   - detention_sectors_sealed
-  text: The upload was still running. The other detention sectors had sealed the moment it started, and this was the one sector still open.
+  text: The upload is still running. The other detention sectors locked down the moment it started, and this is the one sector still open.
 entry_claims:
 - claim_id: k_scene_3a_entry
   says: Supporting the uprising is the immediate priority.
@@ -1073,4 +1073,4 @@ exit:
   when_all:
   - command_levels_assault_underway
   needs: []
-  bridge: Michelle's uprising disabled cameras and seized checkpoints, while Charles sealed the primary exits and sent armed teams downward. Kristin, Michelle, and Brandon fought upward through the security corridors.
+  bridge: Michelle's uprising disables cameras and seizes checkpoints, while Charles seals the primary exits and sends armed teams downward. Kristin, Michelle, and Brandon fight upward through the security corridors.
