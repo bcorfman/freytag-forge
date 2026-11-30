@@ -58,10 +58,14 @@ def fallback_line(state, reveal_ids: Sequence[str], *, not_done: bool = False) -
     thing_id = bearing_thing(state, reveal_ids)
     if thing_id is None:
         return f"{prefix} Goal: {goal}."
-    world = world_for(state.package, state.facts)
-    name = display_name(state.package, state.facts, world, thing_id)
-    if world.is_a(thing_id, "character") or world.is_a(thing_id, "group"):
-        thing = fixed_actor_name(state, thing_id, capitalize=False)
-    else:
-        thing = fixed_article_name(name)
+    thing = bearing_name(state, thing_id)
     return f"{prefix} Goal: {goal}. {protagonist_name(state.package)} can see {thing}."
+
+
+def bearing_name(state, entity_id: str) -> str:
+    """Render a player-known person or thing for an engine-owned cue line."""
+    world = world_for(state.package, state.facts)
+    name = display_name(state.package, state.facts, world, entity_id)
+    if world.is_a(entity_id, "character") or world.is_a(entity_id, "group"):
+        return fixed_actor_name(state, entity_id, capitalize=False)
+    return fixed_article_name(name)
