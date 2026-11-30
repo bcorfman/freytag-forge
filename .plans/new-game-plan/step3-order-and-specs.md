@@ -1,0 +1,96 @@
+# Step 3: order, estimates and notes for specs
+
+Part of [the new game plan](../new-game-plan.md). 2026-11-30. The owner agreed to step 3 in this order
+("Yes I want to go ahead with your plan"): the retry rebuild first with no change in behaviour, then the
+short names. TS can be approved later, as long as it is done before players move over. **No building
+yet:** the owner's answers on limits, merging and story data come first.
+
+## Order and estimates
+
+Codex tokens. Estimates, not caps. Step 2's actuals ran about 0.9 to 2.6 times their top estimates, so
+these start higher. Each rung grows the [scorer](../outcome-prototype/tdd.md) (E14) one term at a time;
+that is inside its estimate. Rung rules are in [tdd.md](../outcome-prototype/tdd.md).
+
+| # | ID | Work | Needs | Estimate |
+|---|---|---|---|---|
+| 1 | RF | Rebuild the retry code in `draft_turn.py` | | 250 to 450k |
+| 2 | E2b | Short names and shown names bind | RF | 100 to 200k |
+| 3 | W5 | A batch of additions | | 120 to 250k |
+| 4 | W6, W10 | Descriptions, promises, the remembered detail | W5 | 150 to 300k |
+| 5 | W7 | Connections to created areas | W5 | 80 to 180k |
+| 6 | W8 | The rest of the save and load round trip | W5 to W7 | 40 to 100k |
+| 7 | S1 | Protected list: schema, story tool, data | | 60 to 120k |
+| 8 | SD | Missing discovery story data | | 60 to 150k |
+| 9 | E6 | Inventions, with T24 | E2b, W5, W6 | 400 to 800k |
+| 10 | TR3 | Invented places | E6, W7 | 150 to 300k |
+| 11 | E7 | Warnings (ends the "refused until E7" stopgap) | S1 | 500 to 900k |
+| 12 | E8 | Several commands in one line, with T14, T15, T23 and T28 | RF, E7 | 400 to 800k |
+| 13 | E11 | Threads and promises | E6 | 250 to 500k |
+| 14 | E12 | Fun state restored | E8, E11 | 150 to 300k |
+| 15 | E13 | One detour; its reply fields are written first | E6, E7, E11, W7 | 300 to 600k |
+| | **Total** | | | **about 3.0 to 6.0 million** |
+
+TR3 was assigned to step 3 by [travel.md](../outcome-prototype/travel.md#5-rungs-order-and-estimate) but
+was missing from step 3's list. It had been dropped from the Step 2 budget.
+
+## RF: rebuild the retry code
+
+Today `draft_turn.py` repairs by running the whole turn again with stand-in model calls.
+
+| Rule | Detail |
+|---|---|
+| Target shape | The typed line owns the single repair and the four-call limit. One function does one draft-and-check pass on a copy and returns what it refused. No stand-in model calls and no replayed replies |
+| Why now | E8 runs several pieces through the same retry and call count |
+| Behaviour | Unchanged. So ladder rule 1 (a new test seen to fail first) does not apply |
+| Proven when | Before the change, save every record, published text, model request and call log from the existing cases, repair cases included. After it, they match. The existing tests pass with no edits to what they expect |
+| Cleanup | Delete the replaced code and bookmark it in [retired code](../../docs/retired-code.md) |
+
+## E2b: short names and shown names bind
+
+A correction to E2. It lands before E6 (a new thing must not take an authored short name) and before any
+live-model proof. A name that does not bind can use up the line's only repair.
+
+**Probe, 2026-11-30** (offline, at the nine scene starts, command "Look around."):
+
+| Finding | Detail |
+|---|---|
+| Short forms | None binds, in any scene. These are the story's scene-only short names ("bench", "photo", "armrest") and the "my ..." forms. The request code reads them from the command to choose what to send; `bind_name` never reads them |
+| Shown names | 25 names that the request sends do not bind: 3 in 1A, 6 in 1C, 9 in 3B, 7 in 3C. In 1A: "Kristin's truck", "house gate" and "Walt Pruitt", all listed under another place |
+| No short name at all | "phone", "truck", "laptop" and "transit card" did not bind at the starts of 1A and 1B. Check at build time which are out of view, and which lack a short name in the story |
+
+| Rule | Detail |
+|---|---|
+| Binding | A short form binds only to something the player can know. Two or more eligible things give the engine's "Do you mean X or Y?" Hidden things never bind |
+| Shown names | Every name the request shows binds to the thing it was shown for. If a name must not bind, the request must not show it. First check each of the 25 for the cause, and "Walt Pruitt" for a name the player should not know yet |
+| New names | A new thing cannot take a short name that is in use in the scene |
+| Story data | Any added short name goes in with the story tool. Today's game reads short names, so it needs a today's-game test |
+| Proven when | A test at all nine scene starts binds every shown name and every eligible short form; hidden and shared cases fail first; the lighthouse story passes |
+
+## SD: missing discovery story data
+
+The contract's [story data](../outcome-prototype/contract.md#story-data-both-evaluation-arms) is not all
+in. `k_sl_1a_h_r1`, `k_sl_1a_d_r1` and `k_sl_1a_c_r1` have no `earn_when` (checked 2026-11-30), so the
+new turn never offers those three discoveries. The contract also lists `patrol_in_house` on
+`k_sl_1a_c_r1` and a two-value drawer state set by the gap fact; check both at build time. The
+lighthouse copy needs its sentences too. Claude writes the text; it goes in with the story tool.
+**Today's game reads `earn_when`**, so this changes today's game and needs a today's-game test. It must
+be in before step 4.
+
+## S1 and E13
+
+- **S1:** adding `michelle` to the real story's protected list was settled on 2026-11-28
+  ([contract](../outcome-prototype/contract.md#protected-list)). Today's game does not read the list.
+- **E13:** the detour's reply fields are not designed. They are written and added to the contract before
+  any E13 code.
+
+## Later: TS, before players move over
+
+Locked routes for the 3B and 3C facility exits. Not part of step 3 and not approved. The design is
+[travel.md D9](../outcome-prototype/travel.md#2-defects-and-gaps-cause-fix-owner-tests).
+
+| Part | When |
+|---|---|
+| TS: the story tool adds a route; the lock is proven on a copy of the story (travel.md's guess was 50 to 90k; expect 100 to 200k) | Any time after its own approval. TR1, which it needs, is built |
+| The real story edit, with one arrival line for each locked route | At the start of moving players over. Added earlier, today's game would answer some commands with a flat "the way is shut" line |
+
+**Players do not move over until both are done.**
