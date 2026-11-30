@@ -439,6 +439,17 @@ probe or from the frozen examples).
 | Record | `stop: "fixed"`, `text` is the reply; no refusals and no changes |
 | New scorer terms | `fixed_reply(NAME)`, `fixed_reply(NAME, says_nothing_else_done)`, `no_repair` |
 
+## Travel rulings
+
+2026-11-29, mine, while building travel TR1. They apply [travel.md](travel.md) §3 and replace the
+E3 ruling's `travel_not_built`.
+
+| Question | Ruling |
+|---|---|
+| Codes | `place_unreachable` and `way_shut`, both step 7 repairs |
+| Does a companion's automatic follow need review? | No: it cannot make them unavailable to the player (why: Brandon is essential in 1A to 2C, so every move with him would need a review call). A companion's own move, and every other change, still does; the warning check is unchanged |
+| Companions and seats (**replaces D5's "areas only"; the owner has not confirmed it**) | They follow as before, into vehicles too, but never onto a seat (an enterable supporter): they go as far as what holds it. Why: D5 as written stopped Brandon getting into the truck in today's 1B, which tests require |
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
