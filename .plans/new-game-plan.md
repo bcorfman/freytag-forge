@@ -38,6 +38,7 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW, TR1, TB a
 - Replaced work is deleted and bookmarked in [retired code](../docs/retired-code.md).
 - No billed game-model run is approved. Nothing is merged without the owner's word.
 - Claude writes all story text (owner, 2026-11-30).
+- **Finishing Step 2: do not stop to report cost.** Stop only if a task passes 3x its estimate ([owner](new-game-plan/owner-finish-step2.md)).
 
 ## Resume here
 
@@ -94,3 +95,4 @@ Used: about **5.71 million** Codex tokens of a **7.5 million** cap, about **1.79
 - [One person per seat, rounds 43 and 44](new-game-plan/seats-rounds-43-44.md): read this when working on seats, boarding or bench sides.
 - [The model's request, rounds 47a to 47d](new-game-plan/model-request-rounds-47.md): read this when changing what the new turn sends the model.
 - [TB: beats that belong to a place, rounds 49a to 49c](new-game-plan/travel-tb-round-49.md): read this before TB-s or when changing when a beat fires.
+- [Owner: finish Step 2 without stopping](new-game-plan/owner-finish-step2.md): read this for what is approved, each task's limit and what to do at the end.
