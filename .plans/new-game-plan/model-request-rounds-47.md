@@ -27,6 +27,10 @@ holder as a "place" (fixed in 47d).
 - **Owner, 2026-11-30:** "you still need to be aggressive about applying only the instructions
   regarding that scene and, if possible, the user's commands." The trimming design is proposed to the
   owner; **not built, awaiting a yes.**
+  Added by the owner: "the state of the items should apply" (a rule only about closed items is left
+  out when nothing here is closed). Triggers therefore read current state: a seat with a free place, a
+  thing that can change hands, a place that can be reached now (a shut way alone does not count),
+  a thing that has a state to change.
 - The instruction lines are untested wording, and there are **29 sent every turn**.
   [fun.md §13](../outcome-prototype/fun.md#13-model-instruction-text) says the screens showed failures
   at fifteen. Weigh this before the text is frozen for M1.
