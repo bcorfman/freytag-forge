@@ -194,6 +194,7 @@
     "tests/test_draft_reply.py": 0.5,
     "tests/test_draft_scorer.py": 1.97,
     "tests/test_draft_travel.py": 0.83,
+    "tests/test_draft_travel_repair.py": 1.70,
     "tests/test_draft_turn.py": 2.19,
     "tests/test_drain_condition_corpus.py": 0.04,
     "tests/test_drain_condition_heldout.py": 0.4,
