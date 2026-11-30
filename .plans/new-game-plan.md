@@ -23,7 +23,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 |---|---|
 | 1. Freeze the contract; 1b. First code | done |
 | 2. Mechanical bridge | built; E9's last cases wait for E6 and E8 |
-| 3. Persistent creativity | agreed 2026-11-30, not started ([order and estimates](new-game-plan/step3-order-and-specs.md)): RF, E2b, W5–W8 and W10, S1, SD, E6, TR3, E7, E8, E11–E13 |
+| 3. Persistent creativity | started 2026-11-30 ([order and estimates](new-game-plan/step3-order-and-specs.md)): RF, E2b, W5–W8 and W10, S1, SD, E6, TR3, E7, E8, E11–E13 |
 | 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
 | 5. Evaluate once | not started |
 | Moving players over | not started; needs a separate approval. [TS](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over) (locked exits) must be done first |
@@ -45,7 +45,7 @@ Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; ap
 
 **Step 2 is built and merged** ([PR #853](https://github.com/bcorfman/freytag-forge/pull/853), `892fe523`; the `main` run passed, including the staging deploy and evaluation) ([record](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): the model's [request](new-game-plan/model-request-rounds-47.md), [trimmed](new-game-plan/instruction-trimming.md) to what a turn needs; [TB and TB-s](new-game-plan/travel-tb-round-49.md); [E5](outcome-prototype/contract.md#e5-rulings), [E9](outcome-prototype/contract.md#e9-rulings), [E10b](outcome-prototype/contract.md#e10b-rulings), NPC wants and [TR2](outcome-prototype/contract.md#tr2-rulings). The approval covered that one PR only ([answers](new-game-plan/owner-finish-step2.md)).
 
-**Next: [step 3](new-game-plan/step3-order-and-specs.md)** (persistent creativity). The owner agreed to the order: first RF, the retry rebuild with no change in behaviour (`draft_turn.py` reruns itself with stand-in model calls), then E2b, the short names. About 3.0 to 6.0 million Codex tokens. **Building waits** for the owner's answers on limits, merging and story data.
+**Next: [step 3](new-game-plan/step3-order-and-specs.md)** (persistent creativity). The owner agreed to the order: first RF, the retry rebuild with no change in behaviour (`draft_turn.py` reruns itself with stand-in model calls), then E2b, the short names. About 3.0 to 6.0 million Codex tokens. [Owner's answers](new-game-plan/owner-start-step3.md): stop only past 3x a task's top estimate; a pull request per group, merged once checks pass. **Now: RF.**
 
 Used: about **7.29 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
@@ -94,3 +94,4 @@ Used: about **7.29 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 1
 - [TB: beats that belong to a place, rounds 49a to 49c](new-game-plan/travel-tb-round-49.md): read this before TB-s or when changing when a beat fires.
 - [Owner: finish Step 2 without stopping](new-game-plan/owner-finish-step2.md): read this for what is approved, each task's limit and what to do at the end.
 - [Step 3: order, estimates and notes for specs](new-game-plan/step3-order-and-specs.md): read this when building or specifying any step 3 work, or TS.
+- [Owner: start step 3](new-game-plan/owner-start-step3.md): read this for step 3's stop rule, merge groups and story data approval.
