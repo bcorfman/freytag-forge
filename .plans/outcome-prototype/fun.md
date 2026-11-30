@@ -484,6 +484,9 @@ Named X1 to X8 so they do not clash with the engine rungs E0 to E15 in [tdd.md](
 
 ## 13. Model instruction text
 
+2026-11-30 (owner): no line goes every turn unless it is on the always-on list;
+see [send only the instructions a turn needs](../new-game-plan/instruction-trimming.md).
+
 Written to [the narrator-writing guide](../../docs/narrator-writing-guide.md): short sentences, one idea
 each. Apply each line to every path that sends the draft or repair request; build shared lines in one
 helper. Freeze before the first paid sample. Not tested.

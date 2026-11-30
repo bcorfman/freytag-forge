@@ -34,6 +34,7 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 - Keep this file short. Update [Progress](#progress) and [Resume here](#resume-here) after each completed and tested feature; put build records and decisions in the matching detail file, or add one with an index line.
 - Test first: nothing is built on a piece until it passes ([ladder](outcome-prototype/tdd.md#the-rule-for-every-rung)).
+- Every model instruction line states when it is sent, from the scene, its current state and where safe the command ([rules](new-game-plan/instruction-trimming.md#rules-for-every-line-added-later)).
 - Replaced work is deleted and bookmarked in [retired code](../docs/retired-code.md).
 - No billed game-model run is approved. Nothing is merged without the owner's word.
 
@@ -43,7 +44,7 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 **The model's request is built** ([record](new-game-plan/model-request-rounds-47.md)) on local branch `draft-turn-request`, not pushed; its base is now in `main`.
 
-**First:** send only the instruction lines the scene and command need ([owner](new-game-plan/model-request-rounds-47.md)); the design awaits his yes.
+**First (proposed place):** [send only the instructions a turn needs](new-game-plan/instruction-trimming.md). In the plan; **building it awaits the owner's yes.** If he says no or later, go on with TB.
 
 **Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): **TB**, TB-s, E5, E9, E10b, TR2. Read first for E5: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12; [what is known](new-game-plan/step2-order-and-specs.md). E5 needs rulings before any brief.
 
@@ -65,6 +66,7 @@ Used: about **5.06 million** Codex tokens of a **7.5 million** cap, about **2.44
 - [Fun: measures and adoption](new-game-plan/fun-measures.md): read this when measuring fun, judging, or deciding adoption.
 - [Bounded implementation path](new-game-plan/implementation-path.md): read this when choosing the next step or checking what a step waits for.
 - [Draft and review instruction text](new-game-plan/model-instructions.md): read this when building the draft, repair or review request.
+- [Send only the instructions a turn needs](new-game-plan/instruction-trimming.md): read this when adding, changing or selecting any model instruction line or reply-format part.
 - [Verification offline, and deleting replaced work](new-game-plan/verification-offline.md): read this when preparing any run, or removing replaced code.
 - [Proposed paid comparison and adoption gates](new-game-plan/paid-comparison.md): read this when pricing or running any billed comparison.
 
