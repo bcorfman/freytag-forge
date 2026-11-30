@@ -495,6 +495,7 @@
     "tests/test_world_placements.py": 5.29,
     "tests/test_world_seats.py": 2.06,
     "tests/test_world_second_package.py": 1.1,
-    "tests/test_x1_condition_count.py": 0.02
+    "tests/test_x1_condition_count.py": 0.02,
+    "tests/test_draft_repair.py": 1.80
   }
 }

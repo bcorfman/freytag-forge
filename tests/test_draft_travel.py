@@ -33,6 +33,7 @@ def _travel_result(state, change):
         state,
         "Walk there.",
         FakeModel([{"kind": "draft", "piece": 1, "reply": _travel_reply([change])}]),
+        repair_used=True,
     )
 
 

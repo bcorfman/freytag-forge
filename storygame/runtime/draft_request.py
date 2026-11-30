@@ -37,8 +37,10 @@ CONDITIONAL_LINES = (
     ("companions", "To leave one of them behind, report a move for that person to where they stay."),
     ("discovery", "Request a listed discovery only when the command fulfills its stated condition."),
     ("discovery", "Leave protected discovery text to the game."),
+    ("repair", "Return the whole reply again, with the listed problems fixed."),
+    ("repair", "Keep every part that is not listed as a problem."),
 )
-TRIGGERS = ("travel", "companions", "opening", "seat", "hold", "discovery")
+TRIGGERS = ("travel", "companions", "opening", "seat", "hold", "discovery", "repair")
 
 
 def offered_opportunities(projection: TurnKnowledgeContext) -> dict[str, str]:

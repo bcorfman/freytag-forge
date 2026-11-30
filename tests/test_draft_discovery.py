@@ -84,7 +84,7 @@ def test_unoffered_handle_is_refused():
     state = _state_with_offer()
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(discovery="o99")}])
 
-    result = run_draft_line(state, "Inspect the drawer.", fake)
+    result = run_draft_line(state, "Inspect the drawer.", fake, repair_used=True)
 
     assert result.published == result.records[0].text
     assert result.published.startswith("That did not work.")
