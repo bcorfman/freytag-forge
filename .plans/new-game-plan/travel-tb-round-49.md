@@ -27,6 +27,17 @@ Worldkeeper 302 (unchanged by TB). The entry-snapshot check prints the same line
 - `entry_seed.py`, `personas.py` and `factory/checks/carry_matrix.py` run pacing without the pass that
   shows text, so a placed beat **never fires in them**. Check what they need before adding data.
 - No beat in the story ends a scene.
+- **Before any `elsewhere` line is written:** `tests/test_complication_text_safety.py` checks only each
+  line's `text`, and beat text is trusted at run time. Extend it, and every story-gap and leak check that
+  reads beat text, to `elsewhere`.
+- `pacing_replay.replay_pacing` runs the text pass on the world before the move, so it can mispredict a
+  placed beat's `delivers`. No 1A beat has `delivers`; do not tag one that does until replay handles it.
+- Today's game saves the narrated move before the pass that fires beats (`engine.py`: `after_commit`
+  comes before both text passes; read in code). TB's today's-game cases moved Kristin inside a fake
+  provider. Add one case through `CloudflareTurnProvider` where the reply walks her out of `where`.
+- Before tagging a beat, trace its effects to transitions, reveals and other beats' `when`; run the
+  story-gap check and the carry matrix on a tagged temp copy (the nightly matrix never fires a placed
+  beat); finish with `entry_snapshots write`.
 
 ## Found on the way
 
