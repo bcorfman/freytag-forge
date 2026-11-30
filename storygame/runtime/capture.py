@@ -85,10 +85,9 @@ def _prefetch_targets(world, package, command: str, *, fixed_refusal: bool) -> t
     for item in package.world.items:
         if not world.is_a(item.id, "vehicle") or not world.is_visible(item.id):
             continue
-        seats = tuple(seat.id for seat in package.world.items if seat.seat_for == item.id and world.is_visible(seat.id))
+        seats = world.vehicle_seats(item.id)
         visible_vehicles.append((item.id, seats))
-    seated_parent = world.parent(package.protagonist_id)
-    seated_vehicle = world.declared_seat_of(seated_parent)
+    seated_vehicle = world.vehicle_aboard(package.protagonist_id)
     candidates = [
         (vehicle_id, seats) for vehicle_id, seats in visible_vehicles if seats and vehicle_id != seated_vehicle
     ]

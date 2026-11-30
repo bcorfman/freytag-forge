@@ -2,7 +2,7 @@
 
 Part of [new-game-plan.md](../new-game-plan.md). Written 2026-11-29 by the Opus fun designer, read-only
 research plus offline probes (no model, no network). Revised the same day after the owner's answers.
-**Status: design; owner answers recorded in §0; no rung approved or built.** Companions:
+**Status: design; owner answers recorded in §0; no rung approved. Reviewed 2026-11-29 ([review](../new-game-plan/travel-review.md): read it before §5, whose budget figures are out of date); from §6 question 1, only the story text (TT) is built; the 1A beat data (TB-s) and its step TB are not.** **Update:** TW and TR1 (without PLACES) are built; D5 changed ([rounds 39 to 42b](../new-game-plan/travel-rounds-39-42.md)). Where this file says companions follow only into areas, that is replaced. Companions:
 [contract.md](contract.md), [fun.md](fun.md), [tdd.md](tdd.md).
 
 ## Summary for the owner

@@ -17,7 +17,7 @@ ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
 BOARDING_STEPS = (
     "Kristin sat down in the driver's seat.",
-    "Kristin's laptop sat on the passenger seat.",
+    "Kristin's laptop sat on the center console.",
 )
 
 

@@ -204,7 +204,7 @@ def test_boarding_sequence_uses_engine_text_for_both_turns(monkeypatch: pytest.M
 
     assert first.narration != second.narration
     assert first.narration.startswith(
-        "Kristin sat down in the driver's seat. Kristin's laptop sat on the passenger seat."
+        "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console."
     )
     assert second.narration == "You're already in Kristin's truck."
     assert world.parent("kristin") == "truck_driver_seat"

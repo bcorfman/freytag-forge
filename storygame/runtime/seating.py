@@ -117,8 +117,18 @@ def board_vehicle(
     protagonist = package.protagonist_id
     items = {item.id: item for item in package.world.items}
     parent = world.parent(protagonist)
-    seated_vehicle = world.declared_seat_of(parent)
-    visible_vehicles = list(world.visible_vehicle_seats(item.id for item in package.world.items))
+    aboard_vehicle = world.vehicle_aboard(protagonist)
+    seated_vehicle = (
+        aboard_vehicle
+        if aboard_vehicle is not None
+        and (not world.vehicle_seats(aboard_vehicle) or world.current_seat(protagonist) is not None)
+        else None
+    )
+    visible_vehicles = [
+        (item.id, world.vehicle_seats(item.id))
+        for item in package.world.items
+        if world.is_a(item.id, "vehicle") and world.is_visible(item.id)
+    ]
     candidates = []
     for item_id, seats in visible_vehicles:
         if not seats:
@@ -192,12 +202,18 @@ def board_vehicle(
             if only_boards_vehicle is not None
             else False
         )
-        seat = seats[0]
+        taken_seat = seats[0]
+        seat = world.seat_destination(protagonist, taken_seat)
+        if seat is None or world.vehicle_aboard(seat) != vehicle_id:
+            issues.append(f"could not board '{world.name(vehicle_id)}': no seat is available")
+            return SeatingResult(player_input, (), asked, tuple(issues))
         result = world.move(protagonist, seat)
         if not result.ok:
             issues.append(f"could not move protagonist into '{world.name(seat)}': {result.reason}")
             return SeatingResult(player_input, (), asked, tuple(issues))
-        steps = [items[seat].enter_text]
+        steps = []
+        if items[seat].enter_text:
+            steps.append(items[seat].enter_text)
         notice_steps = []
         for item_id in sorted(items):
             item = items[item_id]
@@ -239,5 +255,10 @@ def stand_before_leave(
     result = world.move(protagonist, world.area(seat))
     if not result.ok:
         return SeatingResult(player_input, (), True, (result.reason,))
-    step = next(item.leave_text for item in package.world.items if item.id == seat)
+    step = next((item.leave_text for item in package.world.items if item.id == seat), "")
+    if not step:
+        anchor = world.seat_anchor(seat)
+        step = next((item.leave_text for item in package.world.items if item.seat_for == anchor), "")
+    if not step:
+        return SeatingResult(player_input, (), True, ())
     return SeatingResult(f"{step} {player_input}", (step,), True, ())

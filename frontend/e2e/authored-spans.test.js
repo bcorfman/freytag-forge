@@ -33,7 +33,7 @@ function bundle(overrides = {}) {
 
 test("loads structural package text and scene-pair bridge", () => {
   const real = loadAuthoredText();
-  assert.match(real.bridgeTextsByScenePair.get("3B>3C"), /began the broadcast/);
+  assert.match(real.bridgeTextsByScenePair.get("3B>3C"), /begin the broadcast/);
   assert.equal(real.bridgeTexts.get("t_3b_3c"), real.bridgeTextsByScenePair.get("3B>3C"));
   assert.ok(real.entryTexts.has("3C"));
 });

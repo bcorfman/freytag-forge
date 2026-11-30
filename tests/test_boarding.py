@@ -41,7 +41,7 @@ def test_going_to_vehicle_boards():
 
     assert result.steps == (
         "Kristin sat down in the driver's seat.",
-        "Kristin's laptop sat on the passenger seat.",
+        "Kristin's laptop sat on the center console.",
     )
     assert result.asked is True
     assert asked == [("Go out to Kristin's truck.", "Kristin's truck")]
@@ -59,7 +59,7 @@ def test_only_boarding_command_is_consumed_after_seating():
         lambda *_: True,
     )
 
-    assert result.command == "Kristin sat down in the driver's seat. Kristin's laptop sat on the passenger seat."
+    assert result.command == "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console."
     assert result.command_consumed is True
     assert world.parent("kristin") == "truck_driver_seat"
 
@@ -76,7 +76,7 @@ def test_boarding_command_with_another_action_is_not_consumed():
     )
 
     assert result.command == (
-        "Kristin sat down in the driver's seat. Kristin's laptop sat on the passenger seat. Drive Kristin's truck."
+        "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console. Drive Kristin's truck."
     )
     assert result.command_consumed is False
 
@@ -88,10 +88,10 @@ def test_boards_vehicle_and_notices_visible_laptop():
 
     assert result.steps == (
         "Kristin sat down in the driver's seat.",
-        "Kristin's laptop sat on the passenger seat.",
+        "Kristin's laptop sat on the center console.",
     )
     assert result.command == (
-        "Kristin sat down in the driver's seat. Kristin's laptop sat on the passenger seat. Get in Kristin's truck."
+        "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console. Get in Kristin's truck."
     )
     assert world.parent("kristin") == "truck_driver_seat"
 
@@ -124,7 +124,7 @@ def test_contextual_boarding_uses_the_only_vehicle_in_the_area():
 
     assert result.steps == (
         "Kristin sat down in the driver's seat.",
-        "Kristin's laptop sat on the passenger seat.",
+        "Kristin's laptop sat on the center console.",
     )
     assert asked == [("Get in.", "Kristin's truck")]
     assert world.parent("kristin") == "truck_driver_seat"
@@ -303,7 +303,7 @@ def test_capture_records_boarding_steps_and_prefix():
 
     assert record["boarding_steps"] == [
         "Kristin sat down in the driver's seat.",
-        "Kristin's laptop sat on the passenger seat.",
+        "Kristin's laptop sat on the center console.",
     ]
     assert record["boarding_asked"] is True
     assert record["boarding_command_consumed"] is False
@@ -331,7 +331,7 @@ def test_capture_consumes_a_command_that_only_boards():
 
     record = WorldCapture(provider, ask).before_turn("Go out to Kristin's truck.")
 
-    expected_steps = "Kristin sat down in the driver's seat. Kristin's laptop sat on the passenger seat."
+    expected_steps = "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console."
     assert record["command"] == expected_steps
     assert record["boarding_command_consumed"] is True
     assert provider.prior_steps == tuple(record["boarding_steps"])
@@ -360,7 +360,7 @@ def test_product_provider_omits_only_consumed_boarding_command_from_prompt(
         assert captured
         user = provider._section_user_prompt(captured["user"])
         assert "Already done: Kristin sat down in the driver's seat." in user
-        assert "Kristin's laptop sat on the passenger seat." not in user
+        assert "Kristin's laptop sat on the center console." not in user
         assert provider.last_turn_engine_text is False
     else:
         user = provider._section_user_prompt(captured["user"])

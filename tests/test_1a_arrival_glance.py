@@ -21,10 +21,10 @@ OLD_OPENING = (
     "let herself into the kitchen."
 )
 GLANCE = (
-    "The kitchen was wrong at a glance. Michelle's chair lay tipped over at her workstation across the room, and her tablet "  # noqa: E501
-    "and work bag were nowhere in sight. A mug sat on the workstation beside a stack of manuscript pages. The calendar and "  # noqa: E501
-    "the lake photograph hung by the refrigerator, where they always had. Kristin was too frantic to read any of it yet. "  # noqa: E501
-    "She called for Shelly."
+    "The kitchen is wrong at a glance. Michelle's chair lies tipped over at her workstation across the room, and her tablet "  # noqa: E501
+    "and work bag are nowhere in sight. A mug sits on the workstation beside a stack of manuscript pages. The calendar and "  # noqa: E501
+    "the lake photograph hang by the refrigerator, where they always have. Kristin is too frantic to read any of it yet. "  # noqa: E501
+    "She calls for Shelly."
 )
 
 

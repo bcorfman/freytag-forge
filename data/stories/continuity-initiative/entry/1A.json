@@ -20,7 +20,7 @@
   },
   "scene_id": "1A",
   "schema": 1,
-  "source_fingerprint": "70bc56586778d3285336dd263070a43170b36f5e733fdb173a16e67f6df08266",
+  "source_fingerprint": "61d6348c9a399feab0999b9779fff6fac8aab1d58840f4c8f7049de9bd205f6e",
   "story_facts": [
     {
       "object": null,
@@ -264,7 +264,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "kristin_laptop",
-        "value": "truck_passenger_seat"
+        "value": "truck_center_console"
       },
       {
         "object": null,
@@ -395,6 +395,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "truck_center_console",
+        "value": "kristin_truck"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "truck_driver_seat",
         "value": "kristin_truck"
       },
@@ -450,7 +456,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "kristin_laptop",
-        "value": "on the passenger seat of Kristin's truck"
+        "value": "on the center console of Kristin's truck"
       },
       {
         "object": null,
@@ -738,6 +744,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "service_level",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "truck_center_console",
         "value": "in"
       },
       {

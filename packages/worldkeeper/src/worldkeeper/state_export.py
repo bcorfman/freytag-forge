@@ -24,6 +24,7 @@ WORLD_PREDICATES = (
     "wk_place_text",
     "wk_relation",
     "wk_seeded",
+    "wk_side",
     "wk_status",
     "wk_unplaced",
 )

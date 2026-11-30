@@ -424,7 +424,7 @@ def test_after_commit_failure_keeps_existing_apply_behavior(monkeypatch: pytest.
     with pytest.raises(RuntimeError):
         RuntimeEngine(state, provider, capture=capture).turn("Inspect the truck.")
 
-    assert world_for(PACKAGE, state.facts).parent("kristin_laptop") == "truck_passenger_seat"
+    assert world_for(PACKAGE, state.facts).parent("kristin_laptop") == "truck_center_console"
 
 
 @pytest.mark.parametrize("synthetic", [False, True])

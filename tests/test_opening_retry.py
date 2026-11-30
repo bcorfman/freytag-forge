@@ -105,4 +105,4 @@ def test_scripted_opening_scene_never_calls_the_provider() -> None:
     opening = RuntimeEngine(RuntimeState.bootstrap(package), provider).opening()  # type: ignore[arg-type]
 
     assert provider.calls == 0
-    assert opening.segments[-1].text.rstrip().endswith("She called for Shelly.")
+    assert opening.segments[-1].text.rstrip().endswith("She calls for Shelly.")

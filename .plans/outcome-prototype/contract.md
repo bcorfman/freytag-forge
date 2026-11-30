@@ -423,6 +423,47 @@ probe or from the frozen examples).
 | "Shown names all differ" | Compared without regard to case. If any two candidates share one, repair |
 | The record of a clarification stop | `text` is the published question; `line_restored` is false; no changes or fact differences |
 
+## E4 rulings
+
+2026-11-29, mine, before launch (why: the contract does not settle these cases).
+
+| Question | Ruling |
+|---|---|
+| Which names are checked at step 6 | `attempt.relocates` in order, then the `thing` of each `move` change. Only a name that binds to one thing counts; shared and unknown names go on as before |
+| Which things count | Declared fixed or marked fixed, visible, and in the player character's area. Never an area. One query: `World.fixed_in_view` |
+| Who the reply names (owner, 2026-11-29, replacing "always the player character") | For each thing: the `by` of its first `move` change, when that is the player character, or another character or group that can reach the thing. Otherwise the player character, if `attempt.relocates` names the thing or no move does. A thing moved only by someone unclear or out of reach causes no stop here; step 7 refuses the change as usual. After an opening, the refused change's `by` |
+| How the actor is written | One sentence per actor, in the order each actor's first thing appears; "Nothing else..." once, at the end. A group takes "try". A withheld name shows its label, never the name; otherwise a character's short name. A name starting in lower case gets "the" (unless it has an article) and a capital |
+| A fixed thing seen only after the game opens its container | `World` refuses the move; that refusal is the same free stop, and the openings and earlier changes are discarded. Every other refused move stays `move_refused`. Fixedness is asked of `World`, never read from a refusal's text |
+| "Nothing else in that command was done" | Added when the draft held anything besides moving the refused things: another change, an addition, a commitment, a discovery, or another `relocates` name (an unknown one counts). `attempt.about` never counts |
+| Several fixed things | All named once, grouped by actor, in the order they first appear in the reply |
+| Record | `stop: "fixed"`, `text` is the reply; no refusals and no changes |
+| New scorer terms | `fixed_reply(NAME)`, `fixed_reply(NAME, says_nothing_else_done)`, `no_repair` |
+
+## Travel rulings
+
+2026-11-29, mine, while building travel TR1. They apply [travel.md](travel.md) §3 and replace the
+E3 ruling's `travel_not_built`.
+
+| Question | Ruling |
+|---|---|
+| Codes | `place_unreachable` and `way_shut`, both step 7 repairs |
+| Does a companion's automatic follow need review? (**owner approved**) | No: it cannot make them unavailable to the player (why: Brandon is essential in 1A to 2C, so every move with him would need a review call). A companion's own move, and every other change, still does; the warning check is unchanged |
+| Companions and seats (**rejected by the owner, 2026-11-29: a companion takes another seat position, never the leader's.** Rebuilt in [rounds 43 and 44](../new-game-plan/seats-rounds-43-44.md); the row's text is the old rule) | They follow as before, into vehicles too, but never onto a seat (an enterable supporter): they go as far as what holds it. Why: D5 as written stopped Brandon getting into the truck in today's 1B, which tests require |
+
+## Seat rulings
+
+2026-11-30, mine, from the owner's "Being in the truck means being seated in one of the seats."
+
+| Question | Ruling |
+|---|---|
+| Who is bound by it | Every character put into a vehicle that has seats, by `move`, `place`, a story effect or `create`. A vehicle with no seats (a crate, a cart) still holds characters directly. Groups are crowds, not sitters, and are not bound |
+| Which seat, for someone moving in without choosing | The operator seat (the one declared `seat_for` the vehicle) first when the mover owns the vehicle or nobody does; otherwise the other seats first (why: Brandon should not take the driver's seat of Kristin's truck) |
+| Companions | Other seats first, the operator seat last. With no free seat they stay outside, at the vehicle's area |
+| No free seat for a mover | The move is refused. In the new turn that is `seat_taken`; in today's game a narrated move lands outside the vehicle, with a logged issue |
+| Already seated, "moves into the vehicle" | Stays in the same seat |
+| New turn record | A move into a vehicle records the seat actually taken |
+| What counts as sitting, in today's game | Any seat inside a vehicle, as well as the seats that counted before |
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention

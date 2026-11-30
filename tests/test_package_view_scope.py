@@ -39,16 +39,25 @@ def test_unmodified_package_schema_is_byte_identical(tmp_path):
     schema_data = world_source_schema_data(PACKAGE.world)
     passenger_seat = next(entity for entity in schema_data["entities"] if entity["id"] == "truck_passenger_seat")
     assert passenger_seat["contents_complete"] is True
+    bench = next(entity for entity in schema_data["entities"] if entity["id"] == "park_bench")
+    assert bench["positions"] == ["right", "left"]
     assert all(
         entity["id"] == "truck_passenger_seat" or not {"contents_complete", "view"} & entity.keys()
         for entity in schema_data["entities"]
     )
 
     schema_without_contents_complete = deepcopy(schema_data)
+    center_console = next(
+        entity for entity in schema_without_contents_complete["entities"] if entity["id"] == "truck_center_console"
+    )
+    assert center_console["name"] == "center console"
+    schema_without_contents_complete["entities"].remove(center_console)
     passenger_seat = next(
         entity for entity in schema_without_contents_complete["entities"] if entity["id"] == "truck_passenger_seat"
     )
     del passenger_seat["contents_complete"]
+    bench = next(entity for entity in schema_without_contents_complete["entities"] if entity["id"] == "park_bench")
+    del bench["positions"]
 
     assert _schema_hash(PACKAGE, schema_without_contents_complete) == EXPECTED_SCHEMA_HASH
     assert _schema_hash(copied) == _schema_hash(PACKAGE)

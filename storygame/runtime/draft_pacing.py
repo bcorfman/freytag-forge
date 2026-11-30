@@ -49,6 +49,7 @@ def progress_kind(record: PieceRecord, earlier: Sequence[PieceRecord], baseline:
         eligible = (
             change.thing in baseline.preplay_ids
             and change.by in baseline.preplay_ids
+            and not change.engine_added
             and (change.op != "move" or change.to in baseline.preplay_ids)
             and value not in values
         )
