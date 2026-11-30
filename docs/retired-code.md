@@ -32,6 +32,8 @@ branch that a row names, and merge it with a merge commit so the commits survive
 | The manifest for round 34, which removed them | `scripts/ringer/draft-turn/` | `8d410e06~1` | yes, in `main` |
 | Manifests for rounds 27 and 27b: the game opens containers for the player, and the fix that keeps the rest of the turn's proposal | `scripts/ringer/draft-turn/` | `d23d068b` | yes, in `main` since PR #849 |
 | The `opening_not_built` stopgap, its test and its test case, replaced by engine openings | `storygame/runtime/draft_changes.py`, `tests/test_draft_turn.py` | `dff3a305` | yes, in `main` since PR #849 |
+| The manifest for round 28: the clarification stop | `scripts/ringer/draft-turn/` | `fa9596e1` | no, local branch `draft-turn-round28` |
+| The `clarification_not_built` stopgap and its test case, replaced by the clarification stop | `storygame/runtime/draft_turn.py`, `tests/test_draft_turn.py` | `fa9596e1` | no, local branch `draft-turn-round28` |
 
 Ringer's hidden checks and build inputs live outside git in `~/dev/ringer-work/draft-turn-bridge/`.
 They cannot be recovered from GitHub.

@@ -62,3 +62,11 @@ Neither round's own check ran all seven turn tests against the code from before 
 **3b-i is done:** the game opens containers for the player and says so. **Used: about 2.80 million**, about 1.09 million left by [my reading](owner-after-speed-travel.md) of "raise to 2M". E3 has used about 748k, past my 700k stop; the owner's leave to pass it named round 27 only. Left in E3: round 28, the "Do you mean…?" stop (50 to 100k), not started. On local branch `draft-turn-round27`, not pushed.
 
 **Round 27 merged** as PR #849 (`4181cdb7`); `tests` passed on `main` and staging was deployed. **Round 28 started** (owner: yes, past my E3 stop). Estimate **50 to 100k**, one Luna task, no Workers AI calls. Before launch the check passed a throwaway version in 21 s (15 hidden cases; 12 required tests, each caught by its stand-ins).
+
+| Round | Result (2026-11-29) | Codex tokens (estimate) |
+|---|---|---|
+| 28 | passed on attempt 1. Full suite 5944 passed, 26 skipped; Worldkeeper 272; ruff clean | 83k (50 to 100k) |
+
+**E3 is done:** T01 and L01 score `pass` end to end. **Used: about 2.89 million**, about 1.01 million left by [my reading](owner-after-speed-travel.md) of "raise to 2M". E3 used about 831k, 131k past my 700k stop, with the owner's leave. On local branch `draft-turn-round28`, not pushed.
+
+**Left untidy by round 28** (behaviour is covered): in `draft_changes`, a question travels back as an unnamed three-part value in the refusal's place; `draft_turn` builds the clarification record twice and the `clarify` rejections inline. Tidy this before E8 or E9 builds on it.
