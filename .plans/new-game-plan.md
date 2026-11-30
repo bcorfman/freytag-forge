@@ -8,7 +8,7 @@ The model should be allowed to invent people, things and developments. Once acce
 
 ## Progress
 
-**About 34% of the 32 test steps** (updated 2026-11-29). Update this section after each completed and tested feature.
+**About 34% of the 32 test steps** (updated 2026-11-30; the request is outside the 32 steps). Update this section after each completed and tested feature.
 
 How it is counted: one step is one piece of the [test-first ladder](outcome-prototype/tdd.md), proven by its own tests. All steps count equally, so this is not a share of the effort or the budget. Partial credit is a judgment. A round that is running or failed adds nothing.
 
@@ -45,7 +45,7 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 **Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): **TB**, TB-s, E5, E9, E10b, TR2. Read first for E5: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12; [what is known](new-game-plan/step2-order-and-specs.md). E5 needs rulings before any brief.
 
-Used: about **5.01 million** Codex tokens of a **7.5 million** cap, about **2.49 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **5.06 million** Codex tokens of a **7.5 million** cap, about **2.44 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** scene-only short names ("armrest", "bench", "chair") do not bind in the new path. A change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
@@ -87,4 +87,4 @@ Used: about **5.01 million** Codex tokens of a **7.5 million** cap, about **2.49
 - [Owner answers after E4, and the new cap](new-game-plan/owner-after-e4.md): read this when checking what was approved after E4, or the budget.
 - [Travel TW and TR1, rounds 39 to 42b](new-game-plan/travel-rounds-39-42.md): read this when working on travel, companions or reachable places.
 - [One person per seat, rounds 43 and 44](new-game-plan/seats-rounds-43-44.md): read this when working on seats, boarding or bench sides.
-- [The model's request, rounds 47a to 47c](new-game-plan/model-request-rounds-47.md): read this when changing what the new turn sends the model.
+- [The model's request, rounds 47a to 47d](new-game-plan/model-request-rounds-47.md): read this when changing what the new turn sends the model.

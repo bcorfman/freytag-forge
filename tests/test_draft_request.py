@@ -35,7 +35,7 @@ def test_request_has_the_approved_sections():
     assert len(payload["instructions"]) == 29
     assert payload["command"] == "Inspect the room."
     assert payload["scene"].keys() == {"protagonist", "place", "things", "people", "custody"}
-    assert payload["outline"].keys() == {"goal", "pressure"}
+    assert payload["outline"].keys() == {"goal"}
     assert payload["reply_format"]["fields"] == [
         "prose",
         "attempt",
@@ -103,4 +103,28 @@ def test_request_lists_seats_and_places():
     assert isinstance(payload["PLACES"]["WITH"], list)
 
     for row in payload["scene"]["things"] + payload["scene"]["people"]:
+        assert "relation" not in row
         assert all(set(condition) == {"now", "can_be"} for condition in row.get("conditions", []))
+
+
+def test_request_describes_carrying_and_nested_things_without_relations():
+    _, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative", "1B")
+
+    memory_card = next(row for row in payload["scene"]["things"] if row["name"] == "Michelle's memory card")
+    laptop = next(row for row in payload["scene"]["things"] if row["name"] == "Kristin's laptop")
+
+    assert memory_card == {"name": "Michelle's memory card", "held_by": "Kristin Schweitzer"}
+    assert laptop["place"] == "center console"
+    assert "held_by" not in laptop
+    assert all("relation" not in row for group in payload["scene"].values() if isinstance(group, list) for row in group)
+
+
+def test_request_omits_pressure_when_only_punctuation_and_spacing_differ():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, payload = _payload(root)
+    projection = KnowledgeProjector().project(state, "player", "")
+    projection = projection.model_copy(update={"pressure": "  FIND evidence of Michelle's disappearance!!!  "})
+
+    rebuilt = build_draft_payload(state, command="Inspect the room.", projection=projection)
+
+    assert rebuilt["outline"] == payload["outline"]

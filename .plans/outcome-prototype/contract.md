@@ -479,6 +479,8 @@ two travel lines clashed with the change list).
 | Just shown | The last accepted piece's published text; before any, the scene's entry text |
 | `feeling`, `wants`, opportunities, cues, threads, remembered | Absent until their story fields or rungs exist. `discovery` is null in the reply format until E5 |
 | Additions and commitments | Listed in the request now, still refused until E6 and E11 |
+| Relations and held things (grounding guide) | No relation is sent. A held thing says `held_by` instead of a place; `under: true` marks a thing under its place |
+| Pressure | Left out when its words are the goal's words (6 of 9 scenes today) |
 
 ## Known limits
 
