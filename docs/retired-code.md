@@ -30,8 +30,8 @@ branch that a row names, and merge it with a merge commit so the commits survive
 | The manifest for round 33, and the two free-gates tests' final re-run of the snapshot check the station had just passed | `scripts/ringer/draft-turn/`, `tests/test_factory_stations.py` | `a3674dd9` for the rechecks; `1089f449~1` for the manifest | the rechecks yes, in `main`; the manifest yes, in `main` |
 | Tests of code we do not own or customise: two `ruamel` round-trip tests, and assertions on `libyaml` and `argparse` error wording | `tests/story_source/test_yamlio.py`, `tests/story_source/test_reader.py`, `tests/test_environment_smoke_direct.py` | `a3674dd9` | yes, in `main` |
 | The manifest for round 34, which removed them | `scripts/ringer/draft-turn/` | `8d410e06~1` | yes, in `main` |
-| Manifests for rounds 27 and 27b: the game opens containers for the player, and the fix that keeps the rest of the turn's proposal | `scripts/ringer/draft-turn/` | `d23d068b` | no, local branch `draft-turn-round27` |
-| The `opening_not_built` stopgap, its test and its test case, replaced by engine openings | `storygame/runtime/draft_changes.py`, `tests/test_draft_turn.py` | `dff3a305` | no, local branch `draft-turn-round27` |
+| Manifests for rounds 27 and 27b: the game opens containers for the player, and the fix that keeps the rest of the turn's proposal | `scripts/ringer/draft-turn/` | `d23d068b` | yes, in `main` since PR #849 |
+| The `opening_not_built` stopgap, its test and its test case, replaced by engine openings | `storygame/runtime/draft_changes.py`, `tests/test_draft_turn.py` | `dff3a305` | yes, in `main` since PR #849 |
 
 Ringer's hidden checks and build inputs live outside git in `~/dev/ringer-work/draft-turn-bridge/`.
 They cannot be recovered from GitHub.
