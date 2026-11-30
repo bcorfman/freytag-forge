@@ -41,13 +41,13 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 **Updated 2026-11-29.** [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (E4, the actor-naming fix, present-tense text) passed its checks; **merge waits for the owner's word.** Travel TW and TR1 are done on local branch `draft-turn-travel`, stacked on it, not pushed ([record](new-game-plan/travel-rounds-39-42.md)).
 
-**Now** ([owner, 2026-11-30](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): fix the two seat faults, move the laptop to a center console, push, then finish Step 2.
+**Seat fix and center console are done** ([record](new-game-plan/seats-rounds-43-44.md)) and pushed with travel TW and TR1 as a pull request stacked on #851; **no merge without the owner's word.** **Now:** finish Step 2 ([owner](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): the model's request, TB, TB-s, E5, E9, E10b, TR2.
 
 **Next, in order** (approved; [answers and cap](new-game-plan/owner-after-e4.md)): the model's request (with TR1's PLACES list), TB, TB-s, then E5. TR2 follows E9 and E10b, approved 2026-11-30.
 
-Used: about **4.08 million** Codex tokens of a **6.5 million** cap, about **2.42 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **4.77 million** Codex tokens of a **7.5 million** cap, about **2.73 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-**Open:** a change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
+**Open:** scene-only short names ("armrest", "bench", "chair") do not bind in the new path. A change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
 ## Detail files
 
