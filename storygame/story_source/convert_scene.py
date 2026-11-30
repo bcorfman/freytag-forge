@@ -76,6 +76,7 @@ def _pacing_beat(event: Any) -> dict[str, Any]:
                 **({"when": _predicates(realization.when)} if realization.when else {}),
                 "text": realization.text,
                 "verbatim": realization.verbatim,
+                **({"elsewhere": realization.elsewhere} if realization.elsewhere is not None else {}),
             }
             for realization in event.realizations
         ],
@@ -88,6 +89,8 @@ def _pacing_beat(event: Any) -> dict[str, Any]:
         record["delivers"] = list(event.delivers)
     if event.transition_id is not None:
         record["exit"] = event.transition_id
+    if event.where is not None:
+        record["where"] = event.where
     if not event.realizations:
         record.pop("say")
     return record

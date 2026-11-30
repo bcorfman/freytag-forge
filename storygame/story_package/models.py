@@ -725,12 +725,20 @@ class PacingRealization(_Model):
     when: tuple[FactPredicate, ...] = ()
     text: str = Field(min_length=1)
     verbatim: StrictBool = False
+    elsewhere: str | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
 
     @field_validator("text")
     @classmethod
     def non_blank_text(cls, value: str) -> str:
         if not value.strip():
             raise ValueError("text must not be empty")
+        return value
+
+    @field_validator("elsewhere")
+    @classmethod
+    def non_blank_elsewhere(cls, value: str | None) -> str | None:
+        if value is not None and not value.strip():
+            raise ValueError("elsewhere must not be empty")
         return value
 
 
@@ -745,6 +753,7 @@ class PacingEvent(_Model):
     )
     effects: tuple[FactPredicate, ...] = Field(min_length=1)
     transition_id: str | None = Field(default=None, pattern=_ID)
+    where: str | None = Field(default=None, pattern=_ID, exclude_if=lambda value: value is None)
     realizations: tuple[PacingRealization, ...] = ()
     delivers: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
     trailing: StrictBool = Field(
