@@ -47,6 +47,11 @@ def test_unmodified_package_schema_is_byte_identical(tmp_path):
     )
 
     schema_without_contents_complete = deepcopy(schema_data)
+    center_console = next(
+        entity for entity in schema_without_contents_complete["entities"] if entity["id"] == "truck_center_console"
+    )
+    assert center_console["name"] == "center console"
+    schema_without_contents_complete["entities"].remove(center_console)
     passenger_seat = next(
         entity for entity in schema_without_contents_complete["entities"] if entity["id"] == "truck_passenger_seat"
     )

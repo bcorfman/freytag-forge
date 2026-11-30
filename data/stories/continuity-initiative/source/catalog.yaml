@@ -199,7 +199,7 @@ items:
     name: Kristin's laptop
     use_seated: true
     take_text: Kristin picked up her laptop.
-    notice_text: Kristin's laptop sat on the passenger seat.
+    notice_text: Kristin's laptop sat on the center console.
     axes:
     - closed:
       - shut
@@ -599,6 +599,13 @@ items:
     name: emergency surface gates
     aliases:
     - surface gates
+    fixed: true
+  truck_center_console:
+    name: center console
+    scoped_aliases:
+    - armrest
+    - center armrest
+    kind: supporter
     fixed: true
 kinds:
   desk:

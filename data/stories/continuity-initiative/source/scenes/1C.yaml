@@ -26,6 +26,7 @@ items:
 - water_pallets
 - identification_numbers
 - overhead_speaker
+- truck_center_console
 setting: []
 prop_pool: []
 entry: Michelle's lead has brought Kristin and Brandon to the freight terminal. It is supposed to be abandoned. Fresh tire tracks cross the loading docks. The air vents hum. Brandon says, "Check the loading docks for signs of activity. The observation shaft gives us a view below. Let's find out what is happening before we try to get inside."
@@ -220,6 +221,8 @@ placements:
   captives:
     parent: processing_line
     text: moving through the processing line below
+  truck_center_console:
+    parent: kristin_truck
 beats:
 - id: transfer_window_1c
   at_turn: 5

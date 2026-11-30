@@ -88,7 +88,7 @@ def test_observation_request_projects_entering_context_and_calls_narrator() -> N
     )
 
     assert provider.last_turn_engine_text is False
-    assert "- Kristin's laptop. Place: passenger seat." in user
+    assert "- Kristin's laptop. Place: center console." in user
     assert "- Enter the truck." not in user
     assert user.count("- Already done:") == 1
     assert "Already done: Kristin sat down in the driver's seat." in user
@@ -103,7 +103,7 @@ def test_observation_request_uses_current_holder_not_stale_place() -> None:
     )
 
     assert "- Kristin's laptop. Held by:" in user
-    assert "Kristin's laptop. Place: passenger seat." not in user
+    assert "Kristin's laptop. Place: center console." not in user
 
 
 def test_observation_request_never_exposes_hidden_story_item() -> None:
@@ -156,16 +156,16 @@ def test_observation_request_excludes_boarding_notice_from_completed_actions() -
 
     assert "- Already done: Kristin sat down in the driver's seat." in user
     assert (
-        "Already done: Kristin sat down in the driver's seat. Kristin's laptop sat on the passenger seat." not in user
+        "Already done: Kristin sat down in the driver's seat. Kristin's laptop sat on the center console." not in user
     )
-    assert "- Kristin's laptop. Place: passenger seat." in user
+    assert "- Kristin's laptop. Place: center console." in user
 
 
 def test_default_prompt_keeps_boarding_notice_in_completed_actions() -> None:
     user, _provider, _world = _capture("Enter the truck.", None)
 
     assert (
-        "- Just before this: Kristin sat down in the driver's seat. Kristin's laptop sat on the passenger seat." in user
+        "- Just before this: Kristin sat down in the driver's seat. Kristin's laptop sat on the center console." in user
     )
 
 
@@ -189,14 +189,14 @@ def test_observation_prompt_without_notice_steps_keeps_only_the_seat_step(
 
     assert "- Already done: Kristin sat down in the driver's seat." in user
     assert (
-        "- Already done: Kristin sat down in the driver's seat. Kristin's laptop sat on the passenger seat." not in user
+        "- Already done: Kristin sat down in the driver's seat. Kristin's laptop sat on the center console." not in user
     )
 
 
 def test_seating_result_notice_steps_are_steps_and_default_to_empty() -> None:
     from storygame.runtime.seating import SeatingResult
 
-    notice = "Kristin's laptop sat on the passenger seat."
+    notice = "Kristin's laptop sat on the center console."
     result = SeatingResult(
         "Kristin sat down in the driver's seat. " + notice,
         ("Kristin sat down in the driver's seat.", notice),

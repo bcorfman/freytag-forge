@@ -36,7 +36,7 @@ def test_1a_bootstrap_places_kristin_in_the_kitchen_and_keeps_truck_cargo() -> N
 
     assert world.parent("kristin") == "kitchen"
     assert world.parent("kristin_truck") == "outside_house"
-    assert world.parent("kristin_laptop") == "truck_passenger_seat"
+    assert world.parent("kristin_laptop") == "truck_center_console"
 
 
 def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkeypatch) -> None:

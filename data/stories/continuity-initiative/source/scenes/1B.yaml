@@ -33,6 +33,7 @@ items:
 - park_loudspeaker
 - checkpoint_barrier
 - gate_keypad
+- truck_center_console
 setting:
 - Dry leaves skitter across the empty paths.
 prop_pool: []
@@ -300,6 +301,8 @@ placements:
   brandon:
     parent: los_angeles_park
     text: watching Kristin in the park
+  truck_center_console:
+    parent: kristin_truck
 beats:
 - id: pursuit_1b
   at_turn: 4

@@ -95,7 +95,7 @@
   },
   "scene_id": "3C",
   "schema": 1,
-  "source_fingerprint": "2aefe7c1c25d5181bd9128d67cceb70af9ff495d12c65b7e75a7b29882d2d7e0",
+  "source_fingerprint": "61d6348c9a399feab0999b9779fff6fac8aab1d58840f4c8f7049de9bd205f6e",
   "story_facts": [
     {
       "object": null,
@@ -1191,7 +1191,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "kristin_laptop",
-        "value": "truck_passenger_seat"
+        "value": "truck_center_console"
       },
       {
         "object": null,
@@ -1508,6 +1508,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "truck_center_console",
+        "value": "kristin_truck"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "truck_driver_seat",
         "value": "kristin_truck"
       },
@@ -1677,7 +1683,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "kristin_laptop",
-        "value": "on the passenger seat of Kristin's truck"
+        "value": "on the center console of Kristin's truck"
       },
       {
         "object": null,
@@ -2458,6 +2464,12 @@
         "predicate": "wk_relation",
         "subject": "transit_card",
         "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "truck_center_console",
+        "value": "in"
       },
       {
         "object": null,
