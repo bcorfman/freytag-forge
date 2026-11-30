@@ -47,9 +47,9 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW, TR1, TB a
 
 **The request now sends [only what a turn needs](new-game-plan/instruction-trimming.md)** (built).
 
-**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB and TB-s are [done](new-game-plan/travel-tb-round-49.md); **E5** (current), then E9, E10b, TR2. Read first for E5: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12; [what is known](new-game-plan/step2-order-and-specs.md). E5 needs rulings before any brief.
+**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB and TB-s are [done](new-game-plan/travel-tb-round-49.md); **E5** ([E5a done, E5b next](new-game-plan/step2-order-and-specs.md#settle-in-the-specs-before-building), [rulings](outcome-prototype/contract.md#e5-rulings)), then E9, E10b, TR2. Read first for E5: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12; [what is known](new-game-plan/step2-order-and-specs.md). E5 needs rulings before any brief.
 
-Used: about **5.62 million** Codex tokens of a **7.5 million** cap, about **1.88 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **5.71 million** Codex tokens of a **7.5 million** cap, about **1.79 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** scene-only short names ("armrest", "bench", "chair") do not bind in the new path (they are read only to choose what the request sends). A change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
