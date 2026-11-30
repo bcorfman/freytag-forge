@@ -464,6 +464,124 @@ E3 ruling's `travel_not_built`.
 | New turn record | A move into a vehicle records the seat actually taken |
 | What counts as sitting, in today's game | Any seat inside a vehicle, as well as the seats that counted before |
 
+## Request rulings
+
+2026-11-30, mine, before building the draft request (why: the input table does not settle these, and
+two travel lines clashed with the change list).
+
+| Question | Ruling |
+|---|---|
+| Two travel instruction lines ([travel.md](travel.md) §3.3) | Taking a thing and getting into a vehicle are `move` changes, so "Going into or through something here is not a move" and "Report a move only when someone goes to a place in PLACES" would tell the model to leave them out. Their meaning was travel only. Now: "Going through an opening here is not a move." and "Report that someone goes to another place only when PLACES lists it.", plus "When a person ends up holding a thing, report a move of the thing to that person." and "When a person ends up on a seat or in a vehicle, report a move to it." Untested wording |
+| Seat sides | The scene view lists each seat's positions and who holds each; the reply format says a side is a free one listed there. No new instruction line |
+| Scene view | What the player character can perceive. People carry their bios; a person still shown by a label gets no bio |
+| Full custody | Every held thing among those the player knows, with its holder |
+| Places away from here | A person or thing today's narrator still protects is left out. Things and people here are not filtered this way |
+| Just shown | The last accepted piece's published text; before any, the scene's entry text |
+| `feeling`, `wants`, opportunities, cues, threads, remembered | Absent until their story fields or rungs exist. `discovery` is null in the reply format until E5 |
+| Additions and commitments | Listed in the request now, still refused until E6 and E11 |
+| Relations and held things (grounding guide) | No relation is sent. A held thing says `held_by` instead of a place; `under: true` marks a thing under its place |
+| Pressure | Left out when its words are the goal's words (6 of 9 scenes today) |
+
+## Trimming the request
+
+2026-11-30. Owner: apply only the instructions for the scene, the state of its things and, where
+possible, the command ([design](../new-game-plan/instruction-trimming.md); building approved with
+"Resume building"). Why this changes the contract: what the request holds now depends on the command.
+
+| Question | Ruling |
+|---|---|
+| What the command may change | Which conditional instruction lines, which `can_be` lists and which conditional reply-format parts are sent. Nothing else, and no outcome |
+| How it is read | Only for **names** of things, people and places the request already shows, including scene-scoped short names. No verb list and no story word in code. A named thing brings what is in or on it, and a named person what they hold |
+| Ends | The rule of the first request build that nothing but the command text varies with the command. The empty-command knowledge projection is unchanged |
+| Safeguards (mine, from an offline trial) | A command that names only people is not narrowed: "truck" alone is not a recognised name, so "Get in the truck with Brandon." would otherwise lose the seat line. "my X" counts as the player character's "X" |
+| Reply format | All seven reply fields are still required; additions and commitments must be empty lists. Their sections and the limits are not sent |
+| People's states | The model may set them, so the state-change part is sent whenever the request shows any `can_be` list |
+| Companions | Their lines are sent when someone is with the player character and a place can be reached now **or** a seat or vehicle in view has a free place |
+
+
+## Beat place rulings (TB)
+
+2026-11-30, mine, before building TB (why: [travel.md](travel.md) D10 leaves these open; most come
+from the code).
+
+| Question | Ruling |
+|---|---|
+| Where the fields go | `where` on the beat (a declared area); `elsewhere` on each of its lines, so beats with guarded lines work |
+| What waits | The whole beat: its effects and its being spent, not only its text |
+| When it may fire | Only in the pass after the turn is committed that shows beat text. The pass before narration and the later pass with no text leave it waiting |
+| "In `where`" | The player character is in that area or anywhere inside it, judged on the committed world |
+| One text per turn | If another beat's text is already set that turn, it waits |
+| Order among beats (found by TB-s) | Beats without `where` first; then placed beats that are not `trailing`; then placed trailing ones. Without this the officer's demand, which used to fire before narration, could fall behind an older placed beat |
+| Load rules, only when `where` is set | Every line verbatim; `elsewhere` on every line or none; a beat that ends a scene needs `elsewhere`, so it cannot wait for ever |
+| `elsewhere` without `where` | Allowed and unused: `story set` checks the whole package after each edit, so the lines must be writable first. Write `elsewhere` first and `where` last |
+
+## E5 rulings
+
+2026-11-30, mine, before building E5 (why: the contract leaves these open; some come from the code).
+Built in two tasks: E5a (offering and handles), E5b (review, grant, denial, scorer). Only T11 can
+pass end to end: T12, T13 and T26 need the second call that E9 adds.
+
+| Question | Ruling |
+|---|---|
+| What is offered (corrected 2026-11-30; in code since E5b) | Every eligible reveal with `earn_when` and delivery text, from the empty-command projection's `reveal_universe`, as the contract's input table says. The first ruling used the list capped at four: at K2 it drops the phone text and the workstation. E5b fixed it. Never narrowed by the command |
+| Handles | `o1`, `o2` in offer order. Never IDs. The handle-to-reveal map travels beside the request, not in what the model reads, and is kept in the piece record |
+| Needed things | The reveal's `reach_entity_ids` that the player knows and that are not hidden, by name |
+| Trimming | The opportunities section, the two discovery lines and the discovery reply part are sent only when something is offered |
+| A handle not offered | Refused at step 8 as `unknown_handle` |
+| Still eligible (step 8) | It was offered, and `explain_reveal` passes on the copy. Not membership in the copy's capped list |
+| Safety check (step 10) | Runs on a candidate with the requested reveal applied, as today's game does |
+| Grant (step 11) | The route realization's own effects, and the package delivery text as the engine's own grounded segment. Published order: "opens" lines, draft prose, delivery, complication |
+| Review scope in E5 | Only for a discovery. A change touching a dependency stays `review_not_built` until E7 |
+| Any result that means repair, or an unusable review | Until E9: `piece_failure` with a code. A transport error on the review restores the whole line |
+| Near miss | A pure choice from state and earlier records. A denial with no repair sent does not count towards spacing; E9 records and sends the hint |
+| Second story | Shown on a copy of the lighthouse package with `earn_when` added in the test; no story file is edited |
+
+## E9 rulings
+
+2026-11-30, mine, before and during E9 (why: the contract leaves these open).
+
+| Question | Ruling |
+|---|---|
+| Which failures get the repair | Steps 4, 5, 7, 8, 10 and 12. `review_not_built` and `warning_not_built` fail at once: a reason would tell the model which thing is a dependency |
+| What the repair sends | The first request unchanged, plus the two repair lines, the model's previous reply and `{field, problem}` rows. One fixed sentence per code, with no names |
+| Review conflicts | One row per certain conflict, with the cited fact. The reviewer's words are quoted only if they are in the model's own prose: the reviewer sees secret delivery text |
+| A denied discovery asked again | Refused at step 8 (`discovery_denied_before`), no review |
+| Near miss | After a denial the first two lines always go; the third, and the cue record, only when a visible needed thing is picked |
+| Dropped parts | Parts: additions by name, changes by op and thing, commitments, the discovery. "Rejected" means a refusal names the group or that index. `flattened`: some part was not rejected and the repair has no parts |
+| Call limit | A call that would be the fifth is not made. One command can use at most four, so earlier pieces' calls come in as `calls_used`, and a spent repair as `repair_used` (both for E8) |
+| State value not listed in `can_be` | New code `undeclared_state` |
+| Fallback: the visible thing | First visible, known thing from: the offered discoveries' needed things, this scene's exit dependencies, then the needs of this scene's untold clues. Things before people. With none, the goal alone |
+| Fallback wording | "That did not work." (call limit: "That part was not done. Type it again."), "Goal: ...", "[Protagonist] can see [thing]." |
+| Cases | T06, T12, T13, T25 and T26 pass end to end. T24 waits for E6 (its addition is refused first); T23 and T28 wait for E8 |
+
+## E10b rulings
+
+2026-11-30, mine, before building E10b (why: fun.md §4 leaves these open; some come from the code).
+
+| Question | Ruling |
+|---|---|
+| An authored beat | A pacing event with text. It fires on this piece if the first pass showed it, or it is due and can play where the player is; next piece if due then |
+| The authored nudge | A staged handoff, or the second-stage reminder. The first-stage reminder is not it: it is staged from turn 1 |
+| Resolution (no first-pressure turn) | No pressure cue until an authored beat has fired |
+| When a cue was sent | On an accepted or failed piece. Not on a clarification, a fixed reply or a restored line |
+| Subject | Least recently used, never the last one; with only the clock, it may repeat. Present, known people with no status |
+| Names | As the player knows them: an unidentified person keeps their label |
+| Cue wording | "Make one person or the clock act now." plus "This time use [name]." or "This time use the clock." (and "What presses now: ..."). "Show the player one concrete thing here that bears on the goal." plus "That thing is [name]." |
+| Closing cue | Chosen and worded, but nothing supplies one until E11 |
+| Tentpole | A newly told clue that is an authored incident outcome. It holds back pressure cues only |
+
+
+## TR2 rulings
+
+2026-11-30, mine, applying [travel.md](travel.md) §3.5.
+
+| Question | Ruling |
+|---|---|
+| A later scene's place (1A and the park) | The name is not known yet, so the refusal is `name_not_available`, not `place_unreachable`. For a move's destination, the retry gets only "Show one thing the player notices about [thing]." and never repeats the name |
+| Who cannot get there | The protagonist if they move or are carried; otherwise the mover, as the player knows them |
+| Shut way | "The way to [place] is shut." and the lead line |
+| The lead's thing | The goal cue's picker, skipping things goal cues already used in this scene, this line's included. It records no cue. With none, the line is left out |
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention

@@ -1067,3 +1067,6 @@ order:
   - k_audit_recovery_ready
   - k_sl_2b_d_route_effects
   - k_audit_window_missed
+wants:
+  brandon: To get what they came for and be gone before the audit reaches them.
+  shift_supervisor: To finish the audit and account for everyone who should not be in the archive.

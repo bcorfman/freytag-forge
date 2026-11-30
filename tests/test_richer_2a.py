@@ -43,7 +43,7 @@ def test_the_badge_log_line_and_camera_things_are_declared_plainly_and_placed_in
         assert item_id in items, f"missing world item {item_id}"
         item = items[item_id]
         assert item.name == name
-        assert item.fixed is True
+        assert item.fixed is (item_id != "inspector_badges")
         assert item.owner is None and "'s " not in item.name
         assert item_id in _scene().item_ids and item_id in _scene().item_placements, item_id
     assert items["inspector_badges"].scoped_aliases == ("badges", "badge")

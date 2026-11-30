@@ -872,3 +872,5 @@ order:
   - k_sl_1c_g_r1
   - k_bridge_1c_infiltration
   - k_scene_1c_entry
+wants:
+  brandon: To see what is happening below before either of them tries to get inside.

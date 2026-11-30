@@ -967,3 +967,6 @@ order:
   - k_supervisor_escorting
   - k_inspection_recovery_ready
   - k_sl_2a_d_route_effects
+wants:
+  brandon: To get past the gate and on to the records without drawing any eyes to himself.
+  shift_supervisor: To see proof of the cooling fault before he lets two unexpected inspectors go any farther.

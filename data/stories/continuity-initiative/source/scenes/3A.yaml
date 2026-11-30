@@ -1074,3 +1074,7 @@ exit:
   - command_levels_assault_underway
   needs: []
   bridge: Michelle's uprising disables cameras and seizes checkpoints, while Charles seals the primary exits and sends armed teams downward. Kristin, Michelle, and Brandon fight upward through the security corridors.
+wants:
+  michelle: To keep the captives calm and ready to move together before security closes in.
+  brandon: To get through the locked doors ahead before the guards can regroup.
+  senior_official: To get out, and to be believed when he says he was blamed for something he did not do.

@@ -11,8 +11,11 @@ Status (2026-11-28): **stopped on the owner's word**; the new budget cap is appr
 | W8 | **part proven**: import accepts a created thing after W4. The round trip after W5 to W7 waits for them |
 | E2 name binding | **proven** at the binder level ([build record](../new-game-plan/e2-e10a-build.md#e2-and-e10a-build)); T04 and T05 end to end wait for E3, E6 and E9 |
 | E3 one-command transaction | **proven**, rounds 22 to 28 ([record](../new-game-plan/e3-rounds-22-26.md)): T01 and L01 pass end to end. **Exception to rule 1:** the tests for names, changes and reach (task 3a) were written after the code; run afterwards on the earlier code, 21 of 137 turn and record tests fail, all on assertions |
+| E5 discovery and near miss | **proven** (E5a, E5b and E9, 2026-11-30; [record](../new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): T11, T12 and T26 pass end to end |
+| E9 repair, fallback, call limit | **part proven** ([record](../new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): T06, T12, T13, T25, T26 pass; T23 and T28 wait for E8, T24 for E6 |
 | E10a pacing counters | **proven** ([build record](../new-game-plan/e2-e10a-build.md#e2-and-e10a-build)) |
-| All other rungs, E10b included | not started |
+| E10b cue choice | **proven** ([record](../new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): fake record runs and runs through the turn |
+| All other rungs | not started |
 
 Details: [the plan's Resume here](../new-game-plan.md#resume-here). Source: [new-game-plan.md](../new-game-plan.md).
 Contract: [contract.md](contract.md). Fun design: [fun.md](fun.md). Test data:

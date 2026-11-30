@@ -1,0 +1,99 @@
+from __future__ import annotations
+
+from factory.draft_fake_model import FakeModel
+from storygame.runtime.draft_repair import REPAIR_LINES, TRAVEL_LINES
+from storygame.runtime.draft_request import ALWAYS_LINES, CONDITIONAL_LINES, TRIGGERS
+from storygame.runtime.draft_turn import run_draft_line
+from tests.test_draft_turn import payload, reply, state_for
+
+
+def test_repair_request_adds_only_problems():
+    state = state_for()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "raw": "{"},
+            {"kind": "draft", "piece": 1, "reply": reply()},
+        ]
+    )
+    result = run_draft_line(state, "Inspect the back door.", fake)
+    repair = fake.log[1]["payload"]
+    assert repair["repair"]["previous_reply"] == "{"
+    assert repair["repair"]["problems"] == [{"field": "", "problem": "The reply was not valid JSON."}]
+    assert repair["command"] == "Inspect the back door."
+    assert result.records[0].repair.attempted
+
+
+def test_one_repair_per_line():
+    state = state_for()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "raw": "{"},
+            {"kind": "draft", "piece": 1, "raw": "{"},
+        ]
+    )
+    result = run_draft_line(state, "Inspect the back door.", fake)
+    assert len(fake.log) == 2
+    assert sum("repair" in call["payload"] for call in fake.log) == 1
+    assert result.records[0].repair.attempted
+
+
+def test_repaired_line_matches_clean_line():
+    repaired_state = state_for("lighthouse-keeper")
+    clean_state = state_for("lighthouse-keeper")
+    repaired = run_draft_line(
+        repaired_state,
+        "Inspect the parlour.",
+        FakeModel([{"kind": "draft", "piece": 1, "raw": "{"}, {"kind": "draft", "piece": 1, "reply": reply()}]),
+    )
+    clean = run_draft_line(
+        clean_state,
+        "Inspect the parlour.",
+        FakeModel([{"kind": "draft", "piece": 1, "reply": reply()}]),
+    )
+    assert repaired.records[0].outcome == clean.records[0].outcome
+    assert payload(repaired_state) == payload(clean_state)
+
+
+def test_call_limit():
+    state = state_for()
+    fake = FakeModel([])
+    result = run_draft_line(state, "Inspect the back door.", fake, calls_used=4)
+    assert not fake.log
+    assert result.records[0].stopped_by_call_limit
+    assert result.records[0].fallback
+
+
+def test_near_miss_hint_sent_and_recorded():
+    state = state_for()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": reply(discovery="o:k_sl_1a_b_r0")},
+            {
+                "kind": "review",
+                "piece": 1,
+                "reply": {
+                    "answers_command": "yes",
+                    "changes_match": "yes",
+                    "discovery_met": "no",
+                    "conflicts": [],
+                },
+            },
+            {"kind": "draft", "piece": 1, "reply": reply()},
+        ]
+    )
+    result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake)
+    assert any(
+        line.startswith("Show one thing the player notices about ") for line in fake.log[2]["payload"]["instructions"]
+    )
+    assert result.records[0].cues and result.records[0].cues[-1].kind == "near_miss"
+
+
+def test_every_repair_line_has_a_trigger():
+    assert set(TRIGGERS) == {trigger for trigger, _line in CONDITIONAL_LINES}
+    assert all(line in {candidate for _trigger, candidate in CONDITIONAL_LINES} for line in REPAIR_LINES)
+    assert all(trigger for trigger, _line in TRAVEL_LINES)
+    assert all(line for _trigger, line in TRAVEL_LINES)
+    assert all(
+        line in ALWAYS_LINES or any(line == candidate for _trigger, candidate in CONDITIONAL_LINES)
+        for line in ALWAYS_LINES
+    )

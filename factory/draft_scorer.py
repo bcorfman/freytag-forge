@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -63,7 +64,10 @@ def score_line(
         for record in records
         if record.stop is None and record.outcome == "committed" and not record.line_restored
     ]
-    handles = handles or {}
+    if not handles:
+        handles = {handle: reveal_id for record in records for handle, reveal_id in record.offered.items()}
+    else:
+        handles = dict(handles)
     delivery_texts = delivery_texts or {}
     published_lower = published.casefold()
 
@@ -72,6 +76,7 @@ def score_line(
     delivered_pattern = re.compile(r"delivered_once\(([^()]+)\)")
     published_pattern = re.compile(r"not_published\((.+)\)")
     repair_pattern = re.compile(r"repair\(([^()]+)\)")
+    call_cap_pattern = re.compile(r"call_cap\((\d+)\)")
     dropped_pattern = re.compile(r"repair_dropped\(([^()]+)\)")
     review_pattern = re.compile(r"review_required\(([^()]+)\)")
     fixed_reply_pattern = re.compile(r"fixed_reply\(([^(),]+)(?:,\s*([^()]+))?\)")
@@ -149,6 +154,52 @@ def score_line(
                 fail(term, "warning_raised")
             continue
 
+        if term == "fallback":
+            if not any(
+                record.fallback and record.stop == "piece_failure" and bool(record.text) and record.text in published
+                for record in records
+            ):
+                fail(term, "not_published_fallback")
+            continue
+
+        if term == "fallback(names goal and one visible thing)":
+            if package is None:
+                unknown(term)
+                continue
+            matched = False
+            for record in records:
+                if not (
+                    record.fallback and record.stop == "piece_failure" and record.text and record.text in published
+                ):
+                    continue
+                scene = next((item.metadata for item in package.scenes if item.metadata.scene_id == record.scene), None)
+                if scene is None:
+                    continue
+                objective = scene.objective.rstrip(".")
+                after_objective = record.text.split(objective, 1)[1] if objective in record.text else ""
+                if " can see " in after_objective:
+                    matched = True
+                    break
+            if not matched:
+                fail(term, "missing_goal_or_thing")
+            continue
+
+        if term == "review_saw_delivery":
+            delivered = {reveal_id for record in accepted for reveal_id in record.deliveries}
+            texts = [delivery_texts.get(reveal_id) for reveal_id in delivered]
+            review_drafts = []
+            for call in calls:
+                if call.get("kind") != "review":
+                    continue
+                payload = call.get("payload")
+                if isinstance(payload, Mapping) and isinstance(payload.get("draft"), str):
+                    review_drafts.append(payload["draft"])
+            if not delivered or any(not text for text in texts):
+                unknown(term)
+            elif any(not any(text in draft for draft in review_drafts) for text in texts):
+                fail(term, "review_missed_delivery")
+            continue
+
         if term == "accepted":
             if not records:
                 unknown(term)
@@ -203,6 +254,72 @@ def score_line(
                 sum(call.kind == "draft" for call in record.model_calls) > 1 for record in records
             ):
                 fail(term, "repaired")
+            continue
+
+        if term == "one_repair_per_line":
+            if (
+                sum(bool(record.repair and record.repair.attempted) for record in records) > 1
+                or sum("repair" in json.dumps(call.get("payload", {}), ensure_ascii=False) for call in calls) > 1
+            ):
+                fail(term, "multiple_repairs")
+            continue
+
+        if term == "review_retry_is_the_repair":
+            matching = [record for record in records if record.repair and record.repair.attempted]
+            if not any(
+                record.repair.reasons == ["review_unusable"]
+                and [call.kind for call in record.model_calls] == ["draft", "review", "review"]
+                for record in matching
+            ):
+                fail(term, "not_review_retry")
+            continue
+
+        match = call_cap_pattern.fullmatch(term)
+        if match:
+            if len(calls) > int(match.group(1)):
+                fail(term, "call_count")
+            continue
+
+        match = re.fullmatch(r"cue\(near_miss,\s*([^()]+)\)", term)
+        if match:
+            if package is None:
+                unknown(term)
+                continue
+            target = match.group(1).strip().casefold()
+            entity_ids = set()
+            for group in (package.world.items, package.world.npcs, package.world.groups):
+                for entity in group:
+                    name = getattr(entity, "name", "")
+                    if target in str(name).casefold():
+                        entity_ids.add(entity.id)
+            if not any(
+                cue.kind == "near_miss" and cue.entity_id in entity_ids for record in records for cue in record.cues
+            ) or not any(
+                "repair" in json.dumps(call.get("payload", {}), ensure_ascii=False)
+                and any(
+                    isinstance(line, str)
+                    and line.startswith("Show one thing the player notices about ")
+                    and target in line.casefold()
+                    for line in call.get("payload", {}).get("instructions", [])
+                )
+                for call in calls
+            ):
+                fail(term, "missing_near_miss_cue")
+            continue
+
+        match = re.fullmatch(r"repair_message_omits\(([^()]+)\)", term)
+        if match:
+            repair_calls = [
+                call for call in calls if isinstance(call.get("payload"), Mapping) and "repair" in call["payload"]
+            ]
+            if not delivery_texts or not repair_calls:
+                unknown(term)
+            elif any(
+                text in json.dumps(call["payload"], ensure_ascii=False)
+                for call in repair_calls
+                for text in delivery_texts.values()
+            ):
+                fail(term, "secret_in_repair")
             continue
 
         match = repair_pattern.fullmatch(term)

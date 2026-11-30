@@ -207,8 +207,10 @@ def test_more_than_four_eligible() -> None:
 
     state = _scene_state("1A")
     _assert_story_facts(state, "memory_card_recovered", "michelle_warning_known")
+    _assert_story_facts(state, "michelle_abduction_suspicion")
+    state.fired_event_ids.add("kristin_steadies_1a")
     state.turn_index = 6
-    RuntimeEngine(state, _narration("The workstation is quiet."))._activate_pacing()
+    RuntimeEngine(state, _narration("The workstation is quiet."))._activate_pacing(realize_complications=True)
 
     eligible = tuple(
         item

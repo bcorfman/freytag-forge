@@ -9,6 +9,7 @@ import pytest
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
+from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -63,3 +64,48 @@ def test_complication_text_is_accepted_on_event_firing_turn(event, realization) 
         assert proposal.segments[-1].text == realization.text
     else:
         assert proposal.segments[0].text == realization.text
+
+
+@pytest.mark.parametrize(
+    ("event", "realization"),
+    tuple((event, realization) for event, realization in REALIZATIONS if realization.elsewhere is not None),
+    ids=tuple(
+        f"{event.id}-{index}-elsewhere"
+        for event in PACKAGE.pacing.events
+        for index, realization in enumerate(event.realizations)
+        if realization.elsewhere is not None
+    ),
+)
+def test_elsewhere_complication_text_is_accepted_on_event_firing_turn(event, realization) -> None:
+    scene = next(item for item in PACKAGE.scenes if item.metadata.scene_id == event.scene_id)
+    first_scene_id = PACKAGE.scenes[0].metadata.scene_id
+    if event.scene_id == first_scene_id:
+        state = RuntimeState.bootstrap(PACKAGE)
+    else:
+        state = RuntimeState(
+            package=PACKAGE,
+            current_scene_id=event.scene_id,
+            phase=scene.metadata.freytag_phase,
+        )
+
+    assert event.where is not None
+    assert world_for(PACKAGE, state.facts).move("kristin", "outside_house").ok
+    for guard in (*event.when, *realization.when):
+        state.facts.assert_fact(Fact(predicate=guard.fact_id, subject="story", value=str(guard.equals).lower()))
+    state.fired_event_ids.update(
+        prior.id
+        for prior in PACKAGE.pacing.events
+        if prior.scene_id == event.scene_id and prior.at_turn < event.at_turn
+    )
+    state.turn_index = state.scene_entered_at_turn + event.at_turn - 1
+
+    engine = RuntimeEngine(
+        state,
+        lambda _input: {"segments": [{"kind": "narration", "text": "The narrator describes the immediate action."}]},
+    )
+
+    proposal = engine.turn("Wait and watch the room.")
+
+    assert proposal.segments[0].text != realization.elsewhere
+    assert sum(segment.text == realization.elsewhere for segment in proposal.segments) == 1
+    assert proposal.segments[-1].text == realization.elsewhere

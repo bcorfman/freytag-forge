@@ -187,6 +187,9 @@ Instruction lines (narrator guide, one helper, every draft and repair path; unte
 > To leave one of them behind, report a move for that person to where they stay.
 > Write in the present tense.
 
+2026-11-30: two of these lines are reworded, and two added, in the
+[request rulings](contract.md#request-rulings).
+
 There is no always-on pushback line. 1B's exit is "into the storm drain", which cannot be entered, so a
 line such as "show why Kristin cannot get there" could make the model refuse it. The bridge would then
 say "The park pursuit was behind them", a new seam. The engine pushes back only in the repair (§3.5).
