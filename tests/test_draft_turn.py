@@ -1201,3 +1201,93 @@ def test_fixed_stop_is_not_used_for_a_refused_move_of_a_movable_thing():
     )
     assert result.records[0].stop == "piece_failure"
     assert payload(state) == before
+
+
+def test_fixed_actor_is_the_character_who_moves_it():
+    state = state_for()
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": []},
+        changes=({"op": "move", "thing": "drawer", "to": "Kristin", "by": "Michelle"},),
+        setup=lambda current: world_for(current.package, current.facts).place("michelle", "kitchen"),
+    )
+    _assert_fixed(
+        state, result, before, "Michelle tries to move the drawer, but it is fixed in place and does not budge."
+    )
+
+
+def test_fixed_actor_uses_the_label_before_the_name_is_known():
+    state = state_for()
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": []},
+        changes=({"op": "move", "thing": "drawer", "to": "Kristin", "by": "the man watching Kristin"},),
+        setup=lambda current: world_for(current.package, current.facts).place("brandon", "kitchen"),
+    )
+    _assert_fixed(
+        state,
+        result,
+        before,
+        "The man watching Kristin tries to move the drawer, but it is fixed in place and does not budge.",
+    )
+
+
+def test_fixed_actor_group_takes_a_plural_verb():
+    state = state_for()
+
+    def setup(current):
+        world = world_for(current.package, current.facts)
+        assert world.create("guard detail", "kitchen", kind="group").ok
+
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": []},
+        changes=({"op": "move", "thing": "drawer", "to": "Kristin", "by": "guard detail"},),
+        setup=setup,
+    )
+    _assert_fixed(
+        state, result, before, "The guard detail try to move the drawer, but it is fixed in place and does not budge."
+    )
+
+
+def test_fixed_actor_each_gets_a_sentence():
+    state = state_for()
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": []},
+        changes=(
+            {"op": "move", "thing": "drawer", "to": "Kristin", "by": "Michelle"},
+            {"op": "move", "thing": "back door", "to": "Kristin", "by": "Kristin"},
+        ),
+        setup=lambda current: world_for(current.package, current.facts).place("michelle", "kitchen"),
+    )
+    _assert_fixed(
+        state,
+        result,
+        before,
+        "Michelle tries to move the drawer, but it is fixed in place and does not budge. "
+        "Kristin tries to move the back door, but it is fixed in place and does not budge.",
+    )
+
+
+def test_fixed_actor_who_cannot_reach_goes_to_repair():
+    state = state_for()
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": []},
+        changes=({"op": "move", "thing": "drawer", "to": "Kristin", "by": "Michelle"},),
+    )
+    assert result.records[0].stop == "piece_failure"
+    assert payload(state) == before
+
+
+def test_fixed_actor_who_cannot_reach_leaves_the_attempt_with_the_player():
+    state = state_for()
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": ["drawer"]},
+        changes=({"op": "move", "thing": "drawer", "to": "Kristin", "by": "Michelle"},),
+    )
+    _assert_fixed(
+        state, result, before, "Kristin tries to move the drawer, but it is fixed in place and does not budge."
+    )

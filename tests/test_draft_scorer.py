@@ -117,6 +117,19 @@ def test_fixed_reply_term_checks_the_nothing_else_sentence():
     assert_score(result, failed=(("fixed_reply(drawer)", "nothing_else_sentence"),))
 
 
+def test_fixed_reply_term_reads_a_group_and_a_later_sentence():
+    text = (
+        "The guard detail try to move the drawer, but they are fixed in place and do not budge. "
+        "Michelle tries to move the back door, but it is fixed in place and does not budge."
+    )
+    assert_score(_fixed_score("fixed_reply(back door)", text=text))
+    later_group_text = (
+        "Michelle tries to move the drawer, but it is fixed in place and does not budge. "
+        "The guard detail try to move the back door, but they are fixed in place and do not budge."
+    )
+    assert_score(_fixed_score("fixed_reply(back door)", text=later_group_text))
+
+
 def test_no_repair_term_passes_a_line_without_repair():
     assert_score(_fixed_score("no_repair"))
 

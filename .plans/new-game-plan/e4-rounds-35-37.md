@@ -26,6 +26,11 @@ After the record above, the suite with nightly-only tests (`--run-nightly`): 611
 4 expected failures. Old sentences remain only in saved run results, a past build script and test
 fixtures with their own copy.
 
+**Round 38 (owner: "Change the one rule about Kristin always being the one that moves something when an
+NPC clearly does it").** The reply now names the actor ([rules](../outcome-prototype/contract.md#e4-rulings)).
+Passed on attempt 2; 112k. Today's game's reply is unchanged. Before launch the check passed a throwaway
+version (44 hidden cases).
+
 ## Story text
 
 Present tense in 8 openings (3C already was), 6 bridges (1A and 1C already were) and the conditional

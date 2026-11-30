@@ -17,6 +17,7 @@ class AppliedChanges:
     refusals: tuple[dict, ...] = ()
     clarification_options: tuple[tuple[str, str], ...] = ()
     fixed_thing: str | None = None
+    fixed_actor: str | None = None
 
 
 @dataclass(frozen=True)
@@ -32,6 +33,7 @@ class _ApplyOneResult:
     refusal: dict | None = None
     question: _ChangeQuestion | None = None
     fixed_thing: str | None = None
+    fixed_actor: str | None = None
 
 
 def _refusal(step: int, code: str, fields: list[str]) -> dict:
@@ -121,7 +123,7 @@ def _apply_one(state: RuntimeState, change: Change, index: int, fixed_ids: set[s
         result = world.move(thing, to, under=bool(change.under), by=by)
         if not result.ok:
             if world.fixed_in_view(thing, state.package.world.protagonist_id, fixed_ids):
-                return _ApplyOneResult(fixed_thing=thing)
+                return _ApplyOneResult(fixed_thing=thing, fixed_actor=by)
             return _ApplyOneResult(refusal=_refusal(7, "move_refused", [f"changes.{index}"]))
         return _ApplyOneResult(
             added
@@ -192,7 +194,7 @@ def apply_changes(
         if result.refusal:
             return AppliedChanges((), (result.refusal,))
         if result.fixed_thing is not None:
-            return AppliedChanges(tuple(records), fixed_thing=result.fixed_thing)
+            return AppliedChanges(tuple(records), fixed_thing=result.fixed_thing, fixed_actor=result.fixed_actor)
         records.extend(result.records or ())
 
     validator = ProgressionValidator(state.package)

@@ -179,17 +179,16 @@ def score_line(
             if not fixed.text or fixed.text not in published:
                 fail(term, "not_published")
                 continue
-            text_match = re.search(
-                r"\btries to move (?P<things>.+?), but (?:it is|they are) fixed in place\b",
+            name = match.group(1).strip()
+            text_matches = re.finditer(
+                r"\b(?:tries|try) to move (?P<things>.+?), but (?:it is|they are) fixed in place\b",
                 fixed.text,
                 re.IGNORECASE,
             )
-            name = match.group(1).strip()
-            if text_match is None:
-                fail(term, "other_thing")
-                continue
-            name_match = re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text_match.group("things"), re.IGNORECASE)
-            if name_match is None:
+            if not any(
+                re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text_match.group("things"), re.IGNORECASE)
+                for text_match in text_matches
+            ):
                 fail(term, "other_thing")
                 continue
             has_sentence = "Nothing else in that command was done." in fixed.text

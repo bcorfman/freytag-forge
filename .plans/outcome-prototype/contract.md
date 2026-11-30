@@ -431,10 +431,11 @@ probe or from the frozen examples).
 |---|---|
 | Which names are checked at step 6 | `attempt.relocates` in order, then the `thing` of each `move` change. Only a name that binds to one thing counts; shared and unknown names go on as before |
 | Which things count | Declared fixed or marked fixed, visible, and in the player character's area. Never an area. One query: `World.fixed_in_view` |
-| A move `by` another character | Also the fixed stop (the "any `move` change" rule above), although the reply names the player character |
+| Who the reply names (owner, 2026-11-29, replacing "always the player character") | For each thing: the `by` of its first `move` change, when that is the player character, or another character or group that can reach the thing. Otherwise the player character, if `attempt.relocates` names the thing or no move does. A thing moved only by someone unclear or out of reach causes no stop here; step 7 refuses the change as usual. After an opening, the refused change's `by` |
+| How the actor is written | One sentence per actor, in the order each actor's first thing appears; "Nothing else..." once, at the end. A group takes "try". A withheld name shows its label, never the name; otherwise a character's short name. A name starting in lower case gets "the" (unless it has an article) and a capital |
 | A fixed thing seen only after the game opens its container | `World` refuses the move; that refusal is the same free stop, and the openings and earlier changes are discarded. Every other refused move stays `move_refused`. Fixedness is asked of `World`, never read from a refusal's text |
 | "Nothing else in that command was done" | Added when the draft held anything besides moving the refused things: another change, an addition, a commitment, a discovery, or another `relocates` name (an unknown one counts). `attempt.about` never counts |
-| Several fixed things | All named once, in the order they first appear in the reply |
+| Several fixed things | All named once, grouped by actor, in the order they first appear in the reply |
 | Record | `stop: "fixed"`, `text` is the reply; no refusals and no changes |
 | New scorer terms | `fixed_reply(NAME)`, `fixed_reply(NAME, says_nothing_else_done)`, `no_repair` |
 
