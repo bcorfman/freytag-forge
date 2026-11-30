@@ -250,7 +250,8 @@ def run_draft_line(
         for change in change_result.records
         if change.get("engine_added")
     )
-    proposal = ResolvedTurnProposal(segments=opening_segments + proposal.segments)
+    if opening_segments:
+        proposal = proposal.model_copy(update={"segments": opening_segments + proposal.segments})
     starting.apply_proposal(proposal, canonical_event_ids=(canonical_event_id,) if canonical_event_id else ())
     finished = engine._complete_accepted_turn(
         proposal,
