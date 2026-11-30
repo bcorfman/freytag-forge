@@ -8,48 +8,48 @@ The model should be allowed to invent people, things and developments. Once acce
 
 ## Progress
 
-**About 34% of the 32 test steps** (updated 2026-11-29). Update this section after each completed and tested feature.
+**About 42% of the 32 test steps** (updated 2026-11-30; the request is outside the 32 steps). Update this section after each completed and tested feature.
 
 How it is counted: one step is one piece of the [test-first ladder](outcome-prototype/tdd.md), proven by its own tests. All steps count equally, so this is not a share of the effort or the budget. Partial credit is a judgment. A round that is running or failed adds nothing.
 
 | Test steps | Fully proven | Partly done |
 |---|---|---|
 | World (W1–W10) | 5 of 10: W1–W4, W9 | W8 |
-| Game engine (E0–E15) | 5 of 16: E0–E4 | E10 (counters only), E14 (first slice) |
+| Game engine (E0–E15) | 7 of 16: E0–E5, E10 | E9 (T23, T24, T28 wait for E6 and E8), E14 (first slice) |
 | Live model (M1–M6) | 0 of 6 | none |
-| **Total** | **10 of 32 (31%)** | **about 34% with partial credit** |
+| **Total** | **12 of 32 (38%)** | **about 42% with partial credit** |
 
 | Stage ([section 6](new-game-plan/implementation-path.md#6-bounded-implementation-path)) | Status |
 |---|---|
 | 1. Freeze the contract; 1b. First code | done |
-| **2. Mechanical bridge (current)** | **about 80%.** Left: E5, E9, E10's cue choice |
+| 2. Mechanical bridge | built; E9's last cases wait for E6 and E8 |
 | 3. Persistent creativity | step not started |
 | 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
 | 5. Evaluate once | not started |
 | Moving players over | not started; needs a separate approval |
 
-Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 built; TB next, TR2 later) and building the model's request (not started). The new turn path is off for players.
+Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; approved 2026-11-29), scene wants and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). The new turn path is off for players.
 
 ## Rules for every session
 
 - Keep this file short. Update [Progress](#progress) and [Resume here](#resume-here) after each completed and tested feature; put build records and decisions in the matching detail file, or add one with an index line.
 - Test first: nothing is built on a piece until it passes ([ladder](outcome-prototype/tdd.md#the-rule-for-every-rung)).
+- Every model instruction line states when it is sent, from the scene, its current state and where safe the command ([rules](new-game-plan/instruction-trimming.md#rules-for-every-line-added-later)).
 - Replaced work is deleted and bookmarked in [retired code](../docs/retired-code.md).
 - No billed game-model run is approved. Nothing is merged without the owner's word.
+- Claude writes all story text (owner, 2026-11-30).
 
 ## Resume here
 
-**Updated 2026-11-29.** [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (E4, the actor-naming fix, present-tense text) passed its checks; **merge waits for the owner's word.** Travel TW and TR1 are done on local branch `draft-turn-travel`, stacked on it, not pushed ([record](new-game-plan/travel-rounds-39-42.md)).
+**Updated 2026-11-30.** On the owner's word, [PR #852](https://github.com/bcorfman/freytag-forge/pull/852) (travel TW and TR1, seats, center console) was merged into `draft-turn-e4`, then [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (that branch, with E4) into `main` (`96c39001`). The `main` run passed: tests, staging deploy and staging evaluation.
 
-**Seat fix and center console are done** ([record](new-game-plan/seats-rounds-43-44.md)), pushed with travel TW and TR1 as [PR #852](https://github.com/bcorfman/freytag-forge/pull/852), stacked on #851. Both passed their checks; **no merge without the owner's word** (#851 first).
+**Step 2 is built** on branch `draft-turn-request` ([record](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): the model's [request](new-game-plan/model-request-rounds-47.md), [trimmed](new-game-plan/instruction-trimming.md) to what a turn needs; [TB and TB-s](new-game-plan/travel-tb-round-49.md); [E5](outcome-prototype/contract.md#e5-rulings), [E9](outcome-prototype/contract.md#e9-rulings), [E10b](outcome-prototype/contract.md#e10b-rulings), NPC wants and [TR2](outcome-prototype/contract.md#tr2-rulings). The owner approved one PR, merged once its checks pass ([answers](new-game-plan/owner-finish-step2.md)).
 
-**Next: finish Step 2**, none of it started: E5, E9, E10b ([owner](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)), with the model's request, TB, TB-s and TR2. **Start with E5.** Read first: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12. E5 needs rulings before any brief: which opportunities are offered (their handles reach the reply parser before the request exists), the review call for a discovery (its failure and retry belong partly to E9), and the `earn_when` story field.
+**Next: step 3** (persistent creativity): no approval or budget yet. **Before E8:** restructure the retry code in `draft_turn.py`. It works and is tested, but it reruns itself with stand-in model calls.
 
-**Next, in order** (approved; [answers and cap](new-game-plan/owner-after-e4.md)): the model's request (with TR1's PLACES list), TB, TB-s, then E5. TR2 follows E9 and E10b, approved 2026-11-30.
+Used: about **7.29 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-Used: about **4.77 million** Codex tokens of a **7.5 million** cap, about **2.73 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
-
-**Open:** scene-only short names ("armrest", "bench", "chair") do not bind in the new path. A change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
+**Open:** scene-only short names ("armrest", "bench", "chair") do not bind in the new path (they are read only to choose what the request sends). A change that needs review or a warning is refused until E7. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
 ## Detail files
 
@@ -65,6 +65,7 @@ Used: about **4.77 million** Codex tokens of a **7.5 million** cap, about **2.73
 - [Fun: measures and adoption](new-game-plan/fun-measures.md): read this when measuring fun, judging, or deciding adoption.
 - [Bounded implementation path](new-game-plan/implementation-path.md): read this when choosing the next step or checking what a step waits for.
 - [Draft and review instruction text](new-game-plan/model-instructions.md): read this when building the draft, repair or review request.
+- [Send only the instructions a turn needs](new-game-plan/instruction-trimming.md): read this when adding, changing or selecting any model instruction line or reply-format part.
 - [Verification offline, and deleting replaced work](new-game-plan/verification-offline.md): read this when preparing any run, or removing replaced code.
 - [Proposed paid comparison and adoption gates](new-game-plan/paid-comparison.md): read this when pricing or running any billed comparison.
 
@@ -89,3 +90,6 @@ Used: about **4.77 million** Codex tokens of a **7.5 million** cap, about **2.73
 - [Owner answers after E4, and the new cap](new-game-plan/owner-after-e4.md): read this when checking what was approved after E4, or the budget.
 - [Travel TW and TR1, rounds 39 to 42b](new-game-plan/travel-rounds-39-42.md): read this when working on travel, companions or reachable places.
 - [One person per seat, rounds 43 and 44](new-game-plan/seats-rounds-43-44.md): read this when working on seats, boarding or bench sides.
+- [The model's request, rounds 47a to 47d](new-game-plan/model-request-rounds-47.md): read this when changing what the new turn sends the model.
+- [TB: beats that belong to a place, rounds 49a to 49c](new-game-plan/travel-tb-round-49.md): read this before TB-s or when changing when a beat fires.
+- [Owner: finish Step 2 without stopping](new-game-plan/owner-finish-step2.md): read this for what is approved, each task's limit and what to do at the end.

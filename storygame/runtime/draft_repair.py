@@ -1,0 +1,169 @@
+"""Bounded repair helpers for draft-turn replies."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+from copy import deepcopy
+
+from storygame.runtime.draft_fallback import bearing_name, bearing_thing
+from storygame.runtime.draft_names import bind_name
+from storygame.runtime.engine_text import protagonist_name
+from storygame.runtime.world_model import world_for
+
+MAX_LINE_CALLS = 4
+REPAIR_LINES = (
+    "Return the whole reply again, with the listed problems fixed.",
+    "Keep every part that is not listed as a problem.",
+)
+TRAVEL_UNREACHABLE = "{mover} cannot get to {place} from here now. Show the attempt."
+TRAVEL_SHUT = "The way to {place} is shut."
+TRAVEL_THING = "Show one thing the player notices about {thing}."
+TRAVEL_LINES = (
+    ("travel_unreachable", TRAVEL_UNREACHABLE),
+    ("travel_shut", TRAVEL_SHUT),
+    ("travel_thing", TRAVEL_THING),
+)
+
+_REASONS = {
+    "bad_json": "The reply was not valid JSON.",
+    "not_object": "The reply must be one JSON object.",
+    "duplicate_key": "A key appears twice.",
+    "unknown_field": "This field is not part of the reply format.",
+    "missing_field": "This required field is missing.",
+    "bad_type": "This field has the wrong type.",
+    "bad_value": "This field has a value that is not allowed.",
+    "too_long": "This value is too long.",
+    "too_many": "This list has too many entries.",
+    "duplicate_ref": "A reference is used twice.",
+    "unknown_handle": "That handle is not in the list.",
+    "clarify_invalid": "List two or more different things with different names, or leave clarify empty.",
+    "name_not_available": "That name is not available.",
+    "actor_invalid": "Only a person or a group can make a change.",
+    "holder_invalid": "A group cannot hold a thing.",
+    "way_shut": "That way is shut.",
+    "place_unreachable": "That place cannot be reached from here now.",
+    "seat_taken": "That seat or side is not free.",
+    "out_of_reach": "That is out of reach.",
+    "container_closed": "It is inside something closed.",
+    "change_refused": "That change is not possible.",
+    "undeclared_state": "Use only a value listed in can_be for that thing.",
+    "move_refused": "That move is not possible.",
+    "additions_not_built": "Leave additions as an empty list.",
+    "commitments_not_built": "Leave commitments as an empty list.",
+    "discovery_not_eligible": "That discovery cannot be earned after these changes.",
+    "discovery_denied": "The listed discovery was not earned.",
+    "discovery_denied_before": "The listed discovery was not earned.",
+    "review_not_answered": "The draft does not answer the player's command.",
+    "review_changes_mismatch": "The listed changes do not match the draft.",
+    "review_conflict": "The draft goes against an established fact.",
+    "review_unusable": "The review reply was not usable.",
+    "narration_safety": "The prose says something it may not say here.",
+}
+
+
+def reason_for(step: int, code: str) -> str:
+    if step == 10:
+        return "The prose says something it may not say here."
+    try:
+        return _REASONS[code]
+    except KeyError:
+        raise KeyError(code) from None
+
+
+def _sent_goal_ids(records, scene: str) -> set[str]:
+    used = set()
+    for record in records:
+        if record.scene != scene or record.line_restored:
+            continue
+        if record.stop is not None and record.stop != "piece_failure":
+            continue
+        used.update(cue.entity_id for cue in record.cues if cue.kind == "goal" and cue.entity_id is not None)
+    return used
+
+
+def _travel_mover(state, change: Mapping) -> str:
+    world = world_for(state.package, state.facts)
+    binding = bind_name(state, str(change.get("thing", "")))
+    thing_id = binding.entity_id
+    protagonist_id = state.package.world.protagonist_id
+    if thing_id == protagonist_id or protagonist_id in world.carried_characters(thing_id):
+        return protagonist_name(state.package)
+    name = bearing_name(state, thing_id)
+    return name[:1].upper() + name[1:]
+
+
+def travel_repair_lines(
+    state,
+    first_reply: Mapping,
+    refusals: Sequence[Mapping],
+    *,
+    offered_ids: Sequence[str],
+    earlier=(),
+    record=None,
+) -> list[str]:
+    records = (*earlier, *((record,) if record is not None else ()))
+    used = _sent_goal_ids(records, state.current_scene_id)
+    thing_id = bearing_thing(state, offered_ids, exclude=used)
+    thing_line = None if thing_id is None else TRAVEL_THING.format(thing=bearing_name(state, thing_id))
+    lines = []
+    changes = first_reply.get("changes", ())
+    for refusal in refusals:
+        code = refusal.get("code")
+        for field in refusal.get("fields", ()) or ():
+            parts = str(field).split(".")
+            if len(parts) < 2 or parts[0] != "changes" or not parts[1].isdigit():
+                continue
+            index = int(parts[1])
+            if index >= len(changes):
+                continue
+            change = changes[index]
+            if code in {"place_unreachable", "way_shut"}:
+                place = str(change.get("to", "")).strip()
+                if code == "place_unreachable":
+                    lines.append(TRAVEL_UNREACHABLE.format(mover=_travel_mover(state, change), place=place))
+                else:
+                    lines.append(TRAVEL_SHUT.format(place=place))
+                if thing_line is not None:
+                    lines.append(thing_line)
+            elif code == "name_not_available" and change.get("op") == "move" and field == f"changes.{index}.to":
+                if thing_line is not None:
+                    lines.append(thing_line)
+    return lines
+
+
+def repair_payload(
+    first_payload: Mapping,
+    *,
+    previous_reply: str,
+    refusals: Sequence[Mapping],
+    near_miss: Sequence[str] = (),
+    state=None,
+    first_reply: Mapping | None = None,
+    offered_ids: Sequence[str] = (),
+    earlier=(),
+    record=None,
+) -> dict:
+    payload = deepcopy(dict(first_payload))
+    travel = (
+        travel_repair_lines(
+            state,
+            first_reply or {},
+            refusals,
+            offered_ids=offered_ids,
+            earlier=earlier,
+            record=record,
+        )
+        if state is not None
+        else []
+    )
+    payload["instructions"] = [*payload["instructions"], *REPAIR_LINES, *near_miss, *travel]
+    problems = []
+    for refusal in refusals:
+        code = refusal["code"]
+        if code == "review_conflict":
+            continue
+        for field in refusal.get("fields", ("",)) or ("",):
+            row = {"field": field, "problem": reason_for(refusal["step"], code)}
+            problems.append(row)
+    payload["repair"] = {"previous_reply": previous_reply, "problems": problems}
+    return payload

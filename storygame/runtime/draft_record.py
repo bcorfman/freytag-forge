@@ -152,6 +152,7 @@ class PieceRecord(_RecordModel):
     grounding_ids: list[str] = []
     null_grounding_ids: list[str] = []
     candidates_offered: list[str] = []
+    offered: dict[str, str] = Field(default_factory=dict, exclude_if=lambda value: value == {})
     pressure_event: bool = False
     npc_move: bool = False
     story_complete: bool = False
@@ -198,6 +199,8 @@ class PieceRecord(_RecordModel):
 
     @model_validator(mode="after")
     def _check_consistency(self) -> PieceRecord:
+        if self.fallback and self.stop != "piece_failure":
+            raise ValueError("fallback is only valid for piece_failure")
         if self.stop is None and (self.outcome != "committed" or self.turn_after != self.turn_before + 1):
             raise ValueError("a record without a stop must commit and advance one turn")
         if self.stop == "piece_failure" and (

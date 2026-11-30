@@ -135,6 +135,7 @@ def _metadata(scene: Mapping[str, Any], entity_kinds: Mapping[str, str]) -> Scen
         bridge_text=bridge_text,
         item_placements=item_placements,
         companions=tuple(scene.get("companions", ())),
+        wants=dict(scene.get("wants", {})),
         character_placements=character_placements,
         setting_facts=tuple(scene.get("setting", ())),
         prop_pool=tuple(scene.get("prop_pool", ())),
@@ -211,6 +212,7 @@ def build_events(scene: Mapping[str, Any]) -> tuple[PacingEvent, ...]:
                 when=predicates(record.get("when")),
                 effects=predicates(record["sets"]),
                 transition_id=record.get("exit"),
+                where=record.get("where"),
                 realizations=realizations,
                 delivers=tuple(record.get("delivers", ())),
                 trailing=record.get("trailing", False),
@@ -240,6 +242,7 @@ def _realization(record: Mapping[str, Any], default_verbatim: bool) -> PacingRea
         when=predicates(record.get("when")),
         text=record["text"],
         verbatim=record.get("verbatim", default_verbatim),
+        elsewhere=record.get("elsewhere"),
     )
 
 

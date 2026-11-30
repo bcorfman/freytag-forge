@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from storygame.runtime.character_names import short_name
+from storygame.runtime.world_model import display_name, world_for
 
 
 def protagonist_name(package) -> str:
@@ -24,6 +25,24 @@ def fixed_article_name(name: str) -> str:
     if name[0].islower():
         return f"the {name}"
     return with_article(name)
+
+
+def fixed_actor_name(state, actor_id: str, *, capitalize: bool = True) -> str:
+    world = world_for(state.package, state.facts)
+    if actor_id == state.package.world.protagonist_id:
+        return protagonist_name(state.package)
+    shown = display_name(state.package, state.facts, world, actor_id)
+    if shown == world.name(actor_id):
+        npc = next((npc for npc in state.package.world.npcs if npc.id == actor_id), None)
+        if npc is not None:
+            shown = short_name(npc)
+    if shown and shown[0].islower():
+        first = shown.split(maxsplit=1)[0]
+        if first.casefold() not in {"a", "an", "the"}:
+            shown = f"the {shown}"
+        if capitalize:
+            shown = shown[0].upper() + shown[1:]
+    return shown
 
 
 def fixed_refusal_text(

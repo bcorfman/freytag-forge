@@ -742,3 +742,8 @@ order:
   - preston_abandoned_diana
   - detention_locations_secured
   - daniel_confession_available
+wants:
+  josephine: To reach the broadcast controls with proof that people outside will believe.
+  daniel: To hold security off long enough for the others to reach the controls.
+  diana: To talk the intruders into surrendering to her, so she can take back control.
+  preston: To stay in command and shut down anything that threatens that.

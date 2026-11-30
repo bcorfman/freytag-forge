@@ -1,7 +1,7 @@
 schema: 1
 scene: 1B
 location: los_angeles_park
-objective: Follow Josephines lead and survive the park
+objective: Follow Josephine's lead and survive the park
 freytag_phase: rising_action
 situation: A damaged public park with an ordinary bench near the service path. Checkpoints and emergency patrols make a simple search feel exposed.
 pressure: Follow Josephine's lead and survive the park
@@ -1009,3 +1009,5 @@ order:
   - transport_route_identified
   - daniel_identified
   - missing_may_be_alive
+wants:
+  daniel: To find out whether Claire can be trusted, and to keep them both out of the patrols' sight.

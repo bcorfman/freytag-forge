@@ -150,7 +150,7 @@ rising-action scenes.
 3. **Subject.** The cue names one
    present character who existed before play (with their `wants` if authored), or the clock (with the
    scene's `pressure` line). It rotates among them at every send, whatever the reply did, and never
-   uses the same one twice in a row. No scene authors `wants` yet. The model may make that character
+   uses the same one twice in a row. Scenes author `wants` (2026-11-30); it is sent as its own line, only with a cue naming that person. The model may make that character
    act, or let the clock advance. The engine records an `npc_move` only when an accepted change or
    commitment has such a character as its actor. A clock cue is never a pressure event: the engine
    cannot see the clock move, so `pressure_source: "clock"` is not written in this trial.
@@ -483,6 +483,9 @@ Named X1 to X8 so they do not clash with the engine rungs E0 to E15 in [tdd.md](
   one story. The owner's taste stays the reference.
 
 ## 13. Model instruction text
+
+2026-11-30 (owner): no line goes every turn unless it is on the always-on list;
+see [send only the instructions a turn needs](../new-game-plan/instruction-trimming.md).
 
 Written to [the narrator-writing guide](../../docs/narrator-writing-guide.md): short sentences, one idea
 each. Apply each line to every path that sends the draft or repair request; build shared lines in one
