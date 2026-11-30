@@ -4,7 +4,13 @@ import json
 from pathlib import Path
 
 from storygame.runtime.draft_names import bind_name
-from storygame.runtime.draft_request import build_draft_payload
+from storygame.runtime.draft_request import (
+    ALWAYS_LINES,
+    CONDITIONAL_LINES,
+    TRIGGERS,
+    build_draft_payload,
+)
+from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.state import RuntimeState
@@ -32,7 +38,7 @@ def test_request_has_the_approved_sections():
     state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
 
     assert list(payload)[:6] == ["instructions", "reply_format", "command", "scene", "outline", "PLACES"]
-    assert len(payload["instructions"]) == 29
+    assert payload["instructions"]
     assert payload["command"] == "Inspect the room."
     assert payload["scene"].keys() == {"protagonist", "place", "things", "people", "custody"}
     assert payload["outline"].keys() == {"goal"}
@@ -51,10 +57,48 @@ def test_request_has_the_approved_sections():
     assert state.current_scene_id == "1A"
 
 
+def test_request_sends_only_lines_the_scene_needs():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, payload = _payload(root, command="Inspect the room.")
+
+    assert len(payload["instructions"]) < 29
+    assert all(
+        line in ALWAYS_LINES
+        or any(
+            line == template.format(protagonist=protagonist_name(state.package)) for _, template in CONDITIONAL_LINES
+        )
+        for line in payload["instructions"]
+    )
+
+
+def test_command_narrows_the_request():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    broad = _payload(root, command="Inspect the room.")[1]
+    narrow = _payload(root, command="Inspect the workstation chair.")[1]
+
+    assert narrow["scene"] != broad["scene"]
+    assert narrow["scene"]["protagonist"] == broad["scene"]["protagonist"]
+
+
+def test_unrecognised_command_is_not_narrowed():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    first = _payload(root, command="Inspect the room.")[1]
+    second = _payload(root, command="Sing nonsense.")[1]
+
+    first["command"] = second["command"]
+    assert first == second
+
+
+def test_every_line_is_always_on_or_has_a_trigger():
+    assert set(TRIGGERS) == {trigger for trigger, _ in CONDITIONAL_LINES}
+    assert all(line in ALWAYS_LINES for line in ALWAYS_LINES)
+    assert all(trigger in TRIGGERS for trigger, _ in CONDITIONAL_LINES)
+
+
 def test_request_does_not_depend_on_the_command():
     root = ROOT / "data" / "stories" / "continuity-initiative"
-    first = _payload(root, command="Search the kitchen.")[1]
-    second = _payload(root, command="Walk outside and sing.")[1]
+    first = _payload(root, command="Inspect the workstation chair.")[1]
+    second = _payload(root, command="Look at the workstation chair.")[1]
 
     first["command"] = second["command"]
     assert first == second

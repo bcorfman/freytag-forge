@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 from storygame.runtime.draft_names import known_ids
 from storygame.runtime.draft_record import PieceRecord
@@ -14,40 +14,37 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import display_name, world_for
 from storygame.story_package.models import scene_entry_texts
 
+ALWAYS_LINES = (
+    "Interpret the player's command in the scene provided.",
+    "Keep the player's intended target.",
+    "Use the scene outline to guide the response.",
+    "End on something already here that the player could try.",
+    "List proposed physical changes in the changes field.",
+    "Write in the present tense.",
+    "An observation or conversation may leave physical state unchanged.",
+    "Keep what the player attempts separate from what succeeds.",
+    "Keep the draft consistent with the changes you propose.",
+    "Return only a JSON object that follows the reply format.",
+)
+CONDITIONAL_LINES = (
+    ("travel", "PLACES lists the places {protagonist} can go from here."),
+    ("travel", "Walking to something in the same place is not a change."),
+    ("opening", "Going through an opening here is not a move."),
+    ("travel", "Report that someone goes to another place only when PLACES lists it."),
+    ("hold", "When a person ends up holding a thing, report a move of the thing to that person."),
+    ("seat", "When a person ends up on a seat or in a vehicle, report a move to it."),
+    ("companions", "The people WITH {protagonist} go where {protagonist} goes."),
+    ("companions", "To leave one of them behind, report a move for that person to where they stay."),
+)
+TRIGGERS = ("travel", "companions", "opening", "seat", "hold")
 
-def _instructions(protagonist: str) -> list[str]:
-    lines = [
-        "Interpret the player's command in the scene provided.",
-        "Draft what happens next.",
-        "Keep the player's intended target.",
-        "Use the scene outline to guide the response.",
-        "You may add details that fit the setting.",
-        "List every new person, physical object and usable place in the additions field.",
-        "Mark a new thing as fixed only when it is too heavy or impractical to move or carry.",
-        "List every lasting promise or relationship in the commitments field.",
-        "Mark each new thing as scenery, a lead or an obstacle.",
-        "A lead must point to the goal, a listed discovery or something already here.",
-        "An obstacle must name what gets past it.",
-        "End on something already here that the player could try.",
-        "List proposed physical changes in the changes field.",
-        f"PLACES lists the places {protagonist} can go from here.",
-        "Walking to something in the same place is not a change.",
-        "Going through an opening here is not a move.",
-        "Report that someone goes to another place only when PLACES lists it.",
-        "When a person ends up holding a thing, report a move of the thing to that person.",
-        "When a person ends up on a seat or in a vehicle, report a move to it.",
-        f"The people WITH {protagonist} go where {protagonist} goes.",
-        "To leave one of them behind, report a move for that person to where they stay.",
-        "Write in the present tense.",
-        "Use only the fields and values shown in the reply format.",
-        "An observation or conversation may leave physical state unchanged.",
-        "Keep what the player attempts separate from what succeeds.",
-        "Request a listed discovery only when the command fulfills its stated condition.",
-        "Leave protected discovery text to the game.",
-        "Keep the draft consistent with the changes you propose.",
-        "Return only the requested JSON object.",
+
+def instruction_lines(protagonist: str, flags: Mapping[str, bool]) -> list[str]:
+    return [
+        *(line for line in ALWAYS_LINES[:5]),
+        *(line.format(protagonist=protagonist) for trigger, line in CONDITIONAL_LINES if flags.get(trigger, False)),
+        *ALWAYS_LINES[5:],
     ]
-    return lines
 
 
 def _name(state: RuntimeState, world, entity_id: str) -> str:
@@ -58,7 +55,7 @@ def _outline_words(text: str) -> list[str]:
     return re.sub(r"[^A-Za-z0-9\s]", "", text.casefold()).split()
 
 
-def _scene(state: RuntimeState) -> dict:
+def _scene(state: RuntimeState, *, pool=None, narrowed=False) -> dict:
     world = world_for(state.package, state.facts)
     protagonist_id = state.package.world.protagonist_id
     area_id = world.area(protagonist_id)
@@ -78,7 +75,10 @@ def _scene(state: RuntimeState) -> dict:
         if entry.relation == "under" and held_by is None:
             row["under"] = True
         if entry.axes:
-            row["conditions"] = [{"now": now, "can_be": list(poles)} for _, now, poles in entry.axes]
+            row["conditions"] = [
+                {"now": now, **({"can_be": list(poles)} if not narrowed or entry.entity_id in pool else {})}
+                for _, now, poles in entry.axes
+            ]
         if entry.status is not None:
             row["status"] = entry.status
         if entry.conditions:
@@ -122,7 +122,7 @@ def _description(state: RuntimeState, world, area_id: str) -> str | None:
     return getattr(location, "description", None) if location is not None else None
 
 
-def _places(state: RuntimeState) -> dict:
+def _places(state: RuntimeState) -> tuple[dict, frozenset[str]]:
     world = world_for(state.package, state.facts)
     protagonist_id = state.package.world.protagonist_id
     here_id = world.area(protagonist_id)
@@ -132,6 +132,7 @@ def _places(state: RuntimeState) -> dict:
     reachable, shut = reachable_places(state)
     ordered = world.areas_by_closeness(here_id, reachable)
     rows = []
+    row_ids = set()
     for area_id in ordered[:6]:
         row = {"name": _name(state, world, area_id)}
         if description := _description(state, world, area_id):
@@ -144,13 +145,16 @@ def _places(state: RuntimeState) -> dict:
                 continue
             if world.is_visible(entity_id) and not entity_is_protected(state, entity_id):
                 people.append(_name(state, world, entity_id))
+                row_ids.add(entity_id)
         row["people"] = people
-        things = [
-            _name(state, world, entity_id)
+        visible_things = [
+            entity_id
             for entity_id in world.visible_area_contents(area_id)
             if not (world.is_a(entity_id, "character") or world.is_a(entity_id, "group"))
             and not entity_is_protected(state, entity_id)
         ][:3]
+        things = [_name(state, world, entity_id) for entity_id in visible_things]
+        row_ids.update(visible_things)
         row["things"] = things
         rows.append(row)
     return {
@@ -162,10 +166,10 @@ def _places(state: RuntimeState) -> dict:
             for entity_id in world.companions(protagonist_id)
             if world.area(entity_id) == here_id
         ],
-    }
+    }, frozenset(row_ids)
 
 
-def _reply_format() -> dict:
+def _reply_format(*, has_state: bool, side: bool) -> dict:
     return {
         "fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"],
         "prose": "The story text for this command.",
@@ -176,57 +180,36 @@ def _reply_format() -> dict:
         "clarify": (
             "Leave this empty unless the command could mean more than one thing. Then list two or more of their names."
         ),
-        "additions": {
-            "max": 4,
-            "required": ["ref", "name", "kind", "parent", "description"],
-            "optional": ["under", "fixed", "role", "points_to", "person", "connects_to"],
-            "kind": ["thing", "container", "supporter", "character", "group", "area"],
-            "role": ["scenery", "lead", "obstacle"],
-            "ref": "new1, new2 and so on.",
-            "parent": "The name or ref of what holds the new entry.",
-            "description": "What anyone can see.",
-            "under": "true only when it is under its parent.",
-            "fixed": "true only when it is too heavy or impractical to move or carry.",
-            "points_to": "For a lead or an obstacle: goal, or a name or ref.",
-            "person": (
-                "Required for a character. Leave it out for any other kind. It holds part, which is who they are here, "
-                "and motivation."
-            ),
-            "connects_to": "For an area only. List the existing areas it connects to.",
-        },
+        "additions": "Leave this as an empty list.",
         "changes": {
             "max": 6,
             "move": {
                 "required": ["op", "thing", "to", "by"],
-                "optional": ["under", "side"],
+                "optional": ["under", "side"] if side else ["under"],
                 "by": "The name of who makes the change.",
                 "to": "The name of the new place or holder.",
                 "under": "true only when the thing goes under it.",
-                "side": "A free side listed in the seats of the entry named in to.",
+                **({"side": "A free side listed in the seats of the entry named in to."} if side else {}),
             },
-            "state": {
-                "required": ["op", "thing", "value", "by"],
-                "by": "The name of who makes the change.",
-                "value": "One of the can_be values listed for that thing.",
-            },
+            **(
+                {
+                    "state": {
+                        "required": ["op", "thing", "value", "by"],
+                        "by": "The name of who makes the change.",
+                        "value": "One of the can_be values listed for that thing.",
+                    }
+                }
+                if has_state
+                else {}
+            ),
             "status": {
                 "required": ["op", "thing", "value", "by"],
                 "by": "The name of who makes the change.",
                 "value": ["destroyed", "incapacitated"],
             },
         },
-        "commitments": {
-            "max": 2,
-            "required": ["kind", "by", "about", "text"],
-            "optional": ["to"],
-            "kind": ["promise", "relationship"],
-            "by": "The name of who makes it.",
-            "to": "The name of who it is made to.",
-            "about": "Names or refs it concerns. A promise needs at least one.",
-            "text": "What is promised, or how the people are tied.",
-        },
+        "commitments": "Leave this as an empty list.",
         "discovery": None,
-        "limits": {"name": 80, "description": 300, "part": 200, "motivation": 200, "text": 300},
     }
 
 
@@ -257,6 +240,34 @@ def _just_shown(state: RuntimeState, world, records: Sequence[PieceRecord]) -> s
     return text or None
 
 
+def _request_scope(state: RuntimeState, world, places: dict, place_ids: frozenset[str]):
+    protagonist_id = state.package.world.protagonist_id
+    here_id = world.area(protagonist_id)
+    reachable, _ = reachable_places(state)
+    reachable_ids = frozenset(reachable) - {here_id}
+    scene_ids = frozenset(entry.entity_id for entry in world.scene_view(protagonist_id))
+    shown = scene_ids | {here_id, *reachable_ids, *place_ids}
+    scoped_aliases = {}
+    for entity in (*state.package.world.items, *state.package.world.groups):
+        if entity.id in shown and entity.scoped_aliases:
+            scoped_aliases[entity.id] = entity.scoped_aliases
+    protagonist_label = protagonist_name(state.package)
+    for entity_id in shown:
+        aliases = list(scoped_aliases.get(entity_id, ()))
+        for name in world.names(entity_id):
+            prefix = f"{protagonist_label}'s "
+            if name.casefold().startswith(prefix.casefold()):
+                aliases.append("my " + name[len(prefix) :])
+        if aliases:
+            scoped_aliases[entity_id] = tuple(aliases)
+    replaced = {
+        entity_id: (_name(state, world, entity_id),)
+        for entity_id in shown
+        if _name(state, world, entity_id) != world.name(entity_id)
+    }
+    return shown, reachable_ids, scene_ids, scoped_aliases, replaced
+
+
 def build_draft_payload(
     state: RuntimeState,
     *,
@@ -267,17 +278,56 @@ def build_draft_payload(
 ) -> dict:
     """Build a deterministic, JSON-serialisable request without changing state."""
     world = world_for(state.package, state.facts)
+    protagonist_id = state.package.world.protagonist_id
+    places, place_ids = _places(state)
+    shown, reach, scene_ids, extra_names, replaced_names = _request_scope(state, world, places, place_ids)
+    named = world.named_in(command, shown, extra_names=extra_names, replaced_names=replaced_names)
+    narrowed = not all(world.is_a(entity_id, "character") or world.is_a(entity_id, "group") for entity_id in named)
+    scope = world.with_contents(named, scene_ids) if narrowed else scene_ids
+    pool = scene_ids & scope
+    with_ids = frozenset(
+        entity_id
+        for entity_id in world.companions(protagonist_id)
+        if world.area(entity_id) == world.area(protagonist_id)
+    )
+    distant = reach | place_ids
+    fixed_ids = {item.id for item in state.package.world.items if item.fixed}
+    flags = {
+        "travel": bool(reach) and (not narrowed or bool(named & (distant | with_ids))),
+        "companions": bool(with_ids)
+        and (
+            (not narrowed and (bool(reach) or any(world.has_free_place(entity_id) for entity_id in scene_ids)))
+            or (
+                narrowed
+                and (
+                    (bool(reach) and bool(named & (distant | with_ids)))
+                    or any(world.has_free_place(entity_id) for entity_id in pool)
+                )
+            )
+        ),
+        "opening": any(world.is_a(entity_id, "opening") for entity_id in pool),
+        "seat": any(world.has_free_place(entity_id) for entity_id in pool),
+        "hold": any(world.can_change_hands(entity_id, protagonist_id, fixed_ids) for entity_id in pool),
+    }
+    scene = _scene(state, pool=pool, narrowed=narrowed)
+    has_state = any(
+        "can_be" in condition
+        for rows in (scene["things"], scene["people"])
+        for row in rows
+        for condition in row.get("conditions", ())
+    )
+    side = any(world.seat_positions(entity_id) and world.has_free_place(entity_id) for entity_id in pool)
     payload = {
-        "instructions": _instructions(protagonist_name(state.package)),
-        "reply_format": _reply_format(),
+        "instructions": instruction_lines(protagonist_name(state.package), flags),
+        "reply_format": _reply_format(has_state=has_state, side=side),
         "command": command,
-        "scene": _scene(state),
+        "scene": scene,
         "outline": {
             "goal": next(
                 item.metadata for item in state.package.scenes if item.metadata.scene_id == state.current_scene_id
             ).objective
         },
-        "PLACES": _places(state),
+        "PLACES": places,
     }
     goal = payload["outline"]["goal"]
     if projection.pressure and _outline_words(projection.pressure) != _outline_words(goal):
