@@ -4,13 +4,14 @@ from worldkeeper import MemoryBackend, World, WorldSchema
 def make_world():
     schema = WorldSchema.from_data(
         {
+            "kinds": [{"id": "seat", "is": ["supporter"], "enterable": True}],
             "entities": [
                 {"id": "town", "name": "town", "kind": "area"},
                 {"id": "room", "name": "room", "kind": "area", "parent": "town"},
                 {"id": "other_room", "name": "other room", "kind": "area", "parent": "town"},
                 {"id": "vehicle", "name": "vehicle", "kind": "vehicle"},
                 {"id": "other_vehicle", "name": "other vehicle", "kind": "vehicle"},
-                {"id": "seat", "name": "seat", "kind": "supporter", "enterable": True},
+                {"id": "seat", "name": "seat", "kind": "seat"},
                 {"id": "leader", "name": "leader", "kind": "character"},
                 {"id": "companion", "name": "companion", "kind": "character"},
                 {"id": "far_companion", "name": "far companion", "kind": "character"},
@@ -18,7 +19,7 @@ def make_world():
                 {"id": "group", "name": "group", "kind": "group"},
                 {"id": "box", "name": "box", "kind": "container"},
                 {"id": "inside", "name": "inside", "kind": "thing"},
-            ]
+            ],
         }
     )
     world = World(schema, MemoryBackend())
@@ -41,13 +42,13 @@ def make_world():
     return world
 
 
-def test_travel_companion_stays_outside_a_vehicle_the_leader_enters():
+def test_travel_companion_enters_a_vehicle_with_the_leader():
     world = make_world()
 
     assert world.move("leader", "vehicle").ok
 
     assert world.parent("leader") == "vehicle"
-    assert world.parent("companion") == "room"
+    assert world.parent("companion") == "vehicle"
     assert world.move("leader", "room").ok
     assert world.move("leader", "other_room").ok
     assert world.parent("companion") == "other_room"
@@ -62,14 +63,24 @@ def test_travel_companion_stays_off_a_seat_the_leader_takes():
     assert world.parent("companion") == "room"
 
 
-def test_travel_effect_move_into_a_thing_takes_the_companion_only_to_its_area():
+def test_travel_effect_move_into_a_vehicle_takes_the_companion_into_it():
     world = make_world()
 
     result = world.apply_effects([{"move": "leader", "parent": "other_vehicle"}])[0]
 
     assert result.ok
     assert world.parent("leader") == "other_vehicle"
-    assert world.parent("companion") == "other_room"
+    assert world.parent("companion") == "other_vehicle"
+
+
+def test_travel_companion_enters_the_vehicle_when_leader_takes_a_seat():
+    world = make_world()
+    assert world.place("seat", "vehicle").ok
+
+    assert world.move("leader", "seat").ok
+
+    assert world.parent("leader") == "seat"
+    assert world.parent("companion") == "vehicle"
 
 
 def test_travel_leave_keeps_a_named_companion():

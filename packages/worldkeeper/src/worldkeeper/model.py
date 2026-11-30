@@ -1421,14 +1421,23 @@ class World(IncidentalWorldMixin):
     def _move_companions(self, entity_id, old_parent, parent_id, leave=()):
         if old_parent is None:
             return
-        destination = parent_id if self._is_a(parent_id, "area") else self.area(parent_id)
+        destination = parent_id
+        if self._is_a(parent_id, "supporter") and self.is_enterable(parent_id):
+            destination = next(
+                (
+                    ancestor
+                    for ancestor in self.chain(parent_id)
+                    if self._is_a(ancestor, "area") or self.is_enterable(ancestor)
+                ),
+                None,
+            )
         if destination is None:
             return
         excluded = set(leave)
         for companion_id in self.companions(entity_id):
             if companion_id in excluded or not self.alongside(companion_id, entity_id):
                 continue
-            if not self._is_a(parent_id, "area") and self.area(companion_id) == destination:
+            if self.parent(companion_id) == destination:
                 continue
             self._write_placement(companion_id, destination, self._relation(destination))
 
