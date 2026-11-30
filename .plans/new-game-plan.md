@@ -8,21 +8,21 @@ The model should be allowed to invent people, things and developments. Once acce
 
 ## Progress
 
-**About 34% of the 32 test steps** (updated 2026-11-30; the request is outside the 32 steps). Update this section after each completed and tested feature.
+**About 36% of the 32 test steps** (updated 2026-11-30; the request is outside the 32 steps). Update this section after each completed and tested feature.
 
 How it is counted: one step is one piece of the [test-first ladder](outcome-prototype/tdd.md), proven by its own tests. All steps count equally, so this is not a share of the effort or the budget. Partial credit is a judgment. A round that is running or failed adds nothing.
 
 | Test steps | Fully proven | Partly done |
 |---|---|---|
 | World (W1–W10) | 5 of 10: W1–W4, W9 | W8 |
-| Game engine (E0–E15) | 5 of 16: E0–E4 | E10 (counters only), E14 (first slice) |
+| Game engine (E0–E15) | 5 of 16: E0–E4 | E5 (T11; T12 and T26 wait for E9), E10 (counters only), E14 (first slice) |
 | Live model (M1–M6) | 0 of 6 | none |
-| **Total** | **10 of 32 (31%)** | **about 34% with partial credit** |
+| **Total** | **10 of 32 (31%)** | **about 36% with partial credit** |
 
 | Stage ([section 6](new-game-plan/implementation-path.md#6-bounded-implementation-path)) | Status |
 |---|---|
 | 1. Freeze the contract; 1b. First code | done |
-| **2. Mechanical bridge (current)** | **about 80%.** Left: E5, E9, E10's cue choice |
+| **2. Mechanical bridge (current)** | **about 85%.** Left: E9, E10's cue choice |
 | 3. Persistent creativity | step not started |
 | 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
 | 5. Evaluate once | not started |
@@ -48,9 +48,9 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW, TR1, TB a
 
 **The request now sends [only what a turn needs](new-game-plan/instruction-trimming.md)** (built).
 
-**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB and TB-s are [done](new-game-plan/travel-tb-round-49.md); **E5** ([E5a done, E5b next](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs), [rulings](outcome-prototype/contract.md#e5-rulings)), then E9, E10b, TR2. Read first for E5: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12; [what is known](new-game-plan/step2-order-and-specs.md). E5 needs rulings before any brief.
+**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB and TB-s are [done](new-game-plan/travel-tb-round-49.md); **E5** is built ([E5a and E5b](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs), [rulings](outcome-prototype/contract.md#e5-rulings)). **Now E9**, then E10b, NPC wants, TR2.
 
-Used: about **5.71 million** Codex tokens of a **7.5 million** cap, about **1.79 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **6.05 million** Codex tokens (E5b 337k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** scene-only short names ("armrest", "bench", "chair") do not bind in the new path (they are read only to choose what the request sends). A change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
