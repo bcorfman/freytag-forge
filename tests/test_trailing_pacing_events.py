@@ -15,7 +15,7 @@ from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import PacingEvent
 from storygame.story_source.diagnostics import SourceError
 from storygame.story_source.lookup import story_text
-from tests.story_source.helpers import compiled_story_copy, patch_source
+from tests.story_source.helpers import DELETE, compiled_story_copy, patch_source
 
 PACKAGE_DIR = Path(__file__).parents[1] / "data/stories/continuity-initiative"
 LEAVING_TEXT = "The patrol pulls away from the curb."
@@ -55,10 +55,12 @@ class _Response:
         return json.dumps(self.payload).encode()
 
 
-def _variant_package(tmp_path: Path, event_id: str, trailing: str) -> object:
+def _variant_package(tmp_path: Path, event_id: str, trailing: str, *, remove_where: bool = False) -> object:
     package_dir = compiled_story_copy(tmp_path)
     trailing_value: object = trailing if trailing == "maybe" else trailing == "true"
     patch_source(package_dir / "source", "scenes/1A.yaml", f"beats[{event_id}].trailing", trailing_value)
+    if remove_where:
+        patch_source(package_dir / "source", "scenes/1A.yaml", f"beats[{event_id}].where", DELETE)
     # These tests watch the world the opening request sees, so scene 1A must ask the provider.
     patch_source(package_dir / "source", "scenes/1A.yaml", "scripted_opening", False)
     return load_story_package(package_dir)
@@ -140,7 +142,7 @@ def test_trailing_departure_next_turn_sees_post_event_world(tmp_path: Path, monk
 
 
 def test_non_trailing_departure_request_sees_post_event_world_control(tmp_path: Path, monkeypatch) -> None:
-    package = _variant_package(tmp_path, "patrol_leaves_1a", "false")
+    package = _variant_package(tmp_path, "patrol_leaves_1a", "false", remove_where=True)
     _state, observations, proposals = _run_commands(monkeypatch, package)
     assert observations[10] == "patrol_staging"
     assert _texts(proposals[9]).count(LEAVING_TEXT) == 1

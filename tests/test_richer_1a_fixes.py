@@ -50,8 +50,9 @@ def _walk_to_the_neighbor() -> tuple[RuntimeState, RuntimeEngine]:
         "Wait and observe.",
         "Wait and observe.",
         "Go outside.",
+        "Wait and observe.",
     ):
-        engine._activate_pacing()
+        engine._activate_pacing(realize_complications=True)
         engine.turn(command)
     return state, engine
 

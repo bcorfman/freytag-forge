@@ -473,7 +473,7 @@ items:
     scoped_aliases:
     - badges
     - badge
-    fixed: true
+    fixed: false
   alarm_log:
     name: alarm log
     scoped_aliases:

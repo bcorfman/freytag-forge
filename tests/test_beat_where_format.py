@@ -61,9 +61,17 @@ def test_load_refuses_bad_where_beats(tmp_path, field, value, needle) -> None:
         load_story_package(root)
 
 
-def test_unchanged_story_has_no_new_fields(tmp_path) -> None:
+def test_only_1a_beats_carry_where_fields(tmp_path) -> None:
     root = copy_story(tmp_path)
     package = load_story_package(root)
 
-    assert "where" not in package.pacing.events[0].model_dump()
-    assert all("elsewhere" not in realization.model_dump() for realization in package.pacing.events[0].realizations)
+    beats_with_where = {
+        event.id for event in package.pacing.events if event.scene_id == "1A" and event.where is not None
+    }
+    assert beats_with_where
+    assert all(event.where is not None for event in package.pacing.events if event.id in beats_with_where)
+    assert all(
+        event.where is None and all(realization.elsewhere is None for realization in event.realizations)
+        for event in package.pacing.events
+        if event.id not in beats_with_where
+    )
