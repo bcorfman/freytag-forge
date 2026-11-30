@@ -1569,10 +1569,7 @@ class World(IncidentalWorldMixin):
             ):
                 self._replace_axis(parent_id, "open", "open")
 
-    def move(self, entity_id, parent_id, *, under=False, by=None, leave=(), side=None):
-        """Move a normal entity, refusing invalid, hidden, fixed, or cyclic moves."""
-        if by is not None and not self.exists(by):
-            return self._bad("unknown entity")
+    def _seated_destination(self, entity_id, parent_id, *, under=False):
         if (
             not under
             and self._is_a(entity_id, "character")
@@ -1582,9 +1579,16 @@ class World(IncidentalWorldMixin):
             destination = self.current_seat(entity_id)
             if not destination or self.vehicle_aboard(entity_id) != parent_id:
                 destination = self._free_vehicle_seat(parent_id, entity_id)
-            if destination is None:
-                return self._bad("vehicle has no free seat")
-            parent_id = destination
+            return destination
+        return parent_id
+
+    def move(self, entity_id, parent_id, *, under=False, by=None, leave=(), side=None):
+        """Move a normal entity, refusing invalid, hidden, fixed, or cyclic moves."""
+        if by is not None and not self.exists(by):
+            return self._bad("unknown entity")
+        parent_id = self._seated_destination(entity_id, parent_id, under=under)
+        if parent_id is None:
+            return self._bad("vehicle has no free seat")
         reason = self._check(entity_id, parent_id, under)
         if reason:
             return self._bad(reason)
@@ -1653,18 +1657,9 @@ class World(IncidentalWorldMixin):
         """Place setup content, permitting fixed and hidden entities."""
         if not self.exists(entity_id) or not self.exists(parent_id):
             return self._bad("unknown entity")
-        if (
-            not under
-            and self._is_a(entity_id, "character")
-            and self._is_a(parent_id, "vehicle")
-            and self._all_vehicle_seats(parent_id)
-        ):
-            destination = self.current_seat(entity_id)
-            if not destination or self.vehicle_aboard(entity_id) != parent_id:
-                destination = self._free_vehicle_seat(parent_id, entity_id)
-            if destination is None:
-                return self._bad("vehicle has no free seat")
-            parent_id = destination
+        parent_id = self._seated_destination(entity_id, parent_id, under=under)
+        if parent_id is None:
+            return self._bad("vehicle has no free seat")
         if self._is_a(entity_id, "area"):
             return self._bad("areas cannot be placed")
         if part_of and not self._is_a(parent_id, "thing"):
@@ -1904,6 +1899,11 @@ class World(IncidentalWorldMixin):
             effect.get("under", False),
             effect.get("side"),
         )
+        if not self.exists(entity_id) or not self.exists(parent_id):
+            return self._bad("unknown entity")
+        parent_id = self._seated_destination(entity_id, parent_id, under=under)
+        if parent_id is None:
+            return self._bad("vehicle has no free seat")
         reason = self._check(entity_id, parent_id, under, True)
         if reason:
             return self._bad(reason)
