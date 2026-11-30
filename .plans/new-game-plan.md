@@ -43,10 +43,10 @@ Not covered by any approved step: travel in the new turn ([designed](outcome-pro
 
 1. **Round 27** (the game opens containers, E3 task 3b) is approved and not started ([rulings and split](new-game-plan/e3-rounds-22-26.md)).
 2. [travel.md](outcome-prototype/travel.md) was updated by Opus with the owner's answers. **I have not reviewed that update**, and its steps are not approved. One owner question is open: two story-text edits (present tense; place-aware 1A beats).
-3. Slow tests: **done** on the owner's decisions. The audit test and one free-gates test stay over 10 s ([record](new-game-plan/slow-tests.md)). Round 33 is on local branch `slow-tests-recheck-anchor`, not pushed.
+3. Slow tests: **done** on the owner's decisions. The audit test and one free-gates test stay over 10 s ([record](new-game-plan/slow-tests.md)). Rounds 33 and 34 are on local branch `slow-tests-recheck-anchor`, not pushed.
 4. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-Used: about **2.63 million** Codex tokens; by my reading of "raise to 2M", about **1.26 million** left.
+Used: about **2.66 million** Codex tokens; by my reading of "raise to 2M", about **1.23 million** left.
 
 **Open:** travel is refused (`travel_not_built`) and no rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9.
 
