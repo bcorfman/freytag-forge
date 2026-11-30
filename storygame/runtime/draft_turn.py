@@ -10,16 +10,19 @@ from types import SimpleNamespace
 
 from storygame.runtime.character_names import short_name
 from storygame.runtime.command_split import split_command
-from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal
+from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal, TurnProposal
+from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
 from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progress_kind, quiet_count, stall_count
 from storygame.runtime.draft_record import PieceRecord
-from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply
+from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
+from storygame.runtime.draft_review import review_payload
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.engine_text import clarification_text, fixed_article_name, fixed_refusal_text, protagonist_name
 from storygame.runtime.facts import Fact
+from storygame.runtime.reveal_eligibility import explain_reveal
 from storygame.runtime.state import RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import display_name, world_for, world_schema_for
@@ -90,8 +93,8 @@ def _base_record(
     }
 
 
-def _model_call(usable: bool) -> dict[str, object]:
-    return {"kind": "draft", "usable": usable, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0}
+def _model_call(usable: bool, kind: str = "draft") -> dict[str, object]:
+    return {"kind": kind, "usable": usable, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0}
 
 
 def _finish_refusal(
@@ -104,6 +107,9 @@ def _finish_refusal(
     prose=None,
     usable=False,
     line_restored=False,
+    model_calls=None,
+    discovery=None,
+    review=None,
 ) -> PieceRecord:
     base = {key: value for key, value in base.items() if not key.startswith("_")}
     base.update(
@@ -115,7 +121,9 @@ def _finish_refusal(
         raw_replies=list(raw_replies),
         parsed_reply=parsed,
         draft_prose=prose,
-        model_calls=[_model_call(usable)],
+        model_calls=model_calls if model_calls is not None else [_model_call(usable)],
+        discovery=discovery,
+        review=review,
     )
     return PieceRecord(**base)
 
@@ -350,8 +358,6 @@ def run_draft_line(
         return DraftLineResult("", (record,))
     parsed = _json_reply(reply, raw)
     refusals = []
-    if reply.discovery is not None:
-        refusals.append(_refusal(8, "discovery_not_built", ["discovery"]))
     if reply.clarify:
         options = []
         unavailable = []
@@ -455,11 +461,55 @@ def run_draft_line(
             reply.prose,
         )
         return DraftLineResult(record.text, (record,))
+    reveal_id = None
+    delivery_text = None
+    discovery_record = None
+    review_record = None
+    resolver_projection = engine.last_projection
+    if reply.discovery is not None:
+        reveal_id = handles[reply.discovery]
+        item = starting.package.knowledge_indexes.by_id[reveal_id]
+        eligible = explain_reveal(starting, "player", item).eligible
+        if eligible:
+            delivery_text = resolve_delivery_text(item, true_fact_ids(starting.facts))
+        if not eligible or not isinstance(delivery_text, str):
+            discovery_record = {"requested": reply.discovery, "verdict": None, "granted": False}
+            return DraftLineResult(
+                "",
+                (
+                    _finish_refusal(
+                        base,
+                        stop="piece_failure",
+                        refusals=[_refusal(8, "discovery_not_eligible", ["discovery"])],
+                        raw_replies=[raw],
+                        parsed=parsed,
+                        prose=reply.prose,
+                        usable=True,
+                        discovery=discovery_record,
+                    ),
+                ),
+            )
     try:
         segments = [NarrationSegment(kind="narration", text=reply.prose)]
+        if reveal_id is not None:
+            resolver_projection = resolver_projection.model_copy(
+                update={"candidates": resolver_projection.reveal_universe}
+            )
+            provider_proposal = TurnProposal(
+                segments=(
+                    *segments,
+                    NarrationSegment(kind="narration", text=delivery_text, grounding_ids=(reveal_id,)),
+                ),
+                selected_knowledge_ids=(reveal_id,),
+            )
+            proposal, _ = engine.reveal_resolver.resolve(
+                starting, resolver_projection, provider_proposal, engine.projector, ""
+            )
+        else:
+            proposal = ResolvedTurnProposal(segments=tuple(segments))
         if starting.last_turn_delivery.complication_verbatim and starting.last_turn_delivery.complication_text:
             segments.append(NarrationSegment(kind="narration", text=starting.last_turn_delivery.complication_text))
-        proposal = ResolvedTurnProposal(segments=tuple(segments))
+            proposal = proposal.model_copy(update={"segments": (*proposal.segments, segments[-1])})
         engine.validator.validate_effects(starting, proposal)
         candidate = deepcopy(starting)
         candidate.apply_proposal(proposal, apply_world=False)
@@ -475,6 +525,106 @@ def run_draft_line(
             usable=True,
         )
         return DraftLineResult("", (record,))
+    if reveal_id is not None:
+        facts = [
+            {"handle": f"f{index}", "text": fact.statement}
+            for index, fact in enumerate(resolver_projection.committed_knowledge, 1)
+        ]
+        review_request = DraftRequest(
+            "review",
+            1,
+            review_payload(
+                command=piece,
+                draft=reply.prose,
+                delivery=delivery_text,
+                changes=parsed["changes"],
+                discovery=next(item.earn_when for item in resolver_projection.reveal_universe if item.id == reveal_id),
+                facts=facts,
+                scene=request.payload["scene"],
+            ),
+            {f"f{index}": fact.id for index, fact in enumerate(resolver_projection.committed_knowledge, 1)},
+        )
+        try:
+            review_raw = model(review_request)
+        except DraftTransportError:
+            record = _finish_refusal(
+                base,
+                stop="infrastructure",
+                raw_replies=[raw],
+                usable=True,
+                line_restored=True,
+                model_calls=[_model_call(True), _model_call(False, "review")],
+                discovery={"requested": reply.discovery, "verdict": None, "granted": False},
+                review={
+                    "requested": True,
+                    "required_because": ["discovery"],
+                    "answers_command": None,
+                    "changes_match": None,
+                    "conflicts": [],
+                },
+            )
+            return DraftLineResult("", (record,))
+        try:
+            review = parse_review_reply(review_raw, fact_handles=review_request.handles)
+        except ReplyRefused:
+            record = _finish_refusal(
+                base,
+                stop="piece_failure",
+                refusals=[_refusal(12, "review_unusable", ["discovery"])],
+                raw_replies=[raw, review_raw],
+                parsed=parsed,
+                prose=reply.prose,
+                usable=True,
+                model_calls=[_model_call(True), _model_call(False, "review")],
+                discovery={"requested": reply.discovery, "verdict": None, "granted": False},
+                review={
+                    "requested": True,
+                    "required_because": ["discovery"],
+                    "answers_command": None,
+                    "changes_match": None,
+                    "conflicts": [],
+                },
+            )
+            return DraftLineResult("", (record,))
+        discovery_record = {"requested": reply.discovery, "verdict": review.discovery_met, "granted": False}
+        review_record = {
+            "requested": True,
+            "required_because": ["discovery"],
+            "answers_command": review.answers_command,
+            "changes_match": review.changes_match,
+            "conflicts": [
+                {"caused_by": item.caused_by, "fact": item.fact, "uncertain": item.uncertain}
+                for item in review.conflicts
+            ],
+        }
+        review_refusals = []
+        if review.discovery_met != "yes":
+            review_refusals.append(_refusal(12, "discovery_denied", ["discovery"]))
+        if review.answers_command == "no":
+            review_refusals.append(_refusal(12, "review_not_answered", ["discovery"]))
+        if review.changes_match == "no":
+            review_refusals.append(_refusal(12, "review_changes_mismatch", ["discovery"]))
+        if any(not item.uncertain for item in review.conflicts):
+            review_refusals.append(_refusal(12, "review_conflict", ["discovery"]))
+        if review_refusals:
+            return DraftLineResult(
+                "",
+                (
+                    _finish_refusal(
+                        base,
+                        stop="piece_failure",
+                        refusals=review_refusals,
+                        raw_replies=[raw, review_raw],
+                        parsed=parsed,
+                        prose=reply.prose,
+                        usable=True,
+                        model_calls=[_model_call(True), _model_call(True, "review")],
+                        discovery=discovery_record,
+                        review=review_record,
+                    ),
+                ),
+            )
+        discovery_record["granted"] = True
     staged_cue_fact_id = starting.staged_cue_fact_id
     staged_cue_stage = starting.staged_cue_stage
     canonical_event_id = None
@@ -514,10 +664,10 @@ def run_draft_line(
         outcome="committed",
         line_restored=False,
         text=finished.narration,
-        raw_replies=[raw],
+        raw_replies=[raw] + ([review_raw] if reveal_id is not None else []),
         parsed_reply=parsed,
         draft_prose=reply.prose,
-        model_calls=[_model_call(True)],
+        model_calls=[_model_call(True)] + ([_model_call(True, "review")] if reveal_id is not None else []),
         about_ids=about_ids,
         committed_facts=list(starting.turn_records[-1].fact_keys),
         facts_added=[
@@ -537,6 +687,9 @@ def run_draft_line(
         ending_latched=starting.story_complete,
         progress_kind=None,
         changes=list(change_result.records),
+        discovery=discovery_record,
+        review=review_record,
+        deliveries=[reveal_id] if reveal_id is not None else [],
     )
     record = PieceRecord(**record_values)
     record_values["progress_kind"] = progress_kind(record, earlier, baseline)

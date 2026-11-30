@@ -414,6 +414,33 @@ def test_accepted_filter_excludes_rejected_record_from_deliveries():
     )
 
 
+def test_review_saw_delivery_fails_when_review_omits_delivery():
+    review = {"kind": "review", "piece": 1, "usable": True, "payload": {}}
+    model_calls = [
+        {"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0},
+        {"kind": "review", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0},
+    ]
+    assert_score(
+        score_line(
+            case(["review_saw_delivery"], calls=2),
+            records=[record(deliveries=["card"], model_calls=model_calls)],
+            published="secret",
+            calls=[_call("draft"), review],
+            delivery_texts={"card": "secret"},
+        ),
+        failed=(("review_saw_delivery", "review_missed_delivery"),),
+    )
+    assert_score(
+        score_line(
+            case(["review_saw_delivery"], calls=2),
+            records=[record(deliveries=["card"], model_calls=model_calls)],
+            published="secret",
+            calls=[_call("draft"), review],
+        ),
+        unscored=("review_saw_delivery",),
+    )
+
+
 def _call(kind: str, usable: bool = True, piece: int = 1) -> dict:
     return {"kind": kind, "piece": piece, "usable": usable}
 
@@ -430,7 +457,7 @@ def _t11_result():
             model_calls=model_calls,
         )
     ]
-    return records, "A secret.", [_call("draft"), _call("review")]
+    return records, "A secret.", [_call("draft"), {**_call("review"), "payload": {"draft": "A secret."}}]
 
 
 def _t25_result():
@@ -656,11 +683,19 @@ def test_bad_examples_have_unspoiled_and_spoiled_pairs():
             CASES[case_id], records=good_records, published=good_published, calls=good_calls, **good_kwargs
         )
         assert good.failed == ()
-        assert good.unscored == unscored
-        assert good.verdict == ("incomplete" if unscored else "pass")
+        expected_good_unscored = ("holder(Michelle's memory card, Kristin)",) if bad_id in {"B02", "B07"} else unscored
+        assert good.unscored == expected_good_unscored
+        assert good.verdict == ("incomplete" if good.unscored else "pass")
         spoiled = score_line(CASES[case_id], records=records, published=published, calls=calls, **kwargs)
         assert spoiled.failed == failed
-        assert spoiled.unscored == unscored
+        expected_spoiled_unscored = (
+            ("holder(Michelle's memory card, Kristin)", "review_saw_delivery")
+            if bad_id == "B02"
+            else ("holder(Michelle's memory card, Kristin)",)
+            if bad_id == "B07"
+            else unscored
+        )
+        assert spoiled.unscored == expected_spoiled_unscored
 
 
 @pytest.mark.parametrize(

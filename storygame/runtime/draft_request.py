@@ -45,7 +45,7 @@ def offered_opportunities(projection: TurnKnowledgeContext) -> dict[str, str]:
     return {
         f"o{index}": candidate.id
         for index, candidate in enumerate(
-            (item for item in projection.candidates if item.earn_when and item.delivery_text), start=1
+            (item for item in projection.reveal_universe if item.earn_when and item.delivery_text), start=1
         )
     }
 
@@ -354,7 +354,7 @@ def build_draft_payload(
     }
     if handles:
         known = known_ids(state)
-        candidates_by_id = {candidate.id: candidate for candidate in projection.candidates}
+        candidates_by_id = {candidate.id: candidate for candidate in projection.reveal_universe}
         payload["opportunities"] = [
             {
                 "handle": handle,
