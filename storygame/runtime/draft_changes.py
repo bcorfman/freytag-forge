@@ -4,8 +4,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from storygame.runtime.contracts import FactOperation
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_reply import Change
+from storygame.runtime.draft_travel import reachable_places, route_states
+from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProgressionValidator, unavailable_entity_ids
 from storygame.runtime.world_model import display_name, world_for
@@ -55,7 +58,9 @@ def _ambiguous_options(state: RuntimeState, candidates: tuple[str, ...], field: 
     return tuple(sorted(zip(candidates, names, strict=True), key=lambda item: (item[1].casefold(), item[0]))), None
 
 
-def _apply_one(state: RuntimeState, change: Change, index: int, fixed_ids: set[str]) -> _ApplyOneResult:
+def _apply_one(
+    state: RuntimeState, change: Change, index: int, fixed_ids: set[str], leave_ids: set[str]
+) -> _ApplyOneResult:
     world = world_for(state.package, state.facts)
     thing_binding, refusal = _bound(state, change.thing, "thing", index)
     if refusal:
@@ -83,12 +88,34 @@ def _apply_one(state: RuntimeState, change: Change, index: int, fixed_ids: set[s
         return _ApplyOneResult(refusal=_refusal(7, "actor_invalid", [f"changes.{index}"]))
     if change.op == "move" and world.is_a(to, "group"):
         return _ApplyOneResult(refusal=_refusal(7, "holder_invalid", [f"changes.{index}"]))
-    if change.op == "move" and world.is_a(thing, "character") and world.is_a(to, "area") and world.parent(thing) != to:
-        return _ApplyOneResult(refusal=_refusal(7, "travel_not_built", [f"changes.{index}"]))
+    travel = (
+        change.op == "move"
+        and world.is_a(to, "area")
+        and world.area(thing) != to
+        and (world.is_a(thing, "character") or world.is_a(thing, "group") or bool(world.carried_characters(thing)))
+    )
+    if travel:
+        protagonist = state.package.world.protagonist_id
+        carried = world.carried_characters(thing)
+        restricted = (
+            thing == protagonist
+            or thing in world.companions(protagonist)
+            or world.is_a(thing, "group")
+            or bool(carried)
+        )
+        if restricted:
+            reachable, shut = reachable_places(state, thing)
+            if to not in reachable:
+                code = "way_shut" if to in shut else "place_unreachable"
+                return _ApplyOneResult(refusal=_refusal(7, code, [f"changes.{index}"]))
 
-    targets = (thing, to) if to is not None else (thing,)
+    targets = (thing,) if travel else ((thing, to) if to is not None else (thing,))
     if change.op == "move":
-        openings = world.containers_to_open_for_move(by, thing, to, under=bool(change.under))
+        openings = (
+            world.containers_to_open(by, thing)
+            if travel
+            else world.containers_to_open_for_move(by, thing, to, under=bool(change.under))
+        )
     else:
         openings = world.containers_to_open(by, thing)
     if openings is None:
@@ -120,25 +147,61 @@ def _apply_one(state: RuntimeState, change: Change, index: int, fixed_ids: set[s
 
     if change.op == "move":
         previous, previous_relation = world.parent(thing), world.relation(thing)
-        result = world.move(thing, to, under=bool(change.under), by=by)
+        companions = world.companions(thing) if world.is_a(thing, "character") else ()
+        companion_placements = {
+            companion: (world.parent(companion), world.relation(companion)) for companion in companions
+        }
+        old_area = world.area(thing)
+        result = world.move(thing, to, under=bool(change.under), by=by, leave=leave_ids)
         if not result.ok:
             if world.fixed_in_view(thing, state.package.world.protagonist_id, fixed_ids):
                 return _ApplyOneResult(fixed_thing=thing, fixed_actor=by)
             return _ApplyOneResult(refusal=_refusal(7, "move_refused", [f"changes.{index}"]))
-        return _ApplyOneResult(
-            added
-            + [
-                {
-                    "op": "move",
-                    "thing": thing,
-                    "by": by,
-                    "to": to,
-                    "under": bool(change.under),
-                    "previous": previous,
-                    "previous_under": previous_relation == "under",
-                }
-            ],
-        )
+        mover_record = {
+            "op": "move",
+            "thing": thing,
+            "by": by,
+            "to": to,
+            "under": bool(change.under),
+            "previous": previous,
+            "previous_under": previous_relation == "under",
+        }
+        companion_records = [
+            {
+                "op": "move",
+                "thing": companion,
+                "by": state.package.world.protagonist_id,
+                "to": world.parent(companion),
+                "under": False,
+                "previous": companion_placements[companion][0],
+                "previous_under": companion_placements[companion][1] == "under",
+                "engine_added": True,
+            }
+            for companion in companions
+            if world.parent(companion) != companion_placements[companion][0]
+        ]
+        if travel and (thing == state.package.world.protagonist_id or protagonist in world.carried_characters(thing)):
+            for connection, (_, _, route_state) in zip(state.package.connections, route_states(state), strict=True):
+                if (
+                    route_state != "shut"
+                    and world.contains(connection.to_place_id, to)
+                    and old_area is not None
+                    and world.contains(connection.from_place_id, old_area)
+                    and not world.contains(connection.to_place_id, old_area)
+                ):
+                    for operation in connection.consequences:
+                        state._apply_operation(
+                            state.facts,
+                            FactOperation(
+                                operation=operation.op,
+                                fact=Fact(
+                                    predicate=operation.fact_id,
+                                    subject="story",
+                                    value=str(operation.value).lower(),
+                                ),
+                            ),
+                        )
+        return _ApplyOneResult(added + [mover_record] + companion_records)
     if change.op == "state":
         match = world.axis_for_value(thing, change.value or "")
         axis = match[0] if match else None
@@ -182,7 +245,12 @@ def apply_changes(
     before = state.facts.clone()
     records: list[dict] = []
     for index, change in enumerate(changes):
-        result = _apply_one(state, change, index, fixed_ids)
+        leave_ids = {
+            binding.entity_id
+            for candidate in changes
+            if (binding := bind_name(state, candidate.thing)).status == "bound"
+        }
+        result = _apply_one(state, change, index, fixed_ids, leave_ids)
         if result.question is not None:
             question = result.question
             if question.refusal is not None:
@@ -206,6 +274,8 @@ def apply_changes(
     unavailable = unavailable_entity_ids(state.package, state.facts)
     review = False
     for record in records:
+        if record.get("engine_added") and record["op"] == "move":
+            continue
         thing = record["thing"]
         fallback = any(thing in validator._fallbacks(dependency) for dependency in required)
         if thing in required or (fallback and (record["op"] == "status" or thing in unavailable)):
