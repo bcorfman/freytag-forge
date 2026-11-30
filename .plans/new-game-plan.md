@@ -47,7 +47,7 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW, TR1, TB a
 
 **The request now sends [only what a turn needs](new-game-plan/instruction-trimming.md)** (built).
 
-**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB and TB-s are [done](new-game-plan/travel-tb-round-49.md); **E5** ([E5a done, E5b next](new-game-plan/step2-order-and-specs.md#settle-in-the-specs-before-building), [rulings](outcome-prototype/contract.md#e5-rulings)), then E9, E10b, TR2. Read first for E5: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12; [what is known](new-game-plan/step2-order-and-specs.md). E5 needs rulings before any brief.
+**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB and TB-s are [done](new-game-plan/travel-tb-round-49.md); **E5** ([E5a done, E5b next](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs), [rulings](outcome-prototype/contract.md#e5-rulings)), then E9, E10b, TR2. Read first for E5: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12; [what is known](new-game-plan/step2-order-and-specs.md). E5 needs rulings before any brief.
 
 Used: about **5.71 million** Codex tokens of a **7.5 million** cap, about **1.79 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
