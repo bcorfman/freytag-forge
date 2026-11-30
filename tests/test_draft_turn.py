@@ -677,7 +677,7 @@ def test_discovery_reply_is_not_accepted():
     assert record.outcome == "rejected"
     assert record.refusals[0].model_dump(mode="json") == {
         "step": 8,
-        "code": "discovery_not_built",
+        "code": "unknown_handle",
         "fields": ["discovery"],
     }
     assert record.parsed_reply is None

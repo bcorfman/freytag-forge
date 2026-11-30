@@ -35,15 +35,36 @@ CONDITIONAL_LINES = (
     ("seat", "When a person ends up on a seat or in a vehicle, report a move to it."),
     ("companions", "The people WITH {protagonist} go where {protagonist} goes."),
     ("companions", "To leave one of them behind, report a move for that person to where they stay."),
+    ("discovery", "Request a listed discovery only when the command fulfills its stated condition."),
+    ("discovery", "Leave protected discovery text to the game."),
 )
-TRIGGERS = ("travel", "companions", "opening", "seat", "hold")
+TRIGGERS = ("travel", "companions", "opening", "seat", "hold", "discovery")
+
+
+def offered_opportunities(projection: TurnKnowledgeContext) -> dict[str, str]:
+    return {
+        f"o{index}": candidate.id
+        for index, candidate in enumerate(
+            (item for item in projection.candidates if item.earn_when and item.delivery_text), start=1
+        )
+    }
 
 
 def instruction_lines(protagonist: str, flags: Mapping[str, bool]) -> list[str]:
     return [
         *(line for line in ALWAYS_LINES[:5]),
-        *(line.format(protagonist=protagonist) for trigger, line in CONDITIONAL_LINES if flags.get(trigger, False)),
-        *ALWAYS_LINES[5:],
+        *(
+            line.format(protagonist=protagonist)
+            for trigger, line in CONDITIONAL_LINES
+            if trigger != "discovery" and flags.get(trigger, False)
+        ),
+        *ALWAYS_LINES[5:8],
+        *(
+            line.format(protagonist=protagonist)
+            for trigger, line in CONDITIONAL_LINES
+            if trigger == "discovery" and flags.get(trigger, False)
+        ),
+        *ALWAYS_LINES[8:],
     ]
 
 
@@ -169,7 +190,7 @@ def _places(state: RuntimeState) -> tuple[dict, frozenset[str]]:
     }, frozenset(row_ids)
 
 
-def _reply_format(*, has_state: bool, side: bool) -> dict:
+def _reply_format(*, has_state: bool, side: bool, has_opportunities: bool) -> dict:
     return {
         "fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"],
         "prose": "The story text for this command.",
@@ -209,7 +230,7 @@ def _reply_format(*, has_state: bool, side: bool) -> dict:
             },
         },
         "commitments": "Leave this as an empty list.",
-        "discovery": None,
+        "discovery": "Null, or the handle of one listed opportunity." if has_opportunities else None,
     }
 
 
@@ -309,6 +330,8 @@ def build_draft_payload(
         "seat": any(world.has_free_place(entity_id) for entity_id in pool),
         "hold": any(world.can_change_hands(entity_id, protagonist_id, fixed_ids) for entity_id in pool),
     }
+    handles = offered_opportunities(projection)
+    flags["discovery"] = bool(handles)
     scene = _scene(state, pool=pool, narrowed=narrowed)
     has_state = any(
         "can_be" in condition
@@ -319,7 +342,7 @@ def build_draft_payload(
     side = any(world.seat_positions(entity_id) and world.has_free_place(entity_id) for entity_id in pool)
     payload = {
         "instructions": instruction_lines(protagonist_name(state.package), flags),
-        "reply_format": _reply_format(has_state=has_state, side=side),
+        "reply_format": _reply_format(has_state=has_state, side=side, has_opportunities=bool(handles)),
         "command": command,
         "scene": scene,
         "outline": {
@@ -329,6 +352,21 @@ def build_draft_payload(
         },
         "PLACES": places,
     }
+    if handles:
+        known = known_ids(state)
+        candidates_by_id = {candidate.id: candidate for candidate in projection.candidates}
+        payload["opportunities"] = [
+            {
+                "handle": handle,
+                "earn_when": candidates_by_id[reveal_id].earn_when,
+                "needs": [
+                    display_name(state.package, state.facts, world, entity_id)
+                    for entity_id in state.package.knowledge_indexes.by_id[reveal_id].reach_entity_ids
+                    if entity_id in known
+                ],
+            }
+            for handle, reveal_id in handles.items()
+        ]
     goal = payload["outline"]["goal"]
     if projection.pressure and _outline_words(projection.pressure) != _outline_words(goal):
         payload["outline"]["pressure"] = projection.pressure
