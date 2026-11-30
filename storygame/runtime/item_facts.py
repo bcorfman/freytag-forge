@@ -615,7 +615,7 @@ class ItemFactsProvider(CloudflareTurnProvider):
         )
         protagonist_id = self.state.package.world.protagonist_id
         seat_id = world.parent(protagonist_id)
-        seated = bool(world.declared_seat_of(seat_id))
+        seated = world.current_seat(protagonist_id) is not None
         if not getattr(self, "_example_player_input", ""):
             if self._selected_names is None:
                 protagonist_area = world.area(protagonist_id)
@@ -880,8 +880,8 @@ class ItemFactsProvider(CloudflareTurnProvider):
             if start_place_rule_kept:
                 rules.insert(2, START_PLACE_RULE_TEMPLATE.format(protagonist=protagonist))
             world = self._world()
-            seat = world.parent(self.state.package.protagonist_id)
-            if world.declared_seat_of(seat):
+            seat = world.current_seat(self.state.package.protagonist_id)
+            if seat:
                 rules.insert(
                     2 + start_place_rule_kept,
                     f"{protagonist} stays sitting in the {world.name(seat)}.",

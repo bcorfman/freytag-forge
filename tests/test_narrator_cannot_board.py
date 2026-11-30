@@ -99,5 +99,5 @@ def test_non_protagonist_can_still_move_into_a_vehicle():
         player_input="Move Josephine to the truck.",
     )
 
-    assert world.parent("josephine") == "claire_truck"
+    assert world.parent("josephine") == "truck_passenger_seat"
     assert issues == []
