@@ -554,7 +554,22 @@ pass end to end: T12, T13 and T26 need the second call that E9 adds.
 | Fallback wording | "That did not work." (call limit: "That part was not done. Type it again."), "Goal: ...", "[Protagonist] can see [thing]." |
 | Cases | T06, T12, T13, T25 and T26 pass end to end. T24 waits for E6 (its addition is refused first); T23 and T28 wait for E8 |
 
-## Known limits
+## E10b rulings
+
+2026-11-30, mine, before building E10b (why: fun.md §4 leaves these open; some come from the code).
+
+| Question | Ruling |
+|---|---|
+| An authored beat | A pacing event with text. It fires on this piece if the first pass showed it, or it is due and can play where the player is; next piece if due then |
+| The authored nudge | A staged handoff, or the second-stage reminder. The first-stage reminder is not it: it is staged from turn 1 |
+| Resolution (no first-pressure turn) | No pressure cue until an authored beat has fired |
+| When a cue was sent | On an accepted or failed piece. Not on a clarification, a fixed reply or a restored line |
+| Subject | Least recently used, never the last one; with only the clock, it may repeat. Present, known people with no status |
+| Names | As the player knows them: an unidentified person keeps their label |
+| Cue wording | "Make one person or the clock act now." plus "This time use [name]." or "This time use the clock." (and "What presses now: ..."). "Show the player one concrete thing here that bears on the goal." plus "That thing is [name]." |
+| Closing cue | Chosen and worded, but nothing supplies one until E11 |
+| Tentpole | A newly told clue that is an authored incident outcome. It holds back pressure cues only |
+
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
 out of its lists; only review can notice. Prose can claim what state does not hold. The splitter keeps
