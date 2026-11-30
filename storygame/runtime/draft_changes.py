@@ -177,7 +177,7 @@ def _apply_one(
             "op": "move",
             "thing": thing,
             "by": by,
-            "to": to,
+            "to": world.parent(thing),
             "under": bool(change.under),
             "previous": previous,
             "previous_under": previous_relation == "under",

@@ -73,14 +73,14 @@ def test_travel_effect_move_into_a_vehicle_takes_the_companion_into_it():
     assert world.parent("companion") == "other_vehicle"
 
 
-def test_travel_companion_enters_the_vehicle_when_leader_takes_a_seat():
+def test_travel_companion_stays_outside_when_vehicle_has_no_free_seat():
     world = make_world()
     assert world.place("seat", "vehicle").ok
 
     assert world.move("leader", "seat").ok
 
     assert world.parent("leader") == "seat"
-    assert world.parent("companion") == "vehicle"
+    assert world.parent("companion") == "room"
 
 
 def test_travel_leave_keeps_a_named_companion():

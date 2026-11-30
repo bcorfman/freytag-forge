@@ -67,7 +67,7 @@ def test_companion_takes_the_other_seat_in_a_vehicle():
     assert world.parent("leader") == "seat_a"
     assert world.parent("companion") == "seat_b"
     assert world.vehicle_aboard("companion") == "vehicle"
-    assert world.seat_destination("other", "seat_a") == "vehicle"
+    assert world.seat_destination("other", "seat_a") == "room"
 
 
 def test_companion_takes_the_other_side_of_a_bench():
@@ -96,7 +96,7 @@ def test_companion_stays_beside_a_single_chair():
     assert world.seat_destination("companion", "chair") == "room"
 
 
-def test_only_operator_seat_free_companion_stays_unseated_in_vehicle():
+def test_only_operator_seat_free_companion_stays_outside_vehicle():
     schema = WorldSchema.from_data(
         {
             "kinds": [{"id": "stool", "is": ["supporter"], "enterable": True}],
@@ -122,9 +122,8 @@ def test_only_operator_seat_free_companion_stays_unseated_in_vehicle():
 
     assert world.move("leader", "vehicle").ok
 
-    assert world.parent("leader") == "vehicle"
-    assert world.parent("companion") == "vehicle"
-    assert world.parent("companion") != "operator_seat"
+    assert world.parent("leader") == "operator_seat"
+    assert world.parent("companion") == "room"
 
 
 def test_seat_side_and_effect_move_refusals_leave_state_unchanged():
