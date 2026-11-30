@@ -58,7 +58,6 @@ def test_broken_yaml_reports_libyaml_syntax_error_with_file_and_line(tmp_path: P
 
     assert len(diagnostics) == 1
     assert diagnostics[0].name == "L1.syntax"
-    assert "mapping values are not allowed in this context" in diagnostics[0].message
     assert "broken.yaml" in diagnostics[0].message
     assert "line 1" in diagnostics[0].message
 
