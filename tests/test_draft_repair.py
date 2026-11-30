@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from factory.draft_fake_model import FakeModel
-from storygame.runtime.draft_repair import REPAIR_LINES
+from storygame.runtime.draft_repair import REPAIR_LINES, TRAVEL_LINES
 from storygame.runtime.draft_request import ALWAYS_LINES, CONDITIONAL_LINES, TRIGGERS
 from storygame.runtime.draft_turn import run_draft_line
 from tests.test_draft_turn import payload, reply, state_for
@@ -91,6 +91,8 @@ def test_near_miss_hint_sent_and_recorded():
 def test_every_repair_line_has_a_trigger():
     assert set(TRIGGERS) == {trigger for trigger, _line in CONDITIONAL_LINES}
     assert all(line in {candidate for _trigger, candidate in CONDITIONAL_LINES} for line in REPAIR_LINES)
+    assert all(trigger for trigger, _line in TRAVEL_LINES)
+    assert all(line for _trigger, line in TRAVEL_LINES)
     assert all(
         line in ALWAYS_LINES or any(line == candidate for _trigger, candidate in CONDITIONAL_LINES)
         for line in ALWAYS_LINES

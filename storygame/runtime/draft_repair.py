@@ -5,10 +5,23 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
 
+from storygame.runtime.draft_fallback import bearing_name, bearing_thing
+from storygame.runtime.draft_names import bind_name
+from storygame.runtime.engine_text import protagonist_name
+from storygame.runtime.world_model import world_for
+
 MAX_LINE_CALLS = 4
 REPAIR_LINES = (
     "Return the whole reply again, with the listed problems fixed.",
     "Keep every part that is not listed as a problem.",
+)
+TRAVEL_UNREACHABLE = "{mover} cannot get to {place} from here now. Show the attempt."
+TRAVEL_SHUT = "The way to {place} is shut."
+TRAVEL_THING = "Show one thing the player notices about {thing}."
+TRAVEL_LINES = (
+    ("travel_unreachable", TRAVEL_UNREACHABLE),
+    ("travel_shut", TRAVEL_SHUT),
+    ("travel_thing", TRAVEL_THING),
 )
 
 _REASONS = {
@@ -57,15 +70,93 @@ def reason_for(step: int, code: str) -> str:
         raise KeyError(code) from None
 
 
+def _sent_goal_ids(records, scene: str) -> set[str]:
+    used = set()
+    for record in records:
+        if record.scene != scene or record.line_restored:
+            continue
+        if record.stop is not None and record.stop != "piece_failure":
+            continue
+        used.update(cue.entity_id for cue in record.cues if cue.kind == "goal" and cue.entity_id is not None)
+    return used
+
+
+def _travel_mover(state, change: Mapping) -> str:
+    world = world_for(state.package, state.facts)
+    binding = bind_name(state, str(change.get("thing", "")))
+    thing_id = binding.entity_id
+    protagonist_id = state.package.world.protagonist_id
+    if thing_id == protagonist_id or protagonist_id in world.carried_characters(thing_id):
+        return protagonist_name(state.package)
+    name = bearing_name(state, thing_id)
+    return name[:1].upper() + name[1:]
+
+
+def travel_repair_lines(
+    state,
+    first_reply: Mapping,
+    refusals: Sequence[Mapping],
+    *,
+    offered_ids: Sequence[str],
+    earlier=(),
+    record=None,
+) -> list[str]:
+    records = (*earlier, *((record,) if record is not None else ()))
+    used = _sent_goal_ids(records, state.current_scene_id)
+    thing_id = bearing_thing(state, offered_ids, exclude=used)
+    thing_line = None if thing_id is None else TRAVEL_THING.format(thing=bearing_name(state, thing_id))
+    lines = []
+    changes = first_reply.get("changes", ())
+    for refusal in refusals:
+        code = refusal.get("code")
+        for field in refusal.get("fields", ()) or ():
+            parts = str(field).split(".")
+            if len(parts) < 2 or parts[0] != "changes" or not parts[1].isdigit():
+                continue
+            index = int(parts[1])
+            if index >= len(changes):
+                continue
+            change = changes[index]
+            if code in {"place_unreachable", "way_shut"}:
+                place = str(change.get("to", "")).strip()
+                if code == "place_unreachable":
+                    lines.append(TRAVEL_UNREACHABLE.format(mover=_travel_mover(state, change), place=place))
+                else:
+                    lines.append(TRAVEL_SHUT.format(place=place))
+                if thing_line is not None:
+                    lines.append(thing_line)
+            elif code == "name_not_available" and change.get("op") == "move" and field == f"changes.{index}.to":
+                if thing_line is not None:
+                    lines.append(thing_line)
+    return lines
+
+
 def repair_payload(
     first_payload: Mapping,
     *,
     previous_reply: str,
     refusals: Sequence[Mapping],
     near_miss: Sequence[str] = (),
+    state=None,
+    first_reply: Mapping | None = None,
+    offered_ids: Sequence[str] = (),
+    earlier=(),
+    record=None,
 ) -> dict:
     payload = deepcopy(dict(first_payload))
-    payload["instructions"] = [*payload["instructions"], *REPAIR_LINES, *near_miss]
+    travel = (
+        travel_repair_lines(
+            state,
+            first_reply or {},
+            refusals,
+            offered_ids=offered_ids,
+            earlier=earlier,
+            record=record,
+        )
+        if state is not None
+        else []
+    )
+    payload["instructions"] = [*payload["instructions"], *REPAIR_LINES, *near_miss, *travel]
     problems = []
     for refusal in refusals:
         code = refusal["code"]

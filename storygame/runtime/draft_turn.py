@@ -937,6 +937,11 @@ def run_draft_line(
         previous_reply=record.raw_replies[0] if record.raw_replies else "",
         refusals=[refusal.model_dump(mode="json") for refusal in record.refusals],
         near_miss=near_lines,
+        state=prepared["state"],
+        first_reply=record.parsed_reply,
+        offered_ids=tuple(record.offered.values()),
+        earlier=earlier,
+        record=record,
     )
     if record.review is not None and review_request is not None:
         fact_text = {item["handle"]: item["text"] for item in review_request.payload.get("facts", ())}
