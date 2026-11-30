@@ -55,3 +55,18 @@ your choice. For the budget, you're free to move the cap to the limit needed to 
 | My three assumptions, in the design the owner said yes to | The rule covers everyone; if Kr takes the passenger seat, Br takes the driver's (not driving); a side the player picks is Kr's, else she is on the right |
 | Review | A companion's automatic follow needs no review: **approved** |
 | Cap | **6.0 million** (my reading of "finish Step 2": the seat rebuild, the request, TB, TB-s, E5, E9, E10b and TR2, estimated 0.72 to 1.34 million, at E4's 1.7 times overrun on the top). Used about 3.73 million, so **about 2.27 million left**. It does not cover step 3 or the live proofs. The twice-the-top-estimate stop stays |
+
+## In the truck means seated; push; finish Step 2 (owner, 2026-11-30)
+
+"1. Kristin can't be in the truck and not seated. Being in the truck means being seated in one of the
+seats. 2. Yes, fix. ... Put the laptop on the center console/armrest. Move the token cap as you need to.
+Push the work when complete, then finish Step 2."
+
+| Topic | Recorded as |
+|---|---|
+| In a vehicle | A rule of the world, for every character: [rulings](../outcome-prototype/contract.md#seat-rulings) |
+| Both faults | Fix |
+| Laptop | On a new center console (armrest) in the truck |
+| Push | Push the travel branch and open a pull request once the fix and laptop are done. No merge without the owner's word |
+| Finish Step 2 | **My reading:** the model request, TB, TB-s, E5, E9, E10b (E9 and E10b are now approved) and TR2 |
+| Cap | **6.5 million.** Used about 4.08 million, so about **2.42 million left** (remaining work 0.78 to 1.39 million, about 2.36 million at 1.7 times the top). **My reading of "move the token cap as you need to":** I record overruns and do not stop for them; I still stop for design questions or a fault in today's game I cannot fix |
