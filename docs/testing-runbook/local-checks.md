@@ -12,6 +12,17 @@ It skips manifest-recorded files at or above the 15-second threshold; `--also` r
 If the manifest is missing test files, refresh it with `uv run python scripts/regen_shard_durations.py --missing-only`.
 PR CI skips tests marked `nightly`; the nightly workflow runs them.
 
+### Timing new tests
+
+Any test over 10 seconds must be checked as a candidate for speeding up. Time each new test with one worker, since parallel runs inflate times:
+
+```bash
+TMPDIR=/tmp uv run pytest -q -n 0 --run-nightly --durations=0 --durations-min=10 PATH_OR_TEST_ID
+```
+
+Each listed line is a candidate. Report it, whether it can be sped up and how. A speed-up must not reduce what the test checks without the owner's yes.
+
+
 ```bash
 TMPDIR=/tmp uv run pytest -q -n auto                          # full suite without coverage, one worker per core
 TMPDIR=/tmp uv run pytest -q --run-nightly  # full suite including nightly end-to-end tests
