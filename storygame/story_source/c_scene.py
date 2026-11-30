@@ -135,6 +135,7 @@ def _metadata(scene: Mapping[str, Any], entity_kinds: Mapping[str, str]) -> Scen
         bridge_text=bridge_text,
         item_placements=item_placements,
         companions=tuple(scene.get("companions", ())),
+        wants=dict(scene.get("wants", {})),
         character_placements=character_placements,
         setting_facts=tuple(scene.get("setting", ())),
         prop_pool=tuple(scene.get("prop_pool", ())),

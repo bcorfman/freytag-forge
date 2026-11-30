@@ -742,3 +742,8 @@ order:
   - charles_abandoned_rebecca
   - detention_locations_secured
   - brandon_confession_available
+wants:
+  michelle: To reach the broadcast controls with proof that people outside will believe.
+  brandon: To hold security off long enough for the others to reach the controls.
+  rebecca: To talk the intruders into surrendering to her, so she can take back control.
+  charles: To stay in command and shut down anything that threatens that.

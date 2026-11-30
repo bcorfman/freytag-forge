@@ -27,6 +27,7 @@ PHASE_BOUNDS = {
 _PRESSURE = "Make one person or the clock act now."
 _PRESSURE_PERSON = "This time use {name}."
 _PRESSURE_CLOCK = "This time use the clock."
+_PRESSURE_WANTS = "What {name} wants: {wants}"
 _PRESSURE_TEXT = "What presses now: {pressure}"
 _GOAL = "Show the player one concrete thing here that bears on the goal."
 _GOAL_THING = "That thing is {name}."
@@ -39,6 +40,7 @@ CUE_LINES = (
     ("pressure", _PRESSURE),
     ("pressure_person", _PRESSURE_PERSON),
     ("pressure_clock", _PRESSURE_CLOCK),
+    ("pressure_wants", _PRESSURE_WANTS),
     ("pressure_text", _PRESSURE_TEXT),
     ("goal", _GOAL),
     ("goal_thing", _GOAL_THING),
@@ -165,12 +167,19 @@ def choose_cue(
 
 
 def cue_lines(
-    cue: dict, *, name: str | None = None, pressure: str | None = None, points_to: str | None = None
+    cue: dict,
+    *,
+    name: str | None = None,
+    pressure: str | None = None,
+    points_to: str | None = None,
+    wants: str | None = None,
 ) -> list[str]:
     kind = cue["kind"]
     if kind == "pressure":
         lines = [_PRESSURE]
         lines.append((_PRESSURE_PERSON if cue.get("entity_id") is not None else _PRESSURE_CLOCK).format(name=name))
+        if cue.get("entity_id") is not None and wants is not None:
+            lines.append(_PRESSURE_WANTS.format(name=name, wants=wants))
         if cue.get("entity_id") is None and pressure is not None:
             lines.append(_PRESSURE_TEXT.format(pressure=pressure))
         return lines

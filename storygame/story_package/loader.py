@@ -851,6 +851,7 @@ def _validate(package: StoryPackage) -> None:
                 raise StoryPackageError(f"entity '{entity.id}' has an unknown fallback")
     if package.protagonist_id not in {entity.id for entity in package.world.npcs}:
         raise StoryPackageError("protagonist_id must name an NPC")
+    npc_ids = {npc.id for npc in package.world.npcs}
     for scene in package.scenes:
         invalid_placements = set(scene.metadata.item_placements) - set(scene.metadata.item_ids)
         if invalid_placements:
@@ -877,6 +878,19 @@ def _validate(package: StoryPackage) -> None:
             unknown.add(scene.metadata.location_id)
         if unknown:
             raise StoryPackageError(f"scene {scene.metadata.scene_id} references unknown entities: {sorted(unknown)}")
+        want_ids = set(scene.metadata.wants)
+        invalid_want_participants = want_ids - set(scene.metadata.participant_ids)
+        if invalid_want_participants:
+            raise StoryPackageError(
+                f"scene {scene.metadata.scene_id} wants must name participants: {sorted(invalid_want_participants)}"
+            )
+        invalid_want_npcs = want_ids - npc_ids
+        if invalid_want_npcs:
+            raise StoryPackageError(
+                f"scene {scene.metadata.scene_id} wants must name NPCs: {sorted(invalid_want_npcs)}"
+            )
+        if package.protagonist_id in want_ids:
+            raise StoryPackageError(f"scene {scene.metadata.scene_id} protagonist cannot have a wants entry")
     transition_ids = set()
     outgoing: dict[str, list[str]] = {scene_id: [] for scene_id in scenes}
     asserted_true_facts = {

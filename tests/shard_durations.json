@@ -436,6 +436,7 @@
     "tests/test_scene_relative_pacing.py": 3.46,
     "tests/test_scene_roleplay_contract.py": 3.48,
     "tests/test_scene_runtime_phase2.py": 0.2,
+    "tests/test_scene_wants.py": 1.99,
     "tests/test_scene_vocabulary_isolation.py": 0.06,
     "tests/test_scoped_alias_recall.py": 0.09,
     "tests/test_scoped_aliases.py": 0.11,
