@@ -41,7 +41,7 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 **Updated 2026-11-29.** [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (E4, the actor-naming fix, present-tense text) passed its checks; **merge waits for the owner's word.** Travel TW and TR1 are done on local branch `draft-turn-travel`, stacked on it, not pushed ([record](new-game-plan/travel-rounds-39-42.md)).
 
-**Stopped to report:** TW passed twice its top estimate. Waiting on the owner: confirm the [seat rule](outcome-prototype/contract.md#travel-rulings), which replaces part of the approved design.
+**The built [seat rule](outcome-prototype/contract.md#travel-rulings) is wrong** (owner, 2026-11-29: "companions cannot occupy the same seat position as Kristin": Br takes the passenger seat, or the other side of the bench). The restated design waits for the owner's yes. Do not push `draft-turn-travel` before it is fixed.
 
 **Next, in order** (approved; [answers and cap](new-game-plan/owner-after-e4.md)): the model's request (with TR1's PLACES list), TB, TB-s, then E5. TR2 follows E9 and E10b, which are not approved to start.
 
