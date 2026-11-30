@@ -12,6 +12,7 @@ from storygame.runtime.command_split import split_command
 from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal, TurnProposal
 from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
 from storygame.runtime.draft_changes import apply_changes
+from storygame.runtime.draft_cue_wiring import build_draft_cue, tentpole_for
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_near_miss import near_miss_entity, near_miss_lines
@@ -106,6 +107,7 @@ def _base_record(
         "line_restored": True,
         "quiet_count": quiet_count(earlier, state.current_scene_id),
         "stall_count": stall_count(earlier, state.current_scene_id),
+        "cues": [],
         "_baseline": baseline,
     }
 
@@ -354,9 +356,18 @@ def _run_draft_line_once(
             ),
             handles,
         )
+        cue, cue_lines = build_draft_cue(setup_state, tuple(earlier), setup_engine.last_projection)
+        if cue is not None:
+            request = DraftRequest(
+                request.kind,
+                request.piece,
+                {**request.payload, "instructions": [*request.payload["instructions"], *cue_lines]},
+                request.handles,
+            )
         base = _base_record(setup_state, line_index=line_index, command=piece, turn_before=turn_before, earlier=earlier)
         base["_fallback_state"] = state
         base["offered"] = dict(handles)
+        base["cues"] = [cue] if cue is not None else []
         _prepared = {
             "piece": piece,
             "state": setup_state,
@@ -377,6 +388,7 @@ def _run_draft_line_once(
     engine = RuntimeEngine(starting, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
     engine.last_projection = _prepared["projection"]
     if _call_limit:
+        base["cues"] = []
         record = _finish_refusal(
             base,
             stop="piece_failure",
@@ -751,6 +763,10 @@ def _run_draft_line_once(
         facts_removed=[
             fact.model_dump(mode="json") for fact in sorted(_facts(state) - after_facts, key=lambda item: item.key)
         ],
+        tentpole_fired=tentpole_for(
+            starting.package,
+            [fact.model_dump(mode="json") for fact in sorted(after_facts - _facts(state), key=lambda item: item.key)],
+        ),
         pressure_event=starting.last_turn_delivery.complication_text is not None,
         pressure_source="authored_beat" if starting.last_turn_delivery.complication_text is not None else None,
         transition_cause="timer"
@@ -994,6 +1010,7 @@ def run_draft_line(
                         "repair_dropped": [],
                         "flattened": False,
                     },
+                    **({"cues": [*record.cues, near_cue]} if near_cue is not None else {}),
                 },
             )
             return DraftLineResult(denied.text, (denied,))

@@ -183,6 +183,7 @@
     "tests/test_disclosure_matrix.py": 0.02,
     "tests/test_discovery_continuity.py": 2.42,
     "tests/test_door_ask_player_cap.py": 0.42,
+    "tests/test_draft_cues.py": 1.24,
     "tests/test_draft_names.py": 0.66,
     "tests/test_draft_review.py": 1.60,
     "tests/test_draft_discovery.py": 1.41,
