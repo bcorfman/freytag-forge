@@ -8,21 +8,21 @@ The model should be allowed to invent people, things and developments. Once acce
 
 ## Progress
 
-**About 30% of the 32 test steps** (updated 2026-11-29). Update this section after each completed and tested feature.
+**About 31% of the 32 test steps** (updated 2026-11-29). Update this section after each completed and tested feature.
 
 How it is counted: one step is one piece of the [test-first ladder](outcome-prototype/tdd.md), proven by its own tests. All steps count equally, so this is not a share of the effort or the budget. Partial credit is a judgment. A round that is running or failed adds nothing.
 
 | Test steps | Fully proven | Partly done |
 |---|---|---|
 | World (W1–W10) | 5 of 10: W1–W4, W9 | W8 |
-| Game engine (E0–E15) | 3 of 16: E0–E2 | E3 (all but the "Do you mean…?" stop), E10 (counters only), E14 (first slice) |
+| Game engine (E0–E15) | 4 of 16: E0–E3 | E10 (counters only), E14 (first slice) |
 | Live model (M1–M6) | 0 of 6 | none |
-| **Total** | **8 of 32 (25%)** | **about 30% with partial credit** |
+| **Total** | **9 of 32 (28%)** | **about 31% with partial credit** |
 
 | Stage ([section 6](new-game-plan/implementation-path.md#6-bounded-implementation-path)) | Status |
 |---|---|
 | 1. Freeze the contract; 1b. First code | done |
-| **2. Mechanical bridge (current)** | **about 70%.** Left: E3's "Do you mean…?" stop (task 3b-ii), E4, E5, E9, E10's cue choice |
+| **2. Mechanical bridge (current)** | **about 75%.** Left: E4, E5, E9, E10's cue choice |
 | 3. Persistent creativity | step not started |
 | 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
 | 5. Evaluate once | not started |
@@ -39,14 +39,14 @@ Not covered by any approved step: travel in the new turn ([designed](outcome-pro
 
 ## Resume here
 
-**Updated 2026-11-29.** Rounds 27 and 27b are done on local branch `draft-turn-round27`: full suite 5933 passed, 26 skipped. Stopped here for the owner. `main` has everything up to PR #848.
+**Updated 2026-11-29.** E3 is done. Rounds 27 and 27b are in `main` (PR #849, staging deployed). Round 28 is PR #850 (owner: merge once tests pass, then stop); full suite 5944 passed, 26 skipped. Once it is merged, start new work on a new branch from `main`.
 
-1. **Round 27 is done** (with 27b): the game opens containers for the player ([record](new-game-plan/e3-rounds-22-26.md)). It is on local branch `draft-turn-round27`, not pushed or merged. **Round 28** (the "Do you mean…?" stop, 50 to 100k) is next; it would run past my E3 stop, so it waits for the owner's yes.
+1. **Next: E4** (fixed refusal), not started; waits for the owner's yes. Estimate **80 to 140k**, which includes first tidying round 28's two untidy spots, since E4 builds on both ([record](new-game-plan/e3-rounds-22-26.md)).
 2. [travel.md](outcome-prototype/travel.md) was updated by Opus with the owner's answers. **I have not reviewed that update**, and its steps are not approved. One owner question is open: two story-text edits (present tense; place-aware 1A beats).
 3. Slow tests: **done** on the owner's decisions. The audit test and one free-gates test stay over 10 s ([record](new-game-plan/slow-tests.md)). Rounds 33 and 34 are in `main` (PR #848).
 4. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-Used: about **2.80 million** Codex tokens; by my reading of "raise to 2M", about **1.09 million** left.
+Used: about **2.89 million** Codex tokens; by my reading of "raise to 2M", about **1.01 million** left.
 
 **Open:** travel is refused (`travel_not_built`) and no rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9.
 
@@ -76,7 +76,7 @@ Used: about **2.80 million** Codex tokens; by my reading of "raise to 2M", about
 - [Budget stop and owner decisions, 2026-11-28](new-game-plan/decisions-2026-11-28-budget.md): read this when checking what the owner approved for budget and story work.
 - [Rounds 15 to 18](new-game-plan/rounds-15-18.md): read this when checking P1, P2 or the E3 prerequisites.
 - [E3 stop and the cap after it](new-game-plan/e3-stop.md): read this when checking rounds 19 to 21 or the scorer state reader.
-- [E3 rounds 22 to 26b](new-game-plan/e3-rounds-22-26.md): read this when building round 28 (E3 task 3b) or checking how containers open.
+- [E3 rounds 22 to 26b](new-game-plan/e3-rounds-22-26.md): read this when checking how containers open or how the clarification stop works.
 - [Test cleanup, speed and travel findings](new-game-plan/cleanup-speed-travel.md): read this when working on test cleanup, slow tests or travel.
 - [Owner answers after the speed and travel report](new-game-plan/owner-after-speed-travel.md): read this when checking travel answers, the push or the latest budget words.
 - [Step 2: approvals and finished work](new-game-plan/step2-approvals.md): read this when checking the 2026-11-28 rulings, or reusing the audit grader.

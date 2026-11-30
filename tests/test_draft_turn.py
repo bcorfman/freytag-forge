@@ -8,6 +8,7 @@ import pytest
 from factory.draft_fake_model import FakeModel
 from storygame.runtime import draft_turn
 from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState, RuntimeStateError
 from storygame.runtime.world_model import world_for
@@ -618,7 +619,6 @@ def test_t01_end_to_end_scores_and_publishes():
 @pytest.mark.parametrize(
     ("field", "step", "code"),
     [
-        ("clarify", 5, "clarification_not_built"),
         ("additions", 7, "additions_not_built"),
         ("commitments", 7, "commitments_not_built"),
     ],
@@ -811,3 +811,190 @@ def test_publishing_keeps_the_loaded_story_object():
     assert result.records[0].outcome == "committed"
     assert state.package is package
     assert state.turn_index == 1
+
+
+def _clarify_result(state, names, *, attempt=None, changes=()):
+    before = payload(state)
+    fake = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    "The draft prose.",
+                    clarify=list(names),
+                    attempt=attempt or {"about": [], "relocates": []},
+                    changes=list(changes),
+                ),
+            }
+        ]
+    )
+    return before, run_draft_line(state, "Do that.", fake)
+
+
+def _add_shared(state, entries, *, shared=None):
+    for entity_id, shown_name, kind in entries:
+        state.facts.assert_fact(Fact(predicate="wk_kind", subject=entity_id, value=kind))
+        state.facts.assert_fact(Fact(predicate="wk_name", subject=entity_id, value=shown_name))
+        if shared is not None and shown_name != shared:
+            state.facts.assert_fact(Fact(predicate="wk_alias", subject=entity_id, value=shared))
+        assert world_for(state.package, state.facts).place(entity_id, "kitchen").ok
+
+
+def test_clarify_publishes_the_engine_question():
+    state = state_for()
+    before, result = _clarify_result(state, ["drawer", "back door"])
+    record = result.records[0]
+    assert result.published == "Do you mean the drawer or the back door?"
+    assert record.stop == "clarification"
+    assert record.turn_after == record.turn_before
+    assert payload(state) == before
+
+
+def test_clarify_question_uses_engine_names_not_reply_strings():
+    state = state_for()
+    before, result = _clarify_result(state, ["tea mug", "deadbolt"])
+    record = result.records[0]
+    assert result.published == "Do you mean the mug of tea or the back door deadbolt?"
+    assert record.stop == "clarification"
+    assert record.turn_after == record.turn_before
+    assert payload(state) == before
+
+
+def test_clarify_with_an_unknown_name_goes_to_repair():
+    state = state_for()
+    before, result = _clarify_result(state, ["drawer", "not a thing"])
+    assert result.published == ""
+    assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
+        {"step": 5, "code": "name_not_available", "fields": ["clarify.1"]}
+    ]
+    assert payload(state) == before
+
+
+def test_clarify_naming_one_thing_twice_goes_to_repair():
+    state = state_for()
+    before, result = _clarify_result(state, ["mug of tea", "tea mug"])
+    assert result.published == ""
+    assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
+        {"step": 5, "code": "clarify_invalid", "fields": ["clarify"]}
+    ]
+    assert payload(state) == before
+
+
+def test_clarify_stops_before_the_rest_of_the_draft():
+    state = state_for()
+    before, result = _clarify_result(
+        state, ["drawer", "back door"], changes=[{"op": "state", "thing": "drawer", "value": "open", "by": "Kristin"}]
+    )
+    record = result.records[0]
+    assert result.published == "Do you mean the drawer or the back door?"
+    assert record.stop == "clarification"
+    assert record.turn_after == record.turn_before
+    assert record.changes == []
+    assert payload(state) == before
+
+
+def test_a_shared_thing_name_asks_which_one():
+    state = state_for()
+    _add_shared(state, [("created_z", "zebra", "thing"), ("created_a", "apple", "thing")], shared="same thing")
+    before, result = _clarify_result(
+        state, [], changes=[{"op": "move", "thing": "same thing", "to": "Kristin", "by": "Kristin"}]
+    )
+    record = result.records[0]
+    assert result.published == "Do you mean the apple or the zebra?"
+    assert record.stop == "clarification"
+    assert record.turn_after == record.turn_before
+    assert payload(state) == before
+
+
+def test_a_shared_thing_name_after_an_opening_discards_it():
+    state = state_for()
+    assert world_for(state.package, state.facts).place("michelle_phone", "michelle_drawer")
+    _add_shared(state, [("created_z", "zebra", "thing"), ("created_a", "apple", "thing")], shared="same thing")
+    before, result = _clarify_result(
+        state,
+        [],
+        changes=[
+            {"op": "move", "thing": "Michelle's phone", "to": "Kristin", "by": "Kristin"},
+            {"op": "move", "thing": "same thing", "to": "Kristin", "by": "Kristin"},
+        ],
+    )
+    record = result.records[0]
+    assert result.published == "Do you mean the apple or the zebra?"
+    assert record.stop == "clarification"
+    assert record.turn_after == record.turn_before
+    assert record.changes == []
+    assert payload(state) == before
+
+
+def test_things_with_the_same_shown_name_go_to_repair():
+    state = state_for()
+    _add_shared(state, [("created_a", "same thing", "thing"), ("created_b", "same thing", "thing")])
+    before, result = _clarify_result(
+        state, [], changes=[{"op": "move", "thing": "same thing", "to": "Kristin", "by": "Kristin"}]
+    )
+    assert result.published == ""
+    assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
+        {"step": 7, "code": "name_not_available", "fields": ["changes.0.thing"]}
+    ]
+    assert payload(state) == before
+
+
+def test_a_shared_destination_asks_when_the_attempt_is_about_it():
+    state = state_for()
+    _add_shared(state, [("bowl_a", "alpha bowl", "container"), ("bowl_z", "zeta bowl", "container")], shared="bowl")
+    before, result = _clarify_result(
+        state,
+        [],
+        attempt={"about": ["bowl"], "relocates": []},
+        changes=[{"op": "move", "thing": "Michelle's phone", "to": "bowl", "by": "Kristin"}],
+    )
+    record = result.records[0]
+    assert result.published == "Do you mean the alpha bowl or the zeta bowl?"
+    assert record.stop == "clarification"
+    assert record.turn_after == record.turn_before
+    assert payload(state) == before
+
+
+def test_a_shared_destination_asks_when_the_attempt_relocates_it():
+    state = state_for()
+    _add_shared(state, [("bowl_a", "alpha bowl", "container"), ("bowl_z", "zeta bowl", "container")], shared="bowl")
+    before, result = _clarify_result(
+        state,
+        [],
+        attempt={"about": [], "relocates": ["bowl"]},
+        changes=[{"op": "move", "thing": "Michelle's phone", "to": "bowl", "by": "Kristin"}],
+    )
+    record = result.records[0]
+    assert result.published == "Do you mean the alpha bowl or the zeta bowl?"
+    assert record.stop == "clarification"
+    assert record.turn_after == record.turn_before
+    assert payload(state) == before
+
+
+def test_a_shared_destination_the_attempt_does_not_name_goes_to_repair():
+    state = state_for()
+    _add_shared(state, [("bowl_a", "alpha bowl", "container"), ("bowl_z", "zeta bowl", "container")], shared="bowl")
+    before, result = _clarify_result(
+        state, [], changes=[{"op": "move", "thing": "Michelle's phone", "to": "bowl", "by": "Kristin"}]
+    )
+    assert result.published == ""
+    assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
+        {"step": 7, "code": "name_not_available", "fields": ["changes.0.to"]}
+    ]
+    assert payload(state) == before
+
+
+def test_a_shared_actor_goes_to_repair():
+    state = state_for()
+    _add_shared(
+        state, [("actor_a", "alpha actor", "character"), ("actor_z", "zeta actor", "character")], shared="actor"
+    )
+    before, result = _clarify_result(
+        state, [], changes=[{"op": "move", "thing": "Michelle's phone", "to": "Kristin", "by": "actor"}]
+    )
+    assert result.published == ""
+    assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
+        {"step": 7, "code": "name_not_available", "fields": ["changes.0.by"]}
+    ]
+    assert payload(state) == before

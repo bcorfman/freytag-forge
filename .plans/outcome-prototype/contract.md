@@ -412,6 +412,17 @@ probe or from the frozen examples).
 | A `status` change by the player character that needs a container opened | Nothing is opened; refused as `container_closed`, as for anyone else |
 | Do engine-added openings count after the changes? | Yes. They are changes: the dependency review check and the pacing progress rules read them like any other |
 
+**While building 3b-ii, the clarification** (2026-11-29, mine, before launch; why: the E3 rulings give no codes or order, and one case could print the same name twice).
+
+| Question | Ruling |
+|---|---|
+| Two `clarify` entries that are different things with one shown name | Repair: the question could not tell them apart |
+| Codes | Every unbound or shared `clarify` entry is listed in one refusal, `name_not_available`, fields `clarify.N`. One thing named twice, or two with one shown name, is `clarify_invalid`, field `clarify` |
+| Order of the names | A `clarify` question keeps the reply's order. A question raised by `changes` orders by shown name |
+| Within one change | Names bind in the order `thing`, `to`, `by`, and the first problem decides. Across changes, the first change with a problem decides |
+| "Shown names all differ" | Compared without regard to case. If any two candidates share one, repair |
+| The record of a clarification stop | `text` is the published question; `line_restored` is false; no changes or fact differences |
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
