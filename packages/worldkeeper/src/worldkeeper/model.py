@@ -711,6 +711,16 @@ class World(IncidentalWorldMixin):
             if candidate.seat_for == entity_id and self.is_visible(candidate.id)
         )
 
+    def vehicle_seats(self, vehicle_id):
+        """Return visible enterable supporter seats inside a vehicle."""
+        return tuple(
+            sorted(
+                entity_id
+                for entity_id in self.descendants(vehicle_id)
+                if self.is_visible(entity_id) and self._is_seat(entity_id)
+            )
+        )
+
     def name(self, entity_id):
         """Return an entity name, or empty text for an unknown ID."""
         entity = self._entity(entity_id)

@@ -1330,15 +1330,12 @@ class ItemFactsProvider(CloudflareTurnProvider):
         place = value["place"].strip()
         vehicle_id = None
         if entity_id == self.state.package.world.protagonist_id:
-            if world.is_a(place_parent, "vehicle"):
-                vehicle_id = place_parent
-            else:
-                seat_for = world.declared_seat_of(place_parent)
-                if seat_for and world.is_a(seat_for, "vehicle"):
-                    vehicle_id = seat_for
+            vehicle_id = place_parent if world.is_a(place_parent, "vehicle") else world.vehicle_aboard(place_parent)
             current_parent = world.parent(entity_id)
-            current_parent_seat_for = world.declared_seat_of(current_parent)
-            already_aboard = current_parent == vehicle_id or (current_parent_seat_for == vehicle_id)
+            current_vehicle = (
+                current_parent if world.is_a(current_parent, "vehicle") else world.vehicle_aboard(entity_id)
+            )
+            already_aboard = current_vehicle == vehicle_id
             if vehicle_id and not already_aboard:
                 area = world.area(vehicle_id)
                 issues.append(
@@ -1349,7 +1346,7 @@ class ItemFactsProvider(CloudflareTurnProvider):
                     return
                 place_parent = area
         if entity_id == self.state.package.world.protagonist_id and world.is_a(place_parent, "vehicle"):
-            visible_seats = sorted(world.seats(place_parent))
+            visible_seats = world.vehicle_seats(place_parent)
             if visible_seats:
                 place_parent = visible_seats[0]
         under = value.get("under") is True
@@ -1362,6 +1359,14 @@ class ItemFactsProvider(CloudflareTurnProvider):
         current_relation = world.relation(entity_id)
         if current_parent == place_parent and (current_relation == "under") == under:
             return
+        if not under and not world.has_room(place_parent, entity_id):
+            destination = world.seat_destination(entity_id, place_parent)
+            if destination != place_parent:
+                issues.append(
+                    f"item_facts for {name!r} requested {world.name(place_parent)!r}, but that seat was taken; "
+                    f"landed in {world.name(destination)!r}"
+                )
+                place_parent = destination
         result = world.move(entity_id, place_parent, under=under)
         if (
             not result.ok

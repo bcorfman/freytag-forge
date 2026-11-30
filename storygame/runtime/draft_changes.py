@@ -109,6 +109,22 @@ def _apply_one(
                 code = "way_shut" if to in shut else "place_unreachable"
                 return _ApplyOneResult(refusal=_refusal(7, code, [f"changes.{index}"]))
 
+    if change.op == "move" and not change.under:
+        positions = world.seat_positions(to)
+        if not world.has_room(to, thing):
+            return _ApplyOneResult(refusal=_refusal(7, "seat_taken", [f"changes.{index}"]))
+        if change.side is not None:
+            occupant = next(
+                (
+                    candidate
+                    for candidate in world.entity_ids()
+                    if world.parent(candidate) == to and world.seat_side(candidate) == change.side
+                ),
+                None,
+            )
+            if change.side not in positions or (occupant is not None and occupant != thing):
+                return _ApplyOneResult(refusal=_refusal(7, "seat_taken", [f"changes.{index}"]))
+
     targets = (thing,) if travel else ((thing, to) if to is not None else (thing,))
     if change.op == "move":
         openings = (
@@ -152,7 +168,7 @@ def _apply_one(
             companion: (world.parent(companion), world.relation(companion)) for companion in companions
         }
         old_area = world.area(thing)
-        result = world.move(thing, to, under=bool(change.under), by=by, leave=leave_ids)
+        result = world.move(thing, to, under=bool(change.under), by=by, leave=leave_ids, side=change.side)
         if not result.ok:
             if world.fixed_in_view(thing, state.package.world.protagonist_id, fixed_ids):
                 return _ApplyOneResult(fixed_thing=thing, fixed_actor=by)
