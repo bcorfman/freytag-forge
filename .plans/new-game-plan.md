@@ -48,9 +48,9 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW, TR1, TB a
 
 **The request now sends [only what a turn needs](new-game-plan/instruction-trimming.md)** (built).
 
-**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB and TB-s are [done](new-game-plan/travel-tb-round-49.md); **E5** is built ([E5a and E5b](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs), [rulings](outcome-prototype/contract.md#e5-rulings)). E9 is built ([rulings](outcome-prototype/contract.md#e9-rulings)). E10b is built ([rulings](outcome-prototype/contract.md#e10b-rulings)). **Now NPC wants**, then TR2.
+**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB and TB-s are [done](new-game-plan/travel-tb-round-49.md); **E5** is built ([E5a and E5b](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs), [rulings](outcome-prototype/contract.md#e5-rulings)). E9 is built ([rulings](outcome-prototype/contract.md#e9-rulings)). E10b is built ([rulings](outcome-prototype/contract.md#e10b-rulings)). NPC wants are written and sent. **Now TR2**, the last piece.
 
-Used: about **6.99 million** Codex tokens (E5b 337k, E9 658k, E10b 284k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **7.10 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** scene-only short names ("armrest", "bench", "chair") do not bind in the new path (they are read only to choose what the request sends). A change that needs review or a warning is refused until E7. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
