@@ -2,8 +2,8 @@
 
 Part of [the new game plan](../new-game-plan.md). 2026-11-30. The owner agreed to step 3 in this order
 ("Yes I want to go ahead with your plan"): the retry rebuild first with no change in behaviour, then the
-short names. TS can be approved later, as long as it is done before players move over. **No building
-yet:** the owner's answers on limits, merging and story data come first.
+short names. TS can be approved later, as long as it is done before players move over. Limits, merging
+and story data: [owner's answers](owner-start-step3.md).
 
 ## Order and estimates
 
