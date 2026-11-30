@@ -60,7 +60,8 @@ def assert_refused_piece(setup, changes, expected):
 
     assert len(result.records) == 1
     record = result.records[0]
-    assert result.published == ""
+    assert result.published == record.text
+    assert result.published.startswith("That did not work.")
     assert record.stop == "piece_failure"
     assert record.outcome == "rejected"
     assert [refusal.model_dump(mode="json") for refusal in record.refusals] == expected
@@ -432,7 +433,7 @@ def test_engine_does_not_open_for_a_status_change():
         ),
     )
     assert [refusal.code for refusal in result.records[0].refusals] == ["container_closed"]
-    assert result.published == ""
+    assert result.published == result.records[0].text
     assert world_for(state.package, state.facts).axis_values("michelle_drawer")["open"] == "closed"
 
 
@@ -634,7 +635,7 @@ def test_unbuilt_reply_fields_fail_without_mutating(field, step, code):
     }
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(**{field: values[field]})}])
     result = run_draft_line(state, "Examine the back door.", fake)
-    assert result.published == ""
+    assert result.published == result.records[0].text
     assert result.records[0].stop == "piece_failure"
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
         {"step": step, "code": code, "fields": [field]}
@@ -651,7 +652,7 @@ def test_bad_json_reply_is_not_accepted():
 
     assert len(result.records) == 1
     record = result.records[0]
-    assert result.published == ""
+    assert result.published == record.text
     assert record.stop == "piece_failure"
     assert record.outcome == "rejected"
     assert record.refusals[0].step == 4
@@ -673,7 +674,7 @@ def test_discovery_reply_is_not_accepted():
 
     assert len(result.records) == 1
     record = result.records[0]
-    assert result.published == ""
+    assert result.published == record.text
     assert record.stop == "piece_failure"
     assert record.outcome == "rejected"
     assert record.refusals[0].model_dump(mode="json") == {
@@ -728,7 +729,7 @@ def test_unsafe_hidden_prose_is_rejected():
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply("Michelle's memory card lies here.")}])
     result = run_draft_line(state, "Examine the back door.", fake)
     record = result.records[0]
-    assert result.published == "" and record.stop == "piece_failure"
+    assert result.published == record.text and record.stop == "piece_failure"
     assert record.refusals[0].step == 10
     assert payload(state) == before
 
@@ -867,7 +868,7 @@ def test_clarify_question_uses_engine_names_not_reply_strings():
 def test_clarify_with_an_unknown_name_goes_to_repair():
     state = state_for()
     before, result = _clarify_result(state, ["drawer", "not a thing"])
-    assert result.published == ""
+    assert result.published == result.records[0].text
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
         {"step": 5, "code": "name_not_available", "fields": ["clarify.1"]}
     ]
@@ -877,7 +878,7 @@ def test_clarify_with_an_unknown_name_goes_to_repair():
 def test_clarify_naming_one_thing_twice_goes_to_repair():
     state = state_for()
     before, result = _clarify_result(state, ["mug of tea", "tea mug"])
-    assert result.published == ""
+    assert result.published == result.records[0].text
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
         {"step": 5, "code": "clarify_invalid", "fields": ["clarify"]}
     ]
@@ -936,7 +937,7 @@ def test_things_with_the_same_shown_name_go_to_repair():
     before, result = _clarify_result(
         state, [], changes=[{"op": "move", "thing": "same thing", "to": "Kristin", "by": "Kristin"}]
     )
-    assert result.published == ""
+    assert result.published == result.records[0].text
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
         {"step": 7, "code": "name_not_available", "fields": ["changes.0.thing"]}
     ]
@@ -981,7 +982,7 @@ def test_a_shared_destination_the_attempt_does_not_name_goes_to_repair():
     before, result = _clarify_result(
         state, [], changes=[{"op": "move", "thing": "Michelle's phone", "to": "bowl", "by": "Kristin"}]
     )
-    assert result.published == ""
+    assert result.published == result.records[0].text
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
         {"step": 7, "code": "name_not_available", "fields": ["changes.0.to"]}
     ]
@@ -996,7 +997,7 @@ def test_a_shared_actor_goes_to_repair():
     before, result = _clarify_result(
         state, [], changes=[{"op": "move", "thing": "Michelle's phone", "to": "Kristin", "by": "actor"}]
     )
-    assert result.published == ""
+    assert result.published == result.records[0].text
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
         {"step": 7, "code": "name_not_available", "fields": ["changes.0.by"]}
     ]

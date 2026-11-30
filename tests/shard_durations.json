@@ -186,6 +186,7 @@
     "tests/test_draft_names.py": 0.66,
     "tests/test_draft_review.py": 1.60,
     "tests/test_draft_discovery.py": 1.41,
+    "tests/test_draft_fallback.py": 1.41,
     "tests/test_draft_pacing.py": 0.11,
     "tests/test_draft_request.py": 2.76,
     "tests/test_draft_record.py": 0.31,

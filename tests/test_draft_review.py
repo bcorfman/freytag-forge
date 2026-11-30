@@ -77,7 +77,8 @@ def test_denied_discovery_changes_nothing():
     )
     result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake)
 
-    assert result.published == ""
+    assert result.published == result.records[0].text
+    assert result.published.startswith("That did not work.")
     assert state.snapshot() == before
     assert [item.code for item in result.records[0].refusals] == ["discovery_denied"]
 
