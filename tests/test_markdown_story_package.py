@@ -300,7 +300,8 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
     assert package.scenes[0].metadata.item_placements == {
         "memory_card": ItemPlacement(parent="josephine_drawer", under=True),
         "josephine_phone": ItemPlacement(parent="kitchen", text="on the kitchen floor"),
-        "claire_laptop": ItemPlacement(parent="truck_passenger_seat", text="on the passenger seat of Claire's truck"),
+        "claire_laptop": ItemPlacement(parent="truck_center_console", text="on the center console of Claire's truck"),
+        "truck_center_console": ItemPlacement(parent="claire_truck"),
         "truck_driver_seat": ItemPlacement(parent="claire_truck"),
         "truck_passenger_seat": ItemPlacement(parent="claire_truck"),
         "claire_truck": ItemPlacement(parent="outside_house"),

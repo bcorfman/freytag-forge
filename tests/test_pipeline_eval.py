@@ -317,7 +317,6 @@ def test_pipeline_arm_save_load_and_second_command() -> None:
     expected_state = {
         "memory_card": "beneath_josephine_drawer",
         "claire_truck": "away",
-        "claire_laptop": "truck_passenger_seat",
     }
     assert all(observation.state == expected_state for observation in observations)
     assert all(observation.tokens == 7 for observation in observations)

@@ -65,3 +65,20 @@ def test_truck_operator_seat_first():
     assert world.parent("leader") == "operator_seat"
     assert world.move("companion", "truck").ok
     assert world.parent("companion") == "a_passenger_seat"
+
+
+def test_truck_story_effect_seats_a_character():
+    world = make_world()
+
+    applied = world.apply_effects([{"move": "leader", "parent": "truck"}])
+
+    assert applied[0].ok
+    assert world.parent("leader") == "operator_seat"
+
+    assert world.move("companion", "truck").ok
+    before = world.export_state()
+    refused = world.apply_effects([{"move": "other", "parent": "truck"}])
+
+    assert not refused[0].ok
+    assert world.export_state() == before
+    assert world.parent("other") == "room"
