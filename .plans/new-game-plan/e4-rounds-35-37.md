@@ -19,6 +19,13 @@ against 80 to 140k. **Used: about 3.18 million**, about **0.72 million left** by
 Final run: full suite 5965 passed, 26 skipped; Worldkeeper 276; frontend 206; authoring quality 91;
 ruff clean. The entry-snapshot check exits 0 with the same two carry-in lines as `main`.
 
+**For E8:** "Nothing else in that command was done" is decided from one reply only. E8 must also add it
+when later pieces are dropped (T14).
+
+After the record above, the suite with nightly-only tests (`--run-nightly`): 6117 passed, 34 skipped,
+4 expected failures. Old sentences remain only in saved run results, a past build script and test
+fixtures with their own copy.
+
 ## Story text
 
 Present tense in 8 openings (3C already was), 6 bridges (1A and 1C already were) and the conditional
