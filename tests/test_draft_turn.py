@@ -516,6 +516,7 @@ def test_opens_line_stays_first_through_a_handoff_fallback():
         line_index=15,
     )
     assert state.last_turn_delivery.handoff_staged
+    assert state.current_scene_id == "1B"
     assert result.published.startswith("Kristin opens the drawer. ")
     assert result.published.count("Kristin opens the drawer.") == 1
     assert "Draft prose." not in result.published
