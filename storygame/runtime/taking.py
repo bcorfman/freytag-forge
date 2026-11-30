@@ -5,7 +5,9 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from storygame.runtime.seating import _command_names_thing, _protagonist_name
+from storygame.runtime.engine_text import protagonist_name as _protagonist_name
+from storygame.runtime.engine_text import with_article as _with_article
+from storygame.runtime.seating import _command_names_thing
 
 
 @dataclass(frozen=True)
@@ -15,14 +17,6 @@ class TakingResult:
     asked: bool
     issues: tuple[str, ...]
     pickups: tuple[str, ...] = ()
-
-
-def _with_article(name: str) -> str:
-    if "'s " in name:
-        return name
-    if len(name) > 1 and name[0].isupper() and name[1].islower():
-        name = name[0].lower() + name[1:]
-    return f"the {name}"
 
 
 def take_before_put(

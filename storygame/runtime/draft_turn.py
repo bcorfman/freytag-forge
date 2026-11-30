@@ -15,6 +15,7 @@ from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progre
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.engine_text import fixed_article_name, protagonist_name
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.validation import ProposalValidationError
@@ -238,6 +239,18 @@ def run_draft_line(
     canonical_event_id = None
     if starting.staged_handoff_fact_ids:
         proposal, canonical_event_id = engine._prepare_handoff(proposal)
+    opening_segments = tuple(
+        NarrationSegment(
+            kind="narration",
+            text=(
+                f"{protagonist_name(starting.package)} opens "
+                f"{fixed_article_name(world_for(starting.package, starting.facts).name(change['thing']))}."
+            ),
+        )
+        for change in change_result.records
+        if change.get("engine_added")
+    )
+    proposal = ResolvedTurnProposal(segments=opening_segments + proposal.segments)
     starting.apply_proposal(proposal, canonical_event_ids=(canonical_event_id,) if canonical_event_id else ())
     finished = engine._complete_accepted_turn(
         proposal,
