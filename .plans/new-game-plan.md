@@ -41,11 +41,11 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 **Updated 2026-11-29.** [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (E4, the actor-naming fix, present-tense text) passed its checks; **merge waits for the owner's word.** Travel TW and TR1 are done on local branch `draft-turn-travel`, stacked on it, not pushed ([record](new-game-plan/travel-rounds-39-42.md)).
 
-**The built [seat rule](outcome-prototype/contract.md#travel-rulings) is wrong** (owner, 2026-11-29: "companions cannot occupy the same seat position as Kristin": Br takes the passenger seat, or the other side of the bench). The owner approved the [restated design](new-game-plan/owner-after-e4.md#seats-review-and-cap-owner-2026-11-29-later); it is being built. Do not push `draft-turn-travel` before it is fixed.
+**Seats are rebuilt to the owner's design (rounds 43 and 44), with two open faults in round 44** ([record](new-game-plan/seats-rounds-43-44.md)). **Waiting on the owner:** the fix passes the cost limit for this step. Do not push before it.
 
 **Next, in order** (approved; [answers and cap](new-game-plan/owner-after-e4.md)): the model's request (with TR1's PLACES list), TB, TB-s, then E5. TR2 follows E9 and E10b, which are not approved to start.
 
-Used: about **3.73 million** Codex tokens of a **6.0 million** cap, about **2.27 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **4.08 million** Codex tokens of a **6.0 million** cap, about **1.92 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** a change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
@@ -86,3 +86,4 @@ Used: about **3.73 million** Codex tokens of a **6.0 million** cap, about **2.27
 - [Review of the travel design](new-game-plan/travel-review.md): read this before approving or building any travel step.
 - [Owner answers after E4, and the new cap](new-game-plan/owner-after-e4.md): read this when checking what was approved after E4, or the budget.
 - [Travel TW and TR1, rounds 39 to 42b](new-game-plan/travel-rounds-39-42.md): read this when working on travel, companions or reachable places.
+- [One person per seat, rounds 43 and 44](new-game-plan/seats-rounds-43-44.md): read this when working on seats, boarding or bench sides.
