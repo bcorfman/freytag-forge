@@ -28,7 +28,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 5. Evaluate once | not started |
 | Moving players over | not started; needs a separate approval |
 
-Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 built; TB next, TR2 later) and building the model's request (not started). The new turn path is off for players.
+Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 built; TB next, TR2 later) and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). The new turn path is off for players.
 
 ## Rules for every session
 
@@ -39,13 +39,13 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 ## Resume here
 
-**Updated 2026-11-29.** [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (E4, the actor-naming fix, present-tense text) passed its checks; **merge waits for the owner's word.** Travel TW and TR1 are done on local branch `draft-turn-travel`, stacked on it, not pushed ([record](new-game-plan/travel-rounds-39-42.md)).
+**Updated 2026-11-30.** [PR #852](https://github.com/bcorfman/freytag-forge/pull/852) (travel TW and TR1, seats, center console) was merged on the owner's word into `draft-turn-e4`, **not `main`**. [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) now holds both, passed its checks, and **waits for the owner's word.**
 
-**Seat fix and center console are done** ([record](new-game-plan/seats-rounds-43-44.md)), pushed with travel TW and TR1 as [PR #852](https://github.com/bcorfman/freytag-forge/pull/852), stacked on #851. Both passed their checks; **no merge without the owner's word** (#851 first).
+**The model's request is built** ([record](new-game-plan/model-request-rounds-47.md)) on local branch `draft-turn-request`, stacked on `draft-turn-e4`, not pushed.
 
-**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): the model's request (with TR1's PLACES list; **current**), TB, TB-s, E5, E9, E10b, TR2.
+**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): **TB**, TB-s, E5, E9, E10b, TR2. Read first for E5: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12; [what is known](new-game-plan/step2-order-and-specs.md). E5 needs rulings before any brief.
 
-Used: about **4.77 million** Codex tokens of a **7.5 million** cap, about **2.73 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **5.01 million** Codex tokens of a **7.5 million** cap, about **2.49 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** scene-only short names ("armrest", "bench", "chair") do not bind in the new path. A change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
@@ -87,3 +87,4 @@ Used: about **4.77 million** Codex tokens of a **7.5 million** cap, about **2.73
 - [Owner answers after E4, and the new cap](new-game-plan/owner-after-e4.md): read this when checking what was approved after E4, or the budget.
 - [Travel TW and TR1, rounds 39 to 42b](new-game-plan/travel-rounds-39-42.md): read this when working on travel, companions or reachable places.
 - [One person per seat, rounds 43 and 44](new-game-plan/seats-rounds-43-44.md): read this when working on seats, boarding or bench sides.
+- [The model's request, rounds 47a to 47c](new-game-plan/model-request-rounds-47.md): read this when changing what the new turn sends the model.
