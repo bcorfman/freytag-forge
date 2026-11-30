@@ -39,9 +39,9 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 ## Resume here
 
-**Updated 2026-11-30.** [PR #852](https://github.com/bcorfman/freytag-forge/pull/852) (travel TW and TR1, seats, center console) was merged on the owner's word into `draft-turn-e4`, **not `main`**. [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) now holds both, passed its checks, and **waits for the owner's word.**
+**Updated 2026-11-30.** On the owner's word, [PR #852](https://github.com/bcorfman/freytag-forge/pull/852) (travel TW and TR1, seats, center console) was merged into `draft-turn-e4`, then [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (that branch, with E4) into `main` (`96c39001`). The `main` run passed: tests, staging deploy and staging evaluation.
 
-**The model's request is built** ([record](new-game-plan/model-request-rounds-47.md)) on local branch `draft-turn-request`, stacked on `draft-turn-e4`, not pushed.
+**The model's request is built** ([record](new-game-plan/model-request-rounds-47.md)) on local branch `draft-turn-request`, not pushed; its base is now in `main`.
 
 **Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): **TB**, TB-s, E5, E9, E10b, TR2. Read first for E5: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12; [what is known](new-game-plan/step2-order-and-specs.md). E5 needs rulings before any brief.
 
