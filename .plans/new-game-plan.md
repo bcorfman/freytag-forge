@@ -39,7 +39,7 @@ Not covered by any approved step: travel in the new turn ([designed](outcome-pro
 
 ## Resume here
 
-**Updated 2026-11-29.** E3 is done. Rounds 27 and 27b are in `main` (PR #849, staging deployed). Round 28 is on local branch `draft-turn-round28`: full suite 5944 passed, 26 skipped. Stopped here for the owner.
+**Updated 2026-11-29.** E3 is done. Rounds 27 and 27b are in `main` (PR #849, staging deployed). Round 28 is PR #850 (owner: merge once tests pass, then stop); full suite 5944 passed, 26 skipped. Once it is merged, start new work on a new branch from `main`.
 
 1. **Next: E4** (fixed refusal), not started; waits for the owner's yes. Estimate **80 to 140k**, which includes first tidying round 28's two untidy spots, since E4 builds on both ([record](new-game-plan/e3-rounds-22-26.md)).
 2. [travel.md](outcome-prototype/travel.md) was updated by Opus with the owner's answers. **I have not reviewed that update**, and its steps are not approved. One owner question is open: two story-text edits (present tense; place-aware 1A beats).
