@@ -423,6 +423,21 @@ probe or from the frozen examples).
 | "Shown names all differ" | Compared without regard to case. If any two candidates share one, repair |
 | The record of a clarification stop | `text` is the published question; `line_restored` is false; no changes or fact differences |
 
+## E4 rulings
+
+2026-11-29, mine, before launch (why: the contract does not settle these cases).
+
+| Question | Ruling |
+|---|---|
+| Which names are checked at step 6 | `attempt.relocates` in order, then the `thing` of each `move` change. Only a name that binds to one thing counts; shared and unknown names go on as before |
+| Which things count | Declared fixed or marked fixed, visible, and in the player character's area. Never an area. One query: `World.fixed_in_view` |
+| A move `by` another character | Also the fixed stop (the "any `move` change" rule above), although the reply names the player character |
+| A fixed thing seen only after the game opens its container | `World` refuses the move; that refusal is the same free stop, and the openings and earlier changes are discarded. Every other refused move stays `move_refused`. Fixedness is asked of `World`, never read from a refusal's text |
+| "Nothing else in that command was done" | Added when the draft held anything besides moving the refused things: another change, an addition, a commitment, a discovery, or another `relocates` name (an unknown one counts). `attempt.about` never counts |
+| Several fixed things | All named once, in the order they first appear in the reply |
+| Record | `stop: "fixed"`, `text` is the reply; no refusals and no changes |
+| New scorer terms | `fixed_reply(NAME)`, `fixed_reply(NAME, says_nothing_else_done)`, `no_repair` |
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention

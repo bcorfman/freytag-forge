@@ -2,7 +2,7 @@
 
 Part of [new-game-plan.md](../new-game-plan.md). Written 2026-11-29 by the Opus fun designer, read-only
 research plus offline probes (no model, no network). Revised the same day after the owner's answers.
-**Status: design; owner answers recorded in §0; no rung approved or built.** Companions:
+**Status: design; owner answers recorded in §0; no rung approved. Reviewed 2026-11-29 ([review](../new-game-plan/travel-review.md): read it before §5, whose budget figures are out of date); only the §0-item story text TT is built.** Companions:
 [contract.md](contract.md), [fun.md](fun.md), [tdd.md](tdd.md).
 
 ## Summary for the owner

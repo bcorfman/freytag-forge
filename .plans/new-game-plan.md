@@ -8,21 +8,21 @@ The model should be allowed to invent people, things and developments. Once acce
 
 ## Progress
 
-**About 31% of the 32 test steps** (updated 2026-11-29). Update this section after each completed and tested feature.
+**About 34% of the 32 test steps** (updated 2026-11-29). Update this section after each completed and tested feature.
 
 How it is counted: one step is one piece of the [test-first ladder](outcome-prototype/tdd.md), proven by its own tests. All steps count equally, so this is not a share of the effort or the budget. Partial credit is a judgment. A round that is running or failed adds nothing.
 
 | Test steps | Fully proven | Partly done |
 |---|---|---|
 | World (W1–W10) | 5 of 10: W1–W4, W9 | W8 |
-| Game engine (E0–E15) | 4 of 16: E0–E3 | E10 (counters only), E14 (first slice) |
+| Game engine (E0–E15) | 5 of 16: E0–E4 | E10 (counters only), E14 (first slice) |
 | Live model (M1–M6) | 0 of 6 | none |
-| **Total** | **9 of 32 (28%)** | **about 31% with partial credit** |
+| **Total** | **10 of 32 (31%)** | **about 34% with partial credit** |
 
 | Stage ([section 6](new-game-plan/implementation-path.md#6-bounded-implementation-path)) | Status |
 |---|---|
 | 1. Freeze the contract; 1b. First code | done |
-| **2. Mechanical bridge (current)** | **about 75%.** Left: E4, E5, E9, E10's cue choice |
+| **2. Mechanical bridge (current)** | **about 80%.** Left: E5, E9, E10's cue choice |
 | 3. Persistent creativity | step not started |
 | 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
 | 5. Evaluate once | not started |
@@ -39,16 +39,16 @@ Not covered by any approved step: travel in the new turn ([designed](outcome-pro
 
 ## Resume here
 
-**Updated 2026-11-29.** E3 is done. Rounds 27 and 27b are in `main` (PR #849, staging deployed). Round 28 is PR #850 (owner: merge once tests pass, then stop); full suite 5944 passed, 26 skipped. Once it is merged, start new work on a new branch from `main`.
+**Updated 2026-11-29.** E4 and the present-tense story text are done on local branch `draft-turn-e4` ([record](new-game-plan/e4-rounds-35-37.md)). `main` has up to PR #850. Full suite 5965 passed, 26 skipped. **Not pushed or merged:** waits for the owner's word. The story text changes today's game once merged.
 
-1. **Next: E4** (fixed refusal), not started; waits for the owner's yes. Estimate **80 to 140k**, which includes first tidying round 28's two untidy spots, since E4 builds on both ([record](new-game-plan/e3-rounds-22-26.md)).
-2. [travel.md](outcome-prototype/travel.md) was updated by Opus with the owner's answers. **I have not reviewed that update**, and its steps are not approved. One owner question is open: two story-text edits (present tense; place-aware 1A beats).
-3. Slow tests: **done** on the owner's decisions. The audit test and one free-gates test stay over 10 s ([record](new-game-plan/slow-tests.md)). Rounds 33 and 34 are in `main` (PR #848).
+1. **Next: E5** (discovery and near miss), not started. Last estimate 80 to 120k; recent engine rungs ran over.
+2. **Owner decision: TB** (80 to 150k, changes today's game), needed for the approved place-aware 1A beats.
+3. **Owner decision: what to drop.** Travel plus step 2 no longer fit the budget ([travel review](new-game-plan/travel-review.md)). No travel step is approved.
 4. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-Used: about **2.89 million** Codex tokens; by my reading of "raise to 2M", about **1.01 million** left.
+Used: about **3.18 million** Codex tokens; by my reading of "raise to 2M", about **0.72 million** left.
 
-**Open:** travel is refused (`travel_not_built`) and no rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9.
+**Open:** travel is refused (`travel_not_built`) and no ladder rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8.
 
 ## Detail files
 
@@ -83,3 +83,5 @@ Used: about **2.89 million** Codex tokens; by my reading of "raise to 2M", about
 - [Step 2: order and notes for specs](new-game-plan/step2-order-and-specs.md): read this when writing a spec for any remaining step 2 rung.
 - [One fast YAML parser, validated first](new-game-plan/fast-yaml-only.md): read this when changing how story YAML is read, or working on slow tests.
 - [Tests that take ten seconds or more](new-game-plan/slow-tests.md): read this when working on slow tests.
+- [E4 and the present-tense text, rounds 35 to 37](new-game-plan/e4-rounds-35-37.md): read this when checking the fixed-thing stop or the story tense edit.
+- [Review of the travel design](new-game-plan/travel-review.md): read this before approving or building any travel step.
