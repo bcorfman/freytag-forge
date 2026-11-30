@@ -8,13 +8,14 @@ from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_reply import Change
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProgressionValidator, unavailable_entity_ids
-from storygame.runtime.world_model import world_for
+from storygame.runtime.world_model import display_name, world_for
 
 
 @dataclass(frozen=True)
 class AppliedChanges:
     records: tuple[dict, ...]
     refusals: tuple[dict, ...] = ()
+    clarification_options: tuple[tuple[str, str], ...] = ()
 
 
 def _refusal(step: int, code: str, fields: list[str]) -> dict:
@@ -23,24 +24,43 @@ def _refusal(step: int, code: str, fields: list[str]) -> dict:
 
 def _bound(state: RuntimeState, name: str, field: str, index: int):
     binding = bind_name(state, name)
-    if binding.status != "bound":
+    if binding.status == "unavailable":
         return None, _refusal(7, "name_not_available", [f"changes.{index}.{field}"])
-    return binding.entity_id, None
+    return binding, None
+
+
+def _ambiguous_options(state: RuntimeState, candidates: tuple[str, ...], field: str, index: int):
+    world = world_for(state.package, state.facts)
+    names = tuple(display_name(state.package, state.facts, world, entity_id) for entity_id in candidates)
+    if len({name.casefold() for name in names}) != len(names):
+        return None, _refusal(7, "name_not_available", [f"changes.{index}.{field}"])
+    return tuple(sorted(zip(candidates, names, strict=True), key=lambda item: (item[1].casefold(), item[0]))), None
 
 
 def _apply_one(state: RuntimeState, change: Change, index: int) -> tuple[list[dict] | None, dict | None]:
     world = world_for(state.package, state.facts)
-    thing, refusal = _bound(state, change.thing, "thing", index)
+    thing_binding, refusal = _bound(state, change.thing, "thing", index)
     if refusal:
         return None, refusal
+    if thing_binding.status == "ambiguous":
+        options, option_refusal = _ambiguous_options(state, thing_binding.candidates, "thing", index)
+        return None, (options, option_refusal, "thing")
+    thing = thing_binding.entity_id
     to = None
     if change.op == "move":
-        to, refusal = _bound(state, change.to or "", "to", index)
+        to_binding, refusal = _bound(state, change.to or "", "to", index)
         if refusal:
             return None, refusal
-    by, refusal = _bound(state, change.by, "by", index)
+        if to_binding.status == "ambiguous":
+            options, option_refusal = _ambiguous_options(state, to_binding.candidates, "to", index)
+            return None, (options, option_refusal, "to")
+        to = to_binding.entity_id
+    by_binding, refusal = _bound(state, change.by, "by", index)
     if refusal:
         return None, refusal
+    if by_binding.status == "ambiguous":
+        return None, _refusal(7, "name_not_available", [f"changes.{index}.by"])
+    by = by_binding.entity_id
     if not (world.is_a(by, "character") or world.is_a(by, "group")):
         return None, _refusal(7, "actor_invalid", [f"changes.{index}"])
     if change.op == "move" and world.is_a(to, "group"):
@@ -121,12 +141,26 @@ def _apply_one(state: RuntimeState, change: Change, index: int) -> tuple[list[di
     return added + [{"op": "status", "thing": thing, "by": by, "value": change.value, "previous": previous}], None
 
 
-def apply_changes(state: RuntimeState, changes: tuple[Change, ...]) -> AppliedChanges:
+def apply_changes(
+    state: RuntimeState,
+    changes: tuple[Change, ...],
+    *,
+    attempt_about: tuple[str, ...] = (),
+    attempt_relocates: tuple[str, ...] = (),
+) -> AppliedChanges:
     before = state.facts.clone()
     records: list[dict] = []
     for index, change in enumerate(changes):
         change_records, refusal = _apply_one(state, change, index)
         if refusal:
+            if isinstance(refusal, tuple) and len(refusal) == 3:
+                options, option_refusal, field = refusal
+                if option_refusal is not None:
+                    return AppliedChanges((), (option_refusal,))
+                name = change.thing if field == "thing" else change.to
+                if field == "thing" or name in attempt_about or name in attempt_relocates:
+                    return AppliedChanges((), (), options)
+                return AppliedChanges((), (_refusal(7, "name_not_available", [f"changes.{index}.{field}"]),))
             return AppliedChanges((), (refusal,))
         records.extend(change_records or ())
 

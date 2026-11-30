@@ -6,6 +6,7 @@ import json
 from collections.abc import Callable, Mapping, Sequence
 from copy import deepcopy
 from dataclasses import dataclass
+from types import SimpleNamespace
 
 from storygame.runtime.command_split import split_command
 from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal
@@ -15,11 +16,11 @@ from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progre
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.engine_text import fixed_article_name, protagonist_name
+from storygame.runtime.engine_text import clarification_text, fixed_article_name, protagonist_name
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.validation import ProposalValidationError
-from storygame.runtime.world_model import world_for, world_schema_for
+from storygame.runtime.world_model import display_name, world_for, world_schema_for
 
 
 class DraftTransportError(Exception):
@@ -178,7 +179,64 @@ def run_draft_line(
     parsed = _json_reply(reply, raw)
     refusals = []
     if reply.clarify:
-        refusals.append(_refusal(5, "clarification_not_built", ["clarify"]))
+        options = []
+        unavailable = []
+        for index, name in enumerate(reply.clarify):
+            binding = bind_name(starting, name)
+            if binding.status != "bound":
+                unavailable.append(f"clarify.{index}")
+                continue
+            world = world_for(starting.package, starting.facts)
+            options.append(
+                (binding.entity_id, display_name(starting.package, starting.facts, world, binding.entity_id))
+            )
+        if unavailable:
+            return DraftLineResult(
+                "",
+                (
+                    _finish_refusal(
+                        base,
+                        stop="piece_failure",
+                        refusals=[_refusal(5, "name_not_available", unavailable)],
+                        raw_replies=[raw],
+                        parsed=parsed,
+                        prose=reply.prose,
+                        usable=True,
+                    ),
+                ),
+            )
+        if len({entity_id for entity_id, _name in options}) != len(options) or len(
+            {name.casefold() for _entity_id, name in options}
+        ) != len(options):
+            return DraftLineResult(
+                "",
+                (
+                    _finish_refusal(
+                        base,
+                        stop="piece_failure",
+                        refusals=[_refusal(5, "clarify_invalid", ["clarify"])],
+                        raw_replies=[raw],
+                        parsed=parsed,
+                        prose=reply.prose,
+                        usable=True,
+                    ),
+                ),
+            )
+        question = clarification_text(SimpleNamespace(options=tuple(options)))
+        record_values = {key: value for key, value in base.items() if not key.startswith("_")}
+        record_values.update(
+            stop="clarification",
+            outcome="noncommitted",
+            rejected=False,
+            line_restored=False,
+            text=question,
+            raw_replies=[raw],
+            parsed_reply=parsed,
+            draft_prose=reply.prose,
+            model_calls=[_model_call(True)],
+            changes=[],
+        )
+        return DraftLineResult(question, (PieceRecord(**record_values),))
     if reply.additions:
         refusals.append(_refusal(7, "additions_not_built", ["additions"]))
     if reply.commitments:
@@ -198,7 +256,28 @@ def run_draft_line(
                 ),
             ),
         )
-    change_result = apply_changes(starting, reply.changes)
+    change_result = apply_changes(
+        starting,
+        reply.changes,
+        attempt_about=reply.attempt.about,
+        attempt_relocates=reply.attempt.relocates,
+    )
+    if change_result.clarification_options:
+        question = clarification_text(SimpleNamespace(options=change_result.clarification_options))
+        record_values = {key: value for key, value in base.items() if not key.startswith("_")}
+        record_values.update(
+            stop="clarification",
+            outcome="noncommitted",
+            rejected=False,
+            line_restored=False,
+            text=question,
+            raw_replies=[raw],
+            parsed_reply=parsed,
+            draft_prose=reply.prose,
+            model_calls=[_model_call(True)],
+            changes=[],
+        )
+        return DraftLineResult(question, (PieceRecord(**record_values),))
     if change_result.refusals:
         return DraftLineResult(
             "",
