@@ -136,6 +136,21 @@ def test_no_repair_term_fails_a_repaired_line():
     assert_score(result, failed=(("no_repair", "repaired"),))
 
 
+def test_no_repair_term_passes_two_pieces_with_one_call_each():
+    model_call = {"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0}
+    records = [
+        record(model_calls=[model_call]),
+        record(piece_index=2, turn_before=1, turn_after=2, model_calls=[model_call]),
+    ]
+    result = score_line(
+        case(["no_repair"], stops=[None, None], turns=2, calls=2),
+        records=records,
+        published="",
+        calls=[{"kind": "draft", "piece": 1, "usable": True}, {"kind": "draft", "piece": 2, "usable": True}],
+    )
+    assert_score(result)
+
+
 def test_score_shape_and_verdicts():
     assert Score().verdict == "pass"
     assert Score(unscored=("unknown",)).verdict == "incomplete"

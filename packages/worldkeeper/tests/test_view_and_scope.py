@@ -149,3 +149,18 @@ def test_fixed_in_view_needs_the_thing_in_sight_here():
     assert world.move("observer", "yard").ok
     assert world.place("fixed", "other").ok
     assert not world.fixed_in_view("fixed", "observer")
+
+
+def test_fixed_in_view_never_reports_a_kind_of_area():
+    world = _world(
+        {
+            "kinds": [{"id": "room", "is": ["area"]}],
+            "entities": [
+                {"id": "yard", "name": "yard", "kind": "area"},
+                {"id": "den", "name": "den", "kind": "room", "parent": "yard", "fixed": True},
+                {"id": "character", "name": "character", "kind": "character"},
+            ],
+        }
+    )
+    assert world.place("character", "den").ok
+    assert world.fixed_in_view("den", "character", {"den"}) is False
