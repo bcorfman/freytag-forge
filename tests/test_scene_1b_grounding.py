@@ -48,7 +48,7 @@ def test_identified_daniel_accompanies_claire_into_the_truck() -> None:
     apply_world_effects(PACKAGE, state.facts)
 
     assert world.move("claire", "claire_truck").ok
-    assert world.parent("daniel") == "claire_truck"
+    assert world.parent("daniel") == "truck_passenger_seat"
 
 
 def test_unidentified_daniel_stays_in_the_park() -> None:
@@ -78,4 +78,4 @@ def test_identified_daniel_is_alongside_claire_at_the_park_bench() -> None:
     provider._selected_names = ["Claire"]
     assert "With Claire: Daniel." in provider._things_block(narration=True)
     assert world.move("claire", "claire_truck").ok
-    assert world.parent("daniel") == "claire_truck"
+    assert world.parent("daniel") == "truck_passenger_seat"

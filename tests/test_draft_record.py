@@ -6,7 +6,7 @@ import pytest
 from pydantic import ValidationError
 
 from factory.outcome_contract import classify_run
-from storygame.runtime.draft_record import PieceRecord, classifier_run
+from storygame.runtime.draft_record import PieceRecord, _Change, classifier_run
 
 
 def base(**overrides):
@@ -122,7 +122,6 @@ def test_unknown_keys_are_forbidden():
 @pytest.mark.parametrize(
     "change",
     [
-        {"op": "move", "thing": "t", "by": "b", "engine_added": True},
         {"op": "state", "thing": "t", "by": "b", "value": "closed", "engine_added": True},
         {"op": "status", "thing": "t", "by": "b", "value": "destroyed", "engine_added": True},
         {"op": "state", "thing": "t", "by": "b", "value": "open", "engine_added": "true"},
@@ -130,6 +129,12 @@ def test_unknown_keys_are_forbidden():
 )
 def test_engine_added_is_strict_and_only_open_state(change):
     expect_invalid(changes=[change])
+
+
+def test_engine_added_move_is_valid():
+    change = _Change(op="move", thing="t", by="b", to="p", engine_added=True)
+
+    assert change.engine_added is True
 
 
 @pytest.mark.parametrize(

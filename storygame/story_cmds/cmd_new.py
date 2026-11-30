@@ -42,6 +42,15 @@ def add_parser(commands: Any, add_global_options: Any) -> None:
     claim.add_argument("claim_id")
     claim.add_argument("--says", required=True)
 
+    item = kinds.add_parser("item", help="create an item and place it in scenes")
+    item.add_argument("item_id")
+    item.add_argument("--name", required=True)
+    item.add_argument("--kind", dest="item_kind", required=True)
+    item.add_argument("--fixed", action="store_true")
+    item.add_argument("--scoped-alias", action="append", default=[])
+    item.add_argument("--scene", action="append", required=True)
+    item.add_argument("--text", action="append", default=[])
+
 
 def _scene_path(root: Path, scene: str) -> Path:
     return root / "scenes" / f"{scene}.yaml"
@@ -162,6 +171,65 @@ def _make_claim(args: Any, scene: dict[str, Any], match: dict[str, Any]) -> None
     claims[args.claim_id] = {"aliases": [args.says]}
 
 
+def _assignment(value: str, label: str) -> tuple[str, str] | None:
+    scene, separator, detail = value.partition("=")
+    if not separator or not scene or not detail:
+        _fail(f"invalid {label}: {value!r}", 2)
+        return None
+    return scene, detail
+
+
+def _make_item(args: Any, root: Path) -> tuple[dict[Path, tuple[bytes, str]], int] | int:
+    scene_specs = [_assignment(value, "scene") for value in args.scene]
+    text_specs = [_assignment(value, "text") for value in args.text]
+    if any(spec is None for spec in (*scene_specs, *text_specs)):
+        return 2
+    parsed_scenes = [spec for spec in scene_specs if spec is not None]
+    parsed_text = {scene: text for scene, text in text_specs if text is not None}
+    scene_ids = [scene for scene, _ in parsed_scenes]
+    if len(scene_ids) != len(set(scene_ids)):
+        return _fail("same scene given more than once", 2)
+    known_scenes = _scene_ids(root)
+    unknown = next((scene for scene in scene_ids if scene not in known_scenes), None)
+    if unknown is not None:
+        return _fail(f"unknown scene id: {unknown}", 2)
+    missing_text_scene = next((scene for scene in parsed_text if scene not in scene_ids), None)
+    if missing_text_scene is not None:
+        return _fail(f"text supplied for scene not given with --scene: {missing_text_scene}", 2)
+
+    catalog_path = root / "catalog.yaml"
+    original_catalog = catalog_path.read_bytes()
+    catalog = load_document(catalog_path)
+    items = catalog.setdefault("items", {})
+    if not isinstance(items, dict):
+        return _fail("catalog items is not a map")
+    if args.item_id in items:
+        return _fail(f"id already used: {args.item_id}")
+    record: dict[str, Any] = {"name": args.name}
+    if args.scoped_alias:
+        record["scoped_aliases"] = args.scoped_alias
+    record["kind"] = args.item_kind
+    if args.fixed:
+        record["fixed"] = True
+    items[args.item_id] = record
+
+    changes: dict[Path, tuple[bytes, str]] = {catalog_path: (original_catalog, dumps_document(catalog))}
+    for scene_id, parent in parsed_scenes:
+        scene_path = _scene_path(root, scene_id)
+        original_scene = scene_path.read_bytes()
+        scene = load_document(scene_path)
+        _append_record(scene, "items", args.item_id)
+        placements = scene.setdefault("placements", {})
+        if not isinstance(placements, dict):
+            return _fail("placements is not a map")
+        placement: dict[str, str] = {"parent": parent}
+        if scene_id in parsed_text:
+            placement["text"] = parsed_text[scene_id]
+        placements[args.item_id] = placement
+        changes[scene_path] = (original_scene, dumps_document(scene))
+    return changes, 0
+
+
 def _write_and_check(root: Path, changes: dict[Path, tuple[bytes, str]]) -> tuple[int, str]:
     for path, (_, text) in changes.items():
         path.write_text(text, encoding="utf-8")
@@ -193,6 +261,26 @@ def _write_and_check(root: Path, changes: dict[Path, tuple[bytes, str]]) -> tupl
 
 def run(args: Any, root: Path) -> int:
     """Create one fact, pacing beat, or reveal claim."""
+
+    if args.kind == "item":
+        used = _used_ids(root)
+        if (bad_id := _validate_id(args.item_id, "item id")) is not None:
+            return bad_id
+        if args.item_id in used:
+            return _fail(f"id already used: {args.item_id}")
+        result = _make_item(args, root)
+        if isinstance(result, int):
+            return result
+        changes, _ = result
+        code, diff = _write_and_check(root, changes)
+        if code:
+            return code
+        changed = [path.relative_to(root).as_posix() for path in changes]
+        if args.json:
+            print(json.dumps({"changed": changed, "diff": diff}, ensure_ascii=False))
+        else:
+            print(diff, end="")
+        return 0
 
     if args.scene not in _scene_ids(root):
         return _fail(f"unknown scene id: {args.scene}", 2)

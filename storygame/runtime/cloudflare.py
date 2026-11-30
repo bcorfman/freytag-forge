@@ -1304,19 +1304,19 @@ class CloudflareTurnProvider:
         world = world_for(self.state.package, self.state.facts)
         protagonist_id = self.state.package.world.protagonist_id
         scene = self._current_scene()
-        seat_id = world.parent(protagonist_id)
-        seated = bool(world.declared_seat_of(seat_id))
+        seat_id = world.current_seat(protagonist_id)
+        seated = seat_id is not None
         if not seated and together_or_unplaced(world, protagonist_id, scene.location_id):
             return ""
         protagonist = self._protagonist_name()
         area_id = world.area(protagonist_id)
         area = world.name(area_id) if area_id else "an unknown place"
         if seated:
-            vehicle_id = world.parent(seat_id)
+            vehicle_id = world.seat_anchor(seat_id) or world.parent(seat_id)
             vehicle = world.name(vehicle_id) if vehicle_id else "a vehicle"
             seat = world.name(seat_id)
             where = f"{protagonist} is in the {seat} of {vehicle}, {area}."
-            seat_entities = world.declared_seat_ids()
+            seat_entities = world.declared_seat_ids() | set(world.vehicle_seats(vehicle_id))
             has_reachable_vehicle_entity = any(
                 entity_id not in seat_entities | {vehicle_id, protagonist_id}
                 and world.is_visible(entity_id)

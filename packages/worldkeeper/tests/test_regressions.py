@@ -256,11 +256,12 @@ def test_companions_share_a_spot_through_supporters_but_not_containers():
     assert world.move("companion", "truck").ok
     assert not world.alongside("leader", "companion")
     assert world.move("leader", "other").ok
-    assert world.parent("companion") == "truck"
+    assert world.parent("companion") == "seat"
+    world._write_placement("companion", "truck", "in")
 
     assert world.move("leader", "seat").ok
     assert world.alongside("leader", "companion")
-    assert world.move("companion", "seat").ok
+    assert not world.move("companion", "seat").ok
     assert world.alongside("leader", "companion")
     assert world.spot("leader") == "truck"
 

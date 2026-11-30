@@ -36,6 +36,7 @@ items:
 - back_door_splinters
 - back_door_deadbolt
 - truck_radio
+- truck_center_console
 setting:
 - Sirens carry from the next street.
 - A dog barks behind the empty house next door.
@@ -279,8 +280,8 @@ placements:
     parent: kitchen
     text: on the kitchen floor
   claire_laptop:
-    parent: truck_passenger_seat
-    text: on the passenger seat of Claire's truck
+    parent: truck_center_console
+    text: on the center console of Claire's truck
   truck_driver_seat:
     parent: claire_truck
   truck_passenger_seat:
@@ -330,6 +331,8 @@ placements:
   frank_tillman:
     parent: outside_house
     text: the elderly neighbor from next door, at the fence between the yards
+  truck_center_console:
+    parent: claire_truck
 beats:
 - id: claire_steadies_1a
   at_turn: 3

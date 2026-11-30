@@ -164,6 +164,7 @@ def test_supporter_under_scope_is_optional_only_for_under_search(monkeypatch: py
         "Search beneath the passenger seat.", "under", "truck_passenger_seat"
     )
     world = world_for(PACKAGE, state.facts)
+    assert world.move("claire_laptop", "truck_passenger_seat").ok
     context = build_observation_context(world, "claire", provider.observation_request)
     assert context.required == ()
     assert "Claire's laptop" in {thing.name for thing in context.visible_things}

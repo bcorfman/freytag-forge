@@ -472,7 +472,7 @@ def run_draft_line(
             ),
         )
         for change in change_result.records
-        if change.get("engine_added")
+        if change.get("engine_added") and change["op"] == "state"
     )
     if opening_segments:
         proposal = proposal.model_copy(update={"segments": opening_segments + proposal.segments})
