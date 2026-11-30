@@ -290,12 +290,6 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
             [{"step": 7, "code": "travel_not_built", "fields": ["changes.0"]}],
         ),
         (
-            "opening not built",
-            lambda _s: None,
-            [{"op": "move", "thing": "Josephine's phone", "to": "drawer", "by": "Claire"}],
-            [{"step": 7, "code": "opening_not_built", "fields": ["changes.0"]}],
-        ),
-        (
             "container closed",
             lambda s: world_for(s.package, s.facts).move("josephine", "kitchen", by="claire"),
             [{"op": "move", "thing": "Josephine's phone", "to": "drawer", "by": "Josephine"}],
@@ -332,16 +326,199 @@ def test_each_change_refusal_is_atomic(name, setup, changes, expected):
     assert_refused_piece(setup, changes, expected)
 
 
-def test_opening_not_built_when_taking_from_closed_drawer():
+def test_engine_opens_the_drawer_for_the_player_before_a_move():
     def setup(state):
-        world = world_for(state.package, state.facts)
-        assert world.place("josephine_phone", "josephine_drawer")
+        assert world_for(state.package, state.facts).place("josephine_phone", "josephine_drawer")
 
-    assert_refused_piece(
-        setup,
-        [{"op": "move", "thing": "Josephine's phone", "to": "Claire", "by": "Claire"}],
-        [{"step": 7, "code": "opening_not_built", "fields": ["changes.0"]}],
+    state = state_for()
+    setup(state)
+    result = run_draft_line(
+        state,
+        "Move Josephine's phone to Claire.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": _change_reply(
+                        [{"op": "move", "thing": "Josephine's phone", "to": "Claire", "by": "Claire"}]
+                    ),
+                }
+            ]
+        ),
     )
+    assert result.published == "Claire opens the drawer. Claire changes the scene."
+    assert [(change.thing, change.engine_added) for change in result.records[0].changes] == [
+        ("josephine_drawer", True),
+        ("josephine_phone", False),
+    ]
+
+
+def test_engine_opens_a_closed_destination_for_the_player():
+    state = state_for()
+    result = run_draft_line(
+        state,
+        "Move Josephine's phone to the drawer.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": _change_reply(
+                        [{"op": "move", "thing": "Josephine's phone", "to": "drawer", "by": "Claire"}]
+                    ),
+                }
+            ]
+        ),
+    )
+    assert result.published == "Claire opens the drawer. Claire changes the scene."
+    assert [(change.thing, change.engine_added) for change in result.records[0].changes] == [
+        ("josephine_drawer", True),
+        ("josephine_phone", False),
+    ]
+
+
+def test_engine_opens_a_container_for_a_player_state_change(monkeypatch):
+    state = state_for()
+    world = world_for(state.package, state.facts)
+    assert world.place("cooling_service_archive_panel", "josephine_drawer")
+    from storygame.runtime import draft_names
+
+    original_known_ids = draft_names.known_ids
+    monkeypatch.setattr(
+        draft_names,
+        "known_ids",
+        lambda current: original_known_ids(current) | {"cooling_service_archive_panel"},
+    )
+    result = run_draft_line(
+        state,
+        "Open the cooling-service archive panel.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": _change_reply(
+                        [{"op": "state", "thing": "cooling-service archive panel", "value": "open", "by": "Claire"}]
+                    ),
+                }
+            ]
+        ),
+    )
+    assert result.published == "Claire opens the drawer. Claire changes the scene."
+    assert [(change.thing, change.engine_added) for change in result.records[0].changes] == [
+        ("josephine_drawer", True),
+        ("cooling_service_archive_panel", False),
+    ]
+
+
+def test_engine_does_not_open_for_a_status_change():
+    state = state_for()
+    assert world_for(state.package, state.facts).place("josephine_phone", "josephine_drawer")
+    result = run_draft_line(
+        state,
+        "Destroy Josephine's phone.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": _change_reply(
+                        [{"op": "status", "thing": "Josephine's phone", "value": "destroyed", "by": "Claire"}]
+                    ),
+                }
+            ]
+        ),
+    )
+    assert [refusal.code for refusal in result.records[0].refusals] == ["container_closed"]
+    assert result.published == ""
+    assert world_for(state.package, state.facts).axis_values("josephine_drawer")["open"] == "closed"
+
+
+def test_engine_openings_are_discarded_when_a_later_change_is_refused():
+    state = state_for()
+    before = payload(state)
+    result = run_draft_line(
+        state,
+        "Move Josephine's phone to the drawer.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": _change_reply(
+                        [
+                            {"op": "move", "thing": "Josephine's phone", "to": "drawer", "by": "Claire"},
+                            {"op": "state", "thing": "drawer", "value": "nonsense", "by": "Claire"},
+                        ]
+                    ),
+                }
+            ]
+        ),
+    )
+    assert [refusal.code for refusal in result.records[0].refusals] == ["change_refused"]
+    assert result.records[0].changes == []
+    assert payload(state) == before
+
+
+def test_engine_opens_a_container_once_for_two_changes():
+    state = state_for()
+    result = run_draft_line(
+        state,
+        "Move Josephine's phone to the drawer.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": _change_reply(
+                        [
+                            {"op": "move", "thing": "Josephine's phone", "to": "drawer", "by": "Claire"},
+                            {"op": "move", "thing": "Josephine's phone", "to": "Claire", "by": "Claire"},
+                        ]
+                    ),
+                }
+            ]
+        ),
+    )
+    assert result.published.count("Claire opens the drawer.") == 1
+    assert [change.engine_added for change in result.records[0].changes] == [True, False, False]
+
+
+def test_opens_line_stays_first_through_a_handoff_fallback():
+    state = state_for()
+    records = []
+    for line_index in range(1, 15):
+        result = run_draft_line(
+            state,
+            "Wait.",
+            FakeModel([{"kind": "draft", "piece": 1, "reply": reply("Draft prose.")}]),
+            earlier=records,
+            line_index=line_index,
+        )
+        records.extend(result.records)
+    result = run_draft_line(
+        state,
+        "Move Josephine's phone to the drawer.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": reply(
+                        "Draft prose.",
+                        changes=[{"op": "move", "thing": "Josephine's phone", "to": "drawer", "by": "Claire"}],
+                    ),
+                }
+            ]
+        ),
+        earlier=records,
+        line_index=15,
+    )
+    assert state.last_turn_delivery.handoff_staged
+    assert result.published.startswith("Claire opens the drawer. ")
+    assert result.published.count("Claire opens the drawer.") == 1
+    assert "Draft prose." not in result.published
 
 
 def test_review_refusal_does_not_destroy_phone():

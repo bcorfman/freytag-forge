@@ -5,14 +5,13 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from storygame.runtime.engine_text import (
+    fixed_article_name as _fixed_article_name,
+)
+from storygame.runtime.engine_text import (
+    protagonist_name as _protagonist_name,
+)
 from storygame.runtime.seating import _command_names_thing
-from storygame.runtime.taking import _protagonist_name, _with_article
-
-
-def _fixed_article_name(name: str) -> str:
-    if name[0].islower():
-        return f"the {name}"
-    return _with_article(name)
 
 
 def fixed_refusal_text(package, names: tuple[str, ...], other_action: bool | None = False) -> str:
