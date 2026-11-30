@@ -49,3 +49,14 @@ Building the check also showed that the 3a rule treated an actor **under** a clo
 **Left alone from round 26:** `containers_to_open_for_move` works out "the actor is inside" itself instead of reusing `_closed_containers_surrounding`, which `World.move` uses. The two agree today; fold them together with the older `containers_to_open` duplication in the next `World` task.
 
 Round 27's check must be run both ways before launch: pass on a throwaway version, fail on the unchanged tree for the stated reasons.
+
+**Round 27 started (2026-11-29).** Estimate **90 to 180k** Codex tokens, one Luna task, no Workers AI calls. Before launch the check passed a throwaway version in 34 s (15 hidden cases; 7 required tests, each caught by its stand-ins) and failed the unchanged tree.
+
+| Round | Result (2026-11-29) | Codex tokens (estimate) |
+|---|---|---|
+| 27 | **Failed**, two attempts. A real defect: adding the "opens" line rebuilt the turn's proposal from its text alone, so every accepted piece lost the handoff's scene change, events and facts. A hidden case caught it; the worker's handoff test did not look at the scene. A second failing case was **my check's fault** (it asked for an import the spec never required). Attempt 1 also edited a file outside its list | 104k (90 to 180k) |
+| 27b | The fix, test first: passed on attempt 2. Full suite 5933 passed, 26 skipped; Worldkeeper 272; ruff clean | 40k (30 to 70k) |
+
+Neither round's own check ran all seven turn tests against the code from before round 27 (27 stopped earlier; 27b ran only the handoff test against the work in progress). Run afterwards against `33881f0f`: **all seven fail on assertions.** 27b's first attempt failed only for a missing notes file.
+
+**3b-i is done:** the game opens containers for the player and says so. **Used: about 2.80 million**, about 1.09 million left by [my reading](owner-after-speed-travel.md) of "raise to 2M". E3 has used about 748k, past my 700k stop; the owner's leave to pass it named round 27 only. Left in E3: round 28, the "Do you mean…?" stop (50 to 100k), not started. On local branch `draft-turn-round27`, not pushed.
