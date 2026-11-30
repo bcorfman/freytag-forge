@@ -43,6 +43,7 @@ class Change:
     to: str | None
     under: bool | None
     value: str | None
+    side: str | None = None
 
 
 @dataclass(frozen=True)
@@ -242,7 +243,7 @@ def _change(value: Any, index: int) -> Change:
     obj = _object(value, field)
     _required(obj, {"op", "thing", "by"}, field)
     op = _enum(obj["op"], f"{field}.op", {"move", "state", "status"})
-    allowed = {"op", "thing", "by"} | ({"to", "under"} if op == "move" else {"value"})
+    allowed = {"op", "thing", "by"} | ({"to", "under", "side"} if op == "move" else {"value"})
     _keys(obj, allowed, field)
     thing = _string(obj["thing"], f"{field}.thing", nonempty=True, limit=80)
     by = _string(obj["by"], f"{field}.by", nonempty=True, limit=80)
@@ -256,6 +257,7 @@ def _change(value: Any, index: int) -> Change:
             _string(obj["to"], f"{field}.to", nonempty=True, limit=80),
             _bool(obj.get("under", False), f"{field}.under"),
             None,
+            None if "side" not in obj else _string(obj["side"], f"{field}.side", nonempty=True, limit=80),
         )
     if "value" not in obj:
         _refuse("missing_field", f"{field}.value")

@@ -61,6 +61,8 @@ def world_source_schema_data(world: WorldSource) -> dict:
             item_data["enter_pole"] = item.enter_pole
         if item.seat_for is not None:
             item_data["seat_for"] = item.seat_for
+        if item.positions:
+            item_data["positions"] = list(item.positions)
         if item.view:
             item_data["view"] = [
                 {

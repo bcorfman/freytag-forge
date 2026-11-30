@@ -432,6 +432,7 @@
     "tests/test_scoped_alias_recall.py": 0.09,
     "tests/test_scoped_aliases.py": 0.11,
     "tests/test_search_opens_drawer.py": 0.66,
+    "tests/test_seat_game.py": 0.07,
     "tests/test_seat_scope.py": 0.62,
     "tests/test_seating.py": 1.23,
     "tests/test_semantic_reveal_match.py": 0.04,

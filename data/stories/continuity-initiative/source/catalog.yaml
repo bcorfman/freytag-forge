@@ -308,6 +308,9 @@ items:
     disclosure: public
     fixed: true
     kind: seat
+    positions:
+    - right
+    - left
   park_bicycle:
     name: bicycle
     scoped_aliases:

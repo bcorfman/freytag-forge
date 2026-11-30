@@ -358,6 +358,7 @@ class Item(Entity):
     enter_pole: str | None = Field(default=None, pattern=_ID)
     unavailable: str | None = Field(default=None, pattern=_ID)
     seat_for: str | None = Field(default=None, pattern=_ID)
+    positions: tuple[str, ...] = ()
     use_seated: bool = False
     right_text: str | None = None
     enter_text: str | None = None
@@ -367,6 +368,13 @@ class Item(Entity):
     axes: list[dict[str, list[str]]] = Field(default_factory=list)
     facets: Mapping[str, tuple[str, ...]] = Field(default_factory=dict)
     authored_facets: Mapping[str, str] = Field(default_factory=dict)
+
+    @field_validator("positions")
+    @classmethod
+    def validate_positions(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        if any(not position.strip() for position in value) or len(set(value)) != len(value):
+            raise ValueError("positions must contain distinct non-empty names")
+        return value
 
     @field_validator("axes", mode="before")
     @classmethod

@@ -100,6 +100,20 @@ def _seat_diagnostics(catalog: Mapping[object, object]) -> list[Diagnostic]:
 
     diagnostics: list[Diagnostic] = []
     for identifier, record in _records(catalog, "items"):
+        positions = record.get("positions")
+        if (
+            isinstance(positions, list)
+            and all(isinstance(position, str) and position.strip() for position in positions)
+            and len(set(positions)) != len(positions)
+        ):
+            diagnostics.append(
+                _diagnostic(
+                    _entity_address(identifier),
+                    "positions",
+                    f"item '{identifier}' positions must be distinct",
+                    code="L2.positions",
+                )
+            )
         if record.get("seat_for") is None:
             continue
         for field in ("enter_text", "leave_text"):
