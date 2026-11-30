@@ -8,11 +8,11 @@ from copy import deepcopy
 from dataclasses import dataclass, field
 from types import SimpleNamespace
 
-from storygame.runtime.character_names import short_name
 from storygame.runtime.command_split import split_command
 from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal, TurnProposal
 from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
 from storygame.runtime.draft_changes import apply_changes
+from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progress_kind, quiet_count, stall_count
 from storygame.runtime.draft_record import PieceRecord
@@ -20,7 +20,13 @@ from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_
 from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
 from storygame.runtime.draft_review import review_payload
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.engine_text import clarification_text, fixed_article_name, fixed_refusal_text, protagonist_name
+from storygame.runtime.engine_text import (
+    clarification_text,
+    fixed_actor_name,
+    fixed_article_name,
+    fixed_refusal_text,
+    protagonist_name,
+)
 from storygame.runtime.facts import Fact
 from storygame.runtime.reveal_eligibility import explain_reveal
 from storygame.runtime.state import RuntimeState, RuntimeStateError, TurnDelivery
@@ -44,6 +50,11 @@ class DraftRequest:
 class DraftLineResult:
     published: str
     records: tuple[PieceRecord, ...]
+
+    def __post_init__(self) -> None:
+        failure = next((record for record in self.records if record.stop == "piece_failure"), None)
+        if failure is not None:
+            object.__setattr__(self, "published", failure.text)
 
 
 def _facts(state: RuntimeState) -> set[Fact]:
@@ -111,6 +122,9 @@ def _finish_refusal(
     discovery=None,
     review=None,
 ) -> PieceRecord:
+    fallback = stop == "piece_failure"
+    fallback_state = base.get("_fallback_state")
+    offered = tuple(base.get("offered", {}).values())
     base = {key: value for key, value in base.items() if not key.startswith("_")}
     base.update(
         stop=stop,
@@ -124,6 +138,8 @@ def _finish_refusal(
         model_calls=model_calls if model_calls is not None else [_model_call(usable)],
         discovery=discovery,
         review=review,
+        fallback=fallback,
+        text=fallback_line(fallback_state, offered) if fallback else "",
     )
     return PieceRecord(**base)
 
@@ -268,20 +284,7 @@ def _fixed_stop(
 
 
 def _fixed_actor_name(state: RuntimeState, actor_id: str) -> str:
-    world = world_for(state.package, state.facts)
-    if actor_id == state.package.world.protagonist_id:
-        return protagonist_name(state.package)
-    shown = display_name(state.package, state.facts, world, actor_id)
-    if shown == world.name(actor_id):
-        npc = next((npc for npc in state.package.world.npcs if npc.id == actor_id), None)
-        if npc is not None:
-            shown = short_name(npc)
-    if shown and shown[0].islower():
-        first = shown.split(maxsplit=1)[0]
-        if first.casefold() not in {"a", "an", "the"}:
-            shown = f"the {shown}"
-        shown = shown[0].upper() + shown[1:]
-    return shown
+    return fixed_actor_name(state, actor_id)
 
 
 def _json_reply(reply: DraftReply, raw: str) -> dict:
@@ -309,6 +312,7 @@ def run_draft_line(
     before = starting.snapshot()
     turn_before = starting.turn_index
     base = _base_record(starting, line_index=line_index, command=piece, turn_before=turn_before, earlier=earlier)
+    base["_fallback_state"] = state
     engine = RuntimeEngine(starting, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
     starting.last_turn_delivery = TurnDelivery()
     starting.turn_index += 1

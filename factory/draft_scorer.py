@@ -152,6 +152,36 @@ def score_line(
                 fail(term, "warning_raised")
             continue
 
+        if term == "fallback":
+            if not any(
+                record.fallback and record.stop == "piece_failure" and bool(record.text) and record.text in published
+                for record in records
+            ):
+                fail(term, "not_published_fallback")
+            continue
+
+        if term == "fallback(names goal and one visible thing)":
+            if package is None:
+                unknown(term)
+                continue
+            matched = False
+            for record in records:
+                if not (
+                    record.fallback and record.stop == "piece_failure" and record.text and record.text in published
+                ):
+                    continue
+                scene = next((item.metadata for item in package.scenes if item.metadata.scene_id == record.scene), None)
+                if scene is None:
+                    continue
+                objective = scene.objective.rstrip(".")
+                after_objective = record.text.split(objective, 1)[1] if objective in record.text else ""
+                if " can see " in after_objective:
+                    matched = True
+                    break
+            if not matched:
+                fail(term, "missing_goal_or_thing")
+            continue
+
         if term == "review_saw_delivery":
             delivered = {reveal_id for record in accepted for reveal_id in record.deliveries}
             texts = [delivery_texts.get(reveal_id) for reveal_id in delivered]

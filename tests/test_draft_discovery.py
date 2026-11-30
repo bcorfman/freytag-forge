@@ -86,7 +86,8 @@ def test_unoffered_handle_is_refused():
 
     result = run_draft_line(state, "Inspect the drawer.", fake)
 
-    assert result.published == ""
+    assert result.published == result.records[0].text
+    assert result.published.startswith("That did not work.")
     assert result.records[0].refusals[0].model_dump(mode="json") == {
         "step": 8,
         "code": "unknown_handle",
