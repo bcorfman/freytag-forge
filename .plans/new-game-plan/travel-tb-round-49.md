@@ -17,7 +17,35 @@ TR2, about 0.39 to 0.69 million, or about 1.2 million at this overrun.
 Final run, nightly tests included: 6170 passed, 34 skipped, 4 expected failures; ruff clean.
 Worldkeeper 302 (unchanged by TB). The entry-snapshot check prints the same lines as on `main`.
 
-## For TB-s (1A data)
+## TB-s, round 50 (2026-11-30): done
+
+Owner: "you write all prose from now on, not ChatGPT" and "Badges are movable". Passed, attempt 1,
+**163k** Codex tokens against 60 to 120k. **Used about 5.62 million of 7.5; about 1.88 million left.**
+
+| 1A beat | Now |
+|---|---|
+| `kristin_steadies`, `reyes_rams_drawer`, `drawer_gap_returns` | wait until Kristin is in the kitchen |
+| `patrol_enters`, `officer_presses`, `patrol_leaves` | `where` is the house; a new line shows when she is out. In the demand only the officer's voice follows her, since no effect moves him |
+| Others | unchanged (their text fits anywhere; `home_search_narrows` is not verbatim) |
+
+Also: `inspector_badges` is movable. Placed beats now go in the order not trailing, then trailing
+([ruling](../outcome-prototype/contract.md#beat-place-rulings-tb)). The text safety test covers
+`elsewhere` lines. A narrated move saved by capture makes a placed beat wait (tested through the
+current game).
+
+**Checked against `main`:** with Kristin staying in the kitchen, 15 turns fire and show the same beats
+on the same turns. With the card challenge on turn 8, the one difference is a fix: `main` fired the
+drawer ramming that turn and never showed its text; it now shows on turn 9.
+
+**Test changes to know:** tests and tools that call `_activate_pacing()` bare no longer fire a placed
+beat there; it fires in the turn itself. One neighbor journey test gained a turn for this.
+
+Final run, nightly tests included: 6175 passed, 34 skipped, 4 expected failures; Worldkeeper 302; ruff
+clean. Frontend not run (unchanged).
+
+**Left:** `replay_pacing` still judges the place before the move (no tagged beat has `delivers`).
+
+## What TB-s was told to check
 
 - 1A's place-bound beats get `where`. Pressure beats also get `elsewhere` lines, which are story
   wording and go through the usual story-writing route.
@@ -38,8 +66,3 @@ Worldkeeper 302 (unchanged by TB). The entry-snapshot check prints the same line
 - Before tagging a beat, trace its effects to transitions, reveals and other beats' `when`; run the
   story-gap check and the carry matrix on a tagged temp copy (the nightly matrix never fires a placed
   beat); finish with `entry_snapshots write`.
-
-## Found on the way
-
-`inspector_badges` is `fixed: true` in the story catalog, though Kristin carries the badges. If that
-is a mistake, both games refuse giving them to someone. Not changed; ask the owner.
