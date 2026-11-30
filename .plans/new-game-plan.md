@@ -28,7 +28,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 5. Evaluate once | not started |
 | Moving players over | not started; needs a separate approval |
 
-Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW, TR1 and TB built; TB-s next, TR2 later) and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). The new turn path is off for players.
+Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW, TR1, TB and TB-s done; TR2 later) and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). The new turn path is off for players.
 
 ## Rules for every session
 
@@ -37,6 +37,7 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW, TR1 and T
 - Every model instruction line states when it is sent, from the scene, its current state and where safe the command ([rules](new-game-plan/instruction-trimming.md#rules-for-every-line-added-later)).
 - Replaced work is deleted and bookmarked in [retired code](../docs/retired-code.md).
 - No billed game-model run is approved. Nothing is merged without the owner's word.
+- Claude writes all story text (owner, 2026-11-30).
 
 ## Resume here
 
@@ -46,9 +47,9 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW, TR1 and T
 
 **The request now sends [only what a turn needs](new-game-plan/instruction-trimming.md)** (built).
 
-**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB is [built](new-game-plan/travel-tb-round-49.md); **TB-s** (needs story wording), then E5, E9, E10b, TR2. Read first for E5: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12; [what is known](new-game-plan/step2-order-and-specs.md). E5 needs rulings before any brief.
+**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): TB and TB-s are [done](new-game-plan/travel-tb-round-49.md); **E5** (current), then E9, E10b, TR2. Read first for E5: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12; [what is known](new-game-plan/step2-order-and-specs.md). E5 needs rulings before any brief.
 
-Used: about **5.46 million** Codex tokens of a **7.5 million** cap, about **2.04 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **5.62 million** Codex tokens of a **7.5 million** cap, about **1.88 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** scene-only short names ("armrest", "bench", "chair") do not bind in the new path (they are read only to choose what the request sends). A change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
