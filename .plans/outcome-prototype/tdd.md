@@ -1,6 +1,6 @@
 # Test-first ladder: prove each small feature before building on it
 
-Status (2026-11-28): **stopped on the owner's word**; the new budget cap is approved ([plan](../new-game-plan.md#resume-here)). W1, W2, W3, W4, W9 and part of W8 are proven, groups and opening included, and so are E2 and E10a. E3 is not started. An audit found 89 must-not rules of E0, E1 and E14's first slice with no repository test; all are tested since `25e304e5`. E10's rules changed with the adopted [pacing review](pacing-review.md).
+Status (2026-11-28): **stopped on the owner's word**; the new budget cap is approved ([plan](../new-game-plan.md#resume-here)). W1, W2, W3, W4, W9 and part of W8 are proven, groups and opening included, and so are E2 and E10a. E3 is done (2026-11-29; one exception to rule 1, below). An audit found 89 must-not rules of E0, E1 and E14's first slice with no repository test; all are tested since `25e304e5`. E10's rules changed with the adopted [pacing review](pacing-review.md).
 
 | Rung | State |
 |---|---|
@@ -10,6 +10,7 @@ Status (2026-11-28): **stopped on the owner's word**; the new budget cap is appr
 | W1 to W4, W9 | **proven**, every must-not rule tested ([build record](../new-game-plan/world-rung-build.md#world-rung-build)) |
 | W8 | **part proven**: import accepts a created thing after W4. The round trip after W5 to W7 waits for them |
 | E2 name binding | **proven** at the binder level ([build record](../new-game-plan/e2-e10a-build.md#e2-and-e10a-build)); T04 and T05 end to end wait for E3, E6 and E9 |
+| E3 one-command transaction | **proven**, rounds 22 to 28 ([record](../new-game-plan/e3-rounds-22-26.md)): T01 and L01 pass end to end. **Exception to rule 1:** the tests for names, changes and reach (task 3a) were written after the code; run afterwards on the earlier code, 21 of 137 turn and record tests fail, all on assertions |
 | E10a pacing counters | **proven** ([build record](../new-game-plan/e2-e10a-build.md#e2-and-e10a-build)) |
 | All other rungs, E10b included | not started |
 

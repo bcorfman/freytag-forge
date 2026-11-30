@@ -69,4 +69,4 @@ Neither round's own check ran all seven turn tests against the code from before 
 
 **E3 is done:** T01 and L01 score `pass` end to end. **Used: about 2.89 million**, about 1.01 million left by [my reading](owner-after-speed-travel.md) of "raise to 2M". E3 used about 831k, 131k past my 700k stop, with the owner's leave. On local branch `draft-turn-round28`, not pushed.
 
-**Left untidy by round 28** (behaviour is covered): in `draft_changes`, a question travels back as an unnamed three-part value in the refusal's place; `draft_turn` builds the clarification record twice and the `clarify` rejections inline. Tidy this before E8 or E9 builds on it.
+**Left untidy by round 28** (behaviour is covered): in `draft_changes`, a question travels back as an unnamed three-part value in the refusal's place; `draft_turn` builds the clarification record twice and the `clarify` rejections inline. Tidy this **before E4**, which adds a third free stop beside the first and sends a fixed `move_refused` through the same slot: one free-stop builder, and a named field for the question. With that, E4 is estimated at **80 to 140k** (E4 alone was 50 to 80k).
