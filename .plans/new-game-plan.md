@@ -41,11 +41,11 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 **Updated 2026-11-29.** [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (E4, the actor-naming fix, present-tense text) passed its checks; **merge waits for the owner's word.** Travel TW and TR1 are done on local branch `draft-turn-travel`, stacked on it, not pushed ([record](new-game-plan/travel-rounds-39-42.md)).
 
-**Seats are rebuilt to the owner's design (rounds 43 and 44), with two open faults in round 44** ([record](new-game-plan/seats-rounds-43-44.md)). **Waiting on the owner:** the fix passes the cost limit for this step. Do not push before it.
+**Now** ([owner, 2026-11-30](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): fix the two seat faults, move the laptop to a center console, push, then finish Step 2.
 
-**Next, in order** (approved; [answers and cap](new-game-plan/owner-after-e4.md)): the model's request (with TR1's PLACES list), TB, TB-s, then E5. TR2 follows E9 and E10b, which are not approved to start.
+**Next, in order** (approved; [answers and cap](new-game-plan/owner-after-e4.md)): the model's request (with TR1's PLACES list), TB, TB-s, then E5. TR2 follows E9 and E10b, approved 2026-11-30.
 
-Used: about **4.08 million** Codex tokens of a **6.0 million** cap, about **1.92 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **4.08 million** Codex tokens of a **6.5 million** cap, about **2.42 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** a change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
