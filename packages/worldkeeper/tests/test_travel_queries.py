@@ -116,3 +116,37 @@ def test_travel_queries():
     assert world.move("leader", "other_room").ok
     assert world.parent("companion") == "other_room"
     assert world.parent("far_companion") == "other_room"
+
+
+def test_travel_reachable_areas():
+    world = make_world()
+    gated = world.create("gated", parent="town", kind="area")
+    below = world.create("below", parent=gated.id, kind="area")
+    chained = world.create("chained", parent="town", kind="area")
+    shut = world.create("shut", parent="town", kind="area")
+    assert gated.ok and below.ok and chained.ok and shut.ok
+
+    routes = (
+        ("room", gated.id, "open"),
+        (gated.id, chained.id, "free"),
+        ("room", shut.id, "shut"),
+    )
+    reachable, closed = world.reachable_areas("room", routes, "leader")
+    assert {"room", gated.id, below.id, chained.id} <= reachable
+    assert shut.id in closed
+
+    blocked_routes = (
+        ("room", gated.id, "free"),
+        ("room", gated.id, "shut"),
+        (gated.id, chained.id, "free"),
+        ("room", shut.id, "shut"),
+    )
+    reachable, closed = world.reachable_areas("room", blocked_routes, gated.id)
+    assert {"room", gated.id, below.id, chained.id} <= reachable
+    assert shut.id in closed
+
+    assert world.reachable_areas("missing", routes, "leader") == (frozenset(), frozenset())
+    assert world.reachable_areas("room", (("missing", "gated", "free"),), "leader") == (
+        frozenset({"room"}),
+        frozenset(),
+    )
