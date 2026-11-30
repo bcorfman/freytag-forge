@@ -405,6 +405,13 @@ probe or from the frozen examples).
 | 3b, split again | 3b-i in two tasks (`World`, then openings, the "opens" lines and the text helpers), then 3b-ii, the clarification |
 | Where the "opens" lines go in | At the front of the proposal given to the end of the turn: after the handoff step and the narration safety check. Probed offline: the line stays first and appears once, through the handoff fallback and a scene change |
 
+**While building 3b-i's game task** (2026-11-29, mine, before launch; why: the openings row names only `move` and `state`, and said nothing of the checks after changes).
+
+| Question | Ruling |
+|---|---|
+| A `status` change by the player character that needs a container opened | Nothing is opened; refused as `container_closed`, as for anyone else |
+| Do engine-added openings count after the changes? | Yes. They are changes: the dependency review check and the pacing progress rules read them like any other |
+
 ## Known limits
 
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
