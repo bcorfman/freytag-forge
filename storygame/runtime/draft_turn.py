@@ -16,6 +16,7 @@ from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progress_kind, quiet_count, stall_count
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply
+from storygame.runtime.draft_request import build_draft_payload
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.engine_text import clarification_text, fixed_article_name, fixed_refusal_text, protagonist_name
 from storygame.runtime.facts import Fact
@@ -307,7 +308,17 @@ def run_draft_line(
         update={"cue_fact_id": starting.staged_cue_fact_id, "handoff_staged": bool(starting.staged_handoff_fact_ids)}
     )
     engine.last_projection = engine.projector.project(starting, "player", "")
-    request = DraftRequest("draft", 1, {"command": piece})
+    request = DraftRequest(
+        "draft",
+        1,
+        build_draft_payload(
+            starting,
+            command=piece,
+            projection=engine.last_projection,
+            earlier=earlier,
+            line_index=line_index,
+        ),
+    )
     try:
         raw = model(request)
     except DraftTransportError:
