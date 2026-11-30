@@ -65,7 +65,7 @@ def _scene(state: RuntimeState) -> dict:
         if entry.relation is not None:
             row["relation"] = entry.relation
         if entry.axes:
-            row["conditions"] = [{"name": axis, "now": now, "can_be": list(poles)} for axis, now, poles in entry.axes]
+            row["conditions"] = [{"now": now, "can_be": list(poles)} for _, now, poles in entry.axes]
         if entry.status is not None:
             row["status"] = entry.status
         if entry.conditions:
@@ -155,32 +155,50 @@ def _places(state: RuntimeState) -> dict:
 def _reply_format() -> dict:
     return {
         "fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"],
-        "attempt": "short description of about and relocates (lists of names)",
-        "clarify": "empty, or two or more names",
+        "prose": "The story text for this command.",
+        "attempt": {
+            "about": "Names of the things and people the command is about.",
+            "relocates": "Names of things the player tries to move. List them even if the try fails.",
+        },
+        "clarify": (
+            "Leave this empty unless the command could mean more than one thing. Then list two or more of their names."
+        ),
         "additions": {
             "max": 4,
             "required": ["ref", "name", "kind", "parent", "description"],
             "optional": ["under", "fixed", "role", "points_to", "person", "connects_to"],
             "kind": ["thing", "container", "supporter", "character", "group", "area"],
             "role": ["scenery", "lead", "obstacle"],
-            "person": "part and motivation only, always for a character",
-            "connects_to": "only for an area",
-            "ref": "new1, new2, and so on",
-            "description": "short plain description",
+            "ref": "new1, new2 and so on.",
+            "parent": "The name or ref of what holds the new entry.",
+            "description": "What anyone can see.",
+            "under": "true only when it is under its parent.",
+            "fixed": "true only when it is too heavy or impractical to move or carry.",
+            "points_to": "For a lead or an obstacle: goal, or a name or ref.",
+            "person": (
+                "Required for a character. Leave it out for any other kind. It holds part, which is who they are here, "
+                "and motivation."
+            ),
+            "connects_to": "For an area only. List the existing areas it connects to.",
         },
         "changes": {
             "max": 6,
             "move": {
                 "required": ["op", "thing", "to", "by"],
                 "optional": ["under", "side"],
-                "side": "a free side listed in that thing's seats",
+                "by": "The name of who makes the change.",
+                "to": "The name of the new place or holder.",
+                "under": "true only when the thing goes under it.",
+                "side": "A free side listed in the seats of the entry named in to.",
             },
             "state": {
                 "required": ["op", "thing", "value", "by"],
-                "value": "one of that thing's can_be values",
+                "by": "The name of who makes the change.",
+                "value": "One of the can_be values listed for that thing.",
             },
             "status": {
                 "required": ["op", "thing", "value", "by"],
+                "by": "The name of who makes the change.",
                 "value": ["destroyed", "incapacitated"],
             },
         },
@@ -189,6 +207,10 @@ def _reply_format() -> dict:
             "required": ["kind", "by", "about", "text"],
             "optional": ["to"],
             "kind": ["promise", "relationship"],
+            "by": "The name of who makes it.",
+            "to": "The name of who it is made to.",
+            "about": "Names or refs it concerns. A promise needs at least one.",
+            "text": "What is promised, or how the people are tied.",
         },
         "discovery": None,
         "limits": {"name": 80, "description": 300, "part": 200, "motivation": 200, "text": 300},
@@ -212,12 +234,14 @@ def _earlier(state: RuntimeState, world, records: Sequence[PieceRecord], line_in
 
 def _just_shown(state: RuntimeState, world, records: Sequence[PieceRecord]) -> str | None:
     for record in reversed(records):
-        if record.outcome == "committed" and record.text:
-            return record.text
+        if record.outcome == "committed":
+            text = record.text.strip()
+            return text or None
     scene = next(item for item in state.package.scenes if item.metadata.scene_id == state.current_scene_id)
     true_facts = {fact.predicate for fact in state.facts.asserted if str(fact.value).lower() == "true"}
     texts = scene_entry_texts(scene.metadata, true_facts)
-    return "\n\n".join(texts) or None
+    text = "\n\n".join(texts).strip()
+    return text or None
 
 
 def build_draft_payload(

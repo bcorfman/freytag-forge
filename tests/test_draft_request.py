@@ -45,6 +45,8 @@ def test_request_has_the_approved_sections():
         "commitments",
         "discovery",
     ]
+    assert payload["reply_format"]["prose"] == "The story text for this command."
+    assert set(payload["reply_format"]["attempt"]) == {"about", "relocates"}
     assert json.loads(json.dumps(payload)) == payload
     assert state.current_scene_id == "1A"
 
@@ -99,3 +101,6 @@ def test_request_lists_seats_and_places():
     assert isinstance(payload["PLACES"]["reachable"], list)
     assert isinstance(payload["PLACES"]["shut"], list)
     assert isinstance(payload["PLACES"]["WITH"], list)
+
+    for row in payload["scene"]["things"] + payload["scene"]["people"]:
+        assert all(set(condition) == {"now", "can_be"} for condition in row.get("conditions", []))
