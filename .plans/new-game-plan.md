@@ -28,7 +28,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 5. Evaluate once | not started |
 | Moving players over | not started; needs a separate approval |
 
-Not covered by any approved step: travel in the new turn ([designed](outcome-prototype/travel.md), not approved), and building the model's request. The new turn path is off for players.
+Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 built; TB next, TR2 later) and building the model's request (not started). The new turn path is off for players.
 
 ## Rules for every session
 
@@ -39,13 +39,15 @@ Not covered by any approved step: travel in the new turn ([designed](outcome-pro
 
 ## Resume here
 
-**Updated 2026-11-29.** E4, the actor-naming fix and the present-tense text are in [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (branch `draft-turn-e4`). **Merge waits for the owner's word.** Further work is on `draft-turn-travel`, stacked on it.
+**Updated 2026-11-29.** [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (E4, the actor-naming fix, present-tense text) passed its checks; **merge waits for the owner's word.** Travel TW and TR1 are done on local branch `draft-turn-travel`, stacked on it, not pushed ([record](new-game-plan/travel-rounds-39-42.md)).
 
-**Now, in order** (owner approved all; [answers and cap](new-game-plan/owner-after-e4.md)): TW, TR1, the model's request, TB, TB-s, then E5. TR2 follows E9 and E10b, which are not started.
+**Stopped to report:** TW passed twice its top estimate. Waiting on the owner: confirm the [seat rule](outcome-prototype/contract.md#travel-rulings), which replaces part of the approved design.
 
-Used: about **3.29 million** Codex tokens of a 5.8 million cap, about **2.5 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+**Next, in order** (approved; [answers and cap](new-game-plan/owner-after-e4.md)): the model's request (with TR1's PLACES list), TB, TB-s, then E5. TR2 follows E9 and E10b, which are not approved to start.
 
-**Open:** travel is refused (`travel_not_built`) until TR1. A change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8.
+Used: about **3.73 million** Codex tokens of a 5.8 million cap, about **2.07 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+
+**Open:** a change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8.
 
 ## Detail files
 
@@ -83,3 +85,4 @@ Used: about **3.29 million** Codex tokens of a 5.8 million cap, about **2.5 mill
 - [E4 and the present-tense text, rounds 35 to 37](new-game-plan/e4-rounds-35-37.md): read this when checking the fixed-thing stop or the story tense edit.
 - [Review of the travel design](new-game-plan/travel-review.md): read this before approving or building any travel step.
 - [Owner answers after E4, and the new cap](new-game-plan/owner-after-e4.md): read this when checking what was approved after E4, or the budget.
+- [Travel TW and TR1, rounds 39 to 42b](new-game-plan/travel-rounds-39-42.md): read this when working on travel, companions or reachable places.
