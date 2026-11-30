@@ -49,3 +49,5 @@ Building the check also showed that the 3a rule treated an actor **under** a clo
 **Left alone from round 26:** `containers_to_open_for_move` works out "the actor is inside" itself instead of reusing `_closed_containers_surrounding`, which `World.move` uses. The two agree today; fold them together with the older `containers_to_open` duplication in the next `World` task.
 
 Round 27's check must be run both ways before launch: pass on a throwaway version, fail on the unchanged tree for the stated reasons.
+
+**Round 27 started (2026-11-29).** Estimate **90 to 180k** Codex tokens, one Luna task, no Workers AI calls. Before launch the check passed a throwaway version in 34 s (15 hidden cases; 7 required tests, each caught by its stand-ins) and failed the unchanged tree.
