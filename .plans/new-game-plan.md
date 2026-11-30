@@ -43,6 +43,8 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 **The model's request is built** ([record](new-game-plan/model-request-rounds-47.md)) on local branch `draft-turn-request`, not pushed; its base is now in `main`.
 
+**First:** send only the instruction lines the scene and command need ([owner](new-game-plan/model-request-rounds-47.md)); the design awaits his yes.
+
 **Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): **TB**, TB-s, E5, E9, E10b, TR2. Read first for E5: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12; [what is known](new-game-plan/step2-order-and-specs.md). E5 needs rulings before any brief.
 
 Used: about **5.06 million** Codex tokens of a **7.5 million** cap, about **2.44 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
