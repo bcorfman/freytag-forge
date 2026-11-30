@@ -22,7 +22,9 @@ class FakeModel:
         if expected_kind not in {request.kind, "error"} or entry.get("piece") != request.piece:
             raise AssertionError("fake model request does not match the next case entry")
         if entry["kind"] == "error":
-            self.log.append({"kind": request.kind, "piece": request.piece, "usable": False})
+            self.log.append(
+                {"kind": request.kind, "piece": request.piece, "usable": False, "payload": dict(request.payload)}
+            )
             raise DraftTransportError(entry.get("error", "transport failure"))
         raw = entry.get("raw")
         if raw is None:
@@ -34,5 +36,7 @@ class FakeModel:
                     (handle for handle, offered_id in request.handles.items() if offered_id == reveal_id), discovery
                 )
             raw = json.dumps(reply)
-        self.log.append({"kind": request.kind, "piece": request.piece, "usable": "reply" in entry})
+        self.log.append(
+            {"kind": request.kind, "piece": request.piece, "usable": "reply" in entry, "payload": dict(request.payload)}
+        )
         return raw

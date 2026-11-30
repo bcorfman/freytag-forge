@@ -63,7 +63,10 @@ def score_line(
         for record in records
         if record.stop is None and record.outcome == "committed" and not record.line_restored
     ]
-    handles = handles or {}
+    if not handles:
+        handles = {handle: reveal_id for record in records for handle, reveal_id in record.offered.items()}
+    else:
+        handles = dict(handles)
     delivery_texts = delivery_texts or {}
     published_lower = published.casefold()
 
@@ -147,6 +150,22 @@ def score_line(
         if term == "no_warning":
             if any(record.stop == "warning" or record.warning is not None for record in records):
                 fail(term, "warning_raised")
+            continue
+
+        if term == "review_saw_delivery":
+            delivered = {reveal_id for record in accepted for reveal_id in record.deliveries}
+            texts = [delivery_texts.get(reveal_id) for reveal_id in delivered]
+            review_drafts = []
+            for call in calls:
+                if call.get("kind") != "review":
+                    continue
+                payload = call.get("payload")
+                if isinstance(payload, Mapping) and isinstance(payload.get("draft"), str):
+                    review_drafts.append(payload["draft"])
+            if not delivered or any(not text for text in texts):
+                unknown(term)
+            elif any(not any(text in draft for draft in review_drafts) for text in texts):
+                fail(term, "review_missed_delivery")
             continue
 
         if term == "accepted":

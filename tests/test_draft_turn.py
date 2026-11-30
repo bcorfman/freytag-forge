@@ -659,7 +659,8 @@ def test_bad_json_reply_is_not_accepted():
     assert record.refusals[0].fields == []
     assert record.parsed_reply is None
     assert record.draft_prose is None
-    assert fake.log == [{"kind": "draft", "piece": 1, "usable": False}]
+    assert [(call["kind"], call["piece"], call["usable"]) for call in fake.log] == [("draft", 1, False)]
+    assert isinstance(fake.log[0]["payload"], dict)
     assert payload(state) == before
 
 
@@ -682,7 +683,8 @@ def test_discovery_reply_is_not_accepted():
     }
     assert record.parsed_reply is None
     assert record.draft_prose is None
-    assert fake.log == [{"kind": "draft", "piece": 1, "usable": True}]
+    assert [(call["kind"], call["piece"], call["usable"]) for call in fake.log] == [("draft", 1, True)]
+    assert isinstance(fake.log[0]["payload"], dict)
     assert payload(state) == before
 
 
@@ -715,7 +717,8 @@ def test_transport_error_is_restored_and_logged():
     record = result.records[0]
     assert result.published == "" and record.stop == "infrastructure"
     assert record.turn_before == record.turn_after and record.line_restored
-    assert fake.log == [{"kind": "draft", "piece": 1, "usable": False}]
+    assert [(call["kind"], call["piece"], call["usable"]) for call in fake.log] == [("draft", 1, False)]
+    assert isinstance(fake.log[0]["payload"], dict)
     assert payload(state) == before
 
 
