@@ -15,14 +15,14 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | Test steps | Fully proven | Partly done |
 |---|---|---|
 | World (W1–W10) | 5 of 10: W1–W4, W9 | W8 |
-| Game engine (E0–E15) | 3 of 16: E0–E2 | E3 (all but the rest of task 3b), E10 (counters only), E14 (first slice) |
+| Game engine (E0–E15) | 3 of 16: E0–E2 | E3 (all but the "Do you mean…?" stop), E10 (counters only), E14 (first slice) |
 | Live model (M1–M6) | 0 of 6 | none |
 | **Total** | **8 of 32 (25%)** | **about 30% with partial credit** |
 
 | Stage ([section 6](new-game-plan/implementation-path.md#6-bounded-implementation-path)) | Status |
 |---|---|
 | 1. Freeze the contract; 1b. First code | done |
-| **2. Mechanical bridge (current)** | **about 65%.** Left: the rest of E3 task 3b (its `World` part is done), E4, E5, E9, E10's cue choice |
+| **2. Mechanical bridge (current)** | **about 70%.** Left: E3's "Do you mean…?" stop (task 3b-ii), E4, E5, E9, E10's cue choice |
 | 3. Persistent creativity | step not started |
 | 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
 | 5. Evaluate once | not started |
@@ -41,12 +41,12 @@ Not covered by any approved step: travel in the new turn ([designed](outcome-pro
 
 **Updated 2026-11-29.** Rounds 29, 29b and 30 are done: story files are read only by the fast YAML parser, after validation ([record](new-game-plan/fast-yaml-only.md)). Merged to `main` as PR #846 (`c18955a0`); `tests` passed there and staging was deployed. `draft-turn-step2` is deleted; start new work on a new branch from `main`.
 
-1. **Round 27** (the game opens containers, E3 task 3b) is approved and not started ([rulings and split](new-game-plan/e3-rounds-22-26.md)).
+1. **Round 27 is done** (with 27b): the game opens containers for the player ([record](new-game-plan/e3-rounds-22-26.md)). It is on local branch `draft-turn-round27`, not pushed or merged. **Round 28** (the "Do you mean…?" stop, 50 to 100k) is next; it would run past my E3 stop, so it waits for the owner's yes.
 2. [travel.md](outcome-prototype/travel.md) was updated by Opus with the owner's answers. **I have not reviewed that update**, and its steps are not approved. One owner question is open: two story-text edits (present tense; place-aware 1A beats).
-3. Slow tests: **done** on the owner's decisions. The audit test and one free-gates test stay over 10 s ([record](new-game-plan/slow-tests.md)). Rounds 33 and 34 go to `main` by PR from `slow-tests-recheck-anchor` (owner: yes); start new work on a new branch from `main`.
+3. Slow tests: **done** on the owner's decisions. The audit test and one free-gates test stay over 10 s ([record](new-game-plan/slow-tests.md)). Rounds 33 and 34 are in `main` (PR #848).
 4. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-Used: about **2.66 million** Codex tokens; by my reading of "raise to 2M", about **1.23 million** left.
+Used: about **2.80 million** Codex tokens; by my reading of "raise to 2M", about **1.09 million** left.
 
 **Open:** travel is refused (`travel_not_built`) and no rung owns it; it is needed before play. A change that needs review or a warning is refused until E5, E7 and E9.
 
@@ -76,7 +76,7 @@ Used: about **2.66 million** Codex tokens; by my reading of "raise to 2M", about
 - [Budget stop and owner decisions, 2026-11-28](new-game-plan/decisions-2026-11-28-budget.md): read this when checking what the owner approved for budget and story work.
 - [Rounds 15 to 18](new-game-plan/rounds-15-18.md): read this when checking P1, P2 or the E3 prerequisites.
 - [E3 stop and the cap after it](new-game-plan/e3-stop.md): read this when checking rounds 19 to 21 or the scorer state reader.
-- [E3 rounds 22 to 26b](new-game-plan/e3-rounds-22-26.md): read this when building round 27 or 28 (E3 task 3b).
+- [E3 rounds 22 to 26b](new-game-plan/e3-rounds-22-26.md): read this when building round 28 (E3 task 3b) or checking how containers open.
 - [Test cleanup, speed and travel findings](new-game-plan/cleanup-speed-travel.md): read this when working on test cleanup, slow tests or travel.
 - [Owner answers after the speed and travel report](new-game-plan/owner-after-speed-travel.md): read this when checking travel answers, the push or the latest budget words.
 - [Step 2: approvals and finished work](new-game-plan/step2-approvals.md): read this when checking the 2026-11-28 rulings, or reusing the audit grader.

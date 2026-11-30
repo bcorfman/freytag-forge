@@ -55,4 +55,6 @@ Round 27's check must be run both ways before launch: pass on a throwaway versio
 | Round | Result (2026-11-29) | Codex tokens (estimate) |
 |---|---|---|
 | 27 | **Failed**, two attempts. A real defect: adding the "opens" line rebuilt the turn's proposal from its text alone, so every accepted piece lost the handoff's scene change, events and facts. A hidden case caught it; the worker's handoff test did not look at the scene. A second failing case was **my check's fault** (it asked for an import the spec never required). Attempt 1 also edited a file outside its list | 104k (90 to 180k) |
-| 27b | The fix, test first. Started; estimate 30 to 70k | |
+| 27b | The fix, test first: passed on attempt 2. Full suite 5933 passed, 26 skipped; Worldkeeper 272; ruff clean | 40k (30 to 70k) |
+
+**3b-i is done:** the game opens containers for the player and says so. **Used: about 2.80 million**, about 1.09 million left by [my reading](owner-after-speed-travel.md) of "raise to 2M". E3 has used about 748k, past my 700k stop; the owner's leave to pass it named round 27 only. Left in E3: round 28, the "Do you mean…?" stop (50 to 100k), not started. On local branch `draft-turn-round27`, not pushed.
