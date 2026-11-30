@@ -36,3 +36,22 @@ by their own steps. It calls no model.
 E4 ran 1.7 times over its top estimate; at that rate the top becomes about 2.5 million. It does not
 cover step 3, the live proofs or the Scene 1A story work. **Stop rule:** if one step passes twice its
 top estimate, I report before going on.
+
+## Seats, review and cap (owner, 2026-11-29, later)
+
+**Seat correction:** "You misunderstood: companions cannot occupy the same seat position as Kristin. Using
+your prior examples, if Kristin is in the driver's seat, then Brandon would need to occupy the
+passenger's seat when getting in the vehicle. When Kristin is sitting on the right of the park bench,
+Brandon would have to sit on the left of the park bench."
+
+**On the restated design:** "Yes that's what I meant. For question 2 you had about the Review, I approve
+your choice. For the budget, you're free to move the cap to the limit needed to finish Step 2"
+
+| Topic | Recorded as |
+|---|---|
+| One position, one person | Driver's seat, passenger seat and desk chair hold one; the bench holds two (left, right), and the game records who is where. The bench stays one thing |
+| Truck | Br takes the passenger seat when Kr is driving, and when she gets in without picking a seat |
+| No free position | At the desk chair he stays beside her |
+| My three assumptions, in the design the owner said yes to | The rule covers everyone; if Kr takes the passenger seat, Br takes the driver's (not driving); a side the player picks is Kr's, else she is on the right |
+| Review | A companion's automatic follow needs no review: **approved** |
+| Cap | **6.0 million** (my reading of "finish Step 2": the seat rebuild, the request, TB, TB-s, E5, E9, E10b and TR2, estimated 0.72 to 1.34 million, at E4's 1.7 times overrun on the top). Used about 3.73 million, so **about 2.27 million left**. It does not cover step 3 or the live proofs. The twice-the-top-estimate stop stays |

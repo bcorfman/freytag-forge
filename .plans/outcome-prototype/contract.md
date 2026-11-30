@@ -447,7 +447,7 @@ E3 ruling's `travel_not_built`.
 | Question | Ruling |
 |---|---|
 | Codes | `place_unreachable` and `way_shut`, both step 7 repairs |
-| Does a companion's automatic follow need review? | No: it cannot make them unavailable to the player (why: Brandon is essential in 1A to 2C, so every move with him would need a review call). A companion's own move, and every other change, still does; the warning check is unchanged |
+| Does a companion's automatic follow need review? (**owner approved**) | No: it cannot make them unavailable to the player (why: Brandon is essential in 1A to 2C, so every move with him would need a review call). A companion's own move, and every other change, still does; the warning check is unchanged |
 | Companions and seats (**rejected by the owner, 2026-11-29: a companion takes another seat position, never the leader's; to be rebuilt**) | They follow as before, into vehicles too, but never onto a seat (an enterable supporter): they go as far as what holds it. Why: D5 as written stopped Brandon getting into the truck in today's 1B, which tests require |
 
 ## Known limits

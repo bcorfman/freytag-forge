@@ -41,11 +41,11 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 **Updated 2026-11-29.** [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (E4, the actor-naming fix, present-tense text) passed its checks; **merge waits for the owner's word.** Travel TW and TR1 are done on local branch `draft-turn-travel`, stacked on it, not pushed ([record](new-game-plan/travel-rounds-39-42.md)).
 
-**The built [seat rule](outcome-prototype/contract.md#travel-rulings) is wrong** (owner, 2026-11-29: "companions cannot occupy the same seat position as Kristin": Br takes the passenger seat, or the other side of the bench). The restated design waits for the owner's yes. Do not push `draft-turn-travel` before it is fixed.
+**The built [seat rule](outcome-prototype/contract.md#travel-rulings) is wrong** (owner, 2026-11-29: "companions cannot occupy the same seat position as Kristin": Br takes the passenger seat, or the other side of the bench). The owner approved the [restated design](new-game-plan/owner-after-e4.md#seats-review-and-cap-owner-2026-11-29-later); it is being built. Do not push `draft-turn-travel` before it is fixed.
 
 **Next, in order** (approved; [answers and cap](new-game-plan/owner-after-e4.md)): the model's request (with TR1's PLACES list), TB, TB-s, then E5. TR2 follows E9 and E10b, which are not approved to start.
 
-Used: about **3.73 million** Codex tokens of a 5.8 million cap, about **2.07 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **3.73 million** Codex tokens of a **6.0 million** cap, about **2.27 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** a change that needs review or a warning is refused until E5, E7 and E9. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
