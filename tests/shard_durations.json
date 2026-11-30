@@ -183,6 +183,7 @@
     "tests/test_door_ask_player_cap.py": 0.42,
     "tests/test_draft_names.py": 0.66,
     "tests/test_draft_pacing.py": 0.11,
+    "tests/test_draft_request.py": 2.76,
     "tests/test_draft_record.py": 0.31,
     "tests/test_draft_reply.py": 0.5,
     "tests/test_draft_scorer.py": 1.97,
