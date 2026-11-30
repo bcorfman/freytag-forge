@@ -499,6 +499,23 @@ possible, the command ([design](../new-game-plan/instruction-trimming.md); build
 | Companions | Their lines are sent when someone is with the player character and a place can be reached now **or** a seat or vehicle in view has a free place |
 
 
+## Beat place rulings (TB)
+
+2026-11-30, mine, before building TB (why: [travel.md](travel.md) D10 leaves these open; most come
+from the code).
+
+| Question | Ruling |
+|---|---|
+| Where the fields go | `where` on the beat (a declared area); `elsewhere` on each of its lines, so beats with guarded lines work |
+| What waits | The whole beat: its effects and its being spent, not only its text |
+| When it may fire | Only in the pass after the turn is committed that shows beat text. The pass before narration and the later pass with no text leave it waiting |
+| "In `where`" | The player character is in that area or anywhere inside it, judged on the committed world |
+| One text per turn | If another beat's text is already set that turn, it waits |
+| Load rules, only when `where` is set | Every line verbatim; `elsewhere` on every line or none; a beat that ends a scene needs `elsewhere`, so it cannot wait for ever |
+| `elsewhere` without `where` | Allowed and unused: `story set` checks the whole package after each edit, so the lines must be writable first. Write `elsewhere` first and `where` last |
+
+## Known limits
+
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
 out of its lists; only review can notice. Prose can claim what state does not hold. The splitter keeps
 some lines whole; such a line is one command, one turn and at most one discovery. A false or missing
