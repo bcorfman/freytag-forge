@@ -16,7 +16,7 @@ from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progre
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.engine_text import clarification_text, fixed_article_name, protagonist_name
+from storygame.runtime.engine_text import clarification_text, fixed_article_name, fixed_refusal_text, protagonist_name
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.validation import ProposalValidationError
@@ -161,6 +161,60 @@ def _clarify_failure(base: dict, raw: str, parsed: dict, prose: str, code: str, 
     )
 
 
+def _fixed_ids(state: RuntimeState) -> set[str]:
+    return {item.id for item in state.package.world.items if item.fixed}
+
+
+def _fixed_candidates(state: RuntimeState, reply: DraftReply, fixed_ids: set[str]) -> tuple[str, ...]:
+    world = world_for(state.package, state.facts)
+    candidates = (*reply.attempt.relocates, *(change.thing for change in reply.changes if change.op == "move"))
+    found: list[str] = []
+    for name in candidates:
+        binding = bind_name(state, name)
+        if (
+            binding.status == "bound"
+            and binding.entity_id not in found
+            and world.fixed_in_view(binding.entity_id, state.package.world.protagonist_id, fixed_ids)
+        ):
+            found.append(binding.entity_id)
+    return tuple(found)
+
+
+def _fixed_other_dropped(state: RuntimeState, reply: DraftReply, refused: set[str]) -> bool:
+    if reply.additions or reply.commitments or reply.discovery is not None:
+        return True
+    for name in reply.attempt.relocates:
+        binding = bind_name(state, name)
+        if binding.status != "bound" or binding.entity_id not in refused:
+            return True
+    for change in reply.changes:
+        binding = bind_name(state, change.thing)
+        if change.op != "move" or binding.status != "bound" or binding.entity_id not in refused:
+            return True
+    return False
+
+
+def _fixed_stop(
+    base: dict,
+    state: RuntimeState,
+    names: tuple[str, ...],
+    other_dropped: bool,
+    raw: str,
+    parsed: dict,
+    prose: str,
+) -> PieceRecord:
+    world = world_for(state.package, state.facts)
+    rendered = tuple(display_name(state.package, state.facts, world, entity_id) for entity_id in names)
+    return _free_stop(
+        base,
+        stop="fixed",
+        text=fixed_refusal_text(state.package, rendered, other_dropped),
+        raw=raw,
+        parsed=parsed,
+        prose=prose,
+    )
+
+
 def _json_reply(reply: DraftReply, raw: str) -> dict:
     value = json.loads(raw)
     assert isinstance(value, dict)
@@ -248,6 +302,19 @@ def run_draft_line(
             )
         record = _clarification_stop(base, options, raw, parsed, reply.prose)
         return DraftLineResult(record.text, (record,))
+    fixed_ids = _fixed_ids(starting)
+    fixed_candidates = _fixed_candidates(starting, reply, fixed_ids)
+    if fixed_candidates:
+        record = _fixed_stop(
+            base,
+            starting,
+            fixed_candidates,
+            _fixed_other_dropped(starting, reply, set(fixed_candidates)),
+            raw,
+            parsed,
+            reply.prose,
+        )
+        return DraftLineResult(record.text, (record,))
     if reply.additions:
         refusals.append(_refusal(7, "additions_not_built", ["additions"]))
     if reply.commitments:
@@ -267,11 +334,13 @@ def run_draft_line(
                 ),
             ),
         )
+    before_changes = deepcopy(starting)
     change_result = apply_changes(
         starting,
         reply.changes,
         attempt_about=reply.attempt.about,
         attempt_relocates=reply.attempt.relocates,
+        fixed_ids=fixed_ids,
     )
     if change_result.clarification_options:
         record = _clarification_stop(base, change_result.clarification_options, raw, parsed, reply.prose)
@@ -291,6 +360,17 @@ def run_draft_line(
                 ),
             ),
         )
+    if change_result.fixed_thing is not None:
+        record = _fixed_stop(
+            base,
+            before_changes,
+            (change_result.fixed_thing,),
+            _fixed_other_dropped(before_changes, reply, {change_result.fixed_thing}),
+            raw,
+            parsed,
+            reply.prose,
+        )
+        return DraftLineResult(record.text, (record,))
     try:
         segments = [NarrationSegment(kind="narration", text=reply.prose)]
         if starting.last_turn_delivery.complication_verbatim and starting.last_turn_delivery.complication_text:

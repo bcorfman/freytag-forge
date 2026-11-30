@@ -94,3 +94,58 @@ def test_contents_complete_defaults_false_and_accepts_true():
     )
     assert world.contents_complete("complete") is True
     assert world.contents_complete("open") is False
+
+
+def test_fixed_in_view_reads_declared_and_listed_things():
+    world = _world(
+        {
+            "entities": [
+                {"id": "yard", "name": "yard", "kind": "area"},
+                {"id": "observer", "name": "observer", "kind": "character"},
+                {"id": "declared", "name": "declared", "kind": "thing", "fixed": True},
+                {"id": "movable", "name": "movable", "kind": "thing"},
+                {"id": "listed", "name": "listed", "kind": "thing"},
+            ]
+        }
+    )
+    assert world.move("observer", "yard").ok
+    for entity_id in ("declared", "movable", "listed"):
+        assert world.place(entity_id, "yard").ok
+    assert world.fixed_in_view("declared", "observer")
+    assert not world.fixed_in_view("movable", "observer")
+    assert world.fixed_in_view("listed", "observer", {"listed"})
+
+
+def test_fixed_in_view_reads_both_stored_marks():
+    world = _world(
+        {
+            "entities": [
+                {"id": "yard", "name": "yard", "kind": "area"},
+                {"id": "observer", "name": "observer", "kind": "character"},
+            ]
+        }
+    )
+    assert world.move("observer", "yard").ok
+    created = world.create("created", "yard", fixed=True)
+    assert created.ok
+    assert world.fixed_in_view(created.id, "observer")
+    marked = world.create("marked", "yard")
+    assert marked.ok
+    world._add("wk_fixed", marked.id, "true")
+    assert world.fixed_in_view(marked.id, "observer")
+
+
+def test_fixed_in_view_needs_the_thing_in_sight_here():
+    world = _world(
+        {
+            "entities": [
+                {"id": "yard", "name": "yard", "kind": "area"},
+                {"id": "other", "name": "other", "kind": "area"},
+                {"id": "observer", "name": "observer", "kind": "character"},
+                {"id": "fixed", "name": "fixed", "kind": "thing", "fixed": True},
+            ]
+        }
+    )
+    assert world.move("observer", "yard").ok
+    assert world.place("fixed", "other").ok
+    assert not world.fixed_in_view("fixed", "observer")
