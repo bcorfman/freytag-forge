@@ -493,6 +493,7 @@ possible, the command ([design](../new-game-plan/instruction-trimming.md); build
 | What the command may change | Which conditional instruction lines, which `can_be` lists and which conditional reply-format parts are sent. Nothing else, and no outcome |
 | How it is read | Only for **names** of things, people and places the request already shows, including scene-scoped short names. No verb list and no story word in code. A named thing brings what is in or on it, and a named person what they hold |
 | Ends | The rule of the first request build that nothing but the command text varies with the command. The empty-command knowledge projection is unchanged |
+| Safeguards (mine, from an offline trial) | A command that names only people is not narrowed: "truck" alone is not a recognised name, so "Get in the truck with Brandon." would otherwise lose the seat line. "my X" counts as the player character's "X" |
 | Reply format | All seven reply fields are still required; additions and commitments must be empty lists. Their sections and the limits are not sent |
 | People's states | The model may set them, so the state-change part is sent whenever the request shows any `can_be` list |
 | Companions | Their lines are sent when someone is with the player character and a place can be reached now **or** a seat or vehicle in view has a free place |

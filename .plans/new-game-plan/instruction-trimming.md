@@ -67,9 +67,14 @@ reports, but cannot catch one it leaves out. Make such commands live-model test 
 
 ## Building it
 
-- **Counts at the nine scene entries** (offline, 2026-11-30; step 3 by presence, before the free-place
-  and change-of-hands tests): 11 to 17 lines. With step 4, about 10 or 11 for the two 1A commands tried
-  on paper. None of this is measured on a model.
+- **Lines at the nine scene entries, real triggers** (offline throwaway, 2026-11-30), for a command
+  that names nothing: 1A 16, 1B 13, 1C 17, 2A 12, 2B 11, 2C, 3A, 3B and 3C 16. "Open the drawer." 10,
+  "Take Michelle's phone." 11, "Sit on the bench beside Brandon." 11. Nothing is measured on a model.
+- **Scene state alone does not trim two parts:** the holding line and the state-change part (people
+  always have states) are sent at all nine entries unless the command narrows them.
+- **Names that fail:** "truck", "laptop" and "transit card" are not recognised names in this story (the
+  card is "Transit token"). Such a command is not narrowed unless it also names another thing; then
+  the lines for the unrecognised thing can be lost. Story short names would reduce this.
 - **Needs a dated contract note:** it ends the rule that nothing but the command text varies with the
   command ([request rulings](../outcome-prototype/contract.md#request-rulings)), and lets the new path
   match names in the command. It still never matches verbs or story words, and no outcome is decided by
