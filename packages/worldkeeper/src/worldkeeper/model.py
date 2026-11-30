@@ -590,6 +590,64 @@ class World(IncidentalWorldMixin):
             )
         return tuple(entries)
 
+    def has_free_place(self, entity_id) -> bool:
+        """Return whether an entity offers an unoccupied place to sit or enter."""
+        if not self.exists(entity_id) or self.is_hidden(entity_id):
+            return False
+        if self._is_seat(entity_id):
+            return len(self._seat_occupants(entity_id)) < len(self._seat_slots(entity_id))
+        if self._is_a(entity_id, "vehicle"):
+            seats = self._all_vehicle_seats(entity_id)
+            return not seats or any(self.has_free_place(seat_id) for seat_id in seats)
+        return False
+
+    def can_change_hands(self, thing_id, observer_id, fixed_ids=()) -> bool:
+        """Return whether an observer can plausibly pass or take a thing."""
+        if (
+            not self.is_a(thing_id, "thing")
+            or self.is_a(thing_id, "vehicle")
+            or thing_id not in self.perceivable_ids(observer_id)
+            or self.is_hidden(thing_id)
+            or self.relation(thing_id) == "part_of"
+            or self.fixed_in_view(thing_id, observer_id, fixed_ids)
+        ):
+            return False
+        holder = self.holder(thing_id)
+        if holder is None:
+            return True
+        return any(
+            candidate != holder and self.is_a(candidate, "character") and not self.is_a(candidate, "group")
+            for candidate in self.perceivable_ids(observer_id)
+        )
+
+    def named_in(self, text, ids, *, extra_names=None, replaced_names=None) -> frozenset[str]:
+        """Return known IDs whose whole names occur in text."""
+        extra_names = {} if extra_names is None else extra_names
+        replaced_names = {} if replaced_names is None else replaced_names
+        normalized_text = re.sub(r"\s+", " ", str(text).replace("’", "'")).casefold()
+        result = set()
+        for entity_id in ids:
+            if not self.exists(entity_id):
+                continue
+            names = replaced_names.get(entity_id, self.names(entity_id))
+            names = (*names, *extra_names.get(entity_id, ()))
+            for name in names:
+                normalized_name = re.sub(r"\s+", " ", str(name).replace("’", "'")).strip().casefold()
+                if not normalized_name:
+                    continue
+                pattern = rf"(?<![\w]){re.escape(normalized_name)}(?:'s)?(?![\w'])"
+                if re.search(pattern, normalized_text):
+                    result.add(entity_id)
+                    break
+        return frozenset(result)
+
+    def with_contents(self, ids, among) -> frozenset[str]:
+        """Return IDs and members of ``among`` nested inside any of them."""
+        known = {entity_id for entity_id in ids if self.exists(entity_id)}
+        return frozenset(
+            known | {entity_id for entity_id in among if any(parent in known for parent in self.chain(entity_id))}
+        )
+
     def custody(self, entity_ids) -> tuple[tuple[str, str], ...]:
         """Return visible, held things and their containing character."""
         result = {}
