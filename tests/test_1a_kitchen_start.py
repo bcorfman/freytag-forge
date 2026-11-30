@@ -36,7 +36,7 @@ def test_1a_bootstrap_places_claire_in_the_kitchen_and_keeps_truck_cargo() -> No
 
     assert world.parent("claire") == "kitchen"
     assert world.parent("claire_truck") == "outside_house"
-    assert world.parent("claire_laptop") == "truck_passenger_seat"
+    assert world.parent("claire_laptop") == "truck_center_console"
 
 
 def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkeypatch) -> None:
@@ -85,7 +85,7 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
 def test_1a_entry_text_ends_with_kitchen_entry() -> None:
     entry_text = PACKAGE.scenes[0].metadata.entry_text.rstrip()
     assert "let herself into the kitchen." in entry_text
-    assert entry_text.endswith("She called for Josie.")
+    assert entry_text.endswith("She calls for Josie.")
 
 
 def test_1a_boarding_from_the_kitchen_seats_claire_and_leaves_truck_outside() -> None:

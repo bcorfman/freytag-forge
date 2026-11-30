@@ -2332,7 +2332,7 @@ def test_turn_rules_derive_owner_name_from_the_package() -> None:
             id="turn_rules_include_authored_item_placement",
         ),
         pytest.param(
-            "Claire's laptop is on the passenger seat of Claire's truck.",
+            "Claire's laptop is on the center console of Claire's truck.",
             id="turn_rules_include_claires_laptop_placement",
         ),
     ],

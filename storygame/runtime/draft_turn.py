@@ -8,6 +8,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from types import SimpleNamespace
 
+from storygame.runtime.character_names import short_name
 from storygame.runtime.command_split import split_command
 from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal
 from storygame.runtime.draft_changes import apply_changes
@@ -16,7 +17,7 @@ from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progre
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.engine_text import clarification_text, fixed_article_name, protagonist_name
+from storygame.runtime.engine_text import clarification_text, fixed_article_name, fixed_refusal_text, protagonist_name
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.validation import ProposalValidationError
@@ -117,6 +118,162 @@ def _finish_refusal(
     return PieceRecord(**base)
 
 
+def _free_stop(
+    base: dict,
+    *,
+    stop: str,
+    text: str,
+    raw: str,
+    parsed: dict,
+    prose: str,
+) -> PieceRecord:
+    record_values = {key: value for key, value in base.items() if not key.startswith("_")}
+    record_values.update(
+        stop=stop,
+        outcome="noncommitted",
+        rejected=False,
+        line_restored=False,
+        text=text,
+        raw_replies=[raw],
+        parsed_reply=parsed,
+        draft_prose=prose,
+        model_calls=[_model_call(True)],
+        changes=[],
+    )
+    return PieceRecord(**record_values)
+
+
+def _clarification_stop(
+    base: dict, options: Sequence[tuple[str, str]], raw: str, parsed: dict, prose: str
+) -> PieceRecord:
+    question = clarification_text(SimpleNamespace(options=tuple(options)))
+    return _free_stop(base, stop="clarification", text=question, raw=raw, parsed=parsed, prose=prose)
+
+
+def _clarify_failure(base: dict, raw: str, parsed: dict, prose: str, code: str, fields: list[str]) -> PieceRecord:
+    return _finish_refusal(
+        base,
+        stop="piece_failure",
+        refusals=[_refusal(5, code, fields)],
+        raw_replies=[raw],
+        parsed=parsed,
+        prose=prose,
+        usable=True,
+    )
+
+
+def _fixed_ids(state: RuntimeState) -> set[str]:
+    return {item.id for item in state.package.world.items if item.fixed}
+
+
+def _fixed_actor(state: RuntimeState, reply: DraftReply, thing_id: str) -> str | None:
+    world = world_for(state.package, state.facts)
+    moves = []
+    for change in reply.changes:
+        if change.op != "move":
+            continue
+        binding = bind_name(state, change.thing)
+        if binding.status == "bound" and binding.entity_id == thing_id:
+            moves.append(change)
+    if moves:
+        binding = bind_name(state, moves[0].by)
+        if binding.status == "bound":
+            actor_id = binding.entity_id
+            if actor_id == state.package.world.protagonist_id:
+                return actor_id
+            if (world.is_a(actor_id, "character") or world.is_a(actor_id, "group")) and world.can_reach(
+                actor_id, thing_id
+            ).ok:
+                return actor_id
+        if not any(
+            binding.status == "bound" and binding.entity_id == thing_id
+            for binding in (bind_name(state, name) for name in reply.attempt.relocates)
+        ):
+            return None
+    return state.package.world.protagonist_id
+
+
+def _fixed_candidates(state: RuntimeState, reply: DraftReply, fixed_ids: set[str]) -> tuple[tuple[str, str], ...]:
+    world = world_for(state.package, state.facts)
+    candidates = (*reply.attempt.relocates, *(change.thing for change in reply.changes if change.op == "move"))
+    found: list[tuple[str, str]] = []
+    for name in candidates:
+        binding = bind_name(state, name)
+        if (
+            binding.status == "bound"
+            and binding.entity_id not in {thing_id for thing_id, _actor_id in found}
+            and world.fixed_in_view(binding.entity_id, state.package.world.protagonist_id, fixed_ids)
+        ):
+            actor_id = _fixed_actor(state, reply, binding.entity_id)
+            if actor_id is not None:
+                found.append((binding.entity_id, actor_id))
+    return tuple(found)
+
+
+def _fixed_other_dropped(state: RuntimeState, reply: DraftReply, refused: set[str]) -> bool:
+    if reply.additions or reply.commitments or reply.discovery is not None:
+        return True
+    for name in reply.attempt.relocates:
+        binding = bind_name(state, name)
+        if binding.status != "bound" or binding.entity_id not in refused:
+            return True
+    for change in reply.changes:
+        binding = bind_name(state, change.thing)
+        if change.op != "move" or binding.status != "bound" or binding.entity_id not in refused:
+            return True
+    return False
+
+
+def _fixed_stop(
+    base: dict,
+    state: RuntimeState,
+    actors_and_names: tuple[tuple[str, tuple[str, ...]], ...],
+    other_dropped: bool,
+    raw: str,
+    parsed: dict,
+    prose: str,
+) -> PieceRecord:
+    world = world_for(state.package, state.facts)
+    sentences = []
+    for index, (actor_id, names) in enumerate(actors_and_names):
+        rendered = tuple(display_name(state.package, state.facts, world, entity_id) for entity_id in names)
+        actor_display = _fixed_actor_name(state, actor_id)
+        sentences.append(
+            fixed_refusal_text(
+                state.package,
+                rendered,
+                other_dropped and index == len(actors_and_names) - 1,
+                actor_name=actor_display,
+                group_verb=world.is_a(actor_id, "group"),
+            )
+        )
+    return _free_stop(
+        base,
+        stop="fixed",
+        text=" ".join(sentences),
+        raw=raw,
+        parsed=parsed,
+        prose=prose,
+    )
+
+
+def _fixed_actor_name(state: RuntimeState, actor_id: str) -> str:
+    world = world_for(state.package, state.facts)
+    if actor_id == state.package.world.protagonist_id:
+        return protagonist_name(state.package)
+    shown = display_name(state.package, state.facts, world, actor_id)
+    if shown == world.name(actor_id):
+        npc = next((npc for npc in state.package.world.npcs if npc.id == actor_id), None)
+        if npc is not None:
+            shown = short_name(npc)
+    if shown and shown[0].islower():
+        first = shown.split(maxsplit=1)[0]
+        if first.casefold() not in {"a", "an", "the"}:
+            shown = f"the {shown}"
+        shown = shown[0].upper() + shown[1:]
+    return shown
+
+
 def _json_reply(reply: DraftReply, raw: str) -> dict:
     value = json.loads(raw)
     assert isinstance(value, dict)
@@ -193,50 +350,38 @@ def run_draft_line(
         if unavailable:
             return DraftLineResult(
                 "",
-                (
-                    _finish_refusal(
-                        base,
-                        stop="piece_failure",
-                        refusals=[_refusal(5, "name_not_available", unavailable)],
-                        raw_replies=[raw],
-                        parsed=parsed,
-                        prose=reply.prose,
-                        usable=True,
-                    ),
-                ),
+                (_clarify_failure(base, raw, parsed, reply.prose, "name_not_available", unavailable),),
             )
         if len({entity_id for entity_id, _name in options}) != len(options) or len(
             {name.casefold() for _entity_id, name in options}
         ) != len(options):
             return DraftLineResult(
                 "",
-                (
-                    _finish_refusal(
-                        base,
-                        stop="piece_failure",
-                        refusals=[_refusal(5, "clarify_invalid", ["clarify"])],
-                        raw_replies=[raw],
-                        parsed=parsed,
-                        prose=reply.prose,
-                        usable=True,
-                    ),
-                ),
+                (_clarify_failure(base, raw, parsed, reply.prose, "clarify_invalid", ["clarify"]),),
             )
-        question = clarification_text(SimpleNamespace(options=tuple(options)))
-        record_values = {key: value for key, value in base.items() if not key.startswith("_")}
-        record_values.update(
-            stop="clarification",
-            outcome="noncommitted",
-            rejected=False,
-            line_restored=False,
-            text=question,
-            raw_replies=[raw],
-            parsed_reply=parsed,
-            draft_prose=reply.prose,
-            model_calls=[_model_call(True)],
-            changes=[],
+        record = _clarification_stop(base, options, raw, parsed, reply.prose)
+        return DraftLineResult(record.text, (record,))
+    fixed_ids = _fixed_ids(starting)
+    fixed_candidates = _fixed_candidates(starting, reply, fixed_ids)
+    if fixed_candidates:
+        grouped: list[tuple[str, list[str]]] = []
+        for thing_id, actor_id in fixed_candidates:
+            for existing_actor, things in grouped:
+                if existing_actor == actor_id:
+                    things.append(thing_id)
+                    break
+            else:
+                grouped.append((actor_id, [thing_id]))
+        record = _fixed_stop(
+            base,
+            starting,
+            tuple((actor_id, tuple(things)) for actor_id, things in grouped),
+            _fixed_other_dropped(starting, reply, {thing_id for thing_id, _actor_id in fixed_candidates}),
+            raw,
+            parsed,
+            reply.prose,
         )
-        return DraftLineResult(question, (PieceRecord(**record_values),))
+        return DraftLineResult(record.text, (record,))
     if reply.additions:
         refusals.append(_refusal(7, "additions_not_built", ["additions"]))
     if reply.commitments:
@@ -256,28 +401,17 @@ def run_draft_line(
                 ),
             ),
         )
+    before_changes = deepcopy(starting)
     change_result = apply_changes(
         starting,
         reply.changes,
         attempt_about=reply.attempt.about,
         attempt_relocates=reply.attempt.relocates,
+        fixed_ids=fixed_ids,
     )
     if change_result.clarification_options:
-        question = clarification_text(SimpleNamespace(options=change_result.clarification_options))
-        record_values = {key: value for key, value in base.items() if not key.startswith("_")}
-        record_values.update(
-            stop="clarification",
-            outcome="noncommitted",
-            rejected=False,
-            line_restored=False,
-            text=question,
-            raw_replies=[raw],
-            parsed_reply=parsed,
-            draft_prose=reply.prose,
-            model_calls=[_model_call(True)],
-            changes=[],
-        )
-        return DraftLineResult(question, (PieceRecord(**record_values),))
+        record = _clarification_stop(base, change_result.clarification_options, raw, parsed, reply.prose)
+        return DraftLineResult(record.text, (record,))
     if change_result.refusals:
         return DraftLineResult(
             "",
@@ -293,6 +427,17 @@ def run_draft_line(
                 ),
             ),
         )
+    if change_result.fixed_thing is not None:
+        record = _fixed_stop(
+            base,
+            before_changes,
+            ((change_result.fixed_actor, (change_result.fixed_thing,)),),
+            _fixed_other_dropped(before_changes, reply, {change_result.fixed_thing}),
+            raw,
+            parsed,
+            reply.prose,
+        )
+        return DraftLineResult(record.text, (record,))
     try:
         segments = [NarrationSegment(kind="narration", text=reply.prose)]
         if starting.last_turn_delivery.complication_verbatim and starting.last_turn_delivery.complication_text:
@@ -327,7 +472,7 @@ def run_draft_line(
             ),
         )
         for change in change_result.records
-        if change.get("engine_added")
+        if change.get("engine_added") and change["op"] == "state"
     )
     if opening_segments:
         proposal = proposal.model_copy(update={"segments": opening_segments + proposal.segments})

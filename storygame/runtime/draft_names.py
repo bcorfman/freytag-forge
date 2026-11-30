@@ -6,6 +6,7 @@ from collections.abc import Collection
 from dataclasses import dataclass
 from typing import Literal
 
+from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.knowledge import player_known_entity_ids
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import display_name, world_for, world_schema_for
@@ -32,6 +33,7 @@ def known_ids(state: RuntimeState) -> frozenset[str]:
             if world.contains(connection.from_place_id, protagonist_area)
         )
     ids.update(player_known_entity_ids(state))
+    ids.update(reachable_places(state)[0])
     package_ids = set(world_schema_for(state.package).entities)
     ids.update(entity_id for entity_id in world.entity_ids() if entity_id not in package_ids)
     return frozenset(

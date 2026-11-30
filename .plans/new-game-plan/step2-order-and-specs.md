@@ -28,6 +28,6 @@ The owner was told 540 to 950k for everything but item 1's first line, and that 
 - **E10 code shape** ([review](../outcome-prototype/pacing-review.md), "Rule changes that need more than a table"): needs the scene's history of entity, field and value changes, each fact's origin, pre-play actors, paid-off told apart from `closed_empty`, the authored beat schedule for the one-turn lookahead, and checkpointed cue history. The quiet count stays per piece; stalls and the cue are per typed line.
 - **E11:** the turn record's thread events lack `lapsed`; adding it changes E0.
 
-**Open on E4:** it needs a fixed-thing query that also reads a created thing's mark, in either stored shape ([build record](world-rung-build.md#world-rung-build)).
+**E4:** built; its query, `World.fixed_in_view`, reads a created thing's mark in either stored shape ([record](e4-rounds-35-37.md)).
 
 **Later:** not another billed wording screen. Preserve the raw screen evidence. Keep the working runtime available while this isolated alternative is tested. Revisit the README only after the replacement demonstrates persistent creativity, meaningful choices and fewer stalls within the agreed limits.
