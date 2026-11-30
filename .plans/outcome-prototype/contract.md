@@ -523,7 +523,7 @@ pass end to end: T12, T13 and T26 need the second call that E9 adds.
 
 | Question | Ruling |
 |---|---|
-| What is offered (**corrected 2026-11-30, not yet in code**) | Every eligible reveal with `earn_when` and delivery text, from the empty-command projection's `reveal_universe`, as the contract's input table says. The first ruling used the list capped at four: at K2 it drops the phone text and the workstation. E5b fixes it. Never narrowed by the command |
+| What is offered (corrected 2026-11-30; in code since E5b) | Every eligible reveal with `earn_when` and delivery text, from the empty-command projection's `reveal_universe`, as the contract's input table says. The first ruling used the list capped at four: at K2 it drops the phone text and the workstation. E5b fixed it. Never narrowed by the command |
 | Handles | `o1`, `o2` in offer order. Never IDs. The handle-to-reveal map travels beside the request, not in what the model reads, and is kept in the piece record |
 | Needed things | The reveal's `reach_entity_ids` that the player knows and that are not hidden, by name |
 | Trimming | The opportunities section, the two discovery lines and the discovery reply part are sent only when something is offered |
