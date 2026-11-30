@@ -43,9 +43,7 @@ Outside the 32 steps, approved 2026-11-29: travel in the new turn (TW and TR1 bu
 
 **Seat fix and center console are done** ([record](new-game-plan/seats-rounds-43-44.md)), pushed with travel TW and TR1 as [PR #852](https://github.com/bcorfman/freytag-forge/pull/852), stacked on #851. Both passed their checks; **no merge without the owner's word** (#851 first).
 
-**Next: finish Step 2**, none of it started: E5, E9, E10b ([owner](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)), with the model's request, TB, TB-s and TR2. **Start with E5.** Read first: cases T11, T12, T13, T26; [fun.md §7](outcome-prototype/fun.md#7-near-misses); contract steps 8, 11, 12. E5 needs rulings before any brief: which opportunities are offered (their handles reach the reply parser before the request exists), the review call for a discovery (its failure and retry belong partly to E9), and the `earn_when` story field.
-
-**Next, in order** (approved; [answers and cap](new-game-plan/owner-after-e4.md)): the model's request (with TR1's PLACES list), TB, TB-s, then E5. TR2 follows E9 and E10b, approved 2026-11-30.
+**Next: finish Step 2**, in the approved order ([answers](new-game-plan/owner-after-e4.md), [cap](new-game-plan/owner-after-e4.md#in-the-truck-means-seated-push-finish-step-2-owner-2026-11-30)): the model's request (with TR1's PLACES list; **current**), TB, TB-s, E5, E9, E10b, TR2.
 
 Used: about **4.77 million** Codex tokens of a **7.5 million** cap, about **2.73 million** left. [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
