@@ -685,6 +685,18 @@ class World(IncidentalWorldMixin):
             pending.extend(self.contents(child_id))
         return tuple(found)
 
+    def carried_characters(self, thing_id) -> tuple[str, ...]:
+        """Return every character or group nested inside an entity."""
+        if not self.exists(thing_id):
+            return ()
+        return tuple(
+            sorted(
+                candidate
+                for candidate in self.descendants(thing_id)
+                if self._is_a(candidate, "character") or self._is_a(candidate, "group")
+            )
+        )
+
     def contains(self, ancestor_id, entity_id) -> bool:
         """Return whether an entity is the ancestor itself or below it."""
         return entity_id == ancestor_id or ancestor_id in self.chain(entity_id)
@@ -863,6 +875,30 @@ class World(IncidentalWorldMixin):
             if self._is_a(entity_id, "area")
             else next((ancestor for ancestor in self.chain(entity_id) if self._is_a(ancestor, "area")), None)
         )
+
+    def areas_within(self, area_id) -> tuple[str, ...]:
+        """Return an area and every descendant area, in sorted order."""
+        if not self._is_a(area_id, "area"):
+            return ()
+        return tuple(
+            sorted(
+                candidate
+                for candidate in self._ids()
+                if self._is_a(candidate, "area") and (candidate == area_id or area_id in self.chain(candidate))
+            )
+        )
+
+    def smallest_common_area(self, first_id, second_id) -> str | None:
+        """Return the nearest area on the first entity's chain containing the second."""
+        if not self.exists(first_id) or not self.exists(second_id):
+            return None
+        first_area, second_area = self.area(first_id), self.area(second_id)
+        if first_area is None or second_area is None:
+            return None
+        for candidate in (first_area, *self.chain(first_area)):
+            if candidate == second_area or candidate in self.chain(second_area):
+                return candidate
+        return None
 
     def spot(self, entity_id):
         """Return the nearest area or container containing an entity."""
@@ -1322,7 +1358,7 @@ class World(IncidentalWorldMixin):
             ):
                 self._replace_axis(parent_id, "open", "open")
 
-    def move(self, entity_id, parent_id, *, under=False, by=None):
+    def move(self, entity_id, parent_id, *, under=False, by=None, leave=()):
         """Move a normal entity, refusing invalid, hidden, fixed, or cyclic moves."""
         if by is not None and not self.exists(by):
             return self._bad("unknown entity")
@@ -1335,19 +1371,26 @@ class World(IncidentalWorldMixin):
         if by is not None and by != entity_id:
             skipped = self._closed_containers_surrounding(by)
         if self._is_a(entity_id, "character"):
-            self._move_companions(entity_id, old_parent, parent_id)
+            self._move_companions(entity_id, old_parent, parent_id, leave)
         self._write_placement(entity_id, parent_id, new_relation)
         self._transfer_open(old_parent, parent_id, old_relation, new_relation, skipped)
         if self._is_a(entity_id, "character"):
             self._enter(parent_id)
         return OpResult(True, id=entity_id)
 
-    def _move_companions(self, entity_id, old_parent, parent_id):
+    def _move_companions(self, entity_id, old_parent, parent_id, leave=()):
         if old_parent is None:
             return
+        destination = parent_id if self._is_a(parent_id, "area") else self.area(parent_id)
+        if destination is None:
+            return
+        excluded = set(leave)
         for companion_id in self.companions(entity_id):
-            if self.alongside(companion_id, entity_id):
-                self._write_placement(companion_id, parent_id, self._relation(parent_id))
+            if companion_id in excluded or not self.alongside(companion_id, entity_id):
+                continue
+            if not self._is_a(parent_id, "area") and self.area(companion_id) == destination:
+                continue
+            self._write_placement(companion_id, destination, self._relation(destination))
 
     def place(self, entity_id, parent_id, *, text=None, under=False, part_of=False):
         """Place setup content, permitting fixed and hidden entities."""
