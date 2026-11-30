@@ -51,3 +51,8 @@ Building the check also showed that the 3a rule treated an actor **under** a clo
 Round 27's check must be run both ways before launch: pass on a throwaway version, fail on the unchanged tree for the stated reasons.
 
 **Round 27 started (2026-11-29).** Estimate **90 to 180k** Codex tokens, one Luna task, no Workers AI calls. Before launch the check passed a throwaway version in 34 s (15 hidden cases; 7 required tests, each caught by its stand-ins) and failed the unchanged tree.
+
+| Round | Result (2026-11-29) | Codex tokens (estimate) |
+|---|---|---|
+| 27 | **Failed**, two attempts. A real defect: adding the "opens" line rebuilt the turn's proposal from its text alone, so every accepted piece lost the handoff's scene change, events and facts. A hidden case caught it; the worker's handoff test did not look at the scene. A second failing case was **my check's fault** (it asked for an import the spec never required). Attempt 1 also edited a file outside its list | 104k (90 to 180k) |
+| 27b | The fix, test first. Started; estimate 30 to 70k | |
