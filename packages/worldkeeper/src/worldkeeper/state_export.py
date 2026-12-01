@@ -12,12 +12,18 @@ WORLD_PREDICATES = (
     "wk_axis",
     "wk_companion",
     "wk_condition",
+    "wk_commitment",
+    "wk_commitment_about",
+    "wk_commitment_by",
+    "wk_commitment_to",
+    "wk_description",
     "wk_facet",
     "wk_fixed",
     "wk_hidden",
     "wk_incidental",
     "wk_kind",
     "wk_moved",
+    "wk_memory",
     "wk_name",
     "wk_owner",
     "wk_parent",
@@ -73,8 +79,19 @@ def import_state(world: "World", state: dict):
     parsed = []
     declared_ids = set(world.schema.entities)
     snapshot_facts = [item for item in facts if isinstance(item, dict)]
+    commitment_predicates = {
+        "wk_commitment",
+        "wk_commitment_about",
+        "wk_commitment_by",
+        "wk_commitment_to",
+    }
+    commitment_subjects = {
+        item.get("subject")
+        for item in snapshot_facts
+        if item.get("predicate") == "wk_commitment" and isinstance(item.get("subject"), str)
+    }
     snapshot_subjects = {item.get("subject") for item in snapshot_facts if isinstance(item.get("subject"), str)}
-    created_subjects = snapshot_subjects - declared_ids - {_WORLD_MARKER}
+    created_subjects = snapshot_subjects - declared_ids - {_WORLD_MARKER} - commitment_subjects
     for subject in created_subjects:
         subject_facts = [item for item in snapshot_facts if item.get("subject") == subject]
         kinds = [item.get("value") for item in subject_facts if item.get("predicate") == "wk_kind"]
@@ -93,9 +110,11 @@ def import_state(world: "World", state: dict):
         subject = item.get("subject")
         if predicate not in WORLD_PREDICATES:
             return _refusal(f"unknown world predicate: {predicate}")
-        if not isinstance(subject, str) or (
-            subject not in declared_ids and subject not in created_subjects and subject != _WORLD_MARKER
-        ):
+        if not isinstance(subject, str):
+            return _refusal(f"unknown world subject: {subject}")
+        subject_allowed = subject in declared_ids or subject in created_subjects or subject == _WORLD_MARKER
+        subject_allowed = subject_allowed or (subject in commitment_subjects and predicate in commitment_predicates)
+        if not subject_allowed:
             return _refusal(f"unknown world subject: {subject}")
         if any(item.get(field) is not None and not isinstance(item.get(field), str) for field in ("object", "value")):
             return _refusal("world fact fields must be strings or null")
