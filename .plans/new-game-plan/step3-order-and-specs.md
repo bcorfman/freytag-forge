@@ -245,3 +245,8 @@ left out progress, others' moves, story beats and scene changes,** so a turn tha
 would count as a stall) and 67b (passed on attempt 2). **334k.** E7 so far 612k of 500 to 900k. Full
 run: 6292 passed. **Left for E7c:** the scorer's warning terms, and cases T19, T20 and T29.
 
+**E7 done, 2026-12-01.** E7c added the scorer's warning terms; T19, T20 and T29 score a clean pass.
+Rounds 68 (failed on 1 of 18 hidden cases: "pending" read the saved copy of the record; 132k) and 68b
+(67k). **E7 total: 811k** against 500 to 900k. Full run: 6294 passed. T10 has a promise, so it
+finishes with E11.
+

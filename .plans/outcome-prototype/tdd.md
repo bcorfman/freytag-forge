@@ -16,6 +16,7 @@ Status (2026-11-28): **stopped on the owner's word**; the new budget cap is appr
 | E5 discovery and near miss | **proven** (E5a, E5b and E9, 2026-11-30; [record](../new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): T11, T12 and T26 pass end to end |
 | E9 repair, fallback, call limit | **part proven** ([record](../new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): T06, T12, T13, T25, T26 pass; T23 and T28 wait for E8; T24 passes since E6 |
 | E6 inventions | **proven** for things, people and groups (2026-11-30; [record](../new-game-plan/step3-order-and-specs.md#build-record)): T02, T03, T07, T09 and T24 pass end to end. T08 waits for E11 (its promise) |
+| E7 warnings | **proven** (2026-12-01; [record](../new-game-plan/step3-order-and-specs.md#build-record)): T19, T20, T29, T30 and T31 pass end to end. T10 has a promise and waits for E11 |
 | E10a pacing counters | **proven** ([build record](../new-game-plan/e2-e10a-build.md#e2-and-e10a-build)) |
 | E10b cue choice | **proven** ([record](../new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): fake record runs and runs through the turn |
 | All other rungs | not started |
