@@ -8,7 +8,7 @@ The model should be allowed to invent people, things and developments. Once acce
 
 ## Progress
 
-**About 77% of the 32 test steps** (updated 2026-11-30; the request is outside the 32 steps). Update this section after each completed and tested feature.
+**About 77% of the 32 test steps** (updated 2026-12-01; the request is outside the 32 steps). Update this section after each completed and tested feature.
 
 How it is counted: one step is one piece of the [test-first ladder](outcome-prototype/tdd.md), proven by its own tests. All steps count equally, so this is not a share of the effort or the budget. Partial credit is a judgment. A round that is running or failed adds nothing.
 
@@ -24,11 +24,52 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 1. Freeze the contract; 1b. First code | done |
 | 2. Mechanical bridge | built |
 | 3. Persistent creativity | built 2026-12-01, all with fake replies ([record](new-game-plan/step3-order-and-specs.md#build-record)); the new instruction lines are untested on a model |
-| 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
-| 5. Evaluate once | not started |
-| Moving players over | not started; needs a separate approval. [TS](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over) (locked exits) must be done first; the new turn's warning and question answers must also be [wired to the game](new-game-plan/step3-order-and-specs.md#build-record) |
+| 4. Connect a real model and bounded review | not started; the paid proofs are not approved. First: [open items before step 4](#before-step-4) |
+| 5. Evaluate once | not started. First: [open items before step 5](#before-step-5) |
+| Moving players over | not started; needs a separate approval. First: [open items before players move over](#before-players-move-over) |
 
 Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; approved 2026-11-29), scene wants and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). The new turn path is off for players.
+
+## Open items, by when to tackle them
+
+Left open when step 3 was merged (2026-12-01). None is approved yet. Remove an item when it is done.
+
+### Before step 4
+
+No paid run is needed for these.
+
+- **Finish E14.** Step 4 may start only when E0–E14 are proven ([path](new-game-plan/implementation-path.md#6-bounded-implementation-path)). The scorer has no test for [bad examples](../tests/fixtures/draft_turn/scorer-bad-examples.json) B05, B08, B10, B13 and B15.
+- **Drawer state and the second story's copy** ([record](new-game-plan/step3-order-and-specs.md#build-record)). The owner chose "Now, tested"; both were put off because the drawer's two-value state changes today's prompts and failed 26 tests.
+- **Clue order bug** (older than step 3): with the memory card recovered but unread and the laptop in reach, "Read the files on my laptop." delivers the later clue first.
+- **Trim the model request before its wording is frozen for paid samples** ([rules](new-game-plan/instruction-trimming.md)). Over step 3, each of 27 scene-start requests grew by 3 lines and about 1,420 bytes (23–29%), about 1,240 of them in the reply format. First candidates: the "additions" line, the "commitments" line, the place line and the two reply-format parts for additions and commitments.
+
+### In step 4
+
+Each needs an approved paid run.
+
+- **Test every new instruction line on a model**; none has been: whether a new place may be added; listing additions; "Add no new person or group."; the "which one?" answer; listing promises; the closing line for an open lead; the remembered detail; the three detour-offer lines.
+- **Test today's game's three new clue-condition sentences** in the command-matching model (step 3 story data). They are already on `main`, so include them in the first approved paid run.
+
+### Before step 5
+
+Step 5's journeys include a deliberate detour, so settle these first.
+
+- **Decide what play is after the planned story is lost** ([E13 rulings](outcome-prototype/contract.md#e13-rulings)). The default now, chosen by Claude and open to change:
+  - After the one detour ends with no route back, play goes on with no set goal. No second detour is ever offered.
+  - The same happens with no detour at all when three offers pass without one starting (the model gave none, or the engine dropped it).
+  - While there is no goal, the model is told there is none. Goal cues, the stall count and closing cues that point to the goal are off, so those leads are never settled.
+  - **The story can be stuck for good.** Checked 2026-12-01 with fake replies: after the memory card was destroyed in 1A and the player continued, 80 more turns never left 1A and never ended the story. A detour's "left" ending cannot happen there.
+  - Options to weigh: keep it; end the story (this sets `story_complete`, which `factory/outcome_contract.py` counts as a finished story, so it needs a new classifier rule); or give a way on, such as a closing scene or another detour.
+- **The warning record's new-goal field** (`branch_objective_id`) stays empty, because a detour starts on a later turn. Fill it another way or remove it, as part of the decision above.
+- **Bring back a past player choice**, such as harm the player chose to continue with, as the remembered detail ([fun.md §6](outcome-prototype/fun.md#6-remembering-made-visible)). Not built: it needs a history log that does not exist.
+
+### Before players move over
+
+- **Lock the 3B and 3C facility exits** ([TS](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over)). Until then the player can walk out through them in the new turn.
+- **Connect the new turn's answers to the game:** continue or go back, the "which one?" answer, and the detour's sentences and endings. Only tests call them now.
+- **One stored question field, two engines:** both today's game and the new turn write `pending_reference_question`. That is safe only while one engine runs a session.
+- **Limit save size.** The new turn's log (`draft_log`) grows about 1.7 KB a turn with no limit.
+- **No player may reach an endless goal-less story:** the decision [before step 5](#before-step-5) must be built.
 
 ## Rules for every session
 
@@ -41,7 +82,7 @@ Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; ap
 
 ## Resume here
 
-**Updated 2026-11-30.** On the owner's word, [PR #852](https://github.com/bcorfman/freytag-forge/pull/852) (travel TW and TR1, seats, center console) was merged into `draft-turn-e4`, then [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (that branch, with E4) into `main` (`96c39001`). The `main` run passed: tests, staging deploy and staging evaluation.
+**Updated 2026-12-01.** On the owner's word, [PR #852](https://github.com/bcorfman/freytag-forge/pull/852) (travel TW and TR1, seats, center console) was merged into `draft-turn-e4`, then [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (that branch, with E4) into `main` (`96c39001`). The `main` run passed: tests, staging deploy and staging evaluation.
 
 **Step 2 is built and merged** ([PR #853](https://github.com/bcorfman/freytag-forge/pull/853), `892fe523`; the `main` run passed, including the staging deploy and evaluation) ([record](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): the model's [request](new-game-plan/model-request-rounds-47.md), [trimmed](new-game-plan/instruction-trimming.md) to what a turn needs; [TB and TB-s](new-game-plan/travel-tb-round-49.md); [E5](outcome-prototype/contract.md#e5-rulings), [E9](outcome-prototype/contract.md#e9-rulings), [E10b](outcome-prototype/contract.md#e10b-rulings), NPC wants and [TR2](outcome-prototype/contract.md#tr2-rulings). The approval covered that one PR only ([answers](new-game-plan/owner-finish-step2.md)).
 
@@ -49,7 +90,7 @@ Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; ap
 
 Used: about **12.94 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k, RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD 245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-**Open:** The drawer state and the second story's copy are [due before step 4](new-game-plan/step3-order-and-specs.md#build-record). **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
+**Open:** see [open items, by when to tackle them](#open-items-by-when-to-tackle-them). The owner wants the 3B and 3C exits locked; TS is outside this budget.
 
 ## Detail files
 
