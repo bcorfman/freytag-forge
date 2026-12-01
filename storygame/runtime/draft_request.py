@@ -243,7 +243,7 @@ def additions_format(*, people: bool, opportunities: bool, places: bool = False)
     value = {
         "max": 4,
         "required": ["ref", "name", "kind", "parent", "description"],
-        "optional": ["under", "fixed", "role", "points_to", *(["connects_to"] if places else [])],
+        "optional": ["under", "fixed", "role", "points_to", "made_from", *(["connects_to"] if places else [])],
         "ref": "new1, new2 and so on.",
         "name": "A name nothing here has yet.",
         "kind": ["thing", "container", "supporter", *(["character", "group"] if people else [])],
@@ -255,6 +255,10 @@ def additions_format(*, people: bool, opportunities: bool, places: bool = False)
         "points_to": (
             f"For a lead: goal, {handles}or the name or ref of what it leads to. "
             "For an obstacle: the name or ref of what gets past it."
+        ),
+        "made_from": (
+            "Only for a thing the player's action makes from things already here, such as a paper boat folded "
+            "from a page; list the names of those things, which the command must name."
         ),
     }
     if people:

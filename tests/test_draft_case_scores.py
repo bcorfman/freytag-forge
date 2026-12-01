@@ -116,7 +116,7 @@ def run_real_case(case_id: str, tmp_path: Path) -> dict:
     }
 
 
-GOOD_CASES = ["T02", "T03", "T05", "T06", "T07", "T12", "T13", "T24", "T25", "T26", "T30", "T31"]
+GOOD_CASES = ["T02", "T03", "T04", "T05", "T06", "T07", "T12", "T13", "T24", "T25", "T26", "T30", "T31"]
 
 
 @pytest.mark.parametrize("case_id", GOOD_CASES)

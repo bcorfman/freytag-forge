@@ -22,38 +22,15 @@ it had copied the engine's stall counter. Round 80c added B08's quiet-count and 
 quiet-count comparison removed, all 716 draft and acceptance tests had still passed. Checks: full suite
 6253 passed, 26 skipped; ruff clean; no new test takes over 10 seconds.
 
-## T04: built
-
-Owner, 2026-12-01: option 1. Change only the new turn, and only when the player typed the word and the
-reply creates that separate object; test for leaks.
-
-**Built, 2026-12-01** (`draft_guarded_words.py`; round 81 passed first try, **97k** against 60 to 180k).
-The locked word is never switched off. Only phrases made from the new object's own name pass, such as
-"blank card", and only in that reply's prose. A name needs a word that could not mean the story thing
-("card", "memory card" and "hidden card" get nothing), possessive names get nothing, and characters and
-places get nothing. Both the one-command check and the whole-line check use it. The other leak checks
-and today's game are unchanged. `dependency_not_met_by` is built. The worker's four tests were thin, so
-the file now holds Claude's 31 acceptance tests. Also fixed in the Ringer check: `ruff a && ruff b`
-under `set -e` did not fail it. Full suite 6285 passed, 26 skipped; ruff clean; the new tests take
-under 5 seconds together. All 32 good cases and all 16 bad examples now score as expected.
-
-**Limits:**
-
-- **Leak left in the creating reply:** "Michelle hid a blank card under the bench." is accepted. The
-  rule checks the words, not which card the sentence means.
-- **Later turns are still refused.** With the card taped, "Take the blank memory card." fails when the
-  reply names it. So does a later command in the same typed line. Waiting for the owner.
-- The full name "blank memory card" in prose is refused by another check, because it holds "memory card".
-
-The findings that led there:
+## T04: first built as an exception, then reversed
 
 T04: "Tape a blank memory card under the workstation." The first reply tries to create Michelle's
-hidden card and is refused. The repair reply says "Kristin tapes a blank card under the desk." The
-engine refuses it too (`disclosure_guard_leak`): the story keeps the word "card" locked until the
-memory card is found. So the line fails, although the player typed the word. The same check runs in
-today's game (`engine.py` uses `NarrationSafetyValidator`). It lets typed words pass for knowledge
-terms but not for these guarded words; the commit that added it calls it a global scan. The frozen case expects it
-to be accepted. Its term `dependency_not_met_by(blank memory card)` is also not built in the scorer.
+hidden card and is refused. The second reply creates a "blank memory card" the player only named.
+Round 81 (97k tokens) built the owner's option 1: let the locked word "card" through for that new
+object. The owner then ruled the other way (below), so round 81 was taken out again. Its leak
+findings are why the "no card" echo was not built: with the exception, "Michelle hid a blank card
+under the bench" passed on the creating turn, and the full name "blank memory card" was refused by
+a second check.
 
 ## Ruling: the player naming a thing does not create it
 
@@ -63,7 +40,31 @@ enriches (but not interferes with) the story, but that's different than the play
 reverses option 1 and the expected result of frozen case T04 (which expects the named card to be created).
 Probe with the exception in place: an honest reply "no blank card to tape" is refused by the word lock;
 a reply that ignores the card commits and counts a turn; a reply that creates the card commits. Nothing
-stops the third today. Design waiting for the owner's yes.
+stops the third today.
+
+Owner answers, 2026-12-01: design accepted; a refused attempt counts no turn; and, after the first
+rule broke frozen good cases T02, T24, T09 and T05 (they create things their command names),
+**allow crafting only**.
+
+**Built, round 82** (97k Codex tokens against 150 to 350k, first try). In the new turn only
+(`draft_additions.py`): an addition whose name is all in the command (ignoring "a", "an", "the" and a
+final "s") is refused with `player_named_creation`, unless it has the new optional field `made_from`.
+Each name in `made_from` must be one thing that is here, must be in the command, and must not be the
+place the new thing goes in. The model hears of it in the reply format (about 190 more bytes in every
+request that offers additions) and in the repair message; no instruction line. A refusal after one
+repair is a `piece_failure`: no turn counted, nothing changed. The word lock, today's game and
+`narration_safety.py` are unchanged.
+
+Frozen cases changed with the owner's approval (both copies stay identical): T04 now expects the
+refused attempt (stop `piece_failure`, no turn, nothing created); T02 and T24 add
+`"made_from": ["manuscript pages"]`; T09's command is now "Look closely at the floor by the back
+door." so the loose tile is enrichment. `dependency_not_met_by` was not needed and is not built. Full
+suite 6269 passed, 26 skipped; ruff clean; the new tests take 2.4 seconds.
+
+**What the rule cannot see:** a model that renames the thing ("unused card" for "blank memory card"),
+or sets `made_from` to something real and unrelated. The check is on words, not meaning. Only a model
+run can show how often that happens. Not built: letting an honest reply say "no blank card" (the word
+lock refuses it); the player sees the engine's plain failure message instead.
 
 ## Decision: offer a way on
 
@@ -98,6 +99,9 @@ is the same**. Checked the same day:
   7,740 to 10,860. This is invented world data, not the step 3 instruction text.
 - **Performance:** building the request takes about 21 ms, up from 15. Model speed and reply quality
   are **not measured**: no paid run is approved. Today's game does not use this request.
+
+Round 82 later added the `made_from` description, about 190 bytes in every request that offers additions
+(the 5,055 to 5,988 bytes above do not include it).
 
 Reopen if the first paid run shows the new turn too slow (the G8 latency bar in
 [evaluation](../outcome-prototype/evaluation.md)) or its replies worse.

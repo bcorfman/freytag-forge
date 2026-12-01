@@ -33,6 +33,7 @@ class Addition:
     points_to: str | None
     person: Person | None
     connects_to: tuple[str, ...]
+    made_from: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -199,6 +200,7 @@ def _addition(value: Any, index: int, refs: set[str]) -> Addition:
         "points_to",
         "person",
         "connects_to",
+        "made_from",
     }
     _keys(obj, allowed, field)
     _required(obj, {"ref", "name", "kind", "parent", "description"}, field)
@@ -237,7 +239,13 @@ def _addition(value: Any, index: int, refs: set[str]) -> Addition:
             _string(item, f"{field}.connects_to.{i}", nonempty=True, limit=80)
             for i, item in enumerate(_list(obj["connects_to"], f"{field}.connects_to"))
         )
-    return Addition(ref, name, kind, parent, under, fixed, description, role, points_to, person, connects)
+    made_from = tuple(
+        _string(item, f"{field}.made_from.{i}", nonempty=True, limit=80)
+        for i, item in enumerate(_list(obj.get("made_from", []), f"{field}.made_from"))
+    )
+    if len(made_from) > 4:
+        _refuse("too_many", f"{field}.made_from")
+    return Addition(ref, name, kind, parent, under, fixed, description, role, points_to, person, connects, made_from)
 
 
 def _change(value: Any, index: int) -> Change:
