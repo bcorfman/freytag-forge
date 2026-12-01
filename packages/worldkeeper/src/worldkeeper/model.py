@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 from .incidental import IncidentalWorldMixin
+from .memory import MemoryWorldMixin
 
 BASE_KINDS = {
     "entity": (),
@@ -458,7 +459,7 @@ class WorldSchema:
         return schema
 
 
-class World(IncidentalWorldMixin):
+class World(MemoryWorldMixin, IncidentalWorldMixin):
     """Read and mutate a world whose only mutable state is in its backend."""
 
     def __init__(self, schema, backend, *, make_fact=Fact, resolver: Callable | None = None):
@@ -1924,6 +1925,8 @@ class World(IncidentalWorldMixin):
             self._replace("wk_owner", entity_id, value=owner)
         if parent:
             self._write_placement(entity_id, parent, "in" if kind == "area" else self._relation(parent, under))
+        if player_turn:
+            self._record_memory(self._next_memory_sequence(), "addition", entity_id)
         return OpResult(True, id=entity_id)
 
     def _validate_batch(self, items):
