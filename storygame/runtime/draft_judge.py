@@ -8,6 +8,7 @@ from copy import deepcopy
 
 from storygame.runtime.contracts import ResolvedTurnProposal, TurnProposal
 from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
+from storygame.runtime.draft_additions import apply_additions, validate_placements
 from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_cue_wiring import tentpole_for
 from storygame.runtime.draft_names import bind_name
@@ -83,9 +84,49 @@ def _build_context(prepared, raw, earlier, draft_calls):
     stopped = _early_stop(prepared, starting, base, raw, parsed, reply)
     if stopped is not None:
         return stopped
-    changes = _apply_reply_changes(prepared, starting, base, raw, parsed, reply)
+    additions = apply_additions(
+        starting,
+        reply.additions,
+        reply.changes,
+        handles=prepared.request.handles,
+    )
+    if additions.refusals:
+        record = finish_refusal(
+            base,
+            stop="piece_failure",
+            refusals=additions.refusals,
+            raw_replies=[raw],
+            parsed=parsed,
+            prose=reply.prose,
+            usable=True,
+        )
+        return DraftLineResult("", (record,))
+    changes = _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions)
     if isinstance(changes, DraftLineResult):
         return changes
+    additions = validate_placements(starting, reply.additions, additions)
+    if additions.refusals:
+        record = finish_refusal(
+            base,
+            stop="piece_failure",
+            refusals=additions.refusals,
+            raw_replies=[raw],
+            parsed=parsed,
+            prose=reply.prose,
+            usable=True,
+        )
+        return DraftLineResult("", (record,))
+    if reply.commitments:
+        record = finish_refusal(
+            base,
+            stop="piece_failure",
+            refusals=[refusal(7, "commitments_not_built", ["commitments"])],
+            raw_replies=[raw],
+            parsed=parsed,
+            prose=reply.prose,
+            usable=True,
+        )
+        return DraftLineResult("", (record,))
     proposal = _build_proposal(prepared, starting, base, raw, parsed, reply, engine, changes)
     if isinstance(proposal, DraftLineResult):
         return proposal
@@ -100,6 +141,7 @@ def _build_context(prepared, raw, earlier, draft_calls):
         source_state=prepared.source_state,
         engine=engine,
         change_result=changes,
+        addition_result=additions,
         proposal=proposal[0],
         reveal_id=proposal[1],
         delivery_text=proposal[2],
@@ -172,26 +214,10 @@ def _early_stop(prepared, starting, base, raw, parsed, reply):
             reply.prose,
         )
         return DraftLineResult(record.text, (record,))
-    refusals = []
-    if reply.additions:
-        refusals.append(refusal(7, "additions_not_built", ["additions"]))
-    if reply.commitments:
-        refusals.append(refusal(7, "commitments_not_built", ["commitments"]))
-    if refusals:
-        record = finish_refusal(
-            base,
-            stop="piece_failure",
-            refusals=refusals,
-            raw_replies=[raw],
-            parsed=parsed,
-            prose=reply.prose,
-            usable=True,
-        )
-        return DraftLineResult("", (record,))
     return None
 
 
-def _apply_reply_changes(prepared, starting, base, raw, parsed, reply):
+def _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions):
     fixed_set = fixed_ids(starting)
     before_changes = deepcopy(starting)
     result = apply_changes(
@@ -200,6 +226,7 @@ def _apply_reply_changes(prepared, starting, base, raw, parsed, reply):
         attempt_about=reply.attempt.about,
         attempt_relocates=reply.attempt.relocates,
         fixed_ids=fixed_set,
+        refs={record["ref"]: record["id"] for record in additions.records},
     )
     if result.clarification_options:
         record = clarification_stop(base, result.clarification_options, raw, parsed, reply.prose)
@@ -311,6 +338,7 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
             discovery=next(item.earn_when for item in projection.reveal_universe if item.id == reveal_id),
             facts=facts,
             scene=prepared.request.payload["scene"],
+            additions=parsed["additions"] if reply.additions else None,
         ),
         {f"f{index}": fact.id for index, fact in enumerate(projection.committed_knowledge, 1)},
     )
@@ -352,6 +380,7 @@ def _copy_pending_context(pending: PendingReview) -> DraftContext:
         source_state=source.source_state,
         engine=engine,
         change_result=deepcopy(source.change_result),
+        addition_result=deepcopy(source.addition_result),
         proposal=deepcopy(source.proposal),
         reveal_id=source.reveal_id,
         delivery_text=source.delivery_text,
@@ -498,6 +527,7 @@ def _record_commit(context, starting, finished):
         ending_latched=starting.story_complete,
         progress_kind=None,
         changes=list(context.change_result.records),
+        additions=list(context.addition_result.records),
         discovery=context.discovery,
         review=context.review,
         deliveries=[context.reveal_id] if context.reveal_id is not None else [],
