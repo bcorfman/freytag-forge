@@ -692,7 +692,7 @@ checked by me against the code. The aim is a move the engine can check, so it ne
 | Question | Ruling |
 |---|---|
 | Start | On the offering piece's commit, still off route. Deadline: its turn after it counts, plus the phase's stall window W |
-| End checks | After every charged piece after the opening one, in order: **won** (`to` contains `thing`), **left** (the scene changed), **out of time** (turn index at the deadline: `at_risk` is set destroyed; if it is by then not a legal stake, by the `detour_bad_risk` test, or the world refuses, nothing changes) |
+| End checks | After every charged piece after the opening one, in order: **won** (`to` contains `thing`), **left** (the scene changed), **out of time** (turn index at the deadline: `at_risk` is set destroyed; if it is by then needed or fails the `detour_bad_risk` test, or the world refuses, nothing changes) |
 | Return | While off route, after every charged piece except the one that left the route: if an authored route to an ending exists again, `off_route` is retracted, an active detour ends `returned`, and the scene goal comes back |
 | After it | One detour only. Then play goes on with no set goal |
 | Goal off | Off route with no active detour. This, not `off_route` alone, stops the stall count, the goal cue and goal-pointed cues. The outline goal then reads "None now. The planned story can no longer finish." and the fallback line has no "Goal:" sentence |
