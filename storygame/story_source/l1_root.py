@@ -39,6 +39,7 @@ _CATALOG_KEYS = {
     "props",
     "connections",
     "protected_knowledge",
+    "protected_entities",
     "disclosure_guards",
     "unplaced_facts",
 }
@@ -338,7 +339,7 @@ def _validate_catalog(file: str, value: dict[object, object], diagnostics: list[
     """Validate catalog sections and the shape of their world records."""
 
     _unknown_keys(diagnostics, file, "root", value, _CATALOG_KEYS)
-    _required(diagnostics, file, "root", value, _CATALOG_KEYS - {"schema"})
+    _required(diagnostics, file, "root", value, _CATALOG_KEYS - {"schema", "protected_entities"})
     for section in ("places", "characters", "groups", "items"):
         records = _id_map(diagnostics, file, section, value.get(section)) if section in value else None
         if records is not None:
@@ -377,6 +378,9 @@ def _validate_simple_maps(file: str, value: dict[object, object], diagnostics: l
     if "protected_knowledge" in value:
         protected = value["protected_knowledge"]
         _string_list(diagnostics, file, "root", "protected_knowledge", protected)
+    if "protected_entities" in value:
+        protected_entities = value["protected_entities"]
+        _string_list(diagnostics, file, "root", "protected_entities", protected_entities)
 
 
 def _validate_catalog_record(

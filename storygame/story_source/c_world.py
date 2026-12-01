@@ -62,6 +62,20 @@ def build_world(
         if "on_assert" in declaration
     }
     guards = tuple(_guard(identifier, record) for identifier, record in _records(catalog.get("disclosure_guards")))
+    protected_entities = catalog.get("protected_entities", [])
+    if not isinstance(protected_entities, list) or not all(isinstance(item, str) for item in protected_entities):
+        raise ValueError("catalog protected_entities must be a list of strings")
+    if len(set(protected_entities)) != len(protected_entities):
+        raise ValueError("catalog protected_entities must not contain duplicate IDs")
+    allowed_entities = {
+        identifier for section in ("characters", "groups", "items") for identifier in (catalog.get(section, {}) or {})
+    }
+    unknown_entities = [identifier for identifier in protected_entities if identifier not in allowed_entities]
+    if unknown_entities:
+        raise ValueError(
+            "catalog protected_entities names unknown or disallowed entity IDs: "
+            + ", ".join(repr(identifier) for identifier in unknown_entities)
+        )
     return WorldSource(
         story_id=story["story"],
         protagonist_id=story["protagonist"],
@@ -74,6 +88,7 @@ def build_world(
         facts=ordered_fact_ids,
         fact_effects=effects,
         protected_knowledge=tuple(catalog.get("protected_knowledge", ())),
+        protected_entities=tuple(protected_entities),
         disclosure_guards=guards,
     )
 

@@ -350,6 +350,7 @@ def test_scene_1a_shadow_timeline_is_fact_backed_and_causal() -> None:
     # route itself is active and its exact effects have been committed.
     assert not {"k_sl_1a_c_r1", "k_sl_1a_c_r2"} & _ids(recording.candidates)
     state.active_event_ids.add("SL-1A-C")
+    state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
     patrol = projector.project(state, "player", "Check the gate after the patrol searched the house.")
     assert {"k_sl_1a_c_r1", "k_sl_1a_c_r2"} <= _ids(patrol.candidates)
 
