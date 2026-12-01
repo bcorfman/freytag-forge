@@ -12,6 +12,7 @@ from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_judge import finish_review, judge_draft
 from storygame.runtime.draft_near_miss import near_miss_entity, near_miss_lines
 from storygame.runtime.draft_pacing import SceneBaseline, quiet_count, stall_count
+from storygame.runtime.draft_pending import update_pending_draft_record
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
     finish_refusal,
@@ -257,8 +258,7 @@ def _finish_first_review(result, model, calls_used):
 
 
 def _no_repair(record, repair_used):
-    codes = {item.code for item in record.refusals}
-    return repair_used or record.stop != "piece_failure" or "warning_not_built" in codes
+    return repair_used or record.stop != "piece_failure"
 
 
 def _line_limit_after_repair(state, record, result):
@@ -302,6 +302,7 @@ def _retry_unusable_review(pending, record, model):
             "repair": {"attempted": True, "reasons": ["review_unusable"], "repair_dropped": [], "flattened": False},
         },
     )
+    update_pending_draft_record(pending.context.prepared.source_state, retried_record)
     return DraftLineResult(
         retried_record.text
         if retried_record.stop == "piece_failure"
@@ -341,7 +342,7 @@ def _repair_once(prepared, record, first_request, model, earlier, line_index, ca
             second = _finish_first_review(second, model, calls_used + len(record.model_calls))
     if isinstance(second, PendingReview):
         return second.transport_result
-    return _merge_repair(record, second.records[-1], second.published, near_cue)
+    return _merge_repair(record, second.records[-1], second.published, near_cue, prepared.source_state)
 
 
 def _near_miss(prepared, record, earlier, line_index):
@@ -448,7 +449,7 @@ def _repeated_denied_discovery(record, raw, request, cue):
     return DraftLineResult(denied.text, (denied,))
 
 
-def _merge_repair(record, repaired, published, near_cue):
+def _merge_repair(record, repaired, published, near_cue, state):
     reasons = list(dict.fromkeys(item.code for item in record.refusals))
     merged = record_update(
         repaired,
@@ -469,6 +470,7 @@ def _merge_repair(record, repaired, published, near_cue):
     )
     if near_cue is not None:
         merged = record_update(merged, {"cues": [*merged.cues, near_cue]})
+    update_pending_draft_record(state, merged)
     return DraftLineResult(_published_record(merged, published), (merged,))
 
 

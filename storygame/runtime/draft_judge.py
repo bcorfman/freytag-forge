@@ -11,20 +11,21 @@ from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
 from storygame.runtime.draft_additions import apply_additions, validate_placements
 from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_checks import review_reasons, warning_needed
-from storygame.runtime.draft_cue_wiring import tentpole_for
 from storygame.runtime.draft_names import bind_name
-from storygame.runtime.draft_pacing import npc_move_actor, progress_kind
+from storygame.runtime.draft_pending import prepare_draft_warning
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
     clarification_stop,
     clarify_failure,
-    facts,
+    committed_reply_fields,
+    committed_state_fields,
     finish_refusal,
     fixed_candidates,
     fixed_ids,
     fixed_other_dropped,
     fixed_stop,
     model_call,
+    pacing_fields,
     refusal,
 )
 from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
@@ -474,21 +475,6 @@ def _review_outcome(context, raw):
 
 def _commit(context):
     starting = context.starting
-    if warning_needed(context.prepared.state, starting, context.change_result.records):
-        record = finish_refusal(
-            deepcopy(context.base),
-            stop="piece_failure",
-            refusals=[refusal(13, "warning_not_built", ["changes"])],
-            raw_replies=[context.raw] + ([context.review_raw] if context.review_raw is not None else []),
-            parsed=context.parsed,
-            prose=context.reply.prose,
-            usable=True,
-            line_restored=False,
-            model_calls=context.draft_calls,
-            discovery=context.discovery,
-            review=context.review,
-        )
-        return DraftLineResult(record.text, (record,))
     engine = context.engine
     proposal = deepcopy(context.proposal)
     staged_cue_fact_id, staged_cue_stage = starting.staged_cue_fact_id, starting.staged_cue_stage
@@ -509,6 +495,10 @@ def _commit(context):
     if opening_segments:
         proposal = proposal.model_copy(update={"segments": opening_segments + proposal.segments})
     starting.apply_proposal(proposal, canonical_event_ids=(canonical_event_id,) if canonical_event_id else ())
+    if _warning_required(context, starting):
+        return prepare_draft_warning(
+            context, starting, proposal, canonical_event_id, staged_cue_fact_id, staged_cue_stage
+        )
     finished = engine._complete_accepted_turn(
         proposal,
         before=context.before,
@@ -519,58 +509,20 @@ def _commit(context):
     return _record_commit(context, starting, finished)
 
 
+def _warning_required(context, starting):
+    return warning_needed(context.prepared.state, starting, context.change_result.records)
+
+
 def _record_commit(context, starting, finished):
-    after_facts = facts(starting)
     state = context.prepared.source_state
     baseline = context.base["_baseline"]
-    about_ids = []
-    for name in context.reply.attempt.about:
-        binding = bind_name(state, name)
-        if binding.status == "bound" and binding.entity_id not in about_ids:
-            about_ids.append(binding.entity_id)
     values = {key: value for key, value in context.base.items() if not key.startswith("_")}
     values.update(
-        turn_after=context.base["turn_before"] + 1,
-        outcome="committed",
-        line_restored=False,
-        text=finished.narration,
-        raw_replies=[context.raw] + ([context.review_raw] if context.review_raw is not None else []),
-        parsed_reply=context.parsed,
-        draft_prose=context.reply.prose,
-        model_calls=context.draft_calls,
-        about_ids=about_ids,
-        committed_facts=list(starting.turn_records[-1].fact_keys),
-        facts_added=[
-            fact.model_dump(mode="json") for fact in sorted(after_facts - facts(state), key=lambda item: item.key)
-        ],
-        facts_removed=[
-            fact.model_dump(mode="json") for fact in sorted(facts(state) - after_facts, key=lambda item: item.key)
-        ],
-        tentpole_fired=tentpole_for(
-            starting.package,
-            [fact.model_dump(mode="json") for fact in sorted(after_facts - facts(state), key=lambda item: item.key)],
-        ),
-        pressure_event=starting.last_turn_delivery.complication_text is not None,
-        pressure_source="authored_beat" if starting.last_turn_delivery.complication_text is not None else None,
-        transition_cause="timer"
-        if starting.turn_records[-1].deadline_event_ids
-        else "forced"
-        if starting.current_scene_id != state.current_scene_id
-        else "none",
-        story_complete=starting.story_complete,
-        ending_latched=starting.story_complete,
-        progress_kind=None,
-        changes=list(context.change_result.records),
-        additions=list(context.addition_result.records),
-        discovery=context.discovery,
-        review=context.review,
-        deliveries=[context.reveal_id] if context.reveal_id is not None else [],
+        **committed_reply_fields(context, state),
+        **committed_state_fields(context.before, starting, finished),
     )
     record = PieceRecord(**values)
-    values["progress_kind"] = progress_kind(record, context.earlier, baseline)
-    values["progress"] = values["progress_kind"] is not None
-    values["npc_move_actor"] = npc_move_actor(record, baseline)
-    values["npc_move"] = values["npc_move_actor"] is not None
+    values.update(pacing_fields(record, context.earlier, baseline))
     record = PieceRecord(**values)
     state.restore_snapshot(starting.snapshot())
     return DraftLineResult(finished.narration, (record,))

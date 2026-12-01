@@ -137,9 +137,10 @@ def test_changes_that_touch_a_need_or_a_listed_one_are_reviewed() -> None:
     record = result.records[0]
     assert [call.kind for call in record.model_calls] == ["draft", "review"]
     assert record.review.required_because == ["dependency_touched", "protected_touched"]
-    assert [item.code for item in record.refusals] == ["warning_not_built"]
+    assert [item.code for item in record.refusals] == []
+    assert record.stop == "warning"
     assert record.line_restored is False
-    assert record.changes == []
+    assert len(record.changes) == 2
     assert world_for(state.package, state.facts).status("michelle") is None
 
 
