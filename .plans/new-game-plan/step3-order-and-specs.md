@@ -237,3 +237,11 @@ attempt 2; **review found two faults the check missed:** the held case was marke
 line, and the story's own events at the start of a turn counted as the reply's doing) and 66b (passed
 on attempt 1). **278k** (E7 is 500 to 900k). Full run: 6287 passed.
 
+**E7b done, 2026-12-01:** the waiting warning ([draft_pending](../../storygame/runtime/draft_pending.py)).
+It survives save and load; continue adopts the saved candidate and runs only the last step; go back
+restores everything. The live game's `RuntimeState` gained one field, left out of saves when empty, so
+today's saves are unchanged. Rounds 67 (passed on attempt 2; **review found the record after continue
+left out progress, others' moves, story beats and scene changes,** so a turn that moved the story on
+would count as a stall) and 67b (passed on attempt 2). **334k.** E7 so far 612k of 500 to 900k. Full
+run: 6292 passed. **Left for E7c:** the scorer's warning terms, and cases T19, T20 and T29.
+
