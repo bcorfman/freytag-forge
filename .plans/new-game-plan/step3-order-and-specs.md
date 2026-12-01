@@ -193,3 +193,16 @@ T09, T24); E6b people and groups, with review and the per-scene limits; E6c what
 about inventing, and the scorer's new terms. Places stay with TR3. Promises stay with E11, so T08
 (a person who makes a promise) finishes there.
 
+**E6a done, 2026-11-30:** invented things. Cases T02, T03, T07, T09 and T24 pass. Today's game does
+not change. Full run: 6266 passed, 34 skipped, 4 expected failures. Rounds 62 and 62b: **223k** (E6
+is 400 to 800k in all).
+
+| Round | Result | Codex tokens |
+|---|---|---|
+| 62 | failed only because the worker added a testing-runbook section outside its files (left out); the code passed. **Review found a bug the check missed:** the "before" world was not a copy, so putting a thing in an open drawer and shutting it was refused. It also re-coded two World rules and misjudged one nesting case | 156k |
+| 62b | passed on attempt 1, with checks for all three seen to fail first | 67k |
+
+**My rulings for E6b:** a new group counts as one of the scene's two new named people. People are
+capped in the climax like any scene; only new places are barred there
+([pacing review](../outcome-prototype/pacing-review.md)).
+
