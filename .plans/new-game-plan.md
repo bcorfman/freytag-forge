@@ -15,7 +15,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | Test steps | Fully proven | Partly done |
 |---|---|---|
 | World (W1–W10) | 10 of 10 | none |
-| Game engine (E0–E15) | 14 of 16: E0–E13 | E14 (grows with each step) |
+| Game engine (E0–E15) | 14 of 16: E0–E13 | E14 (11 of 16 bad examples; B05, B08, B10, B13, B15 left) |
 | Live model (M1–M6) | 0 of 6 | none |
 | **Total** | **24 of 32 (75%)** | **about 77% with partial credit** |
 

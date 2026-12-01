@@ -348,3 +348,14 @@ Opus designer used about 197k Claude tokens, not counted in Codex totals.
 245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k: **about 5.63 million**
 against 3.0 to 6.0 million. No task passed 3x its top estimate.
 
+**Request growth over step 3**, measured offline on 27 scene-start requests against `892fe523`
+(before step 3): **3 more instruction lines on each** (13 to 22 lines now becomes 16 to 25, depending
+on the scene and command; the lowest was 12, now 15) and **about 1,420 more bytes** (23 to 29%), about
+1,240 of them in the reply format (the additions and commitments parts). Trim candidates, none
+reworded because no paid run is approved to test it: "List each one you add in the additions field.",
+"List every lasting promise or relationship in the commitments field.", the place line and those two
+format parts.
+
+**E14 is not complete:** of the 16 [bad examples](../../tests/fixtures/draft_turn/scorer-bad-examples.json),
+B05, B08, B10, B13 and B15 have no scorer test. It was not a step 3 item.
+
