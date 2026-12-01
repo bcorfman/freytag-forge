@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from storygame.runtime.contracts import ResolvedTurnProposal
-from storygame.runtime.draft_detour import is_off_route
+from storygame.runtime.draft_detour import end_checks, is_off_route, route_remains
 from storygame.runtime.draft_history import replace_last_record
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
@@ -26,27 +26,6 @@ from storygame.runtime.world_model import display_name, world_for
 
 def _scene(package, scene_id):
     return next(item.metadata for item in package.scenes if item.metadata.scene_id == scene_id)
-
-
-def _route_remained(state: RuntimeState) -> bool:
-    ending = state.package.storylet_routes.sole_ending_scene_id
-    validator = ProgressionValidator(state.package)
-    available = unavailable_entity_ids(state.package, state.facts)
-    paths = [(state.current_scene_id, {state.current_scene_id})]
-    while paths:
-        scene_id, seen = paths.pop()
-        if scene_id == ending:
-            return True
-        for transition in state.package.pacing.transitions:
-            if transition.source_scene_id != scene_id or transition.target_scene_id in seen:
-                continue
-            if all(
-                dependency not in available
-                or any(fallback not in available for fallback in validator._fallbacks(dependency))
-                for dependency in transition.required_dependencies
-            ):
-                paths.append((transition.target_scene_id, {*seen, transition.target_scene_id}))
-    return False
 
 
 def _warning_parts(before, candidate, changes):
@@ -108,7 +87,7 @@ def prepare_draft_warning(context, starting, proposal, canonical_event_id, stage
     changes = list(context.change_result.records)
     sources, threatened, by, dependency_ids = _warning_parts(source, starting, changes)
     by_entity = {change["thing"]: change["by"] for change in changes}
-    route = _route_remained(starting)
+    route = route_remains(starting)
     text = _warning_text(starting, threatened, by_entity, route, dependency_ids)
     values = {key: value for key, value in context.base.items() if not key.startswith("_")}
     values.update(
@@ -176,6 +155,11 @@ def _finish_record(state, pending, candidate, finished, choice):
                 "\n\nThe story as planned can no longer finish. "
                 f"{protagonist_name(state.package)} can keep going, with no set goal."
             )
+    detour_result = end_checks(state, before, values["text"])
+    end_text = detour_result["text"]
+    values.update(committed_state_fields(before, state, finished))
+    values.update(detour_result["record"])
+    values["text"] = end_text
     return PieceRecord.model_validate(values)
 
 

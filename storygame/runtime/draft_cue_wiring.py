@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from storygame.runtime.draft_cues import choose_cue, cue_lines
-from storygame.runtime.draft_detour import goal_off
+from storygame.runtime.draft_detour import goal_off, pressure_sentence
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import known_ids
 from storygame.runtime.draft_pacing import stall_count
@@ -104,4 +104,5 @@ def build_draft_cue(state, earlier: tuple[PieceRecord, ...], projection):
         name = bearing_name(state, cue["entity_id"])
     wants = metadata.wants.get(cue["entity_id"]) if cue.get("entity_id") is not None else None
     points_to = closing_points_to(state, cue["thread_id"]) if cue.get("kind") == "closing" else None
-    return cue, cue_lines(cue, name=name, pressure=projection.pressure, points_to=points_to, wants=wants)
+    pressure = pressure_sentence(state) or projection.pressure
+    return cue, cue_lines(cue, name=name, pressure=pressure, points_to=points_to, wants=wants)

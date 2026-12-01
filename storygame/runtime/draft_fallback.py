@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Collection, Sequence
 
 from storygame.runtime.draft_bearing import bearing_name
-from storygame.runtime.draft_detour import active_goal, goal_off
+from storygame.runtime.draft_detour import active_detour, active_goal, goal_off
 from storygame.runtime.draft_names import known_ids
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.world_model import world_for
@@ -40,6 +40,15 @@ def bearing_thing(state, reveal_ids: Sequence[str], *, exclude: Collection[str] 
         add(item.reach_entity_ids)
 
     world = world_for(state.package, state.facts)
+    detour = active_detour(state)
+    if detour is not None:
+        known = known_ids(state)
+        visible = set(world.perceivable_ids(state.package.world.protagonist_id))
+        excluded = set(exclude) | {state.package.world.protagonist_id}
+        for entity_id in (detour["detour_thing"], detour["detour_to"], detour["detour_at_risk"]):
+            if entity_id not in excluded and entity_id in visible and entity_id in known:
+                return entity_id
+        return None
     visible = {entry.entity_id for entry in world.scene_view(state.package.world.protagonist_id)}
     known = known_ids(state)
     excluded = set(exclude) | {state.package.world.protagonist_id}

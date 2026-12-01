@@ -12,7 +12,7 @@ from storygame.runtime.draft_additions import apply_additions, validate_placemen
 from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_checks import review_reasons, warning_needed
 from storygame.runtime.draft_commitments import apply_commitments
-from storygame.runtime.draft_detour import apply_offer
+from storygame.runtime.draft_detour import apply_offer, end_checks
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pending import prepare_draft_warning
 from storygame.runtime.draft_record import PieceRecord
@@ -543,14 +543,19 @@ def _record_commit(context, starting, finished):
         **committed_reply_fields(context, state),
         **committed_state_fields(context.before, starting, finished),
     )
+    detour_end = end_checks(starting, context.before, values["text"])
+    values.update(detour_end["record"])
+    values["text"] = detour_end["text"]
     detour_result = apply_offer(
         starting,
         values,
         context.reply,
         {item["ref"]: item["id"] for item in context.addition_result.records},
     )
+    final_text = detour_result.get("text", values["text"])
     values.update(committed_state_fields(context.before, starting, finished))
     values.update(detour_result)
+    values["text"] = final_text
     record = PieceRecord(**values)
     record = apply_thread_effects(starting, record, set(sent_closing_thread_ids(context.earlier)))
     values["thread_events"] = record.thread_events
