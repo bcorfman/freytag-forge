@@ -6,8 +6,8 @@ from collections.abc import Collection
 from dataclasses import dataclass
 from typing import Literal
 
-from storygame.runtime.draft_travel import reachable_places
-from storygame.runtime.knowledge import player_known_entity_ids
+from storygame.runtime.draft_travel import reachable_listing_entity_ids, reachable_places
+from storygame.runtime.knowledge import player_known_entity_ids, scoped_alias_entity_ids_all
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import display_name, world_for, world_schema_for
 
@@ -57,15 +57,28 @@ def bind_name(state: RuntimeState, name: str, *, refs: Collection[str] = ()) -> 
         if not world.is_a(entity_id, "character"):
             continue
         shown = display_name(state.package, state.facts, world, entity_id)
-        if shown != world.name(entity_id) and _label_key(shown) == normalized:
-            matches.add(entity_id)
-        elif shown != world.name(entity_id):
+        if shown != world.name(entity_id):
             matches.discard(entity_id)
+            if _label_key(shown) == normalized:
+                matches.add(entity_id)
     candidates = tuple(sorted(matches))
     if len(candidates) == 1:
         return NameBinding("bound", entity_id=candidates[0])
     if candidates:
         return NameBinding("ambiguous", candidates=candidates)
+
+    listed = reachable_listing_entity_ids(state)
+    listed_matches = _listed_full_name_ids(state, world, listed, normalized)
+    if len(listed_matches) == 1:
+        return NameBinding("bound", entity_id=next(iter(listed_matches)))
+    if listed_matches:
+        return NameBinding("ambiguous", candidates=tuple(sorted(listed_matches)))
+
+    short_matches = _short_name_ids(state, world, known | listed, name)
+    if len(short_matches) == 1:
+        return NameBinding("bound", entity_id=next(iter(short_matches)))
+    if short_matches:
+        return NameBinding("ambiguous", candidates=tuple(sorted(short_matches)))
     return NameBinding("unavailable")
 
 
@@ -73,7 +86,7 @@ def new_name_available(state: RuntimeState, name: str) -> bool:
     if not isinstance(name, str) or not name.strip():
         return False
     world = world_for(state.package, state.facts)
-    if world.matching_ids(name):
+    if world.matching_ids(name) or bind_name(state, name).status in {"bound", "ambiguous"}:
         return False
     wanted = _label_key(name)
     return not any(
@@ -89,3 +102,53 @@ def _label_key(value: str) -> str:
     if words and words[0] in {"a", "an", "the"}:
         words = words[1:]
     return " ".join(words)
+
+
+def _listed_full_name_ids(state, world, ids, normalized: str) -> set[str]:
+    return {
+        entity_id
+        for entity_id in ids
+        if not any(world.is_hidden(ancestor) for ancestor in (entity_id, *world.chain(entity_id)))
+        and _listed_name_matches(state, world, entity_id, normalized)
+    }
+
+
+def _listed_name_matches(state, world, entity_id: str, normalized: str) -> bool:
+    shown = display_name(state.package, state.facts, world, entity_id)
+    if world.is_a(entity_id, "character") and shown != world.name(entity_id):
+        return _label_key(shown) == normalized
+    return _label_key(world.name(entity_id)) == normalized or _label_key(shown) == normalized
+
+
+def _short_name_ids(state, world, ids, name: str) -> set[str]:
+    if name.casefold().startswith("my "):
+        return _my_name_ids(state, world, ids, name[3:])
+    scene = next(scene for scene in state.package.scenes if scene.metadata.scene_id == state.current_scene_id)
+    protagonist_id = state.package.world.protagonist_id
+    matches = set(
+        scoped_alias_entity_ids_all(
+            state.package.world,
+            name,
+            scene=scene,
+            protagonist_id=protagonist_id,
+            scope_world=world,
+        )
+    ) & set(ids)
+    return {
+        entity_id
+        for entity_id in matches
+        if not any(world.is_hidden(ancestor) for ancestor in (entity_id, *world.chain(entity_id)))
+    }
+
+
+def _my_name_ids(state, world, ids, suffix: str) -> set[str]:
+    protagonist = display_name(state.package, state.facts, world, state.package.world.protagonist_id)
+    prefixes = (protagonist, protagonist.split(maxsplit=1)[0])
+    wanted = {_label_key(f"{prefix}'s {suffix}") for prefix in prefixes}
+    return {
+        entity_id
+        for entity_id in ids
+        if not world.is_a(entity_id, "character")
+        and _label_key(world.name(entity_id)) in wanted
+        and not any(world.is_hidden(ancestor) for ancestor in (entity_id, *world.chain(entity_id)))
+    }

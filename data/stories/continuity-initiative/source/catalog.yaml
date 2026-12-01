@@ -195,6 +195,8 @@ items:
     hidden: true
   josephine_phone:
     name: Josephine's phone
+    scoped_aliases:
+    - phone
   claire_laptop:
     name: Claire's laptop
     use_seated: true
@@ -204,6 +206,8 @@ items:
     - closed:
       - shut
       open: []
+    scoped_aliases:
+    - laptop
   josephine_drawer:
     name: drawer
     fixed: true
@@ -229,6 +233,8 @@ items:
     name: Claire's truck
     kind: vehicle
     owner: claire
+    scoped_aliases:
+    - truck
   josephine_workstation:
     name: workstation
     kind: desk
@@ -398,6 +404,8 @@ items:
       - broken
       - snapped
       - crushed
+    scoped_aliases:
+    - token
   josephine_photograph:
     name: photograph of an unknown person
     scoped_aliases:
