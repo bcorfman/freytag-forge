@@ -156,3 +156,17 @@ tests catching nine broken versions: **108k** against 150 to 300k.
 120 to 280k for the two. A connection works only from the older place to the made one, so it never opens
 an authored place. Import also checks that stored connections are sound.
 
+**S1 and SD done, 2026-11-30:** the protected list (nothing reads it until E7), the three conditions,
+and the patrol limit on the officers' research question. Rounds 61 (failed: one old test, and more old
+setup changed than needed; 199k) and 61b (passed on attempt 1; 46k): **245k** against 120 to 270k.
+Today's game changes: it reads the three conditions, and the officers' research question can no longer
+come up while no officer is inside. Six old tests now set that up. Full run: 6253 passed, 34 skipped, 4
+expected failures; Worldkeeper 335.
+
+**Moved to before step 4** (both are story data for the paid comparison, not needed by step 3):
+
+| Item | Why it moved |
+|---|---|
+| The drawer's two-value state, set by the gap fact | Tried offline: today's storyteller would be told the drawer is "flush" from the start, and 26 tests fail, some on saved copies of its exact prompts |
+| The second story's copy with conditions and placements | Only the comparison uses it |
+
