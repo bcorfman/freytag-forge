@@ -9,9 +9,10 @@ from worldkeeper import BatchItem
 
 from storygame.runtime.draft_names import bind_name, new_name_available
 from storygame.runtime.draft_reply import Addition, Change
+from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.world_model import world_for
+from storygame.runtime.world_model import world_for, world_schema_for
 
 
 @dataclass(frozen=True)
@@ -40,9 +41,21 @@ def invented_people_count(state: RuntimeState) -> int:
     )
 
 
+def invented_places_count(state: RuntimeState) -> int:
+    world = world_for(state.package, state.facts)
+    return sum(
+        1
+        for fact in state.facts.asserted
+        if fact.predicate == "invention_scene"
+        and fact.value == state.current_scene_id
+        and world.is_a(fact.subject, "area")
+    )
+
+
 def _validate_basic(state: RuntimeState, additions: tuple[Addition, ...]) -> AppliedAdditions | None:
     seen_names: set[str] = set()
     people = invented_people_count(state)
+    places = invented_places_count(state)
     for index, addition in enumerate(additions):
         field = f"additions.{index}"
         if addition.kind in {"character", "group"}:
@@ -50,12 +63,59 @@ def _validate_basic(state: RuntimeState, additions: tuple[Addition, ...]) -> App
             if people > 2:
                 return _refusal("too_many_people", f"{field}.kind")
         if addition.kind == "area":
-            return _refusal("areas_not_built", f"{field}.kind")
+            places += 1
+            if places > 1:
+                return _refusal("too_many_places", f"{field}.kind")
+            if state.phase == "climax":
+                return _refusal("no_places_now", f"{field}.kind")
         if not new_name_available(state, addition.name) or _name_key(addition.name) in seen_names:
             return _refusal("name_not_available", f"{field}.name")
         seen_names.add(_name_key(addition.name))
         if not addition.description.strip():
             return _refusal("bad_description", f"{field}.description")
+    return None
+
+
+def _connection_target(state, source, target_name, ref_ids, additions, reachable_before):
+    world = world_for(state.package, state.facts)
+    refs = {item.ref: item for item in additions}
+    if target_name in refs:
+        if not world.is_a(ref_ids[target_name], "area") or target_name == source.ref:
+            return None, "bad_connection"
+        return ref_ids[target_name], None
+    if re.fullmatch(r"new\d+", target_name):
+        return None, "bad_reference"
+    binding = bind_name(state, target_name)
+    if binding.status != "bound":
+        return None, "name_not_available"
+    if not world.is_a(binding.entity_id, "area"):
+        return None, "bad_connection"
+    authored = set(world_schema_for(state.package).entities)
+    if binding.entity_id in authored and binding.entity_id not in reachable_before:
+        return None, "bad_connection"
+    return binding.entity_id, None
+
+
+def _apply_connections(state, additions, ref_ids, reachable_before):
+    world = world_for(state.package, state.facts)
+    for index, addition in enumerate(additions):
+        if addition.kind != "area":
+            continue
+        seen = set()
+        for target_name in addition.connects_to:
+            if target_name in seen:
+                continue
+            seen.add(target_name)
+            target_id, error = _connection_target(state, addition, target_name, ref_ids, additions, reachable_before)
+            if error is not None:
+                return _refusal(error, f"additions.{index}.connects_to")
+            if not world.add_connection(ref_ids[addition.ref], target_id).ok:
+                return _refusal("bad_connection", f"additions.{index}.connects_to")
+    created = {ref_ids[addition.ref] for addition in additions if addition.kind == "area"}
+    reachable, _ = reachable_places(state)
+    if not created.issubset(reachable):
+        index = next(index for index, addition in enumerate(additions) if addition.kind == "area")
+        return _refusal("place_unconnected", f"additions.{index}.connects_to")
     return None
 
 
@@ -165,9 +225,12 @@ def apply_additions(
     parents = _validate_parent_bindings(state, additions)
     if parents is not None:
         return parents
+    snapshot = state.snapshot()
+    reachable_before, _ = reachable_places(state)
     before_world = world_for(state.package, state.facts.clone())
     result = world_for(state.package, state.facts).create_batch(_batch_items(state, additions))
     if not result.ok:
+        state.restore_snapshot(snapshot)
         code = "batch_cycle" if "cycle" in result.reason else "bad_parent"
         index = next(index for index, addition in enumerate(additions) if addition.ref == result.ref)
         return _refusal(code, f"additions.{index}.parent")
@@ -178,7 +241,12 @@ def apply_additions(
         world.set_description(entity_id, addition.description)
     fixed_refusal = _fixed_move_refusal(state, additions, changes, ref_ids)
     if fixed_refusal is not None:
+        state.restore_snapshot(snapshot)
         return AppliedAdditions(refusals=(fixed_refusal,))
+    connection_refusal = _apply_connections(state, additions, ref_ids, reachable_before)
+    if connection_refusal is not None:
+        state.restore_snapshot(snapshot)
+        return connection_refusal
     records = []
     for addition in additions:
         entity_id = ref_ids[addition.ref]

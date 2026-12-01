@@ -22,6 +22,7 @@ from storygame.runtime.draft_records import (
 from storygame.runtime.draft_repair import MAX_LINE_CALLS, repair_payload
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
+from storygame.runtime.draft_review import review_reasons
 from storygame.runtime.draft_types import (
     DraftLineResult,
     DraftRequest,
@@ -186,9 +187,7 @@ def _transport_result(prepared: PreparedPiece) -> DraftLineResult:
 def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
     raw = pending.context.raw
     reply = parse_draft_reply(raw, opportunity_handles=pending.context.prepared.request.handles)
-    required_because = (["discovery"] if reply.discovery is not None else []) + (
-        ["new_person"] if any(item.kind in {"character", "group"} for item in reply.additions) else []
-    )
+    required_because = review_reasons(reply)
     record = finish_refusal(
         deepcopy(pending.context.prepared.base),
         stop="piece_failure",

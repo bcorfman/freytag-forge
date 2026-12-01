@@ -66,16 +66,16 @@ def test_the_request_says_how_to_invent():
     instructions = payload["instructions"]
     assert instructions[3:6] == [
         "End on something already here that the player could try.",
-        "You may add people and objects that fit the setting, but no new place.",
+        "You may add people, objects and one place that fit the setting.",
         "List each one you add in the additions field.",
     ]
     assert payload["reply_format"]["additions"] == {
         "max": 4,
         "required": ["ref", "name", "kind", "parent", "description"],
-        "optional": ["under", "fixed", "role", "points_to"],
+        "optional": ["under", "fixed", "role", "points_to", "connects_to"],
         "ref": "new1, new2 and so on.",
         "name": "A name nothing here has yet.",
-        "kind": ["thing", "container", "supporter", "character", "group"],
+        "kind": ["thing", "container", "supporter", "character", "group", "area"],
         "parent": "The name or ref of the place it is in, or of who or what holds it.",
         "description": "What a person would notice about it. At most 300 characters.",
         "under": "true only when it goes under its parent.",
@@ -89,6 +89,7 @@ def test_the_request_says_how_to_invent():
             "Required for a character only: part, who they are here, and motivation, what they want. "
             "At most 200 characters each."
         ),
+        "connects_to": "For a place only: the listed places it opens onto.",
     }
 
 
@@ -106,7 +107,7 @@ def test_the_request_stops_offering_people_when_the_scene_is_full():
     )
 
     assert "Add no new person or group." in payload["instructions"]
-    assert payload["reply_format"]["additions"]["kind"] == ["thing", "container", "supporter"]
+    assert payload["reply_format"]["additions"]["kind"] == ["thing", "container", "supporter", "area"]
     assert "person" not in payload["reply_format"]["additions"]
 
 

@@ -6,8 +6,10 @@ from pathlib import Path
 import pytest
 
 from factory.draft_fake_model import FakeModel
+from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.draft_types import DraftTransportError
+from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
@@ -61,6 +63,12 @@ def addition(
         item["points_to"] = points_to
     if person is not None:
         item["person"] = person
+    return item
+
+
+def place_addition(name="new room", *, ref="new1", parent="Michelle's house", connects_to=()):
+    item = addition(name=name, ref=ref, parent=parent, kind="area")
+    item["connects_to"] = list(connects_to)
     return item
 
 
@@ -250,6 +258,124 @@ def test_invented_things_are_created_with_their_role_and_description():
     assert world.description(entity_id) == "A small new detail."
     assert Fact(predicate="invention_role", subject=entity_id, value="scenery") in state.facts.asserted
     assert Fact(predicate="invention_scene", subject=entity_id, value=state.current_scene_id) in state.facts.asserted
+
+
+def test_a_new_place_is_connected_and_reachable(tmp_path):
+    state = state_for()
+    fake = JsonModel(
+        [
+            reply(additions=[place_addition(connects_to=("outside the house",))]),
+            review_reply(),
+        ]
+    )
+
+    result = run_draft_line(state, "Find a new room.", fake)
+
+    assert result.records[0].stop is None
+    assert result.records[0].review.required_because == ["new_place"]
+    world = world_for(state.package, state.facts)
+    new_room = world.matching_ids("new room")[0]
+    assert new_room in reachable_places(state)[0]
+    assert world.connections() == ((new_room, "outside_house"),)
+
+    run_draft_line(
+        state,
+        "Walk into the new room.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": reply(
+                        prose="Kristin walks into the new room.",
+                        changes=[{"op": "move", "thing": "Kristin", "to": "new room", "by": "Kristin"}],
+                    ),
+                }
+            ]
+        ),
+        repair_used=True,
+    )
+    assert world_for(state.package, state.facts).parent("kristin") == new_room
+    run_draft_line(
+        state,
+        "Walk back to the house.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": reply(
+                        prose="Kristin walks back.",
+                        changes=[{"op": "move", "thing": "Kristin", "to": "Michelle's house", "by": "Kristin"}],
+                    ),
+                }
+            ]
+        ),
+        repair_used=True,
+    )
+    assert world_for(state.package, state.facts).parent("kristin") == "mcgehee_home"
+
+    store = RuntimeStateSqliteStore(tmp_path / "runtime.sqlite")
+    store.save("places", state)
+    loaded = store.load("places", state.package)
+    assert world_for(loaded.package, loaded.facts).connections() == ((new_room, "outside_house"),)
+    run_draft_line(
+        loaded,
+        "Walk into the new room again.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": reply(
+                        prose="Kristin walks into the new room again.",
+                        changes=[{"op": "move", "thing": "Kristin", "to": "new room", "by": "Kristin"}],
+                    ),
+                }
+            ]
+        ),
+        repair_used=True,
+    )
+    assert world_for(loaded.package, loaded.facts).parent("kristin") == new_room
+
+
+def test_one_new_place_per_scene_and_none_in_the_climax():
+    state = state_for()
+    first = JsonModel([reply(additions=[place_addition()]), review_reply()])
+    assert run_draft_line(state, "Find a room.", first).records[0].stop is None
+    second = JsonModel([reply(additions=[place_addition(name="another room")])])
+    refused = run_draft_line(state, "Find another room.", second, repair_used=True)
+    assert refused.records[0].refusals[0].code == "too_many_places"
+    assert refused.records[0].refusals[0].fields == ["additions.0.kind"]
+    assert not world_for(state.package, state.facts).matching_ids("another room")
+
+    climax = state_for()
+    climax.phase = "climax"
+    refused = run_draft_line(
+        climax,
+        "Find a room now.",
+        JsonModel([reply(additions=[place_addition()])]),
+        repair_used=True,
+    )
+    assert refused.records[0].refusals[0].code == "no_places_now"
+    assert refused.records[0].refusals[0].fields == ["additions.0.kind"]
+    assert not world_for(climax.package, climax.facts).matching_ids("new room")
+
+
+def test_a_place_never_opens_the_way_out_of_the_ground():
+    root = ROOT / "data/stories/continuity-initiative"
+    package = load_story_package(root)
+    state = state_from_snapshot(package, load_entry_snapshot(root, "2A"), root)
+    before = RuntimeStateSqliteStore._payload(state)
+    result = run_draft_line(
+        state,
+        "Find a room.",
+        JsonModel([reply(additions=[place_addition(parent="Facility perimeter", connects_to=("Los Angeles park",))])]),
+        repair_used=True,
+    )
+    assert result.records[0].refusals[0].code == "bad_connection"
+    assert result.records[0].refusals[0].fields == ["additions.0.connects_to"]
+    assert RuntimeStateSqliteStore._payload(state) == before
 
 
 def test_one_bad_addition_refuses_the_whole_reply():
