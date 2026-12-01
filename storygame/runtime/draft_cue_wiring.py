@@ -76,19 +76,26 @@ def build_draft_cue(state, earlier: tuple[PieceRecord, ...], projection):
         state.staged_cue_fact_id is not None and state.staged_cue_stage == 2
     )
     offered = offered_opportunities(projection)
+    off_route = any(
+        fact.predicate == "off_route" and str(fact.value).lower() == "true" for fact in state.facts.asserted
+    )
     cue = choose_cue(
         earlier,
         scene=scene,
         phase=metadata.freytag_phase,
         turn_in_scene=turn_in_scene,
-        stall_count=stall_count(earlier, scene),
+        stall_count=0 if off_route else stall_count(earlier, scene),
         beat_now=beat_now,
         beat_next=beat_next,
         nudge_now=nudge_now,
         subjects=subjects,
-        goal_pick=lambda exclude: bearing_thing(state, tuple(offered.values()), exclude=exclude),
+        goal_pick=(lambda _exclude: None)
+        if off_route
+        else lambda exclude: bearing_thing(state, tuple(offered.values()), exclude=exclude),
         closing=None,
     )
+    if off_route and cue is not None and cue.get("kind") == "goal":
+        cue = None
     if cue is None:
         return None, []
     name = None

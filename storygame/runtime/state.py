@@ -110,6 +110,7 @@ class RuntimeState(BaseModel):
     pending_snapshot: RuntimeSnapshot | None = None
     pending_proposal: ResolvedTurnProposal | None = None
     pending_capture: dict[str, Any] | None = None
+    pending_draft: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
     delivered_cue_ids: tuple[str, ...] = ()
     cue_stages: tuple[CueStage, ...] = ()
     staged_cue_fact_id: str | None = None
@@ -155,6 +156,8 @@ class RuntimeState(BaseModel):
     def require_turn_allowed(self) -> None:
         if self.has_pending_break:
             raise RuntimeStateError("resolve the pending game break with proceed or return_to_scene")
+        if self.pending_draft is not None:
+            raise RuntimeStateError("resolve the pending draft warning with continue or go_back")
 
     def snapshot(self) -> RuntimeSnapshot:
         return RuntimeSnapshot(
