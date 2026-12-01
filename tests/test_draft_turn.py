@@ -39,7 +39,9 @@ def state_for(name: str = "continuity-initiative"):
 
 
 def payload(state: RuntimeState) -> str:
-    return RuntimeStateSqliteStore._payload(state)
+    value = json.loads(RuntimeStateSqliteStore._payload(state))
+    value.pop("pending_reference_question", None)
+    return json.dumps(value, sort_keys=True)
 
 
 def _change_reply(changes):

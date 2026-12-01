@@ -32,7 +32,8 @@ from storygame.runtime.draft_types import (
 )
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.engine_text import fixed_actor_name, fixed_article_name
-from storygame.runtime.state import RuntimeState, RuntimeStateError, TurnDelivery
+from storygame.runtime.reference_resolution import Clarification, answer_option
+from storygame.runtime.state import PendingReferenceQuestion, RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.world_model import display_name, world_for, world_schema_for
 
 
@@ -95,6 +96,7 @@ def _prepare_piece(
     piece_index: int = 1,
     pacing_earlier: Sequence[PieceRecord] | None = None,
     include_cue: bool = True,
+    answered: str | None = None,
 ) -> PreparedPiece:
     state.require_turn_allowed()
     if state.story_complete:
@@ -124,6 +126,7 @@ def _prepare_piece(
             projection=setup_engine.last_projection,
             earlier=earlier,
             line_index=line_index,
+            answered=answered,
         ),
         handles=handles,
     )
@@ -166,6 +169,7 @@ def _judge_piece(
     earlier: Sequence[PieceRecord] = (),
     draft_calls: list[dict[str, object]] | None = None,
     other_dropped: bool = False,
+    answered_entity_id: str | None = None,
 ) -> DraftLineResult | PendingReview:
     return judge_draft(
         prepared,
@@ -173,6 +177,7 @@ def _judge_piece(
         earlier=earlier,
         draft_calls=draft_calls,
         other_dropped=other_dropped,
+        answered_entity_id=answered_entity_id,
     )
 
 
@@ -236,6 +241,8 @@ def _run_piece(
     pacing_earlier: Sequence[PieceRecord] = (),
     include_cue: bool = True,
     other_dropped: bool = False,
+    answered_entity_id: str | None = None,
+    answered: str | None = None,
 ) -> DraftLineResult:
     prepared = _prepare_piece(
         state,
@@ -245,6 +252,7 @@ def _run_piece(
         piece_index=piece_index,
         pacing_earlier=pacing_earlier,
         include_cue=include_cue,
+        answered=answered,
     )
     if calls_used >= MAX_LINE_CALLS:
         return _call_limit_result(state, prepared)
@@ -254,7 +262,12 @@ def _run_piece(
     except DraftTransportError:
         return _transport_result(prepared)
     first = _judge_piece(
-        prepared, first_raw, earlier=earlier, draft_calls=[model_call(True)], other_dropped=other_dropped
+        prepared,
+        first_raw,
+        earlier=earlier,
+        draft_calls=[model_call(True)],
+        other_dropped=other_dropped,
+        answered_entity_id=answered_entity_id,
     )
     pending = first if isinstance(first, PendingReview) else None
     first = _finish_first_review(first, model, calls_used)
@@ -262,12 +275,16 @@ def _run_piece(
         return first.transport_result
     record = first.records[-1]
     if _no_repair(record, repair_used):
-        return DraftLineResult(_published_record(first.records[-1], first.published), first.records)
+        return DraftLineResult(
+            _published_record(first.records[-1], first.published), first.records, question=first.question
+        )
     if calls_used + len(record.model_calls) >= MAX_LINE_CALLS:
         return _line_limit_after_repair(state, record, first)
     if "review_unusable" in {item.code for item in record.refusals}:
         return _retry_unusable_review(pending, record, model)
-    return _repair_once(prepared, record, first_request, model, earlier, line_index, calls_used, other_dropped)
+    return _repair_once(
+        prepared, record, first_request, model, earlier, line_index, calls_used, other_dropped, answered_entity_id
+    )
 
 
 def run_draft_line(
@@ -280,11 +297,15 @@ def run_draft_line(
     repair_used: bool = False,
     calls_used: int = 0,
 ) -> DraftLineResult:
-    pieces = draft_line.pieces_for_line(state, line)
+    pending = state.pending_reference_question
+    answered = _current_answer(state, pending, line)
+    pieces = (pending.original_command,) if answered is not None else draft_line.pieces_for_line(state, line)
     working = deepcopy(state)
+    working.pending_reference_question = None
     records: list[PieceRecord] = []
     used_calls = calls_used
     used_repair = repair_used
+    question_options = None
     for piece_index, piece in enumerate(pieces, 1):
         before_scene = working.current_scene_id
         result = _run_piece(
@@ -299,8 +320,11 @@ def run_draft_line(
             pacing_earlier=earlier,
             include_cue=piece_index == len(pieces),
             other_dropped=piece_index < len(pieces),
+            answered_entity_id=answered[0] if answered is not None else None,
+            answered=answered[1] if answered is not None else None,
         )
         record = result.records[-1]
+        question_options = result.question
         records.extend(result.records)
         used_calls += len(record.model_calls)
         used_repair |= bool(record.repair and record.repair.attempted)
@@ -310,11 +334,36 @@ def run_draft_line(
             break
     if draft_line.composed_line_rejected(working, records):
         return DraftLineResult("", draft_line.restore_line_records(records, "composed_rejected"))
+    question = (
+        PendingReferenceQuestion(
+            original_command=records[-1].command,
+            noun="",
+            options=question_options,
+            turn_index=working.turn_index,
+            scene_entered_at_turn=working.scene_entered_at_turn,
+        )
+        if question_options
+        else None
+    )
+    working.pending_reference_question = question
     if any(record.outcome == "committed" for record in records):
         draft_line.publish_state(state, working)
-    elif working.pending_draft is not None:
-        draft_line.publish_state(state, working, pending_only=True)
-    return draft_line.line_result(records)
+    else:
+        if working.pending_draft is not None:
+            draft_line.publish_state(state, working, pending_only=True)
+        state.pending_reference_question = question
+    return DraftLineResult(draft_line.compose_published(records), tuple(records), question=question_options)
+
+
+def _current_answer(state, pending, line):
+    if (
+        pending is None
+        or pending.turn_index != state.turn_index
+        or pending.scene_entered_at_turn != state.scene_entered_at_turn
+    ):
+        return None
+    choice = answer_option(Clarification(pending.original_command, pending.noun, pending.options, 0), line)
+    return (choice[0], choice[1]) if choice is not None else None
 
 
 def _finish_first_review(result, model, calls_used):
@@ -383,7 +432,17 @@ def _retry_unusable_review(pending, record, model):
     )
 
 
-def _repair_once(prepared, record, first_request, model, earlier, line_index, calls_used, other_dropped=False):
+def _repair_once(
+    prepared,
+    record,
+    first_request,
+    model,
+    earlier,
+    line_index,
+    calls_used,
+    other_dropped=False,
+    answered_entity_id=None,
+):
     near_lines, near_cue = _near_miss(prepared, record, earlier, line_index)
     payload = repair_payload(
         first_request.payload,
@@ -409,7 +468,14 @@ def _repair_once(prepared, record, first_request, model, earlier, line_index, ca
     denied = _repeated_denied_discovery(record, raw, first_request, near_cue)
     if denied is not None:
         return denied
-    second = _judge_piece(prepared, raw, earlier=earlier, draft_calls=[model_call(True)], other_dropped=other_dropped)
+    second = _judge_piece(
+        prepared,
+        raw,
+        earlier=earlier,
+        draft_calls=[model_call(True)],
+        other_dropped=other_dropped,
+        answered_entity_id=answered_entity_id,
+    )
     if isinstance(second, PendingReview):
         if calls_used + len(record.model_calls) + 2 > MAX_LINE_CALLS:
             second = _review_call_limit_result(second)
@@ -417,7 +483,7 @@ def _repair_once(prepared, record, first_request, model, earlier, line_index, ca
             second = _finish_first_review(second, model, calls_used + len(record.model_calls))
     if isinstance(second, PendingReview):
         return second.transport_result
-    return _merge_repair(record, second.records[-1], second.published, near_cue, prepared.source_state)
+    return _merge_repair(record, second.records[-1], second.published, near_cue, prepared.source_state, second.question)
 
 
 def _near_miss(prepared, record, earlier, line_index):
@@ -524,7 +590,7 @@ def _repeated_denied_discovery(record, raw, request, cue):
     return DraftLineResult(denied.text, (denied,))
 
 
-def _merge_repair(record, repaired, published, near_cue, state):
+def _merge_repair(record, repaired, published, near_cue, state, question=None):
     reasons = list(dict.fromkeys(item.code for item in record.refusals))
     merged = record_update(
         repaired,
@@ -546,7 +612,7 @@ def _merge_repair(record, repaired, published, near_cue, state):
     if near_cue is not None:
         merged = record_update(merged, {"cues": [*merged.cues, near_cue]})
     update_pending_draft_record(state, merged)
-    return DraftLineResult(_published_record(merged, published), (merged,))
+    return DraftLineResult(_published_record(merged, published), (merged,), question=question)
 
 
 def _repair_diff(record, repaired):

@@ -25,6 +25,7 @@ class DraftRequest:
 class DraftLineResult:
     published: str
     records: tuple[PieceRecord, ...]
+    question: tuple[tuple[str, str], ...] | None = None
 
 
 @dataclass(frozen=True)
