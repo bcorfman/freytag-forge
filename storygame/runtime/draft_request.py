@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping, Sequence
 
+from storygame.runtime.draft_additions import invented_people_count
 from storygame.runtime.draft_names import known_ids
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_travel import reachable_listing, reachable_places
@@ -19,6 +20,8 @@ ALWAYS_LINES = (
     "Keep the player's intended target.",
     "Use the scene outline to guide the response.",
     "End on something already here that the player could try.",
+    "You may add people and objects that fit the setting, but no new place.",
+    "List each one you add in the additions field.",
     "List proposed physical changes in the changes field.",
     "Write in the present tense.",
     "An observation or conversation may leave physical state unchanged.",
@@ -37,10 +40,11 @@ CONDITIONAL_LINES = (
     ("companions", "To leave one of them behind, report a move for that person to where they stay."),
     ("discovery", "Request a listed discovery only when the command fulfills its stated condition."),
     ("discovery", "Leave protected discovery text to the game."),
+    ("people_full", "Add no new person or group."),
     ("repair", "Return the whole reply again, with the listed problems fixed."),
     ("repair", "Keep every part that is not listed as a problem."),
 )
-TRIGGERS = ("travel", "companions", "opening", "seat", "hold", "discovery", "repair")
+TRIGGERS = ("travel", "companions", "opening", "seat", "hold", "discovery", "repair", "people_full")
 
 
 def offered_opportunities(projection: TurnKnowledgeContext) -> dict[str, str]:
@@ -54,19 +58,26 @@ def offered_opportunities(projection: TurnKnowledgeContext) -> dict[str, str]:
 
 def instruction_lines(protagonist: str, flags: Mapping[str, bool]) -> list[str]:
     return [
-        *(line for line in ALWAYS_LINES[:5]),
+        *(line for line in ALWAYS_LINES[:4]),
+        *(line for line in ALWAYS_LINES[4:6]),
         *(
             line.format(protagonist=protagonist)
             for trigger, line in CONDITIONAL_LINES
-            if trigger != "discovery" and flags.get(trigger, False)
+            if trigger == "people_full" and flags.get(trigger, False)
         ),
-        *ALWAYS_LINES[5:8],
+        ALWAYS_LINES[6],
+        *(
+            line.format(protagonist=protagonist)
+            for trigger, line in CONDITIONAL_LINES
+            if trigger not in {"discovery", "people_full"} and flags.get(trigger, False)
+        ),
+        *ALWAYS_LINES[7:10],
         *(
             line.format(protagonist=protagonist)
             for trigger, line in CONDITIONAL_LINES
             if trigger == "discovery" and flags.get(trigger, False)
         ),
-        *ALWAYS_LINES[8:],
+        *ALWAYS_LINES[10:],
     ]
 
 
@@ -106,6 +117,17 @@ def _scene(state: RuntimeState, *, pool=None, narrowed=False) -> dict:
             row["status"] = entry.status
         if entry.conditions:
             row["notes"] = list(entry.conditions)
+        in_pool = not narrowed or entry.entity_id in pool
+        if in_pool:
+            if description := world.description(entry.entity_id):
+                row["description"] = description
+            if world.is_a(entry.entity_id, "character"):
+                part = next((fact.value for fact in state.facts.matching("invention_part", entry.entity_id)), None)
+                motivation = next(
+                    (fact.value for fact in state.facts.matching("invention_motivation", entry.entity_id)), None
+                )
+                if part and motivation:
+                    row["bio"] = f"{part} {motivation}"
         if entry.seats:
             seats = []
             for side, occupant in entry.seats:
@@ -177,7 +199,34 @@ def _places(state: RuntimeState) -> tuple[dict, frozenset[str]]:
     }, frozenset(row_ids)
 
 
-def _reply_format(*, has_state: bool, side: bool, has_opportunities: bool) -> dict:
+def additions_format(*, people: bool, opportunities: bool) -> dict:
+    handles = "a listed discovery, " if opportunities else ""
+    value = {
+        "max": 4,
+        "required": ["ref", "name", "kind", "parent", "description"],
+        "optional": ["under", "fixed", "role", "points_to"],
+        "ref": "new1, new2 and so on.",
+        "name": "A name nothing here has yet.",
+        "kind": ["thing", "container", "supporter", *(["character", "group"] if people else [])],
+        "parent": "The name or ref of the place it is in, or of who or what holds it.",
+        "description": "What a person would notice about it. At most 300 characters.",
+        "under": "true only when it goes under its parent.",
+        "fixed": "true only when it is too heavy or awkward to move or carry.",
+        "role": "scenery, unless it leads somewhere (lead) or blocks the way (obstacle).",
+        "points_to": (
+            f"For a lead: goal, {handles}or the name or ref of what it leads to. "
+            "For an obstacle: the name or ref of what gets past it."
+        ),
+    }
+    if people:
+        value["person"] = (
+            "Required for a character only: part, who they are here, and motivation, what they want. "
+            "At most 200 characters each."
+        )
+    return value
+
+
+def _reply_format(*, has_state: bool, side: bool, has_opportunities: bool, has_people_room: bool) -> dict:
     return {
         "fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"],
         "prose": "The story text for this command.",
@@ -188,7 +237,7 @@ def _reply_format(*, has_state: bool, side: bool, has_opportunities: bool) -> di
         "clarify": (
             "Leave this empty unless the command could mean more than one thing. Then list two or more of their names."
         ),
-        "additions": "Leave this as an empty list.",
+        "additions": additions_format(people=has_people_room, opportunities=has_opportunities),
         "changes": {
             "max": 6,
             "move": {
@@ -317,6 +366,7 @@ def build_draft_payload(
         "seat": any(world.has_free_place(entity_id) for entity_id in pool),
         "hold": any(world.can_change_hands(entity_id, protagonist_id, fixed_ids) for entity_id in pool),
     }
+    flags["people_full"] = invented_people_count(state) >= 2
     handles = offered_opportunities(projection)
     flags["discovery"] = bool(handles)
     scene = _scene(state, pool=pool, narrowed=narrowed)
@@ -329,7 +379,12 @@ def build_draft_payload(
     side = any(world.seat_positions(entity_id) and world.has_free_place(entity_id) for entity_id in pool)
     payload = {
         "instructions": instruction_lines(protagonist_name(state.package), flags),
-        "reply_format": _reply_format(has_state=has_state, side=side, has_opportunities=bool(handles)),
+        "reply_format": _reply_format(
+            has_state=has_state,
+            side=side,
+            has_opportunities=bool(handles),
+            has_people_room=not flags["people_full"],
+        ),
         "command": command,
         "scene": scene,
         "outline": {

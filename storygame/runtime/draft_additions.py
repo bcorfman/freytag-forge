@@ -29,16 +29,20 @@ def _name_key(name: str) -> str:
     return " ".join(name.casefold().split())
 
 
-def _validate_basic(state: RuntimeState, additions: tuple[Addition, ...]) -> AppliedAdditions | None:
-    seen_names: set[str] = set()
+def invented_people_count(state: RuntimeState) -> int:
     world = world_for(state.package, state.facts)
-    people = sum(
+    return sum(
         1
         for fact in state.facts.asserted
         if fact.predicate == "invention_scene"
         and fact.value == state.current_scene_id
         and (world.is_a(fact.subject, "character") or world.is_a(fact.subject, "group"))
     )
+
+
+def _validate_basic(state: RuntimeState, additions: tuple[Addition, ...]) -> AppliedAdditions | None:
+    seen_names: set[str] = set()
+    people = invented_people_count(state)
     for index, addition in enumerate(additions):
         field = f"additions.{index}"
         if addition.kind in {"character", "group"}:

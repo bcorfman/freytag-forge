@@ -18,6 +18,8 @@ _UNMOVED = re.compile(r"^unmoved\(([^()]+)\)$")
 _SAME_ID = re.compile(r"^same_id\(([^()]+)\)$")
 _RESTORED = re.compile(r"^restored\((line|piece)\)$")
 _SAVE_LOAD = re.compile(r"^after_save_load\((same_state|same_pending)\)$")
+_DESCRIPTION = re.compile(r"^description\(([^()]+)\)$")
+_ROLE = re.compile(r"^role\(([^(),]+),\s*([^()]+)\)$")
 UNSCORED = "__unscored__"
 
 
@@ -64,6 +66,8 @@ def score_state_term(
         ) else None
     if kind in {"created", "not_created", "unmoved", "same_id"}:
         return _score_structural(kind, args, case, snapshots, package, worlds)
+    if kind in {"description", "role"}:
+        return _score_invention(kind, args, loaded["after"], worlds["after"])
     if kind in {"holder", "not_holder", "parent", "axis", "hidden", "status", "not_status"}:
         world_key = "pending" if kind == "not_status" and before_decision else "after"
         return _score_property(kind, args, worlds[world_key])
@@ -108,6 +112,12 @@ def _parse_term(
     if match:
         expected = "after" if match.group(1) == "same_state" else "pending"
         return "after_save_load", (match.group(1),), False, {expected, "reloaded"}
+    match = _DESCRIPTION.fullmatch(term)
+    if match:
+        return "description", (match.group(1).strip(),), False, {"after"}
+    match = _ROLE.fullmatch(term)
+    if match:
+        return "role", tuple(part.strip() for part in match.groups()), False, {"after"}
     if term.startswith("on_go_back: equals(") and term.endswith(")"):
         return "on_go_back: equals", (), False, {"after", _piece_key(snapshots)}
     return None
@@ -146,6 +156,17 @@ def _score_property(kind: str, args: tuple[str, ...], world: Any) -> tuple[bool,
     if kind == "status":
         return True, None if world.status(ids[0]) == args[1] else "wrong_status"
     return True, None if world.status(ids[0]) != args[1] else "has_status"
+
+
+def _score_invention(kind: str, args: tuple[str, ...], state: RuntimeState, world: Any) -> tuple[bool, str | None]:
+    matches = world.matching_ids(args[0])
+    if len(matches) != 1:
+        return True, "unknown_name" if not matches else "ambiguous_name"
+    entity_id = matches[0]
+    if kind == "description":
+        return True, None if (world.description(entity_id) or "").strip() else "missing_description"
+    roles = {fact.value for fact in state.facts.matching("invention_role", entity_id)}
+    return True, None if args[1] in roles else "wrong_role"
 
 
 def _score_structural(kind, args, case, snapshots, package, worlds):
@@ -206,4 +227,20 @@ def _load(payload: str, package: StoryPackage) -> RuntimeState:
 
 
 def _json(payload: str) -> object:
-    return json.loads(payload)
+    value = json.loads(payload)
+    if not isinstance(value, dict):
+        return value
+    value = dict(value)
+    facts = value.get("facts")
+    if isinstance(facts, dict) and isinstance(facts.get("asserted"), list):
+        facts = dict(facts)
+        facts["asserted"] = _sorted_json_list(facts["asserted"])
+        value["facts"] = facts
+    for key in ("active_event_ids", "fired_event_ids"):
+        if isinstance(value.get(key), list):
+            value[key] = _sorted_json_list(value[key])
+    return value
+
+
+def _sorted_json_list(value: list) -> list:
+    return sorted(value, key=lambda item: json.dumps(item, sort_keys=True, separators=(",", ":")))
