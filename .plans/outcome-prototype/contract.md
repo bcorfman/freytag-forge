@@ -619,10 +619,10 @@ The detour's reply fields are still undefined; they are written when that rung i
 | Split | E11a promises stored and reviewed; E11b threads; E11c the open-threads and remembered request parts |
 | Where threads live | Story facts, so go back, line restore and save/load return them. Pursuit counts and sent cues come from turn records |
 | What opens a thread | A kept (not downgraded) lead or obstacle: the new thing. A promise: its first `about`, with the promiser and a deadline. A relationship: none |
-| Plain new things | No thread until pursued. The first fruitless pursuit starts one, with no `opened` event. Never when the thing already has a thread, open or ended |
+| Plain new things | Only things the model added (kept or downgraded), never authored ones. No thread until pursued: the first fruitless pursuit starts one, with no `opened` event. A piece with a granted discovery is not fruitless. Never when the thing already has a thread, open or ended |
 | About the thing | A charged piece whose bound target or accepted change is the thread's thing. For a cued or expired promise, the promiser too. The opening piece does not count |
 | Paid off, lead or obstacle | That piece also names or changes the pointed thing; or the pointed discovery is granted; for the goal, any discovery granted or the objective changed |
-| Paid off, promise | That piece has an accepted change to the promised thing or by the promiser, or a discovery granted. Looking again is a pursuit |
+| Paid off, promise | That piece has an accepted change to the promised thing, or by a promiser other than the player, or a discovery granted. Looking again is a pursuit |
 | `closed_empty` | A piece that carried the cue, is accepted, is about the thing, and did not pay it off |
 | Deadline | The committing piece's turn after it counts, plus max(W, 5). Pending once the turn index reaches it |
 | `lapsed` | Never cued, and the story leaves the scene after the one where it expired (or that one is the last, and the story ends) |
