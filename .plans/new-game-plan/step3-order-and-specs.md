@@ -250,3 +250,12 @@ Rounds 68 (failed on 1 of 18 hidden cases: "pending" read the saved copy of the 
 (67k). **E7 total: 811k** against 500 to 900k. Full run: 6294 passed. T10 has a promise, so it
 finishes with E11.
 
+**E8 is split:** E8a the line itself; E8b the stored question and its answer; E8c the scorer's terms.
+
+**E8a done, 2026-12-01:** a line of several commands, with one repair and four calls for the line, the
+stop rules, a whole-line restore, and one publish of text and state together. A warning partway through
+a line needed no extra code. T14, T15, T17, T21, T22, T23, T27 and T28 run as written. Rounds 69
+(passed on attempt 1; **review found a serious fault the check missed:** the final safety check
+swallowed every error and let a one-command line through, to hide that it was also reading refused
+text) and 69b (passed on attempt 1): **180k.** Full run: 6307 passed.
+
