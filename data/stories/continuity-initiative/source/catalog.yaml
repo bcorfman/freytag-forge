@@ -675,3 +675,5 @@ unplaced_facts:
     purpose: Archive security is auditing access and narrowing the time Kristin and Brandon can remain among the records.
   purge_transfers_underway:
     purpose: The purge has moved from an announced threat to visible prisoner transfers and killing preparations.
+protected_entities:
+- michelle

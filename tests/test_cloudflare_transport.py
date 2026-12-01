@@ -230,6 +230,7 @@ def test_transport_sends_bounded_context_and_optional_token(monkeypatch, compile
         assert forbidden not in serialized
     _assert_memory_card_in_custody(state)
     state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-C")
     provider("Inspect the gate after the patrol leaves.")
     drawer_context = captured["payload"]["user"]
@@ -512,6 +513,7 @@ def test_beat_covered_candidate_without_must_convey_keeps_its_statement(compiled
     state = RuntimeState.bootstrap(package)
     _assert_memory_card_in_custody(state)
     state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-C")
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
     provider.last_projection = provider.projector.project(state, "player", "Search the desk drawer.")
@@ -2676,7 +2678,7 @@ def test_matcher_composes_migrated_reveal_on_the_action_that_earns_it(monkeypatc
             "k_sl_1a_c_r1",
             "SL-1A-C",
             "Listen to the officers ask about her research.",
-            ("michelle_warning_known",),
+            ("michelle_warning_known", "patrol_in_house"),
             id="officers-research",
         ),
         pytest.param(
@@ -2801,6 +2803,8 @@ def test_authored_handoff_prefers_the_committed_owner_of_a_shared_term(
 ) -> None:
     state = _staged_scene_1a_state()
     _activate_card_reading(state)
+    if candidate_id == "k_sl_1a_c_r1":
+        state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
     request_count = 0
 
