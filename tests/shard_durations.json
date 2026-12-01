@@ -186,6 +186,7 @@
     "tests/test_door_ask_player_cap.py": 0.42,
     "tests/test_draft_additions.py": 3.67,
     "tests/test_draft_checks.py": 0.0,
+    "tests/test_draft_commitments.py": 1.0,
     "tests/test_draft_cues.py": 1.24,
     "tests/test_draft_discovery.py": 1.41,
     "tests/test_draft_fallback.py": 1.41,

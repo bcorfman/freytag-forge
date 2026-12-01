@@ -21,6 +21,7 @@ ALWAYS_LINES = (
     "Use the scene outline to guide the response.",
     "End on something already here that the player could try.",
     "List each one you add in the additions field.",
+    "List every lasting promise or relationship in the commitments field.",
     "List proposed physical changes in the changes field.",
     "Write in the present tense.",
     "An observation or conversation may leave physical state unchanged.",
@@ -85,18 +86,19 @@ def instruction_lines(protagonist: str, flags: Mapping[str, bool], answer: str =
             if trigger == "people_full" and flags.get(trigger, False)
         ),
         ALWAYS_LINES[5],
+        ALWAYS_LINES[6],
         *(
             line.format(protagonist=protagonist, answer=answer)
             for trigger, line in CONDITIONAL_LINES
             if trigger not in {"discovery", "people_full", "place_room", "no_place_room"} and flags.get(trigger, False)
         ),
-        *ALWAYS_LINES[6:9],
+        *ALWAYS_LINES[7:10],
         *(
             line.format(protagonist=protagonist, answer=answer)
             for trigger, line in CONDITIONAL_LINES
             if trigger == "discovery" and flags.get(trigger, False)
         ),
-        *ALWAYS_LINES[9:],
+        *ALWAYS_LINES[10:],
     ]
 
 
@@ -291,7 +293,16 @@ def _reply_format(
                 "value": ["destroyed", "incapacitated"],
             },
         },
-        "commitments": "Leave this as an empty list.",
+        "commitments": {
+            "max": 2,
+            "required": ["kind", "by", "about", "text"],
+            "optional": ["to"],
+            "kind": ["promise", "relationship"],
+            "by": "The name or ref of the person or group who makes it.",
+            "to": "The name or ref of who it is made to.",
+            "about": "Names or refs of what it concerns. A promise needs at least one.",
+            "text": "It in one sentence, at most 300 characters.",
+        },
         "discovery": "Null, or the handle of one listed opportunity." if has_opportunities else None,
     }
 

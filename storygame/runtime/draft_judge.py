@@ -11,6 +11,7 @@ from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
 from storygame.runtime.draft_additions import apply_additions, validate_placements
 from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_checks import review_reasons, warning_needed
+from storygame.runtime.draft_commitments import apply_commitments
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pending import prepare_draft_warning
 from storygame.runtime.draft_record import PieceRecord
@@ -123,11 +124,12 @@ def _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_
             usable=True,
         )
         return DraftLineResult("", (record,))
-    if reply.commitments:
+    commitment_result = apply_commitments(starting, reply.commitments, addition_records=additions.records)
+    if commitment_result.refusals:
         record = finish_refusal(
             base,
             stop="piece_failure",
-            refusals=[refusal(7, "commitments_not_built", ["commitments"])],
+            refusals=commitment_result.refusals,
             raw_replies=[raw],
             parsed=parsed,
             prose=reply.prose,
@@ -149,6 +151,7 @@ def _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_
         engine=engine,
         change_result=changes,
         addition_result=additions,
+        commitment_result=commitment_result,
         proposal=proposal[0],
         reveal_id=proposal[1],
         delivery_text=proposal[2],
@@ -355,6 +358,7 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
             facts=facts,
             scene=prepared.request.payload["scene"],
             additions=parsed["additions"] if reply.additions else None,
+            commitments=parsed["commitments"] if reply.commitments else None,
         ),
         {f"f{index}": fact.id for index, fact in enumerate(projection.committed_knowledge, 1)},
     )
@@ -401,6 +405,7 @@ def _copy_pending_context(pending: PendingReview) -> DraftContext:
         engine=engine,
         change_result=deepcopy(source.change_result),
         addition_result=deepcopy(source.addition_result),
+        commitment_result=deepcopy(source.commitment_result),
         proposal=deepcopy(source.proposal),
         reveal_id=source.reveal_id,
         delivery_text=source.delivery_text,
