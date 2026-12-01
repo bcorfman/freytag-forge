@@ -79,7 +79,7 @@ def test_denied_discovery_changes_nothing():
 
     assert result.published == result.records[0].text
     assert result.published.startswith("That did not work.")
-    assert state.snapshot() == before
+    assert state.snapshot().model_copy(update={"draft_log": before.draft_log}) == before
     assert [item.code for item in result.records[0].refusals] == ["discovery_denied"]
 
 

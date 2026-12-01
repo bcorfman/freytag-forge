@@ -134,11 +134,11 @@ def test_the_continued_record_matches_the_unwarned_one() -> None:
 
 def test_go_back_restores_everything() -> None:
     state = _state()
-    before = deepcopy(state.model_dump(mode="json", exclude={"package", "pending_draft"}))
+    before = deepcopy(state.model_dump(mode="json", exclude={"package", "pending_draft", "draft_log"}))
     run_draft_line(state, "Knock out Michelle.", _model(), repair_used=True)
     result = resolve_draft_warning(state, "go_back")
     assert state.pending_draft is None
-    after = state.model_dump(mode="json", exclude={"package", "pending_draft"})
+    after = state.model_dump(mode="json", exclude={"package", "pending_draft", "draft_log"})
     assert {tuple(item.items()) for item in after["facts"]["asserted"]} == {
         tuple(item.items()) for item in before["facts"]["asserted"]
     }

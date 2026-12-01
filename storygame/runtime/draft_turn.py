@@ -9,6 +9,7 @@ from copy import deepcopy
 from storygame.runtime import draft_line
 from storygame.runtime.draft_cue_wiring import build_draft_cue
 from storygame.runtime.draft_fallback import fallback_line
+from storygame.runtime.draft_history import append_records, records_from_log
 from storygame.runtime.draft_judge import finish_review, judge_draft
 from storygame.runtime.draft_near_miss import near_miss_entity, near_miss_lines
 from storygame.runtime.draft_pacing import SceneBaseline, quiet_count, stall_count
@@ -297,11 +298,15 @@ def run_draft_line(
     line: str,
     model: Callable[[DraftRequest], str],
     *,
-    earlier: Sequence[PieceRecord] = (),
-    line_index: int = 1,
+    earlier: Sequence[PieceRecord] | None = None,
+    line_index: int | None = None,
     repair_used: bool = False,
     calls_used: int = 0,
 ) -> DraftLineResult:
+    if earlier is None:
+        earlier = records_from_log(state.draft_log)
+    if line_index is None:
+        line_index = max((record.line_index for record in earlier), default=0) + 1
     pending = state.pending_reference_question
     answered = _current_answer(state, pending, line)
     pieces = (pending.original_command,) if answered is not None else draft_line.pieces_for_line(state, line)
@@ -345,6 +350,7 @@ def run_draft_line(
             break
     if draft_line.composed_line_rejected(working, records):
         return DraftLineResult("", draft_line.restore_line_records(records, "composed_rejected"))
+    working.draft_log = append_records(working.draft_log, records)
     question = (
         PendingReferenceQuestion(
             original_command=records[-1].command,
@@ -360,6 +366,7 @@ def run_draft_line(
     if any(record.outcome == "committed" for record in records):
         draft_line.publish_state(state, working)
     else:
+        state.draft_log = append_records(state.draft_log, records)
         if working.pending_draft is not None:
             draft_line.publish_state(state, working, pending_only=True)
         state.pending_reference_question = question

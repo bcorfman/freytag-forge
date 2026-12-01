@@ -91,6 +91,7 @@ class RuntimeSnapshot(BaseModel):
     last_turn_delivery: TurnDelivery = TurnDelivery()
     story_complete: bool = False
     pending_reference_question: PendingReferenceQuestion | None = None
+    draft_log: tuple[dict[str, Any], ...] = Field(default=(), exclude_if=lambda value: not value)
 
 
 class RuntimeState(BaseModel):
@@ -119,6 +120,7 @@ class RuntimeState(BaseModel):
     last_turn_delivery: TurnDelivery = TurnDelivery()
     story_complete: bool = False
     pending_reference_question: PendingReferenceQuestion | None = None
+    draft_log: tuple[dict[str, Any], ...] = Field(default=(), exclude_if=lambda value: not value)
 
     def __deepcopy__(self, memo: dict[int, Any] | None = None) -> RuntimeState:
         memo = {} if memo is None else memo
@@ -177,6 +179,7 @@ class RuntimeState(BaseModel):
             last_turn_delivery=self.last_turn_delivery,
             story_complete=self.story_complete,
             pending_reference_question=self.pending_reference_question,
+            draft_log=self.draft_log,
         )
 
     def restore_snapshot(self, snapshot: RuntimeSnapshot) -> None:
@@ -198,6 +201,7 @@ class RuntimeState(BaseModel):
         self.last_turn_delivery = snapshot.last_turn_delivery
         self.story_complete = snapshot.story_complete
         self.pending_reference_question = snapshot.pending_reference_question
+        self.draft_log = snapshot.draft_log
 
     def set_pending_break(
         self,

@@ -23,6 +23,12 @@ def state_for() -> RuntimeState:
     return RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
 
 
+def payload(state: RuntimeState) -> str:
+    value = json.loads(RuntimeStateSqliteStore._payload(state))
+    value.pop("draft_log", None)
+    return json.dumps(value, sort_keys=True)
+
+
 def reply(**overrides):
     value = {
         "prose": "Kristin notices something new.",
@@ -161,13 +167,13 @@ def test_a_refused_review_creates_nobody():
             review_reply(answers_command="no"),
         ]
     )
-    before = RuntimeStateSqliteStore._payload(state)
+    before = payload(state)
 
     result = run_draft_line(state, "Call outside.", fake, repair_used=True)
 
     assert result.records[0].refusals[0].code == "review_not_answered"
     assert result.records[0].discovery is None
-    assert RuntimeStateSqliteStore._payload(state) == before
+    assert payload(state) == before
     world = world_for(state.package, state.facts)
     assert not any(world.name(entity) == "new person" for entity in world.entity_ids())
 
@@ -193,7 +199,7 @@ def test_unusable_review_twice_refuses_with_additions_field():
     assert refusal.code == "review_unusable"
     assert refusal.fields == ["additions"]
     assert result.records[0].discovery is None
-    assert RuntimeStateSqliteStore._payload(state) == RuntimeStateSqliteStore._payload(state_for())
+    assert payload(state) == payload(state_for())
 
 
 def test_lost_review_call_keeps_discovery_null_for_a_new_person():
@@ -366,7 +372,7 @@ def test_a_place_never_opens_the_way_out_of_the_ground():
     root = ROOT / "data/stories/continuity-initiative"
     package = load_story_package(root)
     state = state_from_snapshot(package, load_entry_snapshot(root, "2A"), root)
-    before = RuntimeStateSqliteStore._payload(state)
+    before = payload(state)
     result = run_draft_line(
         state,
         "Find a room.",
@@ -375,12 +381,12 @@ def test_a_place_never_opens_the_way_out_of_the_ground():
     )
     assert result.records[0].refusals[0].code == "bad_connection"
     assert result.records[0].refusals[0].fields == ["additions.0.connects_to"]
-    assert RuntimeStateSqliteStore._payload(state) == before
+    assert payload(state) == before
 
 
 def test_one_bad_addition_refuses_the_whole_reply():
     state = state_for()
-    before = RuntimeStateSqliteStore._payload(state)
+    before = payload(state)
     fake = FakeModel(
         [
             {
@@ -393,7 +399,7 @@ def test_one_bad_addition_refuses_the_whole_reply():
     result = run_draft_line(state, "Notice something.", fake, repair_used=True)
     assert result.records[0].refusals[0].code == "name_not_available"
     assert result.records[0].refusals[0].fields == ["additions.1.name"]
-    assert RuntimeStateSqliteStore._payload(state) == before
+    assert payload(state) == before
     world = world_for(state.package, state.facts)
     assert not any(world.name(entity_id) == "paper boat" for entity_id in world.entity_ids())
 

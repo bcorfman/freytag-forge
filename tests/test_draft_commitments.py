@@ -19,6 +19,12 @@ def _state() -> RuntimeState:
     return RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
 
 
+def payload(state: RuntimeState) -> str:
+    value = json.loads(RuntimeStateSqliteStore._payload(state))
+    value.pop("draft_log", None)
+    return json.dumps(value, sort_keys=True)
+
+
 def _reply(**changes):
     value = {
         "prose": "Kristin studies the back door.",
@@ -77,7 +83,7 @@ def test_a_promise_is_reviewed_and_stored(tmp_path: Path):
 
 def test_one_bad_commitment_refuses_everything():
     state = _state()
-    before = RuntimeStateSqliteStore._payload(state)
+    before = payload(state)
     fake = FakeModel(
         [
             {
@@ -101,7 +107,7 @@ def test_one_bad_commitment_refuses_everything():
     result = run_draft_line(state, "Fold a boat.", fake, repair_used=True)
     assert result.records[0].refusals[0].code == "name_not_available"
     assert result.records[0].refusals[0].fields == ["commitments.0.about.0"]
-    assert RuntimeStateSqliteStore._payload(state) == before
+    assert payload(state) == before
 
 
 def test_a_new_person_may_promise_by_ref():
@@ -185,6 +191,6 @@ def test_fixture_commitment_cases_score():
         published=result.published,
         calls=fake.log,
         package=state.package,
-        snapshots={"line": before, "piece:1": before, "after": RuntimeStateSqliteStore._payload(state)},
+        snapshots={"line": before, "piece:1": before, "after": payload(state)},
     )
     assert score.verdict == "pass", score
