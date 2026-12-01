@@ -238,6 +238,10 @@ def _answer_option(clarification: Clarification, answer: str) -> tuple[str, str]
     return None
 
 
+def answer_option(clarification: Clarification, answer: str) -> tuple[str, str] | None:
+    return _answer_option(clarification, answer)
+
+
 def resolve_references(
     state: RuntimeState,
     player_input: str,

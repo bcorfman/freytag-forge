@@ -51,9 +51,10 @@ def judge_draft(
     earlier: Sequence[PieceRecord] = (),
     draft_calls: list[dict[str, object]] | None = None,
     other_dropped: bool = False,
+    answered_entity_id: str | None = None,
 ) -> DraftLineResult | PendingReview:
     """Judge one already-obtained draft reply and prepare any review."""
-    context = _build_context(prepared, raw, earlier, draft_calls, other_dropped)
+    context = _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_entity_id)
     if isinstance(context, DraftLineResult):
         return context
     if context.reveal_id is None and context.review_request is None:
@@ -74,7 +75,7 @@ def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
     return _commit(context)
 
 
-def _build_context(prepared, raw, earlier, draft_calls, other_dropped):
+def _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_entity_id=None):
     starting = deepcopy(prepared.state)
     base = deepcopy(prepared.base)
     engine = RuntimeEngine(starting, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
@@ -85,7 +86,7 @@ def _build_context(prepared, raw, earlier, draft_calls, other_dropped):
     except ReplyRefused as error:
         return _parse_failure(base, raw, error)
     parsed = _json_reply(reply, raw)
-    stopped = _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped)
+    stopped = _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped, answered_entity_id)
     if stopped is not None:
         return stopped
     additions = apply_additions(
@@ -105,7 +106,9 @@ def _build_context(prepared, raw, earlier, draft_calls, other_dropped):
             usable=True,
         )
         return DraftLineResult("", (record,))
-    changes = _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions, other_dropped)
+    changes = _apply_reply_changes(
+        prepared, starting, base, raw, parsed, reply, additions, other_dropped, answered_entity_id
+    )
     if isinstance(changes, DraftLineResult):
         return changes
     additions = validate_placements(starting, reply.additions, additions)
@@ -174,7 +177,7 @@ def _parse_failure(base, raw, error):
     return DraftLineResult("", (record,))
 
 
-def _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped=False):
+def _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped=False, answered_entity_id=None):
     if reply.clarify:
         options, unavailable = [], []
         for index, name in enumerate(reply.clarify):
@@ -190,6 +193,10 @@ def _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped=Fals
             return DraftLineResult(
                 "", (clarify_failure(base, raw, parsed, reply.prose, "name_not_available", unavailable),)
             )
+        if answered_entity_id in {item[0] for item in options}:
+            return DraftLineResult(
+                "", (clarify_failure(base, raw, parsed, reply.prose, "clarify_invalid", ["clarify"]),)
+            )
         if len({item[0] for item in options}) != len(options) or len({item[1].casefold() for item in options}) != len(
             options
         ):
@@ -197,7 +204,7 @@ def _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped=Fals
                 "", (clarify_failure(base, raw, parsed, reply.prose, "clarify_invalid", ["clarify"]),)
             )
         record = clarification_stop(base, options, raw, parsed, reply.prose)
-        return DraftLineResult(record.text, (record,))
+        return DraftLineResult(record.text, (record,), question=tuple(options))
     fixed_set = fixed_ids(starting)
     candidates = fixed_candidates(starting, reply, fixed_set)
     if candidates:
@@ -222,7 +229,9 @@ def _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped=Fals
     return None
 
 
-def _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions, other_dropped=False):
+def _apply_reply_changes(
+    prepared, starting, base, raw, parsed, reply, additions, other_dropped=False, answered_entity_id=None
+):
     fixed_set = fixed_ids(starting)
     before_changes = deepcopy(starting)
     result = apply_changes(
@@ -232,10 +241,11 @@ def _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions
         attempt_relocates=reply.attempt.relocates,
         fixed_ids=fixed_set,
         refs={record["ref"]: record["id"] for record in additions.records},
+        answered_entity_id=answered_entity_id,
     )
     if result.clarification_options:
         record = clarification_stop(base, result.clarification_options, raw, parsed, reply.prose)
-        return DraftLineResult(record.text, (record,))
+        return DraftLineResult(record.text, (record,), question=result.clarification_options)
     if result.refusals:
         record = finish_refusal(
             base,

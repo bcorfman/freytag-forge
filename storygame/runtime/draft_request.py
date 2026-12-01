@@ -44,6 +44,7 @@ CONDITIONAL_LINES = (
     ("people_full", "Add no new person or group."),
     ("repair", "Return the whole reply again, with the listed problems fixed."),
     ("repair", "Keep every part that is not listed as a problem."),
+    ("answered", "The player was asked which one they meant and answered: {answer}."),
 )
 TRIGGERS = (
     "travel",
@@ -56,6 +57,7 @@ TRIGGERS = (
     "people_full",
     "place_room",
     "no_place_room",
+    "answered",
 )
 
 
@@ -68,29 +70,29 @@ def offered_opportunities(projection: TurnKnowledgeContext) -> dict[str, str]:
     }
 
 
-def instruction_lines(protagonist: str, flags: Mapping[str, bool]) -> list[str]:
+def instruction_lines(protagonist: str, flags: Mapping[str, bool], answer: str = "") -> list[str]:
     return [
         *(line for line in ALWAYS_LINES[:4]),
         *(
-            line.format(protagonist=protagonist)
+            line.format(protagonist=protagonist, answer=answer)
             for trigger, line in CONDITIONAL_LINES
             if trigger in {"place_room", "no_place_room"} and flags.get(trigger, False)
         ),
         ALWAYS_LINES[4],
         *(
-            line.format(protagonist=protagonist)
+            line.format(protagonist=protagonist, answer=answer)
             for trigger, line in CONDITIONAL_LINES
             if trigger == "people_full" and flags.get(trigger, False)
         ),
         ALWAYS_LINES[5],
         *(
-            line.format(protagonist=protagonist)
+            line.format(protagonist=protagonist, answer=answer)
             for trigger, line in CONDITIONAL_LINES
             if trigger not in {"discovery", "people_full", "place_room", "no_place_room"} and flags.get(trigger, False)
         ),
         *ALWAYS_LINES[6:9],
         *(
-            line.format(protagonist=protagonist)
+            line.format(protagonist=protagonist, answer=answer)
             for trigger, line in CONDITIONAL_LINES
             if trigger == "discovery" and flags.get(trigger, False)
         ),
@@ -356,6 +358,7 @@ def build_draft_payload(
     projection: TurnKnowledgeContext,
     earlier: Sequence[PieceRecord] = (),
     line_index: int = 1,
+    answered: str | None = None,
 ) -> dict:
     """Build a deterministic, JSON-serialisable request without changing state."""
     world = world_for(state.package, state.facts)
@@ -393,6 +396,7 @@ def build_draft_payload(
     flags["people_full"] = invented_people_count(state) >= 2
     flags["place_room"] = state.phase != "climax" and invented_places_count(state) == 0
     flags["no_place_room"] = not flags["place_room"]
+    flags["answered"] = answered is not None
     handles = offered_opportunities(projection)
     flags["discovery"] = bool(handles)
     scene = _scene(state, pool=pool, narrowed=narrowed)
@@ -404,7 +408,7 @@ def build_draft_payload(
     )
     side = any(world.seat_positions(entity_id) and world.has_free_place(entity_id) for entity_id in pool)
     payload = {
-        "instructions": instruction_lines(protagonist_name(state.package), flags),
+        "instructions": instruction_lines(protagonist_name(state.package), flags, answered or ""),
         "reply_format": _reply_format(
             has_state=has_state,
             side=side,

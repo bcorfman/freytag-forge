@@ -65,7 +65,8 @@ def test_request_sends_only_lines_the_scene_needs():
     assert all(
         line in ALWAYS_LINES
         or any(
-            line == template.format(protagonist=protagonist_name(state.package)) for _, template in CONDITIONAL_LINES
+            line == template.format(protagonist=protagonist_name(state.package), answer="answer")
+            for _, template in CONDITIONAL_LINES
         )
         for line in payload["instructions"]
     )
