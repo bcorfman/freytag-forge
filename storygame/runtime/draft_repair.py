@@ -67,6 +67,7 @@ _REASONS = {
     "review_changes_mismatch": "The listed changes do not match the draft.",
     "review_conflict": "The draft goes against an established fact.",
     "review_unusable": "The review reply was not usable.",
+    "protected_harm_not_by_player": "That harm must not happen unless the player character causes it.",
     "narration_safety": "The prose says something it may not say here.",
 }
 
