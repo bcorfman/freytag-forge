@@ -19,6 +19,7 @@ Status (2026-11-28): **stopped on the owner's word**; the new budget cap is appr
 | E7 warnings | **proven** (2026-12-01; [record](../new-game-plan/step3-order-and-specs.md#build-record)): T19, T20, T29, T30 and T31 pass end to end. T10 has a promise and waits for E11 |
 | E8 compound line | **proven** (2026-12-01; [record](../new-game-plan/step3-order-and-specs.md#build-record)): T14, T15, T17, T18, T21, T22, T23, T27 and T28 pass. E9 is proven with it |
 | E11 threads and promises | **proven** (2026-12-01; [record](../new-game-plan/step3-order-and-specs.md#build-record)): T08, T09 and T10 pass with fake record runs; the ledger-choice fallback of the remembered detail is not built |
+| E12 fun state restore | **proven** (2026-12-01; [record](../new-game-plan/step3-order-and-specs.md#build-record)): the named go-back test and T20 pass with a save and load |
 | E10a pacing counters | **proven** ([build record](../new-game-plan/e2-e10a-build.md#e2-and-e10a-build)) |
 | E10b cue choice | **proven** ([record](../new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): fake record runs and runs through the turn |
 | All other rungs | not started |
