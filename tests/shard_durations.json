@@ -203,6 +203,7 @@
     "tests/test_draft_travel.py": 0.83,
     "tests/test_draft_travel_repair.py": 1.7,
     "tests/test_draft_turn.py": 2.19,
+    "tests/test_draft_warning_cases.py": 1.62,
     "tests/test_drain_condition_corpus.py": 0.04,
     "tests/test_drain_condition_heldout.py": 0.4,
     "tests/test_drain_scene_state_payload.py": 0.08,
