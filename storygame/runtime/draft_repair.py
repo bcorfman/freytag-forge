@@ -48,7 +48,7 @@ _REASONS = {
     "change_refused": "That change is not possible.",
     "undeclared_state": "Use only a value listed in can_be for that thing.",
     "move_refused": "That move is not possible.",
-    "people_not_built": "Add no new people or groups.",
+    "too_many_people": "No more new people can come into this scene.",
     "areas_not_built": "Add no new places.",
     "batch_cycle": "New things cannot be placed inside each other.",
     "bad_reference": "A parent ref must be the ref of another addition in this reply.",

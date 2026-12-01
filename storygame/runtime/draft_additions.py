@@ -31,10 +31,20 @@ def _name_key(name: str) -> str:
 
 def _validate_basic(state: RuntimeState, additions: tuple[Addition, ...]) -> AppliedAdditions | None:
     seen_names: set[str] = set()
+    world = world_for(state.package, state.facts)
+    people = sum(
+        1
+        for fact in state.facts.asserted
+        if fact.predicate == "invention_scene"
+        and fact.value == state.current_scene_id
+        and (world.is_a(fact.subject, "character") or world.is_a(fact.subject, "group"))
+    )
     for index, addition in enumerate(additions):
         field = f"additions.{index}"
         if addition.kind in {"character", "group"}:
-            return _refusal("people_not_built", f"{field}.kind")
+            people += 1
+            if people > 2:
+                return _refusal("too_many_people", f"{field}.kind")
         if addition.kind == "area":
             return _refusal("areas_not_built", f"{field}.kind")
         if not new_name_available(state, addition.name) or _name_key(addition.name) in seen_names:
@@ -174,6 +184,11 @@ def apply_additions(
         points_to = kept_target if kept else None
         state.facts.assert_fact(Fact(predicate="invention_role", subject=entity_id, value=role))
         state.facts.assert_fact(Fact(predicate="invention_scene", subject=entity_id, value=state.current_scene_id))
+        if addition.person is not None:
+            state.facts.assert_fact(Fact(predicate="invention_part", subject=entity_id, value=addition.person.part))
+            state.facts.assert_fact(
+                Fact(predicate="invention_motivation", subject=entity_id, value=addition.person.motivation)
+            )
         if points_to is not None:
             state.facts.assert_fact(Fact(predicate="invention_points_to", subject=entity_id, value=points_to))
         records.append(

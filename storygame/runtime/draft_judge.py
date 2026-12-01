@@ -53,7 +53,7 @@ def judge_draft(
     context = _build_context(prepared, raw, earlier, draft_calls)
     if isinstance(context, DraftLineResult):
         return context
-    if context.reveal_id is None:
+    if context.reveal_id is None and not _needs_review(context.reply):
         return _commit(context)
     return _pending_review(context)
 
@@ -66,7 +66,8 @@ def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
     if isinstance(outcome, DraftLineResult):
         return outcome
     context.discovery, context.review = outcome
-    context.discovery["granted"] = True
+    if context.discovery is not None:
+        context.discovery["granted"] = True
     return _commit(context)
 
 
@@ -294,9 +295,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
         )
         return DraftLineResult("", (record,))
     review = (
-        _review_request(prepared, reply, parsed, reveal_id, delivery_text, projection)
-        if reveal_id is not None
-        else None
+        _review_request(prepared, reply, parsed, reveal_id, delivery_text, projection) if _needs_review(reply) else None
     )
     return proposal, reveal_id, delivery_text, projection, discovery, review
 
@@ -335,7 +334,11 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
             draft=reply.prose,
             delivery=delivery_text,
             changes=parsed["changes"],
-            discovery=next(item.earn_when for item in projection.reveal_universe if item.id == reveal_id),
+            discovery=(
+                next(item.earn_when for item in projection.reveal_universe if item.id == reveal_id)
+                if reveal_id
+                else None
+            ),
             facts=facts,
             scene=prepared.request.payload["scene"],
             additions=parsed["additions"] if reply.additions else None,
@@ -345,6 +348,9 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
 
 
 def _pending_review(context):
+    required_because = (["discovery"] if context.reply.discovery is not None else []) + (
+        ["new_person"] if _has_people(context.reply) else []
+    )
     pending_record = finish_refusal(
         deepcopy(context.base),
         stop="infrastructure",
@@ -352,16 +358,28 @@ def _pending_review(context):
         usable=True,
         line_restored=True,
         model_calls=[*context.draft_calls, model_call(False, "review")],
-        discovery={"requested": context.reply.discovery, "verdict": None, "granted": False},
+        discovery=(
+            {"requested": context.reply.discovery, "verdict": None, "granted": False}
+            if context.reply.discovery is not None
+            else None
+        ),
         review={
             "requested": True,
-            "required_because": ["discovery"],
+            "required_because": required_because,
             "answers_command": None,
             "changes_match": None,
             "conflicts": [],
         },
     )
     return PendingReview(context=context, request=context.review_request, transport_result=pending_record)
+
+
+def _has_people(reply):
+    return any(item.kind in {"character", "group"} for item in reply.additions)
+
+
+def _needs_review(reply):
+    return reply.discovery is not None or _has_people(reply)
 
 
 def _copy_pending_context(pending: PendingReview) -> DraftContext:
@@ -398,29 +416,45 @@ def _review_outcome(context, raw):
     try:
         review = parse_review_reply(raw, fact_handles=context.review_request.handles)
     except ReplyRefused:
+        required_because = (["discovery"] if context.reply.discovery is not None else []) + (
+            ["new_person"] if _has_people(context.reply) else []
+        )
         record = finish_refusal(
             deepcopy(context.base),
             stop="piece_failure",
-            refusals=[refusal(12, "review_unusable", ["discovery"])],
+            refusals=[
+                refusal(12, "review_unusable", ["discovery" if context.reply.discovery is not None else "additions"])
+            ],
             raw_replies=[context.raw, raw],
             parsed=context.parsed,
             prose=context.reply.prose,
             usable=True,
             model_calls=[*context.draft_calls[:-1], model_call(False, "review")],
-            discovery={"requested": context.reply.discovery, "verdict": None, "granted": False},
+            discovery=(
+                {"requested": context.reply.discovery, "verdict": None, "granted": False}
+                if context.reply.discovery is not None
+                else None
+            ),
             review={
                 "requested": True,
-                "required_because": ["discovery"],
+                "required_because": required_because,
                 "answers_command": None,
                 "changes_match": None,
                 "conflicts": [],
             },
         )
         return DraftLineResult("", (record,))
-    discovery = {"requested": context.reply.discovery, "verdict": review.discovery_met, "granted": False}
+    discovery = (
+        {"requested": context.reply.discovery, "verdict": review.discovery_met, "granted": False}
+        if context.reply.discovery is not None
+        else None
+    )
+    required_because = (["discovery"] if context.reply.discovery is not None else []) + (
+        ["new_person"] if _has_people(context.reply) else []
+    )
     review_record = {
         "requested": True,
-        "required_because": ["discovery"],
+        "required_because": required_because,
         "answers_command": review.answers_command,
         "changes_match": review.changes_match,
         "conflicts": [
@@ -428,7 +462,7 @@ def _review_outcome(context, raw):
         ],
     }
     refusals = []
-    if review.discovery_met != "yes":
+    if context.reply.discovery is not None and review.discovery_met != "yes":
         refusals.append(refusal(12, "discovery_denied", ["discovery"]))
     if review.answers_command == "no":
         refusals.append(refusal(12, "review_not_answered", ["prose"]))
