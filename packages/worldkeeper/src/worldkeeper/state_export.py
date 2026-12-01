@@ -16,6 +16,7 @@ WORLD_PREDICATES = (
     "wk_commitment_about",
     "wk_commitment_by",
     "wk_commitment_to",
+    "wk_connection",
     "wk_description",
     "wk_facet",
     "wk_fixed",
@@ -119,6 +120,49 @@ def import_state(world: "World", state: dict):
         if any(item.get(field) is not None and not isinstance(item.get(field), str) for field in ("object", "value")):
             return _refusal("world fact fields must be strings or null")
         parsed.append(world._fact(predicate, subject, item.get("object"), item.get("value")))
+
+    declared_area_ids = {
+        entity_id for entity_id in declared_ids if world.schema.kind_is(world.schema.entities[entity_id].kind, "area")
+    }
+    created_area_ids = {
+        fact.subject
+        for fact in parsed
+        if fact.predicate == "wk_kind" and fact.subject not in declared_ids and fact.value == "area"
+    }
+    area_ids = declared_area_ids | created_area_ids
+    hidden_ids = {entity_id for entity_id in declared_ids if world.schema.entities[entity_id].hidden}
+    hidden_ids.update(fact.subject for fact in parsed if fact.predicate == "wk_hidden")
+    parents = {
+        entity_id: world.schema.entities[entity_id].parent
+        for entity_id in declared_ids
+        if world.schema.entities[entity_id].parent is not None
+    }
+    parents.update({fact.subject: fact.value for fact in parsed if fact.predicate == "wk_parent" and fact.value})
+
+    def hidden_endpoint(entity_id):
+        seen = set()
+        while entity_id and entity_id not in seen:
+            if entity_id in hidden_ids:
+                return True
+            seen.add(entity_id)
+            entity_id = parents.get(entity_id)
+        return False
+
+    seen_connections = set()
+    for fact in (fact for fact in parsed if fact.predicate == "wk_connection"):
+        pair = (fact.subject, fact.object)
+        if (
+            fact.subject not in created_area_ids
+            or fact.object not in area_ids
+            or fact.subject == fact.object
+            or fact.value is not None
+            or hidden_endpoint(fact.subject)
+            or hidden_endpoint(fact.object)
+            or pair in seen_connections
+            or (fact.object, fact.subject) in seen_connections
+        ):
+            return _refusal("invalid world connection")
+        seen_connections.add(pair)
 
     for predicate in WORLD_PREDICATES:
         for fact in world.backend.matching(predicate):
