@@ -34,6 +34,7 @@ def score_line(
     delivery_texts: Mapping[str, str] | None = None,
     snapshots: Mapping[str, str] | None = None,
     package: StoryPackage | None = None,
+    continued: Mapping | None = None,
 ) -> Score:
     """Score only the evidence represented by the typed records and call log."""
     expect = case["expect"]
@@ -84,6 +85,7 @@ def score_line(
     dropped_pattern = re.compile(r"repair_dropped\(([^()]+)\)")
     review_pattern = re.compile(r"review_required\(([^()]+)\)")
     fixed_reply_pattern = re.compile(r"fixed_reply\(([^(),]+)(?:,\s*([^()]+))?\)")
+    warning_pattern = re.compile(r"warning\(([^(),]+)(?:,\s*([^(),]+))*\)")
 
     for term in expect["terms"]:
         if term in {"stops", "turns_counted", "model_calls"}:
@@ -156,6 +158,56 @@ def score_line(
         if term == "no_warning":
             if any(record.stop == "warning" or record.warning is not None for record in records):
                 fail(term, "warning_raised")
+            continue
+
+        match = warning_pattern.fullmatch(term)
+        if match:
+            parts = _split_top_level(term[len("warning(") : -1])
+            source = {"protected": "protected_list", "dependency": "dependency"}.get(parts[0])
+            ids = parts[1:]
+            if source is None or not any(
+                record.stop == "warning"
+                and record.warning is not None
+                and source in record.warning.sources
+                and all(entity_id in record.warning.threatened_ids for entity_id in ids)
+                for record in records
+            ):
+                fail(term, "warning_missing")
+            continue
+
+        if term == "pending":
+            if snapshots is None or "pending" not in snapshots:
+                unknown(term)
+                continue
+            pending_payload = json.loads(snapshots["pending"])
+            pending = pending_payload.get("pending_draft")
+            warning = pending.get("record", {}).get("warning") if isinstance(pending, Mapping) else None
+            if pending is None:
+                fail(term, "pending_missing")
+            elif not isinstance(warning, Mapping) or "choice" not in warning:
+                fail(term, "warning_missing")
+            elif warning["choice"] is not None:
+                fail(term, "choice_recorded")
+            elif not records or records[-1].stop != "warning" or records[-1].warning is None:
+                fail(term, "warning_missing")
+            elif records[-1].warning.choice is not None:
+                fail(term, "choice_recorded")
+            continue
+
+        if term.startswith("on_continue:"):
+            _score_on_continue(
+                term,
+                term[len("on_continue:") :].strip(),
+                records=records,
+                case=case,
+                published=published,
+                calls=calls,
+                continued=continued,
+                snapshots=snapshots,
+                package=package,
+                fail=fail,
+                unknown=unknown,
+            )
             continue
 
         if term == "fallback":
@@ -412,3 +464,82 @@ def score_line(
 
 def _accepted(record: PieceRecord) -> bool:
     return record.stop is None and record.outcome == "committed" and not record.line_restored
+
+
+def _split_top_level(value: str) -> list[str]:
+    parts: list[str] = []
+    start = 0
+    depth = 0
+    for index, char in enumerate(value):
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+        elif char == "," and depth == 0:
+            parts.append(value[start:index].strip())
+            start = index + 1
+    parts.append(value[start:].strip())
+    return [part for part in parts if part]
+
+
+def _score_on_continue(
+    term: str,
+    body: str,
+    *,
+    records: Sequence[PieceRecord],
+    case: Mapping,
+    published: str,
+    calls: Sequence[Mapping],
+    continued: Mapping | None,
+    snapshots: Mapping[str, str] | None,
+    package: StoryPackage | None,
+    fail,
+    unknown,
+) -> None:
+    if continued is None or snapshots is None or "continued" not in snapshots:
+        unknown(term)
+        return
+    continued_records = continued.get("records")
+    continued_published = continued.get("published")
+    continued_calls = continued.get("calls")
+    if not isinstance(continued_records, Sequence) or isinstance(continued_records, (str, bytes)):
+        unknown(term)
+        return
+    if not isinstance(continued_published, str) or not isinstance(continued_calls, Sequence):
+        unknown(term)
+        return
+    if not records or not continued_records:
+        unknown(term)
+        return
+
+    held = records[-1]
+    after = continued_records[-1]
+    continued_snapshots = dict(snapshots)
+    continued_snapshots["after"] = snapshots["continued"]
+    for part in _split_top_level(body):
+        if part == "no_new_model_call":
+            if len(continued_calls) > len(calls):
+                fail(term, "new_model_call")
+            elif [item.model_dump(mode="json") for item in after.model_calls] != [
+                item.model_dump(mode="json") for item in held.model_calls
+            ]:
+                fail(term, "model_calls_changed")
+            continue
+        if part == "candidate_prose_published":
+            if not held.draft_prose:
+                unknown(term)
+            elif held.draft_prose in published:
+                fail(term, "already_published")
+            elif held.draft_prose not in continued_published:
+                fail(term, "candidate_not_published")
+            continue
+        handled, reason = score_state_term(
+            part,
+            case=case,
+            snapshots=continued_snapshots,
+            package=package,
+        )
+        if not handled or reason == UNSCORED:
+            unknown(term)
+        elif reason is not None:
+            fail(term, reason)
