@@ -336,3 +336,15 @@ now records that fact, and the "can no longer finish" sentence is said once. The
 rules faults) and 78b (check passed after two saved tests were corrected by hand): **328k.**
 Three new instruction lines, sent only with an offer, untested on a model.
 
+**E13b and E13 done, 2026-12-01:** a detour ends won, left, out of time (the stake is destroyed, unless
+it has since become needed or protected) or because the planned route is open again. **Review found
+what the checks missed:** every ordinary turn could take the story off its route with no warning;
+leaving rewrote the detour's scene; winning on a return dropped a sentence; another thing was
+suggested when the detour's own were out of view; and the saved tests never played a turn. Rounds 79
+(215k), 79b (160k) and 79c (84k). **E13 total: 787k** against 300 to 600k (stop limit 1.8M). The
+Opus designer used about 197k Claude tokens, not counted in Codex totals.
+
+**Step 3 is built.** Codex: RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD
+245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k: **about 5.63 million**
+against 3.0 to 6.0 million. No task passed 3x its top estimate.
+
