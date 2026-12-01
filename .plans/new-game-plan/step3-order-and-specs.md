@@ -149,3 +149,6 @@ game's module name from two strings to get round the boundary rule (my spec's wo
 
 **W5 total: 113k** against 120 to 250k.
 
+**W6 and W10 done, 2026-11-30:** `worldkeeper/memory.py`. Round 59 passed on attempt 2, with the new
+tests catching nine broken versions: **108k** against 150 to 300k.
+

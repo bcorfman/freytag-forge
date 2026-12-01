@@ -9,6 +9,7 @@ Status (2026-11-28): **stopped on the owner's word**; the new budget cap is appr
 | E14 scorer, first bad examples | **first slice proven** (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14, each paired with an unspoiled result). E14 as a whole is complete only after E12 ([plan](../new-game-plan/first-slice-proof.md)) |
 | W1 to W4, W9 | **proven**, every must-not rule tested ([build record](../new-game-plan/world-rung-build.md#world-rung-build)) |
 | W5 | **proven** (`World.create_batch`, 2026-11-30; [record](../new-game-plan/step3-order-and-specs.md#build-record)) |
+| W6, W10 | **proven** (`worldkeeper/memory.py`, 2026-11-30). The once-per-scene limit on the remembered detail is the engine's |
 | W8 | **part proven**: import accepts a created thing after W4. The round trip after W5 to W7 waits for them |
 | E2 name binding | **proven** at the binder level ([build record](../new-game-plan/e2-e10a-build.md#e2-and-e10a-build)); T04 and T05 end to end wait for E3, E6 and E9 |
 | E3 one-command transaction | **proven**, rounds 22 to 28 ([record](../new-game-plan/e3-rounds-22-26.md)): T01 and L01 pass end to end. **Exception to rule 1:** the tests for names, changes and reach (task 3a) were written after the code; run afterwards on the earlier code, 21 of 137 turn and record tests fail, all on assertions |
