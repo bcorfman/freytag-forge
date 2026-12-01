@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Sequence
 from copy import deepcopy
-from dataclasses import dataclass
 
 from storygame.runtime.contracts import ResolvedTurnProposal, TurnProposal
 from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
@@ -12,68 +12,44 @@ from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_cue_wiring import tentpole_for
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pacing import npc_move_actor, progress_kind
+from storygame.runtime.draft_record import PieceRecord
+from storygame.runtime.draft_records import (
+    clarification_stop,
+    clarify_failure,
+    facts,
+    finish_refusal,
+    fixed_candidates,
+    fixed_ids,
+    fixed_other_dropped,
+    fixed_stop,
+    model_call,
+    refusal,
+)
 from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_review import review_payload
-from storygame.runtime.draft_turn import (
+from storygame.runtime.draft_types import (
+    DraftContext,
     DraftLineResult,
     DraftRequest,
     PendingReview,
-    PieceRecord,
     PreparedPiece,
-    _clarification_stop,
-    _clarify_failure,
-    _facts,
-    _finish_refusal,
-    _fixed_candidates,
-    _fixed_ids,
-    _fixed_other_dropped,
-    _fixed_stop,
-    _json_reply,
-    _model_call,
-    _refusal,
 )
-from storygame.runtime.engine import NarrationSegment
+from storygame.runtime.engine import NarrationSegment, RuntimeEngine
 from storygame.runtime.engine_text import fixed_article_name, protagonist_name
 from storygame.runtime.reveal_eligibility import explain_reveal
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import display_name, world_for
 
 
-@dataclass
-class _DraftContext:
-    prepared: PreparedPiece
-    raw: str
-    reply: object
-    parsed: dict
-    starting: object
-    before: object
-    base: dict
-    state: object
-    engine: object
-    change_result: object
-    proposal: object
-    reveal_id: str | None
-    delivery_text: str | None
-    resolver_projection: object
-    discovery: dict | None
-    review_request: DraftRequest | None
-    review: dict | None
-    draft_calls: list[dict[str, object]]
-    earlier: Sequence[PieceRecord]
-    review_raw: str | None = None
-    review_calls: list[dict[str, object]] | None = None
-
-
 def judge_draft(
     prepared: PreparedPiece,
     raw: str,
     *,
-    runtime_engine,
     earlier: Sequence[PieceRecord] = (),
     draft_calls: list[dict[str, object]] | None = None,
 ) -> DraftLineResult | PendingReview:
     """Judge one already-obtained draft reply and prepare any review."""
-    context = _build_context(prepared, raw, runtime_engine, earlier, draft_calls)
+    context = _build_context(prepared, raw, earlier, draft_calls)
     if isinstance(context, DraftLineResult):
         return context
     if context.reveal_id is None:
@@ -81,9 +57,9 @@ def judge_draft(
     return _pending_review(context)
 
 
-def finish_review(pending: PendingReview, review_raw: str, *, runtime_engine) -> DraftLineResult:
+def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
     """Evaluate a review reply against copies of the pending transaction."""
-    context = _copy_pending_context(pending, runtime_engine)
+    context = _copy_pending_context(pending)
     context.review_raw = review_raw
     outcome = _review_outcome(context, review_raw)
     if isinstance(outcome, DraftLineResult):
@@ -93,17 +69,12 @@ def finish_review(pending: PendingReview, review_raw: str, *, runtime_engine) ->
     return _commit(context)
 
 
-@dataclass
-class _ChangeView:
-    records: list[dict]
-
-
-def _build_context(prepared, raw, runtime_engine, earlier, draft_calls):
+def _build_context(prepared, raw, earlier, draft_calls):
     starting = deepcopy(prepared.state)
     base = deepcopy(prepared.base)
-    engine = runtime_engine(starting, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
+    engine = RuntimeEngine(starting, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
     engine.last_projection = prepared.projection
-    calls = draft_calls if draft_calls is not None else [_model_call(True)]
+    calls = draft_calls if draft_calls is not None else [model_call(True)]
     try:
         reply = parse_draft_reply(raw, opportunity_handles=prepared.request.handles)
     except ReplyRefused as error:
@@ -118,29 +89,40 @@ def _build_context(prepared, raw, runtime_engine, earlier, draft_calls):
     proposal = _build_proposal(prepared, starting, base, raw, parsed, reply, engine, changes)
     if isinstance(proposal, DraftLineResult):
         return proposal
-    return _DraftContext(
-        prepared,
-        raw,
-        reply,
-        parsed,
-        starting,
-        prepared.before,
-        base,
-        prepared.source_state,
-        engine,
-        changes,
-        *proposal,
-        None,
-        calls,
-        earlier,
+    return DraftContext(
+        prepared=prepared,
+        raw=raw,
+        reply=reply,
+        parsed=parsed,
+        starting=starting,
+        before=prepared.before,
+        base=base,
+        source_state=prepared.source_state,
+        engine=engine,
+        change_result=changes,
+        proposal=proposal[0],
+        reveal_id=proposal[1],
+        delivery_text=proposal[2],
+        resolver_projection=proposal[3],
+        discovery=proposal[4],
+        review_request=proposal[5],
+        review=None,
+        draft_calls=calls,
+        earlier=earlier,
     )
+
+
+def _json_reply(reply, raw):
+    value = json.loads(raw)
+    assert isinstance(value, dict)
+    return value
 
 
 def _parse_failure(base, raw, error):
     step = 8 if error.code == "unknown_handle" and error.field == "discovery" else 4
     fields = [error.field] if error.field else []
-    record = _finish_refusal(
-        base, stop="piece_failure", refusals=[_refusal(step, error.code, fields)], raw_replies=[raw], usable=step == 8
+    record = finish_refusal(
+        base, stop="piece_failure", refusals=[refusal(step, error.code, fields)], raw_replies=[raw], usable=step == 8
     )
     return DraftLineResult("", (record,))
 
@@ -159,18 +141,18 @@ def _early_stop(prepared, starting, base, raw, parsed, reply):
                 )
         if unavailable:
             return DraftLineResult(
-                "", (_clarify_failure(base, raw, parsed, reply.prose, "name_not_available", unavailable),)
+                "", (clarify_failure(base, raw, parsed, reply.prose, "name_not_available", unavailable),)
             )
         if len({item[0] for item in options}) != len(options) or len({item[1].casefold() for item in options}) != len(
             options
         ):
             return DraftLineResult(
-                "", (_clarify_failure(base, raw, parsed, reply.prose, "clarify_invalid", ["clarify"]),)
+                "", (clarify_failure(base, raw, parsed, reply.prose, "clarify_invalid", ["clarify"]),)
             )
-        record = _clarification_stop(base, options, raw, parsed, reply.prose)
+        record = clarification_stop(base, options, raw, parsed, reply.prose)
         return DraftLineResult(record.text, (record,))
-    fixed_ids = _fixed_ids(starting)
-    candidates = _fixed_candidates(starting, reply, fixed_ids)
+    fixed_set = fixed_ids(starting)
+    candidates = fixed_candidates(starting, reply, fixed_set)
     if candidates:
         grouped = []
         for thing_id, actor_id in candidates:
@@ -180,11 +162,11 @@ def _early_stop(prepared, starting, base, raw, parsed, reply):
                     break
             else:
                 grouped.append((actor_id, [thing_id]))
-        record = _fixed_stop(
+        record = fixed_stop(
             base,
             starting,
             tuple((actor, tuple(things)) for actor, things in grouped),
-            _fixed_other_dropped(starting, reply, {thing for thing, _actor in candidates}),
+            fixed_other_dropped(starting, reply, {thing for thing, _actor in candidates}),
             raw,
             parsed,
             reply.prose,
@@ -192,11 +174,11 @@ def _early_stop(prepared, starting, base, raw, parsed, reply):
         return DraftLineResult(record.text, (record,))
     refusals = []
     if reply.additions:
-        refusals.append(_refusal(7, "additions_not_built", ["additions"]))
+        refusals.append(refusal(7, "additions_not_built", ["additions"]))
     if reply.commitments:
-        refusals.append(_refusal(7, "commitments_not_built", ["commitments"]))
+        refusals.append(refusal(7, "commitments_not_built", ["commitments"]))
     if refusals:
-        record = _finish_refusal(
+        record = finish_refusal(
             base,
             stop="piece_failure",
             refusals=refusals,
@@ -210,20 +192,20 @@ def _early_stop(prepared, starting, base, raw, parsed, reply):
 
 
 def _apply_reply_changes(prepared, starting, base, raw, parsed, reply):
-    fixed_ids = _fixed_ids(starting)
+    fixed_set = fixed_ids(starting)
     before_changes = deepcopy(starting)
     result = apply_changes(
         starting,
         reply.changes,
         attempt_about=reply.attempt.about,
         attempt_relocates=reply.attempt.relocates,
-        fixed_ids=fixed_ids,
+        fixed_ids=fixed_set,
     )
     if result.clarification_options:
-        record = _clarification_stop(base, result.clarification_options, raw, parsed, reply.prose)
+        record = clarification_stop(base, result.clarification_options, raw, parsed, reply.prose)
         return DraftLineResult(record.text, (record,))
     if result.refusals:
-        record = _finish_refusal(
+        record = finish_refusal(
             base,
             stop="piece_failure",
             refusals=result.refusals,
@@ -234,11 +216,11 @@ def _apply_reply_changes(prepared, starting, base, raw, parsed, reply):
         )
         return DraftLineResult("", (record,))
     if result.fixed_thing is not None:
-        record = _fixed_stop(
+        record = fixed_stop(
             base,
             before_changes,
             ((result.fixed_actor, (result.fixed_thing,)),),
-            _fixed_other_dropped(before_changes, reply, {result.fixed_thing}),
+            fixed_other_dropped(before_changes, reply, {result.fixed_thing}),
             raw,
             parsed,
             reply.prose,
@@ -260,10 +242,10 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             delivery_text = resolve_delivery_text(item, true_fact_ids(starting.facts))
         if not eligible or not isinstance(delivery_text, str):
             discovery = {"requested": reply.discovery, "verdict": None, "granted": False}
-            record = _finish_refusal(
+            record = finish_refusal(
                 base,
                 stop="piece_failure",
-                refusals=[_refusal(8, "discovery_not_eligible", ["discovery"])],
+                refusals=[refusal(8, "discovery_not_eligible", ["discovery"])],
                 raw_replies=[raw],
                 parsed=parsed,
                 prose=reply.prose,
@@ -274,10 +256,10 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
     try:
         proposal, projection = _validated_proposal(starting, reply, engine, reveal_id, delivery_text)
     except ProposalValidationError as error:
-        record = _finish_refusal(
+        record = finish_refusal(
             base,
             stop="piece_failure",
-            refusals=[_refusal(10, getattr(error, "code", None) or "narration_safety", ["prose"])],
+            refusals=[refusal(10, getattr(error, "code", None) or "narration_safety", ["prose"])],
             raw_replies=[raw],
             parsed=parsed,
             prose=reply.prose,
@@ -335,13 +317,13 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
 
 
 def _pending_review(context):
-    pending_record = _finish_refusal(
+    pending_record = finish_refusal(
         deepcopy(context.base),
         stop="infrastructure",
         raw_replies=[context.raw],
         usable=True,
         line_restored=True,
-        model_calls=[*context.draft_calls, _model_call(False, "review")],
+        model_calls=[*context.draft_calls, model_call(False, "review")],
         discovery={"requested": context.reply.discovery, "verdict": None, "granted": False},
         review={
             "requested": True,
@@ -351,52 +333,35 @@ def _pending_review(context):
             "conflicts": [],
         },
     )
-    return PendingReview(
-        context.prepared,
-        context.raw,
-        context.review_request,
-        context.draft_calls,
-        context.earlier,
-        pending_record,
-        context.reply,
-        context.parsed,
-        context.starting,
-        context.before,
-        context.base,
-        context.change_result.records,
-        context.proposal,
-        context.reveal_id,
-        context.delivery_text,
-        context.resolver_projection,
-        context.discovery or {"requested": context.reply.discovery, "verdict": None, "granted": False},
-        context.review or {},
-    )
+    return PendingReview(context=context, request=context.review_request, transport_result=pending_record)
 
 
-def _copy_pending_context(pending: PendingReview, runtime_engine) -> _DraftContext:
-    starting = deepcopy(pending.starting)
-    engine = runtime_engine(starting, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
-    engine.last_projection = deepcopy(pending.resolver_projection)
-    return _DraftContext(
-        pending.prepared,
-        pending.raw,
-        deepcopy(pending.reply),
-        deepcopy(pending.parsed),
-        starting,
-        deepcopy(pending.before),
-        deepcopy(pending.base),
-        pending.prepared.source_state,
-        engine,
-        _ChangeView(deepcopy(pending.change_records)),
-        deepcopy(pending.proposal),
-        pending.reveal_id,
-        pending.delivery_text,
-        deepcopy(pending.resolver_projection),
-        deepcopy(pending.discovery),
-        pending.request,
-        deepcopy(pending.review),
-        [*pending.draft_calls, _model_call(True, "review")],
-        pending.earlier,
+def _copy_pending_context(pending: PendingReview) -> DraftContext:
+    source = pending.context
+    starting = deepcopy(source.starting)
+    engine = RuntimeEngine(starting, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
+    engine.last_projection = deepcopy(source.resolver_projection)
+    return DraftContext(
+        prepared=source.prepared,
+        raw=source.raw,
+        reply=deepcopy(source.reply),
+        parsed=deepcopy(source.parsed),
+        starting=starting,
+        before=deepcopy(source.before),
+        base=deepcopy(source.base),
+        source_state=source.source_state,
+        engine=engine,
+        change_result=deepcopy(source.change_result),
+        proposal=deepcopy(source.proposal),
+        reveal_id=source.reveal_id,
+        delivery_text=source.delivery_text,
+        resolver_projection=deepcopy(source.resolver_projection),
+        discovery=deepcopy(source.discovery),
+        review_request=source.review_request,
+        review=deepcopy(source.review),
+        draft_calls=[*source.draft_calls, model_call(True, "review")],
+        earlier=source.earlier,
+        review_raw=None,
     )
 
 
@@ -404,15 +369,15 @@ def _review_outcome(context, raw):
     try:
         review = parse_review_reply(raw, fact_handles=context.review_request.handles)
     except ReplyRefused:
-        record = _finish_refusal(
+        record = finish_refusal(
             deepcopy(context.base),
             stop="piece_failure",
-            refusals=[_refusal(12, "review_unusable", ["discovery"])],
+            refusals=[refusal(12, "review_unusable", ["discovery"])],
             raw_replies=[context.raw, raw],
             parsed=context.parsed,
             prose=context.reply.prose,
             usable=True,
-            model_calls=[*context.draft_calls[:-1], _model_call(False, "review")],
+            model_calls=[*context.draft_calls[:-1], model_call(False, "review")],
             discovery={"requested": context.reply.discovery, "verdict": None, "granted": False},
             review={
                 "requested": True,
@@ -435,15 +400,15 @@ def _review_outcome(context, raw):
     }
     refusals = []
     if review.discovery_met != "yes":
-        refusals.append(_refusal(12, "discovery_denied", ["discovery"]))
+        refusals.append(refusal(12, "discovery_denied", ["discovery"]))
     if review.answers_command == "no":
-        refusals.append(_refusal(12, "review_not_answered", ["prose"]))
+        refusals.append(refusal(12, "review_not_answered", ["prose"]))
     if review.changes_match == "no":
-        refusals.append(_refusal(12, "review_changes_mismatch", ["changes"]))
+        refusals.append(refusal(12, "review_changes_mismatch", ["changes"]))
     if any(not item.uncertain for item in review.conflicts):
-        refusals.append(_refusal(12, "review_conflict", ["prose"]))
+        refusals.append(refusal(12, "review_conflict", ["prose"]))
     if refusals:
-        record = _finish_refusal(
+        record = finish_refusal(
             deepcopy(context.base),
             stop="piece_failure",
             refusals=refusals,
@@ -462,11 +427,6 @@ def _review_outcome(context, raw):
 def _commit(context):
     starting = context.starting
     engine = context.engine
-    if engine is None:
-        from storygame.runtime.engine import RuntimeEngine
-
-        engine = RuntimeEngine(starting, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
-        engine.last_projection = context.resolver_projection
     proposal = deepcopy(context.proposal)
     staged_cue_fact_id, staged_cue_stage = starting.staged_cue_fact_id, starting.staged_cue_stage
     canonical_event_id = None
@@ -497,7 +457,7 @@ def _commit(context):
 
 
 def _record_commit(context, starting, finished):
-    after_facts = _facts(starting)
+    after_facts = facts(starting)
     state = context.prepared.source_state
     baseline = context.base["_baseline"]
     about_ids = []
@@ -518,14 +478,14 @@ def _record_commit(context, starting, finished):
         about_ids=about_ids,
         committed_facts=list(starting.turn_records[-1].fact_keys),
         facts_added=[
-            fact.model_dump(mode="json") for fact in sorted(after_facts - _facts(state), key=lambda item: item.key)
+            fact.model_dump(mode="json") for fact in sorted(after_facts - facts(state), key=lambda item: item.key)
         ],
         facts_removed=[
-            fact.model_dump(mode="json") for fact in sorted(_facts(state) - after_facts, key=lambda item: item.key)
+            fact.model_dump(mode="json") for fact in sorted(facts(state) - after_facts, key=lambda item: item.key)
         ],
         tentpole_fired=tentpole_for(
             starting.package,
-            [fact.model_dump(mode="json") for fact in sorted(after_facts - _facts(state), key=lambda item: item.key)],
+            [fact.model_dump(mode="json") for fact in sorted(after_facts - facts(state), key=lambda item: item.key)],
         ),
         pressure_event=starting.last_turn_delivery.complication_text is not None,
         pressure_source="authored_beat" if starting.last_turn_delivery.complication_text is not None else None,

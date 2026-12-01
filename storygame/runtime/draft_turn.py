@@ -3,100 +3,40 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Sequence
 from copy import deepcopy
-from dataclasses import dataclass, field
-from types import SimpleNamespace
 
 from storygame.runtime.command_split import split_command
 from storygame.runtime.draft_cue_wiring import build_draft_cue
 from storygame.runtime.draft_fallback import fallback_line
-from storygame.runtime.draft_names import bind_name
+from storygame.runtime.draft_judge import finish_review, judge_draft
 from storygame.runtime.draft_near_miss import near_miss_entity, near_miss_lines
 from storygame.runtime.draft_pacing import SceneBaseline, quiet_count, stall_count
 from storygame.runtime.draft_record import PieceRecord
+from storygame.runtime.draft_records import (
+    finish_refusal,
+    model_call,
+    record_update,
+    refusal,
+)
 from storygame.runtime.draft_repair import MAX_LINE_CALLS, repair_payload
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
-from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.engine_text import (
-    clarification_text,
-    fixed_actor_name,
-    fixed_article_name,
-    fixed_refusal_text,
+from storygame.runtime.draft_types import (
+    DraftLineResult,
+    DraftRequest,
+    DraftTransportError,
+    PendingReview,
+    PreparedPiece,
 )
-from storygame.runtime.facts import Fact
+from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.engine_text import fixed_actor_name, fixed_article_name
 from storygame.runtime.state import RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.world_model import display_name, world_for, world_schema_for
 
 
-class DraftTransportError(Exception):
-    """The model call failed due to transport, quota, or timeout."""
-
-
-@dataclass(frozen=True)
-class DraftRequest:
-    kind: str
-    piece: int
-    payload: Mapping
-    handles: Mapping[str, str] = field(default_factory=dict)
-
-
-@dataclass(frozen=True)
-class DraftLineResult:
-    published: str
-    records: tuple[PieceRecord, ...]
-
-
-@dataclass(frozen=True)
-class PreparedPiece:
-    piece: str
-    state: RuntimeState
-    before: object
-    base: dict
-    request: DraftRequest
-    projection: object
-    source_state: RuntimeState
-
-
-@dataclass(frozen=True)
-class PendingReview:
-    prepared: PreparedPiece
-    raw: str
-    request: DraftRequest
-    draft_calls: list[dict[str, object]]
-    earlier: Sequence[PieceRecord]
-    transport_result: PieceRecord
-    reply: DraftReply
-    parsed: dict
-    starting: RuntimeState
-    before: object
-    base: dict
-    change_records: list[dict]
-    proposal: object
-    reveal_id: str
-    delivery_text: str
-    resolver_projection: object
-    discovery: dict
-    review: dict
-    context: object = None
-
-
-def _published_result(result: DraftLineResult) -> str:
-    record = result.records[-1]
-    return _published_record(record, result.published)
-
-
 def _published_record(record: PieceRecord, attempt: str) -> str:
     return record.text if record.stop == "piece_failure" else attempt
-
-
-def _facts(state: RuntimeState) -> set[Fact]:
-    return set(state.facts.asserted)
-
-
-def _refusal(step: int, code: str, fields: list[str]) -> dict[str, object]:
-    return {"step": step, "code": code, "fields": fields}
 
 
 def _base_record(
@@ -139,193 +79,6 @@ def _base_record(
     }
 
 
-def _model_call(usable: bool, kind: str = "draft") -> dict[str, object]:
-    return {"kind": kind, "usable": usable, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0}
-
-
-def _record_update(record: PieceRecord, values: dict) -> PieceRecord:
-    data = record.model_dump(mode="python")
-    data.update(values)
-    return PieceRecord.model_validate(data)
-
-
-def _finish_refusal(
-    base: dict,
-    *,
-    stop: str,
-    refusals=(),
-    raw_replies=(),
-    parsed=None,
-    prose=None,
-    usable=False,
-    line_restored=False,
-    model_calls=None,
-    discovery=None,
-    review=None,
-    stopped_by_call_limit=False,
-) -> PieceRecord:
-    fallback = stop == "piece_failure"
-    fallback_state = base.get("_fallback_state")
-    offered = tuple(base.get("offered", {}).values())
-    base = {key: value for key, value in base.items() if not key.startswith("_")}
-    base.update(
-        stop=stop,
-        rejected=stop == "piece_failure",
-        line_restored=line_restored,
-        outcome="rejected" if stop == "piece_failure" else "noncommitted",
-        refusals=list(refusals),
-        raw_replies=list(raw_replies),
-        parsed_reply=parsed,
-        draft_prose=prose,
-        model_calls=model_calls if model_calls is not None else [_model_call(usable)],
-        discovery=discovery,
-        review=review,
-        fallback=fallback,
-        text=fallback_line(fallback_state, offered) if fallback else "",
-        stopped_by_call_limit=stopped_by_call_limit,
-    )
-    return PieceRecord(**base)
-
-
-def _free_stop(
-    base: dict,
-    *,
-    stop: str,
-    text: str,
-    raw: str,
-    parsed: dict,
-    prose: str,
-) -> PieceRecord:
-    record_values = {key: value for key, value in base.items() if not key.startswith("_")}
-    record_values.update(
-        stop=stop,
-        outcome="noncommitted",
-        rejected=False,
-        line_restored=False,
-        text=text,
-        raw_replies=[raw],
-        parsed_reply=parsed,
-        draft_prose=prose,
-        model_calls=[_model_call(True)],
-        changes=[],
-    )
-    return PieceRecord(**record_values)
-
-
-def _clarification_stop(
-    base: dict, options: Sequence[tuple[str, str]], raw: str, parsed: dict, prose: str
-) -> PieceRecord:
-    question = clarification_text(SimpleNamespace(options=tuple(options)))
-    return _free_stop(base, stop="clarification", text=question, raw=raw, parsed=parsed, prose=prose)
-
-
-def _clarify_failure(base: dict, raw: str, parsed: dict, prose: str, code: str, fields: list[str]) -> PieceRecord:
-    return _finish_refusal(
-        base,
-        stop="piece_failure",
-        refusals=[_refusal(5, code, fields)],
-        raw_replies=[raw],
-        parsed=parsed,
-        prose=prose,
-        usable=True,
-    )
-
-
-def _fixed_ids(state: RuntimeState) -> set[str]:
-    return {item.id for item in state.package.world.items if item.fixed}
-
-
-def _fixed_actor(state: RuntimeState, reply: DraftReply, thing_id: str) -> str | None:
-    world = world_for(state.package, state.facts)
-    moves = []
-    for change in reply.changes:
-        if change.op != "move":
-            continue
-        binding = bind_name(state, change.thing)
-        if binding.status == "bound" and binding.entity_id == thing_id:
-            moves.append(change)
-    if moves:
-        binding = bind_name(state, moves[0].by)
-        if binding.status == "bound":
-            actor_id = binding.entity_id
-            if actor_id == state.package.world.protagonist_id:
-                return actor_id
-            if (world.is_a(actor_id, "character") or world.is_a(actor_id, "group")) and world.can_reach(
-                actor_id, thing_id
-            ).ok:
-                return actor_id
-        if not any(
-            binding.status == "bound" and binding.entity_id == thing_id
-            for binding in (bind_name(state, name) for name in reply.attempt.relocates)
-        ):
-            return None
-    return state.package.world.protagonist_id
-
-
-def _fixed_candidates(state: RuntimeState, reply: DraftReply, fixed_ids: set[str]) -> tuple[tuple[str, str], ...]:
-    world = world_for(state.package, state.facts)
-    candidates = (*reply.attempt.relocates, *(change.thing for change in reply.changes if change.op == "move"))
-    found: list[tuple[str, str]] = []
-    for name in candidates:
-        binding = bind_name(state, name)
-        if (
-            binding.status == "bound"
-            and binding.entity_id not in {thing_id for thing_id, _actor_id in found}
-            and world.fixed_in_view(binding.entity_id, state.package.world.protagonist_id, fixed_ids)
-        ):
-            actor_id = _fixed_actor(state, reply, binding.entity_id)
-            if actor_id is not None:
-                found.append((binding.entity_id, actor_id))
-    return tuple(found)
-
-
-def _fixed_other_dropped(state: RuntimeState, reply: DraftReply, refused: set[str]) -> bool:
-    if reply.additions or reply.commitments or reply.discovery is not None:
-        return True
-    for name in reply.attempt.relocates:
-        binding = bind_name(state, name)
-        if binding.status != "bound" or binding.entity_id not in refused:
-            return True
-    for change in reply.changes:
-        binding = bind_name(state, change.thing)
-        if change.op != "move" or binding.status != "bound" or binding.entity_id not in refused:
-            return True
-    return False
-
-
-def _fixed_stop(
-    base: dict,
-    state: RuntimeState,
-    actors_and_names: tuple[tuple[str, tuple[str, ...]], ...],
-    other_dropped: bool,
-    raw: str,
-    parsed: dict,
-    prose: str,
-) -> PieceRecord:
-    world = world_for(state.package, state.facts)
-    sentences = []
-    for index, (actor_id, names) in enumerate(actors_and_names):
-        rendered = tuple(display_name(state.package, state.facts, world, entity_id) for entity_id in names)
-        actor_display = fixed_actor_name(state, actor_id)
-        sentences.append(
-            fixed_refusal_text(
-                state.package,
-                rendered,
-                other_dropped and index == len(actors_and_names) - 1,
-                actor_name=actor_display,
-                group_verb=world.is_a(actor_id, "group"),
-            )
-        )
-    return _free_stop(
-        base,
-        stop="fixed",
-        text=" ".join(sentences),
-        raw=raw,
-        parsed=parsed,
-        prose=prose,
-    )
-
-
 def _json_reply(reply: DraftReply, raw: str) -> dict:
     value = json.loads(raw)
     assert isinstance(value, dict)
@@ -362,30 +115,38 @@ def _prepare_piece(
     setup_engine.last_projection = setup_engine.projector.project(setup_state, "player", "")
     handles = offered_opportunities(setup_engine.last_projection)
     request = DraftRequest(
-        "draft",
-        1,
-        build_draft_payload(
+        kind="draft",
+        piece=1,
+        payload=build_draft_payload(
             setup_state,
             command=piece,
             projection=setup_engine.last_projection,
             earlier=earlier,
             line_index=line_index,
         ),
-        handles,
+        handles=handles,
     )
     cue, cue_lines = build_draft_cue(setup_state, tuple(earlier), setup_engine.last_projection)
     if cue is not None:
         request = DraftRequest(
-            request.kind,
-            request.piece,
-            {**request.payload, "instructions": [*request.payload["instructions"], *cue_lines]},
-            request.handles,
+            kind=request.kind,
+            piece=request.piece,
+            payload={**request.payload, "instructions": [*request.payload["instructions"], *cue_lines]},
+            handles=request.handles,
         )
     base = _base_record(setup_state, line_index=line_index, command=piece, turn_before=turn_before, earlier=earlier)
     base["_fallback_state"] = state
     base["offered"] = dict(handles)
     base["cues"] = [cue] if cue is not None else []
-    return PreparedPiece(piece, setup_state, before, base, request, setup_engine.last_projection, state)
+    return PreparedPiece(
+        piece=piece,
+        state=setup_state,
+        before=before,
+        base=base,
+        request=request,
+        projection=setup_engine.last_projection,
+        source_state=state,
+    )
 
 
 def _judge_piece(
@@ -395,12 +156,9 @@ def _judge_piece(
     earlier: Sequence[PieceRecord] = (),
     draft_calls: list[dict[str, object]] | None = None,
 ) -> DraftLineResult | PendingReview:
-    from storygame.runtime.draft_judge import judge_draft
-
     return judge_draft(
         prepared,
         raw,
-        runtime_engine=RuntimeEngine,
         earlier=earlier,
         draft_calls=draft_calls,
     )
@@ -409,13 +167,13 @@ def _judge_piece(
 def _call_limit_result(state: RuntimeState, prepared: PreparedPiece) -> DraftLineResult:
     base = deepcopy(prepared.base)
     base["cues"] = []
-    record = _finish_refusal(base, stop="piece_failure", usable=False, model_calls=[], stopped_by_call_limit=True)
-    record = _record_update(record, {"text": fallback_line(state, tuple(record.offered.values()), not_done=True)})
+    record = finish_refusal(base, stop="piece_failure", usable=False, model_calls=[], stopped_by_call_limit=True)
+    record = record_update(record, {"text": fallback_line(state, tuple(record.offered.values()), not_done=True)})
     return DraftLineResult(record.text, (record,))
 
 
 def _transport_result(prepared: PreparedPiece) -> DraftLineResult:
-    record = _finish_refusal(
+    record = finish_refusal(
         deepcopy(prepared.base),
         stop="infrastructure",
         raw_replies=(),
@@ -426,44 +184,24 @@ def _transport_result(prepared: PreparedPiece) -> DraftLineResult:
 
 
 def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
-    reply = parse_draft_reply(pending.raw, opportunity_handles=pending.prepared.request.handles)
-    record = _finish_refusal(
-        deepcopy(pending.prepared.base),
+    raw = pending.context.raw
+    reply = parse_draft_reply(raw, opportunity_handles=pending.context.prepared.request.handles)
+    record = finish_refusal(
+        deepcopy(pending.context.prepared.base),
         stop="piece_failure",
-        raw_replies=[pending.raw],
-        parsed=_json_reply(reply, pending.raw),
+        raw_replies=[raw],
+        parsed=_json_reply(reply, raw),
         prose=reply.prose,
         usable=True,
-        model_calls=pending.draft_calls,
+        model_calls=pending.context.draft_calls,
         discovery={"requested": reply.discovery, "verdict": None, "granted": False},
         stopped_by_call_limit=True,
     )
-    text = fallback_line(pending.prepared.source_state, tuple(record.offered.values()), not_done=True)
-    return DraftLineResult(text, (_record_update(record, {"text": text}),))
+    text = fallback_line(pending.context.prepared.source_state, tuple(record.offered.values()), not_done=True)
+    return DraftLineResult(text, (record_update(record, {"text": text}),))
 
 
 def run_draft_line(
-    state: RuntimeState,
-    line: str,
-    model: Callable[[DraftRequest], str],
-    *,
-    earlier: Sequence[PieceRecord] = (),
-    line_index: int = 1,
-    repair_used: bool = False,
-    calls_used: int = 0,
-) -> DraftLineResult:
-    return _apply_one(
-        state,
-        line,
-        model,
-        earlier=earlier,
-        line_index=line_index,
-        repair_used=repair_used,
-        calls_used=calls_used,
-    )
-
-
-def _apply_one(
     state: RuntimeState,
     line: str,
     model: Callable[[DraftRequest], str],
@@ -481,14 +219,14 @@ def _apply_one(
         first_raw = model(first_request)
     except DraftTransportError:
         return _transport_result(prepared)
-    first = _judge_piece(prepared, first_raw, earlier=earlier, draft_calls=[_model_call(True)])
+    first = _judge_piece(prepared, first_raw, earlier=earlier, draft_calls=[model_call(True)])
     pending = first if isinstance(first, PendingReview) else None
     first = _finish_first_review(first, model, calls_used)
     if isinstance(first, PendingReview):
         return first.transport_result
     record = first.records[-1]
     if _no_repair(record, repair_used):
-        return DraftLineResult(_published_result(first), first.records)
+        return DraftLineResult(_published_record(first.records[-1], first.published), first.records)
     if calls_used + len(record.model_calls) >= MAX_LINE_CALLS:
         return _line_limit_after_repair(state, record, first)
     if "review_unusable" in {item.code for item in record.refusals}:
@@ -505,9 +243,7 @@ def _finish_first_review(result, model, calls_used):
         raw = model(result.request)
     except DraftTransportError:
         return DraftLineResult("", (result.transport_result,))
-    from storygame.runtime.draft_judge import finish_review
-
-    return finish_review(result, raw, runtime_engine=RuntimeEngine)
+    return finish_review(result, raw)
 
 
 def _no_repair(record, repair_used):
@@ -516,7 +252,7 @@ def _no_repair(record, repair_used):
 
 
 def _line_limit_after_repair(state, record, result):
-    limited = _record_update(
+    limited = record_update(
         record,
         {
             "text": fallback_line(state, tuple(record.offered.values()), not_done=True),
@@ -531,7 +267,7 @@ def _retry_unusable_review(pending, record, model):
     try:
         raw = model(pending.request)
     except DraftTransportError:
-        failed = _record_update(
+        failed = record_update(
             record,
             {
                 "stop": "infrastructure",
@@ -540,16 +276,14 @@ def _retry_unusable_review(pending, record, model):
                 "line_restored": True,
                 "fallback": False,
                 "text": "",
-                "model_calls": [*record.model_calls, _model_call(False, "review")],
+                "model_calls": [*record.model_calls, model_call(False, "review")],
                 "repair": {"attempted": True, "reasons": ["review_unusable"], "repair_dropped": [], "flattened": False},
             },
         )
         return DraftLineResult("", (failed,))
-    from storygame.runtime.draft_judge import finish_review
-
-    retried = finish_review(pending, raw, runtime_engine=RuntimeEngine)
+    retried = finish_review(pending, raw)
     retry_calls = retried.records[-1].model_calls[1:]
-    retried_record = _record_update(
+    retried_record = record_update(
         retried.records[-1],
         {
             "raw_replies": [record.raw_replies[0], record.raw_replies[-1], raw],
@@ -579,7 +313,9 @@ def _repair_once(prepared, record, first_request, model, earlier, line_index, ca
         earlier=earlier,
         record=record,
     )
-    repair_request = DraftRequest("draft", 1, _repair_problems(payload, record, prepared), first_request.handles)
+    repair_request = DraftRequest(
+        kind="draft", piece=1, payload=_repair_problems(payload, record, prepared), handles=first_request.handles
+    )
     try:
         raw = model(repair_request)
     except DraftTransportError:
@@ -587,7 +323,7 @@ def _repair_once(prepared, record, first_request, model, earlier, line_index, ca
     denied = _repeated_denied_discovery(record, raw, first_request, near_cue)
     if denied is not None:
         return denied
-    second = _judge_piece(prepared, raw, earlier=earlier, draft_calls=[_model_call(True)])
+    second = _judge_piece(prepared, raw, earlier=earlier, draft_calls=[model_call(True)])
     if isinstance(second, PendingReview):
         if calls_used + len(record.model_calls) + 2 > MAX_LINE_CALLS:
             second = _review_call_limit_result(second)
@@ -652,7 +388,7 @@ def _repair_problems(payload, record, prepared):
 
 
 def _repair_transport(record):
-    return _record_update(
+    return record_update(
         record,
         {
             "outcome": "noncommitted",
@@ -662,7 +398,7 @@ def _repair_transport(record):
             "fallback": False,
             "text": "",
             "raw_replies": [*record.raw_replies],
-            "model_calls": [*record.model_calls, _model_call(False, "draft")],
+            "model_calls": [*record.model_calls, model_call(False, "draft")],
             "repair": {
                 "attempted": True,
                 "reasons": list(dict.fromkeys(item.code for item in record.refusals)),
@@ -682,14 +418,14 @@ def _repeated_denied_discovery(record, raw, request, cue):
         return None
     if parsed.discovery != record.discovery.requested:
         return None
-    denied = _record_update(
+    denied = record_update(
         record,
         {
             "raw_replies": [*record.raw_replies, raw],
             "parsed_reply": _json_reply(parsed, raw),
             "draft_prose": parsed.prose,
-            "refusals": [*record.refusals, _refusal(8, "discovery_denied_before", ["discovery"])],
-            "model_calls": [*record.model_calls, _model_call(True)],
+            "refusals": [*record.refusals, refusal(8, "discovery_denied_before", ["discovery"])],
+            "model_calls": [*record.model_calls, model_call(True)],
             "repair": {
                 "attempted": True,
                 "reasons": list(dict.fromkeys(item.code for item in record.refusals)),
@@ -704,7 +440,7 @@ def _repeated_denied_discovery(record, raw, request, cue):
 
 def _merge_repair(record, repaired, published, near_cue):
     reasons = list(dict.fromkeys(item.code for item in record.refusals))
-    merged = _record_update(
+    merged = record_update(
         repaired,
         {
             "raw_replies": [*record.raw_replies, *repaired.raw_replies],
@@ -714,15 +450,15 @@ def _merge_repair(record, repaired, published, near_cue):
         },
     )
     if merged.discovery is None and record.discovery is not None:
-        merged = _record_update(merged, {"discovery": record.discovery})
+        merged = record_update(merged, {"discovery": record.discovery})
     if merged.review is None and record.review is not None:
-        merged = _record_update(merged, {"review": record.review})
+        merged = record_update(merged, {"review": record.review})
     dropped, flattened = _repair_diff(record, merged)
-    merged = _record_update(
+    merged = record_update(
         merged, {"repair": {"attempted": True, "reasons": reasons, "repair_dropped": dropped, "flattened": flattened}}
     )
     if near_cue is not None:
-        merged = _record_update(merged, {"cues": [*merged.cues, near_cue]})
+        merged = record_update(merged, {"cues": [*merged.cues, near_cue]})
     return DraftLineResult(_published_record(merged, published), (merged,))
 
 
