@@ -527,11 +527,33 @@ def test_opens_line_stays_first_through_a_handoff_fallback():
 
 
 def test_review_refusal_does_not_destroy_phone():
-    assert_refused_piece(
-        lambda s: None,
-        [{"op": "status", "thing": "Michelle's phone", "value": "destroyed", "by": "Kristin"}],
-        [{"step": 12, "code": "review_not_built", "fields": ["changes"]}],
+    state = state_for()
+    before = payload(state)
+    result = run_draft_line(
+        state,
+        "Destroy Michelle's phone.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": _change_reply(
+                        [{"op": "status", "thing": "Michelle's phone", "value": "destroyed", "by": "Kristin"}]
+                    ),
+                },
+                {
+                    "kind": "review",
+                    "piece": 1,
+                    "reply": {"answers_command": "yes", "changes_match": "no", "discovery_met": None, "conflicts": []},
+                },
+            ]
+        ),
+        repair_used=True,
     )
+    assert [item.code for item in result.records[0].refusals] == ["review_changes_mismatch"]
+    assert result.records[0].review.required_because == ["dependency_touched"]
+    assert result.records[0].changes == []
+    assert payload(state) == before
 
 
 def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
@@ -541,14 +563,34 @@ def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
         assert world.reveal("memory_card").ok
         assert world.move("memory_card", "kristin", by="kristin").ok
 
-    assert_refused_piece(
-        setup,
-        [{"op": "status", "thing": "Michelle's memory card", "value": "destroyed", "by": "Kristin"}],
-        [
-            {"step": 12, "code": "review_not_built", "fields": ["changes"]},
-            {"step": 13, "code": "warning_not_built", "fields": ["changes"]},
-        ],
+    state = state_for()
+    setup(state)
+    before = payload(state)
+    result = run_draft_line(
+        state,
+        "Destroy Michelle's memory card.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": _change_reply(
+                        [{"op": "status", "thing": "Michelle's memory card", "value": "destroyed", "by": "Kristin"}]
+                    ),
+                },
+                {
+                    "kind": "review",
+                    "piece": 1,
+                    "reply": {"answers_command": "yes", "changes_match": "yes", "discovery_met": None, "conflicts": []},
+                },
+            ]
+        ),
+        repair_used=True,
     )
+    assert [item.code for item in result.records[0].refusals] == ["warning_not_built"]
+    assert result.records[0].review.required_because == ["dependency_touched"]
+    assert result.records[0].changes == []
+    assert payload(state) == before
 
 
 def test_npc_move_is_recorded_with_actor():

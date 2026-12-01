@@ -128,6 +128,9 @@ def test_travel_loaded_vehicle_follows_the_rule():
 
 def test_travel_other_character_may_walk_off():
     state = state_for()
+    state.package = state.package.model_copy(
+        update={"world": state.package.world.model_copy(update={"protected_entities": ()})}
+    )
     world = world_for(state.package, state.facts)
     assert world.place("michelle", "kitchen")
     far_cellar = _far_cellar(state)

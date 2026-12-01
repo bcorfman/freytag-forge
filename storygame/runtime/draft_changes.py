@@ -6,12 +6,12 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from storygame.runtime.contracts import FactOperation
+from storygame.runtime.draft_checks import protected_harm_refusals
 from storygame.runtime.draft_names import NameBinding, bind_name
 from storygame.runtime.draft_reply import Change
 from storygame.runtime.draft_travel import reachable_places, route_states
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.validation import ProgressionValidator, unavailable_entity_ids
 from storygame.runtime.world_model import display_name, world_for
 
 
@@ -294,26 +294,5 @@ def apply_changes(
             return AppliedChanges(tuple(records), fixed_thing=result.fixed_thing, fixed_actor=result.fixed_actor)
         records.extend(result.records or ())
 
-    validator = ProgressionValidator(state.package)
-    required = {
-        dependency
-        for transition in validator._reachable_transitions(state.current_scene_id)
-        for dependency in transition.required_dependencies
-    }
-    unavailable = unavailable_entity_ids(state.package, state.facts)
-    review = False
-    for record in records:
-        if record.get("engine_added") and record["op"] == "move":
-            continue
-        thing = record["thing"]
-        fallback = any(thing in validator._fallbacks(dependency) for dependency in required)
-        if thing in required or (fallback and (record["op"] == "status" or thing in unavailable)):
-            review = True
-    refusals = []
-    if review:
-        refusals.append(_refusal(12, "review_not_built", ["changes"]))
-    old_unsatisfied = set(validator.unsatisfied_dependencies(state.current_scene_id, before))
-    new_unsatisfied = set(validator.unsatisfied_dependencies(state.current_scene_id, state.facts))
-    if new_unsatisfied - old_unsatisfied:
-        refusals.append(_refusal(13, "warning_not_built", ["changes"]))
-    return AppliedChanges(tuple(records), tuple(refusals))
+    harm = protected_harm_refusals(state.model_copy(update={"facts": before}), state, changes, refs=refs)
+    return AppliedChanges(tuple(records), tuple(harm))

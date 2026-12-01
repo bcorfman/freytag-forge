@@ -22,7 +22,6 @@ from storygame.runtime.draft_records import (
 from storygame.runtime.draft_repair import MAX_LINE_CALLS, repair_payload
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
-from storygame.runtime.draft_review import review_reasons
 from storygame.runtime.draft_types import (
     DraftLineResult,
     DraftRequest,
@@ -187,7 +186,7 @@ def _transport_result(prepared: PreparedPiece) -> DraftLineResult:
 def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
     raw = pending.context.raw
     reply = parse_draft_reply(raw, opportunity_handles=pending.context.prepared.request.handles)
-    required_because = review_reasons(reply)
+    context = pending.context
     record = finish_refusal(
         deepcopy(pending.context.prepared.base),
         stop="piece_failure",
@@ -201,7 +200,7 @@ def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
         ),
         review={
             "requested": True,
-            "required_because": required_because,
+            "required_because": list(context.review_reasons),
             "answers_command": None,
             "changes_match": None,
             "conflicts": [],
@@ -259,7 +258,7 @@ def _finish_first_review(result, model, calls_used):
 
 def _no_repair(record, repair_used):
     codes = {item.code for item in record.refusals}
-    return repair_used or record.stop != "piece_failure" or bool(codes & {"review_not_built", "warning_not_built"})
+    return repair_used or record.stop != "piece_failure" or "warning_not_built" in codes
 
 
 def _line_limit_after_repair(state, record, result):
