@@ -655,6 +655,8 @@ counters, and nothing outside the tests keeps the turn records).
 
 ## E13 rulings
 
+**Changed 2026-12-01:** the owner chose to [offer a way on](../new-game-plan/e14-finish.md#decision-offer-a-way-on) after the planned story is lost, in place of play with no set goal. Not built yet.
+
 2026-12-01, written before any E13 code. Designed by one Opus fun designer (the owner's choice);
 checked by me against the code. The aim is a move the engine can check, so it never judges prose.
 
