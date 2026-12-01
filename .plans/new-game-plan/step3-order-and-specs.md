@@ -206,3 +206,8 @@ is 400 to 800k in all).
 capped in the climax like any scene; only new places are barred there
 ([pacing review](../outcome-prototype/pacing-review.md)).
 
+**E6b done, 2026-11-30:** invented people and groups, two per scene, always reviewed; reviews now work
+without a discovery. Round 63 passed on attempt 2: **125k** (E6 so far 348k). Full run: 6274 passed.
+One change not asked for was kept: after two unusable reviews the record now says why the piece failed.
+**For E7:** the list of reasons for review is built in four places; make it one function.
+
