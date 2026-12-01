@@ -106,6 +106,9 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "center armrest": "truck_center_console",
         "photograph": "lake_photograph",
         "photo": "lake_photograph",
+        "phone": "michelle_phone",
+        "laptop": "kristin_laptop",
+        "truck": "kristin_truck",
     },
     "1B": {
         "armrest": "truck_center_console",
@@ -115,6 +118,8 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "tunnel": "storm_drain",
         "photograph": "michelle_photograph",
         "photo": "michelle_photograph",
+        "truck": "kristin_truck",
+        "token": "transit_card",
         "Michelle's photograph": "michelle_photograph",
         "Michelle's photo": "michelle_photograph",
     },
@@ -129,6 +134,8 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "pallets": "water_pallets",
         "pallet": "water_pallets",
         "speaker": "overhead_speaker",
+        "truck": "kristin_truck",
+        "token": "transit_card",
     },
     "2A": {
         "servers": "hideout_servers",
@@ -147,6 +154,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "log": "alarm_log",
         "tablet": "alarm_log",
         "camera": "security_camera",
+        "token": "transit_card",
     },
     "2B": {
         "access panel": "cooling_service_archive_panel",

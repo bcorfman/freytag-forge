@@ -23,10 +23,10 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 |---|---|
 | 1. Freeze the contract; 1b. First code | done |
 | 2. Mechanical bridge | built; E9's last cases wait for E6 and E8 |
-| 3. Persistent creativity | step not started |
+| 3. Persistent creativity | started 2026-11-30 ([order and estimates](new-game-plan/step3-order-and-specs.md)): RF, E2b, W5–W8 and W10, S1, SD, E6, TR3, E7, E8, E11–E13 |
 | 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
 | 5. Evaluate once | not started |
-| Moving players over | not started; needs a separate approval |
+| Moving players over | not started; needs a separate approval. [TS](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over) (locked exits) must be done first |
 
 Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; approved 2026-11-29), scene wants and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). The new turn path is off for players.
 
@@ -43,13 +43,13 @@ Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; ap
 
 **Updated 2026-11-30.** On the owner's word, [PR #852](https://github.com/bcorfman/freytag-forge/pull/852) (travel TW and TR1, seats, center console) was merged into `draft-turn-e4`, then [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (that branch, with E4) into `main` (`96c39001`). The `main` run passed: tests, staging deploy and staging evaluation.
 
-**Step 2 is built** on branch `draft-turn-request` ([record](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): the model's [request](new-game-plan/model-request-rounds-47.md), [trimmed](new-game-plan/instruction-trimming.md) to what a turn needs; [TB and TB-s](new-game-plan/travel-tb-round-49.md); [E5](outcome-prototype/contract.md#e5-rulings), [E9](outcome-prototype/contract.md#e9-rulings), [E10b](outcome-prototype/contract.md#e10b-rulings), NPC wants and [TR2](outcome-prototype/contract.md#tr2-rulings). The owner approved one PR, merged once its checks pass ([answers](new-game-plan/owner-finish-step2.md)).
+**Step 2 is built and merged** ([PR #853](https://github.com/bcorfman/freytag-forge/pull/853), `892fe523`; the `main` run passed, including the staging deploy and evaluation) ([record](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): the model's [request](new-game-plan/model-request-rounds-47.md), [trimmed](new-game-plan/instruction-trimming.md) to what a turn needs; [TB and TB-s](new-game-plan/travel-tb-round-49.md); [E5](outcome-prototype/contract.md#e5-rulings), [E9](outcome-prototype/contract.md#e9-rulings), [E10b](outcome-prototype/contract.md#e10b-rulings), NPC wants and [TR2](outcome-prototype/contract.md#tr2-rulings). The approval covered that one PR only ([answers](new-game-plan/owner-finish-step2.md)).
 
-**Next: step 3** (persistent creativity): no approval or budget yet. **Before E8:** restructure the retry code in `draft_turn.py`. It works and is tested, but it reruns itself with stand-in model calls.
+**Next: [step 3](new-game-plan/step3-order-and-specs.md)** (persistent creativity). The owner agreed to the order: first RF, the retry rebuild with no change in behaviour (`draft_turn.py` reruns itself with stand-in model calls), then E2b, the short names. About 3.0 to 6.0 million Codex tokens. [Owner's answers](new-game-plan/owner-start-step3.md): stop only past 3x a task's top estimate; a pull request per group, merged once checks pass. RF (836k) and E2b (276k) are done and go in as group 1. **Next: W5.**
 
-Used: about **7.29 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **8.40 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k, RF 836k, E2b 276k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-**Open:** scene-only short names ("armrest", "bench", "chair") do not bind in the new path (they are read only to choose what the request sends). A change that needs review or a warning is refused until E7. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
+**Open:** Three 1A discoveries lack their `earn_when` ([SD](new-game-plan/step3-order-and-specs.md#sd-missing-discovery-story-data)). A change that needs review or a warning is refused until E7. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
 ## Detail files
 
@@ -93,3 +93,5 @@ Used: about **7.29 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 1
 - [The model's request, rounds 47a to 47d](new-game-plan/model-request-rounds-47.md): read this when changing what the new turn sends the model.
 - [TB: beats that belong to a place, rounds 49a to 49c](new-game-plan/travel-tb-round-49.md): read this before TB-s or when changing when a beat fires.
 - [Owner: finish Step 2 without stopping](new-game-plan/owner-finish-step2.md): read this for what is approved, each task's limit and what to do at the end.
+- [Step 3: order, estimates and notes for specs](new-game-plan/step3-order-and-specs.md): read this when building or specifying any step 3 work, or TS.
+- [Owner: start step 3](new-game-plan/owner-start-step3.md): read this for step 3's stop rule, merge groups and story data approval.
