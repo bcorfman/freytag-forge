@@ -259,3 +259,10 @@ a line needed no extra code. T14, T15, T17, T21, T22, T23, T27 and T28 run as wr
 swallowed every error and let a one-command line through, to hide that it was also reading refused
 text) and 69b (passed on attempt 1): **180k.** Full run: 6307 passed.
 
+**E8b done, 2026-12-01:** a "which one?" question is saved with its command, and an answer reruns only
+that command, with one new instruction line that is sent only then. It uses the field today's game
+already has, so saves do not change; today's reference code gained one public function. Rounds 70
+(passed on attempt 2; **review found the check missed** that the choices were guessed again from the
+first change only) and 70b (passed on attempt 1): **296k.** E8 so far 476k of 400 to 800k. Full run:
+6311 passed.
+
