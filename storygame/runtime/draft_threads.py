@@ -5,9 +5,13 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 from storygame.runtime.draft_cues import PHASE_BOUNDS
+from storygame.runtime.draft_fallback import bearing_name
+from storygame.runtime.draft_names import known_ids
+from storygame.runtime.draft_pacing import is_charged
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
+from storygame.runtime.world_model import world_for
 
 _PREDICATES = {
     "kind": "thread_kind",
@@ -122,11 +126,88 @@ def _has_closing_cue(record: PieceRecord, thread_id: str) -> bool:
     return any(cue.kind == "closing" and cue.thread_id == thread_id for cue in record.cues)
 
 
-def _sent_earlier(thread_id: str, earlier: Sequence[PieceRecord]) -> bool:
-    return any(
-        not item.line_restored and item.stop in {None, "piece_failure"} and _has_closing_cue(item, thread_id)
-        for item in earlier
-    )
+def sent_closing_thread_ids(records: Sequence[PieceRecord]) -> list[str]:
+    """Return one closing-cued thread id per sent record, in send order."""
+    sent: list[str] = []
+    for record in records:
+        if record.line_restored or record.stop not in {None, "piece_failure"}:
+            continue
+        for cue in record.cues:
+            if cue.kind == "closing" and cue.thread_id is not None:
+                sent.append(cue.thread_id)
+    return sent
+
+
+def _thread_number(thread_id: str) -> int:
+    return int(thread_id[1:]) if thread_id.startswith("t") and thread_id[1:].isdigit() else 0
+
+
+def _thread_pending(thread: dict, earlier: Sequence[PieceRecord], state: RuntimeState) -> bool:
+    if thread["status"] != "open":
+        return False
+    events = [
+        event.event
+        for record in earlier
+        if is_charged(record)
+        for event in record.thread_events
+        if event.thread_id == thread["id"]
+    ]
+    if events.count("pursued_without_result") >= 2:
+        return True
+    return thread["kind"] == "promise" and thread["deadline"] is not None and state.turn_index >= thread["deadline"]
+
+
+def _in_view(state: RuntimeState, entity_id: str | None, visible: set[str], protagonist_area: str | None) -> bool:
+    return entity_id is not None and (entity_id in visible or entity_id == protagonist_area)
+
+
+def _wordable_thread(state: RuntimeState, thread: dict, known: frozenset[str]) -> bool:
+    if thread["thing"] not in known:
+        return False
+    if thread["promiser"] is not None and thread["promiser"] not in known:
+        return False
+    target = thread["target"]
+    return target is None or target in {"goal"} or target in state.package.knowledge_indexes.by_id or target in known
+
+
+def _closing_points_to(state: RuntimeState, thread: dict) -> str:
+    if thread["kind"] == "promise":
+        return f"what {bearing_name(state, thread['promiser'])} promised"
+    target = thread["target"]
+    if target is None or target == "goal" or target in state.package.knowledge_indexes.by_id:
+        return "the goal"
+    return bearing_name(state, target)
+
+
+def pending_closing_cue(state: RuntimeState, earlier: Sequence[PieceRecord], *, off_route: bool = False) -> dict | None:
+    """Choose the oldest pending, visible, nameable thread for a closing cue."""
+    world = world_for(state.package, state.facts)
+    protagonist = state.package.world.protagonist_id
+    visible = set(world.perceivable_ids(protagonist))
+    protagonist_area = world.area(protagonist)
+    known = known_ids(state)
+    sent = sent_closing_thread_ids(earlier)
+    sent_at = {thread_id: index for index, thread_id in enumerate(sent)}
+    candidates = []
+    for thread in _threads(state):
+        if not _thread_pending(thread, earlier, state) or not _wordable_thread(state, thread, known):
+            continue
+        in_view = _in_view(state, thread["thing"], visible, protagonist_area)
+        if thread["kind"] == "promise" and thread["deadline"] is not None and state.turn_index >= thread["deadline"]:
+            in_view = in_view or _in_view(state, thread["promiser"], visible, protagonist_area)
+        if not in_view:
+            continue
+        if off_route and _closing_points_to(state, thread) == "the goal":
+            continue
+        candidates.append(thread)
+    candidates.sort(key=lambda thread: (sent_at.get(thread["id"], -1), _thread_number(thread["id"])))
+    thread = candidates[0] if candidates else None
+    return None if thread is None else {"kind": "closing", "thread_id": thread["id"], "entity_id": thread["thing"]}
+
+
+def closing_points_to(state: RuntimeState, thread_id: str) -> str:
+    thread = next(thread for thread in _threads(state) if thread["id"] == thread_id)
+    return _closing_points_to(state, thread)
 
 
 def _about(thread: dict, record: PieceRecord, *, carried: bool, sent_earlier: bool) -> bool:
@@ -158,10 +239,10 @@ def _paid(thread: dict, record: PieceRecord, state: RuntimeState) -> bool:
     return thread["target"] in ids or thread["target"] == "goal" and record.objective_changed
 
 
-def apply_thread_effects(
-    state: RuntimeState, record: PieceRecord, earlier: Sequence[PieceRecord] | set[str] = ()
-) -> PieceRecord:
+def apply_thread_effects(state: RuntimeState, record: PieceRecord, sent_ids: set[str] | None = None) -> PieceRecord:
     """Apply one charged piece's thread lifecycle after its world turn completes."""
+    if sent_ids is None:
+        sent_ids = set()
     if record.line_restored or not (
         record.stop is None or record.stop == "warning" and record.warning and record.warning.choice == "continue"
     ):
@@ -175,6 +256,7 @@ def apply_thread_effects(
             continue
         thread = _new_thread(state, addition.role, addition.id, addition.points_to, None, None)
         newly_opened.add(thread["id"])
+        known.add(thread["thing"])
         events.append(_event(thread, "opened"))
     for commitment in record.commitments:
         if commitment.kind != "promise" or not commitment.about:
@@ -183,27 +265,29 @@ def apply_thread_effects(
         deadline = record.turn_after + max(PHASE_BOUNDS[record.freytag_phase].stall, 5)
         thread = _new_thread(state, "promise", thing, thing, commitment.by, deadline)
         newly_opened.add(thread["id"])
+        known.add(thread["thing"])
         events.append(_event(thread, "opened"))
     granted = record.discovery is not None and record.discovery.granted
     about_ids = _about_ids(record)
-    prior_plain = [addition for old in earlier if isinstance(old, PieceRecord) for addition in old.additions]
-    prior_plain = [addition for addition in prior_plain if addition.role not in {"lead", "obstacle"}]
-    prior_plain_ids = {addition.id for addition in prior_plain}
-    prior_plain_ids.update(
+    plain_ids = {
         fact.subject
         for fact in state.facts.asserted
-        if fact.predicate == "invention_role" and fact.subject in about_ids
-    )
+        if fact.predicate == "invention_role" and fact.subject in about_ids and fact.value not in {"lead", "obstacle"}
+    }
     current_additions = {addition.id for addition in record.additions}
-    additions_by_id = {addition.id: addition for addition in prior_plain}
-    for addition_id in prior_plain_ids:
+    for addition_id in plain_ids:
         if addition_id in known or addition_id in current_additions or addition_id not in about_ids:
             continue
-        if not any(fact.predicate == "invention_role" and fact.subject == addition_id for fact in state.facts.asserted):
-            continue
         if not granted:
-            addition = additions_by_id.get(addition_id)
-            thread = _new_thread(state, "plain", addition_id, addition.points_to if addition else None, None, None)
+            target = next(
+                (
+                    fact.value
+                    for fact in state.facts.asserted
+                    if fact.predicate == "invention_points_to" and fact.subject == addition_id
+                ),
+                None,
+            )
+            thread = _new_thread(state, "plain", addition_id, target, None, None)
             newly_opened.add(thread["id"])
             events.append(_event(thread, "pursued_without_result"))
     for thread in _threads(state):
@@ -216,7 +300,7 @@ def apply_thread_effects(
                 events.append(_event(thread, "dangling"))
             continue
         carried = _has_closing_cue(record, thread["id"])
-        sent_earlier = thread["id"] in earlier if isinstance(earlier, set) else _sent_earlier(thread["id"], earlier)
+        sent_earlier = thread["id"] in sent_ids
         about = _about(thread, record, carried=carried, sent_earlier=sent_earlier)
         if carried:
             events.append(_event(thread, "closing_cue_sent"))

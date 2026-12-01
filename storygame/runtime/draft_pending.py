@@ -10,7 +10,7 @@ from storygame.runtime.draft_records import (
     pacing_fields,
     record_update,
 )
-from storygame.runtime.draft_threads import apply_thread_effects
+from storygame.runtime.draft_threads import apply_thread_effects, sent_closing_thread_ids
 from storygame.runtime.draft_types import DraftLineResult
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.engine_text import fixed_article_name, protagonist_name
@@ -142,16 +142,7 @@ def prepare_draft_warning(context, starting, proposal, canonical_event_id, stage
         "knowledge_projection": context.resolver_projection.model_dump(mode="json"),
         "record": record.model_dump(mode="json"),
         "route_remained": route,
-        "sent_closing_thread_ids": [
-            thread_id
-            for thread_id in {
-                cue.thread_id
-                for item in context.earlier
-                if not item.line_restored and item.stop in {None, "piece_failure"}
-                for cue in item.cues
-                if cue.kind == "closing" and cue.thread_id is not None
-            }
-        ],
+        "sent_closing_thread_ids": sent_closing_thread_ids(context.earlier),
     }
     starting.restore_snapshot(starting.snapshot())
     return DraftLineResult(text, (record,))
