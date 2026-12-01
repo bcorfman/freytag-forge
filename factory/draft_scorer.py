@@ -550,7 +550,20 @@ def score_line(
         if match:
             reason = match.group(1).strip()
             if not any(
-                record.repair is not None and record.repair.attempted and reason in record.repair.reasons
+                record.repair is not None
+                and record.repair.attempted
+                and (
+                    reason in record.repair.reasons
+                    or (
+                        reason == "draft_conflict"
+                        and "review_conflict" in record.repair.reasons
+                        and record.review is not None
+                        and any(
+                            conflict.caused_by == "draft" and not conflict.uncertain
+                            for conflict in record.review.conflicts
+                        )
+                    )
+                )
                 for record in records
             ):
                 fail(term, "repair_missing")

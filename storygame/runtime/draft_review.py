@@ -39,6 +39,7 @@ def review_payload(
     facts: list[dict],
     scene: dict,
     additions: list[dict] | None = None,
+    commitments: list[dict] | None = None,
 ) -> dict:
     payload = {
         "instructions": review_instruction_lines(
@@ -63,4 +64,6 @@ def review_payload(
         payload["discovery"] = {"condition": discovery}
     if additions:
         payload["additions"] = additions
+    if commitments:
+        payload["commitments"] = commitments
     return payload

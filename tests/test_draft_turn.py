@@ -665,31 +665,6 @@ def test_t01_end_to_end_scores_and_publishes():
     assert not score.failed and not score.unscored
 
 
-@pytest.mark.parametrize(
-    ("field", "step", "code"),
-    [
-        ("commitments", 7, "commitments_not_built"),
-    ],
-)
-def test_unbuilt_reply_fields_fail_without_mutating(field, step, code):
-    state = state_for()
-    before = payload(state)
-    values = {
-        "clarify": ["x", "y"],
-        "additions": [{"ref": "new1", "name": "x", "kind": "thing", "parent": "back door", "description": "x"}],
-        "changes": [{"op": "state", "thing": "back door", "by": "Kristin", "value": "open"}],
-        "commitments": [{"kind": "relationship", "by": "Kristin", "about": ["back door"], "text": "x"}],
-    }
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(**{field: values[field]})}])
-    result = run_draft_line(state, "Examine the back door.", fake, repair_used=True)
-    assert result.published == result.records[0].text
-    assert result.records[0].stop == "piece_failure"
-    assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
-        {"step": step, "code": code, "fields": [field]}
-    ]
-    assert payload(state) == before
-
-
 def test_bad_json_reply_is_not_accepted():
     state = state_for()
     before = payload(state)
