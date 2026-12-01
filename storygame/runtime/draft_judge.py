@@ -50,9 +50,10 @@ def judge_draft(
     *,
     earlier: Sequence[PieceRecord] = (),
     draft_calls: list[dict[str, object]] | None = None,
+    other_dropped: bool = False,
 ) -> DraftLineResult | PendingReview:
     """Judge one already-obtained draft reply and prepare any review."""
-    context = _build_context(prepared, raw, earlier, draft_calls)
+    context = _build_context(prepared, raw, earlier, draft_calls, other_dropped)
     if isinstance(context, DraftLineResult):
         return context
     if context.reveal_id is None and context.review_request is None:
@@ -73,7 +74,7 @@ def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
     return _commit(context)
 
 
-def _build_context(prepared, raw, earlier, draft_calls):
+def _build_context(prepared, raw, earlier, draft_calls, other_dropped):
     starting = deepcopy(prepared.state)
     base = deepcopy(prepared.base)
     engine = RuntimeEngine(starting, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
@@ -84,7 +85,7 @@ def _build_context(prepared, raw, earlier, draft_calls):
     except ReplyRefused as error:
         return _parse_failure(base, raw, error)
     parsed = _json_reply(reply, raw)
-    stopped = _early_stop(prepared, starting, base, raw, parsed, reply)
+    stopped = _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped)
     if stopped is not None:
         return stopped
     additions = apply_additions(
@@ -104,7 +105,7 @@ def _build_context(prepared, raw, earlier, draft_calls):
             usable=True,
         )
         return DraftLineResult("", (record,))
-    changes = _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions)
+    changes = _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions, other_dropped)
     if isinstance(changes, DraftLineResult):
         return changes
     additions = validate_placements(starting, reply.additions, additions)
@@ -173,7 +174,7 @@ def _parse_failure(base, raw, error):
     return DraftLineResult("", (record,))
 
 
-def _early_stop(prepared, starting, base, raw, parsed, reply):
+def _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped=False):
     if reply.clarify:
         options, unavailable = [], []
         for index, name in enumerate(reply.clarify):
@@ -212,7 +213,7 @@ def _early_stop(prepared, starting, base, raw, parsed, reply):
             base,
             starting,
             tuple((actor, tuple(things)) for actor, things in grouped),
-            fixed_other_dropped(starting, reply, {thing for thing, _actor in candidates}),
+            other_dropped or fixed_other_dropped(starting, reply, {thing for thing, _actor in candidates}),
             raw,
             parsed,
             reply.prose,
@@ -221,7 +222,7 @@ def _early_stop(prepared, starting, base, raw, parsed, reply):
     return None
 
 
-def _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions):
+def _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions, other_dropped=False):
     fixed_set = fixed_ids(starting)
     before_changes = deepcopy(starting)
     result = apply_changes(
@@ -251,7 +252,7 @@ def _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions
             base,
             before_changes,
             ((result.fixed_actor, (result.fixed_thing,)),),
-            fixed_other_dropped(before_changes, reply, {result.fixed_thing}),
+            other_dropped or fixed_other_dropped(before_changes, reply, {result.fixed_thing}),
             raw,
             parsed,
             reply.prose,
@@ -330,7 +331,7 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
     ]
     return DraftRequest(
         "review",
-        1,
+        prepared.request.piece,
         review_payload(
             command=prepared.piece,
             draft=reply.prose,
