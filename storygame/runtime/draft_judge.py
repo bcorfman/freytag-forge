@@ -13,6 +13,7 @@ from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_checks import review_reasons, warning_needed
 from storygame.runtime.draft_commitments import apply_commitments
 from storygame.runtime.draft_detour import apply_offer, end_checks
+from storygame.runtime.draft_guarded_words import allowed_guarded_word_mentions
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pending import prepare_draft_warning
 from storygame.runtime.draft_record import PieceRecord
@@ -305,7 +306,14 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             )
             return DraftLineResult("", (record,))
     try:
-        proposal, projection = _validated_proposal(starting, reply, engine, reveal_id, delivery_text)
+        proposal, projection = _validated_proposal(
+            starting,
+            reply,
+            engine,
+            reveal_id,
+            delivery_text,
+            prepared.request.payload["command"],
+        )
     except ProposalValidationError as error:
         record = finish_refusal(
             base,
@@ -322,7 +330,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
     return proposal, reveal_id, delivery_text, projection, discovery, review, reasons
 
 
-def _validated_proposal(starting, reply, engine, reveal_id, delivery_text):
+def _validated_proposal(starting, reply, engine, reveal_id, delivery_text, command):
     segments = [NarrationSegment(kind="narration", text=reply.prose)]
     projection = engine.last_projection
     if reveal_id is not None:
@@ -340,7 +348,16 @@ def _validated_proposal(starting, reply, engine, reveal_id, delivery_text):
     engine.validator.validate_effects(starting, proposal)
     candidate = deepcopy(starting)
     candidate.apply_proposal(proposal, apply_world=False)
-    engine.narration_validator.validate(starting, candidate, proposal, engine.projector, "")
+    own_mentions = allowed_guarded_word_mentions(command, reply.additions, starting.package.knowledge_indexes)
+    segment_mentions = (own_mentions,) + ((),) * (len(proposal.segments) - 1)
+    engine.narration_validator.validate(
+        starting,
+        candidate,
+        proposal,
+        engine.projector,
+        "",
+        segment_mentions,
+    )
     return proposal, projection
 
 

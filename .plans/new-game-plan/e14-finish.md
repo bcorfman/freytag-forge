@@ -22,10 +22,30 @@ it had copied the engine's stall counter. Round 80c added B08's quiet-count and 
 quiet-count comparison removed, all 716 draft and acceptance tests had still passed. Checks: full suite
 6253 passed, 26 skipped; ruff clean; no new test takes over 10 seconds.
 
-## T04: option 1 approved
+## T04: built
 
 Owner, 2026-12-01: option 1. Change only the new turn, and only when the player typed the word and the
-reply creates that separate object; test for leaks. The findings that led there:
+reply creates that separate object; test for leaks.
+
+**Built, 2026-12-01** (`draft_guarded_words.py`; round 81 passed first try, **97k** against 60 to 180k).
+The locked word is never switched off. Only phrases made from the new object's own name pass, such as
+"blank card", and only in that reply's prose. A name needs a word that could not mean the story thing
+("card", "memory card" and "hidden card" get nothing), possessive names get nothing, and characters and
+places get nothing. Both the one-command check and the whole-line check use it. The other leak checks
+and today's game are unchanged. `dependency_not_met_by` is built. The worker's four tests were thin, so
+the file now holds Claude's 31 acceptance tests. Also fixed in the Ringer check: `ruff a && ruff b`
+under `set -e` did not fail it. Full suite 6285 passed, 26 skipped; ruff clean; the new tests take
+under 5 seconds together. All 32 good cases and all 16 bad examples now score as expected.
+
+**Limits:**
+
+- **Leak left in the creating reply:** "Michelle hid a blank card under the bench." is accepted. The
+  rule checks the words, not which card the sentence means.
+- **Later turns are still refused.** With the card taped, "Take the blank memory card." fails when the
+  reply names it. So does a later command in the same typed line. Waiting for the owner.
+- The full name "blank memory card" in prose is refused by another check, because it holds "memory card".
+
+The findings that led there:
 
 T04: "Tape a blank memory card under the workstation." The first reply tries to create Michelle's
 hidden card and is refused. The repair reply says "Kristin tapes a blank card under the desk." The
@@ -43,7 +63,7 @@ that play goes on with no set goal. Not designed or built; due before step 5. Ch
 after the memory card was destroyed in 1A and the player continued, 80 more turns never left 1A and
 never ended the story.
 
-## Request trim: measured, not built
+## Request trim: closed with no change
 
 2026-12-01, offline. Over step 3 each scene-start request grew by 3 lines and about 1,420 bytes
 (23 to 29%).
@@ -57,5 +77,17 @@ never ended the story.
   instruction without removing it, and a new describing key might be copied back as a field, which the
   game refuses. Only a model run could tell.
 
-**Claude's recommendation:** change nothing and close the item. The growth is mostly the cost of
-invention.
+Owner, 2026-12-01: close it with no change **as long as there is room in the prompt and performance
+is the same**. Checked the same day:
+
+- **Room, at scene starts:** 9 starts of the first story are 5,055 to 5,988 bytes (3,654 to 4,587
+  before step 3), as compact JSON; no code sends the new request to a model yet. No size limit is set
+  for it. The Worker accepts 256 KB. The 6,500-character limit is for today's narrator prompt.
+- **Room, as inventions pile up:** each invented thing in view adds about 130 bytes (60-character
+  description) to 370 bytes (300). Four in the 1A kitchen make 6,684 to 7,884 bytes; twelve make
+  7,740 to 10,860. This is invented world data, not the step 3 instruction text.
+- **Performance:** building the request takes about 21 ms, up from 15. Model speed and reply quality
+  are **not measured**: no paid run is approved. Today's game does not use this request.
+
+Reopen if the first paid run shows the new turn too slow (the G8 latency bar in
+[evaluation](../outcome-prototype/evaluation.md)) or its replies worse.

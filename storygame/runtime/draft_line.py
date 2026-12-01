@@ -7,6 +7,7 @@ from copy import deepcopy
 
 from storygame.runtime.command_split import split_command
 from storygame.runtime.contracts import ResolvedTurnProposal
+from storygame.runtime.draft_guarded_words import allowed_guarded_word_mentions
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import record_update
 from storygame.runtime.draft_types import DraftLineResult
@@ -66,9 +67,18 @@ def composed_line_rejected(state: RuntimeState, records: Sequence[PieceRecord]) 
             if record.outcome == "committed" and record.draft_prose
         )
     )
+    allowed_mentions = tuple(
+        allowed_guarded_word_mentions(
+            record.command,
+            (item for item in (record.parsed_reply or {}).get("additions", ()) if isinstance(item, dict)),
+            state.package.knowledge_indexes,
+        )
+        for record in records
+        if record.outcome == "committed" and record.draft_prose
+    )
     engine = RuntimeEngine(state, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
     try:
-        engine.narration_validator.validate(state, state, proposal, engine.projector, "")
+        engine.narration_validator.validate(state, state, proposal, engine.projector, "", allowed_mentions)
     except ProposalValidationError:
         return True
     return False
