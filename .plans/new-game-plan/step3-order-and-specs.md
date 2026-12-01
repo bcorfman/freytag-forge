@@ -266,3 +266,7 @@ already has, so saves do not change; today's reference code gained one public fu
 first change only) and 70b (passed on attempt 1): **296k.** E8 so far 476k of 400 to 800k. Full run:
 6311 passed.
 
+**E8 done, 2026-12-01.** E8c added the scorer's line terms (round 71, passed on attempt 2: **116k**).
+All nine multi-command cases score a clean pass, so E9 is now fully proven too (T23 and T28 were
+waiting on E8). **E8 total: 592k** against 400 to 800k.
+
