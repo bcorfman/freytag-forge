@@ -209,7 +209,6 @@ capped in the climax like any scene; only new places are barred there
 **E6b done, 2026-11-30:** invented people and groups, two per scene, always reviewed; reviews now work
 without a discovery. Round 63 passed on attempt 2: **125k** (E6 so far 348k). Full run: 6274 passed.
 One change not asked for was kept: after two unusable reviews the record now says why the piece failed.
-**For E7:** the list of reasons for review is built in four places; make it one function.
 
 **E6c done, 2026-11-30:** the request tells the model how to invent: two lines every turn, a third only
 when the scene can take no new person, and the field rules in the reply format
@@ -225,4 +224,7 @@ that is out of reach. Kr can walk in, back, and in again after save and load. Th
 the list of review reasons are now one function. Round 65 passed on attempt 2: **169k** against 150 to
 300k. Full run: 6282 passed, 34 skipped, 4 expected failures. **Group 3 changes only the new turn:**
 nothing outside it imports it.
+
+**Group 3 merged, 2026-12-01:** [PR #856](https://github.com/bcorfman/freytag-forge/pull/856),
+`f97260b2`.
 
