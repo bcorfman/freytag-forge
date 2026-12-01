@@ -116,20 +116,10 @@ def test_a_rejected_finished_line_is_never_published(monkeypatch: pytest.MonkeyP
     state = _state(case)
     before = state.model_dump(mode="json")
 
-    def reject_composed_call(
-        validator, state_before, state_after, proposal, projector, player_input, allowed_guarded_mentions=()
-    ):
+    def reject_composed_call(validator, state_before, state_after, proposal, projector, player_input):
         if state_before is state_after:
             raise ProposalValidationError("composed check rejected")
-        return original(
-            validator,
-            state_before,
-            state_after,
-            proposal,
-            projector,
-            player_input,
-            allowed_guarded_mentions,
-        )
+        return original(validator, state_before, state_after, proposal, projector, player_input)
 
     from storygame.runtime.narration_safety import NarrationSafetyValidator
 

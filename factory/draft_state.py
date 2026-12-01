@@ -11,7 +11,6 @@ from storygame.runtime.draft_cues import cue_sent
 from storygame.runtime.draft_history import records_from_log
 from storygame.runtime.draft_pacing import quiet_count, stall_count
 from storygame.runtime.draft_threads import sent_closing_thread_ids
-from storygame.runtime.knowledge import knowledge_guards_for
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.models import StoryPackage
@@ -25,7 +24,6 @@ _RESTORED = re.compile(r"^restored\((line|piece)\)$")
 _SAVE_LOAD = re.compile(r"^after_save_load\((same_state|same_pending)\)$")
 _DESCRIPTION = re.compile(r"^description\(([^()]+)\)$")
 _ROLE = re.compile(r"^role\(([^(),]+),\s*([^()]+)\)$")
-_DEPENDENCY_NOT_MET = re.compile(r"^dependency_not_met_by\(([^()]+)\)$")
 UNSCORED = "__unscored__"
 
 
@@ -49,8 +47,6 @@ def score_state_term(
     worlds = {key: world_for(package, state.facts) for key, state in loaded.items()}
     if kind == "nothing_changed":
         return True, None if _json(snapshots["line"]) == _json(snapshots["after"]) else "state_differs"
-    if kind == "dependency_not_met_by":
-        return _score_dependency_not_met_by(args[0], loaded["line"], loaded["after"])
     if kind in {"restored", "on_go_back: equals"}:
         expected_key = "line" if kind == "restored" and args[0] == "line" else next(iter(required - {"after"}))
         if _json(snapshots[expected_key]) != _json(snapshots["after"]):
@@ -105,9 +101,6 @@ def _parse_term(
         if term in {"no_new_entity", "nothing_changed"}:
             required.add("line")
         return term, (), False, required
-    match = _DEPENDENCY_NOT_MET.fullmatch(term)
-    if match:
-        return "dependency_not_met_by", (match.group(1).strip(),), False, {"line", "after"}
     match = _CREATED.fullmatch(term)
     if match:
         return "created", tuple(part.strip() for part in match.groups()), False, {"line", "after"}
@@ -142,36 +135,6 @@ def _parse_term(
         args = ("fun",) if ", all fields and fun state" in body else ()
         return "on_go_back: equals", args, False, {"after", _piece_key(snapshots)}
     return None
-
-
-def _score_dependency_not_met_by(name: str, line: RuntimeState, after: RuntimeState) -> tuple[bool, str | None]:
-    line_world = world_for(line.package, line.facts)
-    after_world = world_for(after.package, after.facts)
-    line_ids = _ids(line_world)
-    new_ids = _ids(after_world) - line_ids
-    matching_new = new_ids & _matching_ids(after_world, name)
-    if len(matching_new) != 1:
-        return True, "not_a_new_thing"
-
-    package_fact_ids = set(after.package.fact_ids)
-    line_true = knowledge_guards_for(line).true_fact_ids
-    after_true = knowledge_guards_for(after).true_fact_ids
-    if (after_true - line_true) & package_fact_ids:
-        return True, "dependency_met"
-
-    line_guards = knowledge_guards_for(line)
-    after_guards = knowledge_guards_for(after)
-    if after_guards.earned_ids - line_guards.earned_ids:
-        return True, "dependency_met"
-    line_narrated = {fact.subject for fact in line.facts.matching("knowledge_narrated") if fact.value == "true"}
-    after_narrated = {fact.subject for fact in after.facts.matching("knowledge_narrated") if fact.value == "true"}
-    if after_narrated - line_narrated:
-        return True, "dependency_met"
-
-    for _term, guard_ids in after.package.knowledge_indexes.disclosure_guards.items():
-        if line_guards.disclosure_locked(guard_ids) and not after_guards.disclosure_locked(guard_ids):
-            return True, "dependency_met"
-    return True, None
 
 
 def _piece_key(snapshots: Mapping[str, str] | None) -> str:
