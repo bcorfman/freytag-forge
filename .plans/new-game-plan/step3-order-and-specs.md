@@ -28,6 +28,7 @@ that is inside its estimate. Rung rules are in [tdd.md](../outcome-prototype/tdd
 | 13 | E11 | Threads and promises | E6 | 250 to 500k |
 | 14 | E12 | Fun state restored | E8, E11 | 150 to 300k |
 | 15 | E13 | One detour; its reply fields are written first | E6, E7, E11, W7 | 300 to 600k |
+| 16 | SD-b (before step 4) | The drawer's two-value state, the second story's copy, and whether the "rest of the files" clue waits for the first read | | not estimated; outside the total |
 | | **Total** | | | **about 3.0 to 6.0 million** |
 
 TR3 was assigned to step 3 by [travel.md](../outcome-prototype/travel.md#5-rungs-order-and-estimate) but
@@ -156,17 +157,29 @@ tests catching nine broken versions: **108k** against 150 to 300k.
 120 to 280k for the two. A connection works only from the older place to the made one, so it never opens
 an authored place. Import also checks that stored connections are sound.
 
-**S1 and SD done, 2026-11-30:** the protected list (nothing reads it until E7), the three conditions,
+**S1 done and SD partly done, 2026-11-30:** the protected list (nothing reads it until E7), the three conditions,
 and the patrol limit on the officers' research question. Rounds 61 (failed: one old test, and more old
 setup changed than needed; 199k) and 61b (passed on attempt 1; 46k): **245k** against 120 to 270k.
 Today's game changes: it reads the three conditions, and the officers' research question can no longer
 come up while no officer is inside. Six old tests now set that up. Full run: 6253 passed, 34 skipped, 4
 expected failures; Worldkeeper 335.
 
-**Moved to before step 4** (both are story data for the paid comparison, not needed by step 3):
+**Moved to before step 4.** The owner had chosen to write the clue data now, so this changes that
+choice for two items. Both are story data for the paid comparison; step 3 does not need them.
 
 | Item | Why it moved |
 |---|---|
 | The drawer's two-value state, set by the gap fact | Tried offline: today's storyteller would be told the drawer is "flush" from the start, and 26 tests fail, some on saved copies of its exact prompts |
 | The second story's copy with conditions and placements | Only the comparison uses it |
+
+**Today's game, before and after** (offline, with the live game's storyteller class, 81 commands in
+four states, and 6 more with the laptop in reach): with an officer inside, every command plays the same.
+With none inside, the officers' research clue no longer comes up (6 commands about listening to them),
+and the next clue takes its place in the short list. Reading the memory card picks the same clue as
+before. The matching model is now asked the three new condition sentences; how it judges them is
+untested (it would need a paid run).
+
+**Seen, older than this change:** with the card recovered but unread and the laptop in reach, "Read the
+files on my laptop." delivers the "rest of the files" clue before the first read. Whether that clue
+should also wait for the first read is a story-data question to settle before step 4.
 
