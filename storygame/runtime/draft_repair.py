@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
 
+from storygame.runtime.draft_cues import cue_sent
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.engine_text import protagonist_name
@@ -59,7 +60,8 @@ _REASONS = {
     "bad_description": "Give each new thing a short description.",
     "place_shut": "The place for the new thing stays shut.",
     "fixed_thing_moved": "A new thing marked fixed cannot be moved.",
-    "commitments_not_built": "Leave commitments as an empty list.",
+    "commitment_actor_invalid": "Only a person or a group can make a promise or hold a relationship.",
+    "commitment_refused": "That promise or relationship is not possible.",
     "discovery_not_eligible": "That discovery cannot be earned after these changes.",
     "discovery_denied": "The listed discovery was not earned.",
     "discovery_denied_before": "The listed discovery was not earned.",
@@ -84,11 +86,13 @@ def reason_for(step: int, code: str) -> str:
 def _sent_goal_ids(records, scene: str) -> set[str]:
     used = set()
     for record in records:
-        if record.scene != scene or record.line_restored:
+        if record.scene != scene:
             continue
-        if record.stop is not None and record.stop != "piece_failure":
-            continue
-        used.update(cue.entity_id for cue in record.cues if cue.kind == "goal" and cue.entity_id is not None)
+        used.update(
+            cue.entity_id
+            for cue in record.cues
+            if cue.kind == "goal" and cue.entity_id is not None and cue_sent(record, "goal")
+        )
     return used
 
 

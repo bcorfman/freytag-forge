@@ -773,6 +773,11 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         entity = self.schema.entities.get(entity_id)
         return bool(entity and entity.fixed)
 
+    def is_fixed(self, entity_id) -> bool:
+        """Return whether a declared or created entity is fixed."""
+        entity = self._entity(entity_id)
+        return bool(entity and entity.fixed)
+
     def is_declared_a(self, entity_id, kind) -> bool:
         """Return whether a declared entity is of a kind or its ancestor."""
         entity = self.schema.entities.get(entity_id)

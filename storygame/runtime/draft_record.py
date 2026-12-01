@@ -81,7 +81,16 @@ class _Cue(_RecordModel):
 
 class _ThreadEvent(_RecordModel):
     thread_id: str
-    event: Literal["opened", "pursued_without_result", "closing_cue_sent", "paid_off", "closed_empty", "dangling"]
+    event: Literal[
+        "opened",
+        "pursued_without_result",
+        "closing_cue_sent",
+        "paid_off",
+        "closed_empty",
+        "dangling",
+        "lapsed",
+    ]
+    thing: str | None = Field(default=None, exclude_if=lambda value: value is None)
     promiser: str | None = None
     deadline_turn: int | None = None
 
@@ -128,6 +137,12 @@ class _ModelCall(_RecordModel):
     input_tokens: int = Field(ge=0)
     output_tokens: int = Field(ge=0)
     latency_ms: int = Field(ge=0)
+
+
+class _Detour(_RecordModel):
+    id: str | None
+    event: Literal["offered", "refused", "started", "won", "left", "out_of_time", "returned"]
+    code: str | None
 
 
 class PieceRecord(_RecordModel):
@@ -190,6 +205,7 @@ class PieceRecord(_RecordModel):
     fallback: bool = False
     warning: _Warning | None = None
     off_route: bool = False
+    detour: _Detour | None = Field(default=None, exclude_if=lambda value: value is None)
     deliveries: list[str] = []
     repeated_delivery: bool = False
     witnesses: dict[str, list[str]] = {}

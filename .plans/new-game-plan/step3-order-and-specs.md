@@ -281,3 +281,81 @@ field that today's engine reads; that is safe only while one engine runs a sessi
 **For E11:** a harmful act the player chose to continue is not yet something the remembered detail can
 bring back ([fun.md section 8](../outcome-prototype/fun.md#8-warnings-that-do-not-break-the-spell)).
 
+**Group 4 merged, 2026-12-01:** [PR #857](https://github.com/bcorfman/freytag-forge/pull/857),
+`f8ecfc66`.
+
+**E11a done, 2026-12-01:** promises and relationships are reviewed and stored, all or none. Round 72
+(passed on attempt 2): **225k.** Review found no fault. T10 scores a clean pass. One new instruction
+line, always sent: "List every lasting promise or relationship in the commitments field.", with its
+reply-format part. It is untested on a model. Full run: 6325 passed.
+
+**E11 split** ([rulings](../outcome-prototype/contract.md#e11-rulings)): E11b thread state and events,
+E11c the closing cue, E11d the open-threads and remembered request parts.
+
+**For E12:** pursuit counts and cue history come from the turn records the caller passes in. Thread
+facts survive save and load; the counts do not unless the records are saved too. E12 must save the
+records or move the counts into facts.
+
+**E11b done, 2026-12-01:** threads open, are pursued, pay off, close, lapse and survive go back and
+save and load; T08, T09 and T10 score clean passes. Rounds 73 (passed on attempt 2; **review found
+five faults the check missed:** a second promise about a thing opened nothing, a deadline could be 4
+turns, plain things depended on old turn records, a last-turn thread was never marked left open, and a
+held warning saved every earlier turn record) and 73b (passed on attempt 1): **275k.** E11 so far
+500k against 250 to 500k, with E11c and E11d left.
+
+**E11c done, 2026-12-01:** a thread pursued twice, or a promise past its deadline, gets the closing
+line on a command's last piece while the thing is in view. Rounds 74 (failed: **review found** a
+second thread for one promise and a needless wrapper; the check's own complaint was a renamed test)
+and 74b (check passed after generating the missing test-timing entry): **270k.** No new instruction
+text beyond the closing line already worded in E10b. Kr is always in view, so Kr's own promises are
+cued at their deadline unless a story beat holds the cue; only another person's promise is likely to
+lapse. Full run: all pass. E11 so far 770k against 250 to 500k, with E11d left.
+
+**E11d and E11 done, 2026-12-01:** the request lists up to three threads in view and, on a scene's
+first turn, one earlier thing or promise, with the line "Use the remembered detail only when it fits."
+(untested on a model). The world model gained one public lookup of a commitment. Round 75 (passed on
+attempt 1): **106k.** **E11 total: 876k** against 250 to 500k (stop limit 1.5M).
+
+**Not built:** [fun.md section 6](../outcome-prototype/fun.md#6-remembering-made-visible)'s second
+choice, a past player choice from a ledger the scene reads. No such ledger exists, so a harmful act
+the player chose to continue cannot come back this way.
+
+**E12 done, 2026-12-01:** a go back, a lost line and a save and load return the counts, threads and cue
+history. The turn records are now in the game's own save (`draft_log`, left out when empty; about
+1.7 KB a turn, without raw replies and private draft text). `state.py`, today's file, gained that one
+field; the nine scene-start saves and scene-start snapshots are unchanged. T20 scores a clean pass.
+**Faults found:** a closing cue on a warned turn the player continued never counted as sent (from
+E11b), and an undone turn's record still fed the goal-cue, pressure and hint counters (from E7).
+Round 76 (E12a, passed on attempt 1: 98k) and rounds 77 and 77b (E12b: 173k; 77b strengthened a weak
+saved test). **E12 total: 271k** against 150 to 300k.
+
+**E13a done, 2026-12-01:** off route, the model may propose one detour; the engine checks it, starts it
+as story facts and says it in one plain sentence. Also fixed (from E7): the turn that leaves the route
+now records that fact, and the "can no longer finish" sentence is said once. The world model gained
+`is_fixed`. Rounds 78 (review found the warned-offer, repeated-sentence, second offer rule and split
+rules faults) and 78b (check passed after two saved tests were corrected by hand): **328k.**
+Three new instruction lines, sent only with an offer, untested on a model.
+
+**E13b and E13 done, 2026-12-01:** a detour ends won, left, out of time (the stake is destroyed, unless
+it has since become needed or protected) or because the planned route is open again. **Review found
+what the checks missed:** every ordinary turn could take the story off its route with no warning;
+leaving rewrote the detour's scene; winning on a return dropped a sentence; another thing was
+suggested when the detour's own were out of view; and the saved tests never played a turn. Rounds 79
+(215k), 79b (160k) and 79c (84k). **E13 total: 787k** against 300 to 600k (stop limit 1.8M). The
+Opus designer used about 197k Claude tokens, not counted in Codex totals.
+
+**Step 3 is built.** Codex: RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD
+245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k: **about 5.63 million**
+against 3.0 to 6.0 million. No task passed 3x its top estimate.
+
+**Request growth over step 3**, measured offline on 27 scene-start requests against `892fe523`
+(before step 3): **3 more instruction lines on each** (13 to 22 lines now becomes 16 to 25, depending
+on the scene and command; the lowest was 12, now 15) and **about 1,420 more bytes** (23 to 29%), about
+1,240 of them in the reply format (the additions and commitments parts). Trim candidates, none
+reworded because no paid run is approved to test it: "List each one you add in the additions field.",
+"List every lasting promise or relationship in the commitments field.", the place line and those two
+format parts.
+
+**E14 is not complete:** of the 16 [bad examples](../../tests/fixtures/draft_turn/scorer-bad-examples.json),
+B05, B08, B10, B13 and B15 have no scorer test. It was not a step 3 item.
+

@@ -20,6 +20,10 @@ class DraftRequest:
     payload: Mapping
     handles: Mapping[str, str] = field(default_factory=dict)
 
+    @property
+    def detour_offered(self) -> bool:
+        return "detour" in self.payload["reply_format"]
+
 
 @dataclass(frozen=True)
 class DraftLineResult:
@@ -52,6 +56,7 @@ class DraftContext:
     engine: object
     change_result: object
     addition_result: object
+    commitment_result: object
     proposal: object
     reveal_id: str | None
     delivery_text: str | None

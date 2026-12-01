@@ -45,6 +45,8 @@ def review_reasons(
         reasons.append("dependency_touched")
     if protected_touched:
         reasons.append("protected_touched")
+    if reply.commitments:
+        reasons.append("new_commitment")
     return reasons
 
 

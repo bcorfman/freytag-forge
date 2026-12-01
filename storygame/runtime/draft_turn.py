@@ -8,7 +8,9 @@ from copy import deepcopy
 
 from storygame.runtime import draft_line
 from storygame.runtime.draft_cue_wiring import build_draft_cue
+from storygame.runtime.draft_detour import active_detour
 from storygame.runtime.draft_fallback import fallback_line
+from storygame.runtime.draft_history import append_records, records_from_log
 from storygame.runtime.draft_judge import finish_review, judge_draft
 from storygame.runtime.draft_near_miss import near_miss_entity, near_miss_lines
 from storygame.runtime.draft_pacing import SceneBaseline, quiet_count, stall_count
@@ -20,9 +22,11 @@ from storygame.runtime.draft_records import (
     record_update,
     refusal,
 )
+from storygame.runtime.draft_remembered import remembered_detail
 from storygame.runtime.draft_repair import MAX_LINE_CALLS, repair_payload
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
+from storygame.runtime.draft_threads import failed_thread_events
 from storygame.runtime.draft_types import (
     DraftLineResult,
     DraftRequest,
@@ -127,6 +131,7 @@ def _prepare_piece(
             earlier=earlier,
             line_index=line_index,
             answered=answered,
+            allow_detour=include_cue,
         ),
         handles=handles,
     )
@@ -150,7 +155,14 @@ def _prepare_piece(
     base["piece_index"] = piece_index
     base["_fallback_state"] = state
     base["offered"] = dict(handles)
+    if request.detour_offered:
+        base["detour"] = {"id": None, "event": "offered", "code": None}
+    if active_detour(setup_state):
+        base["branch_id"] = "d1"
     base["cues"] = [cue] if cue is not None else []
+    _remembered, remembered_id = remembered_detail(setup_state, earlier)
+    if remembered_id is not None:
+        base["cues"].append({"kind": "remembered", "entity_id": remembered_id})
     return PreparedPiece(
         piece=piece,
         state=setup_state,
@@ -202,7 +214,11 @@ def _transport_result(prepared: PreparedPiece) -> DraftLineResult:
 
 def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
     raw = pending.context.raw
-    reply = parse_draft_reply(raw, opportunity_handles=pending.context.prepared.request.handles)
+    reply = parse_draft_reply(
+        raw,
+        opportunity_handles=pending.context.prepared.request.handles,
+        detour_offered=pending.context.prepared.request.detour_offered,
+    )
     context = pending.context
     record = finish_refusal(
         deepcopy(pending.context.prepared.base),
@@ -292,11 +308,15 @@ def run_draft_line(
     line: str,
     model: Callable[[DraftRequest], str],
     *,
-    earlier: Sequence[PieceRecord] = (),
-    line_index: int = 1,
+    earlier: Sequence[PieceRecord] | None = None,
+    line_index: int | None = None,
     repair_used: bool = False,
     calls_used: int = 0,
 ) -> DraftLineResult:
+    if earlier is None:
+        earlier = records_from_log(state.draft_log)
+    if line_index is None:
+        line_index = max((record.line_index for record in earlier), default=0) + 1
     pending = state.pending_reference_question
     answered = _current_answer(state, pending, line)
     pieces = (pending.original_command,) if answered is not None else draft_line.pieces_for_line(state, line)
@@ -323,6 +343,12 @@ def run_draft_line(
             answered_entity_id=answered[0] if answered is not None else None,
             answered=answered[1] if answered is not None else None,
         )
+        if result.records and result.records[-1].stop == "piece_failure":
+            result = DraftLineResult(
+                result.published,
+                tuple(failed_thread_events(working, item, (*earlier, *records)) for item in result.records),
+                question=result.question,
+            )
         record = result.records[-1]
         question_options = result.question
         records.extend(result.records)
@@ -334,6 +360,7 @@ def run_draft_line(
             break
     if draft_line.composed_line_rejected(working, records):
         return DraftLineResult("", draft_line.restore_line_records(records, "composed_rejected"))
+    working.draft_log = append_records(working.draft_log, records)
     question = (
         PendingReferenceQuestion(
             original_command=records[-1].command,
@@ -349,6 +376,7 @@ def run_draft_line(
     if any(record.outcome == "committed" for record in records):
         draft_line.publish_state(state, working)
     else:
+        state.draft_log = append_records(state.draft_log, records)
         if working.pending_draft is not None:
             draft_line.publish_state(state, working, pending_only=True)
         state.pending_reference_question = question
@@ -565,7 +593,11 @@ def _repeated_denied_discovery(record, raw, request, cue):
     if record.discovery is None or "discovery_denied" not in {item.code for item in record.refusals}:
         return None
     try:
-        parsed = parse_draft_reply(raw, opportunity_handles=request.handles)
+        parsed = parse_draft_reply(
+            raw,
+            opportunity_handles=request.handles,
+            detour_offered=request.detour_offered,
+        )
     except ReplyRefused:
         return None
     if parsed.discovery != record.discovery.requested:
