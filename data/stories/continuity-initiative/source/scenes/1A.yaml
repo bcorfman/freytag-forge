@@ -705,6 +705,7 @@ reveals:
       when:
         michelle_warning_known: true
       text: Kristin turns up the truck radio. The emergency statement ends, and a few minutes later it begins again. She times two passes on her watch. It is the same ninety seconds, word for word, down to the same breath before the last line. This is a recording on a loop, not a live voice. Michelle was right not to trust it.
+      earn_when: listens to the emergency broadcast on the truck radio long enough to catch it repeating
 - id: sl_1a_i
   storylet_id: SL-1A-I
   title: The Neighbor at the Fence
@@ -1331,7 +1332,9 @@ reveals:
       repeatable: false
       when:
         michelle_warning_known: true
+        patrol_in_house: true
       text: The officers ask about Michelle's research and what she found. Officer Reyes studies the lake photograph on the refrigerator a moment too long before he asks about her research. This is not a normal welfare check.
+      earn_when: watches or listens while the officers ask about Michelle's research
     r2:
       realization_id: SL-1A-C-R2
       intent: Notice the gate marker after the patrol leaves, establishing a concrete return threat and a reason to move on.
@@ -1511,6 +1514,7 @@ reveals:
       when:
         memory_card_recovered: true
       text: The rest of the files on Michelle's memory card hold her research. They name the exchange point where she traded information.
+      earn_when: reads the rest of the files on the memory card
 bridge:
 - id: bridge_1a_actionable_lead
   kind: bridge
