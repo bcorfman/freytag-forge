@@ -1,0 +1,69 @@
+"""Shared contracts for the draft-turn transaction."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
+
+from storygame.runtime.draft_record import PieceRecord
+from storygame.runtime.draft_reply import DraftReply
+
+
+class DraftTransportError(Exception):
+    """The model call failed due to transport, quota, or timeout."""
+
+
+@dataclass(frozen=True)
+class DraftRequest:
+    kind: str
+    piece: int
+    payload: Mapping
+    handles: Mapping[str, str] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class DraftLineResult:
+    published: str
+    records: tuple[PieceRecord, ...]
+
+
+@dataclass(frozen=True)
+class PreparedPiece:
+    piece: str
+    state: object
+    before: object
+    base: dict
+    request: DraftRequest
+    projection: object
+    source_state: object
+
+
+@dataclass
+class DraftContext:
+    prepared: PreparedPiece
+    raw: str
+    reply: DraftReply
+    parsed: dict
+    starting: object
+    before: object
+    base: dict
+    source_state: object
+    engine: object
+    change_result: object
+    proposal: object
+    reveal_id: str | None
+    delivery_text: str | None
+    resolver_projection: object
+    discovery: dict | None
+    review_request: DraftRequest | None
+    review: dict | None
+    draft_calls: list[dict[str, object]]
+    earlier: Sequence[PieceRecord]
+    review_raw: str | None = None
+
+
+@dataclass(frozen=True)
+class PendingReview:
+    context: DraftContext
+    request: DraftRequest
+    transport_result: PieceRecord
