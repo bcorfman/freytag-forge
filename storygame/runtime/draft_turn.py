@@ -186,6 +186,9 @@ def _transport_result(prepared: PreparedPiece) -> DraftLineResult:
 def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
     raw = pending.context.raw
     reply = parse_draft_reply(raw, opportunity_handles=pending.context.prepared.request.handles)
+    required_because = (["discovery"] if reply.discovery is not None else []) + (
+        ["new_person"] if any(item.kind in {"character", "group"} for item in reply.additions) else []
+    )
     record = finish_refusal(
         deepcopy(pending.context.prepared.base),
         stop="piece_failure",
@@ -194,7 +197,16 @@ def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
         prose=reply.prose,
         usable=True,
         model_calls=pending.context.draft_calls,
-        discovery={"requested": reply.discovery, "verdict": None, "granted": False},
+        discovery=(
+            {"requested": reply.discovery, "verdict": None, "granted": False} if reply.discovery is not None else None
+        ),
+        review={
+            "requested": True,
+            "required_because": required_because,
+            "answers_command": None,
+            "changes_match": None,
+            "conflicts": [],
+        },
         stopped_by_call_limit=True,
     )
     text = fallback_line(pending.context.prepared.source_state, tuple(record.offered.values()), not_done=True)
@@ -287,7 +299,7 @@ def _retry_unusable_review(pending, record, model):
         retried.records[-1],
         {
             "raw_replies": [record.raw_replies[0], record.raw_replies[-1], raw],
-            "refusals": [item for item in retried.records[-1].refusals if item.code != "review_unusable"],
+            "refusals": retried.records[-1].refusals,
             "model_calls": [*record.model_calls, *retry_calls],
             "repair": {"attempted": True, "reasons": ["review_unusable"], "repair_dropped": [], "flattened": False},
         },

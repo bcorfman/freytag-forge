@@ -7,6 +7,7 @@ import pytest
 
 from factory.draft_fake_model import FakeModel
 from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.draft_types import DraftTransportError
 from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
@@ -44,6 +45,7 @@ def addition(
     ref="new1",
     under=False,
     fixed=False,
+    person=None,
 ):
     item = {
         "ref": ref,
@@ -57,7 +59,175 @@ def addition(
     }
     if points_to is not None:
         item["points_to"] = points_to
+    if person is not None:
+        item["person"] = person
     return item
+
+
+class JsonModel:
+    def __init__(self, replies):
+        self.replies = iter(replies)
+        self.requests = []
+
+    def __call__(self, request):
+        self.requests.append(request)
+        reply = next(self.replies)
+        return reply if isinstance(reply, str) else json.dumps(reply)
+
+
+def person_addition(name="new person", *, kind="character", ref="new1", parent="outside the house"):
+    value = addition(name=name, kind=kind, ref=ref, parent=parent, role="lead")
+    if kind == "character":
+        value["person"] = {"part": "A passing person.", "motivation": "Wants to help."}
+    return value
+
+
+def review_reply(**overrides):
+    value = {"answers_command": "yes", "changes_match": "yes", "discovery_met": None, "conflicts": []}
+    value.update(overrides)
+    return value
+
+
+def test_a_new_person_or_group_is_reviewed_and_created():
+    for kind in ("character", "group"):
+        state = state_for()
+        fake = JsonModel(
+            [
+                reply(additions=[person_addition(kind=kind)]),
+                review_reply(),
+            ]
+        )
+
+        result = run_draft_line(state, "Call to someone outside.", fake)
+
+        record = result.records[0]
+        assert record.stop is None
+        assert record.discovery is None
+        assert record.review.required_because == ["new_person"]
+        assert fake.requests[1].kind == "review"
+        assert "discovery" not in fake.requests[1].payload
+        assert fake.requests[1].payload["reply_format"]["discovery_met"] == "null"
+        assert fake.requests[1].payload["additions"]
+        world = world_for(state.package, state.facts)
+        entity_id = next(entity for entity in world.entity_ids() if world.name(entity) == "new person")
+        assert world.is_a(entity_id, kind)
+        if kind == "character":
+            assert Fact(predicate="invention_part", subject=entity_id, value="A passing person.") in (
+                state.facts.asserted
+            )
+            assert Fact(predicate="invention_motivation", subject=entity_id, value="Wants to help.") in (
+                state.facts.asserted
+            )
+
+
+def test_two_new_people_or_groups_per_scene_and_no_more():
+    state = state_for()
+    first = JsonModel(
+        [
+            reply(
+                additions=[
+                    person_addition("first person", ref="new1"),
+                    person_addition("second group", kind="group", ref="new2"),
+                ]
+            ),
+            review_reply(),
+        ]
+    )
+    assert run_draft_line(state, "Call outside.", first).records[0].stop is None
+
+    second = JsonModel([reply(additions=[person_addition("third person")])])
+    result = run_draft_line(state, "Call outside again.", second, repair_used=True)
+
+    refusal = result.records[0].refusals[0]
+    assert refusal.code == "too_many_people"
+    assert refusal.fields == ["additions.0.kind"]
+    world = world_for(state.package, state.facts)
+    assert not any(world.name(entity) == "third person" for entity in world.entity_ids())
+
+
+def test_a_refused_review_creates_nobody():
+    state = state_for()
+    fake = JsonModel(
+        [
+            reply(additions=[person_addition()]),
+            review_reply(answers_command="no"),
+        ]
+    )
+    before = RuntimeStateSqliteStore._payload(state)
+
+    result = run_draft_line(state, "Call outside.", fake, repair_used=True)
+
+    assert result.records[0].refusals[0].code == "review_not_answered"
+    assert result.records[0].discovery is None
+    assert RuntimeStateSqliteStore._payload(state) == before
+    world = world_for(state.package, state.facts)
+    assert not any(world.name(entity) == "new person" for entity in world.entity_ids())
+
+
+def test_unusable_review_is_repaired_once_and_then_can_commit():
+    state = state_for()
+    fake = JsonModel([reply(additions=[person_addition()]), "not json", review_reply()])
+
+    result = run_draft_line(state, "Call outside.", fake)
+
+    assert result.records[0].stop is None
+    assert result.records[0].repair.attempted is True
+    assert len(fake.requests) == 3
+
+
+def test_unusable_review_twice_refuses_with_additions_field():
+    state = state_for()
+    fake = JsonModel([reply(additions=[person_addition()]), "not json", "still not json"])
+
+    result = run_draft_line(state, "Call outside.", fake)
+
+    refusal = result.records[0].refusals[0]
+    assert refusal.code == "review_unusable"
+    assert refusal.fields == ["additions"]
+    assert result.records[0].discovery is None
+    assert RuntimeStateSqliteStore._payload(state) == RuntimeStateSqliteStore._payload(state_for())
+
+
+def test_lost_review_call_keeps_discovery_null_for_a_new_person():
+    state = state_for()
+
+    def model(request):
+        if request.kind == "draft":
+            return json.dumps(reply(additions=[person_addition()]))
+        raise DraftTransportError("lost")
+
+    result = run_draft_line(state, "Call outside.", model)
+
+    assert result.records[0].stop == "infrastructure"
+    assert result.records[0].discovery is None
+    assert result.records[0].review.required_because == ["new_person"]
+
+
+def test_people_review_call_limit_has_no_discovery():
+    state = state_for()
+    fake = JsonModel([reply(additions=[person_addition()])])
+
+    result = run_draft_line(state, "Call outside.", fake, calls_used=3)
+
+    assert not fake.requests or [request.kind for request in fake.requests] == ["draft"]
+    assert result.records[0].stopped_by_call_limit is True
+    assert result.records[0].discovery is None
+    assert result.records[0].review.required_because == ["new_person"]
+
+
+def test_t08_without_commitments_creates_and_reviews_new_person():
+    case = next(
+        row for row in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()) if row["id"] == "T08"
+    )
+    draft = dict(case["calls"][0]["reply"], commitments=[])
+    state = state_for()
+    fake = JsonModel([draft, case["calls"][1]["reply"]])
+
+    result = run_draft_line(state, case["line"], fake)
+
+    assert result.records[0].stop is None
+    assert result.records[0].review.required_because == ["new_person"]
+    assert result.records[0].additions[0].kind == "character"
 
 
 def test_invented_things_are_created_with_their_role_and_description():

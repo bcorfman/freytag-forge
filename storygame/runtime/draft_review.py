@@ -35,20 +35,20 @@ def review_payload(
     draft: str,
     delivery: str,
     changes: list[dict],
-    discovery: str,
+    discovery: str | None,
     facts: list[dict],
     scene: dict,
     additions: list[dict] | None = None,
 ) -> dict:
     payload = {
         "instructions": review_instruction_lines(
-            {"discovery": True, "facts": bool(facts), "additions": bool(additions)}
+            {"discovery": discovery is not None, "facts": bool(facts), "additions": bool(additions)}
         ),
         "reply_format": {
             "fields": ["answers_command", "changes_match", "discovery_met", "conflicts"],
             "answers_command": "yes or no",
             "changes_match": "yes or no",
-            "discovery_met": "yes, no or uncertain",
+            "discovery_met": "yes, no or uncertain" if discovery is not None else "null",
             "conflicts": (
                 "a list with caused_by command or draft, draft_words, a fact handle, and uncertain true or false"
             ),
@@ -56,10 +56,11 @@ def review_payload(
         "command": command,
         "draft": f"{draft} {delivery}".strip(),
         "changes": changes,
-        "discovery": {"condition": discovery},
         "facts": facts,
         "scene": scene,
     }
+    if discovery is not None:
+        payload["discovery"] = {"condition": discovery}
     if additions:
         payload["additions"] = additions
     return payload
