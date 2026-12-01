@@ -270,3 +270,14 @@ first change only) and 70b (passed on attempt 1): **296k.** E8 so far 476k of 40
 All nine multi-command cases score a clean pass, so E9 is now fully proven too (T23 and T28 were
 waiting on E8). **E8 total: 592k** against 400 to 800k.
 
+**Group 4, today's game:** the nine scene-start saves have the same content as on `main`, with no save
+version change. In `tests/test_draft_turn.py`, `payload()` now leaves the stored question out of every
+comparison in that file.
+
+**Not wired, and needed before players move over:** nothing outside the tests answers a held warning
+or a stored question (the web layer only knows today's warning). The new turn also writes the question
+field that today's engine reads; that is safe only while one engine runs a session.
+
+**For E11:** a harmful act the player chose to continue is not yet something the remembered detail can
+bring back ([fun.md section 8](../outcome-prototype/fun.md#8-warnings-that-do-not-break-the-spell)).
+

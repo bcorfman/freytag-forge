@@ -26,7 +26,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 3. Persistent creativity | started 2026-11-30 ([order and estimates](new-game-plan/step3-order-and-specs.md)): RF, E2b, W5–W8 and W10, S1, SD, E6, TR3, E7, E8, E11–E13 |
 | 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
 | 5. Evaluate once | not started |
-| Moving players over | not started; needs a separate approval. [TS](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over) (locked exits) must be done first |
+| Moving players over | not started; needs a separate approval. [TS](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over) (locked exits) must be done first; the new turn's warning and question answers must also be [wired to the game](new-game-plan/step3-order-and-specs.md#build-record) |
 
 Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; approved 2026-11-29), scene wants and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). The new turn path is off for players.
 
