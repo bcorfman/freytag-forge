@@ -7,6 +7,10 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
+from storygame.runtime.draft_cues import cue_sent
+from storygame.runtime.draft_history import records_from_log
+from storygame.runtime.draft_pacing import quiet_count, stall_count
+from storygame.runtime.draft_threads import sent_closing_thread_ids
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.models import StoryPackage
@@ -45,7 +49,15 @@ def score_state_term(
         return True, None if _json(snapshots["line"]) == _json(snapshots["after"]) else "state_differs"
     if kind in {"restored", "on_go_back: equals"}:
         expected_key = "line" if kind == "restored" and args[0] == "line" else next(iter(required - {"after"}))
-        return True, None if _json(snapshots[expected_key]) == _json(snapshots["after"]) else "state_differs"
+        if _json(snapshots[expected_key]) != _json(snapshots["after"]):
+            return True, "state_differs"
+        if (
+            kind == "on_go_back: equals"
+            and args == ("fun",)
+            and not _fun_state_equal(snapshots[expected_key], snapshots["after"])
+        ):
+            return True, "fun_state_not_restored"
+        return True, None
     if kind == "after_save_load":
         expected_key = "after" if args[0] == "same_state" else "pending"
         return True, None if _json(snapshots[expected_key]) == _json(snapshots["reloaded"]) else "state_differs"
@@ -119,7 +131,9 @@ def _parse_term(
     if match:
         return "role", tuple(part.strip() for part in match.groups()), False, {"after"}
     if term.startswith("on_go_back: equals(") and term.endswith(")"):
-        return "on_go_back: equals", (), False, {"after", _piece_key(snapshots)}
+        body = term[len("on_go_back: equals(") : -1]
+        args = ("fun",) if ", all fields and fun state" in body else ()
+        return "on_go_back: equals", args, False, {"after", _piece_key(snapshots)}
     return None
 
 
@@ -190,12 +204,9 @@ def _score_structural(kind, args, case, snapshots, package, worlds):
         return True, None if current == old else "different_id"
     if kind == "not_created":
         before = world_for(package, _load(snapshots["line"], package).facts)
-        old = _resolve(before, args[0])
-        if current == "ambiguous_name" or old == "ambiguous_name":
-            return True, "ambiguous_name"
-        if current == "unknown_name":
-            return True, None
-        return True, "created" if old == "unknown_name" or current != old else None
+        before_ids = _matching_ids(before, args[0])
+        after_ids = _matching_ids(worlds["after"], args[0])
+        return True, "created" if after_ids - before_ids else None
     if current == "ambiguous_name":
         return True, current
     if current == "unknown_name":
@@ -216,6 +227,12 @@ def _resolve(world, value):
         return value
     matches = world.matching_ids(value)
     return matches[0] if len(matches) == 1 else "unknown_name" if not matches else "ambiguous_name"
+
+
+def _matching_ids(world, value: str) -> frozenset[str]:
+    if value in _ids(world):
+        return frozenset({value})
+    return frozenset(world.matching_ids(value))
 
 
 def _ids(world) -> frozenset[str]:
@@ -245,3 +262,30 @@ def _json(payload: str) -> object:
 
 def _sorted_json_list(value: list) -> list:
     return sorted(value, key=lambda item: json.dumps(item, sort_keys=True, separators=(",", ":")))
+
+
+def _fun_state_equal(left_payload: str, right_payload: str) -> bool:
+    def scene_state(payload: str) -> dict[str, tuple]:
+        data = json.loads(payload)
+        records = records_from_log(data.get("draft_log", ()))
+        scenes = {record.scene for record in records}
+        result = {}
+        for scene in scenes:
+            cues = tuple(
+                (cue.kind, cue.thread_id, cue.entity_id, cue.opportunity_id)
+                for record in records
+                for cue in record.cues
+                if record.scene == scene and cue_sent(record, cue.kind)
+            )
+            result[scene] = (
+                quiet_count(records, scene),
+                stall_count(records, scene),
+                cues,
+                tuple(sent_closing_thread_ids([record for record in records if record.scene == scene])),
+            )
+        return result
+
+    left = scene_state(left_payload)
+    right = scene_state(right_payload)
+    empty = (0, 0, (), ())
+    return all(left.get(scene, empty) == right.get(scene, empty) for scene in left.keys() | right.keys())

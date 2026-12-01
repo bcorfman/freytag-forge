@@ -36,7 +36,10 @@ its own reason. The scorer never guesses.
 | `parent(x, p, relation)` | `parent()` and `relation()` in `after` |
 | `axis`, `hidden`, `status`, `not_status` | `axis_values()`, `is_hidden()`, `status()` in `after`; "before decision" reads `pending` |
 | `created(x, kind, p)` | no match in `line`; one match in `after`, with that kind and parent |
-| `not_created(x)`, `no_new_entity` | no match in `after` that was not in `line`; the entity IDs are the same set |
+| `not_created(x)`, `no_new_entity` | no match in `after` that was not in `line`, also when two things already share the name; the entity IDs are the same set |
+| `request(k).custody_includes(x, p)` | piece k's draft request lists it, and `holder()` in `piece:k` agrees |
+| `on_go_back: equals(piece_checkpoint, all fields and fun state)` | the fields match, and so do the counts, sent cues and closing threads derived from each saved turn log |
+| `counted_failure` | the record says so, and the stall count derived from the log in `after` is one more than in `line` (zero if the line made progress) |
 | `unmoved(x)` | the same parent and relation in `line` and `after` |
 | `same_id(x)` | the ID found in `after` equals the one in `earlier:<case>` |
 | `no_temporary_refs_stored` | no fact in `after` holds a `ref` from the case's replies in any field |
@@ -55,4 +58,4 @@ Comparing whole snapshots also covers fun state, since it is stored as facts or 
 
 ## Rows this unblocks
 
-B01, B03 and B16 can be built with E3, and so can B04, now that T01 expects Kristin not to move. B05, B08, B10, B13 and B15 need other inputs.
+B01, B03 and B16 can be built with E3, and so can B04, now that T01 expects Kristin not to move. B05, B08, B10, B13 and B15 were built on 2026-12-01 ([record](../new-game-plan/e14-finish.md)).

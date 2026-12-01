@@ -72,7 +72,7 @@ def test_the_request_says_how_to_invent():
     assert payload["reply_format"]["additions"] == {
         "max": 4,
         "required": ["ref", "name", "kind", "parent", "description"],
-        "optional": ["under", "fixed", "role", "points_to", "connects_to"],
+        "optional": ["under", "fixed", "role", "points_to", "made_from", "connects_to"],
         "ref": "new1, new2 and so on.",
         "name": "A name nothing here has yet.",
         "kind": ["thing", "container", "supporter", "character", "group", "area"],
@@ -84,6 +84,10 @@ def test_the_request_says_how_to_invent():
         "points_to": (
             "For a lead: goal, or the name or ref of what it leads to. For an obstacle: "
             "the name or ref of what gets past it."
+        ),
+        "made_from": (
+            "Only for a thing the player's action makes from things already here, such as a paper boat folded "
+            "from a page; list the names of those things, which the command must name."
         ),
         "person": (
             "Required for a character only: part, who they are here, and motivation, what they want. "

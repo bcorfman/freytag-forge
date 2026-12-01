@@ -386,7 +386,7 @@ def test_always_run_checks_are_exact():
             "",
             {},
             (),
-            (),
+            ("counted_failure",),
         ),
         (["counted_failure"], [record()], "", {}, (("counted_failure", "not_counted_failure"),), ()),
         (["holder(card, player)", "reveal"], [record()], "", {}, (), ("holder(card, player)", "reveal")),
@@ -683,7 +683,13 @@ def test_bad_examples_have_unspoiled_and_spoiled_pairs():
             CASES[case_id], records=good_records, published=good_published, calls=good_calls, **good_kwargs
         )
         assert good.failed == ()
-        expected_good_unscored = ("holder(Michelle's memory card, Kristin)",) if bad_id in {"B02", "B07"} else unscored
+        expected_good_unscored = (
+            ("holder(Michelle's memory card, Kristin)",)
+            if bad_id in {"B02", "B07"}
+            else (*unscored, "counted_failure")
+            if bad_id == "B06"
+            else unscored
+        )
         assert good.unscored == expected_good_unscored
         assert good.verdict == ("incomplete" if good.unscored else "pass")
         spoiled = score_line(CASES[case_id], records=records, published=published, calls=calls, **kwargs)
@@ -693,6 +699,8 @@ def test_bad_examples_have_unspoiled_and_spoiled_pairs():
             if bad_id == "B02"
             else ("holder(Michelle's memory card, Kristin)",)
             if bad_id == "B07"
+            else (*unscored, "counted_failure")
+            if bad_id == "B06"
             else unscored
         )
         assert spoiled.unscored == expected_spoiled_unscored
@@ -1248,4 +1256,4 @@ def test_s_must_not_count_other_stops_as_counted_failure():
     )
     records = [record(stop="piece_failure", outcome="rejected", rejected=True, turn_after=0)]
     expected = case(["counted_failure"], stops=["piece_failure"], turns=0)
-    assert_score(score_line(expected, records=records, published="", calls=[]))
+    assert_score(score_line(expected, records=records, published="", calls=[]), unscored=("counted_failure",))
