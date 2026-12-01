@@ -8,6 +8,7 @@ from copy import deepcopy
 
 from storygame.runtime import draft_line
 from storygame.runtime.draft_cue_wiring import build_draft_cue
+from storygame.runtime.draft_detour import active_detour
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_history import append_records, records_from_log
 from storygame.runtime.draft_judge import finish_review, judge_draft
@@ -130,6 +131,7 @@ def _prepare_piece(
             earlier=earlier,
             line_index=line_index,
             answered=answered,
+            allow_detour=include_cue,
         ),
         handles=handles,
     )
@@ -153,6 +155,10 @@ def _prepare_piece(
     base["piece_index"] = piece_index
     base["_fallback_state"] = state
     base["offered"] = dict(handles)
+    if request.detour_offered:
+        base["detour"] = {"id": None, "event": "offered", "code": None}
+    if active_detour(setup_state):
+        base["branch_id"] = "d1"
     base["cues"] = [cue] if cue is not None else []
     _remembered, remembered_id = remembered_detail(setup_state, earlier)
     if remembered_id is not None:
@@ -208,7 +214,11 @@ def _transport_result(prepared: PreparedPiece) -> DraftLineResult:
 
 def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
     raw = pending.context.raw
-    reply = parse_draft_reply(raw, opportunity_handles=pending.context.prepared.request.handles)
+    reply = parse_draft_reply(
+        raw,
+        opportunity_handles=pending.context.prepared.request.handles,
+        detour_offered=pending.context.prepared.request.detour_offered,
+    )
     context = pending.context
     record = finish_refusal(
         deepcopy(pending.context.prepared.base),
@@ -583,7 +593,11 @@ def _repeated_denied_discovery(record, raw, request, cue):
     if record.discovery is None or "discovery_denied" not in {item.code for item in record.refusals}:
         return None
     try:
-        parsed = parse_draft_reply(raw, opportunity_handles=request.handles)
+        parsed = parse_draft_reply(
+            raw,
+            opportunity_handles=request.handles,
+            detour_offered=request.detour_offered,
+        )
     except ReplyRefused:
         return None
     if parsed.discovery != record.discovery.requested:

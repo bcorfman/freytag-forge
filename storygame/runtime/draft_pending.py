@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from storygame.runtime.contracts import ResolvedTurnProposal
+from storygame.runtime.draft_detour import is_off_route
 from storygame.runtime.draft_history import replace_last_record
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
@@ -121,6 +122,8 @@ def prepare_draft_warning(context, starting, proposal, canonical_event_id, stage
         warning={"sources": sources, "threatened_ids": threatened, "by": by, "route_remained": route, "choice": None},
         **committed_reply_fields(context, source),
     )
+    if values.get("detour") is not None and (context.reply.detour is not None or context.reply.detour_bad_format):
+        values["detour"] = {"id": None, "event": "refused", "code": "detour_warned"}
     record = PieceRecord(**values)
     charged = record_update(
         record,
@@ -159,17 +162,20 @@ def _finish_record(state, pending, candidate, finished, choice):
     held = PieceRecord.model_validate(pending["record"])
     before = RuntimeSnapshot.model_validate(pending["before"])
     values = held.model_dump(mode="python")
+    was_off_route = is_off_route(state)
+    if not pending["route_remained"]:
+        state.facts.assert_fact(Fact(predicate="off_route", subject="story", value="true"))
     values.update(
         **committed_state_fields(before, state, finished),
         warning={**values["warning"], "choice": choice},
     )
     if not pending["route_remained"]:
-        state.facts.assert_fact(Fact(predicate="off_route", subject="story", value="true"))
         values["off_route"] = True
-        values["text"] += (
-            "\n\nThe story as planned can no longer finish. "
-            f"{protagonist_name(state.package)} can keep going, with no set goal."
-        )
+        if not was_off_route:
+            values["text"] += (
+                "\n\nThe story as planned can no longer finish. "
+                f"{protagonist_name(state.package)} can keep going, with no set goal."
+            )
     return PieceRecord.model_validate(values)
 
 

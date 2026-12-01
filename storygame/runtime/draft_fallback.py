@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from collections.abc import Collection, Sequence
 
+from storygame.runtime.draft_bearing import bearing_name
+from storygame.runtime.draft_detour import active_goal, goal_off
 from storygame.runtime.draft_names import known_ids
-from storygame.runtime.engine_text import fixed_actor_name, fixed_article_name, protagonist_name
-from storygame.runtime.world_model import display_name, world_for
+from storygame.runtime.engine_text import protagonist_name
+from storygame.runtime.world_model import world_for
 
 
 def bearing_thing(state, reveal_ids: Sequence[str], *, exclude: Collection[str] = ()) -> str | None:
@@ -54,18 +56,14 @@ def fallback_line(state, reveal_ids: Sequence[str], *, not_done: bool = False) -
     """Render the engine-owned line for a rejected or unfinished piece."""
     scene = next(item.metadata for item in state.package.scenes if item.metadata.scene_id == state.current_scene_id)
     goal = scene.objective.rstrip(".")
+    if goal_off(state):
+        goal = None
+    elif active_goal(state) is not None:
+        goal = active_goal(state).rstrip(".")
     prefix = "That part was not done. Type it again." if not_done else "That did not work."
     thing_id = bearing_thing(state, reveal_ids)
     if thing_id is None:
-        return f"{prefix} Goal: {goal}."
+        return f"{prefix}" if goal is None else f"{prefix} Goal: {goal}."
     thing = bearing_name(state, thing_id)
-    return f"{prefix} Goal: {goal}. {protagonist_name(state.package)} can see {thing}."
-
-
-def bearing_name(state, entity_id: str) -> str:
-    """Render a player-known person or thing for an engine-owned cue line."""
-    world = world_for(state.package, state.facts)
-    name = display_name(state.package, state.facts, world, entity_id)
-    if world.is_a(entity_id, "character") or world.is_a(entity_id, "group"):
-        return fixed_actor_name(state, entity_id, capitalize=False)
-    return fixed_article_name(name)
+    goal_text = "" if goal is None else f" Goal: {goal}."
+    return f"{prefix}{goal_text} {protagonist_name(state.package)} can see {thing}."

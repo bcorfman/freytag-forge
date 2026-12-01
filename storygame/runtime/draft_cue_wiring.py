@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from storygame.runtime.draft_cues import choose_cue, cue_lines
+from storygame.runtime.draft_detour import goal_off
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import known_ids
 from storygame.runtime.draft_pacing import stall_count
@@ -77,9 +78,7 @@ def build_draft_cue(state, earlier: tuple[PieceRecord, ...], projection):
         state.staged_cue_fact_id is not None and state.staged_cue_stage == 2
     )
     offered = offered_opportunities(projection)
-    off_route = any(
-        fact.predicate == "off_route" and str(fact.value).lower() == "true" for fact in state.facts.asserted
-    )
+    off_route = goal_off(state)
     closing = pending_closing_cue(state, earlier, off_route=off_route)
     cue = choose_cue(
         earlier,
