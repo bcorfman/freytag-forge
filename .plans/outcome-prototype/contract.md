@@ -637,3 +637,18 @@ The detour's reply fields are still undefined; they are written when that rung i
 | Remembered | `World.remembered`'s pick, on a scene's first turn: while the scene has no charged earlier record. Sent with its one line; left out when a name in it is unknown |
 | Remembered, not built | [fun.md §6](fun.md)'s second choice, a past player choice in a ledger the scene reads: no such ledger exists, so a continued harmful act cannot come back this way |
 | Resolve order | Pay off, close, then lapse, in the same piece's record; a warned piece applies them only on continue |
+
+## E12 rulings
+
+2026-12-01, mine, before building E12 (why: [fun.md §11](fun.md) needs the engine's own save to return
+counters, and nothing outside the tests keeps the turn records).
+
+| Question | Ruling |
+|---|---|
+| Split | E12a the saved log; E12b the sent-cue fix and the restore cases |
+| Where the turn records live | `draft_log` in the game state and its snapshot, left out when empty, so today's saves and the scene-start saves do not change |
+| What is kept | Each record without its raw replies, parsed reply and private draft prose (about half its size). The caller still gets the full record |
+| When it is written | When a line is published or stops: every record of the line, failed and free stops too. A restored line adds nothing |
+| A held warning | The held record is the last entry; continue or go back replaces it. The held snapshots carry no copy of the log |
+| The caller's records | `earlier` and `line_index`, when passed, win; when left out they come from the log (the next line number) |
+| A cue on a warned piece | Counts as sent only once the player continues (fun.md §4 rule 7): one rule for cue choice and thread history |
