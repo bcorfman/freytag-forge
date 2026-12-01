@@ -609,3 +609,23 @@ The owner accepted these defaults on 2026-11-28. The pacing bounds and invention
 | 9 | Which model reviews | The same 70B through the Worker, uncalibrated until measured |
 
 The detour's reply fields are still undefined; they are written when that rung is reached.
+
+## E11 rulings
+
+2026-12-01, mine, before building E11 (why: [fun.md §5](fun.md) leaves these open).
+
+| Question | Ruling |
+|---|---|
+| Split | E11a promises stored and reviewed; E11b threads; E11c the open-threads and remembered request parts |
+| Where threads live | Story facts, so go back, line restore and save/load return them. Pursuit counts and sent cues come from turn records |
+| What opens a thread | A kept (not downgraded) lead or obstacle: the new thing. A promise: its first `about`, with the promiser and a deadline. A relationship: none |
+| Plain new things | No thread until pursued. The first fruitless pursuit starts one, with no `opened` event. Never when the thing already has a thread, open or ended |
+| About the thing | A charged piece whose bound target or accepted change is the thread's thing. For a cued or expired promise, the promiser too. The opening piece does not count |
+| Paid off, lead or obstacle | That piece also names or changes the pointed thing; or the pointed discovery is granted; for the goal, any discovery granted or the objective changed |
+| Paid off, promise | That piece has an accepted change to the promised thing or by the promiser, or a discovery granted. Looking again is a pursuit |
+| `closed_empty` | A piece that carried the cue, is accepted, is about the thing, and did not pay it off |
+| Deadline | The committing piece's turn after it counts, plus max(W, 5). Pending once the turn index reaches it |
+| `lapsed` | Never cued, and the story leaves the scene after the one where it expired (or that one is the last, and the story ends) |
+| Ending | A thread still open when the story completes is `dangling` |
+| Cue words | The one closing line. The pointed part reads "the goal" for the goal or a discovery, the thing's known name, or "what [promiser] promised". A thing the player may not hear named sends no cue |
+| Resolve order | Pay off, close, then lapse, in the same piece's record; a warned piece applies them only on continue |
