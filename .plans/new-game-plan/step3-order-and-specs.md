@@ -284,3 +284,15 @@ bring back ([fun.md section 8](../outcome-prototype/fun.md#8-warnings-that-do-no
 **Group 4 merged, 2026-12-01:** [PR #857](https://github.com/bcorfman/freytag-forge/pull/857),
 `f8ecfc66`.
 
+**E11a done, 2026-12-01:** promises and relationships are reviewed and stored, all or none. Round 72
+(passed on attempt 2): **225k.** Review found no fault. T10 scores a clean pass. One new instruction
+line, always sent: "List every lasting promise or relationship in the commitments field.", with its
+reply-format part. It is untested on a model. Full run: 6325 passed.
+
+**E11 split** ([rulings](../outcome-prototype/contract.md#e11-rulings)): E11b thread state and events,
+E11c the closing cue, E11d the open-threads and remembered request parts.
+
+**For E12:** pursuit counts and cue history come from the turn records the caller passes in. Thread
+facts survive save and load; the counts do not unless the records are saved too. E12 must save the
+records or move the counts into facts.
+
