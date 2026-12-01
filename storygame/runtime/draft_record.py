@@ -139,6 +139,12 @@ class _ModelCall(_RecordModel):
     latency_ms: int = Field(ge=0)
 
 
+class _Detour(_RecordModel):
+    id: str | None
+    event: Literal["offered", "refused", "started", "won", "left", "out_of_time", "returned"]
+    code: str | None
+
+
 class PieceRecord(_RecordModel):
     line_index: int = Field(ge=1)
     piece_index: int = Field(ge=1)
@@ -199,6 +205,7 @@ class PieceRecord(_RecordModel):
     fallback: bool = False
     warning: _Warning | None = None
     off_route: bool = False
+    detour: _Detour | None = Field(default=None, exclude_if=lambda value: value is None)
     deliveries: list[str] = []
     repeated_delivery: bool = False
     witnesses: dict[str, list[str]] = {}

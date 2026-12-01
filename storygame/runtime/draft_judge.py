@@ -12,6 +12,7 @@ from storygame.runtime.draft_additions import apply_additions, validate_placemen
 from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_checks import review_reasons, warning_needed
 from storygame.runtime.draft_commitments import apply_commitments
+from storygame.runtime.draft_detour import apply_offer
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pending import prepare_draft_warning
 from storygame.runtime.draft_record import PieceRecord
@@ -84,7 +85,11 @@ def _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_
     engine.last_projection = prepared.projection
     calls = draft_calls if draft_calls is not None else [model_call(True)]
     try:
-        reply = parse_draft_reply(raw, opportunity_handles=prepared.request.handles)
+        reply = parse_draft_reply(
+            raw,
+            opportunity_handles=prepared.request.handles,
+            detour_offered=prepared.request.detour_offered,
+        )
     except ReplyRefused as error:
         return _parse_failure(base, raw, error)
     parsed = _json_reply(reply, raw)
@@ -538,10 +543,18 @@ def _record_commit(context, starting, finished):
         **committed_reply_fields(context, state),
         **committed_state_fields(context.before, starting, finished),
     )
+    detour_result = apply_offer(
+        starting,
+        values,
+        context.reply,
+        {item["ref"]: item["id"] for item in context.addition_result.records},
+    )
+    values.update(committed_state_fields(context.before, starting, finished))
+    values.update(detour_result)
     record = PieceRecord(**values)
     record = apply_thread_effects(starting, record, set(sent_closing_thread_ids(context.earlier)))
     values["thread_events"] = record.thread_events
     values.update(pacing_fields(record, context.earlier, baseline))
     record = PieceRecord(**values)
     state.restore_snapshot(starting.snapshot())
-    return DraftLineResult(finished.narration, (record,))
+    return DraftLineResult(record.text, (record,))
