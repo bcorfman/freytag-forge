@@ -8,6 +8,7 @@ from functools import lru_cache
 from worldkeeper import WorldSchema
 
 from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal
+from storygame.runtime.draft_guarded_words import remove_allowed_mentions
 from storygame.runtime.knowledge import KnowledgeProjector, TurnKnowledgeContext, knowledge_guards_for
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
@@ -42,12 +43,20 @@ class NarrationSafetyValidator:
         proposal: ResolvedTurnProposal,
         projector: KnowledgeProjector,
         player_input: str,
+        allowed_guarded_mentions: tuple[tuple[str, ...], ...] = (),
     ) -> TurnKnowledgeContext:
         post_projection = projector.project(candidate_state, "player", player_input)
         self._validate_selection_backing(state, proposal)
         schema = world_schema_for(state.package)
         self._validate_segments(
-            state, candidate_state, proposal.segments, post_projection, projector, player_input, schema
+            state,
+            candidate_state,
+            proposal.segments,
+            post_projection,
+            projector,
+            player_input,
+            schema,
+            allowed_guarded_mentions,
         )
         return post_projection
 
@@ -101,6 +110,7 @@ class NarrationSafetyValidator:
         projector: KnowledgeProjector,
         player_input: str,
         schema: WorldSchema,
+        allowed_guarded_mentions: tuple[tuple[str, ...], ...],
     ) -> None:
         indexes = state.package.knowledge_indexes
         allowed_knowledge = {item.id for item in post_projection.committed_knowledge}
@@ -169,7 +179,7 @@ class NarrationSafetyValidator:
             else None
         )
         normalized_player_input = self._normalize(player_input)
-        for segment in segments:
+        for segment_index, segment in enumerate(segments):
             if authored_complication and self._normalize(segment.text) == authored_complication:
                 continue
             grounding = set(segment.grounding_ids)
@@ -288,7 +298,11 @@ class NarrationSafetyValidator:
                         )
 
             for form, guard_ids in indexes.disclosure_guards.items():
-                if self._contains(text, form) and not (
+                guard_text = remove_allowed_mentions(
+                    text,
+                    allowed_guarded_mentions[segment_index] if segment_index < len(allowed_guarded_mentions) else (),
+                )
+                if self._contains(guard_text, form) and not (
                     self._contains(handoff_text, form) or not guards.disclosure_locked(guard_ids)
                 ):
                     raise ProposalValidationError(

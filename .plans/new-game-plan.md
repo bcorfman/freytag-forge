@@ -15,9 +15,9 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | Test steps | Fully proven | Partly done |
 |---|---|---|
 | World (W1–W10) | 10 of 10 | none |
-| Game engine (E0–E15) | 14 of 16: E0–E13 | E14 (all 16 bad examples; 31 of 32 good cases; T04 left) |
+| Game engine (E0–E15) | 15 of 16: E0–E14 | none |
 | Live model (M1–M6) | 0 of 6 | none |
-| **Total** | **24 of 32 (75%)** | **about 78% with partial credit** |
+| **Total** | **25 of 32 (78%)** | none |
 
 | Stage ([section 6](new-game-plan/implementation-path.md#6-bounded-implementation-path)) | Status |
 |---|---|
@@ -38,16 +38,17 @@ Left open when step 3 was merged (2026-12-01). Only E14 and the request trim are
 
 No paid run is needed for these.
 
-- **Finish E14: only case T04 is left** ([record](new-game-plan/e14-finish.md)). Approved 2026-12-01: let the locked word "card" pass for the player's own invented object, in the new turn only, with leak tests; then build the term `dependency_not_met_by`. Step 4 may start only when E0–E14 are proven ([path](new-game-plan/implementation-path.md#6-bounded-implementation-path)).
+- **Owner decision: an invented thing whose name has a locked word fails on later turns** ([record](new-game-plan/e14-finish.md#t04-built)). Once the blank card is taped, a later reply that names it is refused. The approved exception covers only the reply that creates it.
 - **Drawer state and the second story's copy** ([record](new-game-plan/step3-order-and-specs.md#build-record)). The owner chose "Now, tested"; both were put off because the drawer's two-value state changes today's prompts and failed 26 tests.
 - **Clue order bug** (older than step 3): with the memory card recovered but unread and the laptop in reach, "Read the files on my laptop." delivers the later clue first.
-- **Trim the model request: measured, nothing changed; waiting for the owner to close it or ask for more** ([findings](new-game-plan/e14-finish.md#request-trim-measured-not-built)). Claude recommends closing it.
 
 ### In step 4
 
 Each needs an approved paid run.
 
 - **Test every new instruction line on a model**; none has been: whether a new place may be added; listing additions; "Add no new person or group."; the "which one?" answer; listing promises; the closing line for an open lead; the remembered detail; the three detour-offer lines.
+- **Check the new turn's speed and reply quality** with the larger request. The trim was closed with no change on the condition that both hold; reopen it if either fails ([record](new-game-plan/e14-finish.md#request-trim-closed-with-no-change)).
+- **Set a size limit for the new turn's request**, before the first paid run. Each invented thing in view adds about 130 to 370 bytes, and things have no scene limit ([record](new-game-plan/e14-finish.md#request-trim-closed-with-no-change)).
 - **Test today's game's three new clue-condition sentences** in the command-matching model (step 3 story data). They are already on `main`, so include them in the first approved paid run.
 
 ### Before step 5
@@ -83,9 +84,9 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 **Next: [step 3](new-game-plan/step3-order-and-specs.md)** (persistent creativity). The owner agreed to the order: first RF, the retry rebuild with no change in behaviour (`draft_turn.py` reruns itself with stand-in model calls), then E2b, the short names. About 3.0 to 6.0 million Codex tokens. [Owner's answers](new-game-plan/owner-start-step3.md): stop only past 3x a task's top estimate; a pull request per group, merged once checks pass. Group 1, RF (836k) and E2b (276k), is merged ([PR #854](https://github.com/bcorfman/freytag-forge/pull/854); the `main` run passed). W5 (113k), W6 and W10 (108k), W7 and W8 (77k) and S1 are done, and SD partly (245k for both); group 2 is merged ([PR #855](https://github.com/bcorfman/freytag-forge/pull/855); the `main` run passed). **Now: group 3.** E6 (465k) and TR3 (169k), inventions, are merged as group 3 ([PR #856](https://github.com/bcorfman/freytag-forge/pull/856)). **Now: group 4.** E7, warnings, is done (811k). E8, several commands in one line, is done (592k). Group 4 is merged ([PR #857](https://github.com/bcorfman/freytag-forge/pull/857)). **Now: group 5, E11 (promises and threads):** E11, promises, threads, the closing cue and the remembered detail, is done (876k); E12, state restore, is done (271k). E13, one detour, designed by Opus, is done (787k). **Step 3 is built and merged** (group 5: [PR #858](https://github.com/bcorfman/freytag-forge/pull/858), `ecf45343`; the `main` run passed, including the staging deploy and evaluation). 
 
-**Approved 2026-12-01:** Claude's recommendations for the free work before step 4: **E14 first**, then **trim the model request**. E14's five bad examples are built on branch `e14-scorer` ([record](new-game-plan/e14-finish.md)). Owner, 2026-12-01: T04 option 1; close the trim if the prompt has room and performance is the same; commit and open the pull request (no merge yet). **Next:** T04, then the same pull request. Step 4 and the paid proofs wait for the owner's word.
+**Approved 2026-12-01:** Claude's recommendations for the free work before step 4: **E14 first**, then **trim the model request**. E14's five bad examples are built on branch `e14-scorer` ([record](new-game-plan/e14-finish.md)). Owner, 2026-12-01: T04 option 1; close the trim if the prompt has room and performance is the same; commit and open the pull request (no merge yet). T04 is built, so E0–E14 are proven; all of it is in [PR #861](https://github.com/bcorfman/freytag-forge/pull/861), not merged. **Next:** the owner's word to merge, and the later-turn decision under [open items](#before-step-4). Step 4 and the paid proofs wait for the owner's word.
 
-Used: about **13.36 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k, RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD 245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k, E14 419k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **13.46 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k, RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD 245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k, E14 419k, T04 97k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** see [open items, by when to tackle them](#open-items-by-when-to-tackle-them). The owner wants the 3B and 3C exits locked; TS is outside this budget.
 
