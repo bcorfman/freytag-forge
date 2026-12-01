@@ -628,4 +628,8 @@ The detour's reply fields are still undefined; they are written when that rung i
 | `lapsed` | Never cued, and the story leaves the scene after the one where it expired (or that one is the last, and the story ends) |
 | Ending | A thread still open when the story completes is `dangling` |
 | Cue words | The one closing line. The pointed part reads "the goal" for the goal or a discovery, the thing's known name, or "what [promiser] promised". A thing the player may not hear named sends no cue |
+| Pending | Open, and either two fruitless pursuits or an expired promise. In view means perceivable by the player character, or the area they stand in; for an expired promise, the promiser in view counts too |
+| Which one | Least recently sent first, never sent first of all; a tie goes to the older thread |
+| Plain thing, pointed part | "the goal" |
+| Off route | A cue whose pointed part would read "the goal" is not sent |
 | Resolve order | Pay off, close, then lapse, in the same piece's record; a warned piece applies them only on continue |
