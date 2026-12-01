@@ -90,6 +90,14 @@ def _entity_surface_forms(entity) -> tuple[str, ...]:
     return entity_surface_forms(entity)
 
 
+def _declared_entities(world):
+    return (*world.locations, *world.npcs, *world.groups, *world.items)
+
+
+def _scoped_entities(world):
+    return (*world.groups, *world.items)
+
+
 def _normalize_scoped_alias(value: str) -> str:
     value = value.strip().lower().rstrip(".,;:!? ").strip()
     for article in ("the", "my", "a", "an"):
@@ -120,15 +128,23 @@ def _entity_in_scene_scope(scope_world, entity_id: str, *, scene, protagonist_id
 def scoped_alias_entity_ids(world, alias: str, *, scene, protagonist_id: str, scope_world=None) -> tuple[str, ...]:
     """Return the uniquely eligible group or item for one scoped alias."""
 
+    matches = scoped_alias_entity_ids_all(
+        world, alias, scene=scene, protagonist_id=protagonist_id, scope_world=scope_world
+    )
+    return matches if len(matches) == 1 else ()
+
+
+def scoped_alias_entity_ids_all(world, alias: str, *, scene, protagonist_id: str, scope_world=None) -> tuple[str, ...]:
+    """Return every eligible group or item for one scoped alias."""
+
     scope_world = world if scope_world is None else scope_world
     wanted = _normalize_scoped_alias(alias)
-    matches = [
+    return tuple(
         entity.id
-        for entity in (*world.groups, *world.items)
+        for entity in _scoped_entities(world)
         if any(_normalize_scoped_alias(candidate) == wanted for candidate in entity.scoped_aliases)
         and _entity_in_scene_scope(scope_world, entity.id, scene=scene, protagonist_id=protagonist_id)
-    ]
-    return tuple(matches) if len(matches) == 1 else ()
+    )
 
 
 class KnowledgeGuards:
@@ -222,13 +238,12 @@ def _input_referenced_entity_ids(
     folded_input = player_input.casefold()
     referenced = {
         entity.id
-        for entities in (world.locations, world.npcs, world.groups, world.items)
-        for entity in entities
+        for entity in _declared_entities(world)
         if any(re.search(rf"(?<!\w){re.escape(form)}(?!\w)", folded_input) for form in _entity_surface_forms(entity))
     }
     if scope_world is None or scene is None or protagonist_id is None:
         return frozenset(referenced)
-    for entity in (*world.groups, *world.items):
+    for entity in _scoped_entities(world):
         for alias in entity.scoped_aliases:
             normalized_alias = _normalize_scoped_alias(alias)
             if re.search(rf"(?<!\w){re.escape(normalized_alias)}(?!\w)", folded_input):

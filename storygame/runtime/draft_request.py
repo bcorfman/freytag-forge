@@ -7,9 +7,9 @@ from collections.abc import Mapping, Sequence
 
 from storygame.runtime.draft_names import known_ids
 from storygame.runtime.draft_record import PieceRecord
-from storygame.runtime.draft_travel import reachable_places
+from storygame.runtime.draft_travel import reachable_listing, reachable_places
 from storygame.runtime.engine_text import protagonist_name
-from storygame.runtime.knowledge import TurnKnowledgeContext, entity_is_protected
+from storygame.runtime.knowledge import TurnKnowledgeContext
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import display_name, world_for
 from storygame.story_package.models import scene_entry_texts
@@ -152,33 +152,18 @@ def _places(state: RuntimeState) -> tuple[dict, frozenset[str]]:
     here = {"name": _name(state, world, here_id)}
     if description := _description(state, world, here_id):
         here["description"] = description
-    reachable, shut = reachable_places(state)
-    ordered = world.areas_by_closeness(here_id, reachable)
+    _, shut = reachable_places(state)
     rows = []
     row_ids = set()
-    for area_id in ordered[:6]:
+    for area_id, people_ids, thing_ids in reachable_listing(state):
         row = {"name": _name(state, world, area_id)}
         if description := _description(state, world, area_id):
             row["description"] = description
-        people = []
-        for entity_id in world.entity_ids():
-            if entity_id == protagonist_id or world.area(entity_id) != area_id:
-                continue
-            if not (world.is_a(entity_id, "character") or world.is_a(entity_id, "group")):
-                continue
-            if world.is_visible(entity_id) and not entity_is_protected(state, entity_id):
-                people.append(_name(state, world, entity_id))
-                row_ids.add(entity_id)
+        people = [_name(state, world, entity_id) for entity_id in people_ids]
         row["people"] = people
-        visible_things = [
-            entity_id
-            for entity_id in world.visible_area_contents(area_id)
-            if not (world.is_a(entity_id, "character") or world.is_a(entity_id, "group"))
-            and not entity_is_protected(state, entity_id)
-        ][:3]
-        things = [_name(state, world, entity_id) for entity_id in visible_things]
-        row_ids.update(visible_things)
+        things = [_name(state, world, entity_id) for entity_id in thing_ids]
         row["things"] = things
+        row_ids.update((*people_ids, *thing_ids))
         rows.append(row)
     return {
         "here": here,
