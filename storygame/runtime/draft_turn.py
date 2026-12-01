@@ -23,6 +23,7 @@ from storygame.runtime.draft_records import (
 from storygame.runtime.draft_repair import MAX_LINE_CALLS, repair_payload
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
+from storygame.runtime.draft_threads import failed_thread_events
 from storygame.runtime.draft_types import (
     DraftLineResult,
     DraftRequest,
@@ -323,6 +324,12 @@ def run_draft_line(
             answered_entity_id=answered[0] if answered is not None else None,
             answered=answered[1] if answered is not None else None,
         )
+        if result.records and result.records[-1].stop == "piece_failure":
+            result = DraftLineResult(
+                result.published,
+                tuple(failed_thread_events(working, item, (*earlier, *records)) for item in result.records),
+                question=result.question,
+            )
         record = result.records[-1]
         question_options = result.question
         records.extend(result.records)

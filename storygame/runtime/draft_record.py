@@ -81,7 +81,16 @@ class _Cue(_RecordModel):
 
 class _ThreadEvent(_RecordModel):
     thread_id: str
-    event: Literal["opened", "pursued_without_result", "closing_cue_sent", "paid_off", "closed_empty", "dangling"]
+    event: Literal[
+        "opened",
+        "pursued_without_result",
+        "closing_cue_sent",
+        "paid_off",
+        "closed_empty",
+        "dangling",
+        "lapsed",
+    ]
+    thing: str | None = Field(default=None, exclude_if=lambda value: value is None)
     promiser: str | None = None
     deadline_turn: int | None = None
 
