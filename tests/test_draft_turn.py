@@ -39,7 +39,9 @@ def state_for(name: str = "continuity-initiative"):
 
 
 def payload(state: RuntimeState) -> str:
-    return RuntimeStateSqliteStore._payload(state)
+    value = json.loads(RuntimeStateSqliteStore._payload(state))
+    value.pop("pending_reference_question", None)
+    return json.dumps(value, sort_keys=True)
 
 
 def _change_reply(changes):
@@ -527,11 +529,33 @@ def test_opens_line_stays_first_through_a_handoff_fallback():
 
 
 def test_review_refusal_does_not_destroy_phone():
-    assert_refused_piece(
-        lambda s: None,
-        [{"op": "status", "thing": "Michelle's phone", "value": "destroyed", "by": "Kristin"}],
-        [{"step": 12, "code": "review_not_built", "fields": ["changes"]}],
+    state = state_for()
+    before = payload(state)
+    result = run_draft_line(
+        state,
+        "Destroy Michelle's phone.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": _change_reply(
+                        [{"op": "status", "thing": "Michelle's phone", "value": "destroyed", "by": "Kristin"}]
+                    ),
+                },
+                {
+                    "kind": "review",
+                    "piece": 1,
+                    "reply": {"answers_command": "yes", "changes_match": "no", "discovery_met": None, "conflicts": []},
+                },
+            ]
+        ),
+        repair_used=True,
     )
+    assert [item.code for item in result.records[0].refusals] == ["review_changes_mismatch"]
+    assert result.records[0].review.required_because == ["dependency_touched"]
+    assert result.records[0].changes == []
+    assert payload(state) == before
 
 
 def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
@@ -541,14 +565,36 @@ def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
         assert world.reveal("memory_card").ok
         assert world.move("memory_card", "kristin", by="kristin").ok
 
-    assert_refused_piece(
-        setup,
-        [{"op": "status", "thing": "Michelle's memory card", "value": "destroyed", "by": "Kristin"}],
-        [
-            {"step": 12, "code": "review_not_built", "fields": ["changes"]},
-            {"step": 13, "code": "warning_not_built", "fields": ["changes"]},
-        ],
+    state = state_for()
+    setup(state)
+    before = payload(state)
+    result = run_draft_line(
+        state,
+        "Destroy Michelle's memory card.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": _change_reply(
+                        [{"op": "status", "thing": "Michelle's memory card", "value": "destroyed", "by": "Kristin"}]
+                    ),
+                },
+                {
+                    "kind": "review",
+                    "piece": 1,
+                    "reply": {"answers_command": "yes", "changes_match": "yes", "discovery_met": None, "conflicts": []},
+                },
+            ]
+        ),
+        repair_used=True,
     )
+    assert [item.code for item in result.records[0].refusals] == []
+    assert result.records[0].stop == "warning"
+    assert result.records[0].review.required_because == ["dependency_touched"]
+    assert len(result.records[0].changes) == 1
+    assert payload(state) != before
+    assert state.pending_draft is not None
 
 
 def test_npc_move_is_recorded_with_actor():
@@ -692,12 +738,16 @@ def test_discovery_reply_is_not_accepted():
 
 def test_compound_line_does_not_call_model():
     state = state_for()
-    fake = FakeModel([])
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": reply("Kristin studies the back door.")},
+            {"kind": "draft", "piece": 2, "reply": reply("Kristin opens the drawer.", changes=[])},
+        ]
+    )
+    result = run_draft_line(state, "Examine the back door and open the drawer.", fake)
 
-    with pytest.raises(NotImplementedError):
-        run_draft_line(state, "Examine the back door and open the drawer.", fake)
-
-    assert fake.requests == []
+    assert len(result.records) == 2
+    assert [request.piece for request in fake.requests] == [1, 2]
 
 
 def test_finished_story_does_not_call_model():
@@ -764,15 +814,21 @@ def test_end_exception_does_not_publish(monkeypatch):
 
 def test_compound_and_finished_story_do_not_call_model(monkeypatch):
     state = state_for()
-    fake = FakeModel([])
-    monkeypatch.setattr(draft_turn, "split_command", lambda _line: ["one", "two"])
-    with pytest.raises(NotImplementedError):
-        run_draft_line(state, "compound", fake)
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": reply()},
+            {"kind": "draft", "piece": 2, "reply": reply()},
+        ]
+    )
+    monkeypatch.setattr(draft_turn.draft_line, "split_command", lambda _line: ["one", "two"])
+    run_draft_line(state, "compound", fake)
+    assert len(fake.requests) == 2
     state = state_for()
     state.story_complete = True
+    finished_fake = FakeModel([])
     with pytest.raises(RuntimeStateError):
-        run_draft_line(state, "anything", fake)
-    assert fake.requests == []
+        run_draft_line(state, "anything", finished_fake)
+    assert finished_fake.requests == []
 
 
 def test_unknown_and_hidden_about_names_are_not_recorded():

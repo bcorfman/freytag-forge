@@ -6,12 +6,12 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from storygame.runtime.contracts import FactOperation
+from storygame.runtime.draft_checks import protected_harm_refusals
 from storygame.runtime.draft_names import NameBinding, bind_name
 from storygame.runtime.draft_reply import Change
 from storygame.runtime.draft_travel import reachable_places, route_states
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.validation import ProgressionValidator, unavailable_entity_ids
 from storygame.runtime.world_model import display_name, world_for
 
 
@@ -44,10 +44,19 @@ def _refusal(step: int, code: str, fields: list[str]) -> dict:
     return {"step": step, "code": code, "fields": fields}
 
 
-def _bound(state: RuntimeState, name: str, field: str, index: int, refs: Mapping[str, str]):
+def _bound(
+    state: RuntimeState,
+    name: str,
+    field: str,
+    index: int,
+    refs: Mapping[str, str],
+    answered_entity_id: str | None = None,
+):
     binding = bind_name(state, name, refs=refs)
     if binding.status == "new_ref":
         binding = NameBinding("bound", entity_id=refs[name])
+    if binding.status == "ambiguous" and answered_entity_id in binding.candidates:
+        binding = NameBinding("bound", entity_id=answered_entity_id)
     if binding.status == "unavailable":
         return None, _refusal(7, "name_not_available", [f"changes.{index}.{field}"])
     return binding, None
@@ -68,9 +77,10 @@ def _apply_one(
     fixed_ids: set[str],
     leave_ids: set[str],
     refs: Mapping[str, str],
+    answered_entity_id: str | None = None,
 ) -> _ApplyOneResult:
     world = world_for(state.package, state.facts)
-    thing_binding, refusal = _bound(state, change.thing, "thing", index, refs)
+    thing_binding, refusal = _bound(state, change.thing, "thing", index, refs, answered_entity_id)
     if refusal:
         return _ApplyOneResult(refusal=refusal)
     if thing_binding.status == "ambiguous":
@@ -79,14 +89,14 @@ def _apply_one(
     thing = thing_binding.entity_id
     to = None
     if change.op == "move":
-        to_binding, refusal = _bound(state, change.to or "", "to", index, refs)
+        to_binding, refusal = _bound(state, change.to or "", "to", index, refs, answered_entity_id)
         if refusal:
             return _ApplyOneResult(refusal=refusal)
         if to_binding.status == "ambiguous":
             options, option_refusal = _ambiguous_options(state, to_binding.candidates, "to", index)
             return _ApplyOneResult(question=_ChangeQuestion(options, option_refusal, "to"))
         to = to_binding.entity_id
-    by_binding, refusal = _bound(state, change.by, "by", index, refs)
+    by_binding, refusal = _bound(state, change.by, "by", index, refs, answered_entity_id)
     if refusal:
         return _ApplyOneResult(refusal=refusal)
     if by_binding.status == "ambiguous":
@@ -266,6 +276,7 @@ def apply_changes(
     attempt_relocates: tuple[str, ...] = (),
     fixed_ids: set[str] | None = None,
     refs: Mapping[str, str] | None = None,
+    answered_entity_id: str | None = None,
 ) -> AppliedChanges:
     if fixed_ids is None:
         fixed_ids = set()
@@ -277,9 +288,10 @@ def apply_changes(
         leave_ids = {
             binding.entity_id
             for candidate in changes
-            if (binding := bind_name(state, candidate.thing, refs=refs)).status == "bound"
+            if (binding := _bound(state, candidate.thing, "thing", 0, refs, answered_entity_id)[0]) is not None
+            and binding.status == "bound"
         }
-        result = _apply_one(state, change, index, fixed_ids, leave_ids, refs)
+        result = _apply_one(state, change, index, fixed_ids, leave_ids, refs, answered_entity_id)
         if result.question is not None:
             question = result.question
             if question.refusal is not None:
@@ -294,26 +306,5 @@ def apply_changes(
             return AppliedChanges(tuple(records), fixed_thing=result.fixed_thing, fixed_actor=result.fixed_actor)
         records.extend(result.records or ())
 
-    validator = ProgressionValidator(state.package)
-    required = {
-        dependency
-        for transition in validator._reachable_transitions(state.current_scene_id)
-        for dependency in transition.required_dependencies
-    }
-    unavailable = unavailable_entity_ids(state.package, state.facts)
-    review = False
-    for record in records:
-        if record.get("engine_added") and record["op"] == "move":
-            continue
-        thing = record["thing"]
-        fallback = any(thing in validator._fallbacks(dependency) for dependency in required)
-        if thing in required or (fallback and (record["op"] == "status" or thing in unavailable)):
-            review = True
-    refusals = []
-    if review:
-        refusals.append(_refusal(12, "review_not_built", ["changes"]))
-    old_unsatisfied = set(validator.unsatisfied_dependencies(state.current_scene_id, before))
-    new_unsatisfied = set(validator.unsatisfied_dependencies(state.current_scene_id, state.facts))
-    if new_unsatisfied - old_unsatisfied:
-        refusals.append(_refusal(13, "warning_not_built", ["changes"]))
-    return AppliedChanges(tuple(records), tuple(refusals))
+    harm = protected_harm_refusals(state.model_copy(update={"facts": before}), state, changes, refs=refs)
+    return AppliedChanges(tuple(records), tuple(harm))

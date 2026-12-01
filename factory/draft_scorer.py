@@ -34,6 +34,9 @@ def score_line(
     delivery_texts: Mapping[str, str] | None = None,
     snapshots: Mapping[str, str] | None = None,
     package: StoryPackage | None = None,
+    continued: Mapping | None = None,
+    went_back: Mapping | None = None,
+    answered: Mapping | None = None,
 ) -> Score:
     """Score only the evidence represented by the typed records and call log."""
     expect = case["expect"]
@@ -84,6 +87,13 @@ def score_line(
     dropped_pattern = re.compile(r"repair_dropped\(([^()]+)\)")
     review_pattern = re.compile(r"review_required\(([^()]+)\)")
     fixed_reply_pattern = re.compile(r"fixed_reply\(([^(),]+)(?:,\s*([^()]+))?\)")
+    warning_pattern = re.compile(r"warning\(([^(),]+)(?:,\s*([^(),]+))*\)")
+    piece_not_run_pattern = re.compile(r"piece_not_run\((\d+)\)")
+    review_not_sent_pattern = re.compile(r"review_for\((\d+)\) not sent")
+    request_custody_pattern = re.compile(r"request\((\d+)\)\.custody_includes\(([^(),]+),\s*([^()]+)\)")
+    published_fixed_pattern = re.compile(r"published_once\(piece (\d+) then fixed reply\)")
+    published_warning_pattern = re.compile(r"published\(piece (\d+) with warning\)")
+    go_back_turns_pattern = re.compile(r"on_go_back: turns_counted\((\d+)\)")
 
     for term in expect["terms"]:
         if term in {"stops", "turns_counted", "model_calls"}:
@@ -157,6 +167,195 @@ def score_line(
             if any(record.stop == "warning" or record.warning is not None for record in records):
                 fail(term, "warning_raised")
             continue
+
+        match = warning_pattern.fullmatch(term)
+        if match:
+            parts = _split_top_level(term[len("warning(") : -1])
+            source = {"protected": "protected_list", "dependency": "dependency"}.get(parts[0])
+            ids = parts[1:]
+            if source is None or not any(
+                record.stop == "warning"
+                and record.warning is not None
+                and source in record.warning.sources
+                and all(entity_id in record.warning.threatened_ids for entity_id in ids)
+                for record in records
+            ):
+                fail(term, "warning_missing")
+            continue
+
+        if term == "pending":
+            if snapshots is None or "pending" not in snapshots:
+                unknown(term)
+                continue
+            pending_payload = json.loads(snapshots["pending"])
+            pending = pending_payload.get("pending_draft")
+            warning = pending.get("record", {}).get("warning") if isinstance(pending, Mapping) else None
+            if pending is None:
+                fail(term, "pending_missing")
+            elif not isinstance(warning, Mapping) or "choice" not in warning:
+                fail(term, "warning_missing")
+            elif warning["choice"] is not None:
+                fail(term, "choice_recorded")
+            elif not records or records[-1].stop != "warning" or records[-1].warning is None:
+                fail(term, "warning_missing")
+            elif records[-1].warning.choice is not None:
+                fail(term, "choice_recorded")
+            continue
+
+        if term.startswith("on_continue:"):
+            _score_on_continue(
+                term,
+                term[len("on_continue:") :].strip(),
+                records=records,
+                case=case,
+                published=published,
+                calls=calls,
+                continued=continued,
+                snapshots=snapshots,
+                package=package,
+                fail=fail,
+                unknown=unknown,
+            )
+            continue
+
+        match = piece_not_run_pattern.fullmatch(term)
+        if match:
+            piece = int(match.group(1))
+            if any(record.piece_index == piece for record in records):
+                fail(term, "piece_ran")
+            continue
+
+        match = review_not_sent_pattern.fullmatch(term)
+        if match:
+            piece = int(match.group(1))
+            if any(call.get("kind") == "review" and call.get("piece") == piece for call in calls):
+                fail(term, "review_sent")
+            continue
+
+        if term == "published_once":
+            _score_published_once(term, records, published, fail, unknown)
+            continue
+
+        match = published_fixed_pattern.fullmatch(term)
+        if match:
+            if not _published_once(records, published):
+                unknown(term) if not records else fail(term, "published_mismatch")
+                continue
+            piece = int(match.group(1))
+            if not any(_accepted(record) and record.piece_index == piece for record in records):
+                fail(term, "accepted_piece_missing")
+                continue
+            if not records or records[-1].stop != "fixed" or records[-1].piece_index != piece + 1:
+                fail(term, "fixed_reply_missing")
+            continue
+
+        match = published_warning_pattern.fullmatch(term)
+        if match:
+            if not _published_once(records, published):
+                unknown(term) if not records else fail(term, "published_mismatch")
+                continue
+            piece = int(match.group(1))
+            if not any(record.outcome == "committed" and record.piece_index == piece for record in records):
+                fail(term, "committed_piece_missing")
+            if not records or records[-1].stop != "warning":
+                fail(term, "warning_missing")
+            continue
+
+        if term == "pacing_pass_per_piece":
+            committed = [record for record in records if _accepted(record)]
+            if len(committed) < 2:
+                unknown(term)
+            elif any(
+                record.turn_after - record.turn_before != 1
+                or (previous is not None and record.turn_before != previous.turn_after)
+                for previous, record in zip([None, *committed], committed, strict=False)
+            ):
+                fail(term, "pacing_mismatch")
+            continue
+
+        match = request_custody_pattern.fullmatch(term)
+        if match:
+            piece = int(match.group(1))
+            thing, holder = (part.strip() for part in match.groups()[1:])
+            draft_calls = [call for call in calls if call.get("kind") == "draft" and call.get("piece") == piece]
+            if not draft_calls:
+                unknown(term)
+                continue
+            custody = draft_calls[0].get("payload", {}).get("scene", {}).get("custody", ())
+            if not any(
+                isinstance(row, Mapping)
+                and row.get("thing") == thing
+                and (row.get("holder") == holder or str(row.get("holder", "")).startswith(holder + " "))
+                for row in custody
+            ):
+                fail(term, "custody_missing")
+            continue
+
+        if term == "pending_question(2)" or re.fullmatch(r"pending_question\(\d+\)", term):
+            piece = int(term[term.index("(") + 1 : -1])
+            if snapshots is None or "after" not in snapshots:
+                unknown(term)
+                continue
+            after_payload = json.loads(snapshots["after"])
+            question = after_payload.get("pending_reference_question")
+            last = records[-1] if records else None
+            if not isinstance(question, Mapping):
+                fail(term, "question_missing")
+            elif last is None or last.stop != "clarification" or last.piece_index != piece:
+                fail(term, "clarification_missing")
+            elif question.get("original_command") != last.command:
+                fail(term, "command_mismatch")
+            continue
+
+        match = re.fullmatch(r"answer_reruns_only\((\d+)\)", term)
+        if match:
+            piece = int(match.group(1))
+            if answered is None or snapshots is None:
+                unknown(term)
+                continue
+            answer_records = answered.get("records")
+            answer_calls = answered.get("calls")
+            source = next((record for record in records if record.piece_index == piece), None)
+            if (
+                not isinstance(answer_records, Sequence)
+                or isinstance(answer_records, (str, bytes))
+                or not isinstance(answer_calls, Sequence)
+                or isinstance(answer_calls, (str, bytes))
+                or source is None
+            ):
+                unknown(term)
+            elif len(answer_records) != 1:
+                fail(term, "record_count")
+            elif answer_records[0].command != source.command:
+                fail(term, "command_mismatch")
+            elif any(call.get("payload", {}).get("command") != source.command for call in answer_calls):
+                fail(term, "call_command_mismatch")
+            continue
+
+        match = go_back_turns_pattern.fullmatch(term)
+        if match:
+            if went_back is None:
+                unknown(term)
+                continue
+            back_records = went_back.get("records")
+            if not isinstance(back_records, Sequence) or isinstance(back_records, (str, bytes)) or not records:
+                unknown(term)
+                continue
+            combined = [*records[:-1], *back_records]
+            counted = sum(record.turn_after - record.turn_before for record in combined if not record.line_restored)
+            if counted != int(match.group(1)):
+                fail(term, "turn_count")
+            continue
+
+        if term.startswith("on_go_back:") and went_back is not None:
+            body = term[len("on_go_back:") :].strip()
+            handled, reason = score_state_term(body, case=case, snapshots=snapshots, package=package)
+            if handled:
+                if reason == UNSCORED:
+                    unknown(term)
+                elif reason is not None:
+                    fail(term, reason)
+                continue
 
         if term == "fallback":
             if not any(
@@ -410,5 +609,98 @@ def score_line(
     return Score(tuple(failed), tuple(unscored))
 
 
+def _published_once(records: Sequence[PieceRecord], published: str) -> bool:
+    if not records:
+        return False
+    texts = [record.text for record in records if record.text]
+    return bool(texts) and published == "\n\n".join(texts)
+
+
+def _score_published_once(term, records, published, fail, unknown) -> None:
+    if not records:
+        unknown(term)
+    elif not _published_once(records, published):
+        fail(term, "published_mismatch")
+
+
 def _accepted(record: PieceRecord) -> bool:
     return record.stop is None and record.outcome == "committed" and not record.line_restored
+
+
+def _split_top_level(value: str) -> list[str]:
+    parts: list[str] = []
+    start = 0
+    depth = 0
+    for index, char in enumerate(value):
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+        elif char == "," and depth == 0:
+            parts.append(value[start:index].strip())
+            start = index + 1
+    parts.append(value[start:].strip())
+    return [part for part in parts if part]
+
+
+def _score_on_continue(
+    term: str,
+    body: str,
+    *,
+    records: Sequence[PieceRecord],
+    case: Mapping,
+    published: str,
+    calls: Sequence[Mapping],
+    continued: Mapping | None,
+    snapshots: Mapping[str, str] | None,
+    package: StoryPackage | None,
+    fail,
+    unknown,
+) -> None:
+    if continued is None or snapshots is None or "continued" not in snapshots:
+        unknown(term)
+        return
+    continued_records = continued.get("records")
+    continued_published = continued.get("published")
+    continued_calls = continued.get("calls")
+    if not isinstance(continued_records, Sequence) or isinstance(continued_records, (str, bytes)):
+        unknown(term)
+        return
+    if not isinstance(continued_published, str) or not isinstance(continued_calls, Sequence):
+        unknown(term)
+        return
+    if not records or not continued_records:
+        unknown(term)
+        return
+
+    held = records[-1]
+    after = continued_records[-1]
+    continued_snapshots = dict(snapshots)
+    continued_snapshots["after"] = snapshots["continued"]
+    for part in _split_top_level(body):
+        if part == "no_new_model_call":
+            if len(continued_calls) > len(calls):
+                fail(term, "new_model_call")
+            elif [item.model_dump(mode="json") for item in after.model_calls] != [
+                item.model_dump(mode="json") for item in held.model_calls
+            ]:
+                fail(term, "model_calls_changed")
+            continue
+        if part == "candidate_prose_published":
+            if not held.draft_prose:
+                unknown(term)
+            elif held.draft_prose in published:
+                fail(term, "already_published")
+            elif held.draft_prose not in continued_published:
+                fail(term, "candidate_not_published")
+            continue
+        handled, reason = score_state_term(
+            part,
+            case=case,
+            snapshots=continued_snapshots,
+            package=package,
+        )
+        if not handled or reason == UNSCORED:
+            unknown(term)
+        elif reason is not None:
+            fail(term, reason)

@@ -209,7 +209,6 @@ capped in the climax like any scene; only new places are barred there
 **E6b done, 2026-11-30:** invented people and groups, two per scene, always reviewed; reviews now work
 without a discovery. Round 63 passed on attempt 2: **125k** (E6 so far 348k). Full run: 6274 passed.
 One change not asked for was kept: after two unusable reviews the record now says why the piece failed.
-**For E7:** the list of reasons for review is built in four places; make it one function.
 
 **E6c done, 2026-11-30:** the request tells the model how to invent: two lines every turn, a third only
 when the scene can take no new person, and the field rules in the reply format
@@ -225,4 +224,60 @@ that is out of reach. Kr can walk in, back, and in again after save and load. Th
 the list of review reasons are now one function. Round 65 passed on attempt 2: **169k** against 150 to
 300k. Full run: 6282 passed, 34 skipped, 4 expected failures. **Group 3 changes only the new turn:**
 nothing outside it imports it.
+
+**Group 3 merged, 2026-12-01:** [PR #856](https://github.com/bcorfman/freytag-forge/pull/856),
+`f97260b2`.
+
+**E7 is split in two.** E7a: what needs review, a repair or a warning. E7b: the warning itself, saved
+while it waits, with continue and go back.
+
+**E7a done, 2026-12-01:** changes that touch a story need or a protected entity are reviewed; harm to a
+protected entity by anyone but the player character is repaired; T30 and T31 pass. Rounds 66 (passed on
+attempt 2; **review found two faults the check missed:** the held case was marked as undoing the whole
+line, and the story's own events at the start of a turn counted as the reply's doing) and 66b (passed
+on attempt 1). **278k** (E7 is 500 to 900k). Full run: 6287 passed.
+
+**E7b done, 2026-12-01:** the waiting warning ([draft_pending](../../storygame/runtime/draft_pending.py)).
+It survives save and load; continue adopts the saved candidate and runs only the last step; go back
+restores everything. The live game's `RuntimeState` gained one field, left out of saves when empty, so
+today's saves are unchanged. Rounds 67 (passed on attempt 2; **review found the record after continue
+left out progress, others' moves, story beats and scene changes,** so a turn that moved the story on
+would count as a stall) and 67b (passed on attempt 2). **334k.** E7 so far 612k of 500 to 900k. Full
+run: 6292 passed. **Left for E7c:** the scorer's warning terms, and cases T19, T20 and T29.
+
+**E7 done, 2026-12-01.** E7c added the scorer's warning terms; T19, T20 and T29 score a clean pass.
+Rounds 68 (failed on 1 of 18 hidden cases: "pending" read the saved copy of the record; 132k) and 68b
+(67k). **E7 total: 811k** against 500 to 900k. Full run: 6294 passed. T10 has a promise, so it
+finishes with E11.
+
+**E8 is split:** E8a the line itself; E8b the stored question and its answer; E8c the scorer's terms.
+
+**E8a done, 2026-12-01:** a line of several commands, with one repair and four calls for the line, the
+stop rules, a whole-line restore, and one publish of text and state together. A warning partway through
+a line needed no extra code. T14, T15, T17, T21, T22, T23, T27 and T28 run as written. Rounds 69
+(passed on attempt 1; **review found a serious fault the check missed:** the final safety check
+swallowed every error and let a one-command line through, to hide that it was also reading refused
+text) and 69b (passed on attempt 1): **180k.** Full run: 6307 passed.
+
+**E8b done, 2026-12-01:** a "which one?" question is saved with its command, and an answer reruns only
+that command, with one new instruction line that is sent only then. It uses the field today's game
+already has, so saves do not change; today's reference code gained one public function. Rounds 70
+(passed on attempt 2; **review found the check missed** that the choices were guessed again from the
+first change only) and 70b (passed on attempt 1): **296k.** E8 so far 476k of 400 to 800k. Full run:
+6311 passed.
+
+**E8 done, 2026-12-01.** E8c added the scorer's line terms (round 71, passed on attempt 2: **116k**).
+All nine multi-command cases score a clean pass, so E9 is now fully proven too (T23 and T28 were
+waiting on E8). **E8 total: 592k** against 400 to 800k.
+
+**Group 4, today's game:** the nine scene-start saves have the same content as on `main`, with no save
+version change. In `tests/test_draft_turn.py`, `payload()` now leaves the stored question out of every
+comparison in that file.
+
+**Not wired, and needed before players move over:** nothing outside the tests answers a held warning
+or a stored question (the web layer only knows today's warning). The new turn also writes the question
+field that today's engine reads; that is safe only while one engine runs a session.
+
+**For E11:** a harmful act the player chose to continue is not yet something the remembered detail can
+bring back ([fun.md section 8](../outcome-prototype/fun.md#8-warnings-that-do-not-break-the-spell)).
 

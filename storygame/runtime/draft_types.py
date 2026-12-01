@@ -25,6 +25,7 @@ class DraftRequest:
 class DraftLineResult:
     published: str
     records: tuple[PieceRecord, ...]
+    question: tuple[tuple[str, str], ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -57,6 +58,7 @@ class DraftContext:
     resolver_projection: object
     discovery: dict | None
     review_request: DraftRequest | None
+    review_reasons: tuple[str, ...]
     review: dict | None
     draft_calls: list[dict[str, object]]
     earlier: Sequence[PieceRecord]

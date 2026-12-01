@@ -69,6 +69,8 @@ reports, but cannot catch one it leaves out. Make such commands live-model test 
 
 ## As built
 
+Since E6c (2026-11-30) every request carries two more lines than the counts below.
+
 - **Lines at the nine scene entries, real triggers** (offline throwaway, 2026-11-30), for a command
   that names nothing: 1A 16, 1B 13, 1C 17, 2A 12, 2B 11, 2C, 3A, 3B and 3C 16. "Open the drawer." 10,
   "Take Michelle's phone." 11, "Sit on the bench beside Brandon." 11. Nothing is measured on a model.

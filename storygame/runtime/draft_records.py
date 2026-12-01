@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
+from storygame.runtime.draft_cue_wiring import tentpole_for
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_names import bind_name
+from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progress_kind
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_reply import DraftReply
 from storygame.runtime.engine_text import clarification_text, fixed_actor_name, fixed_refusal_text
@@ -29,6 +31,66 @@ def refusal(step: int, code: str, fields: list[str]) -> dict[str, object]:
 
 def facts(state: RuntimeState):
     return set(state.facts.asserted)
+
+
+def committed_reply_fields(context, state: RuntimeState) -> dict:
+    about_ids = []
+    for name in context.reply.attempt.about:
+        binding = bind_name(state, name)
+        if binding.status == "bound" and binding.entity_id not in about_ids:
+            about_ids.append(binding.entity_id)
+    return {
+        "raw_replies": [context.raw] + ([context.review_raw] if context.review_raw is not None else []),
+        "parsed_reply": context.parsed,
+        "draft_prose": context.reply.prose,
+        "model_calls": context.draft_calls,
+        "about_ids": about_ids,
+        "changes": list(context.change_result.records),
+        "additions": list(context.addition_result.records),
+        "discovery": context.discovery,
+        "review": context.review,
+        "deliveries": [context.reveal_id] if context.reveal_id is not None else [],
+    }
+
+
+def committed_state_fields(before, state: RuntimeState, finished) -> dict:
+    before_facts = set(before.facts.asserted)
+    after_facts = facts(state)
+    added = sorted(after_facts - before_facts, key=lambda item: item.key)
+    removed = sorted(before_facts - after_facts, key=lambda item: item.key)
+    last_turn = state.turn_records[-1]
+    values = {
+        "turn_after": before.turn_index + 1,
+        "outcome": "committed",
+        "line_restored": False,
+        "text": finished.narration,
+        "committed_facts": list(last_turn.fact_keys),
+        "facts_added": [item.model_dump(mode="json") for item in added],
+        "facts_removed": [item.model_dump(mode="json") for item in removed],
+        "pressure_event": state.last_turn_delivery.complication_text is not None,
+        "story_complete": state.story_complete,
+    }
+    values.update(
+        dict(
+            tentpole_fired=tentpole_for(state.package, [item.model_dump(mode="json") for item in added]),
+            pressure_source=("authored_beat" if state.last_turn_delivery.complication_text is not None else None),
+            transition_cause=(
+                "timer"
+                if last_turn.deadline_event_ids
+                else "forced"
+                if state.current_scene_id != before.current_scene_id
+                else "none"
+            ),
+            ending_latched=state.story_complete,
+        )
+    )
+    return values
+
+
+def pacing_fields(record: PieceRecord, earlier, baseline: SceneBaseline) -> dict:
+    kind = progress_kind(record, earlier, baseline)
+    actor = npc_move_actor(record, baseline)
+    return {"progress_kind": kind, "progress": kind is not None, "npc_move_actor": actor, "npc_move": actor is not None}
 
 
 def finish_refusal(
