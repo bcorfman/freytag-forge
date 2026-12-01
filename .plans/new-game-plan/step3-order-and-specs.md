@@ -329,3 +329,10 @@ E11b), and an undone turn's record still fed the goal-cue, pressure and hint cou
 Round 76 (E12a, passed on attempt 1: 98k) and rounds 77 and 77b (E12b: 173k; 77b strengthened a weak
 saved test). **E12 total: 271k** against 150 to 300k.
 
+**E13a done, 2026-12-01:** off route, the model may propose one detour; the engine checks it, starts it
+as story facts and says it in one plain sentence. Also fixed (from E7): the turn that leaves the route
+now records that fact, and the "can no longer finish" sentence is said once. The world model gained
+`is_fixed`. Rounds 78 (review found the warned-offer, repeated-sentence, second offer rule and split
+rules faults) and 78b (check passed after two saved tests were corrected by hand): **328k.**
+Three new instruction lines, sent only with an offer, untested on a model.
+

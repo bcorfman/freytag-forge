@@ -692,8 +692,8 @@ checked by me against the code. The aim is a move the engine can check, so it ne
 | Question | Ruling |
 |---|---|
 | Start | On the offering piece's commit, still off route. Deadline: its turn after it counts, plus the phase's stall window W |
-| End checks | After every charged piece after the opening one, in order: **won** (`to` contains `thing`), **left** (the scene changed), **out of time** (turn index at the deadline: `at_risk` is set destroyed; if the world refuses, nothing changes) |
-| Return | While off route, after every charged piece: if an authored route to an ending exists again, `off_route` is retracted, an active detour ends `returned`, and the scene goal comes back |
+| End checks | After every charged piece after the opening one, in order: **won** (`to` contains `thing`), **left** (the scene changed), **out of time** (turn index at the deadline: `at_risk` is set destroyed; if it is by then not a legal stake, by the `detour_bad_risk` test, or the world refuses, nothing changes) |
+| Return | While off route, after every charged piece except the one that left the route: if an authored route to an ending exists again, `off_route` is retracted, an active detour ends `returned`, and the scene goal comes back |
 | After it | One detour only. Then play goes on with no set goal |
 | Goal off | Off route with no active detour. This, not `off_route` alone, stops the stall count, the goal cue and goal-pointed cues. The outline goal then reads "None now. The planned story can no longer finish." and the fallback line has no "Goal:" sentence |
 | During it | The outline goal and pressure are the detour's. The goal cue names `thing`, then `to`, then `at_risk`, whichever is first known and in view. Other pacing is unchanged |
@@ -736,7 +736,7 @@ Player sentences, added to the turn's published text:
 |---|---|
 | Start | "[goal without its full stop] before time runs out. If not, [at_risk] will be gone for good." |
 | Won | "[P] made it in time." |
-| Out of time | "Time runs out. [At_risk] is gone for good." If the world refused: "Time runs out." |
+| Out of time | "Time runs out. [P] has lost [at_risk] for good." (any number of things). If nothing was destroyed: "Time runs out." |
 | Returned | "The story as planned can go on again." |
 | After won, out of time or left, still off route | "The story as planned still cannot finish. [P] can keep going, with no set goal." |
 
