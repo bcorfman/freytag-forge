@@ -8,16 +8,16 @@ The model should be allowed to invent people, things and developments. Once acce
 
 ## Progress
 
-**About 60% of the 32 test steps** (updated 2026-11-30; the request is outside the 32 steps). Update this section after each completed and tested feature.
+**About 68% of the 32 test steps** (updated 2026-11-30; the request is outside the 32 steps). Update this section after each completed and tested feature.
 
 How it is counted: one step is one piece of the [test-first ladder](outcome-prototype/tdd.md), proven by its own tests. All steps count equally, so this is not a share of the effort or the budget. Partial credit is a judgment. A round that is running or failed adds nothing.
 
 | Test steps | Fully proven | Partly done |
 |---|---|---|
 | World (W1–W10) | 10 of 10 | none |
-| Game engine (E0–E15) | 8 of 16: E0–E6, E10 | E9 (T23, T24, T28 wait for E6 and E8), E14 (first slice) |
+| Game engine (E0–E15) | 11 of 16: E0–E10 | E14 (grows with each step) |
 | Live model (M1–M6) | 0 of 6 | none |
-| **Total** | **18 of 32 (56%)** | **about 60% with partial credit** |
+| **Total** | **21 of 32 (66%)** | **about 68% with partial credit** |
 
 | Stage ([section 6](new-game-plan/implementation-path.md#6-bounded-implementation-path)) | Status |
 |---|---|
@@ -26,7 +26,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 3. Persistent creativity | started 2026-11-30 ([order and estimates](new-game-plan/step3-order-and-specs.md)): RF, E2b, W5–W8 and W10, S1, SD, E6, TR3, E7, E8, E11–E13 |
 | 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
 | 5. Evaluate once | not started |
-| Moving players over | not started; needs a separate approval. [TS](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over) (locked exits) must be done first |
+| Moving players over | not started; needs a separate approval. [TS](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over) (locked exits) must be done first; the new turn's warning and question answers must also be [wired to the game](new-game-plan/step3-order-and-specs.md#build-record) |
 
 Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; approved 2026-11-29), scene wants and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). The new turn path is off for players.
 
@@ -45,11 +45,11 @@ Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; ap
 
 **Step 2 is built and merged** ([PR #853](https://github.com/bcorfman/freytag-forge/pull/853), `892fe523`; the `main` run passed, including the staging deploy and evaluation) ([record](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): the model's [request](new-game-plan/model-request-rounds-47.md), [trimmed](new-game-plan/instruction-trimming.md) to what a turn needs; [TB and TB-s](new-game-plan/travel-tb-round-49.md); [E5](outcome-prototype/contract.md#e5-rulings), [E9](outcome-prototype/contract.md#e9-rulings), [E10b](outcome-prototype/contract.md#e10b-rulings), NPC wants and [TR2](outcome-prototype/contract.md#tr2-rulings). The approval covered that one PR only ([answers](new-game-plan/owner-finish-step2.md)).
 
-**Next: [step 3](new-game-plan/step3-order-and-specs.md)** (persistent creativity). The owner agreed to the order: first RF, the retry rebuild with no change in behaviour (`draft_turn.py` reruns itself with stand-in model calls), then E2b, the short names. About 3.0 to 6.0 million Codex tokens. [Owner's answers](new-game-plan/owner-start-step3.md): stop only past 3x a task's top estimate; a pull request per group, merged once checks pass. Group 1, RF (836k) and E2b (276k), is merged ([PR #854](https://github.com/bcorfman/freytag-forge/pull/854); the `main` run passed). W5 (113k), W6 and W10 (108k), W7 and W8 (77k) and S1 are done, and SD partly (245k for both); group 2 is merged ([PR #855](https://github.com/bcorfman/freytag-forge/pull/855); the `main` run passed). **Now: group 3.** E6 (465k) and TR3 (169k), inventions, are done and go in as group 3. **Next: group 4, E7 (warnings) and E8.**
+**Next: [step 3](new-game-plan/step3-order-and-specs.md)** (persistent creativity). The owner agreed to the order: first RF, the retry rebuild with no change in behaviour (`draft_turn.py` reruns itself with stand-in model calls), then E2b, the short names. About 3.0 to 6.0 million Codex tokens. [Owner's answers](new-game-plan/owner-start-step3.md): stop only past 3x a task's top estimate; a pull request per group, merged once checks pass. Group 1, RF (836k) and E2b (276k), is merged ([PR #854](https://github.com/bcorfman/freytag-forge/pull/854); the `main` run passed). W5 (113k), W6 and W10 (108k), W7 and W8 (77k) and S1 are done, and SD partly (245k for both); group 2 is merged ([PR #855](https://github.com/bcorfman/freytag-forge/pull/855); the `main` run passed). **Now: group 3.** E6 (465k) and TR3 (169k), inventions, are merged as group 3 ([PR #856](https://github.com/bcorfman/freytag-forge/pull/856)). **Now: group 4.** E7, warnings, is done (811k). E8, several commands in one line, is done (592k). Next: group 4's pull request, then E11.
 
-Used: about **9.59 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k, RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD 245k, E6 465k, TR3 169k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **10.99 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k, RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD 245k, E6 465k, TR3 169k, E7 811k, E8 592k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
-**Open:** The drawer state and the second story's copy are [due before step 4](new-game-plan/step3-order-and-specs.md#build-record). A change that needs review or a warning is refused until E7. T14 and T15 in full wait for E8. **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
+**Open:** The drawer state and the second story's copy are [due before step 4](new-game-plan/step3-order-and-specs.md#build-record). **In the new path the player can walk out to the 3B and 3C facility exits** until TS (locked routes, outside this budget) is built; the owner wants them locked, and TS is needed before players move over.
 
 ## Detail files
 

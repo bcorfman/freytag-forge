@@ -10,24 +10,26 @@ from storygame.runtime.contracts import ResolvedTurnProposal, TurnProposal
 from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
 from storygame.runtime.draft_additions import apply_additions, validate_placements
 from storygame.runtime.draft_changes import apply_changes
-from storygame.runtime.draft_cue_wiring import tentpole_for
+from storygame.runtime.draft_checks import review_reasons, warning_needed
 from storygame.runtime.draft_names import bind_name
-from storygame.runtime.draft_pacing import npc_move_actor, progress_kind
+from storygame.runtime.draft_pending import prepare_draft_warning
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
     clarification_stop,
     clarify_failure,
-    facts,
+    committed_reply_fields,
+    committed_state_fields,
     finish_refusal,
     fixed_candidates,
     fixed_ids,
     fixed_other_dropped,
     fixed_stop,
     model_call,
+    pacing_fields,
     refusal,
 )
 from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
-from storygame.runtime.draft_review import review_payload, review_reasons
+from storygame.runtime.draft_review import review_payload
 from storygame.runtime.draft_types import (
     DraftContext,
     DraftLineResult,
@@ -48,12 +50,14 @@ def judge_draft(
     *,
     earlier: Sequence[PieceRecord] = (),
     draft_calls: list[dict[str, object]] | None = None,
+    other_dropped: bool = False,
+    answered_entity_id: str | None = None,
 ) -> DraftLineResult | PendingReview:
     """Judge one already-obtained draft reply and prepare any review."""
-    context = _build_context(prepared, raw, earlier, draft_calls)
+    context = _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_entity_id)
     if isinstance(context, DraftLineResult):
         return context
-    if context.reveal_id is None and not _needs_review(context.reply):
+    if context.reveal_id is None and context.review_request is None:
         return _commit(context)
     return _pending_review(context)
 
@@ -71,7 +75,7 @@ def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
     return _commit(context)
 
 
-def _build_context(prepared, raw, earlier, draft_calls):
+def _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_entity_id=None):
     starting = deepcopy(prepared.state)
     base = deepcopy(prepared.base)
     engine = RuntimeEngine(starting, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
@@ -82,7 +86,7 @@ def _build_context(prepared, raw, earlier, draft_calls):
     except ReplyRefused as error:
         return _parse_failure(base, raw, error)
     parsed = _json_reply(reply, raw)
-    stopped = _early_stop(prepared, starting, base, raw, parsed, reply)
+    stopped = _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped, answered_entity_id)
     if stopped is not None:
         return stopped
     additions = apply_additions(
@@ -102,7 +106,9 @@ def _build_context(prepared, raw, earlier, draft_calls):
             usable=True,
         )
         return DraftLineResult("", (record,))
-    changes = _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions)
+    changes = _apply_reply_changes(
+        prepared, starting, base, raw, parsed, reply, additions, other_dropped, answered_entity_id
+    )
     if isinstance(changes, DraftLineResult):
         return changes
     additions = validate_placements(starting, reply.additions, additions)
@@ -149,6 +155,7 @@ def _build_context(prepared, raw, earlier, draft_calls):
         resolver_projection=proposal[3],
         discovery=proposal[4],
         review_request=proposal[5],
+        review_reasons=proposal[6],
         review=None,
         draft_calls=calls,
         earlier=earlier,
@@ -170,7 +177,7 @@ def _parse_failure(base, raw, error):
     return DraftLineResult("", (record,))
 
 
-def _early_stop(prepared, starting, base, raw, parsed, reply):
+def _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped=False, answered_entity_id=None):
     if reply.clarify:
         options, unavailable = [], []
         for index, name in enumerate(reply.clarify):
@@ -186,6 +193,10 @@ def _early_stop(prepared, starting, base, raw, parsed, reply):
             return DraftLineResult(
                 "", (clarify_failure(base, raw, parsed, reply.prose, "name_not_available", unavailable),)
             )
+        if answered_entity_id in {item[0] for item in options}:
+            return DraftLineResult(
+                "", (clarify_failure(base, raw, parsed, reply.prose, "clarify_invalid", ["clarify"]),)
+            )
         if len({item[0] for item in options}) != len(options) or len({item[1].casefold() for item in options}) != len(
             options
         ):
@@ -193,7 +204,7 @@ def _early_stop(prepared, starting, base, raw, parsed, reply):
                 "", (clarify_failure(base, raw, parsed, reply.prose, "clarify_invalid", ["clarify"]),)
             )
         record = clarification_stop(base, options, raw, parsed, reply.prose)
-        return DraftLineResult(record.text, (record,))
+        return DraftLineResult(record.text, (record,), question=tuple(options))
     fixed_set = fixed_ids(starting)
     candidates = fixed_candidates(starting, reply, fixed_set)
     if candidates:
@@ -209,7 +220,7 @@ def _early_stop(prepared, starting, base, raw, parsed, reply):
             base,
             starting,
             tuple((actor, tuple(things)) for actor, things in grouped),
-            fixed_other_dropped(starting, reply, {thing for thing, _actor in candidates}),
+            other_dropped or fixed_other_dropped(starting, reply, {thing for thing, _actor in candidates}),
             raw,
             parsed,
             reply.prose,
@@ -218,7 +229,9 @@ def _early_stop(prepared, starting, base, raw, parsed, reply):
     return None
 
 
-def _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions):
+def _apply_reply_changes(
+    prepared, starting, base, raw, parsed, reply, additions, other_dropped=False, answered_entity_id=None
+):
     fixed_set = fixed_ids(starting)
     before_changes = deepcopy(starting)
     result = apply_changes(
@@ -228,10 +241,11 @@ def _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions
         attempt_relocates=reply.attempt.relocates,
         fixed_ids=fixed_set,
         refs={record["ref"]: record["id"] for record in additions.records},
+        answered_entity_id=answered_entity_id,
     )
     if result.clarification_options:
         record = clarification_stop(base, result.clarification_options, raw, parsed, reply.prose)
-        return DraftLineResult(record.text, (record,))
+        return DraftLineResult(record.text, (record,), question=result.clarification_options)
     if result.refusals:
         record = finish_refusal(
             base,
@@ -248,7 +262,7 @@ def _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions
             base,
             before_changes,
             ((result.fixed_actor, (result.fixed_thing,)),),
-            fixed_other_dropped(before_changes, reply, {result.fixed_thing}),
+            other_dropped or fixed_other_dropped(before_changes, reply, {result.fixed_thing}),
             raw,
             parsed,
             reply.prose,
@@ -294,10 +308,9 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             usable=True,
         )
         return DraftLineResult("", (record,))
-    review = (
-        _review_request(prepared, reply, parsed, reveal_id, delivery_text, projection) if _needs_review(reply) else None
-    )
-    return proposal, reveal_id, delivery_text, projection, discovery, review
+    reasons = tuple(review_reasons(reply, starting, changes.records))
+    review = _review_request(prepared, reply, parsed, reveal_id, delivery_text, projection) if reasons else None
+    return proposal, reveal_id, delivery_text, projection, discovery, review, reasons
 
 
 def _validated_proposal(starting, reply, engine, reveal_id, delivery_text):
@@ -328,7 +341,7 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
     ]
     return DraftRequest(
         "review",
-        1,
+        prepared.request.piece,
         review_payload(
             command=prepared.piece,
             draft=reply.prose,
@@ -348,7 +361,6 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
 
 
 def _pending_review(context):
-    required_because = review_reasons(context.reply)
     pending_record = finish_refusal(
         deepcopy(context.base),
         stop="infrastructure",
@@ -363,17 +375,13 @@ def _pending_review(context):
         ),
         review={
             "requested": True,
-            "required_because": required_because,
+            "required_because": list(context.review_reasons),
             "answers_command": None,
             "changes_match": None,
             "conflicts": [],
         },
     )
     return PendingReview(context=context, request=context.review_request, transport_result=pending_record)
-
-
-def _needs_review(reply):
-    return bool(review_reasons(reply))
 
 
 def _copy_pending_context(pending: PendingReview) -> DraftContext:
@@ -399,6 +407,7 @@ def _copy_pending_context(pending: PendingReview) -> DraftContext:
         resolver_projection=deepcopy(source.resolver_projection),
         discovery=deepcopy(source.discovery),
         review_request=source.review_request,
+        review_reasons=source.review_reasons,
         review=deepcopy(source.review),
         draft_calls=[*source.draft_calls, model_call(True, "review")],
         earlier=source.earlier,
@@ -410,7 +419,6 @@ def _review_outcome(context, raw):
     try:
         review = parse_review_reply(raw, fact_handles=context.review_request.handles)
     except ReplyRefused:
-        required_because = review_reasons(context.reply)
         record = finish_refusal(
             deepcopy(context.base),
             stop="piece_failure",
@@ -429,7 +437,7 @@ def _review_outcome(context, raw):
             ),
             review={
                 "requested": True,
-                "required_because": required_because,
+                "required_because": list(context.review_reasons),
                 "answers_command": None,
                 "changes_match": None,
                 "conflicts": [],
@@ -441,10 +449,9 @@ def _review_outcome(context, raw):
         if context.reply.discovery is not None
         else None
     )
-    required_because = review_reasons(context.reply)
     review_record = {
         "requested": True,
-        "required_because": required_because,
+        "required_because": list(context.review_reasons),
         "answers_command": review.answers_command,
         "changes_match": review.changes_match,
         "conflicts": [
@@ -499,6 +506,10 @@ def _commit(context):
     if opening_segments:
         proposal = proposal.model_copy(update={"segments": opening_segments + proposal.segments})
     starting.apply_proposal(proposal, canonical_event_ids=(canonical_event_id,) if canonical_event_id else ())
+    if _warning_required(context, starting):
+        return prepare_draft_warning(
+            context, starting, proposal, canonical_event_id, staged_cue_fact_id, staged_cue_stage
+        )
     finished = engine._complete_accepted_turn(
         proposal,
         before=context.before,
@@ -509,58 +520,20 @@ def _commit(context):
     return _record_commit(context, starting, finished)
 
 
+def _warning_required(context, starting):
+    return warning_needed(context.prepared.state, starting, context.change_result.records)
+
+
 def _record_commit(context, starting, finished):
-    after_facts = facts(starting)
     state = context.prepared.source_state
     baseline = context.base["_baseline"]
-    about_ids = []
-    for name in context.reply.attempt.about:
-        binding = bind_name(state, name)
-        if binding.status == "bound" and binding.entity_id not in about_ids:
-            about_ids.append(binding.entity_id)
     values = {key: value for key, value in context.base.items() if not key.startswith("_")}
     values.update(
-        turn_after=context.base["turn_before"] + 1,
-        outcome="committed",
-        line_restored=False,
-        text=finished.narration,
-        raw_replies=[context.raw] + ([context.review_raw] if context.review_raw is not None else []),
-        parsed_reply=context.parsed,
-        draft_prose=context.reply.prose,
-        model_calls=context.draft_calls,
-        about_ids=about_ids,
-        committed_facts=list(starting.turn_records[-1].fact_keys),
-        facts_added=[
-            fact.model_dump(mode="json") for fact in sorted(after_facts - facts(state), key=lambda item: item.key)
-        ],
-        facts_removed=[
-            fact.model_dump(mode="json") for fact in sorted(facts(state) - after_facts, key=lambda item: item.key)
-        ],
-        tentpole_fired=tentpole_for(
-            starting.package,
-            [fact.model_dump(mode="json") for fact in sorted(after_facts - facts(state), key=lambda item: item.key)],
-        ),
-        pressure_event=starting.last_turn_delivery.complication_text is not None,
-        pressure_source="authored_beat" if starting.last_turn_delivery.complication_text is not None else None,
-        transition_cause="timer"
-        if starting.turn_records[-1].deadline_event_ids
-        else "forced"
-        if starting.current_scene_id != state.current_scene_id
-        else "none",
-        story_complete=starting.story_complete,
-        ending_latched=starting.story_complete,
-        progress_kind=None,
-        changes=list(context.change_result.records),
-        additions=list(context.addition_result.records),
-        discovery=context.discovery,
-        review=context.review,
-        deliveries=[context.reveal_id] if context.reveal_id is not None else [],
+        **committed_reply_fields(context, state),
+        **committed_state_fields(context.before, starting, finished),
     )
     record = PieceRecord(**values)
-    values["progress_kind"] = progress_kind(record, context.earlier, baseline)
-    values["progress"] = values["progress_kind"] is not None
-    values["npc_move_actor"] = npc_move_actor(record, baseline)
-    values["npc_move"] = values["npc_move_actor"] is not None
+    values.update(pacing_fields(record, context.earlier, baseline))
     record = PieceRecord(**values)
     state.restore_snapshot(starting.snapshot())
     return DraftLineResult(finished.narration, (record,))

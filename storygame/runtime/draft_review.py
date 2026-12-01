@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from storygame.runtime.draft_reply import DraftReply
-
 REVIEW_ALWAYS = (
     "Check whether the draft answers the player's command.",
     "Check whether the listed changes match the draft.",
@@ -21,17 +19,6 @@ REVIEW_CONDITIONAL = (
     ("additions", "Allow new details that fit what is established."),
     ("additions", "Do not object to a new detail only because it is new."),
 )
-
-
-def review_reasons(reply: DraftReply) -> list[str]:
-    reasons = []
-    if reply.discovery is not None:
-        reasons.append("discovery")
-    if any(item.kind in {"character", "group"} for item in reply.additions):
-        reasons.append("new_person")
-    if any(item.kind == "area" for item in reply.additions):
-        reasons.append("new_place")
-    return reasons
 
 
 def review_instruction_lines(flags: Mapping[str, bool]) -> list[str]:
