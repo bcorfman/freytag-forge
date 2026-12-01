@@ -320,3 +320,12 @@ attempt 1): **106k.** **E11 total: 876k** against 250 to 500k (stop limit 1.5M).
 choice, a past player choice from a ledger the scene reads. No such ledger exists, so a harmful act
 the player chose to continue cannot come back this way.
 
+**E12 done, 2026-12-01:** a go back, a lost line and a save and load return the counts, threads and cue
+history. The turn records are now in the game's own save (`draft_log`, left out when empty; about
+1.7 KB a turn, without raw replies and private draft text). `state.py`, today's file, gained that one
+field; the nine scene-start saves and scene-start snapshots are unchanged. T20 scores a clean pass.
+**Faults found:** a closing cue on a warned turn the player continued never counted as sent (from
+E11b), and an undone turn's record still fed the goal-cue, pressure and hint counters (from E7).
+Round 76 (E12a, passed on attempt 1: 98k) and rounds 77 and 77b (E12b: 173k; 77b strengthened a weak
+saved test). **E12 total: 271k** against 150 to 300k.
+
