@@ -38,7 +38,7 @@ Left open when step 3 was merged (2026-12-01). Only E14 and the request trim are
 
 No paid run is needed for these.
 
-- **Owner decision: an invented thing whose name has a locked word fails on later turns** ([record](new-game-plan/e14-finish.md#t04-built)). Once the blank card is taped, a later reply that names it is refused. The approved exception covers only the reply that creates it.
+- **Owner ruling 2026-12-01 reverses T04's option 1:** the model may enrich the world, but must not create a thing the player only names. The exception built in PR #861 is to come out and frozen case T04 needs a new expected result; both wait for the owner's yes on the design ([record](new-game-plan/e14-finish.md#ruling-the-player-naming-a-thing-does-not-create-it)). #861 is not to be merged as it stands.
 - **Drawer state and the second story's copy** ([record](new-game-plan/step3-order-and-specs.md#build-record)). The owner chose "Now, tested"; both were put off because the drawer's two-value state changes today's prompts and failed 26 tests.
 - **Clue order bug** (older than step 3): with the memory card recovered but unread and the laptop in reach, "Read the files on my laptop." delivers the later clue first.
 

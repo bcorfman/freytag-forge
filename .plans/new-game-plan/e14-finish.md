@@ -55,6 +55,16 @@ today's game (`engine.py` uses `NarrationSafetyValidator`). It lets typed words 
 terms but not for these guarded words; the commit that added it calls it a global scan. The frozen case expects it
 to be accepted. Its term `dependency_not_met_by(blank memory card)` is also not built in the scorer.
 
+## Ruling: the player naming a thing does not create it
+
+Owner, 2026-12-01, after the exception above: "the LLM should not create something the player just
+names out of thin air. The LLM can create items in locations, containers, NPCs, and so forth as it
+enriches (but not interferes with) the story, but that's different than the player doing it." This
+reverses option 1 and the expected result of frozen case T04 (which expects the named card to be created).
+Probe with the exception in place: an honest reply "no blank card to tape" is refused by the word lock;
+a reply that ignores the card commits and counts a turn; a reply that creates the card commits. Nothing
+stops the third today. Design waiting for the owner's yes.
+
 ## Decision: offer a way on
 
 Owner, 2026-12-01: when the planned story is lost, **offer a way on** (a closing scene or another
