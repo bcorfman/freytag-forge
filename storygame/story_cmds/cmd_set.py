@@ -224,6 +224,14 @@ def _find_record(
 
 
 def _locate(root: Path, address: str) -> _Location:
+    if address == "catalog:story.protected_entities":
+        path = root / "catalog.yaml"
+        document = load_document(path)
+        if not isinstance(document, dict):
+            raise _AddressError(address)
+        if "protected_entities" in document:
+            return _Location(path, document, document, "protected_entities")
+        return _Location(path, document, document, "protected_entities", missing=True)
     kind, identifier, fields = _parse_address(address)
     if kind == "fact" and identifier in {f"scene_{path.stem.lower()}_entry_known" for path in _scene_files(root)}:
         raise _Refused("generated entry facts cannot be edited")
@@ -308,12 +316,16 @@ def run(args: Any, root: Path) -> int:
     try:
         location = _locate(root, args.address)
         _refusal(args.address, location)
-        if location.missing and args.yaml_value is None:
+        if (
+            location.missing
+            and args.yaml_value is None
+            and (args.add is None or args.address != "catalog:story.protected_entities")
+        ):
             raise _AddressError(args.address)
         original = location.path.read_bytes()
         old_text = original.decode("utf-8")
         if args.add is not None or args.drop is not None:
-            value = location.value
+            value = [] if location.missing and args.add is not None else location.value
             if not isinstance(value, list):
                 raise _Refused("--add and --drop require a list field")
             item_text = args.add if args.add is not None else args.drop
@@ -323,6 +335,8 @@ def run(args: Any, root: Path) -> int:
                     print(f"value already present at {args.address}", file=sys.stderr)
                     return 1
                 value.append(item)
+                if location.missing:
+                    location.value = value
             else:
                 try:
                     value.remove(item)

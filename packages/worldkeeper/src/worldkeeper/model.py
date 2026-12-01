@@ -2,10 +2,11 @@
 
 import re
 from collections.abc import Callable, Collection, Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 from .incidental import IncidentalWorldMixin
+from .memory import MemoryWorldMixin
 
 BASE_KINDS = {
     "entity": (),
@@ -102,6 +103,29 @@ class OpResult:
     ok: bool
     reason: str = ""
     id: str | None = None
+
+
+@dataclass(frozen=True)
+class BatchItem:
+    """One temporary reference and its requested creation parameters."""
+
+    ref: str
+    name: str
+    kind: str = "thing"
+    parent_id: str | None = None
+    parent_ref: str | None = None
+    under: bool = False
+    fixed: bool = False
+
+
+@dataclass(frozen=True)
+class BatchResult:
+    """The result of an all-or-nothing batch creation."""
+
+    ok: bool
+    reason: str = ""
+    ref: str | None = None
+    ids: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -435,7 +459,7 @@ class WorldSchema:
         return schema
 
 
-class World(IncidentalWorldMixin):
+class World(MemoryWorldMixin, IncidentalWorldMixin):
     """Read and mutate a world whose only mutable state is in its backend."""
 
     def __init__(self, schema, backend, *, make_fact=Fact, resolver: Callable | None = None):
@@ -1195,6 +1219,7 @@ class World(IncidentalWorldMixin):
                 if state in {"free", "open"} and from_id in reachable
                 for area_id in self.areas_within(to_id)
             )
+            candidates.update(made for made, to_id in self.connections() if to_id in reachable)
             unlocked = set(unlocked_by_mover)
             unlocked.update(to_id for from_id, to_id, state in valid_routes if state == "open" and from_id in reachable)
             next_reachable = {
@@ -1212,6 +1237,33 @@ class World(IncidentalWorldMixin):
             if area_id not in reachable
         }
         return frozenset(reachable), frozenset(shut)
+
+    def add_connection(self, area_id, to_id):
+        """Connect a created area to an existing authored or created area."""
+        if not self.exists(area_id) or not self.exists(to_id):
+            return self._bad("unknown area")
+        if not self._is_a(area_id, "area") or not self._is_a(to_id, "area"):
+            return self._bad("connections need areas")
+        if area_id in self.schema.entities:
+            return self._bad("only created areas may be connected")
+        if area_id == to_id:
+            return self._bad("an area cannot connect to itself")
+        if any(
+            self.is_hidden(candidate)
+            for endpoint in (area_id, to_id)
+            for candidate in (endpoint, *self.chain(endpoint))
+        ):
+            return self._bad("hidden areas cannot be connected")
+        if any(
+            (fact.subject, fact.object) in {(area_id, to_id), (to_id, area_id)} for fact in self._facts("wk_connection")
+        ):
+            return self._bad("areas are already connected")
+        self._add("wk_connection", area_id, object_value=to_id)
+        return OpResult(True, id=area_id)
+
+    def connections(self):
+        """Return created-area connections in deterministic order."""
+        return tuple(sorted((fact.subject, fact.object) for fact in self._facts("wk_connection") if fact.object))
 
     def spot(self, entity_id):
         """Return the nearest area or container containing an entity."""
@@ -1901,7 +1953,87 @@ class World(IncidentalWorldMixin):
             self._replace("wk_owner", entity_id, value=owner)
         if parent:
             self._write_placement(entity_id, parent, "in" if kind == "area" else self._relation(parent, under))
+        if player_turn:
+            self._record_memory(self._next_memory_sequence(), "addition", entity_id)
         return OpResult(True, id=entity_id)
+
+    def _validate_batch(self, items):
+        by_ref = {}
+        for item in items:
+            if item.ref in by_ref:
+                return BatchResult(False, "ref is used more than once", item.ref), None
+            by_ref[item.ref] = item
+        for item in items:
+            has_parent_id = item.parent_id is not None
+            has_parent_ref = item.parent_ref is not None
+            if has_parent_id == has_parent_ref:
+                return BatchResult(False, "exactly one parent is required", item.ref), None
+            if has_parent_ref and item.parent_ref not in by_ref:
+                return BatchResult(False, "unknown parent ref", item.ref), None
+            if has_parent_id and not self.exists(item.parent_id):
+                return BatchResult(False, "unknown parent entity", item.ref), None
+        return None, by_ref
+
+    def _batch_order(self, items, by_ref):
+        visiting, visited, order = set(), set(), []
+
+        def visit(ref):
+            if ref in visiting:
+                return ref
+            if ref in visited:
+                return None
+            visiting.add(ref)
+            parent_ref = by_ref[ref].parent_ref
+            if parent_ref is not None:
+                cycle_ref = visit(parent_ref)
+                if cycle_ref is not None:
+                    return cycle_ref
+            visiting.remove(ref)
+            visited.add(ref)
+            order.append(ref)
+            return None
+
+        for item in items:
+            cycle_ref = visit(item.ref)
+            if cycle_ref is not None:
+                return BatchResult(False, "parent refs contain a cycle", cycle_ref), None
+        return None, order
+
+    def _create_batch(self, by_ref, creation_order):
+        ids = {}
+        for ref in creation_order:
+            item = by_ref[ref]
+            parent = ids[item.parent_ref] if item.parent_ref is not None else item.parent_id
+            result = self.create(
+                item.name,
+                parent,
+                kind=item.kind,
+                under=item.under,
+                fixed=item.fixed,
+                player_turn=True,
+            )
+            if not result.ok:
+                return BatchResult(False, result.reason, item.ref)
+            ids[ref] = result.id
+        return BatchResult(True, ids=ids)
+
+    def create_batch(self, items):
+        """Create mutually referring entities atomically on a cloned backend."""
+        items = tuple(items)
+        if not items:
+            return BatchResult(True)
+        refusal, by_ref = self._validate_batch(items)
+        if refusal is not None:
+            return refusal
+        refusal, creation_order = self._batch_order(items, by_ref)
+        if refusal is not None:
+            return refusal
+        candidate = type(self)(self.schema, self.backend.clone(), make_fact=self.make_fact)
+        trial = candidate._create_batch(by_ref, creation_order)
+        if not trial.ok:
+            return trial
+        committed = self._create_batch(by_ref, creation_order)
+        return BatchResult(True, ids={item.ref: committed.ids[item.ref] for item in items})
 
     def stays_shut_away(self, parent_id, before, *, under=False):
         """Return whether a new placement is closed away in both world states."""

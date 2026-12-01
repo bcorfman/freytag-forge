@@ -67,7 +67,7 @@ def convert_catalog(package: StoryPackage, unplaced_facts: dict[str, Any]) -> di
     """Return the runtime-backed contents of ``catalog.yaml`` in package order."""
 
     world = package.world
-    return {
+    converted = {
         "schema": 1,
         "places": _entity_map(world.locations),
         "characters": _entity_map(world.npcs),
@@ -80,3 +80,6 @@ def convert_catalog(package: StoryPackage, unplaced_facts: dict[str, Any]) -> di
         "disclosure_guards": {guard.id: _guard_fields(guard) for guard in world.disclosure_guards},
         "unplaced_facts": unplaced_facts,
     }
+    if world.protected_entities:
+        converted["protected_entities"] = list(world.protected_entities)
+    return converted
