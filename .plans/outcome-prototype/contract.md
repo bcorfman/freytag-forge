@@ -667,8 +667,9 @@ checked by me against the code. The aim is a move the engine can check, so it ne
 - Offered only on a typed line's **last** piece, while off route, with no detour yet, no held warning,
   and fewer than three earlier offers in the saved turn records. Not offered: the key is
   `unknown_field`, and the request and reply format are byte-for-byte as before.
-- Offered: the key is required (`missing_field` goes to repair) and may be `null`. `null` is not
-  mentioned to the model.
+- Offered: the key may be left out or be `null`; both mean no detour, never a repair. Neither is
+  mentioned to the model. Whether it was offered is read from the request that was sent, so a reply
+  and its repair are judged alike.
 - All three are required strings, 1 to 80 characters, no other keys. Each binds by name (known,
   unique) or by an accepted `ref` of this reply. `thing` is who or what must arrive; `to` is where;
   `at_risk` is the one thing lost if time runs out.
@@ -700,7 +701,7 @@ checked by me against the code. The aim is a move the engine can check, so it ne
 | Storage | Story facts on subject `d1`: `detour_status` (active, won, out_of_time, returned, left), `detour_thing`, `detour_to`, `detour_at_risk`, `detour_deadline`, `detour_scene` |
 | Record | New field `detour: {id, event: offered, refused, started, won, left, out_of_time or returned; code}`. While active, `branch_id` is `d1` |
 | Warning record | `branch_objective_id` stays null: the detour opens on a later line |
-| "Can no longer finish" | Said once, when the story first leaves its route |
+| "Can no longer finish" | Said once, when the story first leaves its route, and the `off_route` fact is in that record's added facts |
 
 No review, no extra model call, no model-written goal text: the engine writes every sentence from
 names.
