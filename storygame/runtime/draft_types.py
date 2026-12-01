@@ -50,6 +50,7 @@ class DraftContext:
     source_state: object
     engine: object
     change_result: object
+    addition_result: object
     proposal: object
     reveal_id: str | None
     delivery_text: str | None

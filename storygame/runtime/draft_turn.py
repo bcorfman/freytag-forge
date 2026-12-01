@@ -22,6 +22,7 @@ from storygame.runtime.draft_records import (
 from storygame.runtime.draft_repair import MAX_LINE_CALLS, repair_payload
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
+from storygame.runtime.draft_review import review_reasons
 from storygame.runtime.draft_types import (
     DraftLineResult,
     DraftRequest,
@@ -186,6 +187,7 @@ def _transport_result(prepared: PreparedPiece) -> DraftLineResult:
 def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
     raw = pending.context.raw
     reply = parse_draft_reply(raw, opportunity_handles=pending.context.prepared.request.handles)
+    required_because = review_reasons(reply)
     record = finish_refusal(
         deepcopy(pending.context.prepared.base),
         stop="piece_failure",
@@ -194,7 +196,16 @@ def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
         prose=reply.prose,
         usable=True,
         model_calls=pending.context.draft_calls,
-        discovery={"requested": reply.discovery, "verdict": None, "granted": False},
+        discovery=(
+            {"requested": reply.discovery, "verdict": None, "granted": False} if reply.discovery is not None else None
+        ),
+        review={
+            "requested": True,
+            "required_because": required_because,
+            "answers_command": None,
+            "changes_match": None,
+            "conflicts": [],
+        },
         stopped_by_call_limit=True,
     )
     text = fallback_line(pending.context.prepared.source_state, tuple(record.offered.values()), not_done=True)
@@ -287,7 +298,7 @@ def _retry_unusable_review(pending, record, model):
         retried.records[-1],
         {
             "raw_replies": [record.raw_replies[0], record.raw_replies[-1], raw],
-            "refusals": [item for item in retried.records[-1].refusals if item.code != "review_unusable"],
+            "refusals": retried.records[-1].refusals,
             "model_calls": [*record.model_calls, *retry_calls],
             "repair": {"attempted": True, "reasons": ["review_unusable"], "repair_dropped": [], "flattened": False},
         },
