@@ -281,3 +281,6 @@ field that today's engine reads; that is safe only while one engine runs a sessi
 **For E11:** a harmful act the player chose to continue is not yet something the remembered detail can
 bring back ([fun.md section 8](../outcome-prototype/fun.md#8-warnings-that-do-not-break-the-spell)).
 
+**Group 4 merged, 2026-12-01:** [PR #857](https://github.com/bcorfman/freytag-forge/pull/857),
+`f8ecfc66`.
+
