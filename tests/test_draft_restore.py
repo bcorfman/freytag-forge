@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
+
+import pytest
 
 from factory.draft_fake_model import FakeModel
 from factory.draft_scorer import score_line
@@ -25,8 +28,8 @@ def _state() -> RuntimeState:
     return RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
 
 
-def _reply(prose: str = "Kristin studies the back door.") -> dict:
-    return {
+def _reply(prose: str = "Kristin studies the back door.", **overrides) -> dict:
+    value = {
         "prose": prose,
         "attempt": {"about": ["back door"], "relocates": []},
         "clarify": [],
@@ -35,6 +38,8 @@ def _reply(prose: str = "Kristin studies the back door.") -> dict:
         "commitments": [],
         "discovery": None,
     }
+    value.update(overrides)
+    return value
 
 
 def test_a_go_back_record_carries_nothing_counted() -> None:
@@ -75,15 +80,114 @@ def test_a_go_back_record_carries_nothing_counted() -> None:
     assert record.discovery is None or record.discovery.granted is False
 
 
-def test_go_back_returns_the_fun_state() -> None:
-    state, _held = _warning_state_and_result()
-    assert state.pending_draft is not None
-    checkpoint = state.pending_draft["before"]
+@pytest.mark.parametrize("reload", (False, True))
+def test_go_back_returns_the_fun_state(tmp_path, monkeypatch, reload: bool) -> None:
+    from storygame.runtime import draft_cue_wiring
+
+    choose_cue = draft_cue_wiring.choose_cue
+
+    def hold_back_story_beats(records, **kwargs):
+        kwargs.update(beat_now=False, beat_next=False, nudge_now=False)
+        return choose_cue(records, **kwargs)
+
+    monkeypatch.setattr(draft_cue_wiring, "choose_cue", hold_back_story_beats)
+
+    state = warning_state("T20")
+    lead = {
+        "ref": "new_lead",
+        "name": "a brass key",
+        "kind": "thing",
+        "parent": "Kristin",
+        "description": "A small brass key.",
+        "role": "lead",
+        "points_to": "back door",
+        "under": False,
+        "fixed": False,
+    }
+    turns = (
+        ("Notice a brass key.", _reply("Kristin notices a brass key.", additions=[lead])),
+        (
+            "Examine the brass key.",
+            _reply("Kristin examines the brass key.", attempt={"about": ["brass key"], "relocates": []}),
+        ),
+        (
+            "Turn the brass key over.",
+            _reply("Kristin turns the brass key over.", attempt={"about": ["brass key"], "relocates": []}),
+        ),
+        ("Wait.", _reply("Kristin waits.", attempt={"about": [], "relocates": []})),
+        ("Wait again.", _reply("Kristin waits again.", attempt={"about": [], "relocates": []})),
+        ("Wait once more.", _reply("Kristin waits once more.", attempt={"about": [], "relocates": []})),
+    )
+    for line, reply in turns:
+        run_draft_line(state, line, FakeModel([{"kind": "draft", "piece": 1, "reply": reply}]), repair_used=True)
+
+    checkpoint = deepcopy(state)
+    warning_model = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": _reply(
+                    "Kristin snaps the memory card in half.",
+                    attempt={"about": [], "relocates": []},
+                    changes=[
+                        {"op": "status", "thing": "Michelle's memory card", "value": "destroyed", "by": "Kristin"}
+                    ],
+                ),
+            },
+            {
+                "kind": "review",
+                "piece": 1,
+                "reply": {"answers_command": "yes", "changes_match": "yes", "discovery_met": None, "conflicts": []},
+            },
+        ]
+    )
+    warning_result = run_draft_line(state, "Snap the memory card in half.", warning_model, repair_used=True)
+    assert warning_result.records[-1].stop == "warning"
+
+    store = RuntimeStateSqliteStore(tmp_path / f"restore-{reload}.sqlite")
+    if reload:
+        store.save("session", state)
+        state = store.load("session", state.package)
     resolve_draft_warning(state, "go_back")
-    restored = state.model_dump(mode="json", exclude={"package", "pending_draft", "draft_log"})
-    assert restored["facts"]["asserted"] == checkpoint["facts"]["asserted"]
-    assert restored["active_event_ids"] == checkpoint["active_event_ids"]
-    assert restored["fired_event_ids"] == checkpoint["fired_event_ids"]
+    if reload:
+        store.save("session", state)
+        state = store.load("session", state.package)
+
+    def comparable_payload(value: RuntimeState) -> dict:
+        payload = json.loads(RuntimeStateSqliteStore._payload(value))
+        payload.pop("draft_log", None)
+        for key in ("facts", "active_event_ids", "fired_event_ids"):
+            if key == "facts":
+                payload[key]["asserted"] = sorted(payload[key]["asserted"], key=json.dumps)
+            else:
+                payload[key] = sorted(payload[key])
+        return payload
+
+    assert comparable_payload(state) == comparable_payload(checkpoint)
+
+    next_line = "Examine the back door."
+    restored_model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply()}])
+    checkpoint_model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply()}])
+    restored_record = run_draft_line(state, next_line, restored_model).records[-1]
+    checkpoint_record = run_draft_line(deepcopy(checkpoint), next_line, checkpoint_model).records[-1]
+
+    assert [entry["payload"] for entry in restored_model.log] == [entry["payload"] for entry in checkpoint_model.log]
+    assert (
+        restored_record.quiet_count,
+        restored_record.stall_count,
+        restored_record.progress,
+        restored_record.turn_before,
+        restored_record.cues,
+        restored_record.thread_events,
+    ) == (
+        checkpoint_record.quiet_count,
+        checkpoint_record.stall_count,
+        checkpoint_record.progress,
+        checkpoint_record.turn_before,
+        checkpoint_record.cues,
+        checkpoint_record.thread_events,
+    )
 
 
 def test_a_lost_line_returns_the_fun_state() -> None:
