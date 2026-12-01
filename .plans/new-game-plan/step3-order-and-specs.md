@@ -183,3 +183,46 @@ untested (it would need a paid run).
 files on my laptop." delivers the "rest of the files" clue before the first read. Whether that clue
 should also wait for the first read is a story-data question to settle before step 4.
 
+**Group 2 merged, 2026-11-30:** [PR #855](https://github.com/bcorfman/freytag-forge/pull/855),
+`9e9e6404`. The `main` run passed, including the staging deploy and evaluation. The owner then said:
+merge all open pull requests once their checks pass, and continue step 3 without waiting for the
+staging deploy.
+
+**E6 is split in three**, because it is too big for one task: E6a invented things (T02, T03, T07,
+T09, T24); E6b people and groups, with review and the per-scene limits; E6c what the model is told
+about inventing, and the scorer's new terms. Places stay with TR3. Promises stay with E11, so T08
+(a person who makes a promise) finishes there.
+
+**E6a done, 2026-11-30:** invented things. Cases T02, T03, T07, T09 and T24 pass. Today's game does
+not change. Full run: 6266 passed, 34 skipped, 4 expected failures. Rounds 62 and 62b: **223k** (E6
+is 400 to 800k in all).
+
+| Round | Result | Codex tokens |
+|---|---|---|
+| 62 | failed only because the worker added a testing-runbook section outside its files (left out); the code passed. **Review found a bug the check missed:** the "before" world was not a copy, so putting a thing in an open drawer and shutting it was refused. It also re-coded two World rules and misjudged one nesting case | 156k |
+| 62b | passed on attempt 1, with checks for all three seen to fail first | 67k |
+
+**My rulings for E6b:** a new group counts as one of the scene's two new named people. People are
+capped in the climax like any scene; only new places are barred there
+([pacing review](../outcome-prototype/pacing-review.md)).
+
+**E6b done, 2026-11-30:** invented people and groups, two per scene, always reviewed; reviews now work
+without a discovery. Round 63 passed on attempt 2: **125k** (E6 so far 348k). Full run: 6274 passed.
+One change not asked for was kept: after two unusable reviews the record now says why the piece failed.
+**For E7:** the list of reasons for review is built in four places; make it one function.
+
+**E6c done, 2026-11-30:** the request tells the model how to invent: two lines every turn, a third only
+when the scene can take no new person, and the field rules in the reply format
+([ruling](../new-game-plan/instruction-trimming.md#rules-for-every-line-added-later): the model decides
+when to invent, so the two lines cannot depend on the command). Nothing is measured on a model. The
+scorer gained `description`, `role`, `downgraded` and `no_thread`; it also no longer calls a good save
+different because unordered lists come back in another order. Cases T02, T03, T07, T09 and T24 score a
+clean pass. Round 64 passed on attempt 1: **117k**. **E6 total: 465k** against 400 to 800k.
+
+**TR3 done, 2026-11-30:** invented places. One new place per scene, none in the climax, reviewed, and
+reachable only from inside the ground the player can already walk. It never opens an authored place
+that is out of reach. Kr can walk in, back, and in again after save and load. The four places that built
+the list of review reasons are now one function. Round 65 passed on attempt 2: **169k** against 150 to
+300k. Full run: 6282 passed, 34 skipped, 4 expected failures. **Group 3 changes only the new turn:**
+nothing outside it imports it.
+

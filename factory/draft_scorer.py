@@ -9,6 +9,8 @@ from dataclasses import dataclass
 
 from factory.draft_state import UNSCORED, score_state_term
 from storygame.runtime.draft_record import PieceRecord
+from storygame.runtime.state import RuntimeState
+from storygame.runtime.world_model import world_for
 from storygame.story_package.models import StoryPackage
 
 
@@ -76,6 +78,8 @@ def score_line(
     delivered_pattern = re.compile(r"delivered_once\(([^()]+)\)")
     published_pattern = re.compile(r"not_published\((.+)\)")
     repair_pattern = re.compile(r"repair\(([^()]+)\)")
+    downgraded_pattern = re.compile(r"downgraded\(([^()]+)\)")
+    no_thread_pattern = re.compile(r"no_thread\(([^()]+)\)")
     call_cap_pattern = re.compile(r"call_cap\((\d+)\)")
     dropped_pattern = re.compile(r"repair_dropped\(([^()]+)\)")
     review_pattern = re.compile(r"review_required\(([^()]+)\)")
@@ -214,6 +218,27 @@ def score_line(
                 unknown(term)
             elif any(record.review is not None and record.review.requested for record in records):
                 fail(term, "review_required")
+            continue
+
+        match = downgraded_pattern.fullmatch(term)
+        if match:
+            target = match.group(1).strip()
+            if package is None or snapshots is None or "after" not in snapshots:
+                unknown(term)
+                continue
+            after = RuntimeState.model_validate({**json.loads(snapshots["after"]), "package": package})
+            world = world_for(package, after.facts)
+            ids = world.matching_ids(target)
+            if len(ids) != 1 or not any(
+                addition.id == ids[0] and addition.downgraded for record in accepted for addition in record.additions
+            ):
+                fail(term, "not_downgraded")
+            continue
+
+        match = no_thread_pattern.fullmatch(term)
+        if match:
+            if any(event.event == "opened" for record in records for event in record.thread_events):
+                fail(term, "thread_opened")
             continue
 
         match = fixed_reply_pattern.fullmatch(term)

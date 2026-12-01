@@ -622,7 +622,6 @@ def test_t01_end_to_end_scores_and_publishes():
 @pytest.mark.parametrize(
     ("field", "step", "code"),
     [
-        ("additions", 7, "additions_not_built"),
         ("commitments", 7, "commitments_not_built"),
     ],
 )

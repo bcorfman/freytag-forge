@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 from storygame.runtime.contracts import FactOperation
-from storygame.runtime.draft_names import bind_name
+from storygame.runtime.draft_names import NameBinding, bind_name
 from storygame.runtime.draft_reply import Change
 from storygame.runtime.draft_travel import reachable_places, route_states
 from storygame.runtime.facts import Fact
@@ -43,8 +44,10 @@ def _refusal(step: int, code: str, fields: list[str]) -> dict:
     return {"step": step, "code": code, "fields": fields}
 
 
-def _bound(state: RuntimeState, name: str, field: str, index: int):
-    binding = bind_name(state, name)
+def _bound(state: RuntimeState, name: str, field: str, index: int, refs: Mapping[str, str]):
+    binding = bind_name(state, name, refs=refs)
+    if binding.status == "new_ref":
+        binding = NameBinding("bound", entity_id=refs[name])
     if binding.status == "unavailable":
         return None, _refusal(7, "name_not_available", [f"changes.{index}.{field}"])
     return binding, None
@@ -59,10 +62,15 @@ def _ambiguous_options(state: RuntimeState, candidates: tuple[str, ...], field: 
 
 
 def _apply_one(
-    state: RuntimeState, change: Change, index: int, fixed_ids: set[str], leave_ids: set[str]
+    state: RuntimeState,
+    change: Change,
+    index: int,
+    fixed_ids: set[str],
+    leave_ids: set[str],
+    refs: Mapping[str, str],
 ) -> _ApplyOneResult:
     world = world_for(state.package, state.facts)
-    thing_binding, refusal = _bound(state, change.thing, "thing", index)
+    thing_binding, refusal = _bound(state, change.thing, "thing", index, refs)
     if refusal:
         return _ApplyOneResult(refusal=refusal)
     if thing_binding.status == "ambiguous":
@@ -71,14 +79,14 @@ def _apply_one(
     thing = thing_binding.entity_id
     to = None
     if change.op == "move":
-        to_binding, refusal = _bound(state, change.to or "", "to", index)
+        to_binding, refusal = _bound(state, change.to or "", "to", index, refs)
         if refusal:
             return _ApplyOneResult(refusal=refusal)
         if to_binding.status == "ambiguous":
             options, option_refusal = _ambiguous_options(state, to_binding.candidates, "to", index)
             return _ApplyOneResult(question=_ChangeQuestion(options, option_refusal, "to"))
         to = to_binding.entity_id
-    by_binding, refusal = _bound(state, change.by, "by", index)
+    by_binding, refusal = _bound(state, change.by, "by", index, refs)
     if refusal:
         return _ApplyOneResult(refusal=refusal)
     if by_binding.status == "ambiguous":
@@ -257,18 +265,21 @@ def apply_changes(
     attempt_about: tuple[str, ...] = (),
     attempt_relocates: tuple[str, ...] = (),
     fixed_ids: set[str] | None = None,
+    refs: Mapping[str, str] | None = None,
 ) -> AppliedChanges:
     if fixed_ids is None:
         fixed_ids = set()
+    if refs is None:
+        refs = {}
     before = state.facts.clone()
     records: list[dict] = []
     for index, change in enumerate(changes):
         leave_ids = {
             binding.entity_id
             for candidate in changes
-            if (binding := bind_name(state, candidate.thing)).status == "bound"
+            if (binding := bind_name(state, candidate.thing, refs=refs)).status == "bound"
         }
-        result = _apply_one(state, change, index, fixed_ids, leave_ids)
+        result = _apply_one(state, change, index, fixed_ids, leave_ids, refs)
         if result.question is not None:
             question = result.question
             if question.refusal is not None:

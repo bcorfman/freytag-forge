@@ -8,6 +8,7 @@ from copy import deepcopy
 
 from storygame.runtime.contracts import ResolvedTurnProposal, TurnProposal
 from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
+from storygame.runtime.draft_additions import apply_additions, validate_placements
 from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_cue_wiring import tentpole_for
 from storygame.runtime.draft_names import bind_name
@@ -26,7 +27,7 @@ from storygame.runtime.draft_records import (
     refusal,
 )
 from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
-from storygame.runtime.draft_review import review_payload
+from storygame.runtime.draft_review import review_payload, review_reasons
 from storygame.runtime.draft_types import (
     DraftContext,
     DraftLineResult,
@@ -52,7 +53,7 @@ def judge_draft(
     context = _build_context(prepared, raw, earlier, draft_calls)
     if isinstance(context, DraftLineResult):
         return context
-    if context.reveal_id is None:
+    if context.reveal_id is None and not _needs_review(context.reply):
         return _commit(context)
     return _pending_review(context)
 
@@ -65,7 +66,8 @@ def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
     if isinstance(outcome, DraftLineResult):
         return outcome
     context.discovery, context.review = outcome
-    context.discovery["granted"] = True
+    if context.discovery is not None:
+        context.discovery["granted"] = True
     return _commit(context)
 
 
@@ -83,9 +85,49 @@ def _build_context(prepared, raw, earlier, draft_calls):
     stopped = _early_stop(prepared, starting, base, raw, parsed, reply)
     if stopped is not None:
         return stopped
-    changes = _apply_reply_changes(prepared, starting, base, raw, parsed, reply)
+    additions = apply_additions(
+        starting,
+        reply.additions,
+        reply.changes,
+        handles=prepared.request.handles,
+    )
+    if additions.refusals:
+        record = finish_refusal(
+            base,
+            stop="piece_failure",
+            refusals=additions.refusals,
+            raw_replies=[raw],
+            parsed=parsed,
+            prose=reply.prose,
+            usable=True,
+        )
+        return DraftLineResult("", (record,))
+    changes = _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions)
     if isinstance(changes, DraftLineResult):
         return changes
+    additions = validate_placements(starting, reply.additions, additions)
+    if additions.refusals:
+        record = finish_refusal(
+            base,
+            stop="piece_failure",
+            refusals=additions.refusals,
+            raw_replies=[raw],
+            parsed=parsed,
+            prose=reply.prose,
+            usable=True,
+        )
+        return DraftLineResult("", (record,))
+    if reply.commitments:
+        record = finish_refusal(
+            base,
+            stop="piece_failure",
+            refusals=[refusal(7, "commitments_not_built", ["commitments"])],
+            raw_replies=[raw],
+            parsed=parsed,
+            prose=reply.prose,
+            usable=True,
+        )
+        return DraftLineResult("", (record,))
     proposal = _build_proposal(prepared, starting, base, raw, parsed, reply, engine, changes)
     if isinstance(proposal, DraftLineResult):
         return proposal
@@ -100,6 +142,7 @@ def _build_context(prepared, raw, earlier, draft_calls):
         source_state=prepared.source_state,
         engine=engine,
         change_result=changes,
+        addition_result=additions,
         proposal=proposal[0],
         reveal_id=proposal[1],
         delivery_text=proposal[2],
@@ -172,26 +215,10 @@ def _early_stop(prepared, starting, base, raw, parsed, reply):
             reply.prose,
         )
         return DraftLineResult(record.text, (record,))
-    refusals = []
-    if reply.additions:
-        refusals.append(refusal(7, "additions_not_built", ["additions"]))
-    if reply.commitments:
-        refusals.append(refusal(7, "commitments_not_built", ["commitments"]))
-    if refusals:
-        record = finish_refusal(
-            base,
-            stop="piece_failure",
-            refusals=refusals,
-            raw_replies=[raw],
-            parsed=parsed,
-            prose=reply.prose,
-            usable=True,
-        )
-        return DraftLineResult("", (record,))
     return None
 
 
-def _apply_reply_changes(prepared, starting, base, raw, parsed, reply):
+def _apply_reply_changes(prepared, starting, base, raw, parsed, reply, additions):
     fixed_set = fixed_ids(starting)
     before_changes = deepcopy(starting)
     result = apply_changes(
@@ -200,6 +227,7 @@ def _apply_reply_changes(prepared, starting, base, raw, parsed, reply):
         attempt_about=reply.attempt.about,
         attempt_relocates=reply.attempt.relocates,
         fixed_ids=fixed_set,
+        refs={record["ref"]: record["id"] for record in additions.records},
     )
     if result.clarification_options:
         record = clarification_stop(base, result.clarification_options, raw, parsed, reply.prose)
@@ -267,9 +295,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
         )
         return DraftLineResult("", (record,))
     review = (
-        _review_request(prepared, reply, parsed, reveal_id, delivery_text, projection)
-        if reveal_id is not None
-        else None
+        _review_request(prepared, reply, parsed, reveal_id, delivery_text, projection) if _needs_review(reply) else None
     )
     return proposal, reveal_id, delivery_text, projection, discovery, review
 
@@ -308,15 +334,21 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
             draft=reply.prose,
             delivery=delivery_text,
             changes=parsed["changes"],
-            discovery=next(item.earn_when for item in projection.reveal_universe if item.id == reveal_id),
+            discovery=(
+                next(item.earn_when for item in projection.reveal_universe if item.id == reveal_id)
+                if reveal_id
+                else None
+            ),
             facts=facts,
             scene=prepared.request.payload["scene"],
+            additions=parsed["additions"] if reply.additions else None,
         ),
         {f"f{index}": fact.id for index, fact in enumerate(projection.committed_knowledge, 1)},
     )
 
 
 def _pending_review(context):
+    required_because = review_reasons(context.reply)
     pending_record = finish_refusal(
         deepcopy(context.base),
         stop="infrastructure",
@@ -324,16 +356,24 @@ def _pending_review(context):
         usable=True,
         line_restored=True,
         model_calls=[*context.draft_calls, model_call(False, "review")],
-        discovery={"requested": context.reply.discovery, "verdict": None, "granted": False},
+        discovery=(
+            {"requested": context.reply.discovery, "verdict": None, "granted": False}
+            if context.reply.discovery is not None
+            else None
+        ),
         review={
             "requested": True,
-            "required_because": ["discovery"],
+            "required_because": required_because,
             "answers_command": None,
             "changes_match": None,
             "conflicts": [],
         },
     )
     return PendingReview(context=context, request=context.review_request, transport_result=pending_record)
+
+
+def _needs_review(reply):
+    return bool(review_reasons(reply))
 
 
 def _copy_pending_context(pending: PendingReview) -> DraftContext:
@@ -352,6 +392,7 @@ def _copy_pending_context(pending: PendingReview) -> DraftContext:
         source_state=source.source_state,
         engine=engine,
         change_result=deepcopy(source.change_result),
+        addition_result=deepcopy(source.addition_result),
         proposal=deepcopy(source.proposal),
         reveal_id=source.reveal_id,
         delivery_text=source.delivery_text,
@@ -369,29 +410,41 @@ def _review_outcome(context, raw):
     try:
         review = parse_review_reply(raw, fact_handles=context.review_request.handles)
     except ReplyRefused:
+        required_because = review_reasons(context.reply)
         record = finish_refusal(
             deepcopy(context.base),
             stop="piece_failure",
-            refusals=[refusal(12, "review_unusable", ["discovery"])],
+            refusals=[
+                refusal(12, "review_unusable", ["discovery" if context.reply.discovery is not None else "additions"])
+            ],
             raw_replies=[context.raw, raw],
             parsed=context.parsed,
             prose=context.reply.prose,
             usable=True,
             model_calls=[*context.draft_calls[:-1], model_call(False, "review")],
-            discovery={"requested": context.reply.discovery, "verdict": None, "granted": False},
+            discovery=(
+                {"requested": context.reply.discovery, "verdict": None, "granted": False}
+                if context.reply.discovery is not None
+                else None
+            ),
             review={
                 "requested": True,
-                "required_because": ["discovery"],
+                "required_because": required_because,
                 "answers_command": None,
                 "changes_match": None,
                 "conflicts": [],
             },
         )
         return DraftLineResult("", (record,))
-    discovery = {"requested": context.reply.discovery, "verdict": review.discovery_met, "granted": False}
+    discovery = (
+        {"requested": context.reply.discovery, "verdict": review.discovery_met, "granted": False}
+        if context.reply.discovery is not None
+        else None
+    )
+    required_because = review_reasons(context.reply)
     review_record = {
         "requested": True,
-        "required_because": ["discovery"],
+        "required_because": required_because,
         "answers_command": review.answers_command,
         "changes_match": review.changes_match,
         "conflicts": [
@@ -399,7 +452,7 @@ def _review_outcome(context, raw):
         ],
     }
     refusals = []
-    if review.discovery_met != "yes":
+    if context.reply.discovery is not None and review.discovery_met != "yes":
         refusals.append(refusal(12, "discovery_denied", ["discovery"]))
     if review.answers_command == "no":
         refusals.append(refusal(12, "review_not_answered", ["prose"]))
@@ -498,6 +551,7 @@ def _record_commit(context, starting, finished):
         ending_latched=starting.story_complete,
         progress_kind=None,
         changes=list(context.change_result.records),
+        additions=list(context.addition_result.records),
         discovery=context.discovery,
         review=context.review,
         deliveries=[context.reveal_id] if context.reveal_id is not None else [],
