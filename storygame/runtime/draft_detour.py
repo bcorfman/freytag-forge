@@ -8,6 +8,7 @@ from storygame.runtime.draft_bearing import bearing_name
 from storygame.runtime.draft_cues import PHASE_BOUNDS
 from storygame.runtime.draft_names import NameBinding, bind_name
 from storygame.runtime.draft_travel import reachable_places
+from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.facts import Fact
 from storygame.runtime.validation import ProgressionValidator, unavailable_entity_ids
 from storygame.runtime.world_model import world_for
@@ -45,6 +46,38 @@ def goal_off(state) -> bool:
 
 def has_detour_facts(state) -> bool:
     return bool(_detour_facts(state))
+
+
+def route_remains(state) -> bool:
+    ending = state.package.storylet_routes.sole_ending_scene_id
+    validator = ProgressionValidator(state.package)
+    available = unavailable_entity_ids(state.package, state.facts)
+    paths = [(state.current_scene_id, {state.current_scene_id})]
+    while paths:
+        scene_id, seen = paths.pop()
+        if scene_id == ending:
+            return True
+        for transition in state.package.pacing.transitions:
+            if transition.source_scene_id != scene_id or transition.target_scene_id in seen:
+                continue
+            if all(
+                dependency not in available
+                or any(fallback not in available for fallback in validator._fallbacks(dependency))
+                for dependency in transition.required_dependencies
+            ):
+                paths.append((transition.target_scene_id, {*seen, transition.target_scene_id}))
+    return False
+
+
+def pressure_sentence(state) -> str | None:
+    detour = active_detour(state)
+    if detour is None:
+        return None
+    turns_left = int(detour["detour_deadline"]) - state.turn_index + 1
+    return (
+        f"If time runs out, {bearing_name(state, detour['detour_at_risk'])} will be gone for good. "
+        f"Turns left: {turns_left}."
+    )
 
 
 def should_offer(state, earlier: Sequence, *, last_piece: bool) -> bool:
@@ -134,18 +167,26 @@ def check(state, proposal: object, refs: Mapping[str, str]) -> str | None:
     needed = _needed(state)
     if risk_id in needed or (thing_id != protagonist and thing_id in needed):
         return "detour_needed"
-    unavailable = unavailable_entity_ids(state.package, state.facts)
+    if detour_bad_risk(state, risk_id):
+        return "detour_bad_risk"
+    return None
+
+
+def detour_bad_risk(state, risk_id: str) -> bool:
+    world = world_for(state.package, state.facts)
+    needed = _needed(state)
     protected = set(state.package.world.protected_entities)
-    risk_bad = (
-        world.is_a(risk_id, "character")
+    unavailable = unavailable_entity_ids(state.package, state.facts)
+    if (
+        risk_id in needed
+        or world.is_a(risk_id, "character")
         or world.is_a(risk_id, "group")
         or world.is_a(risk_id, "area")
         or risk_id in protected
         or world.status(risk_id) == "destroyed"
         or risk_id in unavailable
-    )
-    if risk_bad:
-        return "detour_bad_risk"
+    ):
+        return True
     for entity_id in world.entity_ids():
         if (
             entity_id != risk_id
@@ -158,8 +199,72 @@ def check(state, proposal: object, refs: Mapping[str, str]) -> str | None:
                 or entity_id in needed
             )
         ):
-            return "detour_bad_risk"
-    return None
+            return True
+    return False
+
+
+def end_checks(state, before, text: str = "") -> dict:
+    """Resolve an active detour and retract an off-route fact when the route returns."""
+    detour = active_detour(state)
+    starting_detour = detour
+    event = None
+    destroyed = False
+    if detour is not None:
+        world = world_for(state.package, state.facts)
+        if world.contains(detour["detour_to"], detour["detour_thing"]):
+            event = "won"
+        elif state.current_scene_id != detour["detour_scene"]:
+            event = "left"
+        elif state.turn_index >= int(detour["detour_deadline"]):
+            event = "out_of_time"
+            if not detour_bad_risk(state, detour["detour_at_risk"]):
+                result = world.set_status(detour["detour_at_risk"], "destroyed")
+                destroyed = result.ok and world.status(detour["detour_at_risk"]) == "destroyed"
+        if event is not None:
+            status = next(f for f in state.facts.asserted if f.subject == "d1" and f.predicate == "detour_status")
+            state.facts.retract_fact(status)
+            state.facts.assert_fact(Fact(predicate="detour_status", subject="d1", value=event))
+
+    returned = False
+    if is_off_route(state) and route_remains(state) and is_off_route(before):
+        off_route = next(f for f in state.facts.asserted if f.predicate == "off_route")
+        state.facts.retract_fact(off_route)
+        returned = True
+        if event is None:
+            event = "returned"
+        if starting_detour is not None and event == "returned":
+            status = next(f for f in state.facts.asserted if f.subject == "d1" and f.predicate == "detour_status")
+            state.facts.retract_fact(status)
+            state.facts.assert_fact(Fact(predicate="detour_status", subject="d1", value="returned"))
+
+    if event is None and not returned:
+        return {"record": {}, "text": text}
+    record_event = event or "returned"
+    sentences = []
+    if event == "won":
+        sentences.append(f"{protagonist_name(state.package)} made it in time.")
+    elif event == "out_of_time":
+        sentences.append(
+            "Time runs out. "
+            f"{protagonist_name(state.package)} has lost "
+            f"{bearing_name(state, detour['detour_at_risk'])} for good."
+            if destroyed
+            else "Time runs out."
+        )
+    if returned:
+        sentences.append("The story as planned can go on again.")
+    if event in {"won", "left", "out_of_time"} and is_off_route(state):
+        sentences.append(
+            "The story as planned still cannot finish. "
+            f"{protagonist_name(state.package)} can keep going, with no set goal."
+        )
+    updates = {
+        "detour": {"id": "d1" if starting_detour is not None else None, "event": record_event, "code": None},
+        "objective_changed": event in {"won", "returned"},
+        "off_route": is_off_route(state),
+    }
+    sentence = " ".join(sentences)
+    return {"record": updates, "text": f"{text.rstrip()}\n\n{sentence}" if text and sentence else text or sentence}
 
 
 def start(state, proposal: object, refs: Mapping[str, str], record_turn: int) -> None:

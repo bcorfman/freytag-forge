@@ -6,8 +6,14 @@ import re
 from collections.abc import Mapping, Sequence
 
 from storygame.runtime.draft_additions import invented_people_count, invented_places_count
-from storygame.runtime.draft_bearing import bearing_name
-from storygame.runtime.draft_detour import active_detour, active_goal, goal_off, reply_format, should_offer
+from storygame.runtime.draft_detour import (
+    active_detour,
+    active_goal,
+    goal_off,
+    pressure_sentence,
+    reply_format,
+    should_offer,
+)
 from storygame.runtime.draft_names import known_ids
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_remembered import remembered_detail
@@ -470,11 +476,7 @@ def build_draft_payload(
         payload["outline"]["goal"] = "None now. The planned story can no longer finish."
     elif active_detour(state):
         payload["outline"]["goal"] = active_goal(state)
-        detour = active_detour(state)
-        payload["outline"]["pressure"] = (
-            f"If time runs out, {bearing_name(state, detour['detour_at_risk'])} will be gone for good. "
-            f"Turns left: {int(detour['detour_deadline']) - state.turn_index + 1}."
-        )
+        payload["outline"]["pressure"] = pressure_sentence(state)
     if handles:
         known = known_ids(state)
         candidates_by_id = {candidate.id: candidate for candidate in projection.reveal_universe}

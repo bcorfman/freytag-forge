@@ -18,6 +18,9 @@ ROOT = Path(__file__).parents[1]
 
 def state() -> RuntimeState:
     result = RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
+    world = world_for(result.package, result.facts)
+    assert world.set_status("michelle_phone", "destroyed").ok
+    assert world.set_status("memory_card", "destroyed").ok
     result.facts.assert_fact(Fact(predicate="off_route", subject="story", value="true"))
     return result
 
