@@ -11,6 +11,8 @@ from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
 from storygame.runtime.draft_additions import apply_additions, validate_placements
 from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_checks import review_reasons, warning_needed
+from storygame.runtime.draft_commitments import apply_commitments
+from storygame.runtime.draft_detour import apply_offer, end_checks
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pending import prepare_draft_warning
 from storygame.runtime.draft_record import PieceRecord
@@ -30,6 +32,7 @@ from storygame.runtime.draft_records import (
 )
 from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_review import review_payload
+from storygame.runtime.draft_threads import apply_thread_effects, sent_closing_thread_ids
 from storygame.runtime.draft_types import (
     DraftContext,
     DraftLineResult,
@@ -82,7 +85,11 @@ def _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_
     engine.last_projection = prepared.projection
     calls = draft_calls if draft_calls is not None else [model_call(True)]
     try:
-        reply = parse_draft_reply(raw, opportunity_handles=prepared.request.handles)
+        reply = parse_draft_reply(
+            raw,
+            opportunity_handles=prepared.request.handles,
+            detour_offered=prepared.request.detour_offered,
+        )
     except ReplyRefused as error:
         return _parse_failure(base, raw, error)
     parsed = _json_reply(reply, raw)
@@ -123,11 +130,12 @@ def _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_
             usable=True,
         )
         return DraftLineResult("", (record,))
-    if reply.commitments:
+    commitment_result = apply_commitments(starting, reply.commitments, addition_records=additions.records)
+    if commitment_result.refusals:
         record = finish_refusal(
             base,
             stop="piece_failure",
-            refusals=[refusal(7, "commitments_not_built", ["commitments"])],
+            refusals=commitment_result.refusals,
             raw_replies=[raw],
             parsed=parsed,
             prose=reply.prose,
@@ -149,6 +157,7 @@ def _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_
         engine=engine,
         change_result=changes,
         addition_result=additions,
+        commitment_result=commitment_result,
         proposal=proposal[0],
         reveal_id=proposal[1],
         delivery_text=proposal[2],
@@ -355,6 +364,7 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
             facts=facts,
             scene=prepared.request.payload["scene"],
             additions=parsed["additions"] if reply.additions else None,
+            commitments=parsed["commitments"] if reply.commitments else None,
         ),
         {f"f{index}": fact.id for index, fact in enumerate(projection.committed_knowledge, 1)},
     )
@@ -401,6 +411,7 @@ def _copy_pending_context(pending: PendingReview) -> DraftContext:
         engine=engine,
         change_result=deepcopy(source.change_result),
         addition_result=deepcopy(source.addition_result),
+        commitment_result=deepcopy(source.commitment_result),
         proposal=deepcopy(source.proposal),
         reveal_id=source.reveal_id,
         delivery_text=source.delivery_text,
@@ -532,8 +543,23 @@ def _record_commit(context, starting, finished):
         **committed_reply_fields(context, state),
         **committed_state_fields(context.before, starting, finished),
     )
+    detour_end = end_checks(starting, context.before, values["text"])
+    values.update(detour_end["record"])
+    values["text"] = detour_end["text"]
+    detour_result = apply_offer(
+        starting,
+        values,
+        context.reply,
+        {item["ref"]: item["id"] for item in context.addition_result.records},
+    )
+    final_text = detour_result.get("text", values["text"])
+    values.update(committed_state_fields(context.before, starting, finished))
+    values.update(detour_result)
+    values["text"] = final_text
     record = PieceRecord(**values)
+    record = apply_thread_effects(starting, record, set(sent_closing_thread_ids(context.earlier)))
+    values["thread_events"] = record.thread_events
     values.update(pacing_fields(record, context.earlier, baseline))
     record = PieceRecord(**values)
     state.restore_snapshot(starting.snapshot())
-    return DraftLineResult(finished.narration, (record,))
+    return DraftLineResult(record.text, (record,))

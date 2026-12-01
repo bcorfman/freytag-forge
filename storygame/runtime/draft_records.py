@@ -25,6 +25,21 @@ def record_update(record: PieceRecord, values: dict) -> PieceRecord:
     return PieceRecord.model_validate(data)
 
 
+def go_back_fields(record: PieceRecord) -> dict:
+    """Clear every derived field that would make a held warning count."""
+    discovery = None if record.discovery is None else record.discovery.model_copy(update={"granted": False})
+    return {
+        "progress": False,
+        "progress_kind": None,
+        "npc_move": False,
+        "npc_move_actor": None,
+        "pressure_event": False,
+        "tentpole_fired": None,
+        "deliveries": [],
+        "discovery": discovery,
+    }
+
+
 def refusal(step: int, code: str, fields: list[str]) -> dict[str, object]:
     return {"step": step, "code": code, "fields": fields}
 
@@ -47,6 +62,7 @@ def committed_reply_fields(context, state: RuntimeState) -> dict:
         "about_ids": about_ids,
         "changes": list(context.change_result.records),
         "additions": list(context.addition_result.records),
+        "commitments": list(context.commitment_result.records),
         "discovery": context.discovery,
         "review": context.review,
         "deliveries": [context.reveal_id] if context.reveal_id is not None else [],

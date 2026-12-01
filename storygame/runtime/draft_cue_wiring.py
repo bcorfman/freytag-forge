@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from storygame.runtime.draft_cues import choose_cue, cue_lines
+from storygame.runtime.draft_detour import goal_off, pressure_sentence
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import known_ids
 from storygame.runtime.draft_pacing import stall_count
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_request import offered_opportunities
+from storygame.runtime.draft_threads import closing_points_to, pending_closing_cue
 from storygame.runtime.validation import predicate_matches
 from storygame.runtime.world_model import world_for
 
@@ -76,9 +78,8 @@ def build_draft_cue(state, earlier: tuple[PieceRecord, ...], projection):
         state.staged_cue_fact_id is not None and state.staged_cue_stage == 2
     )
     offered = offered_opportunities(projection)
-    off_route = any(
-        fact.predicate == "off_route" and str(fact.value).lower() == "true" for fact in state.facts.asserted
-    )
+    off_route = goal_off(state)
+    closing = pending_closing_cue(state, earlier, off_route=off_route)
     cue = choose_cue(
         earlier,
         scene=scene,
@@ -92,7 +93,7 @@ def build_draft_cue(state, earlier: tuple[PieceRecord, ...], projection):
         goal_pick=(lambda _exclude: None)
         if off_route
         else lambda exclude: bearing_thing(state, tuple(offered.values()), exclude=exclude),
-        closing=None,
+        closing=closing,
     )
     if off_route and cue is not None and cue.get("kind") == "goal":
         cue = None
@@ -102,4 +103,6 @@ def build_draft_cue(state, earlier: tuple[PieceRecord, ...], projection):
     if cue.get("entity_id") is not None:
         name = bearing_name(state, cue["entity_id"])
     wants = metadata.wants.get(cue["entity_id"]) if cue.get("entity_id") is not None else None
-    return cue, cue_lines(cue, name=name, pressure=projection.pressure, wants=wants)
+    points_to = closing_points_to(state, cue["thread_id"]) if cue.get("kind") == "closing" else None
+    pressure = pressure_sentence(state) or projection.pressure
+    return cue, cue_lines(cue, name=name, pressure=pressure, points_to=points_to, wants=wants)

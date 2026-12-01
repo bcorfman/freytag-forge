@@ -231,6 +231,7 @@ def _json(payload: str) -> object:
     if not isinstance(value, dict):
         return value
     value = dict(value)
+    value.pop("draft_log", None)
     facts = value.get("facts")
     if isinstance(facts, dict) and isinstance(facts.get("asserted"), list):
         facts = dict(facts)

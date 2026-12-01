@@ -3,13 +3,17 @@
 from __future__ import annotations
 
 from storygame.runtime.contracts import ResolvedTurnProposal
+from storygame.runtime.draft_detour import end_checks, is_off_route, route_remains
+from storygame.runtime.draft_history import replace_last_record
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
     committed_reply_fields,
     committed_state_fields,
+    go_back_fields,
     pacing_fields,
     record_update,
 )
+from storygame.runtime.draft_threads import apply_thread_effects, sent_closing_thread_ids
 from storygame.runtime.draft_types import DraftLineResult
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.engine_text import fixed_article_name, protagonist_name
@@ -22,27 +26,6 @@ from storygame.runtime.world_model import display_name, world_for
 
 def _scene(package, scene_id):
     return next(item.metadata for item in package.scenes if item.metadata.scene_id == scene_id)
-
-
-def _route_remained(state: RuntimeState) -> bool:
-    ending = state.package.storylet_routes.sole_ending_scene_id
-    validator = ProgressionValidator(state.package)
-    available = unavailable_entity_ids(state.package, state.facts)
-    paths = [(state.current_scene_id, {state.current_scene_id})]
-    while paths:
-        scene_id, seen = paths.pop()
-        if scene_id == ending:
-            return True
-        for transition in state.package.pacing.transitions:
-            if transition.source_scene_id != scene_id or transition.target_scene_id in seen:
-                continue
-            if all(
-                dependency not in available
-                or any(fallback not in available for fallback in validator._fallbacks(dependency))
-                for dependency in transition.required_dependencies
-            ):
-                paths.append((transition.target_scene_id, {*seen, transition.target_scene_id}))
-    return False
 
 
 def _warning_parts(before, candidate, changes):
@@ -104,7 +87,7 @@ def prepare_draft_warning(context, starting, proposal, canonical_event_id, stage
     changes = list(context.change_result.records)
     sources, threatened, by, dependency_ids = _warning_parts(source, starting, changes)
     by_entity = {change["thing"]: change["by"] for change in changes}
-    route = _route_remained(starting)
+    route = route_remains(starting)
     text = _warning_text(starting, threatened, by_entity, route, dependency_ids)
     values = {key: value for key, value in context.base.items() if not key.startswith("_")}
     values.update(
@@ -118,6 +101,8 @@ def prepare_draft_warning(context, starting, proposal, canonical_event_id, stage
         warning={"sources": sources, "threatened_ids": threatened, "by": by, "route_remained": route, "choice": None},
         **committed_reply_fields(context, source),
     )
+    if values.get("detour") is not None and (context.reply.detour is not None or context.reply.detour_bad_format):
+        values["detour"] = {"id": None, "event": "refused", "code": "detour_warned"}
     record = PieceRecord(**values)
     charged = record_update(
         record,
@@ -129,8 +114,8 @@ def prepare_draft_warning(context, starting, proposal, canonical_event_id, stage
     )
     values.update(pacing_fields(charged, context.earlier, context.base["_baseline"]))
     record = PieceRecord(**values)
-    state_dump = starting.snapshot().model_dump(mode="json")
-    source_dump = context.before.model_dump(mode="json")
+    state_dump = starting.snapshot().model_dump(mode="json", exclude={"draft_log"})
+    source_dump = context.before.model_dump(mode="json", exclude={"draft_log"})
     source.pending_draft = {
         "before": source_dump,
         "candidate": state_dump,
@@ -141,6 +126,7 @@ def prepare_draft_warning(context, starting, proposal, canonical_event_id, stage
         "knowledge_projection": context.resolver_projection.model_dump(mode="json"),
         "record": record.model_dump(mode="json"),
         "route_remained": route,
+        "sent_closing_thread_ids": sent_closing_thread_ids(context.earlier),
     }
     starting.restore_snapshot(starting.snapshot())
     return DraftLineResult(text, (record,))
@@ -155,17 +141,25 @@ def _finish_record(state, pending, candidate, finished, choice):
     held = PieceRecord.model_validate(pending["record"])
     before = RuntimeSnapshot.model_validate(pending["before"])
     values = held.model_dump(mode="python")
+    was_off_route = is_off_route(state)
+    if not pending["route_remained"]:
+        state.facts.assert_fact(Fact(predicate="off_route", subject="story", value="true"))
     values.update(
         **committed_state_fields(before, state, finished),
         warning={**values["warning"], "choice": choice},
     )
     if not pending["route_remained"]:
-        state.facts.assert_fact(Fact(predicate="off_route", subject="story", value="true"))
         values["off_route"] = True
-        values["text"] += (
-            "\n\nThe story as planned can no longer finish. "
-            f"{protagonist_name(state.package)} can keep going, with no set goal."
-        )
+        if not was_off_route:
+            values["text"] += (
+                "\n\nThe story as planned can no longer finish. "
+                f"{protagonist_name(state.package)} can keep going, with no set goal."
+            )
+    detour_result = end_checks(state, before, values["text"])
+    end_text = detour_result["text"]
+    values.update(committed_state_fields(before, state, finished))
+    values.update(detour_result["record"])
+    values["text"] = end_text
     return PieceRecord.model_validate(values)
 
 
@@ -173,6 +167,7 @@ def resolve_draft_warning(state: RuntimeState, decision: str) -> DraftLineResult
     pending = state.pending_draft
     if pending is None or decision not in {"continue", "go_back"}:
         raise RuntimeStateError("there is no pending draft warning")
+    saved_log = state.draft_log
     if decision == "go_back":
         state.restore_snapshot(RuntimeSnapshot.model_validate(pending["before"]))
         state.pending_draft = None
@@ -181,12 +176,14 @@ def resolve_draft_warning(state: RuntimeState, decision: str) -> DraftLineResult
         record = record_update(
             held,
             {
+                **go_back_fields(held),
                 "outcome": "noncommitted",
                 "text": text,
                 "warning": {**held.warning.model_dump(), "choice": "go_back"},
                 "turn_after": held.turn_before,
             },
         )
+        state.draft_log = replace_last_record(saved_log, record)
         return DraftLineResult(text, (record,))
     state.restore_snapshot(RuntimeSnapshot.model_validate(pending["candidate"]))
     state.pending_draft = None
@@ -201,4 +198,8 @@ def resolve_draft_warning(state: RuntimeState, decision: str) -> DraftLineResult
         staged_cue_stage=pending["staged_cue_stage"],
     )
     record = _finish_record(state, pending, state, finished, "continue")
+    record = apply_thread_effects(state, record, set(pending.get("sent_closing_thread_ids", ())))
+    if any(event.event == "paid_off" for event in record.thread_events) and not record.progress:
+        record = record_update(record, {"progress": True, "progress_kind": "thread"})
+    state.draft_log = replace_last_record(saved_log, record)
     return DraftLineResult(record.text, (record,))

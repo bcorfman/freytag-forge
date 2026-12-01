@@ -6,8 +6,18 @@ import re
 from collections.abc import Mapping, Sequence
 
 from storygame.runtime.draft_additions import invented_people_count, invented_places_count
+from storygame.runtime.draft_detour import (
+    active_detour,
+    active_goal,
+    goal_off,
+    pressure_sentence,
+    reply_format,
+    should_offer,
+)
 from storygame.runtime.draft_names import known_ids
 from storygame.runtime.draft_record import PieceRecord
+from storygame.runtime.draft_remembered import remembered_detail
+from storygame.runtime.draft_threads import open_thread_rows
 from storygame.runtime.draft_travel import reachable_listing, reachable_places
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.knowledge import TurnKnowledgeContext
@@ -21,6 +31,7 @@ ALWAYS_LINES = (
     "Use the scene outline to guide the response.",
     "End on something already here that the player could try.",
     "List each one you add in the additions field.",
+    "List every lasting promise or relationship in the commitments field.",
     "List proposed physical changes in the changes field.",
     "Write in the present tense.",
     "An observation or conversation may leave physical state unchanged.",
@@ -45,6 +56,10 @@ CONDITIONAL_LINES = (
     ("repair", "Return the whole reply again, with the listed problems fixed."),
     ("repair", "Keep every part that is not listed as a problem."),
     ("answered", "The player was asked which one they meant and answered: {answer}."),
+    ("remembered", "Use the remembered detail only when it fits."),
+    ("detour_offer", "Give {protagonist} one new aim that can be done here in a few turns."),
+    ("detour_offer", "Put it in the detour field."),
+    ("detour_offer", "Show in the prose why it matters now."),
 )
 TRIGGERS = (
     "travel",
@@ -58,6 +73,8 @@ TRIGGERS = (
     "place_room",
     "no_place_room",
     "answered",
+    "remembered",
+    "detour_offer",
 )
 
 
@@ -85,18 +102,19 @@ def instruction_lines(protagonist: str, flags: Mapping[str, bool], answer: str =
             if trigger == "people_full" and flags.get(trigger, False)
         ),
         ALWAYS_LINES[5],
+        ALWAYS_LINES[6],
         *(
             line.format(protagonist=protagonist, answer=answer)
             for trigger, line in CONDITIONAL_LINES
             if trigger not in {"discovery", "people_full", "place_room", "no_place_room"} and flags.get(trigger, False)
         ),
-        *ALWAYS_LINES[6:9],
+        *ALWAYS_LINES[7:10],
         *(
             line.format(protagonist=protagonist, answer=answer)
             for trigger, line in CONDITIONAL_LINES
             if trigger == "discovery" and flags.get(trigger, False)
         ),
-        *ALWAYS_LINES[9:],
+        *ALWAYS_LINES[10:],
     ]
 
 
@@ -251,10 +269,18 @@ def additions_format(*, people: bool, opportunities: bool, places: bool = False)
 
 
 def _reply_format(
-    *, has_state: bool, side: bool, has_opportunities: bool, has_people_room: bool, has_places_room: bool
+    *,
+    has_state: bool,
+    side: bool,
+    has_opportunities: bool,
+    has_people_room: bool,
+    has_places_room: bool,
+    offer_detour: bool,
+    protagonist: str,
 ) -> dict:
-    return {
-        "fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"],
+    value = {
+        "fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"]
+        + (["detour"] if offer_detour else []),
         "prose": "The story text for this command.",
         "attempt": {
             "about": "Names of the things and people the command is about.",
@@ -291,9 +317,23 @@ def _reply_format(
                 "value": ["destroyed", "incapacitated"],
             },
         },
-        "commitments": "Leave this as an empty list.",
+        "commitments": {
+            "max": 2,
+            "required": ["kind", "by", "about", "text"],
+            "optional": ["to"],
+            "kind": ["promise", "relationship"],
+            "by": "The name or ref of the person or group who makes it.",
+            "to": "The name or ref of who it is made to.",
+            "about": "Names or refs of what it concerns. A promise needs at least one.",
+            "text": "It in one sentence, at most 300 characters.",
+        },
         "discovery": "Null, or the handle of one listed opportunity." if has_opportunities else None,
     }
+    if offer_detour:
+        value["detour"] = {
+            **reply_format(protagonist),
+        }
+    return value
 
 
 def _earlier(state: RuntimeState, world, records: Sequence[PieceRecord], line_index: int) -> list[dict]:
@@ -359,6 +399,7 @@ def build_draft_payload(
     earlier: Sequence[PieceRecord] = (),
     line_index: int = 1,
     answered: str | None = None,
+    allow_detour: bool = False,
 ) -> dict:
     """Build a deterministic, JSON-serialisable request without changing state."""
     world = world_for(state.package, state.facts)
@@ -399,6 +440,8 @@ def build_draft_payload(
     flags["answered"] = answered is not None
     handles = offered_opportunities(projection)
     flags["discovery"] = bool(handles)
+    remembered, _remembered_id = remembered_detail(state, earlier)
+    flags["remembered"] = remembered is not None
     scene = _scene(state, pool=pool, narrowed=narrowed)
     has_state = any(
         "can_be" in condition
@@ -407,6 +450,8 @@ def build_draft_payload(
         for condition in row.get("conditions", ())
     )
     side = any(world.seat_positions(entity_id) and world.has_free_place(entity_id) for entity_id in pool)
+    offer_detour = should_offer(state, earlier, last_piece=allow_detour)
+    flags["detour_offer"] = offer_detour
     payload = {
         "instructions": instruction_lines(protagonist_name(state.package), flags, answered or ""),
         "reply_format": _reply_format(
@@ -415,6 +460,8 @@ def build_draft_payload(
             has_opportunities=bool(handles),
             has_people_room=not flags["people_full"],
             has_places_room=flags["place_room"],
+            offer_detour=offer_detour,
+            protagonist=protagonist_name(state.package),
         ),
         "command": command,
         "scene": scene,
@@ -425,6 +472,11 @@ def build_draft_payload(
         },
         "PLACES": places,
     }
+    if goal_off(state):
+        payload["outline"]["goal"] = "None now. The planned story can no longer finish."
+    elif active_detour(state):
+        payload["outline"]["goal"] = active_goal(state)
+        payload["outline"]["pressure"] = pressure_sentence(state)
     if handles:
         known = known_ids(state)
         candidates_by_id = {candidate.id: candidate for candidate in projection.reveal_universe}
@@ -440,8 +492,13 @@ def build_draft_payload(
             }
             for handle, reveal_id in handles.items()
         ]
+    off_route = goal_off(state)
+    if open_threads := open_thread_rows(state, off_route=off_route):
+        payload["open_threads"] = open_threads
+    if remembered is not None:
+        payload["remembered"] = remembered
     goal = payload["outline"]["goal"]
-    if projection.pressure and _outline_words(projection.pressure) != _outline_words(goal):
+    if projection.pressure and not active_detour(state) and _outline_words(projection.pressure) != _outline_words(goal):
         payload["outline"]["pressure"] = projection.pressure
     committed = [item.statement for item in projection.committed_knowledge]
     if committed:

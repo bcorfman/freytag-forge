@@ -116,6 +116,14 @@ def test_commitments_about_and_at_filter_links_and_hidden_presence():
     assert tuple(item.text for item in world.commitments_at("other")) == ("first", "second", "third")
 
 
+def test_commitment_returns_the_public_commitment_record():
+    world = make_world()
+    result = world.add_commitment("promise", "alice", "keep it", to="bob", about=("thing",))
+    assert result.ok
+    assert world.commitment(result.id).text == "keep it"
+    assert world.commitment("missing") is None
+
+
 def test_text_never_changes_names_presence_or_mechanics():
     world = make_world()
     before_ids = world.entity_ids()

@@ -52,7 +52,10 @@ def _scene_records(records: Sequence[PieceRecord], scene: str) -> list[PieceReco
     return [record for record in records if record.scene == scene and not record.line_restored]
 
 
-def _sent(record: PieceRecord, kind: str) -> bool:
+def cue_sent(record: PieceRecord, kind: str) -> bool:
+    """Whether a cue on a record counts as sent for pacing and continuity."""
+    if record.line_restored:
+        return False
     if record.stop is not None and not (
         record.stop == "piece_failure"
         or (record.stop == "warning" and record.warning is not None and record.warning.choice == "continue")
@@ -66,7 +69,7 @@ def _sent_cues(records: Sequence[PieceRecord], kind: str) -> list[tuple[int, Pie
         (index, record, cue)
         for index, record in enumerate(records)
         for cue in record.cues
-        if cue.kind == kind and _sent(record, kind)
+        if cue.kind == kind and cue_sent(record, kind)
     ]
 
 
@@ -83,7 +86,7 @@ def _pressure_due(records: Sequence[PieceRecord], bound: PhaseBounds, turn_in_sc
         if (is_charged(record) and record.pressure_event)
         or record.npc_move
         or (record.discovery is not None and record.discovery.granted)
-        or _sent(record, "pressure")
+        or cue_sent(record, "pressure")
     ]
     start = reset_indices[-1] + 1 if reset_indices else 0
     timer = sum(is_charged(record) for record in records[start:])
@@ -117,7 +120,7 @@ def _goal_due(records: Sequence[PieceRecord], bound: PhaseBounds, stall_count: i
     sent_ids: list[str] = []
     for record in records:
         for cue in record.cues:
-            if cue.kind != "goal" or not _sent(record, "goal"):
+            if cue.kind != "goal" or not cue_sent(record, "goal"):
                 continue
             if cue.entity_id is not None:
                 sent_ids.append(cue.entity_id)
@@ -154,7 +157,7 @@ def choose_cue(
         (index, cue.kind)
         for index, record in enumerate(scoped)
         for cue in record.cues
-        if cue.kind in {"closing", "goal", "pressure"} and _sent(record, cue.kind)
+        if cue.kind in {"closing", "goal", "pressure"} and cue_sent(record, cue.kind)
     ]
     last_kind = max(sent, default=(-1, ""))[1]
     if closing is not None and (last_kind != "closing" or not (goal or pressure_due)):
