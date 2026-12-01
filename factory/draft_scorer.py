@@ -7,7 +7,9 @@ import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
-from factory.draft_state import UNSCORED, score_state_term
+from factory.draft_state import UNSCORED, _load, _resolve, score_state_term
+from storygame.runtime.draft_history import records_from_log
+from storygame.runtime.draft_pacing import stall_count
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
@@ -292,6 +294,21 @@ def score_line(
                 for row in custody
             ):
                 fail(term, "custody_missing")
+                continue
+            piece_key = f"piece:{piece}"
+            if package is None or snapshots is None or piece_key not in snapshots:
+                unknown(term)
+                continue
+            piece_state = _load(snapshots[piece_key], package)
+            piece_world = world_for(package, piece_state.facts)
+            thing_id = _resolve(piece_world, thing)
+            holder_id = _resolve(piece_world, holder)
+            if thing_id in {"unknown_name", "ambiguous_name"}:
+                fail(term, thing_id)
+            elif holder_id in {"unknown_name", "ambiguous_name"}:
+                fail(term, holder_id)
+            elif piece_world.holder(thing_id) != holder_id:
+                fail(term, "injected_state")
             continue
 
         if term == "pending_question(2)" or re.fullmatch(r"pending_question\(\d+\)", term):
@@ -608,8 +625,21 @@ def score_line(
             continue
 
         if term == "counted_failure":
-            if not any(record.stop == "piece_failure" and record.rejected for record in records):
+            failed_record = next(
+                (record for record in records if record.stop == "piece_failure" and record.rejected), None
+            )
+            if failed_record is None:
                 fail(term, "not_counted_failure")
+                continue
+            if snapshots is None or "line" not in snapshots or "after" not in snapshots:
+                unknown(term)
+                continue
+            line_records = records_from_log(json.loads(snapshots["line"]).get("draft_log", ()))
+            after_records = records_from_log(json.loads(snapshots["after"]).get("draft_log", ()))
+            scene = failed_record.scene
+            expected = 0 if any(item.progress for item in records) else stall_count(line_records, scene) + 1
+            if stall_count(after_records, scene) != expected:
+                fail(term, "stall_not_counted")
             continue
 
         match = thread_open_pattern.fullmatch(term)

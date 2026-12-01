@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -44,6 +45,10 @@ def _score(case_id: str, monkeypatch: pytest.MonkeyPatch):
     fake = FakeModel(case["calls"])
     result = run_draft_line(state, case["line"], fake)
     snapshots = {"line": before, "piece:1": before, "after": RuntimeStateSqliteStore._payload(state)}
+    if case_id == "T17":
+        piece_state = deepcopy(_state(case))
+        run_draft_line(piece_state, case["pieces"][0], FakeModel([case["calls"][0]]))
+        snapshots["piece:2"] = RuntimeStateSqliteStore._payload(piece_state)
     kwargs = {}
     if case_id == "T18":
         answer = FakeModel(
