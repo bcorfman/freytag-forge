@@ -22,6 +22,7 @@ _PREDICATES = {
     "status": "thread_status",
     "expired_scene": "thread_expired_scene",
     "scene_changes": "thread_scene_changes",
+    "text": "thread_text",
 }
 
 
@@ -52,6 +53,7 @@ def _threads(state: RuntimeState) -> list[dict[str, str | int | None]]:
                 "status": _value(state, thread_id, "status") or "open",
                 "expired_scene": _value(state, thread_id, "expired_scene"),
                 "scene_changes": _int_value(state, thread_id, "scene_changes") or 0,
+                "text": _value(state, thread_id, "text"),
             }
         )
     return result
@@ -71,7 +73,13 @@ def _set(state: RuntimeState, thread_id: str, name: str, value: str | int | None
 
 
 def _new_thread(
-    state: RuntimeState, kind: str, thing: str, target: str | None, promiser: str | None, deadline: int | None
+    state: RuntimeState,
+    kind: str,
+    thing: str,
+    target: str | None,
+    promiser: str | None,
+    deadline: int | None,
+    text: str | None = None,
 ) -> dict:
     numbers = [
         int(thread_id[1:]) for thread_id in {row["id"] for row in _threads(state)} if str(thread_id).startswith("t")
@@ -85,6 +93,7 @@ def _new_thread(
         "deadline": deadline,
         "status": "open",
         "scene_changes": 0,
+        "text": text,
     }.items():
         _set(state, thread_id, name, value)
     return {
@@ -97,6 +106,7 @@ def _new_thread(
         "status": "open",
         "expired_scene": None,
         "scene_changes": 0,
+        "text": text,
     }
 
 
@@ -170,6 +180,23 @@ def _wordable_thread(state: RuntimeState, thread: dict, known: frozenset[str]) -
     return target is None or target in {"goal"} or target in state.package.knowledge_indexes.by_id or target in known
 
 
+def _eligible_thread(
+    state: RuntimeState,
+    thread: dict,
+    *,
+    known: frozenset[str],
+    visible: set[str],
+    protagonist_area: str | None,
+    off_route: bool,
+) -> bool:
+    if not _wordable_thread(state, thread, known):
+        return False
+    in_view = _in_view(state, thread["thing"], visible, protagonist_area)
+    if thread["kind"] == "promise" and thread["deadline"] is not None and state.turn_index >= thread["deadline"]:
+        in_view = in_view or _in_view(state, thread["promiser"], visible, protagonist_area)
+    return in_view and not (off_route and _closing_points_to(state, thread) == "the goal")
+
+
 def _closing_points_to(state: RuntimeState, thread: dict) -> str:
     if thread["kind"] == "promise":
         return f"what {bearing_name(state, thread['promiser'])} promised"
@@ -190,19 +217,54 @@ def pending_closing_cue(state: RuntimeState, earlier: Sequence[PieceRecord], *, 
     sent_at = {thread_id: index for index, thread_id in enumerate(sent)}
     candidates = []
     for thread in _threads(state):
-        if not _thread_pending(thread, earlier, state) or not _wordable_thread(state, thread, known):
+        if not _thread_pending(thread, earlier, state):
             continue
-        in_view = _in_view(state, thread["thing"], visible, protagonist_area)
-        if thread["kind"] == "promise" and thread["deadline"] is not None and state.turn_index >= thread["deadline"]:
-            in_view = in_view or _in_view(state, thread["promiser"], visible, protagonist_area)
-        if not in_view:
-            continue
-        if off_route and _closing_points_to(state, thread) == "the goal":
+        if not _eligible_thread(
+            state,
+            thread,
+            known=known,
+            visible=visible,
+            protagonist_area=protagonist_area,
+            off_route=off_route,
+        ):
             continue
         candidates.append(thread)
     candidates.sort(key=lambda thread: (sent_at.get(thread["id"], -1), _thread_number(thread["id"])))
     thread = candidates[0] if candidates else None
     return None if thread is None else {"kind": "closing", "thread_id": thread["id"], "entity_id": thread["thing"]}
+
+
+def open_thread_rows(state: RuntimeState, *, off_route: bool = False) -> list[dict]:
+    world = world_for(state.package, state.facts)
+    protagonist = state.package.world.protagonist_id
+    visible = set(world.perceivable_ids(protagonist))
+    protagonist_area = world.area(protagonist)
+    known = known_ids(state)
+    rows = []
+    for thread in _threads(state):
+        if (
+            thread["status"] != "open"
+            or thread["kind"] not in {"lead", "obstacle", "promise"}
+            or not _eligible_thread(
+                state,
+                thread,
+                known=known,
+                visible=visible,
+                protagonist_area=protagonist_area,
+                off_route=off_route,
+            )
+        ):
+            continue
+        row = {
+            "handle": thread["id"],
+            "kind": thread["kind"],
+            "thing": bearing_name(state, thread["thing"]),
+            "points_to": _closing_points_to(state, thread),
+        }
+        if thread["kind"] == "promise" and thread["text"] is not None:
+            row["promise"] = thread["text"]
+        rows.append(row)
+    return rows[:3]
 
 
 def closing_points_to(state: RuntimeState, thread_id: str) -> str:
@@ -258,12 +320,18 @@ def apply_thread_effects(state: RuntimeState, record: PieceRecord, sent_ids: set
         newly_opened.add(thread["id"])
         known.add(thread["thing"])
         events.append(_event(thread, "opened"))
-    for commitment in record.commitments:
+    parsed_commitments = record.parsed_reply.get("commitments", []) if isinstance(record.parsed_reply, dict) else []
+    for index, commitment in enumerate(record.commitments):
         if commitment.kind != "promise" or not commitment.about:
             continue
         thing = commitment.about[0]
         deadline = record.turn_after + max(PHASE_BOUNDS[record.freytag_phase].stall, 5)
-        thread = _new_thread(state, "promise", thing, thing, commitment.by, deadline)
+        text = (
+            parsed_commitments[index].get("text")
+            if index < len(parsed_commitments) and isinstance(parsed_commitments[index], dict)
+            else None
+        )
+        thread = _new_thread(state, "promise", thing, thing, commitment.by, deadline, text)
         newly_opened.add(thread["id"])
         known.add(thread["thing"])
         events.append(_event(thread, "opened"))

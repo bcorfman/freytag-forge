@@ -83,6 +83,9 @@ class MemoryWorldMixin:
             if entity_id in (commitment.by, commitment.to, *commitment.about)
         )
 
+    def commitment(self: "World", commitment_id) -> Commitment | None:
+        return self._commitment(commitment_id)
+
     def commitments_at(self: "World", area_id) -> tuple[Commitment, ...]:
         return tuple(
             commitment

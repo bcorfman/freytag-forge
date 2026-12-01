@@ -20,6 +20,7 @@ from storygame.runtime.draft_records import (
     record_update,
     refusal,
 )
+from storygame.runtime.draft_remembered import remembered_detail
 from storygame.runtime.draft_repair import MAX_LINE_CALLS, repair_payload
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
@@ -152,6 +153,9 @@ def _prepare_piece(
     base["_fallback_state"] = state
     base["offered"] = dict(handles)
     base["cues"] = [cue] if cue is not None else []
+    _remembered, remembered_id = remembered_detail(setup_state, earlier)
+    if remembered_id is not None:
+        base["cues"].append({"kind": "remembered", "entity_id": remembered_id})
     return PreparedPiece(
         piece=piece,
         state=setup_state,

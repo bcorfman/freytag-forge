@@ -8,6 +8,8 @@ from collections.abc import Mapping, Sequence
 from storygame.runtime.draft_additions import invented_people_count, invented_places_count
 from storygame.runtime.draft_names import known_ids
 from storygame.runtime.draft_record import PieceRecord
+from storygame.runtime.draft_remembered import remembered_detail
+from storygame.runtime.draft_threads import open_thread_rows
 from storygame.runtime.draft_travel import reachable_listing, reachable_places
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.knowledge import TurnKnowledgeContext
@@ -46,6 +48,7 @@ CONDITIONAL_LINES = (
     ("repair", "Return the whole reply again, with the listed problems fixed."),
     ("repair", "Keep every part that is not listed as a problem."),
     ("answered", "The player was asked which one they meant and answered: {answer}."),
+    ("remembered", "Use the remembered detail only when it fits."),
 )
 TRIGGERS = (
     "travel",
@@ -59,6 +62,7 @@ TRIGGERS = (
     "place_room",
     "no_place_room",
     "answered",
+    "remembered",
 )
 
 
@@ -410,6 +414,8 @@ def build_draft_payload(
     flags["answered"] = answered is not None
     handles = offered_opportunities(projection)
     flags["discovery"] = bool(handles)
+    remembered, _remembered_id = remembered_detail(state, earlier)
+    flags["remembered"] = remembered is not None
     scene = _scene(state, pool=pool, narrowed=narrowed)
     has_state = any(
         "can_be" in condition
@@ -451,6 +457,13 @@ def build_draft_payload(
             }
             for handle, reveal_id in handles.items()
         ]
+    off_route = any(
+        fact.predicate == "off_route" and str(fact.value).lower() == "true" for fact in state.facts.asserted
+    )
+    if open_threads := open_thread_rows(state, off_route=off_route):
+        payload["open_threads"] = open_threads
+    if remembered is not None:
+        payload["remembered"] = remembered
     goal = payload["outline"]["goal"]
     if projection.pressure and _outline_words(projection.pressure) != _outline_words(goal):
         payload["outline"]["pressure"] = projection.pressure
