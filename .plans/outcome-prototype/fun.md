@@ -175,7 +175,7 @@ rising-action scenes.
 
 **At scene entry** these reset: the first-pressure flag, the turn count behind F, the cue timer, the
 stall count and the goal cue's next due value. Thread and promise state do not reset. **Off route,**
-the pressure cue keeps running; the goal cue and stall escalation stay off (section 8).
+the pressure cue keeps running; the goal cue and stall escalation stay off (section 8), except while the one detour is active ([contract](contract.md#e13-rulings)).
 
 Never: auto-award a protected reveal, repeat a delivered clue, or count a timed beat as the player's
 progress (the null-grounding decision stands).
