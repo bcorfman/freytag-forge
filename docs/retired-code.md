@@ -53,3 +53,4 @@ tests, in the change that moves players onto its replacement. The
 | `item_facts` capture | `additions` and `changes` (E3, E6) |
 | `candidate_matcher` and model reveal matching | discovery handles and review (E5) |
 | today's `RuntimeEngine.turn` narration path | the draft turn, once the evaluation passes |
+| `draft_turn` replay parameters and stand-in calls | Re-running the whole piece transaction to replay an already-obtained draft while retrying review or repair; replaced by typed preparation and reply-only judging. |
