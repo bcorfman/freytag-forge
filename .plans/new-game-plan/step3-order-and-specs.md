@@ -303,3 +303,11 @@ turns, plain things depended on old turn records, a last-turn thread was never m
 held warning saved every earlier turn record) and 73b (passed on attempt 1): **275k.** E11 so far
 500k against 250 to 500k, with E11c and E11d left.
 
+**E11c done, 2026-12-01:** a thread pursued twice, or a promise past its deadline, gets the closing
+line on a command's last piece while the thing is in view. Rounds 74 (failed: **review found** a
+second thread for one promise and a needless wrapper; the check's own complaint was a renamed test)
+and 74b (check passed after generating the missing test-timing entry): **270k.** No new instruction
+text beyond the closing line already worded in E10b. Kr is always in view, so Kr's own promises are
+cued at their deadline unless a story beat holds the cue; only another person's promise is likely to
+lapse. Full run: all pass. E11 so far 770k against 250 to 500k, with E11d left.
+
