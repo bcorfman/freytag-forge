@@ -30,10 +30,20 @@ def review_instruction_lines(flags: Mapping[str, bool]) -> list[str]:
 
 
 def review_payload(
-    *, command: str, draft: str, delivery: str, changes: list[dict], discovery: str, facts: list[dict], scene: dict
+    *,
+    command: str,
+    draft: str,
+    delivery: str,
+    changes: list[dict],
+    discovery: str,
+    facts: list[dict],
+    scene: dict,
+    additions: list[dict] | None = None,
 ) -> dict:
-    return {
-        "instructions": review_instruction_lines({"discovery": True, "facts": bool(facts), "additions": False}),
+    payload = {
+        "instructions": review_instruction_lines(
+            {"discovery": True, "facts": bool(facts), "additions": bool(additions)}
+        ),
         "reply_format": {
             "fields": ["answers_command", "changes_match", "discovery_met", "conflicts"],
             "answers_command": "yes or no",
@@ -50,3 +60,6 @@ def review_payload(
         "facts": facts,
         "scene": scene,
     }
+    if additions:
+        payload["additions"] = additions
+    return payload

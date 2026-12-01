@@ -1,0 +1,202 @@
+"""Validate and stage invented world details from a draft reply."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from worldkeeper import BatchItem
+
+from storygame.runtime.draft_names import bind_name, new_name_available
+from storygame.runtime.draft_reply import Addition, Change
+from storygame.runtime.facts import Fact
+from storygame.runtime.state import RuntimeState
+from storygame.runtime.world_model import world_for
+
+
+@dataclass(frozen=True)
+class AppliedAdditions:
+    records: tuple[dict, ...] = ()
+    refusals: tuple[dict, ...] = ()
+    before_world: object | None = None
+
+
+def _refusal(code: str, field: str) -> AppliedAdditions:
+    return AppliedAdditions(refusals=({"step": 7, "code": code, "fields": [field]},))
+
+
+def _name_key(name: str) -> str:
+    return " ".join(name.casefold().split())
+
+
+def _validate_basic(state: RuntimeState, additions: tuple[Addition, ...]) -> AppliedAdditions | None:
+    seen_names: set[str] = set()
+    for index, addition in enumerate(additions):
+        field = f"additions.{index}"
+        if addition.kind in {"character", "group"}:
+            return _refusal("people_not_built", f"{field}.kind")
+        if addition.kind == "area":
+            return _refusal("areas_not_built", f"{field}.kind")
+        if not new_name_available(state, addition.name) or _name_key(addition.name) in seen_names:
+            return _refusal("name_not_available", f"{field}.name")
+        seen_names.add(_name_key(addition.name))
+        if not addition.description.strip():
+            return _refusal("bad_description", f"{field}.description")
+    return None
+
+
+def _parent_refs(additions: tuple[Addition, ...]) -> tuple[dict[str, Addition], dict[str, str]]:
+    by_ref = {addition.ref: addition for addition in additions}
+    return by_ref, {addition.ref: addition.parent for addition in additions if addition.parent in by_ref}
+
+
+def _validate_parent_bindings(state: RuntimeState, additions: tuple[Addition, ...]) -> AppliedAdditions | None:
+    by_ref, _ = _parent_refs(additions)
+    for index, addition in enumerate(additions):
+        field = f"additions.{index}.parent"
+        if re.fullmatch(r"new\d+", addition.parent):
+            if addition.parent not in by_ref:
+                return _refusal("bad_reference", field)
+            continue
+        binding = bind_name(state, addition.parent)
+        if binding.status != "bound":
+            return _refusal("name_not_available", field)
+    return None
+
+
+def _batch_items(state: RuntimeState, additions: tuple[Addition, ...]) -> tuple[BatchItem, ...]:
+    refs = {addition.ref for addition in additions}
+    items = []
+    for addition in additions:
+        parent = (
+            {"parent_ref": addition.parent}
+            if addition.parent in refs
+            else {"parent_id": bind_name(state, addition.parent).entity_id}
+        )
+        items.append(
+            BatchItem(
+                addition.ref,
+                addition.name,
+                kind=addition.kind,
+                under=addition.under,
+                fixed=addition.fixed,
+                **parent,
+            )
+        )
+    return tuple(items)
+
+
+def _fixed_move_refusal(
+    state: RuntimeState, additions: tuple[Addition, ...], changes: tuple[Change, ...], ref_ids: dict[str, str]
+) -> dict | None:
+    fixed_refs = {addition.ref for addition in additions if addition.fixed}
+    fixed_ids = {ref: ref_ids[ref] for ref in fixed_refs}
+    for index, change in enumerate(changes):
+        if change.op != "move":
+            continue
+        target = change.thing if change.thing in fixed_refs else None
+        if target is None:
+            binding = bind_name(state, change.thing)
+            target = next((ref for ref, entity_id in fixed_ids.items() if binding.entity_id == entity_id), None)
+        if target is not None:
+            return {"step": 7, "code": "fixed_thing_moved", "fields": [f"changes.{index}"]}
+    return None
+
+
+def _target(state: RuntimeState, addition: Addition, ref_ids: dict[str, str], handles) -> str | None:
+    if addition.role == "scenery":
+        return None
+    if addition.points_to == "goal":
+        return "goal"
+    if addition.points_to in handles:
+        return handles[addition.points_to]
+    if addition.points_to in ref_ids and addition.points_to != addition.ref:
+        return ref_ids[addition.points_to]
+    if addition.points_to is not None:
+        binding = bind_name(state, addition.points_to)
+        if binding.status == "bound" and binding.entity_id != ref_ids[addition.ref]:
+            world = world_for(state.package, state.facts)
+            if world.is_a(binding.entity_id, "thing") or world.is_a(binding.entity_id, "character"):
+                return binding.entity_id
+    return None
+
+
+def _is_shut(
+    state: RuntimeState,
+    addition: Addition,
+    ref_ids: dict[str, str],
+    before_world,
+) -> bool:
+    world = world_for(state.package, state.facts)
+    current_parent = world.parent(ref_ids[addition.ref])
+    relation = world.relation(ref_ids[addition.ref])
+    while current_parent in ref_ids.values():
+        relation = world.relation(current_parent)
+        current_parent = world.parent(current_parent)
+    return current_parent is not None and world.stays_shut_away(current_parent, before_world, under=relation == "under")
+
+
+def apply_additions(
+    state: RuntimeState,
+    additions: tuple[Addition, ...],
+    changes: tuple[Change, ...] = (),
+    *,
+    handles=(),
+) -> AppliedAdditions:
+    if not additions:
+        return AppliedAdditions()
+    basic = _validate_basic(state, additions)
+    if basic is not None:
+        return basic
+    parents = _validate_parent_bindings(state, additions)
+    if parents is not None:
+        return parents
+    before_world = world_for(state.package, state.facts.clone())
+    result = world_for(state.package, state.facts).create_batch(_batch_items(state, additions))
+    if not result.ok:
+        code = "batch_cycle" if "cycle" in result.reason else "bad_parent"
+        index = next(index for index, addition in enumerate(additions) if addition.ref == result.ref)
+        return _refusal(code, f"additions.{index}.parent")
+    ref_ids = result.ids
+    world = world_for(state.package, state.facts)
+    for addition in additions:
+        entity_id = ref_ids[addition.ref]
+        world.set_description(entity_id, addition.description)
+    fixed_refusal = _fixed_move_refusal(state, additions, changes, ref_ids)
+    if fixed_refusal is not None:
+        return AppliedAdditions(refusals=(fixed_refusal,))
+    records = []
+    for addition in additions:
+        entity_id = ref_ids[addition.ref]
+        kept_target = _target(state, addition, ref_ids, handles)
+        kept = addition.role == "scenery" or kept_target is not None
+        role = addition.role if kept else "scenery"
+        points_to = kept_target if kept else None
+        state.facts.assert_fact(Fact(predicate="invention_role", subject=entity_id, value=role))
+        state.facts.assert_fact(Fact(predicate="invention_scene", subject=entity_id, value=state.current_scene_id))
+        if points_to is not None:
+            state.facts.assert_fact(Fact(predicate="invention_points_to", subject=entity_id, value=points_to))
+        records.append(
+            {
+                "ref": addition.ref,
+                "id": entity_id,
+                "kind": addition.kind,
+                "role": role,
+                "points_to": points_to,
+                "downgraded": role != addition.role,
+                "origin_turn": state.turn_index,
+            }
+        )
+    return AppliedAdditions(tuple(records), before_world=before_world)
+
+
+def validate_placements(
+    state: RuntimeState, additions: tuple[Addition, ...], applied: AppliedAdditions
+) -> AppliedAdditions:
+    if not additions or applied.before_world is None:
+        return applied
+    ref_ids = {record["ref"]: record["id"] for record in applied.records}
+    for index, addition in enumerate(additions):
+        if _is_shut(state, addition, ref_ids, applied.before_world):
+            return _refusal("place_shut", f"additions.{index}.parent")
+    return applied

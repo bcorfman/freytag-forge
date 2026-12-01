@@ -1,0 +1,235 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from factory.draft_fake_model import FakeModel
+from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.facts import Fact
+from storygame.runtime.persistence import RuntimeStateSqliteStore
+from storygame.runtime.state import RuntimeState
+from storygame.runtime.world_model import world_for
+from storygame.story_package.loader import load_story_package
+
+ROOT = Path(__file__).parents[1]
+
+
+def state_for() -> RuntimeState:
+    return RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
+
+
+def reply(**overrides):
+    value = {
+        "prose": "Kristin notices something new.",
+        "attempt": {"about": ["back door"], "relocates": []},
+        "clarify": [],
+        "additions": [],
+        "changes": [],
+        "commitments": [],
+        "discovery": None,
+    }
+    value.update(overrides)
+    return value
+
+
+def addition(
+    name="paper boat",
+    *,
+    parent="Kristin",
+    role="scenery",
+    points_to=None,
+    kind="thing",
+    ref="new1",
+    under=False,
+    fixed=False,
+):
+    item = {
+        "ref": ref,
+        "name": name,
+        "kind": kind,
+        "parent": parent,
+        "description": "A small new detail.",
+        "role": role,
+        "under": under,
+        "fixed": fixed,
+    }
+    if points_to is not None:
+        item["points_to"] = points_to
+    return item
+
+
+def test_invented_things_are_created_with_their_role_and_description():
+    state = state_for()
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(additions=[addition()])}])
+    result = run_draft_line(state, "Notice something.", fake)
+    record = result.records[0]
+    world = world_for(state.package, state.facts)
+    entity_id = next(entity_id for entity_id in world.entity_ids() if world.name(entity_id) == "paper boat")
+    assert record.stop is None
+    assert record.additions[0].model_dump() == {
+        "ref": "new1",
+        "id": entity_id,
+        "kind": "thing",
+        "role": "scenery",
+        "points_to": None,
+        "downgraded": False,
+        "origin_turn": 1,
+    }
+    assert world.description(entity_id) == "A small new detail."
+    assert Fact(predicate="invention_role", subject=entity_id, value="scenery") in state.facts.asserted
+    assert Fact(predicate="invention_scene", subject=entity_id, value=state.current_scene_id) in state.facts.asserted
+
+
+def test_one_bad_addition_refuses_the_whole_reply():
+    state = state_for()
+    before = RuntimeStateSqliteStore._payload(state)
+    fake = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(additions=[addition(), addition(name="paper boat", ref="new2")]),
+            },
+        ]
+    )
+    result = run_draft_line(state, "Notice something.", fake, repair_used=True)
+    assert result.records[0].refusals[0].code == "name_not_available"
+    assert result.records[0].refusals[0].fields == ["additions.1.name"]
+    assert RuntimeStateSqliteStore._payload(state) == before
+    world = world_for(state.package, state.facts)
+    assert not any(world.name(entity_id) == "paper boat" for entity_id in world.entity_ids())
+
+
+def test_a_lead_without_a_real_target_is_downgraded():
+    state = state_for()
+    fake = FakeModel(
+        [{"kind": "draft", "piece": 1, "reply": reply(additions=[addition(role="lead", points_to="a tunnel")])}]
+    )
+    result = run_draft_line(state, "Notice something.", fake)
+    record = result.records[0]
+    assert record.additions[0].role == "scenery"
+    assert record.additions[0].downgraded is True
+    assert record.additions[0].points_to is None
+
+
+def test_scenery_never_carries_a_target():
+    state = state_for()
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(additions=[addition(points_to="goal")])}])
+    result = run_draft_line(state, "Notice something.", fake)
+    record = result.records[0]
+    assert record.additions[0].points_to is None
+    entity_id = record.additions[0].id
+    assert not any(
+        fact.predicate == "invention_points_to" and fact.subject == entity_id for fact in state.facts.asserted
+    )
+
+
+def test_changes_can_name_a_new_thing_by_ref():
+    state = state_for()
+    changes = [{"op": "move", "thing": "new1", "to": "workstation", "by": "Kristin"}]
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(additions=[addition()], changes=changes)}])
+    result = run_draft_line(state, "Notice something.", fake)
+    assert result.records[0].stop is None
+    world = world_for(state.package, state.facts)
+    paper_boat = next(entity_id for entity_id in world.entity_ids() if world.name(entity_id) == "paper boat")
+    assert world.parent(paper_boat) == "michelle_workstation"
+
+
+def test_nothing_appears_in_a_place_that_stays_shut():
+    state = state_for()
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(additions=[addition(parent="drawer")])}])
+    result = run_draft_line(state, "Notice something.", fake, repair_used=True)
+    assert result.records[0].refusals[0].code == "place_shut"
+    assert result.records[0].refusals[0].fields == ["additions.0.parent"]
+    world = world_for(state.package, state.facts)
+    assert not any(world.name(entity_id) == "paper boat" for entity_id in world.entity_ids())
+
+
+def test_putting_a_thing_in_an_open_container_and_shutting_it_is_allowed():
+    state = state_for()
+    world_for(state.package, state.facts).set_axis("michelle_drawer", "open")
+    fake = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    additions=[addition(parent="drawer")],
+                    changes=[{"op": "state", "thing": "drawer", "value": "closed", "by": "Kristin"}],
+                ),
+            }
+        ]
+    )
+
+    result = run_draft_line(state, "Notice something.", fake, repair_used=True)
+
+    assert result.records[0].stop is None
+    world = world_for(state.package, state.facts)
+    paper_boat = next(entity_id for entity_id in world.entity_ids() if world.name(entity_id) == "paper boat")
+    assert world.parent(paper_boat) == "michelle_drawer"
+    assert world.open_state("michelle_drawer") == "closed"
+
+
+def test_nested_new_thing_uses_the_outermost_under_relation():
+    state = state_for()
+    additions = [
+        addition(name="small box", parent="drawer", kind="container", ref="new1", under=True),
+        addition(name="paper boat", parent="new1", ref="new2"),
+    ]
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(additions=additions)}])
+
+    result = run_draft_line(state, "Notice something.", fake, repair_used=True)
+
+    assert result.records[0].stop is None
+    world = world_for(state.package, state.facts)
+    box = next(entity_id for entity_id in world.entity_ids() if world.name(entity_id) == "small box")
+    paper_boat = next(entity_id for entity_id in world.entity_ids() if world.name(entity_id) == "paper boat")
+    assert world.parent(box) == "michelle_drawer"
+    assert world.relation(box) == "under"
+    assert world.parent(paper_boat) == box
+
+
+def test_inventions_are_not_progress_and_add_no_requirement():
+    with_addition = state_for()
+    without_addition = state_for()
+    addition_model = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(additions=[addition()])}])
+    plain_model = FakeModel([{"kind": "draft", "piece": 1, "reply": reply()}])
+    added = run_draft_line(with_addition, "Notice something.", addition_model)
+    plain = run_draft_line(without_addition, "Notice something.", plain_model)
+    assert added.records[0].progress == plain.records[0].progress
+    assert added.records[0].progress_kind == plain.records[0].progress_kind
+    assert added.records[0].committed_facts == plain.records[0].committed_facts
+
+
+@pytest.mark.parametrize("case_id", ["T02", "T07", "T09", "T24"])
+def test_required_fixture_cases(case_id):
+    cases = json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())
+    case = next(case for case in cases if case["id"] == case_id)
+    state = state_for()
+    fake = FakeModel(case["calls"])
+    result = run_draft_line(state, case["line"], fake)
+    assert [record.stop for record in result.records] == [None]
+    assert len(fake.log) == case["expect"]["model_calls"]
+    assert result.records[0].turn_after - result.records[0].turn_before == case["expect"]["turns_counted"]
+
+
+def test_required_fixture_t03_survives_save_load(tmp_path):
+    cases = json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())
+    t02 = next(case for case in cases if case["id"] == "T02")
+    t03 = next(case for case in cases if case["id"] == "T03")
+    state = state_for()
+    run_draft_line(state, t02["line"], FakeModel(t02["calls"]))
+    store = RuntimeStateSqliteStore(tmp_path / "draft-additions.sqlite")
+    store.save("draft-additions", state)
+    loaded = store.load("draft-additions", state.package)
+    fake = FakeModel(t03["calls"])
+    result = run_draft_line(loaded, t03["line"], fake)
+    assert result.records[0].stop is None
+    assert len(fake.log) == t03["expect"]["model_calls"]
+    loaded_world = world_for(loaded.package, loaded.facts)
+    paper_boat = next(
+        entity_id for entity_id in loaded_world.entity_ids() if loaded_world.name(entity_id) == "paper boat"
+    )
+    assert loaded_world.parent(paper_boat) == "michelle_workstation"
