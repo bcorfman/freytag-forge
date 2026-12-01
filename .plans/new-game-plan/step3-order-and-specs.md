@@ -311,3 +311,12 @@ text beyond the closing line already worded in E10b. Kr is always in view, so Kr
 cued at their deadline unless a story beat holds the cue; only another person's promise is likely to
 lapse. Full run: all pass. E11 so far 770k against 250 to 500k, with E11d left.
 
+**E11d and E11 done, 2026-12-01:** the request lists up to three threads in view and, on a scene's
+first turn, one earlier thing or promise, with the line "Use the remembered detail only when it fits."
+(untested on a model). The world model gained one public lookup of a commitment. Round 75 (passed on
+attempt 1): **106k.** **E11 total: 876k** against 250 to 500k (stop limit 1.5M).
+
+**Not built:** [fun.md section 6](../outcome-prototype/fun.md#6-remembering-made-visible)'s second
+choice, a past player choice from a ledger the scene reads. No such ledger exists, so a harmful act
+the player chose to continue cannot come back this way.
+
