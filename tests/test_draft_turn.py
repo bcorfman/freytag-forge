@@ -736,12 +736,16 @@ def test_discovery_reply_is_not_accepted():
 
 def test_compound_line_does_not_call_model():
     state = state_for()
-    fake = FakeModel([])
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": reply("Kristin studies the back door.")},
+            {"kind": "draft", "piece": 2, "reply": reply("Kristin opens the drawer.", changes=[])},
+        ]
+    )
+    result = run_draft_line(state, "Examine the back door and open the drawer.", fake)
 
-    with pytest.raises(NotImplementedError):
-        run_draft_line(state, "Examine the back door and open the drawer.", fake)
-
-    assert fake.requests == []
+    assert len(result.records) == 2
+    assert [request.piece for request in fake.requests] == [1, 2]
 
 
 def test_finished_story_does_not_call_model():
@@ -808,15 +812,21 @@ def test_end_exception_does_not_publish(monkeypatch):
 
 def test_compound_and_finished_story_do_not_call_model(monkeypatch):
     state = state_for()
-    fake = FakeModel([])
-    monkeypatch.setattr(draft_turn, "split_command", lambda _line: ["one", "two"])
-    with pytest.raises(NotImplementedError):
-        run_draft_line(state, "compound", fake)
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": reply()},
+            {"kind": "draft", "piece": 2, "reply": reply()},
+        ]
+    )
+    monkeypatch.setattr(draft_turn.draft_line, "split_command", lambda _line: ["one", "two"])
+    run_draft_line(state, "compound", fake)
+    assert len(fake.requests) == 2
     state = state_for()
     state.story_complete = True
+    finished_fake = FakeModel([])
     with pytest.raises(RuntimeStateError):
-        run_draft_line(state, "anything", fake)
-    assert fake.requests == []
+        run_draft_line(state, "anything", finished_fake)
+    assert finished_fake.requests == []
 
 
 def test_unknown_and_hidden_about_names_are_not_recorded():

@@ -6,7 +6,7 @@ import json
 from collections.abc import Callable, Sequence
 from copy import deepcopy
 
-from storygame.runtime.command_split import split_command
+from storygame.runtime import draft_line
 from storygame.runtime.draft_cue_wiring import build_draft_cue
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_judge import finish_review, judge_draft
@@ -92,14 +92,14 @@ def _prepare_piece(
     *,
     earlier: Sequence[PieceRecord] = (),
     line_index: int = 1,
+    piece_index: int = 1,
+    pacing_earlier: Sequence[PieceRecord] | None = None,
+    include_cue: bool = True,
 ) -> PreparedPiece:
     state.require_turn_allowed()
     if state.story_complete:
         raise RuntimeStateError("the story is complete")
-    pieces = split_command(line)
-    if len(pieces) >= 2:
-        raise NotImplementedError("compound draft lines are not implemented")
-    piece = pieces[0]
+    piece = line
     setup_state = deepcopy(state)
     before = setup_state.snapshot()
     turn_before = setup_state.turn_index
@@ -117,7 +117,7 @@ def _prepare_piece(
     handles = offered_opportunities(setup_engine.last_projection)
     request = DraftRequest(
         kind="draft",
-        piece=1,
+        piece=piece_index,
         payload=build_draft_payload(
             setup_state,
             command=piece,
@@ -127,7 +127,9 @@ def _prepare_piece(
         ),
         handles=handles,
     )
-    cue, cue_lines = build_draft_cue(setup_state, tuple(earlier), setup_engine.last_projection)
+    cue, cue_lines = (
+        build_draft_cue(setup_state, tuple(earlier), setup_engine.last_projection) if include_cue else (None, [])
+    )
     if cue is not None:
         request = DraftRequest(
             kind=request.kind,
@@ -135,7 +137,14 @@ def _prepare_piece(
             payload={**request.payload, "instructions": [*request.payload["instructions"], *cue_lines]},
             handles=request.handles,
         )
-    base = _base_record(setup_state, line_index=line_index, command=piece, turn_before=turn_before, earlier=earlier)
+    base = _base_record(
+        setup_state,
+        line_index=line_index,
+        command=piece,
+        turn_before=turn_before,
+        earlier=earlier if pacing_earlier is None else pacing_earlier,
+    )
+    base["piece_index"] = piece_index
     base["_fallback_state"] = state
     base["offered"] = dict(handles)
     base["cues"] = [cue] if cue is not None else []
@@ -156,12 +165,14 @@ def _judge_piece(
     *,
     earlier: Sequence[PieceRecord] = (),
     draft_calls: list[dict[str, object]] | None = None,
+    other_dropped: bool = False,
 ) -> DraftLineResult | PendingReview:
     return judge_draft(
         prepared,
         raw,
         earlier=earlier,
         draft_calls=draft_calls,
+        other_dropped=other_dropped,
     )
 
 
@@ -212,7 +223,7 @@ def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
     return DraftLineResult(text, (record_update(record, {"text": text}),))
 
 
-def run_draft_line(
+def _run_piece(
     state: RuntimeState,
     line: str,
     model: Callable[[DraftRequest], str],
@@ -221,8 +232,20 @@ def run_draft_line(
     line_index: int = 1,
     repair_used: bool = False,
     calls_used: int = 0,
+    piece_index: int = 1,
+    pacing_earlier: Sequence[PieceRecord] = (),
+    include_cue: bool = True,
+    other_dropped: bool = False,
 ) -> DraftLineResult:
-    prepared = _prepare_piece(state, line, earlier=earlier, line_index=line_index)
+    prepared = _prepare_piece(
+        state,
+        line,
+        earlier=earlier,
+        line_index=line_index,
+        piece_index=piece_index,
+        pacing_earlier=pacing_earlier,
+        include_cue=include_cue,
+    )
     if calls_used >= MAX_LINE_CALLS:
         return _call_limit_result(state, prepared)
     first_request = prepared.request
@@ -230,7 +253,9 @@ def run_draft_line(
         first_raw = model(first_request)
     except DraftTransportError:
         return _transport_result(prepared)
-    first = _judge_piece(prepared, first_raw, earlier=earlier, draft_calls=[model_call(True)])
+    first = _judge_piece(
+        prepared, first_raw, earlier=earlier, draft_calls=[model_call(True)], other_dropped=other_dropped
+    )
     pending = first if isinstance(first, PendingReview) else None
     first = _finish_first_review(first, model, calls_used)
     if isinstance(first, PendingReview):
@@ -242,7 +267,54 @@ def run_draft_line(
         return _line_limit_after_repair(state, record, first)
     if "review_unusable" in {item.code for item in record.refusals}:
         return _retry_unusable_review(pending, record, model)
-    return _repair_once(prepared, record, first_request, model, earlier, line_index, calls_used)
+    return _repair_once(prepared, record, first_request, model, earlier, line_index, calls_used, other_dropped)
+
+
+def run_draft_line(
+    state: RuntimeState,
+    line: str,
+    model: Callable[[DraftRequest], str],
+    *,
+    earlier: Sequence[PieceRecord] = (),
+    line_index: int = 1,
+    repair_used: bool = False,
+    calls_used: int = 0,
+) -> DraftLineResult:
+    pieces = draft_line.pieces_for_line(state, line)
+    working = deepcopy(state)
+    records: list[PieceRecord] = []
+    used_calls = calls_used
+    used_repair = repair_used
+    for piece_index, piece in enumerate(pieces, 1):
+        before_scene = working.current_scene_id
+        result = _run_piece(
+            working,
+            piece,
+            model,
+            earlier=(*earlier, *records),
+            line_index=line_index,
+            repair_used=used_repair,
+            calls_used=used_calls,
+            piece_index=piece_index,
+            pacing_earlier=earlier,
+            include_cue=piece_index == len(pieces),
+            other_dropped=piece_index < len(pieces),
+        )
+        record = result.records[-1]
+        records.extend(result.records)
+        used_calls += len(record.model_calls)
+        used_repair |= bool(record.repair and record.repair.attempted)
+        if record.stop == "infrastructure":
+            return DraftLineResult("", draft_line.restore_line_records(records, "infrastructure"))
+        if draft_line.should_stop(record, before_scene, working):
+            break
+    if draft_line.composed_line_rejected(working, records):
+        return DraftLineResult("", draft_line.restore_line_records(records, "composed_rejected"))
+    if any(record.outcome == "committed" for record in records):
+        draft_line.publish_state(state, working)
+    elif working.pending_draft is not None:
+        draft_line.publish_state(state, working, pending_only=True)
+    return draft_line.line_result(records)
 
 
 def _finish_first_review(result, model, calls_used):
@@ -311,7 +383,7 @@ def _retry_unusable_review(pending, record, model):
     )
 
 
-def _repair_once(prepared, record, first_request, model, earlier, line_index, calls_used):
+def _repair_once(prepared, record, first_request, model, earlier, line_index, calls_used, other_dropped=False):
     near_lines, near_cue = _near_miss(prepared, record, earlier, line_index)
     payload = repair_payload(
         first_request.payload,
@@ -325,7 +397,10 @@ def _repair_once(prepared, record, first_request, model, earlier, line_index, ca
         record=record,
     )
     repair_request = DraftRequest(
-        kind="draft", piece=1, payload=_repair_problems(payload, record, prepared), handles=first_request.handles
+        kind="draft",
+        piece=first_request.piece,
+        payload=_repair_problems(payload, record, prepared),
+        handles=first_request.handles,
     )
     try:
         raw = model(repair_request)
@@ -334,7 +409,7 @@ def _repair_once(prepared, record, first_request, model, earlier, line_index, ca
     denied = _repeated_denied_discovery(record, raw, first_request, near_cue)
     if denied is not None:
         return denied
-    second = _judge_piece(prepared, raw, earlier=earlier, draft_calls=[model_call(True)])
+    second = _judge_piece(prepared, raw, earlier=earlier, draft_calls=[model_call(True)], other_dropped=other_dropped)
     if isinstance(second, PendingReview):
         if calls_used + len(record.model_calls) + 2 > MAX_LINE_CALLS:
             second = _review_call_limit_result(second)
