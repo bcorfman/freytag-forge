@@ -22,8 +22,8 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | Stage ([section 6](new-game-plan/implementation-path.md#6-bounded-implementation-path)) | Status |
 |---|---|
 | 1. Freeze the contract; 1b. First code | done |
-| 2. Mechanical bridge | built; E9's last cases wait for E6 and E8 |
-| 3. Persistent creativity | started 2026-11-30 ([order and estimates](new-game-plan/step3-order-and-specs.md)): RF, E2b, W5–W8 and W10, S1, SD, E6, TR3, E7, E8, E11–E13 |
+| 2. Mechanical bridge | built |
+| 3. Persistent creativity | built 2026-12-01, all with fake replies ([record](new-game-plan/step3-order-and-specs.md#build-record)); the new instruction lines are untested on a model |
 | 4. Connect a real model and bounded review | not started; the paid proofs are not approved |
 | 5. Evaluate once | not started |
 | Moving players over | not started; needs a separate approval. [TS](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over) (locked exits) must be done first; the new turn's warning and question answers must also be [wired to the game](new-game-plan/step3-order-and-specs.md#build-record) |
