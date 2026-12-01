@@ -27,7 +27,7 @@ from storygame.runtime.draft_records import (
     refusal,
 )
 from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
-from storygame.runtime.draft_review import review_payload
+from storygame.runtime.draft_review import review_payload, review_reasons
 from storygame.runtime.draft_types import (
     DraftContext,
     DraftLineResult,
@@ -348,9 +348,7 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
 
 
 def _pending_review(context):
-    required_because = (["discovery"] if context.reply.discovery is not None else []) + (
-        ["new_person"] if _has_people(context.reply) else []
-    )
+    required_because = review_reasons(context.reply)
     pending_record = finish_refusal(
         deepcopy(context.base),
         stop="infrastructure",
@@ -374,12 +372,8 @@ def _pending_review(context):
     return PendingReview(context=context, request=context.review_request, transport_result=pending_record)
 
 
-def _has_people(reply):
-    return any(item.kind in {"character", "group"} for item in reply.additions)
-
-
 def _needs_review(reply):
-    return reply.discovery is not None or _has_people(reply)
+    return bool(review_reasons(reply))
 
 
 def _copy_pending_context(pending: PendingReview) -> DraftContext:
@@ -416,9 +410,7 @@ def _review_outcome(context, raw):
     try:
         review = parse_review_reply(raw, fact_handles=context.review_request.handles)
     except ReplyRefused:
-        required_because = (["discovery"] if context.reply.discovery is not None else []) + (
-            ["new_person"] if _has_people(context.reply) else []
-        )
+        required_because = review_reasons(context.reply)
         record = finish_refusal(
             deepcopy(context.base),
             stop="piece_failure",
@@ -449,9 +441,7 @@ def _review_outcome(context, raw):
         if context.reply.discovery is not None
         else None
     )
-    required_because = (["discovery"] if context.reply.discovery is not None else []) + (
-        ["new_person"] if _has_people(context.reply) else []
-    )
+    required_because = review_reasons(context.reply)
     review_record = {
         "requested": True,
         "required_because": required_because,
