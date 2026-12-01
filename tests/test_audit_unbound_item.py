@@ -20,6 +20,12 @@ KNOWN_UNBOUND = frozenset(
         ("k_sl_1c_c_secure_route", "transit_card"),
         ("k_sl_3c_a_r1", "portable_archive"),
         ("k_sl_3c_a_r2", "portable_archive"),
+        # Passing mentions appeared when "truck" and "laptop" became short names.
+        ("k_sl_1a_b_r0", "kristin_laptop"),
+        ("k_sl_1a_b_r0", "kristin_truck"),
+        ("k_sl_1a_b_r0w", "kristin_laptop"),
+        ("k_sl_1a_b_r0w", "kristin_truck"),
+        ("k_sl_1a_h_r1", "kristin_truck"),
     }
 )
 SCENE_ITEM_OVERRIDES: dict[Path, list[str]] = {}
