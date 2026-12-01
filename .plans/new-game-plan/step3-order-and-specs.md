@@ -183,3 +183,13 @@ untested (it would need a paid run).
 files on my laptop." delivers the "rest of the files" clue before the first read. Whether that clue
 should also wait for the first read is a story-data question to settle before step 4.
 
+**Group 2 merged, 2026-11-30:** [PR #855](https://github.com/bcorfman/freytag-forge/pull/855),
+`9e9e6404`. The `main` run passed, including the staging deploy and evaluation. The owner then said:
+merge all open pull requests once their checks pass, and continue step 3 without waiting for the
+staging deploy.
+
+**E6 is split in three**, because it is too big for one task: E6a invented things (T02, T03, T07,
+T09, T24); E6b people and groups, with review and the per-scene limits; E6c what the model is told
+about inventing, and the scorer's new terms. Places stay with TR3. Promises stay with E11, so T08
+(a person who makes a promise) finishes there.
+
