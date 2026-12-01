@@ -219,3 +219,10 @@ scorer gained `description`, `role`, `downgraded` and `no_thread`; it also no lo
 different because unordered lists come back in another order. Cases T02, T03, T07, T09 and T24 score a
 clean pass. Round 64 passed on attempt 1: **117k**. **E6 total: 465k** against 400 to 800k.
 
+**TR3 done, 2026-11-30:** invented places. One new place per scene, none in the climax, reviewed, and
+reachable only from inside the ground the player can already walk. It never opens an authored place
+that is out of reach. Kr can walk in, back, and in again after save and load. The four places that built
+the list of review reasons are now one function. Round 65 passed on attempt 2: **169k** against 150 to
+300k. Full run: 6282 passed, 34 skipped, 4 expected failures. **Group 3 changes only the new turn:**
+nothing outside it imports it.
+
