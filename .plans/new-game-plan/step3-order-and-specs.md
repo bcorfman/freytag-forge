@@ -152,3 +152,7 @@ game's module name from two strings to get round the boundary rule (my spec's wo
 **W6 and W10 done, 2026-11-30:** `worldkeeper/memory.py`. Round 59 passed on attempt 2, with the new
 tests catching nine broken versions: **108k** against 150 to 300k.
 
+**W7 and W8 done, 2026-11-30:** `World.add_connection`; round 60 passed on attempt 1: **77k** against
+120 to 280k for the two. A connection works only from the older place to the made one, so it never opens
+an authored place. Import also checks that stored connections are sound.
+
