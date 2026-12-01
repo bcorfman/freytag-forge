@@ -632,4 +632,8 @@ The detour's reply fields are still undefined; they are written when that rung i
 | Which one | Least recently sent first, never sent first of all; a tie goes to the older thread |
 | Plain thing, pointed part | "the goal" |
 | Off route | A cue whose pointed part would read "the goal" is not sent |
+| Open threads | `open_threads`: up to three open leads, obstacles and promises (not plain things), oldest first, with the closing cue's in-view and naming rules. No instruction line. Left out when empty |
+| A promise's row | Carries the promise's own words |
+| Remembered | `World.remembered`'s pick, on a scene's first turn: while the scene has no charged earlier record. Sent with its one line; left out when a name in it is unknown |
+| Remembered, not built | [fun.md §6](fun.md)'s second choice, a past player choice in a ledger the scene reads: no such ledger exists, so a continued harmful act cannot come back this way |
 | Resolve order | Pay off, close, then lapse, in the same piece's record; a warned piece applies them only on continue |
