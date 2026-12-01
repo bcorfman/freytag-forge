@@ -211,3 +211,11 @@ without a discovery. Round 63 passed on attempt 2: **125k** (E6 so far 348k). Fu
 One change not asked for was kept: after two unusable reviews the record now says why the piece failed.
 **For E7:** the list of reasons for review is built in four places; make it one function.
 
+**E6c done, 2026-11-30:** the request tells the model how to invent: two lines every turn, a third only
+when the scene can take no new person, and the field rules in the reply format
+([ruling](../new-game-plan/instruction-trimming.md#rules-for-every-line-added-later): the model decides
+when to invent, so the two lines cannot depend on the command). Nothing is measured on a model. The
+scorer gained `description`, `role`, `downgraded` and `no_thread`; it also no longer calls a good save
+different because unordered lists come back in another order. Cases T02, T03, T07, T09 and T24 score a
+clean pass. Round 64 passed on attempt 1: **117k**. **E6 total: 465k** against 400 to 800k.
+
