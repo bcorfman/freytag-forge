@@ -6,7 +6,7 @@ Status (2026-11-28): **stopped on the owner's word**; the new budget cap is appr
 |---|---|
 | E1 reply parsing | **proven** (`storygame/runtime/draft_reply.py`); 36 of its first 38 tests are in the failing run saved before the code; 2 rows changed during the retry, and were checked afterwards: all 38 fail against an accept-all stand-in. Every must-not rule has since been tested, and an invalid `points_to` no longer refuses a reply |
 | E0 turn record | **proven** (`storygame/runtime/draft_record.py`): nested entries are named and refuse unknown keys and position-only forms. A cue needs only the ids its kind uses. The fields E10a added are tested too since round 15 (14 rules, each shown to fail a test when switched off) |
-| E14 scorer, first bad examples | **first slice proven** (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14, each paired with an unspoiled result). E14 as a whole is complete only after E12 ([plan](../new-game-plan/first-slice-proof.md)) |
+| E14 scorer, first bad examples | **first slice proven** (`factory/draft_scorer.py`: B02, B06, B07, B09, B11, B12, B14, each paired with an unspoiled result). E14 as a whole is complete only after E12 ([plan](../new-game-plan/first-slice-proof.md)). 2026-12-01: B01, B03, B04 and B16 have state tests too; B05, B08, B10, B13 and B15 have none yet |
 | W1 to W4, W9 | **proven**, every must-not rule tested ([build record](../new-game-plan/world-rung-build.md#world-rung-build)) |
 | W5 | **proven** (`World.create_batch`, 2026-11-30; [record](../new-game-plan/step3-order-and-specs.md#build-record)) |
 | W6, W10 | **proven** (`worldkeeper/memory.py`, 2026-11-30). The once-per-scene limit on the remembered detail is the engine's |
