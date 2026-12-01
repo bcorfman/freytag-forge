@@ -134,3 +134,18 @@ snapshot checks clean. No new test took over 10 s.
 2,520 scene and command pairs resolves, and no new question. The named thing now counts as mentioned,
 so in 12 of 42 sample turns the storyteller also gets background on things that had already happened.
 At 1B's start, nothing sent about the hidden token changed.
+
+**Group 1 merged, 2026-11-30:** [PR #854](https://github.com/bcorfman/freytag-forge/pull/854),
+`00df18ff`. The `main` run passed, including the staging deploy and evaluation.
+
+**W5 done, 2026-11-30:** `World.create_batch`. Rounds 58 and 58b. Review of 58
+found that the save copied only a hand-written list of fact types, and that a package test built the
+game's module name from two strings to get round the boundary rule (my spec's wording led there).
+
+| Round | Result | Codex tokens |
+|---|---|---|
+| 58 | passed; two faults found in review | 66k |
+| 58b | passed on attempt 1 | 47k |
+
+**W5 total: 113k** against 120 to 250k.
+
