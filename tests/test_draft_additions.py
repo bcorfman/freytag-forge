@@ -275,7 +275,7 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
         ]
     )
 
-    result = run_draft_line(state, "Find a new room.", fake)
+    result = run_draft_line(state, "Look around.", fake)
 
     assert result.records[0].stop is None
     assert result.records[0].review.required_because == ["new_place"]

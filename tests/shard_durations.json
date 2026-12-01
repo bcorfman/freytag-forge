@@ -518,6 +518,9 @@
     "tests/test_world_second_package.py": 1.1,
     "tests/test_x1_condition_count.py": 0.02,
     "tests/test_draft_detour.py": 1.0,
-    "tests/test_draft_detour_end.py": 3.0
+    "tests/test_draft_detour_end.py": 3.0,
+    "tests/test_draft_case_scores.py": 3.6,
+    "tests/test_draft_scorer_pairs.py": 3.6,
+    "tests/test_draft_player_named.py": 2.39
   }
 }

@@ -8,16 +8,16 @@ The model should be allowed to invent people, things and developments. Once acce
 
 ## Progress
 
-**About 77% of the 32 test steps** (updated 2026-12-01; the request is outside the 32 steps). Update this section after each completed and tested feature.
+**About 78% of the 32 test steps** (updated 2026-12-01; the request is outside the 32 steps). Update this section after each completed and tested feature.
 
 How it is counted: one step is one piece of the [test-first ladder](outcome-prototype/tdd.md), proven by its own tests. All steps count equally, so this is not a share of the effort or the budget. Partial credit is a judgment. A round that is running or failed adds nothing.
 
 | Test steps | Fully proven | Partly done |
 |---|---|---|
 | World (W1–W10) | 10 of 10 | none |
-| Game engine (E0–E15) | 14 of 16: E0–E13 | E14 (11 of 16 bad examples; B05, B08, B10, B13, B15 left) |
+| Game engine (E0–E15) | 15 of 16: E0–E14 | none |
 | Live model (M1–M6) | 0 of 6 | none |
-| **Total** | **24 of 32 (75%)** | **about 77% with partial credit** |
+| **Total** | **25 of 32 (78%)** | none |
 
 | Stage ([section 6](new-game-plan/implementation-path.md#6-bounded-implementation-path)) | Status |
 |---|---|
@@ -32,35 +32,31 @@ Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; ap
 
 ## Open items, by when to tackle them
 
-Left open when step 3 was merged (2026-12-01). None is approved yet. Remove an item when it is done.
+Left open when step 3 was merged (2026-12-01). Only E14 and the request trim are approved (2026-12-01). Remove an item when it is done.
 
 ### Before step 4
 
 No paid run is needed for these.
 
-- **Finish E14.** Step 4 may start only when E0–E14 are proven ([path](new-game-plan/implementation-path.md#6-bounded-implementation-path)). The scorer has no test for [bad examples](../tests/fixtures/draft_turn/scorer-bad-examples.json) B05, B08, B10, B13 and B15.
 - **Drawer state and the second story's copy** ([record](new-game-plan/step3-order-and-specs.md#build-record)). The owner chose "Now, tested"; both were put off because the drawer's two-value state changes today's prompts and failed 26 tests.
 - **Clue order bug** (older than step 3): with the memory card recovered but unread and the laptop in reach, "Read the files on my laptop." delivers the later clue first.
-- **Trim the model request before its wording is frozen for paid samples** ([rules](new-game-plan/instruction-trimming.md)). Over step 3, each of 27 scene-start requests grew by 3 lines and about 1,420 bytes (23–29%), about 1,240 of them in the reply format. First candidates: the "additions" line, the "commitments" line, the place line and the two reply-format parts for additions and commitments.
 
 ### In step 4
 
 Each needs an approved paid run.
 
 - **Test every new instruction line on a model**; none has been: whether a new place may be added; listing additions; "Add no new person or group."; the "which one?" answer; listing promises; the closing line for an open lead; the remembered detail; the three detour-offer lines.
+- **Test the player-named-thing rule on a model:** that it refuses what it should and lets crafting through; whether the model sets `made_from` honestly or renames things to get round it ([record](new-game-plan/e14-finish.md#ruling-the-player-naming-a-thing-does-not-create-it)).
+- **Check the new turn's speed and reply quality** with the larger request. The trim was closed with no change on the condition that both hold; reopen it if either fails ([record](new-game-plan/e14-finish.md#request-trim-closed-with-no-change)).
+- **Set a size limit for the new turn's request**, before the first paid run. Each invented thing in view adds about 130 to 370 bytes, and things have no scene limit ([record](new-game-plan/e14-finish.md#request-trim-closed-with-no-change)).
 - **Test today's game's three new clue-condition sentences** in the command-matching model (step 3 story data). They are already on `main`, so include them in the first approved paid run.
 
 ### Before step 5
 
 Step 5's journeys include a deliberate detour, so settle these first.
 
-- **Decide what play is after the planned story is lost** ([E13 rulings](outcome-prototype/contract.md#e13-rulings)). The default now, chosen by Claude and open to change:
-  - After the one detour ends with no route back, play goes on with no set goal. No second detour is ever offered.
-  - The same happens with no detour at all when three offers pass without one starting (the model gave none, or the engine dropped it).
-  - While there is no goal, the model is told there is none. Goal cues, the stall count and closing cues that point to the goal are off, so those leads are never settled.
-  - **The story can be stuck for good.** Checked 2026-12-01 with fake replies: after the memory card was destroyed in 1A and the player continued, 80 more turns never left 1A and never ended the story. A detour's "left" ending cannot happen there.
-  - Options to weigh: keep it; end the story (this sets `story_complete`, which `factory/outcome_contract.py` counts as a finished story, so it needs a new classifier rule); or give a way on, such as a closing scene or another detour.
-- **The warning record's new-goal field** (`branch_objective_id`) stays empty, because a detour starts on a later turn. Fill it another way or remove it, as part of the decision above.
+- **Build "offer a way on"** when the planned story is lost (owner, 2026-12-01): a closing scene or another detour. Not designed yet. Today play goes on with no goal and can be stuck for good ([record](new-game-plan/e14-finish.md#decision-offer-a-way-on)).
+- **The warning record's new-goal field** (`branch_objective_id`) stays empty, because a detour starts on a later turn. Fill it another way or remove it, as part of that design.
 - **Bring back a past player choice**, such as harm the player chose to continue with, as the remembered detail ([fun.md §6](outcome-prototype/fun.md#6-remembering-made-visible)). Not built: it needs a history log that does not exist.
 
 ### Before players move over
@@ -69,7 +65,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 - **Connect the new turn's answers to the game:** continue or go back, the "which one?" answer, and the detour's sentences and endings. Only tests call them now.
 - **One stored question field, two engines:** both today's game and the new turn write `pending_reference_question`. That is safe only while one engine runs a session.
 - **Limit save size.** The new turn's log (`draft_log`) grows about 1.7 KB a turn with no limit.
-- **No player may reach an endless goal-less story:** the decision [before step 5](#before-step-5) must be built.
+- **No player may reach an endless goal-less story:** "offer a way on" [before step 5](#before-step-5) must be built.
 
 ## Rules for every session
 
@@ -86,9 +82,11 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 **Step 2 is built and merged** ([PR #853](https://github.com/bcorfman/freytag-forge/pull/853), `892fe523`; the `main` run passed, including the staging deploy and evaluation) ([record](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): the model's [request](new-game-plan/model-request-rounds-47.md), [trimmed](new-game-plan/instruction-trimming.md) to what a turn needs; [TB and TB-s](new-game-plan/travel-tb-round-49.md); [E5](outcome-prototype/contract.md#e5-rulings), [E9](outcome-prototype/contract.md#e9-rulings), [E10b](outcome-prototype/contract.md#e10b-rulings), NPC wants and [TR2](outcome-prototype/contract.md#tr2-rulings). The approval covered that one PR only ([answers](new-game-plan/owner-finish-step2.md)).
 
-**Next: [step 3](new-game-plan/step3-order-and-specs.md)** (persistent creativity). The owner agreed to the order: first RF, the retry rebuild with no change in behaviour (`draft_turn.py` reruns itself with stand-in model calls), then E2b, the short names. About 3.0 to 6.0 million Codex tokens. [Owner's answers](new-game-plan/owner-start-step3.md): stop only past 3x a task's top estimate; a pull request per group, merged once checks pass. Group 1, RF (836k) and E2b (276k), is merged ([PR #854](https://github.com/bcorfman/freytag-forge/pull/854); the `main` run passed). W5 (113k), W6 and W10 (108k), W7 and W8 (77k) and S1 are done, and SD partly (245k for both); group 2 is merged ([PR #855](https://github.com/bcorfman/freytag-forge/pull/855); the `main` run passed). **Now: group 3.** E6 (465k) and TR3 (169k), inventions, are merged as group 3 ([PR #856](https://github.com/bcorfman/freytag-forge/pull/856)). **Now: group 4.** E7, warnings, is done (811k). E8, several commands in one line, is done (592k). Group 4 is merged ([PR #857](https://github.com/bcorfman/freytag-forge/pull/857)). **Now: group 5, E11 (promises and threads):** E11, promises, threads, the closing cue and the remembered detail, is done (876k); E12, state restore, is done (271k). E13, one detour, designed by Opus, is done (787k). **Step 3 is built and merged** (group 5: [PR #858](https://github.com/bcorfman/freytag-forge/pull/858), `ecf45343`; the `main` run passed, including the staging deploy and evaluation). **Next:** nothing is approved. Step 4 and the paid proofs wait for the owner's word.
+**Next: [step 3](new-game-plan/step3-order-and-specs.md)** (persistent creativity). The owner agreed to the order: first RF, the retry rebuild with no change in behaviour (`draft_turn.py` reruns itself with stand-in model calls), then E2b, the short names. About 3.0 to 6.0 million Codex tokens. [Owner's answers](new-game-plan/owner-start-step3.md): stop only past 3x a task's top estimate; a pull request per group, merged once checks pass. Group 1, RF (836k) and E2b (276k), is merged ([PR #854](https://github.com/bcorfman/freytag-forge/pull/854); the `main` run passed). W5 (113k), W6 and W10 (108k), W7 and W8 (77k) and S1 are done, and SD partly (245k for both); group 2 is merged ([PR #855](https://github.com/bcorfman/freytag-forge/pull/855); the `main` run passed). **Now: group 3.** E6 (465k) and TR3 (169k), inventions, are merged as group 3 ([PR #856](https://github.com/bcorfman/freytag-forge/pull/856)). **Now: group 4.** E7, warnings, is done (811k). E8, several commands in one line, is done (592k). Group 4 is merged ([PR #857](https://github.com/bcorfman/freytag-forge/pull/857)). **Now: group 5, E11 (promises and threads):** E11, promises, threads, the closing cue and the remembered detail, is done (876k); E12, state restore, is done (271k). E13, one detour, designed by Opus, is done (787k). **Step 3 is built and merged** (group 5: [PR #858](https://github.com/bcorfman/freytag-forge/pull/858), `ecf45343`; the `main` run passed, including the staging deploy and evaluation). 
 
-Used: about **12.94 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k, RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD 245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+**Approved 2026-12-01:** Claude's recommendations for the free work before step 4: **E14 first**, then **trim the model request**. E14's five bad examples are built on branch `e14-scorer` ([record](new-game-plan/e14-finish.md)). Owner, 2026-12-01: T04 option 1; close the trim if the prompt has room and performance is the same; commit and open the pull request (no merge yet). T04 is built under the owner's ruling (a thing the player only names is not created; crafting is allowed), so E0–E14 are proven; all of it is in [PR #861](https://github.com/bcorfman/freytag-forge/pull/861), not merged. **Next:** the owner's word to merge. Step 4 and the paid proofs wait for the owner's word.
+
+Used: about **13.55 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k, RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD 245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k, E14 419k, T04 97k, T04 rule 97k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** see [open items, by when to tackle them](#open-items-by-when-to-tackle-them). The owner wants the 3B and 3C exits locked; TS is outside this budget.
 
@@ -136,3 +134,4 @@ Used: about **12.94 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 
 - [Owner: finish Step 2 without stopping](new-game-plan/owner-finish-step2.md): read this for what is approved, each task's limit and what to do at the end.
 - [Step 3: order, estimates and notes for specs](new-game-plan/step3-order-and-specs.md): read this when building or specifying any step 3 work, or TS.
 - [Owner: start step 3](new-game-plan/owner-start-step3.md): read this for step 3's stop rule, merge groups and story data approval.
+- [E14 finish and the way-on decision](new-game-plan/e14-finish.md): read this when working on the scorer, case T04, or play after the planned story is lost.

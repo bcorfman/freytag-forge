@@ -39,6 +39,10 @@ _REASONS = {
     "unknown_handle": "That handle is not in the list.",
     "clarify_invalid": "List two or more different things with different names, or leave clarify empty.",
     "name_not_available": "That name is not available.",
+    "player_named_creation": (
+        "The player named that in the command, so do not add it. If it is not here, the attempt fails; made_from "
+        "is only for a thing the action makes from things that are here."
+    ),
     "actor_invalid": "Only a person or a group can make a change.",
     "holder_invalid": "A group cannot hold a thing.",
     "way_shut": "That way is shut.",

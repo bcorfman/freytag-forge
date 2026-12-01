@@ -30,6 +30,46 @@ def _name_key(name: str) -> str:
     return " ".join(name.casefold().split())
 
 
+def _words(value: str) -> tuple[str, ...]:
+    return tuple(re.findall(r"[a-z0-9]+", value.casefold()))
+
+
+def _same_word(left: str, right: str) -> bool:
+    return left == right or (len(left) > 1 and left[:-1] == right) or (len(right) > 1 and right[:-1] == left)
+
+
+def _name_words_in_command(name: str, command_words: tuple[str, ...]) -> bool:
+    words = _words(name)
+    if words and words[0] in {"a", "an", "the"}:
+        words = words[1:]
+    return all(any(_same_word(word, command_word) for command_word in command_words) for word in words)
+
+
+def _validate_command_named_additions(
+    state: RuntimeState, additions: tuple[Addition, ...], command: str
+) -> AppliedAdditions | None:
+    if not command:
+        return None
+    command_words = _words(command)
+    for index, addition in enumerate(additions):
+        field = f"additions.{index}.name"
+        player_named = _name_words_in_command(addition.name, command_words)
+        if not addition.made_from:
+            if player_named:
+                return _refusal("player_named_creation", field)
+            continue
+        parent = bind_name(state, addition.parent)
+        for source_name in addition.made_from:
+            source = bind_name(state, source_name)
+            if (
+                source.status != "bound"
+                or not _name_words_in_command(source_name, command_words)
+                or (parent.status == "bound" and source.entity_id == parent.entity_id)
+            ):
+                return _refusal("player_named_creation", field)
+    return None
+
+
 def invented_people_count(state: RuntimeState) -> int:
     world = world_for(state.package, state.facts)
     return sum(
@@ -216,12 +256,16 @@ def apply_additions(
     changes: tuple[Change, ...] = (),
     *,
     handles=(),
+    command: str = "",
 ) -> AppliedAdditions:
     if not additions:
         return AppliedAdditions()
     basic = _validate_basic(state, additions)
     if basic is not None:
         return basic
+    named = _validate_command_named_additions(state, additions, command)
+    if named is not None:
+        return named
     parents = _validate_parent_bindings(state, additions)
     if parents is not None:
         return parents

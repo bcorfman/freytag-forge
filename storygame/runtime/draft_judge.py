@@ -101,6 +101,7 @@ def _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_
         reply.additions,
         reply.changes,
         handles=prepared.request.handles,
+        command=prepared.request.payload["command"],
     )
     if additions.refusals:
         record = finish_refusal(
