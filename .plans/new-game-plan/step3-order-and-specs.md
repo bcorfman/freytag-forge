@@ -228,3 +228,12 @@ nothing outside it imports it.
 **Group 3 merged, 2026-12-01:** [PR #856](https://github.com/bcorfman/freytag-forge/pull/856),
 `f97260b2`.
 
+**E7 is split in two.** E7a: what needs review, a repair or a warning. E7b: the warning itself, saved
+while it waits, with continue and go back.
+
+**E7a done, 2026-12-01:** changes that touch a story need or a protected entity are reviewed; harm to a
+protected entity by anyone but the player character is repaired; T30 and T31 pass. Rounds 66 (passed on
+attempt 2; **review found two faults the check missed:** the held case was marked as undoing the whole
+line, and the story's own events at the start of a turn counted as the reply's doing) and 66b (passed
+on attempt 1). **278k** (E7 is 500 to 900k). Full run: 6287 passed.
+
