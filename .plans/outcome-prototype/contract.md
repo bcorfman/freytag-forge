@@ -727,7 +727,7 @@ Outline while active (no instruction line):
 
 | Field | Text |
 |---|---|
-| goal | "[P] must reach [to]." when `thing` is the player character and `to` a place; "[P] must get hold of [thing]." when `to` is the player character; otherwise "[P] must get [thing] to [to]." |
+| goal | "[P] must reach [to]." when `thing` is the player character; "[P] must get hold of [thing]." when `to` is the player character; otherwise "[P] must get [thing] to [to]." |
 | pressure | "If time runs out, [at_risk] will be gone for good. Turns left: [n]." |
 
 Player sentences, added to the turn's published text:
