@@ -234,7 +234,7 @@ After a continued departure the engine records which authored transitions are un
 gets a proposed local objective, what can be lost, the clock and an end within two stall windows; the
 engine accepts and stores it as facts before it matters. It cannot rewrite history, restore a destroyed
 dependency, harm a protected person or thing, or use up a payoff the main arc needs. The first trial has one
-detour. Its reply fields are **not defined yet**: they are written when the detour rung is reached.
+detour. Its reply fields and rules are in [E13 rulings](#e13-rulings).
 
 ## Protected list
 
@@ -608,7 +608,7 @@ The owner accepted these defaults on 2026-11-28. The pacing bounds and invention
 | 8 | Uncertain conflicts, and certain command conflicts with established facts | Uncertain: recorded only. Certain: repaired to a failed or partial attempt, never warned ([fun.md §8](fun.md)) |
 | 9 | Which model reviews | The same 70B through the Worker, uncalibrated until measured |
 
-The detour's reply fields are still undefined; they are written when that rung is reached.
+The detour's reply fields are in [E13 rulings](#e13-rulings).
 
 ## E11 rulings
 
@@ -652,3 +652,97 @@ counters, and nothing outside the tests keeps the turn records).
 | A held warning | The held record is the last entry; continue or go back replaces it. The held snapshots carry no copy of the log |
 | The caller's records | `earlier` and `line_index`, when passed, win; when left out they come from the log (the next line number) |
 | A cue on a warned piece | Counts as sent only once the player continues (fun.md §4 rule 7): one rule for cue choice and thread history |
+
+## E13 rulings
+
+2026-12-01, written before any E13 code. Designed by one Opus fun designer (the owner's choice);
+checked by me against the code. The aim is a move the engine can check, so it never judges prose.
+
+### Reply field
+
+```json
+"detour": {"thing": "Kristin", "to": "new1", "at_risk": "new2"}
+```
+
+- Offered only on a typed line's **last** piece, while off route, with no detour yet, no held warning,
+  and fewer than three earlier offers in the saved turn records. Not offered: the key is
+  `unknown_field`, and the request and reply format are byte-for-byte as before.
+- Offered: the key is required (`missing_field` goes to repair) and may be `null`. `null` is not
+  mentioned to the model.
+- All three are required strings, 1 to 80 characters, no other keys. Each binds by name (known,
+  unique) or by an accepted `ref` of this reply. `thing` is who or what must arrive; `to` is where;
+  `at_risk` is the one thing lost if time runs out.
+- A bad detour never fails or repairs the reply: it is dropped and recorded, the piece commits, and a
+  later line offers again.
+
+| Drop code | When |
+|---|---|
+| `detour_bad_format` | not that shape |
+| `detour_name_not_available` | a name does not bind |
+| `detour_cannot_move` | `thing` is an area, or is fixed |
+| `detour_bad_place` | `to` is not a reachable place, a person here or a thing in view; or the world would refuse to move `thing` there (tried on a copy), so the aim could never be met |
+| `detour_already_met` | `to` already contains `thing` |
+| `detour_needed` | `thing` (other than the player character) or `at_risk` is needed by an authored transition still reachable from here, or by an untold clue |
+| `detour_bad_risk` | `at_risk` is a person, group or area, is protected, is already destroyed, or holds a person or a protected or needed thing |
+| `detour_warned` | the offering piece was held with a warning |
+
+### Life cycle
+
+| Question | Ruling |
+|---|---|
+| Start | On the offering piece's commit, still off route. Deadline: its turn after it counts, plus the phase's stall window W |
+| End checks | After every charged piece after the opening one, in order: **won** (`to` contains `thing`), **left** (the scene changed), **out of time** (turn index at the deadline: `at_risk` is set destroyed; if the world refuses, nothing changes) |
+| Return | While off route, after every charged piece: if an authored route to an ending exists again, `off_route` is retracted, an active detour ends `returned`, and the scene goal comes back |
+| After it | One detour only. Then play goes on with no set goal |
+| Goal off | Off route with no active detour. This, not `off_route` alone, stops the stall count, the goal cue and goal-pointed cues. The outline goal then reads "None now. The planned story can no longer finish." and the fallback line has no "Goal:" sentence |
+| During it | The outline goal and pressure are the detour's. The goal cue names `thing`, then `to`, then `at_risk`, whichever is first known and in view. Other pacing is unchanged |
+| Progress | The start, won and returned turns set `objective_changed` |
+| Storage | Story facts on subject `d1`: `detour_status` (active, won, out_of_time, returned, left), `detour_thing`, `detour_to`, `detour_at_risk`, `detour_deadline`, `detour_scene` |
+| Record | New field `detour: {id, event: offered, refused, started, won, left, out_of_time or returned; code}`. While active, `branch_id` is `d1` |
+| Warning record | `branch_objective_id` stays null: the detour opens on a later line |
+| "Can no longer finish" | Said once, when the story first leaves its route |
+
+No review, no extra model call, no model-written goal text: the engine writes every sentence from
+names.
+
+### Exact text
+
+Instruction lines, sent only with the offer (the offering piece and its repair):
+
+> Give [protagonist] one new aim that can be done here in a few turns.
+> Put it in the detour field.
+> Show in the prose why it matters now.
+
+Reply-format part, sent only with the offer:
+
+```json
+"detour": {"required": ["thing", "to", "at_risk"],
+ "thing": "The name or ref of who or what must get somewhere. Use [protagonist] for a place to reach.",
+ "to": "The name or ref of the place, person or thing it must reach.",
+ "at_risk": "The name or ref of one thing that is lost if time runs out. Not a person."}
+```
+
+Outline while active (no instruction line):
+
+| Field | Text |
+|---|---|
+| goal | "[P] must reach [to]." when `thing` is the player character and `to` a place; "[P] must get hold of [thing]." when `to` is the player character; otherwise "[P] must get [thing] to [to]." |
+| pressure | "If time runs out, [at_risk] will be gone for good. Turns left: [n]." |
+
+Player sentences, added to the turn's published text:
+
+| When | Text |
+|---|---|
+| Start | "[goal without its full stop] before time runs out. If not, [at_risk] will be gone for good." |
+| Won | "[P] made it in time." |
+| Out of time | "Time runs out. [At_risk] is gone for good." If the world refused: "Time runs out." |
+| Returned | "The story as planned can go on again." |
+| After won, out of time or left, still off route | "The story as planned still cannot finish. [P] can keep going, with no set goal." |
+
+Cut: goals about state or condition, early loss by play, a model-chosen clock, model-written goal
+text. All new lines are untested on a model.
+
+Tasks: E13a offer, field, checks, start, and the goal-off outline and fallback; E13b the end checks,
+return, and pacing during a detour. The ladder's other half, entering and leaving a created place,
+is already proven by `test_a_new_place_is_connected_and_reachable`.
+
