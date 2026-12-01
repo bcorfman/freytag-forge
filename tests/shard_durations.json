@@ -209,6 +209,7 @@
     "tests/test_draft_travel.py": 0.83,
     "tests/test_draft_travel_repair.py": 1.7,
     "tests/test_draft_turn.py": 2.19,
+    "tests/test_draft_restore.py": 2.5,
     "tests/test_draft_saved_log.py": 10.0,
     "tests/test_draft_warning_cases.py": 1.62,
     "tests/test_draft_warnings.py": 0.0,

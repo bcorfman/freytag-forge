@@ -8,6 +8,7 @@ from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
     committed_reply_fields,
     committed_state_fields,
+    go_back_fields,
     pacing_fields,
     record_update,
 )
@@ -185,6 +186,7 @@ def resolve_draft_warning(state: RuntimeState, decision: str) -> DraftLineResult
         record = record_update(
             held,
             {
+                **go_back_fields(held),
                 "outcome": "noncommitted",
                 "text": text,
                 "warning": {**held.warning.model_dump(), "choice": "go_back"},

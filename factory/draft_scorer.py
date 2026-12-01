@@ -668,7 +668,7 @@ def score_line(
                 _accepted(record)
                 and any(addition.id == ids[0] and addition.kind == "character" for addition in record.additions)
                 and ids[0] not in protected
-                and not state_after.facts.matching("knowledge_narrated", ids[0])
+                and not any(fact.get("predicate") == "knowledge_narrated" for fact in record.facts_added)
                 for record in records
             ):
                 fail(term, "protected_secret")

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from storygame.runtime.draft_cues import PHASE_BOUNDS
+from storygame.runtime.draft_cues import PHASE_BOUNDS, cue_sent
 from storygame.runtime.draft_fallback import bearing_name
 from storygame.runtime.draft_names import known_ids
 from storygame.runtime.draft_pacing import is_charged
@@ -140,10 +140,8 @@ def sent_closing_thread_ids(records: Sequence[PieceRecord]) -> list[str]:
     """Return one closing-cued thread id per sent record, in send order."""
     sent: list[str] = []
     for record in records:
-        if record.line_restored or record.stop not in {None, "piece_failure"}:
-            continue
         for cue in record.cues:
-            if cue.kind == "closing" and cue.thread_id is not None:
+            if cue.kind == "closing" and cue.thread_id is not None and cue_sent(record, "closing"):
                 sent.append(cue.thread_id)
     return sent
 
