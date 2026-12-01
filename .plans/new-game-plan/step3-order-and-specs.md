@@ -94,3 +94,21 @@ Locked routes for the 3B and 3C facility exits. Not part of step 3 and not appro
 | The real story edit, with one arrival line for each locked route | At the start of moving players over. Added earlier, today's game would answer some commands with a flat "the way is shut" line |
 
 **Players do not move over until both are done.**
+
+## Build record
+
+**RF done, 2026-11-30:** `ae0d5692`. The draft turn is now `draft_turn.py` (the line level: the only
+caller of the model, the one repair, the call limit), `draft_judge.py` (judges a reply already
+obtained), `draft_records.py` and `draft_types.py`. Behaviour is unchanged: old and new code matched on
+1,954 scripted call sequences (every first draft, review, retry and second review, call counts 0 to 4,
+and lines after earlier lines). Full run: 6215 passed, 34 skipped, 4 expected failures; Worldkeeper 302;
+ruff clean.
+
+| Round | Result | Codex tokens |
+|---|---|---|
+| 56 | passed the check, **rejected in review**: the worker moved the long function under the one name my length rule exempted, and still re-ran the draft checks | 323k |
+| 56b | failed: right shape, but behaviour differed | 231k |
+| 56c | passed, with the comparison tool given to the worker; committed | 150k |
+| 56d | tidy-up: no import cycle, no leftover wrapper; passed on attempt 1 | 132k |
+
+**RF total: 836k** against 250 to 450k (1.9x; stop at 1.35M).
