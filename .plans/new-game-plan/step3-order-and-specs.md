@@ -296,3 +296,10 @@ E11c the closing cue, E11d the open-threads and remembered request parts.
 facts survive save and load; the counts do not unless the records are saved too. E12 must save the
 records or move the counts into facts.
 
+**E11b done, 2026-12-01:** threads open, are pursued, pay off, close, lapse and survive go back and
+save and load; T08, T09 and T10 score clean passes. Rounds 73 (passed on attempt 2; **review found
+five faults the check missed:** a second promise about a thing opened nothing, a deadline could be 4
+turns, plain things depended on old turn records, a last-turn thread was never marked left open, and a
+held warning saved every earlier turn record) and 73b (passed on attempt 1): **275k.** E11 so far
+500k against 250 to 500k, with E11c and E11d left.
+
