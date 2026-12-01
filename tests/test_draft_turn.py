@@ -41,6 +41,7 @@ def state_for(name: str = "continuity-initiative"):
 def payload(state: RuntimeState) -> str:
     value = json.loads(RuntimeStateSqliteStore._payload(state))
     value.pop("pending_reference_question", None)
+    value.pop("draft_log", None)
     return json.dumps(value, sort_keys=True)
 
 

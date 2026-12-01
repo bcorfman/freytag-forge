@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from storygame.runtime.contracts import ResolvedTurnProposal
+from storygame.runtime.draft_history import replace_last_record
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
     committed_reply_fields,
@@ -130,8 +131,8 @@ def prepare_draft_warning(context, starting, proposal, canonical_event_id, stage
     )
     values.update(pacing_fields(charged, context.earlier, context.base["_baseline"]))
     record = PieceRecord(**values)
-    state_dump = starting.snapshot().model_dump(mode="json")
-    source_dump = context.before.model_dump(mode="json")
+    state_dump = starting.snapshot().model_dump(mode="json", exclude={"draft_log"})
+    source_dump = context.before.model_dump(mode="json", exclude={"draft_log"})
     source.pending_draft = {
         "before": source_dump,
         "candidate": state_dump,
@@ -175,6 +176,7 @@ def resolve_draft_warning(state: RuntimeState, decision: str) -> DraftLineResult
     pending = state.pending_draft
     if pending is None or decision not in {"continue", "go_back"}:
         raise RuntimeStateError("there is no pending draft warning")
+    saved_log = state.draft_log
     if decision == "go_back":
         state.restore_snapshot(RuntimeSnapshot.model_validate(pending["before"]))
         state.pending_draft = None
@@ -189,6 +191,7 @@ def resolve_draft_warning(state: RuntimeState, decision: str) -> DraftLineResult
                 "turn_after": held.turn_before,
             },
         )
+        state.draft_log = replace_last_record(saved_log, record)
         return DraftLineResult(text, (record,))
     state.restore_snapshot(RuntimeSnapshot.model_validate(pending["candidate"]))
     state.pending_draft = None
@@ -206,4 +209,5 @@ def resolve_draft_warning(state: RuntimeState, decision: str) -> DraftLineResult
     record = apply_thread_effects(state, record, set(pending.get("sent_closing_thread_ids", ())))
     if any(event.event == "paid_off" for event in record.thread_events) and not record.progress:
         record = record_update(record, {"progress": True, "progress_kind": "thread"})
+    state.draft_log = replace_last_record(saved_log, record)
     return DraftLineResult(record.text, (record,))
