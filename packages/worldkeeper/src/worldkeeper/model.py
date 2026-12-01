@@ -1219,6 +1219,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
                 if state in {"free", "open"} and from_id in reachable
                 for area_id in self.areas_within(to_id)
             )
+            candidates.update(made for made, to_id in self.connections() if to_id in reachable)
             unlocked = set(unlocked_by_mover)
             unlocked.update(to_id for from_id, to_id, state in valid_routes if state == "open" and from_id in reachable)
             next_reachable = {
@@ -1236,6 +1237,33 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             if area_id not in reachable
         }
         return frozenset(reachable), frozenset(shut)
+
+    def add_connection(self, area_id, to_id):
+        """Connect a created area to an existing authored or created area."""
+        if not self.exists(area_id) or not self.exists(to_id):
+            return self._bad("unknown area")
+        if not self._is_a(area_id, "area") or not self._is_a(to_id, "area"):
+            return self._bad("connections need areas")
+        if area_id in self.schema.entities:
+            return self._bad("only created areas may be connected")
+        if area_id == to_id:
+            return self._bad("an area cannot connect to itself")
+        if any(
+            self.is_hidden(candidate)
+            for endpoint in (area_id, to_id)
+            for candidate in (endpoint, *self.chain(endpoint))
+        ):
+            return self._bad("hidden areas cannot be connected")
+        if any(
+            (fact.subject, fact.object) in {(area_id, to_id), (to_id, area_id)} for fact in self._facts("wk_connection")
+        ):
+            return self._bad("areas are already connected")
+        self._add("wk_connection", area_id, object_value=to_id)
+        return OpResult(True, id=area_id)
+
+    def connections(self):
+        """Return created-area connections in deterministic order."""
+        return tuple(sorted((fact.subject, fact.object) for fact in self._facts("wk_connection") if fact.object))
 
     def spot(self, entity_id):
         """Return the nearest area or container containing an entity."""

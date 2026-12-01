@@ -61,6 +61,7 @@ def test_export_lists_every_known_world_fact_and_drift_is_visible():
         "wk_commitment_about",
         "wk_commitment_by",
         "wk_commitment_to",
+        "wk_connection",
         "wk_description",
         "wk_facet",
         "wk_fixed",
