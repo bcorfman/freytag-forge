@@ -115,8 +115,9 @@ ruff clean.
 
 **E2b done, 2026-11-30:** `e9f22f1c`. Every name the request shows now binds, at all nine scene
 starts, and so do eligible short forms. Cause of the 25 failures: all belonged to places other than
-Kr's, which the name binder did not look at. The request and the binder now share one listing. "Walt
-Pruitt" is not a withheld name: the story shows it. Story data added "phone", "truck", "laptop" and
+Kr's, which the name binder did not look at. The request and the binder now share one listing.
+**Still open:** the story shows the full name "Walt Pruitt" under another place at 1A's start. Whether
+Kr should know it then is a story-label question for Claude to settle later. Story data added "phone", "truck", "laptop" and
 "token", which today's game also reads. "Transit card" was left out: it made today's game ask a new
 "which card?" question. The audit now lists five passing mentions of the truck and laptop as known.
 Full run: 6237 passed, 34 skipped, 4 expected failures; Worldkeeper 302; ruff, story format and
@@ -128,3 +129,8 @@ snapshot checks clean. No new test took over 10 s.
 | 57b | passed on attempt 1, with checks for both faults seen to fail first | 67k |
 
 **E2b total: 276k** against 100 to 200k (1.4x; stop at 600k).
+
+**Today's game with the new short names** (compared offline before and after): no change in how any of
+2,520 scene and command pairs resolves, and no new question. The named thing now counts as mentioned,
+so in 12 of 42 sample turns the storyteller also gets background on things that had already happened.
+At 1B's start, nothing sent about the hidden token changed.
