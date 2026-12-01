@@ -31,6 +31,7 @@ from storygame.runtime.draft_records import (
 )
 from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_review import review_payload
+from storygame.runtime.draft_threads import apply_thread_effects
 from storygame.runtime.draft_types import (
     DraftContext,
     DraftLineResult,
@@ -538,6 +539,8 @@ def _record_commit(context, starting, finished):
         **committed_state_fields(context.before, starting, finished),
     )
     record = PieceRecord(**values)
+    record = apply_thread_effects(starting, record, context.earlier)
+    values["thread_events"] = record.thread_events
     values.update(pacing_fields(record, context.earlier, baseline))
     record = PieceRecord(**values)
     state.restore_snapshot(starting.snapshot())

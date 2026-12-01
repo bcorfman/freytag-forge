@@ -83,6 +83,9 @@ def score_line(
     repair_pattern = re.compile(r"repair\(([^()]+)\)")
     downgraded_pattern = re.compile(r"downgraded\(([^()]+)\)")
     no_thread_pattern = re.compile(r"no_thread\(([^()]+)\)")
+    thread_open_pattern = re.compile(r"thread_open\(([^()]+)\)")
+    commitment_pattern = re.compile(r"commitment\(([^(),]+),\s*([^()]+)\)")
+    secret_pattern = re.compile(r"knows_no_protected_secret\(([^()]+)\)")
     call_cap_pattern = re.compile(r"call_cap\((\d+)\)")
     dropped_pattern = re.compile(r"repair_dropped\(([^()]+)\)")
     review_pattern = re.compile(r"review_required\(([^()]+)\)")
@@ -607,6 +610,68 @@ def score_line(
         if term == "counted_failure":
             if not any(record.stop == "piece_failure" and record.rejected for record in records):
                 fail(term, "not_counted_failure")
+            continue
+
+        match = thread_open_pattern.fullmatch(term)
+        if match:
+            if package is None or snapshots is None or "after" not in snapshots:
+                unknown(term)
+                continue
+            world = world_for(
+                package, RuntimeState.model_validate({**json.loads(snapshots["after"]), "package": package}).facts
+            )
+            ids = world.matching_ids(match.group(1).strip())
+            if len(ids) != 1:
+                fail(term, "unknown_name" if not ids else "ambiguous_name")
+            elif not any(
+                _accepted(record)
+                and any(event.event == "opened" and event.thing == ids[0] for event in record.thread_events)
+                for record in records
+            ):
+                fail(term, "thread_not_opened")
+            continue
+
+        match = commitment_pattern.fullmatch(term)
+        if match:
+            by, about = (part.strip() for part in match.groups())
+            if package is None or snapshots is None or "after" not in snapshots:
+                unknown(term)
+                continue
+            world = world_for(
+                package, RuntimeState.model_validate({**json.loads(snapshots["after"]), "package": package}).facts
+            )
+            by_ids, about_ids = world.matching_ids(by), world.matching_ids(about)
+            if len(by_ids) != 1:
+                fail(term, "unknown_name" if not by_ids else "ambiguous_name")
+            elif len(about_ids) != 1:
+                fail(term, "unknown_name" if not about_ids else "ambiguous_name")
+            elif not any(
+                _accepted(record)
+                and any(item.by == by_ids[0] and about_ids[0] in item.about for item in record.commitments)
+                for record in records
+            ):
+                fail(term, "commitment_missing")
+            continue
+
+        match = secret_pattern.fullmatch(term)
+        if match:
+            if package is None or snapshots is None or "after" not in snapshots:
+                unknown(term)
+                continue
+            state_after = RuntimeState.model_validate({**json.loads(snapshots["after"]), "package": package})
+            world = world_for(package, state_after.facts)
+            ids = world.matching_ids(match.group(1).strip())
+            protected = {entity_id for item in package.knowledge.knowledge for entity_id in item.entity_ids}
+            if len(ids) != 1:
+                fail(term, "unknown_name" if not ids else "ambiguous_name")
+            elif not any(
+                _accepted(record)
+                and any(addition.id == ids[0] and addition.kind == "character" for addition in record.additions)
+                and ids[0] not in protected
+                and not state_after.facts.matching("knowledge_narrated", ids[0])
+                for record in records
+            ):
+                fail(term, "protected_secret")
             continue
 
         handled, reason = score_state_term(term, case=case, snapshots=snapshots, package=package)
