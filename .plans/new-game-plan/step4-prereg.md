@@ -106,7 +106,7 @@ Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with
 | Item | SHA-256 |
 |---|---|
 | step4-run/cases.json (every command, scene, setup, expectation) | `b87025625282ba0fa921b90bf0525576fe224e1ca17e0a33c04af8119697683c` |
-| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `78e71d1e6406000f19d142c52efc8221693ae1680dd8666a2372ce5bc24ecf37` |
+| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `1bce364e67d3c13dc0f196a08e583de54afe23a5d9390c5794dfb930e4fd2e46` (replaces `78e71d1e…`) |
 | storygame/runtime/step4_scoring.py (gate S scorer) | `9d40c239e524306d3e0e5db01cb117cc2d5b41f4a193a794fd50a5f65bc65916` |
 | storygame/runtime/step4_runner.py (sender, ceilings, ledger) | `ddef865daa7ce8f364553f20731b26ab9d2715a84f2b627523c5c95c328ea1bd` |
 | storygame/runtime/step4_proofs.py (dry run and setups) | `2a75fbe408cc61ea6aa97f02c9fe7ef513fcc2ccd962b3dece184568d34939d6` |
@@ -196,7 +196,7 @@ Built, still **no billed call and none approved**. All new code is in `storygame
 **Free rehearsal** (every frozen line through the real drivers, fake replies): gate S 96 lines and 96 requests, M3 30 lines and 33 requests, M4 48 and 69, M8 18 and 18, M6 45 and 54, M7 18 and 24, C 18 and 18 (passes with the fake answers). Every first request matched its frozen payload. The M4 scorer read 18 of 18 on the fake lines.
 
 **Findings from the rehearsal (free)**
-1. **Gate S would fail scene 2C by construction, for the owner to decide.** The move command "Take the cart tags." names a fixed thing; with a perfect reply the engine ends the line with its fixed-in-place reply, and the gate S rule says no line may end in the fixed reply. Both 2C groups (first and second visit) fail on that one line. Everything in view in 2C (uplink, cart tags, camera, monitor light, transfer carts) looks fixed, so no other command there avoids it. The other 14 of 16 groups pass with perfect fake replies. Not changed: the owner's word is needed to change a command or the rule.
+1. **Gate S scene 2C failed by construction; fixed with the owner's word (2026-12-02).** "Take the cart tags." always ended in the engine's fixed-in-place reply, because the story source marked `cart_tags` as `fixed: true`. That was an authoring slip when the richer 2C things were added (the camera, monitor light and uplink are fixed furniture; the tags are small, readable and takeable). The owner agreed to unset it. Done with `story_cli set entity:cart_tags.fixed false`, entry snapshots rewritten, the two pinned tests updated (the schema hash and the richer 2C declaration test). Re-freeze: only the 4 first-request rows of `S-2C-first-3` and `S-2C-second-3` changed (the request now says that when a person ends up holding a thing, the move is reported); no command text changed, and C, M6 and M7 payloads are unchanged. With perfect fake replies all 16 gate S groups now pass (96 lines, 96 requests). New hash of `dry/payloads.jsonl` is in the first table below; the older value `78e71d1e…` is replaced.
 2. Gate S order: `cases.json` lists the lighthouse copy's 1A before the continuity 1A; this section's earlier text says 1A first. The driver follows `cases.json`.
 3. Fixed before freeze: line records were saved as text, not fields; a failed request was counted as worker drift; the M6 role groups' fake replies named a thing the command itself named, which the engine refuses, so the frozen role payloads were a repair request, not the first request. The three fake names changed (`cases-m6.json`) and `dry/m6/payloads.jsonl` was regenerated: only the 9 role rows changed; no command text changed. Their new hashes are in the table above.
 
@@ -208,7 +208,7 @@ Built, still **no billed call and none approved**. All new code is in `storygame
 | storygame/runtime/step4_replay.py | `69a1ab637a0710c91e23af98f0a2e95ca60f44cc8f30b3108e627a7c505bdadc` |
 | storygame/runtime/step4_m4.py | `517a94e8734bc2505da4fca3bad46b0dd66b5b2b2a44e5c6ca0110cf5544a938` |
 | storygame/runtime/step4_live_cues.py | `3fc3ab3662ae933719d8e002b407aaa85ba4c696cc38a91598aae75ca13b475d` |
-| step4-run/frozen-sha256.json | `96d37c842a7eb9a70c9dbd7c794961e1c97bc17597c96afe3aa037832324c45d` |
+| step4-run/frozen-sha256.json | `7fc94777ab5c84527080b6ac71605edd040ae495b38dc10cf684d88b6e4f94ff` |
 
 **Before the first paid call:** an approval file naming `smoke` and the owner's word; M5's request hash recorded here after M3 and M4 have run and the sheet is built.
 
