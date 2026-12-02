@@ -232,6 +232,9 @@ facts:
     - reveal: memory_card
   drawer_gap_pointed_out:
     purpose: Kristin has been pointed toward the thin gap beneath Michelle’s workstation drawer.
+    on_assert:
+    - set_axis: michelle_drawer
+      value: gapped
   drawer_gap_rechecked:
     purpose: Kristin has looked the drawer over again after finding the gap.
   official_interest_in_michelle_known:
