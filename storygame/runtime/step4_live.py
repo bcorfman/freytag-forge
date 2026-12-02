@@ -38,6 +38,7 @@ from storygame.runtime.step4_scoring import score_gate_line
 TOTAL_REQUESTS = 480
 TOTAL_USD = 1.10
 GATE_S_REQUEST_LIMIT = 144
+GATE_S_REQUESTS_PER_LINE = 1.5
 
 
 class RefusedToStart(RuntimeError):
@@ -89,10 +90,55 @@ def remaining(live_dir: Path) -> tuple[int, float]:
     return max(0, TOTAL_REQUESTS - requests), max(0.0, TOTAL_USD - dollars)
 
 
+def gate_s_refusal(live_dir: Path) -> str | None:
+    report_path = live_dir / "report-gate_s.json"
+    try:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, OSError, json.JSONDecodeError):
+        return "gate S has not been run"
+    if not isinstance(report, dict):
+        return "gate S has not been run"
+    stopped = report.get("stopped")
+    if stopped is not None and (not isinstance(stopped, str) or not stopped.startswith("scene_failed:")):
+        return f"gate S was stopped by {stopped}; stop and report"
+    lines = len(_rows(live_dir / "lines-gate_s.jsonl"))
+    requests = len(_rows(live_dir / "ledger-gate_s.jsonl"))
+    if lines == 0 or requests > GATE_S_REQUESTS_PER_LINE * lines:
+        ratio = requests / lines if lines else 0.0
+        return (
+            f"gate S used {requests} requests for {lines} lines ({ratio:.2f} per line, "
+            f"limit {GATE_S_REQUESTS_PER_LINE:g}) and needs to stop and report"
+        )
+    return None
+
+
 def gate_s_allows_next(live_dir: Path) -> bool:
-    return (live_dir / "report-gate_s.json").is_file() and len(
-        _rows(live_dir / "ledger-gate_s.jsonl")
-    ) <= GATE_S_REQUEST_LIMIT
+    return gate_s_refusal(live_dir) is None
+
+
+def frozen_hash_for(path: Path, frozen_json: Path | None = None) -> str:
+    root = Path(__file__).resolve().parents[2]
+    frozen_path = frozen_json or root / ".plans/new-game-plan/step4-run/frozen-sha256.json"
+    try:
+        key = path.resolve().relative_to(root).as_posix()
+        hashes = json.loads(frozen_path.read_text(encoding="utf-8"))
+        value = hashes[key]
+    except (FileNotFoundError, OSError, json.JSONDecodeError, KeyError, TypeError, ValueError):
+        raise RefusedToStart(f"frozen hash is not recorded for {path}") from None
+    if not isinstance(value, str):
+        raise RefusedToStart(f"frozen hash is not recorded for {path}")
+    return value
+
+
+def check_frozen_hash(path: Path, expected: str) -> None:
+    import hashlib
+
+    try:
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    except OSError as error:
+        raise RefusedToStart(f"frozen hash is not available for {path}: {error}") from error
+    if digest != expected:
+        raise RefusedToStart(f"frozen hash does not match {path}")
 
 
 def score_gate_scene(group_rows: list[dict]) -> dict:
@@ -151,8 +197,14 @@ def run_smoke(
     llama_transport: Transport,
     jev_transport: Transport,
     approval_path: Path,
+    expected_sha256: str | None = None,
+    expected_c_sha256: str | None = None,
 ) -> dict:
     check_approval(approval_path, "smoke")
+    if expected_sha256 is not None:
+        check_frozen_hash(payloads_path, expected_sha256)
+    if expected_c_sha256 is not None:
+        check_frozen_hash(c_payloads_path, expected_c_sha256)
     ledger_path = live_dir / "ledger-smoke.jsonl"
     if _rows(ledger_path):
         raise RefusedToStart(f"smoke already has rows in {ledger_path}")
@@ -232,18 +284,19 @@ def run_proof(
     clock: Callable[[], float] = time.monotonic,
     rerun: bool = False,
     resume: bool = False,
+    expected_sha256: str | None = None,
 ) -> dict:
     check_approval(approval_path, proof)
+    if expected_sha256 is not None:
+        check_frozen_hash(payloads_path, expected_sha256)
     smoke_path = live_dir / "smoke.json"
     smoke = json.loads(smoke_path.read_text(encoding="utf-8")) if smoke_path.is_file() else {}
     if smoke.get("ok") is not True:
         raise RefusedToStart("smoke has not passed")
-    if proof != "gate_s" and not gate_s_allows_next(live_dir):
-        if (live_dir / "report-gate_s.json").is_file() and len(
-            _rows(live_dir / "ledger-gate_s.jsonl")
-        ) > GATE_S_REQUEST_LIMIT:
-            raise RefusedToStart("gate S used more than 144 requests; stop and report")
-        raise RefusedToStart("gate S has not been run; stop and report")
+    if proof != "gate_s":
+        refusal = gate_s_refusal(live_dir)
+        if refusal is not None:
+            raise RefusedToStart(refusal)
     ledger_path = live_dir / f"ledger-{proof}.jsonl"
     line_path = live_dir / f"lines-{proof}.jsonl"
     if _rows(ledger_path) and not (rerun or resume):
@@ -397,7 +450,18 @@ def run_proof(
             "passed": (first / len(all_lines) >= 0.75 if all_lines else False)
             and (after / len(all_lines) >= 0.95 if all_lines else False),
         }
-        stop_rule = {"requests": count, "limit": GATE_S_REQUEST_LIMIT, "m3_allowed": count <= GATE_S_REQUEST_LIMIT}
+        lines = len(_rows(line_path))
+        stop_rule = {
+            "requests": count,
+            "lines": lines,
+            "per_line": count / lines if lines else 0.0,
+            "limit_per_line": GATE_S_REQUESTS_PER_LINE,
+            "m3_allowed": not (
+                stopped is not None and (not isinstance(stopped, str) or not stopped.startswith("scene_failed:"))
+            )
+            and lines > 0
+            and count <= GATE_S_REQUESTS_PER_LINE * lines,
+        }
     new_rows = rows_after[before_ledger:]
     report = {
         "proof": proof,
@@ -428,16 +492,26 @@ def main() -> None:
     smoke = sub.add_parser("smoke")
     smoke.add_argument("--approval", type=Path, required=True)
     smoke.add_argument("--live-dir", type=Path, default=base / "live")
+    smoke.add_argument("--frozen-json", type=Path, default=base / "frozen-sha256.json")
     run = sub.add_parser("run")
     run.add_argument("--proof", choices=PROOF_ORDER, required=True)
     run.add_argument("--approval", type=Path, required=True)
     run.add_argument("--live-dir", type=Path, default=base / "live")
     run.add_argument("--rerun", action="store_true")
     run.add_argument("--resume", action="store_true")
+    run.add_argument("--frozen-json", type=Path, default=base / "frozen-sha256.json")
     args = parser.parse_args()
     scope = "smoke" if args.command == "smoke" else args.proof
     try:
         check_approval(args.approval, scope)
+        payload_path = base / ("dry/payloads.jsonl" if args.command == "smoke" else "dry/payloads.jsonl")
+        expected_sha256 = frozen_hash_for(payload_path, args.frozen_json)
+        expected_c_sha256 = (
+            frozen_hash_for(base / "dry/c/payloads.jsonl", args.frozen_json) if args.command == "smoke" else None
+        )
+        check_frozen_hash(payload_path, expected_sha256)
+        if expected_c_sha256 is not None:
+            check_frozen_hash(base / "dry/c/payloads.jsonl", expected_c_sha256)
         url = os.environ.get("CLOUDFLARE_WORKER_URL")
         token = os.environ.get("CLOUDFLARE_WORKER_TOKEN", "")
         if not url:
@@ -453,6 +527,8 @@ def main() -> None:
                 llama_transport=llama,
                 jev_transport=jev,
                 approval_path=args.approval,
+                expected_sha256=expected_sha256,
+                expected_c_sha256=expected_c_sha256,
             )
         else:
             report = run_proof(
@@ -464,6 +540,7 @@ def main() -> None:
                 approval_path=args.approval,
                 rerun=args.rerun,
                 resume=args.resume,
+                expected_sha256=expected_sha256,
             )
         print(
             json.dumps(

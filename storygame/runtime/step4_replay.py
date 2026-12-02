@@ -18,7 +18,9 @@ from storygame.runtime.step4_live import (
     _rows,
     _write_json,
     check_approval,
-    gate_s_allows_next,
+    check_frozen_hash,
+    frozen_hash_for,
+    gate_s_refusal,
     remaining,
 )
 from storygame.runtime.step4_matcher import matcher_verdict
@@ -59,8 +61,9 @@ def _guard_common(
     smoke = _smoke(live_dir)
     if smoke.get(model_key) != model or not smoke.get(revision_key):
         raise RefusedToStart("smoke does not contain the pinned route")
-    if not gate_s_allows_next(live_dir):
-        raise RefusedToStart("gate S has not been run; stop and report")
+    refusal = gate_s_refusal(live_dir)
+    if refusal is not None:
+        raise RefusedToStart(refusal)
     if _rows(live_dir / f"ledger-{scope}.jsonl") and not rerun:
         raise RefusedToStart(f"proof {scope} has already run")
     return smoke
@@ -144,7 +147,7 @@ def run_c(
         revision_key="jev_revision",
         model_key="jev_model",
     )
-    _check_hash(payloads_path, expected_sha256)
+    check_frozen_hash(payloads_path, expected_sha256)
     cases = json.loads(cases_path.read_text(encoding="utf-8"))["c"]["commands"]
     by_id = {case["id"]: case for case in cases}
     ledger_path = live_dir / "ledger-c.jsonl"
@@ -262,7 +265,7 @@ def run_m5_arm(
     )
     if not _rows(live_dir / "ledger-m3.jsonl") or not _rows(live_dir / "ledger-m4.jsonl"):
         raise RefusedToStart("saved m3 and m4 ledgers are required")
-    _check_hash(requests_path, expected_sha256)
+    check_frozen_hash(requests_path, expected_sha256)
     ledger_path = live_dir / f"ledger-m5_{arm}.jsonl"
     line_path = live_dir / f"lines-m5_{arm}.jsonl"
     ledger_before = _rows(ledger_path)
@@ -331,16 +334,20 @@ def main() -> None:
     c_parser.add_argument("--approval", type=Path, required=True)
     c_parser.add_argument("--live-dir", type=Path, required=True)
     c_parser.add_argument("--rerun", action="store_true")
+    c_parser.add_argument("--frozen-json", type=Path, default=base / "frozen-sha256.json")
     m5_parser = sub.add_parser("m5")
     m5_parser.add_argument("--arm", choices=("llama", "jev"), required=True)
     m5_parser.add_argument("--requests", type=Path, required=True)
-    m5_parser.add_argument("--expected-sha256", required=True)
     m5_parser.add_argument("--approval", type=Path, required=True)
     m5_parser.add_argument("--live-dir", type=Path, required=True)
     m5_parser.add_argument("--rerun", action="store_true")
+    m5_parser.add_argument("--frozen-json", type=Path, default=base / "frozen-sha256.json")
     args = parser.parse_args()
     try:
         check_approval(args.approval, "c" if args.command == "c" else f"m5_{args.arm}")
+        checked_path = base / "dry/c/payloads.jsonl" if args.command == "c" else args.requests
+        expected_sha256 = frozen_hash_for(checked_path, args.frozen_json)
+        check_frozen_hash(checked_path, expected_sha256)
         url = os.environ.get("CLOUDFLARE_WORKER_URL")
         token = os.environ.get("CLOUDFLARE_WORKER_TOKEN", "")
         if not url:
@@ -350,24 +357,10 @@ def main() -> None:
         else:
             transport = live_transport(url, token, approval_path=args.approval)
         if args.command == "c":
-            frozen = base / "frozen-sha256.json"
-            try:
-                hashes = json.loads(frozen.read_text(encoding="utf-8"))
-                payload_path = base / "dry/c/payloads.jsonl"
-                keys = (
-                    str(payload_path),
-                    str(payload_path.relative_to(root)),
-                    str(payload_path.relative_to(root).as_posix()),
-                )
-                expected = next(hashes[key] for key in keys if key in hashes)
-            except (FileNotFoundError, OSError, json.JSONDecodeError, KeyError):
-                raise RefusedToStart("hash is not recorded") from None
-            except StopIteration:
-                raise RefusedToStart("hash is not recorded") from None
             report = run_c(
                 cases_path=base / "cases-c.json",
                 payloads_path=base / "dry/c/payloads.jsonl",
-                expected_sha256=expected,
+                expected_sha256=expected_sha256,
                 live_dir=args.live_dir,
                 jev_transport_=transport,
                 approval_path=args.approval,
@@ -377,7 +370,7 @@ def main() -> None:
             report = run_m5_arm(
                 args.arm,
                 requests_path=args.requests,
-                expected_sha256=args.expected_sha256,
+                expected_sha256=expected_sha256,
                 live_dir=args.live_dir,
                 transport=transport,
                 approval_path=args.approval,
