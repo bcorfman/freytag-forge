@@ -1592,6 +1592,7 @@ def test_transport_retries_a_partially_conveyed_reveal(monkeypatch, compiled_pac
     package = compiled_package({"k_sl_1a_d_r1"})
     state = RuntimeState.bootstrap(package)
     _assert_memory_card_in_custody(state)
+    state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-D")
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
 
