@@ -122,7 +122,33 @@ def test_summary_counts_lines_and_runner_kinds(tmp_path: Path) -> None:
     assert summary["requests"] >= 6
     assert summary["max_calls_per_line_bound"] == 4
     assert summary["dry_failures"] == []
+    assert summary["setup_failures"] == []
     assert summary["calls_by_kind"]["draft"] >= 6
+
+
+def test_people_full_setup_is_free_and_not_recorded(tmp_path: Path) -> None:
+    cases = _cases()
+    cases["m3"]["commands"] = [
+        {
+            "id": "M3-setup",
+            "text": "Call out to the neighbour next door.",
+            "dry": "addition_person",
+            "setup": "people_full",
+        }
+    ]
+    cases_path = tmp_path / "cases.json"
+    cases_path.write_text(json.dumps(cases), encoding="utf-8")
+    out = tmp_path / "out"
+    summary = run_dry(cases_path, out)
+    rows = [json.loads(line) for line in (out / "payloads.jsonl").read_text().splitlines()]
+    m3_row = next(row for row in rows if row["case"] == "M3-setup")
+    assert summary["setup_failures"] == []
+    assert summary["dry_failures"] == []
+    assert "Add no new person or group." in m3_row["system"]
+    assert not {"character", "group"} & set(json.loads(m3_row["user"])["reply_format"]["additions"]["kind"])
+    assert len([row for row in rows if row["case"] == "M3-setup"]) == 1
+    assert "Greet the postman." not in (out / "ledger.jsonl").read_text()
+    assert "Wave to someone by the sink." not in (out / "ledger.jsonl").read_text()
 
 
 def test_payloads_have_one_sorted_row_per_typed_line(tmp_path: Path) -> None:
