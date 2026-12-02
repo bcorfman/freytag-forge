@@ -24,7 +24,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 1. Freeze the contract; 1b. First code | done |
 | 2. Mechanical bridge | built |
 | 3. Persistent creativity | built 2026-12-01, all with fake replies ([record](new-game-plan/step3-order-and-specs.md#build-record)); the new instruction lines are untested on a model |
-| 4. Connect a real model and bounded review | not started; [preregistration drafted 2026-12-02](new-game-plan/step4-prereg.md), not approved. First: [open items before step 4](#before-step-4) |
+| 4. Connect a real model and bounded review | not started; no billed call approved. [Preregistration](new-game-plan/step4-prereg.md): ceiling approved (480 requests or $1.10); **part 1 (gate S, M3, M4, M8) dry-run and frozen 2026-12-02** (192 lines, 216 floor requests); part 2 (M5, M6, M7, C) still to build and freeze. First: [open items before step 4](#before-step-4) |
 | 5. Evaluate once | not started. First: [open items before step 5](#before-step-5) |
 | Moving players over | not started; needs a separate approval. First: [open items before players move over](#before-players-move-over) |
 
@@ -72,6 +72,8 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
+**Step 4 free work, 2026-12-02 (latest):** F3 and F4 are done for part 1 (gate S, M3, M4, M8) on branch `step4-f3-f4`: `storygame/runtime/step4_proofs.py` (dry run), `step4_scoring.py` (gate S scorer), the runner's worst-case price fix and call-kind ledger, `.plans/new-game-plan/step4-run/cases.json` and the dry-run output; hashes and findings are in the [preregistration](new-game-plan/step4-prereg.md#f3-result-2026-12-02). The dry run found: second visits can be built free in 6 of 9 scenes (1B, 2A, 2B have no place to leave), the lighthouse copy's scene 1B has nothing in view, and the people-full line needed its own setup. **Next, free:** build part 2 (M5 review-only builder and your 30 labels after M3/M4 run, M6 and M7 setups, C's matcher path), then freeze it. **No billed call until you say so.**
+
 **Updated 2026-12-02.** On the owner's word, [PR #852](https://github.com/bcorfman/freytag-forge/pull/852) (travel TW and TR1, seats, center console) was merged into `draft-turn-e4`, then [PR #851](https://github.com/bcorfman/freytag-forge/pull/851) (that branch, with E4) into `main` (`96c39001`). The `main` run passed: tests, staging deploy and staging evaluation.
 
 **Step 2 is built and merged** ([PR #853](https://github.com/bcorfman/freytag-forge/pull/853), `892fe523`; the `main` run passed, including the staging deploy and evaluation) ([record](new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): the model's [request](new-game-plan/model-request-rounds-47.md), [trimmed](new-game-plan/instruction-trimming.md) to what a turn needs; [TB and TB-s](new-game-plan/travel-tb-round-49.md); [E5](outcome-prototype/contract.md#e5-rulings), [E9](outcome-prototype/contract.md#e9-rulings), [E10b](outcome-prototype/contract.md#e10b-rulings), NPC wants and [TR2](outcome-prototype/contract.md#tr2-rulings). The approval covered that one PR only ([answers](new-game-plan/owner-finish-step2.md)).
@@ -82,7 +84,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 The rest of `factory/`, its tests and fixtures, the two Ringer script folders and the two dark factory plan documents were deleted on 2026-12-02 and bookmarked in [retired code](../docs/retired-code.md). `.plans/qualification/` stays (shared evidence).
 
-Used: about **15.0 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k, RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD 245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k, E14 419k, T04 97k, T04 rule 97k, clue order 103k, drawer state 341k, lighthouse copy 107k, step 4 runner 97k, request limit 356k, trim record 130k, factory move 124k, factory delete 217k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **15.9 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k, RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD 245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k, E14 419k, T04 97k, T04 rule 97k, clue order 103k, drawer state 341k, lighthouse copy 107k, step 4 runner 97k, request limit 356k, trim record 130k, factory move 124k, factory delete 217k, step 4 runner fix 90k, scorer 310k, dry run 394k, people-full 115k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** see [open items, by when to tackle them](#open-items-by-when-to-tackle-them). The owner wants the 3B and 3C exits locked; TS is outside this budget.
 
@@ -130,5 +132,5 @@ Used: about **15.0 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 1
 - [Owner: finish Step 2 without stopping](new-game-plan/owner-finish-step2.md): read this for what is approved, each task's limit and what to do at the end.
 - [Step 3: order, estimates and notes for specs](new-game-plan/step3-order-and-specs.md): read this when building or specifying any step 3 work, or TS.
 - [Owner: start step 3](new-game-plan/owner-start-step3.md): read this for step 3's stop rule, merge groups and story data approval.
-- [Step 4 preregistration (draft)](new-game-plan/step4-prereg.md): read this when approving, freezing or running any step 4 paid proof; scene gate first, six proofs, ceiling 400 requests / $0.90 proposed.
+- [Step 4 preregistration](new-game-plan/step4-prereg.md): read this when approving, freezing or running any step 4 paid proof; scene gate first, then the proofs; ceiling 480 requests / $1.10 approved (number only); F3 result and the part 1 freeze hashes are in it. Frozen inputs and the free dry run are in [step4-run/](new-game-plan/step4-run/dry/dry-run.md).
 - [E14 finish and the play-on decision](new-game-plan/e14-finish.md): read this when working on the scorer, case T04, or what play does after the planned story is lost.
