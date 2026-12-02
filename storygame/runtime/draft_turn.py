@@ -25,11 +25,12 @@ from storygame.runtime.draft_records import (
 from storygame.runtime.draft_remembered import remembered_detail
 from storygame.runtime.draft_repair import MAX_LINE_CALLS, repair_payload
 from storygame.runtime.draft_reply import DraftReply, ReplyRefused, parse_draft_reply, parse_review_reply
-from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
+from storygame.runtime.draft_request import _build_draft_payload_with_trim, offered_opportunities
 from storygame.runtime.draft_threads import failed_thread_events
 from storygame.runtime.draft_types import (
     DraftLineResult,
     DraftRequest,
+    DraftRequestTooLarge,
     DraftTransportError,
     PendingReview,
     PreparedPiece,
@@ -121,18 +122,19 @@ def _prepare_piece(
     )
     setup_engine.last_projection = setup_engine.projector.project(setup_state, "player", "")
     handles = offered_opportunities(setup_engine.last_projection)
+    payload, _trimmed = _build_draft_payload_with_trim(
+        setup_state,
+        command=piece,
+        projection=setup_engine.last_projection,
+        earlier=earlier,
+        line_index=line_index,
+        answered=answered,
+        allow_detour=include_cue,
+    )
     request = DraftRequest(
         kind="draft",
         piece=piece_index,
-        payload=build_draft_payload(
-            setup_state,
-            command=piece,
-            projection=setup_engine.last_projection,
-            earlier=earlier,
-            line_index=line_index,
-            answered=answered,
-            allow_detour=include_cue,
-        ),
+        payload=payload,
         handles=handles,
     )
     cue, cue_lines = (
@@ -212,6 +214,28 @@ def _transport_result(prepared: PreparedPiece) -> DraftLineResult:
     return DraftLineResult("", (record,))
 
 
+def _request_too_large_result(
+    state: RuntimeState,
+    line: str,
+    error: DraftRequestTooLarge,
+    *,
+    earlier: Sequence[PieceRecord],
+    line_index: int,
+    piece_index: int,
+) -> DraftLineResult:
+    base = _base_record(state, line_index=line_index, command=line, turn_before=state.turn_index, earlier=earlier)
+    base["piece_index"] = piece_index
+    base["_fallback_state"] = state
+    record = finish_refusal(
+        base,
+        stop="piece_failure",
+        refusals=[refusal(2, "request_too_large", ["request"])],
+        model_calls=[],
+    )
+    record = record_update(record, {"text": fallback_line(state, (), not_done=True)})
+    return DraftLineResult(record.text, (record,))
+
+
 def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
     raw = pending.context.raw
     reply = parse_draft_reply(
@@ -260,16 +284,26 @@ def _run_piece(
     answered_entity_id: str | None = None,
     answered: str | None = None,
 ) -> DraftLineResult:
-    prepared = _prepare_piece(
-        state,
-        line,
-        earlier=earlier,
-        line_index=line_index,
-        piece_index=piece_index,
-        pacing_earlier=pacing_earlier,
-        include_cue=include_cue,
-        answered=answered,
-    )
+    try:
+        prepared = _prepare_piece(
+            state,
+            line,
+            earlier=earlier,
+            line_index=line_index,
+            piece_index=piece_index,
+            pacing_earlier=pacing_earlier,
+            include_cue=include_cue,
+            answered=answered,
+        )
+    except DraftRequestTooLarge as error:
+        return _request_too_large_result(
+            state,
+            line,
+            error,
+            earlier=earlier,
+            line_index=line_index,
+            piece_index=piece_index,
+        )
     if calls_used >= MAX_LINE_CALLS:
         return _call_limit_result(state, prepared)
     first_request = prepared.request
