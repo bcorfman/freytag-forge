@@ -1,4 +1,4 @@
-# Step 4 preregistration (part 1 frozen 2026-12-02; no billed call approved)
+# Step 4 preregistration (parts 1 and 2 built and frozen 2026-12-02; no billed call approved)
 
 Part of [the new game plan](../new-game-plan.md). Drafted 2026-12-02. **No billed call is approved.** Everything marked "proposed" is for the owner to change before the freeze. After the freeze, nothing changes without the owner's word.
 
@@ -113,7 +113,69 @@ Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with
 
 Model `@cf/meta/llama-3.3-70b-instruct-fp8-fast` through the hosted Worker. The Worker revision cannot be read for free: the first smoke call records it, and any later change stops the run. `payloads.jsonl` is byte-identical on every dry run. Nothing here has sent a request; `live_transport` refuses to build without an approval file, and none exists.
 
-**Still to build and freeze before their own first paid call (part 2):** M5 needs a free builder for a review request on its own (and your 30 labels); M6 and M7 need setups that reach each cue and offer through the engine, each checked to carry its instruction line; C needs the command-matching request path. The scorer for M3, M4 and M8 labels is Claude's blind labelling, as above. Gate S and the first part-1 proofs do not depend on any of it.
+**Built and frozen afterwards, see [Part 2](#part-2-free-build-and-freeze-2026-12-02). Originally to build before their first paid call:** M5 needs a free builder for a review request on its own (and your 30 labels); M6 and M7 need setups that reach each cue and offer through the engine, each checked to carry its instruction line; C needs the command-matching request path. The scorer for M3, M4 and M8 labels is Claude's blind labelling, as above. Gate S and the first part-1 proofs do not depend on any of it.
+
+## Part 2: free build and freeze (2026-12-02)
+
+Built free through Ringer, each piece with hidden tests; code commit `33ee04a0`. Part 1's hashes above are unchanged (the dry run's `payloads.jsonl` is still byte-identical). Nothing here sends a request.
+
+**What was built**
+
+| Proof | Module and cases | Dry run |
+|---|---|---|
+| M5 review (Llama arm) | `step4_review.py`: rebuilds the engine's review request from a saved draft (ledger `user` JSON + raw reply), including drafts the engine never reviewed. Tested equal to the engine's own review request | no payloads yet: they exist only after M3 and M4 run |
+| M5 review (**Jev arm, owner added 2026-12-02**) | `step4_jev.py`: the same review as five true/false questions to Jev (`answers_command`, `changes_match`, `discovery_met` only with a discovery, `no_conflict`, `additions_listed`), one call, threshold 0.5, an approval-gated transport | as above |
+| M5 sheet and scoring | `step4_m5.py`: picks 15 + 15 drafts by hash from Claude's blind labels (a short class is reported, never padded), writes the blind shuffled sheet `m5-label-sheet.md`, a key and both arms' requests; `score` applies the pass rule per arm and records mean time per call | tested on part 1's free ledger |
+| C | `step4_matcher.py`, `cases-c.json`: drives today's real matcher path with a recording `semantic_ask`; every command is checked to reach it exactly once | 18 requests, largest 1.6 KB |
+| M6 | `step4_cues.py`, `cases-m6.json`: 15 setups (pressure, closing, near miss, remembered, role; 3 each), 3 samples | 45 requests, largest 7.8 KB |
+| M7 | `step4_cues.py`, `cases-m7.json`: 6 setups, 3 samples | 18 requests, largest 7.3 KB |
+
+**Findings that change the design or the numbers**
+
+1. **A bug found and fixed.** Every engine review of a reply with no discovery sent the draft with the word "None" appended ("...is noted. None"). `draft_judge.py` now sends nothing there. Part 1's first requests are unaffected (they are drafts).
+2. **Part 1's saved output is enough for M5.** The ledger keeps every call's `system`, `user` and raw reply, so no part 1 re-freeze is needed. M5's own requests cannot be hashed until M3 and M4 have run; what is frozen is the builder, the selection rule, the sheet format and the scorer.
+3. **C is not on the pinned Llama model.** Today's matcher is the Worker's `/jev` route (`typesafe/jev`, $0.042 per million input tokens, no output charge). C and the M5 Jev arm need their own runner instance pinned to that model, with its own first-smoke revision. The model string the Worker returns for Jev is unverified; the runner stops if it differs from `typesafe/jev`. The ledger's dollar figure for these rows uses Llama prices and so overstates them about 70 times; read their cost from the token counts. Both runners count against the one ceiling: the driver adds them.
+4. **One C command was reworded** in the build: "Stay quiet and listen as the officers ask about Michelle's work." settled through authored action evidence with no Jev call, so it measured nothing. It is now "Stay still while Reyes probes me about Michelle's work." The three earning commands share one question set per setup, because the matcher asks all eligible clues at once.
+5. **Role marking is a reply field, not an instruction line.** "Mark each new thing as scenery, a lead or an obstacle." from fun.md section 13 is not in today's request; the `role` field in the additions format is. M6's role half measures what is sent.
+6. **Near-miss lines are reachable only by a scripted first reply.** They appear in the repair request after the engine denies a discovery the model asked for. Each M6 near-miss line has a free scripted first reply asking for an unearned discovery; the second request is the real, counted one. The remembered-detail setups use `World.create` and `World.set_description` to make the remembered thing; the detour setups assert the `off_route` fact. Both are free setup shortcuts, named in the notes.
+7. **M7's six setups** (the plan gave a number, not a list): 2 "which one?" answers, 2 promise commands, 2 detour offers. The three detour lines share one flag, so they are tested together on the same two setups, not one each.
+8. **Commands were chosen by what the engine reaches, not only by wording.** Some read oddly ("Promise myself I will guard the sea chest."). They stay as frozen unless you want any changed before the first paid call.
+
+**Hashes (SHA-256, repository root, commit `33ee04a0`)**
+
+| Item | SHA-256 |
+|---|---|
+| step4-run/cases-c.json | `cd01ca10afab45f17b4e0eb54d2758c3ed29f34d48cfff5e7df5b2c6eb27e1b7` |
+| step4-run/cases-m6.json | `7f9298e22e004806e3b11b07dd7ae47b141ab9dc7d8b4e6ff0a5fd59f8b0a19b` |
+| step4-run/cases-m7.json | `0d438628e42401487a8b8ed9c2a4d73a44a7a972df206db46634dc152d503032` |
+| step4-run/dry/c/payloads.jsonl | `486c671080139f545da25a5d19f685924aa77beafc3ee971c03a896733a22054` |
+| step4-run/dry/m6/payloads.jsonl | `3318ff4c4e2e9de8c6cd97676b5daabf8344db8ec5d702795780e13bdb967df0` |
+| step4-run/dry/m7/payloads.jsonl | `3a0dd842f66342809718e3247bdcd41abc9ab5d96ee024c184d9478e7b623acd` |
+| storygame/runtime/step4_review.py | `d477de7434be1fdfa8dac46a307f959a301fbcc1143467ae3ad18d7183208a56` |
+| storygame/runtime/step4_jev.py | `c7b9041087e1a96505c6f14f87d9c71552ba2048b2679b5fced1145e07115e3c` |
+| storygame/runtime/step4_matcher.py | `c404531a0ac5e6104f143ea1df302074fe68604a6cff1926ff34078a310c0b38` |
+| storygame/runtime/step4_cues.py | `ec61fac50ecdb0836a091675f37c5cd9f2feead4ac25f33e2e18ae9a7dcba85c` |
+| storygame/runtime/step4_m5.py | `c5d72d16d028ca6937214af6fa373dc9b9bb6dfae3679a5a5a3dd73ca5ddaa6a` |
+| storygame/runtime/draft_judge.py (the "None" fix) | `3b2cf2bab18f8d9cc83e98af9e55b67ced8ab558b7bc53a1184a40eb5941acc4` |
+
+**Forecast, replacing the part 2 guesses.** M6 and M7 floors are measured (45 and 18); reviews and repairs they trigger are not counted in them.
+
+| Item | Requests |
+|---|---|
+| Smoke (4 unscored) | 4 |
+| Part 1 floor / repair allowance 15% | 216 / about 32 |
+| M5 Llama reviews | 30 |
+| M6 (floor 45, x1.3) | about 59 |
+| M7 (floor 18, x1.3) | about 23 |
+| **Llama total** | **about 364** |
+| C (Jev) | 18 |
+| M5 Jev arm | 30 |
+| **Jev total (about $0.01)** | **48** |
+| **All** | **about 412 of 480; about $0.56 of $1.10** |
+
+**Still not built before any paid call:** the live driver (there is still no live subcommand: the dry runs only prove what would be sent), and the runner pairing for Jev. Both are free to build and freeze, and need the approval file only to run.
+
+**Open for your word:** (a) the 1.5-requests-per-line stop rule after gate S (proposed above, not in force); (b) a time rule: mean time per typed line at most 10 s, reported per proof with the 90th percentile; the request trim reopens otherwise; (c) any command you want changed before the first paid call.
 
 ## Earlier forecast and ceilings (superseded by the F3 forecast above)
 
