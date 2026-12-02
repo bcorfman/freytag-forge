@@ -122,7 +122,7 @@ def _prepare_piece(
     )
     setup_engine.last_projection = setup_engine.projector.project(setup_state, "player", "")
     handles = offered_opportunities(setup_engine.last_projection)
-    payload, _trimmed = _build_draft_payload_with_trim(
+    payload, trimmed = _build_draft_payload_with_trim(
         setup_state,
         command=piece,
         projection=setup_engine.last_projection,
@@ -156,6 +156,7 @@ def _prepare_piece(
     )
     base["piece_index"] = piece_index
     base["_fallback_state"] = state
+    base["request_trimmed"] = trimmed
     base["offered"] = dict(handles)
     if request.detour_offered:
         base["detour"] = {"id": None, "event": "offered", "code": None}
@@ -198,6 +199,7 @@ def _judge_piece(
 def _call_limit_result(state: RuntimeState, prepared: PreparedPiece) -> DraftLineResult:
     base = deepcopy(prepared.base)
     base["cues"] = []
+    base["request_trimmed"] = 0
     record = finish_refusal(base, stop="piece_failure", usable=False, model_calls=[], stopped_by_call_limit=True)
     record = record_update(record, {"text": fallback_line(state, tuple(record.offered.values()), not_done=True)})
     return DraftLineResult(record.text, (record,))
@@ -226,6 +228,7 @@ def _request_too_large_result(
     base = _base_record(state, line_index=line_index, command=line, turn_before=state.turn_index, earlier=earlier)
     base["piece_index"] = piece_index
     base["_fallback_state"] = state
+    base["request_trimmed"] = error.trimmed_count
     record = finish_refusal(
         base,
         stop="piece_failure",
