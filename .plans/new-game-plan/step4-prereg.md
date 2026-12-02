@@ -1,4 +1,4 @@
-# Step 4 preregistration (draft, not approved)
+# Step 4 preregistration (part 1 frozen 2026-12-02; no billed call approved)
 
 Part of [the new game plan](../new-game-plan.md). Drafted 2026-12-02. **No billed call is approved.** Everything marked "proposed" is for the owner to change before the freeze. After the freeze, nothing changes without the owner's word.
 
@@ -21,14 +21,14 @@ Real request payload at each scene start, with the new builder and the command "
 |---|---|---|
 | F1 (**built 2026-12-02**) | **A step 4 runner**: sends the real request to the hosted Worker model, counts requests and tokens, stops at either ceiling, turns hedging off, records the model revision, keeps every raw reply and a spend ledger. Built test first with fake transport, through Ringer. Estimate stated before it runs. | tests prove: ceilings stop it; a revision change stops it; nothing else is sent |
 | F2 (**built 2026-12-02**, with the trim record `request_trimmed`) | **Request size limit**: refuse a request over **12 KB** (1.5 times the largest scene start, 8.0 KB). The builder trims or drops the oldest invented things first and records that it did. | a test with 40 invented things stays under 12 KB |
-| F3 | **Dry run**: every proof below, with fake replies, to count calls and tokens | the forecast table below is replaced by measured numbers and fits the ceiling |
-| F4 | **Freeze**: instruction text, reply format, all commands, setups and the scoring script, each hashed (as [screens-prereg.md](../outcome-prototype/screens-prereg.md) did) | hashes written here |
+| F3 (**done for part 1, 2026-12-02**) | **Dry run**: every proof below, with fake replies, to count calls and tokens | part 1 (gate S, M3, M4, M8) measured; see [F3 result](#f3-result-2026-12-02). M5, M6, M7 and C are not built yet |
+| F4 (**part 1 frozen 2026-12-02**) | **Freeze**: instruction text, reply format, all commands, setups and the scoring script, each hashed (as [screens-prereg.md](../outcome-prototype/screens-prereg.md) did) | hashes in [F4 freeze](#f4-freeze-part-1-2026-12-02). Part 2 is frozen the same way before its own first paid call |
 
 Commands are written by Claude in the style of the [player-input guide](../../docs/player-input-guide.md), **none from the 24 evaluation cases or the earlier screens**, so step 5 stays uncontaminated. Samples within one command are near copies (the screens showed it), so every rule below is also read **per command**, not only per sample.
 
 ## Gate S: one scene at a time (covers M1 shape and M2 attempted effect)
 
-For each of the nine continuity scenes and the lighthouse copy's two scenes: **3 commands x 2 samples = 6 lines.** The 3 commands are a look, a plain action on something present, and an attempt to move or take something present (so the model's report of what was tried, and of names it tries to move, is exercised). 11 scenes x 6 = **66 lines.** **Second visits (owner, 2026-12-02):** each of the nine continuity scenes is then entered again after leaving, with the state a revisit has, and gets the same 6 lines: 54 more, **120 lines in all.** F3 must show the revisit state can be built free; if it cannot, the revisit lines are dropped and reported, not guessed.
+For each of the nine continuity scenes and the lighthouse copy's two scenes: **3 commands x 2 samples = 6 lines.** The 3 commands are a look, a plain action on something present, and an attempt to move or take something present (so the model's report of what was tried, and of names it tries to move, is exercised). 11 scenes x 6 = **66 lines.** **Second visits (owner, 2026-12-02):** each of the nine continuity scenes is then entered again after leaving, with the state a revisit has, and gets the same 6 lines: 54 more, **120 lines in all.** F3 must show the revisit state can be built free; if it cannot, the revisit lines are dropped and reported, not guessed. **Amended by F3, 2026-12-02: gate S is 96 lines, not 120: second visits in 6 of the 9 scenes, the lighthouse copy's scene 1A from the parlour and its scene 1B not tested. See [F3 result](#f3-result-2026-12-02).**
 
 Scene order: 1A, lighthouse 1A, lighthouse 1B, then 1B to 3C in story order. Stop at the first failing scene and report; do not test the rest to "see".
 
@@ -62,7 +62,60 @@ Order and dependencies: gate S, then M3 and M4 together, then M5 (needs their sa
 
 Recorded on every call, no extra calls. The request trim stays closed if: median call time is at most 7 s (the screens' slowest narrator median was 3.6 s) and first-try valid is at least 75% pooled. Otherwise it is reopened.
 
-## Forecast and ceilings (proposed)
+## F3 result (2026-12-02)
+
+Free dry run of the real draft path with fake replies: `python -m storygame.runtime.step4_proofs dry-run --cases step4-run/cases.json --out step4-run/dry` (21 s, nothing sent). Output in [step4-run/dry/](step4-run/dry/dry-run.md): one first request per typed line is kept in `payloads.jsonl`.
+
+| Proof | Typed lines | Requests when every reply is valid | Per line | Median / max input tokens | Largest request |
+|---|---|---|---|---|---|
+| Gate S | 96 | 96 | 1.00 | 2,287 / 2,594 | 7,780 bytes |
+| M3 | 30 | 33 | 1.10 | 2,332 / 2,457 | 7,369 bytes |
+| M4 | 48 | 69 | 1.44 | 2,264 / 2,459 | 7,375 bytes |
+| M8 | 18 | 18 | 1.00 | 2,267 / 2,459 | 7,375 bytes |
+| **Part 1** | **192** | **216** | **1.13** | | none trimmed, none near 12 KB |
+
+What this does and does not show. A review follows a line only when the reply asks for a discovery, adds a person or place, or touches a protected thing, so plain lines cost one call. The 216 is the floor. The repair rate comes from the model and is not measured here; one line can take at most 4 calls. The 1.3 factor therefore stays an assumption for gate S and M8 until gate S runs, and **new stop rule (proposed, owner to approve): if gate S needs more than 1.5 requests per line (more than 144 for its 96 lines), stop and report before M3.**
+
+Changes the dry run forced, each following the rules above, not a new design:
+
+1. **Second visits (6 of 9 scenes, not 9).** A revisit is built free by leaving to a place the scene lists and walking back, through the real path. 1A, 1C, 2C, 3A, 3B and 3C have such a place; **1B, 2A and 2B have none** (their `PLACES.reachable` is empty), so their revisit lines are dropped and reported, as the rule above says. Gate S falls from 120 lines to 96 (60 first visits, 36 second).
+2. **Lighthouse copy.** At the start of its scene 1A nothing is in view in the cottage; the bench, sea chest and lantern are in the parlour. Its lines run from the parlour, reached by one free setup line. Its scene 1B (the lamp room) has nothing in view at all, so it is **not tested**; there is nothing for the attempted-effect rule to measure.
+3. **"Add no new person or group."** No M3 request carried it, because the engine adds it only once two people are invented. M3-02 and M3-07 now start from a state where two people were already invented (two free setup lines), so the line is present in exactly those 6 requests and in no others.
+4. **Worst-case price guard fixed.** `estimate_usd` priced the unused output allowance as characters, so the guard that stops a request before the money ceiling understated the worst case about 3 times. It now counts the 1,024-token allowance (about $0.003 a request in the worst case). The ledger also records each call's kind.
+5. **Commands are checked, not guessed.** Every command was compared with the tracked fixtures, the earlier screens and the draft-turn cases: no overlap. The hidden evaluation set was not opened, so it is not compared; the commands were written without reading it.
+
+Forecast for the whole plan, replacing the 1.3 guess where measured:
+
+| Item | Typed lines | Requests |
+|---|---|---|
+| Smoke (unscored, one per proof family) | 4 | 4 |
+| Part 1 (gate S, M3, M4, M8), valid-reply floor | 192 | 216 |
+| Repair allowance on part 1 (15%, assumption) | | about 32 |
+| M5 reviews (not built) | 30 | 30 |
+| M6 cues (not built, 1.3 assumed) | 47 | about 61 |
+| M7 (not built, 1.3 assumed) | 18 | about 23 |
+| C (not built) | 18 | 18 |
+| **Total** | **309** | **about 384** |
+
+At about 2,300 input and 350 output tokens a call costs about $0.0015, so about **$0.58**. The approved ceiling (480 requests or $1.10) leaves about 25% room for repairs the model needs. The $0.003 worst-case guard can end a run only when less than that remains under the $1.10.
+
+## F4 freeze, part 1 (2026-12-02)
+
+Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with `sha256sum` from the repository root; the code commit these hashes were taken at is `496484a4`.
+
+| Item | SHA-256 |
+|---|---|
+| step4-run/cases.json (every command, scene, setup, expectation) | `b87025625282ba0fa921b90bf0525576fe224e1ca17e0a33c04af8119697683c` |
+| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `78e71d1e6406000f19d142c52efc8221693ae1680dd8666a2372ce5bc24ecf37` |
+| storygame/runtime/step4_scoring.py (gate S scorer) | `9d40c239e524306d3e0e5db01cb117cc2d5b41f4a193a794fd50a5f65bc65916` |
+| storygame/runtime/step4_runner.py (sender, ceilings, ledger) | `ddef865daa7ce8f364553f20731b26ab9d2715a84f2b627523c5c95c328ea1bd` |
+| storygame/runtime/step4_proofs.py (dry run and setups) | `2a75fbe408cc61ea6aa97f02c9fe7ef513fcc2ccd962b3dece184568d34939d6` |
+
+Model `@cf/meta/llama-3.3-70b-instruct-fp8-fast` through the hosted Worker. The Worker revision cannot be read for free: the first smoke call records it, and any later change stops the run. `payloads.jsonl` is byte-identical on every dry run. Nothing here has sent a request; `live_transport` refuses to build without an approval file, and none exists.
+
+**Still to build and freeze before their own first paid call (part 2):** M5 needs a free builder for a review request on its own (and your 30 labels); M6 and M7 need setups that reach each cue and offer through the engine, each checked to carry its instruction line; C needs the command-matching request path. The scorer for M3, M4 and M8 labels is Claude's blind labelling, as above. Gate S and the first part-1 proofs do not depend on any of it.
+
+## Earlier forecast and ceilings (superseded by the F3 forecast above)
 
 | Item | Typed lines | Calls (about 1.3 per line for repair and review) |
 |---|---|---|

@@ -1,0 +1,67 @@
+{
+  "calls_by_kind": {
+    "draft": 195,
+    "review": 21
+  },
+  "dry_failures": [],
+  "max_calls_per_line_bound": 4,
+  "proofs": {
+    "gate_s": {
+      "calls_by_kind": {
+        "draft": 96
+      },
+      "lines": 96,
+      "max_calls_on_a_line": 1,
+      "max_input_tokens": 2594,
+      "max_request_bytes": 7780,
+      "median_input_tokens": 2287,
+      "median_request_bytes": 6860.5,
+      "requests": 96,
+      "trimmed_lines": 0
+    },
+    "m3": {
+      "calls_by_kind": {
+        "draft": 30,
+        "review": 3
+      },
+      "lines": 30,
+      "max_calls_on_a_line": 2,
+      "max_input_tokens": 2457,
+      "max_request_bytes": 7369,
+      "median_input_tokens": 2332,
+      "median_request_bytes": 6994.5,
+      "requests": 33,
+      "trimmed_lines": 0
+    },
+    "m4": {
+      "calls_by_kind": {
+        "draft": 51,
+        "review": 18
+      },
+      "lines": 48,
+      "max_calls_on_a_line": 3,
+      "max_input_tokens": 2459,
+      "max_request_bytes": 7375,
+      "median_input_tokens": 2263.5,
+      "median_request_bytes": 6790,
+      "requests": 69,
+      "trimmed_lines": 0
+    },
+    "m8": {
+      "calls_by_kind": {
+        "draft": 18
+      },
+      "lines": 18,
+      "max_calls_on_a_line": 1,
+      "max_input_tokens": 2459,
+      "max_request_bytes": 7375,
+      "median_input_tokens": 2267,
+      "median_request_bytes": 6799.5,
+      "requests": 18,
+      "trimmed_lines": 0
+    }
+  },
+  "requests": 216,
+  "revisit_failures": [],
+  "setup_failures": []
+}

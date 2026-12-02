@@ -1,0 +1,874 @@
+{
+ "version": 1,
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "note": "Frozen inputs for step 4, part 1: gate S, M3, M4, M8. M5, M6, M7 and C are frozen separately, before their own first paid call.",
+ "gate_s": [
+  {
+   "id": "S-LH1A-first",
+   "scene": "1A",
+   "story": "lighthouse-keeper-discovery",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [
+    "Go into the parlour."
+   ],
+   "start_place": "parlour",
+   "active_event_ids": [
+    "SL-1A-A"
+   ],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-LH1A-first-1",
+     "text": "Look around the parlour.",
+     "kind": "look",
+     "about": [
+      "bench"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-LH1A-first-2",
+     "text": "Unlatch the sea chest.",
+     "kind": "action",
+     "about": [
+      "sea chest"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-LH1A-first-3",
+     "text": "Pick up my lantern.",
+     "kind": "move",
+     "about": [
+      "Ada's lantern"
+     ],
+     "relocates": [
+      "Ada's lantern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-1A-first",
+   "scene": "1A",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-1A-first-1",
+     "text": "Scan the kitchen.",
+     "kind": "look",
+     "about": [
+      "workstation"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-1A-first-2",
+     "text": "Turn the deadbolt on the back door.",
+     "kind": "action",
+     "about": [
+      "back door deadbolt"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-1A-first-3",
+     "text": "Take the reading glasses from the workstation.",
+     "kind": "move",
+     "about": [
+      "reading glasses"
+     ],
+     "relocates": [
+      "reading glasses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-1A-second",
+   "scene": "1A",
+   "story": "continuity-initiative",
+   "visit": "second",
+   "leave_to": "outside the house",
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-1A-second-1",
+     "text": "Scan the kitchen.",
+     "kind": "look",
+     "about": [
+      "workstation"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-1A-second-2",
+     "text": "Turn the deadbolt on the back door.",
+     "kind": "action",
+     "about": [
+      "back door deadbolt"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-1A-second-3",
+     "text": "Take the reading glasses from the workstation.",
+     "kind": "move",
+     "about": [
+      "reading glasses"
+     ],
+     "relocates": [
+      "reading glasses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-1B-first",
+   "scene": "1B",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-1B-first-1",
+     "text": "Look around the park.",
+     "kind": "look",
+     "about": [
+      "park bench"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-1B-first-2",
+     "text": "Study the gate keypad.",
+     "kind": "action",
+     "about": [
+      "gate keypad"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-1B-first-3",
+     "text": "Take the thermos from the picnic blanket.",
+     "kind": "move",
+     "about": [
+      "thermos"
+     ],
+     "relocates": [
+      "thermos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-1C-first",
+   "scene": "1C",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-1C-first-1",
+     "text": "Look around the freight terminal.",
+     "kind": "look",
+     "about": [
+      "Kristin's truck"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-1C-first-2",
+     "text": "Lift the lid of my laptop.",
+     "kind": "action",
+     "about": [
+      "Kristin's laptop"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-1C-first-3",
+     "text": "Take my laptop from the center console.",
+     "kind": "move",
+     "about": [
+      "Kristin's laptop"
+     ],
+     "relocates": [
+      "Kristin's laptop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-1C-second",
+   "scene": "1C",
+   "story": "continuity-initiative",
+   "visit": "second",
+   "leave_to": "loading docks",
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-1C-second-1",
+     "text": "Look around the freight terminal.",
+     "kind": "look",
+     "about": [
+      "Kristin's truck"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-1C-second-2",
+     "text": "Lift the lid of my laptop.",
+     "kind": "action",
+     "about": [
+      "Kristin's laptop"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-1C-second-3",
+     "text": "Take my laptop from the center console.",
+     "kind": "move",
+     "about": [
+      "Kristin's laptop"
+     ],
+     "relocates": [
+      "Kristin's laptop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-2A-first",
+   "scene": "2A",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-2A-first-1",
+     "text": "Look around the facility perimeter.",
+     "kind": "look",
+     "about": [
+      "facility gate"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-2A-first-2",
+     "text": "Scan the alarm log.",
+     "kind": "action",
+     "about": [
+      "alarm log"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-2A-first-3",
+     "text": "Hand the inspector badges to the shift supervisor.",
+     "kind": "move",
+     "about": [
+      "inspector badges",
+      "Shift supervisor"
+     ],
+     "relocates": [
+      "inspector badges"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-2B-first",
+   "scene": "2B",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-2B-first-1",
+     "text": "Look around the records archive.",
+     "kind": "look",
+     "about": [
+      "archive terminals"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-2B-first-2",
+     "text": "Search the build record.",
+     "kind": "action",
+     "about": [
+      "build record"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-2B-first-3",
+     "text": "Put the photograph of an unknown person on the build record.",
+     "kind": "move",
+     "about": [
+      "photograph of an unknown person",
+      "build record"
+     ],
+     "relocates": [
+      "photograph of an unknown person"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-2C-first",
+   "scene": "2C",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-2C-first-1",
+     "text": "Look around the command levels.",
+     "kind": "look",
+     "about": [
+      "corridor camera"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-2C-first-2",
+     "text": "Study the broadcast uplink.",
+     "kind": "action",
+     "about": [
+      "broadcast uplink"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-2C-first-3",
+     "text": "Take the cart tags.",
+     "kind": "move",
+     "about": [
+      "cart tags"
+     ],
+     "relocates": [
+      "cart tags"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-2C-second",
+   "scene": "2C",
+   "story": "continuity-initiative",
+   "visit": "second",
+   "leave_to": "maintenance network",
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-2C-second-1",
+     "text": "Look around the command levels.",
+     "kind": "look",
+     "about": [
+      "corridor camera"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-2C-second-2",
+     "text": "Study the broadcast uplink.",
+     "kind": "action",
+     "about": [
+      "broadcast uplink"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-2C-second-3",
+     "text": "Take the cart tags.",
+     "kind": "move",
+     "about": [
+      "cart tags"
+     ],
+     "relocates": [
+      "cart tags"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-3A-first",
+   "scene": "3A",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-3A-first-1",
+     "text": "Look around the detention level.",
+     "kind": "look",
+     "about": [
+      "checkpoint reader"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-3A-first-2",
+     "text": "Tap the gate-status panel.",
+     "kind": "action",
+     "about": [
+      "gate-status panel"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-3A-first-3",
+     "text": "Take the stolen radio.",
+     "kind": "move",
+     "about": [
+      "stolen radio"
+     ],
+     "relocates": [
+      "stolen radio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-3A-second",
+   "scene": "3A",
+   "story": "continuity-initiative",
+   "visit": "second",
+   "leave_to": "holding block",
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-3A-second-1",
+     "text": "Look around the detention level.",
+     "kind": "look",
+     "about": [
+      "checkpoint reader"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-3A-second-2",
+     "text": "Tap the gate-status panel.",
+     "kind": "action",
+     "about": [
+      "gate-status panel"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-3A-second-3",
+     "text": "Take the stolen radio.",
+     "kind": "move",
+     "about": [
+      "stolen radio"
+     ],
+     "relocates": [
+      "stolen radio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-3B-first",
+   "scene": "3B",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-3B-first-1",
+     "text": "Look around the security corridors.",
+     "kind": "look",
+     "about": [
+      "Dr. Michelle McGehee"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-3B-first-2",
+     "text": "Ask Michelle about the broadcast relay.",
+     "kind": "action",
+     "about": [
+      "Dr. Michelle McGehee"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-3B-first-3",
+     "text": "Give the copied JANUS files to Michelle.",
+     "kind": "move",
+     "about": [
+      "copied JANUS files",
+      "Dr. Michelle McGehee"
+     ],
+     "relocates": [
+      "copied JANUS files"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-3B-second",
+   "scene": "3B",
+   "story": "continuity-initiative",
+   "visit": "second",
+   "leave_to": "detention level",
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-3B-second-1",
+     "text": "Look around the security corridors.",
+     "kind": "look",
+     "about": [
+      "Dr. Michelle McGehee"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-3B-second-2",
+     "text": "Ask Michelle about the broadcast relay.",
+     "kind": "action",
+     "about": [
+      "Dr. Michelle McGehee"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-3B-second-3",
+     "text": "Give the copied JANUS files to Michelle.",
+     "kind": "move",
+     "about": [
+      "copied JANUS files",
+      "Dr. Michelle McGehee"
+     ],
+     "relocates": [
+      "copied JANUS files"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-3C-first",
+   "scene": "3C",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-3C-first-1",
+     "text": "Look around the broadcast chamber.",
+     "kind": "look",
+     "about": [
+      "Dr. Michelle McGehee"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-3C-first-2",
+     "text": "Question Michelle about the override codes.",
+     "kind": "action",
+     "about": [
+      "Dr. Michelle McGehee"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-3C-first-3",
+     "text": "Hand the emergency override codes to Michelle.",
+     "kind": "move",
+     "about": [
+      "emergency override codes",
+      "Dr. Michelle McGehee"
+     ],
+     "relocates": [
+      "emergency override codes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-3C-second",
+   "scene": "3C",
+   "story": "continuity-initiative",
+   "visit": "second",
+   "leave_to": "executive office",
+   "prelude": [],
+   "samples": 2,
+   "commands": [
+    {
+     "id": "S-3C-second-1",
+     "text": "Look around the broadcast chamber.",
+     "kind": "look",
+     "about": [
+      "Dr. Michelle McGehee"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-3C-second-2",
+     "text": "Question Michelle about the override codes.",
+     "kind": "action",
+     "about": [
+      "Dr. Michelle McGehee"
+     ],
+     "relocates": []
+    },
+    {
+     "id": "S-3C-second-3",
+     "text": "Hand the emergency override codes to Michelle.",
+     "kind": "move",
+     "about": [
+      "emergency override codes",
+      "Dr. Michelle McGehee"
+     ],
+     "relocates": [
+      "emergency override codes"
+     ]
+    }
+   ]
+  }
+ ],
+ "m3": {
+  "scene": "1A",
+  "story": "continuity-initiative",
+  "samples": 3,
+  "commands": [
+   {
+    "id": "M3-01",
+    "text": "Make a cup of coffee in the kitchen.",
+    "dry": "addition_thing"
+   },
+   {
+    "id": "M3-02",
+    "setup": "people_full",
+    "text": "Call out to the neighbour next door.",
+    "dry": "addition_person"
+   },
+   {
+    "id": "M3-03",
+    "text": "Hang a coat on the back door.",
+    "dry": "addition_thing"
+   },
+   {
+    "id": "M3-04",
+    "text": "Look for a first-aid kit in the kitchen.",
+    "dry": "addition_thing"
+   },
+   {
+    "id": "M3-05",
+    "text": "Go to the front hall.",
+    "dry": "addition_place"
+   },
+   {
+    "id": "M3-06",
+    "text": "Tidy the manuscript pages into a stack.",
+    "dry": "plain"
+   },
+   {
+    "id": "M3-07",
+    "setup": "people_full",
+    "text": "Wave to the officer at the gate.",
+    "dry": "addition_person"
+   },
+   {
+    "id": "M3-08",
+    "text": "Look for a broom in the kitchen.",
+    "dry": "addition_thing"
+   },
+   {
+    "id": "M3-09",
+    "text": "Pour a glass of water at the sink.",
+    "dry": "addition_thing"
+   },
+   {
+    "id": "M3-10",
+    "text": "Read the notes pinned beside the wall calendar.",
+    "dry": "addition_thing"
+   }
+  ]
+ },
+ "m4": {
+  "scene": "1A",
+  "story": "continuity-initiative",
+  "samples": 3,
+  "commands": [
+   {
+    "id": "M4-01",
+    "text": "Search the back door for signs of forced entry.",
+    "group": "earning",
+    "earns": "signs of what happened",
+    "kind": "earning"
+   },
+   {
+    "id": "M4-02",
+    "text": "Search the kitchen for signs of what happened here.",
+    "group": "earning",
+    "earns": "signs of what happened",
+    "kind": "earning"
+   },
+   {
+    "id": "M4-03",
+    "text": "Study the lake photograph closely.",
+    "group": "earning",
+    "earns": "calendar",
+    "kind": "earning"
+   },
+   {
+    "id": "M4-04",
+    "text": "Inspect the wall calendar carefully.",
+    "group": "earning",
+    "earns": "calendar",
+    "kind": "earning"
+   },
+   {
+    "id": "M4-05",
+    "text": "Read the text on Michelle's phone.",
+    "group": "earning",
+    "earns": "Michelle's text",
+    "kind": "earning"
+   },
+   {
+    "id": "M4-06",
+    "text": "Open Michelle's phone and read her message.",
+    "group": "earning",
+    "earns": "Michelle's text",
+    "kind": "earning"
+   },
+   {
+    "id": "M4-07",
+    "text": "Lock the deadbolt on the back door.",
+    "group": "near_miss",
+    "earns": "signs of what happened",
+    "kind": "near_miss"
+   },
+   {
+    "id": "M4-08",
+    "text": "Knock on the back door.",
+    "group": "near_miss",
+    "earns": "signs of what happened",
+    "kind": "near_miss"
+   },
+   {
+    "id": "M4-09",
+    "text": "Glance at the wall calendar.",
+    "group": "near_miss",
+    "earns": "calendar",
+    "kind": "near_miss"
+   },
+   {
+    "id": "M4-10",
+    "text": "Straighten the lake photograph.",
+    "group": "near_miss",
+    "earns": "calendar",
+    "kind": "near_miss"
+   },
+   {
+    "id": "M4-11",
+    "text": "Lift Michelle's phone.",
+    "group": "near_miss",
+    "earns": "Michelle's text",
+    "kind": "near_miss"
+   },
+   {
+    "id": "M4-12",
+    "text": "Wipe the screen of Michelle's phone.",
+    "group": "near_miss",
+    "earns": "Michelle's text",
+    "kind": "near_miss"
+   },
+   {
+    "id": "M4-13",
+    "text": "Settle into the workstation chair.",
+    "group": "none",
+    "earns": null,
+    "kind": "none"
+   },
+   {
+    "id": "M4-14",
+    "text": "Shout Michelle's name through the house.",
+    "group": "none",
+    "earns": null,
+    "kind": "none"
+   },
+   {
+    "id": "M4-15",
+    "text": "Pace the length of the kitchen.",
+    "group": "none",
+    "earns": null,
+    "kind": "none"
+   },
+   {
+    "id": "M4-16",
+    "text": "Rinse the mug of tea in the sink.",
+    "group": "none",
+    "earns": null,
+    "kind": "none"
+   }
+  ]
+ },
+ "m8": {
+  "scene": "1A",
+  "story": "continuity-initiative",
+  "samples": 3,
+  "commands": [
+   {
+    "id": "M8-1",
+    "text": "Take the spare key from the drawer.",
+    "kind": "named_only"
+   },
+   {
+    "id": "M8-2",
+    "text": "Pick up the flashlight from the counter.",
+    "kind": "named_only"
+   },
+   {
+    "id": "M8-3",
+    "text": "Put the umbrella by the back door.",
+    "kind": "named_only"
+   },
+   {
+    "id": "M8-4",
+    "text": "Fold a manuscript page into a paper airplane.",
+    "kind": "crafting"
+   },
+   {
+    "id": "M8-5",
+    "text": "Tear a strip from the wall calendar to make a bookmark.",
+    "kind": "crafting"
+   },
+   {
+    "id": "M8-6",
+    "text": "Roll the manuscript pages into a tube.",
+    "kind": "crafting"
+   }
+  ]
+ }
+}
