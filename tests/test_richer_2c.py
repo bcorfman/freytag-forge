@@ -44,7 +44,7 @@ def test_the_camera_the_monitor_light_and_the_cart_tags_are_declared_plainly_and
         assert item_id in items, f"missing world item {item_id}"
         item = items[item_id]
         assert item.name == name
-        assert item.fixed is True
+        assert item.fixed is (item_id != "cart_tags")  # the tags are small and readable, so they can be taken
         assert item.kind == "thing"
         assert item.owner is None and "'s " not in item.name
         assert item_id in _scene().item_ids and item_id in _scene().item_placements, item_id

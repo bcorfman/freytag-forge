@@ -527,7 +527,7 @@ items:
     - tags
     - tag
     - cart tag
-    fixed: true
+    fixed: false
   wrist_tags:
     name: wrist tags
     scoped_aliases:
