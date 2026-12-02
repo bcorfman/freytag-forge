@@ -55,8 +55,7 @@ Each needs an approved paid run.
 
 Step 5's journeys include a deliberate detour, so settle these first.
 
-- **Build "offer a way on"** when the planned story is lost (owner, 2026-12-01): a closing scene or another detour. Not designed yet. Today play goes on with no goal and can be stuck for good ([record](new-game-plan/e14-finish.md#decision-offer-a-way-on)).
-- **The warning record's new-goal field** (`branch_objective_id`) stays empty, because a detour starts on a later turn. Fill it another way or remove it, as part of that design.
+- **The warning record's new-goal field** (`branch_objective_id`) stays empty, because a detour starts on a later turn. Fill it another way or remove it.
 - **Bring back a past player choice**, such as harm the player chose to continue with, as the remembered detail ([fun.md §6](outcome-prototype/fun.md#6-remembering-made-visible)). Not built: it needs a history log that does not exist.
 
 ### Before players move over
@@ -65,7 +64,6 @@ Step 5's journeys include a deliberate detour, so settle these first.
 - **Connect the new turn's answers to the game:** continue or go back, the "which one?" answer, and the detour's sentences and endings. Only tests call them now.
 - **One stored question field, two engines:** both today's game and the new turn write `pending_reference_question`. That is safe only while one engine runs a session.
 - **Limit save size.** The new turn's log (`draft_log`) grows about 1.7 KB a turn with no limit.
-- **No player may reach an endless goal-less story:** "offer a way on" [before step 5](#before-step-5) must be built.
 
 ## Rules for every session
 
@@ -134,4 +132,4 @@ Used: about **13.55 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 
 - [Owner: finish Step 2 without stopping](new-game-plan/owner-finish-step2.md): read this for what is approved, each task's limit and what to do at the end.
 - [Step 3: order, estimates and notes for specs](new-game-plan/step3-order-and-specs.md): read this when building or specifying any step 3 work, or TS.
 - [Owner: start step 3](new-game-plan/owner-start-step3.md): read this for step 3's stop rule, merge groups and story data approval.
-- [E14 finish and the way-on decision](new-game-plan/e14-finish.md): read this when working on the scorer, case T04, or play after the planned story is lost.
+- [E14 finish and the play-on decision](new-game-plan/e14-finish.md): read this when working on the scorer, case T04, or what play does after the planned story is lost.
