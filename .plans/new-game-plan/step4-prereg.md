@@ -173,9 +173,13 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 | **Jev total (about $0.01)** | **48** |
 | **All** | **about 412 of 480; about $0.56 of $1.10** |
 
-**Still not built before any paid call:** the live driver (there is still no live subcommand: the dry runs only prove what would be sent), and the runner pairing for Jev. Both are free to build and freeze, and need the approval file only to run.
+**Still not built before any paid call (building approved 2026-12-02):** the live driver (there is still no live subcommand: the dry runs only prove what would be sent), and the runner pairing for Jev. Both are free to build and freeze, and need the approval file only to run.
 
-**Open for your word:** (a) the 1.5-requests-per-line stop rule after gate S (proposed above, not in force); (b) a time rule: mean time per typed line at most 10 s, reported per proof with the 90th percentile; the request trim reopens otherwise; (c) any command you want changed before the first paid call.
+**Approved by the owner, 2026-12-02 (items a and b were open until then):**
+(a) **Stop rule, in force.** After gate S, if it used more than 1.5 requests per line (more than 144 for its 96 lines), do not start M3; stop and report. It is checked once, after gate S ends. It is not a cap partway through gate S.
+(b) **Time rule, in force.** Mean time per typed line at most 10 s, reported per proof with the 90th percentile; if a proof is over, the request trim reopens. Time per typed line is **wall-clock around the whole line**: every model call plus the engine work between calls. The ledger's `elapsed_s` covers only the transport, so it is reported as a second figure and does not decide.
+(c) **No command changes** before the first paid call.
+(d) **Build the live driver and the Jev runner pairing**, free. Building is approved; sending is not. The smoke and every proof still need the owner's explicit word and a non-empty approval file that names the proof it covers.
 
 ## Earlier forecast and ceilings (superseded by the F3 forecast above)
 
