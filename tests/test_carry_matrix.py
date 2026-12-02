@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-import factory.checks.carry_matrix as carry_matrix_module
+import storygame.runtime.carry_matrix as carry_matrix_module
 from storygame.runtime.facts import Fact, FactStore
 from storygame.runtime.state import CueStage, RuntimeState, TurnRecord
 from storygame.story_package.loader import load_story_package

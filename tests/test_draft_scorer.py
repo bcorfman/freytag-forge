@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from factory.draft_scorer import Score, score_line
 from storygame.runtime.draft_record import PieceRecord
+from storygame.runtime.draft_scorer import Score, score_line
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for

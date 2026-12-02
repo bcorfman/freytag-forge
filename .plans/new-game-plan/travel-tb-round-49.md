@@ -52,7 +52,7 @@ clean. Frontend not run (unchanged).
 - Write each beat's `elsewhere` lines **first** and its `where` **last** (the story tool re-checks the
   whole package after each edit).
 - A beat with `where` must be all verbatim; `home_search_narrows_1a` is not.
-- `entry_seed.py`, `personas.py` and `factory/checks/carry_matrix.py` run pacing without the pass that
+- `entry_seed.py`, `personas.py` and `storygame/runtime/carry_matrix.py` run pacing without the pass that
   shows text, so a placed beat **never fires in them**. Check what they need before adding data.
 - No beat in the story ends a scene.
 - **Before any `elsewhere` line is written:** `tests/test_complication_text_safety.py` checks only each

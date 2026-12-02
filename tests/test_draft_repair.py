@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from factory.draft_fake_model import FakeModel
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_repair import REPAIR_LINES, TRAVEL_LINES
 from storygame.runtime.draft_request import ALWAYS_LINES, CONDITIONAL_LINES, TRIGGERS
 from storygame.runtime.draft_turn import run_draft_line

@@ -1,6 +1,6 @@
 # How the scorer reads world state
 
-Status: **approved** (owner, 2026-11-28) and **built** (2026-11-29, `factory/draft_state.py`). A term whose
+Status: **approved** (owner, 2026-11-28) and **built** (2026-11-29, `storygame/runtime/draft_state.py`). A term whose
 saved state is missing stays `unscored`, and an unscored term never counts as passed. Terms in the
 last table below are still unscored.
 

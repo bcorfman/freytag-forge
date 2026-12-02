@@ -14,7 +14,7 @@ Status (2026-11-28): the contract is frozen. Step 1b is **done**, and the World 
 | Protected list (warns before harm by the player character; Michelle first) | designed; **not built**, and not yet in the story |
 | E1 reply parsing | **proven**, every must-not rule tested since round 10: `storygame/runtime/draft_reply.py` |
 | E0 turn record | **proven**: the seven kinds of nested entry are named fields that refuse unknown keys and position-only forms |
-| E14 scorer, first slice | **proven**: `factory/draft_scorer.py`, seven spoiled results. E14 as a whole is complete only after E12 |
+| E14 scorer, first slice | **proven**: `storygame/runtime/draft_scorer.py`, seven spoiled results. E14 as a whole is complete only after E12 |
 | W1, W2, W3, W4, W9 World rungs, and the part of W8 that W4 needs | **proven**, with every must-not rule tested ([build record](world-rung-build.md#world-rung-build)) |
 | E2 name binding | **proven** at the binder level: `storygame/runtime/draft_names.py`, with `World.matching_ids` and `World.perceivable_ids`. T04 and T05 pass end to end only with E3, E6 and E9 |
 | E10a pacing counters | **proven**: `storygame/runtime/draft_pacing.py`; the turn record gained bound targets, accepted commitments, objective change and each change's earlier value |

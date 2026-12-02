@@ -5,8 +5,8 @@ from copy import deepcopy
 import pytest
 from pydantic import ValidationError
 
-from factory.outcome_contract import classify_run
 from storygame.runtime.draft_record import PieceRecord, _Change, classifier_run
+from storygame.runtime.outcome_contract import classify_run
 
 
 def base(**overrides):

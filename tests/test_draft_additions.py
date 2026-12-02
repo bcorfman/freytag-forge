@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from factory.draft_fake_model import FakeModel
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.draft_types import DraftTransportError

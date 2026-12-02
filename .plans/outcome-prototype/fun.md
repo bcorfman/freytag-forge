@@ -75,7 +75,7 @@ in the engine from turn records. The bounds are frozen with the contract version
 **Quiet count:** turns since the last reveal, pressure event or NPC move, counted from the first
 pressure event, over **charged turns only** (committed, including a warned piece the player continued).
 A fallback, a go-back, a pending warning, a clarification, a fixed refusal or a restored line leaves it
-unchanged. It is the definition `factory/outcome_contract.py` `_pacing` computes, except that `_pacing`
+unchanged. It is the definition `storygame/runtime/outcome_contract.py` `_pacing` computes, except that `_pacing`
 also counts rejected and game-break turns, so its `quiet_stretch` may read higher on these records. A
 cue never resets it.
 *Sections 4, 5 and 7 changed 2026-11-28 after Opus fun reviews ([pacing-review.md](pacing-review.md)),
@@ -452,7 +452,7 @@ owner for the migration decision.
 | C7 | Near-miss hint | sent on every denied discovery while repair budget remained, within the spacing rule |
 | C8 | Repair record | every repair has its `repair_dropped` diff; every failed repair has `fallback` |
 | C9 | Warning source | zero warnings from review; zero protected-list warnings where `by` is not the player character; zero warnings on the frozen ordinary-addition cases |
-| C10 | Record superset | `factory/outcome_contract.classify_run` runs unchanged on the new records |
+| C10 | Record superset | `storygame/runtime/outcome_contract.classify_run` runs unchanged on the new records |
 | C11 | Fun state restore | go-back, whole-line rollback and save/load return counters, threads and caps to the checkpoint (section 11) |
 
 ### Experience readings (proposed, not approved; no pass bars)
@@ -527,7 +527,7 @@ without the owner's word. It shows cue-following on disclosed setups only, not f
 
 ## 14. Turn-record fields these measures need
 
-The record must be a superset of what `factory/outcome_contract.classify_run` reads today: `turn`,
+The record must be a superset of what `storygame/runtime/outcome_contract.classify_run` reads today: `turn`,
 `outcome`, `rejected`, `game_break`, `committed_facts`, `grounding_ids`, `null_grounding_ids`,
 `candidates_offered`, `pressure_event`, `npc_move`, `recovery.cost_committed`, `recovery.cost_shown`,
 `transition_cause`, `story_complete`. It also reads `text` (the published prose), `ending_latched` and

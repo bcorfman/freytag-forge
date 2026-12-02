@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from factory.outcome_contract import classify_run
+from storygame.runtime.outcome_contract import classify_run
 
 CASES = json.loads((Path(__file__).parent / "fixtures/outcome_contract/cases.json").read_text())
 

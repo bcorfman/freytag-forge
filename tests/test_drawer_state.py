@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 import storygame.runtime.cloudflare as cloudflare
-from factory.draft_fake_model import FakeModel
 from storygame.runtime.cloudflare import CloudflareTurnProvider
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
