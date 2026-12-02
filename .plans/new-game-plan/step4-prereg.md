@@ -287,3 +287,17 @@ Under the prereg, a failed proof stops what depends on it and step 5 depends on 
 ## Parser tolerance and the cue driver, 2026-12-02 (owner approved the free fixes)
 
 Built by one Ringer task (`step4-tolerance`, one attempt, 83k tokens), no model call: `draft_reply.py` now drops top-level keys that only echo the request (`ECHOED_REQUEST_KEYS`: `fields`, `reply_format`, `PLACES` and the other request sections) and reads `changes` given as an object keyed by op (`{"move": [...]}`) as the same list; every other unknown or malformed key is still refused. `step4_live_cues.py` no longer raises when a near-miss line sends no draft request (the scripted first reply is free and the review reply can be unusable); it records the line with `no_draft_request: true` and goes on. The new hash of `step4_live_cues.py` is in the table above; `draft_reply.py` had no row, so its hash is `f5b0d1e1cb5ed0d4939d57659f9b40d706731fbaf1e4ad203569a6392bcc82e9`. Nothing frozen in the payloads changed. These are a reading change and a recording change, not a reword of any instruction line; no paid run has used them yet.
+
+## Gate S rerun 3, after the parser tolerance, 2026-12-02
+
+Owner chose "rerun gate S first only" after the free fixes. Estimate before: about 120 requests, $0.2 (the scene was expected to pass and the run to go on). **Actual: 8 requests, $0.01; stopped at the continuity 1A first visit again.** Total spend now **292 requests, $0.31** of 480 / $1.10. Time rule met (mean 6.0 s, p90 9.2 s). The first-visit lines of 1A were set aside as `lines-gate_s-4-before-parser-fix.jsonl` (and `report-gate_s-4.json`) and rerun; the lighthouse 1A first visit stayed.
+
+| Line | Result |
+|---|---|
+| scan the kitchen (1) | valid first try; does not name a thing in view |
+| scan the kitchen (2) | **HTTP 502 from the Worker**, one transport error (not three in a row), line lost |
+| turn the deadbolt (1, 2) | valid first try, names a thing |
+| take the glasses (1) | first reply refused (`additions.kind` not allowed), valid after one repair |
+| take the glasses (2) | refused twice (`changes.0.to` is not a name in the scene), **and an unknown handle in the reply** |
+
+Scene result: 3 of 6 first-try valid (needs 4), 4 of 6 valid after repair (needs 6), 4 of 6 name a thing, one unknown handle. **FAIL.** The echoed-key and object-form slips are gone; what is left is the `additions.kind` slip (reword R1 in [the reword drafts](step4-rewords-draft.md)), a change target the engine does not know (`to` a name that is not in the scene), a 502, and the model saying a thing the engine cannot resolve. Nothing was reworded and no further paid run was made.
