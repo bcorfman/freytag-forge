@@ -30,7 +30,7 @@ Commands are written by Claude in the style of the [player-input guide](../../do
 
 For each of the nine continuity scenes and the lighthouse copy's two scenes: **3 commands x 2 samples = 6 lines.** The 3 commands are a look, a plain action on something present, and an attempt to move or take something present (so the model's report of what was tried, and of names it tries to move, is exercised). 11 scenes x 6 = **66 lines.** **Second visits (owner, 2026-12-02):** each of the nine continuity scenes is then entered again after leaving, with the state a revisit has, and gets the same 6 lines: 54 more, **120 lines in all.** F3 must show the revisit state can be built free; if it cannot, the revisit lines are dropped and reported, not guessed. **Amended by F3, 2026-12-02: gate S is 96 lines, not 120: second visits in 6 of the 9 scenes, the lighthouse copy's scene 1A from the parlour and its scene 1B not tested. See [F3 result](#f3-result-2026-12-02).**
 
-Scene order: 1A, lighthouse 1A, lighthouse 1B, then 1B to 3C in story order. Stop at the first failing scene and report; do not test the rest to "see".
+Scene order (owner, 2026-12-02: follow `cases.json`): the lighthouse copy's scenes first, then the continuity scenes 1A to 3C in story order; `cases.json` is the order the driver uses. Stop at the first failing scene and report; do not test the rest to "see".
 
 A scene **passes** when all hold, counted on its 6 lines:
 
@@ -106,7 +106,7 @@ Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with
 | Item | SHA-256 |
 |---|---|
 | step4-run/cases.json (every command, scene, setup, expectation) | `b87025625282ba0fa921b90bf0525576fe224e1ca17e0a33c04af8119697683c` |
-| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `78e71d1e6406000f19d142c52efc8221693ae1680dd8666a2372ce5bc24ecf37` |
+| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `1bce364e67d3c13dc0f196a08e583de54afe23a5d9390c5794dfb930e4fd2e46` (replaces `78e71d1e…`) |
 | storygame/runtime/step4_scoring.py (gate S scorer) | `9d40c239e524306d3e0e5db01cb117cc2d5b41f4a193a794fd50a5f65bc65916` |
 | storygame/runtime/step4_runner.py (sender, ceilings, ledger) | `ddef865daa7ce8f364553f20731b26ab9d2715a84f2b627523c5c95c328ea1bd` |
 | storygame/runtime/step4_proofs.py (dry run and setups) | `2a75fbe408cc61ea6aa97f02c9fe7ef513fcc2ccd962b3dece184568d34939d6` |
@@ -146,10 +146,10 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 | Item | SHA-256 |
 |---|---|
 | step4-run/cases-c.json | `f259afb50075ce2f81c624e9df0f764bf684ea6a1028b7a1e3598645253898d7` |
-| step4-run/cases-m6.json | `7f9298e22e004806e3b11b07dd7ae47b141ab9dc7d8b4e6ff0a5fd59f8b0a19b` |
+| step4-run/cases-m6.json | `78b27c4f9a9a738e7cb511e90989dc8bc8344b21cf73a75ef921648cfec6bff1` (replaces `7f9298e2…`, see the live driver section) |
 | step4-run/cases-m7.json | `0d438628e42401487a8b8ed9c2a4d73a44a7a972df206db46634dc152d503032` |
 | step4-run/dry/c/payloads.jsonl | `486c671080139f545da25a5d19f685924aa77beafc3ee971c03a896733a22054` |
-| step4-run/dry/m6/payloads.jsonl | `3318ff4c4e2e9de8c6cd97676b5daabf8344db8ec5d702795780e13bdb967df0` |
+| step4-run/dry/m6/payloads.jsonl | `4bfc13ddd6dab7cf77fec29b61f71fd5bee73e3d842adb6b3fb41a6017c1295c` (replaces `3318ff4c…`) |
 | step4-run/dry/m7/payloads.jsonl | `3a0dd842f66342809718e3247bdcd41abc9ab5d96ee024c184d9478e7b623acd` |
 | storygame/runtime/step4_review.py | `d477de7434be1fdfa8dac46a307f959a301fbcc1143467ae3ad18d7183208a56` |
 | storygame/runtime/step4_jev.py | `c7b9041087e1a96505c6f14f87d9c71552ba2048b2679b5fced1145e07115e3c` |
@@ -173,9 +173,44 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 | **Jev total (about $0.01)** | **48** |
 | **All** | **about 412 of 480; about $0.56 of $1.10** |
 
-**Still not built before any paid call:** the live driver (there is still no live subcommand: the dry runs only prove what would be sent), and the runner pairing for Jev. Both are free to build and freeze, and need the approval file only to run.
+**Still not built before any paid call (building approved 2026-12-02):** the live driver (there is still no live subcommand: the dry runs only prove what would be sent), and the runner pairing for Jev. Both are free to build and freeze, and need the approval file only to run.
 
-**Open for your word:** (a) the 1.5-requests-per-line stop rule after gate S (proposed above, not in force); (b) a time rule: mean time per typed line at most 10 s, reported per proof with the 90th percentile; the request trim reopens otherwise; (c) any command you want changed before the first paid call.
+**Approved by the owner, 2026-12-02 (items a and b were open until then):**
+(a) **Stop rule, in force.** After gate S, if it used more than 1.5 requests per line (more than 144 for its 96 lines), do not start M3; stop and report. It is checked once, after gate S ends. It is not a cap partway through gate S.
+(b) **Time rule, in force.** Mean time per typed line at most 10 s, reported per proof with the 90th percentile; if a proof is over, the request trim reopens. Time per typed line is **wall-clock around the whole line**: every model call plus the engine work between calls. The ledger's `elapsed_s` covers only the transport, so it is reported as a second figure and does not decide.
+(c) **No command changes** before the first paid call.
+(d) **Build the live driver and the Jev runner pairing**, free. Building is approved; sending is not. The smoke and every proof still need the owner's explicit word and a non-empty approval file that names the proof it covers.
+
+## Live drivers: free build and rehearsal (2026-12-02)
+
+Built, still **no billed call and none approved**. All new code is in `storygame/runtime`; the frozen part 1 and part 2 modules were not edited.
+
+**What exists now**
+- `step4_live.py`: the smoke (2 requests: the first gate S line to Llama and the first C row to Jev) and the part 1 proofs (gate S, M3, M4, M8). Commands: `smoke` and `run --proof ...`.
+- `step4_replay.py`: C (18 Jev requests) and M5's two arms (replay of `m5-requests.jsonl`).
+- `step4_live_cues.py`: M6 and M7 through the engine, with the near-miss scripted first replies kept free.
+- `step4_m4.py`: the M4 scorer (no scorer was frozen before; its rules are the table above, read mechanically).
+
+**Guards every live run has** (each has its own test): a non-empty approval file that names the proof (`smoke`, `gate_s`, `m3`, `m4`, `m8`, `m6`, `m7`, `c`, `m5_llama`, `m5_jev`); a passed smoke; later proofs refuse until gate S has run, was stopped only by a failing scene or not at all (not by the ceiling, a worker drift or the frozen-request guard), and used at most 1.5 requests per line it ran (the approved rule, checked once, after gate S ends; 144 is that rule for a full 96 lines); the first request of every typed line must equal its frozen payload byte for byte, else nothing is sent; a ceiling counted over every live ledger (480 requests, $1.10; Jev rows priced at input only); the Worker revision and model strings pinned to the smoke's (a drift is noticed on the reply and stops the next request); no rerun of a proof that already has ledger rows without `--rerun`; `--resume` skips lines already recorded; gate S stops at the first failing scene. Every line is timed wall-clock around the whole line and the report carries the mean and 90th percentile (time rule: mean at most 10 s). The payload files' hashes are in `step4-run/frozen-sha256.json`, and every command line checks the file it is about to use against it before anything is sent (M5's request file gets its entry after it is built).
+
+**Free rehearsal** (every frozen line through the real drivers, fake replies): gate S 96 lines and 96 requests, M3 30 lines and 33 requests, M4 48 and 69, M8 18 and 18, M6 45 and 54, M7 18 and 24, C 18 and 18 (passes with the fake answers). Every first request matched its frozen payload. The M4 scorer read 18 of 18 on the fake lines.
+
+**Findings from the rehearsal (free)**
+1. **Gate S scene 2C failed by construction; fixed with the owner's word (2026-12-02).** "Take the cart tags." always ended in the engine's fixed-in-place reply, because the story source marked `cart_tags` as `fixed: true`. That was an authoring slip when the richer 2C things were added (the camera, monitor light and uplink are fixed furniture; the tags are small, readable and takeable). The owner agreed to unset it. Done with `story_cli set entity:cart_tags.fixed false`, entry snapshots rewritten, the two pinned tests updated (the schema hash and the richer 2C declaration test). Re-freeze: only the 4 first-request rows of `S-2C-first-3` and `S-2C-second-3` changed (the request now says that when a person ends up holding a thing, the move is reported); no command text changed, and C, M6 and M7 payloads are unchanged. With perfect fake replies all 16 gate S groups now pass (96 lines, 96 requests). New hash of `dry/payloads.jsonl` is in the first table below; the older value `78e71d1e…` is replaced.
+2. Gate S order: decided by the owner on 2026-12-02: follow `cases.json`, lighthouse copy first. The scene order line above now says so.
+3. Fixed before freeze: line records were saved as text, not fields; a failed request was counted as worker drift; the M6 role groups' fake replies named a thing the command itself named, which the engine refuses, so the frozen role payloads were a repair request, not the first request. The three fake names changed (`cases-m6.json`) and `dry/m6/payloads.jsonl` was regenerated: only the 9 role rows changed; no command text changed. Their new hashes are in the table above.
+
+**Frozen at code commit `92fe063a`** (SHA-256, repository root; the prereg and plan edits after it do not touch these files):
+
+| File | SHA-256 |
+|---|---|
+| storygame/runtime/step4_live.py | `ba008f3f87e1a86d030c39ed2ec1729c3bd09bc56b5300eab94a3bec97eced8d` |
+| storygame/runtime/step4_replay.py | `69a1ab637a0710c91e23af98f0a2e95ca60f44cc8f30b3108e627a7c505bdadc` |
+| storygame/runtime/step4_m4.py | `517a94e8734bc2505da4fca3bad46b0dd66b5b2b2a44e5c6ca0110cf5544a938` |
+| storygame/runtime/step4_live_cues.py | `3fc3ab3662ae933719d8e002b407aaa85ba4c696cc38a91598aae75ca13b475d` |
+| step4-run/frozen-sha256.json | `7fc94777ab5c84527080b6ac71605edd040ae495b38dc10cf684d88b6e4f94ff` |
+
+**Before the first paid call:** an approval file naming `smoke` and the owner's word; M5's request hash recorded here after M3 and M4 have run and the sheet is built.
 
 ## Earlier forecast and ceilings (superseded by the F3 forecast above)
 
