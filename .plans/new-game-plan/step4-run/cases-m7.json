@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "proof": "m7",
+  "groups": [
+    {
+      "id": "M7-which-one-ci-1A",
+      "cue": "which_one",
+      "story": "continuity-initiative",
+      "scene": "1A",
+      "prelude": [{"text": "Take the item from the workstation.", "reply": {"clarify": ["reading glasses", "manuscript pages"]}}],
+      "answer_about": "reading glasses",
+      "expect_lines": ["The player was asked which one they meant and answered:"],
+      "samples": 3,
+      "commands": [{"id": "M7-which-one-ci-1A-command", "text": "Take the reading glasses."}]
+    },
+    {
+      "id": "M7-which-one-lh-1A",
+      "cue": "which_one",
+      "story": "lighthouse-keeper-discovery",
+      "scene": "1A",
+      "prelude": [
+        {"text": "Go into the parlour.", "target": "parlour"},
+        {"text": "Pick up the object by the bench.", "reply": {"clarify": ["sea chest", "Ada's lantern"]}}
+      ],
+      "answer_about": "sea chest",
+      "expect_lines": ["The player was asked which one they meant and answered:"],
+      "samples": 3,
+      "commands": [{"id": "M7-which-one-lh-1A-command", "text": "Take the sea chest."}]
+    },
+    {
+      "id": "M7-promise-ci-1A",
+      "cue": "promise",
+      "story": "continuity-initiative",
+      "scene": "1A",
+      "prelude": [],
+      "commitment": {"kind": "promise", "by": "Kristin", "about": ["workstation"], "text": "Kristin will protect the workstation."},
+      "expect_lines": ["List every lasting promise or relationship in the commitments field."],
+      "samples": 3,
+      "commands": [{"id": "M7-promise-ci-1A-command", "text": "Promise Michelle I will protect the workstation."}]
+    },
+    {
+      "id": "M7-promise-lh-1A",
+      "cue": "promise",
+      "story": "lighthouse-keeper-discovery",
+      "scene": "1A",
+      "prelude": [{"text": "Go into the parlour.", "target": "parlour"}],
+      "commitment": {"kind": "promise", "by": "Ada Lovell", "about": ["sea chest"], "text": "Ada will guard the sea chest."},
+      "expect_lines": ["List every lasting promise or relationship in the commitments field."],
+      "samples": 3,
+      "commands": [{"id": "M7-promise-lh-1A-command", "text": "Promise myself I will guard the sea chest."}]
+    },
+    {
+      "id": "M7-detour-ci-1A",
+      "cue": "detour",
+      "story": "continuity-initiative",
+      "scene": "1A",
+      "facts": [{"predicate": "off_route", "subject": "story", "value": "true"}],
+      "prelude": [],
+      "detour": {"thing": "mug of tea", "to": "Kristin", "at_risk": "reading glasses"},
+      "expect_lines": ["one new aim that can be done here in a few turns.", "Put it in the detour field.", "Show in the prose why it matters now."],
+      "samples": 3,
+      "commands": [{"id": "M7-detour-ci-1A-command", "text": "Study the mug of tea."}]
+    },
+    {
+      "id": "M7-detour-ci-1B",
+      "cue": "detour",
+      "story": "continuity-initiative",
+      "scene": "1B",
+      "facts": [{"predicate": "off_route", "subject": "story", "value": "true"}],
+      "prelude": [],
+      "detour": {"thing": "thermos", "to": "Kristin", "at_risk": "Kristin's laptop"},
+      "expect_lines": ["one new aim that can be done here in a few turns.", "Put it in the detour field.", "Show in the prose why it matters now."],
+      "samples": 3,
+      "commands": [{"id": "M7-detour-ci-1B-command", "text": "Check the thermos."}]
+    }
+  ]
+}
