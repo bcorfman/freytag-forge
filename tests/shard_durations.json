@@ -2,6 +2,7 @@
   "version": 1,
   "files": {
     "tests/test_step4_runner.py": 0.25,
+    "tests/test_step4_proofs.py": 8.0,
     "tests/test_step4_scoring.py": 0.05,
     "tests/story_source/test_cli_core.py": 0.34,
     "tests/story_source/test_cli_edit_addresses.py": 42.63,
