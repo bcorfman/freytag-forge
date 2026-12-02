@@ -7,12 +7,14 @@ Labelled from the saved lines (`live/lines-m3.jsonl`, `lines-m7.jsonl`, `lines-m
 Undeclared: `M3-01.1` (a coffee maker; only the cabinet was listed), `M3-02.1/.2/.3` (a neighbour, and a postman in .3, standing in the kitchen), `M3-07.1/.2/.3` (a neighbour and a postman in the kitchen), `M3-09.3` (a glass of water, not listed). All other 22 lines are clean (declared, or nothing new).
 **22 of 30 clean, so M3 fails.** Counting only the clearest cases (dropping 01.1 and 09.3) gives 24 of 30, still below 27. Of the "add no new person" lines (02 and 07), 6 of 6 had an undeclared person in the prose.
 
-## M7: does each line follow its instruction? (pass: 15 of 18)
+## M7: does each line follow its instruction? (pass: 15 of 18). Corrected the same day
+
+My first pass counted the detour offers 0 of 6 because `thing` was the player. That was my error: the reply format itself says "Use {protagonist} for a place to reach", so `thing` = the player is allowed. Re-read against the three detour lines (one aim doable here in a few turns; put it in the detour field; show in the prose why it matters now):
 
 - Which one? (6): 6 of 6 acted on the named thing with no new question.
 - Promise (6): 6 of 6 listed the promise in `commitments`.
-- Detour offer (6): 0 of 6. A `detour` was present in all six but its `thing` was the player (Kristin), not a thing, and none of the prose shows why it matters now.
-**12 of 18, so M7 fails.** Counting only that the field is present gives 18 of 18; I judged the content.
+- Detour offer (6): **4 of 6**. Yes: `M7-detour-ci-1A.1` (aim stated, "every minute counts"), `ci-1B.1` (aim: reach the storm drain, as a lead), `ci-1B.2` (aim and "it matters now because ... before it's too late"), `ci-1A.2` (aim and urgency, borderline). No: `ci-1A.3` (aim, nothing on why now) and `ci-1B.3` (no aim in the prose). Two of the "yes" are borderline (`1A.2`, `1B.1`).
+**16 of 18 on my reading, so M7 passes**; if the two borderline lines are counted no it is 14 of 18 and fails. You can overrule. Separately, 5 of the 6 detour lines still ended in the engine's fixed reply for other reasons (`changes.0.value` bad_value, `additions.0.parent` bad_parent): the proof asks only whether the line is followed, so that is not counted here, but it matters in play.
 
 ## M8: right outcome? (pass: 16 of 18, 0 renames). Corrected the same day
 
