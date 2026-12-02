@@ -1,7 +1,7 @@
 # Outcome contract v2 (frozen examples in cases.json)
 
 One pure function classifies a run (one replicate of one scene) the same way for hosted play, the bench probe, qualification and delivery:
-`classify_run(run: dict, scene: dict) -> dict` in `factory/outcome_contract.py`. It never reads files, the network or a model, and never raises on malformed input (a bad field makes that turn `unknown_telemetry` or the run `unresolved`).
+`classify_run(run: dict, scene: dict) -> dict` in `storygame/runtime/outcome_contract.py`. It never reads files, the network or a model, and never raises on malformed input (a bad field makes that turn `unknown_telemetry` or the run `unresolved`).
 
 ## Inputs
 `run`: `{replicate, entry_facts: [str], turns: [turn]}`.

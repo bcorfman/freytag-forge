@@ -11,9 +11,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from factory.checks.carry_matrix import CarryMatrixTooLarge, carry_matrix
 from factory.checks.gap_delta import DEFAULT_ROOT, load_baseline, new_results, snapshot
 from factory.line import StationHandler, StationResult
+from storygame.runtime.carry_matrix import CarryMatrixTooLarge, carry_matrix
 from storygame.runtime.entry_snapshots import check_entry_snapshots, write_entry_snapshots
 from storygame.story_cmds.cmd_fmt import format_source_tree
 from storygame.story_package.loader import load_story_package

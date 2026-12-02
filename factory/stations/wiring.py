@@ -233,7 +233,8 @@ from pathlib import Path
 from storygame.story_package.loader import load_story_package
 from storygame.story_source import check_source_tree
 from storygame.story_source.lookup import story_text
-from factory.stations.wiring import beat_position_error, claim_evidence_change_error
+from storygame.runtime.beat_position import beat_position_error
+from factory.stations.wiring import claim_evidence_change_error
 
 plan_path = Path(sys.argv[1])
 story_root = Path(sys.argv[2])

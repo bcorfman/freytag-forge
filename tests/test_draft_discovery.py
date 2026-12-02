@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from factory.draft_fake_model import FakeModel
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact

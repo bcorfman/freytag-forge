@@ -4,7 +4,7 @@ import json
 import shutil
 from pathlib import Path
 
-from factory.draft_fake_model import FakeModel
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package

@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from factory.draft_fake_model import FakeModel
 from storygame.runtime import draft_turn
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
@@ -638,7 +638,7 @@ def test_npc_move_is_recorded_with_actor():
 
 
 def test_lighthouse_l01_moves_ada_before_scoring():
-    from factory.draft_scorer import score_line
+    from storygame.runtime.draft_scorer import score_line
 
     case = next(
         case for case in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()) if case["id"] == "L01"
@@ -661,7 +661,7 @@ def test_lighthouse_l01_moves_ada_before_scoring():
 
 
 def test_t01_end_to_end_scores_and_publishes():
-    from factory.draft_scorer import score_line
+    from storygame.runtime.draft_scorer import score_line
 
     case = json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())[0]
     state = state_for()
@@ -1086,7 +1086,7 @@ def _assert_fixed(state, result, before, text):
 
 
 def test_fixed_t16_end_to_end_scores_and_publishes():
-    from factory.draft_scorer import score_line
+    from storygame.runtime.draft_scorer import score_line
 
     case = next(
         row for row in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()) if row["id"] == "T16"

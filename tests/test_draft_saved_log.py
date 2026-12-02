@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from factory.draft_fake_model import FakeModel
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_history import record_to_log, records_from_log
 from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_turn import run_draft_line

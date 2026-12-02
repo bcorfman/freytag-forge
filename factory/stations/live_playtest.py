@@ -31,7 +31,7 @@ from factory.cloudflare_spend import read_worker_budget, spend_between
 from factory.guard import BudgetExhausted, Caps, LimitSleep, ProviderLimit, SpendLedger, Usage
 from factory.limits import LimitReport
 from factory.line import StationHandler, StationResult
-from factory.outcome_contract import classify_run
+from storygame.runtime.outcome_contract import classify_run
 
 EARNED_EXIT_CAUSES = frozenset({"play", "earned"})
 """Exit labels treated as earned by the station-7 gate."""

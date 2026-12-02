@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from factory.draft_fake_model import FakeModel
 from storygame.runtime import draft_cue_wiring
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact

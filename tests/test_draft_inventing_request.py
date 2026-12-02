@@ -3,11 +3,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from factory.draft_scorer import score_line
 from storygame.runtime.draft_additions import apply_additions
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_reply import Addition, Person
 from storygame.runtime.draft_request import build_draft_payload
+from storygame.runtime.draft_scorer import score_line
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for

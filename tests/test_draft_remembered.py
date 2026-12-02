@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from factory.draft_fake_model import FakeModel
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_remembered import INSTRUCTION
 from storygame.runtime.draft_request import build_draft_payload
 from storygame.runtime.draft_review import review_payload
