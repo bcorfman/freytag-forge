@@ -37,8 +37,8 @@ Transport = Callable[[str, str, int], TransportReply]
 
 def estimate_usd(system: str, user: str, output: str | None, max_tokens: int) -> float:
     """Estimate the Worker's charge using its input and output token prices."""
-    output_len = max_tokens if output is None else len(output)
-    return (math.ceil(len(system + user) / 3) * 0.293 + math.ceil(output_len / 3) * 2.253) / 1_000_000
+    output_tokens = max_tokens if output is None else math.ceil(len(output) / 3)
+    return (math.ceil(len(system + user) / 3) * 0.293 + output_tokens * 2.253) / 1_000_000
 
 
 class Step4Runner:
@@ -81,6 +81,7 @@ class Step4Runner:
         system: str,
         user: str,
         max_tokens: int = 1024,
+        kind: str = "draft",
     ) -> str:
         worst_case = estimate_usd(system, user, None, max_tokens)
         if self._requests_made >= self._max_requests:
@@ -106,6 +107,7 @@ class Step4Runner:
             "proof": proof,
             "case": case,
             "sample": sample,
+            "kind": kind,
             "status": reply.status,
             "revision": reply.revision,
             "model": reply.model,
@@ -202,7 +204,14 @@ def draft_model(
         user_payload = {key: value for key, value in request.payload.items() if key != "instructions"}
         user = json.dumps(user_payload, ensure_ascii=False, sort_keys=True)
         try:
-            return runner.send(proof=proof, case=case, sample=sample, system=system, user=user)
+            return runner.send(
+                proof=proof,
+                case=case,
+                sample=sample,
+                system=system,
+                user=user,
+                kind=request.kind,
+            )
         except RunnerTransportError as error:
             raise DraftTransportError(str(error)) from error
 
