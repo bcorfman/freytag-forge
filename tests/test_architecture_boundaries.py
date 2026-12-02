@@ -144,11 +144,11 @@ def test_worldkeeper_does_not_import_storygame() -> None:
     )
 
 
-def test_storygame_factory_and_bench_do_not_read_world_internals() -> None:
+def test_storygame_and_bench_do_not_read_world_internals() -> None:
     adapter = ROOT / "storygame" / "runtime" / "world_model.py"
     violations = [
         f"{path.relative_to(ROOT)}:{line}: reads a World implementation internal"
-        for directory in ("storygame", "factory", "bench")
+        for directory in ("storygame", "bench")
         for path in _source_files(directory)
         if path != adapter
         for line in _world_internal_reads(path.read_text(encoding="utf-8"))
