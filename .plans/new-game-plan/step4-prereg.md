@@ -146,10 +146,10 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 | Item | SHA-256 |
 |---|---|
 | step4-run/cases-c.json | `f259afb50075ce2f81c624e9df0f764bf684ea6a1028b7a1e3598645253898d7` |
-| step4-run/cases-m6.json | `7f9298e22e004806e3b11b07dd7ae47b141ab9dc7d8b4e6ff0a5fd59f8b0a19b` |
+| step4-run/cases-m6.json | `78b27c4f9a9a738e7cb511e90989dc8bc8344b21cf73a75ef921648cfec6bff1` (replaces `7f9298e2…`, see the live driver section) |
 | step4-run/cases-m7.json | `0d438628e42401487a8b8ed9c2a4d73a44a7a972df206db46634dc152d503032` |
 | step4-run/dry/c/payloads.jsonl | `486c671080139f545da25a5d19f685924aa77beafc3ee971c03a896733a22054` |
-| step4-run/dry/m6/payloads.jsonl | `3318ff4c4e2e9de8c6cd97676b5daabf8344db8ec5d702795780e13bdb967df0` |
+| step4-run/dry/m6/payloads.jsonl | `4bfc13ddd6dab7cf77fec29b61f71fd5bee73e3d842adb6b3fb41a6017c1295c` (replaces `3318ff4c…`) |
 | step4-run/dry/m7/payloads.jsonl | `3a0dd842f66342809718e3247bdcd41abc9ab5d96ee024c184d9478e7b623acd` |
 | storygame/runtime/step4_review.py | `d477de7434be1fdfa8dac46a307f959a301fbcc1143467ae3ad18d7183208a56` |
 | storygame/runtime/step4_jev.py | `c7b9041087e1a96505c6f14f87d9c71552ba2048b2679b5fced1145e07115e3c` |
@@ -180,6 +180,37 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 (b) **Time rule, in force.** Mean time per typed line at most 10 s, reported per proof with the 90th percentile; if a proof is over, the request trim reopens. Time per typed line is **wall-clock around the whole line**: every model call plus the engine work between calls. The ledger's `elapsed_s` covers only the transport, so it is reported as a second figure and does not decide.
 (c) **No command changes** before the first paid call.
 (d) **Build the live driver and the Jev runner pairing**, free. Building is approved; sending is not. The smoke and every proof still need the owner's explicit word and a non-empty approval file that names the proof it covers.
+
+## Live drivers: free build and rehearsal (2026-12-02)
+
+Built, still **no billed call and none approved**. All new code is in `storygame/runtime`; the frozen part 1 and part 2 modules were not edited.
+
+**What exists now**
+- `step4_live.py`: the smoke (2 requests: the first gate S line to Llama and the first C row to Jev) and the part 1 proofs (gate S, M3, M4, M8). Commands: `smoke` and `run --proof ...`.
+- `step4_replay.py`: C (18 Jev requests) and M5's two arms (replay of `m5-requests.jsonl`).
+- `step4_live_cues.py`: M6 and M7 through the engine, with the near-miss scripted first replies kept free.
+- `step4_m4.py`: the M4 scorer (no scorer was frozen before; its rules are the table above, read mechanically).
+
+**Guards every live run has** (each has its own test): a non-empty approval file that names the proof (`smoke`, `gate_s`, `m3`, `m4`, `m8`, `m6`, `m7`, `c`, `m5_llama`, `m5_jev`); a passed smoke; later proofs refuse until gate S has run and, for M3 onward, refuse if gate S used more than 144 requests (the approved 1.5-per-line rule, checked once, after gate S ends); the first request of every typed line must equal its frozen payload byte for byte, else nothing is sent; a ceiling counted over every live ledger (480 requests, $1.10; Jev rows priced at input only); the Worker revision and model strings pinned to the smoke's (a drift is noticed on the reply and stops the next request); no rerun of a proof that already has ledger rows without `--rerun`; `--resume` skips lines already recorded; gate S stops at the first failing scene. Every line is timed wall-clock around the whole line and the report carries the mean and 90th percentile (time rule: mean at most 10 s). Payload hashes the drivers check are in `step4-run/frozen-sha256.json`.
+
+**Free rehearsal** (every frozen line through the real drivers, fake replies): gate S 96 lines and 96 requests, M3 30 lines and 33 requests, M4 48 and 69, M8 18 and 18, M6 45 and 54, M7 18 and 24, C 18 and 18 (passes with the fake answers). Every first request matched its frozen payload. The M4 scorer read 18 of 18 on the fake lines.
+
+**Findings from the rehearsal (free)**
+1. **Gate S would fail scene 2C by construction, for the owner to decide.** The move command "Take the cart tags." names a fixed thing; with a perfect reply the engine ends the line with its fixed-in-place reply, and the gate S rule says no line may end in the fixed reply. Both 2C groups (first and second visit) fail on that one line. Everything in view in 2C (uplink, cart tags, camera, monitor light, transfer carts) looks fixed, so no other command there avoids it. The other 14 of 16 groups pass with perfect fake replies. Not changed: the owner's word is needed to change a command or the rule.
+2. Gate S order: `cases.json` lists the lighthouse copy's 1A before the continuity 1A; this section's earlier text says 1A first. The driver follows `cases.json`.
+3. Fixed before freeze: line records were saved as text, not fields; a failed request was counted as worker drift; the M6 role groups' fake replies named a thing the command itself named, which the engine refuses, so the frozen role payloads were a repair request, not the first request. The three fake names changed (`cases-m6.json`) and `dry/m6/payloads.jsonl` was regenerated: only the 9 role rows changed; no command text changed. Their new hashes are in the table above.
+
+**Frozen at the code commit that follows this section** (SHA-256, repository root):
+
+| File | SHA-256 |
+|---|---|
+| storygame/runtime/step4_live.py | `4bc9191d292b358a56c737927f05c49846499798ffd0b286a8773bea8afb5856` |
+| storygame/runtime/step4_replay.py | `f4bb0474e02e13fe59b320e49897cd48565c29adfc369ce97183af40e904653d` |
+| storygame/runtime/step4_m4.py | `517a94e8734bc2505da4fca3bad46b0dd66b5b2b2a44e5c6ca0110cf5544a938` |
+| storygame/runtime/step4_live_cues.py | `9f0f68631f3ec1c423e43ccc5149fdde44873c15f1b0eace14dbae6440ead3bb` |
+| step4-run/frozen-sha256.json | `96d37c842a7eb9a70c9dbd7c794961e1c97bc17597c96afe3aa037832324c45d` |
+
+**Before the first paid call:** an approval file naming `smoke` and the owner's word; M5's request hash recorded here after M3 and M4 have run and the sheet is built.
 
 ## Earlier forecast and ceilings (superseded by the F3 forecast above)
 
