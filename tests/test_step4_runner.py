@@ -53,7 +53,7 @@ def read_rows(path: Path):
 
 
 def test_estimate_usd_uses_input_and_actual_or_worst_case_output_lengths():
-    assert estimate_usd("ab", "c", None, 4) == pytest.approx((1 * 0.293 + 2 * 2.253) / 1_000_000)
+    assert estimate_usd("ab", "c", None, 4) == pytest.approx((1 * 0.293 + 4 * 2.253) / 1_000_000)
     assert estimate_usd("ab", "c", "1234", 999) == pytest.approx((1 * 0.293 + 2 * 2.253) / 1_000_000)
 
 
@@ -70,6 +70,7 @@ def test_success_calls_once_records_full_reply_and_tracks_actual_spend(tmp_path)
         "proof",
         "case",
         "sample",
+        "kind",
         "status",
         "revision",
         "model",
@@ -84,6 +85,7 @@ def test_success_calls_once_records_full_reply_and_tracks_actual_spend(tmp_path)
     assert row["proof"] == "proof-1"
     assert row["case"] == "case-1"
     assert row["sample"] == 3
+    assert row["kind"] == "draft"
     assert row["status"] == 200
     assert row["revision"] == "rev-1"
     assert row["model"] == MODEL
@@ -94,6 +96,22 @@ def test_success_calls_once_records_full_reply_and_tracks_actual_spend(tmp_path)
     assert row["system"] == "system"
     assert row["user"] == "user"
     assert row["max_tokens"] == 12
+
+
+def test_ledger_row_records_explicit_kind(tmp_path):
+    runner = make_runner(tmp_path, FakeTransport([successful()]), max_requests=1, max_usd=1)
+
+    runner.send(
+        proof="proof-1",
+        case="case-1",
+        sample=3,
+        system="system",
+        user="user",
+        max_tokens=12,
+        kind="repair",
+    )
+
+    assert read_rows(tmp_path / "ledger.jsonl")[0]["kind"] == "repair"
 
 
 def test_request_limit_stops_before_transport_and_ledger_write(tmp_path):
@@ -327,6 +345,18 @@ def test_draft_model_serializes_instructions_separately_and_maps_transport_error
     )
     with pytest.raises(DraftTransportError, match="nope"):
         draft_model(failing, proof="proof", case="case", sample=4)(request)
+
+
+def test_draft_model_writes_request_kind_to_ledger(tmp_path):
+    runner = make_runner(tmp_path, FakeTransport([successful(narration="review")]), max_requests=1, max_usd=1)
+    request = DraftRequest(
+        kind="review",
+        piece=1,
+        payload={"instructions": ["one"], "number": 4},
+    )
+
+    assert draft_model(runner, proof="proof", case="case", sample=4)(request) == "review"
+    assert read_rows(tmp_path / "ledger.jsonl")[0]["kind"] == "review"
 
 
 def test_draft_model_does_not_catch_stop_run(tmp_path):
