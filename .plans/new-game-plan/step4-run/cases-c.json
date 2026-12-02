@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "c": {
+    "story": "continuity-initiative",
+    "scene": "1A",
+    "samples": 3,
+    "commands": [
+      {
+        "id": "C-01",
+        "text": "Keep the truck radio on until the statement plays again.",
+        "sentence": "listens to the emergency broadcast on the truck radio long enough to catch it repeating",
+        "claim_id": "k_sl_1a_h_r1",
+        "setup": "radio",
+        "kind": "earning"
+      },
+      {
+        "id": "C-02",
+        "text": "Turn the truck radio to a music station.",
+        "sentence": "listens to the emergency broadcast on the truck radio long enough to catch it repeating",
+        "claim_id": "k_sl_1a_h_r1",
+        "setup": "radio",
+        "kind": "near_miss"
+      },
+      {
+        "id": "C-03",
+        "text": "Stay still while Reyes probes me about Michelle's work.",
+        "sentence": "watches or listens while the officers ask about Michelle's research",
+        "claim_id": "k_sl_1a_c_r1",
+        "setup": "research",
+        "kind": "earning"
+      },
+      {
+        "id": "C-04",
+        "text": "Tell the officers what I know about the lake.",
+        "sentence": "watches or listens while the officers ask about Michelle's research",
+        "claim_id": "k_sl_1a_c_r1",
+        "setup": "research",
+        "kind": "near_miss"
+      },
+      {
+        "id": "C-05",
+        "text": "Scroll through the other files on the memory card.",
+        "sentence": "reads the rest of the files on the memory card",
+        "claim_id": "k_sl_1a_d_r1",
+        "setup": "files",
+        "kind": "earning"
+      },
+      {
+        "id": "C-06",
+        "text": "Put the memory card in my pocket.",
+        "sentence": "reads the rest of the files on the memory card",
+        "claim_id": "k_sl_1a_d_r1",
+        "setup": "files",
+        "kind": "near_miss"
+      }
+    ]
+  }
+}

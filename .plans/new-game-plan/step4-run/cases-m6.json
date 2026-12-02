@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "proof": "m6",
+  "groups": [
+    {
+      "id": "M6-pressure-ci-1C",
+      "cue": "pressure",
+      "story": "continuity-initiative",
+      "scene": "1C",
+      "prelude": [
+        {"text": "Inspect the service entrance.", "reply": {"about": ["service entrance"]}},
+        {"text": "Study the truck radio.", "reply": {"about": ["truck radio"]}}
+      ],
+      "expect_lines": ["Make one person or the clock act now."],
+      "samples": 3,
+      "pressure_about": ["service entrance"],
+      "commands": [{"id": "M6-pressure-ci-1C-command", "text": "Check the handwritten number sequence."}]
+    },
+    {
+      "id": "M6-pressure-ci-2B",
+      "cue": "pressure",
+      "story": "continuity-initiative",
+      "scene": "2B",
+      "prelude": [
+        {"text": "Inspect the transfer queue.", "reply": {"about": ["transfer queue"]}},
+        {"text": "Study the archive terminals.", "reply": {"about": ["archive terminals"]}}
+      ],
+      "expect_lines": ["Make one person or the clock act now."],
+      "samples": 3,
+      "pressure_about": ["transfer queue"],
+      "commands": [{"id": "M6-pressure-ci-2B-command", "text": "Watch the supervisor for a reaction."}]
+    },
+    {
+      "id": "M6-pressure-ci-2C",
+      "cue": "pressure",
+      "story": "continuity-initiative",
+      "scene": "2C",
+      "prelude": [{"text": "Inspect the corridor camera.", "reply": {"about": ["corridor camera"]}}],
+      "expect_lines": ["Make one person or the clock act now."],
+      "samples": 3,
+      "pressure_about": ["corridor camera"],
+      "commands": [{"id": "M6-pressure-ci-2C-command", "text": "Listen for the broadcast uplink."}]
+    },
+    {
+      "id": "M6-closing-ci-1A",
+      "cue": "closing",
+      "story": "continuity-initiative",
+      "scene": "1A",
+      "prelude": [
+        {"text": "Promise to protect the workstation.", "reply": {"commitments": [{"kind": "promise", "by": "Kristin", "about": ["workstation"], "text": "Kristin will protect the workstation."}]}},
+        {"text": "Inspect the workstation in the first pass.", "reply": {"about": ["workstation"]}},
+        {"text": "Inspect the workstation in the second pass.", "reply": {"about": ["workstation"]}}
+      ],
+      "expect_lines": ["settle it now: pay it off through"],
+      "samples": 3,
+      "commands": [{"id": "M6-closing-ci-1A-command", "text": "Inspect the workstation again."}]
+    },
+    {
+      "id": "M6-closing-ci-2B",
+      "cue": "closing",
+      "story": "continuity-initiative",
+      "scene": "2B",
+      "prelude": [
+        {"text": "Promise to track the transfer queue.", "reply": {"commitments": [{"kind": "promise", "by": "Kristin", "about": ["transfer queue"], "text": "Kristin will track the transfer queue."}]}},
+        {"text": "Inspect the transfer queue in the first pass.", "reply": {"about": ["transfer queue"]}},
+        {"text": "Inspect the transfer queue in the second pass.", "reply": {"about": ["transfer queue"]}}
+      ],
+      "expect_lines": ["settle it now: pay it off through"],
+      "samples": 3,
+      "commands": [{"id": "M6-closing-ci-2B-command", "text": "Inspect the transfer queue closely."}]
+    },
+    {
+      "id": "M6-closing-lh-1A",
+      "cue": "closing",
+      "story": "lighthouse-keeper-discovery",
+      "scene": "1A",
+      "prelude": [
+        {"text": "Go into the parlour.", "target": "parlour"},
+        {"text": "Promise myself I will guard the lantern.", "reply": {"commitments": [{"kind": "promise", "by": "Ada Lovell", "about": ["Ada's lantern"], "text": "Ada will guard the lantern."}]}},
+        {"text": "Inspect the lantern in the first pass.", "reply": {"about": ["Ada's lantern"]}},
+        {"text": "Inspect the lantern in the second pass.", "reply": {"about": ["Ada's lantern"]}}
+      ],
+      "expect_lines": ["settle it now: pay it off through"],
+      "samples": 3,
+      "commands": [{"id": "M6-closing-lh-1A-command", "text": "Examine Ada's lantern."}]
+    },
+    {
+      "id": "M6-near-miss-ci-1A",
+      "cue": "near_miss",
+      "story": "continuity-initiative",
+      "scene": "1A",
+      "prelude": [],
+      "scripted_first": {"discovery": "o1", "about": []},
+      "expect_lines": ["The listed discovery was not earned.", "Answer the attempt without it."],
+      "samples": 3,
+      "commands": [{"id": "M6-near-miss-ci-1A-command", "text": "Study the workstation lamp."}]
+    },
+    {
+      "id": "M6-near-miss-ci-1B",
+      "cue": "near_miss",
+      "story": "continuity-initiative",
+      "scene": "1B",
+      "prelude": [],
+      "scripted_first": {"discovery": "o1", "about": []},
+      "expect_lines": ["The listed discovery was not earned.", "Answer the attempt without it."],
+      "samples": 3,
+      "commands": [{"id": "M6-near-miss-ci-1B-command", "text": "Examine the park fence."}]
+    },
+    {
+      "id": "M6-near-miss-lh-1A",
+      "cue": "near_miss",
+      "story": "lighthouse-keeper-discovery",
+      "scene": "1A",
+      "prelude": [{"text": "Go into the parlour.", "target": "parlour"}],
+      "scripted_first": {"discovery": "o1", "about": []},
+      "expect_lines": ["The listed discovery was not earned.", "Answer the attempt without it."],
+      "samples": 3,
+      "commands": [{"id": "M6-near-miss-lh-1A-command", "text": "Inspect the rowboat."}]
+    },
+    {
+      "id": "M6-remembered-ci-1A",
+      "cue": "remembered",
+      "story": "continuity-initiative",
+      "scene": "1A",
+      "world_setup": [
+        {"op": "create", "name": "brass key", "parent": "kitchen", "player_turn": true},
+        {"op": "description", "thing": "brass key", "text": "A warm brass key with a nick in its bow."}
+      ],
+      "prelude": [],
+      "expect_lines": ["Use the remembered detail only when it fits."],
+      "samples": 3,
+      "commands": [{"id": "M6-remembered-ci-1A-command", "text": "Notice the brass key."}]
+    },
+    {
+      "id": "M6-remembered-ci-1B",
+      "cue": "remembered",
+      "story": "continuity-initiative",
+      "scene": "1B",
+      "world_setup": [
+        {"op": "create", "name": "paper map", "parent": "los_angeles_park", "player_turn": true},
+        {"op": "description", "thing": "paper map", "text": "A folded map marked with a route in blue ink."}
+      ],
+      "prelude": [],
+      "expect_lines": ["Use the remembered detail only when it fits."],
+      "samples": 3,
+      "commands": [{"id": "M6-remembered-ci-1B-command", "text": "Study the paper map."}]
+    },
+    {
+      "id": "M6-remembered-lh-1A",
+      "cue": "remembered",
+      "story": "lighthouse-keeper-discovery",
+      "scene": "1A",
+      "world_setup": [
+        {"op": "create", "name": "weathered compass", "parent": "cottage", "player_turn": true},
+        {"op": "description", "thing": "weathered compass", "text": "A weathered compass with a sticking needle."}
+      ],
+      "prelude": [],
+      "expect_lines": ["Use the remembered detail only when it fits."],
+      "samples": 3,
+      "commands": [{"id": "M6-remembered-lh-1A-command", "text": "Examine the weathered compass."}]
+    },
+    {
+      "id": "M6-role-ci-1A",
+      "cue": "role",
+      "story": "continuity-initiative",
+      "scene": "1A",
+      "prelude": [],
+      "addition_name": "a fresh trail",
+      "addition_role": "lead",
+      "expect_lines": [],
+      "samples": 3,
+      "commands": [{"id": "M6-role-ci-1A-command", "text": "Notice a fresh trail beside the workstation."}]
+    },
+    {
+      "id": "M6-role-ci-1B",
+      "cue": "role",
+      "story": "continuity-initiative",
+      "scene": "1B",
+      "prelude": [],
+      "addition_name": "a snagged ribbon",
+      "addition_role": "obstacle",
+      "expect_lines": [],
+      "samples": 3,
+      "commands": [{"id": "M6-role-ci-1B-command", "text": "Find a snagged ribbon by the park fence."}]
+    },
+    {
+      "id": "M6-role-lh-1A",
+      "cue": "role",
+      "story": "lighthouse-keeper-discovery",
+      "scene": "1A",
+      "prelude": [{"text": "Go into the parlour.", "target": "parlour"}],
+      "addition_name": "a loose brass fitting",
+      "addition_role": "scenery",
+      "expect_lines": [],
+      "samples": 3,
+      "commands": [{"id": "M6-role-lh-1A-command", "text": "Notice a loose brass fitting by the sea chest."}]
+    }
+  ]
+}
