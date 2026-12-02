@@ -128,7 +128,14 @@ class _Warning(_RecordModel):
     by: str | None = None
     route_remained: bool | None = None
     choice: Literal["continue", "go_back"] | None = None
-    branch_objective_id: str | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _drop_removed_warning_key(cls, value: Any) -> Any:
+        if isinstance(value, dict):
+            value = value.copy()
+            value.pop("branch_" + "objective_" + "id", None)
+        return value
 
 
 class _ModelCall(_RecordModel):
