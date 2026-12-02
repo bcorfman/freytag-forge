@@ -20,7 +20,7 @@ Real request payload at each scene start, with the new builder and the command "
 | # | Work | Done when |
 |---|---|---|
 | F1 (**built 2026-12-02**) | **A step 4 runner**: sends the real request to the hosted Worker model, counts requests and tokens, stops at either ceiling, turns hedging off, records the model revision, keeps every raw reply and a spend ledger. Built test first with fake transport, through Ringer. Estimate stated before it runs. | tests prove: ceilings stop it; a revision change stops it; nothing else is sent |
-| F2 (**built 2026-12-02**, except the trim record) | **Request size limit**: refuse a request over **12 KB** (1.5 times the largest scene start, 8.0 KB). The builder trims or drops the oldest invented things first and records that it did. | a test with 40 invented things stays under 12 KB |
+| F2 (**built 2026-12-02**, with the trim record `request_trimmed`) | **Request size limit**: refuse a request over **12 KB** (1.5 times the largest scene start, 8.0 KB). The builder trims or drops the oldest invented things first and records that it did. | a test with 40 invented things stays under 12 KB |
 | F3 | **Dry run**: every proof below, with fake replies, to count calls and tokens | the forecast table below is replaced by measured numbers and fits the ceiling |
 | F4 | **Freeze**: instruction text, reply format, all commands, setups and the scoring script, each hashed (as [screens-prereg.md](../outcome-prototype/screens-prereg.md) did) | hashes written here |
 
