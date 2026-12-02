@@ -269,7 +269,7 @@ Estimate before the rerun (to compare with the actual): gate S 96 to 144 request
 
 ## Results of the live proofs, 2026-12-02
 
-Spend so far (all ledgers): **284 requests, $0.30** against Step 4's ceiling of 480 requests and $1.10. Estimate for M3, M4, M8, C, M6 and M7 was about 200 requests and $0.30 to $0.40; actual 209 requests (M3 52, M4 73, M8 30, C 18, M6 37 before it stopped, M7 36 = 246; the rest was gate S) and about $0.28. Time rule (mean at most 10 s per typed line) was met by every proof: M3 9.2 s mean, 13.6 p90; M4 8.9 and 14.8; M8 8.5 and 11.5; M7 8.6 and 12.1; C 1.0 and 2.5 (today's matcher).
+Spend so far (all ledgers): **284 requests, $0.30** against Step 4's ceiling of 480 requests and $1.10. Estimate for M3, M4, M8, C, M6 and M7 was about 200 requests and $0.30 to $0.40; actual 246 requests (M3 52, M4 73, M8 30, C 18, M6 37 before it stopped, M7 36) and about $0.24; the other 38 were the smoke and gate S runs. Time rule (mean at most 10 s per typed line) was met by every proof: M3 9.2 s mean, 13.6 p90; M4 8.9 and 14.8; M8 8.5 and 11.5; M7 8.6 and 12.1; C 1.0 and 2.5 (today's matcher).
 
 | Proof | Result | Pass rule | Verdict |
 |---|---|---|---|
