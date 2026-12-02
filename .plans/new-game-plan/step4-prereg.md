@@ -152,7 +152,7 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 | step4-run/dry/m6/payloads.jsonl | `4bfc13ddd6dab7cf77fec29b61f71fd5bee73e3d842adb6b3fb41a6017c1295c` (replaces `3318ff4c…`) |
 | step4-run/dry/m7/payloads.jsonl | `3a0dd842f66342809718e3247bdcd41abc9ab5d96ee024c184d9478e7b623acd` |
 | storygame/runtime/step4_review.py | `d477de7434be1fdfa8dac46a307f959a301fbcc1143467ae3ad18d7183208a56` |
-| storygame/runtime/step4_jev.py | `c7b9041087e1a96505c6f14f87d9c71552ba2048b2679b5fced1145e07115e3c` |
+| storygame/runtime/step4_jev.py | `186023694f90c624c71b885de8b3f0f9f17d1d046900d0663cfbc5f6a804cd3e` (replaces `c7b90410…`; one constant changed, see the first smoke below) |
 | storygame/runtime/step4_matcher.py | `db6ffd165e20755af1dd52948e43c4ca85ef27d487705009a36cc09f6cf7aa22` |
 | storygame/runtime/step4_cues.py | `ec61fac50ecdb0836a091675f37c5cd9f2feead4ac25f33e2e18ae9a7dcba85c` |
 | storygame/runtime/step4_m5.py | `c5d72d16d028ca6937214af6fa373dc9b9bb6dfae3679a5a5a3dd73ca5ddaa6a` |
@@ -246,3 +246,7 @@ Expected cost at $0.002 a call: **about $0.83**. The 400 requests / $0.90 you ac
 4. Pass numbers: accepted as proposed.
 5. Second visits in gate S: accepted.
 6. Build F1 and F2 (free): approved.
+
+## First smoke, 2026-12-02 (owner approved the smoke; 2 billed requests, about $0.0008)
+
+Llama request (first gate S line, lighthouse 1A): status 200, 2.7 s, pinned model and Worker revision, valid reply JSON. Jev request (first C row): status 200, 1.8 s, same Worker revision, valid answer. The Worker names the Jev model it ran **`jev-1.13.0`**, not `typesafe/jev` (that is the name the request asks for). The runner stopped on the mismatch as designed and wrote `smoke.json` with `ok: false`. With the owner's word (2026-12-02) the expected reply model in `step4_jev.py` is now `jev-1.13.0` (matches the version in `docs/jev-guard-rules.md`); nothing else changed. The first smoke's files are kept as `ledger-smoke-1.jsonl` and `smoke-1-failed.json` in the live folder and count toward the 480-request and $1.10 ceiling. The smoke is rerun once with the owner's word.

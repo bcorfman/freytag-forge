@@ -11,7 +11,7 @@ from typing import Any
 from storygame.runtime.jev import noul_yes
 from storygame.runtime.step4_runner import Transport, TransportReply
 
-JEV_MODEL = "typesafe/jev"
+JEV_MODEL = "jev-1.13.0"
 _USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64)"
 
 
