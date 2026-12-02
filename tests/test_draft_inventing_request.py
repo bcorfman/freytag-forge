@@ -237,3 +237,21 @@ def test_saved_state_comparison_ignores_set_order_but_not_membership():
         score_line(case, records=[], published="", calls=[], snapshots=snapshots, package=state.package).verdict
         == "pass"
     )
+
+
+def test_reply_format_says_clarify_is_always_present_and_names_the_exact_change_types():
+    from storygame.runtime.draft_request import _reply_format
+
+    common = {
+        "side": False,
+        "has_opportunities": False,
+        "has_people_room": False,
+        "has_places_room": False,
+        "offer_detour": False,
+        "protagonist": "Kristin",
+    }
+    with_state = _reply_format(has_state=True, **common)
+    without_state = _reply_format(has_state=False, **common)
+    assert with_state["clarify"].startswith("Always include this field. Use [] unless")
+    assert with_state["changes"]["op"] == "Each change has an op that is exactly one of: move, state, status."
+    assert without_state["changes"]["op"] == "Each change has an op that is exactly one of: move, status."
