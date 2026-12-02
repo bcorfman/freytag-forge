@@ -6,7 +6,6 @@ from pathlib import Path
 import pytest
 
 from factory.guard import LimitSleep
-from factory.outcome_contract import classify_run
 from factory.stations import probe
 from factory.stations.probe import (
     PROBE_RULES,
@@ -18,6 +17,7 @@ from factory.stations.probe import (
     summarize_arm,
 )
 from factory.tickets import Station, Ticket
+from storygame.runtime.outcome_contract import classify_run
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "tests/fixtures/factory/probe_turn_records.json"

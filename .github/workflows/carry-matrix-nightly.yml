@@ -20,7 +20,7 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
       - name: Run pairwise carry matrix
-        run: TMPDIR=/tmp uv run python -m factory.checks.carry_matrix --mode pairwise --json carry-matrix-pairwise.json
+        run: TMPDIR=/tmp uv run python -m storygame.runtime.carry_matrix --mode pairwise --json carry-matrix-pairwise.json
       - name: Upload pairwise carry matrix
         if: always()
         uses: actions/upload-artifact@v7

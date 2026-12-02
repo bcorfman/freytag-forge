@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from factory.draft_fake_model import FakeModel
-from factory.draft_scorer import score_line
 from storygame.runtime import draft_line
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_pending import resolve_draft_warning
+from storygame.runtime.draft_scorer import score_line
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore

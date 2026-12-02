@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from factory.contract_scene import build_contract_scene
-from factory.outcome_contract import classify_run
+from storygame.runtime.contract_scene import build_contract_scene
+from storygame.runtime.outcome_contract import classify_run
 from storygame.story_package.default_root import default_package_root
 from storygame.story_package.loader import load_story_package
 

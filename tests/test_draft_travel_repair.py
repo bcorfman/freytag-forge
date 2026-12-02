@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from factory.draft_fake_model import FakeModel
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_fallback import bearing_thing
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_repair import TRAVEL_LINES, repair_payload, travel_repair_lines

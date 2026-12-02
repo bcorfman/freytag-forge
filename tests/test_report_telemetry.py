@@ -4,10 +4,10 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from factory.contract_scene import build_contract_scene
-from factory.outcome_contract import classify_run
-from factory.report_telemetry import enrich_report, main
-from factory.turn_telemetry import pacing_effects_by_event
+from storygame.runtime.contract_scene import build_contract_scene
+from storygame.runtime.outcome_contract import classify_run
+from storygame.runtime.report_telemetry import enrich_report, main
+from storygame.runtime.turn_telemetry import pacing_effects_by_event
 from storygame.story_package.loader import load_story_package
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))

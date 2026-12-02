@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from factory.draft_fake_model import FakeModel
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_travel import ground_root, reachable_places
 from storygame.runtime.draft_turn import run_draft_line

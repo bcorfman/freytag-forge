@@ -5,7 +5,6 @@ from dataclasses import replace
 import pytest
 from pydantic import ValidationError
 
-from factory.outcome_contract import classify_run
 from storygame.runtime.draft_pacing import (
     SceneBaseline,
     is_charged,
@@ -16,6 +15,7 @@ from storygame.runtime.draft_pacing import (
     stall_count,
 )
 from storygame.runtime.draft_record import PieceRecord
+from storygame.runtime.outcome_contract import classify_run
 
 BASELINE = SceneBaseline(frozenset({"hero", "npc", "group", "place", "old"}), frozenset({"hero", "npc"}), "hero")
 
