@@ -13,6 +13,9 @@
     "Go into the parlour."
    ],
    "start_place": "parlour",
+   "active_event_ids": [
+    "SL-1A-A"
+   ],
    "samples": 2,
    "commands": [
     {
