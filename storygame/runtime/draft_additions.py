@@ -92,6 +92,15 @@ def invented_places_count(state: RuntimeState) -> int:
     )
 
 
+def _next_invention_serial(state: RuntimeState) -> int:
+    serials = [
+        int(fact.value)
+        for fact in state.facts.matching("invention_serial")
+        if fact.value is not None and fact.value.isdigit()
+    ]
+    return max(serials, default=0) + 1
+
+
 def _validate_basic(state: RuntimeState, additions: tuple[Addition, ...]) -> AppliedAdditions | None:
     seen_names: set[str] = set()
     people = invented_people_count(state)
@@ -292,6 +301,7 @@ def apply_additions(
         state.restore_snapshot(snapshot)
         return connection_refusal
     records = []
+    invention_serial = _next_invention_serial(state)
     for addition in additions:
         entity_id = ref_ids[addition.ref]
         kept_target = _target(state, addition, ref_ids, handles)
@@ -300,6 +310,8 @@ def apply_additions(
         points_to = kept_target if kept else None
         state.facts.assert_fact(Fact(predicate="invention_role", subject=entity_id, value=role))
         state.facts.assert_fact(Fact(predicate="invention_scene", subject=entity_id, value=state.current_scene_id))
+        state.facts.assert_fact(Fact(predicate="invention_serial", subject=entity_id, value=str(invention_serial)))
+        invention_serial += 1
         if addition.person is not None:
             state.facts.assert_fact(Fact(predicate="invention_part", subject=entity_id, value=addition.person.part))
             state.facts.assert_fact(
