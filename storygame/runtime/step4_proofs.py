@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from storygame.runtime.draft_additions import invented_people_count
 from storygame.runtime.draft_repair import MAX_LINE_CALLS
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.draft_types import DraftRequest
@@ -157,6 +158,48 @@ def _prepare_group(group: dict[str, Any], revisit_failures: list[dict[str, str]]
     return state
 
 
+def _prepare_people_full(
+    group: dict[str, Any], setup_failures: list[dict[str, Any]], *, case: str
+) -> RuntimeState | None:
+    state = _prepare_group(group, setup_failures)
+    if state is None:
+        return None
+
+    setup_lines = (
+        ("Greet someone at the kitchen door.", "the postman"),
+        ("Wave to someone by the sink.", "the neighbour"),
+    )
+    current_person = ""
+
+    def setup_model(request: DraftRequest) -> str:
+        if request.kind == "review":
+            return _review_reply()
+        person = current_person
+        addition = {
+            "ref": "new1",
+            "name": person,
+            "kind": "character",
+            "parent": request.payload["PLACES"]["here"]["name"],
+            "description": f"{person.capitalize()} is standing in the kitchen.",
+            "person": {"part": person, "motivation": "to greet the player"},
+            "role": "scenery",
+        }
+        return _reply(additions=[addition], prose=f"The player greets {person}.")
+
+    for line, person in setup_lines:
+        current_person = person
+        result = run_draft_line(state, line, setup_model)
+        if not _committed(result):
+            setup_failures.append(
+                {"case": case, "line": line, "stop": result.records[-1].stop if result.records else "no_record"}
+            )
+            return None
+    if invented_people_count(state) < 2:
+        setup_failures.append({"case": case, "line": "setup", "stop": "people_not_full"})
+        return None
+    return state
+
+
 def _addition(payload: dict[str, Any], command: dict[str, Any], dry: str) -> dict[str, Any] | None:
     here = payload["PLACES"]["here"]["name"]
     if dry == "plain":
@@ -200,6 +243,8 @@ def _fake_reply(proof: str, command: dict[str, Any], payload: dict[str, Any], re
     if proof == "gate_s":
         return _reply(about=command.get("about", []), relocates=command.get("relocates", []))
     if proof == "m3":
+        if command.get("setup") == "people_full":
+            return _reply(about=[])
         addition = _addition(payload, command, command["dry"])
         return _reply(about=[], additions=[] if addition is None else [addition])
     if proof == "m4":
@@ -329,6 +374,7 @@ def run_dry(cases_path: Path, out_dir: Path) -> dict[str, Any]:
     )
     measurements: dict[str, list[_LineMeasurement]] = {proof: [] for proof in PROOF_ORDER}
     dry_failures: list[dict[str, Any]] = []
+    setup_failures: list[dict[str, Any]] = []
     revisit_failures: list[dict[str, Any]] = []
     unusual: list[str] = []
     noted_unusual: set[str] = set()
@@ -345,10 +391,15 @@ def run_dry(cases_path: Path, out_dir: Path) -> dict[str, Any]:
         context.first_request = None
         context.transport_calls.clear()
         for command in commands:
+            command_state = state
+            if command.get("setup") == "people_full":
+                command_state = _prepare_people_full(group, setup_failures, case=command["id"])
+                if command_state is None:
+                    continue
             for sample in range(1, int(group["samples"]) + 1):
                 try:
                     measurement = _run_line(
-                        state,
+                        command_state,
                         command,
                         proof=proof,
                         case=command["id"],
@@ -425,6 +476,7 @@ def run_dry(cases_path: Path, out_dir: Path) -> dict[str, Any]:
         "max_calls_per_line_bound": MAX_LINE_CALLS,
         "calls_by_kind": calls_by_kind,
         "dry_failures": dry_failures,
+        "setup_failures": setup_failures,
         "revisit_failures": revisit_failures,
         "proofs": proof_metrics,
     }

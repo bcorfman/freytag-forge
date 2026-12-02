@@ -665,6 +665,7 @@
    },
    {
     "id": "M3-02",
+    "setup": "people_full",
     "text": "Call out to the neighbour next door.",
     "dry": "addition_person"
    },
@@ -690,6 +691,7 @@
    },
    {
     "id": "M3-07",
+    "setup": "people_full",
     "text": "Wave to the officer at the gate.",
     "dry": "addition_person"
    },
