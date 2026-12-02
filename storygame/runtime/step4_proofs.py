@@ -125,7 +125,7 @@ def _prepare_group(group: dict[str, Any], revisit_failures: list[dict[str, str]]
     package = load_story_package(root)
     if story == "lighthouse-keeper-discovery":
         state = RuntimeState.bootstrap(package)
-        state.active_event_ids.add("SL-1A-A")
+        state.active_event_ids.update(group.get("active_event_ids", ()))
     else:
         state = state_from_snapshot(package, load_entry_snapshot(root, group["scene"]), root)
 
