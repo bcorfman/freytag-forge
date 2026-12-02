@@ -183,9 +183,25 @@ def test_nested_records_and_collection_items_are_strict_and_extra_forbidden():
             "by": None,
             "route_remained": None,
             "choice": None,
-            "branch_objective_id": None,
         }
     )
+
+
+def test_warning_load_ignores_removed_branch_objective_id():
+    record = PieceRecord.model_validate(
+        base(
+            stop="warning",
+            outcome="noncommitted",
+            game_break={},
+            warning={
+                "sources": ["dependency"],
+                "threatened_ids": [],
+                "branch_objective_id": None,
+            },
+        )
+    )
+
+    assert not hasattr(record.warning, "branch_objective_id")
 
 
 def test_refusal_fields_are_a_strict_list_of_strings():
@@ -366,7 +382,6 @@ def test_classifier_view_is_plain_complete_and_does_not_mutate():
                     "by": None,
                     "route_remained": True,
                     "choice": "continue",
-                    "branch_objective_id": None,
                 },
             )
         ),
@@ -439,7 +454,6 @@ def test_classifier_view_covers_telemetry_and_interleaved_free_stops():
                     "by": "actor",
                     "route_remained": False,
                     "choice": "go_back",
-                    "branch_objective_id": "branch",
                 },
             )
         ),
