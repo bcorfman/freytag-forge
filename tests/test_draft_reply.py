@@ -288,7 +288,7 @@ def test_draft_rule_table(raw, code, field):
     "mutate, code, field",
     [
         (lambda x: x.update(extra=1), "unknown_field", "extra"),
-        (lambda x: x.update(answers_command=True), "bad_type", "answers_command"),
+        (lambda x: x.update(answers_command=1), "bad_type", "answers_command"),
         (lambda x: x.update(answers_command="maybe"), "bad_value", "answers_command"),
         (lambda x: x.update(discovery_met="maybe"), "bad_value", "discovery_met"),
         (
@@ -719,3 +719,18 @@ def test_e1_must_not_accept_unknown_review_conflict_field():
     with pytest.raises(ReplyRefused) as caught:
         parse_review_reply(encode(review), fact_handles=("f",))
     assert (caught.value.code, caught.value.field) == ("unknown_field", "conflicts.0.extra")
+
+
+def test_review_reply_reads_json_true_and_false_as_yes_and_no_but_nothing_else():
+    reply = {"answers_command": True, "changes_match": False, "discovery_met": True, "conflicts": []}
+    parsed = parse_review_reply(encode(reply), fact_handles=("f1",))
+    assert (parsed.answers_command, parsed.changes_match, parsed.discovery_met) == ("yes", "no", "yes")
+    for field, bad in (
+        ("answers_command", 1),
+        ("changes_match", "maybe"),
+        ("discovery_met", "true"),
+        ("answers_command", None),
+    ):
+        broken = {"answers_command": "yes", "changes_match": "yes", "discovery_met": None, "conflicts": [], field: bad}
+        with pytest.raises(ReplyRefused):
+            parse_review_reply(encode(broken), fact_handles=("f1",))

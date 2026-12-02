@@ -260,3 +260,9 @@ Llama request (first gate S line, lighthouse 1A): status 200, 2.7 s, pinned mode
 **Re-freeze (free):** all 192 gate S rows, 45 M6 rows and 18 M7 rows changed (the reply format is in every request); C is unchanged. New hashes in the table above. Free rehearsal after the reword: gate S 96 lines and 96 requests with all 16 groups passing, M3 33, M4 69, M8 18, M6 54, M7 24, C 18. Gate S is rerun from the start.
 
 Estimate before the rerun (to compare with the actual): gate S 96 to 144 requests, about $0.15 to $0.25 (about $0.0015 to $0.002 a request).
+
+## Gate S rerun 1 and the review-reply tolerance, 2026-12-02 (owner approved)
+
+**Rerun 1 after the reword** (8 requests, $0.004, mean 4.6 s, p90 13.9 s; time rule met): lighthouse 1A first visit, first-try valid **5 of 6** (passes), valid after repair **5 of 6** (fails). Both original slips were gone. The one failing line was "Look around the parlour", sample 1: the draft added a window (an area), which triggers a review call, and the review replied with JSON `true` where its format says the words yes or no (`"answers_command":true`). The review parser refused it as `bad_type`, so the review was unusable, twice. Files kept as `ledger-gate_s-2.jsonl`, `lines-gate_s-2.jsonl`, `report-gate_s-2.json`.
+
+**Owner choice: accept true and false as yes and no in the review reply** (engine side; no instruction wording changed and no story word). `parse_review_reply` reads JSON `true` as `yes` and `false` as `no` for `answers_command`, `changes_match` and `discovery_met`; every other value is still refused. No request payload changes, so no payload hash changes. Gate S is rerun from the start (estimate 96 to 144 requests, about $0.15 to $0.25; the lighthouse 1A is retried as part of it).
