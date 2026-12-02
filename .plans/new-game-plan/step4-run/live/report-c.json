@@ -1,0 +1,17 @@
+{
+  "earning_chosen": 6,
+  "earning_total": 9,
+  "estimated_usd": 0.00028425600000000004,
+  "lines": 18,
+  "near_miss_chosen": 0,
+  "near_miss_total": 9,
+  "passed": false,
+  "proof": "c",
+  "requests": 18,
+  "stopped": null,
+  "time_rule_met": true,
+  "transport_mean_s": 0.9929773866671086,
+  "transport_p90_s": 2.4819903040188365,
+  "wall_mean_s": 0.9933024678806154,
+  "wall_p90_s": 2.4822618329781108
+}
