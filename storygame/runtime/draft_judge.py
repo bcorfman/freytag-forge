@@ -355,7 +355,7 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
         review_payload(
             command=prepared.piece,
             draft=reply.prose,
-            delivery=delivery_text,
+            delivery=delivery_text or "",
             changes=parsed["changes"],
             discovery=(
                 next(item.earn_when for item in projection.reveal_universe if item.id == reveal_id)
