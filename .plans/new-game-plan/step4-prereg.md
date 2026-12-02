@@ -191,7 +191,7 @@ Built, still **no billed call and none approved**. All new code is in `storygame
 - `step4_live_cues.py`: M6 and M7 through the engine, with the near-miss scripted first replies kept free.
 - `step4_m4.py`: the M4 scorer (no scorer was frozen before; its rules are the table above, read mechanically).
 
-**Guards every live run has** (each has its own test): a non-empty approval file that names the proof (`smoke`, `gate_s`, `m3`, `m4`, `m8`, `m6`, `m7`, `c`, `m5_llama`, `m5_jev`); a passed smoke; later proofs refuse until gate S has run and, for M3 onward, refuse if gate S used more than 144 requests (the approved 1.5-per-line rule, checked once, after gate S ends); the first request of every typed line must equal its frozen payload byte for byte, else nothing is sent; a ceiling counted over every live ledger (480 requests, $1.10; Jev rows priced at input only); the Worker revision and model strings pinned to the smoke's (a drift is noticed on the reply and stops the next request); no rerun of a proof that already has ledger rows without `--rerun`; `--resume` skips lines already recorded; gate S stops at the first failing scene. Every line is timed wall-clock around the whole line and the report carries the mean and 90th percentile (time rule: mean at most 10 s). Payload hashes the drivers check are in `step4-run/frozen-sha256.json`.
+**Guards every live run has** (each has its own test): a non-empty approval file that names the proof (`smoke`, `gate_s`, `m3`, `m4`, `m8`, `m6`, `m7`, `c`, `m5_llama`, `m5_jev`); a passed smoke; later proofs refuse until gate S has run, was stopped only by a failing scene or not at all (not by the ceiling, a worker drift or the frozen-request guard), and used at most 1.5 requests per line it ran (the approved rule, checked once, after gate S ends; 144 is that rule for a full 96 lines); the first request of every typed line must equal its frozen payload byte for byte, else nothing is sent; a ceiling counted over every live ledger (480 requests, $1.10; Jev rows priced at input only); the Worker revision and model strings pinned to the smoke's (a drift is noticed on the reply and stops the next request); no rerun of a proof that already has ledger rows without `--rerun`; `--resume` skips lines already recorded; gate S stops at the first failing scene. Every line is timed wall-clock around the whole line and the report carries the mean and 90th percentile (time rule: mean at most 10 s). The payload files' hashes are in `step4-run/frozen-sha256.json`, and every command line checks the file it is about to use against it before anything is sent (M5's request file gets its entry after it is built).
 
 **Free rehearsal** (every frozen line through the real drivers, fake replies): gate S 96 lines and 96 requests, M3 30 lines and 33 requests, M4 48 and 69, M8 18 and 18, M6 45 and 54, M7 18 and 24, C 18 and 18 (passes with the fake answers). Every first request matched its frozen payload. The M4 scorer read 18 of 18 on the fake lines.
 
@@ -200,14 +200,14 @@ Built, still **no billed call and none approved**. All new code is in `storygame
 2. Gate S order: `cases.json` lists the lighthouse copy's 1A before the continuity 1A; this section's earlier text says 1A first. The driver follows `cases.json`.
 3. Fixed before freeze: line records were saved as text, not fields; a failed request was counted as worker drift; the M6 role groups' fake replies named a thing the command itself named, which the engine refuses, so the frozen role payloads were a repair request, not the first request. The three fake names changed (`cases-m6.json`) and `dry/m6/payloads.jsonl` was regenerated: only the 9 role rows changed; no command text changed. Their new hashes are in the table above.
 
-**Frozen at code commit `a1d60ed0`** (SHA-256, repository root; the prereg and plan edits after it do not touch these files):
+**Frozen at code commit `92fe063a`** (SHA-256, repository root; the prereg and plan edits after it do not touch these files):
 
 | File | SHA-256 |
 |---|---|
-| storygame/runtime/step4_live.py | `4bc9191d292b358a56c737927f05c49846499798ffd0b286a8773bea8afb5856` |
-| storygame/runtime/step4_replay.py | `f4bb0474e02e13fe59b320e49897cd48565c29adfc369ce97183af40e904653d` |
+| storygame/runtime/step4_live.py | `ba008f3f87e1a86d030c39ed2ec1729c3bd09bc56b5300eab94a3bec97eced8d` |
+| storygame/runtime/step4_replay.py | `69a1ab637a0710c91e23af98f0a2e95ca60f44cc8f30b3108e627a7c505bdadc` |
 | storygame/runtime/step4_m4.py | `517a94e8734bc2505da4fca3bad46b0dd66b5b2b2a44e5c6ca0110cf5544a938` |
-| storygame/runtime/step4_live_cues.py | `9f0f68631f3ec1c423e43ccc5149fdde44873c15f1b0eace14dbae6440ead3bb` |
+| storygame/runtime/step4_live_cues.py | `3fc3ab3662ae933719d8e002b407aaa85ba4c696cc38a91598aae75ca13b475d` |
 | step4-run/frozen-sha256.json | `96d37c842a7eb9a70c9dbd7c794961e1c97bc17597c96afe3aa037832324c45d` |
 
 **Before the first paid call:** an approval file naming `smoke` and the owner's word; M5's request hash recorded here after M3 and M4 have run and the sheet is built.
