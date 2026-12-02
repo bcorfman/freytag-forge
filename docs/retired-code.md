@@ -34,6 +34,10 @@ branch that a row names, and merge it with a merge commit so the commits survive
 | The `opening_not_built` stopgap, its test and its test case, replaced by engine openings | `storygame/runtime/draft_changes.py`, `tests/test_draft_turn.py` | `dff3a305` | yes, in `main` since PR #849 |
 | The manifest for round 28: the clarification stop | `scripts/ringer/draft-turn/` | `fa9596e1` | yes; in `main` once PR #850 is merged |
 | The `clarification_not_built` stopgap and its test case, replaced by the clarification stop | `storygame/runtime/draft_turn.py`, `tests/test_draft_turn.py` | `fa9596e1` | yes; in `main` once PR #850 is merged |
+| Automated ticket-driven repair pipeline: stations, line, tickets, guard, spend ledger, judges and qualification runner; its in-use parts moved to `storygame/runtime/` before deletion | `factory/` | `4804818ff3fe5bb07bb04b306e17e005827bb5d8` | yes, in main |
+| The 39 factory test files and their fixtures | `tests/test_factory_*.py`, `tests/test_final_report.py`, `tests/fixtures/factory/`, `tests/fixtures/factory_contracts/`, `tests/fixtures/final_report/` | `4804818ff3fe5bb07bb04b306e17e005827bb5d8` | yes, in main |
+| Old Ringer build manifests for the dark factory and 1A stuck work | `scripts/ringer/dark-factory/`, `scripts/ringer/1a-stuck/` | `4804818ff3fe5bb07bb04b306e17e005827bb5d8` | yes, in main |
+| The two dark factory plan documents: the original dark factory plan and the diagnostic qualification plan | `.plans/Continuity Initiative dark factory plan.md`, `.plans/dark-factory-diagnostic-qualification-plan.md` | `4804818ff3fe5bb07bb04b306e17e005827bb5d8` | yes, in main |
 
 Ringer's hidden checks and build inputs live outside git in `~/dev/ringer-work/draft-turn-bridge/`.
 They cannot be recovered from GitHub.
