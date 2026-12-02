@@ -112,7 +112,38 @@ def test_scripted_first_is_free_and_report_is_written(tmp_path):
     assert report["lines"] == 1
     assert len(calls) == len((live / "ledger-m6.jsonl").read_text().splitlines())
     assert json.loads((live / "report-m6.json").read_text())["proof"] == "m6"
+    assert "no_draft_request" not in json.loads((live / "lines-m6.jsonl").read_text())
     assert group["scripted_first"]
+
+
+def test_unusable_review_records_no_draft_request_and_continues(tmp_path):
+    case, payloads, live, approval, _ = _fixture(tmp_path)
+    cases = json.loads(case.read_text())
+    cases["groups"][0]["samples"] = 2
+    case.write_text(json.dumps(cases))
+
+    def unusable_review_factory(context):
+        def transport(system, user, max_tokens):
+            raw = (
+                "{}"
+                if context.request and context.request.kind == "review"
+                else _final_reply(context.request, context.group)
+            )
+            return TransportReply(200, "rev-1", PINNED_MODEL, raw, None)
+
+        return transport
+
+    report = run_cue_proof(
+        "m6",
+        cases_path=case,
+        payloads_path=payloads,
+        live_dir=live,
+        transport_factory=unusable_review_factory,
+        approval_path=approval,
+    )
+    rows = [json.loads(line) for line in (live / "lines-m6.jsonl").read_text().splitlines()]
+    assert report["lines"] == 2
+    assert [row["no_draft_request"] for row in rows] == [True, True]
 
 
 def test_frozen_guard_sends_nothing(tmp_path):

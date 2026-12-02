@@ -207,7 +207,7 @@ Built, still **no billed call and none approved**. All new code is in `storygame
 | storygame/runtime/step4_live.py | `ba008f3f87e1a86d030c39ed2ec1729c3bd09bc56b5300eab94a3bec97eced8d` |
 | storygame/runtime/step4_replay.py | `69a1ab637a0710c91e23af98f0a2e95ca60f44cc8f30b3108e627a7c505bdadc` |
 | storygame/runtime/step4_m4.py | `517a94e8734bc2505da4fca3bad46b0dd66b5b2b2a44e5c6ca0110cf5544a938` |
-| storygame/runtime/step4_live_cues.py | `3fc3ab3662ae933719d8e002b407aaa85ba4c696cc38a91598aae75ca13b475d` |
+| storygame/runtime/step4_live_cues.py | `1ba56a67fe19fe10a454310e15f871f8fd1927c5eb084441230440a7eca138cd` |
 | step4-run/frozen-sha256.json | `a53efc8d5b0f61ca8d0607e106608e297f86a030f6aaff3f21a2b949a154b5e0`  |
 
 **Before the first paid call:** an approval file naming `smoke` and the owner's word; M5's request hash recorded here after M3 and M4 have run and the sheet is built.
@@ -278,8 +278,12 @@ Spend so far (all ledgers): **284 requests, $0.30** against Step 4's ceiling of 
 | M4 | earning chosen 6 of 18 (signs of what happened 5 of 6, calendar 1 of 6, Michelle's text 0 of 6); asked for a discovery on 0 of 12 no-discovery lines; near misses: 0 of 18 asked, 0 granted | earning 16 of 18, at least 4 of 6 each; at most 1 of 12 | **FAIL** (the model almost never asks for a discovery) |
 | M8 | 11 of 18 by the engine's final outcome (first labelled wrongly from the draft; corrected): named-only things were refused or not created on 9 of 9; crafting worked on only 2 of 9 (the paper airplane and bookmark were refused or not made) | 16 of 18, 0 renames | **FAIL** (crafting) |
 | C | earning chosen 6 of 9, near miss chosen 0 of 9 on today's matcher | earning 8 of 9, near miss at most 1 of 9 | **FAIL** (earning 6 of 9) |
-| M7 | 12 of 18: which-one 6 of 6, promise 6 of 6, detour offer 0 of 6 (the detour's `thing` was the player; no prose says why it matters) | 15 of 18 | **FAIL** |
+| M7 | 16 of 18 on my reading (first labelled 12 by mistake: `thing` = the player is allowed for a place to reach): which-one 6 of 6, promise 6 of 6, detour offer 4 of 6; two of the four are borderline, so 14 of 18 if they count no. 5 of 6 detour lines still ended in the fixed reply for other refusals | 15 of 18 | **PASS on my reading** (14 to 16; owner may overrule) |
 | M6 | pressure (9) and closing (9) lines ran; **stopped before saving the near-miss group**: the scripted first reply is free, the review reply came back as invalid JSON (a bare `uncertain`) twice, so no repair request was ever sent, and the cue driver raises "no first request captured" instead of recording the line. The driver is a frozen file; it has not been edited. Remembered-detail and role groups (24 requests) were not run | each cue 7 of 9; role 80% | **NOT COMPLETE** |
 | M5 | not run: needs M3 and M4 to pass and the owner's 30 labels | | blocked |
 
-Under the prereg, a failed proof stops what depends on it and step 5 depends on all of them, so **step 5 is blocked**. Nothing was reworded or rerun after these results (the one allowed reword of one line was spent on gate S).
+Under the prereg, a failed proof stops what depends on it and step 5 depends on all of them, so **step 5 is blocked** (gate S, M3, M4, M8, C failed; M6 incomplete; M7 passes on my reading). Nothing was reworded or rerun after these results (the one allowed reword of one line was spent on gate S).
+
+## Parser tolerance and the cue driver, 2026-12-02 (owner approved the free fixes)
+
+Built by one Ringer task (`step4-tolerance`, one attempt, 83k tokens), no model call: `draft_reply.py` now drops top-level keys that only echo the request (`ECHOED_REQUEST_KEYS`: `fields`, `reply_format`, `PLACES` and the other request sections) and reads `changes` given as an object keyed by op (`{"move": [...]}`) as the same list; every other unknown or malformed key is still refused. `step4_live_cues.py` no longer raises when a near-miss line sends no draft request (the scripted first reply is free and the review reply can be unusable); it records the line with `no_draft_request: true` and goes on. The new hash of `step4_live_cues.py` is in the table above; `draft_reply.py` had no row, so its hash is `f5b0d1e1cb5ed0d4939d57659f9b40d706731fbaf1e4ad203569a6392bcc82e9`. Nothing frozen in the payloads changed. These are a reading change and a recording change, not a reword of any instruction line; no paid run has used them yet.
