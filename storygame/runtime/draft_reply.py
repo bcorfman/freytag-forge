@@ -172,6 +172,15 @@ def _enum(value: Any, field: str, choices: set[str]) -> str:
     return value
 
 
+def _yes_no(value: Any, field: str, choices: set[str]) -> str:
+    """Read JSON true and false as the words yes and no; anything else must be one of the choices."""
+    if value is True:
+        return "yes"
+    if value is False:
+        return "no"
+    return _enum(value, field, choices)
+
+
 def _attempt(value: Any) -> Attempt:
     obj = _object(value, "attempt")
     _keys(obj, {"about", "relocates"}, "attempt")
@@ -354,12 +363,12 @@ def parse_review_reply(raw: str, *, fact_handles: Collection[str] = ()) -> Revie
     required = {"answers_command", "changes_match", "discovery_met", "conflicts"}
     _keys(obj, required, "")
     _required(obj, required, "")
-    answers = _enum(obj["answers_command"], "answers_command", {"yes", "no"})
-    changes_match = _enum(obj["changes_match"], "changes_match", {"yes", "no"})
+    answers = _yes_no(obj["answers_command"], "answers_command", {"yes", "no"})
+    changes_match = _yes_no(obj["changes_match"], "changes_match", {"yes", "no"})
     discovery_met = (
         None
         if obj["discovery_met"] is None
-        else _enum(obj["discovery_met"], "discovery_met", {"yes", "no", "uncertain"})
+        else _yes_no(obj["discovery_met"], "discovery_met", {"yes", "no", "uncertain"})
     )
     conflicts_value = _list(obj["conflicts"], "conflicts")
     conflicts = []
