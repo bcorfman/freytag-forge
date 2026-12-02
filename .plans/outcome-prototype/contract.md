@@ -276,7 +276,7 @@ from the table above; turn count before and after; facts before and after (or th
 requirement reasons; calls and tokens including retries. Unusable replies and repairs stay in the
 record and in every denominator.
 
-The record is a superset of what `factory/outcome_contract.classify_run` reads, including `text`,
+The record is a superset of what `storygame/runtime/outcome_contract.classify_run` reads, including `text`,
 `ending_latched` and `matched_candidate`. The classifier treats a repeated turn number as bad data, so it
 is given its own view of the records: counted pieces, warnings and piece failures (marked `rejected`),
 numbered 1, 2, 3 in order. Pieces stopped by clarification, the fixed reply, an infrastructure failure

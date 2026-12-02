@@ -6,7 +6,6 @@ from pathlib import Path
 
 import pytest
 
-from factory.checks.carry_matrix import CarryReport, StuckCell
 from factory.checks.gap_delta import DEFAULT_ROOT, all_anchors, save_baseline, snapshot
 from factory.checks.world_need import check_needs, tickets_for
 from factory.line import FactoryLine
@@ -16,6 +15,7 @@ from factory.stations import free_gates as free_gates_module
 from factory.stations.free_gates import free_gates_handler
 from factory.stations.world_need import world_need_handler
 from factory.tickets import Station, Ticket, TicketQueue
+from storygame.runtime.carry_matrix import CarryReport, StuckCell
 from storygame.story_package.loader import load_story_package
 
 ROOT = Path(__file__).resolve().parents[1]

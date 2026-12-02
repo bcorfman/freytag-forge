@@ -3,8 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from factory.draft_fake_model import FakeModel
-from factory.draft_scorer import score_line
+from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_scorer import score_line
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState

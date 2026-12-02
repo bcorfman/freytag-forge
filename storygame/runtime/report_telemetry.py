@@ -8,8 +8,8 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
-from factory.contract_scene import build_contract_scene
-from factory.turn_telemetry import build_turn_telemetry, pacing_effects_by_event
+from storygame.runtime.contract_scene import build_contract_scene
+from storygame.runtime.turn_telemetry import build_turn_telemetry, pacing_effects_by_event
 
 
 def _ids(value: Any) -> list[str] | None:

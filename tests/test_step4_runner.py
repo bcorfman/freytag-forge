@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from factory.step4_runner import (
+from storygame.runtime.draft_types import DraftRequest, DraftTransportError
+from storygame.runtime.step4_runner import (
     RunnerTransportError,
     Step4Runner,
     StopRun,
@@ -14,7 +15,6 @@ from factory.step4_runner import (
     estimate_usd,
     live_transport,
 )
-from storygame.runtime.draft_types import DraftRequest, DraftTransportError
 
 MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 

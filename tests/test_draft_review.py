@@ -3,12 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from factory.draft_fake_model import FakeModel
-from factory.draft_scorer import score_line
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_near_miss import near_miss_entity, near_miss_lines
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_request import offered_opportunities
 from storygame.runtime.draft_review import review_instruction_lines
+from storygame.runtime.draft_scorer import score_line
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector

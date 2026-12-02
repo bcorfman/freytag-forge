@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from factory.stations.wiring import beat_position_error
+from storygame.runtime.beat_position import beat_position_error
 from storygame.story_cli import main
 from storygame.story_source import check_source_tree
 from storygame.story_source.compiler import compile_source_tree

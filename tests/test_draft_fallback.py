@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from factory.draft_scorer import score_line
 from storygame.runtime.draft_fallback import bearing_thing
 from storygame.runtime.draft_record import PieceRecord
+from storygame.runtime.draft_scorer import score_line
 from storygame.runtime.draft_turn import run_draft_line
 from tests.test_draft_turn import reply, state_for
 

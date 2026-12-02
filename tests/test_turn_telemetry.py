@@ -3,12 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from factory.contract_scene import build_contract_scene
-from factory.outcome_contract import classify_run
-from factory.turn_telemetry import build_turn_telemetry, pacing_effects_by_event
+from storygame.runtime.contract_scene import build_contract_scene
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.outcome_contract import classify_run
 from storygame.runtime.pacing_replay import replay_pacing
 from storygame.runtime.state import RuntimeState
+from storygame.runtime.turn_telemetry import build_turn_telemetry, pacing_effects_by_event
 from storygame.story_package.loader import load_story_package
 
 PACKAGE_ROOT = Path(__file__).parents[1] / "data/stories/continuity-initiative"

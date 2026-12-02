@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from factory.draft_fake_model import FakeModel
 from storygame.runtime.draft_cues import CUE_LINES, PHASE_BOUNDS, choose_cue, cue_lines
+from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_turn import run_draft_line
 from tests.test_draft_turn import reply, state_for
