@@ -1,4 +1,4 @@
-# E14 finish and the way-on decision
+# E14 finish and the play-on decision
 
 Part of [the new game plan](../new-game-plan.md).
 
@@ -66,13 +66,14 @@ or sets `made_from` to something real and unrelated. The check is on words, not 
 run can show how often that happens. Not built: letting an honest reply say "no blank card" (the word
 lock refuses it); the player sees the engine's plain failure message instead.
 
-## Decision: offer a way on
+## Decision: play on with no goal
 
-Owner, 2026-12-01: when the planned story is lost, **offer a way on** (a closing scene or another
-detour). This replaces the default in the [E13 rulings](../outcome-prototype/contract.md#e13-rulings)
-that play goes on with no set goal. Not designed or built; due before step 5. Checked with fake replies:
-after the memory card was destroyed in 1A and the player continued, 80 more turns never left 1A and
-never ended the story.
+Owner, 2026-12-01, in two steps. First: when the planned story is lost, offer a way on (a closing
+scene or another detour). Then, after being told what that meant: **no.** The player was already
+warned that the move breaks the story, so play simply goes on with no set goal. This is the default
+in the [E13 rulings](../outcome-prototype/contract.md#e13-rulings), unchanged; nothing to build.
+Checked with fake replies: after the memory card was destroyed in 1A and the player continued, 80
+more turns never left 1A and never ended the story. That is accepted.
 
 ## Request trim: closed with no change
 
