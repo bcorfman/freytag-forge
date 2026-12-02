@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -31,6 +32,7 @@ def _fixture(tmp_path: Path, cue: str = "near_miss"):
     (live_dir / "smoke.json").write_text(json.dumps({"ok": True, "revision": "rev-1", "llama_model": PINNED_MODEL}))
     (live_dir / "report-gate_s.json").write_text("{}")
     (live_dir / "ledger-gate_s.jsonl").write_text("")
+    (live_dir / "lines-gate_s.jsonl").write_text(json.dumps({}) + "\n")
     approval = tmp_path / "approval"
     approval.write_text("m6")
     return case_path, payload_path, live_dir, approval, group
@@ -115,20 +117,22 @@ def test_scripted_first_is_free_and_report_is_written(tmp_path):
 
 def test_frozen_guard_sends_nothing(tmp_path):
     case, payloads, live, approval, _ = _fixture(tmp_path, cue="pressure")
+    expected = hashlib.sha256(payloads.read_bytes()).hexdigest()
     row = json.loads(payloads.read_text())
     row["user"] += " changed"
     payloads.write_text(json.dumps(row) + "\n")
     calls = []
-    report = run_cue_proof(
-        "m6",
-        cases_path=case,
-        payloads_path=payloads,
-        live_dir=live,
-        transport_factory=_factory(calls),
-        approval_path=approval,
-    )
+    with pytest.raises(RefusedToStart, match="frozen"):
+        run_cue_proof(
+            "m6",
+            cases_path=case,
+            payloads_path=payloads,
+            live_dir=live,
+            transport_factory=_factory(calls),
+            approval_path=approval,
+            expected_sha256=expected,
+        )
     assert calls == []
-    assert "frozen payload" in report["stopped"]
     assert not (live / "ledger-m6.jsonl").exists()
 
 

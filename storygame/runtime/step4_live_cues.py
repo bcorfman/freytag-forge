@@ -26,7 +26,9 @@ from storygame.runtime.step4_live import (
     _row_cost,
     _rows,
     check_approval,
-    gate_s_allows_next,
+    check_frozen_hash,
+    frozen_hash_for,
+    gate_s_refusal,
     load_frozen,
     remaining,
 )
@@ -107,10 +109,13 @@ def run_cue_proof(
     clock: Callable[[], float] = time.monotonic,
     rerun: bool = False,
     resume: bool = False,
+    expected_sha256: str | None = None,
 ) -> dict:
     if proof not in {"m6", "m7"}:
         raise ValueError("cue proof must be m6 or m7")
     check_approval(approval_path, proof)
+    if expected_sha256 is not None:
+        check_frozen_hash(payloads_path, expected_sha256)
     smoke_path = live_dir / "smoke.json"
     try:
         smoke = json.loads(smoke_path.read_text(encoding="utf-8")) if smoke_path.is_file() else {}
@@ -118,8 +123,9 @@ def run_cue_proof(
         raise RefusedToStart(f"smoke could not be read: {error}") from error
     if not isinstance(smoke, dict) or smoke.get("ok") is not True:
         raise RefusedToStart("smoke has not passed")
-    if not gate_s_allows_next(live_dir):
-        raise RefusedToStart("gate S has not been run; stop and report")
+    refusal = gate_s_refusal(live_dir)
+    if refusal is not None:
+        raise RefusedToStart(refusal)
 
     ledger_path = live_dir / f"ledger-{proof}.jsonl"
     line_path = live_dir / f"lines-{proof}.jsonl"
@@ -251,9 +257,13 @@ def main() -> None:
     run.add_argument("--live-dir", type=Path, default=base / "live")
     run.add_argument("--rerun", action="store_true")
     run.add_argument("--resume", action="store_true")
+    run.add_argument("--frozen-json", type=Path, default=base / "frozen-sha256.json")
     args = parser.parse_args()
     try:
         check_approval(args.approval, args.proof)
+        payloads_path = base / f"dry/{args.proof}/payloads.jsonl"
+        expected_sha256 = frozen_hash_for(payloads_path, args.frozen_json)
+        check_frozen_hash(payloads_path, expected_sha256)
         url = os.environ.get("CLOUDFLARE_WORKER_URL")
         token = os.environ.get("CLOUDFLARE_WORKER_TOKEN", "")
         if not url:
@@ -266,6 +276,7 @@ def main() -> None:
             live_dir=args.live_dir,
             transport_factory=lambda _context: transport,
             approval_path=args.approval,
+            expected_sha256=expected_sha256,
             rerun=args.rerun,
             resume=args.resume,
         )

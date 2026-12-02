@@ -8,6 +8,7 @@ import pytest
 from storygame.runtime.step4_jev import JEV_MODEL
 from storygame.runtime.step4_live import (
     GATE_S_REQUEST_LIMIT,
+    GATE_S_REQUESTS_PER_LINE,
     RefusedToStart,
     check_approval,
     gate_s_allows_next,
@@ -55,6 +56,10 @@ def test_gate_limit_requires_report_and_keeps_the_boundary(tmp_path: Path) -> No
     (live / "report-gate_s.json").write_text("{}", encoding="utf-8")
     rows = [{"estimated_usd": 0.0}] * GATE_S_REQUEST_LIMIT
     (live / "ledger-gate_s.jsonl").write_text("\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8")
+    (live / "lines-gate_s.jsonl").write_text(
+        "\n".join(json.dumps({}) for _ in range(int(GATE_S_REQUEST_LIMIT / GATE_S_REQUESTS_PER_LINE))) + "\n",
+        encoding="utf-8",
+    )
     assert gate_s_allows_next(live)
     with (live / "ledger-gate_s.jsonl").open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(rows[0]) + "\n")

@@ -36,6 +36,7 @@ def _base(tmp_path: Path, *, smoke: dict | None = None) -> tuple[Path, Path]:
     )
     _write(live / "report-gate_s.json", {"ok": True})
     _jsonl(live / "ledger-gate_s.jsonl", [{"proof": "gate_s", "model": PINNED_MODEL}])
+    _jsonl(live / "lines-gate_s.jsonl", [{"proof": "gate_s"}])
     approval = tmp_path / "approval.txt"
     approval.write_text("c m5_llama m5_jev\n", encoding="utf-8")
     return live, approval
