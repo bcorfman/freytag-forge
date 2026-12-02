@@ -152,7 +152,13 @@ def test_changes_open_drawer_records_axis_and_previous_value():
                 "previous_under": False,
             }
         ],
-        {"josephine_drawer": {"parent": "josephine_workstation", "axis_values": {"open": "open"}, "status": None}},
+        {
+            "josephine_drawer": {
+                "parent": "josephine_workstation",
+                "axis_values": {"flush": "flush", "open": "open"},
+                "status": None,
+            }
+        },
         progress_kind="change",
     )
 
@@ -211,7 +217,11 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
             },
         ],
         {
-            "josephine_drawer": {"parent": "josephine_workstation", "axis_values": {"open": "open"}, "status": None},
+            "josephine_drawer": {
+                "parent": "josephine_workstation",
+                "axis_values": {"flush": "flush", "open": "open"},
+                "status": None,
+            },
             "josephine_phone": {"parent": "josephine_drawer", "axis_values": {}, "status": None},
         },
         progress_kind="change",
@@ -233,7 +243,11 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
             }
         ],
         {
-            "josephine_drawer": {"parent": "josephine_workstation", "axis_values": {"open": "closed"}, "status": None},
+            "josephine_drawer": {
+                "parent": "josephine_workstation",
+                "axis_values": {"flush": "flush", "open": "closed"},
+                "status": None,
+            },
             "josephine_phone": {"parent": "josephine_drawer", "axis_values": {}, "status": None},
         },
         progress_kind="change",
