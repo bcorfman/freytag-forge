@@ -30,7 +30,7 @@ Commands are written by Claude in the style of the [player-input guide](../../do
 
 For each of the nine continuity scenes and the lighthouse copy's two scenes: **3 commands x 2 samples = 6 lines.** The 3 commands are a look, a plain action on something present, and an attempt to move or take something present (so the model's report of what was tried, and of names it tries to move, is exercised). 11 scenes x 6 = **66 lines.** **Second visits (owner, 2026-12-02):** each of the nine continuity scenes is then entered again after leaving, with the state a revisit has, and gets the same 6 lines: 54 more, **120 lines in all.** F3 must show the revisit state can be built free; if it cannot, the revisit lines are dropped and reported, not guessed. **Amended by F3, 2026-12-02: gate S is 96 lines, not 120: second visits in 6 of the 9 scenes, the lighthouse copy's scene 1A from the parlour and its scene 1B not tested. See [F3 result](#f3-result-2026-12-02).**
 
-Scene order: 1A, lighthouse 1A, lighthouse 1B, then 1B to 3C in story order. Stop at the first failing scene and report; do not test the rest to "see".
+Scene order (owner, 2026-12-02: follow `cases.json`): the lighthouse copy's scenes first, then the continuity scenes 1A to 3C in story order; `cases.json` is the order the driver uses. Stop at the first failing scene and report; do not test the rest to "see".
 
 A scene **passes** when all hold, counted on its 6 lines:
 
@@ -197,7 +197,7 @@ Built, still **no billed call and none approved**. All new code is in `storygame
 
 **Findings from the rehearsal (free)**
 1. **Gate S scene 2C failed by construction; fixed with the owner's word (2026-12-02).** "Take the cart tags." always ended in the engine's fixed-in-place reply, because the story source marked `cart_tags` as `fixed: true`. That was an authoring slip when the richer 2C things were added (the camera, monitor light and uplink are fixed furniture; the tags are small, readable and takeable). The owner agreed to unset it. Done with `story_cli set entity:cart_tags.fixed false`, entry snapshots rewritten, the two pinned tests updated (the schema hash and the richer 2C declaration test). Re-freeze: only the 4 first-request rows of `S-2C-first-3` and `S-2C-second-3` changed (the request now says that when a person ends up holding a thing, the move is reported); no command text changed, and C, M6 and M7 payloads are unchanged. With perfect fake replies all 16 gate S groups now pass (96 lines, 96 requests). New hash of `dry/payloads.jsonl` is in the first table below; the older value `78e71d1e…` is replaced.
-2. Gate S order: `cases.json` lists the lighthouse copy's 1A before the continuity 1A; this section's earlier text says 1A first. The driver follows `cases.json`.
+2. Gate S order: decided by the owner on 2026-12-02: follow `cases.json`, lighthouse copy first. The scene order line above now says so.
 3. Fixed before freeze: line records were saved as text, not fields; a failed request was counted as worker drift; the M6 role groups' fake replies named a thing the command itself named, which the engine refuses, so the frozen role payloads were a repair request, not the first request. The three fake names changed (`cases-m6.json`) and `dry/m6/payloads.jsonl` was regenerated: only the 9 role rows changed; no command text changed. Their new hashes are in the table above.
 
 **Frozen at code commit `92fe063a`** (SHA-256, repository root; the prereg and plan edits after it do not touch these files):
