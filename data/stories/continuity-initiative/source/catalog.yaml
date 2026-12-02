@@ -218,6 +218,9 @@ items:
     - binder clips
     - stapler
     - spare batteries
+    axes:
+    - flush: []
+      gapped: []
   back_door:
     name: back door
     fixed: true

@@ -48,6 +48,8 @@ GOLDENS = json.loads((ROOT / "tests/fixtures/place_feed/baseline_prompts.json").
 REMOVED_1A_AMBIENT = (
     " A drawer on Josephine's workstation has Claire's initials, CJD, newly carved into it. Claire did not carve them."
 )
+OLD_DRAWER_STATE = "- drawer. Place: in Josephine's workstation. State: closed. It can be: open."
+DRAWER_STATE = f"{OLD_DRAWER_STATE} State: flush. It can be: gapped."
 
 
 class _Response:
@@ -147,7 +149,8 @@ def test_in_scene_prompts_are_byte_identical_to_baselines(
     prompt = _turn_prompt(monkeypatch, _state_at(place), command)
     expected = GOLDENS[label]["requests"][0]
     assert prompt["system"] == expected["system"]
-    assert prompt["user"] == expected["user"].replace(REMOVED_1A_AMBIENT, "")
+    expected_user = expected["user"].replace(REMOVED_1A_AMBIENT, "").replace(OLD_DRAWER_STATE, DRAWER_STATE)
+    assert prompt["user"] == expected_user
 
 
 @pytest.mark.parametrize(("label", "scene_id"), (("1b_entry_opening", "1B"),))

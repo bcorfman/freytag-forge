@@ -224,6 +224,7 @@
     "tests/test_drain_scene_state_payload.py": 0.08,
     "tests/test_drawer_avoidance_repro.py": 0.01,
     "tests/test_drawer_gap_nudge.py": 0.84,
+    "tests/test_drawer_state.py": 1.90,
     "tests/test_early_1a_photo_sentences.py": 0.26,
     "tests/test_embellishments_capture.py": 1.57,
     "tests/test_enforce_drain_report.py": 0.14,
