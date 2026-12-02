@@ -80,3 +80,83 @@ def test_scene_score_reports_incomplete_group() -> None:
     assert not score["passed"]
     assert score["lines"] == 1
     assert any("incomplete" in reason for reason in score["reasons"])
+
+
+def test_one_failed_request_does_not_count_as_worker_drift(tmp_path: Path) -> None:
+    from storygame.runtime.step4_live import run_proof
+    from storygame.runtime.step4_proofs import PINNED_MODEL, _fake_reply
+    from storygame.runtime.step4_runner import TransportReply
+
+    cases = json.loads((RUN_ROOT / "cases.json").read_text(encoding="utf-8"))
+    cases["gate_s"] = cases["gate_s"][:1]
+    cases_path = tmp_path / "cases.json"
+    cases_path.write_text(json.dumps(cases), encoding="utf-8")
+    live = tmp_path / "live"
+    live.mkdir()
+    (live / "smoke.json").write_text(
+        json.dumps({"ok": True, "revision": "rev-A", "llama_model": PINNED_MODEL}), encoding="utf-8"
+    )
+    approval = tmp_path / "approval.txt"
+    approval.write_text("gate_s", encoding="utf-8")
+    calls: list[int] = []
+
+    def factory(context):
+        def transport(system: str, user: str, max_tokens: int) -> TransportReply:
+            calls.append(1)
+            if len(calls) == 1:
+                return TransportReply(503, "rev-A", None, None, "HTTP status 503")
+            reply = _fake_reply(context.proof, context.command, json.loads(user), context.request)
+            return TransportReply(200, "rev-A", PINNED_MODEL, reply, None)
+
+        return transport
+
+    report = run_proof(
+        "gate_s",
+        cases_path=cases_path,
+        payloads_path=RUN_ROOT / "dry/payloads.jsonl",
+        live_dir=live,
+        transport_factory=factory,
+        approval_path=approval,
+    )
+    assert report["stopped"] is None or "revision" not in report["stopped"]
+    assert len(calls) > 1
+
+
+def test_line_records_are_saved_as_plain_dicts(tmp_path: Path) -> None:
+    from storygame.runtime.step4_live import run_proof
+    from storygame.runtime.step4_proofs import PINNED_MODEL, _fake_reply
+    from storygame.runtime.step4_runner import TransportReply
+
+    cases = json.loads((RUN_ROOT / "cases.json").read_text(encoding="utf-8"))
+    cases["gate_s"] = cases["gate_s"][:1]
+    cases["gate_s"][0]["commands"] = cases["gate_s"][0]["commands"][:1]
+    cases["gate_s"][0]["samples"] = 1
+    cases_path = tmp_path / "cases.json"
+    cases_path.write_text(json.dumps(cases), encoding="utf-8")
+    live = tmp_path / "live"
+    live.mkdir()
+    (live / "smoke.json").write_text(
+        json.dumps({"ok": True, "revision": "rev-A", "llama_model": PINNED_MODEL}), encoding="utf-8"
+    )
+    approval = tmp_path / "approval.txt"
+    approval.write_text("gate_s", encoding="utf-8")
+
+    def factory(context):
+        def transport(system: str, user: str, max_tokens: int) -> TransportReply:
+            reply = _fake_reply(context.proof, context.command, json.loads(user), context.request)
+            return TransportReply(200, "rev-A", PINNED_MODEL, reply, None)
+
+        return transport
+
+    run_proof(
+        "gate_s",
+        cases_path=cases_path,
+        payloads_path=RUN_ROOT / "dry/payloads.jsonl",
+        live_dir=live,
+        transport_factory=factory,
+        approval_path=approval,
+    )
+    row = json.loads((live / "lines-gate_s.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    record = row["records"][0]
+    assert isinstance(record, dict)
+    assert {"stop", "raw_replies", "discovery", "refusals"} <= set(record)

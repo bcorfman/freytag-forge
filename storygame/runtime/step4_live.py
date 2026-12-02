@@ -206,7 +206,12 @@ def run_smoke(
 
 
 def _record_json(record: Any) -> Any:
-    value = dataclasses.asdict(record) if dataclasses.is_dataclass(record) else record
+    if hasattr(record, "model_dump"):
+        value = record.model_dump(mode="json")
+    elif dataclasses.is_dataclass(record):
+        value = dataclasses.asdict(record)
+    else:
+        value = record
     return json.loads(json.dumps(value, ensure_ascii=False, default=repr))
 
 
@@ -274,7 +279,7 @@ def run_proof(
         duplicate = {"system": system, "user": user, "max_tokens": max_tokens}
         if len(context.transport_calls) > before_inner and context.transport_calls[-1] == duplicate:
             del context.transport_calls[before_inner:]
-        if reply.revision != smoke.get("revision") or reply.model != smoke.get("llama_model"):
+        if reply.error is None and (reply.revision != smoke.get("revision") or reply.model != smoke.get("llama_model")):
             pin_violation = True
         return reply
 
