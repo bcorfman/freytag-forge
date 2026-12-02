@@ -179,9 +179,11 @@ and the next clue takes its place in the short list. Reading the memory card pic
 before. The matching model is now asked the three new condition sentences; how it judges them is
 untested (it would need a paid run).
 
-**Seen, older than this change:** with the card recovered but unread and the laptop in reach, "Read the
-files on my laptop." delivers the "rest of the files" clue before the first read. Whether that clue
-should also wait for the first read is a story-data question to settle before step 4.
+**Fixed 2026-12-02 (owner approved):** the "rest of the files" clue (`k_sl_1a_d_r1`) now also needs
+`michelle_warning_known`, so the first read always comes first. The recording-first route still reaches it;
+a files-first read still closes it. One YAML line, the nine entry snapshots, `tests/test_1a_clue_order.py`,
+and one old test (`test_research_fragments_then_files_can_both_be_earned`) now plays the recording first.
+Ringer run `clue-order` (103k tokens, 1 attempt).
 
 **Group 2 merged, 2026-11-30:** [PR #855](https://github.com/bcorfman/freytag-forge/pull/855),
 `9e9e6404`. The `main` run passed, including the staging deploy and evaluation. The owner then said:

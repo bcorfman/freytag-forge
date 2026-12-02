@@ -110,6 +110,18 @@ def _seed_bench_custody(monkeypatch) -> None:
     monkeypatch.setattr(core, "package_and_state", package_and_state_with_custody)
 
 
+def _seed_bench_card_read(monkeypatch) -> None:
+    _seed_bench_custody(monkeypatch)
+    original_package_and_state = core.package_and_state
+
+    def package_and_state_with_warning(variation, scene_id=None):
+        package, state = original_package_and_state(variation, scene_id)
+        state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+        return package, state
+
+    monkeypatch.setattr(core, "package_and_state", package_and_state_with_warning)
+
+
 def _use_legacy_candidates(monkeypatch, knowledge_ids: set[str]) -> None:
     original_load_story_package = core.load_story_package
 
@@ -1668,7 +1680,7 @@ def test_a_named_beat_reaches_the_prompt(monkeypatch) -> None:
     from bench.core import default_variation, prompt_for
 
     _use_legacy_candidates(monkeypatch, {"k_sl_1a_d_r1"})
-    _seed_bench_custody(monkeypatch)
+    _seed_bench_card_read(monkeypatch)
     variation = default_variation()
     entered = prompt_for(variation, "1A", "Search the drawers.")
     with_beat = prompt_for(default_variation(), "1A", "Search the drawers.", "1A.2")
@@ -1750,7 +1762,7 @@ def test_one_storylet_can_be_read_in_isolation(monkeypatch) -> None:
     from bench.core import default_variation, prompt_for
 
     _use_legacy_candidates(monkeypatch, {"k_sl_1a_d_r1", "k_sl_1a_b_r1"})
-    _seed_bench_custody(monkeypatch)
+    _seed_bench_card_read(monkeypatch)
     original_package_and_state = core.package_and_state
 
     def package_and_state_with_laptop(variation, scene_id=None):
