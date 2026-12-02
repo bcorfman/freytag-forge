@@ -14,6 +14,25 @@ class ReplyRefused(ValueError):
         self.field = field
 
 
+# Request sections that may be echoed at the top level of a draft reply.
+ECHOED_REQUEST_KEYS = {
+    "fields",
+    "reply_format",
+    "instructions",
+    "command",
+    "just_shown",
+    "known",
+    "opportunities",
+    "outline",
+    "repair",
+    "scene",
+    "earlier_in_line",
+    "open_threads",
+    "PLACES",
+    "remembered",
+}
+
+
 @dataclass(frozen=True)
 class Person:
     part: str
@@ -306,7 +325,7 @@ def _commitment(value: Any, index: int) -> Commitment:
 def parse_draft_reply(
     raw: str, *, opportunity_handles: Collection[str] = (), detour_offered: bool = False
 ) -> DraftReply:
-    obj = _load(raw)
+    obj = {key: value for key, value in _load(raw).items() if key not in ECHOED_REQUEST_KEYS}
     required = {"prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"}
     _keys(obj, required | ({"detour"} if detour_offered else set()), "")
     _required(obj, required, "")
@@ -317,7 +336,20 @@ def parse_draft_reply(
     additions = _list(obj["additions"], "additions")
     if len(additions) > 4:
         _refuse("too_many", "additions")
-    changes = _list(obj["changes"], "changes")
+    changes_value = obj["changes"]
+    if isinstance(changes_value, dict):
+        changes = []
+        for op, items in changes_value.items():
+            if op not in {"move", "state", "status"} or not isinstance(items, list):
+                _refuse("bad_type", "changes")
+            for item in items:
+                if not isinstance(item, dict):
+                    _refuse("bad_type", "changes")
+                if "op" in item and item["op"] != op:
+                    _refuse("bad_type", "changes")
+                changes.append(item if "op" in item else {**item, "op": op})
+    else:
+        changes = _list(changes_value, "changes")
     if len(changes) > 6:
         _refuse("too_many", "changes")
     commitments = _list(obj["commitments"], "commitments")

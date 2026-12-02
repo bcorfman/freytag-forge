@@ -45,6 +45,7 @@ class CueContext:
     transport_calls: list[dict[str, Any]] = dataclasses.field(default_factory=list)
     capture_first: bool = False
     first_request: dict[str, Any] | None = None
+    no_draft_request: bool = False
 
 
 def _write_json(path: Path, value: Any) -> None:
@@ -86,6 +87,7 @@ def _run_line(
     context.request = None
     context.capture_first = True
     context.first_request = None
+    context.no_draft_request = False
     result = run_draft_line(
         copy.deepcopy(state),
         command["text"],
@@ -94,7 +96,7 @@ def _run_line(
     )
     context.capture_first = False
     if context.first_request is None:
-        raise RuntimeError(f"no first request captured for {group['id']}/{sample}")
+        context.no_draft_request = True
     return result
 
 
@@ -213,6 +215,8 @@ def run_cue_proof(
                     "published": result.published,
                     "records": [_record_json(item) for item in result.records],
                 }
+                if context.no_draft_request:
+                    record["no_draft_request"] = True
                 with line_path.open("a", encoding="utf-8") as handle:
                     handle.write(json.dumps(record, ensure_ascii=False, default=repr) + "\n")
                     handle.flush()
