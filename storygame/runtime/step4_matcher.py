@@ -17,22 +17,19 @@ from storygame.story_package.loader import load_story_package
 ROOT = Path(__file__).resolve().parents[2]
 STORY_ROOT = ROOT / "data/stories/continuity-initiative"
 
-_SETUPS: dict[str, tuple[tuple[str, ...], str]] = {
-    "radio": (("michelle_warning_known",), "SL-1A-H"),
-    "research": (("michelle_warning_known", "patrol_in_house"), "SL-1A-C"),
-    "files": (("memory_card_recovered", "michelle_warning_known"), "SL-1A-D"),
-}
+DEFAULT_CASES = ROOT / ".plans/new-game-plan/step4-run/cases-c.json"
 
 
 class MatcherNotCalled(Exception):
     """Raised when the command did not reach the semantic matcher exactly once."""
 
 
-def prepare_c_state(setup: str) -> RuntimeState:
-    """Build a reachable 1A state for one of the proof-C claims."""
+def prepare_c_state(setup: str, cases_path: Path = DEFAULT_CASES) -> RuntimeState:
+    """Build a reachable 1A state for one of the setups named in the cases file."""
 
+    setups = json.loads(cases_path.read_text(encoding="utf-8"))["c"]["setups"]
     try:
-        fact_ids, storylet_id = _SETUPS[setup]
+        fact_ids, storylet_id = setups[setup]["facts"], setups[setup]["storylet"]
     except KeyError as error:
         raise ValueError(f"unknown proof-C setup: {setup}") from error
     package = load_story_package(STORY_ROOT)
@@ -85,7 +82,7 @@ def _dry_run(cases_path: Path, out_dir: Path) -> None:
     rows: list[dict[str, Any]] = []
     not_called: list[str] = []
     for case in cases["commands"]:
-        state = prepare_c_state(case["setup"])
+        state = prepare_c_state(case["setup"], cases_path)
         for sample in range(1, cases["samples"] + 1):
             try:
                 request = build_matcher_request(state, case["text"])

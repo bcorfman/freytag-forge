@@ -53,6 +53,28 @@
         "setup": "files",
         "kind": "near_miss"
       }
-    ]
+    ],
+    "setups": {
+      "radio": {
+        "facts": [
+          "michelle_warning_known"
+        ],
+        "storylet": "SL-1A-H"
+      },
+      "research": {
+        "facts": [
+          "michelle_warning_known",
+          "patrol_in_house"
+        ],
+        "storylet": "SL-1A-C"
+      },
+      "files": {
+        "facts": [
+          "memory_card_recovered",
+          "michelle_warning_known"
+        ],
+        "storylet": "SL-1A-D"
+      }
+    }
   }
 }
