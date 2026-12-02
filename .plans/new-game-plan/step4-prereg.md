@@ -207,7 +207,7 @@ Built, still **no billed call and none approved**. All new code is in `storygame
 | storygame/runtime/step4_live.py | `ba008f3f87e1a86d030c39ed2ec1729c3bd09bc56b5300eab94a3bec97eced8d` |
 | storygame/runtime/step4_replay.py | `69a1ab637a0710c91e23af98f0a2e95ca60f44cc8f30b3108e627a7c505bdadc` |
 | storygame/runtime/step4_m4.py | `517a94e8734bc2505da4fca3bad46b0dd66b5b2b2a44e5c6ca0110cf5544a938` |
-| storygame/runtime/step4_live_cues.py | `3fc3ab3662ae933719d8e002b407aaa85ba4c696cc38a91598aae75ca13b475d` |
+| storygame/runtime/step4_live_cues.py | `1ba56a67fe19fe10a454310e15f871f8fd1927c5eb084441230440a7eca138cd` |
 | step4-run/frozen-sha256.json | `a53efc8d5b0f61ca8d0607e106608e297f86a030f6aaff3f21a2b949a154b5e0`  |
 
 **Before the first paid call:** an approval file naming `smoke` and the owner's word; M5's request hash recorded here after M3 and M4 have run and the sheet is built.
@@ -283,3 +283,7 @@ Spend so far (all ledgers): **284 requests, $0.30** against Step 4's ceiling of 
 | M5 | not run: needs M3 and M4 to pass and the owner's 30 labels | | blocked |
 
 Under the prereg, a failed proof stops what depends on it and step 5 depends on all of them, so **step 5 is blocked** (gate S, M3, M4, M8, C failed; M6 incomplete; M7 passes on my reading). Nothing was reworded or rerun after these results (the one allowed reword of one line was spent on gate S).
+
+## Parser tolerance and the cue driver, 2026-12-02 (owner approved the free fixes)
+
+Built by one Ringer task (`step4-tolerance`, one attempt, 83k tokens), no model call: `draft_reply.py` now drops top-level keys that only echo the request (`ECHOED_REQUEST_KEYS`: `fields`, `reply_format`, `PLACES` and the other request sections) and reads `changes` given as an object keyed by op (`{"move": [...]}`) as the same list; every other unknown or malformed key is still refused. `step4_live_cues.py` no longer raises when a near-miss line sends no draft request (the scripted first reply is free and the review reply can be unusable); it records the line with `no_draft_request: true` and goes on. New hashes of both files are in the table above. Nothing frozen in the payloads changed. These are a reading change and a recording change, not a reword of any instruction line; no paid run has used them yet.

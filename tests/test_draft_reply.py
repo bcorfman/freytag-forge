@@ -83,6 +83,54 @@ def test_raw_entries_and_captured_old_replies_are_rejected():
         assert caught.value.code in {"unknown_field", "missing_field", "bad_value"}
 
 
+def test_echoed_request_sections_are_dropped_at_the_top_level():
+    plain = parse_draft_reply(encode(draft_base()))
+    echoed = {**draft_base(), "fields": ["prose"], "reply_format": {}, "PLACES": {}}
+    assert parse_draft_reply(encode(echoed)) == plain
+
+
+def test_unknown_top_level_key_is_still_rejected():
+    refusal(parse_draft_reply, {**draft_base(), "mood": "calm"}, "unknown_field", "mood")
+
+
+def test_echoed_request_key_nested_in_addition_is_rejected():
+    draft = {
+        **draft_base(),
+        "additions": [{"ref": "new1", "name": "n", "kind": "thing", "parent": "p", "description": "d", "fields": []}],
+    }
+    refusal(parse_draft_reply, draft, "unknown_field", "additions.0.fields")
+
+
+def test_grouped_changes_parse_like_list_changes():
+    changes = [
+        {"op": "move", "thing": "glasses", "to": "Kristin", "by": "Kristin"},
+        {"op": "state", "thing": "drawer", "value": "open", "by": "Kristin"},
+    ]
+    grouped = {"move": [{key: value for key, value in changes[0].items() if key != "op"}], "state": [changes[1]]}
+    assert (
+        parse_draft_reply(encode({**draft_base(), "changes": grouped})).changes
+        == parse_draft_reply(encode({**draft_base(), "changes": changes})).changes
+    )
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"move": "not a list"},
+        {"teleport": []},
+        {"move": ["not an object"]},
+        {"move": [{"op": "state"}]},
+    ],
+)
+def test_grouped_changes_reject_bad_shapes(changes):
+    refusal(parse_draft_reply, {**draft_base(), "changes": changes}, "bad_type", "changes")
+
+
+def test_grouped_changes_still_have_the_change_limit():
+    item = {"thing": "glasses", "to": "Kristin", "by": "Kristin"}
+    refusal(parse_draft_reply, {**draft_base(), "changes": {"move": [item] * 7}}, "too_many", "changes")
+
+
 def walk_objects(value):
     if isinstance(value, dict):
         yield value
