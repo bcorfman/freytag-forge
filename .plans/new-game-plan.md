@@ -32,14 +32,13 @@ Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; ap
 
 ## Open items, by when to tackle them
 
-Left open when step 3 was merged (2026-12-01). Only E14 and the request trim are approved (2026-12-01). Remove an item when it is done.
+Left open when step 3 was merged (2026-12-01). Only E14, the request trim and the clue order fix are approved (2026-12-01). Remove an item when it is done.
 
 ### Before step 4
 
 No paid run is needed for these.
 
 - **Drawer state and the second story's copy** ([record](new-game-plan/step3-order-and-specs.md#build-record)). The owner chose "Now, tested"; both were put off because the drawer's two-value state changes today's prompts and failed 26 tests.
-- **Clue order bug** (older than step 3): with the memory card recovered but unread and the laptop in reach, "Read the files on my laptop." delivers the later clue first.
 
 ### In step 4
 
@@ -84,7 +83,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 **Approved 2026-12-01:** Claude's recommendations for the free work before step 4: **E14 first**, then **trim the model request**. E14's five bad examples are built on branch `e14-scorer` ([record](new-game-plan/e14-finish.md)). Owner, 2026-12-01: T04 option 1; close the trim if the prompt has room and performance is the same; commit and open the pull request (no merge yet). T04 is built under the owner's ruling (a thing the player only names is not created; crafting is allowed), so E0–E14 are proven; it is merged ([PR #861](https://github.com/bcorfman/freytag-forge/pull/861), `517e24f4`; the `main` run passed, including the staging deploy and evaluation). **Next:** nothing is approved. Open items are listed above; step 4 needs paid runs, which need the owner's word. Step 4 and the paid proofs wait for the owner's word.
 
-Used: about **13.55 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k, RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD 245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k, E14 419k, T04 97k, T04 rule 97k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
+Used: about **13.65 million** Codex tokens (E5b 337k, E9 658k, E10b 284k, wants 108k, TR2 188k, RF 836k, E2b 276k, W5 113k, W6 and W10 108k, W7 and W8 77k, S1 and SD 245k, E6 465k, TR3 169k, E7 811k, E8 592k, E11 876k, E12 271k, E13 787k, E14 419k, T04 97k, T04 rule 97k, clue order 103k). [Test cleanup candidates](test-cleanup-candidates.md) are listed, not approved.
 
 **Open:** see [open items, by when to tackle them](#open-items-by-when-to-tackle-them). The owner wants the 3B and 3C exits locked; TS is outside this budget.
 

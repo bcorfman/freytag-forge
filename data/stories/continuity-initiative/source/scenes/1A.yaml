@@ -1513,6 +1513,7 @@ reveals:
       repeatable: false
       when:
         memory_card_recovered: true
+        josephine_warning_known: true
       text: The rest of the files on Josephine's memory card hold her research. They name the exchange point where she traded information.
       earn_when: reads the rest of the files on the memory card
 bridge:
