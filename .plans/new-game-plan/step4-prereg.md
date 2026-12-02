@@ -200,7 +200,7 @@ Built, still **no billed call and none approved**. All new code is in `storygame
 2. Gate S order: `cases.json` lists the lighthouse copy's 1A before the continuity 1A; this section's earlier text says 1A first. The driver follows `cases.json`.
 3. Fixed before freeze: line records were saved as text, not fields; a failed request was counted as worker drift; the M6 role groups' fake replies named a thing the command itself named, which the engine refuses, so the frozen role payloads were a repair request, not the first request. The three fake names changed (`cases-m6.json`) and `dry/m6/payloads.jsonl` was regenerated: only the 9 role rows changed; no command text changed. Their new hashes are in the table above.
 
-**Frozen at the code commit that follows this section** (SHA-256, repository root):
+**Frozen at code commit `a1d60ed0`** (SHA-256, repository root; the prereg and plan edits after it do not touch these files):
 
 | File | SHA-256 |
 |---|---|
