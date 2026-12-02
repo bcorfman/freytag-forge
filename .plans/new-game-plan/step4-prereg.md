@@ -101,15 +101,15 @@ At about 2,300 input and 350 output tokens a call costs about $0.0015, so about 
 
 ## F4 freeze, part 1 (2026-12-02)
 
-Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with `sha256sum` from the repository root; the code commit these hashes were taken at is `2f6bbf27`.
+Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with `sha256sum` from the repository root; the code commit these hashes were taken at is `496484a4`.
 
 | Item | SHA-256 |
 |---|---|
-| step4-run/cases.json (every command, scene, setup, expectation) | `eed85d74302d88dc99f24e02ea9f4d44022d5b59cd5dd39f32ba2ff86d338d32` |
+| step4-run/cases.json (every command, scene, setup, expectation) | `b87025625282ba0fa921b90bf0525576fe224e1ca17e0a33c04af8119697683c` |
 | step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `78e71d1e6406000f19d142c52efc8221693ae1680dd8666a2372ce5bc24ecf37` |
 | storygame/runtime/step4_scoring.py (gate S scorer) | `9d40c239e524306d3e0e5db01cb117cc2d5b41f4a193a794fd50a5f65bc65916` |
 | storygame/runtime/step4_runner.py (sender, ceilings, ledger) | `ddef865daa7ce8f364553f20731b26ab9d2715a84f2b627523c5c95c328ea1bd` |
-| storygame/runtime/step4_proofs.py (dry run and setups) | `fa0a735e9dc2a052fa5ba20c39eec01c6adcc3ad72c93e70c9b4faccc3b9021b` |
+| storygame/runtime/step4_proofs.py (dry run and setups) | `2a75fbe408cc61ea6aa97f02c9fe7ef513fcc2ccd962b3dece184568d34939d6` |
 
 Model `@cf/meta/llama-3.3-70b-instruct-fp8-fast` through the hosted Worker. The Worker revision cannot be read for free: the first smoke call records it, and any later change stops the run. `payloads.jsonl` is byte-identical on every dry run. Nothing here has sent a request; `live_transport` refuses to build without an approval file, and none exists.
 
