@@ -143,7 +143,7 @@ def test_drawer_alias_closes_and_opening_reveals_declared_pens():
 
     closed, issues = provider.apply_item_facts({"drawer": {"condition": ["shut"]}})
     assert not issues
-    assert closed["drawer"]["condition"] == ["closed"]
+    assert closed["drawer"]["condition"] == ["flush", "closed"]
     assert closed["pens"]["place"] == "drawer"
 
 
@@ -1676,7 +1676,7 @@ def test_state_reply_alone_sets_the_axis():
     facts, issues = provider.apply_item_facts({"drawer": {"state": "open"}})
 
     assert not issues
-    assert facts["drawer"]["condition"] == ["open"]
+    assert facts["drawer"]["condition"] == ["flush", "open"]
 
 
 def test_state_reply_with_place_sets_both():
@@ -1686,7 +1686,7 @@ def test_state_reply_with_place_sets_both():
 
     assert not issues
     assert facts["drawer"]["place"] == "in Michelle's workstation"
-    assert facts["drawer"]["condition"] == ["open"]
+    assert facts["drawer"]["condition"] == ["flush", "open"]
 
 
 def test_state_reply_accepts_an_axis_alias():
@@ -1695,7 +1695,7 @@ def test_state_reply_accepts_an_axis_alias():
     facts, issues = provider.apply_item_facts({"drawer": {"state": "shut"}})
 
     assert not issues
-    assert facts["drawer"]["condition"] == ["closed"]
+    assert facts["drawer"]["condition"] == ["flush", "closed"]
 
 
 def test_unmatched_state_reply_is_kept_as_a_condition():
@@ -1704,7 +1704,7 @@ def test_unmatched_state_reply_is_kept_as_a_condition():
     facts, issues = provider.apply_item_facts({"drawer": {"state": "dusty"}})
 
     assert not issues
-    assert facts["drawer"]["condition"] == ["closed", "dusty"]
+    assert facts["drawer"]["condition"] == ["flush", "closed", "dusty"]
 
 
 def test_single_call_strips_item_facts_before_strict_proposal_and_carries_them(monkeypatch):
@@ -1903,7 +1903,7 @@ def test_fixed_item_refuses_place_but_accepts_condition_change():
 
     assert facts["drawer"] == {
         "place": "in Michelle's workstation",
-        "condition": ["open"],
+        "condition": ["flush", "open"],
     }
     assert any("drawer" in issue and "in front of her" in issue for issue in issues)
 
@@ -1916,7 +1916,7 @@ def test_fixed_item_repeated_place_is_not_a_refusal():
         {"drawer": {"place": " IN MICHELLE'S WORKSTATION ", "condition": ["open"]}}
     )
 
-    assert facts["drawer"] == {"place": "in Michelle's workstation", "condition": ["open"]}
+    assert facts["drawer"] == {"place": "in Michelle's workstation", "condition": ["flush", "open"]}
     assert issues == []
 
 
@@ -1929,7 +1929,7 @@ def test_fixed_item_axis_place_still_sets_pole_without_moving():
 
     assert facts["drawer"] == {
         "place": "in Michelle's workstation",
-        "condition": ["open"],
+        "condition": ["flush", "open"],
     }
     assert issues == []
     assert provider.item_facts_axis_fixes == 1
@@ -1951,7 +1951,7 @@ def test_axis_place_change_overrides_echoed_condition(initial_condition, echoed_
     provider.apply_item_facts({"drawer": {"condition": [echoed_condition], "place": place}})
 
     expected = "closed" if expected_condition == "shut" else expected_condition
-    assert provider.item_facts["drawer"]["condition"] == [expected]
+    assert provider.item_facts["drawer"]["condition"] == ["flush", expected]
 
 
 @pytest.mark.parametrize("conditions", [["open", "shut"], ["shut", "open"]])
@@ -1962,7 +1962,7 @@ def test_both_axis_poles_keep_the_pole_that_differs_from_before(conditions):
 
     provider.apply_item_facts({"drawer": {"condition": conditions}})
 
-    assert provider.item_facts["drawer"]["condition"] == ["open"]
+    assert provider.item_facts["drawer"]["condition"] == ["flush", "open"]
 
 
 def test_axis_echo_keeps_the_existing_pole():
@@ -1972,7 +1972,7 @@ def test_axis_echo_keeps_the_existing_pole():
 
     provider.apply_item_facts({"drawer": {"condition": ["shut"]}})
 
-    assert provider.item_facts["drawer"]["condition"] == ["closed"]
+    assert provider.item_facts["drawer"]["condition"] == ["flush", "closed"]
 
 
 def test_axis_flip_keeps_non_axis_condition():
@@ -1982,7 +1982,7 @@ def test_axis_flip_keeps_non_axis_condition():
 
     provider.apply_item_facts({"drawer": {"condition": ["open", "splintered"]}})
 
-    assert provider.item_facts["drawer"]["condition"] == ["open", "splintered"]
+    assert provider.item_facts["drawer"]["condition"] == ["flush", "open", "splintered"]
 
 
 def test_axis_echo_only_keeps_existing_non_axis_condition():
@@ -1992,7 +1992,7 @@ def test_axis_echo_only_keeps_existing_non_axis_condition():
 
     provider.apply_item_facts({"drawer": {"condition": ["shut"], "place": "open"}})
 
-    assert provider.item_facts["drawer"]["condition"] == ["open", "KMS initials carved in"]
+    assert provider.item_facts["drawer"]["condition"] == ["flush", "open", "KMS initials carved in"]
 
 
 def test_state_axis_alias_is_canonical_and_evicts_opposite():
@@ -2360,7 +2360,7 @@ def test_package_seed_scene_1a_matches_authored_things():
         "center console": {"place": "Kristin's truck", "condition": []},
         "drawer": {
             "place": "in Michelle's workstation",
-            "condition": ["closed"],
+            "condition": ["flush", "closed"],
         },
         "pens": {"place": "drawer", "condition": []},
         "binder clips": {"place": "drawer", "condition": []},
@@ -2490,7 +2490,7 @@ def test_package_seed_accepts_the_prefix_case_insensitively():
         update={"scenes": tuple(replacement if item is scene else item for item in PACKAGE.scenes)}
     )
     things, issues = package_seed(package, RuntimeState.bootstrap(package), "1A")
-    assert things["drawer"]["condition"] == ["closed"]
+    assert things["drawer"]["condition"] == ["flush", "closed"]
     assert issues == []
 
 

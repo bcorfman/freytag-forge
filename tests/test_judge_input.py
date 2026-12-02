@@ -17,7 +17,7 @@ def test_declared_axes_records_carry_axes_and_old_records_fill_them() -> None:
         ["drawer", "workstation chair", "Kristin's laptop", "Michelle's phone"],
         state_axes,
     )
-    assert axes["drawer"] == [["open", "closed"]]
+    assert axes["drawer"] == [["open", "closed"], ["flush", "gapped"]]
     assert axes["workstation chair"] == [["overturned", "upright"]]
     assert axes["Kristin's laptop"] == [["closed", "open"]]
     assert "Michelle's phone" not in axes
@@ -35,7 +35,7 @@ def test_declared_axes_records_carry_axes_and_old_records_fill_them() -> None:
     }
     judged = judge_turns([turn], [], PACKAGE, state_axes=state_axes)[0]
     assert judged["item_facts_axes"] == {
-        "drawer": [["open", "closed"]],
+        "drawer": [["open", "closed"], ["flush", "gapped"]],
     }
     assert judged["item_facts_before"]["drawer"]["condition"] == ["closed"]
     assert judged["item_facts_after"]["drawer"]["condition"] == ["open"]
@@ -52,7 +52,7 @@ def test_declared_axes_strip_undeclared_conditions_from_old_records() -> None:
 
     judged = judge_turns([turn], [], PACKAGE)[0]
 
-    assert judged["item_facts_axes"] == {"drawer": [["open", "closed"]]}
+    assert judged["item_facts_axes"] == {"drawer": [["open", "closed"], ["flush", "gapped"]]}
     assert judged["item_facts_before"]["drawer"]["condition"] == ["closed"]
     assert judged["item_facts_after"]["drawer"]["condition"] == ["open"]
     assert turn["item_facts_after"]["drawer"]["condition"] == ["open", "unlocked"]

@@ -40,7 +40,7 @@
   },
   "scene_id": "1B",
   "schema": 1,
-  "source_fingerprint": "09eb57440697e9c9b5d2a074dda25ca013fce1928d9b40dda675ba63b79fedbb",
+  "source_fingerprint": "c9bedf8e6c73d79ed1e25ef43fab2fb67baa12474f286807a13ec4279672714f",
   "story_facts": [
     {
       "object": null,
@@ -207,6 +207,12 @@
         "predicate": "wk_axis",
         "subject": "michelle",
         "value": "free"
+      },
+      {
+        "object": "flush",
+        "predicate": "wk_axis",
+        "subject": "michelle_drawer",
+        "value": "flush"
       },
       {
         "object": "open",

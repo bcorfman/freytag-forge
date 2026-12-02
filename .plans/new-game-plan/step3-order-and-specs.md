@@ -169,7 +169,7 @@ choice for two items. Both are story data for the paid comparison; step 3 does n
 
 | Item | Why it moved |
 |---|---|
-| The drawer's two-value state, set by the gap fact | Tried offline: today's storyteller would be told the drawer is "flush" from the start, and 26 tests fail, some on saved copies of its exact prompts |
+| The drawer's two-value state, set by the gap fact (**built 2026-12-02**, `flush` then `gapped`; 6 old tests updated) | Tried offline: today's storyteller would be told the drawer is "flush" from the start, and 26 tests fail, some on saved copies of its exact prompts |
 | The second story's copy with conditions and placements | Only the comparison uses it |
 
 **Today's game, before and after** (offline, with the live game's storyteller class, 81 commands in
