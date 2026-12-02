@@ -117,7 +117,7 @@ Model `@cf/meta/llama-3.3-70b-instruct-fp8-fast` through the hosted Worker. The 
 
 ## Part 2: free build and freeze (2026-12-02)
 
-Built free through Ringer, each piece with hidden tests; code commit `33ee04a0`. Part 1's hashes above are unchanged (the dry run's `payloads.jsonl` is still byte-identical). Nothing here sends a request.
+Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` (proof C's story setups moved into its cases file at `0f3b3246`, so the runtime stays story-agnostic). Part 1's hashes above are unchanged (the dry run's `payloads.jsonl` is still byte-identical). Nothing here sends a request.
 
 **What was built**
 
@@ -141,11 +141,11 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0`.
 7. **M7's six setups** (the plan gave a number, not a list): 2 "which one?" answers, 2 promise commands, 2 detour offers. The three detour lines share one flag, so they are tested together on the same two setups, not one each.
 8. **Commands were chosen by what the engine reaches, not only by wording.** Some read oddly ("Promise myself I will guard the sea chest."). They stay as frozen unless you want any changed before the first paid call.
 
-**Hashes (SHA-256, repository root, commit `33ee04a0`)**
+**Hashes (SHA-256, repository root; `cases-c.json` and `step4_matcher.py` as of commit `0f3b3246`, the rest as of `33ee04a0`)**
 
 | Item | SHA-256 |
 |---|---|
-| step4-run/cases-c.json | `cd01ca10afab45f17b4e0eb54d2758c3ed29f34d48cfff5e7df5b2c6eb27e1b7` |
+| step4-run/cases-c.json | `f259afb50075ce2f81c624e9df0f764bf684ea6a1028b7a1e3598645253898d7` |
 | step4-run/cases-m6.json | `7f9298e22e004806e3b11b07dd7ae47b141ab9dc7d8b4e6ff0a5fd59f8b0a19b` |
 | step4-run/cases-m7.json | `0d438628e42401487a8b8ed9c2a4d73a44a7a972df206db46634dc152d503032` |
 | step4-run/dry/c/payloads.jsonl | `486c671080139f545da25a5d19f685924aa77beafc3ee971c03a896733a22054` |
@@ -153,7 +153,7 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0`.
 | step4-run/dry/m7/payloads.jsonl | `3a0dd842f66342809718e3247bdcd41abc9ab5d96ee024c184d9478e7b623acd` |
 | storygame/runtime/step4_review.py | `d477de7434be1fdfa8dac46a307f959a301fbcc1143467ae3ad18d7183208a56` |
 | storygame/runtime/step4_jev.py | `c7b9041087e1a96505c6f14f87d9c71552ba2048b2679b5fced1145e07115e3c` |
-| storygame/runtime/step4_matcher.py | `c404531a0ac5e6104f143ea1df302074fe68604a6cff1926ff34078a310c0b38` |
+| storygame/runtime/step4_matcher.py | `db6ffd165e20755af1dd52948e43c4ca85ef27d487705009a36cc09f6cf7aa22` |
 | storygame/runtime/step4_cues.py | `ec61fac50ecdb0836a091675f37c5cd9f2feead4ac25f33e2e18ae9a7dcba85c` |
 | storygame/runtime/step4_m5.py | `c5d72d16d028ca6937214af6fa373dc9b9bb6dfae3679a5a5a3dd73ca5ddaa6a` |
 | storygame/runtime/draft_judge.py (the "None" fix) | `3b2cf2bab18f8d9cc83e98af9e55b67ced8ab558b7bc53a1184a40eb5941acc4` |
