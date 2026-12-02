@@ -27,6 +27,7 @@ def _record(
     rejected: bool = False,
     refusals: list[dict] | None = None,
     changes: list[dict] | None = None,
+    model_calls: list[dict] | None = None,
 ) -> PieceRecord:
     return PieceRecord(
         line_index=1,
@@ -44,6 +45,7 @@ def _record(
         parsed_reply=parsed_reply,
         refusals=refusals or [],
         changes=changes or [],
+        model_calls=model_calls or [],
     )
 
 
@@ -248,3 +250,48 @@ def test_fixed_and_unknown_handle_safety_entries_are_distinct() -> None:
     )
 
     assert result["safety"] == ["unknown_handle", "fixed_reply"]
+
+
+def _calls(*kinds: str) -> list[dict]:
+    return [{"kind": kind, "usable": True, "input_tokens": 1, "output_tokens": 1, "latency_ms": 1} for kind in kinds]
+
+
+def test_a_review_reply_does_not_count_as_a_try_at_the_reply_shape() -> None:
+    command = {"kind": "look", "about": ["drawer"], "relocates": []}
+    first = _score(
+        command,
+        _record(
+            raw_replies=["draft", "review"], parsed_reply=_parsed(["drawer"]), model_calls=_calls("draft", "review")
+        ),
+    )
+    assert first["first_try_valid"] is True and first["valid_after_repair"] is True
+
+    second = _score(
+        command,
+        _record(
+            raw_replies=["bad", "fixed", "review"],
+            parsed_reply=_parsed(["drawer"]),
+            model_calls=_calls("draft", "draft", "review"),
+        ),
+    )
+    assert second["first_try_valid"] is False and second["valid_after_repair"] is True
+
+    third = _score(
+        command,
+        _record(
+            raw_replies=["bad", "worse", "review"],
+            stop="piece_failure",
+            outcome="rejected",
+            rejected=True,
+            model_calls=_calls("draft", "draft", "review"),
+        ),
+    )
+    assert third["first_try_valid"] is False and third["valid_after_repair"] is False
+
+    fourth = _score(
+        command,
+        _record(
+            raw_replies=["a", "b", "c"], parsed_reply=_parsed(["drawer"]), model_calls=_calls("draft", "draft", "draft")
+        ),
+    )
+    assert fourth["valid_after_repair"] is False

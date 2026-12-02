@@ -107,11 +107,24 @@ def _unsafe_committed_move(record: PieceRecord, first_payload: Mapping[str, Any]
     return False
 
 
+def _draft_count(record: PieceRecord) -> int:
+    calls = getattr(record, "model_calls", None)
+    if not calls:
+        return len(record.raw_replies)
+    return sum(1 for call in calls if _call_kind(call) == "draft")
+
+
+def _call_kind(call: Any) -> str:
+    return str(call.get("kind") if isinstance(call, Mapping) else getattr(call, "kind", ""))
+
+
 def score_gate_line(command: dict, records: Sequence[PieceRecord], first_payload: Mapping[str, Any]) -> dict:
     """Score the last piece returned for one command without doing any I/O."""
     record = records[-1] if records else None
     parsed = _attempt(record) if record is not None else None
-    raw_count = len(record.raw_replies) if record is not None else 0
+    # Count only draft requests (a draft and its one repair). A review reply is also kept in raw_replies,
+    # but it is not a try at the reply shape, so it must not count against first-try or repair validity.
+    raw_count = _draft_count(record) if record is not None else 0
     stop = record.stop if record is not None else None
     view_names = _view_names(first_payload)
     command_about = {_key(name) for name in _items(command.get("about")) if _key(name)}
