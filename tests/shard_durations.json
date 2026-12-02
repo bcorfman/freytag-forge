@@ -433,6 +433,7 @@
     "tests/test_repeatable_knowledge.py": 0.09,
     "tests/test_report_telemetry.py": 0.06,
     "tests/test_request_timeout.py": 1.16,
+    "tests/test_request_trimmed_record.py": 6.14,
     "tests/test_required_storylet_closure.py": 0.01,
     "tests/test_resolution_cascade.py": 2.45,
     "tests/test_reveal_eligibility.py": 0.32,
