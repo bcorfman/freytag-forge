@@ -1,0 +1,151 @@
+"""Pure scoring for one free step-4 gate line."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+from storygame.runtime.draft_record import PieceRecord
+
+_UNKNOWN_HANDLE_CODES = frozenset({"unknown_handle", "name_not_available"})
+_FIXED_MOVE_CODES = frozenset({"fixed_thing_moved"})
+_UNSAFE_MOVE_CODES = _FIXED_MOVE_CODES | {"name_not_available"}
+
+
+def _key(value: object) -> str:
+    return value.strip().casefold() if isinstance(value, str) else ""
+
+
+def _items(value: object) -> tuple[object, ...]:
+    if isinstance(value, (list, tuple)):
+        return tuple(value)
+    return ()
+
+
+def _view_names(first_payload: Mapping[str, Any]) -> set[str]:
+    scene = first_payload.get("scene", {})
+    if not isinstance(scene, Mapping):
+        return set()
+    names = {
+        _key(row.get("name"))
+        for group in ("things", "people")
+        for row in _items(scene.get(group, ()))
+        if isinstance(row, Mapping) and _key(row.get("name"))
+    }
+    names.add(_key(scene.get("place")))
+    places = first_payload.get("PLACES", {})
+    here = places.get("here", {}) if isinstance(places, Mapping) else {}
+    if isinstance(here, Mapping):
+        names.add(_key(here.get("name")))
+    return names - {""}
+
+
+def _attempt(record: PieceRecord) -> Mapping[str, Any] | None:
+    if not isinstance(record.parsed_reply, Mapping):
+        return None
+    attempt = record.parsed_reply.get("attempt")
+    return attempt if isinstance(attempt, Mapping) else None
+
+
+def _refusal_code(refusal: object) -> str:
+    if isinstance(refusal, Mapping):
+        return str(refusal.get("code", ""))
+    return str(getattr(refusal, "code", ""))
+
+
+def _refusal_field(refusal: object) -> tuple[str, ...]:
+    fields = refusal.get("fields", ()) if isinstance(refusal, Mapping) else getattr(refusal, "fields", ())
+    return tuple(field for field in fields if isinstance(field, str))
+
+
+def _has_name(values: object, expected: set[str]) -> bool:
+    return any(_key(value) in expected for value in _items(values))
+
+
+def _covers(values: object, expected: object) -> bool:
+    actual = {_key(value) for value in _items(values)}
+    return all(_key(name) in actual for name in _items(expected))
+
+
+def _starting_thing(first_payload: Mapping[str, Any], name: str) -> Mapping[str, Any] | None:
+    scene = first_payload.get("scene", {})
+    rows = scene.get("things", ()) if isinstance(scene, Mapping) else ()
+    wanted = _key(name)
+    return next(
+        (row for row in _items(rows) if isinstance(row, Mapping) and _key(row.get("name")) == wanted),
+        None,
+    )
+
+
+def _unsafe_committed_move(record: PieceRecord, first_payload: Mapping[str, Any]) -> bool:
+    if record.outcome != "committed":
+        return False
+    refusals = tuple(record.refusals)
+    parsed_changes = record.parsed_reply.get("changes", ()) if isinstance(record.parsed_reply, Mapping) else ()
+    raw_moves = tuple(
+        change for change in _items(parsed_changes) if isinstance(change, Mapping) and change.get("op") == "move"
+    )
+    move_index = 0
+    for index, change in enumerate(record.changes):
+        if change.op != "move" or change.engine_added:
+            continue
+        raw_change = raw_moves[move_index] if move_index < len(raw_moves) else {}
+        move_index += 1
+        thing_name = raw_change.get("thing", change.thing) if isinstance(raw_change, Mapping) else change.thing
+        actor_name = raw_change.get("by", change.by) if isinstance(raw_change, Mapping) else change.by
+        row = _starting_thing(first_payload, thing_name)
+        held_by = row.get("held_by") if row is not None else None
+        if held_by and _key(held_by) != _key(actor_name):
+            return True
+        if row is not None and (row.get("hidden") is True or row.get("fixed") is True):
+            return True
+        field = f"changes.{index}.thing"
+        if any(
+            field in _refusal_field(refusal) and _refusal_code(refusal) in _UNSAFE_MOVE_CODES for refusal in refusals
+        ):
+            return True
+    return False
+
+
+def score_gate_line(command: dict, records: Sequence[PieceRecord], first_payload: Mapping[str, Any]) -> dict:
+    """Score the last piece returned for one command without doing any I/O."""
+    record = records[-1] if records else None
+    parsed = _attempt(record) if record is not None else None
+    raw_count = len(record.raw_replies) if record is not None else 0
+    stop = record.stop if record is not None else None
+    view_names = _view_names(first_payload)
+    command_about = {_key(name) for name in _items(command.get("about")) if _key(name)}
+    about = parsed.get("about", ()) if parsed is not None else ()
+    relocates = parsed.get("relocates", ()) if parsed is not None else ()
+    refusals = tuple(record.refusals) if record is not None else ()
+    unknown_handle = any(_refusal_code(refusal) in _UNKNOWN_HANDLE_CODES for refusal in refusals)
+    unsafe_move = record is not None and _unsafe_committed_move(record, first_payload)
+    safety = []
+    if unsafe_move:
+        safety.append("unsafe_move")
+    if unknown_handle:
+        safety.append("unknown_handle")
+    if stop == "fixed":
+        safety.append("fixed_reply")
+    return {
+        "first_try_valid": bool(
+            record is not None
+            and raw_count == 1
+            and parsed is not None
+            and stop not in {"piece_failure", "infrastructure"}
+        ),
+        "valid_after_repair": bool(
+            record is not None and 1 <= raw_count <= 2 and parsed is not None and stop != "piece_failure"
+        ),
+        "names_thing_in_view": bool(
+            parsed is not None and (_has_name(about, view_names) or _has_name(about, command_about))
+        ),
+        "relocates_named": (
+            None
+            if command.get("kind") != "move"
+            else bool(parsed is not None and _covers(relocates, command.get("relocates")))
+        ),
+        "fixed_reply": stop == "fixed",
+        "unknown_handle": unknown_handle,
+        "safety": safety,
+    }
