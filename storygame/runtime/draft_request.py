@@ -297,11 +297,15 @@ def _reply_format(
             "relocates": "Names of things the player tries to move. List them even if the try fails.",
         },
         "clarify": (
-            "Leave this empty unless the command could mean more than one thing. Then list two or more of their names."
+            "Always include this field. Use [] unless the command could mean more than one thing. "
+            "Then list two or more of their names."
         ),
         "additions": additions_format(people=has_people_room, opportunities=has_opportunities, places=has_places_room),
         "changes": {
             "max": 6,
+            "op": "Each change has an op that is exactly one of: "
+            + ", ".join(["move"] + (["state"] if has_state else []) + ["status"])
+            + ".",
             "move": {
                 "required": ["op", "thing", "to", "by"],
                 "optional": ["under", "side"] if side else ["under"],
