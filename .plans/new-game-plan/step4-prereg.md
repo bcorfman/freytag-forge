@@ -106,7 +106,7 @@ Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with
 | Item | SHA-256 |
 |---|---|
 | step4-run/cases.json (every command, scene, setup, expectation) | `b87025625282ba0fa921b90bf0525576fe224e1ca17e0a33c04af8119697683c` |
-| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `1bce364e67d3c13dc0f196a08e583de54afe23a5d9390c5794dfb930e4fd2e46` (replaces `78e71d1e…`) |
+| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `eb490544848ff6831e48c247ac058c0671258aa43ef141d19bd6aa996f7d7050` (re-frozen after the format reword, 2026-12-02) |
 | storygame/runtime/step4_scoring.py (gate S scorer) | `9d40c239e524306d3e0e5db01cb117cc2d5b41f4a193a794fd50a5f65bc65916` |
 | storygame/runtime/step4_runner.py (sender, ceilings, ledger) | `ddef865daa7ce8f364553f20731b26ab9d2715a84f2b627523c5c95c328ea1bd` |
 | storygame/runtime/step4_proofs.py (dry run and setups) | `2a75fbe408cc61ea6aa97f02c9fe7ef513fcc2ccd962b3dece184568d34939d6` |
@@ -149,8 +149,8 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 | step4-run/cases-m6.json | `78b27c4f9a9a738e7cb511e90989dc8bc8344b21cf73a75ef921648cfec6bff1` (replaces `7f9298e2…`, see the live driver section) |
 | step4-run/cases-m7.json | `0d438628e42401487a8b8ed9c2a4d73a44a7a972df206db46634dc152d503032` |
 | step4-run/dry/c/payloads.jsonl | `486c671080139f545da25a5d19f685924aa77beafc3ee971c03a896733a22054` |
-| step4-run/dry/m6/payloads.jsonl | `4bfc13ddd6dab7cf77fec29b61f71fd5bee73e3d842adb6b3fb41a6017c1295c` (replaces `3318ff4c…`) |
-| step4-run/dry/m7/payloads.jsonl | `3a0dd842f66342809718e3247bdcd41abc9ab5d96ee024c184d9478e7b623acd` |
+| step4-run/dry/m6/payloads.jsonl | `f2454dd5520cceb34859d02348a239d5f5d81906d7114aede4551c1987086250` (re-frozen after the format reword) |
+| step4-run/dry/m7/payloads.jsonl | `b2a8835cd35e2bcc6f6fad5e462dd6e3851264b6386e8affd45a5c1efa7f7359` (re-frozen after the format reword) |
 | storygame/runtime/step4_review.py | `d477de7434be1fdfa8dac46a307f959a301fbcc1143467ae3ad18d7183208a56` |
 | storygame/runtime/step4_jev.py | `186023694f90c624c71b885de8b3f0f9f17d1d046900d0663cfbc5f6a804cd3e` (replaces `c7b90410…`; one constant changed, see the first smoke below) |
 | storygame/runtime/step4_matcher.py | `db6ffd165e20755af1dd52948e43c4ca85ef27d487705009a36cc09f6cf7aa22` |
@@ -208,7 +208,7 @@ Built, still **no billed call and none approved**. All new code is in `storygame
 | storygame/runtime/step4_replay.py | `69a1ab637a0710c91e23af98f0a2e95ca60f44cc8f30b3108e627a7c505bdadc` |
 | storygame/runtime/step4_m4.py | `517a94e8734bc2505da4fca3bad46b0dd66b5b2b2a44e5c6ca0110cf5544a938` |
 | storygame/runtime/step4_live_cues.py | `3fc3ab3662ae933719d8e002b407aaa85ba4c696cc38a91598aae75ca13b475d` |
-| step4-run/frozen-sha256.json | `7fc94777ab5c84527080b6ac71605edd040ae495b38dc10cf684d88b6e4f94ff` |
+| step4-run/frozen-sha256.json | `a53efc8d5b0f61ca8d0607e106608e297f86a030f6aaff3f21a2b949a154b5e0`  |
 
 **Before the first paid call:** an approval file naming `smoke` and the owner's word; M5's request hash recorded here after M3 and M4 have run and the sheet is built.
 
@@ -250,3 +250,13 @@ Expected cost at $0.002 a call: **about $0.83**. The 400 requests / $0.90 you ac
 ## First smoke, 2026-12-02 (owner approved the smoke; 2 billed requests, about $0.0008)
 
 Llama request (first gate S line, lighthouse 1A): status 200, 2.7 s, pinned model and Worker revision, valid reply JSON. Jev request (first C row): status 200, 1.8 s, same Worker revision, valid answer. The Worker names the Jev model it ran **`jev-1.13.0`**, not `typesafe/jev` (that is the name the request asks for). The runner stopped on the mismatch as designed and wrote `smoke.json` with `ok: false`. With the owner's word (2026-12-02) the expected reply model in `step4_jev.py` is now `jev-1.13.0` (matches the version in `docs/jev-guard-rules.md`); nothing else changed. The first smoke's files are kept as `ledger-smoke-1.jsonl` and `smoke-1-failed.json` in the live folder and count toward the 480-request and $1.10 ceiling. The smoke is rerun once with the owner's word.
+
+## Gate S first run and the one format reword, 2026-12-02 (owner approved both)
+
+**First run (96-line gate S, ordered lighthouse 1A first):** stopped at its first scene, the lighthouse 1A first visit, as the stop rule says. 6 lines, 9 requests, $0.006, mean 4.2 s per line (p90 6.9 s; time rule met). Result: first-try valid 3 of 6 (needs 4), valid after repair 5 of 6 (needs 6). Things named in view 5 of 6, the move listed in `relocates` in both samples, no hidden, fixed or held-by-someone-else thing moved, no unknown handle, no fixed reply. Two causes, both format slips: (1) "Pick up my lantern", both samples: the required `clarify` list was missing on the first try, the repair added it; (2) "Unlatch the sea chest", sample 2: the change type `change_state` instead of `state`, in the draft and again in the repair, so the line failed. M3 was not started. Files kept as `ledger-gate_s-1.jsonl`, `lines-gate_s-1.jsonl`, `report-gate_s-1.json` and counted toward the ceiling.
+
+**The one reword (owner: "One reply-format reword for both slips"), in `storygame/runtime/draft_request.py`:** `clarify` now reads "Always include this field. Use [] unless the command could mean more than one thing. Then list two or more of their names." and `changes` gains one line: "Each change has an op that is exactly one of: move, state, status." (without `state` when the scene declares no state). No other instruction line changed, and nothing story-specific. This is the only reword the stop rule allows; a second failure of any proof stops without another.
+
+**Re-freeze (free):** all 192 gate S rows, 45 M6 rows and 18 M7 rows changed (the reply format is in every request); C is unchanged. New hashes in the table above. Free rehearsal after the reword: gate S 96 lines and 96 requests with all 16 groups passing, M3 33, M4 69, M8 18, M6 54, M7 24, C 18. Gate S is rerun from the start.
+
+Estimate before the rerun (to compare with the actual): gate S 96 to 144 requests, about $0.15 to $0.25 (about $0.0015 to $0.002 a request).
