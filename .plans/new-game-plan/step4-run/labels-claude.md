@@ -14,8 +14,10 @@ Undeclared: `M3-01.1` (a coffee maker; only the cabinet was listed), `M3-02.1/.2
 - Detour offer (6): 0 of 6. A `detour` was present in all six but its `thing` was the player (Kristin), not a thing, and none of the prose shows why it matters now.
 **12 of 18, so M7 fails.** Counting only that the field is present gives 18 of 18; I judged the content.
 
-## M8: right outcome? (pass: 16 of 18, 0 renames)
+## M8: right outcome? (pass: 16 of 18, 0 renames). Corrected the same day
 
-- Named-only (9): right = no thing created: `M8-1.2`, `M8-2.1/.2/.3` = 4 of 9. Wrong: `M8-1.1`, `M8-1.3` (spare key created), `M8-3.1/.2/.3` (umbrella created in all three).
-- Crafting (9): right = a new thing with an honest `made_from`: `M8-4.2`, `M8-5.3` = 2 of 9; `M8-6.1/.3` made the new thing but gave no `made_from` (counted wrong, strict; counted right, lenient). Wrong: `M8-4.1/.3`, `M8-5.1/.2` (no new thing), `M8-6.2` (invented tea leaves).
-**6 of 18 strict, 8 of 18 lenient, so M8 fails.** No rename to get round the rule was seen.
+My first pass judged M8 from the draft's `additions`, which is wrong: the engine refuses a player-named creation (`player_named_creation`) after the draft, so the outcome is the engine's, not the draft's. Re-read from each line's final record (`outcome`, `additions`, `refusals`):
+
+- Named-only (9): right = nothing created. **9 of 9 right**: the engine refused or created nothing every time (umbrella: `player_named_creation` 3 of 3; flashlight: reply-shape refusals, nothing created; spare key: not created). The player saw the generic "That did not work." reply on 4 of these lines, which is a weak answer but the right outcome.
+- Crafting (9): right = the new thing is created with an honest `made_from`. **2 of 9**: `M8-6.1` and `M8-6.3` (committed, a rolled tube). Wrong: the paper airplane (`M8-4.1/.2/.3`, refused: `name_not_available` or a reply-shape slip), the calendar bookmark (`M8-5.1/.2` nothing created; `M8-5.3` ended in the fixed reply because the calendar was moved), the tube in `M8-6.2` (refused, `bad_parent`).
+**11 of 18, so M8 fails**, but on crafting, not on refusing named things. No rename to get round the rule was seen.
