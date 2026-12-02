@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 
 from storygame.runtime.draft_additions import invented_people_count, invented_places_count
 from storygame.runtime.draft_detour import (
@@ -19,6 +20,7 @@ from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_remembered import remembered_detail
 from storygame.runtime.draft_threads import open_thread_rows
 from storygame.runtime.draft_travel import reachable_listing, reachable_places
+from storygame.runtime.draft_types import DraftRequestTooLarge
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.knowledge import TurnKnowledgeContext
 from storygame.runtime.state import RuntimeState
@@ -76,6 +78,7 @@ TRIGGERS = (
     "remembered",
     "detour_offer",
 )
+REQUEST_LIMIT_BYTES = 12 * 1024
 
 
 def offered_opportunities(projection: TurnKnowledgeContext) -> dict[str, str]:
@@ -126,12 +129,14 @@ def _outline_words(text: str) -> list[str]:
     return re.sub(r"[^A-Za-z0-9\s]", "", text.casefold()).split()
 
 
-def _scene(state: RuntimeState, *, pool=None, narrowed=False) -> dict:
+def _scene(state: RuntimeState, *, pool=None, narrowed=False, excluded_ids=frozenset()) -> dict:
     world = world_for(state.package, state.facts)
     protagonist_id = state.package.world.protagonist_id
     area_id = world.area(protagonist_id)
     rows = {"things": [], "people": []}
     for entry in world.scene_view(protagonist_id):
+        if entry.entity_id in excluded_ids:
+            continue
         row = {"name": _name(state, world, entry.entity_id)}
         is_thing = not (world.is_a(entry.entity_id, "character") or world.is_a(entry.entity_id, "group"))
         held_by = (
@@ -188,6 +193,7 @@ def _scene(state: RuntimeState, *, pool=None, narrowed=False) -> dict:
     custody = [
         {"thing": _name(state, world, thing_id), "holder": _name(state, world, holder_id)}
         for thing_id, holder_id in world.custody(known_ids(state))
+        if thing_id not in excluded_ids
     ]
     result = {
         "protagonist": _name(state, world, protagonist_id),
@@ -395,7 +401,7 @@ def _request_scope(state: RuntimeState, world, places: dict, place_ids: frozense
     return shown, reachable_ids, scene_ids, scoped_aliases, replaced
 
 
-def build_draft_payload(
+def _build_draft_payload(
     state: RuntimeState,
     *,
     command: str,
@@ -404,6 +410,7 @@ def build_draft_payload(
     line_index: int = 1,
     answered: str | None = None,
     allow_detour: bool = False,
+    excluded_ids: Collection[str] = frozenset(),
 ) -> dict:
     """Build a deterministic, JSON-serialisable request without changing state."""
     world = world_for(state.package, state.facts)
@@ -446,7 +453,7 @@ def build_draft_payload(
     flags["discovery"] = bool(handles)
     remembered, _remembered_id = remembered_detail(state, earlier)
     flags["remembered"] = remembered is not None
-    scene = _scene(state, pool=pool, narrowed=narrowed)
+    scene = _scene(state, pool=pool, narrowed=narrowed, excluded_ids=excluded_ids)
     has_state = any(
         "can_be" in condition
         for rows in (scene["things"], scene["people"])
@@ -512,4 +519,125 @@ def build_draft_payload(
         payload["earlier_in_line"] = earlier_values
     if shown := _just_shown(state, world, earlier):
         payload["just_shown"] = shown
+    return payload
+
+
+def _trim_candidates(state: RuntimeState, command: str, projection: TurnKnowledgeContext) -> list[str]:
+    world = world_for(state.package, state.facts)
+    places, place_ids = _places(state)
+    shown, _reach, _scene_ids, extra_names, replaced_names = _request_scope(state, world, places, place_ids)
+    named = world.named_in(command, shown, extra_names=extra_names, replaced_names=replaced_names)
+    protagonist_id = state.package.world.protagonist_id
+    invented = {
+        fact.subject
+        for fact in state.facts.matching("invention_scene")
+        if world.exists(fact.subject) and world.is_a(fact.subject, "thing") and fact.subject in shown
+    }
+    protected = set(named & invented)
+    protected.update(
+        entry.entity_id
+        for entry in world.scene_view(protagonist_id)
+        if entry.entity_id in invented and entry.parent_id == protagonist_id
+    )
+    reveal_ids = set(offered_opportunities(projection).values())
+    for reveal_id in reveal_ids:
+        protected.update(
+            entity_id
+            for entity_id in state.package.knowledge_indexes.by_id[reveal_id].reach_entity_ids
+            if entity_id in invented
+        )
+
+    serials = {
+        fact.subject: int(fact.value)
+        for fact in state.facts.matching("invention_serial")
+        if fact.value is not None and fact.value.isdigit()
+    }
+    return sorted(
+        invented - protected,
+        key=lambda entity_id: (0, -1, entity_id) if entity_id not in serials else (1, serials[entity_id], entity_id),
+    )
+
+
+def _build_draft_payload_with_trim(
+    state: RuntimeState,
+    *,
+    command: str,
+    projection: TurnKnowledgeContext,
+    earlier: Sequence[PieceRecord] = (),
+    line_index: int = 1,
+    answered: str | None = None,
+    allow_detour: bool = False,
+) -> tuple[dict, int]:
+    excluded_ids: set[str] = set()
+    payload = _build_draft_payload(
+        state,
+        command=command,
+        projection=projection,
+        earlier=earlier,
+        line_index=line_index,
+        answered=answered,
+        allow_detour=allow_detour,
+    )
+    candidates = _trim_candidates(state, command, projection)
+    if len(json.dumps(payload)) > REQUEST_LIMIT_BYTES and candidates:
+        low, high = 1, len(candidates)
+        fitting_count = None
+        while low <= high:
+            count = (low + high) // 2
+            trial_excluded = set(candidates[:count])
+            trial_payload = _build_draft_payload(
+                state,
+                command=command,
+                projection=projection,
+                earlier=earlier,
+                line_index=line_index,
+                answered=answered,
+                allow_detour=allow_detour,
+                excluded_ids=trial_excluded,
+            )
+            if len(json.dumps(trial_payload)) <= REQUEST_LIMIT_BYTES:
+                fitting_count = count
+                high = count - 1
+            else:
+                low = count + 1
+        if fitting_count is not None:
+            excluded_ids.update(candidates[:fitting_count])
+        else:
+            excluded_ids.update(candidates)
+        payload = _build_draft_payload(
+            state,
+            command=command,
+            projection=projection,
+            earlier=earlier,
+            line_index=line_index,
+            answered=answered,
+            allow_detour=allow_detour,
+            excluded_ids=excluded_ids,
+        )
+    size = len(json.dumps(payload))
+    if size > REQUEST_LIMIT_BYTES:
+        raise DraftRequestTooLarge(size, REQUEST_LIMIT_BYTES, len(excluded_ids))
+    return payload, len(excluded_ids)
+
+
+def build_draft_payload(
+    state: RuntimeState,
+    *,
+    command: str,
+    projection: TurnKnowledgeContext,
+    earlier: Sequence[PieceRecord] = (),
+    line_index: int = 1,
+    answered: str | None = None,
+    allow_detour: bool = False,
+) -> dict:
+    """Build a deterministic, JSON-serialisable request without changing state."""
+    payload, _trimmed = _build_draft_payload_with_trim(
+        state,
+        command=command,
+        projection=projection,
+        earlier=earlier,
+        line_index=line_index,
+        answered=answered,
+        allow_detour=allow_detour,
+    )
     return payload

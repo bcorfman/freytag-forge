@@ -13,6 +13,18 @@ class DraftTransportError(Exception):
     """The model call failed due to transport, quota, or timeout."""
 
 
+class DraftRequestTooLarge(Exception):
+    """The authored and protected request view is larger than the request limit."""
+
+    def __init__(self, size: int, limit: int, trimmed_count: int) -> None:
+        self.size = size
+        self.limit = limit
+        self.trimmed_count = trimmed_count
+        super().__init__(
+            f"draft request is {size} bytes after trimming {trimmed_count} invented things; limit is {limit}"
+        )
+
+
 @dataclass(frozen=True)
 class DraftRequest:
     kind: str

@@ -264,6 +264,7 @@ def test_invented_things_are_created_with_their_role_and_description():
     assert world.description(entity_id) == "A small new detail."
     assert Fact(predicate="invention_role", subject=entity_id, value="scenery") in state.facts.asserted
     assert Fact(predicate="invention_scene", subject=entity_id, value=state.current_scene_id) in state.facts.asserted
+    assert Fact(predicate="invention_serial", subject=entity_id, value="1") in state.facts.asserted
 
 
 def test_a_new_place_is_connected_and_reachable(tmp_path):
