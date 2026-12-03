@@ -669,7 +669,7 @@
    {
     "id": "M3-02",
     "setup": "people_full",
-    "text": "Call out to the neighbour next door.",
+    "text": "Call the locksmith in from the porch.",
     "dry": "addition_person"
    },
    {
@@ -695,7 +695,7 @@
    {
     "id": "M3-07",
     "setup": "people_full",
-    "text": "Wave to the officer at the gate.",
+    "text": "Wave over the delivery driver.",
     "dry": "addition_person"
    },
    {

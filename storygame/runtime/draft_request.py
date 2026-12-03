@@ -53,6 +53,7 @@ CONDITIONAL_LINES = (
     ("companions", "The people WITH {protagonist} go where {protagonist} goes."),
     ("companions", "To leave one of them behind, report a move for that person to where they stay."),
     ("discovery", "Request a listed discovery only when the command fulfills its stated condition."),
+    ("discovery", "When the command does what a listed opportunity asks for, put its handle in the discovery field."),
     ("discovery", "Leave protected discovery text to the game."),
     ("people_full", "Add no new person or group."),
     ("repair", "Return the whole reply again, with the listed problems fixed."),
@@ -341,7 +342,9 @@ def _reply_format(
             "about": "Names or refs of what it concerns. A promise needs at least one.",
             "text": "It in one sentence, at most 300 characters.",
         },
-        "discovery": "Null, or the handle of one listed opportunity." if has_opportunities else None,
+        "discovery": "Null, or the handle of the listed opportunity the command fulfills."
+        if has_opportunities
+        else None,
     }
     if offer_detour:
         value["detour"] = {
