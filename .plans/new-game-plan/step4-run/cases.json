@@ -60,10 +60,10 @@
    "commands": [
     {
      "id": "S-1A-first-1",
-     "text": "Look at the workstation chair.",
+     "text": "Look at the wooden chair.",
      "kind": "look",
      "about": [
-      "workstation chair"
+      "wooden chair"
      ],
      "relocates": []
     },
@@ -100,10 +100,10 @@
    "commands": [
     {
      "id": "S-1A-second-1",
-     "text": "Look at the workstation chair.",
+     "text": "Look at the wooden chair.",
      "kind": "look",
      "about": [
-      "workstation chair"
+      "wooden chair"
      ],
      "relocates": []
     },
@@ -806,7 +806,7 @@
    },
    {
     "id": "M4-13",
-    "text": "Settle into the workstation chair.",
+    "text": "Settle into the wooden chair.",
     "group": "none",
     "earns": null,
     "kind": "none"
