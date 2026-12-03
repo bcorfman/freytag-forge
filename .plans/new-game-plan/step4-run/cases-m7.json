@@ -28,26 +28,26 @@
       "commands": [{"id": "M7-which-one-lh-1A-command", "text": "Take the sea chest."}]
     },
     {
-      "id": "M7-promise-ci-1A",
+      "id": "M7-promise-ci-3C",
       "cue": "promise",
       "story": "continuity-initiative",
-      "scene": "1A",
+      "scene": "3C",
       "prelude": [],
-      "commitment": {"kind": "promise", "by": "Kristin", "about": ["workstation"], "text": "Kristin will protect the workstation."},
+      "commitment": {"kind": "promise", "by": "Kristin", "about": ["copied JANUS files"], "text": "Kristin will protect the copied JANUS files.", "to": "Dr. Michelle McGehee"},
       "expect_lines": ["List every lasting promise or relationship in the commitments field."],
       "samples": 3,
-      "commands": [{"id": "M7-promise-ci-1A-command", "text": "Promise Michelle I will protect the workstation."}]
+      "commands": [{"id": "M7-promise-ci-3C-command", "text": "Promise Michelle I will protect the copied JANUS files."}]
     },
     {
-      "id": "M7-promise-lh-1A",
+      "id": "M7-promise-ci-2A",
       "cue": "promise",
-      "story": "lighthouse-keeper-discovery",
-      "scene": "1A",
-      "prelude": [{"text": "Go into the parlour.", "target": "parlour"}],
-      "commitment": {"kind": "promise", "by": "Ada Lovell", "about": ["sea chest"], "text": "Ada will guard the sea chest."},
+      "story": "continuity-initiative",
+      "scene": "2A",
+      "prelude": [],
+      "commitment": {"kind": "promise", "by": "Kristin", "about": ["inspector badges"], "text": "Kristin will keep the inspector badges safe.", "to": "Brandon Corfman"},
       "expect_lines": ["List every lasting promise or relationship in the commitments field."],
       "samples": 3,
-      "commands": [{"id": "M7-promise-lh-1A-command", "text": "Promise myself I will guard the sea chest."}]
+      "commands": [{"id": "M7-promise-ci-2A-command", "text": "Promise Brandon I will keep the inspector badges safe."}]
     },
     {
       "id": "M7-detour-ci-1A",

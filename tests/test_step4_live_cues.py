@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from storygame.runtime.step4_cues import _final_reply, _review_reply
-from storygame.runtime.step4_live import RefusedToStart
+from storygame.runtime.step4_live import TOTAL_REQUESTS, RefusedToStart
 from storygame.runtime.step4_live_cues import run_cue_proof
 from storygame.runtime.step4_runner import PINNED_MODEL, StopRun, TransportReply
 
@@ -178,7 +178,7 @@ def test_pin_drift_stops_before_the_following_request(tmp_path):
 def test_ceiling_is_cumulative(tmp_path):
     case, payloads, live, approval, _ = _fixture(tmp_path)
     with (live / "ledger-other.jsonl").open("w") as handle:
-        for _ in range(480):
+        for _ in range(TOTAL_REQUESTS):
             handle.write(json.dumps({"estimated_usd": 0}) + "\n")
     calls = []
     report = run_cue_proof(

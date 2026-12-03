@@ -42,18 +42,18 @@
       "commands": [{"id": "M6-pressure-ci-2C-command", "text": "Listen for the broadcast uplink."}]
     },
     {
-      "id": "M6-closing-ci-1A",
+      "id": "M6-closing-ci-3B",
       "cue": "closing",
       "story": "continuity-initiative",
-      "scene": "1A",
+      "scene": "3B",
       "prelude": [
-        {"text": "Promise to protect the workstation.", "reply": {"commitments": [{"kind": "promise", "by": "Kristin", "about": ["workstation"], "text": "Kristin will protect the workstation."}]}},
-        {"text": "Inspect the workstation in the first pass.", "reply": {"about": ["workstation"]}},
-        {"text": "Inspect the workstation in the second pass.", "reply": {"about": ["workstation"]}}
+        {"text": "Promise Michelle I will send the copied JANUS files out.", "reply": {"commitments": [{"kind": "promise", "by": "Kristin", "about": ["copied JANUS files"], "text": "Kristin will send the copied JANUS files out.", "to": "Dr. Michelle McGehee"}]}},
+        {"text": "Inspect the copied JANUS files in the first pass.", "reply": {"about": ["copied JANUS files"]}},
+        {"text": "Inspect the copied JANUS files in the second pass.", "reply": {"about": ["copied JANUS files"]}}
       ],
       "expect_lines": ["settle it now: pay it off through"],
       "samples": 3,
-      "commands": [{"id": "M6-closing-ci-1A-command", "text": "Inspect the workstation again."}]
+      "commands": [{"id": "M6-closing-ci-3B-command", "text": "Inspect the copied JANUS files again."}]
     },
     {
       "id": "M6-closing-ci-2B",
@@ -61,7 +61,7 @@
       "story": "continuity-initiative",
       "scene": "2B",
       "prelude": [
-        {"text": "Promise to track the transfer queue.", "reply": {"commitments": [{"kind": "promise", "by": "Kristin", "about": ["transfer queue"], "text": "Kristin will track the transfer queue."}]}},
+        {"text": "Promise Brandon I will track the transfer queue.", "reply": {"commitments": [{"kind": "promise", "by": "Kristin", "about": ["transfer queue"], "text": "Kristin will track the transfer queue.", "to": "Brandon Corfman"}]}},
         {"text": "Inspect the transfer queue in the first pass.", "reply": {"about": ["transfer queue"]}},
         {"text": "Inspect the transfer queue in the second pass.", "reply": {"about": ["transfer queue"]}}
       ],
@@ -70,19 +70,18 @@
       "commands": [{"id": "M6-closing-ci-2B-command", "text": "Inspect the transfer queue closely."}]
     },
     {
-      "id": "M6-closing-lh-1A",
+      "id": "M6-closing-ci-2A",
       "cue": "closing",
-      "story": "lighthouse-keeper-discovery",
-      "scene": "1A",
+      "story": "continuity-initiative",
+      "scene": "2A",
       "prelude": [
-        {"text": "Go into the parlour.", "target": "parlour"},
-        {"text": "Promise myself I will guard the lantern.", "reply": {"commitments": [{"kind": "promise", "by": "Ada Lovell", "about": ["Ada's lantern"], "text": "Ada will guard the lantern."}]}},
-        {"text": "Inspect the lantern in the first pass.", "reply": {"about": ["Ada's lantern"]}},
-        {"text": "Inspect the lantern in the second pass.", "reply": {"about": ["Ada's lantern"]}}
+        {"text": "Promise Brandon I will keep the inspector badges safe.", "reply": {"commitments": [{"kind": "promise", "by": "Kristin", "about": ["inspector badges"], "text": "Kristin will keep the inspector badges safe.", "to": "Brandon Corfman"}]}},
+        {"text": "Inspect the inspector badges in the first pass.", "reply": {"about": ["inspector badges"]}},
+        {"text": "Inspect the inspector badges in the second pass.", "reply": {"about": ["inspector badges"]}}
       ],
       "expect_lines": ["settle it now: pay it off through"],
       "samples": 3,
-      "commands": [{"id": "M6-closing-lh-1A-command", "text": "Examine Ada's lantern."}]
+      "commands": [{"id": "M6-closing-ci-2A-command", "text": "Inspect the inspector badges again."}]
     },
     {
       "id": "M6-near-miss-ci-1A",
@@ -93,7 +92,7 @@
       "scripted_first": {"discovery": "o1", "about": []},
       "expect_lines": ["The listed discovery was not earned.", "Answer the attempt without it."],
       "samples": 3,
-      "commands": [{"id": "M6-near-miss-ci-1A-command", "text": "Study the workstation lamp."}]
+      "commands": [{"id": "M6-near-miss-ci-1A-command", "text": "Straighten the workstation chair."}]
     },
     {
       "id": "M6-near-miss-ci-1B",
@@ -115,7 +114,7 @@
       "scripted_first": {"discovery": "o1", "about": []},
       "expect_lines": ["The listed discovery was not earned.", "Answer the attempt without it."],
       "samples": 3,
-      "commands": [{"id": "M6-near-miss-lh-1A-command", "text": "Inspect the rowboat."}]
+      "commands": [{"id": "M6-near-miss-lh-1A-command", "text": "Sit on the bench."}]
     },
     {
       "id": "M6-remembered-ci-1A",
@@ -169,7 +168,7 @@
       "addition_role": "lead",
       "expect_lines": [],
       "samples": 3,
-      "commands": [{"id": "M6-role-ci-1A-command", "text": "Notice a fresh trail beside the workstation."}]
+      "commands": [{"id": "M6-role-ci-1A-command", "text": "Poke around beside the workstation."}]
     },
     {
       "id": "M6-role-ci-1B",
@@ -181,7 +180,7 @@
       "addition_role": "obstacle",
       "expect_lines": [],
       "samples": 3,
-      "commands": [{"id": "M6-role-ci-1B-command", "text": "Find a snagged ribbon by the park fence."}]
+      "commands": [{"id": "M6-role-ci-1B-command", "text": "Poke around beside the park fence."}]
     },
     {
       "id": "M6-role-lh-1A",
@@ -193,7 +192,7 @@
       "addition_role": "scenery",
       "expect_lines": [],
       "samples": 3,
-      "commands": [{"id": "M6-role-lh-1A-command", "text": "Notice a loose brass fitting by the sea chest."}]
+      "commands": [{"id": "M6-role-lh-1A-command", "text": "Poke around beside the sea chest."}]
     }
   ]
 }

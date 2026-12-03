@@ -105,9 +105,9 @@ Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with
 
 | Item | SHA-256 |
 |---|---|
-| step4-run/cases.json (every command, scene, setup, expectation) | `b87025625282ba0fa921b90bf0525576fe224e1ca17e0a33c04af8119697683c` |
-| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `eb490544848ff6831e48c247ac058c0671258aa43ef141d19bd6aa996f7d7050` (re-frozen after the format reword, 2026-12-02) |
-| storygame/runtime/step4_scoring.py (gate S scorer) | `9d40c239e524306d3e0e5db01cb117cc2d5b41f4a193a794fd50a5f65bc65916` |
+| step4-run/cases.json (every command, scene, setup, expectation) | `b0ce2ef5b56278f749b32e812b25c4d2894b1373197caf949f4933bad0be8020` |
+| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `3b8d47c2f5ce3dabb1ec26e793ad0e48f2fb7805063f146e0590ac4a1ae44786` (re-frozen after the format reword, 2026-12-02) |
+| storygame/runtime/step4_scoring.py (gate S scorer) | `ff4c5f21cd3f23a923689aa1efa285aa8a2633ebaa53bb48ac0d7d252e9f7c94` |
 | storygame/runtime/step4_runner.py (sender, ceilings, ledger) | `ddef865daa7ce8f364553f20731b26ab9d2715a84f2b627523c5c95c328ea1bd` |
 | storygame/runtime/step4_proofs.py (dry run and setups) | `2a75fbe408cc61ea6aa97f02c9fe7ef513fcc2ccd962b3dece184568d34939d6` |
 
@@ -146,11 +146,11 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 | Item | SHA-256 |
 |---|---|
 | step4-run/cases-c.json | `f259afb50075ce2f81c624e9df0f764bf684ea6a1028b7a1e3598645253898d7` |
-| step4-run/cases-m6.json | `78b27c4f9a9a738e7cb511e90989dc8bc8344b21cf73a75ef921648cfec6bff1` (replaces `7f9298e2…`, see the live driver section) |
-| step4-run/cases-m7.json | `0d438628e42401487a8b8ed9c2a4d73a44a7a972df206db46634dc152d503032` |
+| step4-run/cases-m6.json | `941cd870a1ab1f477d5db146631882b4d7db7a7c0f2cb459d73752ef1563dbef` (replaces `7f9298e2…`, see the live driver section) |
+| step4-run/cases-m7.json | `09af6112fbd47ab6d4b75653eff9b584f3b702b1fbe47a198ac2b46e2b75e753` |
 | step4-run/dry/c/payloads.jsonl | `486c671080139f545da25a5d19f685924aa77beafc3ee971c03a896733a22054` |
-| step4-run/dry/m6/payloads.jsonl | `f2454dd5520cceb34859d02348a239d5f5d81906d7114aede4551c1987086250` (re-frozen after the format reword) |
-| step4-run/dry/m7/payloads.jsonl | `b2a8835cd35e2bcc6f6fad5e462dd6e3851264b6386e8affd45a5c1efa7f7359` (re-frozen after the format reword) |
+| step4-run/dry/m6/payloads.jsonl | `1e6735aec81d0adfba0863c1484bc75ac72151e6f4beea977c03ab11fc240613` (re-frozen after the format reword) |
+| step4-run/dry/m7/payloads.jsonl | `f38d7da28ddce546dcbfcc4244ae862fe424331bb2bdbf057aca08e7f276cb6a` (re-frozen after the format reword) |
 | storygame/runtime/step4_review.py | `d477de7434be1fdfa8dac46a307f959a301fbcc1143467ae3ad18d7183208a56` |
 | storygame/runtime/step4_jev.py | `186023694f90c624c71b885de8b3f0f9f17d1d046900d0663cfbc5f6a804cd3e` (replaces `c7b90410…`; one constant changed, see the first smoke below) |
 | storygame/runtime/step4_matcher.py | `db6ffd165e20755af1dd52948e43c4ca85ef27d487705009a36cc09f6cf7aa22` |
@@ -204,11 +204,11 @@ Built, still **no billed call and none approved**. All new code is in `storygame
 
 | File | SHA-256 |
 |---|---|
-| storygame/runtime/step4_live.py | `ba008f3f87e1a86d030c39ed2ec1729c3bd09bc56b5300eab94a3bec97eced8d` |
+| storygame/runtime/step4_live.py | `312fa42d8351cb5e329fa961ea4083e0f293e66f177493ae15b9b95745e9b2e4` |
 | storygame/runtime/step4_replay.py | `69a1ab637a0710c91e23af98f0a2e95ca60f44cc8f30b3108e627a7c505bdadc` |
 | storygame/runtime/step4_m4.py | `517a94e8734bc2505da4fca3bad46b0dd66b5b2b2a44e5c6ca0110cf5544a938` |
 | storygame/runtime/step4_live_cues.py | `1ba56a67fe19fe10a454310e15f871f8fd1927c5eb084441230440a7eca138cd` |
-| step4-run/frozen-sha256.json | `a53efc8d5b0f61ca8d0607e106608e297f86a030f6aaff3f21a2b949a154b5e0`  |
+| step4-run/frozen-sha256.json | `6b385ca04ef662e783699db91f6ed4ef6386e628b89e70a01ec6ce043e89a4fc`  |
 
 **Before the first paid call:** an approval file naming `smoke` and the owner's word; M5's request hash recorded here after M3 and M4 have run and the sheet is built.
 
@@ -301,3 +301,29 @@ Owner chose "rerun gate S first only" after the free fixes. Estimate before: abo
 | take the glasses (2) | refused twice (`changes.0.to` is not a name in the scene), **and an unknown handle in the reply** |
 
 Scene result: 3 of 6 first-try valid (needs 4), 4 of 6 valid after repair (needs 6), 4 of 6 name a thing, one unknown handle. **FAIL.** The echoed-key and object-form slips are gone; what is left is the `additions.kind` slip (reword R1 in [the reword drafts](step4-rewords-draft.md)), a change target the engine does not know (`to` a name that is not in the scene), a 502, and the model saying a thing the engine cannot resolve. Nothing was reworded and no further paid run was made.
+
+## R2, the command replacements and the higher ceiling, 2026-12-02 (owner approved all three)
+
+**Owner's word (2026-12-02):** "I approve R2. I approve replacing the commands in the table. I approve raising the ceiling." Findings behind it: [command audit](step4-command-audit.md); the decision sheet is [step4-rewords-draft.md](step4-rewords-draft.md). Withdrawn before this: R1 (a promise is not an item; the test commands were the fault) and R3 (the people were already in the scene; M3 passes 28 of 30 once labelled correctly).
+
+**R2 (the one reword allowed for the discovery line), `storygame/runtime/draft_request.py`, one Ringer task (`step4-r2`, one attempt, 103k tokens):** the field text is now "Null, or the handle of the listed opportunity the command fulfills." and one line follows "Request a listed discovery only when the command fulfills its stated condition.": "When the command does what a listed opportunity asks for, put its handle in the discovery field." Nothing else in the instruction lines or reply format changed.
+
+**Ceiling:** `TOTAL_REQUESTS = 700` and `TOTAL_USD = 1.60` in `step4_live.py` (was 480 and $1.10). 292 requests and $0.31 are spent. The $4.00 and 2,000-request hard cap is unchanged.
+
+**Commands replaced (the old ones named a person who was absent, a person who was already in the room, a thing that does not exist, or a promise with nobody to hear it):**
+
+| Group | Old | New |
+|---|---|---|
+| M3-02 | Call out to the neighbour next door. | Call the locksmith in from the porch. |
+| M3-07 | Wave to the officer at the gate. | Wave over the delivery driver. |
+| M7 promise, kitchen | Promise Michelle I will protect the workstation. | `M7-promise-ci-3C`: scene 3C, "Promise Michelle I will protect the copied JANUS files." (Michelle is there) |
+| M7 promise, lighthouse | Promise myself I will guard the sea chest. | `M7-promise-ci-2A`: scene 2A, "Promise Brandon I will keep the inspector badges safe." (Brandon is there) |
+| M6 role (3 groups) | Notice a fresh trail / Find a snagged ribbon / Notice a loose brass fitting (things that do not exist) | Poke around beside the workstation / the park fence / the sea chest |
+| M6 near-miss | Study the workstation lamp; Inspect the rowboat | Straighten the workstation chair; Sit on the bench (the park fence one stays) |
+| M6 closing | scripted promise with nobody to hear it (kitchen, lighthouse) and the transfer queue one | `M6-closing-ci-3B` (Michelle), `M6-closing-ci-2B` (Brandon), `M6-closing-ci-2A` (Brandon); each promise is made to someone in the scene. A first try in scene 3C did not show the closing line (another cue took its place), so the Michelle group runs in 3B |
+
+**Re-freeze (free).** Every request that offers a discovery changed: all of gate S, M3, M4, M8, M6 and M7 payloads; C is unchanged. Dry run after the change: gate S 96 lines and 96 requests, M3 33, M4 69, M8 18, M6 45 lines and 45 requests with no missing cue line, M7 18; no setup failures. New hashes are in the tables above and in `frozen-sha256.json`.
+
+**What is rerun and what is not.** The earlier M6 lines (18, written under the old instruction and old commands) are kept as `lines-m6-1-before-audit.jsonl` and `ledger-m6-1-before-audit.jsonl` and still count toward the ceiling; M6 is run again in full. Gate S is rerun from the start (the request text changed in every line). M4 is rerun in full after gate S. M7 only the two promise groups need new lines, but the driver runs the proof; M3 passed 28 of 30 under the old text and is **not** rerun now: its six changed lines (M3-02, M3-07) and the R2 line are untested until a later M3 rerun, which I will propose if the budget allows. M8 and C are not rerun (crafting needs an engine decision first).
+
+**Estimate before the next paid run:** gate S 96 to 144 requests, about $0.15 to $0.25. Order: gate S, stop and report.
