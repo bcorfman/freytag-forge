@@ -430,6 +430,14 @@ I missed the key mismatch when I diagnosed the earlier review failures.
 
 **Actual: 10 requests, $0.011; stopped at the same scene** (3 of 6 first-try, needs 4; 5 of 6 after repair, needs 6; 5 of 6 name a thing; mean 4.2 s a line, p90 7.8 s, time rule met). Total spend **342 requests, about $0.37** of 700 / $1.60. Every reply and player text, with ratings: [gate-s-second-visit-turns.md](step4-run/gate-s-second-visit-turns.md).
 
-- No line was thrown away for an unreadable review. One review ran; it was read and **granted the workstation reward for looking at the chair**, which does not meet the condition, and its explanation misstates the draft.
+- No line was thrown away for an unreadable review. One review ran; it was read and **granted the workstation reward for looking at the chair**, which does not meet the condition. The reviewer is shown the draft with the reward text attached, and its explanation lists things that appear only in that attached text: it judges "earned" partly by reading the reward. This bears on M4 (at most 1 wrong reward in 12) and M5.
 - Both "take the glasses" first tries invented a hand as a new thing, with the taken-thing line in the request.
-- The deadbolt line that failed has no valid answer: the story says the deadbolt is still thrown, the request does not say so, and the world declares no state for it.
+- The deadbolt line that failed: the story says the deadbolt is still thrown, the request does not tell the model, and the world declares no state for it. The model invented "unlocked" and then recorded a lock it cannot record. A valid reply exists (prose only, as the second try did); changing what the model is told is a story edit.
+
+**Which cause blocks which rule.** First-try (3 of 6, needs 4): the two invented hands; without them at most 5 of 6. Valid after repair (5 of 6, needs 6): only the deadbolt line. Neither fix alone passes the scene.
+
+**The taken-thing line did not work.** Invented hand or pocket on the continuity glasses first draft, from the saved ledgers: 2 of 6 before the line, 4 of 6 with it (small samples). The lighthouse "Pick up my lantern.": 0 of 10.
+
+**A cost of the ignore rule.** An earlier glasses review objected to "Her reading glasses lie folded on her manuscript pages" after the player had taken them. That was a real contradiction between the story's reward text and the turn; the ignore rule now silences that kind of objection.
+
+**Story quality, not scored.** Drafts sometimes read a reward condition back to the player word for word ("look closely at the workstation, the mug, the reading glasses or the manuscript pages"), in both visits.
