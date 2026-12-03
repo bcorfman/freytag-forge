@@ -46,7 +46,7 @@ def test_frozen_rows_and_cumulative_spend_include_jev_input_only(tmp_path: Path)
     requests, dollars = spent(live)
     assert requests == 2
     assert dollars == pytest.approx(0.25 + 0.042 / 1_000_000)
-    assert remaining(live)[0] == 478
+    assert remaining(live)[0] == 698
 
 
 def test_gate_limit_requires_report_and_keeps_the_boundary(tmp_path: Path) -> None:

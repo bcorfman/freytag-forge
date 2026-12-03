@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from storygame.runtime.step4_jev import JEV_MODEL
-from storygame.runtime.step4_live import RefusedToStart
+from storygame.runtime.step4_live import TOTAL_REQUESTS, RefusedToStart
 from storygame.runtime.step4_replay import run_c, run_m5_arm, sha256_file
 from storygame.runtime.step4_runner import PINNED_MODEL, TransportReply
 
@@ -164,7 +164,7 @@ def test_c_rerun_refusal_and_cumulative_ceiling(tmp_path: Path):
             approval_path=approval,
         )
     fresh_live, fresh_approval = _base(tmp_path / "fresh")
-    _jsonl(fresh_live / "ledger-old.jsonl", [{"model": JEV_MODEL, "system": "x"}] * 480)
+    _jsonl(fresh_live / "ledger-old.jsonl", [{"model": JEV_MODEL, "system": "x"}] * TOTAL_REQUESTS)
     report = run_c(
         cases_path=cases,
         payloads_path=payloads,
