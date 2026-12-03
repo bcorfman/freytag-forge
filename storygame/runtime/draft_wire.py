@@ -1,0 +1,307 @@
+"""Plain-text wire rendering for draft and repair requests."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping
+from typing import Any
+
+EXAMPLE = {
+    "prose": "Priya lifts the kite off the sled. The tail of the kite drags behind it.",
+    "attempt": {"about": ["kite", "sled"], "relocates": ["kite"]},
+    "clarify": [],
+    "additions": [],
+    "changes": [{"op": "move", "thing": "kite", "to": "Priya", "by": "Priya"}],
+    "commitments": [],
+    "discovery": None,
+}
+
+
+def request_data(row: Mapping[str, Any]) -> dict[str, Any]:
+    value = row.get("payload")
+    if isinstance(value, dict):
+        return value
+    value = json.loads(row["user"])
+    if not isinstance(value, dict):
+        raise ValueError("saved draft request is not an object")
+    return value
+
+
+def _value(value: Any) -> str:
+    if value is None or isinstance(value, (bool, dict)):
+        raise ValueError(f"cannot render value {value!r}")
+    if isinstance(value, list):
+        return ", ".join(_value(item) for item in value)
+    return str(value)
+
+
+def _check(mapping: Mapping[str, Any], allowed: set[str], where: str) -> None:
+    unknown = set(mapping) - allowed
+    if unknown:
+        raise ValueError(f"unknown key {sorted(unknown)[0]!r} in {where}")
+
+
+def _row(row: Mapping[str, Any]) -> str:
+    _check(
+        row,
+        {"name", "held_by", "place", "under", "conditions", "status", "notes", "seats", "description", "bio"},
+        "row",
+    )
+    line = f"- {_value(row['name'])}."
+    if "held_by" in row:
+        line += f" Held by: {_value(row['held_by'])}."
+    if "place" in row:
+        line += f" Place: {'under ' if row.get('under') else ''}{_value(row['place'])}."
+    elif "under" in row:
+        raise ValueError("under requires place")
+    for condition in row.get("conditions", []):
+        _check(condition, {"now", "can_be"}, "condition")
+        line += f" State: {_value(condition['now'])}."
+        if "can_be" in condition:
+            line += f" It can be: {_value(condition['can_be'])}."
+    if "status" in row:
+        line += f" Status: {_value(row['status'])}."
+    for note in row.get("notes", []):
+        line += f" Note: {_value(note)}."
+    seats = row.get("seats", [])
+    if seats:
+        for seat in seats:
+            _check(seat, {"side", "taken_by"}, "seat")
+        if len(seats) == 1 and "side" not in seats[0]:
+            occupant = seats[0]["taken_by"]
+            line += " It has one seat. " + ("Nobody is in it." if occupant is None else f"{_value(occupant)} is in it.")
+        else:
+            parts = []
+            for seat in seats:
+                side = _value(seat.get("side", "seat"))
+                occupant = "free" if seat["taken_by"] is None else _value(seat["taken_by"])
+                parts.append(f"{side}: {occupant}")
+            line += f" Seats: {'; '.join(parts)}."
+    if "description" in row:
+        line += f" Description: {_value(row['description'])}"
+    if "bio" in row:
+        line += f" {_value(row['bio'])}"
+    return line
+
+
+def _format_rule(value: Any) -> str:
+    if isinstance(value, list):
+        return f"one of {_value(value)}."
+    return _value(value)
+
+
+def _format_shape(name: str, value: Any) -> list[str]:
+    if isinstance(value, str):
+        return [f"{name}: {_value(value)}"]
+    if not isinstance(value, dict):
+        raise ValueError(f"{name} must be a string or object")
+    _check(
+        value,
+        {
+            "max",
+            "required",
+            "optional",
+            "kind",
+            "ref",
+            "name",
+            "description",
+            "parent",
+            "under",
+            "fixed",
+            "role",
+            "points_to",
+            "made_from",
+            "person",
+            "connects_to",
+            "to",
+            "about",
+            "text",
+            "by",
+            "value",
+            "op",
+        },
+        name,
+    )
+    line = f"{name}: at most {_value(value['max'])}. Each needs: {_value(value['required'])}."
+    if value.get("optional"):
+        line += f" It may also have: {_value(value['optional'])}."
+    lines = [line]
+    for key in sorted(set(value) - {"max", "required", "optional"}):
+        lines.append(f"- {key}: {_format_rule(value[key])}")
+    return lines
+
+
+def _reply_format(fmt: Mapping[str, Any]) -> list[str]:
+    _check(
+        fmt,
+        {"fields", "prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery", "detour"},
+        "reply_format",
+    )
+    _check(fmt["attempt"], {"about", "relocates"}, "attempt")
+    lines = [f"Fields: {_value(fmt['fields'])}.", f"prose: {_value(fmt['prose'])}"]
+    for key in ("about", "relocates"):
+        lines.append(f"attempt.{key}: {_value(fmt['attempt'][key])}")
+    lines.append(f"clarify: {_value(fmt['clarify'])}")
+    changes = fmt["changes"]
+    _check(changes, {"max", "op", "move", "state", "status"}, "changes")
+    lines.append(f"changes: at most {_value(changes['max'])}. {_value(changes['op'])}")
+    for op in ("move", "state", "status"):
+        if op not in changes:
+            continue
+        rule = changes[op]
+        _check(rule, {"required", "optional", "by", "to", "under", "side", "thing", "value", "op"}, op)
+        lines.append(
+            f"- {op} needs: {_value(rule['required'])}."
+            + (f" It may also have: {_value(rule['optional'])}." if rule.get("optional") else "")
+        )
+        for key in sorted(set(rule) - {"required", "optional"}):
+            lines.append(f"  - {key}: {_format_rule(rule[key])}")
+    lines.extend(_format_shape("additions", fmt["additions"]))
+    lines.extend(_format_shape("commitments", fmt["commitments"]))
+    lines.append(f"discovery: {'Null.' if fmt['discovery'] is None else _value(fmt['discovery'])}")
+    if "detour" in fmt:
+        detour = fmt["detour"]
+        _check(detour, {"required", "optional", "max", "goal", "why", "steps", "at_risk", "thing", "to"}, "detour")
+        lines.append(f"detour needs: {_value(detour['required'])}.")
+        for key in sorted(set(detour) - {"required"}):
+            lines.append(f"- {key}: {_format_rule(detour[key])}")
+    return lines
+
+
+def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
+    _check(
+        payload,
+        {
+            "instructions",
+            "reply_format",
+            "command",
+            "scene",
+            "outline",
+            "PLACES",
+            "opportunities",
+            "open_threads",
+            "remembered",
+            "known",
+            "earlier_in_line",
+            "just_shown",
+            "repair",
+        },
+        "payload",
+    )
+    scene = payload["scene"]
+    _check(scene, {"protagonist", "place", "people", "things", "custody"}, "scene")
+    outline = payload["outline"]
+    _check(outline, {"goal", "pressure"}, "outline")
+    places = payload["PLACES"]
+    _check(places, {"here", "reachable", "shut", "WITH"}, "PLACES")
+    if not isinstance(payload["instructions"], list):
+        raise ValueError("instructions must be a list")
+    lines = [_value(item) for item in payload["instructions"]]
+    lines.extend(
+        [
+            "",
+            "Example reply:",
+            json.dumps(EXAMPLE, ensure_ascii=False),
+            "",
+            "REPLY FORMAT:",
+            *_reply_format(payload["reply_format"]),
+        ]
+    )
+    user: list[str] = [
+        "CHARACTERS:",
+        *(_row(row) for row in scene["people"]),
+        "",
+        "SCENE:",
+        f"- Place: {_value(scene['place'])}.",
+        f"- Outline goal: {_value(outline['goal'])}",
+    ]
+    if "pressure" in outline:
+        user.append(f"- Pressure: {_value(outline['pressure'])}")
+    if "just_shown" in payload:
+        user.append(f"- Just shown: {_value(payload['just_shown'])}")
+    user.extend(f"- Known: {_value(item)}" for item in payload.get("known", []))
+    for custody in scene["custody"]:
+        _check(custody, {"thing", "holder"}, "custody")
+        user.append(f"- {_value(custody['holder'])} has {_value(custody['thing'])}.")
+    if "remembered" in payload:
+        remembered = payload["remembered"]
+        _check(remembered, {"thing", "description", "kind", "by", "text", "about"}, "remembered")
+        if "thing" in remembered:
+            user.append(
+                f"- Remembered: {_value(remembered['thing'])}. "
+                f"{_value(remembered.get('description', remembered.get('text')))}"
+            )
+        else:
+            user.append(f"- Remembered: {_value(remembered['by'])}. {_value(remembered['text'])}")
+    user.extend(["", "THINGS:", *(_row(row) for row in scene["things"]), "", "PLACES:"])
+    here = places["here"]
+    _check(here, {"name", "description"}, "PLACES.here")
+    user.append(
+        f"- Here: {_value(here['name'])}." + (f" {_value(here['description'])}" if "description" in here else "")
+    )
+    for place in places["reachable"]:
+        _check(place, {"name", "description", "people", "things"}, "PLACES.reachable")
+        line = f"- Reachable: {_value(place['name'])}." + (
+            f" {_value(place['description'])}" if "description" in place else ""
+        )
+        if place.get("people"):
+            line += f" People: {_value(place['people'])}."
+        if place.get("things"):
+            line += f" Things: {_value(place['things'])}."
+        user.append(line)
+    for place in places["shut"]:
+        _check(place, {"name", "note"}, "PLACES.shut")
+        user.append(f"- Shut: {_value(place['name'])}: {_value(place['note'])}.")
+    if places.get("WITH"):
+        user.append(f"- WITH {_value(scene['protagonist'])}: {_value(places['WITH'])}.")
+    for title, key, _body in (
+        ("EARLIER IN THIS LINE:", "earlier_in_line", user),
+        ("OPEN THREADS:", "open_threads", user),
+        ("OPPORTUNITIES:", "opportunities", user),
+    ):
+        if not payload.get(key):
+            continue
+        user.extend(["", title])
+        for row in payload[key]:
+            if key == "earlier_in_line":
+                _check(row, {"command", "about", "prose"}, key)
+                user.append(f"- {_value(row['command'])}")
+                if row.get("about"):
+                    user.append(f"  About: {_value(row['about'])}.")
+                user.append(f"  Shown: {_value(row['prose'])}")
+            elif key == "open_threads":
+                _check(row, {"handle", "kind", "thing", "promise", "points_to"}, key)
+                line = f"- {_value(row['handle'])}: Kind: {_value(row['kind'])}. Thing: {_value(row['thing'])}."
+                if "promise" in row and row["promise"] is not None:
+                    line += f" Promise: {_value(row['promise'])}."
+                if row.get("points_to") is not None:
+                    line += f" Points to: {_value(row['points_to'])}."
+                user.append(line)
+            else:
+                _check(row, {"handle", "earn_when", "needs"}, key)
+                line = f"- {_value(row['handle'])}: {_value(row['earn_when'])}."
+                if row.get("needs"):
+                    line += f" Needs: {_value(row['needs'])}."
+                user.append(line)
+    if "repair" in payload:
+        repair = payload["repair"]
+        _check(repair, {"previous_reply", "problems"}, "repair")
+        user.extend(["", "REPAIR:", f"- Your previous reply: {_value(repair['previous_reply'])}"])
+        for problem in repair["problems"]:
+            _check(problem, {"field", "problem", "fact", "draft_words"}, "repair problem")
+            prefix = f" in {_value(problem['field'])}" if problem.get("field") else ""
+            line = f"- Problem{prefix}: {_value(problem['problem'])}"
+            if "fact" in problem:
+                line += f" Fact: {_value(problem['fact'])}."
+            if "draft_words" in problem:
+                line += f" Draft words: {_value(problem['draft_words'])}."
+            user.append(line)
+    user.extend(
+        [
+            "",
+            "PLAYER:",
+            f"- {_value(scene['protagonist'])}. Place: {_value(scene['place'])}.",
+            f"- {_value(payload['command'])}",
+        ]
+    )
+    return "\n".join(lines), "\n".join(user)

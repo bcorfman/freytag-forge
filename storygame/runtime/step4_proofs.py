@@ -261,8 +261,12 @@ def _fake_reply(proof: str, command: dict[str, Any], payload: dict[str, Any], re
 
 def _transport_factory(context: _Context):
     def transport(system: str, user: str, max_tokens: int) -> TransportReply:
-        payload = json.loads(user)
-        context.transport_calls.append({"system": system, "user": user, "max_tokens": max_tokens})
+        payload = (
+            {key: value for key, value in context.request.payload.items() if key != "instructions"}
+            if context.request is not None and context.request.kind != "review"
+            else json.loads(user)
+        )
+        context.transport_calls.append({"system": system, "user": user, "payload": payload, "max_tokens": max_tokens})
         if context.capture_first and context.first_request is None:
             context.first_request = context.transport_calls[-1].copy()
         if context.command is None or context.request is None:
@@ -299,6 +303,10 @@ def _run_line(
     context.capture_first = False
     if context.first_request is None:
         raise RuntimeError(f"no first request captured for {proof}/{case}/{sample}")
+    if context.request is not None and context.request.kind != "review":
+        context.first_request["payload"] = {
+            key: value for key, value in context.request.payload.items() if key != "instructions"
+        }
     return _LineMeasurement(
         proof,
         case,
@@ -413,7 +421,7 @@ def run_dry(cases_path: Path, out_dir: Path) -> dict[str, Any]:
                 measurements[proof].append(measurement)
                 if not checked_start_place and group.get("start_place"):
                     checked_start_place = True
-                    first_payload = json.loads(measurement.request["user"])
+                    first_payload = measurement.request["payload"]
                     actual_place = first_payload["PLACES"]["here"]["name"]
                     if actual_place != group["start_place"]:
                         unusual.append(
@@ -421,7 +429,7 @@ def run_dry(cases_path: Path, out_dir: Path) -> dict[str, Any]:
                             f"expected {group['start_place']!r}"
                         )
                 if proof == "m3" and command.get("dry") == "addition_place":
-                    additions_kind = json.loads(measurement.request["user"])["reply_format"]["additions"]["kind"]
+                    additions_kind = measurement.request["payload"]["reply_format"]["additions"]["kind"]
                     if "area" not in additions_kind:
                         note = f"{proof}/{command['id']}: place addition was not offered; replied plainly"
                         if note not in noted_unusual:
@@ -462,6 +470,7 @@ def run_dry(cases_path: Path, out_dir: Path) -> dict[str, Any]:
             "sample": item.sample,
             "system": item.request["system"],
             "user": item.request["user"],
+            "payload": item.request["payload"],
             "max_tokens": item.request["max_tokens"],
         }
         for proof in PROOF_ORDER

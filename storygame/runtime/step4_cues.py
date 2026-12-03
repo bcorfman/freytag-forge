@@ -10,6 +10,7 @@ from typing import Any
 
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.draft_types import DraftRequest
+from storygame.runtime.draft_wire import render_draft
 from storygame.runtime.facts import Fact
 from storygame.runtime.step4_proofs import _move_model, _prepare_group, _reply, _review_reply
 from storygame.runtime.world_model import world_for
@@ -187,10 +188,13 @@ def _final_reply(request: DraftRequest, group: dict[str, Any]) -> str:
     return _raw_reply()
 
 
-def _request_payload(request: DraftRequest) -> tuple[str, str]:
-    system = "\n".join(request.payload["instructions"])
-    user_payload = {key: value for key, value in request.payload.items() if key != "instructions"}
-    return system, json.dumps(user_payload, ensure_ascii=False, sort_keys=True)
+def _request_payload(request: DraftRequest) -> tuple[str, str, dict[str, Any]]:
+    if request.kind == "review":
+        system = "\n".join(request.payload["instructions"])
+        data = {key: value for key, value in request.payload.items() if key != "instructions"}
+        return system, json.dumps(data, ensure_ascii=False, sort_keys=True), data
+    system, user = render_draft(request.payload)
+    return system, user, {key: value for key, value in request.payload.items() if key != "instructions"}
 
 
 def _run_line(
@@ -209,8 +213,8 @@ def _run_line(
         if scripted:
             scripted = False
             return _raw_reply(first_script, request)
-        system, user = _request_payload(request)
-        captured = {"system": system, "user": user, "max_tokens": 1024, "kind": request.kind}
+        system, user, data = _request_payload(request)
+        captured = {"system": system, "user": user, "payload": data, "max_tokens": 1024, "kind": request.kind}
         if request.kind != "review":
             last_draft_request = captured
         return _final_reply(request, group)
@@ -252,11 +256,12 @@ def run_dry(cases_path: Path, out_dir: Path) -> dict[str, Any]:
                 "sample": sample,
                 "system": request["system"],
                 "user": request["user"],
+                "payload": request["payload"],
                 "max_tokens": request["max_tokens"],
             }
             rows.append(row)
             missing = [line for line in group["expect_lines"] if line not in request["system"]]
-            payload = json.loads(request["user"])
+            payload = request["payload"]
             if group["cue"] == "detour" and "detour" not in payload["reply_format"]:
                 missing.append("reply_format.detour")
             if group["cue"] == "role" and "role" not in json.dumps(

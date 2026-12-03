@@ -46,7 +46,7 @@ def test_frozen_rows_and_cumulative_spend_include_jev_input_only(tmp_path: Path)
     requests, dollars = spent(live)
     assert requests == 2
     assert dollars == pytest.approx(0.25 + 0.042 / 1_000_000)
-    assert remaining(live)[0] == 698
+    assert remaining(live)[0] == 998
 
 
 def test_gate_limit_requires_report_and_keeps_the_boundary(tmp_path: Path) -> None:
@@ -110,7 +110,12 @@ def test_one_failed_request_does_not_count_as_worker_drift(tmp_path: Path) -> No
             calls.append(1)
             if len(calls) == 1:
                 return TransportReply(503, "rev-A", None, None, "HTTP status 503")
-            reply = _fake_reply(context.proof, context.command, json.loads(user), context.request)
+            reply = _fake_reply(
+                context.proof,
+                context.command,
+                {key: value for key, value in context.request.payload.items() if key != "instructions"},
+                context.request,
+            )
             return TransportReply(200, "rev-A", PINNED_MODEL, reply, None)
 
         return transport
@@ -148,7 +153,12 @@ def test_line_records_are_saved_as_plain_dicts(tmp_path: Path) -> None:
 
     def factory(context):
         def transport(system: str, user: str, max_tokens: int) -> TransportReply:
-            reply = _fake_reply(context.proof, context.command, json.loads(user), context.request)
+            reply = _fake_reply(
+                context.proof,
+                context.command,
+                {key: value for key, value in context.request.payload.items() if key != "instructions"},
+                context.request,
+            )
             return TransportReply(200, "rev-A", PINNED_MODEL, reply, None)
 
         return transport

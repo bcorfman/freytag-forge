@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from storygame.runtime.draft_types import DraftRequest, DraftTransportError
+from storygame.runtime.draft_wire import render_draft
 
 PINNED_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
@@ -82,6 +83,7 @@ class Step4Runner:
         user: str,
         max_tokens: int = 1024,
         kind: str = "draft",
+        payload: dict | None = None,
     ) -> str:
         worst_case = estimate_usd(system, user, None, max_tokens)
         if self._requests_made >= self._max_requests:
@@ -119,6 +121,8 @@ class Step4Runner:
             "user": user,
             "max_tokens": max_tokens,
         }
+        if payload is not None:
+            row["payload"] = payload
         self._ledger_path.parent.mkdir(parents=True, exist_ok=True)
         with self._ledger_path.open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -200,9 +204,14 @@ def draft_model(
     """Adapt a step 4 runner to the runtime's draft-line model protocol."""
 
     def model(request: DraftRequest) -> str:
-        system = "\n".join(request.payload["instructions"])
-        user_payload = {key: value for key, value in request.payload.items() if key != "instructions"}
-        user = json.dumps(user_payload, ensure_ascii=False, sort_keys=True)
+        if request.kind == "review":
+            system = "\n".join(request.payload["instructions"])
+            user_payload = {key: value for key, value in request.payload.items() if key != "instructions"}
+            user = json.dumps(user_payload, ensure_ascii=False, sort_keys=True)
+            payload = None
+        else:
+            system, user = render_draft(request.payload)
+            payload = {key: value for key, value in request.payload.items() if key != "instructions"}
         try:
             return runner.send(
                 proof=proof,
@@ -211,6 +220,7 @@ def draft_model(
                 system=system,
                 user=user,
                 kind=request.kind,
+                payload=payload,
             )
         except RunnerTransportError as error:
             raise DraftTransportError(str(error)) from error
