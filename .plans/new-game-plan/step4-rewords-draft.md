@@ -8,15 +8,15 @@ Step 5 cannot start until Step 4's proofs pass. Today they do not: the first sce
 
 ## The three changes
 
-### R1. The model invents a "kind" of thing the game does not have
+### R1. The model makes a promise into an object, and the game refuses the reply
 
-- **Real failure (M7, the kitchen scene):** the player says "promise to protect the workstation". The model adds a new item named "promise to protect workstation" with `kind: "promise"`. The game only accepts `thing`, `container` or `supporter` there, so the engine refuses the whole reply and the player gets "That did not work."
-- **How often:** 12 refused lines: 10 of M7's 18 and 2 of M3's 30.
-- **Old wording:** the allowed kinds are shown as a list: `["thing","container","supporter"]`.
-- **New wording:** "Use exactly one of these words: thing, container, supporter. No other word is allowed." (When the scene has room for people or places, those words follow in the same sentence, as today.)
-- **Why I think it helps:** the model reads a list as an example; a sentence that says "no other word" is harder to read as an example.
-- **My guess:** likely to fix most of the 12. Low risk.
-- **If you say no:** these lines keep ending in the fixed "That did not work." reply. M7 still passes (16 of 18) but the failures cost it two points of margin, and gate S can still hit it.
+- **The command (M7):** "Promise Michelle I will protect the workstation." The player is promising Michelle, who is missing from the kitchen. (An earlier version of this sheet misquoted the command as "promise to protect the workstation"; that made the failure look sillier than it is.)
+- **What the model did:** it did the right thing first. Its `commitments` list holds a correct promise: Kristin promises Michelle to protect the workstation. Then it also added a *new item* named "promise to protect workstation" with `kind: "promise"`, as if the promise were an object in the room. The game only accepts `thing`, `container` or `supporter` for new items, so it refuses the whole reply and the player gets "That did not work." The player's promise, which the model got right, is lost with it.
+- **How often:** 5 of the 6 promise lines (both stories) were refused this way. (I first wrote "12 refused lines"; that counted refusal rows, and a line refused and repaired counts twice. The other refusals in that count were not this.)
+- **The first draft of R1 was the wrong fix.** It told the model to pick one of `thing`, `container`, `supporter`. A model that has decided a promise is an item would then pick `thing`, and the game would accept a junk object called "promise to protect workstation". That is worse than a refusal. **Withdrawn.**
+- **New R1 (replaces it):** one line added next to the existing commitments line. The old line is "List every lasting promise or relationship in the commitments field." The new line follows it: "A promise or relationship is not a thing. Put it in commitments only, and do not add it to additions."
+- **My guess:** likely fixes it, since the model already files the promise correctly and only needs to be told to stop there. Low risk to other proofs.
+- **If you say no:** promise lines keep ending in the fixed reply. M7 still passes on its other lines, but each promise a player makes is lost.
 
 ### R2. The model almost never asks for the discovery (the reward) when the player earns it
 
@@ -59,7 +59,7 @@ That is over Step 4's ceiling of 480, so the ceiling needs raising. **Proposal: 
 
 Mark each line, or tell me in chat:
 
-- R1 (kind sentence): **approve / reject**
+- R1 (a promise is not a thing; commitments only): **approve / reject**
 - R2 (discovery line): **approve / reject**
 - R3 (no new people in the prose): **approve / reject**
 - Raise Step 4's ceiling to 700 requests / $1.60: **approve / reject**
