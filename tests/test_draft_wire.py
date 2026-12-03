@@ -1,0 +1,112 @@
+import json
+
+import pytest
+
+from storygame.runtime.draft_wire import render_draft, request_data
+
+
+def payload():
+    return {
+        "instructions": ["First rule.", "Second rule."],
+        "reply_format": {
+            "fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"],
+            "prose": "Story text.",
+            "attempt": {"about": "Names.", "relocates": "Moves."},
+            "clarify": "Always include.",
+            "additions": "No additions.",
+            "changes": {
+                "max": 1,
+                "op": "Each change has an op.",
+                "move": {"required": ["op", "thing"], "optional": ["under"], "thing": "The thing."},
+            },
+            "commitments": "No commitments.",
+            "discovery": None,
+        },
+        "command": "Look at the kite.",
+        "scene": {
+            "protagonist": "Priya",
+            "place": "the park",
+            "people": [{"name": "Priya", "description": "A person."}],
+            "things": [
+                {
+                    "name": "kite",
+                    "place": "the park",
+                    "conditions": [{"now": "still", "can_be": ["still", "moving"]}],
+                    "notes": ["bright"],
+                }
+            ],
+            "custody": [],
+        },
+        "outline": {"goal": "Find the trail.", "pressure": "The light is fading."},
+        "PLACES": {
+            "here": {"name": "the park", "description": "A broad lawn."},
+            "reachable": [{"name": "the shed", "people": ["Mara"], "things": ["sled"]}],
+            "shut": [{"name": "the road", "note": "the way is shut now"}],
+            "WITH": ["Mara"],
+        },
+        "known": ["The kite is here."],
+        "just_shown": "The kite trembles.",
+        "earlier_in_line": [{"command": "Find the kite.", "about": ["kite"], "prose": "Priya finds it."}],
+        "open_threads": [{"handle": "t1", "kind": "lead", "thing": "kite", "points_to": ["shed"]}],
+        "opportunities": [{"handle": "o1", "earn_when": "Look closely.", "needs": ["kite"]}],
+        "remembered": {"thing": "kite", "description": "Its tail is torn."},
+        "repair": {"previous_reply": "{}", "problems": [{"field": "prose", "problem": "Be present tense."}]},
+    }
+
+
+def test_render_draft_has_sections_in_order_and_preserves_plain_lines():
+    system, user = render_draft(payload())
+    assert system.splitlines()[:2] == ["First rule.", "Second rule."]
+    assert "Example reply:" in system
+    assert '"prose": "Priya lifts the kite off the sled.' in system
+    assert system.index("REPLY FORMAT:") < len(system)
+    assert user.index("CHARACTERS:") < user.index("SCENE:") < user.index("THINGS:") < user.index("PLACES:")
+    assert user.endswith("PLAYER:\n- Priya. Place: the park.\n- Look at the kite.")
+
+
+def test_render_draft_rejects_unknown_keys():
+    value = payload()
+    value["scene"]["mystery"] = "no"
+    with pytest.raises(ValueError, match="mystery"):
+        render_draft(value)
+
+
+def test_render_draft_never_prints_python_null_or_bool():
+    system, user = render_draft(payload())
+    assert "None" not in system + user
+    assert "True" not in system + user
+    assert "{'" not in system + user
+    assert "Null." in system
+
+
+def test_render_draft_renders_remembered_shapes_strictly():
+    thing = payload()
+    thing["remembered"] = {"thing": "kite", "description": "Its tail is torn."}
+    _system, user = render_draft(thing)
+    assert "- Remembered: kite. Its tail is torn." in user
+
+    commitment = payload()
+    commitment["remembered"] = {
+        "kind": "promise",
+        "by": "Mara",
+        "text": "will open the shed",
+        "about": ["kite", "shed"],
+    }
+    _system, user = render_draft(commitment)
+    assert "- Remembered: Mara. will open the shed Kind: promise. About: kite, shed." in user
+
+    invalid = payload()
+    invalid["remembered"] = {"thing": "kite", "description": "Torn.", "about": ["kite"]}
+    with pytest.raises(ValueError, match="about"):
+        render_draft(invalid)
+
+    invalid = payload()
+    invalid["remembered"] = {"kind": "promise", "by": "Mara", "text": "open", "thing": "shed"}
+    with pytest.raises(ValueError, match="thing"):
+        render_draft(invalid)
+
+
+def test_request_data_reads_new_and_old_rows():
+    value = {"command": "Look."}
+    assert request_data({"payload": value, "user": "not json"}) == value
+    assert request_data({"user": json.dumps(value)}) == value

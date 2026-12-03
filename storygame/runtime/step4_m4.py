@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from storygame.runtime.draft_wire import request_data
+
 
 def _rows(path: Path) -> list[dict[str, Any]]:
     if not path.is_file():
@@ -73,7 +75,7 @@ def score_m4(cases_path: Path, payloads_path: Path, lines_path: Path) -> dict[st
                 payload = payloads.get(key)
                 if payload is not None:
                     try:
-                        user = json.loads(payload["user"])
+                        user = request_data(payload)
                     except (TypeError, ValueError, json.JSONDecodeError):
                         user = {}
                     opportunity_rows = user.get("opportunities", []) if isinstance(user, dict) else []

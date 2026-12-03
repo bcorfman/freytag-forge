@@ -56,7 +56,7 @@
   },
   "scene_id": "2A",
   "schema": 1,
-  "source_fingerprint": "512006cca8b9cc13bb8b71484968088e780d9e49bcfb2a01e48d63d5928d3d2b",
+  "source_fingerprint": "5a3ba8bb36f55c79b383dcda9ba072f51b1a0f48af01d342d695291f3ae3d4d6",
   "story_facts": [
     {
       "object": null,
@@ -345,10 +345,10 @@
   "world": {
     "facts": [
       {
-        "object": "thrown",
+        "object": "locked",
         "predicate": "wk_axis",
         "subject": "back_door_deadbolt",
-        "value": "thrown"
+        "value": "locked"
       },
       {
         "object": "captive",

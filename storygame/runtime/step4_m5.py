@@ -11,6 +11,7 @@ from statistics import fmean
 from typing import Any
 
 from storygame.runtime.draft_reply import parse_review_reply
+from storygame.runtime.draft_wire import request_data
 from storygame.runtime.step4_jev import jev_review_verdict, review_questions
 from storygame.runtime.step4_review import review_payload_from_saved, review_system_user
 
@@ -33,7 +34,7 @@ def _tuple_key(row: dict[str, Any]) -> tuple[str, str, int]:
 
 
 def _saved_draft(row: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
-    draft_user = json.loads(row["user"])
+    draft_user = request_data(row)
     if not isinstance(draft_user, dict) or not isinstance(row.get("narration"), str):
         raise ValueError("saved draft is not usable")
     raw = row["narration"]

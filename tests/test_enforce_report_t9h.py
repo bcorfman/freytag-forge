@@ -14,9 +14,9 @@ COMMANDS = {
         "inspect the workstation",
         "search the workstation",
         "look under the workstation",
-        "examine the workstation chair",
-        "check the workstation chair",
-        "look under the workstation chair",
+        "examine the wooden chair",
+        "check the wooden chair",
+        "look under the wooden chair",
     ),
     ROUTES[1]: (
         "inspect the park bench",

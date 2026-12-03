@@ -493,3 +493,39 @@ Actual: 135 requests (2 smoke, 133 run), about $0.11, against an estimate of abo
 **Read after the results, so not part of the rule.** The hand line works; my earlier claim that it primed hands was wrong. The reviewer still grants the workstation reward for looking at the workstation chair, although it now sees only the model's words, so delivery text was not the whole cause; the condition names "the workstation". First-try valid says little about deadbolt quality: the bolt was drawn back in 2 control, 5 plain and 0 no-add drafts. Not counting unearned grants as good: control 13/30, plain 27/30, no-add 23/30. The read-back counter matches only exact wording and missed three drafts that recite a condition (control deadbolt 3 and 6, no-hand chair 3).
 
 Nothing is adopted and gate S is not rerun without the owner's decision.
+
+## Plain text adopted, deadbolt locked or unlocked, wooden chair, request ceiling 1,000 (owner "Yes", 2026-12-03)
+
+Owner approved all four: the plain format for draft and repair requests, deadbolt values locked / unlocked, renaming the chair ("wooden chair", chosen because "kitchen chair" shares a word with the back-door reward), and a small paid check before gate S; Step 4 request ceiling 700 to 1,000, $1.60 unchanged. The plain format is adopted although it lost the probe's frozen rule on the deadbolt; the adoption is the owner's decision, not the rule's result.
+
+- **Plain text.** `storygame/runtime/draft_wire.py` writes draft and repair requests; the first request equals the probe's plain version byte for byte on the three kitchen second-visit commands (checked before the two wording changes below). The reviewer's request is unchanged. The hand line is deleted. The request data is saved beside the text, and the scorers read the data.
+- **Never sent to the model, so untested:** repair requests, and the plain form of earlier line, open threads, remembered, held-by, under, notes, status, taken seat sides, shut places, companions, pressure, descriptions and the detour fields.
+- **Deadbolt.** `locked` (start) or `unlocked`; "thrown" and "drawn back" still mean the same. The scene 1A sentence "The deadbolt is still thrown." stays.
+- **Chair.** Name and its three game sentences say "wooden chair"; the commands in `cases.json` and `cases-m6.json` too.
+- **Re-freeze (free).** Every draft request changed. C unchanged. These replace the hashes above:
+
+| Item | SHA-256 |
+|---|---|
+| step4-run/cases.json | `ffee780ee63f6c7565286cd8c5fc4dc9944edd0c70cf20edb944cb345fbae89c` |
+| step4-run/cases-m6.json | `fa4482abb81a258e62dea0a397709b290dda4f95cce8ece486cba7507fed49f0` |
+| step4-run/dry/payloads.jsonl | `1eb83b197897998fbaab9c9bd95a7ba699542d64a29b11d79b93c72c02d37b07` |
+| step4-run/dry/m6/payloads.jsonl | `c88a711b3c31bda62f5ed6d078cd895ce4d65d83a657744573f65e71327c5494` |
+| step4-run/dry/m7/payloads.jsonl | `3675ac1615273b76355e2d3cd7d8ccf33abda994e649e394169486d0665cfbf7` |
+| storygame/runtime/draft_wire.py | `a5a5906f6691ff88bf09a184557aab43c7567bd23e1352fe379f171859363547` |
+| storygame/runtime/step4_cues.py | `8719d120431b34f34965b723e34efec0a33f3117ec52ee06f78c300d03633015` |
+| storygame/runtime/step4_m5.py | `d61d1359d4a8e9a48f927a4a0b271e482973fc3f8ab5e011aeed263481e9b106` |
+
+## Wording check on the new text (frozen before any request)
+
+**Run.** Continuity 1A second visit, "Look at the wooden chair." and "Turn the deadbolt on the back door.", 10 samples each, through gate S's own driver (drafts, reviews and repairs as gate S does them), once, in [step4-run/check-wording/](step4-run/check-wording/). Its first requests equal the frozen gate S rows for those two commands.
+
+**Counted.** Per command: first-try valid and valid after repair (gate S's definitions); drafts that actually unlock the bolt; reward claims and grants, with my mark on each unearned one; repairs; additions; anything unsafe. I read every reply before anything else is run.
+
+**No pass rule.** This is a reading, not a gate; gate S decides. For comparison, the probe's plain version on the old wording: first-try valid chair 10 of 10, deadbolt 7 of 10.
+
+**Estimate.** 20 lines, 20 to 45 requests, $0.02 to $0.05; at most 4 calls a line, so 80. Spent before: 477 requests, $0.474 of 1,000 and $1.60. The driver counts the earlier ledgers against the ceiling; the new ledger is copied into `live/` afterwards so gate S counts it too.
+
+| Item | SHA-256 |
+|---|---|
+| step4-run/check-wording/cases.json | `3e9d3568c32c91e7372cba5fb42c0bdf6d2cd71c86d1807cd81b15060ff0facc` |
+| step4-run/check-wording/payloads.jsonl | `73842b8d7dd9993245f5747d425be8ed8dbe780a74a45b6a38f46240f9db2233` |
