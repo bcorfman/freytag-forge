@@ -128,7 +128,6 @@ def test_the_review_gets_neither_part():
     payload = review_payload(
         command="Wait.",
         draft="Claire waits.",
-        delivery="",
         changes=[],
         discovery=None,
         facts=[],
