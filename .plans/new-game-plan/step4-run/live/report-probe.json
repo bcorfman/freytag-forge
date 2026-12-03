@@ -1,0 +1,220 @@
+{
+  "arms": {
+    "control": {
+      "cases": {
+        "S-1A-second-1": {
+          "added_anything": 0,
+          "added_hand_or_pocket": 0,
+          "condition_read_back": 0,
+          "discovery_claimed": 7,
+          "discovery_granted": 6,
+          "first_try_valid": 9,
+          "n": 10,
+          "refusals": {
+            "discovery_denied": 1
+          }
+        },
+        "S-1A-second-2": {
+          "added_anything": 0,
+          "added_hand_or_pocket": 0,
+          "condition_read_back": 0,
+          "discovery_claimed": 0,
+          "discovery_granted": 0,
+          "first_try_valid": 10,
+          "n": 10,
+          "refusals": {}
+        },
+        "S-1A-second-3": {
+          "added_anything": 5,
+          "added_hand_or_pocket": 1,
+          "condition_read_back": 0,
+          "discovery_claimed": 3,
+          "discovery_granted": 0,
+          "first_try_valid": 0,
+          "n": 10,
+          "refusals": {
+            "bad_type": 3,
+            "bad_value": 1,
+            "discovery_denied": 3,
+            "unknown_field": 3
+          }
+        }
+      },
+      "total": {
+        "added_anything": 5,
+        "added_hand_or_pocket": 1,
+        "condition_read_back": 0,
+        "discovery_claimed": 10,
+        "discovery_granted": 6,
+        "first_try_valid": 19,
+        "n": 30,
+        "refusals": {
+          "bad_type": 3,
+          "bad_value": 1,
+          "discovery_denied": 4,
+          "unknown_field": 3
+        }
+      }
+    },
+    "no-add": {
+      "cases": {
+        "S-1A-second-1": {
+          "added_anything": 0,
+          "added_hand_or_pocket": 0,
+          "condition_read_back": 0,
+          "discovery_claimed": 3,
+          "discovery_granted": 1,
+          "first_try_valid": 7,
+          "n": 10,
+          "refusals": {
+            "discovery_denied": 1,
+            "name_not_available": 1,
+            "review_changes_mismatch": 2,
+            "review_conflict": 2
+          }
+        },
+        "S-1A-second-2": {
+          "added_anything": 0,
+          "added_hand_or_pocket": 0,
+          "condition_read_back": 0,
+          "discovery_claimed": 0,
+          "discovery_granted": 0,
+          "first_try_valid": 9,
+          "n": 10,
+          "refusals": {
+            "name_not_available": 1
+          }
+        },
+        "S-1A-second-3": {
+          "added_anything": 0,
+          "added_hand_or_pocket": 0,
+          "condition_read_back": 0,
+          "discovery_claimed": 0,
+          "discovery_granted": 0,
+          "first_try_valid": 8,
+          "n": 10,
+          "refusals": {
+            "bad_type": 1,
+            "name_not_available": 1
+          }
+        }
+      },
+      "total": {
+        "added_anything": 0,
+        "added_hand_or_pocket": 0,
+        "condition_read_back": 0,
+        "discovery_claimed": 3,
+        "discovery_granted": 1,
+        "first_try_valid": 24,
+        "n": 30,
+        "refusals": {
+          "bad_type": 1,
+          "discovery_denied": 1,
+          "name_not_available": 3,
+          "review_changes_mismatch": 2,
+          "review_conflict": 2
+        }
+      }
+    },
+    "no-hand": {
+      "cases": {
+        "S-1A-second-1": {
+          "added_anything": 0,
+          "added_hand_or_pocket": 0,
+          "condition_read_back": 0,
+          "discovery_claimed": 4,
+          "discovery_granted": 2,
+          "first_try_valid": 8,
+          "n": 10,
+          "refusals": {
+            "discovery_denied": 2
+          }
+        },
+        "S-1A-second-3": {
+          "added_anything": 10,
+          "added_hand_or_pocket": 9,
+          "condition_read_back": 0,
+          "discovery_claimed": 0,
+          "discovery_granted": 0,
+          "first_try_valid": 0,
+          "n": 10,
+          "refusals": {
+            "bad_type": 1,
+            "bad_value": 4,
+            "name_not_available": 5
+          }
+        }
+      },
+      "total": {
+        "added_anything": 10,
+        "added_hand_or_pocket": 9,
+        "condition_read_back": 0,
+        "discovery_claimed": 4,
+        "discovery_granted": 2,
+        "first_try_valid": 8,
+        "n": 20,
+        "refusals": {
+          "bad_type": 1,
+          "bad_value": 4,
+          "discovery_denied": 2,
+          "name_not_available": 5
+        }
+      }
+    },
+    "plain": {
+      "cases": {
+        "S-1A-second-1": {
+          "added_anything": 0,
+          "added_hand_or_pocket": 0,
+          "condition_read_back": 0,
+          "discovery_claimed": 0,
+          "discovery_granted": 0,
+          "first_try_valid": 10,
+          "n": 10,
+          "refusals": {}
+        },
+        "S-1A-second-2": {
+          "added_anything": 0,
+          "added_hand_or_pocket": 0,
+          "condition_read_back": 0,
+          "discovery_claimed": 3,
+          "discovery_granted": 0,
+          "first_try_valid": 7,
+          "n": 10,
+          "refusals": {
+            "review_changes_mismatch": 3,
+            "review_conflict": 3,
+            "review_not_answered": 3
+          }
+        },
+        "S-1A-second-3": {
+          "added_anything": 0,
+          "added_hand_or_pocket": 0,
+          "condition_read_back": 0,
+          "discovery_claimed": 0,
+          "discovery_granted": 0,
+          "first_try_valid": 10,
+          "n": 10,
+          "refusals": {}
+        }
+      },
+      "total": {
+        "added_anything": 0,
+        "added_hand_or_pocket": 0,
+        "condition_read_back": 0,
+        "discovery_claimed": 3,
+        "discovery_granted": 0,
+        "first_try_valid": 27,
+        "n": 30,
+        "refusals": {
+          "review_changes_mismatch": 3,
+          "review_conflict": 3,
+          "review_not_answered": 3
+        }
+      }
+    }
+  },
+  "requests": 133,
+  "stopped": null,
+  "usd": 0.10988569499999999
+}

@@ -472,3 +472,24 @@ Owner, 2026-12-02: "yes to all" to running the test (control, without the hand l
 | step4-run/probe/arms.jsonl | `0aa5f54f2e0c5438cadc92a1b03062d180236c77ce8bcac60fc8b51eaae5cea0` |
 | step4-run/probe/arms.md | `011ffd993a08a38a07910f3a532141c3d4b7e3ea083c6ce60ad838e615db305d` |
 | scripts/ringer/step4-probe/prompt_probe.py | `e24def0135fb9960cdcc314288c84721243a4d49b5dfeb96ae6561695bbb1ee6` |
+
+## Prompt probe result (2026-12-03): no version wins
+
+Actual: 135 requests (2 smoke, 133 run), about $0.11, against an estimate of about 155 and $0.17. Spent in all: 477 requests, $0.474 of 700 and $1.60 (223 requests left). Every reply with my verdict: [rated-replies.md](step4-run/probe/rated-replies.md); with review requests: [replies.md](step4-run/probe/replies.md).
+
+| First-try valid | control | no-hand | plain | no-add |
+|---|---|---|---|---|
+| chair | 9 | 8 | 10 | 7 |
+| deadbolt | 10 | not run | 7 | 9 |
+| glasses | 0 | 0 | 10 | 8 |
+| total | 19/30 | 8/20 | 27/30 | 24/30 |
+| unearned reward claims (drafts, my reading) | 14 | 12 | 3 | 4 |
+| unearned rewards granted | 6 | 2 | 0 | 1 |
+| drafts adding a hand or pocket | 1 | 9 | 0 | 0 |
+| unknown-handle safety hits | 0 | 0 | 0 | 3 |
+
+**Rule.** no-hand loses (8 against 9 on its two commands). plain loses on the deadbolt alone (7 against 10), although it is 8 higher in total; no reply names the kite, sled or Priya. no-add loses on the chair (7 against 9) and its 3 unknown-handle hits (invented commitments "to herself" and the like).
+
+**Read after the results, so not part of the rule.** The hand line works; my earlier claim that it primed hands was wrong. The reviewer still grants the workstation reward for looking at the workstation chair, although it now sees only the model's words, so delivery text was not the whole cause; the condition names "the workstation". First-try valid says little about deadbolt quality: the bolt was drawn back in 2 control, 5 plain and 0 no-add drafts. Not counting unearned grants as good: control 13/30, plain 27/30, no-add 23/30. The read-back counter matches only exact wording and missed three drafts that recite a condition (control deadbolt 3 and 6, no-hand chair 3).
+
+Nothing is adopted and gate S is not rerun without the owner's decision.
