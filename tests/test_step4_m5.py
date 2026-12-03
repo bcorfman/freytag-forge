@@ -83,6 +83,8 @@ def test_build_is_blind_deterministic_and_includes_delivery(tmp_path: Path):
     assert len(key["items"]) == 2
     assert len((first / "m5-requests.jsonl").read_text().splitlines()) == 4
     assert all("prose" in item and "delivery" in item for item in key["items"].values())
+    assert all(item["prose"] == "Open the drawer." for item in key["items"].values())
+    assert all(not item["delivery"] or item["delivery"] not in item["prose"] for item in key["items"].values())
 
 
 def test_llama_scorer_ignores_delivery_quote_but_counts_prose_quote():
