@@ -12,6 +12,7 @@ from storygame.runtime.draft_request import (
 )
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
+from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
@@ -70,6 +71,40 @@ def test_request_sends_only_lines_the_scene_needs():
         )
         for line in payload["instructions"]
     )
+
+
+def test_discovery_instruction_and_reply_format_follow_offered_opportunity():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    package = load_story_package(root)
+    offered_state = RuntimeState.bootstrap(package)
+    offered_state.active_event_ids.update({"SL-1A-E", "SL-1A-F"})
+    for reveal_id in ("k_sl_1a_f_r1", "k_sl_1a_f_r3"):
+        reveal = package.knowledge_indexes.by_id[reveal_id]
+        for effect in reveal.establishes:
+            offered_state.facts.assert_fact(
+                Fact(predicate=effect.fact_id, subject="story", value=str(effect.value).lower())
+            )
+        offered_state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject=reveal_id, value="true"))
+        offered_state.fired_event_ids.add(reveal.source.storylet_id)
+
+    offered_projection = KnowledgeProjector().project(offered_state, "player", "")
+    offered_payload = build_draft_payload(offered_state, command="Inspect the drawer.", projection=offered_projection)
+    discovery_lines = [line for line in offered_payload["instructions"] if "discovery" in line.casefold()]
+    assert discovery_lines == [
+        "Request a listed discovery only when the command fulfills its stated condition.",
+        "When the command does what a listed opportunity asks for, put its handle in the discovery field.",
+        "Leave protected discovery text to the game.",
+    ]
+    assert (
+        offered_payload["reply_format"]["discovery"]
+        == "Null, or the handle of the listed opportunity the command fulfills."
+    )
+
+    state = RuntimeState.bootstrap(package)
+    projection = KnowledgeProjector().project(state, "player", "")
+    payload = build_draft_payload(state, command="Inspect the room.", projection=projection)
+    assert all("discovery" not in line.casefold() for line in payload["instructions"])
+    assert payload["reply_format"]["discovery"] is None
 
 
 def test_command_narrows_the_request():

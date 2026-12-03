@@ -23,6 +23,7 @@ This is a proposed starting instruction, not a tested fix. The schema and engine
 > An observation or conversation may leave physical state unchanged.
 > Keep what the player attempts separate from what succeeds.
 > Request a listed discovery only when the command fulfills its stated condition.
+> When the command does what a listed opportunity asks for, put its handle in the discovery field.
 > Leave protected discovery text to the game.
 > Keep the draft consistent with the changes you propose.
 > Mark each new thing as scenery, a lead or an obstacle.
