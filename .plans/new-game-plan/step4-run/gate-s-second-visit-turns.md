@@ -63,7 +63,7 @@ Every model reply and player text below is copied by script from the saved logs,
 
 ## Look at the workstation chair. (try 1)
 
-**Gate result:** pass. **Rating:** Draft is plain and true. **The reward should not have been given.** Looking at the chair does not meet 'looks closely at the workstation, the mug, the reading glasses or the manuscript pages'. The reviewer's explanation says the draft describes looking at the workstation, mug, glasses and pages; it does not.
+**Gate result:** pass. **Rating:** Draft is plain and true. **The reward should not have been given.** Looking at the chair does not meet 'looks closely at the workstation, the mug, the reading glasses or the manuscript pages'. The reviewer was shown the model's draft with our reward text already attached. Its explanation lists the mug, the reading glasses and the manuscript pages, which appear only in that attached text: it judged 'was the reward earned?' partly by reading the reward itself. (Corrected: an earlier version of this file said the explanation misstated the draft.)
 
 ### Model call 1: draft
 
@@ -126,7 +126,7 @@ Kristin Schweitzer looks at the workstation chair in Michelle's kitchen. The cha
 
 ## Turn the deadbolt on the back door. (try 1)
 
-**Gate result:** fail (both tries refused; player gets 'That did not work'). **Rating:** The model says the deadbolt is unlocked. The story says it is still thrown, but the request never tells the model that. The model then tries to record it as 'locked', and the world has no locked or unlocked state for the deadbolt, so no valid way to record it exists.
+**Gate result:** fail (both tries refused; player gets 'That did not work'). **Rating:** The model says the deadbolt is unlocked. The story says it is still thrown, but the request never tells the model that. The model then tries to record it as 'locked', and the world has no locked or unlocked state for the deadbolt, so that record is refused. A valid reply does exist (describe the attempt and record nothing, as try 2 did).
 
 ### Model call 1: draft
 
