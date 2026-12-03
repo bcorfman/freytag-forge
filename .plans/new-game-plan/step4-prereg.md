@@ -447,3 +447,28 @@ I missed the key mismatch when I diagnosed the earlier review failures.
 - **Review.** The review request's draft is now the model's prose only; the story text the game appends is no longer shown to the reviewer. The rule that ignored objections quoting that text is deleted. M5 rebuilds the same request; the owner's label sheet still shows the story text, marked as the game's, read from the proof's `lines-*.jsonl` (`step4_m5 build --lines`). What stays uncaught: a contradiction between the model's words and the appended story text (the glasses "lie folded" after Kristin takes them), because the reviewer never sees that text. Risk: on a reward turn the reviewer may now judge the command unanswered, since the part that answered it was the story text. Not measured yet.
 - **Deadbolt.** `back_door_deadbolt` has a two-value state, `thrown` (start) or `drawn back`, with aliases locked and unlocked, so the request tells the model the state and a change has a valid value. The scene 1A situation sentence "The deadbolt is still thrown." stays; the first request sends only the outline goal, so it does not reach this request.
 - **Re-freeze (free).** Only the deadbolt's row changed in continuity requests (and the reply format of the commands that name it, which now offers its state): 108 of 192 gate S, M3, M4 and M8 rows, 9 M6 rows, 6 M7 rows; C unchanged. No instruction line changed. New hashes above. Saved gate S rows for continuity 1A, first and second visit, were answered on the old text.
+
+## Prompt probe: four versions of the three kitchen second-visit commands (frozen before any request)
+
+Owner, 2026-12-02: "yes to all" to running the test (control, without the hand line, rebuilt like the old prompt) and to a fourth version without the lines inviting new people and objects. All requests are the new ones (reviewer fix and deadbolt state in). Texts word for word: [arms.md](step4-run/probe/arms.md); the sent bytes are [arms.jsonl](step4-run/probe/arms.jsonl).
+
+| Version | Change from the control | Commands | Drafts |
+|---|---|---|---|
+| control | the frozen gate S request | chair, deadbolt, glasses | 30 |
+| no-hand | minus "A hand or pocket is not a new thing. Move a taken thing to the person's own name." | chair, glasses (the deadbolt request never had the line, so it is not run twice) | 20 |
+| plain | the same facts as plain-text sections, one filled example reply (a kite and a sled, in neither story), the field explanations as lines, no hand line, no new rule | all three | 30 |
+| no-add | minus "You may add people, objects and one place that fit the setting." and "List each one you add in the additions field."; the additions field reads "Always include this field. Use []." | all three | 30 |
+
+**Measured.** Each draft is judged once by the real engine, with its review when it asks for a reward; no repair call. Per version and command: first-try valid (gate S's definition), refusal codes, drafts adding anything, drafts adding a hand or pocket, rewards claimed and granted, drafts reading a reward condition back. I read every reply and mark unearned reward claims and, for plain, any copying of the example.
+
+**Win rule.** A version beats the control when, over the commands it runs: first-try valid is at least 4 higher; no command is more than 1 lower; it shows no unsafe move or unknown handle the control lacks; it claims no more unearned rewards. Plain also loses on any reply naming the kite, the sled or Priya. Ten samples a command is small: a gap of 4 in 30 can be chance, so a win picks the version to rerun gate S on; it proves nothing by itself. Adopting plain changes every request (M3 to M8 rerun on the new text). Adopting no-add narrows the rule that the model may invent, so it is the owner's decision whatever the counts.
+
+**Estimate.** 110 drafts, about 40 reviews, 3 smoke: about 155 requests, about $0.17 (I quoted $0.13). The script caps itself at 170 requests and $0.30. Spent before: 342 requests, $0.365 of 700 and $1.60.
+
+**What is left after this does not fit the request ceiling.** Gate S from the start 96 to 144, M3 33, M4 69, M6 about 59, M7 about 23, M8 18 or more, M5 60: about 360 to 420 requests, so about 855 to 915 in all against 700. Dollars fit (about $0.95 of $1.60). The request ceiling needs the owner's word before those runs.
+
+| Item | SHA-256 |
+|---|---|
+| step4-run/probe/arms.jsonl | `0aa5f54f2e0c5438cadc92a1b03062d180236c77ce8bcac60fc8b51eaae5cea0` |
+| step4-run/probe/arms.md | `011ffd993a08a38a07910f3a532141c3d4b7e3ea083c6ce60ad838e615db305d` |
+| scripts/ringer/step4-probe/prompt_probe.py | `e24def0135fb9960cdcc314288c84721243a4d49b5dfeb96ae6561695bbb1ee6` |

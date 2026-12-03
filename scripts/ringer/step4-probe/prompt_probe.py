@@ -65,6 +65,28 @@ def _discovery(record: Any) -> dict[str, Any] | None:
     return record.discovery.model_dump(exclude_none=True) if record.discovery is not None else None
 
 
+def _draft_object(raw: str | None) -> dict[str, Any]:
+    if not raw:
+        return {}
+    try:
+        parsed = json.loads(raw)
+    except (TypeError, json.JSONDecodeError):
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def _draft_additions(raw: str | None) -> list[str]:
+    additions = _draft_object(raw).get("additions")
+    if not isinstance(additions, list):
+        return []
+    return [item["name"] for item in additions if isinstance(item, dict) and isinstance(item.get("name"), str)]
+
+
+def _draft_prose(raw: str | None) -> str:
+    prose = _draft_object(raw).get("prose")
+    return prose if isinstance(prose, str) else ""
+
+
 def _line_row(
     *,
     arm: str,
@@ -79,13 +101,7 @@ def _line_row(
     error: str | None,
     first_payload: dict[str, Any],
 ) -> dict[str, Any]:
-    try:
-        parsed = json.loads(raw) if raw else {}
-    except json.JSONDecodeError:
-        parsed = {}
-    additions = [
-        item.get("name") for item in parsed.get("additions", []) if isinstance(item, dict) and item.get("name")
-    ]
+    additions = _draft_additions(raw)
     story_text = published
     if record is not None and record.draft_prose and story_text.startswith(record.draft_prose):
         story_text = story_text[len(record.draft_prose) :].strip()
@@ -185,20 +201,25 @@ def _summary(rows: list[dict[str, Any]], stopped: str | None, ledger: Path) -> d
         for case in sorted({row["case"] for row in rows if row["arm"] == arm}):
             selected = [row for row in rows if row["arm"] == arm and row["case"] == case]
             refusal_counts = Counter(item["code"] for row in selected for item in row["refusals"])
-            valid_opportunities = []
+            control_opportunities: dict[int, list[dict[str, str]]] = {}
             for row in selected:
                 try:
                     payload = json.loads(
                         next(
                             item["user"]
                             for item in _rows(ledger)
-                            if item["case"] == f"{arm}:{case}"
+                            if item["case"] == f"control:{case}"
                             and item["sample"] == row["sample"]
                             and item["kind"] == "draft"
                         )
                     )
-                    valid_opportunities.extend(payload.get("opportunities", []))
-                except (StopIteration, json.JSONDecodeError):
+                    if isinstance(payload, dict) and isinstance(payload.get("opportunities"), list):
+                        control_opportunities[row["sample"]] = [
+                            opportunity
+                            for opportunity in payload["opportunities"]
+                            if isinstance(opportunity, dict) and isinstance(opportunity.get("earn_when"), str)
+                        ]
+                except (StopIteration, TypeError, json.JSONDecodeError):
                     pass
             total = {
                 "n": len(selected),
@@ -218,11 +239,8 @@ def _summary(rows: list[dict[str, Any]], stopped: str | None, ledger: Path) -> d
                 ),
                 "condition_read_back": sum(
                     any(
-                        str(op.get("earn_when", "")).casefold()
-                        in str(
-                            (json.loads(row["draft_reply"]) if row["draft_reply"] else {}).get("prose", "")
-                        ).casefold()
-                        for op in valid_opportunities
+                        op["earn_when"].casefold() in _draft_prose(row["draft_reply"]).casefold()
+                        for op in control_opportunities.get(row["sample"], [])
                     )
                     for row in selected
                 ),
@@ -299,20 +317,15 @@ def run_probe(
     max_requests, max_usd = remaining(live_dir)
     runner = Step4Runner(transport, ledger, max_requests=min(170, max_requests), max_usd=min(0.30, max_usd))
     pin = _smoke_ok(live_dir / "smoke.json")
+    # The smoke proof is the run's worker pin.  Seed the runner with it so a
+    # transport failure before the first successful reply cannot make ``None``
+    # the provisional revision and cause the next reply to stop the run.
+    runner._first_revision = pin.get("revision")
+    runner._has_first_revision = True
     rows: list[dict[str, Any]] = []
     stopped: str | None = None
-    order = (
-        [("plain", "S-1A-second-3"), ("no-add", "S-1A-second-1")]
-        if mode == "smoke"
-        else [
-            (arm, case)
-            for sample in range(1, samples + 1)
-            for case in ("S-1A-second-1", "S-1A-second-2", "S-1A-second-3")
-            for arm in ("control", "no-hand", "plain", "no-add")
-        ]
-    )
     for sample, key in (
-        ((1, key) for key in order)
+        ((1, key) for key in (("plain", "S-1A-second-3"), ("no-add", "S-1A-second-1")))
         if mode == "smoke"
         else (
             (sample, (arm, case))
@@ -357,7 +370,6 @@ def run_probe(
                 raise StopRun("worker pin changed")
             first = judge_draft(copy.deepcopy(source["prepared"]), raw, earlier=source["earlier"])
             if isinstance(first, PendingReview):
-                review_request = _json_request(dict(first.request.payload))[1]
                 review_system, review_request = _json_request(dict(first.request.payload))
                 review_raw = runner.send(
                     proof="probe",
@@ -381,11 +393,7 @@ def run_probe(
             published = result.published
         except RunnerTransportError as exc:
             error = str(exc)
-            record = (
-                first.transport_result
-                if "first" in locals() and isinstance(first, PendingReview)
-                else _transport_result(copy.deepcopy(source["prepared"])).records[-1]
-            )
+            record = _transport_result(copy.deepcopy(source["prepared"])).records[-1]
         except StopRun as exc:
             stopped = str(exc)
             error = str(exc)
