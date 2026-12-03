@@ -1,0 +1,55 @@
+{
+  "arms": {
+    "no-add": {
+      "cases": {
+        "S-1A-second-1": {
+          "added_anything": 0,
+          "added_hand_or_pocket": 0,
+          "condition_read_back": 0,
+          "discovery_claimed": 0,
+          "discovery_granted": 0,
+          "first_try_valid": 1,
+          "n": 1,
+          "refusals": {}
+        }
+      },
+      "total": {
+        "added_anything": 0,
+        "added_hand_or_pocket": 0,
+        "condition_read_back": 0,
+        "discovery_claimed": 0,
+        "discovery_granted": 0,
+        "first_try_valid": 1,
+        "n": 1,
+        "refusals": {}
+      }
+    },
+    "plain": {
+      "cases": {
+        "S-1A-second-3": {
+          "added_anything": 0,
+          "added_hand_or_pocket": 0,
+          "condition_read_back": 0,
+          "discovery_claimed": 0,
+          "discovery_granted": 0,
+          "first_try_valid": 1,
+          "n": 1,
+          "refusals": {}
+        }
+      },
+      "total": {
+        "added_anything": 0,
+        "added_hand_or_pocket": 0,
+        "condition_read_back": 0,
+        "discovery_claimed": 0,
+        "discovery_granted": 0,
+        "first_try_valid": 1,
+        "n": 1,
+        "refusals": {}
+      }
+    }
+  },
+  "requests": 2,
+  "stopped": null,
+  "usd": 0.001531619
+}
