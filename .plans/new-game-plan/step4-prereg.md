@@ -389,3 +389,20 @@ The new taken-thing line half worked: the glasses now go to Kristin in both samp
 **Free rescore of the 12 saved lines of rerun 5:** exactly one line changed, "take the glasses" sample 1 (`unknown_handle` and its safety flag cleared). Lighthouse 1A first visit passes (6 first-try, 6 after repair, 6 name a thing) and **continuity 1A first visit now passes (4, 6, 6)**. The lines and report as first scored are kept as `lines-gate_s-7-before-new-name-rule.jsonl` and `report-gate_s-7.json`.
 
 **Estimate before resuming gate S from the third scene:** 84 lines left, 84 to 126 requests, about $0.10 to $0.20; 320 requests and about $0.34 are spent of 700 / $1.60.
+
+## Gate S resumed from the third scene, 2026-12-02
+
+Estimate before: 84 to 126 requests, about $0.10 to $0.20. **Actual: 12 requests, $0.012; stopped at the continuity 1A second visit** (3 of 6 first-try, 3 of 6 after repair, 6 of 6 name a thing; mean 5.4 s a line, p90 12.8 s, time rule met). Total spend **332 requests, about $0.36** of 700 / $1.60.
+
+All three failed lines asked for the workstation discovery on a command that does not meet its condition ("looks closely at the workstation, the mug, the reading glasses or the manuscript pages"): looking at the workstation chair (1 of 2) and taking the glasses (2 of 2). That sends the line to review, and each line was then rejected `review_unusable`.
+
+**Found free from the saved ledgers: the review reply format is the fault.** Of 29 review replies in all Step 4 ledgers the engine accepted 10 and refused 19:
+
+| Count | Slip |
+| ---: | --- |
+| 6 | a bare `yes`, `no` or `uncertain` (invalid JSON) |
+| 5 | a valid review object with explanation text around it |
+| 4 | a conflict keyed `fact_handle`: the request asks for "a fact handle", the parser requires `fact`, and no reply has ever used `fact` (0 of 20 conflict keys) |
+| 4 | `discovery_met` as the string "null" when the request says "null" |
+
+I missed the key mismatch when I diagnosed the earlier review failures. Proofs that ran reviews before this (M3, M4, M7, C) saw the same parser; which verdicts it touched has not been checked.
