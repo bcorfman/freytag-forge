@@ -811,3 +811,32 @@ def test_review_reply_reads_json_true_and_false_as_yes_and_no_but_nothing_else()
         broken = {"answers_command": "yes", "changes_match": "yes", "discovery_met": None, "conflicts": [], field: bad}
         with pytest.raises(ReplyRefused):
             parse_review_reply(encode(broken), fact_handles=("f1",))
+
+
+def test_review_reply_tolerates_one_object_envelope_and_bare_values():
+    raw = (
+        'Here is the review object: {"answers_command": yes, "changes_match": no, '
+        '"discovery_met": "null", "conflicts": [{"caused_by":"draft",'
+        '"draft_words":"quoted", "fact_handle":"none", "uncertain":"true"}]} explanation'
+    )
+    parsed = parse_review_reply(raw, fact_handles=("f1",))
+    assert (parsed.answers_command, parsed.changes_match, parsed.discovery_met) == ("yes", "no", None)
+    assert parsed.conflicts[0].fact is None
+    assert parsed.conflicts[0].uncertain is True
+
+
+@pytest.mark.parametrize("raw", ['prefix {"answers_command":"yes"', '{"answers_command":"yes"} {"x":1}'])
+def test_review_reply_rejects_incomplete_or_extra_objects(raw):
+    with pytest.raises(ReplyRefused) as caught:
+        parse_review_reply(raw)
+    assert caught.value.code == "bad_json"
+
+
+def test_review_reply_accepts_fact_alias_and_rejects_both_aliases():
+    value = {
+        **review_base(),
+        "conflicts": [{"caused_by": "draft", "draft_words": "x", "fact_handle": "f1", "uncertain": False}],
+    }
+    assert parse_review_reply(encode(value), fact_handles=("f1",)).conflicts[0].fact == "f1"
+    value["conflicts"][0]["fact"] = "f1"
+    refusal(parse_review_reply, value, "bad_value", "conflicts.0.fact")

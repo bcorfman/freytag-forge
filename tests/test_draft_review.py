@@ -83,6 +83,30 @@ def test_denied_discovery_changes_nothing():
     assert [item.code for item in result.records[0].refusals] == ["discovery_denied"]
 
 
+def test_review_ignores_authored_delivery_quote_but_counts_model_quote():
+    state = _state()
+    delivery = state.package.knowledge_indexes.by_id["k_sl_1a_b_r0"].delivery_text
+    quoted = delivery.split()[0]
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _draft("o:k_sl_1a_b_r0")},
+            {
+                "kind": "review",
+                "piece": 1,
+                "reply": {
+                    "answers_command": "yes",
+                    "changes_match": "yes",
+                    "discovery_met": "yes",
+                    "conflicts": [{"caused_by": "draft", "draft_words": quoted, "fact": "f1", "uncertain": False}],
+                },
+            },
+        ]
+    )
+    result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake, repair_used=True)
+    assert result.records[0].refusals == []
+    assert result.records[0].review.conflicts == []
+
+
 def test_review_transport_error_restores_line():
     state = _state()
     before = state.snapshot()

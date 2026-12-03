@@ -103,7 +103,7 @@ class _Discovery(_RecordModel):
 
 class _Conflict(_RecordModel):
     caused_by: Literal["command", "draft"]
-    fact: str
+    fact: str | None
     uncertain: bool
 
 
