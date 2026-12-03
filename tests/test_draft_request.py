@@ -131,6 +131,14 @@ def test_every_line_is_always_on_or_has_a_trigger():
     assert all(trigger in TRIGGERS for trigger, _ in CONDITIONAL_LINES)
 
 
+def test_hold_instructions_include_the_two_adjacent_hold_lines():
+    _, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative", command="Take the workstation chair.")
+    lines = payload["instructions"]
+    first = "When a person ends up holding a thing, report a move of the thing to that person."
+    second = "A hand or pocket is not a new thing. Move a taken thing to the person's own name."
+    assert lines[lines.index(first) + 1] == second
+
+
 def test_request_does_not_depend_on_the_command():
     root = ROOT / "data" / "stories" / "continuity-initiative"
     first = _payload(root, command="Inspect the workstation chair.")[1]

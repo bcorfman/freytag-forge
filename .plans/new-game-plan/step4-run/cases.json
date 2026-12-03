@@ -60,10 +60,10 @@
    "commands": [
     {
      "id": "S-1A-first-1",
-     "text": "Scan the kitchen.",
+     "text": "Look at the workstation chair.",
      "kind": "look",
      "about": [
-      "workstation"
+      "workstation chair"
      ],
      "relocates": []
     },
@@ -100,10 +100,10 @@
    "commands": [
     {
      "id": "S-1A-second-1",
-     "text": "Scan the kitchen.",
+     "text": "Look at the workstation chair.",
      "kind": "look",
      "about": [
-      "workstation"
+      "workstation chair"
      ],
      "relocates": []
     },

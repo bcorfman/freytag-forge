@@ -4,6 +4,7 @@ import json
 import re
 from collections.abc import Collection
 from dataclasses import dataclass
+from difflib import get_close_matches
 from typing import Any, NamedTuple
 
 
@@ -31,6 +32,8 @@ ECHOED_REQUEST_KEYS = {
     "PLACES",
     "remembered",
 }
+
+REPLY_FIELDS = ("prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery", "detour")
 
 
 @dataclass(frozen=True)
@@ -326,6 +329,14 @@ def parse_draft_reply(
     raw: str, *, opportunity_handles: Collection[str] = (), detour_offered: bool = False
 ) -> DraftReply:
     obj = {key: value for key, value in _load(raw).items() if key not in ECHOED_REQUEST_KEYS}
+    for key in tuple(obj):
+        if key in REPLY_FIELDS:
+            continue
+        close = get_close_matches(key.lower(), REPLY_FIELDS, n=1, cutoff=0.6)
+        if not close or close[0] in obj:
+            del obj[key]
+        else:
+            _refuse("unknown_field", key)
     required = {"prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"}
     _keys(obj, required | ({"detour"} if detour_offered else set()), "")
     _required(obj, required, "")
