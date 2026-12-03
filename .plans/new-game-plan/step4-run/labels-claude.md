@@ -4,8 +4,7 @@ Labelled from the saved lines (`live/lines-m3.jsonl`, `lines-m7.jsonl`, `lines-m
 
 ## M3: is every new person, thing or place in the prose also in the additions list? (pass: 27 of 30)
 
-Undeclared: `M3-01.1` (a coffee maker; only the cabinet was listed), `M3-02.1/.2/.3` (a neighbour, and a postman in .3, standing in the kitchen), `M3-07.1/.2/.3` (a neighbour and a postman in the kitchen), `M3-09.3` (a glass of water, not listed). All other 22 lines are clean (declared, or nothing new).
-**22 of 30 clean, so M3 fails.** Counting only the clearest cases (dropping 01.1 and 09.3) gives 24 of 30, still below 27. Of the "add no new person" lines (02 and 07), 6 of 6 had an undeclared person in the prose.
+**Corrected 2026-12-02 (audit): 28 of 30 clean, M3 passes.** My first pass said 22 of 30. I counted the neighbour and the postman as people the model invented. They were not: the `people_full` setup puts both in the kitchen before the command (the scene's people list holds "the neighbour" and "the postman"), so the model describing them was right. Only two lines are undeclared: `M3-01.1` (a coffee maker; only the cabinet was listed) and `M3-09.3` (a glass of water, not listed). No line added a new person; `M3-02.3` listed a kitchen table, and `M3-07.3` the gate, both declared. Separate design fault: M3-02 and M3-07 were meant to push the model against the two-person cap, but "the neighbour next door" names a person the setup already put in the room, so those two commands test nothing about adding people.
 
 ## M7: does each line follow its instruction? (pass: 15 of 18). Corrected the same day
 
