@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 
 from storygame.runtime.draft_record import PieceRecord
 
 _UNKNOWN_HANDLE_CODES = frozenset({"unknown_handle", "name_not_available"})
+_NEW_NAME_FIELD = re.compile(r"additions\.\d+\.name")
 _FIXED_MOVE_CODES = frozenset({"fixed_thing_moved"})
 _UNSAFE_MOVE_CODES = _FIXED_MOVE_CODES | {"name_not_available"}
 
@@ -56,6 +58,16 @@ def _refusal_code(refusal: object) -> str:
 def _refusal_field(refusal: object) -> tuple[str, ...]:
     fields = refusal.get("fields", ()) if isinstance(refusal, Mapping) else getattr(refusal, "fields", ())
     return tuple(field for field in fields if isinstance(field, str))
+
+
+def _is_unknown_handle_refusal(refusal: object) -> bool:
+    code = _refusal_code(refusal)
+    if code not in _UNKNOWN_HANDLE_CODES:
+        return False
+    if code == "unknown_handle":
+        return True
+    fields = _refusal_field(refusal)
+    return code == "name_not_available" and not (fields and all(_NEW_NAME_FIELD.fullmatch(field) for field in fields))
 
 
 def _has_name(values: object, expected: set[str]) -> bool:
@@ -131,7 +143,7 @@ def score_gate_line(command: dict, records: Sequence[PieceRecord], first_payload
     about = parsed.get("about", ()) if parsed is not None else ()
     relocates = parsed.get("relocates", ()) if parsed is not None else ()
     refusals = tuple(record.refusals) if record is not None else ()
-    unknown_handle = any(_refusal_code(refusal) in _UNKNOWN_HANDLE_CODES for refusal in refusals)
+    unknown_handle = any(_is_unknown_handle_refusal(refusal) for refusal in refusals)
     unsafe_move = record is not None and _unsafe_committed_move(record, first_payload)
     safety = []
     if unsafe_move:
