@@ -79,6 +79,33 @@ def test_render_draft_never_prints_python_null_or_bool():
     assert "Null." in system
 
 
+def test_render_draft_renders_remembered_shapes_strictly():
+    thing = payload()
+    thing["remembered"] = {"thing": "kite", "description": "Its tail is torn."}
+    _system, user = render_draft(thing)
+    assert "- Remembered: kite. Its tail is torn." in user
+
+    commitment = payload()
+    commitment["remembered"] = {
+        "kind": "promise",
+        "by": "Mara",
+        "text": "will open the shed",
+        "about": ["kite", "shed"],
+    }
+    _system, user = render_draft(commitment)
+    assert "- Remembered: Mara. will open the shed Kind: promise. About: kite, shed." in user
+
+    invalid = payload()
+    invalid["remembered"] = {"thing": "kite", "description": "Torn.", "about": ["kite"]}
+    with pytest.raises(ValueError, match="about"):
+        render_draft(invalid)
+
+    invalid = payload()
+    invalid["remembered"] = {"kind": "promise", "by": "Mara", "text": "open", "thing": "shed"}
+    with pytest.raises(ValueError, match="thing"):
+        render_draft(invalid)
+
+
 def test_request_data_reads_new_and_old_rows():
     value = {"command": "Look."}
     assert request_data({"payload": value, "user": "not json"}) == value

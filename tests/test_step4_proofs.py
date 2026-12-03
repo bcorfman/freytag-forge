@@ -5,6 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from storygame.runtime.draft_wire import render_draft
 from storygame.runtime.step4_proofs import load_cases, run_dry
 
 ROOT = Path(__file__).parents[1]
@@ -167,6 +168,15 @@ def test_payloads_are_byte_stable_across_runs(tmp_path: Path) -> None:
     run_dry(_write_cases(tmp_path / "a"), first)
     run_dry(_write_cases(tmp_path / "b"), second)
     assert (first / "payloads.jsonl").read_bytes() == (second / "payloads.jsonl").read_bytes()
+
+
+def test_saved_payloads_reconstruct_saved_requests(tmp_path: Path) -> None:
+    _summary, out = _run(tmp_path)
+    rows = [json.loads(line) for line in (out / "payloads.jsonl").read_text().splitlines()]
+    for row in rows:
+        instructions = row["system"].split("Example reply:", 1)[0].rstrip("\n").splitlines()
+        system, user = render_draft({"instructions": instructions, **row["payload"]})
+        assert (system, user) == (row["system"], row["user"])
 
 
 def test_addition_review_is_included_in_kind_counts(tmp_path: Path) -> None:
