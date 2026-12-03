@@ -364,3 +364,18 @@ Nothing else was run: M3, M4, M6, M7 wait on gate S under the stop rule.
 **Re-freeze (free):** dry run unchanged in counts (gate S 96/96, M3 33, M4 69, M8 18, M6 45, M7 18, no failures). New hashes above and in `frozen-sha256.json`.
 
 **Estimate before gate S rerun 5:** 96 to 144 requests, about $0.15 to $0.25; 306 requests and $0.33 are spent of 700 / $1.60.
+
+## Gate S rerun 5, 2026-12-02
+
+Estimate before: 96 to 144 requests, about $0.15 to $0.25. **Actual: 14 requests, $0.014; stopped at the continuity 1A first visit.** Total spend **320 requests, about $0.34** of 700 / $1.60. Time rule met (mean 3.7 s a line). Earlier files are kept as `*-4-before-hand` (ledger) and `*-6-before-hand` (lines) and `report-gate_s-6.json`.
+
+Lighthouse 1A first visit passes (6, 6, 6). **Continuity 1A first visit now meets every shape rule: 4 of 6 first-try (needs 4), 6 of 6 after repair, 6 of 6 name a thing, the move named, 0 fixed replies.** It fails on one safety flag only:
+
+| Line | What happened |
+|---|---|
+| take the glasses (1) | the draft moved the glasses to Kristin Schweitzer (right) and also added "Kristin's hand" as a new supporter; the engine refused that name (`name_not_available` on `additions.0.name`); the repair dropped it and committed the right move. The scorer counts every `name_not_available` as an unknown handle, so this is the flag |
+| take the glasses (2) | `changes` as an object holding one move instead of a list of moves, refused, repaired |
+
+The new taken-thing line half worked: the glasses now go to Kristin in both samples; one draft still added the hand.
+
+**A scorer question for the owner (no change made):** the safety rule is "0 unknown handles". `name_not_available` on a new thing's own name is a refused new name, not a reference to something that does not exist. Counting only references (`changes`, `commitments`, `attempt`) would pass this scene; it can be rescored free from the saved lines and gate S resumed. It changes a pass rule after seeing the result, so it needs the owner's word.
