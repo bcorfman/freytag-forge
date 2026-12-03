@@ -89,8 +89,33 @@ def test_echoed_request_sections_are_dropped_at_the_top_level():
     assert parse_draft_reply(encode(echoed)) == plain
 
 
-def test_unknown_top_level_key_is_still_rejected():
-    refusal(parse_draft_reply, {**draft_base(), "mood": "calm"}, "unknown_field", "mood")
+def test_unrelated_unknown_top_level_key_is_dropped():
+    assert parse_draft_reply(encode({**draft_base(), "mood": "calm"})) == parse_draft_reply(encode(draft_base()))
+
+
+def test_lookalike_top_level_key_is_dropped_when_real_field_is_present():
+    draft = {**draft_base(), "discoveries": "ignored"}
+    assert parse_draft_reply(encode(draft)) == parse_draft_reply(encode(draft_base()))
+
+
+@pytest.mark.parametrize("key", ["discoveries", "chnages"])
+def test_lookalike_top_level_key_is_rejected_when_real_field_is_absent(key):
+    draft = draft_base()
+    draft.pop("discovery" if key == "discoveries" else "changes")
+    refusal(parse_draft_reply, {**draft, key: None}, "unknown_field", key)
+
+
+def test_detour_is_rejected_when_not_offered():
+    refusal(parse_draft_reply, {**draft_base(), "detour": None}, "unknown_field", "detour")
+
+
+def test_unknown_nested_key_is_still_rejected():
+    refusal(
+        parse_draft_reply,
+        {**draft_base(), "attempt": {"about": [], "relocates": [], "extra": 1}},
+        "unknown_field",
+        "attempt.extra",
+    )
 
 
 def test_echoed_request_key_nested_in_addition_is_rejected():
@@ -148,7 +173,11 @@ def walk_objects(value):
         ('{"prose":1}', "missing_field", None),
         ("[]", "not_object", ""),
         ('{"prose":"x", "prose":"y"}', "duplicate_key", "prose"),
-        (encode({**draft_base(), "extra": 1}), "unknown_field", "extra"),
+        (
+            encode({key: value for key, value in draft_base().items() if key != "changes"} | {"chnages": 1}),
+            "unknown_field",
+            "chnages",
+        ),
         (encode({**draft_base(), "prose": 1}), "bad_type", "prose"),
         (
             encode(

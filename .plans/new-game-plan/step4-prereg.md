@@ -105,8 +105,8 @@ Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with
 
 | Item | SHA-256 |
 |---|---|
-| step4-run/cases.json (every command, scene, setup, expectation) | `b0ce2ef5b56278f749b32e812b25c4d2894b1373197caf949f4933bad0be8020` |
-| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `3b8d47c2f5ce3dabb1ec26e793ad0e48f2fb7805063f146e0590ac4a1ae44786` (re-frozen after the format reword, 2026-12-02) |
+| step4-run/cases.json (every command, scene, setup, expectation) | `6cdade3facc798cdf69b6032b506b242c90196e82c6a4db220eba186f07bf7c2` |
+| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `bb4d799036cce05ae17f17db9140935837ec588bf55f534cec44679dbd5eb790` (re-frozen after the format reword, 2026-12-02) |
 | storygame/runtime/step4_scoring.py (gate S scorer) | `ff4c5f21cd3f23a923689aa1efa285aa8a2633ebaa53bb48ac0d7d252e9f7c94` |
 | storygame/runtime/step4_runner.py (sender, ceilings, ledger) | `ddef865daa7ce8f364553f20731b26ab9d2715a84f2b627523c5c95c328ea1bd` |
 | storygame/runtime/step4_proofs.py (dry run and setups) | `2a75fbe408cc61ea6aa97f02c9fe7ef513fcc2ccd962b3dece184568d34939d6` |
@@ -149,8 +149,8 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 | step4-run/cases-m6.json | `941cd870a1ab1f477d5db146631882b4d7db7a7c0f2cb459d73752ef1563dbef` (replaces `7f9298e2…`, see the live driver section) |
 | step4-run/cases-m7.json | `09af6112fbd47ab6d4b75653eff9b584f3b702b1fbe47a198ac2b46e2b75e753` |
 | step4-run/dry/c/payloads.jsonl | `486c671080139f545da25a5d19f685924aa77beafc3ee971c03a896733a22054` |
-| step4-run/dry/m6/payloads.jsonl | `1e6735aec81d0adfba0863c1484bc75ac72151e6f4beea977c03ab11fc240613` (re-frozen after the format reword) |
-| step4-run/dry/m7/payloads.jsonl | `f38d7da28ddce546dcbfcc4244ae862fe424331bb2bdbf057aca08e7f276cb6a` (re-frozen after the format reword) |
+| step4-run/dry/m6/payloads.jsonl | `ae935d3c991f3de1f45c6ea37e057cbde3e1b87d8fe683eea356a12c966c72f3` (re-frozen after the format reword) |
+| step4-run/dry/m7/payloads.jsonl | `7bcdd8a3c654014684f6b461c0970f0346b295e72fb1fa5d68c4ffeb9c236080` (re-frozen after the format reword) |
 | storygame/runtime/step4_review.py | `d477de7434be1fdfa8dac46a307f959a301fbcc1143467ae3ad18d7183208a56` |
 | storygame/runtime/step4_jev.py | `186023694f90c624c71b885de8b3f0f9f17d1d046900d0663cfbc5f6a804cd3e` (replaces `c7b90410…`; one constant changed, see the first smoke below) |
 | storygame/runtime/step4_matcher.py | `db6ffd165e20755af1dd52948e43c4ca85ef27d487705009a36cc09f6cf7aa22` |
@@ -208,7 +208,7 @@ Built, still **no billed call and none approved**. All new code is in `storygame
 | storygame/runtime/step4_replay.py | `69a1ab637a0710c91e23af98f0a2e95ca60f44cc8f30b3108e627a7c505bdadc` |
 | storygame/runtime/step4_m4.py | `517a94e8734bc2505da4fca3bad46b0dd66b5b2b2a44e5c6ca0110cf5544a938` |
 | storygame/runtime/step4_live_cues.py | `1ba56a67fe19fe10a454310e15f871f8fd1927c5eb084441230440a7eca138cd` |
-| step4-run/frozen-sha256.json | `6b385ca04ef662e783699db91f6ed4ef6386e628b89e70a01ec6ce043e89a4fc`  |
+| step4-run/frozen-sha256.json | `c00cb75846ccb5aa3a2cfeb8a31a48676827a044bad9c63b502cc3feedc3f82f`  |
 
 **Before the first paid call:** an approval file naming `smoke` and the owner's word; M5's request hash recorded here after M3 and M4 have run and the sheet is built.
 
@@ -349,3 +349,18 @@ Estimate before: gate S 96 to 144 requests, $0.15 to $0.25 (it was expected to g
 3. **"Scan the kitchen" is answered with the room.** The scorer needs a thing in view in `attempt.about`; a model that reports it examined the kitchen is answering the command faithfully. Either the command should name a thing or the scorer should accept the place the player is in. That is a rule in the frozen prereg ("at least 5 of 6 name a thing that is in view").
 
 Nothing else was run: M3, M4, M6, M7 wait on gate S under the stop rule.
+
+## Hand line, unknown reply keys and the scan command, 2026-12-02 (owner approved)
+
+**Correction first.** After gate S rerun 4 I said the kitchen scene never sends the "held thing" line. It does: "When a person ends up holding a thing, report a move of the thing to that person." was in the request for "Take the reading glasses from the workstation." The model had it and still invented "Kristin's hand". The owner's yes to a trigger change therefore had nothing to change, and the owner chose again.
+
+**Owner's answers:** yes to dropping unknown reply keys that do not look like a real field; add one line for the taken thing; drop a look-alike key when the real field is also present; and for "Scan the kitchen." the owner said yes to "name a thing or let the scorer accept the room" and I chose to change the command (the frozen scorer is left alone).
+
+**Built (one Ringer task, `step4-hand`, one attempt, 132k tokens, no model call):**
+- `draft_reply.py`: an unknown top-level key is dropped when it resembles no reply field (`next_step`), or resembles one that is present (`discoveries` beside `discovery`). A look-alike whose real field is missing is still refused `unknown_field`. Nested unknown keys are still refused.
+- `draft_request.py`: a new line right after the held-thing line, sent whenever it is: "A hand or pocket is not a new thing. Move a taken thing to the person's own name." This is the one reword allowed for that line.
+- `cases.json`: "Scan the kitchen." in `S-1A-first` and `S-1A-second` is now "Look at the workstation chair." (a thing in view, no listed discovery names it).
+
+**Re-freeze (free):** dry run unchanged in counts (gate S 96/96, M3 33, M4 69, M8 18, M6 45, M7 18, no failures). New hashes above and in `frozen-sha256.json`.
+
+**Estimate before gate S rerun 5:** 96 to 144 requests, about $0.15 to $0.25; 306 requests and $0.33 are spent of 700 / $1.60.
