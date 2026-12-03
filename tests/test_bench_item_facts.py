@@ -2385,7 +2385,7 @@ def test_package_seed_scene_1a_matches_authored_things():
             "condition": [],
         },
         "splinters around the back door frame": {"place": "around the back door frame", "condition": []},
-        "back door deadbolt": {"place": "on the back door", "condition": []},
+        "back door deadbolt": {"place": "on the back door", "condition": ["thrown"]},
         "truck radio": {"place": "Kristin's truck", "condition": []},
     }
     assert issues == []

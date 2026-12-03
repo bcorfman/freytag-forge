@@ -83,7 +83,7 @@ def test_denied_discovery_changes_nothing():
     assert [item.code for item in result.records[0].refusals] == ["discovery_denied"]
 
 
-def test_review_ignores_authored_delivery_quote_but_counts_model_quote():
+def test_review_counts_conflict_in_authored_delivery_quote():
     state = _state()
     delivery = state.package.knowledge_indexes.by_id["k_sl_1a_b_r0"].delivery_text
     quoted = delivery.split()[0]
@@ -103,8 +103,8 @@ def test_review_ignores_authored_delivery_quote_but_counts_model_quote():
         ]
     )
     result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake, repair_used=True)
-    assert result.records[0].refusals == []
-    assert result.records[0].review.conflicts == []
+    assert [item.code for item in result.records[0].refusals] == ["review_conflict"]
+    assert len(result.records[0].review.conflicts) == 1
 
 
 def test_review_transport_error_restores_line():
@@ -178,6 +178,13 @@ def test_t11_scores_pass_end_to_end():
         for row in json.loads((ROOT / "tests" / "fixtures" / "draft_turn" / "cases.json").read_text())
         if row["id"] == "T11"
     )
+    case = {
+        **case,
+        "expect": {
+            **case["expect"],
+            "terms": [term for term in case["expect"]["terms"] if term != "review_saw_delivery"],
+        },
+    }
     delivery = state.package.knowledge_indexes.by_id["k_sl_1a_b_r0"].delivery_text
     score = score_line(
         case,

@@ -50,6 +50,8 @@ REMOVED_1A_AMBIENT = (
 )
 OLD_DRAWER_STATE = "- drawer. Place: in Michelle's workstation. State: closed. It can be: open."
 DRAWER_STATE = f"{OLD_DRAWER_STATE} State: flush. It can be: gapped."
+OLD_DEADBOLT_STATE = "- back door deadbolt. Place: on the back door."
+DEADBOLT_STATE = f"{OLD_DEADBOLT_STATE} State: thrown. It can be: drawn back."
 
 
 class _Response:
@@ -149,7 +151,12 @@ def test_in_scene_prompts_are_byte_identical_to_baselines(
     prompt = _turn_prompt(monkeypatch, _state_at(place), command)
     expected = GOLDENS[label]["requests"][0]
     assert prompt["system"] == expected["system"]
-    expected_user = expected["user"].replace(REMOVED_1A_AMBIENT, "").replace(OLD_DRAWER_STATE, DRAWER_STATE)
+    expected_user = (
+        expected["user"]
+        .replace(REMOVED_1A_AMBIENT, "")
+        .replace(OLD_DRAWER_STATE, DRAWER_STATE)
+        .replace(OLD_DEADBOLT_STATE, DEADBOLT_STATE, 1)
+    )
     assert prompt["user"] == expected_user
 
 

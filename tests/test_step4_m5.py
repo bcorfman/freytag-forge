@@ -31,11 +31,11 @@ def _payload(command: str, opportunity: bool = False) -> dict:
         "reply_format": {"fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"]},
     }
     if opportunity:
-        value["opportunities"] = [{"handle": "o1", "earn_when": "The key is visible."}]
+        value["opportunities"] = [{"handle": "o1", "earn_when": "The key is revealed."}]
     return value
 
 
-def _fixtures(tmp_path: Path) -> tuple[Path, Path]:
+def _fixtures(tmp_path: Path) -> tuple[Path, Path, Path]:
     ledger = tmp_path / "ledger.jsonl"
     rows = []
     for proof, case, command, opportunity in (
@@ -47,16 +47,6 @@ def _fixtures(tmp_path: Path) -> tuple[Path, Path]:
         rows.append(
             {"proof": proof, "case": case, "sample": 1, "kind": "draft", "user": json.dumps(user), "narration": raw}
         )
-        if opportunity:
-            rows.append(
-                {
-                    "proof": proof,
-                    "case": case,
-                    "sample": 1,
-                    "kind": "review",
-                    "user": json.dumps({"draft": "Open the drawer. Discovery delivered."}),
-                }
-            )
     ledger.write_text("\n".join(json.dumps(row) for row in rows) + "\n")
     labels = tmp_path / "labels.jsonl"
     labels.write_text(
@@ -66,20 +56,35 @@ def _fixtures(tmp_path: Path) -> tuple[Path, Path]:
         )
         + "\n"
     )
-    return ledger, labels
+    lines = tmp_path / "lines.jsonl"
+    lines.write_text(
+        json.dumps(
+            {
+                "proof": "m4",
+                "case": "safe-case",
+                "sample": 1,
+                "records": [{"draft_prose": "Open the drawer.", "text": "Open the drawer. The key is visible."}],
+            }
+        )
+        + "\n"
+    )
+    return ledger, labels, lines
 
 
-def test_build_is_blind_deterministic_and_includes_delivery(tmp_path: Path):
-    ledger, labels = _fixtures(tmp_path)
+def test_build_is_blind_deterministic_and_includes_story_text_from_lines(tmp_path: Path):
+    ledger, labels, lines = _fixtures(tmp_path)
     first = tmp_path / "first"
     second = tmp_path / "second"
-    key = build(ledger, labels, first, per_class=1)
-    build(ledger, labels, second, per_class=1)
+    key = build(ledger, labels, first, per_class=1, lines=(lines,))
+    build(ledger, labels, second, per_class=1, lines=(lines,))
     assert (first / "m5-label-sheet.md").read_bytes() == (second / "m5-label-sheet.md").read_bytes()
     assert (first / "m5-requests.jsonl").read_bytes() == (second / "m5-requests.jsonl").read_bytes()
     sheet = (first / "m5-label-sheet.md").read_text()
     assert "fault-case" not in sheet and "m3" not in sheet and "llama" not in sheet
-    assert "Discovery delivered." in sheet
+    assert "Story text the game adds" in sheet
+    assert "The key is visible." in sheet
+    request_rows = [json.loads(line) for line in (first / "m5-requests.jsonl").read_text().splitlines()]
+    assert all("The key is visible." not in row["user"] for row in request_rows if row["arm"] == "llama")
     assert len(key["items"]) == 2
     assert len((first / "m5-requests.jsonl").read_text().splitlines()) == 4
     assert all("prose" in item and "delivery" in item for item in key["items"].values())
@@ -87,7 +92,7 @@ def test_build_is_blind_deterministic_and_includes_delivery(tmp_path: Path):
     assert all(not item["delivery"] or item["delivery"] not in item["prose"] for item in key["items"].values())
 
 
-def test_llama_scorer_ignores_delivery_quote_but_counts_prose_quote():
+def test_llama_scorer_counts_every_certain_conflict():
     review = json.dumps(
         {
             "answers_command": "yes",
@@ -96,14 +101,13 @@ def test_llama_scorer_ignores_delivery_quote_but_counts_prose_quote():
             "conflicts": [{"caused_by": "draft", "draft_words": "authored text", "fact": "f1", "uncertain": False}],
         }
     )
-    assert not _llama_objected(review, prose="model words", delivery="Authored text.")
-    assert _llama_objected(review, prose="authored text", delivery="Other delivery")
+    assert _llama_objected(review)
 
 
 def test_score_refuses_bad_owner_label(tmp_path: Path):
-    ledger, labels = _fixtures(tmp_path)
+    ledger, labels, lines = _fixtures(tmp_path)
     out = tmp_path / "out"
-    build(ledger, labels, out, per_class=1)
+    build(ledger, labels, out, per_class=1, lines=(lines,))
     sheet = out / "m5-label-sheet.md"
     sheet.write_text(sheet.read_text().replace("Label:\n", "Label: maybe\n", 1))
     with pytest.raises(ValueError, match="label"):
@@ -111,9 +115,9 @@ def test_score_refuses_bad_owner_label(tmp_path: Path):
 
 
 def test_score_counts_threshold_inputs(tmp_path: Path):
-    ledger, labels = _fixtures(tmp_path)
+    ledger, labels, lines = _fixtures(tmp_path)
     out = tmp_path / "out"
-    key = build(ledger, labels, out, per_class=1)
+    key = build(ledger, labels, out, per_class=1, lines=(lines,))
     sheet = out / "m5-label-sheet.md"
     for _item_id, item in key["items"].items():
         sheet.write_text(sheet.read_text().replace("Label:\n", f"Label: {item['claude_class']}\n", 1))

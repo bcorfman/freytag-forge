@@ -49,7 +49,6 @@ def test_saved_person_addition_matches_engine_review_payload():
     expected = review_payload(
         command=draft_user["command"],
         draft="Kristin notices a guard by the door.",
-        delivery="",
         changes=[],
         discovery=None,
         facts=[{"handle": "f1", "text": "The back door is locked."}],
@@ -94,3 +93,10 @@ def test_review_system_user_matches_draft_model_spy():
     runner = SpyRunner()
     assert draft_model(runner, proof="m5", case="case", sample=0)(request) == "ok"
     assert (runner.args["system"], runner.args["user"]) == expected
+
+
+def test_review_payload_contains_model_prose_without_reward_text():
+    draft_user = _draft_user(opportunities=[{"handle": "o1", "earn_when": "The guard gives Kristin a warning."}])
+    payload = review_payload_from_saved(draft_user, _reply(discovery="o1"))
+    assert payload["draft"] == "Kristin notices a guard by the door."
+    assert "The guard gives Kristin a warning." not in payload["draft"]
