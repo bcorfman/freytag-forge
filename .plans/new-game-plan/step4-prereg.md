@@ -155,8 +155,8 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 | storygame/runtime/step4_jev.py | `186023694f90c624c71b885de8b3f0f9f17d1d046900d0663cfbc5f6a804cd3e` (replaces `c7b90410…`; one constant changed, see the first smoke below) |
 | storygame/runtime/step4_matcher.py | `db6ffd165e20755af1dd52948e43c4ca85ef27d487705009a36cc09f6cf7aa22` |
 | storygame/runtime/step4_cues.py | `ec61fac50ecdb0836a091675f37c5cd9f2feead4ac25f33e2e18ae9a7dcba85c` |
-| storygame/runtime/step4_m5.py | `c5d72d16d028ca6937214af6fa373dc9b9bb6dfae3679a5a5a3dd73ca5ddaa6a` |
-| storygame/runtime/draft_judge.py (the "None" fix) | `3b2cf2bab18f8d9cc83e98af9e55b67ced8ab558b7bc53a1184a40eb5941acc4` |
+| storygame/runtime/step4_m5.py | `50efde3c8111a146c9762f16a203777c46734dd1de1774cd5bc0575968eb337c` |
+| storygame/runtime/draft_judge.py (the "None" fix) | `c96f43e3fc59141e3682ec31b7ae77775d52bee9d0596159a67ffe2be3e4ed2c` |
 
 **Forecast, replacing the part 2 guesses.** M6 and M7 floors are measured (45 and 18); reviews and repairs they trigger are not counted in them.
 
@@ -416,3 +416,12 @@ I missed the key mismatch when I diagnosed the earlier review failures.
 - All three lines wrongly asked for the workstation discovery (`o5`). The first visit offered the same six opportunities and asked for none, with the same instruction lines, so the R2 line is a suspect and not shown to be the cause.
 
 **Proposed to the owner (not built):** (1) read the format slips (surrounding prose, bare yes/no/uncertain, the string "null", `fact_handle` as `fact`); (2) count a conflict only when it names a listed fact and quotes the model's own draft, not the authored discovery text.
+
+## Review fixes built, 2026-12-02 (owner: "yes to both")
+
+1. **Badly formatted reviews are read:** sentences around the one review object; a bare `yes`, `no` or `uncertain`; the string "null"; `fact_handle` for `fact`; an objection with fact null or "none"; "true"/"false" strings for `uncertain`. Draft replies stay as strict as before.
+2. **An objection is ignored when its quoted words are in the story's own reward text and not in the model's prose.** An objection quoting the model's words still counts, with or without a fact. The M5 scorer uses the same rule.
+
+**Built:** Ringer `step4-reviews` (one attempt, 98k tokens), which replays the saved real reviews through the engine; then `m5prose` (one attempt, 55k tokens) for a bug I found reading the patch and my check had missed: the M5 key saved the model's prose with the story text already attached. Focused tests pass. No request wording changed, no frozen payload changed, no model call.
+
+**Estimate before gate S rerun from the continuity 1A second visit:** 84 lines, 84 to 126 requests, about $0.10 to $0.20; 332 requests and about $0.36 are spent of 700 / $1.60. The six failed second-visit lines are kept as scored in `lines-gate_s-8-before-review-fix.jsonl` and `report-gate_s-8.json`, and removed from `lines-gate_s.jsonl` so the scene runs again.

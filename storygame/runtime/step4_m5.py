@@ -146,12 +146,15 @@ def build(ledger: Path, claude_labels: Path, out: Path, *, per_class: int = TARG
         delivery = _delivery(ledger_rows, item["row"], item["payload"])
         payload = review_payload_from_saved(item["user"], item["row"]["narration"], delivery_text=delivery)
         item["payload"] = payload
+        prose = payload["draft"]
+        if delivery:
+            prose = prose.removesuffix(delivery).rstrip()
         items[item_id] = {
             "proof": proof,
             "case": case,
             "sample": sample,
             "claude_class": item["claude_class"],
-            "prose": payload["draft"],
+            "prose": prose,
             "delivery": delivery,
         }
         sheet_parts.append(_sheet_section(item_id, item["user"], payload, item["row"]["narration"], delivery))
