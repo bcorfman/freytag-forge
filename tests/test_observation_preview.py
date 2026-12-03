@@ -222,7 +222,7 @@ def test_preview_baseline_includes_proposal_move_before_item_facts():
 
 def test_preview_flags_only_item_facts_move_after_proposal_move():
     state, provider = _provider()
-    _set_raw(provider, {"workstation chair": {"place": "Michelle's house"}})
+    _set_raw(provider, {"wooden chair": {"place": "Michelle's house"}})
     candidate = copy.deepcopy(state)
     assert world_for(candidate.package, candidate.facts).move("michelle_phone", "mcgehee_home").ok
     capture, _calls = _capture(provider, None, 1.0)
@@ -231,13 +231,13 @@ def test_preview_flags_only_item_facts_move_after_proposal_move():
 
     assert result.accepted is False
     assert result.outcome == "unrelated_move"
-    assert result.moved_unrelated == ("workstation chair",)
+    assert result.moved_unrelated == ("wooden chair",)
 
 
 def test_preview_no_relations_rejects_unrelated_move_without_asking():
     state, provider = _provider()
     provider.observation_request = ObservationRequest("Look at the house.", "look", "mcgehee_home")
-    _set_raw(provider, {"workstation chair": {"place": "Michelle's house"}})
+    _set_raw(provider, {"wooden chair": {"place": "Michelle's house"}})
     capture, calls = _capture(provider, None, 1.0)
 
     result = capture.preview_commit(
@@ -247,7 +247,7 @@ def test_preview_no_relations_rejects_unrelated_move_without_asking():
     assert result.accepted is False
     assert result.outcome == "unrelated_move"
     assert result.failure == "unrelated_move"
-    assert result.moved_unrelated == ("workstation chair",)
+    assert result.moved_unrelated == ("wooden chair",)
     assert calls == []
 
 

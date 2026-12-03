@@ -14,11 +14,11 @@ def test_declared_axes_records_carry_axes_and_old_records_fill_them() -> None:
     state_axes = {"Kristin's laptop": {"closed": ["shut"], "open": []}}
     axes = declared_axes_for_package(
         PACKAGE,
-        ["drawer", "workstation chair", "Kristin's laptop", "Michelle's phone"],
+        ["drawer", "wooden chair", "Kristin's laptop", "Michelle's phone"],
         state_axes,
     )
     assert axes["drawer"] == [["open", "closed"], ["flush", "gapped"]]
-    assert axes["workstation chair"] == [["overturned", "upright"]]
+    assert axes["wooden chair"] == [["overturned", "upright"]]
     assert axes["Kristin's laptop"] == [["closed", "open"]]
     assert "Michelle's phone" not in axes
 

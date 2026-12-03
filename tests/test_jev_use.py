@@ -242,8 +242,8 @@ def test_jev_stand_request_and_answers():
     assert (
         ask_needs_to_stand(
             "Go out to the truck.",
-            "workstation chair",
-            ("workstation chair", "workstation", "Kristin's laptop"),
+            "wooden chair",
+            ("wooden chair", "workstation", "Kristin's laptop"),
             environment=environment,
             opener=opener,
         )
@@ -253,8 +253,8 @@ def test_jev_stand_request_and_answers():
     body = json.loads(request.data)
     assert body["input"]["state"] == {
         "command": "Go out to the truck.",
-        "seat": "workstation chair",
-        "within_reach": ["workstation chair", "workstation", "Kristin's laptop"],
+        "seat": "wooden chair",
+        "within_reach": ["wooden chair", "workstation", "Kristin's laptop"],
     }
     assert timeout == 30
 
@@ -274,14 +274,14 @@ def test_jev_stand_request_and_answers():
     assert (
         ask_needs_to_stand(
             "Read the files on my laptop.",
-            "workstation chair",
+            "wooden chair",
             (),
             environment=environment,
             opener=below_threshold,
         )
         is False
     )
-    assert ask_needs_to_stand("Go out to the truck.", "workstation chair", (), environment={}) is None
+    assert ask_needs_to_stand("Go out to the truck.", "wooden chair", (), environment={}) is None
 
 
 def test_same_or_part_request_and_answers():

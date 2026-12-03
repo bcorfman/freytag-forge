@@ -16,6 +16,27 @@ from storygame.runtime.step4_runner import (
     live_transport,
 )
 
+
+def wire_payload():
+    return {
+        "instructions": ["one"],
+        "reply_format": {
+            "fields": ["prose"],
+            "prose": "text",
+            "attempt": {"about": "names", "relocates": "moves"},
+            "clarify": "empty",
+            "additions": "none",
+            "changes": {"max": 1, "op": "move"},
+            "commitments": "none",
+            "discovery": None,
+        },
+        "command": "Look.",
+        "scene": {"protagonist": "Priya", "place": "park", "people": [], "things": [], "custody": []},
+        "outline": {"goal": "goal"},
+        "PLACES": {"here": {"name": "park"}, "reachable": [], "shut": [], "WITH": []},
+    }
+
+
 MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
 
@@ -328,14 +349,13 @@ def test_draft_model_serializes_instructions_separately_and_maps_transport_error
     transport = FakeTransport([successful(narration="draft")])
     runner = make_runner(tmp_path, transport, max_requests=1, max_usd=1)
     model = draft_model(runner, proof="proof", case="case", sample=4)
-    request = DraftRequest(
-        kind="draft",
-        piece=1,
-        payload={"instructions": ["one", "two"], "reply_format": {"kind": "draft"}, "number": 4},
-    )
+    request_payload = wire_payload()
+    request_payload["instructions"] = ["one", "two"]
+    request = DraftRequest(kind="draft", piece=1, payload=request_payload)
 
     assert model(request) == "draft"
-    assert transport.calls == [("one\ntwo", '{"number": 4, "reply_format": {"kind": "draft"}}', 1024)]
+    assert transport.calls[0][0].startswith("one\ntwo\n\nExample reply:")
+    assert "CHARACTERS:" in transport.calls[0][1]
 
     failing = make_runner(
         tmp_path / "failing",
@@ -361,7 +381,7 @@ def test_draft_model_writes_request_kind_to_ledger(tmp_path):
 
 def test_draft_model_does_not_catch_stop_run(tmp_path):
     runner = make_runner(tmp_path, FakeTransport([]), max_requests=0, max_usd=1)
-    request = DraftRequest(kind="draft", piece=1, payload={"instructions": []})
+    request = DraftRequest(kind="draft", piece=1, payload=wire_payload())
 
     with pytest.raises(StopRun):
         draft_model(runner, proof="proof", case="case", sample=1)(request)

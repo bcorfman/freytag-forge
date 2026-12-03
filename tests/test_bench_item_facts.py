@@ -583,29 +583,27 @@ def test_reply_moving_a_seated_kristin_is_kept():
 
 
 def test_self_named_place_is_a_no_op():
-    provider = _seeded_provider(state_axes={"workstation chair": {"overturned": [], "upright": ["standing"]}})
-    before = provider.item_facts["workstation chair"]
+    provider = _seeded_provider(state_axes={"wooden chair": {"overturned": [], "upright": ["standing"]}})
+    before = provider.item_facts["wooden chair"]
 
-    facts, issues = provider.apply_item_facts(
-        {"workstation chair": {"place": "workstation chair", "condition": ["upright"]}}
-    )
+    facts, issues = provider.apply_item_facts({"wooden chair": {"place": "wooden chair", "condition": ["upright"]}})
 
     assert issues == []
-    assert facts["workstation chair"]["place"] == before["place"]
-    assert facts["workstation chair"]["condition"] == ["upright"]
+    assert facts["wooden chair"]["place"] == before["place"]
+    assert facts["wooden chair"]["condition"] == ["upright"]
 
 
 def test_prior_steps_are_a_separate_player_line():
     provider = _seeded_provider()
     provider.prior_steps = (
-        "Kristin set the workstation chair upright.",
-        "Kristin sat down in the workstation chair.",
+        "Kristin set the wooden chair upright.",
+        "Kristin sat down in the wooden chair.",
     )
 
     lines = provider._player_lines({"player_input": "Read the files on my laptop."})
 
     assert lines == [
-        "Just before this: Kristin set the workstation chair upright. Kristin sat down in the workstation chair.",
+        "Just before this: Kristin set the wooden chair upright. Kristin sat down in the wooden chair.",
         "Read the files on my laptop.",
     ]
 
@@ -614,7 +612,7 @@ def test_seated_protagonist_gets_the_stay_seated_rule():
     provider = _seeded_provider()
     world = provider._world()
     assert world.move("kristin", "workstation_chair").ok
-    rule = "Kristin stays sitting in the workstation chair."
+    rule = "Kristin stays sitting in the wooden chair."
 
     assert rule in provider._system_prompt(opening=False)
     assert rule not in provider._system_prompt(opening=True)
@@ -631,26 +629,26 @@ def test_dropped_start_place_rule_keeps_seat_rule_in_place():
 
     system = provider._system_prompt(opening=False)
     assert START_PLACE_RULE_TEMPLATE.format(protagonist="Kristin") not in system
-    assert "Kristin stays sitting in the workstation chair." in system
+    assert "Kristin stays sitting in the wooden chair." in system
 
 
 def test_seat_place_named_as_its_furniture_is_a_quiet_no_op():
-    provider = _seeded_provider(state_axes={"workstation chair": {"overturned": [], "upright": ["standing"]}})
+    provider = _seeded_provider(state_axes={"wooden chair": {"overturned": [], "upright": ["standing"]}})
     world = provider._world()
     before = world.parent("workstation_chair")
 
     facts, issues = provider.apply_item_facts(
-        {"workstation chair": {"place": "Michelle's workstation", "condition": ["upright"]}}
+        {"wooden chair": {"place": "Michelle's workstation", "condition": ["upright"]}}
     )
 
     assert issues == []
     assert world.parent("workstation_chair") == before
-    assert facts["workstation chair"]["condition"] == ["upright"]
+    assert facts["wooden chair"]["condition"] == ["upright"]
 
-    facts, issues = provider.apply_item_facts({"workstation chair": {"place": "Kristin's truck"}})
+    facts, issues = provider.apply_item_facts({"wooden chair": {"place": "Kristin's truck"}})
 
     assert issues == []
-    assert facts["workstation chair"]["place"] == "Kristin's truck"
+    assert facts["wooden chair"]["place"] == "Kristin's truck"
     assert world.parent("workstation_chair") == "kristin_truck"
 
 
@@ -909,14 +907,14 @@ def test_seat_given_when_its_furniture_holds_a_given_thing():
     provider.apply_item_facts({"Kristin's laptop": {"place": "workstation"}})
     provider._selected_names = ["Kristin", "Kristin's laptop"]
 
-    assert "workstation chair" in provider._thing_names()
+    assert "wooden chair" in provider._thing_names()
 
 
 def test_seat_not_given_for_a_part_of_its_furniture():
     provider = _scene_provider("1A")
     provider._selected_names = ["Kristin", "drawer"]
 
-    assert "workstation chair" not in provider._thing_names()
+    assert "wooden chair" not in provider._thing_names()
     drawer_id = provider._world().resolve("drawer")
     assert provider._world().relation(drawer_id) == "part_of"
 
@@ -1210,7 +1208,7 @@ def test_match_payload_only_lists_things_in_play_for_each_scene():
         provider._match_payload(command, ["bench"], include_places=True),
     ):
         things = payload["user"].split("THINGS:\n", 1)[1].split("\n\nNEW NAMES:", 1)[0]
-        assert "- workstation chair." not in things
+        assert "- wooden chair." not in things
         assert "- park bench." in things
         assert "- Kristin." in things
         assert "- Michelle's phone." in things
@@ -1223,7 +1221,7 @@ def test_match_payload_only_lists_things_in_play_for_each_scene():
     )
     assert "- Kristin's truck." in things
     assert "- Kristin's laptop." in things
-    assert "- workstation chair." in things
+    assert "- wooden chair." in things
     assert "- Michelle's phone." in things
 
 
@@ -1399,8 +1397,8 @@ def test_under_flag_moves_under():
 def test_under_an_area_keeps_the_move():
     provider = _seeded_provider()
     _, issues = provider.apply_item_facts(
-        {"workstation chair": {"place": "kitchen", "under": True}},
-        player_input="Move the workstation chair to the kitchen.",
+        {"wooden chair": {"place": "kitchen", "under": True}},
+        player_input="Move the wooden chair to the kitchen.",
     )
 
     assert not issues
@@ -2366,7 +2364,7 @@ def test_package_seed_scene_1a_matches_authored_things():
         "binder clips": {"place": "drawer", "condition": []},
         "stapler": {"place": "drawer", "condition": []},
         "spare batteries": {"place": "drawer", "condition": []},
-        "workstation chair": {
+        "wooden chair": {
             "place": "at Michelle's workstation",
             "condition": ["overturned"],
         },
@@ -2385,7 +2383,7 @@ def test_package_seed_scene_1a_matches_authored_things():
             "condition": [],
         },
         "splinters around the back door frame": {"place": "around the back door frame", "condition": []},
-        "back door deadbolt": {"place": "on the back door", "condition": ["thrown"]},
+        "back door deadbolt": {"place": "on the back door", "condition": ["locked"]},
         "truck radio": {"place": "Kristin's truck", "condition": []},
     }
     assert issues == []
@@ -2410,7 +2408,7 @@ def test_two_scene_variation_package_seed_includes_laptop_and_chair_state():
     things, issues = package_seed(package, state, "1A")
 
     assert things["Kristin's laptop"]["condition"] == ["closed"]
-    assert things["workstation chair"] == {
+    assert things["wooden chair"] == {
         "place": "at Michelle's workstation",
         "condition": ["overturned"],
     }
@@ -2425,7 +2423,7 @@ def test_live_run_state_is_seeded_and_placed():
     assert world.parent("kristin") == "kitchen"
     assert world.parent("michelle_workstation") == "kitchen"
     things, _ = package_seed(state.package, state, "1A")
-    assert things["workstation chair"]["condition"] == ["overturned"]
+    assert things["wooden chair"]["condition"] == ["overturned"]
 
 
 def test_prompt_preview_places_the_protagonist():
@@ -2438,20 +2436,20 @@ def test_prompt_preview_places_the_protagonist():
 def test_sitting_in_the_chair_rights_it():
     provider = _seeded_provider()
     facts, issues = provider.apply_item_facts(
-        {"Kristin": {"place": "workstation chair"}}, player_input="Sit in the workstation chair."
+        {"Kristin": {"place": "wooden chair"}}, player_input="Sit in the wooden chair."
     )
     assert not issues
     world = world_for(PACKAGE, provider.state.facts)
     assert world.parent("kristin") == "workstation_chair"
     assert world.relation("kristin") == "on"
-    assert facts["workstation chair"]["condition"] == ["upright"]
+    assert facts["wooden chair"]["condition"] == ["upright"]
 
 
 def test_workstation_brings_its_chair_into_things():
     provider = _seeded_provider()
     provider._selected_names = ["workstation"]
     block = provider._things_block()
-    assert block.index("- workstation.") < block.index("- workstation chair.")
+    assert block.index("- workstation.") < block.index("- wooden chair.")
     assert "State: upright. It can be: overturned." in block or "State: overturned. It can be: upright." in block
 
 
@@ -2462,23 +2460,23 @@ def test_kristin_at_the_workstation_is_not_seated():
     )
     assert not issues
     assert world_for(PACKAGE, provider.state.facts).parent("kristin") == "kitchen"
-    assert facts["workstation chair"]["condition"] == ["overturned"]
+    assert facts["wooden chair"]["condition"] == ["overturned"]
 
 
 def test_variation_axis_merges_with_package_axis():
-    provider = _seeded_provider(state_axes={"workstation chair": {"overturned": [], "upright": ["standing"]}})
+    provider = _seeded_provider(state_axes={"wooden chair": {"overturned": [], "upright": ["standing"]}})
     world = world_for(PACKAGE, provider.state.facts)
     assert len(world.axis_definitions("workstation_chair")) == 1
     facts, issues = provider.apply_item_facts(
-        {"workstation chair": {"condition": ["standing"]}}, player_input="Stand in the workstation chair."
+        {"wooden chair": {"condition": ["standing"]}}, player_input="Stand in the wooden chair."
     )
     assert not issues
-    assert facts["workstation chair"]["condition"] == ["upright"]
+    assert facts["wooden chair"]["condition"] == ["upright"]
 
 
 def test_conflicting_variation_axis_is_rejected():
     with pytest.raises(ValueError, match="conflicts with its package axis"):
-        _seeded_provider(state_axes={"workstation chair": {"broken": [], "whole": []}})
+        _seeded_provider(state_axes={"wooden chair": {"broken": [], "whole": []}})
 
 
 def test_package_seed_accepts_the_prefix_case_insensitively():
@@ -2749,7 +2747,7 @@ def test_prepare_turn_skips_match_when_all_things_are_dependencies(monkeypatch):
     "name, tracked, expected",
     [
         pytest.param("the lantern", ["the lantern"], "the lantern", id="resolve_refer_exact_name"),
-        pytest.param("chair", ["workstation chair"], "workstation chair", id="resolve_refer_chair_short_name"),
+        pytest.param("chair", ["wooden chair"], "wooden chair", id="resolve_refer_chair_short_name"),
     ],
 )
 def test_resolve_refer_exact_or_short_name(name, tracked, expected):
@@ -2765,7 +2763,7 @@ def test_resolve_refer_laptop_short_names():
 def test_resolve_refer_ambiguous_or_unmatched_names():
     assert _resolve_refer("Michelle", ["Michelle's phone"]) is None
     assert _resolve_refer("phone", ["Kristin's phone", "Michelle's phone"]) is None
-    assert _resolve_refer("truck", ["workstation chair"]) is None
+    assert _resolve_refer("truck", ["wooden chair"]) is None
     assert _resolve_refer("man", ["workman"]) is None
 
 

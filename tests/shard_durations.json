@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "tests/test_draft_wire.py": 0.01,
     "tests/test_step4_runner.py": 0.25,
     "tests/test_step4_proofs.py": 8.0,
     "tests/test_step4_scoring.py": 0.05,

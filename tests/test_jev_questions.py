@@ -50,7 +50,7 @@ def test_runtime_questions_post_same_input_through_jev_client() -> None:
         (
             ask_needs_to_stand,
             needs_to_stand,
-            ("Go out to the truck.", "workstation chair", ("workstation", "Kristin's laptop")),
+            ("Go out to the truck.", "wooden chair", ("workstation", "Kristin's laptop")),
             "needs_to_stand",
         ),
         (

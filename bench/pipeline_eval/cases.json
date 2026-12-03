@@ -96,6 +96,6 @@
     ,{"id":"clarification_invariance-d2","category":"clarification_invariance","split":"diagnostic","scene":"1B","setup_facts":["memory_card_recovered"],"commands":["Inspect the bench."],"expect":{"clarification":true,"clarification_leaves_clock_unchanged":true}}
     ,{"id":"clarification_invariance-d3","category":"clarification_invariance","split":"diagnostic","scene":"1A","setup_facts":["drawer_gap_pointed_out"],"commands":["Examine the chair."],"expect":{"clarification":true,"clarification_leaves_clock_unchanged":true}}
     ,{"id":"clarification_invariance-h2","category":"clarification_invariance","split":"held_out","scene":"1B","setup_facts":["memory_card_recovered","scene_1a_entry_known"],"commands":["Look over the park bench."],"expect":{"clarification":true,"clarification_leaves_clock_unchanged":true}}
-    ,{"id":"clarification_invariance-h3","category":"clarification_invariance","split":"held_out","scene":"1A","setup_facts":["drawer_gap_pointed_out","memory_card_recovered"],"commands":["Check the workstation chair."],"expect":{"clarification":true,"clarification_leaves_clock_unchanged":true}}
+    ,{"id":"clarification_invariance-h3","category":"clarification_invariance","split":"held_out","scene":"1A","setup_facts":["drawer_gap_pointed_out","memory_card_recovered"],"commands":["Check the wooden chair."],"expect":{"clarification":true,"clarification_leaves_clock_unchanged":true}}
   ]
 }

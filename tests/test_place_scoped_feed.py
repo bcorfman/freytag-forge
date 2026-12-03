@@ -51,7 +51,7 @@ REMOVED_1A_AMBIENT = (
 OLD_DRAWER_STATE = "- drawer. Place: in Michelle's workstation. State: closed. It can be: open."
 DRAWER_STATE = f"{OLD_DRAWER_STATE} State: flush. It can be: gapped."
 OLD_DEADBOLT_STATE = "- back door deadbolt. Place: on the back door."
-DEADBOLT_STATE = f"{OLD_DEADBOLT_STATE} State: thrown. It can be: drawn back."
+DEADBOLT_STATE = f"{OLD_DEADBOLT_STATE} State: locked. It can be: unlocked."
 
 
 class _Response:
@@ -194,7 +194,7 @@ def test_outside_feed_uses_the_visible_place_and_local_things(monkeypatch: pytes
         "spare batteries",
         "Michelle's phone",
         "workstation",
-        "workstation chair",
+        "wooden chair",
         "back door has been forced",
         "thin gap",
     ):
@@ -212,7 +212,7 @@ def test_matcher_refers_do_not_defeat_place_scope(monkeypatch: pytest.MonkeyPatc
         "spare batteries",
         "Michelle's phone",
         "workstation",
-        "workstation chair",
+        "wooden chair",
         "kitchen floor",
     ):
         assert hidden.casefold() not in user.casefold()

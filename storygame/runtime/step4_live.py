@@ -35,7 +35,7 @@ from storygame.runtime.step4_runner import (
 )
 from storygame.runtime.step4_scoring import score_gate_line
 
-TOTAL_REQUESTS = 700
+TOTAL_REQUESTS = 1000
 TOTAL_USD = 1.60
 GATE_S_REQUEST_LIMIT = 144
 GATE_S_REQUESTS_PER_LINE = 1.5
@@ -406,7 +406,7 @@ def run_proof(
                     "transport_s": sum(float(row.get("elapsed_s", 0.0)) for row in line_rows),
                     "stop": measurement.records[-1].stop if measurement.records else None,
                     "records": [_record_json(item) for item in measurement.records],
-                    "scores": score_gate_line(command, measurement.records, json.loads(measurement.request["user"]))
+                    "scores": score_gate_line(command, measurement.records, measurement.request["payload"])
                     if proof == "gate_s"
                     else None,
                 }

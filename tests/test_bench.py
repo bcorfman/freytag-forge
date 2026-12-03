@@ -669,24 +669,24 @@ def test_before_state_seating_records_post_step_place(monkeypatch) -> None:
     assert result["status"] == "ok"
     turn = result["turns"][0]
     combined = (
-        "Kristin set the workstation chair upright. Kristin sat down in the workstation chair. "
+        "Kristin set the wooden chair upright. Kristin sat down in the wooden chair. "
         "Kristin picked up her laptop. "
         "Read the files on my laptop."
     )
     assert received == [typed_input]
     assert (
-        "Just before this: Kristin set the workstation chair upright. Kristin sat down in the workstation chair."
+        "Just before this: Kristin set the wooden chair upright. Kristin sat down in the wooden chair."
         in requests[-1]["user"]
     )
     assert turn["typed_input"] == typed_input
     assert turn["seating_steps"] == [
-        "Kristin set the workstation chair upright.",
-        "Kristin sat down in the workstation chair.",
+        "Kristin set the wooden chair upright.",
+        "Kristin sat down in the wooden chair.",
         "Kristin picked up her laptop.",
     ]
     assert turn["seating_asked"] is True
     assert turn["player_input"] == combined
-    assert turn["item_facts_before"]["Kristin"]["place"] == "workstation chair"
+    assert turn["item_facts_before"]["Kristin"]["place"] == "wooden chair"
     assert turn["item_facts_before"]["Kristin's laptop"]["place"] == "Kristin"
     assert providers[0].prior_steps == ()
 
@@ -783,7 +783,7 @@ def test_bench_turn_stands_before_leaving_and_skips_seating(monkeypatch) -> None
 
     assert result["status"] == "ok"
     assert received == [typed_input]
-    assert result["turns"][0]["standing_steps"] == ["Kristin stood up from the workstation chair."]
+    assert result["turns"][0]["standing_steps"] == ["Kristin stood up from the wooden chair."]
 
 
 @pytest.mark.parametrize("fixed_turns", [True, 0, -1, "12"])
