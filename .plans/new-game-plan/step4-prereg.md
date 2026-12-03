@@ -327,3 +327,25 @@ Scene result: 3 of 6 first-try valid (needs 4), 4 of 6 valid after repair (needs
 **What is rerun and what is not.** The earlier M6 lines (18, written under the old instruction and old commands) are kept as `lines-m6-1-before-audit.jsonl` and `ledger-m6-1-before-audit.jsonl` and still count toward the ceiling; M6 is run again in full. Gate S is rerun from the start (the request text changed in every line). M4 is rerun in full after gate S. M7 only the two promise groups need new lines, but the driver runs the proof; M3 passed 28 of 30 under the old text and is **not** rerun now: its six changed lines (M3-02, M3-07) and the R2 line are untested until a later M3 rerun, which I will propose if the budget allows. M8 and C are not rerun (crafting needs an engine decision first).
 
 **Estimate before the next paid run:** gate S 96 to 144 requests, about $0.15 to $0.25. Order: gate S, stop and report.
+
+## Gate S rerun 4, after R2 and the replaced commands, 2026-12-02
+
+Estimate before: gate S 96 to 144 requests, $0.15 to $0.25 (it was expected to go on past 1A). **Actual: 14 requests, $0.015; stopped at the continuity 1A first visit again.** Total spend **306 requests, $0.33** of 700 / $1.60. Time rule met (mean 3.8 s a line). The old gate S files are kept as `*-3-before-r2` (ledger) and `*-5-before-r2` (lines, report) and still count toward the ceiling.
+
+**Lighthouse 1A first visit passes: 6 of 6 first-try, 6 of 6 after repair, 6 of 6 name a thing.** Continuity 1A first visit fails: 4 of 6 first-try (needs 4), 4 of 6 after repair (needs 6), 2 of 6 name a thing (needs 5), a move not named.
+
+| Line | Result |
+|---|---|
+| scan the kitchen (1, 2) | valid first try, but `attempt.about` is `["kitchen"]`, the room itself, which is not a thing in view; neither counts |
+| turn the deadbolt (1) | valid, names the deadbolt |
+| turn the deadbolt (2) | refused twice: two keys the reply format does not have (`discoveries`, `next_step`), in the draft and again in the repair |
+| take the glasses (1) | valid and names the glasses, but moves them "to workstation", where they already are |
+| take the glasses (2) | refused twice: the model made "Kristin's hand" a new thing with `kind: "body part"` and moved the glasses to it |
+
+**What the three causes say (no change made; each needs the owner's word):**
+
+1. **Two invented reply keys** (`discoveries`, `next_step`). A parser tolerance could drop an unknown key that carries nothing the game reads, as it already does for echoed request keys. `discoveries` looks like a misspelt `discovery`, so dropping it could hide a discovery the model meant to ask for; I would drop only keys that are not close to a real field name.
+2. **The player takes a thing, and the model invents a hand.** The line that says where a held thing goes ("When a person ends up holding a thing, report a move of the thing to that person.") is only sent when the scene already has someone holding something. The kitchen has nothing held, so in 1A the model improvises ("to workstation", "Kristin's hand"). The lighthouse scene sends it and passes. Fix would be to send that line whenever the command is a take, a trigger change rather than new wording.
+3. **"Scan the kitchen" is answered with the room.** The scorer needs a thing in view in `attempt.about`; a model that reports it examined the kitchen is answering the command faithfully. Either the command should name a thing or the scorer should accept the place the player is in. That is a rule in the frozen prereg ("at least 5 of 6 name a thing that is in view").
+
+Nothing else was run: M3, M4, M6, M7 wait on gate S under the stop rule.
