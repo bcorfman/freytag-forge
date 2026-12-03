@@ -7,7 +7,6 @@ from collections.abc import Callable, Sequence
 from copy import deepcopy
 
 from storygame.runtime import draft_line
-from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
 from storygame.runtime.draft_cue_wiring import build_draft_cue
 from storygame.runtime.draft_detour import active_detour
 from storygame.runtime.draft_fallback import fallback_line
@@ -28,7 +27,6 @@ from storygame.runtime.draft_repair import MAX_LINE_CALLS, repair_payload
 from storygame.runtime.draft_reply import (
     DraftReply,
     ReplyRefused,
-    conflict_is_ignored,
     parse_draft_reply,
     parse_review_reply,
 )
@@ -589,20 +587,7 @@ def _repair_problems(payload, record, prepared):
     review_handles = {f"f{index}": fact.id for index, fact in enumerate(prepared.projection.committed_knowledge, 1)}
     parsed_review = parse_review_reply(record.raw_replies[-1], fact_handles=review_handles)
     fact_text = {f"f{index}": fact.statement for index, fact in enumerate(prepared.projection.committed_knowledge, 1)}
-    prose = record.draft_prose or ""
-    delivery = ""
-    if record.discovery is not None:
-        reveal_id = record.offered.get(record.discovery.requested)
-        if reveal_id is not None:
-            delivery = (
-                resolve_delivery_text(
-                    prepared.state.package.knowledge_indexes.by_id[reveal_id], true_fact_ids(prepared.state.facts)
-                )
-                or ""
-            )
     for conflict in parsed_review.conflicts:
-        if conflict_is_ignored(conflict, prose=prose, delivery=delivery):
-            continue
         if conflict.uncertain:
             continue
         problems.append(
@@ -614,7 +599,7 @@ def _repair_problems(payload, record, prepared):
                 "fact": fact_text.get(conflict.fact, conflict.fact),
                 **(
                     {"draft_words": conflict.draft_words}
-                    if conflict.draft_words and conflict.draft_words in prose
+                    if conflict.draft_words and conflict.draft_words in (record.draft_prose or "")
                     else {}
                 ),
             }

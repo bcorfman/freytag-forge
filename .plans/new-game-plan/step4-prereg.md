@@ -106,7 +106,7 @@ Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with
 | Item | SHA-256 |
 |---|---|
 | step4-run/cases.json (every command, scene, setup, expectation) | `6cdade3facc798cdf69b6032b506b242c90196e82c6a4db220eba186f07bf7c2` |
-| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `bb4d799036cce05ae17f17db9140935837ec588bf55f534cec44679dbd5eb790` (re-frozen after the format reword, 2026-12-02) |
+| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `e9c03fe0abc40541b025143caef3a9162e63574a7decb4cc365764f303eabd3b` (re-frozen after the format reword, 2026-12-02) |
 | storygame/runtime/step4_scoring.py (gate S scorer) | `b3484220afdcbc58e69ff29b8440d5109c01828a61e0531ffc6aa5fa3094d285` |
 | storygame/runtime/step4_runner.py (sender, ceilings, ledger) | `ddef865daa7ce8f364553f20731b26ab9d2715a84f2b627523c5c95c328ea1bd` |
 | storygame/runtime/step4_proofs.py (dry run and setups) | `2a75fbe408cc61ea6aa97f02c9fe7ef513fcc2ccd962b3dece184568d34939d6` |
@@ -149,14 +149,14 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 | step4-run/cases-m6.json | `941cd870a1ab1f477d5db146631882b4d7db7a7c0f2cb459d73752ef1563dbef` (replaces `7f9298e2…`, see the live driver section) |
 | step4-run/cases-m7.json | `09af6112fbd47ab6d4b75653eff9b584f3b702b1fbe47a198ac2b46e2b75e753` |
 | step4-run/dry/c/payloads.jsonl | `486c671080139f545da25a5d19f685924aa77beafc3ee971c03a896733a22054` |
-| step4-run/dry/m6/payloads.jsonl | `ae935d3c991f3de1f45c6ea37e057cbde3e1b87d8fe683eea356a12c966c72f3` (re-frozen after the format reword) |
-| step4-run/dry/m7/payloads.jsonl | `7bcdd8a3c654014684f6b461c0970f0346b295e72fb1fa5d68c4ffeb9c236080` (re-frozen after the format reword) |
-| storygame/runtime/step4_review.py | `d477de7434be1fdfa8dac46a307f959a301fbcc1143467ae3ad18d7183208a56` |
+| step4-run/dry/m6/payloads.jsonl | `15d59d927a880f8f70a5fd0d53c6b19c3ddb5d3bc6c95e248b610af74ebecbef` (re-frozen after the format reword) |
+| step4-run/dry/m7/payloads.jsonl | `12a1777c8e841d21d98bb8f2646f22c2fb5f4c7b5ed6a0197a7ceaf0734144c0` (re-frozen after the format reword) |
+| storygame/runtime/step4_review.py | `8164626a014aa4d231a39519be916aebdf07433e5e6a29bd2ce35864c9c4c5b4` |
 | storygame/runtime/step4_jev.py | `186023694f90c624c71b885de8b3f0f9f17d1d046900d0663cfbc5f6a804cd3e` (replaces `c7b90410…`; one constant changed, see the first smoke below) |
 | storygame/runtime/step4_matcher.py | `db6ffd165e20755af1dd52948e43c4ca85ef27d487705009a36cc09f6cf7aa22` |
 | storygame/runtime/step4_cues.py | `ec61fac50ecdb0836a091675f37c5cd9f2feead4ac25f33e2e18ae9a7dcba85c` |
-| storygame/runtime/step4_m5.py | `50efde3c8111a146c9762f16a203777c46734dd1de1774cd5bc0575968eb337c` |
-| storygame/runtime/draft_judge.py (the "None" fix) | `c96f43e3fc59141e3682ec31b7ae77775d52bee9d0596159a67ffe2be3e4ed2c` |
+| storygame/runtime/step4_m5.py | `960ebf8131f3221a2d2d9a543ff53a8111f6414a3d64c7056f2c7eea9c8f5295` |
+| storygame/runtime/draft_judge.py (the "None" fix) | `f267f8998ce888253c1f4c6f8c719ec409b524774042798cf2a01b430f2c6dad` |
 
 **Forecast, replacing the part 2 guesses.** M6 and M7 floors are measured (45 and 18); reviews and repairs they trigger are not counted in them.
 
@@ -208,7 +208,7 @@ Built, still **no billed call and none approved**. All new code is in `storygame
 | storygame/runtime/step4_replay.py | `69a1ab637a0710c91e23af98f0a2e95ca60f44cc8f30b3108e627a7c505bdadc` |
 | storygame/runtime/step4_m4.py | `517a94e8734bc2505da4fca3bad46b0dd66b5b2b2a44e5c6ca0110cf5544a938` |
 | storygame/runtime/step4_live_cues.py | `1ba56a67fe19fe10a454310e15f871f8fd1927c5eb084441230440a7eca138cd` |
-| step4-run/frozen-sha256.json | `c00cb75846ccb5aa3a2cfeb8a31a48676827a044bad9c63b502cc3feedc3f82f`  |
+| step4-run/frozen-sha256.json | `c680b144dec09d27da3f4130f3e1546eb0442702cce0a7a9bf9cb2091b94370c`  |
 
 **Before the first paid call:** an approval file naming `smoke` and the owner's word; M5's request hash recorded here after M3 and M4 have run and the sheet is built.
 
@@ -441,3 +441,9 @@ I missed the key mismatch when I diagnosed the earlier review failures.
 **A cost of the ignore rule.** An earlier glasses review objected to "Her reading glasses lie folded on her manuscript pages" after the player had taken them. That was a real contradiction between the story's reward text and the turn; the ignore rule now silences that kind of objection.
 
 **Story quality, not scored.** Drafts sometimes read a reward condition back to the player word for word ("look closely at the workstation, the mug, the reading glasses or the manuscript pages"), in both visits.
+
+## Reviewer reads only the model's words; the deadbolt has a state (owner "yes to all", 2026-12-02)
+
+- **Review.** The review request's draft is now the model's prose only; the story text the game appends is no longer shown to the reviewer. The rule that ignored objections quoting that text is deleted. M5 rebuilds the same request; the owner's label sheet still shows the story text, marked as the game's, read from the proof's `lines-*.jsonl` (`step4_m5 build --lines`). What stays uncaught: a contradiction between the model's words and the appended story text (the glasses "lie folded" after Kristin takes them), because the reviewer never sees that text. Risk: on a reward turn the reviewer may now judge the command unanswered, since the part that answered it was the story text. Not measured yet.
+- **Deadbolt.** `back_door_deadbolt` has a two-value state, `thrown` (start) or `drawn back`, with aliases locked and unlocked, so the request tells the model the state and a change has a valid value. The scene 1A situation sentence "The deadbolt is still thrown." stays; the first request sends only the outline goal, so it does not reach this request.
+- **Re-freeze (free).** Only the deadbolt's row changed in continuity requests (and the reply format of the commands that name it, which now offers its state): 108 of 192 gate S, M3, M4 and M8 rows, 9 M6 rows, 6 M7 rows; C unchanged. No instruction line changed. New hashes above. Saved gate S rows for continuity 1A, first and second visit, were answered on the old text.

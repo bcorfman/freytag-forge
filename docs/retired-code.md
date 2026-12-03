@@ -38,6 +38,7 @@ branch that a row names, and merge it with a merge commit so the commits survive
 | The 39 factory test files and their fixtures | `tests/test_factory_*.py`, `tests/test_final_report.py`, `tests/fixtures/factory/`, `tests/fixtures/factory_contracts/`, `tests/fixtures/final_report/` | `4804818ff3fe5bb07bb04b306e17e005827bb5d8` | yes, in main |
 | Old Ringer build manifests for the dark factory and 1A stuck work | `scripts/ringer/dark-factory/`, `scripts/ringer/1a-stuck/` | `4804818ff3fe5bb07bb04b306e17e005827bb5d8` | yes, in main |
 | The two dark factory plan documents: the original dark factory plan and the diagnostic qualification plan | `.plans/Continuity Initiative dark factory plan.md`, `.plans/dark-factory-diagnostic-qualification-plan.md` | `4804818ff3fe5bb07bb04b306e17e005827bb5d8` | yes, in main |
+| `conflict_is_ignored`, which excluded reviewer objections quoting appended story text | `storygame/runtime/draft_reply.py`, `storygame/runtime/draft_judge.py`, `storygame/runtime/draft_turn.py`, `storygame/runtime/step4_m5.py` | `6cf4ac11` | yes, in `main` |
 
 Ringer's hidden checks and build inputs live outside git in `~/dev/ringer-work/draft-turn-bridge/`.
 They cannot be recovered from GitHub.

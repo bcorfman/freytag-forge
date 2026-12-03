@@ -6,7 +6,7 @@ from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply
 from storygame.runtime.draft_review import review_payload
 
 
-def review_payload_from_saved(draft_user: dict, raw_reply: str, *, delivery_text: str = "") -> dict:
+def review_payload_from_saved(draft_user: dict, raw_reply: str) -> dict:
     try:
         raw = json.loads(raw_reply)
         if not isinstance(raw, dict):
@@ -23,7 +23,6 @@ def review_payload_from_saved(draft_user: dict, raw_reply: str, *, delivery_text
         return review_payload(
             command=draft_user["command"],
             draft=reply.prose,
-            delivery=delivery_text,
             changes=raw["changes"],
             discovery=discovery,
             facts=[{"handle": f"f{i}", "text": text} for i, text in enumerate(draft_user.get("known", []), 1)],

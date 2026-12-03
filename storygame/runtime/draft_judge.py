@@ -30,7 +30,7 @@ from storygame.runtime.draft_records import (
     pacing_fields,
     refusal,
 )
-from storygame.runtime.draft_reply import ReplyRefused, conflict_is_ignored, parse_draft_reply, parse_review_reply
+from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_review import review_payload
 from storygame.runtime.draft_threads import apply_thread_effects, sent_closing_thread_ids
 from storygame.runtime.draft_types import (
@@ -319,7 +319,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
         )
         return DraftLineResult("", (record,))
     reasons = tuple(review_reasons(reply, starting, changes.records))
-    review = _review_request(prepared, reply, parsed, reveal_id, delivery_text, projection) if reasons else None
+    review = _review_request(prepared, reply, parsed, reveal_id, projection) if reasons else None
     return proposal, reveal_id, delivery_text, projection, discovery, review, reasons
 
 
@@ -345,7 +345,7 @@ def _validated_proposal(starting, reply, engine, reveal_id, delivery_text):
     return proposal, projection
 
 
-def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projection):
+def _review_request(prepared, reply, parsed, reveal_id, projection):
     facts = [
         {"handle": f"f{index}", "text": fact.statement} for index, fact in enumerate(projection.committed_knowledge, 1)
     ]
@@ -355,7 +355,6 @@ def _review_request(prepared, reply, parsed, reveal_id, delivery_text, projectio
         review_payload(
             command=prepared.piece,
             draft=reply.prose,
-            delivery=delivery_text or "",
             changes=parsed["changes"],
             discovery=(
                 next(item.earn_when for item in projection.reveal_universe if item.id == reveal_id)
@@ -461,11 +460,7 @@ def _review_outcome(context, raw):
         if context.reply.discovery is not None
         else None
     )
-    counted_conflicts = tuple(
-        item
-        for item in review.conflicts
-        if not conflict_is_ignored(item, prose=context.reply.prose, delivery=context.delivery_text or "")
-    )
+    counted_conflicts = review.conflicts
     review_record = {
         "requested": True,
         "required_because": list(context.review_reasons),
