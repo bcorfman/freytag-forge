@@ -303,6 +303,11 @@ items:
     - lock
     - door lock
     fixed: true
+    axes:
+    - thrown:
+      - locked
+      drawn back:
+      - unlocked
   truck_radio:
     name: truck radio
     aliases:

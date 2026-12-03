@@ -494,11 +494,3 @@ def parse_review_reply(raw: str, *, fact_handles: Collection[str] | None = ()) -
             uncertain = uncertain == "true"
         conflicts.append(Conflict(caused_by, draft_words, fact, _bool(uncertain, f"{field}.uncertain")))
     return ReviewReply(answers, changes_match, discovery_met, tuple(conflicts))
-
-
-def conflict_is_ignored(conflict: Conflict, *, prose: str, delivery: str) -> bool:
-    def normalise(value: str) -> str:
-        return re.sub(r"\s+", " ", value).casefold().strip(" \t\r\n\"'“”‘’.")
-
-    words = normalise(conflict.draft_words)
-    return bool(words and words in normalise(delivery) and words not in normalise(prose))
