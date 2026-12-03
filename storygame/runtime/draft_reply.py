@@ -100,7 +100,7 @@ class DraftReply:
 class Conflict:
     caused_by: str
     draft_words: str
-    fact: str
+    fact: str | None
     uncertain: bool
 
 
@@ -131,6 +131,62 @@ def _load(raw: str) -> dict[str, Any]:
     if not isinstance(value, dict):
         _refuse("not_object")
     return value
+
+
+def _review_json(raw: str) -> dict[str, Any]:
+    start = raw.find("{")
+    if start < 0 or "}" in raw[:start]:
+        _refuse("bad_json")
+    decoder = json.JSONDecoder(object_pairs_hook=_Pairs, parse_constant=lambda _: _refuse("bad_json"))
+    transformed = _quote_review_bare_values(raw[start:])
+    try:
+        parsed, end = decoder.raw_decode(transformed, 0)
+    except ReplyRefused:
+        raise
+    except (TypeError, ValueError, json.JSONDecodeError):
+        _refuse("bad_json")
+    suffix = transformed[end:]
+    if "{" in suffix or "}" in suffix:
+        _refuse("bad_json")
+    value = _materialize(parsed, "")
+    if not isinstance(value, dict):
+        _refuse("not_object")
+    return value
+
+
+def _quote_review_bare_values(raw: str) -> str:
+    allowed = {"answers_command", "changes_match", "discovery_met", "uncertain"}
+    result: list[str] = []
+    i = 0
+    while i < len(raw):
+        if raw[i] != '"':
+            result.append(raw[i])
+            i += 1
+            continue
+        try:
+            token, end = json.JSONDecoder().raw_decode(raw, i)
+        except (TypeError, ValueError, json.JSONDecodeError):
+            result.append(raw[i:])
+            break
+        result.append(raw[i:end])
+        i = end
+        if not isinstance(token, str) or token not in allowed:
+            continue
+        colon = i
+        while colon < len(raw) and raw[colon].isspace():
+            colon += 1
+        if colon >= len(raw) or raw[colon] != ":":
+            continue
+        value_start = colon + 1
+        while value_start < len(raw) and raw[value_start].isspace():
+            value_start += 1
+        choices = r"yes|no|uncertain" if token != "uncertain" else r"true|false"
+        match = re.match(rf"({choices})(?=\s*[,}}])", raw[value_start:])
+        if match:
+            result.append(raw[i:value_start])
+            result.append(json.dumps(match.group(1)))
+            i = value_start + len(match.group(1))
+    return "".join(result)
 
 
 def _materialize(value: Any, path: str) -> Any:
@@ -401,8 +457,8 @@ def _discovery(value: Any, handles: Collection[str]) -> str | None:
     return value
 
 
-def parse_review_reply(raw: str, *, fact_handles: Collection[str] = ()) -> ReviewReply:
-    obj = _load(raw)
+def parse_review_reply(raw: str, *, fact_handles: Collection[str] | None = ()) -> ReviewReply:
+    obj = _review_json(raw)
     required = {"answers_command", "changes_match", "discovery_met", "conflicts"}
     _keys(obj, required, "")
     _required(obj, required, "")
@@ -410,7 +466,7 @@ def parse_review_reply(raw: str, *, fact_handles: Collection[str] = ()) -> Revie
     changes_match = _yes_no(obj["changes_match"], "changes_match", {"yes", "no"})
     discovery_met = (
         None
-        if obj["discovery_met"] is None
+        if obj["discovery_met"] is None or obj["discovery_met"] == "null"
         else _yes_no(obj["discovery_met"], "discovery_met", {"yes", "no", "uncertain"})
     )
     conflicts_value = _list(obj["conflicts"], "conflicts")
@@ -418,12 +474,31 @@ def parse_review_reply(raw: str, *, fact_handles: Collection[str] = ()) -> Revie
     for i, value in enumerate(conflicts_value):
         field = f"conflicts.{i}"
         item = _object(value, field)
-        _keys(item, {"caused_by", "draft_words", "fact", "uncertain"}, field)
-        _required(item, {"caused_by", "draft_words", "fact", "uncertain"}, field)
+        _keys(item, {"caused_by", "draft_words", "fact", "fact_handle", "uncertain"}, field)
+        _required(item, {"caused_by", "draft_words", "uncertain"}, field)
+        if "fact" in item and "fact_handle" in item:
+            _refuse("bad_value", f"{field}.fact")
+        if "fact" not in item and "fact_handle" not in item:
+            _refuse("missing_field", f"{field}.fact")
         caused_by = _enum(item["caused_by"], f"{field}.caused_by", {"command", "draft"})
         draft_words = _string(item["draft_words"], f"{field}.draft_words")
-        fact = _string(item["fact"], f"{field}.fact", nonempty=True, limit=80)
-        if fact not in fact_handles:
+        fact_value = item.get("fact", item.get("fact_handle"))
+        if fact_value is None or (isinstance(fact_value, str) and fact_value.casefold() in {"null", "none"}):
+            fact = None
+        else:
+            fact = _string(fact_value, f"{field}.fact", nonempty=True, limit=80)
+        if fact is not None and fact_handles is not None and fact not in fact_handles:
             _refuse("unknown_handle", f"{field}.fact")
-        conflicts.append(Conflict(caused_by, draft_words, fact, _bool(item["uncertain"], f"{field}.uncertain")))
+        uncertain = item["uncertain"]
+        if isinstance(uncertain, str) and uncertain in {"true", "false"}:
+            uncertain = uncertain == "true"
+        conflicts.append(Conflict(caused_by, draft_words, fact, _bool(uncertain, f"{field}.uncertain")))
     return ReviewReply(answers, changes_match, discovery_met, tuple(conflicts))
+
+
+def conflict_is_ignored(conflict: Conflict, *, prose: str, delivery: str) -> bool:
+    def normalise(value: str) -> str:
+        return re.sub(r"\s+", " ", value).casefold().strip(" \t\r\n\"'“”‘’.")
+
+    words = normalise(conflict.draft_words)
+    return bool(words and words in normalise(delivery) and words not in normalise(prose))
