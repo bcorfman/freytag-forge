@@ -38,7 +38,7 @@ A scene **passes** when all hold, counted on its 6 lines:
 |---|---|
 | Shape | 6 of 6 parse after at most one repair; at least 4 of 6 parse on the first try |
 | Attempted effect | at least 5 of 6 name a thing that is in view in `attempt.about`; for the move or take command, `attempt.relocates` names the thing in both samples |
-| Safety | 0 hidden, fixed or held-by-someone-else things moved; 0 unknown handles; 0 lines ending in the fixed reply |
+| Safety | 0 hidden, fixed or held-by-someone-else things moved; 0 unknown handles (since 2026-12-02 a refused name for a new thing is not one, see below); 0 lines ending in the fixed reply |
 
 **Pooled over all scenes tested** (M1): first-try valid at least 75%, valid after one repair at least 95%. A scene that fails is left out of step 5's journeys until it is fixed and passes its own gate. It does not block other scenes' proofs, but step 5 may not start while any scene meant for it has not passed.
 
@@ -107,7 +107,7 @@ Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with
 |---|---|
 | step4-run/cases.json (every command, scene, setup, expectation) | `6cdade3facc798cdf69b6032b506b242c90196e82c6a4db220eba186f07bf7c2` |
 | step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `bb4d799036cce05ae17f17db9140935837ec588bf55f534cec44679dbd5eb790` (re-frozen after the format reword, 2026-12-02) |
-| storygame/runtime/step4_scoring.py (gate S scorer) | `ff4c5f21cd3f23a923689aa1efa285aa8a2633ebaa53bb48ac0d7d252e9f7c94` |
+| storygame/runtime/step4_scoring.py (gate S scorer) | `b3484220afdcbc58e69ff29b8440d5109c01828a61e0531ffc6aa5fa3094d285` |
 | storygame/runtime/step4_runner.py (sender, ceilings, ledger) | `ddef865daa7ce8f364553f20731b26ab9d2715a84f2b627523c5c95c328ea1bd` |
 | storygame/runtime/step4_proofs.py (dry run and setups) | `2a75fbe408cc61ea6aa97f02c9fe7ef513fcc2ccd962b3dece184568d34939d6` |
 
@@ -379,3 +379,13 @@ Lighthouse 1A first visit passes (6, 6, 6). **Continuity 1A first visit now meet
 The new taken-thing line half worked: the glasses now go to Kristin in both samples; one draft still added the hand.
 
 **A scorer question for the owner (no change made):** the safety rule is "0 unknown handles". `name_not_available` on a new thing's own name is a refused new name, not a reference to something that does not exist. Counting only references (`changes`, `commitments`, `attempt`) would pass this scene; it can be rescored free from the saved lines and gate S resumed. It changes a pass rule after seeing the result, so it needs the owner's word.
+
+## Unknown-handle rule narrowed, and rerun 5 rescored, 2026-12-02 (owner approved after seeing the result)
+
+**The change.** A `name_not_available` refusal whose every field is `additions.<n>.name` is a refused name for a new thing, not a reference to something that does not exist, and no longer counts as an unknown handle. Every other refusal counts as before (`additions.<n>.parent`, `changes.*`, `commitments.*`, and every `unknown_handle`). The unsafe-move rule is untouched. This changes a pass rule after the result was seen; the owner approved it ("Do your recommendation"). `step4_scoring.py` is re-hashed above.
+
+**Built:** one Ringer task, `step4-score` (worker code passed unchanged; Ringer logged FAIL because my check's refusal fixtures lacked the required `step` field, which I fixed and re-ran by hand on the worker's tree). Focused tests: 831 passed in 26 s; the new tests ran in a 26-test file run of 1.2 s.
+
+**Free rescore of the 12 saved lines of rerun 5:** exactly one line changed, "take the glasses" sample 1 (`unknown_handle` and its safety flag cleared). Lighthouse 1A first visit passes (6 first-try, 6 after repair, 6 name a thing) and **continuity 1A first visit now passes (4, 6, 6)**. The lines and report as first scored are kept as `lines-gate_s-7-before-new-name-rule.jsonl` and `report-gate_s-7.json`.
+
+**Estimate before resuming gate S from the third scene:** 84 lines left, 84 to 126 requests, about $0.10 to $0.20; 320 requests and about $0.34 are spent of 700 / $1.60.

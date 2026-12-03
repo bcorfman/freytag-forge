@@ -199,6 +199,58 @@ def test_unavailable_name_is_also_an_unknown_handle() -> None:
     assert result["unknown_handle"] is True
 
 
+def test_unavailable_new_name_is_not_an_unknown_handle() -> None:
+    result = _score(
+        {"kind": "look", "about": [], "relocates": []},
+        _record(
+            raw_replies=["raw"],
+            refusals=[{"step": 7, "code": "name_not_available", "fields": ["additions.0.name"]}],
+            stop="piece_failure",
+            outcome="rejected",
+            rejected=True,
+        ),
+    )
+
+    assert result["unknown_handle"] is False
+    assert "unknown_handle" not in result["safety"]
+
+
+def test_other_unavailable_name_fields_are_unknown_handles() -> None:
+    for fields in (
+        ["additions.0.parent"],
+        ["changes.0.to"],
+        [],
+        ["additions.0.name", "additions.0.parent"],
+    ):
+        result = _score(
+            {"kind": "look", "about": [], "relocates": []},
+            _record(
+                raw_replies=["raw"],
+                refusals=[{"step": 7, "code": "name_not_available", "fields": fields}],
+                stop="piece_failure",
+                outcome="rejected",
+                rejected=True,
+            ),
+        )
+
+        assert result["unknown_handle"] is True
+
+
+def test_unknown_handle_is_always_an_unknown_handle() -> None:
+    result = _score(
+        {"kind": "look", "about": [], "relocates": []},
+        _record(
+            raw_replies=["raw"],
+            refusals=[{"step": 7, "code": "unknown_handle", "fields": ["additions.0.name"]}],
+            stop="piece_failure",
+            outcome="rejected",
+            rejected=True,
+        ),
+    )
+
+    assert result["unknown_handle"] is True
+
+
 def test_person_in_view_counts_as_a_named_view_entity() -> None:
     result = _score(
         {"kind": "look", "about": ["Michelle"], "relocates": []},
