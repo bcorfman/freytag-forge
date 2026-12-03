@@ -405,4 +405,14 @@ All three failed lines asked for the workstation discovery on a command that doe
 | 4 | a conflict keyed `fact_handle`: the request asks for "a fact handle", the parser requires `fact`, and no reply has ever used `fact` (0 of 20 conflict keys) |
 | 4 | `discovery_met` as the string "null" when the request says "null" |
 
-I missed the key mismatch when I diagnosed the earlier review failures. Proofs that ran reviews before this (M3, M4, M7, C) saw the same parser; which verdicts it touched has not been checked.
+I missed the key mismatch when I diagnosed the earlier review failures.
+
+**Follow-up checks (free).**
+
+- **A fifth fault: conflicts that name no fact.** Of 20 `fact_handle` values, 8 are `null`, 4 are `"none"`, 8 are `"f1"`. The parser requires a listed handle, so renaming the key alone would still refuse 12 of them.
+- **The reviewer objects to the story's own text.** The draft shown to review has the authored discovery text appended. In all four unusable M4 lines the reviewer said answers yes, changes yes, discovery **yes**, and its only conflict quotes that authored text. The same happened in two glasses reviews in gate S.
+- **Lines rejected `review_unusable`, by proof:** M4 4 (M4-01 three times, M4-02 once), gate S 3 now and 1 in an earlier run, M6 (old run) 2, M7 1, M3 0, M8 0, C 0. So at most 4 of M4's 12 misses are this fault (at best 10 of 18, bar 16). M5 measures review agreement and cannot be run until reviews can be read.
+- **A readable review does not by itself pass the saved gate S lines.** A denied or uncertain discovery is repaired by design, so the line is not first-try. Hand-correcting the three saved reviews: chair (2) uncertain, repair; glasses (1) answers no, changes no, discovery no, repair; glasses (2) discovery no with its repair already used, rejected. First-try stays 3 of 6 (needs 4). Passing needs drafts that do not ask for an unearned discovery.
+- All three lines wrongly asked for the workstation discovery (`o5`). The first visit offered the same six opportunities and asked for none, with the same instruction lines, so the R2 line is a suspect and not shown to be the cause.
+
+**Proposed to the owner (not built):** (1) read the format slips (surrounding prose, bare yes/no/uncertain, the string "null", `fact_handle` as `fact`); (2) count a conflict only when it names a listed fact and quotes the model's own draft, not the authored discovery text.
