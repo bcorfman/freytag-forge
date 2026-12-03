@@ -49,7 +49,6 @@ CONDITIONAL_LINES = (
     ("opening", "Going through an opening here is not a move."),
     ("travel", "Report that someone goes to another place only when PLACES lists it."),
     ("hold", "When a person ends up holding a thing, report a move of the thing to that person."),
-    ("hold", "A hand or pocket is not a new thing. Move a taken thing to the person's own name."),
     ("seat", "When a person ends up on a seat or in a vehicle, report a move to it."),
     ("companions", "The people WITH {protagonist} go where {protagonist} goes."),
     ("companions", "To leave one of them behind, report a move for that person to where they stay."),

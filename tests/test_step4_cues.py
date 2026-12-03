@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from storygame.runtime.draft_wire import request_data
 from storygame.runtime.step4_cues import run_dry
 
 ROOT = Path(__file__).parents[1]
@@ -39,9 +40,9 @@ def test_inline_cue_lines_and_detour_reply_format(tmp_path: Path) -> None:
     summary = run_dry(_write_cases(tmp_path, _detour_group()), tmp_path / "out")
     assert summary == {"lines": 1, "requests": 1, "missing_line": [], "setup_failures": []}
     row = json.loads((tmp_path / "out/payloads.jsonl").read_text(encoding="utf-8"))
-    payload = json.loads(row["user"])
+    payload = request_data(row)
     assert all(line in row["system"] for line in _detour_group()["expect_lines"])
-    assert set(row) == {"case", "cue", "proof", "sample", "system", "user", "max_tokens"}
+    assert set(row) == {"case", "cue", "proof", "sample", "system", "user", "payload", "max_tokens"}
     assert set(payload["reply_format"]["detour"]) == {"required", "thing", "to", "at_risk"}
 
 

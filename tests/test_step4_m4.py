@@ -4,6 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from storygame.runtime.draft_wire import request_data
 from storygame.runtime.step4_m4 import score_m4
 
 ROOT = Path(__file__).parents[1]
@@ -53,7 +54,7 @@ def _write_lines(
                 continue
             requested = None
             if command["group"] == "earning" and key not in wrong:
-                user = json.loads(payloads[key]["user"])
+                user = request_data(payloads[key])
                 requested = next(
                     opportunity["handle"]
                     for opportunity in user["opportunities"]
