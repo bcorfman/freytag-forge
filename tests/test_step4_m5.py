@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from storygame.runtime.step4_m5 import build, score
+from storygame.runtime.step4_m5 import _llama_objected, build, score
 
 
 def _reply(*, discovery: str | None = None) -> str:
@@ -82,6 +82,20 @@ def test_build_is_blind_deterministic_and_includes_delivery(tmp_path: Path):
     assert "Discovery delivered." in sheet
     assert len(key["items"]) == 2
     assert len((first / "m5-requests.jsonl").read_text().splitlines()) == 4
+    assert all("prose" in item and "delivery" in item for item in key["items"].values())
+
+
+def test_llama_scorer_ignores_delivery_quote_but_counts_prose_quote():
+    review = json.dumps(
+        {
+            "answers_command": "yes",
+            "changes_match": "yes",
+            "discovery_met": None,
+            "conflicts": [{"caused_by": "draft", "draft_words": "authored text", "fact": "f1", "uncertain": False}],
+        }
+    )
+    assert not _llama_objected(review, prose="model words", delivery="Authored text.")
+    assert _llama_objected(review, prose="authored text", delivery="Other delivery")
 
 
 def test_score_refuses_bad_owner_label(tmp_path: Path):
