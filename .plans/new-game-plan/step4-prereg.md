@@ -425,3 +425,11 @@ I missed the key mismatch when I diagnosed the earlier review failures.
 **Built:** Ringer `step4-reviews` (one attempt, 98k tokens), which replays the saved real reviews through the engine; then `m5prose` (one attempt, 55k tokens) for a bug I found reading the patch and my check had missed: the M5 key saved the model's prose with the story text already attached. Focused tests pass. No request wording changed, no frozen payload changed, no model call.
 
 **Estimate before gate S rerun from the continuity 1A second visit:** 84 lines, 84 to 126 requests, about $0.10 to $0.20; 332 requests and about $0.36 are spent of 700 / $1.60. The six failed second-visit lines are kept as scored in `lines-gate_s-8-before-review-fix.jsonl` and `report-gate_s-8.json`, and removed from `lines-gate_s.jsonl` so the scene runs again.
+
+## Gate S rerun from the continuity 1A second visit, after the review fixes, 2026-12-02
+
+**Actual: 10 requests, $0.011; stopped at the same scene** (3 of 6 first-try, needs 4; 5 of 6 after repair, needs 6; 5 of 6 name a thing; mean 4.2 s a line, p90 7.8 s, time rule met). Total spend **342 requests, about $0.37** of 700 / $1.60. Every reply and player text, with ratings: [gate-s-second-visit-turns.md](step4-run/gate-s-second-visit-turns.md).
+
+- No line was thrown away for an unreadable review. One review ran; it was read and **granted the workstation reward for looking at the chair**, which does not meet the condition, and its explanation misstates the draft.
+- Both "take the glasses" first tries invented a hand as a new thing, with the taken-thing line in the request.
+- The deadbolt line that failed has no valid answer: the story says the deadbolt is still thrown, the request does not say so, and the world declares no state for it.
