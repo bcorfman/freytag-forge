@@ -30,7 +30,7 @@ from storygame.runtime.draft_records import (
     pacing_fields,
     refusal,
 )
-from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
+from storygame.runtime.draft_reply import ReplyRefused, conflict_is_ignored, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_review import review_payload
 from storygame.runtime.draft_threads import apply_thread_effects, sent_closing_thread_ids
 from storygame.runtime.draft_types import (
@@ -461,13 +461,18 @@ def _review_outcome(context, raw):
         if context.reply.discovery is not None
         else None
     )
+    counted_conflicts = tuple(
+        item
+        for item in review.conflicts
+        if not conflict_is_ignored(item, prose=context.reply.prose, delivery=context.delivery_text or "")
+    )
     review_record = {
         "requested": True,
         "required_because": list(context.review_reasons),
         "answers_command": review.answers_command,
         "changes_match": review.changes_match,
         "conflicts": [
-            {"caused_by": item.caused_by, "fact": item.fact, "uncertain": item.uncertain} for item in review.conflicts
+            {"caused_by": item.caused_by, "fact": item.fact, "uncertain": item.uncertain} for item in counted_conflicts
         ],
     }
     refusals = []
@@ -477,7 +482,7 @@ def _review_outcome(context, raw):
         refusals.append(refusal(12, "review_not_answered", ["prose"]))
     if review.changes_match == "no":
         refusals.append(refusal(12, "review_changes_mismatch", ["changes"]))
-    if any(not item.uncertain for item in review.conflicts):
+    if any(not item.uncertain for item in counted_conflicts):
         refusals.append(refusal(12, "review_conflict", ["prose"]))
     if refusals:
         record = finish_refusal(

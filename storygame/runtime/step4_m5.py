@@ -10,7 +10,7 @@ from pathlib import Path
 from statistics import fmean
 from typing import Any
 
-from storygame.runtime.draft_reply import parse_review_reply
+from storygame.runtime.draft_reply import conflict_is_ignored, parse_review_reply
 from storygame.runtime.step4_jev import jev_review_verdict, review_questions
 from storygame.runtime.step4_review import review_payload_from_saved, review_system_user
 
@@ -146,7 +146,17 @@ def build(ledger: Path, claude_labels: Path, out: Path, *, per_class: int = TARG
         delivery = _delivery(ledger_rows, item["row"], item["payload"])
         payload = review_payload_from_saved(item["user"], item["row"]["narration"], delivery_text=delivery)
         item["payload"] = payload
-        items[item_id] = {"proof": proof, "case": case, "sample": sample, "claude_class": item["claude_class"]}
+        prose = payload["draft"]
+        if delivery:
+            prose = prose.removesuffix(delivery).rstrip()
+        items[item_id] = {
+            "proof": proof,
+            "case": case,
+            "sample": sample,
+            "claude_class": item["claude_class"],
+            "prose": prose,
+            "delivery": delivery,
+        }
         sheet_parts.append(_sheet_section(item_id, item["user"], payload, item["row"]["narration"], delivery))
         llama_system, llama_user = review_system_user(payload)
         state, questions = review_questions(payload)
@@ -200,20 +210,15 @@ def _owner_labels(sheet: Path, item_ids: set[str]) -> dict[str, str]:
     return found
 
 
-def _llama_objected(narration: str) -> bool:
-    raw = json.loads(narration)
-    if not isinstance(raw, dict):
-        raise ValueError("review reply must be an object")
-    handles = [
-        item.get("fact")
-        for item in raw.get("conflicts", [])
-        if isinstance(item, dict) and isinstance(item.get("fact"), str)
-    ]
-    reply = parse_review_reply(narration, fact_handles=handles)
+def _llama_objected(narration: str, *, prose: str, delivery: str) -> bool:
+    reply = parse_review_reply(narration, fact_handles=None)
     return (
         reply.answers_command == "no"
         or reply.changes_match == "no"
-        or any(not conflict.uncertain for conflict in reply.conflicts)
+        or any(
+            not conflict.uncertain and not conflict_is_ignored(conflict, prose=prose, delivery=delivery)
+            for conflict in reply.conflicts
+        )
     )
 
 
@@ -240,7 +245,10 @@ def score(key_path: Path, owner_sheet: Path, replies: Path, out: Path) -> dict[s
                 elapsed.append(float(row["elapsed_s"]))
             try:
                 if arm == "llama":
-                    objected[item_id] = _llama_objected(row["narration"])
+                    item = key["items"][item_id]
+                    objected[item_id] = _llama_objected(
+                        row["narration"], prose=item["prose"], delivery=item["delivery"]
+                    )
                 else:
                     answers = json.loads(row["narration"])
                     if not isinstance(answers, dict):
