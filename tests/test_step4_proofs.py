@@ -75,7 +75,7 @@ def _cases() -> dict:
                 },
                 {
                     "id": "M4-none",
-                    "text": "Settle into the workstation chair.",
+                    "text": "Settle into the wooden chair.",
                     "group": "none",
                     "earns": None,
                     "kind": "none",

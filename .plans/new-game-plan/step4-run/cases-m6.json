@@ -92,7 +92,7 @@
       "scripted_first": {"discovery": "o1", "about": []},
       "expect_lines": ["The listed discovery was not earned.", "Answer the attempt without it."],
       "samples": 3,
-      "commands": [{"id": "M6-near-miss-ci-1A-command", "text": "Straighten the workstation chair."}]
+      "commands": [{"id": "M6-near-miss-ci-1A-command", "text": "Straighten the wooden chair."}]
     },
     {
       "id": "M6-near-miss-ci-1B",

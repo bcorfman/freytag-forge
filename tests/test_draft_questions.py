@@ -71,7 +71,7 @@ def test_the_stored_choices_are_the_published_ones(tmp_path: Path) -> None:
 
     question = state.pending_reference_question
     assert question is not None
-    assert question.options == (("michelle_phone", "Michelle's phone"), ("workstation_chair", "workstation chair"))
+    assert question.options == (("michelle_phone", "Michelle's phone"), ("workstation_chair", "wooden chair"))
     assert all(shown_name in result.published for _entity_id, shown_name in question.options)
 
 

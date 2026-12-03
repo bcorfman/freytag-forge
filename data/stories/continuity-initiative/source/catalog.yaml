@@ -243,15 +243,15 @@ items:
     kind: desk
     owner: michelle
   workstation_chair:
-    name: workstation chair
+    name: wooden chair
     scoped_aliases:
     - chair
     kind: seat
     enter_pole: upright
     seat_for: michelle_workstation
-    right_text: Kristin set the workstation chair upright.
-    enter_text: Kristin sat down in the workstation chair.
-    leave_text: Kristin stood up from the workstation chair.
+    right_text: Kristin set the wooden chair upright.
+    enter_text: Kristin sat down in the wooden chair.
+    leave_text: Kristin stood up from the wooden chair.
     axes:
     - overturned: []
       upright:
@@ -304,10 +304,10 @@ items:
     - door lock
     fixed: true
     axes:
-    - thrown:
-      - locked
-      drawn back:
-      - unlocked
+    - locked:
+      - thrown
+      unlocked:
+      - drawn back
   truck_radio:
     name: truck radio
     aliases:

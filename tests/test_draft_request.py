@@ -110,7 +110,7 @@ def test_discovery_instruction_and_reply_format_follow_offered_opportunity():
 def test_command_narrows_the_request():
     root = ROOT / "data" / "stories" / "continuity-initiative"
     broad = _payload(root, command="Inspect the room.")[1]
-    narrow = _payload(root, command="Inspect the workstation chair.")[1]
+    narrow = _payload(root, command="Inspect the wooden chair.")[1]
 
     assert narrow["scene"] != broad["scene"]
     assert narrow["scene"]["protagonist"] == broad["scene"]["protagonist"]
@@ -132,7 +132,7 @@ def test_every_line_is_always_on_or_has_a_trigger():
 
 
 def test_hold_instructions_include_the_two_adjacent_hold_lines():
-    _, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative", command="Take the workstation chair.")
+    _, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative", command="Take the wooden chair.")
     lines = payload["instructions"]
     first = "When a person ends up holding a thing, report a move of the thing to that person."
     assert lines[lines.index(first) + 1] == "When a person ends up on a seat or in a vehicle, report a move to it."
@@ -140,8 +140,8 @@ def test_hold_instructions_include_the_two_adjacent_hold_lines():
 
 def test_request_does_not_depend_on_the_command():
     root = ROOT / "data" / "stories" / "continuity-initiative"
-    first = _payload(root, command="Inspect the workstation chair.")[1]
-    second = _payload(root, command="Look at the workstation chair.")[1]
+    first = _payload(root, command="Inspect the wooden chair.")[1]
+    second = _payload(root, command="Look at the wooden chair.")[1]
 
     first["command"] = second["command"]
     assert first == second
@@ -179,7 +179,7 @@ def test_request_names_bind_back():
 
 def test_request_lists_seats_and_places():
     state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
-    workstation_chair = next(row for row in payload["scene"]["things"] if row["name"] == "workstation chair")
+    workstation_chair = next(row for row in payload["scene"]["things"] if row["name"] == "wooden chair")
 
     assert workstation_chair["seats"] == [{"taken_by": None}]
     assert payload["PLACES"]["here"]["name"] == world_for(state.package, state.facts).name(

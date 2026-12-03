@@ -115,7 +115,7 @@ def test_hosted_adapter_reports_identity_and_serves_a_story_session(monkeypatch,
             "truck radio": {"place": "Kristin's truck", "held_by": None},
             "wall calendar": {"place": "Michelle's kitchen", "held_by": None},
             "workstation": {"place": "Michelle's kitchen", "held_by": None},
-            "workstation chair": {"place": "Michelle's kitchen", "held_by": None},
+            "wooden chair": {"place": "Michelle's kitchen", "held_by": None},
         },
     }
     opening = session.json()["opening"]
