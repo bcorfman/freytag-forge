@@ -294,19 +294,21 @@ def _run_line(
     before_calls = len(context.transport_calls)
 
     base_model = model_factory(proof=proof, case=case, sample=sample)
+    first_payload: dict[str, Any] | None = None
 
     def model(request: DraftRequest) -> str:
+        nonlocal first_payload
         context.request = request
+        if request.kind != "review" and first_payload is None:
+            first_payload = {key: value for key, value in request.payload.items() if key != "instructions"}
         return base_model(request)
 
     result = run_draft_line(copy.deepcopy(state), command["text"], model)
     context.capture_first = False
     if context.first_request is None:
         raise RuntimeError(f"no first request captured for {proof}/{case}/{sample}")
-    if context.request is not None and context.request.kind != "review":
-        context.first_request["payload"] = {
-            key: value for key, value in context.request.payload.items() if key != "instructions"
-        }
+    if first_payload is not None:
+        context.first_request["payload"] = first_payload.copy()
     return _LineMeasurement(
         proof,
         case,

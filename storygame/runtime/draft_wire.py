@@ -225,14 +225,18 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
         user.append(f"- {_value(custody['holder'])} has {_value(custody['thing'])}.")
     if "remembered" in payload:
         remembered = payload["remembered"]
-        _check(remembered, {"thing", "description", "kind", "by", "text", "about"}, "remembered")
         if "thing" in remembered:
-            user.append(
-                f"- Remembered: {_value(remembered['thing'])}. "
-                f"{_value(remembered.get('description', remembered.get('text')))}"
-            )
+            _check(remembered, {"thing", "description"}, "remembered thing")
+            user.append(f"- Remembered: {_value(remembered['thing'])}. {_value(remembered['description'])}")
         else:
-            user.append(f"- Remembered: {_value(remembered['by'])}. {_value(remembered['text'])}")
+            _check(remembered, {"kind", "by", "text", "about"}, "remembered commitment")
+            line = (
+                f"- Remembered: {_value(remembered['by'])}. "
+                f"{_value(remembered['text'])} Kind: {_value(remembered['kind'])}."
+            )
+            if remembered.get("about"):
+                line += f" About: {_value(remembered['about'])}."
+            user.append(line)
     user.extend(["", "THINGS:", *(_row(row) for row in scene["things"]), "", "PLACES:"])
     here = places["here"]
     _check(here, {"name", "description"}, "PLACES.here")
