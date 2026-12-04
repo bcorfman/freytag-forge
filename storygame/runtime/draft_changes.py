@@ -10,9 +10,10 @@ from storygame.runtime.draft_checks import protected_harm_refusals
 from storygame.runtime.draft_names import NameBinding, bind_name
 from storygame.runtime.draft_reply import Change
 from storygame.runtime.draft_travel import reachable_places, route_states
+from storygame.runtime.engine_text import draft_name
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.world_model import display_name, world_for
+from storygame.runtime.world_model import world_for
 
 
 @dataclass(frozen=True)
@@ -64,7 +65,7 @@ def _bound(
 
 def _ambiguous_options(state: RuntimeState, candidates: tuple[str, ...], field: str, index: int):
     world = world_for(state.package, state.facts)
-    names = tuple(display_name(state.package, state.facts, world, entity_id) for entity_id in candidates)
+    names = tuple(draft_name(state, entity_id, world) for entity_id in candidates)
     if len({name.casefold() for name in names}) != len(names):
         return None, _refusal(7, "name_not_available", [f"changes.{index}.{field}"])
     return tuple(sorted(zip(candidates, names, strict=True), key=lambda item: (item[1].casefold(), item[0]))), None
