@@ -1,0 +1,95 @@
+{
+  "calls_per_line": 1.1666666666666667,
+  "estimated_usd": 0.014258658,
+  "lines": 12,
+  "pooled": {
+    "after_repair_rate": 0.9761904761904762,
+    "first_try_rate": 0.9047619047619048,
+    "passed": true
+  },
+  "proof": "gate_s",
+  "requests": 14,
+  "scenes": [
+    {
+      "after_repair": 6,
+      "first_try": 6,
+      "group": "S-LH1A-first",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 6,
+      "first_try": 6,
+      "group": "S-1A-first",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 6,
+      "first_try": 4,
+      "group": "S-1A-second",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 6,
+      "first_try": 6,
+      "group": "S-1B-first",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 6,
+      "first_try": 6,
+      "group": "S-1C-first",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 6,
+      "first_try": 6,
+      "group": "S-1C-second",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 5,
+      "first_try": 4,
+      "group": "S-2A-first",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": false,
+      "reasons": [
+        "not every line is valid after repair",
+        "a line has a safety failure",
+        "a line has an unknown handle"
+      ]
+    }
+  ],
+  "setup_failures": [],
+  "stop_rule": {
+    "limit_per_line": 1.5,
+    "lines": 42,
+    "m3_allowed": true,
+    "per_line": 1.0952380952380953,
+    "requests": 46
+  },
+  "stopped": "scene_failed:S-2A-first",
+  "time_rule_met": true,
+  "transport_mean_s": 3.023872954837446,
+  "transport_p90_s": 5.001590103958733,
+  "wall_mean_s": 3.1235468359359184,
+  "wall_p90_s": 5.1997633159626275
+}
