@@ -1,0 +1,58 @@
+{
+  "calls_per_line": 1.6666666666666667,
+  "estimated_usd": 0.01054827,
+  "lines": 6,
+  "pooled": {
+    "after_repair_rate": 0.9444444444444444,
+    "first_try_rate": 0.7222222222222222,
+    "passed": false
+  },
+  "proof": "gate_s",
+  "requests": 10,
+  "scenes": [
+    {
+      "after_repair": 6,
+      "first_try": 6,
+      "group": "S-LH1A-first",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 6,
+      "first_try": 4,
+      "group": "S-1A-first",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 5,
+      "first_try": 3,
+      "group": "S-1A-second",
+      "lines": 6,
+      "names_thing": 5,
+      "passed": false,
+      "reasons": [
+        "fewer than 4 first-try-valid lines",
+        "not every line is valid after repair"
+      ]
+    }
+  ],
+  "setup_failures": [],
+  "stop_rule": {
+    "limit_per_line": 1.5,
+    "lines": 18,
+    "m3_allowed": false,
+    "per_line": 2.0,
+    "requests": 36
+  },
+  "stopped": "scene_failed:S-1A-second",
+  "time_rule_met": true,
+  "transport_mean_s": 4.118892406398016,
+  "transport_p90_s": 7.758102300926112,
+  "wall_mean_s": 4.192605503304447,
+  "wall_p90_s": 7.842600666102953
+}

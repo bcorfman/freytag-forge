@@ -1,0 +1,1 @@
+gate_s: owner approved 2026-12-04 (gate S rerun from the start, one door line first)
