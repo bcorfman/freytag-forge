@@ -925,6 +925,16 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         entity = self._entity(entity_id)
         return entity.name if entity else ""
 
+    def everyday_name(self, entity_id):
+        """Return a safe everyday name for a declared character."""
+        entity = self._entity(entity_id)
+        if not entity or not self._is_a(entity_id, "character"):
+            return entity.name if entity else ""
+        alias = entity.aliases[0] if entity.aliases else ""
+        if alias and alias[0].isupper() and re.search(rf"\b{re.escape(alias)}\b", entity.name):
+            return alias
+        return entity.name
+
     def names(self, entity_id) -> tuple[str, ...]:
         """Return the declared and learned names for an entity."""
         entity = self._entity(entity_id)

@@ -21,7 +21,7 @@ from storygame.runtime.draft_remembered import remembered_detail
 from storygame.runtime.draft_threads import open_thread_rows
 from storygame.runtime.draft_travel import reachable_listing, reachable_places
 from storygame.runtime.draft_types import DraftRequestTooLarge
-from storygame.runtime.engine_text import protagonist_name
+from storygame.runtime.engine_text import draft_name, protagonist_name
 from storygame.runtime.knowledge import TurnKnowledgeContext
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import display_name, world_for
@@ -123,7 +123,7 @@ def instruction_lines(protagonist: str, flags: Mapping[str, bool], answer: str =
 
 
 def _name(state: RuntimeState, world, entity_id: str) -> str:
-    return display_name(state.package, state.facts, world, entity_id)
+    return draft_name(state, entity_id, world)
 
 
 def _outline_words(text: str) -> list[str]:
@@ -182,7 +182,9 @@ def _scene(state: RuntimeState, *, pool=None, narrowed=False, excluded_ids=froze
             row["seats"] = seats
         if world.is_a(entry.entity_id, "character"):
             npc = next((item for item in state.package.world.npcs if item.id == entry.entity_id), None)
-            if npc is not None and _name(state, world, entry.entity_id) == world.name(entry.entity_id):
+            if npc is not None and display_name(state.package, state.facts, world, entry.entity_id) == world.name(
+                entry.entity_id
+            ):
                 bio = getattr(npc, "narrator_bio", None)
                 if bio:
                     row["bio"] = bio
@@ -403,7 +405,7 @@ def _request_scope(state: RuntimeState, world, places: dict, place_ids: frozense
     replaced = {
         entity_id: (_name(state, world, entity_id),)
         for entity_id in shown
-        if _name(state, world, entity_id) != world.name(entity_id)
+        if display_name(state.package, state.facts, world, entity_id) != world.name(entity_id)
     }
     return shown, reachable_ids, scene_ids, scoped_aliases, replaced
 
@@ -503,7 +505,7 @@ def _build_draft_payload(
                 "handle": handle,
                 "earn_when": candidates_by_id[reveal_id].earn_when,
                 "needs": [
-                    display_name(state.package, state.facts, world, entity_id)
+                    _name(state, world, entity_id)
                     for entity_id in state.package.knowledge_indexes.by_id[reveal_id].reach_entity_ids
                     if entity_id in known
                 ],

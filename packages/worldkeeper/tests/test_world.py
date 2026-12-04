@@ -48,6 +48,25 @@ def test_queries_and_state():
     assert w.set_status("ada", "incapacitated").ok and w.status("ada") == "incapacitated"
 
 
+def test_everyday_name_uses_only_a_capitalized_whole_word_alias():
+    schema = WorldSchema.from_data(
+        {
+            "entities": [
+                {"id": "full", "name": "Ada Lovell", "kind": "character", "aliases": ["Ada"]},
+                {"id": "lower", "name": "Ada Lovell", "kind": "character", "aliases": ["ada"]},
+                {"id": "partial", "name": "Adaline Lovell", "kind": "character", "aliases": ["Ada"]},
+                {"id": "thing", "name": "Ada Lovell", "kind": "thing", "aliases": ["Ada"]},
+            ]
+        }
+    )
+    world = World(schema, MemoryBackend())
+
+    assert world.everyday_name("full") == "Ada"
+    assert world.everyday_name("lower") == "Ada Lovell"
+    assert world.everyday_name("partial") == "Adaline Lovell"
+    assert world.everyday_name("thing") == "Ada Lovell"
+
+
 def test_created_area_character_and_group_persist_and_follow_placement_rules():
     w = make()
     annex = w.create("annex", parent="village", kind="area")
