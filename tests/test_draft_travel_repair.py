@@ -3,7 +3,7 @@ from pathlib import Path
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_fallback import bearing_thing
 from storygame.runtime.draft_record import PieceRecord
-from storygame.runtime.draft_repair import TRAVEL_LINES, repair_payload, travel_repair_lines
+from storygame.runtime.draft_repair import REPAIR_LINES, TRAVEL_LINES, repair_payload, travel_repair_lines
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.state import RuntimeState
@@ -108,6 +108,28 @@ def test_unknown_destination_gets_only_a_lead():
     assert len(added) == 1
     assert added[0].startswith("Show one thing the player notices about ")
     assert "hidden cove" not in " ".join(added)
+
+
+def test_repair_payload_ignores_non_list_travel_changes():
+    state = state_for()
+
+    payload = repair_payload(
+        {"instructions": ["base instruction"]},
+        previous_reply="{}",
+        refusals=[
+            {"step": 1, "code": "place_unreachable", "fields": ["changes.0"]},
+            {"step": 1, "code": "bad_json", "fields": ["prose"]},
+        ],
+        state=state,
+        first_reply={"changes": {"move": [{"to": "far cellar"}]}},
+        offered_ids=(),
+    )
+
+    assert payload["instructions"][-2:] == list(REPAIR_LINES)
+    assert payload["repair"]["problems"] == [
+        {"field": "changes.0", "problem": "That place cannot be reached from here now."},
+        {"field": "prose", "problem": "The reply was not valid JSON."},
+    ]
 
 
 def test_thing_skips_used_goal_things():

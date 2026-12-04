@@ -295,7 +295,7 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
             _check(problem, {"field", "problem", "fact", "draft_words"}, "repair problem")
             prefix = f" in {_value(problem['field'])}" if problem.get("field") else ""
             line = f"- Problem{prefix}: {_value(problem['problem'])}"
-            if "fact" in problem:
+            if problem.get("fact") is not None:
                 line += f" Fact: {_value(problem['fact'])}."
             if "draft_words" in problem:
                 line += f" Draft words: {_value(problem['draft_words'])}."

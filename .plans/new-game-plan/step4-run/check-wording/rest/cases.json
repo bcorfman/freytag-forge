@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "gate_s": [
+  {
+   "id": "S-1A-second",
+   "scene": "1A",
+   "story": "continuity-initiative",
+   "visit": "second",
+   "leave_to": "outside the house",
+   "prelude": [],
+   "samples": 4,
+   "commands": [
+    {
+     "id": "S-1A-second-2",
+     "text": "Turn the deadbolt on the back door.",
+     "kind": "action",
+     "about": [
+      "back door deadbolt"
+     ],
+     "relocates": []
+    }
+   ]
+  }
+ ]
+}
