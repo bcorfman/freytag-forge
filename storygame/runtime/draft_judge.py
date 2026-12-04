@@ -24,8 +24,7 @@ from storygame.runtime.draft_records import (
     finish_refusal,
     fixed_candidates,
     fixed_ids,
-    fixed_other_dropped,
-    fixed_stop,
+    fixed_refusal_fields,
     model_call,
     pacing_fields,
     refusal,
@@ -53,11 +52,11 @@ def judge_draft(
     *,
     earlier: Sequence[PieceRecord] = (),
     draft_calls: list[dict[str, object]] | None = None,
-    other_dropped: bool = False,
+    fixed_told: frozenset[str] = frozenset(),
     answered_entity_id: str | None = None,
 ) -> DraftLineResult | PendingReview:
     """Judge one already-obtained draft reply and prepare any review."""
-    context = _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_entity_id)
+    context = _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_entity_id)
     if isinstance(context, DraftLineResult):
         return context
     if context.reveal_id is None and context.review_request is None:
@@ -78,7 +77,7 @@ def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
     return _commit(context)
 
 
-def _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_entity_id=None):
+def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_entity_id=None):
     starting = deepcopy(prepared.state)
     base = deepcopy(prepared.base)
     engine = RuntimeEngine(starting, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
@@ -93,7 +92,7 @@ def _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_
     except ReplyRefused as error:
         return _parse_failure(base, raw, error)
     parsed = _json_reply(reply, raw)
-    stopped = _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped, answered_entity_id)
+    stopped = _early_stop(prepared, starting, base, raw, parsed, reply, fixed_told, answered_entity_id)
     if stopped is not None:
         return stopped
     additions = apply_additions(
@@ -115,7 +114,7 @@ def _build_context(prepared, raw, earlier, draft_calls, other_dropped, answered_
         )
         return DraftLineResult("", (record,))
     changes = _apply_reply_changes(
-        prepared, starting, base, raw, parsed, reply, additions, other_dropped, answered_entity_id
+        prepared, starting, base, raw, parsed, reply, additions, fixed_told, answered_entity_id
     )
     if isinstance(changes, DraftLineResult):
         return changes
@@ -187,7 +186,7 @@ def _parse_failure(base, raw, error):
     return DraftLineResult("", (record,))
 
 
-def _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped=False, answered_entity_id=None):
+def _early_stop(prepared, starting, base, raw, parsed, reply, fixed_told=frozenset(), answered_entity_id=None):
     if reply.clarify:
         options, unavailable = [], []
         for index, name in enumerate(reply.clarify):
@@ -214,31 +213,24 @@ def _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped=Fals
         record = clarification_stop(base, options, raw, parsed, reply.prose)
         return DraftLineResult(record.text, (record,), question=tuple(options))
     fixed_set = fixed_ids(starting)
-    candidates = fixed_candidates(starting, reply, fixed_set)
+    candidates = fixed_candidates(starting, reply, fixed_set, fixed_told)
     if candidates:
-        grouped = []
-        for thing_id, actor_id in candidates:
-            for existing, things in grouped:
-                if existing == actor_id:
-                    things.append(thing_id)
-                    break
-            else:
-                grouped.append((actor_id, [thing_id]))
-        record = fixed_stop(
+        fields = fixed_refusal_fields(starting, reply, set(candidates))
+        record = finish_refusal(
             base,
-            starting,
-            tuple((actor, tuple(things)) for actor, things in grouped),
-            other_dropped or fixed_other_dropped(starting, reply, {thing for thing, _actor in candidates}),
-            raw,
-            parsed,
-            reply.prose,
+            stop="piece_failure",
+            refusals=[refusal(6, "fixed_in_place", fields)],
+            raw_replies=[raw],
+            parsed=parsed,
+            prose=reply.prose,
+            usable=True,
         )
-        return DraftLineResult(record.text, (record,))
+        return DraftLineResult("", (record,))
     return None
 
 
 def _apply_reply_changes(
-    prepared, starting, base, raw, parsed, reply, additions, other_dropped=False, answered_entity_id=None
+    prepared, starting, base, raw, parsed, reply, additions, fixed_told=frozenset(), answered_entity_id=None
 ):
     fixed_set = fixed_ids(starting)
     before_changes = deepcopy(starting)
@@ -266,16 +258,21 @@ def _apply_reply_changes(
         )
         return DraftLineResult("", (record,))
     if result.fixed_thing is not None:
-        record = fixed_stop(
-            base,
-            before_changes,
-            ((result.fixed_actor, (result.fixed_thing,)),),
-            other_dropped or fixed_other_dropped(before_changes, reply, {result.fixed_thing}),
-            raw,
-            parsed,
-            reply.prose,
+        index = next(
+            index
+            for index, change in enumerate(reply.changes)
+            if change.op == "move" and bind_name(before_changes, change.thing).entity_id == result.fixed_thing
         )
-        return DraftLineResult(record.text, (record,))
+        record = finish_refusal(
+            base,
+            stop="piece_failure",
+            refusals=[refusal(6, "fixed_in_place", [f"changes.{index}"])],
+            raw_replies=[raw],
+            parsed=parsed,
+            prose=reply.prose,
+            usable=True,
+        )
+        return DraftLineResult("", (record,))
     return result
 
 

@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
 
 from storygame.runtime import draft_turn
 from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_records import fixed_told_ids
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
@@ -1157,7 +1159,19 @@ def test_a_shared_actor_goes_to_repair():
     assert payload(state) == before
 
 
-def _fixed_turn(state, *, attempt=None, changes=(), clarify=(), additions=(), commitments=(), setup=None):
+def _fixed_turn(
+    state,
+    *,
+    attempt=None,
+    changes=(),
+    clarify=(),
+    additions=(),
+    commitments=(),
+    setup=None,
+    repair_changes=(),
+    repair_attempt=None,
+    repair_used=False,
+):
     if setup is not None:
         setup(state)
     before = payload(state)
@@ -1174,21 +1188,31 @@ def _fixed_turn(state, *, attempt=None, changes=(), clarify=(), additions=(), co
                     additions=list(additions),
                     commitments=list(commitments),
                 ),
-            }
+            },
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    sw("$player.first tries to move the fixed thing, but it does not budge."),
+                    attempt=repair_attempt or attempt or {"about": [], "relocates": ["drawer"]},
+                    changes=list(repair_changes),
+                ),
+            },
         ]
     )
-    result = run_draft_line(state, "Move the fixed thing.", fake, repair_used=True)
+    result = run_draft_line(state, "Move the fixed thing.", fake, repair_used=repair_used)
     return result, before, fake
 
 
-def _assert_fixed(state, result, before, text):
-    assert result.published == text
+def _assert_fixed(state, result, before):
+    assert result.published == sw("$player.first tries to move the fixed thing, but it does not budge.")
     assert len(result.records) == 1
     record = result.records[0]
-    assert record.stop == "fixed"
-    assert record.turn_after == record.turn_before
+    assert record.stop is None
+    assert record.repair is not None and record.repair.attempted
+    assert record.turn_after == record.turn_before + 1
     assert record.changes == []
-    assert payload(state) == before
+    assert payload(state) != before
 
 
 def test_fixed_t16_end_to_end_scores_and_publishes():
@@ -1214,72 +1238,102 @@ def test_fixed_t16_end_to_end_scores_and_publishes():
     assert score.verdict == "pass"
 
 
-def test_fixed_attempt_with_no_change_stops_free():
+def test_fixed_attempt_with_no_change_repairs_and_publishes():
     state = state_for()
     result, before, _ = _fixed_turn(state, attempt={"about": [], "relocates": ["drawer"]})
-    _assert_fixed(
-        state,
-        result,
-        before,
-        sw("$player.first tries to move the drawer, but it is fixed in place and does not budge."),
-    )
+    _assert_fixed(state, result, before)
 
 
-def test_fixed_stop_says_nothing_else_done_when_a_change_is_dropped():
+def test_fixed_attempt_repair_narrates_the_failed_try():
+    state = state_for()
+    result, before, _ = _fixed_turn(state, attempt={"about": [], "relocates": ["drawer"]})
+
+    assert result.records[0].stop is None
+    assert result.published == sw("$player.first tries to move the fixed thing, but it does not budge.")
+    assert result.records[0].turn_after == result.records[0].turn_before + 1
+    assert payload(state) != before
+
+
+def test_fixed_repair_that_keeps_the_move_uses_the_fallback():
     state = state_for()
     result, before, _ = _fixed_turn(
-        state, changes=({"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},)
-    )
-    _assert_fixed(
         state,
-        result,
-        before,
-        sw(
-            "$player.first tries to move the drawer, but it is fixed in place and does not budge. "
-            "Nothing else in that command was done. Say what you want to do next."
-        ),
+        attempt={"about": [], "relocates": ["drawer"]},
+        repair_attempt={"about": [], "relocates": []},
+        repair_changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$player.first")},),
     )
 
+    record = result.records[0]
+    assert record.stop == "piece_failure"
+    assert result.published == record.text
+    assert record.fallback
+    assert record.refusals[-1].model_dump(mode="json") == {
+        "step": 6,
+        "code": "fixed_in_place",
+        "fields": ["changes.0"],
+    }
+    assert payload(state) == before
 
-def test_fixed_stop_says_nothing_else_done_when_another_relocation_is_dropped():
+
+def test_fixed_move_change_is_told_about_during_repair():
+    state = state_for()
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": []},
+        changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$player.first")},),
+        repair_attempt={"about": [], "relocates": ["drawer"]},
+    )
+
+    _assert_fixed(state, result, before)
+    assert result.records[0].refusals[0].code == "fixed_in_place"
+
+
+def test_fixed_repair_drops_other_changes():
+    state = state_for()
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": ["drawer"]},
+        changes=({"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")},),
+    )
+    _assert_fixed(state, result, before)
+
+
+def test_fixed_thing_listed_as_moved_with_state_change_publishes_model_prose():
+    state = state_for()
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": ["back door"]},
+        changes=({"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")},),
+    )
+    assert result.records[0].stop is None
+    assert result.published == sw("$player.first tries to move the fixed thing.")
+    assert payload(state) != before
+
+
+def test_fixed_attempt_repair_relocates_without_a_change():
+    state = state_for()
+    result, before, _ = _fixed_turn(state, attempt={"about": [], "relocates": ["back door"]})
+    _assert_fixed(state, result, before)
+
+
+def test_fixed_repair_drops_another_relocation():
     state = state_for()
     result, before, _ = _fixed_turn(state, attempt={"about": [], "relocates": ["drawer", sw("$friend.first's phone")]})
-    _assert_fixed(
-        state,
-        result,
-        before,
-        sw(
-            "$player.first tries to move the drawer, but it is fixed in place and does not budge. "
-            "Nothing else in that command was done. Say what you want to do next."
-        ),
-    )
+    _assert_fixed(state, result, before)
 
 
-def test_fixed_stop_comes_before_unbuilt_reply_fields():
+def test_fixed_refusal_precedes_unbuilt_reply_fields():
     state = state_for()
     result, before, _ = _fixed_turn(
         state, additions=({"ref": "new1", "name": "x", "kind": "thing", "parent": "back door", "description": "x"},)
     )
-    _assert_fixed(
-        state,
-        result,
-        before,
-        sw(
-            "$player.first tries to move the drawer, but it is fixed in place and does not budge. "
-            "Nothing else in that command was done. Say what you want to do next."
-        ),
-    )
+    _assert_fixed(state, result, before)
 
 
-def test_fixed_stop_names_every_fixed_thing_in_reply_order():
+def test_fixed_refusal_checks_every_fixed_thing():
     state = state_for()
     result, before, _ = _fixed_turn(state, attempt={"about": [], "relocates": ["drawer", "back door"]})
-    _assert_fixed(
-        state,
-        result,
-        before,
-        sw("$player.first tries to move the drawer and the back door, but they are fixed in place and do not budge."),
-    )
+    _assert_fixed(state, result, before)
 
 
 def test_fixed_check_comes_after_clarify():
@@ -1290,26 +1344,21 @@ def test_fixed_check_comes_after_clarify():
     assert payload(state) == before
 
 
-def test_fixed_thing_in_a_shut_container_stops_free_when_the_move_is_refused():
+def test_fixed_move_refusal_in_a_shut_container_repairs():
     state = state_for()
     result, before, _ = _fixed_turn(
         state,
-        attempt={"about": [], "relocates": []},
+        attempt={"about": [], "relocates": ["brass weight"]},
         changes=({"op": "move", "thing": "brass weight", "to": sw("$player.first"), "by": sw("$player.first")},),
         setup=lambda current: world_for(current.package, current.facts).create(
             "brass weight", "friend_drawer", fixed=True
         ),
     )
-    _assert_fixed(
-        state,
-        result,
-        before,
-        sw("$player.first tries to move the brass weight, but it is fixed in place and does not budge."),
-    )
+    _assert_fixed(state, result, before)
     assert world_for(state.package, state.facts).open_state("friend_drawer") == "closed"
 
 
-def test_fixed_refused_move_after_an_earlier_change_says_nothing_else_done():
+def test_fixed_refused_move_after_an_earlier_change_repairs():
     state = state_for()
     result, before, _ = _fixed_turn(
         state,
@@ -1322,15 +1371,7 @@ def test_fixed_refused_move_after_an_earlier_change_says_nothing_else_done():
             "brass weight", "friend_drawer", fixed=True
         ),
     )
-    _assert_fixed(
-        state,
-        result,
-        before,
-        sw(
-            "$player.first tries to move the brass weight, but it is fixed in place and does not budge. "
-            "Nothing else in that command was done. Say what you want to do next."
-        ),
-    )
+    _assert_fixed(state, result, before)
 
 
 def test_fixed_thing_that_only_changes_state_is_not_stopped():
@@ -1378,12 +1419,13 @@ def test_fixed_stop_is_not_used_for_a_refused_move_of_a_movable_thing():
                 "by": sw("$player.first"),
             },
         ),
+        repair_used=True,
     )
     assert result.records[0].stop == "piece_failure"
     assert payload(state) == before
 
 
-def test_fixed_actor_is_the_character_who_moves_it():
+def test_fixed_move_change_by_another_character_repairs():
     state = state_for()
     result, before, _ = _fixed_turn(
         state,
@@ -1391,51 +1433,10 @@ def test_fixed_actor_is_the_character_who_moves_it():
         changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
         setup=lambda current: world_for(current.package, current.facts).place("friend", "kitchen"),
     )
-    _assert_fixed(
-        state,
-        result,
-        before,
-        sw("$friend.first tries to move the drawer, but it is fixed in place and does not budge."),
-    )
+    _assert_fixed(state, result, before)
 
 
-def test_fixed_actor_uses_the_label_before_the_name_is_known():
-    state = state_for()
-    result, before, _ = _fixed_turn(
-        state,
-        attempt={"about": [], "relocates": []},
-        changes=(
-            {"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("the man watching $player.first")},
-        ),
-        setup=lambda current: world_for(current.package, current.facts).place("theorist", "kitchen"),
-    )
-    _assert_fixed(
-        state,
-        result,
-        before,
-        sw("The man watching $player.first tries to move the drawer, but it is fixed in place and does not budge."),
-    )
-
-
-def test_fixed_actor_group_takes_a_plural_verb():
-    state = state_for()
-
-    def setup(current):
-        world = world_for(current.package, current.facts)
-        assert world.create("guard detail", "kitchen", kind="group").ok
-
-    result, before, _ = _fixed_turn(
-        state,
-        attempt={"about": [], "relocates": []},
-        changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": "guard detail"},),
-        setup=setup,
-    )
-    _assert_fixed(
-        state, result, before, "The guard detail try to move the drawer, but it is fixed in place and does not budge."
-    )
-
-
-def test_fixed_actor_each_gets_a_sentence():
+def test_fixed_move_changes_for_multiple_things_repair():
     state = state_for()
     result, before, _ = _fixed_turn(
         state,
@@ -1446,38 +1447,91 @@ def test_fixed_actor_each_gets_a_sentence():
         ),
         setup=lambda current: world_for(current.package, current.facts).place("friend", "kitchen"),
     )
-    _assert_fixed(
-        state,
-        result,
-        before,
-        sw(
-            "$friend.first tries to move the drawer, but it is fixed in place and does not budge. "
-            "$player.first tries to move the back door, but it is fixed in place and does not budge."
-        ),
-    )
+    _assert_fixed(state, result, before)
 
 
-def test_fixed_actor_who_cannot_reach_goes_to_repair():
+def test_fixed_move_by_unreachable_actor_is_refused():
     state = state_for()
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": []},
         changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
+        repair_used=True,
     )
     assert result.records[0].stop == "piece_failure"
     assert payload(state) == before
 
 
-def test_fixed_actor_who_cannot_reach_leaves_the_attempt_with_the_player():
+def test_fixed_move_by_unreachable_actor_with_attempt_relocate_repairs():
     state = state_for()
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": ["drawer"]},
         changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
     )
-    _assert_fixed(
-        state,
-        result,
-        before,
-        sw("$player.first tries to move the drawer, but it is fixed in place and does not budge."),
+    _assert_fixed(state, result, before)
+
+
+def test_fixed_dynamic_thing_is_told_about_during_repair():
+    state = state_for()
+
+    def setup(current):
+        world = world_for(current.package, current.facts)
+        area = world.parent(current.package.world.protagonist_id)
+        created = world.create("invented fixed thing", area, fixed=True)
+        assert created.ok
+
+    fake = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    sw("$player.first tries to move the invented fixed thing."),
+                    attempt={"about": [], "relocates": ["invented fixed thing"]},
+                    changes=[
+                        {
+                            "op": "move",
+                            "thing": "invented fixed thing",
+                            "to": sw("$player.first"),
+                            "by": sw("$player.first"),
+                        }
+                    ],
+                ),
+            },
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    sw("$player.first leaves the invented fixed thing alone."),
+                    attempt={"about": [], "relocates": ["invented fixed thing"]},
+                ),
+            },
+        ]
     )
+
+    setup(state)
+    result = run_draft_line(state, "Move the invented fixed thing.", fake)
+
+    assert result.published == sw("$player.first leaves the invented fixed thing alone.")
+    assert result.published.count(sw("$player.first leaves the invented fixed thing alone.")) == 1
+    assert result.records[0].stop is None
+
+
+def test_fixed_told_ids_does_not_change_first_reply():
+    state = state_for()
+    parsed = reply(
+        attempt={"about": [], "relocates": []},
+        changes=[
+            {
+                "op": "move",
+                "thing": "drawer",
+                "to": sw("$player.first"),
+                "by": sw("$player.first"),
+            }
+        ],
+    )
+    original = deepcopy(parsed)
+
+    fixed_told_ids(state, parsed, [{"code": "fixed_in_place", "fields": ["changes.0"]}])
+    assert parsed == original

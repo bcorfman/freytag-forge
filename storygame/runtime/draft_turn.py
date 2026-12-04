@@ -18,6 +18,7 @@ from storygame.runtime.draft_pending import update_pending_draft_record
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
     finish_refusal,
+    fixed_told_ids,
     model_call,
     record_update,
     refusal,
@@ -189,7 +190,7 @@ def _judge_piece(
     *,
     earlier: Sequence[PieceRecord] = (),
     draft_calls: list[dict[str, object]] | None = None,
-    other_dropped: bool = False,
+    fixed_told: frozenset[str] = frozenset(),
     answered_entity_id: str | None = None,
 ) -> DraftLineResult | PendingReview:
     return judge_draft(
@@ -197,7 +198,7 @@ def _judge_piece(
         raw,
         earlier=earlier,
         draft_calls=draft_calls,
-        other_dropped=other_dropped,
+        fixed_told=fixed_told,
         answered_entity_id=answered_entity_id,
     )
 
@@ -289,7 +290,6 @@ def _run_piece(
     piece_index: int = 1,
     pacing_earlier: Sequence[PieceRecord] = (),
     include_cue: bool = True,
-    other_dropped: bool = False,
     answered_entity_id: str | None = None,
     answered: str | None = None,
 ) -> DraftLineResult:
@@ -325,7 +325,6 @@ def _run_piece(
         first_raw,
         earlier=earlier,
         draft_calls=[model_call(True)],
-        other_dropped=other_dropped,
         answered_entity_id=answered_entity_id,
     )
     pending = first if isinstance(first, PendingReview) else None
@@ -341,9 +340,7 @@ def _run_piece(
         return _line_limit_after_repair(state, record, first)
     if "review_unusable" in {item.code for item in record.refusals}:
         return _retry_unusable_review(pending, record, model)
-    return _repair_once(
-        prepared, record, first_request, model, earlier, line_index, calls_used, other_dropped, answered_entity_id
-    )
+    return _repair_once(prepared, record, first_request, model, earlier, line_index, calls_used, answered_entity_id)
 
 
 def run_draft_line(
@@ -382,7 +379,6 @@ def run_draft_line(
             piece_index=piece_index,
             pacing_earlier=earlier,
             include_cue=piece_index == len(pieces),
-            other_dropped=piece_index < len(pieces),
             answered_entity_id=answered[0] if answered is not None else None,
             answered=answered[1] if answered is not None else None,
         )
@@ -511,7 +507,6 @@ def _repair_once(
     earlier,
     line_index,
     calls_used,
-    other_dropped=False,
     answered_entity_id=None,
 ):
     near_lines, near_cue = _near_miss(prepared, record, earlier, line_index)
@@ -544,7 +539,7 @@ def _repair_once(
         raw,
         earlier=earlier,
         draft_calls=[model_call(True)],
-        other_dropped=other_dropped,
+        fixed_told=fixed_told_ids(prepared.state, record.parsed_reply or {}, record.refusals),
         answered_entity_id=answered_entity_id,
     )
     if isinstance(second, PendingReview):

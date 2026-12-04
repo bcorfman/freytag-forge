@@ -609,3 +609,9 @@ Every request has changed since the earlier gate S lines (version C example repl
 
 Free replay of the same reply with the door not counted as moved: the player reads the model's words and the door is closed, but the words say it "won't stay shut". Two faults: the engine treats closing a fixed door as moving it; the description reads as "cannot stay shut". Waiting for the owner on both fixes.
 
+
+## Fixed things: the model writes the failure (owner "yes", 2026-12-04)
+
+Built free after the door line: a fixed thing listed as moved with only a state change is not moved, and any other try at moving one is sent back to the model once instead of getting the game's "does not budge" line ([ruling](../outcome-prototype/contract.md#fixed-things-ruling-2026-12-04)). No first request changed: all four dry runs rebuild the frozen hashes. Replaying the saved door reply: committed on one request, and the player reads the model's words. The gate S rule that a fixed reply fails a scene can no longer trigger; a failed second draft counts as any other failed line.
+
+**Next, as approved:** the door line again (S-1A-first-2, sample 1), read before the rest. **Estimate:** 1 to 4 requests for that line; 96 to 144 requests, $0.10 to $0.20, for gate S. Spent before: 844 requests, $0.794 of 1,400 / $1.60. Frozen rules unchanged: the run stops at the first scene that fails.

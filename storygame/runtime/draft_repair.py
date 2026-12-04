@@ -53,6 +53,9 @@ _REASONS = {
     "change_refused": "That change is not possible.",
     "undeclared_state": "Use only a value listed in can_be for that thing.",
     "move_refused": "That move is not possible.",
+    "fixed_in_place": (
+        "That thing is fixed in place and cannot be moved. Show the try failing. Do not list a move change for it."
+    ),
     "too_many_people": "No more new people can come into this scene.",
     "too_many_places": "No more new places can come into this scene.",
     "no_places_now": "No new place can appear now.",
