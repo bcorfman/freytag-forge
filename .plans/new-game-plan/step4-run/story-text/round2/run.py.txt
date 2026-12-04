@@ -1,0 +1,181 @@
+"""Story text test, round 2: the deadbolt's state line on version C. Run from the repository root.
+
+dry           : write every first request for the 3 forms (free) and print their hash.
+live N SHA    : send the lines in the frozen order (only the first N, 0 = all), resuming past finished lines.
+"""
+import copy, hashlib, json, os, re, sys
+from pathlib import Path
+
+import storygame.runtime.draft_wire as draft_wire
+import storygame.runtime.step4_runner as sr
+from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.step4_live import _record_json, check_frozen_hash
+from storygame.runtime.step4_proofs import _prepare_group, load_cases
+
+R1 = Path(".plans/new-game-plan/step4-run/story-text")
+W = R1 / "round2"
+FORMS = ["current", "other", "if-changes"]
+COMMANDS = {
+    "deadbolt": ("Turn the deadbolt on the back door.", 10),
+    "look": ("Look at the deadbolt on the back door.", 5),
+    "chair": ("Set the wooden chair upright.", 5),
+}
+# round 1 used 244 requests and $0.217 of the whole test's 340 requests and $0.35
+MAX_REQUESTS, MAX_USD, LINE_WORST = 340 - 244, 0.35 - 0.217, 3
+C = ("Priya lifts the kite off the sled. The tail of the kite drags behind it.",
+     "Priya drags the kite free of the sled. The wind catches its long tail at once and snaps it against her knees.")
+STATE = re.compile(r"State: ([^.]+)\. It can be: ([^,.]+), ([^,.]+)\.")
+ORIGINAL = draft_wire.render_draft
+
+
+def other(now, poles):
+    assert len(poles) == 2 and now in poles, (now, poles)
+    return next(p for p in poles if p != now)
+
+
+def renderer(form):
+    def render(payload):
+        system, user = ORIGINAL(payload)
+        assert system.count(C[0]) == 1
+        system = system.replace(*C)
+        if form != "current":
+            def line(m):
+                now, value = m.group(1), other(m.group(1), [m.group(2), m.group(3)])
+                if form == "other":
+                    return f"State: {now}. It can be: {value}."
+                return f'State: {now}. If it changes, list a state change with value "{value}".'
+            user = STATE.sub(line, user)
+            assert not STATE.search(user)
+        return system, user
+    return render
+
+
+def review_view(form, payload):
+    """In the two new forms the reviewer sees only the other value."""
+    payload = copy.deepcopy(payload)
+    changed = 0
+    for rows in (payload["scene"]["things"], payload["scene"]["people"]):
+        for row in rows:
+            for condition in row.get("conditions", ()):
+                if "can_be" in condition and form != "current":
+                    condition["can_be"] = [other(condition["now"], list(condition["can_be"]))]
+                    changed += 1
+    return payload, changed
+
+
+def base_state():
+    cases = load_cases(Path(".plans/new-game-plan/step4-run/cases.json"))
+    group = next(g for g in cases["gate_s"] if g["id"] == "S-1A-second")
+    state = _prepare_group(group, [])
+    assert state is not None
+    return state
+
+
+def plan():
+    out = []
+    for s in range(1, 11):
+        for form in FORMS:
+            out.append((form, "deadbolt", s))
+            if s <= 5:
+                out.append((form, "look", s))
+    out += [(form, "chair", s) for s in range(1, 6) for form in FORMS]
+    return out
+
+
+def dry():
+    W.mkdir(parents=True, exist_ok=True)
+    state = base_state()
+    rows = []
+    for form in FORMS:
+        for case, (text, _) in COMMANDS.items():
+            seen = {}
+            def transport(system, user, max_tokens):
+                seen.update(system=system, user=user, max_tokens=max_tokens)
+                raise sr.StopRun("captured")
+            runner = sr.Step4Runner(transport, W / "never-written.jsonl", max_requests=1, max_usd=1)
+            sr.render_draft = renderer(form)
+            try:
+                run_draft_line(copy.deepcopy(state), text, sr.draft_model(runner, proof="dry", case=case, sample=1))
+            except sr.StopRun:
+                pass
+            assert seen, "no request captured"
+            rows.append({"form": form, "case": case, **seen})
+    first = {(r["version"], r["case"]): r for r in map(json.loads, (R1 / "payloads.jsonl").read_text().splitlines())}
+    for r in rows:
+        if r["form"] == "current" and ("C", r["case"]) in first:
+            # since the item labels were renamed, requests differ from round 1 only in list order
+            old = first[("C", r["case"])]
+            assert r["system"] == old["system"], r["case"]
+            assert sorted(r["user"].splitlines()) == sorted(old["user"].splitlines()), r["case"]
+    path = W / "payloads.jsonl"
+    path.write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows), encoding="utf-8")
+    assert not (W / "never-written.jsonl").exists()
+    for r in rows:
+        print(r["form"], r["case"], [x for x in r["user"].splitlines() if "State:" in x and ("It can be" in x or "If it changes" in x)])
+    print("requests", len(rows), "planned lines", len(plan()), "sha256", hashlib.sha256(path.read_bytes()).hexdigest())
+
+
+def live(limit, frozen_sha):
+    check_frozen_hash(W / "payloads.jsonl", frozen_sha)
+    frozen = {(r["form"], r["case"]): (r["system"], r["user"]) for r in map(json.loads, (W / "payloads.jsonl").read_text().splitlines())}
+    smoke = json.loads(Path(".plans/new-game-plan/step4-run/live/smoke.json").read_text())
+    ledger, lines = W / "ledger.jsonl", W / "lines.jsonl"
+    rows = lambda p: [json.loads(l) for l in p.read_text().splitlines() if l] if p.exists() else []
+    used = rows(ledger)
+    send = sr.live_transport(os.environ["CLOUDFLARE_WORKER_URL"], os.environ["CLOUDFLARE_WORKER_TOKEN"], approval_path=W / "approval.txt")
+    def pinned(system, user, max_tokens):
+        reply = send(system, user, max_tokens)
+        if reply.error is None and (reply.revision != smoke["revision"] or reply.model != smoke["llama_model"]):
+            raise sr.StopRun(f"worker revision or model differs from the smoke: {reply.revision} {reply.model}")
+        return reply
+    runner = sr.Step4Runner(pinned, ledger, max_requests=MAX_REQUESTS - len(used),
+                            max_usd=MAX_USD - sum(r["estimated_usd"] for r in used))
+    done = {(r["form"], r["case"], r["sample"]) for r in rows(lines)}
+    state = base_state()
+    stopped = None
+    for form, case, sample in plan()[: limit or None]:
+        if (form, case, sample) in done:
+            continue
+        proof = f"story2-{form}"
+        if any((r["proof"], r["case"], r["sample"]) == (proof, case, sample) for r in rows(ledger)):
+            print("skipping unfinished earlier line", form, case, sample)
+            continue
+        if MAX_REQUESTS - len(rows(ledger)) < LINE_WORST:
+            stopped = f"request cap: {len(rows(ledger))} of {MAX_REQUESTS} used"
+            break
+        text = COMMANDS[case][0]
+        sr.render_draft = renderer(form)
+        inner = sr.draft_model(runner, proof=proof, case=case, sample=sample)
+        first = []
+        def model(request):
+            if request.kind == "review":
+                payload, changed = review_view(form, dict(request.payload))
+                assert form == "current" or changed, "reviewer view unchanged"
+                request = copy.copy(request)
+                object.__setattr__(request, "payload", payload)
+            elif not first:
+                if sr.render_draft(request.payload) != frozen[(form, case)]:
+                    raise sr.StopRun(f"first request differs from the frozen payload {form}/{case}")
+                first.append(1)
+            return inner(request)
+        base = {"form": form, "case": case, "sample": sample, "command": text}
+        try:
+            result = run_draft_line(copy.deepcopy(state), text, model)
+        except sr.StopRun as error:
+            stopped = f"{form}/{case}/{sample}: {error}"
+            break
+        except Exception as error:
+            row = {**base, "error": f"{type(error).__name__}: {error}"}
+        else:
+            row = {**base, "records": [_record_json(r) for r in result.records]}
+        with lines.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
+    used = rows(ledger)
+    print(json.dumps({"lines": len(rows(lines)), "requests": len(used), "usd": round(sum(r["estimated_usd"] for r in used), 5), "stopped": stopped,
+                      "errors": [r for r in rows(lines) if "error" in r][:5]}, ensure_ascii=False))
+
+
+if sys.argv[1] == "dry":
+    dry()
+else:
+    live(int(sys.argv[2]), sys.argv[3])
