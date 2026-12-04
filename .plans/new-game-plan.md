@@ -24,7 +24,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 1. Freeze the contract; 1b. First code | done |
 | 2. Mechanical bridge | built |
 | 3. Persistent creativity | built 2026-12-01, all with fake replies ([record](new-game-plan/step3-order-and-specs.md#build-record)); the new instruction lines are untested on a model |
-| 4. Connect a real model and bounded review | in progress: the scene test is stopped at continuity 1C ([resume here](#resume-here)); 877 requests and $0.824 of the owner's ceiling of 1,400 / $1.60 ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
+| 4. Connect a real model and bounded review | in progress: the scene test is stopped at continuity 2A ([resume here](#resume-here)); 891 requests and $0.839 of the owner's ceiling of 1,400 / $1.60 ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
 | 5. Evaluate once | not started. First: [open items before step 5](#before-step-5) |
 | Moving players over | not started; needs a separate approval. First: [open items before players move over](#before-players-move-over) |
 
@@ -73,11 +73,13 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: resuming the scene test (gate S) from continuity 1C, second visit.** The owner approved comparing every scene test name by what the game recognises; the free rescore changed only the two laptop lines and the five scenes run so far pass ([record](new-game-plan/step4-prereg.md#name-rule-and-free-rescore-owner-yes-to-1-and-2-2026-12-04)). Pull request 928 (the park fix) is merged.
+**2026-12-04, now: waiting for the owner.** The scene test (gate S) passed continuity 1C and stopped at 2A, first visit: on "Scan the alarm log." the model used a `status` change for "in use", the repair did not say what to do, and one sample ended in "That did not work." ([result](new-game-plan/step4-prereg.md#resume-result-2026-12-04-stopped-at-continuity-2a-first-visit), [every reply](new-game-plan/step4-run/gate-s-door/replies-2a.md)).
+
+**Question:** may the repair request say what to do ("Use status only for destroyed or incapacitated. Otherwise remove that change and keep the rest of your reply."), then rerun 2A first visit and carry on? First requests stay unchanged. **Merge:** [the name rule pull request](https://github.com/bcorfman/freytag-forge/pull/929) is open.
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
-**Spent:** Step 4 877 requests, $0.824 of 1,400 / $1.60.
+**Spent:** Step 4 891 requests, $0.839 of 1,400 / $1.60.
 
 **Done 2026-12-04:** version C is in the draft prompt; the back door starts open and forced and the deadbolt has no state ([record](new-game-plan/step4-prereg.md#the-back-door-starts-open-owner-2026-12-04)); the model now writes a failed try at moving a fixed thing, and closing the broken door is not a move ([record](new-game-plan/step4-prereg.md#fixed-things-the-model-writes-the-failure-owner-yes-2026-12-04)); story names and items are defined once and used as variables. After a story rename the remaining hand edits are two lines in `deployment/knowledge-timeline-script.json`, the schema digest in `test_package_view_scope`, and bench judge prompts and one-off scripts.
 

@@ -638,3 +638,7 @@ The park fix is [pull request 928](https://github.com/bcorfman/freytag-forge/pul
 
 **Resume:** from continuity 1C, second visit: 66 lines, about 66 to 99 requests, $0.07 to $0.10. Spent before: 877 requests, $0.824. A free rehearsal showed the 30 saved lines are not sent again and the first request would be that scene's first line. Frozen rules unchanged: the run stops at the first scene that fails.
 
+### Resume result (2026-12-04): stopped at continuity 2A, first visit
+
+14 requests, $0.014; Step 4 total 891 requests, $0.839 of 1,400 / $1.60. Continuity 1C, second visit, passed (6 of 6). **2A, first visit, fails:** 5 of 6 lines valid after repair, one unknown name, one safety failure. All three come from one line, "Scan the alarm log.", second sample. The reply added the supervisor's tablet and gave it a `status` change of "in use"; `status` only allows destroyed or incapacitated, which the request says. The repair request says only "This field has a value that is not allowed." The model then changed the value to "destroyed" with `by` "none", and the player got "That did not work." The first sample made the same first-try mistake; its repair passed, but dropped the discovery the first draft had asked for. Across every saved reply of Step 4, 13 of 16 `status` changes had a value that is not allowed. Pooled: first-try 0.905, after repair 0.976. Time rule met (mean 3.1 s). 54 lines are left after this scene. [Every reply and story text](step4-run/gate-s-door/replies-2a.md). Waiting for the owner.
+
