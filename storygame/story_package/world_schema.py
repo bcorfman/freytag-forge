@@ -54,6 +54,7 @@ def world_source_schema_data(world: WorldSource) -> dict:
             "hidden": item.hidden,
             "contents": list(item.contents),
             "owner": item.owner,
+            **({"description": item.description} if item.description is not None else {}),
         }
         if item.enterable is not None:
             item_data["enterable"] = item.enterable

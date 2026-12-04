@@ -69,6 +69,7 @@ _ITEM_KEYS = _ENTITY_KEYS | {
     "openable",
     "open",
     "hidden",
+    "description",
     "contents",
     "view",
     "contents_complete",

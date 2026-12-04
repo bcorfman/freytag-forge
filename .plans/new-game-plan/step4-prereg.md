@@ -585,3 +585,16 @@ Asked: keep the first draft when a review that ran only for a reward claim refus
 | step4-run/dry/m6/payloads.jsonl | `29fa036c42b643964a1560f12c8a8a4056bd0b65952935e4d0f17161bd772ba7` |
 | step4-run/dry/m7/payloads.jsonl | `2d6b2f778fb57a25d4b4f90ea36446e61da6bcb25a1c2d3eb92e93a306211419` |
 | storygame/runtime/draft_wire.py | `e0a68ad7b3a917271e3efac7cd5be41237c1971f117893aa5a6ca1d4ca91ccb3` |
+
+## The back door starts open (owner, 2026-12-04)
+
+Proposed: describe the back door as forced (1); track it as open or closed, starting closed (2); keep the thrown deadbolt as a clue with no locked or unlocked setting (3); replace the deadbolt test commands with "Pull the back door open." and "Push the back door closed." (4). **Owner's words:** "sorry, yes, I give my yes on the four things you said about the door." Then: "The back door should be ajar first", clarified as "I mean the back door should be open to start rather than closed."
+
+**Built (free).** The back door is openable and starts open. Its request line adds "Description: It has been forced. The frame is splintered, so the door no longer latches." The deadbolt has no state and the description "It is still thrown, but with the frame broken it holds nothing." The item `description` field is new: lasting physical facts only, sent by the draft engine when the command concerns the item. Gate S first-2, second-2 and M4-07 now read "Push the back door closed." Gate S lines each start from the saved visit, so the door is open for each. Nothing paid has been run since the change. These replace the hashes above; `dry/c` is unchanged:
+
+| Item | SHA-256 |
+|---|---|
+| step4-run/cases.json | `9b14199072c167c416d6438714f24744af3a1c2314d2251528ade06f0cfbe37f` |
+| step4-run/dry/payloads.jsonl | `84abd6ea108452c38222d374b04534249eee10a31824e529eaeebb9900d4d6ee` |
+| step4-run/dry/m6/payloads.jsonl | `207b546a74f2e6565d53fcb274b56da8b779792e20795de1a9efd238e3bfd8d9` |
+| step4-run/dry/m7/payloads.jsonl | `a8c9a8f8fa46df8ca12a712e6dffc0507bd353f3b75d9d1b9319b3f77451b24e` |

@@ -1,6 +1,8 @@
 from dataclasses import FrozenInstanceError
 
-from worldkeeper import Commitment, MemoryBackend, Remembered, World, WorldSchema
+import pytest
+
+from worldkeeper import Commitment, MemoryBackend, Remembered, SchemaError, World, WorldSchema
 
 
 def make_world():
@@ -58,6 +60,30 @@ def test_descriptions_validate_replace_and_are_fact_backed():
     assert set(world.backend.matching_all()) != before
     unchanged(world, lambda: world.set_description("unknown", "text"))
     assert world.description("unknown") is None
+
+
+def test_authored_descriptions_are_schema_defaults_and_not_seeded_as_facts():
+    schema = WorldSchema.from_data(
+        {
+            "entities": [
+                {"id": "thing", "name": "thing", "kind": "thing", "description": "A lasting fact."},
+            ]
+        }
+    )
+    world = World(schema, MemoryBackend())
+    assert world.seed().ok
+    assert world.description("thing") == "A lasting fact."
+    assert not world.backend.matching("wk_description", "thing")
+    assert world.set_description("thing", "A player note.").ok
+    assert world.description("thing") == "A player note."
+
+
+def test_authored_descriptions_reject_blank_or_long_schema_values():
+    for description in ("", " \t", "x" * 301, 3):
+        with pytest.raises(SchemaError, match="description"):
+            WorldSchema.from_data(
+                {"entities": [{"id": "thing", "name": "thing", "kind": "thing", "description": description}]}
+            )
 
 
 def test_descriptions_at_only_returns_present_non_hidden_entities():

@@ -350,6 +350,7 @@ class Item(Entity):
     openable: bool = False
     open: bool = False
     hidden: bool = False
+    description: str | None = Field(default=None, min_length=1, max_length=300)
     contents: list[str] = Field(default_factory=list)
     view: list[ItemView] = []
     contents_complete: StrictBool = False
@@ -374,6 +375,13 @@ class Item(Entity):
     def validate_positions(cls, value: tuple[str, ...]) -> tuple[str, ...]:
         if any(not position.strip() for position in value) or len(set(value)) != len(value):
             raise ValueError("positions must contain distinct non-empty names")
+        return value
+
+    @field_validator("description")
+    @classmethod
+    def validate_description(cls, value: str | None) -> str | None:
+        if value is not None and not value.strip():
+            raise ValueError("description must not be blank")
         return value
 
     @field_validator("axes", mode="before")
