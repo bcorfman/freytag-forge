@@ -94,3 +94,19 @@ By the frozen rules, none of the changes beats the current prompt. C, ruled out 
 - Both state-line forms keep `State: <now>.` and change only what follows. In them the reviewer's list of values holds only the other value. Every thing that shows possible values in these commands is one the command names.
 - Cap: what is left of the owner's 340 requests and $0.35 after round 1, so 96 requests and $0.133. Round 1's deadbolt lines averaged 2.2 requests, so all 60 lines may need about 110. Lines are sent in turn across the three forms, deadbolt and look first and the chair last, so a stop at the cap drops chair lines first. The chair is not part of the pass rule. Going past the cap needs the owner.
 - The first three lines are sent alone and read before the rest.
+
+## Round 2 result (2026-12-04): all three forms fail
+
+55 of 60 lines, 94 requests, $0.078, no errors; the last 5 chair lines were not sent at the cap. Story text test total: 338 of 340 requests, $0.295 of $0.35. Step 4 total: 843 of 1,000 requests, $0.79 of $1.60. [Every reply and story text](step4-run/story-text/round2/replies.md).
+
+| State line | Deadbolt: text and world both show the unlock (needs 8 of 10) | Contradictions | Thrown out | Look control | Deadbolt drafts that claimed the reward | Chair |
+|---|---|---|---|---|---|---|
+| current | 6 | 2 | 0 | no change in 5 | 3 | 4 of 4 |
+| other value only | 5 | 4 | 1 | no change in 5 | 4 | 3 of 3 |
+| "If it changes..." | 4 | 0 | 5 | 1 of 5 lists "locked" on the locked deadbolt (world unmoved) | 6 | 3 of 3 |
+
+- **The review step is where the deadbolt fails.** Deadbolt lines with no review: 15 of 17 pass. Lines with a review: 0 of 13. All 13 reviews ran only because the draft claimed the discovery reward, and 12 of those first drafts listed the unlock. The reviewer typically says turning a deadbolt means locking it, so unlocking does not answer the command. The state-line forms did not stop this, including the two where the reviewer saw only `unlocked` as a possible value. The forms differ in how often drafts claimed the reward, so this run does not rank them.
+- No review request holds story text saying the deadbolt should be locked; the only fact in the one inspected is "Michelle is missing."
+- **Replay, not a new measurement** (rule chosen after seeing these replies): keep the first draft when a review that ran only for the reward refuses it, and drop the reward. On the saved round 2 replies the deadbolt would be: current 9 of 10, no contradictions (passes); other value only 8 of 10, 1 contradiction (fails); "If it changes" 8 of 10, no contradictions (fails on the look control). All 18 refused deadbolt lines in round 1 also listed the unlock in the first draft. The rule would also keep 11 round 1 phone first drafts that the review refused, which add things such as unread messages or a lake picture on the screen ([listed](step4-run/story-text/round2/replies.md)).
+- **Writing:** most successful deadbolt texts read "trying to unlock it. The deadbolt clicks as she turns it, and the back door is now unlocked." That is the literal state wording the owner objected to. Version C did not remove it.
+- Correction: blind sheet text 30 (graded 6) is version C's phone text, not AB's as reported in chat. It invents a message preview, "Meet me at...".
