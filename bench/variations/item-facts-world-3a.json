@@ -18,17 +18,17 @@
       {
         "name": "reaching-friend",
         "inputs": [
-          "Search the holding blocks for Josephine.",
-          "Ask Josephine about the other sites.",
+          "Search the holding blocks for $friend.first.",
+          "Ask $friend.first about the other sites.",
           "Ask the prisoners who runs this block.",
-          "Follow Josephine into the medical level.",
+          "Follow $friend.first into the medical level.",
           "Read the experiment records.",
           "Talk to the framed official.",
           "Check the gate-status panel.",
-          "Pick up the stolen radio.",
-          "Hand Daniel the emergency override codes.",
-          "Warn Josephine that the codes are expiring.",
-          "Tell Josephine to start the uprising.",
+          "Pick up the $secret_channel.noun.",
+          "Hand $theorist.first the emergency override codes.",
+          "Warn $friend.first that the codes are expiring.",
+          "Tell $friend.first to start the uprising.",
           "Lead the prisoners to the nearest checkpoint."
         ]
       }
