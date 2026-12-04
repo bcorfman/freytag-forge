@@ -6,6 +6,8 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
+import yaml
+
 _VARIABLE = re.compile(r"\$(?P<id>[A-Za-z][A-Za-z0-9_-]*)(?P<parts>(?:\.[A-Za-z0-9_-]+)*)")
 _TITLE = re.compile(r"^[^\s]+\.$")
 
@@ -113,3 +115,36 @@ def resolve_text(value: str, catalog: Mapping[str, Any]) -> str:
     """Resolve one authored string using a catalog document."""
 
     return _resolve_string(value, _catalog_values(catalog))
+
+
+def resolve_source_text(value: str, catalog: Mapping[str, Any]) -> str:
+    """Resolve variables in raw source text without changing its YAML layout."""
+
+    values = _catalog_values(catalog)
+    protected: list[tuple[int, int]] = []
+    try:
+        document = yaml.compose(value, Loader=yaml.CSafeLoader)
+    except yaml.YAMLError:
+        document = None
+
+    def collect(node: yaml.Node | None) -> None:
+        if node is None:
+            return
+        if isinstance(node, yaml.MappingNode):
+            for key, child in node.value:
+                if isinstance(key, yaml.ScalarNode) and key.value == "from" and isinstance(child, yaml.SequenceNode):
+                    protected.append((child.start_mark.index, child.end_mark.index))
+                collect(key)
+                collect(child)
+        elif isinstance(node, yaml.SequenceNode):
+            for child in node.value:
+                collect(child)
+
+    collect(document)
+
+    def replace(match: re.Match[str]) -> str:
+        if any(start <= match.start() < end for start, end in protected):
+            return match.group(0)
+        return _resolve_string(match.group(0), values)
+
+    return _VARIABLE.sub(replace, value)

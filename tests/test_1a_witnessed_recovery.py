@@ -87,7 +87,7 @@ def _texts(proposal: object) -> tuple[str, ...]:
 
 def test_witnessed_recovery_hands_off_challenge_and_commits_patrol_facts(monkeypatch: pytest.MonkeyPatch) -> None:
     state = _state(patrol_in_house=True)
-    assert world_for(PACKAGE, state.facts).parent("patrol_officer") == "kitchen"
+    assert world_for(PACKAGE, state.facts).parent("officer") == "kitchen"
 
     handoff = uniquely_matched_authored_handoff(
         COMMAND, KnowledgeProjector().project(state, PLAYER_AUDIENCE, COMMAND).candidates
@@ -104,7 +104,7 @@ def test_witnessed_recovery_hands_off_challenge_and_commits_patrol_facts(monkeyp
     assert _has_true(state, "card_challenged")
     assert _has_true(state, "player_marked_by_patrol")
     assert world_for(PACKAGE, state.facts).parent("memory_card") == "player"
-    assert world_for(PACKAGE, state.facts).parent("patrol_officer") == "kitchen"
+    assert world_for(PACKAGE, state.facts).parent("officer") == "kitchen"
     assert sum(text.count(CHALLENGE) for text in _texts(result)) == 1
 
 
@@ -223,9 +223,9 @@ def test_challenge_snapshot_restores_facts_and_officer_placement(monkeypatch: py
 
     snapshot = state.snapshot()
     expected_facts = state.facts.asserted
-    expected_parent = world_for(PACKAGE, state.facts).parent("patrol_officer")
+    expected_parent = world_for(PACKAGE, state.facts).parent("officer")
     restored = RuntimeState.bootstrap(PACKAGE)
     restored.restore_snapshot(snapshot)
 
     assert restored.facts.asserted == expected_facts
-    assert world_for(PACKAGE, restored.facts).parent("patrol_officer") == expected_parent == "kitchen"
+    assert world_for(PACKAGE, restored.facts).parent("officer") == expected_parent == "kitchen"

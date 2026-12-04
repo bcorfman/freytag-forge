@@ -58,7 +58,7 @@ def test_scene_1a_patrol_is_a_fact_driven_placed_timeline(monkeypatch) -> None:
 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
     state = RuntimeState.bootstrap(PACKAGE)
-    assert world_for(PACKAGE, state.facts).parent("patrol_officer") is None
+    assert world_for(PACKAGE, state.facts).parent("officer") is None
     engine = RuntimeEngine(
         state,
         CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state),
@@ -82,17 +82,17 @@ def test_scene_1a_patrol_is_a_fact_driven_placed_timeline(monkeypatch) -> None:
         if turn == 6:
             assert _texts(proposal).count(ARRIVAL_TEXT) == 1
             assert _has_fact(state, "patrol_on_scene", True)
-            assert world_for(PACKAGE, state.facts).parent("patrol_officer") == "outside_house"
+            assert world_for(PACKAGE, state.facts).parent("officer") == "outside_house"
         if turn == 7:
             assert _texts(proposal).count(ENTERING_TEXT) == 1
             assert _has_fact(state, "patrol_in_house", True)
-            assert world_for(PACKAGE, state.facts).parent("patrol_officer") == "kitchen"
+            assert world_for(PACKAGE, state.facts).parent("officer") == "kitchen"
         if turn == 10:
             assert _texts(proposal).count(LEAVING_TEXT) == 1
             assert _has_fact(state, "patrol_departed", True)
             assert _has_fact(state, "patrol_on_scene", False)
             assert _has_fact(state, "patrol_in_house", False)
-            assert world_for(PACKAGE, state.facts).parent("patrol_officer") == "patrol_staging"
+            assert world_for(PACKAGE, state.facts).parent("officer") == "patrol_staging"
         if turn == 13:
             assert state.last_turn_delivery.complication_text == RETURNING_TEXT
 
@@ -121,9 +121,9 @@ def test_scene_1a_patrol_snapshot_restores_facts_and_placement() -> None:
 
     snapshot = state.snapshot()
     expected_facts = state.facts.asserted
-    expected_parent = world_for(PACKAGE, state.facts).parent("patrol_officer")
+    expected_parent = world_for(PACKAGE, state.facts).parent("officer")
     restored = RuntimeState.bootstrap(PACKAGE)
     restored.restore_snapshot(snapshot)
 
     assert restored.facts.asserted == expected_facts
-    assert world_for(PACKAGE, restored.facts).parent("patrol_officer") == expected_parent == "kitchen"
+    assert world_for(PACKAGE, restored.facts).parent("officer") == expected_parent == "kitchen"
