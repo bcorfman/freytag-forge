@@ -75,7 +75,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 **2026-12-04, now: waiting for the owner.** The scene test (gate S) passed continuity 1C and stopped at 2A, first visit: on "Scan the alarm log." the model used a `status` change for "in use", the repair did not say what to do, and one sample ended in "That did not work." ([result](new-game-plan/step4-prereg.md#resume-result-2026-12-04-stopped-at-continuity-2a-first-visit), [every reply](new-game-plan/step4-run/gate-s-door/replies-2a.md)).
 
-**Question:** may the repair request say what to do ("Use status only for destroyed or incapacitated. Otherwise remove that change and keep the rest of your reply."), then rerun 2A first visit and carry on? First requests stay unchanged. **Merge:** [the name rule pull request](https://github.com/bcorfman/freytag-forge/pull/929) is open.
+**Question:** change the alarm log's discovery condition to "reads or checks the alarm log" (recommended: the "supervisor's tablet" wording leads the model to add a tablet the game refuses), archive 2A's six lines and rerun from 2A first visit (60 lines, about 66 to 90 requests, $0.07 to $0.09)? The repair wording for `status` ("Use status only for destroyed or incapacitated. Otherwise remove that change and keep the rest of your reply.") stays as a second fix if the mistake comes back. **Merge:** [the name rule pull request](https://github.com/bcorfman/freytag-forge/pull/929) is open.
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
