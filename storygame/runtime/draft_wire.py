@@ -7,7 +7,9 @@ from collections.abc import Mapping
 from typing import Any
 
 EXAMPLE = {
-    "prose": "Priya lifts the kite off the sled. The tail of the kite drags behind it.",
+    "prose": (
+        "Priya drags the kite free of the sled. The wind catches its long tail at once and snaps it against her knees."
+    ),
     "attempt": {"about": ["kite", "sled"], "relocates": ["kite"]},
     "clarify": [],
     "additions": [],

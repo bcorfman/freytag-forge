@@ -58,7 +58,7 @@ def test_render_draft_has_sections_in_order_and_preserves_plain_lines():
     system, user = render_draft(payload())
     assert system.splitlines()[:2] == ["First rule.", "Second rule."]
     assert "Example reply:" in system
-    assert '"prose": "Priya lifts the kite off the sled.' in system
+    assert '"prose": "Priya drags the kite free of the sled.' in system
     assert system.index("REPLY FORMAT:") < len(system)
     assert user.index("CHARACTERS:") < user.index("SCENE:") < user.index("THINGS:") < user.index("PLACES:")
     assert user.endswith("PLAYER:\n- Priya. Place: the park.\n- Look at the kite.")
