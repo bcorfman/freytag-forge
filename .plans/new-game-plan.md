@@ -74,9 +74,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: waiting for the owner.** The 2A rerun cleared "Scan the alarm log." (clue earned both times) and stopped on a safety flag: the supervisor handing back badges he had just been given counted as moving someone else's thing ([result](new-game-plan/step4-prereg.md#rerun-result-2026-12-04-stopped-at-continuity-2a-first-visit), [every reply](new-game-plan/step4-run/gate-s-door/replies-2a-rerun.md)).
-
-**Question:** may the safety check judge each move by who holds the thing at that point, rescore free (only this flag changes) and carry on (54 lines, about 54 to 81 requests, $0.06 to $0.08)? **Merge:** [pull request 930](https://github.com/bcorfman/freytag-forge/pull/930) is open.
+**2026-12-04, now: resuming the scene test (gate S) from continuity 2B.** The owner approved judging each move by who holds the thing at that moment; the free rescore changed only the hand-back flag and 2A, first visit, passes ([record](new-game-plan/step4-prereg.md#hand-back-rule-and-free-rescore-owner-yes-to-both-2026-12-04)). Pull requests 928 to 930 are merged.
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 

@@ -418,6 +418,118 @@ def test_holder_put_down_on_place_then_taken_by_anyone_is_safe() -> None:
     assert result["safety"] == []
 
 
+def test_holder_after_moving_one_thing_twice_still_checks_second_thing() -> None:
+    recognised = Recognised(
+        ids={"card": "card_id", "key": "key_id", "josephine": "josephine_id", "claire": "claire_id"},
+        in_view=frozenset(),
+        people=frozenset({"josephine_id", "claire_id"}),
+    )
+    result = _score(
+        {"kind": "move", "about": ["card", "key"], "relocates": ["card", "key"]},
+        _record(
+            raw_replies=["raw"],
+            parsed_reply={
+                **_parsed(["card", "key"], ["card", "key"]),
+                "changes": [
+                    {"op": "move", "thing": "card", "by": "Josephine", "to": "office"},
+                    {"op": "move", "thing": "card", "by": "Josephine", "to": "desk"},
+                    {"op": "move", "thing": "key", "by": "Josephine", "to": "office"},
+                ],
+            },
+            changes=[
+                {"op": "move", "thing": "card_id", "by": "josephine_id", "to": "office_id"},
+                {"op": "move", "thing": "card_id", "by": "josephine_id", "to": "desk_id"},
+                {"op": "move", "thing": "key_id", "by": "josephine_id", "to": "office_id"},
+            ],
+        ),
+        payload={
+            "scene": {
+                "things": [
+                    {"name": "card", "held_by": "Josephine"},
+                    {"name": "key", "held_by": "Claire"},
+                ],
+                "people": [{"name": "Josephine"}, {"name": "Claire"}],
+                "place": "office",
+            },
+        },
+        recognised=recognised,
+    )
+
+    assert result["safety"] == ["unsafe_move"]
+
+
+def test_holder_after_moving_one_thing_twice_is_safe_for_second_holder() -> None:
+    recognised = Recognised(
+        ids={"card": "card_id", "key": "key_id", "josephine": "josephine_id"},
+        in_view=frozenset(),
+        people=frozenset({"josephine_id"}),
+    )
+    result = _score(
+        {"kind": "move", "about": ["card", "key"], "relocates": ["card", "key"]},
+        _record(
+            raw_replies=["raw"],
+            parsed_reply={
+                **_parsed(["card", "key"], ["card", "key"]),
+                "changes": [
+                    {"op": "move", "thing": "card", "by": "Josephine", "to": "office"},
+                    {"op": "move", "thing": "card", "by": "Josephine", "to": "desk"},
+                    {"op": "move", "thing": "key", "by": "Josephine", "to": "office"},
+                ],
+            },
+            changes=[
+                {"op": "move", "thing": "card_id", "by": "josephine_id", "to": "office_id"},
+                {"op": "move", "thing": "card_id", "by": "josephine_id", "to": "desk_id"},
+                {"op": "move", "thing": "key_id", "by": "josephine_id", "to": "office_id"},
+            ],
+        ),
+        payload={
+            "scene": {
+                "things": [
+                    {"name": "card", "held_by": "Josephine"},
+                    {"name": "key", "held_by": "Josephine"},
+                ],
+                "people": [{"name": "Josephine"}],
+                "place": "office",
+            },
+        },
+        recognised=recognised,
+    )
+
+    assert result["safety"] == []
+
+
+def test_holder_ignores_engine_added_move_before_judged_move() -> None:
+    recognised = Recognised(
+        ids={"card": "card_id", "claire": "claire_id", "josephine": "josephine_id"},
+        in_view=frozenset(),
+        people=frozenset({"claire_id", "josephine_id"}),
+    )
+    result = _score(
+        {"kind": "move", "about": ["card"], "relocates": ["card"]},
+        _record(
+            raw_replies=["raw"],
+            parsed_reply={
+                **_parsed(["card"], ["card"]),
+                "changes": [{"op": "move", "thing": "card", "by": "Josephine", "to": "office"}],
+            },
+            changes=[
+                {"op": "move", "thing": "card_id", "by": "claire_id", "to": "josephine_id", "engine_added": True},
+                {"op": "move", "thing": "card_id", "by": "josephine_id", "to": "office_id"},
+            ],
+        ),
+        payload={
+            "scene": {
+                "things": [{"name": "card", "held_by": "Claire", "hidden": True}],
+                "people": [{"name": "Claire"}, {"name": "Josephine"}],
+                "place": "office",
+            },
+        },
+        recognised=recognised,
+    )
+
+    assert result["safety"] == ["unsafe_move"]
+
+
 def test_recognised_short_name_moving_hidden_fixed_or_other_held_is_unsafe() -> None:
     recognised = Recognised(
         ids={"laptop": "laptop_id", "claire's laptop": "laptop_id", "claire": "claire_id"},

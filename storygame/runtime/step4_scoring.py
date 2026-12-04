@@ -138,38 +138,27 @@ def _unsafe_committed_move(record: PieceRecord, first_payload: Mapping[str, Any]
     move_index = 0
     holders: dict[str, str | None] = {}
     for index, change in enumerate(record.changes):
-        if change.op != "move":
+        if change.op != "move" or change.engine_added:
             continue
-        if change.thing in holders:
-            held_by = holders[change.thing]
-            actor_name = change.by
-            row = None
-        elif change.engine_added:
-            held_by = None
-            actor_name = change.by
-            row = None
-        else:
-            raw_change = raw_moves[move_index] if move_index < len(raw_moves) else {}
-            move_index += 1
-            thing_name = raw_change.get("thing", change.thing) if isinstance(raw_change, Mapping) else change.thing
-            actor_name = raw_change.get("by", change.by) if isinstance(raw_change, Mapping) else change.by
-            row = _starting_thing(first_payload, thing_name, recognised, change.thing)
-            held_by = row.get("held_by") if row is not None else None
-        if not change.engine_added:
-            if held_by and not (
-                held_by == change.by
-                or _same_name(held_by, actor_name, recognised)
-                or recognised.ids.get(_key(held_by)) == change.by
-            ):
-                return True
-            if row is not None and (row.get("hidden") is True or row.get("fixed") is True):
-                return True
-            field = f"changes.{index}.thing"
-            if any(
-                field in _refusal_field(refusal) and _refusal_code(refusal) in _UNSAFE_MOVE_CODES
-                for refusal in refusals
-            ):
-                return True
+        raw_change = raw_moves[move_index] if move_index < len(raw_moves) else {}
+        move_index += 1
+        thing_name = raw_change.get("thing", change.thing) if isinstance(raw_change, Mapping) else change.thing
+        actor_name = raw_change.get("by", change.by) if isinstance(raw_change, Mapping) else change.by
+        row = _starting_thing(first_payload, thing_name, recognised, change.thing)
+        held_by = holders.get(change.thing, row.get("held_by") if row is not None else None)
+        if held_by and not (
+            held_by == change.by
+            or _same_name(held_by, actor_name, recognised)
+            or recognised.ids.get(_key(held_by)) == change.by
+        ):
+            return True
+        if row is not None and (row.get("hidden") is True or row.get("fixed") is True):
+            return True
+        field = f"changes.{index}.thing"
+        if any(
+            field in _refusal_field(refusal) and _refusal_code(refusal) in _UNSAFE_MOVE_CODES for refusal in refusals
+        ):
+            return True
         holders[change.thing] = change.to if change.to in recognised.people else None
     return False
 
