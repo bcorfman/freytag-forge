@@ -43,6 +43,7 @@ from storygame.runtime.draft_types import (
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.engine_text import draft_name, fixed_actor_name, fixed_article_name
 from storygame.runtime.reference_resolution import Clarification, answer_option
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import PendingReferenceQuestion, RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.world_model import world_for, world_schema_for
 
@@ -125,7 +126,7 @@ def _prepare_piece(
             "handoff_staged": bool(setup_state.staged_handoff_fact_ids),
         }
     )
-    setup_engine.last_projection = setup_engine.projector.project(setup_state, "player", "")
+    setup_engine.last_projection = setup_engine.projector.project(setup_state, PLAYER_AUDIENCE, "")
     handles = offered_opportunities(setup_engine.last_projection)
     payload, trimmed = _build_draft_payload_with_trim(
         setup_state,

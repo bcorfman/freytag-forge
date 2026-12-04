@@ -315,7 +315,9 @@ class SelectedRevealResolver:
         self._validator.validate_effects(state, resolved)
         candidate_state = deepcopy(state)
         candidate_state.apply_proposal(resolved, apply_world=False)
-        post_projection = projector.project(candidate_state, "player", player_input)
+        from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
+
+        post_projection = projector.project(candidate_state, PLAYER_AUDIENCE, player_input)
         return resolved, post_projection
 
 

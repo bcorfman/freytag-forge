@@ -3,7 +3,7 @@
 from collections.abc import Collection
 from typing import Protocol
 
-from storygame.runtime.reveal_eligibility import NOT_REACHABLE, PREREQUISITE_MISSING, explain_reveal
+from storygame.runtime.reveal_eligibility import NOT_REACHABLE, PLAYER_AUDIENCE, PREREQUISITE_MISSING, explain_reveal
 
 
 class _FactState(Protocol):
@@ -36,10 +36,12 @@ def staged_cue_reveal_is_reachable(state: _FactState, delivery: _Delivery) -> bo
         and any(effect.op == "assert" and effect.fact_id in reveal_fact_ids for effect in knowledge.establishes)
     )
     ready_reveals = tuple(
-        knowledge for knowledge in reveals if explain_reveal(state, "player", knowledge).reason != PREREQUISITE_MISSING
+        knowledge
+        for knowledge in reveals
+        if explain_reveal(state, PLAYER_AUDIENCE, knowledge).reason != PREREQUISITE_MISSING
     )
     return not ready_reveals or any(
-        explain_reveal(state, "player", knowledge).reason != NOT_REACHABLE for knowledge in ready_reveals
+        explain_reveal(state, PLAYER_AUDIENCE, knowledge).reason != NOT_REACHABLE for knowledge in ready_reveals
     )
 
 

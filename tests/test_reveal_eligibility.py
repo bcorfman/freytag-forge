@@ -11,6 +11,7 @@ from storygame.runtime.reveal_eligibility import (
     ALREADY_ESTABLISHED,
     ELIGIBLE,
     NOT_VISIBLE,
+    PLAYER_AUDIENCE,
     PREREQUISITE_MISSING,
     SOURCE_INACTIVE,
     STORYLET_SPENT,
@@ -39,7 +40,7 @@ def _old_established(item: KnowledgeDefinition, state: RuntimeState) -> bool:
 def _old_visible_to(item: KnowledgeDefinition, audience_id: str) -> bool:
     if item.audience.kind == "world_only":
         return False
-    if audience_id == "player":
+    if audience_id == PLAYER_AUDIENCE:
         return item.audience.player_visible
     return item.audience.kind == "public" or audience_id in item.audience.character_ids
 
@@ -63,16 +64,16 @@ def _scene_state(scene_id: str) -> RuntimeState:
 
 def _assert_reference_matches(state: RuntimeState) -> None:
     for item in PACKAGE.knowledge.knowledge:
-        actual = explain_reveal(state, "player", item).eligible
-        assert actual == _old_eligible(state, "player", item), item.id
+        actual = explain_reveal(state, PLAYER_AUDIENCE, item).eligible
+        assert actual == _old_eligible(state, PLAYER_AUDIENCE, item), item.id
 
     projector = KnowledgeProjector(max_candidates=4)
-    actual_ids = tuple(item.id for item in projector._candidates(state, "player", ()))  # noqa: SLF001
+    actual_ids = tuple(item.id for item in projector._candidates(state, PLAYER_AUDIENCE, ()))  # noqa: SLF001
     expected = [
         item
         for knowledge_id in PACKAGE.knowledge_indexes.scene_to_candidates[state.current_scene_id]
         for item in (PACKAGE.knowledge_indexes.by_id[knowledge_id],)
-        if _old_eligible(state, "player", item)
+        if _old_eligible(state, PLAYER_AUDIENCE, item)
     ]
     expected.sort(key=lambda item: (-item.relevance.priority, item.id))
     assert actual_ids == tuple(item.id for item in expected[:4])
@@ -152,6 +153,17 @@ def test_synthetic_package_covers_every_reason(reason: str, setup) -> None:
         else RevealSource(kind="canonical_route_event", canonical_event_id="event"),
     )
     setup(state, item)
-    result = explain_reveal(state, "player", item)
+    result = explain_reveal(state, PLAYER_AUDIENCE, item)
     assert result.reason == reason
     assert result.eligible is (reason == ELIGIBLE)
+
+
+def test_player_audience_is_not_the_protagonist_character() -> None:
+    state = _synthetic_state()
+    state.active_event_ids.add("SL-1A-A")
+    item = _item(audience=Audience(kind="characters", character_ids=("player",), player_visible=False))
+    protagonist_id = "player"
+
+    assert PLAYER_AUDIENCE != "player"
+    assert explain_reveal(state, protagonist_id, item).eligible
+    assert not explain_reveal(state, PLAYER_AUDIENCE, item).eligible

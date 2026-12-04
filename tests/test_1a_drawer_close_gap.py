@@ -10,6 +10,7 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
@@ -50,7 +51,7 @@ COMMANDS = (
 
 
 def _handoff(state: RuntimeState, command: str):
-    projection = KnowledgeProjector().project(state, "player", command)
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, command)
     return uniquely_matched_authored_handoff(command, projection.reveal_universe)
 
 
@@ -98,7 +99,8 @@ def test_closing_without_opening_finds_nothing() -> None:
     assert any(item.id == CLOSE_ID for item in PACKAGE.knowledge.knowledge)
     handoff = _handoff(state, "Close the drawer.")
     candidate_ids = {
-        candidate.id for candidate in KnowledgeProjector().project(state, "player", "Close the drawer.").candidates
+        candidate.id
+        for candidate in KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Close the drawer.").candidates
     }
     assert handoff is None or handoff.candidate.id != CLOSE_ID
     assert CLOSE_ID not in candidate_ids

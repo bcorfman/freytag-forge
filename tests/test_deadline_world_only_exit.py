@@ -7,6 +7,7 @@ from pathlib import Path
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import ActivationRule, CanonicalRouteEvent, RouteOperation
@@ -29,7 +30,7 @@ class _GreedyProvider(_ScriptedProvider):
 
     def __call__(self, player_input: str) -> dict[str, object]:
         if self.choose:
-            projection = KnowledgeProjector().project(self.state, "player", player_input)
+            projection = KnowledgeProjector().project(self.state, PLAYER_AUDIENCE, player_input)
             missing = set(self.engine._bridge_missing_fact_ids()) if self.engine else set()
             candidate = min(
                 projection.candidates,

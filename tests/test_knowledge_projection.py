@@ -13,6 +13,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.persistence import RuntimeStateSqliteStore
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements, world_for
@@ -157,7 +158,7 @@ def test_public_scene_entry_is_not_sayable_by_an_npc() -> None:
 
 
 def test_public_scene_entry_remains_in_players_committed_knowledge() -> None:
-    projection = KnowledgeProjector().project(_scene_1b_state(), "player", "Search the park.")
+    projection = KnowledgeProjector().project(_scene_1b_state(), PLAYER_AUDIENCE, "Search the park.")
 
     assert "k_scene_1b_entry" in _ids(projection.committed_knowledge)
 
@@ -168,7 +169,7 @@ def test_moving_3b_knowledge_hides_frame_and_scene_line_but_stays_projected() ->
     _assert_story_fact(state, "executive_office_reached")
     state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject="k_sl_3b_e_r1", value="true"))
 
-    projection = KnowledgeProjector().project(state, "player", "Inspect the executive office.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the executive office.")
 
     assert projection.scene_frame == ""
     assert "k_sl_3b_e_r1" in projection.scene_hidden_ids
@@ -180,7 +181,7 @@ def test_3b_frame_remains_without_the_moving_fact() -> None:
     state = _scene_state("3B")
     _assert_story_fact(state, "human_security_control")
 
-    projection = KnowledgeProjector().project(state, "player", "Inspect the executive office.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the executive office.")
 
     assert projection.scene_frame == ""
     assert projection.scene_hidden_ids == ()
@@ -190,7 +191,7 @@ def test_3b_effect_knowledge_hides_scene_line_but_keeps_frame_and_commitment() -
     state = _scene_state("3B")
     _establish(state, "k_sl_3b_c_r1")
 
-    projection = KnowledgeProjector().project(state, "player", "Inspect the broadcast relay.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the broadcast relay.")
 
     assert projection.scene_frame == ""
     assert "k_sl_3b_c_r1" in projection.scene_hidden_ids
@@ -201,7 +202,7 @@ def test_3c_effect_knowledge_stays_committed_when_hidden() -> None:
     state = _scene_state("3C")
     _establish(state, "k_sl_3c_b_r1")
 
-    projection = KnowledgeProjector().project(state, "player", "Take the portable data case from Rebecca.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Take the portable data case from Rebecca.")
 
     assert "k_sl_3c_b_r1" in projection.scene_hidden_ids
     assert "k_sl_3c_b_r1" in _ids(projection.committed_knowledge)
@@ -212,7 +213,7 @@ def test_protagonist_effect_knowledge_still_blanks_frame() -> None:
     _assert_story_fact(state, "human_security_control")
     _assert_story_fact(state, "executive_office_reached")
 
-    projection = KnowledgeProjector().project(state, "player", "Inspect the executive office.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the executive office.")
 
     assert projection.scene_frame == ""
 
@@ -233,7 +234,7 @@ def test_inspection_2a_knowledge_is_scene_local() -> None:
 def test_moving_2a_knowledge_does_not_hide_the_2b_frame() -> None:
     state = _scene_state("2B")
 
-    projection = KnowledgeProjector().project(state, "player", "Approach the facility entrance.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Approach the facility entrance.")
     frame = next(item for item in PACKAGE.knowledge.scene_frames if item.scene_id == "2B")
 
     assert projection.scene_frame == frame.situation
@@ -245,7 +246,7 @@ def test_naming_only_brandon_does_not_recall_earlier_scene_knowledge() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     advance_state_to_scene(PACKAGE, state, "2C")
 
-    projection = KnowledgeProjector().project(state, "player", "Ask Brandon what he is hiding.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Ask Brandon what he is hiding.")
     committed_ids = _ids(projection.committed_knowledge)
     items_by_id = {item.id: item for item in PACKAGE.knowledge.knowledge}
 
@@ -259,7 +260,7 @@ def test_naming_a_corridor_recalls_earlier_scene_knowledge() -> None:
     advance_state_to_scene(PACKAGE, state, "2C")
     _establish(state, "k_sl_2a_c_r5")
 
-    projection = KnowledgeProjector().project(state, "player", "Ask Brandon about the infrastructure corridors.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Ask Brandon about the infrastructure corridors.")
 
     assert "k_sl_2a_c_r5" in _ids(projection.committed_knowledge)
 
@@ -270,13 +271,13 @@ def test_scene_entry_is_not_recalled_after_leaving_its_scene() -> None:
 
     state_1a = RuntimeState(package=PACKAGE, current_scene_id="1A", phase=scene_1a.metadata.freytag_phase)
     state_1a._assert_scene_entry_fact("1A")
-    in_scene = KnowledgeProjector().project(state_1a, "player", "Pick up Michelle's phone.")
+    in_scene = KnowledgeProjector().project(state_1a, PLAYER_AUDIENCE, "Pick up Michelle's phone.")
     assert "k_scene_1a_entry" in _ids(in_scene.committed_knowledge)
 
     state_1b = RuntimeState(package=PACKAGE, current_scene_id="1B", phase=scene_1b.metadata.freytag_phase)
     state_1b._assert_scene_entry_fact("1A")
     state_1b._assert_scene_entry_fact("1B")
-    after_leaving = KnowledgeProjector().project(state_1b, "player", "Put Michelle's photograph in my pocket.")
+    after_leaving = KnowledgeProjector().project(state_1b, PLAYER_AUDIENCE, "Put Michelle's photograph in my pocket.")
     assert "k_scene_1a_entry" not in _ids(after_leaving.committed_knowledge)
 
 
@@ -306,7 +307,7 @@ def test_scene_1a_shadow_timeline_is_fact_backed_and_causal() -> None:
     state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
     projector = KnowledgeProjector(max_candidates=8)
 
-    opening = projector.project(state, "player", "Inspect Michelle's phone.")
+    opening = projector.project(state, PLAYER_AUDIENCE, "Inspect Michelle's phone.")
     assert "k_sl_1a_b_r2" not in _ids(opening.committed_knowledge)
     assert "k_sl_1a_b_r2" not in _ids(opening.candidates)
     assert all("patrol" not in item.id for item in opening.committed_knowledge)
@@ -314,7 +315,7 @@ def test_scene_1a_shadow_timeline_is_fact_backed_and_causal() -> None:
     # Shadow eligibility starts only after the package's route has activated;
     # the warning is still a candidate, never a committed discovery.
     state.active_event_ids.update({"SL-1A-A", "SL-1A-B"})
-    recording = projector.project(state, "player", "Play the damaged recording on Michelle's memory card.")
+    recording = projector.project(state, PLAYER_AUDIENCE, "Play the damaged recording on Michelle's memory card.")
     assert "k_sl_1a_b_r2" in _ids(recording.candidates)
     assert "k_sl_1a_b_r2" not in _ids(recording.committed_knowledge)
     assert recording.payload_size() < 8_192
@@ -342,7 +343,7 @@ def test_scene_1a_shadow_timeline_is_fact_backed_and_causal() -> None:
             ),
         )
     )
-    after_recording = projector.project(state, "player", "Replay the recording.")
+    after_recording = projector.project(state, PLAYER_AUDIENCE, "Replay the recording.")
     assert "k_sl_1a_b_r2" in _ids(after_recording.committed_knowledge)
     assert not {"k_sl_1a_b_r1", "k_sl_1a_b_r2"} & _ids(after_recording.candidates)
 
@@ -351,7 +352,7 @@ def test_scene_1a_shadow_timeline_is_fact_backed_and_causal() -> None:
     assert not {"k_sl_1a_c_r1", "k_sl_1a_c_r2"} & _ids(recording.candidates)
     state.active_event_ids.add("SL-1A-C")
     state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
-    patrol = projector.project(state, "player", "Check the gate after the patrol searched the house.")
+    patrol = projector.project(state, PLAYER_AUDIENCE, "Check the gate after the patrol searched the house.")
     assert {"k_sl_1a_c_r1", "k_sl_1a_c_r2"} <= _ids(patrol.candidates)
 
 
@@ -421,7 +422,7 @@ def test_scene_1a_route_windows_preserve_the_recording_timeline() -> None:
         strict=True,
     ):
         engine._activate_pacing()
-        assert _ids(engine.projector.project(state, "player", player_input).candidates) == expected
+        assert _ids(engine.projector.project(state, PLAYER_AUDIENCE, player_input).candidates) == expected
         engine.turn(player_input)
 
 
@@ -466,8 +467,8 @@ def test_projection_is_stable_across_turn_recording_and_save_load(tmp_path: Path
     store.save("shadow", state)
     restored = store.load("shadow", PACKAGE)
     projector = KnowledgeProjector()
-    assert projector.project(restored, "player", "Search the desk.") == projector.project(
-        state, "player", "Search the desk."
+    assert projector.project(restored, PLAYER_AUDIENCE, "Search the desk.") == projector.project(
+        state, PLAYER_AUDIENCE, "Search the desk."
     )
 
 
@@ -476,8 +477,8 @@ def test_future_or_ambiguous_input_does_not_expand_shadow_context() -> None:
     state.active_event_ids.add("SL-1A-B")
     projector = KnowledgeProjector()
 
-    ordinary = projector.project(state, "player", "Search the desk.")
-    future_named = projector.project(state, "player", "Call Brandon about JANUS and the facility.")
+    ordinary = projector.project(state, PLAYER_AUDIENCE, "Search the desk.")
+    future_named = projector.project(state, PLAYER_AUDIENCE, "Call Brandon about JANUS and the facility.")
 
     assert future_named.referenced_entity_ids == ()
     assert _ids(future_named.candidates) == _ids(ordinary.candidates)
@@ -499,7 +500,7 @@ def test_committed_projection_stays_bounded_as_the_story_accumulates() -> None:
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
 
     projector = KnowledgeProjector()
-    projection = projector.project(state, "player", "Act.")
+    projection = projector.project(state, PLAYER_AUDIENCE, "Act.")
 
     scene_local = [
         item
@@ -522,7 +523,7 @@ def test_committed_projection_stays_bounded_as_the_story_accumulates() -> None:
     assert kept_scene_local == all_scene_local, "every established Scene 3C unit must survive the bound"
 
     # Bounding must stay deterministic so a reloaded session projects identically.
-    assert projector.project(state, "player", "Act.").committed_knowledge == projection.committed_knowledge
+    assert projector.project(state, PLAYER_AUDIENCE, "Act.").committed_knowledge == projection.committed_knowledge
 
 
 def _establish(state: RuntimeState, knowledge_id: str) -> None:
@@ -547,10 +548,10 @@ def test_knowledge_outside_the_scene_arrives_only_when_the_player_reaches_for_it
 
     assert "1A" not in PACKAGE.knowledge_indexes.by_id[recalled_id].available_in_scenes
 
-    unmentioned = projector.project(state, "player", "Search the kitchen for signs of a struggle.")
+    unmentioned = projector.project(state, PLAYER_AUDIENCE, "Search the kitchen for signs of a struggle.")
     assert recalled_id not in _ids(unmentioned.committed_knowledge)
 
-    mentioned = projector.project(state, "player", "Examine Brandon's transit token.")
+    mentioned = projector.project(state, PLAYER_AUDIENCE, "Examine Brandon's transit token.")
     assert recalled_id in _ids(mentioned.committed_knowledge)
 
     # The scene's own material is unconditional either way.
@@ -573,7 +574,7 @@ def test_incidental_words_do_not_recall_knowledge_aliases() -> None:
         "Photograph the evidence.",
         "Record the pursuit.",
     ):
-        projection = projector.project(state, "player", player_input)
+        projection = projector.project(state, PLAYER_AUDIENCE, player_input)
         assert "k_scene_1b_entry" not in _ids(projection.committed_knowledge)
         assert "k_scene_2b_entry" not in _ids(projection.committed_knowledge)
 

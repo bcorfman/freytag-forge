@@ -5,6 +5,7 @@ import pytest
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from tests._legacy_package import legacy_package
 from tests.test_canon_journey import PACKAGE as LOADED_PACKAGE
@@ -52,7 +53,7 @@ def test_brandon_ledger_colours_the_single_rebecca_observation_delivery(
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
 
     command = "Tell Rebecca my answer to her offer."
-    projection = engine.projector.project(state, "player", command)
+    projection = engine.projector.project(state, PLAYER_AUDIENCE, command)
     matched = uniquely_matched_authored_handoff(command, projection.candidates)
 
     observation_ids = tuple(
@@ -71,7 +72,7 @@ def test_brandon_ledger_colours_the_single_rebecca_observation_delivery(
 def test_reading_transfer_orders_does_not_offer_2c_d_r3_on_turn_one() -> None:
     state, engine = _scene_2c_first_turn()
 
-    projection = engine.projector.project(state, "player", "Read the transfer orders.")
+    projection = engine.projector.project(state, PLAYER_AUDIENCE, "Read the transfer orders.")
     matched = uniquely_matched_authored_handoff("Read the transfer orders.", projection.candidates)
 
     assert matched is None or matched.candidate.id != "k_sl_2c_d_r3"

@@ -9,6 +9,7 @@ from storygame.runtime.draft_reply import Addition, Person
 from storygame.runtime.draft_request import build_draft_payload
 from storygame.runtime.draft_scorer import score_line
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
@@ -60,7 +61,7 @@ def _case(terms: list[str]):
 def test_the_request_says_how_to_invent():
     state = _state()
     payload = build_draft_payload(
-        state, command="Look around.", projection=KnowledgeProjector().project(state, "player", "")
+        state, command="Look around.", projection=KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     )
 
     instructions = payload["instructions"]
@@ -107,7 +108,7 @@ def test_the_request_stops_offering_people_when_the_scene_is_full():
         ),
     )
     payload = build_draft_payload(
-        state, command="Look around.", projection=KnowledgeProjector().project(state, "player", "")
+        state, command="Look around.", projection=KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     )
 
     assert "Add no new person or group." in payload["instructions"]
@@ -127,7 +128,7 @@ def test_invented_things_and_people_are_described():
         ),
     )
     payload = build_draft_payload(
-        state, command="Look around.", projection=KnowledgeProjector().project(state, "player", "")
+        state, command="Look around.", projection=KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     )
 
     thing = next(row for row in payload["scene"]["things"] if row["name"] == "new prop")

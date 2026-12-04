@@ -5,7 +5,12 @@ from pathlib import Path
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.knowledge import KnowledgeProjector
-from storygame.runtime.reveal_eligibility import ALREADY_ESTABLISHED, PREREQUISITE_MISSING, explain_reveal
+from storygame.runtime.reveal_eligibility import (
+    ALREADY_ESTABLISHED,
+    PLAYER_AUDIENCE,
+    PREREQUISITE_MISSING,
+    explain_reveal,
+)
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
@@ -48,13 +53,13 @@ def test_remaining_files_waits_for_the_first_read() -> None:
     remaining_files = PACKAGE.knowledge_indexes.by_id[RESEARCH_FILES_REVEAL]
 
     for command in ("Read the files on my laptop.", "Read Michelle's remaining files."):
-        projection = KnowledgeProjector().project(engine.state, "player", command)
+        projection = KnowledgeProjector().project(engine.state, PLAYER_AUDIENCE, command)
         assert RESEARCH_FILES_REVEAL not in {candidate.id for candidate in projection.candidates}
-        eligibility = explain_reveal(engine.state, "player", remaining_files)
+        eligibility = explain_reveal(engine.state, PLAYER_AUDIENCE, remaining_files)
         assert not eligibility.eligible
         assert eligibility.reason == PREREQUISITE_MISSING
 
-    laptop_projection = KnowledgeProjector().project(engine.state, "player", "Read the files on my laptop.")
+    laptop_projection = KnowledgeProjector().project(engine.state, PLAYER_AUDIENCE, "Read the files on my laptop.")
     assert CARD_FILES_REVEAL in {candidate.id for candidate in laptop_projection.candidates}
 
 
@@ -64,11 +69,11 @@ def test_recording_first_leaves_remaining_files_as_the_fallback() -> None:
     engine.turn("Play the damaged recording on the memory card.")
 
     remaining_files = PACKAGE.knowledge_indexes.by_id[RESEARCH_FILES_REVEAL]
-    eligibility = explain_reveal(engine.state, "player", remaining_files)
+    eligibility = explain_reveal(engine.state, PLAYER_AUDIENCE, remaining_files)
     assert eligibility.eligible
     handoff = uniquely_matched_authored_handoff(
         "Read Michelle's remaining files.",
-        KnowledgeProjector().project(engine.state, "player", "Read Michelle's remaining files.").candidates,
+        KnowledgeProjector().project(engine.state, PLAYER_AUDIENCE, "Read Michelle's remaining files.").candidates,
     )
     assert handoff is not None
     assert handoff.candidate.id == RESEARCH_FILES_REVEAL
@@ -80,6 +85,6 @@ def test_first_read_closes_remaining_files() -> None:
     engine.turn("Insert Michelle's memory card into my laptop.")
 
     remaining_files = PACKAGE.knowledge_indexes.by_id[RESEARCH_FILES_REVEAL]
-    eligibility = explain_reveal(engine.state, "player", remaining_files)
+    eligibility = explain_reveal(engine.state, PLAYER_AUDIENCE, remaining_files)
     assert not eligibility.eligible
     assert eligibility.reason == ALREADY_ESTABLISHED

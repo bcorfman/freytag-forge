@@ -76,6 +76,34 @@ def test_names_convert_is_idempotent(tmp_path: Path, monkeypatch):
     assert scene.read_text(encoding="utf-8") == first
 
 
+def test_known_noncharacter_variable_is_a_build_error(tmp_path: Path):
+    root = _tree(tmp_path)
+    catalog = (
+        (root / "catalog.yaml")
+        .read_text(encoding="utf-8")
+        .replace("places: {}", "places:\n  memory_card:\n    name: Drawer")
+    )
+    (root / "catalog.yaml").write_text(catalog, encoding="utf-8")
+    (root / "scene.yaml").write_text("text: '$memory_card'\n", encoding="utf-8")
+
+    _, diagnostics = read_source_tree(root)
+
+    assert diagnostics and diagnostics[0].file == "scene.yaml"
+    assert "$memory_card" in diagnostics[0].message
+
+
+def test_names_convert_leaves_match_from_references_untouched(tmp_path: Path, monkeypatch):
+    root = _tree(tmp_path)
+    match = root / "scene.match.yaml"
+    match.write_text("claims:\n  clue:\n    action_evidence:\n      - from:\n          - Michelle\n", encoding="utf-8")
+    monkeypatch.chdir(root)
+
+    assert main(["names", "--convert"]) == 0
+    converted = match.read_text(encoding="utf-8")
+    assert "Michelle" in converted
+    assert "$friend" not in converted
+
+
 def test_rename_rewrites_all_entity_variables(tmp_path: Path, monkeypatch):
     source = Path(__file__).parents[1] / "data/stories/continuity-initiative"
     copy = tmp_path / "story"

@@ -11,6 +11,7 @@ from pathlib import Path
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import explain_reveal
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
@@ -39,7 +40,7 @@ def _engine(state: RuntimeState) -> RuntimeEngine:
 
 def _ids(state: RuntimeState, command: str) -> list[str]:
     engine = _engine(state)
-    return [candidate.id for candidate in engine.projector.project(state, "player", command).candidates]
+    return [candidate.id for candidate in engine.projector.project(state, PLAYER_AUDIENCE, command).candidates]
 
 
 def test_the_reveal_the_command_earns_is_offered_first():
@@ -55,7 +56,7 @@ def test_a_command_that_earns_nothing_keeps_the_old_order():
     eligible = [
         item
         for knowledge_id in PACKAGE.knowledge_indexes.scene_to_candidates["1B"]
-        if explain_reveal(state, "player", (item := PACKAGE.knowledge_indexes.by_id[knowledge_id])).eligible
+        if explain_reveal(state, PLAYER_AUDIENCE, (item := PACKAGE.knowledge_indexes.by_id[knowledge_id])).eligible
     ]
     expected = [item.id for item in sorted(eligible, key=lambda item: (-item.relevance.priority, item.id))][:4]
     assert expected and _ids(state, GENERIC) == expected

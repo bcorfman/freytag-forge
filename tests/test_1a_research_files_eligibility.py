@@ -10,7 +10,7 @@ from storygame.runtime.candidate_matcher import (
 )
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.knowledge import KnowledgeProjector
-from storygame.runtime.reveal_eligibility import ALREADY_ESTABLISHED, explain_reveal
+from storygame.runtime.reveal_eligibility import ALREADY_ESTABLISHED, PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
@@ -40,7 +40,7 @@ def _has_fact(state: RuntimeState, fact_id: str) -> bool:
 
 
 def _projected(state: RuntimeState, command: str):
-    return KnowledgeProjector().project(state, "player", command).candidates
+    return KnowledgeProjector().project(state, PLAYER_AUDIENCE, command).candidates
 
 
 def _handoff(state: RuntimeState, command: str):
@@ -71,7 +71,7 @@ def test_b_r1_establishes_research_files_and_closes_d_r1() -> None:
     )
     for command in commands:
         assert _matches_all(d_r1.action_evidence, command), f"d_r1 words should match: {command}"
-        eligibility = explain_reveal(engine.state, "player", d_r1)
+        eligibility = explain_reveal(engine.state, PLAYER_AUDIENCE, d_r1)
         assert not eligibility.eligible, "d_r1 must not be eligible after b_r1"
         assert eligibility.reason == ALREADY_ESTABLISHED, "d_r1 must be filtered as already established"
         assert RESEARCH_FILES_REVEAL not in {candidate.id for candidate in _projected(engine.state, command)}
@@ -95,7 +95,7 @@ def test_b_r2_leaves_d_r1_as_the_research_files_fallback() -> None:
         engine.state.active_event_ids.update({RESEARCH_FILES_STORYLET})
 
     d_r1 = PACKAGE.knowledge_indexes.by_id[RESEARCH_FILES_REVEAL]
-    eligibility = explain_reveal(engine.state, "player", d_r1)
+    eligibility = explain_reveal(engine.state, PLAYER_AUDIENCE, d_r1)
     assert eligibility.eligible, "d_r1 should be eligible after only the recording"
     assert eligibility.reason == "eligible"
     handoff = _handoff(engine.state, "Read Michelle's remaining files.")

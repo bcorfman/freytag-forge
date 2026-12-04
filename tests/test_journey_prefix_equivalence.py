@@ -7,6 +7,7 @@ import pytest
 from storygame.personas import PERSONAS, _resolution_complete, _ScriptedProvider, _select_thorough, _turn_cap
 from storygame.runtime.contracts import RuntimeContractError
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from tests.journey_prefix import PLAYED, _blocked_for
@@ -25,7 +26,7 @@ def full_walk(preferred: tuple[str, ...]) -> Journey:
         engine._activate_pacing()
         offered = tuple(
             candidate
-            for candidate in engine.projector.project(state, "player", "").candidates
+            for candidate in engine.projector.project(state, PLAYER_AUDIENCE, "").candidates
             if candidate.id not in blocked
         )
         wanted = next((item_id for item_id in preferred if any(c.id == item_id for c in offered)), None)

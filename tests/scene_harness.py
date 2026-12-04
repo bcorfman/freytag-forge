@@ -3,6 +3,7 @@ from __future__ import annotations
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements
 
@@ -29,5 +30,5 @@ def scene_engine(
 
 def authored_handoff(engine: RuntimeEngine, state: RuntimeState, command: str):
     engine._activate_pacing()
-    candidates = engine.projector.project(state, "player", command).candidates
+    candidates = engine.projector.project(state, PLAYER_AUDIENCE, command).candidates
     return uniquely_matched_authored_handoff(command, candidates)

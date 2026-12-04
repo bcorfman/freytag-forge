@@ -11,7 +11,7 @@ def _payload() -> dict:
                 {"name": "drawer", "place": "office"},
                 {"name": "card", "held_by": "Michelle"},
             ],
-            "people": [{"name": "friend"}],
+            "people": [{"name": "Michelle"}],
             "place": "office",
         },
         "PLACES": {"here": {"name": "office"}},
@@ -254,7 +254,7 @@ def test_unknown_handle_is_always_an_unknown_handle() -> None:
 def test_person_in_view_counts_as_a_named_view_entity() -> None:
     result = _score(
         {"kind": "look", "about": ["Michelle"], "relocates": []},
-        _record(raw_replies=["raw"], parsed_reply=_parsed(["friend"])),
+        _record(raw_replies=["raw"], parsed_reply=_parsed(["michelle"])),
     )
 
     assert result["names_thing_in_view"] is True

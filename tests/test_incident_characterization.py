@@ -8,7 +8,7 @@ import pytest
 from storygame.runtime.engine import ClarificationTurn, RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.reference_resolution import Clarification, ReferenceResult
-from storygame.runtime.reveal_eligibility import explain_reveal
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
@@ -64,7 +64,7 @@ def test_1c_realizations_are_exclusive_once_the_storylet_fires() -> None:
 
         assert "SL-1C-C" in state.fired_event_ids
         expected = "storylet_spent"
-        assert explain_reveal(state, "player", _knowledge(other)).reason == expected
+        assert explain_reveal(state, PLAYER_AUDIENCE, _knowledge(other)).reason == expected
 
 
 def test_1c_earned_reveal_and_forced_handoff_pin_delivery_cost_behavior() -> None:

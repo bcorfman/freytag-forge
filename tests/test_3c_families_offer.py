@@ -10,6 +10,7 @@ from storygame.runtime.contracts import parse_turn_proposal
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, load_tree, patch_source
 
 VARIATION_PATH = Path("bench/variations/stage7-3c-families-offer.json")
@@ -82,7 +83,7 @@ def _finish_c(order: tuple[str, ...] = C_FACTS, variation_path: str = VARIATION_
 
 
 def _match(package, engine, command: str):
-    projection = engine.projector.project(engine.state, "player", command)
+    projection = engine.projector.project(engine.state, PLAYER_AUDIENCE, command)
     return uniquely_matched_authored_handoff(command, projection.reveal_universe)
 
 
@@ -161,7 +162,7 @@ def _composed_reply(variation_path: str) -> tuple[str, frozenset[str], frozenset
     proposal = parse_turn_proposal({"segments": [{"kind": "narration", "text": "The broadcast chamber waits."}]})
     composed = provider._compose_staged_cue(proposal)  # noqa: SLF001 - exercise deterministic cue composition.
     eligibility = frozenset(
-        candidate.id for candidate in provider.projector.project(state, "player", COMMAND).reveal_universe
+        candidate.id for candidate in provider.projector.project(state, PLAYER_AUDIENCE, COMMAND).reveal_universe
     )
     committed = frozenset(fact.predicate for fact in state.facts.asserted)
     return composed.narration, eligibility, committed

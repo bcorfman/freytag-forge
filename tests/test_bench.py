@@ -25,6 +25,7 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider, NarrationProvid
 from storygame.runtime.facts import Fact
 from storygame.runtime.item_facts import _MATCH_SYSTEM, ItemFactsProvider
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.world_model import apply_world_effects, world_for
 from tests._legacy_package import legacy_package
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy
@@ -986,9 +987,9 @@ def test_entry_state_counts_projected_committed_knowledge() -> None:
     _, state = core.package_and_state(variation, "1A")
     state.facts.assert_fact(Fact(predicate="patrol_return_pressure", subject="story", value="true"))
     projector = KnowledgeProjector()
-    projected_count = len(projector.project(state, "player", "").committed_knowledge)
+    projected_count = len(projector.project(state, PLAYER_AUDIENCE, "").committed_knowledge)
     earned_count = sum(
-        KnowledgeProjector._established(item, state) and KnowledgeProjector._visible_to(item, "player")
+        KnowledgeProjector._established(item, state) and KnowledgeProjector._visible_to(item, PLAYER_AUDIENCE)
         for item in state.package.knowledge.knowledge
     )
 

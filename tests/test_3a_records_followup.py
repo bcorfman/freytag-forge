@@ -8,6 +8,7 @@ from storygame.runtime.candidate_matcher import ActionEvidenceCandidate, uniquel
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.item_facts import ItemFactsProvider
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
@@ -51,11 +52,11 @@ def _engine(state: RuntimeState, knowledge_id: str) -> RuntimeEngine:
 
 def _candidate_ids(engine: RuntimeEngine, command: str) -> set[str]:
     engine._activate_pacing()  # noqa: SLF001 - project the same active routes as a turn.
-    return {candidate.id for candidate in engine.projector.project(engine.state, "player", command).candidates}
+    return {candidate.id for candidate in engine.projector.project(engine.state, PLAYER_AUDIENCE, command).candidates}
 
 
 def _matched_id(engine: RuntimeEngine, command: str) -> str | None:
-    candidates = engine.projector.project(engine.state, "player", command).candidates
+    candidates = engine.projector.project(engine.state, PLAYER_AUDIENCE, command).candidates
     evidence = tuple(
         ActionEvidenceCandidate(id=candidate.id, required_groups=candidate.action_evidence) for candidate in candidates
     )

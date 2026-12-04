@@ -10,6 +10,7 @@ from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply
 from storygame.runtime.draft_request import build_draft_payload
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
@@ -189,7 +190,7 @@ def test_parser_rejects_non_string_made_from_entries():
 def test_request_lists_made_from():
     state = state_for()
     payload = build_draft_payload(
-        state, command="Look around.", projection=KnowledgeProjector().project(state, "player", "")
+        state, command="Look around.", projection=KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     )
 
     additions = payload["reply_format"]["additions"]
