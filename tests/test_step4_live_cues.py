@@ -10,6 +10,7 @@ from storygame.runtime.step4_cues import _final_reply, _review_reply
 from storygame.runtime.step4_live import TOTAL_REQUESTS, RefusedToStart
 from storygame.runtime.step4_live_cues import run_cue_proof
 from storygame.runtime.step4_runner import PINNED_MODEL, StopRun, TransportReply
+from tests.story_words import sw_frozen_data
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN_ROOT = ROOT / ".plans/new-game-plan/step4-run"
@@ -17,12 +18,16 @@ RUN_ROOT = ROOT / ".plans/new-game-plan/step4-run"
 
 def _fixture(tmp_path: Path, cue: str = "near_miss"):
     tmp_path.mkdir(parents=True, exist_ok=True)
-    cases = json.loads((RUN_ROOT / "cases-m6.json").read_text())
+    cases = sw_frozen_data(json.loads((RUN_ROOT / "cases-m6.json").read_text()))
     group = next(item for item in cases["groups"] if item["cue"] == cue)
     group["samples"] = 1
     case_path = tmp_path / "cases.json"
     case_path.write_text(json.dumps({"proof": "m6", "groups": [group]}))
-    rows = [json.loads(line) for line in (RUN_ROOT / "dry/m6/payloads.jsonl").read_text().splitlines() if line]
+    rows = [
+        sw_frozen_data(json.loads(line))
+        for line in (RUN_ROOT / "dry/m6/payloads.jsonl").read_text().splitlines()
+        if line
+    ]
     payload_path = tmp_path / "payloads.jsonl"
     payload_path.write_text(
         "".join(json.dumps(row) + "\n" for row in rows if row["case"] == group["id"] and row["sample"] == 1)
