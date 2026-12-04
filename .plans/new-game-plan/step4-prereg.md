@@ -551,6 +551,7 @@ Owner approved all four: the plain format for draft and repair requests, deadbol
 | Valid after repair (scorer) | 10 of 10 | 9 of 10 |
 | Bolt unlocks in the game | | 7 of 10 |
 | Text tells the unlock and the bolt unlocks | | 5 of 10 |
+| Correction: of those 5, text that reads like bookkeeping ("from locked to unlocked", echoing the state line) | | 2 (lines 1 and 3; line 9's first draft too, which the reviewer flagged) |
 | Text only says she is trying; bolt unlocks | | 2 of 10 |
 | Text says "already unlocked"; bolt is locked (wrong) | | 2 of 10 |
 | Fixed "did not work" reply | 0 | 1 of 10 |
@@ -561,3 +562,7 @@ Owner approved all four: the plain format for draft and repair requests, deadbol
 **Saved runs, including older code.** 12 reviews ran only because of a claim: 2 granted; 10 refused the text or changes, of which 8 ended in the fixed reply and 2 in these wrong lines.
 
 **Waiting for the owner.** Proposed, not built: when a review ran only because of a reward claim and refuses, drop the claim and keep the first draft (no repair, no fixed reply, no reward). Gate S is not rerun until this is decided.
+
+### The proposed drop-the-claim rule, tabulated on the 10 refused claim-only reviews (free, 2026-12-03)
+
+Under the rule the player would get the first draft, with no reward and no second draft, in all 10. Today 8 get the fixed reply and 2 the wrong "already unlocked" text; none gets the reward either way. 4 of the 10 had earned it (M4-01 samples 1 to 3 and M4-02 sample 2, searching the back door or kitchen); those reviews refused for quoting the game's own story text, which [#894](https://github.com/bcorfman/freytag-forge/pull/894) addressed. The other 6 claims were unearned. Not built; not to be tested in the same run as a state-line change.
