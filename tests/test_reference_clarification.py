@@ -7,6 +7,7 @@ from storygame.runtime.contracts import GameBreakWarning, ResolvedTurnProposal
 from storygame.runtime.engine import ClarificationTurn, RuntimeEngine, StoryCompleteTurn
 from storygame.runtime.state import RuntimeState, RuntimeStateError
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -42,7 +43,7 @@ def test_answer_splices_only_the_ambiguous_noun() -> None:
     state = _state("2B")
     calls: list[str] = []
     engine = RuntimeEngine(state, _provider(calls))
-    command = "Read the card and the terminal."
+    command = f"Read the {sw('$key_evidence.noun').split()[-1]} and the terminal."
 
     question = engine.turn(command)
     result = engine.turn("medical", clarifies=command, clarification_round=0)
@@ -50,11 +51,11 @@ def test_answer_splices_only_the_ambiguous_noun() -> None:
     assert isinstance(question, ClarificationTurn)
     assert question.clarification.noun == "terminal"
     assert result.narration == "The scene continues."
-    assert calls == ["Read the card and the medical terminal."]
+    assert calls == [f"Read the {sw('$key_evidence.noun').split()[-1]} and the medical terminal."]
     assert engine.last_reference_resolution is not None
     assert engine.last_reference_resolution.resolutions == (
         ("terminal", "medical_terminal"),
-        ("card", "key_evidence"),
+        (sw("$key_evidence.noun").split()[-1], "key_evidence"),
     )
 
 

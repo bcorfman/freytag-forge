@@ -13,6 +13,7 @@ from storygame.runtime.narration_safety import NarrationSafetyValidator
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -44,7 +45,7 @@ def test_1a_narration_cannot_name_unread_memory_card() -> None:
         NarrationSafetyValidator().validate(
             state,
             candidate_state,
-            _proposal("The memory card lies on the floor."),
+            _proposal(sw("The $key_evidence.noun lies on the floor.")),
             KnowledgeProjector(),
             "Search the kitchen.",
         )
