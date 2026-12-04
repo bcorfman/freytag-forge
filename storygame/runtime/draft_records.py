@@ -235,21 +235,38 @@ def fixed_refusal_fields(state: RuntimeState, reply: DraftReply, candidates: set
 
 
 def fixed_told_ids(state: RuntimeState, parsed: dict, refusals) -> frozenset[str]:
-    if not any((item.get("code") if isinstance(item, dict) else item.code) == "fixed_in_place" for item in refusals):
-        return frozenset()
     attempt = parsed.get("attempt", {})
-    names = attempt.get("relocates", []) if isinstance(attempt, dict) else []
+    relocates = attempt.get("relocates", []) if isinstance(attempt, dict) else []
     changes = parsed.get("changes", [])
-    if isinstance(changes, list):
-        names.extend(
-            change.get("thing")
-            for change in changes
-            if isinstance(change, dict) and change.get("op") == "move" and isinstance(change.get("thing"), str)
-        )
-    fixed = fixed_ids(state)
     ids = set()
-    for name in names:
-        binding = bind_name(state, name)
-        if binding.status == "bound" and binding.entity_id in fixed:
-            ids.add(binding.entity_id)
+    for refusal_item in refusals:
+        refusal_code = refusal_item.get("code") if isinstance(refusal_item, dict) else refusal_item.code
+        if refusal_code != "fixed_in_place":
+            continue
+        fields = refusal_item.get("fields", []) if isinstance(refusal_item, dict) else refusal_item.fields
+        for field in fields:
+            parts = field.split(".")
+            if parts[:2] == ["attempt", "relocates"] and len(parts) == 3:
+                collection, index_text = "relocates", parts[2]
+            elif parts[:1] == ["changes"] and len(parts) == 2:
+                collection, index_text = "changes", parts[1]
+            else:
+                continue
+            try:
+                index = int(index_text)
+            except ValueError:
+                continue
+            if index < 0:
+                continue
+            if collection == "relocates" and index < len(relocates):
+                name = relocates[index]
+            elif collection == "changes" and index < len(changes):
+                change = changes[index]
+                name = change.get("thing") if isinstance(change, dict) else None
+            else:
+                continue
+            if isinstance(name, str):
+                binding = bind_name(state, name)
+                if binding.status == "bound":
+                    ids.add(binding.entity_id)
     return frozenset(ids)

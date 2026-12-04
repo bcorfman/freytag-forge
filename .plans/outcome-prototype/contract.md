@@ -278,7 +278,7 @@ record and in every denominator.
 The record is a superset of what `storygame/runtime/outcome_contract.classify_run` reads, including `text`,
 `ending_latched` and `matched_candidate`. The classifier treats a repeated turn number as bad data, so it
 is given its own view of the records: counted pieces, warnings and piece failures (marked `rejected`),
-numbered 1, 2, 3 in order. Pieces stopped by clarification, the fixed reply, an infrastructure failure
+numbered 1, 2, 3 in order. Pieces stopped by clarification, the fixed reply, an infrastructure failure (fixed reply: superseded by the [2026-12-04 ruling](#fixed-things-ruling-2026-12-04))
 or a rejected composed line are left out of that view, as is every piece of a line that was restored
 whole (`line_restored`). They stay in the record and in every
 denominator of the evaluation.
@@ -290,7 +290,7 @@ the command splitter, `explain_reveal`, dependency and effect validation, the pe
 handoff steps, authored delivery, narration safety and save/restore. It **never calls**
 `resolve_references`, `reference_binding`, `recent_cue`, `match_traversal_command`, the standing,
 boarding, taking, seating and fixed-refusal command-matching steps, `item_facts` capture, or lexical or
-model reveal matching. The fixed reply **text** is reused; the check that triggers it is new. No code or
+model reveal matching. The fixed reply **text** is reused; the check that triggers it is new. No code or (fixed reply: superseded by the [2026-12-04 ruling](#fixed-things-ruling-2026-12-04))
 prompt line may name a player verb or a story word to decide an outcome. Narration safety is reused as
 it is; no new word or pattern gate is added.
 
@@ -328,7 +328,7 @@ destination, and the box would open unrecorded.
 |---|---|
 | Invariant | No accepted change opens or closes anything that the record does not list as a change |
 | What must be open | The closed containers `containers_to_open` returns for the thing and for the destination, plus the destination itself when it is a closed openable container and the thing goes **in** it (not under it) |
-| `by` the player character | The engine opens each, outermost first, as `engine_added` `state` changes with one published line each: the protagonist's name, "opens", and the thing's name with the fixed reply's article rule, then a full stop. Reach rules are unchanged: one that is hidden or out of reach is a repair |
+| `by` the player character | The engine opens each, outermost first, as `engine_added` `state` changes with one published line each: the protagonist's name, "opens", and the thing's name with the fixed reply's article rule, then a full stop. Reach rules are unchanged: one that is hidden or out of reach is a repair (fixed reply: superseded by the [2026-12-04 ruling](#fixed-things-ruling-2026-12-04)) |
 | `by` anyone else | Repair, unless an earlier change in the same reply already opened it |
 | The actor is inside the closed container | It stays closed: no open change, no line, no repair. `World` needs a way to move without opening it; that is built with E3 |
 | `state` or `status` on the destination or source itself | No extra rule |
@@ -575,7 +575,7 @@ pass end to end: T12, T13 and T26 need the second call that E9 adds.
 | An authored beat | A pacing event with text. It fires on this piece if the first pass showed it, or it is due and can play where the player is; next piece if due then |
 | The authored nudge | A staged handoff, or the second-stage reminder. The first-stage reminder is not it: it is staged from turn 1 |
 | Resolution (no first-pressure turn) | No pressure cue until an authored beat has fired |
-| When a cue was sent | On an accepted or failed piece. Not on a clarification, a fixed reply or a restored line |
+| When a cue was sent | On an accepted or failed piece. Not on a clarification, a fixed reply or a restored line (fixed reply: superseded by the [2026-12-04 ruling](#fixed-things-ruling-2026-12-04)) |
 | Subject | Least recently used, never the last one; with only the clock, it may repeat. Present, known people with no status |
 | Names | As the player knows them: an unidentified person keeps their label |
 | Cue wording | "Make one person or the clock act now." plus "This time use [name]." or "This time use the clock." (and "What presses now: ..."). "Show the player one concrete thing here that bears on the goal." plus "That thing is [name]." |
@@ -599,7 +599,7 @@ pass end to end: T12, T13 and T26 need the second call that E9 adds.
 A wrong but eligible discovery can pass both the draft and the review. A model can leave an invention
 out of its lists; only review can notice. Prose can claim what state does not hold. The splitter keeps
 some lines whole; such a line is one command, one turn and at most one discovery. A false or missing
-`attempt.relocates` changes whether the fixed reply is free. Only Scene 1A and the lighthouse fixture
+`attempt.relocates` changes whether the fixed reply is free. Only Scene 1A and the lighthouse fixture (fixed reply: superseded by the [2026-12-04 ruling](#fixed-things-ruling-2026-12-04))
 are in scope.
 
 ## Settled
