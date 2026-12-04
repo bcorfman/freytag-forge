@@ -1,4 +1,4 @@
-"""Resolve character variables in authored story source."""
+"""Resolve catalog-backed variables in authored story source."""
 
 from __future__ import annotations
 
@@ -8,8 +8,9 @@ from typing import Any
 
 import yaml
 
-_VARIABLE = re.compile(r"\$(?P<id>[A-Za-z][A-Za-z0-9_-]*)(?P<parts>(?:\.[A-Za-z0-9_-]+)*)")
+_VARIABLE = re.compile(r"\$(?P<id>[a-z][a-z0-9_]*)(?P<parts>(?:\.[a-z0-9_]+)*)")
 _TITLE = re.compile(r"^[^\s]+\.$")
+_CASES = {"cap", "title", "lower", "upper"}
 
 
 class VariableError(ValueError):
@@ -29,60 +30,110 @@ def _name_parts(record_name: str) -> tuple[str, str]:
     return words[0], words[-1]
 
 
-def _catalog_values(catalog: Mapping[str, Any]) -> dict[str, dict[str, str]]:
-    from worldkeeper import everyday_name
-
-    characters = catalog.get("characters", {})
-    if not isinstance(characters, Mapping):
-        return {}
-    values: dict[str, dict[str, str]] = {}
-    for identifier, record in characters.items():
-        if not isinstance(record, Mapping) or not isinstance(record.get("name"), str):
-            continue
-        first, last = _name_parts(record["name"])
-        aliases = record.get("aliases", ())
-        aliases = list(aliases) if isinstance(aliases, (list, tuple)) else []
-        values[str(identifier)] = {
-            "full": record["name"],
-            "first": first,
-            "last": last,
-            "nickname": str(record["nickname"]) if isinstance(record.get("nickname"), str) else "",
-        }
-        # First aliases may use only forms independent of the everyday name.
-        for index, alias in enumerate(aliases):
-            if isinstance(alias, str):
-                values[str(identifier)][f"alias:{index}"] = _resolve_string(alias, values, first_alias=index == 0)
-        values[str(identifier)]["everyday"] = everyday_name(
-            record["name"], [values[str(identifier)].get(f"alias:{i}", "") for i in range(len(aliases))]
-        )
-    return values
+def _case(value: str, form: str) -> str:
+    return {
+        "cap": value[:1].upper() + value[1:],
+        "title": value.title(),
+        "lower": value.lower(),
+        "upper": value.upper(),
+    }.get(form, value)
 
 
-def _resolve_string(value: str, values: Mapping[str, Mapping[str, str]], *, first_alias: bool = False) -> str:
+def _resolve_string(
+    value: str,
+    values: Mapping[str, Mapping[str, str]],
+    stack: tuple[str, ...] = (),
+    *,
+    first_alias: bool = False,
+) -> str:
     def replace(match: re.Match[str]) -> str:
         identifier = match.group("id")
         variable = match.group(0)
         parts = [part for part in match.group("parts").split(".") if part]
-        case = parts[-1] if parts and parts[-1] in {"lower", "upper"} else ""
-        if case:
-            parts.pop()
-        if identifier not in values:
+        case = parts.pop() if parts and parts[-1] in _CASES else ""
+        self_form = bool(parts) and parts[0] in {"noun", "plural"}
+        if (
+            identifier not in values
+            or len(parts) > 2
+            or (identifier in stack and not (identifier == stack[-1] and self_form and len(stack) == 1))
+        ):
             raise VariableError(variable)
         if first_alias and (not parts or parts[0] not in {"full", "first", "last"} or len(parts) > 1):
             raise VariableError(variable)
-        form = parts[0] if parts else "everyday"
-        if form not in {"everyday", "full", "first", "last", "nickname"} or len(parts) > 1:
+        if parts == ["noun", "a"]:
+            noun = values[identifier].get("noun", "")
+            if not noun:
+                raise VariableError(variable)
+            result = f"{'an' if noun[:1].lower() in 'aeiou' else 'a'} {noun}"
+        elif not parts:
+            result = values[identifier].get("default", "")
+        elif len(parts) == 1 and parts[0] in values[identifier]:
+            result = values[identifier][parts[0]]
+        else:
             raise VariableError(variable)
-        result = values[identifier].get(form, "")
-        if form == "nickname" and not result:
+        if not result:
             raise VariableError(variable)
-        return result.lower() if case == "lower" else result.upper() if case == "upper" else result
+        if "$" in result:
+            result = _resolve_string(result, values, stack + (identifier,))
+        return _case(result, case)
 
     return _VARIABLE.sub(replace, value)
 
 
+def _catalog_values(catalog: Mapping[str, Any]) -> dict[str, dict[str, str]]:
+    from worldkeeper import everyday_name
+
+    values: dict[str, dict[str, str]] = {}
+    characters = catalog.get("characters", {})
+    if isinstance(characters, Mapping):
+        for identifier, record in characters.items():
+            if not isinstance(record, Mapping) or not isinstance(record.get("name"), str):
+                continue
+            first, last = _name_parts(record["name"])
+            values[str(identifier)] = {
+                "default": "",
+                "full": record["name"],
+                "first": first,
+                "last": last,
+                "nickname": str(record["nickname"]) if isinstance(record.get("nickname"), str) else "",
+            }
+            aliases = record.get("aliases", ())
+            aliases = list(aliases) if isinstance(aliases, (list, tuple)) else []
+            for index, alias in enumerate(aliases):
+                if isinstance(alias, str):
+                    values[str(identifier)][f"alias:{index}"] = _resolve_string(alias, values, first_alias=index == 0)
+            values[str(identifier)]["everyday"] = everyday_name(
+                record["name"], [values[str(identifier)].get(f"alias:{i}", "") for i in range(len(aliases))]
+            )
+            values[str(identifier)]["default"] = values[str(identifier)]["everyday"]
+
+    names = catalog.get("names", {})
+    if isinstance(names, Mapping):
+        for identifier, record in names.items():
+            if isinstance(record, Mapping) and isinstance(record.get("name"), str):
+                values[str(identifier)] = {"default": record["name"]}
+
+    items = catalog.get("items", {})
+    if isinstance(items, Mapping):
+        for identifier, record in items.items():
+            if not isinstance(record, Mapping) or not isinstance(record.get("noun"), str):
+                continue
+            noun = record["noun"]
+            plural = record.get("plural", f"{noun}s")
+            if not isinstance(plural, str):
+                continue
+            values[str(identifier)] = {"default": "", "noun": noun, "plural": plural}
+            if isinstance(record.get("name"), str):
+                values[str(identifier)]["default"] = record["name"]
+    for identifier, record in values.items():
+        for form in tuple(record):
+            if record[form] and "$" in record[form]:
+                record[form] = _resolve_string(record[form], values, (identifier,))
+    return values
+
+
 def resolve_source_files(files: dict[str, object]) -> dict[str, object]:
-    """Resolve all source string values, preserving catalog name definitions."""
+    """Resolve all source string values, preserving lexicon references."""
 
     catalog = files.get("catalog.yaml")
     values = _catalog_values(catalog if isinstance(catalog, Mapping) else {})

@@ -203,7 +203,7 @@ claims:
       - unanswered
   k_sl_1a_b_r0:
     aliases:
-    - memory card recovered
+    - $key_evidence.noun.lower recovered
     action_evidence:
     - - look
       - search
@@ -220,12 +220,12 @@ claims:
       - workstation
       - drawer's
     must_convey:
-    - - memory card
+    - - $key_evidence.noun.lower
       - card
       - $friend's card
       - the card
       - hidden card
-      - hidden memory card
+      - hidden $key_evidence.noun.lower
     - - taped
     - - beneath the KMS drawer
       - under the KMS drawer
@@ -236,18 +236,18 @@ claims:
       - $friend.first $friend.last
       - $friend.nickname
     leak_terms:
-    - memory card
-    - hidden memory card
+    - $key_evidence.noun.lower
+    - hidden $key_evidence.noun.lower
     - hidden card
     - $friend's card
     - the card
     - taped beneath the drawer
     - taped under the drawer
     - taped to the drawer
-    - memory card recovered
+    - $key_evidence.noun.lower recovered
   k_sl_1a_b_r0w:
     aliases:
-    - memory card recovered in sight of the patrol
+    - $key_evidence.noun.lower recovered in sight of the patrol
     action_evidence:
     - - look
       - search
@@ -264,12 +264,12 @@ claims:
       - workstation
       - drawer's
     must_convey:
-    - - memory card
+    - - $key_evidence.noun.lower
       - card
       - $friend's card
       - the card
       - hidden card
-      - hidden memory card
+      - hidden $key_evidence.noun.lower
     - - taped
     - - beneath the KMS drawer
       - under the KMS drawer
@@ -280,15 +280,15 @@ claims:
       - $friend.first $friend.last
       - $friend.nickname
     leak_terms:
-    - memory card
-    - hidden memory card
+    - $key_evidence.noun.lower
+    - hidden $key_evidence.noun.lower
     - hidden card
     - $friend's card
     - the card
     - taped beneath the drawer
     - taped under the drawer
     - taped to the drawer
-    - memory card recovered
+    - $key_evidence.noun.lower recovered
   k_sl_1a_f_r1:
     aliases:
     - drawer gap pointed out
@@ -347,7 +347,7 @@ claims:
     must_convey: []
   k_sl_1a_b_r1:
     aliases:
-    - continuity initiative known
+    - $federal_program.lower known
     - $friend.lower warning known
     - $friend.lower abduction suspicion
     - $friend.lower lead actionable
@@ -360,7 +360,7 @@ claims:
       - plug
       - insert
       - connect
-    - - memory card
+    - - $key_evidence.noun.lower
       - card
     - - file
       - files
@@ -370,7 +370,7 @@ claims:
       - card files
       - laptop
     must_convey:
-    - - memory card
+    - - $key_evidence.noun.lower
       - card
     - - $friend
       - $friend's
@@ -404,10 +404,10 @@ claims:
       - interrupted message
       - recording
       - message
-    - - memory card
+    - - $key_evidence.noun.lower
       - card
     must_convey:
-    - - memory card
+    - - $key_evidence.noun.lower
       - card
     - - $friend
       - $friend's
@@ -434,10 +434,10 @@ claims:
       - research files
       - fragments
     must_convey:
-    - - memory card
+    - - $key_evidence.noun.lower
       - recovered card
       - card
-      - the memory card
+      - the $key_evidence.noun.lower
       - $friend's card
       - card she is carrying
     - - research
@@ -558,13 +558,13 @@ claims:
 deliveries:
   continuity_initiative_known:
     must_convey:
-    - - $friend's memory card
+    - - $friend's $key_evidence.noun.lower
       - $friend's files
       - $friend's notes
       - $friend's card
-      - memory card
+      - $key_evidence.noun.lower
       - research files
-    - - Continuity Initiative
+    - - $federal_program
       - federal emergency program
       - Continuity program
       - federal Continuity program

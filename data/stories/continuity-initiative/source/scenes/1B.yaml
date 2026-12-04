@@ -69,7 +69,7 @@ entry_claims:
     player_visible: false
   voiceable: true
   repeatable: false
-brief: "**Setting:** $player’s neighborhood and a damaged public park in Los Angeles\n\n**Characters:**\n\n* $player.first $player.last\n* $theorist.first $theorist.last\n* Dr. $friend.first $friend.last, through recordings and evidence\n\n**Plot:** $player follows clues left by $friend and discovers that the disappearances were coordinated through disguised emergency operations.\n\n**Hidden canon:** $friend left a transit token, a handwritten number sequence and her photograph under the park bench. All three stay hidden until $player searches beneath the bench. She retrieves them together and keeps them with her. Finding them does not identify the transport route or the man in the photograph.\n\n**Established timeline:** For months $friend used this bench to meet her confidential source, $theorist. She left the cache the night before she was taken, and she put $theorist's photograph in it so that $player would know him on sight and not mistake him for the enemy. The loudspeaker on the pole by the service path has repeated one ninety-second emergency statement since the morning of the disappearances. The people who sat on the picnic blanket drank emergency water from a county distribution point, and only one of them was taken."
+brief: "**Setting:** $player’s neighborhood and a damaged public park in Los Angeles\n\n**Characters:**\n\n* $player.first $player.last\n* $theorist.first $theorist.last\n* Dr. $friend.first $friend.last, through recordings and evidence\n\n**Plot:** $player follows clues left by $friend and discovers that the disappearances were coordinated through disguised emergency operations.\n\n**Hidden canon:** $friend left $route_clue.noun.a.lower, a handwritten $coded_clue.noun.lower and her photograph under the park bench. All three stay hidden until $player searches beneath the bench. She retrieves them together and keeps them with her. Finding them does not identify the transport route or the man in the photograph.\n\n**Established timeline:** For months $friend used this bench to meet her confidential source, $theorist. She left the cache the night before she was taken, and she put $theorist's photograph in it so that $player would know him on sight and not mistake him for the enemy. The loudspeaker on the pole by the service path has repeated one ninety-second emergency statement since the morning of the disappearances. The people who sat on the picnic blanket drank emergency water from a county distribution point, and only one of them was taken."
 outline:
 - id: 1B.1
   anchor: scene-1b1--friends-dead-drop
@@ -82,7 +82,7 @@ outline:
   - emergency patrols
   - abandoned picnic and bicycle
   - loudspeaker on its pole
-  prose: "$friend’s files reference an ordinary park bench where she exchanged information with a confidential source. $player travels there while avoiding checkpoints and emergency patrols. The bench could be nothing, or it could hold the only lead $friend prepared for her. Looking the bench over shows the shadowed space beneath it, deep enough for $player to reach under.\n\n$player searches beneath the park bench and retrieves $friend's transit token, handwritten number sequence and photograph. She keeps all three with her. Comparing the token with the sequence identifies a freight route out of the city. Studying the photograph reveals that it shows the man watching her. Showing it to him gives him a reason to identify himself.\n\nThe records suggest that the mass disappearance was preceded by years of secret tests.\n\nThe park reads as a moment cut short. A bicycle stands on its kickstand where no one will ride it. A dog leash is still tied to the fence, its loop empty. On a picnic blanket two cups sit beside a thermos: one cup is tipped over, and the other is still half full. A loudspeaker on a pole near the service path repeats the same emergency statement, and at the park entrance a checkpoint barrier stands with no one at it. Nothing here is a clue yet. It shows how many people were taken from ordinary afternoons, and that someone was left sitting beside each of them."
+  prose: "$friend’s files reference an ordinary park bench where she exchanged information with a confidential source. $player travels there while avoiding checkpoints and emergency patrols. The bench could be nothing, or it could hold the only lead $friend prepared for her. Looking the bench over shows the shadowed space beneath it, deep enough for $player to reach under.\n\n$player searches beneath the park bench and retrieves $friend's $route_clue.noun.lower, handwritten $coded_clue.noun.lower and photograph. She keeps all three with her. Comparing the token with the sequence identifies a freight route out of the city. Studying the photograph reveals that it shows the man watching her. Showing it to him gives him a reason to identify himself.\n\nThe records suggest that the mass disappearance was preceded by years of secret tests.\n\nThe park reads as a moment cut short. A bicycle stands on its kickstand where no one will ride it. A dog leash is still tied to the fence, its loop empty. On a picnic blanket two cups sit beside a thermos: one cup is tipped over, and the other is still half full. A loudspeaker on a pole near the service path repeats the same emergency statement, and at the park entrance a checkpoint barrier stands with no one at it. Nothing here is a clue yet. It shows how many people were taken from ordinary afternoons, and that someone was left sitting beside each of them."
 - id: 1B.2
   anchor: scene-1b2--the-man-following-her
   title: The Man Following Her
@@ -91,9 +91,9 @@ outline:
   - abandoned service tunnels
   - emergency patrol
   - $theorist.first $theorist.last
-  - Continuity Initiative
+  - $federal_program
   - the stranger mouthing the broadcast
-  prose: "$player notices a man watching her from across the park. Believing the man works for the government, $player attempts to escape through abandoned service tunnels beneath the park. If $player speaks to him before he is identified, the man refuses to give his name and tells her to keep her voice down because patrols are nearby.\n\nWhen the loudspeaker starts its statement again, the man mouths the words a half-beat ahead of it. He stops when he sees $player watching. If she asks, he says that anyone made to repeat something long enough learns it.\n\nThe man watching $player waits near the service path. Once $player has recovered $friend's photograph, she can show it to him. She can also question him about $friend.\n\nThe man follows but saves $player when an emergency patrol corners her. He identifies himself as $theorist.first $theorist.last, the person in $friend’s photograph.\n\n$theorist says $friend contacted him because he had once worked on the Continuity Initiative."
+  prose: "$player notices a man watching her from across the park. Believing the man works for the government, $player attempts to escape through abandoned service tunnels beneath the park. If $player speaks to him before he is identified, the man refuses to give his name and tells her to keep her voice down because patrols are nearby.\n\nWhen the loudspeaker starts its statement again, the man mouths the words a half-beat ahead of it. He stops when he sees $player watching. If she asks, he says that anyone made to repeat something long enough learns it.\n\nThe man watching $player waits near the service path. Once $player has recovered $friend's photograph, she can show it to him. She can also question him about $friend.\n\nThe man follows but saves $player when an emergency patrol corners her. He identifies himself as $theorist.first $theorist.last, the person in $friend’s photograph.\n\n$theorist says $friend contacted him because he had once worked on the $federal_program."
 - id: 1B.3
   anchor: scene-1b3--theorists-warning
   title: $theorist’s Warning
@@ -275,7 +275,7 @@ reveals:
   - 1B.1
   notes:
     available_when: '- $player has not recovered the clues under the park bench.'
-    participants: "- $player.first $player.last\n- Park bench\n- Transit token\n- Handwritten number sequence\n- $friend's photograph"
+    participants: "- $player.first $player.last\n- Park bench\n- $route_clue.noun.cap\n- Handwritten $coded_clue.noun.lower\n- $friend's photograph"
     dramatic_purpose: '- Reward an underside search with the clues $friend left for $player.'
     possible_realizations: '- $player searches beneath the bench, retrieves all three clues, and keeps them with her.'
     effects: '- Sets `bench_clues_recovered`.'
@@ -285,14 +285,14 @@ reveals:
   variants:
     r1:
       realization_id: SL-1B-D-R1
-      intent: $player searches beneath the park bench and keeps the transit token, handwritten number sequence and $friend's photograph.
+      intent: $player searches beneath the park bench and keeps the $route_clue.noun.lower, handwritten $coded_clue.noun.lower and $friend's photograph.
       commits:
         bench_clues_recovered: true
       helps_exit: []
       from_outline:
       - 1B.1
       claim_id: k_sl_1b_d_r1
-      says: $player finds $friend's transit token, handwritten number sequence and photograph under the park bench and keeps them with her.
+      says: $player finds $friend's $route_clue.noun.lower, handwritten $coded_clue.noun.lower and photograph under the park bench and keeps them with her.
       entities:
       - player
       - park_bench
@@ -311,7 +311,7 @@ reveals:
         player_visible: true
       voiceable: false
       repeatable: false
-      text: $player reaches beneath the park bench. She retrieves a transit token, a handwritten number sequence and $friend's photograph. She keeps all three with her.
+      text: $player reaches beneath the park bench. She retrieves $route_clue.noun.a.lower, a handwritten $coded_clue.noun.lower and $friend's photograph. She keeps all three with her.
       earn_when: looks, searches, inspects or checks beneath the park bench
 - id: sl_1b_a
   storylet_id: SL-1B-A
@@ -332,23 +332,23 @@ reveals:
   - 1B.1
   notes:
     available_when: '- $player has recovered the three clues beneath the park bench.'
-    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last through the dead drop\n- Transit token\n- Handwritten number sequence\n- Photograph of $friend with $theorist"
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last through the dead drop\n- $route_clue.noun.cap\n- Handwritten $coded_clue.noun.lower\n- Photograph of $friend with $theorist"
     dramatic_purpose: "- Let the player decide which clue feels most important while all clues still point toward the authored transport/test history.\n- Build a quality-based investigative texture rather than a single “correct” inspection."
-    possible_realizations: "- The dates lead $player to suspect earlier tests.\n- The photograph makes the unknown man personally important.\n- The transit token and handwritten sequence can be correlated into routing information that points toward a freight/industrial destination, rather than merely suggesting physical infrastructure.\n- The number sequence remains unresolved context for later interpretation."
+    possible_realizations: "- The dates lead $player to suspect earlier tests.\n- The photograph makes the unknown man personally important.\n- The $route_clue.noun.lower and handwritten sequence can be correlated into routing information that points toward a freight/industrial destination, rather than merely suggesting physical infrastructure.\n- The $coded_clue.noun.lower remains unresolved context for later interpretation."
     effects: "- May reveal evidence of earlier secret tests.\n- May set `theorist_face_known`.\n- May make the transport route more compelling to investigate."
     completion: '- $player has identified the transport route or recognized the man in the photograph.'
     abort: '- The park situation is overtaken by the pursuit/ambush.'
-    protected_boundary: '- $theorist is not yet established as trustworthy or as a JANUS developer.'
+    protected_boundary: '- $theorist is not yet established as trustworthy or as a $secret_system.upper developer.'
   variants:
     r1:
       realization_id: SL-1B-A-R1
-      intent: Correlate the transit token with $friend’s handwritten sequence/dates so the encoded routing information points to a specific freight/industrial destination used by the removal operation.
+      intent: Correlate the $route_clue.noun.lower with $friend’s handwritten sequence/dates so the encoded routing information points to a specific freight/industrial destination used by the removal operation.
       commits:
         transport_route_identified: true
       helps_exit:
       - t_1b_1c
       claim_id: k_sl_1b_a_r1
-      says: $player matches the transit token and number sequence to a freight route leading out of the city.
+      says: $player matches the $route_clue.noun.lower and $coded_clue.noun.lower to a freight route leading out of the city.
       entities:
       - route_clue
       - coded_clue
@@ -364,8 +364,8 @@ reveals:
       repeatable: false
       when:
         bench_clues_recovered: true
-      text: $player matches the transit token and handwritten number sequence to a freight route out of the city.
-      earn_when: matches the transit token to the handwritten number sequence
+      text: $player matches the $route_clue.noun.lower and handwritten $coded_clue.noun.lower to a freight route out of the city.
+      earn_when: matches the $route_clue.noun.lower to the handwritten $coded_clue.noun.lower
     r2:
       realization_id: SL-1B-A-R2
       intent: Identify the photographed stranger as a live lead while preserving uncertainty about his allegiance.
@@ -473,7 +473,7 @@ reveals:
     effects: "- May change `trust_theorist` within an early bounded range.\n- May set `theorist_identified`.\n- May set `missing_may_be_alive`.\n- May set `transport_route_identified` when $theorist can credibly connect $friend’s transit clue to the removal operation.\n- May leave $theorist suspicious even as trust increases."
     completion: '- $player has enough reason to continue with $theorist, even if he remains distrustful.'
     abort: "- $theorist becomes unavailable through a validated destructive branch.\n- The park escape forces immediate movement into the next situation."
-    protected_boundary: '- $theorist may admit prior Continuity Initiative work, but not yet the full JANUS-development history.'
+    protected_boundary: '- $theorist may admit prior $federal_program work, but not yet the full $secret_system.upper-development history.'
   variants:
     r1:
       realization_id: SL-1B-B-R1
@@ -507,7 +507,7 @@ reveals:
       earn_when: shows, holds up, hands, asks, questions, approaches, or confronts the man, watcher, or stranger with $friend's photograph
     r2:
       realization_id: SL-1B-B-R2
-      intent: $player questions the man about $friend; $theorist admits he knew her and that the missing may still be alive, but withholds the protected JANUS role.
+      intent: $player questions the man about $friend; $theorist admits he knew her and that the missing may still be alive, but withholds the protected $secret_system.upper role.
       commits:
         theorist_identified: true
         missing_may_be_alive: true
@@ -635,7 +635,7 @@ reveals:
     effects: '- Sets `park_left_behind_read`.'
     completion: '- $player has read the abandoned park as a moment cut short.'
     abort: '- $player leaves scene 1B.'
-    protected_boundary: "- Does not reveal JANUS, $theorist's history, or JANUS Phase Two."
+    protected_boundary: "- Does not reveal $secret_system.upper, $theorist's history, or $secret_system.upper Phase Two."
   variants:
     r1:
       realization_id: SL-1B-F-R1
@@ -695,7 +695,7 @@ reveals:
     effects: '- Sets `stranger_knows_script`.'
     completion: '- $player has seen the stranger mouth the emergency statement ahead of the loudspeaker.'
     abort: '- $player leaves scene 1B.'
-    protected_boundary: "- Does not reveal JANUS, $theorist's history, or JANUS Phase Two."
+    protected_boundary: "- Does not reveal $secret_system.upper, $theorist's history, or $secret_system.upper Phase Two."
   variants:
     r1:
       realization_id: SL-1B-G-R1
@@ -754,7 +754,7 @@ reveals:
     effects: '- Sets `emergency_water_label_read`.'
     completion: '- $player has read the emergency-water label on the picnic thermos.'
     abort: '- $player leaves scene 1B.'
-    protected_boundary: "- Does not reveal JANUS, $theorist's history, or JANUS Phase Two."
+    protected_boundary: "- Does not reveal $secret_system.upper, $theorist's history, or $secret_system.upper Phase Two."
   variants:
     r1:
       realization_id: SL-1B-H-R1
