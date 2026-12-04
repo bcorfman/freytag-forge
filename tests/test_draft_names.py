@@ -110,12 +110,12 @@ def test_shared_known_names_are_ambiguous_but_unknown_and_hidden_matches_are_exc
 def test_display_label_controls_unnamed_character_binding():
     state = state_for()
     world = world_for(state.package, state.facts)
-    assert world.place("brandon", "kitchen").ok
+    assert world.place("theorist", "kitchen").ok
     assert bind_name(state, "Brandon Corfman").status == "unavailable"
-    assert bind_name(state, "a man watching Kristin").entity_id == "brandon"
-    state.facts.assert_fact(Fact(predicate="brandon_identified", subject="story", value="true"))
+    assert bind_name(state, "a man watching Kristin").entity_id == "theorist"
+    state.facts.assert_fact(Fact(predicate="theorist_identified", subject="story", value="true"))
     assert bind_name(state, "a man watching Kristin").status == "unavailable"
-    assert bind_name(state, "Brandon Corfman").entity_id == "brandon"
+    assert bind_name(state, "Brandon Corfman").entity_id == "theorist"
 
 
 def test_player_knowledge_requires_establishment_visibility_and_narration():
@@ -194,7 +194,7 @@ def test_lighthouse_story_uses_the_same_binder():
 
 def test_authored_thing_is_not_treated_as_created():
     state = state_for()
-    assert "michelle_drawer_stapler" not in known_ids(state)
+    assert "friend_drawer_stapler" not in known_ids(state)
     assert bind_name(state, "stapler") == NameBinding("unavailable")
 
 

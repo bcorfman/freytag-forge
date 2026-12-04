@@ -28,8 +28,8 @@ def prefix_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
         if selection == "k_sl_1a_b_r1":
             # 1A laptop reach: the prefix builder's scripted journey omits the truck trip.
             world = world_for(engine.state.package, engine.state.facts)
-            assert world.move("kristin", "outside_house").ok
-            assert world.move("kristin", "truck_driver_seat").ok
+            assert world.move("player", "outside_house").ok
+            assert world.move("player", "truck_driver_seat").ok
         return original_turn(engine, provider, selection)
 
     patch = pytest.MonkeyPatch()

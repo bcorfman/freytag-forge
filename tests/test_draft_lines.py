@@ -27,7 +27,7 @@ def _state(case: dict) -> RuntimeState:
     state = RuntimeState.bootstrap(load_story_package(ROOT / "data/stories" / case["story"]))
     if "K3X" in case["setup"]:
         for predicate, subject in (
-            ("michelle_warning_known", "michelle"),
+            ("friend_warning_known", "friend"),
             ("memory_card_recovered", "memory_card"),
         ):
             state.facts.assert_fact(Fact(predicate=predicate, subject=subject, value="true"))
@@ -35,7 +35,7 @@ def _state(case: dict) -> RuntimeState:
             state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject=subject, value="true"))
         world = world_for(state.package, state.facts)
         protagonist = state.package.world.protagonist_id
-        world.set_status("michelle_phone", "destroyed")
+        world.set_status("friend_phone", "destroyed")
         world.reveal("memory_card")
         world.move("memory_card", protagonist, by=protagonist)
     return state

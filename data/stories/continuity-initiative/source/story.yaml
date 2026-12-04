@@ -1,7 +1,7 @@
 schema: 1
 story: continuity_initiative
 genre: Adventure / Conspiracy Thriller
-protagonist: kristin
+protagonist: player
 budget_seconds: 7200
 scenes:
 - 1A
@@ -14,11 +14,11 @@ scenes:
 - 3B
 - 3C
 principal_characters:
-- kristin
-- michelle
-- brandon
-- charles
-- rebecca
+- player
+- friend
+- theorist
+- antagonist
+- executive
 - senior_official
 - patrol_officer
 retired_ids: {}

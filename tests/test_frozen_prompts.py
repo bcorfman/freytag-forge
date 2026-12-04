@@ -43,7 +43,7 @@ def test_capture_is_deterministic_and_replays_the_requested_prefix(monkeypatch, 
     assert _a_r1_statement() in endpoints[4]["wire_payload"]["user"]
     assert "medical level" in endpoints[5]["wire_payload"]["user"].casefold()
     assert "memory, compliance, and resistance experiments" in endpoints[5]["wire_payload"]["user"]
-    assert {"michelle_reached", "wrist_tags_read", "radio_loop_known"} <= set(endpoints[4]["committed_after_prefix"])
+    assert {"friend_reached", "wrist_tags_read", "radio_loop_known"} <= set(endpoints[4]["committed_after_prefix"])
     assert "behavioral_experiments_known" in set(endpoints[5]["committed_after_prefix"])
 
 

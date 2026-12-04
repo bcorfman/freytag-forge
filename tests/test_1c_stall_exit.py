@@ -103,7 +103,7 @@ def test_staller_gets_miss_nudge_withdrawal_and_clean_no_advantage_handoff() -> 
         "processing_numbers_copied",
         "service_level_access_known",
         "evidence_gap_processing_numbers",
-        "trust_brandon",
+        "trust_theorist",
         "terminal_sweep_closing",
         "facility_proof",
         "captives_confirmed_alive",

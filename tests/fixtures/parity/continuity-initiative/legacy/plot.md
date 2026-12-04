@@ -85,35 +85,35 @@ The story is built for a maximum of 122 accepted player turns. A scene should no
 ## Scene 1A — Michelle’s Disappearance
 ---
 scene_id: 1A
-location_id: mcgehee_home
+location_id: friend_home
 scripted_opening: true
 freytag_phase: exposition
 objective: Find evidence of Michelle's disappearance
-participant_ids: [kristin, michelle, patrol_officer, walt_pruitt]
-item_ids: [memory_card, michelle_phone, kristin_laptop, michelle_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, kristin_truck, michelle_workstation, back_door, house_gate, michelle_tea_mug, michelle_reading_glasses, manuscript_pages, kitchen_calendar, lake_photograph, back_door_splinters, back_door_deadbolt, truck_radio]
+participant_ids: [player, friend, patrol_officer, neighbor]
+item_ids: [memory_card, friend_phone, player_laptop, friend_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, player_truck, friend_workstation, back_door, house_gate, friend_tea_mug, friend_reading_glasses, manuscript_pages, kitchen_calendar, lake_photograph, back_door_splinters, back_door_deadbolt, truck_radio]
 character_placements:
-  kristin: {parent: kitchen}
-  walt_pruitt: {parent: outside_house, text: "the elderly neighbor from next door, at the fence between the yards"}
+  player: {parent: kitchen}
+  neighbor: {parent: outside_house, text: "the elderly neighbor from next door, at the fence between the yards"}
 item_placements:
-  memory_card: {parent: michelle_drawer, under: true}
-  michelle_phone: {parent: kitchen, text: on the kitchen floor}
-  kristin_laptop: {parent: truck_passenger_seat, text: on the passenger seat of Kristin's truck}
-  truck_driver_seat: {parent: kristin_truck}
-  truck_passenger_seat: {parent: kristin_truck}
-  kristin_truck: {parent: outside_house}
-  michelle_workstation: {parent: kitchen, text: across the kitchen from the back door}
+  memory_card: {parent: friend_drawer, under: true}
+  friend_phone: {parent: kitchen, text: on the kitchen floor}
+  player_laptop: {parent: truck_passenger_seat, text: on the passenger seat of Kristin's truck}
+  truck_driver_seat: {parent: player_truck}
+  truck_passenger_seat: {parent: player_truck}
+  player_truck: {parent: outside_house}
+  friend_workstation: {parent: kitchen, text: across the kitchen from the back door}
   back_door: {parent: kitchen}
   house_gate: {parent: outside_house, text: at the front of the house}
-  michelle_drawer: {parent: michelle_workstation, part_of: true, text: in Michelle's workstation}
+  friend_drawer: {parent: friend_workstation, part_of: true, text: in Michelle's workstation}
   workstation_chair: {parent: kitchen, text: at Michelle's workstation}
-  michelle_tea_mug: {parent: michelle_workstation, text: on Michelle's workstation}
-  michelle_reading_glasses: {parent: michelle_workstation, text: folded on her manuscript pages}
-  manuscript_pages: {parent: michelle_workstation, text: marked in red pen}
+  friend_tea_mug: {parent: friend_workstation, text: on Michelle's workstation}
+  friend_reading_glasses: {parent: friend_workstation, text: folded on her manuscript pages}
+  manuscript_pages: {parent: friend_workstation, text: marked in red pen}
   kitchen_calendar: {parent: kitchen, text: a paper calendar hanging on the wall by the refrigerator}
   lake_photograph: {parent: kitchen, text: "held to the refrigerator by a pear-shaped magnet, showing Kristin and Michelle at a lake"}
   back_door_splinters: {parent: kitchen, text: around the back door frame}
   back_door_deadbolt: {parent: kitchen, text: on the back door}
-  truck_radio: {parent: kristin_truck}
+  truck_radio: {parent: player_truck}
 setting_facts:
 - Sirens carry from the next street.
 - A dog barks behind the empty house next door.
@@ -210,10 +210,10 @@ scene_id: 1B
 location_id: los_angeles_park
 freytag_phase: rising_action
 objective: Follow Michelles lead and survive the park
-participant_ids: [kristin, brandon, michelle]
+participant_ids: [player, theorist, friend]
 character_placements:
-  brandon: {parent: los_angeles_park, text: watching Kristin in the park}
-item_ids: [memory_card, transit_card, number_sequence, michelle_photograph, park_bench, service_gate, storm_drain, kristin_truck, park_bicycle, picnic_blanket, picnic_thermos, picnic_cups, park_fence, dog_leash, park_loudspeaker, checkpoint_barrier, gate_keypad]
+  theorist: {parent: los_angeles_park, text: watching Kristin in the park}
+item_ids: [memory_card, transit_card, number_sequence, friend_photograph, park_bench, service_gate, storm_drain, player_truck, park_bicycle, picnic_blanket, picnic_thermos, picnic_cups, park_fence, dog_leash, park_loudspeaker, checkpoint_barrier, gate_keypad]
 item_placements:
   park_bench: {parent: los_angeles_park}
   park_bicycle: {parent: los_angeles_park, text: on its kickstand beside the path}
@@ -229,8 +229,8 @@ item_placements:
   storm_drain: {parent: los_angeles_park}
   transit_card: {parent: park_bench, under: true}
   number_sequence: {parent: park_bench, under: true}
-  michelle_photograph: {parent: park_bench, under: true}
-  kristin_truck: {parent: los_angeles_park}
+  friend_photograph: {parent: park_bench, under: true}
+  player_truck: {parent: los_angeles_park}
 setting_facts:
 - Dry leaves skitter across the empty paths.
 entry_text: "The park was quieter than the streets around it. The clues led Kristin to an ordinary bench near the service path. She crossed the damaged grounds, kept clear of the checkpoints, and knelt beside the bench.\n\n"
@@ -313,13 +313,13 @@ scene_id: 1C
 location_id: freight_terminal
 freytag_phase: rising_action
 objective: Observe the transfer and choose what to secure
-participant_ids: [kristin, brandon, michelle]
-companions: [brandon]
-item_ids: [transit_card, kristin_truck, service_entrance, prisoner_number_record, tire_tracks, air_vents, water_pallets, identification_numbers, overhead_speaker]
+participant_ids: [player, theorist, friend]
+companions: [theorist]
+item_ids: [transit_card, player_truck, service_entrance, prisoner_number_record, tire_tracks, air_vents, water_pallets, identification_numbers, overhead_speaker]
 character_placements:
   captives: {parent: processing_line, text: moving through the processing line below}
 item_placements:
-  kristin_truck: {parent: freight_terminal}
+  player_truck: {parent: freight_terminal}
   service_entrance: {parent: freight_terminal}
   prisoner_number_record: {parent: processing_line}
   tire_tracks: {parent: loading_docks, text: crossing the loading docks}
@@ -403,15 +403,15 @@ scene_id: 2A
 location_id: facility_perimeter
 freytag_phase: rising_action
 objective: Get inside by proving the cooling system is failing
-participant_ids: [kristin, brandon, shift_supervisor]
-companions: [brandon]
+participant_ids: [player, theorist, shift_supervisor]
+companions: [theorist]
 item_ids: [transit_card, hideout_servers, inspection_console, facility_gate, cooling_manifold, cooling_service_archive_panel, inspector_badges, alarm_log, return_line, security_camera]
 item_placements:
-  hideout_servers: {parent: brandon_hideout}
+  hideout_servers: {parent: theorist_hideout}
   inspection_console: {parent: infrastructure_corridors}
   facility_gate: {parent: facility_perimeter, text: at the facility perimeter}
   cooling_manifold: {parent: facility_perimeter, text: just inside the facility gate}
-  inspector_badges: {parent: kristin, text: clipped to the front of each jacket}
+  inspector_badges: {parent: player, text: clipped to the front of each jacket}
   alarm_log: {parent: facility_perimeter, text: on the tablet the supervisor carries}
   return_line: {parent: facility_perimeter, text: carrying water back from the corridors into the cooling manifold}
   security_camera: {parent: facility_perimeter, text: on a pole above the cooling manifold with its lens turned toward the gate}
@@ -427,8 +427,8 @@ setting_facts:
 - The cooling-service archive panel has no screen.
 - Using the cooling-service archive panel requires no further credentials.
 character_placements:
-  kristin: {parent: facility_perimeter}
-  brandon: {parent: facility_perimeter}
+  player: {parent: facility_perimeter}
+  theorist: {parent: facility_perimeter}
   shift_supervisor: {parent: facility_perimeter, text: walking out from the facility gate with a tablet and the work order}
 entry_text: "One night in Brandon's hideout had turned years of leaked Continuity Initiative documents into two inspector badges and a work order for a cooling-water fault. Now the badges had to work. Kristin and Brandon stood at the facility gate while a shift supervisor walked out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he said. \"If there is a fault, show me. The cooling manifold is just inside the gate. Put your hands on the lines, read the gauge, trace the vent, and tell me exactly what is failing.\" Brandon murmured, \"This is your field, Kristin. Be precise.\"\n\n"
 entry_variants:
@@ -507,8 +507,8 @@ scene_id: 2B
 location_id: janus_archive
 freytag_phase: rising_action
 objective: Find the truth in the archive before the audit finds them
-participant_ids: [kristin, brandon, michelle, shift_supervisor]
-companions: [brandon]
+participant_ids: [player, theorist, friend, shift_supervisor]
+companions: [theorist]
 item_ids: [archive_terminals, medical_terminal, cooling_service_archive_panel, build_record, transfer_queue]
 item_placements:
   archive_terminals: {parent: janus_archive}
@@ -615,18 +615,18 @@ scene_id: 2C
 location_id: purge_chamber
 freytag_phase: crisis
 objective: Get free of Rebecca and commit to a move before the purge
-participant_ids: [kristin, brandon, michelle, rebecca]
-companions: [brandon]
+participant_ids: [player, theorist, friend, executive]
+companions: [theorist]
 item_ids: [copied_janus_files, broadcast_uplink, transfer_carts, corridor_camera, monitor_light, cart_tags]
 item_placements:
-  copied_janus_files: {parent: kristin}
+  copied_janus_files: {parent: player}
   broadcast_uplink: {parent: purge_chamber, text: at the end of the command corridor}
   transfer_carts: {parent: purge_chamber, text: at the other end of the command corridor}
   corridor_camera: {parent: purge_chamber, text: "over the guards at the near end of the command corridor, its lens held on Brandon"}
   monitor_light: {parent: purge_chamber, text: burning steady amber beside the one outbound channel on the broadcast uplink}
   cart_tags: {parent: purge_chamber, text: on the rails of the transfer carts}
 character_placements:
-  rebecca: {parent: purge_chamber, text: standing between her guards in the command corridor}
+  executive: {parent: purge_chamber, text: standing between her guards in the command corridor}
   corridor_guards: {parent: purge_chamber, text: holding both ends of the command corridor}
 entry_text: "Guards closed the command corridor at both ends. Then a woman in an executive's suit walked between them, unhurried, a tablet under her arm. She looked at Brandon first. \"I wondered when you'd come back,\" said Rebecca Jenkins. \"Charles means to kill everyone below us, my people too. Help me remove him, Brandon, and I will give you Michelle.\" Kristin still carried the copied JANUS files.\n\n"
 transition_ids: [t_2c_3a]
@@ -721,11 +721,11 @@ scene_id: 3A
 location_id: detention_level
 freytag_phase: crisis
 objective: Join the uprising
-participant_ids: [kristin, michelle, brandon, senior_official, rebecca]
-companions: [brandon]
+participant_ids: [player, friend, theorist, senior_official, executive]
+companions: [theorist]
 item_ids: [copied_janus_files, override_codes, stolen_radio, gate_status_panel, emergency_surface_gates, wrist_tags, checkpoint_reader]
 item_placements:
-  copied_janus_files: {parent: kristin}
+  copied_janus_files: {parent: player}
   override_codes: {parent: senior_official}
   stolen_radio: {parent: detention_level, text: "tuned to the facility's own message, played on repeat"}
   gate_status_panel: {parent: detention_level}
@@ -735,7 +735,7 @@ item_placements:
 character_placements:
   captives: {parent: detention_level}
   senior_official: {parent: captives}
-  michelle: {parent: detention_level, text: beside the captives}
+  friend: {parent: detention_level, text: beside the captives}
 entry_text: "A partly unsecured detention sector opened onto rows of captives. Secret messages crackled through stolen radios, and the prisoners moved with a discipline no captor had taught them - someone inside had been organizing this long before rescue arrived.\n\n"
 entry_variants:
 - requires: [committed_to_rescue]
@@ -826,20 +826,20 @@ scene_id: 3B
 location_id: broadcast_relay
 freytag_phase: climax
 objective: Reach the broadcast controls
-participant_ids: [kristin, michelle, brandon, rebecca, charles]
-companions: [brandon, michelle]
-item_ids: [copied_janus_files, rebecca_desk, inspection_console, emergency_surface_gates]
+participant_ids: [player, friend, theorist, executive, antagonist]
+companions: [theorist, friend]
+item_ids: [copied_janus_files, executive_desk, inspection_console, emergency_surface_gates]
 item_placements:
-  copied_janus_files: {parent: kristin}
-  rebecca_desk: {parent: executive_office}
+  copied_janus_files: {parent: player}
+  executive_desk: {parent: executive_office}
   inspection_console: {parent: infrastructure_corridors}
   emergency_surface_gates: {parent: facility_escape}
 character_placements:
-  kristin: {parent: security_corridors}
-  rebecca: {parent: executive_office}
+  player: {parent: security_corridors}
+  executive: {parent: executive_office}
 entry_text: "Alarms layered over alarms as the facility fought to predict its attackers. Water-pressure warnings flashed on the inspection console while doors opened and closed in empty service corridors that JANUS watched move by move.\n\n"
 entry_variants:
-- requires: [brandon_name_erased]
+- requires: [theorist_name_erased]
   text: "Brandon had deleted his name from the build record in the archive. Now only his own word could show what he had built, and he knew it."
 - requires: [evidence_not_transmitted]
   text: "The evidence had never been sent. It was still with Kristin, and the broadcast was the first chance to get it out."
@@ -916,20 +916,20 @@ scene_id: 3C
 location_id: facility_escape
 freytag_phase: resolution
 objective: Expose the network and escape
-participant_ids: [kristin, michelle, rebecca, brandon]
-companions: [michelle]
+participant_ids: [player, friend, executive, theorist]
+companions: [friend]
 item_ids: [copied_janus_files, portable_archive, drainage_pump_controls, emergency_surface_gates, emergency_speakers, watertight_barrier]
 item_placements:
-  copied_janus_files: {parent: kristin}
-  portable_archive: {parent: rebecca, text: with Rebecca in her hands}
+  copied_janus_files: {parent: player}
+  portable_archive: {parent: executive, text: with Rebecca in her hands}
   drainage_pump_controls: {parent: maintenance_network}
   emergency_surface_gates: {parent: facility_escape}
   emergency_speakers: {parent: maintenance_network}
   watertight_barrier: {parent: maintenance_network}
 character_placements:
-  kristin: {parent: broadcast_chamber}
-  rebecca: {parent: executive_office}
-  brandon: {parent: broadcast_relay}
+  player: {parent: broadcast_chamber}
+  executive: {parent: executive_office}
+  theorist: {parent: broadcast_relay}
   captives: {parent: maintenance_network}
 entry_text: "The broadcast chamber lights are steady. Brandon's relay is open. Michelle's evidence package is ready to send. Water is entering the outer access level.\n\n"
 transition_ids: []

@@ -53,7 +53,7 @@ def _discovered_state(monkeypatch: pytest.MonkeyPatch) -> tuple[RuntimeState, li
         "parent": world.parent("memory_card"),
         "relation": world.relation("memory_card"),
         "visible": world.is_visible("memory_card"),
-    } == {"hidden": True, "parent": "michelle_drawer", "relation": "under", "visible": False}
+    } == {"hidden": True, "parent": "friend_drawer", "relation": "under", "visible": False}
 
     result = RuntimeEngine(
         state,
@@ -80,7 +80,7 @@ def test_discovery_removes_hidden_fact_and_carries_card(monkeypatch: pytest.Monk
 
     assert _card_facts(state) == (
         ("memory_card_recovered", "story", None, "true"),
-        ("wk_parent", "memory_card", None, "kristin"),
+        ("wk_parent", "memory_card", None, "player"),
         ("wk_place_text", "memory_card", None, "with Kristin"),
         ("wk_relation", "memory_card", None, "carried_by"),
     )
@@ -92,9 +92,9 @@ def test_discovery_removes_hidden_fact_and_carries_card(monkeypatch: pytest.Monk
         "visible": world.is_visible("memory_card"),
     } == {
         "hidden": False,
-        "parent": "kristin",
+        "parent": "player",
         "relation": "carried_by",
-        "holder": "kristin",
+        "holder": "player",
         "visible": True,
     }
     assert len(requests) == 1
@@ -121,7 +121,7 @@ def test_item_facts_move_card_without_rehiding(monkeypatch: pytest.MonkeyPatch) 
     assert take_issues == []
     assert taken[CARD_NAME]["place"] == "Kristin"
     assert (world.parent("memory_card"), world.relation("memory_card"), world.is_hidden("memory_card")) == (
-        "kristin",
+        "player",
         "carried_by",
         False,
     )
@@ -180,7 +180,7 @@ def test_authored_place_operation_cannot_restore_discovery_hidden_fact(monkeypat
     state, _requests = _discovered_state(monkeypatch)
     world = world_for(PACKAGE, state.facts)
 
-    result = world.place("memory_card", "michelle_drawer", under=True)
+    result = world.place("memory_card", "friend_drawer", under=True)
 
     assert result.ok
     assert not world.is_hidden("memory_card")
@@ -196,7 +196,7 @@ def test_1b_narrator_request_omits_carried_card_and_npc_card_knowledge(
     state.phase = next(scene.metadata.freytag_phase for scene in PACKAGE.scenes if scene.metadata.scene_id == "1B")
     apply_scene_placements(PACKAGE, state.facts, "1B")
     world = world_for(PACKAGE, state.facts)
-    assert world.parent("memory_card") == "kristin"
+    assert world.parent("memory_card") == "player"
     assert world.is_visible("memory_card")
 
     provider = ItemFactsProvider(
@@ -210,7 +210,7 @@ def test_1b_narrator_request_omits_carried_card_and_npc_card_knowledge(
     )
     assembled = provider.assemble_turn_prompt("Talk to Brandon.")
     speaker_context = assembled["context"]["knowledge_context"]["speakers"]
-    assert speaker_context["brandon"] == {"sayable_knowledge": []}
+    assert speaker_context["theorist"] == {"sayable_knowledge": []}
     assert CARD_NAME.casefold() not in json.dumps(speaker_context).casefold()
 
     provider("Talk to Brandon.")

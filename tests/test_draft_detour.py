@@ -19,7 +19,7 @@ ROOT = Path(__file__).parents[1]
 def state() -> RuntimeState:
     result = RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
     world = world_for(result.package, result.facts)
-    assert world.set_status("michelle_phone", "destroyed").ok
+    assert world.set_status("friend_phone", "destroyed").ok
     assert world.set_status("memory_card", "destroyed").ok
     result.facts.assert_fact(Fact(predicate="off_route", subject="story", value="true"))
     return result
@@ -116,7 +116,7 @@ def test_a_missing_detour_never_repairs(detour):
 
 def test_a_warned_offer_is_dropped():
     current = state()
-    assert world_for(current.package, current.facts).move("michelle", "kitchen", by="kristin").ok
+    assert world_for(current.package, current.facts).move("friend", "kitchen", by="player").ok
     model = FakeModel(
         [
             {
@@ -142,7 +142,7 @@ def test_a_warned_offer_is_dropped():
 
 def test_badly_formed_warned_offer_is_held_as_refused():
     current = state()
-    assert world_for(current.package, current.facts).move("michelle", "kitchen", by="kristin").ok
+    assert world_for(current.package, current.facts).move("friend", "kitchen", by="player").ok
     model = FakeModel(
         [
             {
@@ -166,7 +166,7 @@ def test_badly_formed_warned_offer_is_held_as_refused():
 
 def test_leaving_the_route_is_said_once():
     current = state()
-    assert world_for(current.package, current.facts).move("michelle", "kitchen", by="kristin").ok
+    assert world_for(current.package, current.facts).move("friend", "kitchen", by="player").ok
     first = FakeModel(
         [
             {

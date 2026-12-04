@@ -127,13 +127,13 @@ def test_enforcement_preview_drops_stale_requirement_but_keeps_unrelated_move_re
     moved_provider(command)
 
     def move_pre_existing_item(*_args, **_kwargs):
-        assert moved_provider._world().move("kristin_laptop", "kitchen").ok
-        moved_provider._changed_last_turn.add("kristin_laptop")
+        assert moved_provider._world().move("player_laptop", "kitchen").ok
+        moved_provider._changed_last_turn.add("player_laptop")
         return None, []
 
     monkeypatch.setattr(moved_provider, "apply_item_facts", move_pre_existing_item)
     candidate = copy.deepcopy(moved_state)
-    assert world_for(candidate.package, candidate.facts).move("kristin", "kitchen").ok
+    assert world_for(candidate.package, candidate.facts).move("player", "kitchen").ok
 
     rejected = moved_capture.preview_commit(
         command,

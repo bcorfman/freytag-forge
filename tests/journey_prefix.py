@@ -111,10 +111,10 @@ def _preferred_command(preferred: tuple[str, ...], picked: list[str] | tuple[str
 
 def _move_to_truck(state: RuntimeState) -> None:
     world = world_for(PLAYED, state.facts)
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player", "truck_driver_seat").ok
     apply_world_effects(PLAYED, state.facts)
-    assert world_for(PLAYED, state.facts).parent("kristin") == "truck_driver_seat"
+    assert world_for(PLAYED, state.facts).parent("player") == "truck_driver_seat"
 
 
 def _fact_true(state: RuntimeState, predicate: str) -> bool:
@@ -236,7 +236,7 @@ def run(preferred: tuple[str, ...] = ()) -> JourneyRun:
     for index, checkpoint in enumerate(default.checkpoints):
         state.restore_snapshot(checkpoint.snapshot)
         needs_b_truck = "k_sl_1a_b_r1" in preferred and "k_sl_1a_b_r0" in checkpoint.picked
-        needs_k_truck = "k_sl_1a_k_r1" in preferred and _fact_true(state, "michelle_lead_actionable")
+        needs_k_truck = "k_sl_1a_k_r1" in preferred and _fact_true(state, "friend_lead_actionable")
         if (needs_b_truck or needs_k_truck) and state.current_scene_id == "1A":
             _move_to_truck(state)
         offered = _offered(engine, state, blocked, _preferred_command(preferred, checkpoint.picked))
@@ -259,7 +259,7 @@ def run(preferred: tuple[str, ...] = ()) -> JourneyRun:
     checkpoint = default.checkpoints[checkpoint_index]
     state.restore_snapshot(checkpoint.snapshot)
     needs_b_truck = "k_sl_1a_b_r1" in preferred and "k_sl_1a_b_r0" in checkpoint.picked
-    needs_k_truck = "k_sl_1a_k_r1" in preferred and _fact_true(state, "michelle_lead_actionable")
+    needs_k_truck = "k_sl_1a_k_r1" in preferred and _fact_true(state, "friend_lead_actionable")
     if (needs_b_truck or needs_k_truck) and state.current_scene_id == "1A":
         _move_to_truck(state)
     provider.selected = checkpoint.provider_selected

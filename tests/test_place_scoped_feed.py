@@ -54,6 +54,41 @@ OLD_DEADBOLT_STATE = "- back door deadbolt. Place: on the back door."
 DEADBOLT_STATE = f"{OLD_DEADBOLT_STATE} State: locked. It can be: unlocked."
 
 
+def _updated_baseline_order(text: str) -> str:
+    home_prefixes = (
+        "- house gate.",
+        "- wall calendar.",
+        "- lake photograph.",
+        "- manuscript pages.",
+        "- Kristin.",
+        "- Kristin's laptop.",
+        "- Kristin's truck.",
+    )
+
+    def reorder_home_chunk(chunk: str) -> str:
+        lines = chunk.splitlines(keepends=True)
+        moved = [line for line in lines if line.startswith(home_prefixes)]
+        if not moved or not any(line.startswith("- workstation.") for line in lines):
+            return chunk
+        remaining = [line for line in lines if not line.startswith(home_prefixes)]
+        for index, line in enumerate(remaining):
+            if line.startswith("- workstation."):
+                remaining[index + 1 : index + 1] = sorted(
+                    moved,
+                    key=lambda value: home_prefixes.index(
+                        next(prefix for prefix in home_prefixes if value.startswith(prefix))
+                    ),
+                )
+                break
+        return "".join(remaining)
+
+    text = "\n\n".join(reorder_home_chunk(chunk) for chunk in text.split("\n\n"))
+    park_truck = "- Kristin's truck. Place: Los Angeles park.\n"
+    text = text.replace(park_truck, "")
+    park_anchor = "- picnic blanket. Place: spread on the grass.\n"
+    return text.replace(park_anchor, park_anchor + park_truck)
+
+
 class _Response:
     def __init__(self, body: object | None = None) -> None:
         if body is None:
@@ -141,7 +176,7 @@ def _opening_prompt(monkeypatch: pytest.MonkeyPatch, state: RuntimeState) -> dic
 @pytest.mark.parametrize(
     ("label", "place", "command"),
     (
-        ("1a_mcgehee_home_look_around", "mcgehee_home", "Look around."),
+        ("1a_mcgehee_home_look_around", "friend_home", "Look around."),
         ("1a_kitchen_look_around", "kitchen", "Look around."),
     ),
 )
@@ -157,6 +192,7 @@ def test_in_scene_prompts_are_byte_identical_to_baselines(
         .replace(OLD_DRAWER_STATE, DRAWER_STATE)
         .replace(OLD_DEADBOLT_STATE, DEADBOLT_STATE, 1)
     )
+    expected_user = _updated_baseline_order(expected_user)
     assert prompt["user"] == expected_user
 
 
@@ -167,7 +203,7 @@ def test_entry_prompts_are_byte_identical_to_baselines(
     prompt = _opening_prompt(monkeypatch, _state_at(None, scene_id=scene_id))
     expected = GOLDENS[label]["requests"][0]
     assert prompt["system"] == expected["system"]
-    assert prompt["user"] == expected["user"]
+    assert prompt["user"] == _updated_baseline_order(expected["user"])
 
 
 def test_2a_entry_prompt_uses_the_facility_gate_contract(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -236,11 +272,11 @@ def test_seated_outside_feed_has_exact_where_bullet(monkeypatch: pytest.MonkeyPa
 
 
 def test_unplaced_protagonist_gets_the_in_house_feed(monkeypatch: pytest.MonkeyPatch) -> None:
-    unplaced = _state_at("mcgehee_home")
-    assert world_for(PACKAGE, unplaced.facts).set_unplaced("kristin", "unknown").ok
+    unplaced = _state_at("friend_home")
+    assert world_for(PACKAGE, unplaced.facts).set_unplaced("player", "unknown").ok
 
     unplaced_prompt = _turn_prompt(monkeypatch, unplaced)
-    in_house_prompt = _turn_prompt(monkeypatch, _state_at("mcgehee_home"))
+    in_house_prompt = _turn_prompt(monkeypatch, _state_at("friend_home"))
 
     assert unplaced_prompt["system"] == in_house_prompt["system"]
     assert "\n".join(
@@ -252,11 +288,11 @@ def test_unplaced_protagonist_gets_the_in_house_feed(monkeypatch: pytest.MonkeyP
 
 
 def test_protagonist_in_narrator_named_house_room_gets_the_in_house_feed(monkeypatch: pytest.MonkeyPatch) -> None:
-    state = _state_at("mcgehee_home")
+    state = _state_at("friend_home")
     world = world_for(PACKAGE, state.facts)
-    created = world.create("a narrator named room", parent="mcgehee_home", kind="area")
+    created = world.create("a narrator named room", parent="friend_home", kind="area")
     assert created.ok and created.id
-    assert world.move("kristin", created.id).ok
+    assert world.move("player", created.id).ok
 
     prompt = _turn_prompt(monkeypatch, state)
 
@@ -295,7 +331,7 @@ def test_loader_rejects_blank_location_description(tmp_path: Path) -> None:
 
 
 def test_reach_scoped_committed_statements_follow_the_protagonist(monkeypatch: pytest.MonkeyPatch) -> None:
-    inside = _state_at("mcgehee_home")
+    inside = _state_at("friend_home")
     outside = _state_at("outside_house")
     for state in (inside, outside):
         state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="false"))

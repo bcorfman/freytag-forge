@@ -302,7 +302,7 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
         ),
         repair_used=True,
     )
-    assert world_for(state.package, state.facts).parent("kristin") == new_room
+    assert world_for(state.package, state.facts).parent("player") == new_room
     run_draft_line(
         state,
         "Walk back to the house.",
@@ -320,7 +320,7 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
         ),
         repair_used=True,
     )
-    assert world_for(state.package, state.facts).parent("kristin") == "mcgehee_home"
+    assert world_for(state.package, state.facts).parent("player") == "friend_home"
 
     store = RuntimeStateSqliteStore(tmp_path / "runtime.sqlite")
     store.save("places", state)
@@ -343,7 +343,7 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
         ),
         repair_used=True,
     )
-    assert world_for(loaded.package, loaded.facts).parent("kristin") == new_room
+    assert world_for(loaded.package, loaded.facts).parent("player") == new_room
 
 
 def test_one_new_place_per_scene_and_none_in_the_climax():
@@ -437,7 +437,7 @@ def test_changes_can_name_a_new_thing_by_ref():
     assert result.records[0].stop is None
     world = world_for(state.package, state.facts)
     paper_boat = next(entity_id for entity_id in world.entity_ids() if world.name(entity_id) == "paper boat")
-    assert world.parent(paper_boat) == "michelle_workstation"
+    assert world.parent(paper_boat) == "friend_workstation"
 
 
 def test_nothing_appears_in_a_place_that_stays_shut():
@@ -452,7 +452,7 @@ def test_nothing_appears_in_a_place_that_stays_shut():
 
 def test_putting_a_thing_in_an_open_container_and_shutting_it_is_allowed():
     state = state_for()
-    world_for(state.package, state.facts).set_axis("michelle_drawer", "open")
+    world_for(state.package, state.facts).set_axis("friend_drawer", "open")
     fake = FakeModel(
         [
             {
@@ -471,8 +471,8 @@ def test_putting_a_thing_in_an_open_container_and_shutting_it_is_allowed():
     assert result.records[0].stop is None
     world = world_for(state.package, state.facts)
     paper_boat = next(entity_id for entity_id in world.entity_ids() if world.name(entity_id) == "paper boat")
-    assert world.parent(paper_boat) == "michelle_drawer"
-    assert world.open_state("michelle_drawer") == "closed"
+    assert world.parent(paper_boat) == "friend_drawer"
+    assert world.open_state("friend_drawer") == "closed"
 
 
 def test_nested_new_thing_uses_the_outermost_under_relation():
@@ -489,7 +489,7 @@ def test_nested_new_thing_uses_the_outermost_under_relation():
     world = world_for(state.package, state.facts)
     box = next(entity_id for entity_id in world.entity_ids() if world.name(entity_id) == "small box")
     paper_boat = next(entity_id for entity_id in world.entity_ids() if world.name(entity_id) == "paper boat")
-    assert world.parent(box) == "michelle_drawer"
+    assert world.parent(box) == "friend_drawer"
     assert world.relation(box) == "under"
     assert world.parent(paper_boat) == box
 
@@ -535,4 +535,4 @@ def test_required_fixture_t03_survives_save_load(tmp_path):
     paper_boat = next(
         entity_id for entity_id in loaded_world.entity_ids() if loaded_world.name(entity_id) == "paper boat"
     )
-    assert loaded_world.parent(paper_boat) == "michelle_workstation"
+    assert loaded_world.parent(paper_boat) == "friend_workstation"

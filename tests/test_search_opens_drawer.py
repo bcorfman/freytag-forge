@@ -51,8 +51,8 @@ def test_search_drawer_opens_it_and_waits_for_the_close(monkeypatch: pytest.Monk
     world = world_for(state.package, state.facts)
 
     assert calls == ["searches_underneath", "opens_container"]
-    assert provider.observation_request == ObservationRequest(command, "open", "michelle_drawer")
-    assert world.axis_values("michelle_drawer").get("open") == "open"
+    assert provider.observation_request == ObservationRequest(command, "open", "friend_drawer")
+    assert world.axis_values("friend_drawer").get("open") == "open"
     assert record["engine_opened"] is True
     context = provider._observation_context()
     assert context is not None
@@ -69,8 +69,8 @@ def test_search_under_drawer_stays_closed_and_finds_card(monkeypatch: pytest.Mon
 
     assert calls == ["searches_underneath"]
     assert "opens_container" not in calls
-    assert provider.observation_request == ObservationRequest(command, "under", "michelle_drawer")
-    assert world.axis_values("michelle_drawer").get("open") == "closed"
+    assert provider.observation_request == ObservationRequest(command, "under", "friend_drawer")
+    assert world.axis_values("friend_drawer").get("open") == "closed"
     assert record["engine_opened"] is False
     handoff = _handoff(state, command)
     assert handoff is not None
@@ -90,8 +90,8 @@ def test_inspect_drawer_stays_a_closed_look(monkeypatch: pytest.MonkeyPatch) -> 
     world = world_for(state.package, state.facts)
 
     assert calls == ["searches_underneath", "opens_container"]
-    assert provider.observation_request == ObservationRequest(command, "look", "michelle_drawer")
-    assert world.axis_values("michelle_drawer").get("open") == "closed"
+    assert provider.observation_request == ObservationRequest(command, "look", "friend_drawer")
+    assert world.axis_values("friend_drawer").get("open") == "closed"
     assert record["engine_opened"] is False
 
 
@@ -107,8 +107,8 @@ def test_unanswered_container_questions_keep_a_closed_look(monkeypatch: pytest.M
     world = world_for(state.package, state.facts)
 
     assert calls == ["searches_underneath", "opens_container"]
-    assert provider.observation_request == ObservationRequest(command, "look", "michelle_drawer")
-    assert world.axis_values("michelle_drawer").get("open") == "closed"
+    assert provider.observation_request == ObservationRequest(command, "look", "friend_drawer")
+    assert world.axis_values("friend_drawer").get("open") == "closed"
     assert record["engine_opened"] is False
 
 
@@ -124,8 +124,8 @@ def test_open_drawer_still_uses_the_engine_open_step(monkeypatch: pytest.MonkeyP
     world = world_for(state.package, state.facts)
 
     assert calls == ["searches_underneath", "opens_container"]
-    assert provider.observation_request == ObservationRequest(command, "open", "michelle_drawer")
-    assert world.axis_values("michelle_drawer").get("open") == "open"
+    assert provider.observation_request == ObservationRequest(command, "open", "friend_drawer")
+    assert world.axis_values("friend_drawer").get("open") == "open"
     assert record["engine_opened"] is True
 
 

@@ -21,7 +21,7 @@ def _assert_clean(story_source: object, tmp_path: Path) -> None:
 def test_duplicate_id_diagnostic(tmp_path: Path) -> None:
     story_source = require_story_source()
     root = copy_fixture("mini_ok", tmp_path)
-    patch_source(root, "scenes/2C.yaml", "reveals[michelle_changes_the_choice].storylet_id", "SL-1A-E")
+    patch_source(root, "scenes/2C.yaml", "reveals[friend_changes_the_choice].storylet_id", "SL-1A-E")
 
     diagnostics = story_source.check_source_tree(root)
     assert _names(story_source, root) == ["L2.duplicate_id"]

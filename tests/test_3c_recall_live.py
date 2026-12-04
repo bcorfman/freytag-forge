@@ -60,7 +60,7 @@ def _legacy_state_3c(*, turn_index: int = 0) -> RuntimeState:
     package = load_legacy_story_package(LEGACY_PACKAGE)
     state = RuntimeState(package=package, current_scene_id="3C", phase="resolution")
     state._assert_scene_entry_fact("3C")
-    for fact_id in ("broadcast_started", "brandon_confession_available", "detention_locations_secured"):
+    for fact_id in ("broadcast_started", "theorist_confession_available", "detention_locations_secured"):
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
     state.turn_index = turn_index
     return state

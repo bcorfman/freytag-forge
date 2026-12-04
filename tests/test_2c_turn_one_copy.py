@@ -38,10 +38,10 @@ def test_transmitting_janus_evidence_does_not_offer_2c_d_r3_before_rebecca_hears
 @pytest.mark.parametrize(
     ("facts", "expected_delivery"),
     [
-        (("brandon_name_kept",), True),
-        (("brandon_name_erased",), True),
+        (("theorist_name_kept",), True),
+        (("theorist_name_erased",), True),
         ((), True),
-        (("brandon_name_kept", "brandon_name_erased"), None),
+        (("theorist_name_kept", "theorist_name_erased"), None),
     ],
 )
 def test_brandon_ledger_colours_the_single_rebecca_observation_delivery(

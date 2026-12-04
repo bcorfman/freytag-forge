@@ -50,7 +50,7 @@ def test_declared_state_is_well_formed_and_missing_state_has_a_reason(tmp_path: 
         "fixed",
         "notes",
     }
-    assert state["source"].endswith("world.yaml:entity michelle_drawer")
+    assert state["source"].endswith("world.yaml:entity friend_drawer")
     assert state["open_state"] == "closed"
     assert isinstance(state["declared_contents"], list)
     assert state["hidden_contents_present"] is True

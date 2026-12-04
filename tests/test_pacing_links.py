@@ -74,14 +74,14 @@ def test_pacing_event_delivers_is_optional_round_trippable_and_unique() -> None:
 @pytest.mark.parametrize("value", ["k_x", [1], [""]])
 def test_l1_delivers_requires_non_empty_string_list(tmp_path: Path, value: object) -> None:
     root = copy_fixture("mini_ok", tmp_path)
-    patch_source(root, "scenes/1A.yaml", "beats[kristin_steadies_1a].delivers", value)
+    patch_source(root, "scenes/1A.yaml", "beats[player_steadies_1a].delivers", value)
     diagnostics = check_source_tree(root)
     assert any(diagnostic.name == "L1.type" and diagnostic.field == "delivers" for diagnostic in diagnostics)
 
 
 def test_l1_delivers_accepts_string_list(tmp_path: Path) -> None:
     root = copy_fixture("mini_ok", tmp_path)
-    patch_source(root, "scenes/1A.yaml", "beats[kristin_steadies_1a].delivers", ["k_x"])
+    patch_source(root, "scenes/1A.yaml", "beats[player_steadies_1a].delivers", ["k_x"])
     assert check_source_tree(root) == []
 
 

@@ -47,7 +47,7 @@ def fake_worker_url(monkeypatch: pytest.MonkeyPatch) -> None:
 def _provider():
     state = _state_at("outside_house", already_aboard=True)
     provider = build_capture_provider(state)
-    provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "kristin_truck")
+    provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "player_truck")
     provider._pending_item_facts_present = True
     return state, provider
 
@@ -163,7 +163,7 @@ def test_preview_applies_facts_to_candidate_only():
     assert "Kristin's laptop" in result.changed
     assert result.facts_after
     assert state.facts == _state_at("outside_house", already_aboard=True).facts
-    assert world_for(candidate.package, candidate.facts).parent("kristin_laptop") == "truck_driver_seat"
+    assert world_for(candidate.package, candidate.facts).parent("player_laptop") == "truck_driver_seat"
 
 
 @pytest.mark.parametrize(
@@ -199,7 +199,7 @@ def test_unrelated_move_rejects_but_focus_move_is_allowed():
     assert result.outcome == "unrelated_move"
     assert result.moved_unrelated == ("Michelle's phone",)
 
-    provider.observation_request = ObservationRequest("Inspect the laptop.", "look", "kristin_laptop")
+    provider.observation_request = ObservationRequest("Inspect the laptop.", "look", "player_laptop")
     _set_raw(provider, {"Kristin's laptop": {"place": "kitchen"}, "Kristin": {"place": "kitchen"}})
     result = capture.preview_commit(
         "Inspect the truck.", "The truck is quiet.", copy.deepcopy(state), entered_scene=False
@@ -211,7 +211,7 @@ def test_preview_baseline_includes_proposal_move_before_item_facts():
     state, provider = _provider()
     _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
     candidate = copy.deepcopy(state)
-    assert world_for(candidate.package, candidate.facts).move("michelle_phone", "mcgehee_home").ok
+    assert world_for(candidate.package, candidate.facts).move("friend_phone", "friend_home").ok
     capture, _calls = _capture(provider, None, 1.0)
 
     result = capture.preview_commit("Inspect the truck.", "The truck is quiet.", candidate, entered_scene=False)
@@ -224,7 +224,7 @@ def test_preview_flags_only_item_facts_move_after_proposal_move():
     state, provider = _provider()
     _set_raw(provider, {"wooden chair": {"place": "Michelle's house"}})
     candidate = copy.deepcopy(state)
-    assert world_for(candidate.package, candidate.facts).move("michelle_phone", "mcgehee_home").ok
+    assert world_for(candidate.package, candidate.facts).move("friend_phone", "friend_home").ok
     capture, _calls = _capture(provider, None, 1.0)
 
     result = capture.preview_commit("Inspect the truck.", "The truck is quiet.", candidate, entered_scene=False)
@@ -236,7 +236,7 @@ def test_preview_flags_only_item_facts_move_after_proposal_move():
 
 def test_preview_no_relations_rejects_unrelated_move_without_asking():
     state, provider = _provider()
-    provider.observation_request = ObservationRequest("Look at the house.", "look", "mcgehee_home")
+    provider.observation_request = ObservationRequest("Look at the house.", "look", "friend_home")
     _set_raw(provider, {"wooden chair": {"place": "Michelle's house"}})
     capture, calls = _capture(provider, None, 1.0)
 
@@ -253,7 +253,7 @@ def test_preview_no_relations_rejects_unrelated_move_without_asking():
 
 def test_preview_no_relations_without_move_is_not_required():
     state, provider = _provider()
-    provider.observation_request = ObservationRequest("Look at the house.", "look", "mcgehee_home")
+    provider.observation_request = ObservationRequest("Look at the house.", "look", "friend_home")
     _set_raw(provider, {})
     capture, calls = _capture(provider, None, 1.0)
 
@@ -459,7 +459,7 @@ def test_preview_diverges_when_real_state_changes_before_commit():
     narration = "The laptop is visible."
     capture.preview_commit("Inspect the truck.", narration, copy.deepcopy(state), entered_scene=False)
 
-    world_for(state.package, state.facts).set_conditions("kristin_laptop", ["tampered"])
+    world_for(state.package, state.facts).set_conditions("player_laptop", ["tampered"])
     record = capture.after_commit("Inspect the truck.", narration, entered_scene=False)
 
     assert record["observation_diverged"] is True
@@ -484,7 +484,7 @@ def test_preview_verifier_budget_resets_at_before_turn(monkeypatch: pytest.Monke
 
     provider.observe_automatically = False
     capture.before_turn("Inspect the truck.")
-    provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "kristin_truck")
+    provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "player_truck")
     _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
     reset = capture.preview_commit("Inspect the truck.", "Reset.", copy.deepcopy(state), entered_scene=False)
     assert reset.outcome == "ok"

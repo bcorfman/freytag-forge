@@ -77,16 +77,16 @@ def test_provider_envelope_is_normalized_but_invalid_json_fails_closed() -> None
 
 
 def test_fact_store_helpers_round_trip() -> None:
-    fact = Fact(predicate="located", subject="kristin", object="mcgehee_home")
+    fact = Fact(predicate="located", subject="player", object="friend_home")
     state = RuntimeState.bootstrap(PACKAGE)
     entry_fact = Fact(predicate="scene_1a_entry_known", subject="story", value="true")
     state.facts.assert_fact(fact)
 
-    assert Fact(predicate="located", subject="kristin", object="mcgehee_home") in state.facts.asserted
-    assert state.facts.matching("located", "kristin") == (fact,)
+    assert Fact(predicate="located", subject="player", object="friend_home") in state.facts.asserted
+    assert state.facts.matching("located", "player") == (fact,)
     assert {item for item in state.facts.asserted if not item.predicate.startswith("wk_")} == {fact, entry_fact}
     state.facts.retract_fact(fact)
-    assert Fact(predicate="located", subject="kristin", object="mcgehee_home") not in state.facts.asserted
+    assert Fact(predicate="located", subject="player", object="friend_home") not in state.facts.asserted
 
 
 def test_scene_entry_fact_is_committed_at_bootstrap() -> None:
@@ -178,20 +178,20 @@ def test_version_4_save_is_refused(tmp_path) -> None:
 def test_save_load_keeps_moved_thing(tmp_path) -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.move("michelle_phone", PACKAGE.world.protagonist_id).ok
-    expected_parent = world.parent("michelle_phone")
+    assert world.move("friend_phone", PACKAGE.world.protagonist_id).ok
+    expected_parent = world.parent("friend_phone")
     store = RuntimeStateSqliteStore(tmp_path / "runtime.sqlite")
     store.save("session", state)
 
     restored = store.load("session", PACKAGE)
 
-    assert world_for(PACKAGE, restored.facts).parent("michelle_phone") == expected_parent
+    assert world_for(PACKAGE, restored.facts).parent("friend_phone") == expected_parent
 
 
 def test_successful_proposal_commits_events_and_transition() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     state.active_event_ids.add("SL-1A-A")
-    fact = Fact(predicate="noticed", subject="michelle_phone")
+    fact = Fact(predicate="noticed", subject="friend_phone")
     state.apply_proposal(
         ResolvedTurnProposal(
             segments=(NarrationSegment(kind="narration", text="Kristin pockets the phone."),),
@@ -208,7 +208,7 @@ def test_successful_proposal_commits_events_and_transition() -> None:
 
     assert state.current_scene_id == "1B"
     assert state.phase == "rising_action"
-    assert Fact(predicate="noticed", subject="michelle_phone") in state.facts.asserted
+    assert Fact(predicate="noticed", subject="friend_phone") in state.facts.asserted
     assert Fact(predicate="seen", subject="memory_card") in state.facts.asserted
     assert state.fired_event_ids == {"SL-1A-A"}
 
@@ -273,8 +273,8 @@ def test_internal_dependency_analysis_honors_declared_fallbacks() -> None:
     facts = RuntimeState.bootstrap(PACKAGE).facts.clone()
     facts.assert_fact(Fact(predicate="incapacitated", subject="memory_card"))
     assert validator.unsatisfied_dependencies("1A", facts) == ()
-    facts.assert_fact(Fact(predicate="destroyed", subject="brandon"))
-    assert "brandon" in validator.unsatisfied_dependencies("1A", facts)
+    facts.assert_fact(Fact(predicate="destroyed", subject="theorist"))
+    assert "theorist" in validator.unsatisfied_dependencies("1A", facts)
     assert validator.eligible_transitions(RuntimeState.bootstrap(PACKAGE)) == ()
 
 
@@ -296,12 +296,12 @@ def test_npc_dependency_unavailable_by_axis_pole() -> None:
     world = world_for(PACKAGE, state.facts)
     validator = ProgressionValidator(PACKAGE)
 
-    assert "brandon" not in validator.unsatisfied_dependencies("1B", state.facts)
-    world.set_axis("brandon", "unconscious")
-    assert "brandon" in validator.unsatisfied_dependencies("1B", state.facts)
+    assert "theorist" not in validator.unsatisfied_dependencies("1B", state.facts)
+    world.set_axis("theorist", "unconscious")
+    assert "theorist" in validator.unsatisfied_dependencies("1B", state.facts)
 
-    world.set_axis("brandon", "conscious")
-    assert "brandon" not in validator.unsatisfied_dependencies("1B", state.facts)
+    world.set_axis("theorist", "conscious")
+    assert "theorist" not in validator.unsatisfied_dependencies("1B", state.facts)
 
 
 def test_dependency_axis_pole_honours_fallback() -> None:
@@ -326,7 +326,7 @@ def test_dependency_axis_pole_honours_fallback() -> None:
 
 def test_internal_validator_accepts_a_satisfied_transition_and_false_predicates() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
-    state.facts.assert_fact(Fact(predicate="michelle_lead_actionable", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_lead_actionable", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="patrol_return_pressure", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
     validator = ProgressionValidator(PACKAGE)

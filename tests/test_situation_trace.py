@@ -105,7 +105,7 @@ def test_trace_can_render_holder_checked_for_seeded_clean_copy(tmp_path: Path, m
 def test_trace_reports_no_held_item_when_claim_does_not_name_one(tmp_path: Path) -> None:
     package_root = compiled_story_copy(tmp_path)
     source_root = package_root / "source"
-    patch_source(source_root, "scenes/1A.yaml", "reveals[sl_1a_d].variants.r1.entities", ["kristin", "michelle"])
+    patch_source(source_root, "scenes/1A.yaml", "reveals[sl_1a_d].variants.r1.entities", ["player", "friend"])
     patch_source(source_root, "scenes/1A.yaml", "reveals[sl_1a_d].variants.r1.relevance.entity_ids", [])
     load_compiled_copy(package_root)
 

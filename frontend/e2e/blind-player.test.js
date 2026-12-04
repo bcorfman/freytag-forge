@@ -502,10 +502,10 @@ const reportScene = {
   scene_id: "1A",
   gates: [{
     affordances: [
-      reportAffordance("kristin_laptop", ["laptop"]),
-      reportAffordance("michelle_drawer", ["drawer"]),
+      reportAffordance("player_laptop", ["laptop"]),
+      reportAffordance("friend_drawer", ["drawer"]),
       reportAffordance("workstation_chair", ["chair"]),
-      reportAffordance("michelle_workstation", ["workstation"]),
+      reportAffordance("friend_workstation", ["workstation"]),
       reportAffordance("memory_card", ["memory card"]),
     ],
     sources: [{ id: "earned", player_earned: true }],

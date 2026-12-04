@@ -2,6 +2,8 @@ import json
 
 from scripts.ringer.environment_narration import enforce_report
 
+REPORT_PLAYER = enforce_report.PLAYER_THING
+
 GAP_TEXT = "Example payload."
 LOOK_COMMANDS = {
     "inspect the drawer",
@@ -20,7 +22,7 @@ def _turn(
     engine_opened=False,
     committed_open="closed",
 ):
-    places = {"memory_card": "kristin" if card_held else "drawer"}
+    places = {"memory_card": REPORT_PLAYER if card_held else "drawer"}
     return {
         "input": command,
         "narration": None if failed else "The marker rests on the shelf.",

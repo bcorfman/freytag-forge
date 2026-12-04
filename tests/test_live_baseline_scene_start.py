@@ -59,7 +59,7 @@ def test_new_route_command_lists_are_pinned() -> None:
     ("route", "scene_id", "thing_id"),
     [
         ("observe_park_bench_1b", "1B", "park_bench"),
-        ("observe_executive_desk_3b", "3B", "rebecca_desk"),
+        ("observe_executive_desk_3b", "3B", "executive_desk"),
     ],
 )
 @pytest.mark.nightly
@@ -94,7 +94,7 @@ def test_park_bench_entry_world_structure_records_under_clues_and_checkpoint() -
     assert checkpoint_index == next(
         index for index, checkpoint in enumerate(walk.checkpoints) if checkpoint.snapshot.current_scene_id == "1B"
     )
-    for entity_id in ("transit_card", "number_sequence", "michelle_photograph"):
+    for entity_id in ("transit_card", "number_sequence", "friend_photograph"):
         assert structure[entity_id]["parent"] == "park_bench"
         assert structure[entity_id]["relation"] == "under"
         assert structure[entity_id]["hidden"] is True

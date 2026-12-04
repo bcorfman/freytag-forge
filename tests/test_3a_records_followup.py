@@ -28,11 +28,11 @@ RECORD_COMMANDS = (
 DELIVERY_TEXT = story_text("claim:k_sl_3a_b_r1.text")
 
 
-def _state(*, michelle_reached: bool = False) -> RuntimeState:
+def _state(*, friend_reached: bool = False) -> RuntimeState:
     state = RuntimeState(package=PACKAGE, current_scene_id="3A", phase="crisis")
     state._assert_scene_entry_fact("3A")
-    if michelle_reached:
-        state.facts.assert_fact(Fact(predicate="michelle_reached", subject="story", value="true"))
+    if friend_reached:
+        state.facts.assert_fact(Fact(predicate="friend_reached", subject="story", value="true"))
     return state
 
 
@@ -68,7 +68,7 @@ def _has_fact(state: RuntimeState, fact_id: str) -> bool:
 
 
 def _medical_entry_engine() -> RuntimeEngine:
-    engine = _engine(_state(michelle_reached=True), MEDICAL_ENTRY_REVEAL)
+    engine = _engine(_state(friend_reached=True), MEDICAL_ENTRY_REVEAL)
     engine.turn("Enter the medical level.")
     return engine
 
@@ -81,7 +81,7 @@ def test_medical_entry_records_commands_uniquely_match_the_followup(command: str
 
 
 def test_records_first_keeps_original_route_and_closes_followup() -> None:
-    engine = _engine(_state(michelle_reached=True), ORIGINAL_RECORDS_REVEAL)
+    engine = _engine(_state(friend_reached=True), ORIGINAL_RECORDS_REVEAL)
     engine.turn("Read the experiment records.")
 
     assert "SL-3A-B" in engine.state.fired_event_ids
@@ -107,14 +107,14 @@ def test_records_reveals_wait_for_michelle_and_followup_waits_for_medical_entry(
     assert ORIGINAL_RECORDS_REVEAL not in _candidate_ids(before_michelle, "Read the experiment records.")
     assert FOLLOWUP_REVEAL not in _candidate_ids(before_michelle, "Read the experiment records.")
 
-    after_michelle = _engine(_state(michelle_reached=True), MEDICAL_ENTRY_REVEAL)
+    after_michelle = _engine(_state(friend_reached=True), MEDICAL_ENTRY_REVEAL)
     assert ORIGINAL_RECORDS_REVEAL in _candidate_ids(after_michelle, "Read the experiment records.")
     assert FOLLOWUP_REVEAL not in _candidate_ids(after_michelle, "Read the experiment records.")
 
 
 @pytest.mark.parametrize("route", [ORIGINAL_RECORDS_REVEAL, FOLLOWUP_REVEAL])
 def test_followup_is_not_eligible_when_conditioning_plan_is_already_known(route: str) -> None:
-    state = _state(michelle_reached=True)
+    state = _state(friend_reached=True)
     state.facts.assert_fact(Fact(predicate="behavioral_experiments_known", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="conditioned_release_plan_known", subject="story", value="true"))
     engine = _engine(state, route)

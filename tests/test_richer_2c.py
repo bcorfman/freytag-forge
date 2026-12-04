@@ -61,7 +61,7 @@ def test_three_new_optional_storylets_share_their_beats_windows_and_conditions()
     routes = _routes()
     expected = {
         "SL-2C-F": (
-            {("purge_window_missed", False), ("rebecca_offer_heard", True)},
+            {("purge_window_missed", False), ("executive_offer_heard", True)},
             "scene-2c2--the-purge-order",
         ),
         "SL-2C-G": (
@@ -92,13 +92,13 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         "k_sl_2c_f_r1": (
             "SL-2C-F",
             "corridor_watch_lifted",
-            {("purge_window_missed", False), ("rebecca_offer_heard", True)},
+            {("purge_window_missed", False), ("executive_offer_heard", True)},
             (
                 ["look at", "watch", "check", "examine", "study", "look up at", "glance at"],
                 ["corridor camera", "camera", "lens"],
             ),
             ["corridor_camera"],
-            ("kristin", "brandon", "corridor_camera"),
+            ("player", "theorist", "corridor_camera"),
             ("camera", "brandon", "sweep"),
         ),
         "k_sl_2c_g_r1": (
@@ -110,7 +110,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
                 ["cart tags", "tags", "tag", "cart tag"],
             ),
             ["cart_tags"],
-            ("kristin", "cart_tags", "transfer_carts"),
+            ("player", "cart_tags", "transfer_carts"),
             ("week", "sensor fault", "held"),
         ),
         "k_sl_2c_h_r1": (
@@ -122,11 +122,11 @@ def test_the_new_reveals_are_quiet_short_and_exact():
                 ["monitor light", "status light", "amber light", "light", "indicator"],
             ),
             ["monitor_light"],
-            ("kristin", "monitor_light", "broadcast_uplink"),
+            ("player", "monitor_light", "broadcast_uplink"),
             ("seen",),
         ),
     }
-    forbidden = ("michelle", "uprising", "broadcast", "phase two", "route", "emergency")
+    forbidden = ("friend", "uprising", "broadcast", "phase two", "route", "emergency")
     for entry_id, (storylet_id, fact_id, required, evidence, reach_entity_ids, entity_ids, phrases) in expected.items():
         entry = entries[entry_id]
         assert entry.audience.kind == "public" and entry.audience.player_visible is True
@@ -159,7 +159,7 @@ def test_the_cart_tags_wait_for_the_held_transfers():
 
 def test_the_camera_lets_go_only_after_brandon_has_said_yes():
     command = "Look at the camera."
-    state, engine = _engine(true_facts=("rebecca_offer_heard",))
+    state, engine = _engine(true_facts=("executive_offer_heard",))
     handoff = _handoff(engine, state, command)
     assert handoff is not None and handoff.candidate.id == "k_sl_2c_f_r1"
     state, engine = _engine()

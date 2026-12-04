@@ -57,7 +57,7 @@ def test_the_dock_and_line_things_are_declared_plainly_and_placed_in_1c():
     assert placements["identification_numbers"].parent == "processing_line"
     assert placements["overhead_speaker"].parent == "processing_line"
     assert all(placements[item_id].text for item_id in NEW_THINGS)
-    assert {"dock_water_matched", "brandon_watches_door", "line_broadcast_heard"} <= set(PACKAGE.world.facts)
+    assert {"dock_water_matched", "theorist_watches_door", "line_broadcast_heard"} <= set(PACKAGE.world.facts)
 
 
 def test_three_new_optional_storylets_share_their_beats_windows_and_conditions():
@@ -113,7 +113,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         ("dock_water_matched", True)
     }
     assert {(operation.fact_id, operation.value) for operation in entries["k_sl_1c_f_r1"].establishes} == {
-        ("brandon_watches_door", True)
+        ("theorist_watches_door", True)
     }
     assert {(operation.fact_id, operation.value) for operation in entries["k_sl_1c_g_r1"].establishes} == {
         ("line_broadcast_heard", True)
@@ -152,7 +152,7 @@ def test_michelle_glimpse_contract_is_uncertain_and_preserves_its_metadata():
     }
     assert [(item.op, item.fact_id, item.value) for item in entry.establishes] == [
         ("assert", "captives_confirmed_alive", True),
-        ("assert", "michelle_possible_sighting", True),
+        ("assert", "friend_possible_sighting", True),
     ]
     assert (entry.source.kind, entry.source.storylet_id, entry.source.realization_id) == (
         "storylet_realization",
@@ -169,8 +169,8 @@ def test_michelle_glimpse_contract_is_uncertain_and_preserves_its_metadata():
         for term in ("is michelle", "was michelle", "it was her", "found michelle", "confirmed", "recogni")
     )
     routes_text = repr(PACKAGE.storylet_routes.model_dump()).casefold()
-    assert "michelle_confirmed" not in routes_text
-    assert "michelle_found" not in routes_text
+    assert "friend_confirmed" not in routes_text
+    assert "friend_found" not in routes_text
 
 
 def test_the_water_pallets_are_earned_only_after_the_thermos_label():

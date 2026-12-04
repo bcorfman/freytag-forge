@@ -50,7 +50,7 @@ def _state_1b() -> RuntimeState:
     state.scene_entered_at_turn = 0
     state.turn_index = 2
     state.facts.assert_fact(Fact(predicate="park_pursuit_resolved", subject="story", value="true"))
-    state.facts.assert_fact(Fact(predicate="trust_brandon", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="trust_theorist", subject="story", value="true"))
     return state
 
 
@@ -290,7 +290,7 @@ def test_cue_ranking_uses_eligible_source_windows_and_activation_conditions() ->
                 source("SL-1B-A", "transport_route_identified", 7),
                 source(
                     "SL-1B-B",
-                    "brandon_identified",
+                    "theorist_identified",
                     3,
                     (FactPredicate(fact_id="source_ready", equals=True),),
                 ),
@@ -306,7 +306,7 @@ def test_cue_ranking_uses_eligible_source_windows_and_activation_conditions() ->
     engine = RuntimeEngine(state, lambda _input: {"segments": []})
 
     assert engine._ranked_cue_fact_ids() == (
-        "brandon_identified",
+        "theorist_identified",
         "park_pursuit_resolved",
         "transport_route_identified",
         "missing_may_be_alive",
@@ -330,25 +330,25 @@ def test_hint_then_handoff_delivers_only_missing_facts_costs_and_transition() ->
     engine = RuntimeEngine(state, provider)
 
     cue = engine.turn("Search the desk.")
-    assert state.delivered_cue_ids == ("brandon_identified",)
+    assert state.delivered_cue_ids == ("theorist_identified",)
     assert state.staged_cue_fact_id is None
     assert state.staged_handoff_fact_ids == ()
-    assert Fact(predicate="brandon_identified", subject="story", value="true") not in state.facts.asserted
+    assert Fact(predicate="theorist_identified", subject="story", value="true") not in state.facts.asserted
     assert cue.segments[0].text == "A clue catches my attention."
-    assert state.last_turn_delivery.cue_fact_id == "brandon_identified"
+    assert state.last_turn_delivery.cue_fact_id == "theorist_identified"
     assert state.last_turn_delivery.handoff_staged is False
 
     state.turn_index = window.handoff_after_turns - 1
     handoff = engine.turn("Search the park.")
     assert state.current_scene_id == "1C"
-    assert Fact(predicate="trust_brandon", subject="story", value="true") not in state.facts.asserted
+    assert Fact(predicate="trust_theorist", subject="story", value="true") not in state.facts.asserted
     assert Fact(predicate="transport_route_identified", subject="story", value="true") in state.facts.asserted
-    assert Fact(predicate="brandon_identified", subject="story", value="true") in state.facts.asserted
+    assert Fact(predicate="theorist_identified", subject="story", value="true") in state.facts.asserted
     assert Fact(predicate="missing_may_be_alive", subject="story", value="true") in state.facts.asserted
     assert Fact(predicate="transport_route_departure_ready", subject="story", value="true") in state.facts.asserted
     assert state.staged_cue_fact_id is None
     assert state.staged_handoff_fact_ids == ()
-    assert state.last_turn_delivery.cue_fact_id == "brandon_identified"
+    assert state.last_turn_delivery.cue_fact_id == "theorist_identified"
     assert state.last_turn_delivery.handoff_staged is True
     texts = [segment.text for segment in handoff.segments]
     source_bridge = next(
@@ -413,7 +413,7 @@ def test_scene_2a_missed_window_waits_for_incident_recovery_without_an_outcome()
     projected_ids = {item.id for item in (*projection.committed_knowledge, *projection.candidates)}
     assert "k_sl_2a_c_r5" not in projected_ids
     assert "k_sl_2a_c_r6" not in projected_ids
-    assert "rebecca_observing_infiltrators" not in projection.model_dump_json()
+    assert "executive_observing_infiltrators" not in projection.model_dump_json()
 
 
 def test_projected_handoff_contract_is_player_safe_and_prompt_preserves_agency(monkeypatch) -> None:
@@ -432,7 +432,7 @@ def test_projected_handoff_contract_is_player_safe_and_prompt_preserves_agency(m
     projection = KnowledgeProjector().project(state, "player", "Inspect the security desk.")
     assert [item.fact_id for item in projection.handoff_deliveries] == ["transport_route_identified"]
     serialized = json.dumps(captured["payload"]).casefold()
-    assert "rebecca_observing_infiltrators" not in serialized
+    assert "executive_observing_infiltrators" not in serialized
     assert "handoff event" in captured["payload"]["user"].casefold()
     assert "do not say the player did something they did not do" in captured["payload"]["user"].casefold()
     state.staged_handoff_fact_ids = ()

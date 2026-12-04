@@ -68,7 +68,7 @@ def _played(package):
     area = package.scenes[0].metadata.location_id
     created = world.create("tin cup", parent=area)
     assert created.ok and created.id and created.id.startswith("n_tin_cup")
-    container = "michelle_drawer" if package.story_id == "continuity_initiative" else "sea_chest"
+    container = "friend_drawer" if package.story_id == "continuity_initiative" else "sea_chest"
     thing = "memory_card" if package.story_id == "continuity_initiative" else "logbook"
     assert world.set_axis(container, "open").ok
     assert world.set_conditions(thing, ["damp", "marked"]).ok
@@ -91,7 +91,7 @@ def test_packages_load_schema_bootstrap_and_contents(package):
                 assert world.relation(item_id) == "under"
             if placement.text:
                 assert world.place_text(item_id) == placement.text
-    container = "michelle_drawer" if package.story_id == "continuity_initiative" else "sea_chest"
+    container = "friend_drawer" if package.story_id == "continuity_initiative" else "sea_chest"
     for content in world.contents(container):
         assert world.resolve(world.name(content)) == content
 
@@ -171,11 +171,11 @@ def test_worldkeeper_memory_backend_matches_fact_store(package):
             ]
         )
         world.move(package.protagonist_id, package.scenes[0].metadata.location_id)
-        world.set_axis("michelle_drawer" if package.story_id == "continuity_initiative" else "sea_chest", "open")
+        world.set_axis("friend_drawer" if package.story_id == "continuity_initiative" else "sea_chest", "open")
         world.create("tin cup", parent=package.scenes[0].metadata.location_id)
     assert _signature(package, memory.backend) == _signature(package, facts)
     assert memory.parent(package.protagonist_id) == adapted.parent(package.protagonist_id)
-    container = "michelle_drawer" if package.story_id == "continuity_initiative" else "sea_chest"
+    container = "friend_drawer" if package.story_id == "continuity_initiative" else "sea_chest"
     assert memory.axis_values(container) == adapted.axis_values(container)
 
 

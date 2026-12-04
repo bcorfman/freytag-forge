@@ -91,9 +91,9 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "chair": "workstation_chair",
         "front gate": "house_gate",
         "gate": "house_gate",
-        "mug": "michelle_tea_mug",
-        "tea": "michelle_tea_mug",
-        "glasses": "michelle_reading_glasses",
+        "mug": "friend_tea_mug",
+        "tea": "friend_tea_mug",
+        "glasses": "friend_reading_glasses",
         "pages": "manuscript_pages",
         "paper": "manuscript_pages",
         "papers": "manuscript_pages",
@@ -106,9 +106,9 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "center armrest": "truck_center_console",
         "photograph": "lake_photograph",
         "photo": "lake_photograph",
-        "phone": "michelle_phone",
-        "laptop": "kristin_laptop",
-        "truck": "kristin_truck",
+        "phone": "friend_phone",
+        "laptop": "player_laptop",
+        "truck": "player_truck",
     },
     "1B": {
         "armrest": "truck_center_console",
@@ -116,12 +116,12 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "bench": "park_bench",
         "drain": "storm_drain",
         "tunnel": "storm_drain",
-        "photograph": "michelle_photograph",
-        "photo": "michelle_photograph",
-        "truck": "kristin_truck",
+        "photograph": "friend_photograph",
+        "photo": "friend_photograph",
+        "truck": "player_truck",
         "token": "transit_card",
-        "Michelle's photograph": "michelle_photograph",
-        "Michelle's photo": "michelle_photograph",
+        "Michelle's photograph": "friend_photograph",
+        "Michelle's photo": "friend_photograph",
     },
     "1C": {
         "armrest": "truck_center_console",
@@ -134,7 +134,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "pallets": "water_pallets",
         "pallet": "water_pallets",
         "speaker": "overhead_speaker",
-        "truck": "kristin_truck",
+        "truck": "player_truck",
         "token": "transit_card",
     },
     "2A": {
@@ -404,7 +404,7 @@ def test_3a_medical_record_reveal_places_the_entity_and_accepts_its_name(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     state = _scene_state("3A")
-    state.facts.assert_fact(Fact(predicate="michelle_reached", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_reached", subject="story", value="true"))
     state.active_event_ids.add("SL-3A-B")
     assert world_for(PACKAGE, state.facts).parent("detention_medical_records") is None
 
@@ -456,35 +456,35 @@ EXPECTED_HANDOFF_PLACEMENTS = {
         "archive_terminals": ("janus_archive", "in"),
         "medical_terminal": ("janus_archive", "in"),
     },
-    "2C": {"copied_janus_files": ("kristin", "carried_by")},
+    "2C": {"copied_janus_files": ("player", "carried_by")},
     "3A": {
-        "copied_janus_files": ("kristin", "carried_by"),
+        "copied_janus_files": ("player", "carried_by"),
         "override_codes": ("senior_official", "carried_by"),
         "stolen_radio": ("detention_level", "in"),
         "gate_status_panel": ("detention_level", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),
         "captives": ("detention_level", "in"),
         "senior_official": ("captives", "in"),
-        "michelle": ("detention_level", "in"),
-        "brandon": ("detention_level", "in"),
+        "friend": ("detention_level", "in"),
+        "theorist": ("detention_level", "in"),
     },
     "3B": {
-        "copied_janus_files": ("kristin", "carried_by"),
-        "rebecca_desk": ("executive_office", "in"),
+        "copied_janus_files": ("player", "carried_by"),
+        "executive_desk": ("executive_office", "in"),
         "inspection_console": ("infrastructure_corridors", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),
-        "brandon": ("security_corridors", "in"),
-        "michelle": ("security_corridors", "in"),
+        "theorist": ("security_corridors", "in"),
+        "friend": ("security_corridors", "in"),
     },
     "3C": {
-        "copied_janus_files": ("kristin", "carried_by"),
-        "portable_archive": ("rebecca", "carried_by"),
+        "copied_janus_files": ("player", "carried_by"),
+        "portable_archive": ("executive", "carried_by"),
         "drainage_pump_controls": ("maintenance_network", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),
         "captives": ("maintenance_network", "in"),
-        "brandon": ("broadcast_relay", "in"),
-        "michelle": ("broadcast_chamber", "in"),
-        "kristin": ("broadcast_chamber", "in"),
+        "theorist": ("broadcast_relay", "in"),
+        "friend": ("broadcast_chamber", "in"),
+        "player": ("broadcast_chamber", "in"),
     },
 }
 
@@ -525,6 +525,6 @@ def test_nonmatching_filler_preserves_authored_custody_across_2a_to_3c(
         assert {entity_id: (world.parent(entity_id), world.relation(entity_id)) for entity_id in expected} == expected
 
     world = world_for(PACKAGE, state.facts)
-    for entity_id in ("transit_card", "number_sequence", "michelle_photograph"):
+    for entity_id in ("transit_card", "number_sequence", "friend_photograph"):
         assert (world.parent(entity_id), world.relation(entity_id)) == ("park_bench", "under")
         assert world.is_hidden(entity_id)

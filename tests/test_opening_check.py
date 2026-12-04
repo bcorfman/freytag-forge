@@ -28,7 +28,7 @@ def _state_1b() -> RuntimeState:
     state = RuntimeState.bootstrap(PACKAGE)
     state.current_scene_id = "1B"
     apply_scene_placements(PACKAGE, state.facts, "1B")
-    assert world_for(PACKAGE, state.facts).move("kristin", "los_angeles_park").ok
+    assert world_for(PACKAGE, state.facts).move("player", "los_angeles_park").ok
     return state
 
 

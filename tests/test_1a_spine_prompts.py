@@ -11,11 +11,11 @@ def test_research_fragments_then_files_can_both_be_earned() -> None:
     for item_id in ("k_sl_1a_d_r1", "k_sl_1a_b_r1"):
         state = RuntimeState.bootstrap(package)
         state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
-        state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+        state.facts.assert_fact(Fact(predicate="friend_warning_known", subject="story", value="true"))
         state.active_event_ids.update({"SL-1A-D", "SL-1A-B"})
         world = world_for(package, state.facts)
-        assert world.move("kristin_laptop", "truck_passenger_seat").ok
-        assert world.move("kristin", "truck_driver_seat").ok
+        assert world.move("player_laptop", "truck_passenger_seat").ok
+        assert world.move("player", "truck_driver_seat").ok
         item = package.knowledge_indexes.by_id[item_id]
         eligibility = explain_reveal(state, "player", item)
         assert eligibility.eligible, eligibility

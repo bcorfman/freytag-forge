@@ -56,7 +56,7 @@ Each entry below is authoring data, not a player action menu.
 - A failed or hurried search can leave uncertainty while still increasing suspicion.
 
 **Effects**
-- May increase `michelle_abduction_suspicion`.
+- May increase `friend_abduction_suspicion`.
 - May establish one or more already-authored evidence facts as noticed.
 - May make the memory card easier to discover without making this storylet the only route to it.
 
@@ -125,7 +125,7 @@ Each entry below is authoring data, not a player action menu.
 **Allowed scene:** `1A`
 
 **Available when**
-- `michelle_warning_known` is true.
+- `friend_warning_known` is true.
 - Kristin is at or near her truck.
 
 **Participants / items**
@@ -217,8 +217,8 @@ Each entry below is authoring data, not a player action menu.
 - Kristin scrolls below the text and sees her own unanswered calls to Michelle.
 
 **Effects**
-- Sets `michelle_text_read` when Kristin reads the text.
-- Sets `kristin_calls_read` when Kristin sees her unanswered calls.
+- Sets `friend_text_read` when Kristin reads the text.
+- Sets `player_calls_read` when Kristin sees her unanswered calls.
 - Preserves the existing abduction suspicion without revealing what happened to Michelle.
 
 **Completion**
@@ -243,7 +243,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Available when**
 - `purge_window_missed` is false.
-- `rebecca_offer_heard` is true.
+- `executive_offer_heard` is true.
 
 **Participants / items**
 - Kristin Schweitzer
@@ -373,7 +373,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - May set `memory_card_recovered` when Kristin finds the card.
-- May set `card_challenged` and `kristin_marked_by_patrol` when an officer sees Kristin take the card.
+- May set `card_challenged` and `player_marked_by_patrol` when an officer sees Kristin take the card.
 - The officer then demands the card (`officer_demanded_card`), and the departure line acknowledges the demand; custody remains the player's choice.
 
 **Completion**
@@ -470,7 +470,7 @@ Each entry below is authoring data, not a player action menu.
 - May set `continuity_initiative_known`.
 - May establish Kristin's distrust of the emergency broadcasts as part of the warning's emotional force.
 - May deepen the context for Michelle's investigation.
-- May set `michelle_lead_actionable` once Kristin has a concrete lead she can follow away from the house.
+- May set `friend_lead_actionable` once Kristin has a concrete lead she can follow away from the house.
 
 **Completion**
 - Kristin possesses or has securely copied the relevant evidence and understands that Michelle expected danger.
@@ -515,8 +515,8 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - Sets `continuity_initiative_known`.
-- Sets `michelle_lead_actionable` once Kristin has a concrete lead she can follow away from the house.
-- May set `michelle_abduction_suspicion`.
+- Sets `friend_lead_actionable` once Kristin has a concrete lead she can follow away from the house.
+- May set `friend_abduction_suspicion`.
 
 **Completion**
 - Kristin holds or has copied Michelle’s research and knows where to go next.
@@ -618,7 +618,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Protected boundary**
 - Does not reveal JANUS, Brandon, detention, or dead-drop contents.
-- Does not set `memory_card_recovered`, `michelle_lead_actionable`, `patrol_return_pressure`, `patrol_departed`, or any transition trigger.
+- Does not set `memory_card_recovered`, `friend_lead_actionable`, `patrol_return_pressure`, `patrol_departed`, or any transition trigger.
 
 **Pacing window**
 - earliest: `turn 4`
@@ -697,7 +697,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - May reveal evidence of earlier secret tests.
-- May set `brandon_face_known`.
+- May set `theorist_face_known`.
 - May make the transport route more compelling to investigate.
 
 **Completion**
@@ -901,8 +901,8 @@ Each entry below is authoring data, not a player action menu.
 - Brandon refuses full disclosure, preserving suspicion.
 
 **Effects**
-- May change `trust_brandon` within an early bounded range.
-- May set `brandon_identified`.
+- May change `trust_theorist` within an early bounded range.
+- May set `theorist_identified`.
 - May set `missing_may_be_alive`.
 - May set `transport_route_identified` when Brandon can credibly connect Michelle’s transit clue to the removal operation.
 - May leave Brandon suspicious even as trust increases.
@@ -954,7 +954,7 @@ Each entry below is authoring data, not a player action menu.
 **Effects**
 - May increase immediate danger.
 - May leave Brandon more suspicious.
-- May set `brandon_retains_system_access`.
+- May set `theorist_retains_system_access`.
 - May establish `transport_route_identified` when Brandon’s retained access and the escape route make the physical removal route followable.
 
 **Completion**
@@ -1052,7 +1052,7 @@ Each entry below is authoring data, not a player action menu.
 **Effects**
 - May set `captives_confirmed_alive`.
 - May make rescue more urgent.
-- May set `michelle_possible_sighting` without confirming Michelle's location.
+- May set `friend_possible_sighting` without confirming Michelle's location.
 
 **Completion**
 - Kristin accepts that living captives are being held here.
@@ -1096,7 +1096,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - The copy outcome establishes `processing_numbers_copied` and `facility_infiltration_needed`.
-- The route outcome establishes `service_level_access_known`, `evidence_gap_processing_numbers`, `facility_infiltration_needed`, and `trust_brandon`.
+- The route outcome establishes `service_level_access_known`, `evidence_gap_processing_numbers`, `facility_infiltration_needed`, and `trust_theorist`.
 
 **Completion**
 - Kristin has chosen proof or a route into the facility.
@@ -1213,7 +1213,7 @@ Each entry below is authoring data, not a player action menu.
 - Kristin watches Brandon while the shaft view is open.
 
 **Effects**
-- Sets `brandon_watches_door`.
+- Sets `theorist_watches_door`.
 
 **Completion**
 - Kristin has noticed Brandon watching the door.
@@ -1341,7 +1341,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - May set `restricted_corridor_access`.
-- May set `rebecca_observing_infiltrators`.
+- May set `executive_observing_infiltrators`.
 - May set `inspection_console_used`.
 - A doubtful explanation may set `cover_suspected`.
 
@@ -1494,7 +1494,7 @@ Each entry below is authoring data, not a player action menu.
 - Kristin looks at or watches the security camera.
 
 **Effects**
-- Sets `camera_on_brandon_seen`.
+- Sets `camera_on_theorist_seen`.
 
 **Completion**
 - Kristin has seen the camera turn toward Brandon.
@@ -1536,7 +1536,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - Sets `restricted_corridor_access`.
-- Sets `rebecca_observing_infiltrators`.
+- Sets `executive_observing_infiltrators`.
 - Sets `inspection_console_used`.
 - Sets `cover_suspected`.
 - Sets `supervisor_escorting`.
@@ -1586,7 +1586,7 @@ Each entry below is authoring data, not a player action menu.
 - Brandon whispers the choice about keeping or erasing his name.
 
 **Effects**
-- May set `kristin_file_read`.
+- May set `player_file_read`.
 
 **Completion**
 - Kristin has pulled and read her own file.
@@ -1608,7 +1608,7 @@ Each entry below is authoring data, not a player action menu.
 **Available when**
 - Kristin and Brandon are in the records archive.
 - The audit sweep is moving through the stacks.
-- `kristin_file_read` is true.
+- `player_file_read` is true.
 
 **Participants / items**
 - Kristin Schweitzer
@@ -1633,10 +1633,10 @@ Each entry below is authoring data, not a player action menu.
 **Effects**
 - May set `janus_known`.
 - May set `janus_evidence`.
-- May set `kristin_was_bait`.
-- May set `michelle_selected_for_resistance_influence`.
-- May set `brandon_janus_role_known`.
-- May set `brandon_claimed_reform_motive`.
+- May set `player_was_bait`.
+- May set `friend_selected_for_resistance_influence`.
+- May set `theorist_janus_role_known`.
+- May set `theorist_claimed_reform_motive`.
 - May set `archive_crisis_understood`.
 
 **Completion**
@@ -1683,8 +1683,8 @@ Each entry below is authoring data, not a player action menu.
 - She says she is alive, active, and will send a route.
 
 **Effects**
-- Sets `michelle_resistance_known`.
-- Sets `michelle_reply_received`.
+- Sets `friend_resistance_known`.
+- Sets `friend_reply_received`.
 - Sets `archive_crisis_understood`.
 
 **Completion**
@@ -1732,15 +1732,15 @@ Each entry below is authoring data, not a player action menu.
 - Kristin receives Michelle’s one reply.
 
 **Effects**
-- Sets `brandon_name_kept`.
+- Sets `theorist_name_kept`.
 - Sets `janus_known`.
 - Sets `janus_evidence`.
-- Sets `kristin_was_bait`.
-- Sets `michelle_selected_for_resistance_influence`.
-- Sets `brandon_janus_role_known`.
-- Sets `brandon_claimed_reform_motive`.
-- Sets `michelle_resistance_known`.
-- Sets `michelle_reply_received`.
+- Sets `player_was_bait`.
+- Sets `friend_selected_for_resistance_influence`.
+- Sets `theorist_janus_role_known`.
+- Sets `theorist_claimed_reform_motive`.
+- Sets `friend_resistance_known`.
+- Sets `friend_reply_received`.
 - Sets `archive_crisis_understood`.
 
 **Completion**
@@ -1767,7 +1767,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Available when**
 - `audit_window_missed` is false.
-- `kristin_file_read` is true.
+- `player_file_read` is true.
 
 **Participants / items**
 - Kristin Schweitzer
@@ -1911,7 +1911,7 @@ Each entry below is authoring data, not a player action menu.
 - The guards stand down and Brandon identifies the broadcast uplink and transfer carts.
 
 **Effects**
-- Sets `rebecca_offer_heard`.
+- Sets `executive_offer_heard`.
 
 **Completion**
 - Kristin has answered Rebecca and learned the purge order and Brandon’s answer.
@@ -1933,7 +1933,7 @@ Each entry below is authoring data, not a player action menu.
 **Available when**
 - Kristin and Brandon are in the command corridor.
 - Rebecca has come to meet them.
-- `rebecca_offer_heard` is true.
+- `executive_offer_heard` is true.
 
 **Participants / items**
 - Kristin Schweitzer
@@ -1959,11 +1959,11 @@ Each entry below is authoring data, not a player action menu.
 - The office can broadcast the evidence and open the sealed detention sectors.
 
 **Effects**
-- May set `rebecca_offer_active`.
+- May set `executive_offer_active`.
 - May set `antagonist_split_known`.
 - May set `purge_clock_started`.
 - May set `evidence_ready_to_transmit`.
-- May set `rebecca_office_required_for_broadcast`.
+- May set `executive_office_required_for_broadcast`.
 - May set `combined_broadcast_rescue_plan_known`.
 
 **Completion**
@@ -2010,11 +2010,11 @@ Each entry below is authoring data, not a player action menu.
 - The group learns that the office can broadcast the evidence and open the detention sectors.
 
 **Effects**
-- Sets `rebecca_offer_active`.
+- Sets `executive_offer_active`.
 - Sets `antagonist_split_known`.
 - Sets `purge_clock_started`.
 - Sets `evidence_ready_to_transmit`.
-- Sets `rebecca_office_required_for_broadcast`.
+- Sets `executive_office_required_for_broadcast`.
 - Sets `combined_broadcast_rescue_plan_known`.
 - Sets `purge_alarm_active`.
 - Does not set `committed_to_transmit`.
@@ -2072,7 +2072,7 @@ Each entry below is authoring data, not a player action menu.
 - Brandon’s arrival may be met with distrust because of his history.
 
 **Effects**
-- May set `michelle_reached`.
+- May set `friend_reached`.
 - May set `uprising_prepared`.
 - May establish that the uprising is prepared; the canonical launch is gated later in the scene.
 - May establish that national facility locations are required for the broadcast.
@@ -2213,7 +2213,7 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - May set `military_override_codes_available`.
-- May set `charles_framed_officials_known`.
+- May set `antagonist_framed_officials_known`.
 - May set `override_codes_deadline_known`.
 
 **Completion**
@@ -2373,7 +2373,7 @@ Each entry below is authoring data, not a player action menu.
 - Kristin asks Michelle about the lemon cake or the calendar.
 
 **Effects**
-- Sets `michelle_private_proof`.
+- Sets `friend_private_proof`.
 
 **Completion**
 - Kristin has Michelle's private answer.
@@ -2497,7 +2497,7 @@ Each entry below is authoring data, not a player action menu.
 - Kristin and Michelle enter Rebecca’s office while Brandon holds off security forces.
 
 **Effects**
-- May set `rebecca_office_reached`.
+- May set `executive_office_reached`.
 
 **Completion**
 - Kristin and Michelle have reached Rebecca’s office.
@@ -2544,7 +2544,7 @@ Each entry below is authoring data, not a player action menu.
 - Rebecca offers all detention-site locations.
 
 **Effects**
-- May set `rebecca_experiment_approval_confronted`.
+- May set `executive_experiment_approval_confronted`.
 - May set `detention_locations_offer_known`.
 
 **Completion**
@@ -2591,7 +2591,7 @@ Each entry below is authoring data, not a player action menu.
 - Rising water cuts off routes and makes the already-earned drainage and surface-gate resources urgent.
 
 **Effects**
-- May set `charles_abandoned_rebecca`.
+- May set `antagonist_abandoned_executive`.
 - May set `facility_destruction_threat`.
 - May change Rebecca from an antagonist in control to a trapped, self-preserving antagonist.
 
@@ -2641,10 +2641,10 @@ Each entry below is authoring data, not a player action menu.
 
 **Effects**
 - May set `relay_open`.
-- May set `brandon_confession_available`.
+- May set `theorist_confession_available`.
 - May set `relay_open`.
 - May set `broadcast_started` once Michelle/Kristin activate the transmission through the opened relay.
-- May critically worsen `brandon_health/status` only through validated effects consistent with the authored sacrifice.
+- May critically worsen `theorist_health/status` only through validated effects consistent with the authored sacrifice.
 - `broadcast_started` is the Scene 3B → 3C bridge.
 
 **Completion**
@@ -2747,7 +2747,7 @@ Each entry below is authoring data, not a player action menu.
 - May set `portable_archive_secured`.
 - May set `archive_contains_prisoner_locations`.
 - May set `archive_copies_distributed`.
-- May set `rebecca_captured` when the authored confrontation resolves.
+- May set `executive_captured` when the authored confrontation resolves.
 
 **Completion**
 - The archive is preserved/distributed in a way that does not strand the prisoners whose locations it contains.
@@ -3019,7 +3019,7 @@ These do **not** create a new playable scene after `3C`. The storylets themselve
 **Effects**
 - Sets `phase_one_label_known`.
 - Sets `phase_two_conflict_plan_known`.
-- Preserves `charles_at_large`.
+- Preserves `antagonist_at_large`.
 
 **Completion**
 - The final unresolved threat is established.
@@ -3057,7 +3057,7 @@ The compiled story package may declare a **canonical bridge event** for a scene 
 
 Bridge facts should describe why the current scene is complete and the next scene is now necessary; they should not pre-assert a revelation whose dramatic payoff belongs to the next scene. Pacing events should create observable pressure or consequences rather than unearned player knowledge.
 
-Current bridge facts are: `michelle_lead_actionable`, `transport_route_departure_ready`, `facility_infiltration_needed`, `restricted_corridor_access`, `archive_crisis_understood`, `combined_broadcast_rescue_plan_known`, `command_levels_assault_underway`, and `broadcast_started`.
+Current bridge facts are: `friend_lead_actionable`, `transport_route_departure_ready`, `facility_infiltration_needed`, `restricted_corridor_access`, `archive_crisis_understood`, `combined_broadcast_rescue_plan_known`, `command_levels_assault_underway`, and `broadcast_started`.
 
 ## Authoring notes
 

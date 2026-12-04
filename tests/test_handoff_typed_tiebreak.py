@@ -64,7 +64,7 @@ def test_the_framed_official_hands_off_with_the_names_the_engine_appends():
     state._assert_scene_entry_fact("3A")
     state.turn_index = 5
     apply_scene_placements(package, state.facts, "3A")
-    for fact_id in ("michelle_reached", "uprising_prepared", "behavioral_experiments_known"):
+    for fact_id in ("friend_reached", "uprising_prepared", "behavioral_experiments_known"):
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
     RuntimeEngine(state, lambda _command: {"segments": []})._activate_pacing()
     provider = CloudflareTurnProvider(worker_url="", token="", state=state)

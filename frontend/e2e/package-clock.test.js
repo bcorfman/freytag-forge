@@ -76,7 +76,7 @@ test("loads the real package and resolves turn milestones", () => {
 
   assert.deepEqual(projection.sceneOrder, ["1A", "1B", "1C", "2A", "2B", "2C", "3A", "3B", "3C"]);
   assert.equal(projection.scenePoint("1A", "handoff").target_turn, 15);
-  assert.equal(projection.eventOrder[0], "kristin_steadies_1a");
+  assert.equal(projection.eventOrder[0], "player_steadies_1a");
   assert.deepEqual(projection.scenePoint("1B", "min"), {
     kind: "scene_point",
     scene_id: "1B",
@@ -119,11 +119,11 @@ test("loads the real package and resolves turn milestones", () => {
   assert.deepEqual(
     [...projection.eventOrder],
     [
-      "kristin_steadies_1a",
+      "player_steadies_1a",
       "patrol_arrives_1a",
       "patrol_enters_1a",
       "officer_presses_1a",
-      "reyes_rams_drawer_1a",
+      "officer_rams_drawer_1a",
       "patrol_leaves_1a",
       "patrol_returns_1a",
       "home_search_narrows_1a",

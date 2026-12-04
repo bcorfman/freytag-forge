@@ -215,6 +215,6 @@ def test_vehicle_with_nothing_inside_has_no_reach_fact() -> None:
 
 def test_unseated_protagonist_has_no_reach_fact() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
-    assert world_for(PACKAGE, state.facts).move("kristin", "outside_house").ok
+    assert world_for(PACKAGE, state.facts).move("player", "outside_house").ok
     user = _direct_prompt(state, "look around")
     assert "can reach anything inside" not in user

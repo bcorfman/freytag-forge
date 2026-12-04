@@ -30,7 +30,7 @@ def fake_worker_url(monkeypatch: pytest.MonkeyPatch) -> None:
 def _state_at(place_id: str, *, already_aboard: bool = False):
     state = boarding_probe._state_at(PACKAGE, place_id)
     if already_aboard:
-        assert world_for(PACKAGE, state.facts).move("kristin", "truck_driver_seat").ok
+        assert world_for(PACKAGE, state.facts).move("player", "truck_driver_seat").ok
     return state
 
 
@@ -84,7 +84,7 @@ def test_boarding_turn_sets_enter_request_and_calls_narrator(monkeypatch: pytest
     )
 
     assert record["boarding_command_consumed"] is True
-    assert provider.observation_request == ObservationRequest("Enter the truck.", "enter", "kristin_truck")
+    assert provider.observation_request == ObservationRequest("Enter the truck.", "enter", "player_truck")
     assert provider.last_turn_engine_text is False
     assert "- Kristin's laptop. Place: center console." in user
     assert "- Already done: Kristin sat down in the driver's seat." in user
@@ -121,7 +121,7 @@ def test_container_observation_kind_uses_open_question(
         answers={"opens_container": answer},
     )
 
-    assert provider.observation_request == ObservationRequest("Open the drawer.", kind, "michelle_drawer")
+    assert provider.observation_request == ObservationRequest("Open the drawer.", kind, "friend_drawer")
 
 
 def test_character_only_match_keeps_default_prompt(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -154,14 +154,14 @@ def test_observation_request_is_cleared_before_each_turn(monkeypatch: pytest.Mon
 
     capture = WorldCapture(provider, ask)
     capture.before_turn("Examine my laptop.")
-    assert provider.observation_request == ObservationRequest("Examine my laptop.", "look", "kristin_laptop")
+    assert provider.observation_request == ObservationRequest("Examine my laptop.", "look", "player_laptop")
 
     capture.before_turn("Talk to Kristin.")
     assert provider.observation_request is None
 
 
 def test_manual_request_survives_when_automatic_observation_is_off(monkeypatch: pytest.MonkeyPatch) -> None:
-    request = ObservationRequest("Examine my laptop.", "look", "kristin_laptop")
+    request = ObservationRequest("Examine my laptop.", "look", "player_laptop")
     _record, _user, provider = _run(
         monkeypatch,
         "Talk to Kristin.",

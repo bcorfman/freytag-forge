@@ -13,10 +13,10 @@ from tests.test_scene_1b_grounding import PACKAGE, _scene_1b_state
 
 DISCOVERY = "k_sl_1b_d_r1"
 POINTER = "k_sl_1b_e_r1"
-CLUES = ("transit_card", "number_sequence", "michelle_photograph")
+CLUES = ("transit_card", "number_sequence", "friend_photograph")
 RECOVERY_FACT = "bench_clues_recovered"
 POINTER_FACT = "bench_underside_pointed_out"
-INTERPRETATION_FACTS = ("brandon_face_known", "brandon_identified", "transport_route_identified")
+INTERPRETATION_FACTS = ("theorist_face_known", "theorist_identified", "transport_route_identified")
 
 
 class _Response:
@@ -87,7 +87,7 @@ def test_underside_commands_recover_all_hidden_bench_clues(monkeypatch: pytest.M
     assert POINTER not in result.selected_knowledge_ids
     assert _has_fact(state, RECOVERY_FACT)
     assert not _has_fact(state, POINTER_FACT)
-    assert all(world.parent(item_id) == "kristin" and not world.is_hidden(item_id) for item_id in CLUES)
+    assert all(world.parent(item_id) == "player" and not world.is_hidden(item_id) for item_id in CLUES)
     assert not any(_has_fact(state, fact_id) for fact_id in INTERPRETATION_FACTS)
 
 
@@ -195,16 +195,16 @@ def test_questioning_the_man_remains_ungated_before_recovery(monkeypatch: pytest
     result = _engine(monkeypatch, state).turn("Ask the man about Michelle.")
 
     assert result.selected_knowledge_ids == ("k_sl_1b_b_r2",)
-    assert _has_fact(state, "brandon_identified")
+    assert _has_fact(state, "theorist_identified")
     assert not _has_fact(state, RECOVERY_FACT)
 
 
 @pytest.mark.parametrize(
     ("player_input", "knowledge_id", "fact_id"),
     (
-        ("Examine Michelle's photograph.", "k_sl_1b_a_r2", "brandon_face_known"),
+        ("Examine Michelle's photograph.", "k_sl_1b_a_r2", "theorist_face_known"),
         ("Compare the transit token with the number sequence.", "k_sl_1b_a_r1", "transport_route_identified"),
-        ("Show Michelle's photograph to the man.", "k_sl_1b_b_r1", "brandon_identified"),
+        ("Show Michelle's photograph to the man.", "k_sl_1b_b_r1", "theorist_identified"),
     ),
 )
 def test_recovered_clues_enable_each_interpretation_from_fresh_state(
@@ -303,7 +303,7 @@ def test_hidden_bench_package_shape_and_handoff_contract() -> None:
     )
 
     banned = ("transit token", "number sequence", "photograph", "photo")
-    for fact_id in ("transport_route_identified", "brandon_identified"):
+    for fact_id in ("transport_route_identified", "theorist_identified"):
         handoff = next(item for item in PACKAGE.deliveries if item.fact_id == fact_id)
         assert all(term not in text.lower() for text in (handoff.cue_text, handoff.fallback_text) for term in banned)
         if fact_id == "transport_route_identified":

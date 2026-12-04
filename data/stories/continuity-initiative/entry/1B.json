@@ -32,7 +32,7 @@
     ],
     "phase": "rising_action",
     "scene_entered_at_turn": 13,
-    "staged_cue_fact_id": "brandon_identified",
+    "staged_cue_fact_id": "theorist_identified",
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
@@ -40,11 +40,29 @@
   },
   "scene_id": "1B",
   "schema": 1,
-  "source_fingerprint": "5a3ba8bb36f55c79b383dcda9ba072f51b1a0f48af01d342d695291f3ae3d4d6",
+  "source_fingerprint": "5ea855739b24642b8ce2e2797b7be85ae889902a70158238e648ec4376e0a648",
   "story_facts": [
     {
       "object": null,
       "predicate": "continuity_initiative_known",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "friend_abduction_suspicion",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "friend_lead_actionable",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "friend_warning_known",
       "subject": "story",
       "value": "true"
     },
@@ -75,24 +93,6 @@
     {
       "object": null,
       "predicate": "memory_card_recovered",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "michelle_abduction_suspicion",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "michelle_lead_actionable",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "michelle_warning_known",
       "subject": "story",
       "value": "true"
     },
@@ -167,28 +167,16 @@
   "world": {
     "facts": [
       {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "antagonist",
+        "value": "free"
+      },
+      {
         "object": "locked",
         "predicate": "wk_axis",
         "subject": "back_door_deadbolt",
         "value": "locked"
-      },
-      {
-        "object": "captive",
-        "predicate": "wk_axis",
-        "subject": "brandon",
-        "value": "free"
-      },
-      {
-        "object": "conscious",
-        "predicate": "wk_axis",
-        "subject": "brandon",
-        "value": "conscious"
-      },
-      {
-        "object": "captive",
-        "predicate": "wk_axis",
-        "subject": "charles",
-        "value": "free"
       },
       {
         "object": "open",
@@ -199,32 +187,32 @@
       {
         "object": "captive",
         "predicate": "wk_axis",
-        "subject": "kristin",
+        "subject": "executive",
         "value": "free"
-      },
-      {
-        "object": "closed",
-        "predicate": "wk_axis",
-        "subject": "kristin_laptop",
-        "value": "closed"
       },
       {
         "object": "captive",
         "predicate": "wk_axis",
-        "subject": "michelle",
+        "subject": "friend",
         "value": "free"
       },
       {
         "object": "flush",
         "predicate": "wk_axis",
-        "subject": "michelle_drawer",
+        "subject": "friend_drawer",
         "value": "flush"
       },
       {
         "object": "open",
         "predicate": "wk_axis",
-        "subject": "michelle_drawer",
+        "subject": "friend_drawer",
         "value": "closed"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "neighbor",
+        "value": "free"
       },
       {
         "object": "captive",
@@ -235,8 +223,14 @@
       {
         "object": "captive",
         "predicate": "wk_axis",
-        "subject": "rebecca",
+        "subject": "player",
         "value": "free"
+      },
+      {
+        "object": "closed",
+        "predicate": "wk_axis",
+        "subject": "player_laptop",
+        "value": "closed"
       },
       {
         "object": "captive",
@@ -251,16 +245,22 @@
         "value": "free"
       },
       {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "theorist",
+        "value": "free"
+      },
+      {
+        "object": "conscious",
+        "predicate": "wk_axis",
+        "subject": "theorist",
+        "value": "conscious"
+      },
+      {
         "object": "intact",
         "predicate": "wk_axis",
         "subject": "transit_card",
         "value": "intact"
-      },
-      {
-        "object": "captive",
-        "predicate": "wk_axis",
-        "subject": "walt_pruitt",
-        "value": "free"
       },
       {
         "object": "overturned",
@@ -271,7 +271,7 @@
       {
         "object": "true",
         "predicate": "wk_hidden",
-        "subject": "michelle_photograph",
+        "subject": "friend_photograph",
         "value": null
       },
       {
@@ -321,12 +321,6 @@
         "predicate": "wk_parent",
         "subject": "back_door_splinters",
         "value": "kitchen"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "brandon",
-        "value": "los_angeles_park"
       },
       {
         "object": null,
@@ -385,6 +379,66 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "friend_drawer",
+        "value": "friend_workstation"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "friend_drawer_binder_clips",
+        "value": "friend_drawer"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "friend_drawer_pens",
+        "value": "friend_drawer"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "friend_drawer_spare_batteries",
+        "value": "friend_drawer"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "friend_drawer_stapler",
+        "value": "friend_drawer"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "friend_phone",
+        "value": "kitchen"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "friend_photograph",
+        "value": "park_bench"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "friend_reading_glasses",
+        "value": "friend_workstation"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "friend_tea_mug",
+        "value": "friend_workstation"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "friend_workstation",
+        "value": "kitchen"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "gate_keypad",
         "value": "los_angeles_park"
       },
@@ -416,31 +470,13 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "kitchen",
-        "value": "mcgehee_home"
+        "value": "friend_home"
       },
       {
         "object": null,
         "predicate": "wk_parent",
         "subject": "kitchen_calendar",
         "value": "kitchen"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "kristin",
-        "value": "los_angeles_park"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "kristin_laptop",
-        "value": "truck_center_console"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "kristin_truck",
-        "value": "los_angeles_park"
       },
       {
         "object": null,
@@ -464,7 +500,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "manuscript_pages",
-        "value": "michelle_workstation"
+        "value": "friend_workstation"
       },
       {
         "object": null,
@@ -476,67 +512,13 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "memory_card",
-        "value": "kristin"
+        "value": "player"
       },
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "michelle_drawer",
-        "value": "michelle_workstation"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "michelle_drawer_binder_clips",
-        "value": "michelle_drawer"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "michelle_drawer_pens",
-        "value": "michelle_drawer"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "michelle_drawer_spare_batteries",
-        "value": "michelle_drawer"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "michelle_drawer_stapler",
-        "value": "michelle_drawer"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "michelle_phone",
-        "value": "kitchen"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "michelle_photograph",
-        "value": "park_bench"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "michelle_reading_glasses",
-        "value": "michelle_workstation"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "michelle_tea_mug",
-        "value": "michelle_workstation"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "michelle_workstation",
-        "value": "kitchen"
+        "subject": "neighbor",
+        "value": "outside_house"
       },
       {
         "object": null,
@@ -601,6 +583,24 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "player",
+        "value": "los_angeles_park"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "player_laptop",
+        "value": "truck_center_console"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "player_truck",
+        "value": "los_angeles_park"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "processing_line",
         "value": "service_level"
       },
@@ -637,6 +637,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "theorist",
+        "value": "los_angeles_park"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "transit_card",
         "value": "park_bench"
       },
@@ -644,31 +650,25 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "truck_center_console",
-        "value": "kristin_truck"
+        "value": "player_truck"
       },
       {
         "object": null,
         "predicate": "wk_parent",
         "subject": "truck_driver_seat",
-        "value": "kristin_truck"
+        "value": "player_truck"
       },
       {
         "object": null,
         "predicate": "wk_parent",
         "subject": "truck_passenger_seat",
-        "value": "kristin_truck"
+        "value": "player_truck"
       },
       {
         "object": null,
         "predicate": "wk_parent",
         "subject": "truck_radio",
-        "value": "kristin_truck"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "walt_pruitt",
-        "value": "outside_house"
+        "value": "player_truck"
       },
       {
         "object": null,
@@ -691,12 +691,6 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "brandon",
-        "value": "watching Kristin in the park"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
         "subject": "checkpoint_barrier",
         "value": "at the park entrance"
       },
@@ -705,6 +699,36 @@
         "predicate": "wk_place_text",
         "subject": "dog_leash",
         "value": "tied to the fence with its loop empty"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "friend_drawer",
+        "value": "in Michelle's workstation"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "friend_phone",
+        "value": "on the kitchen floor"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "friend_reading_glasses",
+        "value": "folded on her manuscript pages"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "friend_tea_mug",
+        "value": "on Michelle's workstation"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "friend_workstation",
+        "value": "across the kitchen from the back door"
       },
       {
         "object": null,
@@ -727,12 +751,6 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "kristin_laptop",
-        "value": "on the center console of Kristin's truck"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
         "subject": "lake_photograph",
         "value": "held to the refrigerator by a pear-shaped magnet, showing Kristin and Michelle at a lake"
       },
@@ -751,32 +769,8 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "michelle_drawer",
-        "value": "in Michelle's workstation"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "michelle_phone",
-        "value": "on the kitchen floor"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "michelle_reading_glasses",
-        "value": "folded on her manuscript pages"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "michelle_tea_mug",
-        "value": "on Michelle's workstation"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "michelle_workstation",
-        "value": "across the kitchen from the back door"
+        "subject": "neighbor",
+        "value": "the elderly neighbor from next door, at the fence between the yards"
       },
       {
         "object": null,
@@ -823,8 +817,14 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "walt_pruitt",
-        "value": "the elderly neighbor from next door, at the fence between the yards"
+        "subject": "player_laptop",
+        "value": "on the center console of Kristin's truck"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "theorist",
+        "value": "watching Kristin in the park"
       },
       {
         "object": null,
@@ -848,12 +848,6 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "back_door_splinters",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "brandon",
         "value": "in"
       },
       {
@@ -913,6 +907,66 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "friend_drawer",
+        "value": "part_of"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "friend_drawer_binder_clips",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "friend_drawer_pens",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "friend_drawer_spare_batteries",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "friend_drawer_stapler",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "friend_phone",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "friend_photograph",
+        "value": "under"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "friend_reading_glasses",
+        "value": "on"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "friend_tea_mug",
+        "value": "on"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "friend_workstation",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "gate_keypad",
         "value": "in"
       },
@@ -955,24 +1009,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "kristin",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "kristin_laptop",
-        "value": "on"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "kristin_truck",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "lake_photograph",
         "value": "in"
       },
@@ -1009,61 +1045,7 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "michelle_drawer",
-        "value": "part_of"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "michelle_drawer_binder_clips",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "michelle_drawer_pens",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "michelle_drawer_spare_batteries",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "michelle_drawer_stapler",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "michelle_phone",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "michelle_photograph",
-        "value": "under"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "michelle_reading_glasses",
-        "value": "on"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "michelle_tea_mug",
-        "value": "on"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "michelle_workstation",
+        "subject": "neighbor",
         "value": "in"
       },
       {
@@ -1129,6 +1111,24 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "player",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "player_laptop",
+        "value": "on"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "player_truck",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "processing_line",
         "value": "in"
       },
@@ -1165,6 +1165,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "theorist",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "transit_card",
         "value": "under"
       },
@@ -1190,12 +1196,6 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "truck_radio",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "walt_pruitt",
         "value": "in"
       },
       {

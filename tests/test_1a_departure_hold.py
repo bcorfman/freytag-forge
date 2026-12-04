@@ -41,12 +41,12 @@ def _knowledge():
 def _state(*, truck: bool = False, lead: bool = True, turn_index: int = 8, **facts: bool) -> RuntimeState:
     state = RuntimeState.bootstrap(PACKAGE)
     state.turn_index = turn_index
-    for fact_id, value in {"michelle_lead_actionable": lead, **facts}.items():
+    for fact_id, value in {"friend_lead_actionable": lead, **facts}.items():
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value=str(value).lower()))
     if truck:
         world = world_for(PACKAGE, state.facts)
-        assert world.move("kristin", "outside_house").ok
-        assert world.move("kristin", "truck_driver_seat").ok
+        assert world.move("player", "outside_house").ok
+        assert world.move("player", "truck_driver_seat").ok
     apply_world_effects(PACKAGE, state.facts)
     return state
 
@@ -73,7 +73,7 @@ def test_departure_hold_storylet_is_declared() -> None:
     assert [option.id for option in storylet.realizations] == ["SL-1A-K-R1"]
     assert (storylet.earliest_turn, storylet.target_turn, storylet.latest_turn) == (4, 10, 12)
     assert [condition.model_dump() for condition in storylet.activation_conditions] == [
-        {"fact_id": "michelle_lead_actionable", "equals": True}
+        {"fact_id": "friend_lead_actionable", "equals": True}
     ]
 
 
@@ -118,19 +118,19 @@ def test_the_hold_sets_only_its_own_fact() -> None:
     assert {(operation.fact_id, operation.value) for operation in entry.establishes} == {("departure_held", True)}
     protected = {
         "memory_card_recovered",
-        "michelle_lead_actionable",
+        "friend_lead_actionable",
         "patrol_return_pressure",
         "patrol_departed",
-        "michelle_warning_known",
+        "friend_warning_known",
     }
     assert not protected & {operation.fact_id for operation in entry.establishes}
     assert entry.voiceable is False
-    assert "kristin_truck" in entry.reach_entity_ids
+    assert "player_truck" in entry.reach_entity_ids
 
 
 def test_the_hold_text_conveys_every_required_group_and_leaks_nothing() -> None:
     entry = _knowledge()[KNOWLEDGE_ID]
-    protected = ("janus", "brandon", "memory card", "recording", "dead drop", "continuity initiative")
+    protected = ("janus", "theorist", "memory card", "recording", "dead drop", "continuity initiative")
     for facts, expected in (
         ({}, BASE_TEXT),
         ({"patrol_on_scene": True}, ON_SCENE_TEXT),

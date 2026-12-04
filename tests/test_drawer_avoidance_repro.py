@@ -22,7 +22,7 @@ NON_DRAWER_COMMANDS = (
 )
 EXPECTED_HANDOFFS = {
     "1A": ("continuity_initiative_known",),
-    "1B": ("park_pursuit_resolved", "transport_route_identified", "brandon_identified", "missing_may_be_alive"),
+    "1B": ("park_pursuit_resolved", "transport_route_identified", "theorist_identified", "missing_may_be_alive"),
     "1C": ("facility_proof", "captives_confirmed_alive", "national_detention_network_known"),
 }
 
@@ -54,7 +54,7 @@ def _drawer_dependency_graph() -> tuple[set[str], set[str]]:
                     changed = True
 
     # "Only" excludes facts that also have a non-drawer 1A source, such as
-    # michelle_abduction_suspicion from k_sl_1a_a_r1.
+    # friend_abduction_suspicion from k_sl_1a_a_r1.
     establishers = {
         fact_id: {
             item.id
@@ -92,16 +92,16 @@ def test_static_drawer_dependencies_have_no_later_scene_dependents() -> None:
         "continuity_initiative_known",
         "drawer_gap_pointed_out",
         "house_marked_for_return",
-        "michelle_lead_actionable",
-        "michelle_warning_known",
-        "official_interest_in_michelle_known",
+        "friend_lead_actionable",
+        "friend_warning_known",
+        "official_interest_in_friend_known",
         "patrol_return_pressure",
         "broadcast_loop_confirmed",
         "drawer_opened",
         "drawer_gap_rechecked",
         "departure_held",
     }
-    assert "michelle_abduction_suspicion" not in drawer_only_facts
+    assert "friend_abduction_suspicion" not in drawer_only_facts
 
     later_reveals = tuple(
         item.id

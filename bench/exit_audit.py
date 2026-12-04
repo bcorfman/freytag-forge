@@ -14,7 +14,7 @@ from storygame.runtime.world_model import world_for
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENE = "3A"
-REQUIRED_ENTITY_IDS = ("kristin", "michelle", "brandon", "captives", "stolen_radio")
+REQUIRED_ENTITY_IDS = ("player", "friend", "theorist", "captives", "stolen_radio")
 ACCESSOR_USED = "world.parent(entity_id) for place and world.holder(entity_id) for holder"
 
 
@@ -113,7 +113,7 @@ def audit(variation_path: Path | str, out_path: Path | str | None = None) -> dic
         radio_finding = f"the stolen radio is held by {final_radio['holder']} after c9."
     else:
         radio_finding = f"the stolen radio is at {final_radio['place'] or 'unplaced'} after c9."
-    kristin_place = final_placements["kristin"]["place"] or "unplaced"
+    kristin_place = final_placements["player"]["place"] or "unplaced"
     scene_id = state.current_scene_id
     report: dict[str, Any] = {
         "variation": variation["name"],

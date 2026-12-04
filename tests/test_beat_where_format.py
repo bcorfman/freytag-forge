@@ -23,12 +23,12 @@ def test_story_tool_writes_where_and_elsewhere(tmp_path, monkeypatch) -> None:
     root = copy_story(tmp_path)
     monkeypatch.chdir(root / "source")
 
-    assert main(["set", "beat:kristin_steadies_1a.say[0].elsewhere", "kitchen"]) == 0
-    assert main(["set", "beat:kristin_steadies_1a.where", "kitchen"]) == 0
+    assert main(["set", "beat:player_steadies_1a.say[0].elsewhere", "kitchen"]) == 0
+    assert main(["set", "beat:player_steadies_1a.where", "kitchen"]) == 0
     assert main(["fmt"]) == 0
 
     scene = load_document(root / "source/scenes/1A.yaml")
-    beat = next(item for item in scene["beats"] if item["id"] == "kristin_steadies_1a")
+    beat = next(item for item in scene["beats"] if item["id"] == "player_steadies_1a")
     assert beat["where"] == "kitchen"
     assert beat["say"][0]["elsewhere"] == "kitchen"
 
@@ -52,7 +52,7 @@ def test_load_refuses_bad_where_beats(tmp_path, field, value, needle) -> None:
     root = copy_story(tmp_path)
     scene_path = root / "source/scenes/1A.yaml"
     scene = load_document(scene_path)
-    beat = next(item for item in scene["beats"] if item["id"] == "kristin_steadies_1a")
+    beat = next(item for item in scene["beats"] if item["id"] == "player_steadies_1a")
     beat["where"] = value if field == "where" else "kitchen"
     beat[field] = value
     scene_path.write_text(dumps_document(scene), encoding="utf-8")

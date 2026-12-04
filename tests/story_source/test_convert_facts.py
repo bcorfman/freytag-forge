@@ -36,12 +36,12 @@ def test_converter_owns_every_distinct_fact_once_and_serializes() -> None:
     assert set(result.unplaced_facts) == {
         "architects_strategy_known",
         "archive_security_sweep",
-        "brandon_prepared_before_event",
+        "theorist_prepared_before_event",
         "facility_perimeter_reached",
         "false_identities_ready",
         "identity_scrutiny_visible",
         "inspector_cover_under_review",
-        "kristin_deliberately_left_behind",
+        "player_deliberately_left_behind",
         "national_detention_network_known",
         "prisoner_records_corrupted",
         "processing_numbers_used_in_confrontation",
@@ -88,7 +88,7 @@ def test_placement_routing_copies_three_package_records() -> None:
     placements = result.scene_docs["1A"]["placements"]
     scene = next(item for item in package.scenes if item.metadata.scene_id == "1A")
 
-    for entity_id in ("memory_card", "michelle_phone", "kristin"):
+    for entity_id in ("memory_card", "friend_phone", "player"):
         source = scene.metadata.item_placements.get(entity_id, scene.metadata.character_placements.get(entity_id))
         expected = (
             source
@@ -108,9 +108,9 @@ def test_fact_set_in_two_scenes_is_declared_in_first_scene() -> None:
         for route in package.storylet_routes.storylets
         for realization in route.realizations
         for operation in realization.operations
-        if operation.fact_id == "trust_brandon"
+        if operation.fact_id == "trust_theorist"
     ]
     scene_order = [scene.metadata.scene_id for scene in package.scenes]
     assert len(set(route_scenes)) >= 2
-    owner = next(scene_id for scene_id, document in result.scene_docs.items() if "trust_brandon" in document["facts"])
+    owner = next(scene_id for scene_id, document in result.scene_docs.items() if "trust_theorist" in document["facts"])
     assert owner == min(set(route_scenes), key=scene_order.index)

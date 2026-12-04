@@ -34,7 +34,7 @@ def _claim_sentence(index: int) -> str:
 
 
 CLAIM_EVIDENCE = tuple(_claim_sentence(index) for index in (1, 4, 5, 6))
-STEADY = story_text("beat:kristin_steadies_1a.say[0].text", package=PACKAGE)
+STEADY = story_text("beat:player_steadies_1a.say[0].text", package=PACKAGE)
 WITHHELD = [
     "splinter",
     "outward",
@@ -118,20 +118,20 @@ def test_the_glance_names_the_room_and_withholds_every_meaning() -> None:
 
 
 def test_kristin_steadies_event_is_declared() -> None:
-    event = next(event for event in PACKAGE.pacing.events if event.id == "kristin_steadies_1a")
+    event = next(event for event in PACKAGE.pacing.events if event.id == "player_steadies_1a")
     assert event.scene_id == "1A"
     assert event.trailing is True
     assert event.at_turn == 3
     assert [(condition.fact_id, condition.equals) for condition in event.when] == [
-        ("michelle_abduction_suspicion", False)
+        ("friend_abduction_suspicion", False)
     ]
-    assert [(effect.fact_id, effect.equals) for effect in event.effects] == [("michelle_abduction_suspicion", True)]
+    assert [(effect.fact_id, effect.equals) for effect in event.effects] == [("friend_abduction_suspicion", True)]
     assert len(event.realizations) == 1
     assert event.realizations[0].verbatim is True
     assert all(sentence in event.realizations[0].text for sentence in CLAIM_EVIDENCE)
     assert event.scene_id == "1A"
     assert event.at_turn == 3
-    assert [(effect.fact_id, effect.equals) for effect in event.effects] == [("michelle_abduction_suspicion", True)]
+    assert [(effect.fact_id, effect.equals) for effect in event.effects] == [("friend_abduction_suspicion", True)]
 
 
 def test_kristin_steadies_at_turn_three_when_nothing_earned_it(monkeypatch) -> None:
@@ -141,7 +141,7 @@ def test_kristin_steadies_at_turn_three_when_nothing_earned_it(monkeypatch) -> N
     assert STEADY not in _texts(turns[1])
     assert _texts(turns[2])[-1] == STEADY
     assert sum(text == STEADY for turn in turns for text in _texts(turn)) == 1
-    assert _has_fact(state, "michelle_abduction_suspicion", True)
+    assert _has_fact(state, "friend_abduction_suspicion", True)
 
 
 def test_examining_the_door_early_earns_the_deduction_and_the_beat_stays_silent_control(monkeypatch) -> None:
@@ -150,7 +150,7 @@ def test_examining_the_door_early_earns_the_deduction_and_the_beat_stays_silent_
     all_text = " ".join(text for turn in turns for text in _texts(turn))
     assert all_text.count(_claim_sentence(4)) == 1
     assert STEADY not in all_text
-    assert _has_fact(state, "michelle_abduction_suspicion", True)
+    assert _has_fact(state, "friend_abduction_suspicion", True)
 
 
 def test_orienting_commands_do_not_earn_the_deduction_on_turn_one_control(monkeypatch) -> None:

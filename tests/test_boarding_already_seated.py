@@ -40,9 +40,9 @@ class _Response:
 def _seated_truck():
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin_laptop", "truck_passenger_seat").ok
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player_laptop", "truck_passenger_seat").ok
+    assert world.move("player", "truck_driver_seat").ok
     return state, world
 
 
@@ -62,8 +62,8 @@ def test_repeated_boarding_is_consumed_without_repeating_entry(command: str) -> 
     assert result.command_consumed is True
     assert result.issues == ()
     assert asked == [(command, "Kristin's truck")]
-    assert world.parent("kristin") == "truck_driver_seat"
-    assert world.parent("kristin_laptop") == "truck_passenger_seat"
+    assert world.parent("player") == "truck_driver_seat"
+    assert world.parent("player_laptop") == "truck_passenger_seat"
 
 
 def test_repeated_boarding_with_another_action_is_not_consumed() -> None:
@@ -82,7 +82,7 @@ def test_repeated_boarding_with_another_action_is_not_consumed() -> None:
     assert result.command_consumed is False
     assert result.issues == ()
     assert asked == ["Kristin's truck"]
-    assert world.parent("kristin") == "truck_driver_seat"
+    assert world.parent("player") == "truck_driver_seat"
 
 
 def test_repeated_boarding_false_does_not_change_world() -> None:
@@ -101,7 +101,7 @@ def test_repeated_boarding_false_does_not_change_world() -> None:
     assert result.command_consumed is False
     assert result.issues == ()
     assert asked == ["Kristin's truck"]
-    assert world.parent("kristin") == "truck_driver_seat"
+    assert world.parent("player") == "truck_driver_seat"
 
 
 def test_boarding_a_different_visible_vehicle_keeps_normal_path() -> None:
@@ -164,14 +164,14 @@ def test_repeated_boarding_with_non_consuming_classifier_calls_narrator(
     assert result.narration.startswith("The truck is quiet.")
     assert calls
     assert provider.last_turn_engine_text is False
-    assert world_for(PACKAGE, state.facts).parent("kristin") == "truck_driver_seat"
+    assert world_for(PACKAGE, state.facts).parent("player") == "truck_driver_seat"
 
 
 def test_boarding_sequence_uses_engine_text_for_both_turns(monkeypatch: pytest.MonkeyPatch) -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin_laptop", "truck_passenger_seat").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player_laptop", "truck_passenger_seat").ok
     provider = build_capture_provider(state)
     provider.observe_automatically = False
     calls: list[object] = []
@@ -207,8 +207,8 @@ def test_boarding_sequence_uses_engine_text_for_both_turns(monkeypatch: pytest.M
         "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console."
     )
     assert second.narration == "You're already in Kristin's truck."
-    assert world.parent("kristin") == "truck_driver_seat"
-    assert world.parent("kristin_laptop") == "truck_passenger_seat"
+    assert world.parent("player") == "truck_driver_seat"
+    assert world.parent("player_laptop") == "truck_passenger_seat"
     assert calls == []
     print(f"test (a) final narration: {second.narration}")
     print(f"test (g) first narration: {first.narration}")

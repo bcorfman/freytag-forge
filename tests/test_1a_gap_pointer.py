@@ -175,7 +175,7 @@ def test_drawer_gap_realizations_have_exact_deliveries_and_fact_metadata() -> No
     assert r2.statement == "Kristin looks over the drawer."
     assert r2.delivery_text == R2_DELIVERY
     assert r2.repeatable is True
-    assert r1.entity_ids == r2.entity_ids == ("kristin", "michelle_drawer")
+    assert r1.entity_ids == r2.entity_ids == ("player", "friend_drawer")
     assert r1.relevance.priority == r2.relevance.priority == 0
     assert r1.source.storylet_id == r2.source.storylet_id == F_STORYLET
     assert r1.source.realization_id == "SL-1A-F-R1"
@@ -252,7 +252,7 @@ def test_1a_transition_and_timer_remain_authored_values() -> None:
     assert transition.target_scene_id == "1B"
     assert transition.priority == 10
     assert tuple(predicate.fact_id for predicate in transition.triggers) == (
-        "michelle_lead_actionable",
+        "friend_lead_actionable",
         "patrol_return_pressure",
         "memory_card_recovered",
     )

@@ -67,7 +67,7 @@ def _synthetic_locker_package(*, contents: bool = True):
 def test_closed_real_drawer_gets_conditional_public_contents_line() -> None:
     _state, provider = _provider(
         PACKAGE,
-        ObservationRequest("Open the drawer.", "open", "michelle_drawer"),
+        ObservationRequest("Open the drawer.", "open", "friend_drawer"),
     )
     user = provider._section_user_prompt({})
 
@@ -78,9 +78,9 @@ def test_closed_real_drawer_gets_conditional_public_contents_line() -> None:
 
 
 def test_open_real_drawer_uses_normal_required_line_only() -> None:
-    state, provider = _provider(PACKAGE, ObservationRequest("Open the drawer.", "open", "michelle_drawer"))
+    state, provider = _provider(PACKAGE, ObservationRequest("Open the drawer.", "open", "friend_drawer"))
     world = world_for(PACKAGE, state.facts)
-    assert world.set_axis("michelle_drawer", "open").ok
+    assert world.set_axis("friend_drawer", "open").ok
 
     prompt = provider._section_user_prompt({})
 
@@ -90,8 +90,8 @@ def test_open_real_drawer_uses_normal_required_line_only() -> None:
 
 def test_only_open_requests_get_conditional_line() -> None:
     for request in (
-        ObservationRequest("Look at the drawer.", "look", "michelle_drawer"),
-        ObservationRequest("Enter the drawer.", "enter", "michelle_drawer"),
+        ObservationRequest("Look at the drawer.", "look", "friend_drawer"),
+        ObservationRequest("Enter the drawer.", "enter", "friend_drawer"),
     ):
         _state, provider = _provider(PACKAGE, request)
         assert "If the drawer opens" not in provider._section_user_prompt({})

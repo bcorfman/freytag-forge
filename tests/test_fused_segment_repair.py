@@ -182,22 +182,22 @@ def test_repair_is_logged_once_with_shapes_only(monkeypatch, caplog):
 
 
 def test_repaired_second_segment_carries_no_grounding_or_speaker(monkeypatch):
-    fused = _fused(speaker_id="officer_reyes")
+    fused = _fused(speaker_id="officer_officer")
     reply = {"segments": [fused], "selected_knowledge_ids": []}
     _send(monkeypatch, [reply])
 
     result = _provider()("Listen.")
 
-    assert result["segments"][0]["speaker_id"] == "officer_reyes"
+    assert result["segments"][0]["speaker_id"] == "officer_officer"
     assert "speaker_id" not in result["segments"][1]
     assert "grounding_ids" not in result["segments"][1]
 
-    fused = _fused(speaker_id="officer_reyes", grounding_ids=["known-id"])
+    fused = _fused(speaker_id="officer_officer", grounding_ids=["known-id"])
     reply = {"segments": [fused], "selected_knowledge_ids": ["known-id"]}
     repaired = _provider()._repair_fused_segments(reply)
 
     assert repaired is not None
-    assert repaired["segments"][0]["speaker_id"] == "officer_reyes"
+    assert repaired["segments"][0]["speaker_id"] == "officer_officer"
     assert repaired["segments"][0]["grounding_ids"] == ["known-id"]
     assert "speaker_id" not in repaired["segments"][1]
     assert "grounding_ids" not in repaired["segments"][1]

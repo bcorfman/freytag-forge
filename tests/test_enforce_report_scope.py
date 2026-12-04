@@ -2,6 +2,9 @@ import json
 
 from scripts.ringer.environment_narration import enforce_report
 
+# This report is a frozen script and retains its historical protagonist label.
+REPORT_PLAYER = enforce_report.PLAYER_THING
+
 
 def _attempt(*, relations=True, accepted=True):
     return {
@@ -84,11 +87,11 @@ def _route_b(pass_count=5, *, leak=False):
                 "turns": [
                     _turn(
                         kind="under",
-                        after={"memory_card": "kristin"} if found else {"memory_card": "drawer"},
+                        after={"memory_card": REPORT_PLAYER} if found else {"memory_card": "drawer"},
                     ),
                     _turn(
                         kind="under",
-                        after={"memory_card": "kristin"} if found else {"memory_card": "drawer"},
+                        after={"memory_card": REPORT_PLAYER} if found else {"memory_card": "drawer"},
                     ),
                 ],
             }

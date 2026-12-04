@@ -119,4 +119,4 @@ def test_real_package_1a_state_places_protagonist_with_drawer() -> None:
     package = load_story_package(Path(__file__).parents[1] / "data/stories/continuity-initiative")
     state = _state(package, "1A")
 
-    assert world_for(package, state.facts).together(package.world.protagonist_id, "michelle_drawer")
+    assert world_for(package, state.facts).together(package.world.protagonist_id, "friend_drawer")

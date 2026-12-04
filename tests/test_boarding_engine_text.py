@@ -57,8 +57,8 @@ def _provider(state: RuntimeState) -> ItemFactsProvider:
 def _real_boarding_engine(*, only_boards: bool = True):
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin_laptop", "truck_passenger_seat").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player_laptop", "truck_passenger_seat").ok
     provider = _provider(state)
 
     capture: WorldCapture | None = None
@@ -100,7 +100,7 @@ def test_consumed_boarding_uses_engine_text_and_prints_final_narration(monkeypat
     result = engine.turn("Get in.")
 
     assert all(step in result.narration for step in BOARDING_STEPS)
-    assert world_for(PACKAGE, state.facts).parent("kristin") == "truck_driver_seat"
+    assert world_for(PACKAGE, state.facts).parent("player") == "truck_driver_seat"
     assert provider.request_count == 0
     assert provider.last_turn_engine_text is True
     assert provider.last_prompt is None
@@ -114,8 +114,8 @@ def test_consumed_boarding_uses_engine_text_and_prints_final_narration(monkeypat
 def test_consumed_boarding_discards_previous_narrator_item_facts(monkeypatch: pytest.MonkeyPatch) -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin_laptop", "truck_passenger_seat").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player_laptop", "truck_passenger_seat").ok
     provider = build_capture_provider(state)
     provider.observe_automatically = False
 
@@ -152,11 +152,11 @@ def test_consumed_boarding_discards_previous_narrator_item_facts(monkeypatch: py
     engine.turn("Get in.")
 
     boarded_world = world_for(PACKAGE, state.facts)
-    assert boarded_world.parent("kristin") == "truck_driver_seat"
-    assert boarded_world.parent("kristin_laptop") == "truck_passenger_seat"
+    assert boarded_world.parent("player") == "truck_driver_seat"
+    assert boarded_world.parent("player_laptop") == "truck_passenger_seat"
 
     engine.turn("Look around.")
-    assert world_for(PACKAGE, state.facts).parent("kristin") == "outside_house"
+    assert world_for(PACKAGE, state.facts).parent("player") == "outside_house"
 
 
 def test_synthetic_consumed_boarding_discards_previous_narrator_item_facts(
@@ -311,7 +311,7 @@ def test_boarded_snapshot_round_trip_preserves_following_turn(monkeypatch: pytes
     restored_result = restored_engine.turn("Look around.")
 
     assert original_result.narration == restored_result.narration
-    assert world_for(PACKAGE, restored.facts).parent("kristin") == "truck_driver_seat"
+    assert world_for(PACKAGE, restored.facts).parent("player") == "truck_driver_seat"
     assert restored_provider.last_turn_engine_text is False
     assert len(calls) == 4
 

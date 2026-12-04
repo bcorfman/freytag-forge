@@ -97,7 +97,7 @@ def test_typed_protected_term_returns_item_line_and_restores_state(tmp_path: Pat
     assert response.json()["detail"] == ITEM_NOT_VISIBLE_MESSAGE
     assert response.headers["X-Freytag-Rejection-Code"] == "narration_known_term_leak"
     assert after == before
-    assert "rebecca" not in response.text.casefold()
+    assert "executive" not in response.text.casefold()
 
 
 def test_narrator_leak_after_guard_retry_returns_retry_line_without_term(tmp_path: Path) -> None:
@@ -118,7 +118,7 @@ def test_narrator_leak_after_guard_retry_returns_retry_line_without_term(tmp_pat
     assert response.json()["detail"] == NARRATION_RETRY_MESSAGE
     assert response.headers["X-Freytag-Rejection-Code"] == "narration_known_term_leak"
     assert provider.calls == 2
-    assert "rebecca" not in response.text.casefold()
+    assert "executive" not in response.text.casefold()
 
 
 @pytest.mark.parametrize(
@@ -143,7 +143,7 @@ def test_non_guard_rejections_keep_generic_line(tmp_path: Path, turn_result: obj
 
     assert response.status_code == status_code
     assert response.json()["detail"] == REJECTED_TURN_MESSAGE
-    assert "rebecca" not in response.text.casefold()
+    assert "executive" not in response.text.casefold()
 
 
 def test_unexpected_exception_keeps_generic_line(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
@@ -166,4 +166,4 @@ def test_unexpected_exception_keeps_generic_line(monkeypatch: pytest.MonkeyPatch
 
     assert response.status_code == 500
     assert response.json()["detail"] == REJECTED_TURN_MESSAGE
-    assert "rebecca" not in response.text.casefold()
+    assert "executive" not in response.text.casefold()

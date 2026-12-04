@@ -21,7 +21,7 @@ def _quiet_turn(_input: str) -> dict[str, object]:
 
 def test_turn_index_keeps_counting_and_scene_entry_resets_relative_turns() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
-    state.facts.assert_fact(Fact(predicate="michelle_lead_actionable", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_lead_actionable", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="patrol_return_pressure", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
     engine = RuntimeEngine(state, _quiet_turn)
@@ -46,7 +46,7 @@ def test_turn_index_keeps_counting_and_scene_entry_resets_relative_turns() -> No
 
 def test_min_turns_floor_blocks_a_committed_trigger_until_source_turns_are_played() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
-    state.facts.assert_fact(Fact(predicate="michelle_lead_actionable", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_lead_actionable", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="patrol_return_pressure", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
     engine = RuntimeEngine(state, _quiet_turn)

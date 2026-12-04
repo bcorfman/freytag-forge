@@ -20,7 +20,7 @@ DELIVERY_TEXT = (
     "barrier holds the way from the maintenance network to Rebecca's executive office open for now. The broadcast "
     "chamber remains reachable while the barrier holds."
 )
-ENTRY_FACTS = ("broadcast_started", "brandon_confession_available", "detention_locations_secured")
+ENTRY_FACTS = ("broadcast_started", "theorist_confession_available", "detention_locations_secured")
 
 
 def _package():

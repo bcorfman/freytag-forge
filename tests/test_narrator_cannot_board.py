@@ -27,8 +27,8 @@ def _seeded_provider() -> ItemFactsProvider:
 def test_unboarded_protagonist_stays_outside_and_laptop_moves_to_passenger_seat():
     provider = _seeded_provider()
     world = provider._world()
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin_laptop", "outside_house").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player_laptop", "outside_house").ok
 
     _facts, issues = provider.apply_item_facts(
         {
@@ -38,39 +38,39 @@ def test_unboarded_protagonist_stays_outside_and_laptop_moves_to_passenger_seat(
         player_input="Walk over to the truck and look through the window.",
     )
 
-    assert world.parent("kristin") == "outside_house"
-    assert world.parent("kristin") != "truck_driver_seat"
-    assert world.parent("kristin_laptop") == "truck_passenger_seat"
+    assert world.parent("player") == "outside_house"
+    assert world.parent("player") != "truck_driver_seat"
+    assert world.parent("player_laptop") == "truck_passenger_seat"
     assert issues == [BOARDING_ISSUE]
 
 
 def test_unboarded_protagonist_in_a_room_moves_to_the_vehicle_area():
     provider = _seeded_provider()
     world = provider._world()
-    assert world.move("kristin", "kitchen").ok
+    assert world.move("player", "kitchen").ok
 
     _facts, issues = provider.apply_item_facts(
         {"Kristin": {"place": "Kristin's truck"}},
         player_input="Walk over to the truck.",
     )
 
-    assert world.parent("kristin") == "outside_house"
-    assert world.parent("kristin") != "truck_driver_seat"
+    assert world.parent("player") == "outside_house"
+    assert world.parent("player") != "truck_driver_seat"
     assert issues == [BOARDING_ISSUE]
 
 
 def test_unboarded_protagonist_cannot_board_from_a_direct_seat_report():
     provider = _seeded_provider()
     world = provider._world()
-    assert world.move("kristin", "outside_house").ok
+    assert world.move("player", "outside_house").ok
 
     _facts, issues = provider.apply_item_facts(
         {"Kristin": {"place": "driver's seat"}},
         player_input="Look through the truck window.",
     )
 
-    assert world.parent("kristin") == "outside_house"
-    assert world.parent("kristin") != "truck_driver_seat"
+    assert world.parent("player") == "outside_house"
+    assert world.parent("player") != "truck_driver_seat"
     assert issues == [BOARDING_ISSUE]
 
 
@@ -78,26 +78,26 @@ def test_unboarded_protagonist_cannot_board_from_a_direct_seat_report():
 def test_already_boarded_protagonist_keeps_engine_boarding(reported_place: str):
     provider = _seeded_provider()
     world = provider._world()
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player", "truck_driver_seat").ok
 
     _facts, issues = provider.apply_item_facts(
         {"Kristin": {"place": reported_place}},
         player_input="Look around the truck.",
     )
 
-    assert world.parent("kristin") == "truck_driver_seat"
+    assert world.parent("player") == "truck_driver_seat"
     assert issues == []
 
 
 def test_non_protagonist_can_still_move_into_a_vehicle():
     provider = _seeded_provider()
     world = provider._world()
-    assert world.move("michelle", "outside_house").ok
+    assert world.move("friend", "outside_house").ok
 
     _facts, issues = provider.apply_item_facts(
         {"Michelle": {"place": "Kristin's truck"}},
         player_input="Move Michelle to the truck.",
     )
 
-    assert world.parent("michelle") == "truck_passenger_seat"
+    assert world.parent("friend") == "truck_passenger_seat"
     assert issues == []

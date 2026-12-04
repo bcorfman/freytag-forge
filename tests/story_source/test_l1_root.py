@@ -59,7 +59,7 @@ def test_root_id_pattern_error(tmp_path: Path) -> None:
     story_source = require_story_source()
     root = copy_fixture("mini_ok", tmp_path)
     document = yaml.safe_load((root / "catalog.yaml").read_text(encoding="utf-8"))
-    document["places"]["Not an id"] = document["places"].pop("mcgehee_home")
+    document["places"]["Not an id"] = document["places"].pop("friend_home")
     (root / "catalog.yaml").write_text(yaml.safe_dump(document, sort_keys=False), encoding="utf-8")
     diagnostics = story_source.check_source_tree(root)
     _assert_one(diagnostics, "L1.id_pattern", "catalog.yaml")

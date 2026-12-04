@@ -40,7 +40,7 @@ def _scene_state() -> RuntimeState:
 def test_scene_reveals_require_the_protagonist_to_reach_the_drawer() -> None:
     state = _scene_state()
     world = world_for(PACKAGE, state.facts)
-    assert world.move("kristin", "outside_house").ok
+    assert world.move("player", "outside_house").ok
 
     for knowledge_id in REVEALS:
         result = explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[knowledge_id])
@@ -62,8 +62,8 @@ def test_scene_reveals_are_reachable_at_home_but_not_from_the_truck() -> None:
     assert handoff is not None
     assert handoff.candidate.id == REVEALS[0]
 
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player", "truck_driver_seat").ok
     result = explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[REVEALS[0]])
     assert (result.eligible, result.reason) == (False, NOT_REACHABLE)
 
@@ -71,14 +71,14 @@ def test_scene_reveals_are_reachable_at_home_but_not_from_the_truck() -> None:
 def test_scene_reveals_are_reachable_from_a_narrator_named_room_in_the_house() -> None:
     state = _scene_state()
     world = world_for(PACKAGE, state.facts)
-    created = world.create("a narrator named room", parent="mcgehee_home", kind="area")
+    created = world.create("a narrator named room", parent="friend_home", kind="area")
     assert created.ok and created.id
-    assert world.move("kristin", created.id).ok
+    assert world.move("player", created.id).ok
 
     for knowledge_id in REVEALS:
         assert explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[knowledge_id]).eligible
 
-    assert world.move("kristin", "outside_house").ok
+    assert world.move("player", "outside_house").ok
     result = explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[REVEALS[0]])
     assert (result.eligible, result.reason) == (False, NOT_REACHABLE)
 
@@ -86,7 +86,7 @@ def test_scene_reveals_are_reachable_from_a_narrator_named_room_in_the_house() -
 def test_scene_reveals_fail_open_when_the_protagonist_is_unplaced() -> None:
     state = _scene_state()
     world = world_for(PACKAGE, state.facts)
-    assert world.set_unplaced("kristin", "unknown").ok
+    assert world.set_unplaced("player", "unknown").ok
 
     for knowledge_id in REVEALS:
         assert explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[knowledge_id]).eligible

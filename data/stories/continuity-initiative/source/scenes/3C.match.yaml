@@ -582,14 +582,14 @@ claims:
     aliases:
     - captives reach the surface
     - surviving captives
-  k_resolution_michelle_publishing:
+  k_resolution_friend_publishing:
     aliases:
     - Michelle publishing
     - archive publication
-  k_resolution_charles_at_large:
+  k_resolution_antagonist_at_large:
     aliases:
     - charles at large
-  k_resolution_kristin_rescue:
+  k_resolution_player_rescue:
     aliases:
     - rescue efforts
     - remaining detention sites
@@ -607,7 +607,7 @@ deliveries:
       - evidence package
     - - Charles speaks over Michelle
       - Charles's voice over Michelle
-  rebecca_captured:
+  executive_captured:
     must_convey:
     - - Rebecca leaves the executive office
       - Rebecca is leaving the executive office

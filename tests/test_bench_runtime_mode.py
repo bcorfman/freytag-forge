@@ -76,7 +76,7 @@ def test_runtime_mode_exit_turn_records_facts_before_transition(
 ) -> None:
     def leave_scene(engine):
         world = world_for(engine.state.package, engine.state.facts)
-        assert world.move("kristin", "los_angeles_park").ok
+        assert world.move("player", "los_angeles_park").ok
         engine.state.current_scene_id = "1B"
         return (NarrationSegment(kind="narration", text="Kristin reaches the park."),)
 
@@ -94,7 +94,7 @@ def test_runtime_mode_records_transition_cause_and_provider_features(
 ) -> None:
     def leave_scene(engine):
         world = world_for(engine.state.package, engine.state.facts)
-        assert world.move("kristin", "los_angeles_park").ok
+        assert world.move("player", "los_angeles_park").ok
         engine.state.current_scene_id = "1B"
         return (NarrationSegment(kind="narration", text="Kristin reaches the park."),)
 
@@ -153,7 +153,7 @@ def test_runtime_mode_exit_turn_narration_leaves_out_bridge_and_entry(
 
     def leave_scene(engine):
         world = world_for(engine.state.package, engine.state.facts)
-        assert world.move("kristin", "los_angeles_park").ok
+        assert world.move("player", "los_angeles_park").ok
         source_scene = next(
             scene for scene in engine.state.package.scenes if scene.metadata.scene_id == engine.state.current_scene_id
         )

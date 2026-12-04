@@ -116,7 +116,7 @@ def test_w9_progression_dependencies_honor_world_status_unavailability() -> None
     validator = ProgressionValidator(PACKAGE)
     assert "memory_card" not in validator.unsatisfied_dependencies("1A", state.facts)
 
-    assert world.set_status("michelle_phone", "destroyed").ok
+    assert world.set_status("friend_phone", "destroyed").ok
     assert "memory_card" in validator.unsatisfied_dependencies("1A", state.facts)
 
 
@@ -124,7 +124,7 @@ def test_w9_progression_dependencies_must_not_name_missing_fallback_dependency()
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
     assert world.set_status("memory_card", "missing").ok
-    assert world.set_status("michelle_phone", "missing").ok
+    assert world.set_status("friend_phone", "missing").ok
 
     assert "memory_card" not in ProgressionValidator(PACKAGE).unsatisfied_dependencies("1A", state.facts)
 
@@ -132,24 +132,24 @@ def test_w9_progression_dependencies_must_not_name_missing_fallback_dependency()
 @pytest.mark.component
 def test_every_world_effect_shape_is_applied() -> None:
     package = effect_package(
-        {"move": "memory_card", "parent": "mcgehee_home"},
+        {"move": "memory_card", "parent": "friend_home"},
         {"move": "memory_card", "parent": "n_test_box_1", "under": True},
         {"reveal": "memory_card"},
-        {"accompany": "michelle", "with": "kristin"},
-        {"set_axis": "kristin", "value": "captive"},
+        {"accompany": "friend", "with": "player"},
+        {"set_axis": "player", "value": "captive"},
     )
     facts = FactStore(asserted={asserted("facility_proof")})
     world = world_for(package, facts)
     world.seed()
-    assert world.create("test box", "mcgehee_home", kind="container").ok
+    assert world.create("test box", "friend_home", kind="container").ok
 
     refusals = apply_world_effects(package, facts)
 
     assert not refusals
     assert world_for(package, facts).parent("memory_card") == "n_test_box_1"
     assert world_for(package, facts).relation("memory_card") == "under"
-    assert world_for(package, facts).companions("kristin") == ("michelle",)
-    assert world_for(package, facts).axis_values("kristin")["captive"] == "captive"
+    assert world_for(package, facts).companions("player") == ("friend",)
+    assert world_for(package, facts).axis_values("player")["captive"] == "captive"
 
 
 @pytest.mark.component
@@ -171,7 +171,7 @@ def test_world_effects_apply_once_and_mark_the_fact() -> None:
 
 @pytest.mark.component
 def test_refused_effect_is_logged_and_marked(caplog) -> None:
-    package = effect_package({"set_axis": "kristin", "value": "not-an-axis"})
+    package = effect_package({"set_axis": "player", "value": "not-an-axis"})
     state = RuntimeState.bootstrap(package)
     state.facts.assert_fact(asserted("facility_proof"))
 
@@ -311,20 +311,20 @@ def test_shipped_package_declares_no_world_effects() -> None:
         "behavioral_experiments_known",
         "memory_card_recovered",
         "bench_clues_recovered",
-        "brandon_identified",
+        "theorist_identified",
         "facility_perimeter_reached",
         "relay_open",
-        "rebecca_office_reached",
+        "executive_office_reached",
         "military_override_codes_available",
         "portable_archive_secured",
         "processing_numbers_copied",
         "patrol_on_scene",
         "patrol_in_house",
         "patrol_departed",
-        "brandon_name_kept",
-        "brandon_name_erased",
+        "theorist_name_kept",
+        "theorist_name_erased",
         "dock_water_matched",
-        "brandon_watches_door",
+        "theorist_watches_door",
         "line_broadcast_heard",
         "badge_checks_read",
         "held_transfers_seen",
@@ -332,13 +332,13 @@ def test_shipped_package_declares_no_world_effects() -> None:
         "badge_craft_noted",
         "alarm_log_read",
         "return_line_traced",
-        "camera_on_brandon_seen",
+        "camera_on_theorist_seen",
         "corridor_watch_lifted",
         "held_carts_known",
         "uplink_eye_seen",
         "wrist_tags_read",
         "radio_loop_known",
-        "michelle_private_proof",
+        "friend_private_proof",
         "checkpoint_opened",
         "lemon_cake_calendar_read",
         "detention_uprising_started",

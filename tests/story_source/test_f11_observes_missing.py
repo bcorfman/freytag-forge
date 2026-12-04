@@ -14,7 +14,7 @@ def test_observes_fixture_changes_only_observed_by(tmp_path: Path) -> None:
     patch_source(
         root,
         "scenes/2C.yaml",
-        "incidents[i_2c_rebecca_corridor].observed_by",
+        "incidents[i_2c_executive_corridor].observed_by",
         ["k_sl_2c_c_r1", "k_sl_2c_d_r4"],
     )
 
@@ -35,7 +35,7 @@ def test_missing_outcome_observation_is_reported(tmp_path: Path) -> None:
     patch_source(
         root,
         "scenes/2C.yaml",
-        "incidents[i_2c_rebecca_corridor].observed_by",
+        "incidents[i_2c_executive_corridor].observed_by",
         ["k_sl_2c_c_r1", "k_sl_2c_d_r4"],
     )
     with pytest.raises(story_source.SourceError) as error:

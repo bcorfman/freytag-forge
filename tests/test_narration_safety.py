@@ -357,7 +357,7 @@ def test_wrong_speaker_dialogue_cannot_use_a_private_projection() -> None:
     knowledge_id = "k_sl_1a_b_r2"
     original = PACKAGE.knowledge_indexes.by_id[knowledge_id]
     private = original.model_copy(
-        update={"audience": Audience(kind="characters", character_ids=("michelle",), player_visible=True)}
+        update={"audience": Audience(kind="characters", character_ids=("friend",), player_visible=True)}
     )
     package = PACKAGE.model_copy(
         update={
@@ -381,7 +381,7 @@ def test_wrong_speaker_dialogue_cannot_use_a_private_projection() -> None:
         "segments": [
             {
                 "kind": "dialogue",
-                "speaker_id": "kristin",
+                "speaker_id": "theorist",
                 "text": text,
                 "grounding_ids": [knowledge_id],
             }
@@ -408,7 +408,7 @@ def test_named_durable_incidental_claim_is_rejected_but_local_color_is_allowed()
 
 
 def test_projected_beat_licenses_only_its_own_uncommitted_vocabulary() -> None:
-    beat = "scene-1a2--michelles-last-investigation"
+    beat = "scene-1a2--friends-last-investigation"
 
     proposal = _run_accepted("Kristin turns over the memory card she has just worked loose.", beats=(beat,))
     assert proposal.segments[0].text == "Kristin turns over the memory card she has just worked loose."

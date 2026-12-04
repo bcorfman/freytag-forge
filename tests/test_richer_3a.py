@@ -24,11 +24,11 @@ NEW_THINGS = {
 NEW_FACTS = {
     "wrist_tags_read",
     "radio_loop_known",
-    "michelle_private_proof",
+    "friend_private_proof",
     "checkpoint_opened",
     "lemon_cake_calendar_read",
 }
-ARRIVED = ("michelle_reached", "uprising_prepared")
+ARRIVED = ("friend_reached", "uprising_prepared")
 OLD_A_R1_STATEMENT = (
     "Kristin reaches Michelle alive, and the two share one unhurried moment before Michelle returns to directing "
     "prisoners through stolen radios and secret messages."
@@ -132,12 +132,12 @@ def test_3a_a_variants_keep_their_literal_dependencies_and_a_r2_delivery() -> No
     entries = _entries()
     assert _requirement_pairs(entries["k_sl_3a_a_r1"].requires) == ()
     assert _establish_pairs(entries["k_sl_3a_a_r1"].establishes) == (
-        ("michelle_reached", True),
+        ("friend_reached", True),
         ("uprising_prepared", True),
     )
     assert _requirement_pairs(entries["k_sl_3a_a_r2"].requires) == ()
     assert _establish_pairs(entries["k_sl_3a_a_r2"].establishes) == (
-        ("michelle_reached", True),
+        ("friend_reached", True),
         ("uprising_prepared", True),
     )
     assert entries["k_sl_3a_a_r2"].delivery_text == A_R2_DELIVERY
@@ -150,7 +150,7 @@ def test_3a_reunion_deliveries_preserve_the_opening_and_canonical_statements() -
         not any(word in entries[entry_id].delivery_text for word in ("Shelly", "Shelly,"))
         for entry_id in ("k_sl_3a_a_r1", "k_sl_3a_a_r2")
     )
-    delivery = next(item for item in PACKAGE.deliveries if item.fact_id == "michelle_reached")
+    delivery = next(item for item in PACKAGE.deliveries if item.fact_id == "friend_reached")
     assert delivery.cue_text == "Michelle speaks into a stolen radio beside the captives."
     assert entries["k_sl_3a_a_r1"].statement == NEW_A_R1_STATEMENT
     assert entries["k_sl_3a_a_r2"].statement == NEW_A_R2_STATEMENT
@@ -163,7 +163,7 @@ def test_3a_a_statements_change_together_without_changing_their_contracts() -> N
             "delivery_text": A_R1_DELIVERY,
             "must_convey": (),
             "requires": (),
-            "establishes": (("michelle_reached", True), ("uprising_prepared", True)),
+            "establishes": (("friend_reached", True), ("uprising_prepared", True)),
             "action_evidence": (
                 (
                     "look",
@@ -211,7 +211,7 @@ def test_3a_a_statements_change_together_without_changing_their_contracts() -> N
             "delivery_text": A_R2_DELIVERY,
             "must_convey": (),
             "requires": (),
-            "establishes": (("michelle_reached", True), ("uprising_prepared", True)),
+            "establishes": (("friend_reached", True), ("uprising_prepared", True)),
             "action_evidence": (
                 (
                     "ask",
@@ -292,7 +292,7 @@ def test_3a_michelle_cue_is_not_reoffered_after_save_load_and_revisit() -> None:
         lambda _command: {"segments": [{"kind": "narration", "text": "The block is quiet."}]},
     )
     restored_engine._activate_pacing()
-    assert restored.staged_cue_fact_id != "michelle_reached"
+    assert restored.staged_cue_fact_id != "friend_reached"
     assert "Michelle speaks into a stolen radio beside the captives." not in {
         segment.text for segment in restored_engine.turn("Look around.").segments
     }
@@ -307,7 +307,7 @@ def test_3a_wording_and_runtime_contracts_are_unchanged_except_for_the_requested
 
 
 def test_3a_michelle_handoff_delivery_is_unchanged() -> None:
-    delivery = next(item for item in PACKAGE.deliveries if item.fact_id == "michelle_reached")
+    delivery = next(item for item in PACKAGE.deliveries if item.fact_id == "friend_reached")
     assert delivery.cue_text == "Michelle speaks into a stolen radio beside the captives."
     assert delivery.fallback_text == (
         "Kristin reaches Michelle among the holding blocks in the detention sector. They embrace and share one "
@@ -351,15 +351,15 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
         "k_sl_3a_i_r1",
     }
     expected = {
-        "k_sl_3a_a_r1": ((), (("michelle_reached", True), ("uprising_prepared", True))),
-        "k_sl_3a_a_r2": ((), (("michelle_reached", True), ("uprising_prepared", True))),
+        "k_sl_3a_a_r1": ((), (("friend_reached", True), ("uprising_prepared", True))),
+        "k_sl_3a_a_r2": ((), (("friend_reached", True), ("uprising_prepared", True))),
         "k_sl_3a_c_r1": (
-            (("michelle_reached", True), ("uprising_prepared", True), ("military_override_codes_available", True)),
+            (("friend_reached", True), ("uprising_prepared", True), ("military_override_codes_available", True)),
             (("detention_uprising_started", True),),
         ),
         "k_sl_3a_c_r2": (
             (
-                ("michelle_reached", True),
+                ("friend_reached", True),
                 ("uprising_prepared", True),
                 ("military_override_codes_available", True),
                 ("override_codes_deadline_known", True),
@@ -377,7 +377,7 @@ def test_3a_scene_entry_does_not_auto_complete_reveals() -> None:
     state, _engine_instance = _engine()
     assert not any(
         state.facts.matching(fact_id, "story")
-        for fact_id in ("michelle_reached", "uprising_prepared", "detention_uprising_started")
+        for fact_id in ("friend_reached", "uprising_prepared", "detention_uprising_started")
     )
 
 
@@ -421,13 +421,13 @@ def test_the_calendar_reveal_in_1a_alone_earns_the_lemon_cake_fact():
 def test_four_new_optional_storylets_share_their_beats_windows_and_conditions():
     routes = _routes()
     expected = {
-        "SL-3A-F": ({("michelle_reached", True)}, "scene-3a1--the-detention-block"),
-        "SL-3A-G": ({("michelle_reached", True)}, "scene-3a1--the-detention-block"),
+        "SL-3A-F": ({("friend_reached", True)}, "scene-3a1--the-detention-block"),
+        "SL-3A-G": ({("friend_reached", True)}, "scene-3a1--the-detention-block"),
         "SL-3A-H": (
-            {("behavioral_experiments_known", True), ("lemon_cake_calendar_read", True), ("michelle_reached", True)},
+            {("behavioral_experiments_known", True), ("lemon_cake_calendar_read", True), ("friend_reached", True)},
             "scene-3a2--the-experiments",
         ),
-        "SL-3A-I": ({("michelle_reached", True)}, "scene-3a4--the-uprising-begins"),
+        "SL-3A-I": ({("friend_reached", True)}, "scene-3a4--the-uprising-begins"),
     }
     for storylet_id, (conditions, source_beat) in expected.items():
         route = routes[storylet_id]
@@ -447,18 +447,18 @@ def test_the_new_reveals_are_quiet_short_and_exact():
     expected = {
         "k_sl_3a_f_r1": (
             "wrist_tags_read",
-            {("michelle_reached", True)},
+            {("friend_reached", True)},
             (
                 ["read", "look at", "check", "examine", "inspect", "study"],
                 ["wrist tags", "wrist tag", "tags", "tag"],
             ),
             ["wrist_tags"],
-            ("kristin", "wrist_tags", "captives", "michelle"),
+            ("player", "wrist_tags", "captives", "friend"),
             ("michelle", "held", "tag"),
         ),
         "k_sl_3a_g_r1": (
             "radio_loop_known",
-            {("michelle_reached", True)},
+            {("friend_reached", True)},
             (
                 ["listen to", "listen", "hear", "tune", "study", "check", "examine", "trace"],
                 [
@@ -474,13 +474,13 @@ def test_the_new_reveals_are_quiet_short_and_exact():
                 ],
             ),
             ["stolen_radio"],
-            ("kristin", "stolen_radio", "michelle"),
+            ("player", "stolen_radio", "friend"),
             ("one word", "guards", "stops"),
         ),
         "k_sl_3a_h_r1": (
-            "michelle_private_proof",
+            "friend_private_proof",
             {
-                ("michelle_reached", True),
+                ("friend_reached", True),
                 ("behavioral_experiments_known", True),
                 ("lemon_cake_calendar_read", True),
             },
@@ -489,18 +489,18 @@ def test_the_new_reveals_are_quiet_short_and_exact():
                 ["lemon cake", "the lemon cake", "calendar", "the calendar", "kitchen calendar", "birthday"],
             ),
             [],
-            ("kristin", "michelle"),
+            ("player", "friend"),
             ("lemon cake", "saturday"),
         ),
         "k_sl_3a_i_r1": (
             "checkpoint_opened",
-            {("michelle_reached", True)},
+            {("friend_reached", True)},
             (
                 ["watch", "check", "examine", "study", "look at", "inspect"],
                 ["checkpoint reader", "the checkpoint reader", "reader", "card reader", "checkpoint door"],
             ),
             ["checkpoint_reader"],
-            ("kristin", "brandon", "checkpoint_reader"),
+            ("player", "theorist", "checkpoint_reader"),
             ("first pass", "brandon", "watch"),
         ),
     }
@@ -598,7 +598,7 @@ def test_the_uprising_signal_puts_the_stolen_radio_in_kristins_hands():
     state.facts.assert_fact(Fact(predicate="detention_uprising_started", subject="story", value="true"))
     assert apply_world_effects(PACKAGE, state.facts) == ()
     after = world_for(PACKAGE, state.facts)
-    assert after.holder("stolen_radio") == "kristin"
+    assert after.holder("stolen_radio") == "player"
 
 
 def test_michelles_proof_needs_the_medical_level_and_the_kitchen_calendar():

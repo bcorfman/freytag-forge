@@ -30,7 +30,7 @@ def test_the_kitchen_picture_is_a_plain_lake_photograph():
 
 def test_no_possessive_owner_was_added_to_quiet_the_audit():
     items = _kitchen_things()
-    for item_id in ("michelle_tea_mug", "michelle_reading_glasses", "manuscript_pages", "kitchen_calendar"):
+    for item_id in ("friend_tea_mug", "friend_reading_glasses", "manuscript_pages", "kitchen_calendar"):
         assert "'s " not in items[item_id].name and items[item_id].owner is None
     assert items["lake_photograph"].owner is None and items["truck_radio"].owner is None
     statements = [entry.statement for entry in PACKAGE.knowledge.knowledge if "truck radio" in entry.statement]

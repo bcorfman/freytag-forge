@@ -248,7 +248,7 @@ def test_t9d_information_lines_are_printed(tmp_path, capsys):
     rows, labels = _rows_and_labels("observe_look_inside_under", turns)
     labels["r0t4"]["card_found_in_prose"] = True
     labels["r0t4"]["gap_restated"] = False
-    rows[0]["turns"][4]["places_after"] = {"memory_card": "kristin"}
+    rows[0]["turns"][4]["places_after"] = {"memory_card": "player"}
     rows[0]["turns"][4]["handoff_id"] = "k_sl_1a_b_r0"
     rows[0]["turns"][0]["engine_opened"] = False
     rows[0]["turns"][3]["engine_opened"] = False

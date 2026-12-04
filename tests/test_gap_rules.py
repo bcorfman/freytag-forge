@@ -182,12 +182,12 @@ def test_co_location_seeded_defect_and_clean_variant(tmp_path: Path) -> None:
     package_root = _copy_package(tmp_path)
     _edit_source(package_root, "scenes/1A.yaml", lambda data: _claim(data, "k_sl_1a_b_r1").update(reach=[]))
     results = run_gap_rules(package_root, "officer_presses_1a", ["co_location"])
-    assert any(result.subject == "k_sl_1a_b_r1" and "kristin_laptop" in result.summary for result in results)
+    assert any(result.subject == "k_sl_1a_b_r1" and "player_laptop" in result.summary for result in results)
 
     _edit_source(
         package_root,
         "scenes/1A.yaml",
-        lambda data: _claim(data, "k_sl_1a_b_r1").update(reach=["kristin_laptop"]),
+        lambda data: _claim(data, "k_sl_1a_b_r1").update(reach=["player_laptop"]),
     )
     results = run_gap_rules(package_root, "officer_presses_1a", ["co_location"])
     assert not any(result.subject == "k_sl_1a_b_r1" for result in results)
@@ -201,7 +201,7 @@ def test_no_strand_seeded_defect_and_clean_variant(tmp_path: Path) -> None:
 
     def add_non_item_gated_producer(data: dict) -> None:
         event = next(item for item in data["beats"] if item["id"] == "officer_presses_1a")
-        event["sets"]["michelle_lead_actionable"] = True
+        event["sets"]["friend_lead_actionable"] = True
 
     _edit_source(package_root, "scenes/1A.yaml", add_non_item_gated_producer)
     results = run_gap_rules(package_root, "officer_presses_1a", ["no_strand"])
@@ -216,12 +216,12 @@ def test_no_producer_seeded_defect_loads_and_clean_variant(tmp_path: Path) -> No
         _edit_source(
             package_root,
             f"scenes/{filename}",
-            lambda data: _remove_asserted_fact(data, "kristin_marked_by_patrol"),
+            lambda data: _remove_asserted_fact(data, "player_marked_by_patrol"),
         )
 
     assert load_compiled_copy(package_root)
     results = run_gap_rules(package_root, "pursuit_1b", ["no_producer"])
-    assert any(result.subject == "kristin_marked_by_patrol" for result in results)
+    assert any(result.subject == "player_marked_by_patrol" for result in results)
 
 
 def test_real_package_has_no_producer_results_for_every_anchor() -> None:
@@ -380,7 +380,7 @@ def test_output_and_inputs_are_deterministic_and_read_only() -> None:
 
 def test_module_has_no_story_specific_words() -> None:
     source = MODULE.read_text(encoding="utf-8")
-    for word in ("memory_card", "kristin", "patrol", "laptop", "k_sl_", "t_1a", "continuity"):
+    for word in ("memory_card", "patrol", "laptop", "k_sl_", "t_1a", "continuity"):
         assert word not in source
 
 

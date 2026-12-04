@@ -40,7 +40,7 @@ def test_phone_thread_storylet_is_declared():
 
 
 def test_phone_thread_facts_are_declared_everywhere():
-    fact_ids = {"michelle_text_read", "kristin_calls_read"}
+    fact_ids = {"friend_text_read", "player_calls_read"}
     route_facts = {
         operation.fact_id
         for route in PACKAGE.storylet_routes.storylets
@@ -77,22 +77,22 @@ def test_the_historical_password_command_earns_the_text():
 
 def test_the_calls_need_the_text_first():
     assert "k_sl_1a_j_r3" not in _candidate_ids("Check the call log.", true_facts=("patrol_in_house",))
-    assert "k_sl_1a_j_r3" in _candidate_ids("Check the call log.", true_facts=("patrol_in_house", "michelle_text_read"))
+    assert "k_sl_1a_j_r3" in _candidate_ids("Check the call log.", true_facts=("patrol_in_house", "friend_text_read"))
 
 
 def test_the_text_variants_establish_the_text_fact_and_nothing_about_the_card():
     entries = _knowledge()
-    assert {operation.fact_id for operation in entries["k_sl_1a_j_r1"].establishes} == {"michelle_text_read"}
+    assert {operation.fact_id for operation in entries["k_sl_1a_j_r1"].establishes} == {"friend_text_read"}
     assert {operation.fact_id for operation in entries["k_sl_1a_j_r2"].establishes} == {
-        "michelle_text_read",
-        "reyes_watched_text",
+        "friend_text_read",
+        "officer_watched_text",
     }
-    assert {operation.fact_id for operation in entries["k_sl_1a_j_r3"].establishes} == {"kristin_calls_read"}
+    assert {operation.fact_id for operation in entries["k_sl_1a_j_r3"].establishes} == {"player_calls_read"}
     protected = {
         "memory_card_recovered",
         "continuity_initiative_known",
-        "michelle_warning_known",
-        "michelle_lead_actionable",
+        "friend_warning_known",
+        "friend_lead_actionable",
     }
     assert not protected & {
         operation.fact_id for knowledge_id in PHONE_KNOWLEDGE for operation in entries[knowledge_id].establishes
@@ -104,7 +104,7 @@ def test_the_phone_thread_leaks_no_protected_material():
         "memory card",
         "recording",
         "janus",
-        "brandon",
+        "theorist",
         "dead drop",
         "continuity initiative",
         "removable media",
@@ -119,4 +119,4 @@ def test_the_officer_text_is_not_voiceable():
     for knowledge_id in PHONE_KNOWLEDGE:
         entry = entries[knowledge_id]
         assert entry.voiceable is False
-        assert "michelle_phone" in entry.reach_entity_ids
+        assert "friend_phone" in entry.reach_entity_ids

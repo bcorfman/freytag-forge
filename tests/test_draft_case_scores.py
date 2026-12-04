@@ -22,9 +22,9 @@ CASES = {row["id"]: row for row in json.loads((ROOT / "tests/fixtures/draft_turn
 
 def _state(case: dict) -> RuntimeState:
     package = load_story_package(ROOT / "data/stories" / case["story"])
-    if "protected_entities=[michelle]" in case["setup"]:
+    if "protected_entities=[friend]" in case["setup"]:
         package = package.model_copy(
-            update={"world": package.world.model_copy(update={"protected_entities": ("michelle",)})}
+            update={"world": package.world.model_copy(update={"protected_entities": ("friend",)})}
         )
     state = RuntimeState.bootstrap(package)
     world = world_for(package, state.facts)
@@ -43,20 +43,20 @@ def _state(case: dict) -> RuntimeState:
         state.facts.assert_fact(Fact(predicate="patrol_on_scene", subject="story", value="true"))
         state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
         apply_world_effects(package, state.facts)
-    if "michelle_in_kitchen(test condition)" in setup:
-        assert world.move("michelle", "kitchen", by="kristin").ok
+    if "friend_in_kitchen(test condition)" in setup:
+        assert world.move("friend", "kitchen", by="player").ok
     if "two_things_share_alias(spare key)" in setup:
-        for subject in ("michelle_tea_mug", "back_door"):
+        for subject in ("friend_tea_mug", "back_door"):
             state.facts.assert_fact(Fact(predicate="wk_alias", subject=subject, value="spare key"))
         assert len(world_for(package, state.facts).matching_ids("spare key")) == 2
     if "K3X" in setup:
-        for predicate in ("michelle_warning_known", "memory_card_recovered"):
+        for predicate in ("friend_warning_known", "memory_card_recovered"):
             state.facts.assert_fact(Fact(predicate=predicate, subject="story", value="true"))
         for subject in ("k_sl_1a_b_r0", "k_sl_1a_b_r2"):
             state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject=subject, value="true"))
-        world.set_status("michelle_phone", "destroyed")
+        world.set_status("friend_phone", "destroyed")
         world.reveal("memory_card")
-        world.move("memory_card", "kristin", by="kristin")
+        world.move("memory_card", "player", by="player")
     return state
 
 

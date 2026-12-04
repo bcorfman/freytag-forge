@@ -89,7 +89,7 @@ def test_elsewhere_complication_text_is_accepted_on_event_firing_turn(event, rea
         )
 
     assert event.where is not None
-    assert world_for(PACKAGE, state.facts).move("kristin", "outside_house").ok
+    assert world_for(PACKAGE, state.facts).move("player", "outside_house").ok
     for guard in (*event.when, *realization.when):
         state.facts.assert_fact(Fact(predicate=guard.fact_id, subject="story", value=str(guard.equals).lower()))
     state.fired_event_ids.update(

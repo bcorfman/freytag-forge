@@ -26,7 +26,7 @@ GAPS = (
 )
 FORCED_DELIVERIES = (("3B", "detention_locations_secured", "evidence_gap_marked_site_list"),)
 EARNED_DELIVERIES = (
-    ("2B", "brandon_janus_role_known", "janus_evidence", "k_sl_2b_b_r4"),
+    ("2B", "theorist_janus_role_known", "janus_evidence", "k_sl_2b_b_r4"),
     ("2C", "evidence_ready_to_transmit", "janus_evidence", "k_sl_2c_d_r3"),
     ("3B", "detention_locations_secured", "human_security_control", "k_sl_3b_b_r1"),
 )
@@ -130,7 +130,7 @@ def test_3c_pacing_collision_spends_event_without_retrying_gap_line() -> None:
 
 def _resolution_reachability(gap_ids: tuple[str, ...]) -> tuple[object, ...]:
     state = _state("3C")
-    for fact_id in ("broadcast_started", "brandon_confession_available", "detention_locations_secured", *gap_ids):
+    for fact_id in ("broadcast_started", "theorist_confession_available", "detention_locations_secured", *gap_ids):
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Watch."}]})
     engine._activate_pacing()  # noqa: SLF001 - inspect deterministic eligibility.
@@ -193,13 +193,13 @@ def test_earned_delivery_leaves_its_evidence_gap_unset(
     state = _state(scene_id)
     state.facts.assert_fact(Fact(predicate=prerequisite, subject="story", value="true"))
     if scene_id == "3B":
-        state.facts.assert_fact(Fact(predicate="rebecca_office_reached", subject="story", value="true"))
+        state.facts.assert_fact(Fact(predicate="executive_office_reached", subject="story", value="true"))
     if knowledge_id == "k_sl_2c_d_r3":
-        state.facts.assert_fact(Fact(predicate="rebecca_offer_heard", subject="story", value="true"))
+        state.facts.assert_fact(Fact(predicate="executive_offer_heard", subject="story", value="true"))
         for effect in PACKAGE.knowledge_indexes.by_id["k_sl_2b_b_r4"].establishes:
             state.facts.assert_fact(Fact(predicate=effect.fact_id, subject="story", value=str(effect.value).lower()))
     if knowledge_id == "k_sl_2b_b_r4":
-        state.facts.assert_fact(Fact(predicate="kristin_file_read", subject="story", value="true"))
+        state.facts.assert_fact(Fact(predicate="player_file_read", subject="story", value="true"))
     item = PACKAGE.knowledge_indexes.by_id[knowledge_id]
     delivery_text = item.delivery_text
     engine = RuntimeEngine(

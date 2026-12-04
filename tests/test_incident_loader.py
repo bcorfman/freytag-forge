@@ -84,7 +84,7 @@ def _unasserted_fact(root: Path) -> str:
     patch_source(
         root, "source/scenes/2C.yaml", "reveals[sl_2c_d].variants.r4.outcome.advantages", ["committed_to_transmit"]
     )
-    patch_source(root, "source/scenes/2C.yaml", "reveals[sl_2c_d].variants.r4.outcome.costs", ["brandon"])
+    patch_source(root, "source/scenes/2C.yaml", "reveals[sl_2c_d].variants.r4.outcome.costs", ["theorist"])
     return "committed_to_transmit"
 
 
@@ -167,7 +167,7 @@ REJECTIONS = [
     ("unknown outcome storylet", _unknown_outcome_storylet, "sl_1b_a"),
     ("non-exclusive realizations", _nonexclusive, "SL-2C-D-R3"),
     ("unknown advantage", _unknown_advantage, "unknown_advantage"),
-    ("unasserted outcome fact", _unasserted_fact, "brandon"),
+    ("unasserted outcome fact", _unasserted_fact, "theorist"),
     ("unknown missed-window event", _unknown_event, "missing_event"),
     ("missed-window successor", _event_forces_successor, "t_1a_1b"),
     ("unknown successor transition", _unknown_transition, "missing_transition"),
@@ -202,7 +202,7 @@ def test_real_package_declares_the_continuity_incident() -> None:
         "i_1c_freight_transfer",
         "i_2a_real_leak",
         "i_2b_audit",
-        "i_2c_rebecca_corridor",
+        "i_2c_executive_corridor",
         "i_3c_evacuation",
     ]
 
@@ -226,7 +226,7 @@ def test_incidents_yaml_requires_an_incidents_list(tmp_path: Path) -> None:
 
 def test_incidents_yaml_requires_a_list_value(tmp_path: Path) -> None:
     package = _copy_fixture(tmp_path)
-    patch_source(package, "source/scenes/2C.yaml", "incidents", {"id": "i_2c_rebecca_corridor"})
+    patch_source(package, "source/scenes/2C.yaml", "incidents", {"id": "i_2c_executive_corridor"})
     with pytest.raises(SourceError, match="incidents.*list"):
         load_compiled_copy(package)
 

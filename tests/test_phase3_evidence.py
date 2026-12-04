@@ -152,13 +152,13 @@ def test_phase3_knowledge_evidence(tmp_path, monkeypatch) -> None:
     assert committed["result"] == "committed"
     assert committed["provider_selected_ids"] == ["k_sl_1a_b_r2"]
     assert committed["resolved_source_ids"] == ["SL-1A-B/SL-1A-B-R2"]
-    assert "michelle_warning_known" not in committed["fact_keys_before"]
-    assert "michelle_warning_known" in committed["fact_keys_after"]
+    assert "friend_warning_known" not in committed["fact_keys_before"]
+    assert "friend_warning_known" in committed["fact_keys_after"]
     assert committed["accepted_segments"]
     assert all(turn["result"] == "committed" for turn in turns[:3])
 
     for turn in (turns[0], turns[1]):
-        assert "michelle_warning_known" not in turn["fact_keys_after"]
+        assert "friend_warning_known" not in turn["fact_keys_after"]
     for turn in turns[3:]:
         assert turn["result"] == "rejected"
         assert turn["fact_keys_before"] == turn["fact_keys_after"]

@@ -39,7 +39,7 @@ def test_speaker_text_is_immutable_optional_and_excluded_when_empty() -> None:
     item = next(item for item in PACKAGE.knowledge.knowledge if not item.speaker_text)
     assert "speaker_text" not in item.model_dump(mode="json")
     assert item.speaker_text == {}
-    assert _definition(speaker_text={"michelle": "I saw it."}).speaker_text == {"michelle": "I saw it."}
+    assert _definition(speaker_text={"friend": "I saw it."}).speaker_text == {"friend": "I saw it."}
 
 
 def test_empty_speaker_text_keeps_the_package_dump_free_of_the_optional_field() -> None:
@@ -52,10 +52,10 @@ def test_empty_speaker_text_keeps_the_package_dump_free_of_the_optional_field() 
 
 
 def test_speaker_text_is_hashable_and_cannot_be_mutated() -> None:
-    item = _definition(speaker_text={"michelle": "I saw it."})
+    item = _definition(speaker_text={"friend": "I saw it."})
     assert hash(item)
     with pytest.raises(TypeError):
-        item.speaker_text["michelle"] = "Changed."
+        item.speaker_text["friend"] = "Changed."
 
 
 def test_loaded_speaker_text_survives_copy_and_pickle_as_immutable() -> None:
@@ -65,13 +65,13 @@ def test_loaded_speaker_text_survives_copy_and_pickle_as_immutable() -> None:
         assert copied == speaker_text
         assert type(copied) is type(speaker_text)
         with pytest.raises(TypeError):
-            copied["michelle"] = "Changed."
+            copied["friend"] = "Changed."
 
 
 @pytest.mark.parametrize("value", ["", "  ", 42])
 def test_speaker_text_values_must_be_non_blank_strings(value: object) -> None:
     with pytest.raises(ValueError):
-        _definition(speaker_text={"michelle": value})
+        _definition(speaker_text={"friend": value})
 
 
 @pytest.mark.parametrize("key", [42, "not-valid"])
@@ -82,7 +82,7 @@ def test_speaker_text_keys_must_be_string_ids(key: object) -> None:
 
 def test_speaker_text_requires_voiceable() -> None:
     with pytest.raises(ValueError):
-        _definition(voiceable=False, speaker_text={"michelle": "I saw it."})
+        _definition(voiceable=False, speaker_text={"friend": "I saw it."})
 
 
 def test_loader_rejects_unknown_speaker_and_accepts_declared_speaker(tmp_path: Path) -> None:
@@ -100,19 +100,19 @@ def test_loader_rejects_unknown_speaker_and_accepts_declared_speaker(tmp_path: P
         destination,
         "source/scenes/3A.yaml",
         "reveals[sl_3a_a].variants.r1.speaker_text",
-        {"michelle": "I saw it."},
+        {"friend": "I saw it."},
     )
     load_compiled_copy(destination)
 
 
 def test_speaker_lines_use_only_the_listed_speaker_text() -> None:
     item = _definition(
-        speaker_text={"michelle": "I saw it.", "brandon": "Dr. McGehee saw it."},
+        speaker_text={"friend": "I saw it.", "theorist": "Dr. McGehee saw it."},
     )
     provider = CloudflareTurnProvider(worker_url="", token="", state=RuntimeState.bootstrap(_package_with(item)))
     speakers = {
-        "michelle": {"sayable_knowledge": [{"id": item.id, "statement": item.statement, "spoken": "I saw it."}]},
-        "brandon": {
+        "friend": {"sayable_knowledge": [{"id": item.id, "statement": item.statement, "spoken": "I saw it."}]},
+        "theorist": {
             "sayable_knowledge": [{"id": item.id, "statement": item.statement, "spoken": "Dr. McGehee saw it."}]
         },
     }
@@ -128,7 +128,7 @@ def test_speaker_lines_use_only_the_listed_speaker_text() -> None:
 def test_speaker_lines_fall_back_to_the_statement_without_authored_text() -> None:
     item = _definition()
     provider = CloudflareTurnProvider(worker_url="", token="", state=RuntimeState.bootstrap(_package_with(item)))
-    speakers = {"michelle": {"sayable_knowledge": [{"id": item.id, "statement": item.statement}]}}
+    speakers = {"friend": {"sayable_knowledge": [{"id": item.id, "statement": item.statement}]}}
     assert provider._speaker_constraint_lines(speakers, "Ask Michelle.") == [
         f"Dr. Michelle McGehee may say this aloud: {item.statement}"
     ]
@@ -148,7 +148,7 @@ def test_real_package_has_exact_speaker_text_and_unchanged_canonical_material() 
     }
     actual = {item.id: item.speaker_text for item in PACKAGE.knowledge.knowledge if item.speaker_text}
     assert set(actual) == expected_ids
-    assert all(set(speaker_text) == {"michelle", "brandon", "senior_official"} for speaker_text in actual.values())
+    assert all(set(speaker_text) == {"friend", "theorist", "senior_official"} for speaker_text in actual.values())
     assert all(
         all(isinstance(text, str) and text.strip() for text in speaker_text.values())
         for speaker_text in actual.values()
@@ -164,11 +164,11 @@ def test_authored_speaker_text_does_not_change_projected_statement() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     state.current_scene_id = "3A"
     state.phase = "crisis"
-    state.facts.assert_fact(Fact(predicate="michelle_reached", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_reached", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="uprising_prepared", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject="k_sl_3a_a_r1", value="true"))
 
-    projection = KnowledgeProjector().project(state, "brandon", "Ask Brandon what Michelle did.")
+    projection = KnowledgeProjector().project(state, "theorist", "Ask Brandon what Michelle did.")
     claim = next(claim for claim in projection.sayable_knowledge if claim.id == "k_sl_3a_a_r1")
     assert claim.statement == _source().statement
     assert "I've been organizing" not in claim.statement

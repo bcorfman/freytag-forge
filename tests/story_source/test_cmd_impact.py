@@ -10,7 +10,7 @@ from storygame.story_package.impact_report import render_impact_report
 from tests.story_source.helpers import compiled_story_copy
 
 SOURCE = Path(__file__).resolve().parents[2] / "data" / "stories" / "continuity-initiative" / "source"
-FACT = "kristin_marked_by_patrol"
+FACT = "player_marked_by_patrol"
 CLAIM = "k_sl_1a_b_r0w"
 
 

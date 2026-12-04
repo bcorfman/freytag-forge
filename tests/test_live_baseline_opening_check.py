@@ -253,4 +253,4 @@ def test_opening_routes_start_in_scene_with_visible_thing(route: str, scene_id: 
 
     assert checkpoint_index is not None
     assert state.current_scene_id == scene_id
-    assert world.sees("kristin", thing_id)
+    assert world.sees("player", thing_id)

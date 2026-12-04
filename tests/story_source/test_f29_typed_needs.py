@@ -6,8 +6,8 @@ from tests.story_source.helpers import copy_fixture, load_tree, patch_source, re
 
 _NEEDS = [
     {"item": "memory_card", "relation": "exists"},
-    {"item": "michelle_phone", "relation": "held"},
-    {"item": "michelle_drawer", "relation": "reach"},
+    {"item": "friend_phone", "relation": "held"},
+    {"item": "friend_drawer", "relation": "reach"},
     {"item": "back_door", "relation": "exists", "not": True},
 ]
 
@@ -42,5 +42,5 @@ def test_only_exists_and_held_needs_become_required_dependencies(tmp_path: Path)
     assert story_source.check_source_tree(clean_root) == []
     package = story_source.compile_source_tree(root)
     transition = next(item for item in package.pacing.transitions if item.id == "t_1a_1b")
-    assert set(transition.required_dependencies) == {"memory_card", "michelle_phone"}
+    assert set(transition.required_dependencies) == {"memory_card", "friend_phone"}
     assert len(transition.required_dependencies) == 2

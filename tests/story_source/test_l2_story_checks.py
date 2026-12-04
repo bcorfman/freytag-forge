@@ -23,7 +23,7 @@ def test_rejects_transition_trigger_without_a_source_producer(tmp_path):
         source,
         "scenes/1A.yaml",
         "exit.when_all",
-        ["michelle_lead_actionable", "patrol_return_pressure", "memory_card_recovered", "never_asserted_fact"],
+        ["friend_lead_actionable", "patrol_return_pressure", "memory_card_recovered", "never_asserted_fact"],
     )
     patch_source(source, "scenes/1A.yaml", "facts.never_asserted_fact", {"purpose": "test-only fact"})
 

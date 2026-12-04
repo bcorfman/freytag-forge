@@ -1,6 +1,6 @@
 schema_version: '2.0'
 facts:
-- id: michelle_abduction_suspicion
+- id: friend_abduction_suspicion
   purpose: Kristin has enough signs of forced entry and missing work materials to reasonably suspect Michelle might have been abducted.
 - id: facility_proof
   purpose: Kristin has confirmed that the supposedly abandoned terminal conceals an active underground detention facility.
@@ -12,7 +12,7 @@ facts:
   purpose: Kristin has secured archive material showing JANUS classified Americans for detention, leverage, and political control.
 - id: purge_clock_started
   purpose: Charles has ordered valuable captives transferred and the rest destroyed within hours after Michelle corrupts the records.
-- id: michelle_reached
+- id: friend_reached
   purpose: Kristin has reached Michelle alive in the detention sector and joined her active prisoner resistance.
 - id: relay_open
   purpose: Brandon has manually disconnected the external communications relay from JANUS so the emergency broadcast can proceed.
@@ -21,7 +21,7 @@ facts:
 - id: continuity_initiative_known
   purpose: Kristin knows Michelle’s research into genetics led her to investigate suspicious
     secret contracts tied to the Continuity Initiative.
-- id: michelle_warning_known
+- id: friend_warning_known
   purpose: Kristin has recovered Michelle’s warning not to trust emergency broadcasts.
 - id: kitchen_last_hour_read
   purpose: Kristin has read the kitchen as Michelle's last hour.
@@ -29,13 +29,13 @@ facts:
   purpose: Kristin has timed the emergency broadcast and knows it repeats word for word.
 - id: neighbor_account_heard
   purpose: Kristin has heard what Walt Pruitt saw before dawn.
-- id: michelle_text_read
+- id: friend_text_read
   purpose: Kristin has read Michelle's 4:07am text on her phone.
-- id: kristin_calls_read
+- id: player_calls_read
   purpose: Kristin has seen her own unanswered calls to Michelle on the phone.
 - id: drawer_opened
   purpose: Kristin has opened Michelle's workstation drawer.
-- id: reyes_watched_text
+- id: officer_watched_text
   purpose: Kristin has read the text with the officer near.
 - id: memory_card_recovered
   purpose: Kristin has recovered Michelle’s memory card.
@@ -53,11 +53,11 @@ facts:
   purpose: Kristin has read the emergency-water label on the picnic thermos.
 - id: dock_water_matched
   purpose: Kristin has matched the dock's water pallets to the lot number on the thermos from the park.
-- id: brandon_watches_door
+- id: theorist_watches_door
   purpose: Kristin has noticed Brandon watching the door and not the processing line.
 - id: line_broadcast_heard
   purpose: Kristin has heard the park's emergency statement played over the processing line.
-- id: official_interest_in_michelle_known
+- id: official_interest_in_friend_known
   purpose: Kristin knows the welfare patrol was specifically interested in Michelle’s
     research and findings.
 - id: house_marked_for_return
@@ -67,14 +67,14 @@ facts:
 - id: transport_route_identified
   purpose: Kristin and Brandon have enough evidence to follow the removal operation’s
     physical transport route toward a specific industrial/freight destination.
-- id: brandon_face_known
+- id: theorist_face_known
   purpose: Kristin recognizes Brandon as the unidentified man in Michelle’s photograph.
-- id: brandon_identified
+- id: theorist_identified
   purpose: Kristin knows the follower is Brandon Corfman, Michelle’s contact.
 - id: missing_may_be_alive
   purpose: Kristin has credible reason to believe at least some missing people are
     alive.
-- id: brandon_retains_system_access
+- id: theorist_retains_system_access
   purpose: Kristin has observed Brandon using retained Continuity-system access.
 - id: service_level_access_known
   purpose: Kristin and Brandon know a credible service-level route into the regional
@@ -93,7 +93,7 @@ facts:
   purpose: Kristin has read the wrist tags showing the captives were due out a week ago.
 - id: radio_loop_known
   purpose: Kristin knows Michelle's code words ride inside the facility's repeating message.
-- id: michelle_private_proof
+- id: friend_private_proof
   purpose: Michelle has answered Kristin's private question about the kitchen calendar.
 - id: checkpoint_opened
   purpose: Kristin has watched Brandon open the checkpoint reader on the first pass.
@@ -111,7 +111,7 @@ facts:
   purpose: Kristin has read the cooling alarm log on the supervisor's tablet.
 - id: return_line_traced
   purpose: Kristin has traced the return line to the pumps and the heavy door.
-- id: camera_on_brandon_seen
+- id: camera_on_theorist_seen
   purpose: Kristin has seen the security camera turn and stay on Brandon.
 - id: national_detention_network_known
   purpose: Kristin knows the Los Angeles site is part of a national detention network.
@@ -125,35 +125,35 @@ facts:
   purpose: Kristin used the known service approach in the supervisor confrontation.
 - id: transfer_window_missed
   purpose: The transfer window closed before Kristin resolved the incident.
-- id: brandon_urges_retreat
+- id: theorist_urges_retreat
   purpose: Brandon urged Kristin to take the service entrance before the sweep closed in.
-- id: michelle_possible_sighting
+- id: friend_possible_sighting
   purpose: Kristin has an obscured, unconfirmed possible sighting of Michelle inside
     the facility.
-- id: brandon_prepared_before_event
+- id: theorist_prepared_before_event
   purpose: Kristin knows Brandon prepared for the disappearance before it occurred.
 - id: restricted_corridor_access
   purpose: Kristin and Brandon have access to restricted infrastructure corridors and the limited diagnostic console assigned to the inspection cover.
-- id: kristin_file_read
+- id: player_file_read
   purpose: Kristin has pulled and read her own file in the archive.
-- id: rebecca_observing_infiltrators
+- id: executive_observing_infiltrators
   purpose: Rebecca has quietly ordered the infiltrators observed; this fact is not
     automatically known to Kristin.
-- id: kristin_deliberately_left_behind
+- id: player_deliberately_left_behind
   purpose: JANUS records show Kristin was deliberately left behind.
-- id: kristin_was_bait
+- id: player_was_bait
   purpose: Kristin knows Charles left Michelle’s evidence accessible so she would expose Brandon’s hidden network.
-- id: brandon_janus_role_known
+- id: theorist_janus_role_known
   purpose: Kristin knows Brandon wrote JANUS AI software to identify threats.
-- id: brandon_claimed_reform_motive
+- id: theorist_claimed_reform_motive
   purpose: Brandon has claimed he broke with Charles after learning JANUS would be
     used for mass detention/control.
-- id: michelle_resistance_known
+- id: friend_resistance_known
   purpose: Kristin knows Michelle is actively sabotaging the facility from inside.
-- id: rebecca_offer_active
+- id: executive_offer_active
   purpose: Rebecca has offered Brandon safety/Michelle’s release in exchange for helping
     her displace Charles.
-- id: rebecca_offer_heard
+- id: executive_offer_heard
   purpose: Kristin has answered Rebecca's offer and learned the purge order and Brandon's answer.
 - id: antagonist_split_known
   purpose: Kristin has legitimate evidence that Rebecca and Charles are in conflict.
@@ -173,13 +173,13 @@ facts:
 - id: human_security_control
   purpose: JANUS can no longer reliably predict the group’s route and human operators
     have taken direct control.
-- id: rebecca_office_reached
+- id: executive_office_reached
   purpose: Kristin and Michelle have reached Rebecca’s office.
 - id: detention_locations_offer_known
   purpose: Rebecca has offered detention-site location information as leverage.
-- id: charles_abandoned_rebecca
+- id: antagonist_abandoned_executive
   purpose: Charles has stripped Rebecca of local control and treated her as expendable.
-- id: brandon_confession_available
+- id: theorist_confession_available
   purpose: Brandon’s confession authenticating his JANUS role is available for the
     broadcast.
 - id: truth_no_longer_containable
@@ -221,9 +221,9 @@ facts:
 - id: phase_two_conflict_plan_known
   purpose: The recovered JANUS material states Phase Two was designed to provoke conflict
     among those who remained.
-- id: charles_at_large
+- id: antagonist_at_large
   purpose: Charles remains at large after the Los Angeles exposure.
-- id: michelle_lead_actionable
+- id: friend_lead_actionable
   purpose: Kristin has a concrete, credible lead from Michelle’s research that
     can be followed away from the house.
 - id: patrol_return_pressure
@@ -241,7 +241,7 @@ facts:
   purpose: A patrol officer saw Kristin take Michelle's memory card and challenged her.
 - id: officer_demanded_card
   purpose: The officer has demanded the card from Kristin.
-- id: kristin_marked_by_patrol
+- id: player_marked_by_patrol
   purpose: The patrol has Kristin marked as someone to watch.
 - id: pursuit_closing_in
   purpose: The pursuit team is visibly closing in on Kristin and Brandon in the park.
@@ -264,11 +264,11 @@ facts:
   purpose: The shift supervisor accepts Kristin's diagnosis of the real cooling fault.
 - id: inspection_console_used
   purpose: Kristin has used the limited inspection console during the real fault diagnosis.
-- id: brandon_name_kept
+- id: theorist_name_kept
   purpose: Kristin kept Brandon's name in the JANUS build record.
-- id: brandon_name_erased
+- id: theorist_name_erased
   purpose: Kristin allowed Brandon's name to be erased from the JANUS build record.
-- id: michelle_reply_received
+- id: friend_reply_received
   purpose: Michelle answered Kristin once through the medical terminal.
 - id: committed_to_transmit
   purpose: Kristin physically committed to sending the JANUS evidence through the uplink.
@@ -320,33 +320,33 @@ facts:
   purpose: The protagonists have secured exact detention-site location information
     for the national broadcast without treating Rebecca’s claims as trusted merely
     because she offered them.
-- id: rebecca_captured
+- id: executive_captured
   purpose: Rebecca has been captured and no longer controls the portable archive or
     the local operation.
-- id: michelle_publishing_archive
+- id: friend_publishing_archive
   purpose: Michelle has begun distributing/publishing the Continuity Initiative archive
     after the exposure.
-- id: kristin_joined_rescue_efforts
+- id: player_joined_rescue_efforts
   purpose: Kristin has committed to helping locate and open remaining detention facilities.
 - id: janus_known
   purpose: Kristin has identified JANUS as the selection system before its records expose Brandon's role.
-- id: trust_brandon
+- id: trust_theorist
   purpose: Kristin's trust in Brandon is a durable relationship state across his warning, betrayal, and confession.
-- id: charles_framed_officials_known
+- id: antagonist_framed_officials_known
   purpose: Kristin knows Charles framed imprisoned officials for the catastrophe before the override deadline.
 - id: evidence_ready_to_transmit
   purpose: The protagonists have enough authenticated evidence to attempt the combined exposure-and-rescue mission.
 - id: facility_destruction_threat
   purpose: Charles has turned Kristin's false water emergency into a real deluge, making escape urgent.
-- id: michelle_selected_for_resistance_influence
+- id: friend_selected_for_resistance_influence
   purpose: Kristin knows JANUS selected Michelle for her predicted ability to unite resistance.
 - id: national_facility_locations_broadcast
   purpose: National detention-site locations have been broadcast to enable distributed rescue responses.
 - id: prisoner_records_corrupted
   purpose: Michelle's resistance has corrupted prisoner records, triggering Charles's purge order.
-- id: rebecca_experiment_approval_confronted
+- id: executive_experiment_approval_confronted
   purpose: Rebecca's personal approval of the experiments has been confronted before her capture.
-- id: rebecca_office_required_for_broadcast
+- id: executive_office_required_for_broadcast
   purpose: Rebecca's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
 - id: home_search_window_narrowing
   purpose: The returning patrol is widening its search around Michelle's house, making a careful exit urgent.
@@ -424,7 +424,7 @@ knowledge:
   - [kitchen, back door, forced lock, overturned chair]
   entity_ids: []
   aliases:
-  - michelle abduction suspicion
+  - friend abduction suspicion
   audience:
     kind: public
     player_visible: true
@@ -433,7 +433,7 @@ knowledge:
   requires: []
   establishes:
   - op: assert
-    fact_id: michelle_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   source:
     kind: storylet_realization
@@ -442,7 +442,7 @@ knowledge:
   relevance:
     entity_ids: []
     priority: 0
-  leak_terms: [michelle abduction suspicion]
+  leak_terms: [friend abduction suspicion]
   must_convey:
   - [phone]
   - [tablet]
@@ -452,12 +452,12 @@ knowledge:
   delivery_text: "Kristin makes herself breathe and look. Michelle's phone is still here - damaged a bit but still working. Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged."
 - id: k_sl_1a_g_r1
   statement: "Kristin reads the workstation as Michelle's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages."
-  reach_entity_ids: [michelle_workstation]
+  reach_entity_ids: [friend_workstation]
   earn_when: looks closely at the workstation, the mug, the reading glasses or the manuscript pages
   action_evidence:
   - [look, examine, inspect, search, study]
   - [workstation, mug, tea, glasses, manuscript, pages]
-  entity_ids: [kristin, michelle_workstation]
+  entity_ids: [player, friend_workstation]
   aliases: [kitchen last hour read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
@@ -469,13 +469,13 @@ knowledge:
     fact_id: kitchen_last_hour_read
     value: true
   - op: assert
-    fact_id: michelle_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   source:
     kind: storylet_realization
     storylet_id: SL-1A-G
     realization_id: SL-1A-G-R1
-  relevance: {entity_ids: [michelle_workstation], priority: -1}
+  relevance: {entity_ids: [friend_workstation], priority: -1}
   must_convey:
   - [tea, mug]
   - [glasses]
@@ -487,7 +487,7 @@ knowledge:
   action_evidence:
   - [look, examine, inspect, study]
   - [calendar, photograph, photo, refrigerator]
-  entity_ids: [kristin, michelle_workstation, kitchen_calendar, lake_photograph]
+  entity_ids: [player, friend_workstation, kitchen_calendar, lake_photograph]
   aliases: [kitchen last hour read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
@@ -499,7 +499,7 @@ knowledge:
     fact_id: kitchen_last_hour_read
     value: true
   - op: assert
-    fact_id: michelle_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   - op: assert
     fact_id: lemon_cake_calendar_read
@@ -508,19 +508,19 @@ knowledge:
     kind: storylet_realization
     storylet_id: SL-1A-G
     realization_id: SL-1A-G-R2
-  relevance: {entity_ids: [michelle_workstation, kitchen_calendar, lake_photograph], priority: 0}
+  relevance: {entity_ids: [friend_workstation, kitchen_calendar, lake_photograph], priority: 0}
   must_convey:
   - [calendar, lemon cake]
   - [photograph, photo, picture]
   delivery_text: "On the wall calendar Saturday is circled in her handwriting: K, lemon cake. It is Kristin's birthday. The photograph beside it shows the two of them laughing at a lake."
 - id: k_sl_1a_h_r1
   statement: "On the truck radio the emergency broadcast repeats the same ninety seconds word for word; timed twice, it is a loop, not a live voice."
-  entity_ids: [kristin, truck_radio]
+  entity_ids: [player, truck_radio]
   aliases: [broadcast loop confirmed]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
   requires:
-  - fact_id: michelle_warning_known
+  - fact_id: friend_warning_known
     equals: true
   establishes:
   - op: assert
@@ -542,7 +542,7 @@ knowledge:
   delivery_text: "Kristin turns up the truck radio. The emergency statement ends, and a few minutes later it begins again. She times two passes on her watch. It is the same ninety seconds, word for word, down to the same breath before the last line. This is a recording on a loop, not a live voice. Michelle was right not to trust it."
 - id: k_sl_1a_i_r1
   statement: "Walt Pruitt saw unmarked vans near 3:40 and two men with a clipboard checking the addresses on the street; they skipped the house next door, and he is not sure what he saw."
-  entity_ids: [kristin, walt_pruitt]
+  entity_ids: [player, neighbor]
   aliases: [neighbor account heard]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
@@ -554,7 +554,7 @@ knowledge:
     kind: storylet_realization
     storylet_id: SL-1A-I
     realization_id: SL-1A-I-R1
-  relevance: {entity_ids: [walt_pruitt], priority: 0}
+  relevance: {entity_ids: [neighbor], priority: 0}
   must_convey:
   - [Walt, neighbor, Pruitt]
   - [vans, van]
@@ -568,8 +568,8 @@ knowledge:
 - id: k_sl_1a_j_r1
   statement: "Kristin read Michelle's 4:07am text."
   voiceable: false
-  reach_entity_ids: [michelle_phone]
-  entity_ids: [kristin, michelle_phone]
+  reach_entity_ids: [friend_phone]
+  entity_ids: [player, friend_phone]
   aliases: [Michelle's 4:07am text, phone text read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
@@ -578,13 +578,13 @@ knowledge:
     equals: false
   establishes:
   - op: assert
-    fact_id: michelle_text_read
+    fact_id: friend_text_read
     value: true
   source:
     kind: storylet_realization
     storylet_id: SL-1A-J
     realization_id: SL-1A-J-R1
-  relevance: {entity_ids: [michelle_phone], priority: -1}
+  relevance: {entity_ids: [friend_phone], priority: -1}
   must_convey:
   - [passcode]
   - [phone]
@@ -600,8 +600,8 @@ knowledge:
 - id: k_sl_1a_j_r2
   statement: "Kristin read the text while watched."
   voiceable: false
-  reach_entity_ids: [michelle_phone]
-  entity_ids: [kristin, michelle_phone]
+  reach_entity_ids: [friend_phone]
+  entity_ids: [player, friend_phone]
   aliases: [Michelle's 4:07am text with the patrol present, officer watches phone]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
@@ -610,16 +610,16 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: michelle_text_read
+    fact_id: friend_text_read
     value: true
   - op: assert
-    fact_id: reyes_watched_text
+    fact_id: officer_watched_text
     value: true
   source:
     kind: storylet_realization
     storylet_id: SL-1A-J
     realization_id: SL-1A-J-R2
-  relevance: {entity_ids: [michelle_phone], priority: -1}
+  relevance: {entity_ids: [friend_phone], priority: -1}
   must_convey:
   - [passcode]
   - [phone]
@@ -639,23 +639,23 @@ knowledge:
 - id: k_sl_1a_j_r3
   statement: "Kristin saw her unanswered calls."
   voiceable: false
-  reach_entity_ids: [michelle_phone]
-  entity_ids: [kristin, michelle_phone]
+  reach_entity_ids: [friend_phone]
+  entity_ids: [player, friend_phone]
   aliases: [Kristin's unanswered calls, calls to Michelle read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
   requires:
-  - fact_id: michelle_text_read
+  - fact_id: friend_text_read
     equals: true
   establishes:
   - op: assert
-    fact_id: kristin_calls_read
+    fact_id: player_calls_read
     value: true
   source:
     kind: storylet_realization
     storylet_id: SL-1A-J
     realization_id: SL-1A-J-R3
-  relevance: {entity_ids: [michelle_phone], priority: -1}
+  relevance: {entity_ids: [friend_phone], priority: -1}
   must_convey:
   - [below the text]
   - [Kristin's own calls, calls]
@@ -671,13 +671,13 @@ knowledge:
 - id: k_sl_1a_b_r0
   statement: "Kristin finds Michelle's memory card taped beneath the drawer and pockets it."
   voiceable: false
-  reach_entity_ids: [michelle_drawer]
+  reach_entity_ids: [friend_drawer]
   earn_when: searches the drawer, the gap in the drawer, or the space beneath it
   action_evidence:
   - [look, search, inspect, check]
   - [under, beneath, underside, gap, lower edge, bottom edge]
   - [drawer, KMS, workstation, "drawer's"]
-  entity_ids: [kristin, michelle, memory_card, michelle_drawer]
+  entity_ids: [player, friend, memory_card, friend_drawer]
   aliases:
   - memory card recovered
   audience:
@@ -697,7 +697,7 @@ knowledge:
     storylet_id: SL-1A-E
     realization_id: SL-1A-E-R1
   relevance:
-    entity_ids: [memory_card, michelle_drawer]
+    entity_ids: [memory_card, friend_drawer]
     priority: 10
   leak_terms:
   - memory card
@@ -717,13 +717,13 @@ knowledge:
   delivery_text: "Kristin's fingers find something taped beneath the drawer. She peels it loose. It is Michelle's memory card, and she pockets it. Her laptop is still out in her truck."
 - id: k_sl_1a_b_r0w
   statement: An officer saw Kristin take Michelle's memory card and asked what it is.
-  reach_entity_ids: [michelle_drawer]
+  reach_entity_ids: [friend_drawer]
   earn_when: searches the drawer, the gap in the drawer, or the space beneath it
   action_evidence:
   - [look, search, inspect, check]
   - [under, beneath, underside, gap, lower edge, bottom edge]
   - [drawer, KMS, workstation, "drawer's"]
-  entity_ids: [kristin, michelle, memory_card, michelle_drawer]
+  entity_ids: [player, friend, memory_card, friend_drawer]
   aliases:
   - memory card recovered in sight of the patrol
   audience:
@@ -742,14 +742,14 @@ knowledge:
     fact_id: card_challenged
     value: true
   - op: assert
-    fact_id: kristin_marked_by_patrol
+    fact_id: player_marked_by_patrol
     value: true
   source:
     kind: storylet_realization
     storylet_id: SL-1A-E
     realization_id: SL-1A-E-R2
   relevance:
-    entity_ids: [memory_card, michelle_drawer]
+    entity_ids: [memory_card, friend_drawer]
     priority: 10
   leak_terms:
   - memory card
@@ -770,12 +770,12 @@ knowledge:
 - id: k_sl_1a_f_r1
   statement: "Kristin opens the drawer."
   voiceable: false
-  reach_entity_ids: [michelle_drawer]
+  reach_entity_ids: [friend_drawer]
   earn_when: pulls or opens the drawer
   action_evidence:
-  - [pull open, pull out, pull the, pull my, pull michelle, "pull michelle's", slide open, slide out, tug, yank, open the, open my, open michelle, open her]
+  - [pull open, pull out, pull the, pull my, pull friend, "pull friend's", slide open, slide out, tug, yank, open the, open my, open friend, open her]
   - [drawer]
-  entity_ids: [kristin, michelle_drawer]
+  entity_ids: [player, friend_drawer]
   aliases:
   - drawer gap pointed out
   audience:
@@ -795,19 +795,19 @@ knowledge:
     storylet_id: SL-1A-F
     realization_id: SL-1A-F-R1
   relevance:
-    entity_ids: [kristin, michelle_drawer]
+    entity_ids: [player, friend_drawer]
     priority: 0
   delivery_text: "The drawer slides out. It holds a stapler, spare batteries, pens, and binder clips."
 - id: k_sl_1a_f_r2
   statement: "Kristin looks over the drawer."
   voiceable: false
-  reach_entity_ids: [michelle_drawer]
+  reach_entity_ids: [friend_drawer]
   earn_when: examines, inspects, searches or checks the drawer without going underneath it
   action_evidence:
   - [examine, inspect, search, check, look, study, read, trace, run my fingers]
   - [drawer, "drawer's", KMS, initials, carved initials, carving, my initials]
   repeatable: true
-  entity_ids: [kristin, michelle_drawer]
+  entity_ids: [player, friend_drawer]
   aliases:
   - drawer gap pointed out
   audience:
@@ -829,18 +829,18 @@ knowledge:
     storylet_id: SL-1A-F
     realization_id: SL-1A-F-R2
   relevance:
-    entity_ids: [kristin, michelle_drawer]
+    entity_ids: [player, friend_drawer]
     priority: 0
   delivery_text: "The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for Kristin's fingers."
 - id: k_sl_1a_f_r3
   statement: "Kristin closes the drawer and finds a gap."
   voiceable: false
-  reach_entity_ids: [michelle_drawer]
+  reach_entity_ids: [friend_drawer]
   earn_when: closes or shuts the drawer
   action_evidence:
   - [close, shut, push in, push back, slide in, slide shut, push closed, push it closed, push the drawer closed]
   - [drawer]
-  entity_ids: [kristin, michelle_drawer]
+  entity_ids: [player, friend_drawer]
   aliases:
   - drawer gap found by closing
   audience:
@@ -862,23 +862,23 @@ knowledge:
     storylet_id: SL-1A-F
     realization_id: SL-1A-F-R3
   relevance:
-    entity_ids: [kristin, michelle_drawer]
+    entity_ids: [player, friend_drawer]
     priority: 0
   delivery_text: "Kristin slides the drawer shut. It rides high in its frame. A thin gap beneath its lower edge is wide enough for Kristin's fingers."
 - id: k_sl_1a_b_r1
-  reach_entity_ids: [kristin_laptop]
+  reach_entity_ids: [player_laptop]
   statement: "Kristin reads Michelle's memory card. Its damaged recording warns her not to trust emergency broadcasts, and the Continuity Initiative files point to a dead drop at a bench in the park."
   earn_when: reads the files on Michelle's recovered memory card
   action_evidence:
   - [read, inspect, open, check, review, plug, insert, connect]
   - [memory card, card]
   - [file, files, saved file, saved files, card file, card files, laptop]
-  entity_ids: [kristin, michelle, memory_card, kristin_laptop, park_bench]
+  entity_ids: [player, friend, memory_card, player_laptop, park_bench]
   aliases:
   - continuity initiative known
-  - michelle warning known
-  - michelle abduction suspicion
-  - michelle lead actionable
+  - friend warning known
+  - friend abduction suspicion
+  - friend lead actionable
   audience:
     kind: public
     player_visible: true
@@ -889,23 +889,23 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: michelle_warning_known
+    fact_id: friend_warning_known
     value: true
   - op: assert
     fact_id: continuity_initiative_known
     value: true
   - op: assert
-    fact_id: michelle_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   - op: assert
-    fact_id: michelle_lead_actionable
+    fact_id: friend_lead_actionable
     value: true
   source:
     kind: storylet_realization
     storylet_id: SL-1A-B
     realization_id: SL-1A-B-R1
   relevance:
-    entity_ids: [memory_card, kristin_laptop]
+    entity_ids: [memory_card, player_laptop]
     priority: 10
   leak_terms:
   - damaged recording
@@ -931,10 +931,10 @@ knowledge:
   - [listen, play, hear]
   - [damaged recording, interrupted message, recording, message]
   - [memory card, card]
-  entity_ids: [kristin, michelle, memory_card, kristin_laptop]
+  entity_ids: [player, friend, memory_card, player_laptop]
   aliases:
-  - michelle warning known
-  - michelle abduction suspicion
+  - friend warning known
+  - friend abduction suspicion
   audience:
     kind: public
     player_visible: true
@@ -945,17 +945,17 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: michelle_warning_known
+    fact_id: friend_warning_known
     value: true
   - op: assert
-    fact_id: michelle_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   source:
     kind: storylet_realization
     storylet_id: SL-1A-B
     realization_id: SL-1A-B-R2
   relevance:
-    entity_ids: [memory_card, kristin_laptop]
+    entity_ids: [memory_card, player_laptop]
     priority: 10
   must_convey:
   - [memory card, card]
@@ -967,7 +967,7 @@ knowledge:
     emergency broadcasts."
 - id: k_sl_1a_d_r1
   statement: 'Kristin reads the remaining files on Michelle''s recovered memory card and learns the place she used to trade information.'
-  entity_ids: [kristin, michelle, memory_card]
+  entity_ids: [player, friend, memory_card]
   aliases:
   - information drop
   audience:
@@ -983,10 +983,10 @@ knowledge:
     fact_id: continuity_initiative_known
     value: true
   - op: assert
-    fact_id: michelle_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   - op: assert
-    fact_id: michelle_lead_actionable
+    fact_id: friend_lead_actionable
     value: true
   source:
     kind: storylet_realization
@@ -1008,22 +1008,22 @@ knowledge:
   statement: 'The patrol’s interest in her research makes Kristin doubt their "welfare check".'
   entity_ids: []
   aliases:
-  - official interest in michelle known
-  - michelle abduction suspicion
+  - official interest in friend known
+  - friend abduction suspicion
   audience:
     kind: public
     player_visible: true
   available_in_scenes:
   - 1A
   requires:
-  - fact_id: michelle_warning_known
+  - fact_id: friend_warning_known
     equals: true
   establishes:
   - op: assert
-    fact_id: official_interest_in_michelle_known
+    fact_id: official_interest_in_friend_known
     value: true
   - op: assert
-    fact_id: michelle_abduction_suspicion
+    fact_id: friend_abduction_suspicion
     value: true
   source:
     kind: storylet_realization
@@ -1053,7 +1053,7 @@ knowledge:
   available_in_scenes:
   - 1A
   requires:
-  - fact_id: michelle_warning_known
+  - fact_id: friend_warning_known
     equals: true
   establishes:
   - op: assert
@@ -1091,13 +1091,13 @@ knowledge:
 - id: k_sl_1a_k_r1
   statement: "Kristin tries to drive to the park before the street is clear and holds back."
   voiceable: false
-  reach_entity_ids: [kristin_truck]
+  reach_entity_ids: [player_truck]
   earn_when: tries to drive or head to the park before the street is clear
   action_evidence:
   - [drive, head, ride, go, leave, pull out, pull away, set off, take the truck, get to]
   - [park, bench]
   repeatable: true
-  entity_ids: [kristin, kristin_truck, park_bench]
+  entity_ids: [player, player_truck, park_bench]
   aliases:
   - departure held
   audience:
@@ -1106,7 +1106,7 @@ knowledge:
   available_in_scenes:
   - 1A
   requires:
-  - fact_id: michelle_lead_actionable
+  - fact_id: friend_lead_actionable
     equals: true
   establishes:
   - op: assert
@@ -1117,7 +1117,7 @@ knowledge:
     storylet_id: SL-1A-K
     realization_id: SL-1A-K-R1
   relevance:
-    entity_ids: [kristin, kristin_truck, park_bench]
+    entity_ids: [player, player_truck, park_bench]
     priority: 0
   must_convey:
   - [pull away, drive]
@@ -1139,7 +1139,7 @@ knowledge:
   - [look, search, inspect, check]
   - [under, beneath, underside]
   - [park bench, bench]
-  entity_ids: [kristin, park_bench, transit_card, number_sequence, michelle_photograph]
+  entity_ids: [player, park_bench, transit_card, number_sequence, friend_photograph]
   aliases: [bench clues recovered]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1B]
@@ -1173,7 +1173,7 @@ knowledge:
   - [examine, inspect, search, check, look, study, run my hands]
   - [park bench, bench]
   repeatable: true
-  entity_ids: [kristin, park_bench]
+  entity_ids: [player, park_bench]
   aliases:
   - bench underside pointed out
   audience:
@@ -1193,7 +1193,7 @@ knowledge:
     storylet_id: SL-1B-E
     realization_id: SL-1B-E-R1
   relevance:
-    entity_ids: [kristin, park_bench]
+    entity_ids: [player, park_bench]
     priority: 0
   delivery_text: "The bench is ordinary. The space beneath it is shadowed and deep enough for Kristin to reach under."
 - id: k_sl_1b_a_r1
@@ -1234,9 +1234,9 @@ knowledge:
   action_evidence:
   - [look at, inspect, examine, study, check]
   - [Michelle's photograph, Michelle's photo, photograph, photo, picture]
-  entity_ids: [michelle_photograph]
+  entity_ids: [friend_photograph]
   aliases:
-  - brandon face known
+  - theorist face known
   audience:
     kind: public
     player_visible: true
@@ -1247,7 +1247,7 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: brandon_face_known
+    fact_id: theorist_face_known
     value: true
   source:
     kind: storylet_realization
@@ -1267,7 +1267,7 @@ knowledge:
   - [man, watcher, stranger, him]
   entity_ids: []
   aliases:
-  - brandon identified
+  - theorist identified
   - missing may be alive
   - transport route identified
   audience:
@@ -1280,10 +1280,10 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: trust_brandon
+    fact_id: trust_theorist
     value: true
   - op: assert
-    fact_id: brandon_identified
+    fact_id: theorist_identified
     value: true
   - op: assert
     fact_id: missing_may_be_alive
@@ -1309,7 +1309,7 @@ knowledge:
   - [about Michelle]
   entity_ids: []
   aliases:
-  - brandon identified
+  - theorist identified
   - missing may be alive
   audience:
     kind: public
@@ -1319,7 +1319,7 @@ knowledge:
   requires: []
   establishes:
   - op: assert
-    fact_id: brandon_identified
+    fact_id: theorist_identified
     value: true
   - op: assert
     fact_id: missing_may_be_alive
@@ -1341,7 +1341,7 @@ knowledge:
   - [service gate, secured gate, gate, storm drain, drain, tunnel, Brandon, lock]
   entity_ids: []
   aliases:
-  - brandon retains system access
+  - theorist retains system access
   - transport route identified
   - park pursuit resolved
   audience:
@@ -1350,13 +1350,13 @@ knowledge:
   available_in_scenes:
   - 1B
   requires:
-  - fact_id: brandon_identified
+  - fact_id: theorist_identified
     equals: true
   - fact_id: missing_may_be_alive
     equals: true
   establishes:
   - op: assert
-    fact_id: brandon_retains_system_access
+    fact_id: theorist_retains_system_access
     value: true
   - op: assert
     fact_id: transport_route_identified
@@ -1382,7 +1382,7 @@ knowledge:
   - [gate code, access code, the code, open the gate, unlock the gate]
   entity_ids: []
   aliases:
-  - brandon retains system access
+  - theorist retains system access
   - transport route identified
   - park pursuit resolved
   audience:
@@ -1391,13 +1391,13 @@ knowledge:
   available_in_scenes:
   - 1B
   requires:
-  - fact_id: brandon_identified
+  - fact_id: theorist_identified
     equals: true
   - fact_id: missing_may_be_alive
     equals: true
   establishes:
   - op: assert
-    fact_id: brandon_retains_system_access
+    fact_id: theorist_retains_system_access
     value: true
   - op: assert
     fact_id: transport_route_identified
@@ -1422,7 +1422,7 @@ knowledge:
   action_evidence:
   - [look, examine, inspect, search, study]
   - [picnic, blanket, cups, bicycle, bike, leash, fence]
-  entity_ids: [kristin, picnic_blanket, park_bicycle, dog_leash]
+  entity_ids: [player, picnic_blanket, park_bicycle, dog_leash]
   aliases: [park left behind read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1B]
@@ -1444,17 +1444,17 @@ knowledge:
 - id: k_sl_1b_g_r1
   statement: "The stranger mouths the loudspeaker's emergency statement along with it."
   voiceable: false
-  reach_entity_ids: [park_loudspeaker, brandon]
+  reach_entity_ids: [park_loudspeaker, theorist]
   earn_when: listens to the loudspeaker or watches the stranger while the broadcast plays
   action_evidence:
   - [listen, watch, look, hear, study]
   - [loudspeaker, broadcast, stranger, man, watcher]
-  entity_ids: [kristin, park_loudspeaker, brandon]
+  entity_ids: [player, park_loudspeaker, theorist]
   aliases: [stranger knows script]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1B]
   requires:
-  - fact_id: brandon_identified
+  - fact_id: theorist_identified
     equals: false
   establishes:
   - op: assert
@@ -1464,7 +1464,7 @@ knowledge:
     kind: storylet_realization
     storylet_id: SL-1B-G
     realization_id: SL-1B-G-R1
-  relevance: {entity_ids: [park_loudspeaker, brandon], priority: -1}
+  relevance: {entity_ids: [park_loudspeaker, theorist], priority: -1}
   must_convey:
   - [loudspeaker, broadcast]
   - [mouths, half-beat]
@@ -1478,7 +1478,7 @@ knowledge:
   action_evidence:
   - [look, examine, inspect, read, check]
   - [thermos, label, cap]
-  entity_ids: [kristin, picnic_thermos]
+  entity_ids: [player, picnic_thermos]
   aliases: [emergency water label read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1B]
@@ -1579,7 +1579,7 @@ knowledge:
   entity_ids: []
   aliases:
   - captives confirmed alive
-  - michelle possible sighting
+  - friend possible sighting
   audience:
     kind: public
     player_visible: true
@@ -1595,7 +1595,7 @@ knowledge:
     fact_id: captives_confirmed_alive
     value: true
   - op: assert
-    fact_id: michelle_possible_sighting
+    fact_id: friend_possible_sighting
     value: true
   source:
     kind: storylet_realization
@@ -1674,10 +1674,10 @@ knowledge:
     fact_id: facility_infiltration_needed
     value: true
   - op: assert
-    fact_id: trust_brandon
+    fact_id: trust_theorist
     value: true
   source: {kind: storylet_realization, storylet_id: SL-1C-C, realization_id: SL-1C-C-R2}
-  relevance: {entity_ids: [brandon, service_entrance], priority: 0}
+  relevance: {entity_ids: [theorist, service_entrance], priority: 0}
   delivery_text: >-
     Brandon explains the transfer route and opens the service entrance with the transit token.
     Kristin loses the chance to copy the full set of prisoner numbers.
@@ -1706,13 +1706,13 @@ knowledge:
     fact_id: facility_infiltration_needed
     value: true
   - op: assert
-    fact_id: trust_brandon
+    fact_id: trust_theorist
     value: true
   - op: assert
     fact_id: terminal_sweep_closing
     value: true
   source: {kind: storylet_realization, storylet_id: SL-1C-D, realization_id: SL-1C-D-R1}
-  relevance: {entity_ids: [brandon, service_entrance], priority: 0}
+  relevance: {entity_ids: [theorist, service_entrance], priority: 0}
   delivery_text: >-
     Brandon leads Kristin through the service entrance. He shows her the service approach.
     The full set of prisoner numbers is lost. The sweep closes in.
@@ -1725,7 +1725,7 @@ knowledge:
   action_evidence:
   - [look, examine, inspect, read, check, search]
   - [pallets, pallet, bottles, water, label]
-  entity_ids: [kristin, water_pallets]
+  entity_ids: [player, water_pallets]
   aliases: [dock water matched]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1C]
@@ -1748,12 +1748,12 @@ knowledge:
 - id: k_sl_1c_f_r1
   statement: "Brandon keeps his back to the processing line and watches the door."
   voiceable: false
-  reach_entity_ids: [brandon]
+  reach_entity_ids: [theorist]
   earn_when: watches Brandon while the shaft view is open
   action_evidence:
   - [watch, study, look at, glance at, notice]
   - [Brandon]
-  entity_ids: [kristin, brandon]
+  entity_ids: [player, theorist]
   aliases: [Brandon watches door]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1C]
@@ -1764,10 +1764,10 @@ knowledge:
     equals: false
   establishes:
   - op: assert
-    fact_id: brandon_watches_door
+    fact_id: theorist_watches_door
     value: true
   source: {kind: storylet_realization, storylet_id: SL-1C-F, realization_id: SL-1C-F-R1}
-  relevance: {entity_ids: [brandon], priority: -1}
+  relevance: {entity_ids: [theorist], priority: -1}
   must_convey:
   - [Brandon]
   - [door]
@@ -1781,7 +1781,7 @@ knowledge:
   action_evidence:
   - [listen, hear]
   - [vents, speaker, sound, statement, announcement, broadcast, hum]
-  entity_ids: [kristin, overhead_speaker, air_vents]
+  entity_ids: [player, overhead_speaker, air_vents]
   aliases: [line broadcast heard]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1C]
@@ -1805,7 +1805,7 @@ knowledge:
   action_evidence:
   - [feel, touch, read, trace, inspect, check, test, examine, study]
   - [cooling manifold, manifold, cooling lines, cooling water, pressure gauge, gauge, vent, ventilation]
-  entity_ids: [kristin, shift_supervisor, regional_facility, infrastructure_corridors]
+  entity_ids: [player, shift_supervisor, regional_facility, infrastructure_corridors]
   aliases: [cooling manifold fault, manifold fault found]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2A]
@@ -1828,7 +1828,7 @@ knowledge:
   - [feel, read, trace, inspect, check, test, diagnose, explain, tell, show, say]
   - [cooling manifold, cooling water, water pressure, pressure gauge, pipe, ventilation, vent, cooling fault, pressure problem]
   - [real, genuine, convincing, precise, pressure, falling, return line, masking, hiding, fail, failing, will fail]
-  entity_ids: [kristin, brandon, shift_supervisor, regional_facility, infrastructure_corridors, inspection_console]
+  entity_ids: [player, theorist, shift_supervisor, regional_facility, infrastructure_corridors, inspection_console]
   aliases: [restricted corridor access, console used]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2A]
@@ -1843,7 +1843,7 @@ knowledge:
     fact_id: restricted_corridor_access
     value: true
   - op: assert
-    fact_id: rebecca_observing_infiltrators
+    fact_id: executive_observing_infiltrators
     value: true
   - op: assert
     fact_id: inspection_console_used
@@ -1867,7 +1867,7 @@ knowledge:
   - [explain, explanation, describe, answer, diagnose, tell, warn, show]
   - [cooling, cooling water, water pressure, pressure, ventilation, vent, fault, manifold]
   - [vague, general, unclear, overlong, too much detail, long explanation]
-  entity_ids: [kristin, brandon, shift_supervisor, regional_facility, infrastructure_corridors, inspection_console]
+  entity_ids: [player, theorist, shift_supervisor, regional_facility, infrastructure_corridors, inspection_console]
   aliases: [restricted corridor access, cover suspected, console used]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2A]
@@ -1879,7 +1879,7 @@ knowledge:
     fact_id: restricted_corridor_access
     value: true
   - op: assert
-    fact_id: rebecca_observing_infiltrators
+    fact_id: executive_observing_infiltrators
     value: true
   - op: assert
     fact_id: inspection_console_used
@@ -1905,12 +1905,12 @@ knowledge:
 - id: k_sl_2a_e_r1
   statement: "Brandon knows exactly what the badge readers check."
   voiceable: false
-  reach_entity_ids: [inspector_badges, brandon]
+  reach_entity_ids: [inspector_badges, theorist]
   earn_when: asks Brandon how the badges were made or checks the badges
   action_evidence:
   - [ask, check, look at, examine, inspect, study]
   - [badges, badge, readers]
-  entity_ids: [kristin, brandon, inspector_badges]
+  entity_ids: [player, theorist, inspector_badges]
   aliases: [badge craft noted]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2A]
@@ -1922,7 +1922,7 @@ knowledge:
     fact_id: badge_craft_noted
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2A-E, realization_id: SL-2A-E-R1}
-  relevance: {entity_ids: [inspector_badges, brandon], priority: -1}
+  relevance: {entity_ids: [inspector_badges, theorist], priority: -1}
   must_convey:
   - [badges]
   - [three things]
@@ -1938,7 +1938,7 @@ knowledge:
   action_evidence:
   - [read, look at, check, examine, inspect, study]
   - [alarm log, log, tablet, alarms, alarm]
-  entity_ids: [kristin, shift_supervisor, alarm_log]
+  entity_ids: [player, shift_supervisor, alarm_log]
   aliases: [alarm log read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2A]
@@ -1966,7 +1966,7 @@ knowledge:
   action_evidence:
   - [trace, follow, check, inspect, examine, study]
   - [return line, line]
-  entity_ids: [kristin, return_line]
+  entity_ids: [player, return_line]
   aliases: [return line traced]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2A]
@@ -1990,12 +1990,12 @@ knowledge:
 - id: k_sl_2a_h_r1
   statement: "The security camera has turned toward Brandon."
   voiceable: false
-  reach_entity_ids: [security_camera, brandon]
+  reach_entity_ids: [security_camera, theorist]
   earn_when: looks at or watches the security camera
   action_evidence:
   - [look at, watch, study, check, examine, notice]
   - [camera, security camera]
-  entity_ids: [kristin, brandon, security_camera]
+  entity_ids: [player, theorist, security_camera]
   aliases: [camera on Brandon seen]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2A]
@@ -2006,10 +2006,10 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: camera_on_brandon_seen
+    fact_id: camera_on_theorist_seen
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2A-H, realization_id: SL-2A-H-R1}
-  relevance: {entity_ids: [security_camera, brandon], priority: -1}
+  relevance: {entity_ids: [security_camera, theorist], priority: -1}
   must_convey:
   - [camera]
   - [Brandon]
@@ -2021,7 +2021,7 @@ knowledge:
   action_evidence:
   - [pull, pull up, open, read, retrieve, check, examine, inspect, search, find, look up]
   - [Kristin's file, my file, own file, personnel file, her file, own record, my record]
-  entity_ids: [kristin, brandon, janus_archive, archive_terminals]
+  entity_ids: [player, theorist, janus_archive, archive_terminals]
   aliases: [Kristin's file read, own file read]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
@@ -2030,10 +2030,10 @@ knowledge:
     equals: false
   establishes:
   - op: assert
-    fact_id: kristin_file_read
+    fact_id: player_file_read
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2B-A, realization_id: SL-2B-A-R1}
-  relevance: {entity_ids: [kristin, brandon, janus_archive, archive_terminals], priority: 10}
+  relevance: {entity_ids: [player, theorist, janus_archive, archive_terminals], priority: 10}
   must_convey:
   - [was bait, Kristin was bait]
   - [Brandon Corfman, author]
@@ -2047,7 +2047,7 @@ knowledge:
   action_evidence:
   - [keep, leave, refuse, refuse to erase, preserve]
   - [Brandon's name, Brandon Corfman, author's name, name in the build record, his name, name in the record, the record]
-  entity_ids: [kristin, brandon, janus_archive, archive_terminals, copied_janus_files]
+  entity_ids: [player, theorist, janus_archive, archive_terminals, copied_janus_files]
   aliases: [Brandon's name kept, Kristin was bait, JANUS evidence]
   leak_terms:
   - Brandon's name kept
@@ -2071,7 +2071,7 @@ knowledge:
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
   requires:
-  - fact_id: kristin_file_read
+  - fact_id: player_file_read
     equals: true
   establishes:
   - op: assert
@@ -2081,25 +2081,25 @@ knowledge:
     fact_id: janus_evidence
     value: true
   - op: assert
-    fact_id: kristin_was_bait
+    fact_id: player_was_bait
     value: true
   - op: assert
-    fact_id: michelle_selected_for_resistance_influence
+    fact_id: friend_selected_for_resistance_influence
     value: true
   - op: assert
-    fact_id: brandon_name_kept
+    fact_id: theorist_name_kept
     value: true
   - op: assert
-    fact_id: brandon_janus_role_known
+    fact_id: theorist_janus_role_known
     value: true
   - op: assert
-    fact_id: brandon_claimed_reform_motive
+    fact_id: theorist_claimed_reform_motive
     value: true
   - op: assert
     fact_id: archive_crisis_understood
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2B-B, realization_id: SL-2B-B-R4}
-  relevance: {entity_ids: [kristin, brandon, janus_archive, archive_terminals, copied_janus_files], priority: 10}
+  relevance: {entity_ids: [player, theorist, janus_archive, archive_terminals, copied_janus_files], priority: 10}
   must_convey:
   - [JANUS, JANUS build record, Brandon Corfman, built JANUS, helped write JANUS]
   - [keeps his name, name stays, keep Brandon's name]
@@ -2120,7 +2120,7 @@ knowledge:
   action_evidence:
   - [let, allow, permit, agree, erase, delete]
   - [Brandon's name, Brandon Corfman, author's name, name in the build record, his name, name in the record, the record]
-  entity_ids: [kristin, brandon, janus_archive, archive_terminals, copied_janus_files]
+  entity_ids: [player, theorist, janus_archive, archive_terminals, copied_janus_files]
   aliases: [Brandon's name erased, Kristin was bait, JANUS evidence]
   leak_terms:
   - Brandon's name erased
@@ -2147,7 +2147,7 @@ knowledge:
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
   requires:
-  - fact_id: kristin_file_read
+  - fact_id: player_file_read
     equals: true
   establishes:
   - op: assert
@@ -2157,19 +2157,19 @@ knowledge:
     fact_id: janus_evidence
     value: true
   - op: assert
-    fact_id: kristin_was_bait
+    fact_id: player_was_bait
     value: true
   - op: assert
-    fact_id: michelle_selected_for_resistance_influence
+    fact_id: friend_selected_for_resistance_influence
     value: true
   - op: assert
-    fact_id: brandon_name_erased
+    fact_id: theorist_name_erased
     value: true
   - op: assert
-    fact_id: brandon_janus_role_known
+    fact_id: theorist_janus_role_known
     value: true
   - op: assert
-    fact_id: brandon_claimed_reform_motive
+    fact_id: theorist_claimed_reform_motive
     value: true
   - op: assert
     fact_id: archive_crisis_understood
@@ -2178,7 +2178,7 @@ knowledge:
     fact_id: evidence_gap_development_record
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2B-B, realization_id: SL-2B-B-R5}
-  relevance: {entity_ids: [kristin, brandon, janus_archive, archive_terminals, copied_janus_files], priority: 10}
+  relevance: {entity_ids: [player, theorist, janus_archive, archive_terminals, copied_janus_files], priority: 10}
   must_convey:
   - [JANUS, JANUS build record, Brandon Corfman, built JANUS, helped write JANUS]
   - [erase his name, name is gone, delete his name]
@@ -2201,7 +2201,7 @@ knowledge:
   action_evidence:
   - [type, write, enter, send, reply, answer]
   - [one reply, reply, message, maintenance line, medical terminal, Shelly, Michelle]
-  entity_ids: [kristin, michelle, janus_archive, medical_terminal]
+  entity_ids: [player, friend, janus_archive, medical_terminal]
   aliases: [Michelle reply received, Michelle resistance known]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
@@ -2210,16 +2210,16 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: michelle_resistance_known
+    fact_id: friend_resistance_known
     value: true
   - op: assert
-    fact_id: michelle_reply_received
+    fact_id: friend_reply_received
     value: true
   - op: assert
     fact_id: archive_crisis_understood
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2B-C, realization_id: SL-2B-C-R3}
-  relevance: {entity_ids: [michelle, janus_archive, medical_terminal], priority: 10}
+  relevance: {entity_ids: [friend, janus_archive, medical_terminal], priority: 10}
   must_convey:
   - [Michelle, Shelly, private phrasing]
   - [alive, alive inside the facility, still alive]
@@ -2239,7 +2239,7 @@ knowledge:
   action_evidence:
   - [read, look at, check, examine, inspect, study, open, pull up]
   - [build record, access section, badge readers, readers, badge checks]
-  entity_ids: [kristin, brandon, build_record, archive_terminals]
+  entity_ids: [player, theorist, build_record, archive_terminals]
   aliases: [badge checks read]
   leak_terms: []
   audience: {kind: public, player_visible: true}
@@ -2247,14 +2247,14 @@ knowledge:
   requires:
   - fact_id: audit_window_missed
     equals: false
-  - fact_id: kristin_file_read
+  - fact_id: player_file_read
     equals: true
   establishes:
   - op: assert
     fact_id: badge_checks_read
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2B-E, realization_id: SL-2B-E-R1}
-  relevance: {entity_ids: [build_record, brandon], priority: -1}
+  relevance: {entity_ids: [build_record, theorist], priority: -1}
   must_convey:
   - [badge readers]
   - [three]
@@ -2270,7 +2270,7 @@ knowledge:
   action_evidence:
   - [read, open, check, look at, examine, inspect, study, pull up]
   - [transfer queue, queue, transfers, held transfers, transfer listing]
-  entity_ids: [kristin, transfer_queue, archive_terminals]
+  entity_ids: [player, transfer_queue, archive_terminals]
   aliases: [held transfers seen]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
@@ -2299,7 +2299,7 @@ knowledge:
   action_evidence:
   - [read, look at, check, compare, examine, inspect, study, match]
   - [maintenance line, ticket header, header, printout]
-  entity_ids: [kristin, medical_terminal, transfer_queue]
+  entity_ids: [player, medical_terminal, transfer_queue]
   aliases: [ticket header matched]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
@@ -2327,7 +2327,7 @@ knowledge:
   action_evidence:
   - [say, tell, ask, answer, reply, respond, speak, talk, bluff, threaten, refuse, demand, argue, warn, accuse, negotiate, stay silent, say nothing, wait, stand, watch]
   - [Rebecca, Rebecca Jenkins, her, the guards, her offer, the offer]
-  entity_ids: [kristin, brandon, rebecca, purge_chamber, broadcast_uplink, transfer_carts]
+  entity_ids: [player, theorist, executive, purge_chamber, broadcast_uplink, transfer_carts]
   aliases: [Rebecca's offer heard, purge order, Brandon says yes]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2C]
@@ -2336,10 +2336,10 @@ knowledge:
     equals: false
   establishes:
   - op: assert
-    fact_id: rebecca_offer_heard
+    fact_id: executive_offer_heard
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2C-C, realization_id: SL-2C-C-R1}
-  relevance: {entity_ids: [kristin, brandon, rebecca, purge_chamber], priority: 10}
+  relevance: {entity_ids: [player, theorist, executive, purge_chamber], priority: 10}
   must_convey:
   - [purge order, purge begins within hours]
   - [Brandon says yes, Brandon's yes, says, 'Yes.']
@@ -2352,7 +2352,7 @@ knowledge:
     uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end.
     You can free a cart of captives before the guards react. Pick one, Kristin."
   delivery_variants:
-  - requires: [brandon_name_kept]
+  - requires: [theorist_name_kept]
     text: >-
       Rebecca answers Kristin without taking her eyes off Brandon. "Trust is a luxury. Decide quickly." Her tablet
       chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the
@@ -2360,7 +2360,7 @@ knowledge:
       to move against Charles. Brandon says, "There is no time to argue. The broadcast uplink is at one end of this
       corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives
       before the guards react. Pick one, Kristin."
-  - requires: [brandon_name_erased]
+  - requires: [theorist_name_erased]
     text: >-
       Rebecca answers Kristin without taking her eyes off Brandon. "Trust is a luxury. Decide quickly." Her tablet
       chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the
@@ -2374,16 +2374,16 @@ knowledge:
   action_evidence:
   - [head, go, move, start, begin, send, transmit, upload]
   - [uplink, broadcast uplink, copied files, JANUS files, JANUS evidence, evidence]
-  entity_ids: [kristin, brandon, michelle, rebecca, purge_chamber, copied_janus_files]
+  entity_ids: [player, theorist, friend, executive, purge_chamber, copied_janus_files]
   aliases: [committed to transmit, detention sectors sealed, combined broadcast rescue plan known]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2C]
   requires:
-  - fact_id: rebecca_offer_heard
+  - fact_id: executive_offer_heard
     equals: true
   establishes:
   - op: assert
-    fact_id: rebecca_offer_active
+    fact_id: executive_offer_active
     value: true
   - op: assert
     fact_id: antagonist_split_known
@@ -2404,10 +2404,10 @@ knowledge:
     fact_id: combined_broadcast_rescue_plan_known
     value: true
   - op: assert
-    fact_id: rebecca_office_required_for_broadcast
+    fact_id: executive_office_required_for_broadcast
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2C-D, realization_id: SL-2C-D-R3}
-  relevance: {entity_ids: [kristin, brandon, michelle, rebecca, purge_chamber, copied_janus_files], priority: 10}
+  relevance: {entity_ids: [player, theorist, friend, executive, purge_chamber, copied_janus_files], priority: 10}
   must_convey:
   - [starts sending the evidence, transmit the evidence, uplink]
   - [detention sectors seal, detention sectors sealed]
@@ -2434,16 +2434,16 @@ knowledge:
   action_evidence:
   - [head, go, move, reach, free, release, open]
   - [transfer carts, rescue cart, cart of captives, frees a cart of captives, free a cart of captives, prisoners, rescue]
-  entity_ids: [kristin, brandon, michelle, rebecca, purge_chamber, copied_janus_files]
+  entity_ids: [player, theorist, friend, executive, purge_chamber, copied_janus_files]
   aliases: [committed to rescue, evidence not transmitted, combined broadcast rescue plan known]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2C]
   requires:
-  - fact_id: rebecca_offer_heard
+  - fact_id: executive_offer_heard
     equals: true
   establishes:
   - op: assert
-    fact_id: rebecca_offer_active
+    fact_id: executive_offer_active
     value: true
   - op: assert
     fact_id: antagonist_split_known
@@ -2464,10 +2464,10 @@ knowledge:
     fact_id: combined_broadcast_rescue_plan_known
     value: true
   - op: assert
-    fact_id: rebecca_office_required_for_broadcast
+    fact_id: executive_office_required_for_broadcast
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2C-D, realization_id: SL-2C-D-R4}
-  relevance: {entity_ids: [kristin, brandon, michelle, rebecca, purge_chamber, copied_janus_files], priority: 10}
+  relevance: {entity_ids: [player, theorist, friend, executive, purge_chamber, copied_janus_files], priority: 10}
   must_convey:
   - [rescue cart, frees a cart of captives, rescue]
   - [evidence is not transmitted, evidence remains in Kristin's hands]
@@ -2496,21 +2496,21 @@ knowledge:
   action_evidence:
   - [look at, watch, check, examine, study, look up at, glance at]
   - [corridor camera, camera, lens]
-  entity_ids: [kristin, brandon, corridor_camera]
+  entity_ids: [player, theorist, corridor_camera]
   aliases: [corridor watch lifted]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2C]
   requires:
   - fact_id: purge_window_missed
     equals: false
-  - fact_id: rebecca_offer_heard
+  - fact_id: executive_offer_heard
     equals: true
   establishes:
   - op: assert
     fact_id: corridor_watch_lifted
     value: true
   source: {kind: storylet_realization, storylet_id: SL-2C-F, realization_id: SL-2C-F-R1}
-  relevance: {entity_ids: [corridor_camera, brandon], priority: -1}
+  relevance: {entity_ids: [corridor_camera, theorist], priority: -1}
   must_convey:
   - [camera, corridor camera]
   - [Brandon]
@@ -2525,7 +2525,7 @@ knowledge:
   action_evidence:
   - [read, look at, check, examine, inspect, study]
   - [cart tags, tags, tag, cart tag]
-  entity_ids: [kristin, cart_tags, transfer_carts]
+  entity_ids: [player, cart_tags, transfer_carts]
   aliases: [held carts known]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2C]
@@ -2554,7 +2554,7 @@ knowledge:
   action_evidence:
   - [read, look at, check, examine, inspect, study, watch]
   - [monitor light, status light, amber light, light, indicator]
-  entity_ids: [kristin, monitor_light, broadcast_uplink]
+  entity_ids: [player, monitor_light, broadcast_uplink]
   aliases: [uplink eye seen]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2C]
@@ -2578,7 +2578,7 @@ knowledge:
   - [Michelle, Michelle's voice, radio voice, the radio voice, stolen radio, stolen radios, secret message, secret messages, holding block, holding blocks, captives, the captives, prisoners, the prisoners, prisoner escape, the prisoner escape, detention block]
   entity_ids: []
   aliases:
-  - michelle reached
+  - friend reached
   - uprising prepared
   audience:
     kind: public
@@ -2588,7 +2588,7 @@ knowledge:
   requires: []
   establishes:
   - op: assert
-    fact_id: michelle_reached
+    fact_id: friend_reached
     value: true
   - op: assert
     fact_id: uprising_prepared
@@ -2602,8 +2602,8 @@ knowledge:
     priority: 0
   delivery_text: 'Kristin joins Michelle beside the captives. They are awake: the dose they were given is for the trip, and it wears off in the detention block. Michelle looks up, goes completely still, and then pulls Kristin into a tight embrace. "You''re here," she says, her voice breaking. "You''re really here." Kristin holds on just as hard, and for one unhurried moment nobody asks anything of either of them. Then Michelle wipes her eyes, turns back to her secret messages, and points toward the medical level, where the experiment records wait.'
   speaker_text:
-    michelle: "I've been organizing everyone with secret announcements over our stolen radios."
-    brandon: "Dr. McGehee's been organizing everyone with secret announcements over the stolen radios."
+    friend: "I've been organizing everyone with secret announcements over our stolen radios."
+    theorist: "Dr. McGehee's been organizing everyone with secret announcements over the stolen radios."
     senior_official: "Dr. McGehee's been organizing everyone with secret announcements over the stolen radios."
 - id: k_sl_3a_a_r2
   statement: 'Michelle has explained that freeing this block means little without exposing the other sites.'
@@ -2613,7 +2613,7 @@ knowledge:
   - [Michelle, other site, other sites, the other sites, more sites, other facility, hidden sites, the sites]
   entity_ids: []
   aliases:
-  - michelle reached
+  - friend reached
   - uprising prepared
   audience:
     kind: public
@@ -2623,7 +2623,7 @@ knowledge:
   requires: []
   establishes:
   - op: assert
-    fact_id: michelle_reached
+    fact_id: friend_reached
     value: true
   - op: assert
     fact_id: uprising_prepared
@@ -2637,8 +2637,8 @@ knowledge:
     priority: 0
   delivery_text: 'Michelle looks up, goes completely still, and pulls Kristin into a tight embrace. "You''re really here," she says, her voice breaking. For one unhurried moment nobody asks anything of either of them. Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. Michelle points toward the medical level, where the experiment records wait.'
   speaker_text:
-    michelle: "Freeing this block doesn't mean much unless we expose the other sites too."
-    brandon: 'Dr. McGehee says freeing this block means little unless we expose the other sites.'
+    friend: "Freeing this block doesn't mean much unless we expose the other sites too."
+    theorist: 'Dr. McGehee says freeing this block means little unless we expose the other sites.'
     senior_official: 'Dr. McGehee says freeing this block means little unless we expose the other sites.'
 - id: k_sl_3a_b_r1
   statement: 'Michelle shows Kristin experiment records proving planned "survivors" were conditioned to support Charles''s story.'
@@ -2655,7 +2655,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: michelle_reached
+  - fact_id: friend_reached
     equals: true
   establishes:
   - op: assert
@@ -2673,8 +2673,8 @@ knowledge:
     priority: 0
   delivery_text: "Michelle shows Kristin experiment records. They prove planned survivors were conditioned to support Charles's story. The senior official waits among the government prisoners."
   speaker_text:
-    michelle: "Those records prove the \"survivors\" were planned. They were conditioned to support Charles's story."
-    brandon: "Those records prove the \"survivors\" were planned. They were conditioned to support Charles's story."
+    friend: "Those records prove the \"survivors\" were planned. They were conditioned to support Charles's story."
+    theorist: "Those records prove the \"survivors\" were planned. They were conditioned to support Charles's story."
     senior_official: "Those records prove the \"survivors\" were planned. They were conditioned to support Charles's story."
 - id: k_sl_3a_b_r2
   statement: 'Michelle shows Kristin the medical level where prisoners were subjected to memory, compliance, and resistance experiments.'
@@ -2691,7 +2691,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: michelle_reached
+  - fact_id: friend_reached
     equals: true
   establishes:
   - op: assert
@@ -2706,8 +2706,8 @@ knowledge:
     priority: 0
   delivery_text: "Michelle shows Kristin the medical level. The prisoners were subjected to memory, compliance, and resistance experiments. The senior official waits among the government prisoners."
   speaker_text:
-    michelle: 'The medical level is where they ran memory, compliance, and resistance experiments on the prisoners.'
-    brandon: 'The medical level is where they ran memory, compliance, and resistance experiments on the prisoners.'
+    friend: 'The medical level is where they ran memory, compliance, and resistance experiments on the prisoners.'
+    theorist: 'The medical level is where they ran memory, compliance, and resistance experiments on the prisoners.'
     senior_official: 'The medical level is where they ran memory, compliance, and resistance experiments on the prisoners.'
 - id: k_sl_3a_e_r1
   statement: 'Michelle shows Kristin experiment records proving planned "survivors" were conditioned to support Charles''s story.'
@@ -2724,7 +2724,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: michelle_reached
+  - fact_id: friend_reached
     equals: true
   - fact_id: behavioral_experiments_known
     equals: true
@@ -2741,8 +2741,8 @@ knowledge:
     priority: 10
   delivery_text: "Michelle shows Kristin experiment records. They prove planned survivors were conditioned to support Charles's story. The senior official waits among the government prisoners."
   speaker_text:
-    michelle: "Those records prove the \"survivors\" were planned. They were conditioned to support Charles's story."
-    brandon: "Those records prove the \"survivors\" were planned. They were conditioned to support Charles's story."
+    friend: "Those records prove the \"survivors\" were planned. They were conditioned to support Charles's story."
+    theorist: "Those records prove the \"survivors\" were planned. They were conditioned to support Charles's story."
     senior_official: "Those records prove the \"survivors\" were planned. They were conditioned to support Charles's story."
 - id: k_sl_3a_d_r1
   statement: 'The senior official Charles framed gives Kristin one-use authorization for the emergency surface gates, which will expire when Charles activates his new authority.'
@@ -2760,7 +2760,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: michelle_reached
+  - fact_id: friend_reached
     equals: true
   - fact_id: behavioral_experiments_known
     equals: true
@@ -2769,7 +2769,7 @@ knowledge:
     fact_id: military_override_codes_available
     value: true
   - op: assert
-    fact_id: charles_framed_officials_known
+    fact_id: antagonist_framed_officials_known
     value: true
   - op: assert
     fact_id: override_codes_deadline_known
@@ -2783,8 +2783,8 @@ knowledge:
     priority: 0
   delivery_text: "The senior official Charles framed gives Kristin one-use authority for the emergency surface gates. It expires when Charles activates his new authority. Michelle turns toward the prisoners at the checkpoints."
   speaker_text:
-    michelle: "That authorization opens the emergency surface gates, but only once. It expires when Charles activates his new authority."
-    brandon: "That authorization opens the emergency surface gates, but only once. It expires when Charles activates his new authority."
+    friend: "That authorization opens the emergency surface gates, but only once. It expires when Charles activates his new authority."
+    theorist: "That authorization opens the emergency surface gates, but only once. It expires when Charles activates his new authority."
     senior_official: "That authorization opens the emergency surface gates, but only once. It expires when Charles activates his new authority."
 - id: k_sl_3a_d_r2
   statement: 'The framed official proves the emergency gate authorization is real, but its brief response makes clear that the one-use code is about to expire.'
@@ -2802,7 +2802,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: michelle_reached
+  - fact_id: friend_reached
     equals: true
   - fact_id: behavioral_experiments_known
     equals: true
@@ -2811,7 +2811,7 @@ knowledge:
     fact_id: military_override_codes_available
     value: true
   - op: assert
-    fact_id: charles_framed_officials_known
+    fact_id: antagonist_framed_officials_known
     value: true
   - op: assert
     fact_id: override_codes_deadline_known
@@ -2825,8 +2825,8 @@ knowledge:
     priority: 0
   delivery_text: "The framed official proves the emergency gate authorization is real. The brief panel response shows the one-use code is about to expire. Michelle turns toward the prisoners at the checkpoints."
   speaker_text:
-    michelle: "The authorization is real, but the panel's brief response shows the one-use code is about to expire."
-    brandon: "The authorization is real, but the panel's brief response shows the one-use code is about to expire."
+    friend: "The authorization is real, but the panel's brief response shows the one-use code is about to expire."
+    theorist: "The authorization is real, but the panel's brief response shows the one-use code is about to expire."
     senior_official: "The authorization is real, but the panel's brief response shows the one-use code is about to expire."
 - id: k_sl_3a_c_r1
   statement: 'Michelle hands Kristin the stolen radio and Kristin gives the signal; prisoners seize checkpoints and open a fighting route toward the command and broadcast levels.'
@@ -2843,7 +2843,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: michelle_reached
+  - fact_id: friend_reached
     equals: true
   - fact_id: uprising_prepared
     equals: true
@@ -2862,8 +2862,8 @@ knowledge:
     priority: 0
   delivery_text: "Michelle hands Kristin the stolen radio and Kristin gives the signal. Prisoners seize checkpoints and open a fighting route toward the command and broadcast levels."
   speaker_text:
-    michelle: "Your signal worked. The prisoners have the checkpoints, and they're fighting their way up toward the command and broadcast levels."
-    brandon: "The signal worked. The prisoners have the checkpoints, and they're fighting their way up toward the command and broadcast levels."
+    friend: "Your signal worked. The prisoners have the checkpoints, and they're fighting their way up toward the command and broadcast levels."
+    theorist: "The signal worked. The prisoners have the checkpoints, and they're fighting their way up toward the command and broadcast levels."
     senior_official: "The signal worked. The prisoners have the checkpoints, and they're fighting their way up toward the command and broadcast levels."
 - id: k_sl_3a_c_r2
   statement: 'With the emergency-gate authorization about to expire under Charles''s new authority, Michelle hands Kristin the stolen radio and Kristin gives the signal rather than wait.'
@@ -2881,7 +2881,7 @@ knowledge:
   available_in_scenes:
   - 3A
   requires:
-  - fact_id: michelle_reached
+  - fact_id: friend_reached
     equals: true
   - fact_id: uprising_prepared
     equals: true
@@ -2902,8 +2902,8 @@ knowledge:
     priority: 0
   delivery_text: "Kristin warns Michelle that the emergency-gate authorization is about to expire. Michelle hands Kristin the stolen radio, and Kristin gives the signal because the authorization is about to expire."
   speaker_text:
-    michelle: "Good thing we didn't wait. That authorization was about to run out."
-    brandon: "Dr. McGehee didn't wait. The authorization was about to expire."
+    friend: "Good thing we didn't wait. That authorization was about to run out."
+    theorist: "Dr. McGehee didn't wait. The authorization was about to expire."
     senior_official: "Dr. McGehee didn't wait. The authorization was about to expire."
 - id: k_sl_3a_f_r1
   statement: "The wrist tags show every captive was due out a week ago."
@@ -2914,11 +2914,11 @@ knowledge:
   action_evidence:
   - [read, look at, check, examine, inspect, study]
   - [wrist tags, wrist tag, tags, tag]
-  entity_ids: [kristin, wrist_tags, captives, michelle]
+  entity_ids: [player, wrist_tags, captives, friend]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3A]
   requires:
-  - fact_id: michelle_reached
+  - fact_id: friend_reached
     equals: true
   establishes:
   - op: assert
@@ -2944,11 +2944,11 @@ knowledge:
   action_evidence:
   - [listen to, listen, hear, tune, study, check, examine, trace]
   - [stolen radio, the stolen radio, radio, radios, announcement, announcements, secret message, secret messages, loop]
-  entity_ids: [kristin, stolen_radio, michelle]
+  entity_ids: [player, stolen_radio, friend]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3A]
   requires:
-  - fact_id: michelle_reached
+  - fact_id: friend_reached
     equals: true
   establishes:
   - op: assert
@@ -2974,11 +2974,11 @@ knowledge:
   action_evidence:
   - [ask, test, question, quiz, press, probe]
   - [lemon cake, the lemon cake, calendar, the calendar, kitchen calendar, birthday]
-  entity_ids: [kristin, michelle]
+  entity_ids: [player, friend]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3A]
   requires:
-  - fact_id: michelle_reached
+  - fact_id: friend_reached
     equals: true
   - fact_id: behavioral_experiments_known
     equals: true
@@ -2986,10 +2986,10 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: michelle_private_proof
+    fact_id: friend_private_proof
     value: true
   source: {kind: storylet_realization, storylet_id: SL-3A-H, realization_id: SL-3A-H-R1}
-  relevance: {entity_ids: [michelle], priority: -1}
+  relevance: {entity_ids: [friend], priority: -1}
   must_convey:
   - [lemon cake]
   - [Saturday, birthday]
@@ -3004,18 +3004,18 @@ knowledge:
   action_evidence:
   - [watch, check, examine, study, look at, inspect]
   - [checkpoint reader, the checkpoint reader, reader, card reader, checkpoint door]
-  entity_ids: [kristin, brandon, checkpoint_reader]
+  entity_ids: [player, theorist, checkpoint_reader]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3A]
   requires:
-  - fact_id: michelle_reached
+  - fact_id: friend_reached
     equals: true
   establishes:
   - op: assert
     fact_id: checkpoint_opened
     value: true
   source: {kind: storylet_realization, storylet_id: SL-3A-I, realization_id: SL-3A-I-R1}
-  relevance: {entity_ids: [checkpoint_reader, brandon], priority: -1}
+  relevance: {entity_ids: [checkpoint_reader, theorist], priority: -1}
   must_convey:
   - [checkpoint reader, reader]
   - [first pass]
@@ -3086,7 +3086,7 @@ knowledge:
   - ["go into", "walk into", "head into", "get into", "move into", "step into", "lead", "take", "bring", "guide", "enter", "break into", "slip into", "push into", "escort", "go to", "walk to", "head to", "reach", "go", "proceed to", "make my way to"]
   - ["executive office", "executive offices", "executive suite", "executive suites", "Rebecca's office", "Rebecca's offices", "Rebecca office", "Rebecca offices", "Rebecca's suite", "Rebecca's suites", "Rebecca suite", "Rebecca suites", "her office", "her offices", "her suite", "her suites", "CEO's office", "CEO's offices", "CEO office", "CEO offices", "the CEO's office", "the CEO's offices", "CEO's suite", "CEO's suites", "CEO suite", "CEO suites", "the CEO's suite", "the CEO's suites", "chief executive's office", "chief executive's offices"]
   entity_ids: []
-  aliases: [rebecca office reached]
+  aliases: [executive office reached]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3B]
   requires:
@@ -3094,7 +3094,7 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: rebecca_office_reached
+    fact_id: executive_office_reached
     value: true
   source: {kind: storylet_realization, storylet_id: SL-3B-E, realization_id: SL-3B-E-R1}
   relevance: {entity_ids: [], priority: 0}
@@ -3117,11 +3117,11 @@ knowledge:
   requires:
   - fact_id: human_security_control
     equals: true
-  - fact_id: rebecca_office_reached
+  - fact_id: executive_office_reached
     equals: true
   establishes:
   - op: assert
-    fact_id: rebecca_experiment_approval_confronted
+    fact_id: executive_experiment_approval_confronted
     value: true
   - op: assert
     fact_id: detention_locations_offer_known
@@ -3155,7 +3155,7 @@ knowledge:
   requires:
   - fact_id: human_security_control
     equals: true
-  - fact_id: rebecca_office_reached
+  - fact_id: executive_office_reached
     equals: true
   establishes:
   - op: assert
@@ -3180,7 +3180,7 @@ knowledge:
   - [remote channel, remote channels, Charles's channel, Charles's channels, his channel, his channels, remote call, remote calls, Charles's call, Charles's calls, his call, his calls, channel marked Charles, remote channel marked Charles, office lockdown, office lockdowns, office lock, office locks, executive-office lock, executive-office locks, remote screen, remote screens, Charles's screen, Charles's screens, his screen, his screens, Charles's voice, his voice, Charles's message, Charles's messages, his message, his messages, Rebecca's husband, her husband, come for her, Charles's betrayal, his betrayal, Rebecca's fate, her fate, executive screen, locked office door, remote Charles channel, Charles channel, Charles channels, channel to Charles]
   entity_ids: []
   aliases:
-  - charles abandoned rebecca
+  - antagonist abandoned executive
   - real deluge
   audience:
     kind: public
@@ -3194,7 +3194,7 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: charles_abandoned_rebecca
+    fact_id: antagonist_abandoned_executive
     value: true
   - op: assert
     fact_id: facility_destruction_threat
@@ -3215,7 +3215,7 @@ knowledge:
   - [Charles's remote order, Charles's remote orders, remote flood order, remote flood orders, flood order, flood orders, outer access level, flood alarm, flood alarms, outer access alarm, outer access alarms, outer-level alarm, outer-level alarms, floodgate order, floodgate orders, floodgate release, floodgate releases, deluge order, deluge orders, Charles's flood order, Charles's flood orders, his flood order, his flood orders, Charles's command, Charles's commands, his command, his commands, remote directive, remote directives, access-level flood, outer-level flood, flood notice, flood notices, Rebecca's trap, her trap, deluge warning, deluge warnings, flood warning, flood warnings]
   entity_ids: []
   aliases:
-  - charles abandoned rebecca
+  - antagonist abandoned executive
   - real deluge
   audience:
     kind: public
@@ -3229,7 +3229,7 @@ knowledge:
     equals: true
   establishes:
   - op: assert
-    fact_id: charles_abandoned_rebecca
+    fact_id: antagonist_abandoned_executive
     value: true
   - op: assert
     fact_id: facility_destruction_threat
@@ -3251,7 +3251,7 @@ knowledge:
   entity_ids: []
   aliases:
   - relay open
-  - brandon confession available
+  - theorist confession available
   audience:
     kind: public
     player_visible: true
@@ -3260,7 +3260,7 @@ knowledge:
   requires:
   - fact_id: human_security_control
     equals: true
-  - fact_id: charles_abandoned_rebecca
+  - fact_id: antagonist_abandoned_executive
     equals: true
   - fact_id: detention_locations_secured
     equals: true
@@ -3269,7 +3269,7 @@ knowledge:
     fact_id: relay_open
     value: true
   - op: assert
-    fact_id: brandon_confession_available
+    fact_id: theorist_confession_available
     value: true
   source:
     kind: storylet_realization
@@ -3288,7 +3288,7 @@ knowledge:
   entity_ids: []
   aliases:
   - relay open
-  - brandon confession available
+  - theorist confession available
   audience:
     kind: public
     player_visible: true
@@ -3297,7 +3297,7 @@ knowledge:
   requires:
   - fact_id: human_security_control
     equals: true
-  - fact_id: charles_abandoned_rebecca
+  - fact_id: antagonist_abandoned_executive
     equals: true
   - fact_id: detention_locations_secured
     equals: true
@@ -3306,7 +3306,7 @@ knowledge:
     fact_id: relay_open
     value: true
   - op: assert
-    fact_id: brandon_confession_available
+    fact_id: theorist_confession_available
     value: true
   source:
     kind: storylet_realization
@@ -3388,7 +3388,7 @@ knowledge:
   - portable archive secured
   - archive contains prisoner locations
   - archive copies distributed
-  - rebecca captured
+  - executive captured
   audience:
     kind: public
     player_visible: true
@@ -3408,7 +3408,7 @@ knowledge:
     fact_id: archive_copies_distributed
     value: true
   - op: assert
-    fact_id: rebecca_captured
+    fact_id: executive_captured
     value: true
   source:
     kind: storylet_realization
@@ -3429,7 +3429,7 @@ knowledge:
   - portable archive secured
   - archive copies distributed
   - archive contains prisoner locations
-  - rebecca captured
+  - executive captured
   audience:
     kind: public
     player_visible: true
@@ -3449,7 +3449,7 @@ knowledge:
     fact_id: archive_contains_prisoner_locations
     value: true
   - op: assert
-    fact_id: rebecca_captured
+    fact_id: executive_captured
     value: true
   source:
     kind: storylet_realization
@@ -3478,7 +3478,7 @@ knowledge:
   requires:
   - fact_id: truth_no_longer_containable
     equals: true
-  - fact_id: rebecca_captured
+  - fact_id: executive_captured
     equals: true
   establishes:
   - op: assert
@@ -3518,7 +3518,7 @@ knowledge:
   requires:
   - fact_id: truth_no_longer_containable
     equals: true
-  - fact_id: rebecca_captured
+  - fact_id: executive_captured
     equals: true
   establishes:
   - op: assert
@@ -3555,7 +3555,7 @@ knowledge:
 - id: k_sl_3c_h_route_effects
   statement: The missed-window evacuation recovery carries its route effects.
   aliases: [evacuation recovery route effects]
-  audience: {kind: characters, character_ids: [charles], player_visible: false}
+  audience: {kind: characters, character_ids: [antagonist], player_visible: false}
   available_in_scenes: [3C]
   entity_ids: []
   requires:
@@ -3645,7 +3645,7 @@ knowledge:
   aliases:
   - phase one label known
   - phase two conflict plan known
-  - charles at large
+  - antagonist at large
   audience:
     kind: public
     player_visible: true
@@ -3658,7 +3658,7 @@ knowledge:
     equals: true
   - fact_id: national_network_fragmenting
     equals: true
-  - fact_id: charles_at_large
+  - fact_id: antagonist_at_large
     equals: true
   establishes:
   - op: assert
@@ -3684,7 +3684,7 @@ knowledge:
   entity_ids: []
   aliases:
   - phase two conflict plan known
-  - charles at large
+  - antagonist at large
   audience:
     kind: public
     player_visible: true
@@ -3697,7 +3697,7 @@ knowledge:
     equals: true
   - fact_id: national_network_fragmenting
     equals: true
-  - fact_id: charles_at_large
+  - fact_id: antagonist_at_large
     equals: true
   establishes:
   - op: assert
@@ -3716,7 +3716,7 @@ knowledge:
   delivery_text: "A partially recovered JANUS file labels the disappearances Phase One. Phase Two was designed to provoke conflict among those who remained. From an unknown location, Charles watches the unrest, believing frightened people may yet ask him to restore order."
 - id: k_bridge_1b_departure
   statement: Kristin and Brandon can depart along the identified transport route.
-  entity_ids: [kristin, brandon, transit_card]
+  entity_ids: [player, theorist, transit_card]
   aliases: [transport departure, departure route]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1B]
@@ -3724,7 +3724,7 @@ knowledge:
   source: {kind: canonical_route_event, canonical_event_id: bridge_1b_departure}
 - id: k_bridge_1c_infiltration
   statement: Direct observation is no longer enough; the facility must be entered.
-  entity_ids: [kristin, brandon, regional_facility]
+  entity_ids: [player, theorist, regional_facility]
   aliases: [enter the facility, deeper access]
   leak_terms: [deeper access]
   audience: {kind: public, player_visible: true}
@@ -3733,7 +3733,7 @@ knowledge:
   source: {kind: canonical_route_event, canonical_event_id: bridge_1c_infiltration_needed}
 - id: k_bridge_2b_archive_crisis
   statement: "The archive crisis is understood: the evidence, betrayal, and Michelle's resistance converge here."
-  entity_ids: [kristin, michelle, brandon, janus_archive]
+  entity_ids: [player, friend, theorist, janus_archive]
   aliases: [archive crisis, Michelle's resistance]
   leak_terms: [Michelle's resistance]
   audience: {kind: public, player_visible: true}
@@ -3742,7 +3742,7 @@ knowledge:
   source: {kind: canonical_route_event, canonical_event_id: bridge_2b_archive_crisis}
 - id: k_bridge_3a_command_assault
   statement: The uprising is active, and the group is moving toward the command and broadcast levels.
-  entity_ids: [kristin, michelle, broadcast_relay, detention_level]
+  entity_ids: [player, friend, broadcast_relay, detention_level]
   aliases: [command and broadcast levels, broadcast levels]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3A]
@@ -3750,7 +3750,7 @@ knowledge:
   source: {kind: canonical_route_event, canonical_event_id: bridge_3a_command_assault}
 - id: k_bridge_3b_broadcast
   statement: The national broadcast has begun.
-  entity_ids: [kristin, michelle, broadcast_relay]
+  entity_ids: [player, friend, broadcast_relay]
   aliases: [broadcast started, nationwide broadcast]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3B]
@@ -3764,34 +3764,34 @@ knowledge:
   available_in_scenes: [3C]
   establishes: [{op: assert, fact_id: captives_reaching_surface, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: resolution_escape}
-- id: k_resolution_michelle_publishing
+- id: k_resolution_friend_publishing
   statement: Michelle has begun publishing the recovered archive.
-  entity_ids: [michelle, janus_archive]
+  entity_ids: [friend, janus_archive]
   aliases: [Michelle publishing, archive publication]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3C]
-  establishes: [{op: assert, fact_id: michelle_publishing_archive, value: true}]
+  establishes: [{op: assert, fact_id: friend_publishing_archive, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: resolution_network_consequences}
-- id: k_resolution_charles_at_large
+- id: k_resolution_antagonist_at_large
   statement: Charles remains at large after the national network consequences land.
   entity_ids: []
-  aliases: [charles at large]
+  aliases: [antagonist at large]
   audience: {kind: world_only, player_visible: false}
   available_in_scenes: [3C]
-  establishes: [{op: assert, fact_id: charles_at_large, value: true}]
+  establishes: [{op: assert, fact_id: antagonist_at_large, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: resolution_network_consequences}
-- id: k_resolution_kristin_rescue
+- id: k_resolution_player_rescue
   statement: Kristin has joined the wider rescue effort to find remaining detention sites.
-  entity_ids: [kristin]
+  entity_ids: [player]
   aliases: [rescue efforts, remaining detention sites]
   leak_terms: [remaining detention sites]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3C]
-  establishes: [{op: assert, fact_id: kristin_joined_rescue_efforts, value: true}]
+  establishes: [{op: assert, fact_id: player_joined_rescue_efforts, value: true}]
   source: {kind: canonical_route_event, canonical_event_id: resolution_network_consequences}
 - id: k_scene_1a_entry
   statement: Michelle is missing.
-  entity_ids: [kristin, michelle, michelle_phone]
+  entity_ids: [player, friend, friend_phone]
   aliases: [Michelle's phone, kitchen floor, empty house]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1A]
@@ -3799,7 +3799,7 @@ knowledge:
   source: {kind: scene_entry}
 - id: k_scene_1b_entry
   statement: The park is an immediate place of pursuit and uncertainty.
-  entity_ids: [kristin, los_angeles_park]
+  entity_ids: [player, los_angeles_park]
   aliases: [park, pursuit]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1B]
@@ -3810,13 +3810,13 @@ knowledge:
   entity_ids: []
   aliases:
   - stranger
-  audience: {kind: characters, character_ids: [brandon], player_visible: false}
+  audience: {kind: characters, character_ids: [theorist], player_visible: false}
   available_in_scenes: [1B]
   establishes: [{op: assert, fact_id: scene_1b_entry_known, value: true}]
   source: {kind: scene_entry}
 - id: k_scene_1c_entry
   statement: The regional facility is the immediate, dangerous destination.
-  entity_ids: [kristin, regional_facility]
+  entity_ids: [player, regional_facility]
   aliases: [facility, regional facility]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [1C]
@@ -3824,7 +3824,7 @@ knowledge:
   source: {kind: scene_entry}
 - id: k_scene_2a_entry
   statement: Kristin and Brandon are at the facility gate and must prove the cooling system is failing to get inside.
-  entity_ids: [kristin, regional_facility]
+  entity_ids: [player, regional_facility]
   aliases: [facility entrance, facility gate]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2A]
@@ -3832,7 +3832,7 @@ knowledge:
   source: {kind: scene_entry}
 - id: k_scene_2b_entry
   statement: The archive crisis is immediate and evidence must be secured.
-  entity_ids: [kristin, janus_archive]
+  entity_ids: [player, janus_archive]
   aliases: [archive, evidence]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2B]
@@ -3840,7 +3840,7 @@ knowledge:
   source: {kind: scene_entry}
 - id: k_scene_2c_entry
   statement: Kristin fears a possible purge. She must choose her next move.
-  entity_ids: [kristin, purge_chamber]
+  entity_ids: [player, purge_chamber]
   aliases: [purge]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [2C]
@@ -3848,7 +3848,7 @@ knowledge:
   source: {kind: scene_entry}
 - id: k_scene_3a_entry
   statement: Supporting the uprising is the immediate priority.
-  entity_ids: [kristin, michelle, detention_level]
+  entity_ids: [player, friend, detention_level]
   aliases: [Michelle, uprising]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3A]
@@ -3856,7 +3856,7 @@ knowledge:
   source: {kind: scene_entry}
 - id: k_scene_3b_entry
   statement: JANUS is tracking Kristin's group through the security corridors.
-  entity_ids: [kristin, security_corridors]
+  entity_ids: [player, security_corridors]
   aliases: [JANUS]
   audience: {kind: public, player_visible: true}
   available_in_scenes: [3B]
@@ -3864,7 +3864,7 @@ knowledge:
   source: {kind: scene_entry}
 - id: k_scene_3c_entry
   statement: Exposure and escape are both immediate under the collapsing operation.
-  entity_ids: [kristin, facility_escape]
+  entity_ids: [player, facility_escape]
   aliases: [escape route, exposure]
   leak_terms: []
   audience: {kind: public, player_visible: true}
@@ -3914,14 +3914,14 @@ knowledge:
 - id: k_sl_2a_d_route_effects
   statement: The missed-window inspection recovery carries its route effects.
   aliases: [inspection recovery route effects]
-  audience: {kind: characters, character_ids: [charles], player_visible: false}
+  audience: {kind: characters, character_ids: [antagonist], player_visible: false}
   available_in_scenes: [2A]
   establishes:
   - op: assert
     fact_id: restricted_corridor_access
     value: true
   - op: assert
-    fact_id: rebecca_observing_infiltrators
+    fact_id: executive_observing_infiltrators
     value: true
   - op: assert
     fact_id: inspection_console_used
@@ -3934,35 +3934,35 @@ knowledge:
 - id: k_sl_2b_d_route_effects
   statement: The missed-window archive recovery carries its route effects.
   aliases: [archive recovery route effects]
-  audience: {kind: characters, character_ids: [charles], player_visible: false}
+  audience: {kind: characters, character_ids: [antagonist], player_visible: false}
   available_in_scenes: [2B]
   establishes:
   - op: assert
-    fact_id: brandon_name_kept
+    fact_id: theorist_name_kept
     value: true
   - op: assert
     fact_id: janus_known
     value: true
   - op: assert
-    fact_id: kristin_was_bait
+    fact_id: player_was_bait
     value: true
   - op: assert
-    fact_id: michelle_selected_for_resistance_influence
+    fact_id: friend_selected_for_resistance_influence
     value: true
   - op: assert
-    fact_id: brandon_janus_role_known
+    fact_id: theorist_janus_role_known
     value: true
   - op: assert
-    fact_id: brandon_claimed_reform_motive
+    fact_id: theorist_claimed_reform_motive
     value: true
   - op: assert
     fact_id: janus_evidence
     value: true
   - op: assert
-    fact_id: michelle_resistance_known
+    fact_id: friend_resistance_known
     value: true
   - op: assert
-    fact_id: michelle_reply_received
+    fact_id: friend_reply_received
     value: true
   - op: assert
     fact_id: archive_crisis_understood
@@ -3972,11 +3972,11 @@ knowledge:
 - id: k_sl_2c_e_route_effects
   statement: The missed-window purge recovery carries its route effects.
   aliases: [purge recovery route effects]
-  audience: {kind: characters, character_ids: [charles], player_visible: false}
+  audience: {kind: characters, character_ids: [antagonist], player_visible: false}
   available_in_scenes: [2C]
   establishes:
   - op: assert
-    fact_id: rebecca_offer_active
+    fact_id: executive_offer_active
     value: true
   - op: assert
     fact_id: antagonist_split_known
@@ -3988,7 +3988,7 @@ knowledge:
     fact_id: evidence_ready_to_transmit
     value: true
   - op: assert
-    fact_id: rebecca_office_required_for_broadcast
+    fact_id: executive_office_required_for_broadcast
     value: true
   - op: assert
     fact_id: combined_broadcast_rescue_plan_known

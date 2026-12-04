@@ -44,13 +44,13 @@ def _answers(monkeypatch: pytest.MonkeyPatch, answers: dict[str, bool | None], c
 def _real_drawer_context(kind: str):
     state = _state_at("kitchen")
     world = world_for(PACKAGE, state.facts)
-    assert world.set_axis("michelle_drawer", "open").ok
+    assert world.set_axis("friend_drawer", "open").ok
     assert world.reveal("memory_card").ok
-    assert world.move("memory_card", "kristin").ok
+    assert world.move("memory_card", "player").ok
     return world, build_observation_context(
         world,
-        "kristin",
-        ObservationRequest("Search beneath the drawer.", kind, "michelle_drawer"),
+        "player",
+        ObservationRequest("Search beneath the drawer.", kind, "friend_drawer"),
     )
 
 
@@ -66,17 +66,17 @@ def test_real_capture_under_scope_does_not_require_drawer_supplies(monkeypatch: 
     calls: list[str] = []
     state = _state_at("kitchen")
     world = world_for(PACKAGE, state.facts)
-    assert world.set_axis("michelle_drawer", "open").ok
+    assert world.set_axis("friend_drawer", "open").ok
     assert world.reveal("memory_card").ok
-    assert world.move("memory_card", "kristin").ok
+    assert world.move("memory_card", "player").ok
     provider = build_capture_provider(state)
     provider._referred_names = ["drawer"]
     ask = _answers(monkeypatch, {"opens_container": False, "searches_underneath": True}, calls)
     capture = WorldCapture(provider, ask)
     capture._set_observation_request("Search beneath the drawer.", SimpleNamespace(vehicle_id=None), capture.ask)
 
-    context = build_observation_context(world, "kristin", provider.observation_request)
-    assert provider.observation_request == ObservationRequest("Search beneath the drawer.", "under", "michelle_drawer")
+    context = build_observation_context(world, "player", provider.observation_request)
+    assert provider.observation_request == ObservationRequest("Search beneath the drawer.", "under", "friend_drawer")
     assert context.required == ()
     assert {thing.name for thing in context.visible_things} >= {"binder clips", "pens", "spare batteries", "stapler"}
     assert relations_from_context(context) == ()
@@ -97,7 +97,7 @@ def test_real_false_under_answer_keeps_look_scope(monkeypatch: pytest.MonkeyPatc
         {"opens_container": False, "searches_underneath": False},
     )
 
-    assert provider.observation_request == ObservationRequest("Search beneath the drawer.", "look", "michelle_drawer")
+    assert provider.observation_request == ObservationRequest("Search beneath the drawer.", "look", "friend_drawer")
 
 
 @pytest.mark.parametrize("answer", [None])
@@ -108,7 +108,7 @@ def test_unknown_under_answer_keeps_strict_look_scope(monkeypatch: pytest.Monkey
         {"opens_container": False, "searches_underneath": answer},
     )
 
-    assert provider.observation_request == ObservationRequest("Search beneath the drawer.", "look", "michelle_drawer")
+    assert provider.observation_request == ObservationRequest("Search beneath the drawer.", "look", "friend_drawer")
 
 
 def test_under_question_is_asked_first_for_open_and_not_for_enter_or_non_container(
@@ -124,7 +124,7 @@ def test_under_question_is_asked_first_for_open_and_not_for_enter_or_non_contain
     calls = []
     ask = _answers(monkeypatch, {"searches_underneath": True}, calls)
     WorldCapture(provider, ask)._set_observation_request(
-        "Enter the truck.", SimpleNamespace(vehicle_id="kristin_truck"), ask
+        "Enter the truck.", SimpleNamespace(vehicle_id="player_truck"), ask
     )
     assert provider.observation_request is not None
     assert provider.observation_request.kind == "enter"
@@ -164,8 +164,8 @@ def test_supporter_under_scope_is_optional_only_for_under_search(monkeypatch: py
         "Search beneath the passenger seat.", "under", "truck_passenger_seat"
     )
     world = world_for(PACKAGE, state.facts)
-    assert world.move("kristin_laptop", "truck_passenger_seat").ok
-    context = build_observation_context(world, "kristin", provider.observation_request)
+    assert world.move("player_laptop", "truck_passenger_seat").ok
+    context = build_observation_context(world, "player", provider.observation_request)
     assert context.required == ()
     assert "Kristin's laptop" in {thing.name for thing in context.visible_things}
 
@@ -186,10 +186,10 @@ def test_visible_under_item_is_required_but_hidden_under_item_is_not() -> None:
     state = _state_at("kitchen")
     package = state.package
     world = world_for(package, state.facts)
-    assert world.set_axis("michelle_drawer", "open").ok
-    assert world.move("michelle_drawer_binder_clips", "michelle_drawer", under=True).ok
+    assert world.set_axis("friend_drawer", "open").ok
+    assert world.move("friend_drawer_binder_clips", "friend_drawer", under=True).ok
     context = build_observation_context(
-        world, "kristin", ObservationRequest("Search beneath the drawer.", "under", "michelle_drawer")
+        world, "player", ObservationRequest("Search beneath the drawer.", "under", "friend_drawer")
     )
     assert context.required == ("binder clips",)
     assert "Michelle's memory card" not in {thing.name for thing in context.visible_things}
@@ -235,7 +235,7 @@ def test_under_turn_has_no_observation_verifier_relations_and_keeps_unrelated_mo
     result = RuntimeEngine(state, provider, capture=capture).turn("Search beneath the drawer.")
 
     assert result.narration == "The underside is clear."
-    assert provider.observation_request == ObservationRequest("Search beneath the drawer.", "under", "michelle_drawer")
+    assert provider.observation_request == ObservationRequest("Search beneath the drawer.", "under", "friend_drawer")
     assert provider.rejections == []
     assert any(isinstance(item, dict) and "searches_underneath" in item for item in asks)
 
@@ -256,13 +256,13 @@ def test_under_turn_has_no_observation_verifier_relations_and_keeps_unrelated_mo
 def test_unrecovered_card_stays_hidden_on_an_under_search() -> None:
     state = _state_at("kitchen")
     world = world_for(PACKAGE, state.facts)
-    assert world.set_axis("michelle_drawer", "open").ok
+    assert world.set_axis("friend_drawer", "open").ok
     assert world.is_hidden("memory_card")
 
     context = build_observation_context(
         world,
-        "kristin",
-        ObservationRequest("Search beneath the drawer.", "under", "michelle_drawer"),
+        "player",
+        ObservationRequest("Search beneath the drawer.", "under", "friend_drawer"),
     )
 
     assert context.required == ()

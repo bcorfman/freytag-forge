@@ -61,11 +61,11 @@ def test_scene_2b_applies_archive_and_companion_placements() -> None:
     assert apply_scene_placements(package, state.facts, "2B") == ()
 
     world = world_for(package, state.facts)
-    assert world.parent("kristin") == "janus_archive"
-    assert world.parent("brandon") == "janus_archive"
+    assert world.parent("player") == "janus_archive"
+    assert world.parent("theorist") == "janus_archive"
     assert world.parent("archive_terminals") == "janus_archive"
     assert world.parent("medical_terminal") == "janus_archive"
-    assert "brandon" in world.companions("kristin")
+    assert "theorist" in world.companions("player")
 
 
 def test_scene_2c_applies_command_levels_and_companion_placements() -> None:
@@ -76,9 +76,9 @@ def test_scene_2c_applies_command_levels_and_companion_placements() -> None:
     assert apply_scene_placements(package, state.facts, "2C") == ()
 
     world = world_for(package, state.facts)
-    assert world.parent("kristin") == "purge_chamber"
-    assert world.parent("brandon") == "purge_chamber"
-    assert "brandon" in world.companions("kristin")
+    assert world.parent("player") == "purge_chamber"
+    assert world.parent("theorist") == "purge_chamber"
+    assert "theorist" in world.companions("player")
 
 
 def test_scene_3a_applies_detention_group_and_codes_placements() -> None:
@@ -89,18 +89,18 @@ def test_scene_3a_applies_detention_group_and_codes_placements() -> None:
     assert apply_scene_placements(package, state.facts, "3A") == ()
 
     world = world_for(package, state.facts)
-    for entity_id in ("kristin", "brandon", "michelle", "captives", "stolen_radio", "gate_status_panel"):
+    for entity_id in ("player", "theorist", "friend", "captives", "stolen_radio", "gate_status_panel"):
         assert world.parent(entity_id) == "detention_level"
     assert world.parent("senior_official") == "captives"
     assert world.members("captives") == ("senior_official",)
     assert world.parent("override_codes") == "senior_official"
     assert world.is_hidden("override_codes")
-    assert "brandon" in world.companions("kristin")
+    assert "theorist" in world.companions("player")
 
     state.facts.assert_fact(Fact(predicate="military_override_codes_available", subject="story", value="true"))
     assert apply_world_effects(package, state.facts) == ()
     world = world_for(package, state.facts)
-    assert world.parent("override_codes") == "kristin"
+    assert world.parent("override_codes") == "player"
     assert not world.is_hidden("override_codes")
 
 
@@ -112,18 +112,18 @@ def test_scene_3b_places_group_in_security_corridors_and_moves_brandon_to_relay(
     assert apply_scene_placements(package, state.facts, "3B") == ()
 
     world = world_for(package, state.facts)
-    assert world.parent("kristin") == "security_corridors"
-    assert world.parent("brandon") == "security_corridors"
-    assert world.parent("michelle") == "security_corridors"
-    assert world.parent("rebecca") == "executive_office"
-    assert set(world.companions("kristin")) == {"brandon", "michelle"}
+    assert world.parent("player") == "security_corridors"
+    assert world.parent("theorist") == "security_corridors"
+    assert world.parent("friend") == "security_corridors"
+    assert world.parent("executive") == "executive_office"
+    assert set(world.companions("player")) == {"theorist", "friend"}
 
     state.facts.assert_fact(Fact(predicate="relay_open", subject="story", value="true"))
     assert apply_world_effects(package, state.facts) == ()
     world = world_for(package, state.facts)
-    assert world.parent("brandon") == "broadcast_relay"
-    assert world.parent("kristin") == "security_corridors"
-    assert world.parent("michelle") == "security_corridors"
+    assert world.parent("theorist") == "broadcast_relay"
+    assert world.parent("player") == "security_corridors"
+    assert world.parent("friend") == "security_corridors"
 
 
 def test_scene_3c_places_broadcast_chamber_and_moves_archive_to_kristin() -> None:
@@ -139,16 +139,16 @@ def test_scene_3c_places_broadcast_chamber_and_moves_archive_to_kristin() -> Non
 
     assert apply_scene_placements(package, state.facts, "3C") == ()
     world = world_for(package, state.facts)
-    assert world.parent("kristin") == "broadcast_chamber"
-    assert world.parent("michelle") == "broadcast_chamber"
-    assert world.parent("rebecca") == "executive_office"
-    assert world.parent("brandon") == "broadcast_relay"
-    assert world.parent("portable_archive") == "rebecca"
-    assert set(world.companions("kristin")) == {"michelle"}
+    assert world.parent("player") == "broadcast_chamber"
+    assert world.parent("friend") == "broadcast_chamber"
+    assert world.parent("executive") == "executive_office"
+    assert world.parent("theorist") == "broadcast_relay"
+    assert world.parent("portable_archive") == "executive"
+    assert set(world.companions("player")) == {"friend"}
 
     state.facts.assert_fact(Fact(predicate="portable_archive_secured", subject="story", value="true"))
     assert apply_world_effects(package, state.facts) == ()
-    assert world_for(package, state.facts).parent("portable_archive") == "kristin"
+    assert world_for(package, state.facts).parent("portable_archive") == "player"
 
 
 def test_scene_3c_places_captives_in_maintenance_network() -> None:
@@ -194,13 +194,13 @@ def test_scene_3b_office_entry_moves_kristin_and_michelle_in_and_leaves_brandon(
 
     assert apply_scene_placements(package, state.facts, "3B") == ()
 
-    state.facts.assert_fact(Fact(predicate="rebecca_office_reached", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="executive_office_reached", subject="story", value="true"))
     assert apply_world_effects(package, state.facts) == ()
     world = world_for(package, state.facts)
-    assert world.parent("kristin") == "executive_office"
-    assert world.parent("michelle") == "executive_office"
-    assert world.parent("brandon") == "security_corridors"
-    assert world.parent("rebecca") == "executive_office"
+    assert world.parent("player") == "executive_office"
+    assert world.parent("friend") == "executive_office"
+    assert world.parent("theorist") == "security_corridors"
+    assert world.parent("executive") == "executive_office"
 
 
 def test_scene_2a_arrival_moves_kristin_and_brandon_to_the_perimeter() -> None:
@@ -211,8 +211,8 @@ def test_scene_2a_arrival_moves_kristin_and_brandon_to_the_perimeter() -> None:
     assert apply_scene_placements(package, state.facts, "2A") == ()
 
     world = world_for(package, state.facts)
-    assert world.parent("kristin") == "facility_perimeter"
-    assert world.parent("brandon") == "facility_perimeter"
+    assert world.parent("player") == "facility_perimeter"
+    assert world.parent("theorist") == "facility_perimeter"
     assert world.parent("shift_supervisor") == "facility_perimeter"
 
 
@@ -233,15 +233,15 @@ def test_group_member_package_declares_group_and_places_member(tmp_path: Path) -
     catalog["groups"]["prisoners"] = {"name": "Prisoners", "aliases": ["prisoners"]}  # type: ignore[index]
     catalog_path.write_text(yaml.safe_dump(catalog, sort_keys=False), encoding="utf-8")
     patch_source(destination, "scenes/2C.yaml", "placements.prisoners", {"parent": "purge_chamber"})
-    patch_source(destination, "scenes/2C.yaml", "placements.michelle", {"parent": "prisoners"})
+    patch_source(destination, "scenes/2C.yaml", "placements.friend", {"parent": "prisoners"})
 
     package = load_story_package(destination)
     state = RuntimeState.bootstrap(package)
     assert apply_scene_placements(package, state.facts, "2C") == ()
     world = world_for(package, state.facts)
-    assert world.members("prisoners") == ("michelle",)
-    assert world.parent("rebecca") == "purge_chamber"
-    assert world.parent("copied_janus_files") == "kristin"
+    assert world.members("prisoners") == ("friend",)
+    assert world.parent("executive") == "purge_chamber"
+    assert world.parent("copied_janus_files") == "player"
 
 
 def test_group_scoped_alias_loader_rejects_declared_name(tmp_path: Path) -> None:
@@ -298,21 +298,21 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
     assert all(storylet.source_links and storylet.sections["Protected boundary"] for storylet in package.storylets)
     assert package.knowledge.schema_version == "2.0"
     assert package.scenes[0].metadata.item_placements == {
-        "memory_card": ItemPlacement(parent="michelle_drawer", under=True),
-        "michelle_phone": ItemPlacement(parent="kitchen", text="on the kitchen floor"),
-        "kristin_laptop": ItemPlacement(parent="truck_center_console", text="on the center console of Kristin's truck"),
-        "truck_center_console": ItemPlacement(parent="kristin_truck"),
-        "truck_driver_seat": ItemPlacement(parent="kristin_truck"),
-        "truck_passenger_seat": ItemPlacement(parent="kristin_truck"),
-        "kristin_truck": ItemPlacement(parent="outside_house"),
-        "michelle_workstation": ItemPlacement(parent="kitchen", text="across the kitchen from the back door"),
-        "michelle_drawer": ItemPlacement(parent="michelle_workstation", part_of=True, text="in Michelle's workstation"),
+        "memory_card": ItemPlacement(parent="friend_drawer", under=True),
+        "friend_phone": ItemPlacement(parent="kitchen", text="on the kitchen floor"),
+        "player_laptop": ItemPlacement(parent="truck_center_console", text="on the center console of Kristin's truck"),
+        "truck_center_console": ItemPlacement(parent="player_truck"),
+        "truck_driver_seat": ItemPlacement(parent="player_truck"),
+        "truck_passenger_seat": ItemPlacement(parent="player_truck"),
+        "player_truck": ItemPlacement(parent="outside_house"),
+        "friend_workstation": ItemPlacement(parent="kitchen", text="across the kitchen from the back door"),
+        "friend_drawer": ItemPlacement(parent="friend_workstation", part_of=True, text="in Michelle's workstation"),
         "workstation_chair": ItemPlacement(parent="kitchen", text="at Michelle's workstation"),
         "back_door": ItemPlacement(parent="kitchen"),
         "house_gate": ItemPlacement(parent="outside_house", text="at the front of the house"),
-        "michelle_tea_mug": ItemPlacement(parent="michelle_workstation", text="on Michelle's workstation"),
-        "michelle_reading_glasses": ItemPlacement(parent="michelle_workstation", text="folded on her manuscript pages"),
-        "manuscript_pages": ItemPlacement(parent="michelle_workstation", text="marked in red pen"),
+        "friend_tea_mug": ItemPlacement(parent="friend_workstation", text="on Michelle's workstation"),
+        "friend_reading_glasses": ItemPlacement(parent="friend_workstation", text="folded on her manuscript pages"),
+        "manuscript_pages": ItemPlacement(parent="friend_workstation", text="marked in red pen"),
         "kitchen_calendar": ItemPlacement(
             parent="kitchen", text="a paper calendar hanging on the wall by the refrigerator"
         ),
@@ -322,7 +322,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         ),
         "back_door_splinters": ItemPlacement(parent="kitchen", text="around the back door frame"),
         "back_door_deadbolt": ItemPlacement(parent="kitchen", text="on the back door"),
-        "truck_radio": ItemPlacement(parent="kristin_truck"),
+        "truck_radio": ItemPlacement(parent="player_truck"),
     }
     assert package.scenes[0].metadata.setting_facts == (
         "Sirens carry from the next street.",
@@ -338,15 +338,15 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "national_detention_network_known",
         "architects_strategy_known",
         "card_challenged",
-        "kristin_marked_by_patrol",
+        "player_marked_by_patrol",
         # Retained world declarations from the retired Act 2 preparation/search beats.
         "archive_security_sweep",
-        "brandon_prepared_before_event",
+        "theorist_prepared_before_event",
         "facility_perimeter_reached",
         "false_identities_ready",
         "identity_scrutiny_visible",
         "inspector_cover_under_review",
-        "kristin_deliberately_left_behind",
+        "player_deliberately_left_behind",
         "prisoner_records_corrupted",
         "processing_numbers_used_in_confrontation",
         "purge_transfers_underway",
@@ -431,7 +431,7 @@ def test_guarded_item_placement_loads_with_text_and_guard_fact(tmp_path: Path) -
     scene["items"].append("test_item")  # type: ignore[union-attr]
     scene["placements"]["test_item"] = {  # type: ignore[index]
         "placement": "beneath the test desk",
-        "while_fact_false": "michelle_abduction_suspicion",
+        "while_fact_false": "friend_abduction_suspicion",
     }
     _write_source(scene_path, scene)
     catalog_path, catalog = _source_document(root, "catalog.yaml")
@@ -441,7 +441,7 @@ def test_guarded_item_placement_loads_with_text_and_guard_fact(tmp_path: Path) -
     placement = load_story_package(root).scenes[0].metadata.item_placements["test_item"]
 
     assert placement.placement == "beneath the test desk"
-    assert placement.while_fact_false == "michelle_abduction_suspicion"
+    assert placement.while_fact_false == "friend_abduction_suspicion"
 
 
 def test_item_placement_accepts_true_guard_and_rejects_two_guards() -> None:
@@ -475,15 +475,15 @@ def test_loader_parses_setting_facts_from_synthetic_scene_frontmatter(tmp_path: 
             id="loader_rejects_empty_setting_fact",
         ),
         pytest.param(
-            "  michelle_phone: {parent: kitchen, text: on the kitchen floor}\n",
-            "  michelle_phone:\n    placement: on the kitchen floor\n    while_fact_false: undeclared_fact\n",
-            "1A.*michelle_phone.*undeclared_fact",
+            "  friend_phone: {parent: kitchen, text: on the kitchen floor}\n",
+            "  friend_phone:\n    placement: on the kitchen floor\n    while_fact_false: undeclared_fact\n",
+            "1A.*friend_phone.*undeclared_fact",
             id="loader_rejects_item_placement_guard_for_an_unknown_fact",
         ),
         pytest.param(
-            "  michelle_phone: {parent: kitchen, text: on the kitchen floor}\n",
-            "  michelle_phone:\n    placement: on the kitchen floor\n    while_fact_true: undeclared_fact\n",
-            "1A.*michelle_phone.*undeclared_fact",
+            "  friend_phone: {parent: kitchen, text: on the kitchen floor}\n",
+            "  friend_phone:\n    placement: on the kitchen floor\n    while_fact_true: undeclared_fact\n",
+            "1A.*friend_phone.*undeclared_fact",
             id="loader_rejects_true_item_placement_guard_for_an_unknown_fact",
         ),
     ],
@@ -496,7 +496,7 @@ def test_loader_rejects_invalid_scene_fact_values(tmp_path: Path, old: str, new:
         patch_source(
             root,
             "scenes/1A.yaml",
-            "placements.michelle_phone",
+            "placements.friend_phone",
             {"parent": "kitchen", "text": "on the kitchen floor", "while_fact_false": "undeclared_fact"}
             if "while_fact_false" in new
             else {"parent": "kitchen", "text": "on the kitchen floor", "while_fact_true": "undeclared_fact"},
@@ -530,14 +530,14 @@ def test_scene_beats_are_parsed_and_addressable_by_authored_anchor() -> None:
     scene = package.scenes[0]
 
     assert list(scene.beats) == [
-        "scene-1a1--michelle-is-gone",
-        "scene-1a2--michelles-last-investigation",
+        "scene-1a1--friend-is-gone",
+        "scene-1a2--friends-last-investigation",
         "scene-1a3--the-interrupted-message",
         "scene-1a4--the-first-threat",
     ]
     assert [beat.id for beat in scene.beats.values()] == ["1A.1", "1A.2", "1A.3", "1A.4"]
     assert [beat.anchor for beat in scene.beats.values()] == list(scene.beats)
-    assert scene.opening_beat == scene.beats["scene-1a1--michelle-is-gone"]
+    assert scene.opening_beat == scene.beats["scene-1a1--friend-is-gone"]
     assert all(beat.title and beat.prose and 3 <= len(beat.details) <= 7 for beat in scene.beats.values())
     assert "**Details:**" not in scene.opening_beat.prose
 
@@ -852,7 +852,7 @@ def test_scene_1a_files_evidence_requires_reading_saved_files() -> None:
         uniquely_matched_candidate("Recover Michelle's memory card and read the saved files.", kitchen_evidence) is None
     )
 
-    assert world_for(package, state.facts).move("kristin", "truck_driver_seat").ok
+    assert world_for(package, state.facts).move("player", "truck_driver_seat").ok
     laptop_candidates = (
         KnowledgeProjector()
         .project(
@@ -891,7 +891,7 @@ def test_scene_1a_recording_warning_handoff_rejects_unsafe_partial_actions(
     state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
     if expected_id is not None:
-        assert world_for(package, state.facts).move("kristin", "truck_driver_seat").ok
+        assert world_for(package, state.facts).move("player", "truck_driver_seat").ok
     candidates = KnowledgeProjector().project(state, "player", player_input).candidates
 
     handoff = uniquely_matched_authored_handoff(player_input, candidates)
@@ -956,7 +956,7 @@ def test_loader_rejects_knowledge_effect_mismatch_and_self_prerequisite(tmp_path
     root = copied_package(tmp_path)
     source, scene = _source_document(root, "scenes/1A.yaml")
     match_path, match = _source_document(root, "scenes/1A.match.yaml")
-    _reveal(scene, "k_sl_1a_a_r1")["commits_subset"] = {"michelle_warning_known": True}
+    _reveal(scene, "k_sl_1a_a_r1")["commits_subset"] = {"friend_warning_known": True}
     _write_source(source, scene)
     _write_source(match_path, match)
     with pytest.raises(StoryPackageError, match="establishes a fact outside its source commits"):
@@ -964,7 +964,7 @@ def test_loader_rejects_knowledge_effect_mismatch_and_self_prerequisite(tmp_path
 
     root = copied_package(tmp_path / "self")
     source, scene = _source_document(root, "scenes/1A.yaml")
-    _reveal(scene, "k_sl_1a_a_r1")["when"] = {"michelle_abduction_suspicion": True}
+    _reveal(scene, "k_sl_1a_a_r1")["when"] = {"friend_abduction_suspicion": True}
     _write_source(source, scene)
     with pytest.raises(StoryPackageError, match="own prerequisite"):
         load_story_package(root)
@@ -995,7 +995,7 @@ def test_loader_rejects_invalid_canonical_event_and_scene_entry_sources(tmp_path
 def test_loader_rejects_same_scene_knowledge_prerequisite_cycle(tmp_path: Path) -> None:
     root = copied_package(tmp_path)
     source, scene = _source_document(root, "scenes/1A.yaml")
-    _reveal(scene, "k_sl_1a_c_r2")["when"] = {"michelle_warning_known": True}
+    _reveal(scene, "k_sl_1a_c_r2")["when"] = {"friend_warning_known": True}
     _reveal(scene, "k_sl_1a_b_r2")["when"] = {"house_marked_for_return": True}
     _write_source(source, scene)
 
@@ -1006,10 +1006,10 @@ def test_loader_rejects_same_scene_knowledge_prerequisite_cycle(tmp_path: Path) 
 def test_loader_indexes_reachable_knowledge_prerequisites(tmp_path: Path) -> None:
     root = copied_package(tmp_path)
     source, scene = _source_document(root, "scenes/1B.yaml")
-    _reveal(scene, "k_sl_1b_a_r1")["when"] = {"brandon_face_known": True}
+    _reveal(scene, "k_sl_1b_a_r1")["when"] = {"theorist_face_known": True}
     _write_source(source, scene)
     package = load_story_package(root)
-    assert "k_sl_1b_a_r1" in package.knowledge_indexes.prerequisite_dependents["brandon_face_known"]
+    assert "k_sl_1b_a_r1" in package.knowledge_indexes.prerequisite_dependents["theorist_face_known"]
 
 
 def test_loader_rejects_selectable_transition_trigger_without_must_convey(tmp_path: Path) -> None:
@@ -1204,10 +1204,10 @@ def test_loader_rejects_missing_bridge_delivery(tmp_path: Path) -> None:
 def test_loader_rejects_duplicate_fact_delivery(tmp_path: Path) -> None:
     root = copied_package(tmp_path)
     source, scene = _source_document(root, "scenes/1A.yaml")
-    scene["facts"]["michelle_warning_known"]["delivery"] = dict(  # type: ignore[index]
+    scene["facts"]["friend_warning_known"]["delivery"] = dict(  # type: ignore[index]
         scene["facts"]["continuity_initiative_known"]["delivery"]  # type: ignore[index]
     )
-    scene["facts"]["michelle_warning_known"]["delivery"]["fact_id"] = "continuity_initiative_known"  # type: ignore[index]
+    scene["facts"]["friend_warning_known"]["delivery"]["fact_id"] = "continuity_initiative_known"  # type: ignore[index]
     _write_source(source, scene)
 
     with pytest.raises(SourceError, match=r"L1\.unknown_key.*unknown key 'fact_id'"):
@@ -1218,10 +1218,10 @@ def test_loader_rejects_duplicate_fact_delivery(tmp_path: Path) -> None:
     ("fact_id", "field", "value", "message"),
     [
         pytest.param(
-            "brandon_identified",
+            "theorist_identified",
             "source_entity_id",
-            "rebecca",
-            "brandon_identified.*unknown key.*source_entity_id",
+            "executive",
+            "theorist_identified.*unknown key.*source_entity_id",
             id="loader_rejects_delivery_source_outside_scene_participants",
         ),
         pytest.param(
@@ -1313,4 +1313,4 @@ def test_a_biography_for_someone_who_is_not_an_npc_is_skipped_not_rejected() -> 
     )
     characters = _parse_characters(plot_text, _world())
 
-    assert [item.id for item in characters] == ["kristin"]
+    assert [item.id for item in characters] == ["player"]

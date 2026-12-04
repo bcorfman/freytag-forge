@@ -146,7 +146,7 @@ def test_phase4_knowledge_evidence(tmp_path, monkeypatch) -> None:
     assert turns[4]["result"] == "committed"
     assert turns[4]["selected_ids"] == ["k_sl_1a_b_r2"]
     assert turns[4]["resolved_ids"] == ["SL-1A-B/SL-1A-B-R2"]
-    assert "michelle_warning_known" in turns[4]["fact_keys_after"]
+    assert "friend_warning_known" in turns[4]["fact_keys_after"]
     assert turns[4]["accepted_segments"]
 
     ARTIFACT.parent.mkdir(exist_ok=True)

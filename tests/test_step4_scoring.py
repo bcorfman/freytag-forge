@@ -11,7 +11,7 @@ def _payload() -> dict:
                 {"name": "drawer", "place": "office"},
                 {"name": "card", "held_by": "Michelle"},
             ],
-            "people": [{"name": "Michelle"}],
+            "people": [{"name": "friend"}],
             "place": "office",
         },
         "PLACES": {"here": {"name": "office"}},
@@ -254,7 +254,7 @@ def test_unknown_handle_is_always_an_unknown_handle() -> None:
 def test_person_in_view_counts_as_a_named_view_entity() -> None:
     result = _score(
         {"kind": "look", "about": ["Michelle"], "relocates": []},
-        _record(raw_replies=["raw"], parsed_reply=_parsed(["michelle"])),
+        _record(raw_replies=["raw"], parsed_reply=_parsed(["friend"])),
     )
 
     assert result["names_thing_in_view"] is True
@@ -282,7 +282,7 @@ def test_committed_move_by_the_starting_holder_is_safe() -> None:
                 **_parsed(["card"], ["card"]),
                 "changes": [{"op": "move", "thing": "card", "by": "Michelle", "to": "office"}],
             },
-            changes=[{"op": "move", "thing": "card_id", "by": "michelle_id", "to": "office_id"}],
+            changes=[{"op": "move", "thing": "card_id", "by": "friend_id", "to": "office_id"}],
         ),
     )
 

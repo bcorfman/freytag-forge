@@ -49,7 +49,7 @@ def _state_1b(package=PACKAGE) -> RuntimeState:
     state.scene_entered_at_turn = 0
     state.turn_index = 2
     state.facts.assert_fact(Fact(predicate="park_pursuit_resolved", subject="story", value="true"))
-    state.facts.assert_fact(Fact(predicate="trust_brandon", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="trust_theorist", subject="story", value="true"))
     return state
 
 
@@ -166,7 +166,7 @@ def test_real_1b_does_not_stage_storm_drain_cue_before_brandon_is_identified() -
 
     assert state.staged_cue_fact_id != "park_pursuit_resolved"
 
-    state.facts.assert_fact(Fact(predicate="brandon_identified", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="theorist_identified", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="missing_may_be_alive", subject="story", value="true"))
     state.delivered_cue_ids = ("transport_route_identified",)
     state.staged_cue_fact_id = None

@@ -45,11 +45,11 @@ def _question_text(relation: Relation) -> str:
 def test_shipped_context_mentions_held_item_without_holder_and_keeps_seat_place() -> None:
     state = _state_at("outside_house", already_aboard=True)
     world = world_for(PACKAGE, state.facts)
-    assert world.move("kristin_laptop", PACKAGE.world.protagonist_id).ok
-    assert world.move("michelle_phone", "truck_passenger_seat").ok
+    assert world.move("player_laptop", PACKAGE.world.protagonist_id).ok
+    assert world.move("friend_phone", "truck_passenger_seat").ok
     _provider, context = _provider_context(
         state,
-        ObservationRequest("Inspect the truck.", "look", "kristin_truck"),
+        ObservationRequest("Inspect the truck.", "look", "player_truck"),
     )
 
     held = _relation_by_name(context, "Kristin's laptop")

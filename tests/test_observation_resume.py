@@ -34,7 +34,7 @@ def _provider(
 ) -> _ScriptedProvider:
     provider = _ScriptedProvider(state, replies)
     provider.observe_automatically = False
-    provider.observation_request = request or ObservationRequest("Inspect the truck.", "enter", "kristin_truck")
+    provider.observation_request = request or ObservationRequest("Inspect the truck.", "enter", "player_truck")
     return provider
 
 
@@ -105,13 +105,13 @@ def _break_with_preview(
         replies = [("The token is damaged.", {"Transit token": {"state": "destroyed"}})]
     else:
         state = _observing_state()
-        request = ObservationRequest("Inspect the truck.", "enter", "kristin_truck")
+        request = ObservationRequest("Inspect the truck.", "enter", "player_truck")
         replies = [("The laptop is visible.", {"Kristin's laptop": {"place": "driver's seat"}})]
     provider = _provider(state, replies, request=request)
     capture, asks = _capture(provider, [1.0])
     engine = RuntimeEngine(state, provider, capture=capture)
     if not post_commit:
-        monkeypatch.setattr(engine.validator, "validate", lambda *_args: ("brandon",))
+        monkeypatch.setattr(engine.validator, "validate", lambda *_args: ("theorist",))
     proposal = engine.turn(request.action)
     assert proposal.game_break is not None
     assert state.pending_capture is not None
@@ -152,7 +152,7 @@ def test_game_break_json_resume_proceeds_once_or_returns_cleanly(
     if post_commit:
         assert world_for(PACKAGE, restored.facts).axis_values("transit_card")["intact"] == "destroyed"
     else:
-        assert world_for(PACKAGE, restored.facts).parent("kristin_laptop") == "truck_driver_seat"
+        assert world_for(PACKAGE, restored.facts).parent("player_laptop") == "truck_driver_seat"
     assert before_facts != restored.facts
     assert provider.narration_calls == 1
     assert asks
@@ -177,7 +177,7 @@ def test_divergence_on_proceed_restores_pending_snapshot(monkeypatch: pytest.Mon
     restored, provider, capture, _resumed_asks = _restore_for_break(state, asks)
     pending_snapshot = restored.pending_snapshot
     assert pending_snapshot is not None
-    world_for(restored.package, restored.facts).set_conditions("kristin_laptop", ["tampered"])
+    world_for(restored.package, restored.facts).set_conditions("player_laptop", ["tampered"])
 
     with pytest.raises(ProposalValidationError) as caught:
         RuntimeEngine(restored, provider, capture=capture).resolve_break("proceed")
@@ -206,7 +206,7 @@ def test_preview_faults_fail_closed_with_exact_rollback(
     else:
         command = "Inspect the truck."
         narration = "The laptop is visible."
-        request = ObservationRequest(command, "enter", "kristin_truck")
+        request = ObservationRequest(command, "enter", "player_truck")
         raw = {"notebook": {"place": "driver's seat"}}
         match = {"notebook": "Kristin's laptop"}
     provider = _provider(state, [(narration, raw)] * 2, request=request)
@@ -375,7 +375,7 @@ def test_first_preview_fault_retries_and_commits_once(monkeypatch: pytest.Monkey
     assert calls == 2
     assert provider.narration_calls == 2
     assert capture.last_after["observation_diverged"] is False
-    assert world_for(PACKAGE, state.facts).parent("kristin_laptop") == "truck_driver_seat"
+    assert world_for(PACKAGE, state.facts).parent("player_laptop") == "truck_driver_seat"
 
 
 def test_rejected_attempt_preview_is_not_consumed_by_retry(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -424,7 +424,7 @@ def test_after_commit_failure_keeps_existing_apply_behavior(monkeypatch: pytest.
     with pytest.raises(RuntimeError):
         RuntimeEngine(state, provider, capture=capture).turn("Inspect the truck.")
 
-    assert world_for(PACKAGE, state.facts).parent("kristin_laptop") == "truck_center_console"
+    assert world_for(PACKAGE, state.facts).parent("player_laptop") == "truck_center_console"
 
 
 @pytest.mark.parametrize("synthetic", [False, True])

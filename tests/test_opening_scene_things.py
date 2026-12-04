@@ -41,7 +41,7 @@ def test_synthetic_story_opening_lists_its_own_start_area_things(monkeypatch: py
 def test_opening_with_unplaced_protagonist_adds_no_area_contents(monkeypatch: pytest.MonkeyPatch) -> None:
     state = _state_at(None)
     world = world_for(PACKAGE, state.facts)
-    assert world.set_unplaced("kristin", "unknown").ok
+    assert world.set_unplaced("player", "unknown").ok
 
     lines = _things_lines(_opening_prompt(monkeypatch, state))
 

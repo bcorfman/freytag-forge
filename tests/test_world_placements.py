@@ -28,15 +28,15 @@ def placement_package(tmp_path: Path, *, phone_parent: str = "kitchen"):
     kinds_by_id = catalog["kinds"]
     kinds_by_id.update({"desk": kind_overrides[0], "seat": kind_overrides[1]})
     catalog["kinds"] = kinds_by_id
-    catalog["places"].setdefault("kitchen", {"name": "kitchen", "parent": "mcgehee_home"})
+    catalog["places"].setdefault("kitchen", {"name": "kitchen", "parent": "friend_home"})
     catalog["places"].setdefault("outside_house", {"name": "outside the house"})
     catalog["items"].update(
         {
-            "kristin_truck": {"name": "Kristin's truck", "kind": "vehicle", "owner": "kristin"},
-            "michelle_workstation": {"name": "Michelle's workstation", "kind": "desk"},
+            "player_truck": {"name": "Kristin's truck", "kind": "vehicle", "owner": "player"},
+            "friend_workstation": {"name": "Michelle's workstation", "kind": "desk"},
         }
     )
-    catalog["items"]["michelle_drawer"].update(kind="container", openable=True, contents=["pens"])
+    catalog["items"]["friend_drawer"].update(kind="container", openable=True, contents=["pens"])
     catalog["items"]["memory_card"]["hidden"] = True
     catalog_path.write_text(yaml.safe_dump(catalog, sort_keys=False), encoding="utf-8")
 
@@ -45,11 +45,11 @@ def placement_package(tmp_path: Path, *, phone_parent: str = "kitchen"):
         "source/scenes/1A.yaml",
         "placements",
         {
-            "memory_card": {"parent": "michelle_drawer", "under": True},
-            "michelle_phone": {"parent": phone_parent},
-            "kristin_truck": {"parent": "outside_house"},
-            "michelle_workstation": {"parent": "kitchen"},
-            "michelle_drawer": {"parent": "michelle_workstation", "part_of": True},
+            "memory_card": {"parent": "friend_drawer", "under": True},
+            "friend_phone": {"parent": phone_parent},
+            "player_truck": {"parent": "outside_house"},
+            "friend_workstation": {"parent": "kitchen"},
+            "friend_drawer": {"parent": "friend_workstation", "part_of": True},
             "workstation_chair": {"parent": "kitchen"},
         },
     )
@@ -61,11 +61,11 @@ def placement_package(tmp_path: Path, *, phone_parent: str = "kitchen"):
             "memory_card",
             "transit_card",
             "number_sequence",
-            "michelle_photograph",
+            "friend_photograph",
             "park_bench",
             "service_gate",
             "storm_drain",
-            "kristin_truck",
+            "player_truck",
             "park_bicycle",
             "picnic_blanket",
             "picnic_thermos",
@@ -75,7 +75,7 @@ def placement_package(tmp_path: Path, *, phone_parent: str = "kitchen"):
             "park_loudspeaker",
             "checkpoint_barrier",
             "gate_keypad",
-            "michelle_phone",
+            "friend_phone",
         ],
     )
     patch_source(
@@ -84,7 +84,7 @@ def placement_package(tmp_path: Path, *, phone_parent: str = "kitchen"):
         "placements",
         {
             "park_bench": {"parent": "los_angeles_park"},
-            "michelle_phone": {"parent": "los_angeles_park", "text": "beside the park bench"},
+            "friend_phone": {"parent": "los_angeles_park", "text": "beside the park bench"},
         },
     )
     return load_compiled_copy(root)
@@ -95,14 +95,14 @@ def test_bootstrap_applies_structural_scene_placements(tmp_path):
     state = RuntimeState.bootstrap(package)
     world = world_for(package, state.facts)
 
-    assert world.parent("michelle_phone") == "kitchen"
-    assert world.place_label("michelle_phone") == "Michelle's kitchen"
-    assert world.parent("memory_card") == "michelle_drawer"
+    assert world.parent("friend_phone") == "kitchen"
+    assert world.place_label("friend_phone") == "Michelle's kitchen"
+    assert world.parent("memory_card") == "friend_drawer"
     assert world.relation("memory_card") == "under"
-    assert world.parent("michelle_drawer") == "michelle_workstation"
-    assert world.relation("michelle_drawer") == "part_of"
-    assert world.owner("kristin_truck") == "kristin"
-    assert not world.move("michelle_workstation", "mcgehee_home").ok
+    assert world.parent("friend_drawer") == "friend_workstation"
+    assert world.relation("friend_drawer") == "part_of"
+    assert world.owner("player_truck") == "player"
+    assert not world.move("friend_workstation", "friend_home").ok
 
 
 def test_scene_change_applies_new_scene_placements(tmp_path):
@@ -118,8 +118,8 @@ def test_scene_change_applies_new_scene_placements(tmp_path):
 
     world = world_for(package, state.facts)
     assert state.current_scene_id == "1B"
-    assert world.parent("michelle_phone") == "los_angeles_park"
-    assert world.place_label("michelle_phone") == "beside the park bench"
+    assert world.parent("friend_phone") == "los_angeles_park"
+    assert world.place_label("friend_phone") == "beside the park bench"
 
 
 def test_scene_replacement_clears_stale_character_placement_text():
@@ -158,7 +158,7 @@ def test_item_placement_forms_and_text():
 
 
 def test_bench_seed_uses_npc_parent_name(tmp_path):
-    package = placement_package(tmp_path, phone_parent="kristin")
+    package = placement_package(tmp_path, phone_parent="player")
     state = RuntimeState.bootstrap(package)
 
     things, _ = package_seed(package, state, "1A")
@@ -173,9 +173,9 @@ def test_world_kinds_are_typed_and_schema_defaults_fixed_flags(tmp_path):
 
     assert schema.kind_is("desk", "furniture")
     assert not schema.kind_is("vehicle", "furniture")
-    assert schema.is_fixed("michelle_workstation")
-    assert schema.is_fixed("michelle_drawer")
-    assert not schema.is_fixed("kristin_truck")
+    assert schema.is_fixed("friend_workstation")
+    assert schema.is_fixed("friend_drawer")
+    assert not schema.is_fixed("player_truck")
 
 
 def test_cyclic_story_kinds_are_story_package_errors(tmp_path):

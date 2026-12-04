@@ -40,7 +40,7 @@ def test_brandon_is_not_offered_the_observations_as_speech():
     state, engine = _engine()
     _commit(state, OBSERVATION_IDS + ("k_sl_1b_b_r2",))
 
-    projection = engine.projector.project(state, "brandon", "Search the park.")
+    projection = engine.projector.project(state, "theorist", "Search the park.")
     sayable_ids = {entry.id for entry in projection.sayable_knowledge}
     assert not set(OBSERVATION_IDS) & sayable_ids
 
@@ -81,7 +81,7 @@ def test_the_picnic_does_not_explain_itself_before_the_thermos():
 
 def test_the_held_photograph_has_an_unknown_person_name():
     state, _engine_instance = _engine()
-    photograph = next(item for item in PACKAGE.world.items if item.id == "michelle_photograph")
+    photograph = next(item for item in PACKAGE.world.items if item.id == "friend_photograph")
     assert photograph.name == "photograph of an unknown person"
     assert photograph.hidden
 
@@ -107,8 +107,8 @@ def test_the_held_photograph_has_an_unknown_person_name():
     )
     world = provider._world()
     for name in ("photograph", "photo", "Michelle's photograph", "Michelle's photo"):
-        assert provider._resolve_name(world, name) == "michelle_photograph"
+        assert provider._resolve_name(world, name) == "friend_photograph"
 
     entry = _entries()["k_sl_1b_a_r2"]
-    assert "brandon" not in entry.statement.casefold()
-    assert "brandon" not in entry.delivery_text.casefold()
+    assert "theorist" not in entry.statement.casefold()
+    assert "theorist" not in entry.delivery_text.casefold()

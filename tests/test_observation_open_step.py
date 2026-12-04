@@ -103,7 +103,7 @@ def test_open_step_changes_only_closed_real_drawer_and_updates_prompt(monkeypatc
     state = _state_at("kitchen")
     before_world = world_for(PACKAGE, state.facts)
     before = _world_snapshot(before_world)
-    assert before_world.axis_values("michelle_drawer").get("open") == "closed"
+    assert before_world.axis_values("friend_drawer").get("open") == "closed"
 
     provider = build_capture_provider(state)
     record = WorldCapture(provider, _ask_answers(monkeypatch, {"opens_container": True})).before_turn(
@@ -111,12 +111,12 @@ def test_open_step_changes_only_closed_real_drawer_and_updates_prompt(monkeypatc
     )
 
     after_world = world_for(PACKAGE, state.facts)
-    assert after_world.axis_values("michelle_drawer").get("open") == "open"
+    assert after_world.axis_values("friend_drawer").get("open") == "open"
     assert record["engine_opened"] is True
     assert record["focus_open_state_after"] == "open"
     assert {
-        entity_id: facts for entity_id, facts in _world_snapshot(after_world).items() if entity_id != "michelle_drawer"
-    } == {entity_id: facts for entity_id, facts in before.items() if entity_id != "michelle_drawer"}
+        entity_id: facts for entity_id, facts in _world_snapshot(after_world).items() if entity_id != "friend_drawer"
+    } == {entity_id: facts for entity_id, facts in before.items() if entity_id != "friend_drawer"}
 
     context = provider._observation_context()
     assert context is not None
@@ -134,10 +134,10 @@ def test_look_inside_command_uses_the_same_open_step(monkeypatch: pytest.MonkeyP
     )
     world = world_for(PACKAGE, state.facts)
 
-    assert provider.observation_request == ObservationRequest("Look inside the drawer.", "open", "michelle_drawer")
+    assert provider.observation_request == ObservationRequest("Look inside the drawer.", "open", "friend_drawer")
     assert record["engine_opened"] is True
     assert record["focus_open_state_after"] == "open"
-    assert world.axis_values("michelle_drawer").get("open") == "open"
+    assert world.axis_values("friend_drawer").get("open") == "open"
 
 
 @pytest.mark.parametrize(
@@ -173,13 +173,13 @@ def test_open_step_is_inert_for_other_answers_and_kinds(
     assert provider.observation_request.kind == expected_kind
     assert record["engine_opened"] is False
     assert record["focus_open_state_after"] in {None, "closed", "open"}
-    assert world.axis_values("michelle_drawer").get("open") == "closed"
+    assert world.axis_values("friend_drawer").get("open") == "closed"
 
 
 def test_open_step_is_inert_for_already_open_drawer(monkeypatch: pytest.MonkeyPatch) -> None:
     state = _state_at("kitchen")
     world = world_for(PACKAGE, state.facts)
-    assert world.set_axis("michelle_drawer", "open").ok
+    assert world.set_axis("friend_drawer", "open").ok
     provider = build_capture_provider(state)
 
     record = WorldCapture(provider, _ask_answers(monkeypatch, {"opens_container": True})).before_turn(
@@ -188,7 +188,7 @@ def test_open_step_is_inert_for_already_open_drawer(monkeypatch: pytest.MonkeyPa
 
     assert record["engine_opened"] is False
     assert record["focus_open_state_after"] == "open"
-    assert world_for(PACKAGE, state.facts).axis_values("michelle_drawer").get("open") == "open"
+    assert world_for(PACKAGE, state.facts).axis_values("friend_drawer").get("open") == "open"
 
 
 def test_open_step_is_inert_when_the_container_is_not_openable(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -240,7 +240,7 @@ def test_open_step_rolls_back_when_enforcement_rejects_both_attempts(
     assert caught.value.code == "observation_unverified"
     after_world = world_for(PACKAGE, state.facts)
     before_world = world_for(PACKAGE, before.facts)
-    assert after_world.axis_values("michelle_drawer").get("open") == "closed"
+    assert after_world.axis_values("friend_drawer").get("open") == "closed"
     assert {entity_id: after_world.parent(entity_id) for entity_id in after_world.entity_ids()} == {
         entity_id: before_world.parent(entity_id) for entity_id in before_world.entity_ids()
     }

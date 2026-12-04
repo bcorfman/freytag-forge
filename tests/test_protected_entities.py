@@ -39,18 +39,18 @@ def test_protected_entities_loads_as_tuple_and_is_optional(tmp_path: Path) -> No
 
 def test_protected_entities_round_trip_is_preserved(tmp_path: Path) -> None:
     root = _copy_source(tmp_path)
-    _write_catalog(root, ["michelle", "memory_card"])
+    _write_catalog(root, ["friend", "memory_card"])
     package = compile_source_tree(root)
-    assert package.world.protected_entities == ("michelle", "memory_card")
-    assert convert_catalog(package, {})["protected_entities"] == ["michelle", "memory_card"]
+    assert package.world.protected_entities == ("friend", "memory_card")
+    assert convert_catalog(package, {})["protected_entities"] == ["friend", "memory_card"]
 
 
 @pytest.mark.parametrize(
     ("value", "message"),
     [
-        ("michelle", "must be list"),
-        (["michelle", 7], "must be str"),
-        (["michelle", "michelle"], "duplicate"),
+        ("friend", "must be list"),
+        (["friend", 7], "must be str"),
+        (["friend", "friend"], "duplicate"),
         (["kitchen"], "unknown or disallowed"),
     ],
 )
@@ -65,9 +65,9 @@ def test_story_tool_replaces_adds_and_drops_only_the_protected_list(tmp_path: Pa
     root = _copy_source(tmp_path)
     monkeypatch.chdir(root)
     catalog = root / "catalog.yaml"
-    assert main(["set", "catalog:story.protected_entities", "[michelle]"]) == 0
+    assert main(["set", "catalog:story.protected_entities", "[friend]"]) == 0
     assert main(["set", "catalog:story.protected_entities", "--add", "memory_card"]) == 0
-    assert main(["set", "catalog:story.protected_entities", "--drop", "michelle"]) == 0
+    assert main(["set", "catalog:story.protected_entities", "--drop", "friend"]) == 0
     assert load_document(catalog)["protected_entities"] == ["memory_card"]
 
 
@@ -79,8 +79,8 @@ def test_story_tool_add_creates_the_missing_protected_list(tmp_path: Path, monke
     document.pop("protected_entities", None)
     catalog.write_text(dumps_document(document), encoding="utf-8")
 
-    assert main(["set", "catalog:story.protected_entities", "--add", "michelle"]) == 0
-    assert load_document(catalog)["protected_entities"] == ["michelle"]
+    assert main(["set", "catalog:story.protected_entities", "--add", "friend"]) == 0
+    assert load_document(catalog)["protected_entities"] == ["friend"]
 
 
 @pytest.mark.parametrize("address", ["catalog:story.protected_knowledge", "catalog:other.protected_entities"])
@@ -91,12 +91,12 @@ def test_story_tool_refuses_every_other_catalog_address_without_writing(
     monkeypatch.chdir(root)
     catalog = root / "catalog.yaml"
     original = catalog.read_bytes()
-    assert main(["set", address, "[michelle]"]) != 0
+    assert main(["set", address, "[friend]"]) != 0
     assert catalog.read_bytes() == original
     assert "Traceback" not in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("value", ["[kitchen]", "[michelle, michelle]"])
+@pytest.mark.parametrize("value", ["[kitchen]", "[friend, friend]"])
 def test_story_tool_refuses_invalid_result_and_restores_bytes(tmp_path: Path, monkeypatch, capsys, value: str):
     root = _copy_source(tmp_path)
     monkeypatch.chdir(root)

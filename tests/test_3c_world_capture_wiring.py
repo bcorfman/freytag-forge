@@ -52,7 +52,7 @@ def test_item_facts_engine_applies_narrator_place_with_world_capture(monkeypatch
     engine.turn("Wait quietly.")
 
     assert capture is not None
-    assert world_for(state.package, state.facts).parent("kristin") == world_for(state.package, state.facts).resolve(
+    assert world_for(state.package, state.facts).parent("player") == world_for(state.package, state.facts).resolve(
         "broadcast chamber"
     )
     assert isinstance(state.last_turn_delivery.capture_steps, tuple)

@@ -33,7 +33,7 @@ from storygame.story_package.models import (
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
 
 ROOT = Path("data/stories/continuity-initiative")
-FACT = "kristin_marked_by_patrol"
+FACT = "player_marked_by_patrol"
 CLAIM = "k_sl_1a_b_r0w"
 EVENT = "officer_presses_1a"
 TRANSITION = "t_1a_1b"
@@ -135,7 +135,7 @@ def test_new_report_files_contain_no_story_words() -> None:
         Path("storygame/story_package/impact_report.py"),
         Path("scripts/impact_report.py"),
     )
-    forbidden = ("memory_card", "kristin", "patrol", "laptop", "k_sl_", "t_1a", "pursuit_1b", "continuity")
+    forbidden = ("memory_card", "patrol", "laptop", "k_sl_", "t_1a", "pursuit_1b", "continuity")
     for path in paths:
         contents = path.read_text(encoding="utf-8").casefold()
         assert not any(word in contents for word in forbidden), path

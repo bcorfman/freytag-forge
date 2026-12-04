@@ -34,7 +34,7 @@ def _patch_passage_rules(root: Path) -> None:
     patch_source(
         root,
         "scenes/2C.yaml",
-        "reveals[michelle_changes_the_choice].variants.transmit.text_when",
+        "reveals[friend_changes_the_choice].variants.transmit.text_when",
         _TEXT_WHEN_ENTRIES,
     )
     scene = load_tree(root)["scenes/2C.yaml"]

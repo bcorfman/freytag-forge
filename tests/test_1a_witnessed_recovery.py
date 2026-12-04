@@ -102,8 +102,8 @@ def test_witnessed_recovery_hands_off_challenge_and_commits_patrol_facts(monkeyp
     assert result.selected_knowledge_ids == (WITNESSED_CARD_REVEAL,)
     assert _has_true(state, "memory_card_recovered")
     assert _has_true(state, "card_challenged")
-    assert _has_true(state, "kristin_marked_by_patrol")
-    assert world_for(PACKAGE, state.facts).parent("memory_card") == "kristin"
+    assert _has_true(state, "player_marked_by_patrol")
+    assert world_for(PACKAGE, state.facts).parent("memory_card") == "player"
     assert world_for(PACKAGE, state.facts).parent("patrol_officer") == "kitchen"
     assert sum(text.count(CHALLENGE) for text in _texts(result)) == 1
 
@@ -139,7 +139,7 @@ def test_unwitnessed_recovery_keeps_plain_card_handoff(monkeypatch: pytest.Monke
     assert result.selected_knowledge_ids == (CARD_REVEAL,)
     assert _has_true(state, "memory_card_recovered")
     assert not _has_true(state, "card_challenged")
-    assert not _has_true(state, "kristin_marked_by_patrol")
+    assert not _has_true(state, "player_marked_by_patrol")
 
 
 def test_recovery_before_patrol_never_gains_a_witnessed_reveal(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -149,7 +149,7 @@ def test_recovery_before_patrol_never_gains_a_witnessed_reveal(monkeypatch: pyte
 
     assert result.selected_knowledge_ids == (CARD_REVEAL,)
     assert not _has_true(state, "card_challenged")
-    assert not _has_true(state, "kristin_marked_by_patrol")
+    assert not _has_true(state, "player_marked_by_patrol")
 
     state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
     apply_world_effects(PACKAGE, state.facts)
@@ -160,12 +160,12 @@ def test_recovery_before_patrol_never_gains_a_witnessed_reveal(monkeypatch: pyte
         is None
     )
     assert not _has_true(state, "card_challenged")
-    assert not _has_true(state, "kristin_marked_by_patrol")
+    assert not _has_true(state, "player_marked_by_patrol")
 
 
 def test_unreachable_witnessed_recovery_offers_neither_card_reveal() -> None:
     state = _state(patrol_in_house=True)
-    assert world_for(PACKAGE, state.facts).move("kristin", "outside_house").ok
+    assert world_for(PACKAGE, state.facts).move("player", "outside_house").ok
 
     candidate_ids = _candidate_ids(state)
     assert not {CARD_REVEAL, WITNESSED_CARD_REVEAL} & candidate_ids
@@ -203,9 +203,9 @@ def test_1b_pursuit_realization_responds_to_patrol_mark(marked: bool, expected: 
     state.scene_entered_at_turn = 0
     state.turn_index = 2
     state.facts.assert_fact(Fact(predicate="park_pursuit_resolved", subject="story", value="true"))
-    state.facts.assert_fact(Fact(predicate="trust_brandon", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="trust_theorist", subject="story", value="true"))
     if marked:
-        state.facts.assert_fact(Fact(predicate="kristin_marked_by_patrol", subject="story", value="true"))
+        state.facts.assert_fact(Fact(predicate="player_marked_by_patrol", subject="story", value="true"))
 
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Keep moving."}]})
     engine.turn("Move through the park.")

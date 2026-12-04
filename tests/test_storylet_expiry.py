@@ -33,7 +33,7 @@ def _engine_at(
 
 def test_optional_storylet_expires_after_latest_turn_and_never_fires() -> None:
     storylet = next(item for item in PACKAGE.storylet_routes.storylets if item.id == "SL-1A-C")
-    engine, state = _engine_at("1A", storylet.latest_turn, facts=("michelle_warning_known",))
+    engine, state = _engine_at("1A", storylet.latest_turn, facts=("friend_warning_known",))
 
     engine._activate_pacing()  # noqa: SLF001 - exercise the pacing boundary directly.
     assert "SL-1A-C" in state.active_event_ids
@@ -49,7 +49,7 @@ def test_optional_storylet_expires_after_latest_turn_and_never_fires() -> None:
 
 def test_expired_optional_storylet_cannot_reopen_through_earned_forward() -> None:
     storylet = next(item for item in PACKAGE.storylet_routes.storylets if item.id == "SL-1A-C")
-    engine, state = _engine_at("1A", storylet.latest_turn + 1, facts=("michelle_warning_known",))
+    engine, state = _engine_at("1A", storylet.latest_turn + 1, facts=("friend_warning_known",))
     state.fired_event_ids.update({"SL-1A-A", "SL-1A-B"})
 
     engine._activate_pacing()  # noqa: SLF001 - exercise the pacing boundary directly.
@@ -110,7 +110,7 @@ def test_resolution_scene_stages_cues_but_not_deadline_escalation() -> None:
 
 def test_snapshot_restore_reapplies_expiry_without_double_expiring() -> None:
     storylet = next(item for item in PACKAGE.storylet_routes.storylets if item.id == "SL-1A-C")
-    engine, state = _engine_at("1A", storylet.latest_turn, facts=("michelle_warning_known",))
+    engine, state = _engine_at("1A", storylet.latest_turn, facts=("friend_warning_known",))
     engine._activate_pacing()  # noqa: SLF001 - exercise the pacing boundary directly.
     before = state.snapshot()
 

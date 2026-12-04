@@ -12,18 +12,18 @@ turns:
 scripted_opening: false
 companions: []
 participants:
-- kristin
-- brandon
-- michelle
+- player
+- theorist
+- friend
 items:
 - memory_card
 - transit_card
 - number_sequence
-- michelle_photograph
+- friend_photograph
 - park_bench
 - service_gate
 - storm_drain
-- kristin_truck
+- player_truck
 - park_bicycle
 - picnic_blanket
 - picnic_thermos
@@ -37,16 +37,13 @@ items:
 setting:
 - Dry leaves skitter across the empty paths.
 prop_pool: []
-entry: 'The park is quieter than the streets around it. The clues have led Kristin to an ordinary bench near the service path. She crosses the damaged grounds, keeps clear of the checkpoints, and kneels beside the bench.
-
-
-  '
+entry: "The park is quieter than the streets around it. The clues have led Kristin to an ordinary bench near the service path. She crosses the damaged grounds, keeps clear of the checkpoints, and kneels beside the bench.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_1b_entry
   says: The park is an immediate place of pursuit and uncertainty.
   entities:
-  - kristin
+  - player
   - los_angeles_park
   reach: []
   relevance:
@@ -68,33 +65,14 @@ entry_claims:
   audience:
     kind: characters
     character_ids:
-    - brandon
+    - theorist
     player_visible: false
   voiceable: true
   repeatable: false
-brief: '**Setting:** Kristin’s neighborhood and a damaged public park in Los Angeles
-
-
-  **Characters:**
-
-
-  * Kristin Schweitzer
-
-  * Brandon Corfman
-
-  * Dr. Michelle McGehee, through recordings and evidence
-
-
-  **Plot:** Kristin follows clues left by Michelle and discovers that the disappearances were coordinated through disguised emergency operations.
-
-
-  **Hidden canon:** Michelle left a transit token, a handwritten number sequence and her photograph under the park bench. All three stay hidden until Kristin searches beneath the bench. She retrieves them together and keeps them with her. Finding them does not identify the transport route or the man in the photograph.
-
-
-  **Established timeline:** For months Michelle used this bench to meet her confidential source, Brandon. She left the cache the night before she was taken, and she put Brandon''s photograph in it so that Kristin would know him on sight and not mistake him for the enemy. The loudspeaker on the pole by the service path has repeated one ninety-second emergency statement since the morning of the disappearances. The people who sat on the picnic blanket drank emergency water from a county distribution point, and only one of them was taken.'
+brief: "**Setting:** Kristin’s neighborhood and a damaged public park in Los Angeles\n\n**Characters:**\n\n* Kristin Schweitzer\n* Brandon Corfman\n* Dr. Michelle McGehee, through recordings and evidence\n\n**Plot:** Kristin follows clues left by Michelle and discovers that the disappearances were coordinated through disguised emergency operations.\n\n**Hidden canon:** Michelle left a transit token, a handwritten number sequence and her photograph under the park bench. All three stay hidden until Kristin searches beneath the bench. She retrieves them together and keeps them with her. Finding them does not identify the transport route or the man in the photograph.\n\n**Established timeline:** For months Michelle used this bench to meet her confidential source, Brandon. She left the cache the night before she was taken, and she put Brandon's photograph in it so that Kristin would know him on sight and not mistake him for the enemy. The loudspeaker on the pole by the service path has repeated one ninety-second emergency statement since the morning of the disappearances. The people who sat on the picnic blanket drank emergency water from a county distribution point, and only one of them was taken."
 outline:
 - id: 1B.1
-  anchor: scene-1b1--michelles-dead-drop
+  anchor: scene-1b1--friends-dead-drop
   title: Michelle’s Dead Drop
   details:
   - ordinary park bench
@@ -104,16 +82,7 @@ outline:
   - emergency patrols
   - abandoned picnic and bicycle
   - loudspeaker on its pole
-  prose: 'Michelle’s files reference an ordinary park bench where she exchanged information with a confidential source. Kristin travels there while avoiding checkpoints and emergency patrols. The bench could be nothing, or it could hold the only lead Michelle prepared for her. Looking the bench over shows the shadowed space beneath it, deep enough for Kristin to reach under.
-
-
-    Kristin searches beneath the park bench and retrieves Michelle''s transit token, handwritten number sequence and photograph. She keeps all three with her. Comparing the token with the sequence identifies a freight route out of the city. Studying the photograph reveals that it shows the man watching her. Showing it to him gives him a reason to identify himself.
-
-
-    The records suggest that the mass disappearance was preceded by years of secret tests.
-
-
-    The park reads as a moment cut short. A bicycle stands on its kickstand where no one will ride it. A dog leash is still tied to the fence, its loop empty. On a picnic blanket two cups sit beside a thermos: one cup is tipped over, and the other is still half full. A loudspeaker on a pole near the service path repeats the same emergency statement, and at the park entrance a checkpoint barrier stands with no one at it. Nothing here is a clue yet. It shows how many people were taken from ordinary afternoons, and that someone was left sitting beside each of them.'
+  prose: "Michelle’s files reference an ordinary park bench where she exchanged information with a confidential source. Kristin travels there while avoiding checkpoints and emergency patrols. The bench could be nothing, or it could hold the only lead Michelle prepared for her. Looking the bench over shows the shadowed space beneath it, deep enough for Kristin to reach under.\n\nKristin searches beneath the park bench and retrieves Michelle's transit token, handwritten number sequence and photograph. She keeps all three with her. Comparing the token with the sequence identifies a freight route out of the city. Studying the photograph reveals that it shows the man watching her. Showing it to him gives him a reason to identify himself.\n\nThe records suggest that the mass disappearance was preceded by years of secret tests.\n\nThe park reads as a moment cut short. A bicycle stands on its kickstand where no one will ride it. A dog leash is still tied to the fence, its loop empty. On a picnic blanket two cups sit beside a thermos: one cup is tipped over, and the other is still half full. A loudspeaker on a pole near the service path repeats the same emergency statement, and at the park entrance a checkpoint barrier stands with no one at it. Nothing here is a clue yet. It shows how many people were taken from ordinary afternoons, and that someone was left sitting beside each of them."
 - id: 1B.2
   anchor: scene-1b2--the-man-following-her
   title: The Man Following Her
@@ -124,21 +93,9 @@ outline:
   - Brandon Corfman
   - Continuity Initiative
   - the stranger mouthing the broadcast
-  prose: 'Kristin notices a man watching her from across the park. Believing the man works for the government, Kristin attempts to escape through abandoned service tunnels beneath the park. If Kristin speaks to him before he is identified, the man refuses to give his name and tells her to keep her voice down because patrols are nearby.
-
-
-    When the loudspeaker starts its statement again, the man mouths the words a half-beat ahead of it. He stops when he sees Kristin watching. If she asks, he says that anyone made to repeat something long enough learns it.
-
-
-    The man watching Kristin waits near the service path. Once Kristin has recovered Michelle''s photograph, she can show it to him. She can also question him about Michelle.
-
-
-    The man follows but saves Kristin when an emergency patrol corners her. He identifies himself as Brandon Corfman, the person in Michelle’s photograph.
-
-
-    Brandon says Michelle contacted him because he had once worked on the Continuity Initiative.'
+  prose: "Kristin notices a man watching her from across the park. Believing the man works for the government, Kristin attempts to escape through abandoned service tunnels beneath the park. If Kristin speaks to him before he is identified, the man refuses to give his name and tells her to keep her voice down because patrols are nearby.\n\nWhen the loudspeaker starts its statement again, the man mouths the words a half-beat ahead of it. He stops when he sees Kristin watching. If she asks, he says that anyone made to repeat something long enough learns it.\n\nThe man watching Kristin waits near the service path. Once Kristin has recovered Michelle's photograph, she can show it to him. She can also question him about Michelle.\n\nThe man follows but saves Kristin when an emergency patrol corners her. He identifies himself as Brandon Corfman, the person in Michelle’s photograph.\n\nBrandon says Michelle contacted him because he had once worked on the Continuity Initiative."
 - id: 1B.3
-  anchor: scene-1b3--brandons-warning
+  anchor: scene-1b3--theorists-warning
   title: Brandon’s Warning
   details:
   - contaminated emergency water
@@ -148,25 +105,7 @@ outline:
   - communications outages
   - falsified casualty data
   - the thermos on the picnic blanket
-  prose: 'Brandon explains that the disappearances were not instantaneous. During the hours before the public became aware of the event, selected people were:
-
-
-    * Drugged through contaminated emergency water supplies
-
-    * Removed by disguised response teams
-
-    * Transported through evacuation tunnels
-
-    * Registered as missing before local authorities understood what had occurred
-
-
-    The scale was hidden by communications outages, manufactured panic, and falsified casualty data.
-
-
-    Brandon claims the missing are still alive, but he refuses to explain how he knows.
-
-
-    The thermos on the picnic blanket carries a county emergency-water label, and a lot number is stamped on its cap. Its twin cup sits beside it, still half full. Someone sat here, drank, and was taken, and the person beside them was not.'
+  prose: "Brandon explains that the disappearances were not instantaneous. During the hours before the public became aware of the event, selected people were:\n\n* Drugged through contaminated emergency water supplies\n* Removed by disguised response teams\n* Transported through evacuation tunnels\n* Registered as missing before local authorities understood what had occurred\n\nThe scale was hidden by communications outages, manufactured panic, and falsified casualty data.\n\nBrandon claims the missing are still alive, but he refuses to explain how he knows.\n\nThe thermos on the picnic blanket carries a county emergency-water label, and a lot number is stamped on its cap. Its twin cup sits beside it, still half full. Someone sat here, drank, and was taken, and the person beside them was not."
 - id: 1B.4
   anchor: scene-1b4--the-park-ambush
   title: The Park Ambush
@@ -178,13 +117,7 @@ outline:
   - government systems
   - Brandon’s hidden involvement
   - gate keypad
-  prose: 'A tactical team arrives, proving Kristin was tracked from Michelle''s house. Kristin and Brandon escape through a storm-drain system, but Brandon is forced to use specialized codes to unlock a secured service gate.
-
-
-    At the secured service gate Brandon does not look at the keypad. His fingers know it. The storm-drain grate lifts without a sound, its latch freshly oiled, as if someone prepared this way out ahead of time.
-
-
-    Kristin realizes Brandon retains access to government systems and may be more deeply involved than he admits.'
+  prose: "A tactical team arrives, proving Kristin was tracked from Michelle's house. Kristin and Brandon escape through a storm-drain system, but Brandon is forced to use specialized codes to unlock a secured service gate.\n\nAt the secured service gate Brandon does not look at the keypad. His fingers know it. The storm-drain grate lifts without a sound, its latch freshly oiled, as if someone prepared this way out ahead of time.\n\nKristin realizes Brandon retains access to government systems and may be more deeply involved than he admits."
 facts:
   bench_underside_pointed_out:
     purpose: Kristin has been pointed toward the shadowed space beneath the park bench.
@@ -192,45 +125,45 @@ facts:
     purpose: Kristin has recovered the three clues hidden under the park bench.
     on_assert:
     - move: transit_card
-      parent: kristin
+      parent: player
       text: with Kristin
     - reveal: transit_card
     - move: number_sequence
-      parent: kristin
+      parent: player
       text: with Kristin
     - reveal: number_sequence
-    - move: michelle_photograph
-      parent: kristin
+    - move: friend_photograph
+      parent: player
       text: with Kristin
-    - reveal: michelle_photograph
+    - reveal: friend_photograph
   transport_route_identified:
     purpose: Kristin and Brandon have enough evidence to follow the removal operation’s physical transport route toward a specific industrial/freight destination.
     delivery:
       source_kind: observation
-      source_entity: kristin
+      source_entity: player
       fallback_text: The transport route leads toward the supposedly abandoned freight terminal and its evacuation tunnels.
       cue_text: Michelle's trail points past this park, if Kristin can work out where.
-  brandon_face_known:
+  theorist_face_known:
     purpose: Kristin recognizes Brandon as the unidentified man in Michelle’s photograph.
-  brandon_identified:
+  theorist_identified:
     purpose: Kristin knows the follower is Brandon Corfman, Michelle’s contact.
     on_assert:
-    - accompany: brandon
-      with: kristin
+    - accompany: theorist
+      with: player
     delivery:
       source_kind: npc
-      source_entity: brandon
+      source_entity: theorist
       fallback_text: The man identified himself as Brandon Corfman, Michelle's contact.
       cue_text: The man watching Kristin waits near the service path.
       costs:
-        trust_brandon: retract
+        trust_theorist: retract
   missing_may_be_alive:
     purpose: Kristin has credible reason to believe at least some missing people are alive.
     delivery:
       source_kind: message
-      source_entity: brandon
+      source_entity: theorist
       fallback_text: Brandon claims that the missing are still alive, though he refuses to explain how he knows. His warning gives Kristin reason to believe the disappeared people are captives rather than casualties.
-  brandon_retains_system_access:
+  theorist_retains_system_access:
     purpose: Kristin has observed Brandon using retained Continuity-system access.
   pursuit_closing_in:
     purpose: The pursuit team is visibly closing in on Kristin and Brandon in the park.
@@ -238,7 +171,7 @@ facts:
     purpose: Kristin and Brandon have survived or otherwise resolved the park pursuit and can depart together.
     delivery:
       source_kind: observation
-      source_entity: kristin
+      source_entity: player
       fallback_text: Kristin and Brandon escaped through the storm-drain system, and Brandon unlocked the secured service gate. The park pursuit ended behind them when the tactical team lost their trail.
       cue_text: A tactical team is closing across the damaged park.
   park_left_behind_read:
@@ -249,7 +182,7 @@ facts:
     purpose: Kristin has read the emergency-water label on the picnic thermos.
   transport_route_departure_ready:
     purpose: Kristin and Brandon have the transport lead, have resolved the park pursuit, have identified Brandon's connection to it, and can proceed to the industrial destination.
-  trust_brandon:
+  trust_theorist:
     purpose: Kristin's trust in Brandon is a durable relationship state across his warning, betrayal, and confession.
   park_lockdown_spreading:
     purpose: Emergency teams are closing the park's paths and service exits around Kristin and Brandon.
@@ -293,16 +226,16 @@ placements:
   number_sequence:
     parent: park_bench
     under: true
-  michelle_photograph:
+  friend_photograph:
     parent: park_bench
     under: true
-  kristin_truck:
+  player_truck:
     parent: los_angeles_park
-  brandon:
+  theorist:
     parent: los_angeles_park
     text: watching Kristin in the park
   truck_center_console:
-    parent: kristin_truck
+    parent: player_truck
 beats:
 - id: pursuit_1b
   at_turn: 4
@@ -310,7 +243,7 @@ beats:
     pursuit_closing_in: true
   say:
   - when:
-      kristin_marked_by_patrol: true
+      player_marked_by_patrol: true
     text: The pursuers already have a description of Kristin. They are closing in through the park.
     verbatim: false
   - text: The pursuers are closing in through the park. The pursuit is not over.
@@ -335,30 +268,20 @@ reveals:
     available_while:
       bench_clues_recovered: false
     boundaries:
-    - brandon_history
+    - theorist_history
     - janus_selection_system
     - janus_phase_two
   from_outline:
   - 1B.1
   notes:
     available_when: '- Kristin has not recovered the clues under the park bench.'
-    participants: '- Kristin Schweitzer
-
-      - Park bench
-
-      - Transit token
-
-      - Handwritten number sequence
-
-      - Michelle''s photograph'
+    participants: "- Kristin Schweitzer\n- Park bench\n- Transit token\n- Handwritten number sequence\n- Michelle's photograph"
     dramatic_purpose: '- Reward an underside search with the clues Michelle left for Kristin.'
     possible_realizations: '- Kristin searches beneath the bench, retrieves all three clues, and keeps them with her.'
     effects: '- Sets `bench_clues_recovered`.'
     completion: '- Kristin has recovered the three clues.'
     abort: '- Kristin leaves scene 1B.'
-    protected_boundary: '- Finding the clues does not identify the route or the photographed man.
-
-      - It does not identify Brandon, establish trust, or reveal the fate of the missing.'
+    protected_boundary: "- Finding the clues does not identify the route or the photographed man.\n- It does not identify Brandon, establish trust, or reveal the fate of the missing."
   variants:
     r1:
       realization_id: SL-1B-D-R1
@@ -371,11 +294,11 @@ reveals:
       claim_id: k_sl_1b_d_r1
       says: Kristin finds Michelle's transit token, handwritten number sequence and photograph under the park bench and keeps them with her.
       entities:
-      - kristin
+      - player
       - park_bench
       - transit_card
       - number_sequence
-      - michelle_photograph
+      - friend_photograph
       reach:
       - park_bench
       relevance:
@@ -402,37 +325,17 @@ reveals:
     available_while:
       bench_clues_recovered: true
     boundaries:
-    - brandon_history
+    - theorist_history
     - janus_selection_system
     - janus_phase_two
   from_outline:
   - 1B.1
   notes:
     available_when: '- Kristin has recovered the three clues beneath the park bench.'
-    participants: '- Kristin Schweitzer
-
-      - Dr. Michelle McGehee through the dead drop
-
-      - Transit token
-
-      - Handwritten number sequence
-
-      - Photograph of Michelle with Brandon'
-    dramatic_purpose: '- Let the player decide which clue feels most important while all clues still point toward the authored transport/test history.
-
-      - Build a quality-based investigative texture rather than a single “correct” inspection.'
-    possible_realizations: '- The dates lead Kristin to suspect earlier tests.
-
-      - The photograph makes the unknown man personally important.
-
-      - The transit token and handwritten sequence can be correlated into routing information that points toward a freight/industrial destination, rather than merely suggesting physical infrastructure.
-
-      - The number sequence remains unresolved context for later interpretation.'
-    effects: '- May reveal evidence of earlier secret tests.
-
-      - May set `brandon_face_known`.
-
-      - May make the transport route more compelling to investigate.'
+    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee through the dead drop\n- Transit token\n- Handwritten number sequence\n- Photograph of Michelle with Brandon"
+    dramatic_purpose: "- Let the player decide which clue feels most important while all clues still point toward the authored transport/test history.\n- Build a quality-based investigative texture rather than a single “correct” inspection."
+    possible_realizations: "- The dates lead Kristin to suspect earlier tests.\n- The photograph makes the unknown man personally important.\n- The transit token and handwritten sequence can be correlated into routing information that points toward a freight/industrial destination, rather than merely suggesting physical infrastructure.\n- The number sequence remains unresolved context for later interpretation."
+    effects: "- May reveal evidence of earlier secret tests.\n- May set `theorist_face_known`.\n- May make the transport route more compelling to investigate."
     completion: '- Kristin has identified the transport route or recognized the man in the photograph.'
     abort: '- The park situation is overtaken by the pursuit/ambush.'
     protected_boundary: '- Brandon is not yet established as trustworthy or as a JANUS developer.'
@@ -467,12 +370,12 @@ reveals:
       realization_id: SL-1B-A-R2
       intent: Identify the photographed stranger as a live lead while preserving uncertainty about his allegiance.
       commits:
-        brandon_face_known: true
+        theorist_face_known: true
       helps_exit: []
       claim_id: k_sl_1b_a_r2
       says: The photograph recovered from Michelle’s dead drop gives Kristin the face of the man who has been following her.
       entities:
-      - michelle_photograph
+      - friend_photograph
       reach: []
       relevance:
         entity_ids: []
@@ -499,23 +402,17 @@ reveals:
     available_while:
       bench_clues_recovered: false
     boundaries:
-    - brandon_history
+    - theorist_history
     - janus_selection_system
     - janus_phase_two
   from_outline:
   - 1B.1
   notes:
     available_when: '- Kristin has not recovered the clues under the park bench.'
-    participants: '- Kristin Schweitzer
-
-      - Park bench'
-    dramatic_purpose: '- Give a plain look at the bench a short authored reply.
-
-      - Point Kristin toward the space beneath the bench without recovering the clues.'
+    participants: "- Kristin Schweitzer\n- Park bench"
+    dramatic_purpose: "- Give a plain look at the bench a short authored reply.\n- Point Kristin toward the space beneath the bench without recovering the clues."
     possible_realizations: '- Kristin looks the bench over and notices the shadowed space beneath it.'
-    effects: '- Sets `bench_underside_pointed_out`.
-
-      - Does not recover the clues.'
+    effects: "- Sets `bench_underside_pointed_out`.\n- Does not recover the clues."
     completion: '- Kristin has been pointed toward the space beneath the park bench.'
     abort: '- Kristin leaves scene 1B.'
     protected_boundary: '- Does not name or reveal what is beneath the bench, and does not identify Brandon, trust, or the fate of the missing.'
@@ -532,13 +429,13 @@ reveals:
       claim_id: k_sl_1b_e_r1
       says: Kristin looks over the park bench and is pointed toward the shadowed space beneath it.
       entities:
-      - kristin
+      - player
       - park_bench
       reach:
       - park_bench
       relevance:
         entity_ids:
-        - kristin
+        - player
         - park_bench
         priority: 0
       audience:
@@ -562,52 +459,28 @@ reveals:
       latest_turn: 7
     available_while: {}
     boundaries:
-    - brandon_history
+    - theorist_history
     - janus_selection_system
     - janus_phase_two
   from_outline:
   - 1B.2
   - 1B.3
   notes:
-    available_when: '- Brandon is following or has just contacted Kristin.
-
-      - Kristin has not yet reached a stable judgment about Brandon.'
-    participants: '- Kristin Schweitzer, former assessment lead for the U.S. Army with Army intelligence, infrastructure, and operations experience
-
-      - Brandon Corfman
-
-      - Photograph from the dead drop'
-    dramatic_purpose: '- Create an early trust problem without forcing the player to accept Brandon immediately.
-
-      - Give Brandon a reason to earn provisional credibility through behavior and limited disclosure.'
-    possible_realizations: '- Kristin confronts Brandon with the photograph.
-
-      - Kristin tries to evade him and sees Brandon intervene against the patrol.
-
-      - Kristin questions how Brandon knows the missing are alive.
-
-      - Brandon refuses full disclosure, preserving suspicion.'
-    effects: '- May change `trust_brandon` within an early bounded range.
-
-      - May set `brandon_identified`.
-
-      - May set `missing_may_be_alive`.
-
-      - May set `transport_route_identified` when Brandon can credibly connect Michelle’s transit clue to the removal operation.
-
-      - May leave Brandon suspicious even as trust increases.'
+    available_when: "- Brandon is following or has just contacted Kristin.\n- Kristin has not yet reached a stable judgment about Brandon."
+    participants: "- Kristin Schweitzer, former assessment lead for the U.S. Army with Army intelligence, infrastructure, and operations experience\n- Brandon Corfman\n- Photograph from the dead drop"
+    dramatic_purpose: "- Create an early trust problem without forcing the player to accept Brandon immediately.\n- Give Brandon a reason to earn provisional credibility through behavior and limited disclosure."
+    possible_realizations: "- Kristin confronts Brandon with the photograph.\n- Kristin tries to evade him and sees Brandon intervene against the patrol.\n- Kristin questions how Brandon knows the missing are alive.\n- Brandon refuses full disclosure, preserving suspicion."
+    effects: "- May change `trust_theorist` within an early bounded range.\n- May set `theorist_identified`.\n- May set `missing_may_be_alive`.\n- May set `transport_route_identified` when Brandon can credibly connect Michelle’s transit clue to the removal operation.\n- May leave Brandon suspicious even as trust increases."
     completion: '- Kristin has enough reason to continue with Brandon, even if he remains distrustful.'
-    abort: '- Brandon becomes unavailable through a validated destructive branch.
-
-      - The park escape forces immediate movement into the next situation.'
+    abort: "- Brandon becomes unavailable through a validated destructive branch.\n- The park escape forces immediate movement into the next situation."
     protected_boundary: '- Brandon may admit prior Continuity Initiative work, but not yet the full JANUS-development history.'
   variants:
     r1:
       realization_id: SL-1B-B-R1
       intent: Brandon intervenes against the patrol, identifies himself as Michelle’s contact, and credibly connects her transit clue to a route used by the removal operation without revealing the facility itself.
       commits:
-        trust_brandon: true
-        brandon_identified: true
+        trust_theorist: true
+        theorist_identified: true
         missing_may_be_alive: true
         transport_route_identified: true
       helps_exit:
@@ -636,7 +509,7 @@ reveals:
       realization_id: SL-1B-B-R2
       intent: Kristin questions the man about Michelle; Brandon admits he knew her and that the missing may still be alive, but withholds the protected JANUS role.
       commits:
-        brandon_identified: true
+        theorist_identified: true
         missing_may_be_alive: true
       helps_exit: []
       from_outline:
@@ -667,44 +540,20 @@ reveals:
       target_turn: 10
       latest_turn: 11
     available_while:
-      brandon_identified: true
+      theorist_identified: true
       missing_may_be_alive: true
     boundaries:
-    - brandon_history
+    - theorist_history
     - janus_selection_system
     - janus_phase_two
   from_outline:
   - 1B.4
   notes:
-    available_when: '- A tactical/emergency team has closed on Kristin and Brandon.
-
-      - The secured maintenance route is relevant.
-
-      - Brandon remains capable of helping.'
-    participants: '- Kristin Schweitzer
-
-      - Brandon Corfman
-
-      - Tactical/emergency patrol
-
-      - Secured service gate'
-    dramatic_purpose: '- Turn escape pressure into character evidence.
-
-      - Let Brandon solve an immediate problem in a way that creates a larger trust problem.'
-    possible_realizations: '- Brandon opens a secured service gate without looking at its keypad.
-
-      - Kristin notices how practiced Brandon is with the system.
-
-      - Brandon minimizes the significance of his access.
-
-      - The escape succeeds but the player can press him afterward.'
-    effects: '- May increase immediate danger.
-
-      - May leave Brandon more suspicious.
-
-      - May set `brandon_retains_system_access`.
-
-      - May establish `transport_route_identified` when Brandon’s retained access and the escape route make the physical removal route followable.'
+    available_when: "- A tactical/emergency team has closed on Kristin and Brandon.\n- The secured maintenance route is relevant.\n- Brandon remains capable of helping."
+    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Tactical/emergency patrol\n- Secured service gate"
+    dramatic_purpose: "- Turn escape pressure into character evidence.\n- Let Brandon solve an immediate problem in a way that creates a larger trust problem."
+    possible_realizations: "- Brandon opens a secured service gate without looking at its keypad.\n- Kristin notices how practiced Brandon is with the system.\n- Brandon minimizes the significance of his access.\n- The escape succeeds but the player can press him afterward."
+    effects: "- May increase immediate danger.\n- May leave Brandon more suspicious.\n- May set `theorist_retains_system_access`.\n- May establish `transport_route_identified` when Brandon’s retained access and the escape route make the physical removal route followable."
     completion: '- Kristin and Brandon escape the immediate park pursuit.'
     abort: '- The maintenance route is no longer relevant or the scene has advanced.'
     protected_boundary: '- The access proves deeper involvement, not the exact nature of Brandon’s guilt.'
@@ -713,7 +562,7 @@ reveals:
       realization_id: SL-1B-C-R1
       intent: Brandon opens a secured service gate without looking at its keypad; the storm-drain grate lifts without a sound, its latch freshly oiled.
       commits:
-        brandon_retains_system_access: true
+        theorist_retains_system_access: true
         transport_route_identified: true
         park_pursuit_resolved: true
       helps_exit:
@@ -732,7 +581,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
-        brandon_identified: true
+        theorist_identified: true
         missing_may_be_alive: true
       text: As patrols close in, Brandon opens a secured service gate without looking at its keypad. The storm-drain grate lifts without a sound, its latch freshly oiled. He leads Kristin through it.
       earn_when: follows Brandon, flees or escapes through the service gate, opens or unlocks the gate, or goes into the storm drain or the tunnel
@@ -740,7 +589,7 @@ reveals:
       realization_id: SL-1B-C-R2
       intent: Kristin notices Brandon’s practiced system access during the maintenance-route escape and carries that unresolved suspicion forward while the transport route toward the freight terminal becomes clear.
       commits:
-        brandon_retains_system_access: true
+        theorist_retains_system_access: true
         transport_route_identified: true
         park_pursuit_resolved: true
       helps_exit: []
@@ -758,7 +607,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
-        brandon_identified: true
+        theorist_identified: true
         missing_may_be_alive: true
       text: Brandon enters a code no civilian should know, his fingers moving without a glance at the keypad. It gets them clear toward the freight route. Kristin trusts him less.
       earn_when: asks or tells Brandon to use the gate code or to open the gate
@@ -774,25 +623,19 @@ reveals:
     available_while: {}
     boundaries:
     - janus_selection_system
-    - brandon_history
+    - theorist_history
     - janus_phase_two
   from_outline:
   - 1B.1
   notes:
     available_when: '- No conditions.'
-    participants: '- Kristin Schweitzer
-
-      - Picnic blanket
-
-      - Bicycle
-
-      - Dog leash'
+    participants: "- Kristin Schweitzer\n- Picnic blanket\n- Bicycle\n- Dog leash"
     dramatic_purpose: '- Let Kristin read the abandoned park as a moment cut short.'
     possible_realizations: '- The park is abandoned: a bicycle and a picnic were left behind.'
     effects: '- Sets `park_left_behind_read`.'
     completion: '- Kristin has read the abandoned park as a moment cut short.'
     abort: '- Kristin leaves scene 1B.'
-    protected_boundary: '- Does not reveal JANUS, Brandon''s history, or JANUS Phase Two.'
+    protected_boundary: "- Does not reveal JANUS, Brandon's history, or JANUS Phase Two."
   variants:
     r1:
       realization_id: SL-1B-F-R1
@@ -805,7 +648,7 @@ reveals:
       claim_id: k_sl_1b_f_r1
       says: 'The park is abandoned: a bicycle and a picnic were left behind.'
       entities:
-      - kristin
+      - player
       - picnic_blanket
       - park_bicycle
       - dog_leash
@@ -837,26 +680,22 @@ reveals:
       target_turn: 4
       latest_turn: 8
     available_while:
-      brandon_identified: false
+      theorist_identified: false
     boundaries:
     - janus_selection_system
-    - brandon_history
+    - theorist_history
     - janus_phase_two
   from_outline:
   - 1B.2
   notes:
     available_when: '- Brandon has not yet been identified.'
-    participants: '- Kristin Schweitzer
-
-      - Brandon Corfman
-
-      - Park loudspeaker'
+    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Park loudspeaker"
     dramatic_purpose: '- Let Kristin notice that the stranger knows the looping emergency statement.'
-    possible_realizations: '- The stranger mouths the loudspeaker''s emergency statement along with it.'
+    possible_realizations: "- The stranger mouths the loudspeaker's emergency statement along with it."
     effects: '- Sets `stranger_knows_script`.'
     completion: '- Kristin has seen the stranger mouth the emergency statement ahead of the loudspeaker.'
     abort: '- Kristin leaves scene 1B.'
-    protected_boundary: '- Does not reveal JANUS, Brandon''s history, or JANUS Phase Two.'
+    protected_boundary: "- Does not reveal JANUS, Brandon's history, or JANUS Phase Two."
   variants:
     r1:
       realization_id: SL-1B-G-R1
@@ -869,16 +708,16 @@ reveals:
       claim_id: k_sl_1b_g_r1
       says: The stranger mouths the loudspeaker's emergency statement along with it.
       entities:
-      - kristin
+      - player
       - park_loudspeaker
-      - brandon
+      - theorist
       reach:
       - park_loudspeaker
-      - brandon
+      - theorist
       relevance:
         entity_ids:
         - park_loudspeaker
-        - brandon
+        - theorist
         priority: -1
       audience:
         kind: public
@@ -887,7 +726,7 @@ reveals:
       voiceable: false
       repeatable: false
       when:
-        brandon_identified: false
+        theorist_identified: false
       text: The loudspeaker on its pole starts the emergency statement again. The man by the service path mouths the words a half-beat ahead of it. When he sees Kristin watching, he stops.
       earn_when: listens to the loudspeaker or watches the stranger while the broadcast plays
 - id: sl_1b_h
@@ -903,21 +742,19 @@ reveals:
       missing_may_be_alive: true
     boundaries:
     - janus_selection_system
-    - brandon_history
+    - theorist_history
     - janus_phase_two
   from_outline:
   - 1B.3
   notes:
     available_when: '- Kristin has credible reason to believe at least some missing people are alive.'
-    participants: '- Kristin Schweitzer
-
-      - Picnic thermos'
-    dramatic_purpose: '- Let Kristin connect the picnic''s emergency water to Brandon''s warning.'
+    participants: "- Kristin Schweitzer\n- Picnic thermos"
+    dramatic_purpose: "- Let Kristin connect the picnic's emergency water to Brandon's warning."
     possible_realizations: '- The thermos carries a county emergency-water label.'
     effects: '- Sets `emergency_water_label_read`.'
     completion: '- Kristin has read the emergency-water label on the picnic thermos.'
     abort: '- Kristin leaves scene 1B.'
-    protected_boundary: '- Does not reveal JANUS, Brandon''s history, or JANUS Phase Two.'
+    protected_boundary: "- Does not reveal JANUS, Brandon's history, or JANUS Phase Two."
   variants:
     r1:
       realization_id: SL-1B-H-R1
@@ -930,7 +767,7 @@ reveals:
       claim_id: k_sl_1b_h_r1
       says: The thermos carries a county emergency-water label.
       entities:
-      - kristin
+      - player
       - picnic_thermos
       reach:
       - picnic_thermos
@@ -954,7 +791,7 @@ bridge:
   when:
   - park_pursuit_resolved
   - transport_route_identified
-  - brandon_identified
+  - theorist_identified
   - missing_may_be_alive
   commits:
     transport_route_departure_ready: true
@@ -966,8 +803,8 @@ bridge:
     claim_id: k_bridge_1b_departure
     says: Kristin and Brandon can depart along the identified transport route.
     entities:
-    - kristin
-    - brandon
+    - player
+    - theorist
     - transit_card
     reach: []
     relevance:
@@ -991,7 +828,7 @@ exit:
   needs:
   - item: transit_card
     relation: exists
-  - item: brandon
+  - item: theorist
     relation: exists
   bridge: The park pursuit is behind them. Kristin and Brandon head for the freight terminal along the transport route.
 order:
@@ -1007,7 +844,7 @@ order:
   deliveries:
   - park_pursuit_resolved
   - transport_route_identified
-  - brandon_identified
+  - theorist_identified
   - missing_may_be_alive
 wants:
-  brandon: To find out whether Kristin can be trusted, and to keep them both out of the patrols' sight.
+  theorist: To find out whether Kristin can be trusted, and to keep them both out of the patrols' sight.

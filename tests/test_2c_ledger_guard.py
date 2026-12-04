@@ -50,8 +50,8 @@ def _true_facts(state: RuntimeState) -> set[str]:
 @pytest.mark.parametrize(
     ("selection", "expected_fact", "unexpected_fact"),
     [
-        ("k_sl_2b_b_r5", "brandon_name_erased", "brandon_name_kept"),
-        ("k_sl_2b_b_r4", "brandon_name_kept", "brandon_name_erased"),
+        ("k_sl_2b_b_r5", "theorist_name_erased", "theorist_name_kept"),
+        ("k_sl_2b_b_r4", "theorist_name_kept", "theorist_name_erased"),
     ],
 )
 def test_2b_outcome_blocks_late_audit_recovery(selection: str, expected_fact: str, unexpected_fact: str) -> None:
@@ -98,8 +98,8 @@ def test_2b_outcome_blocks_late_audit_recovery(selection: str, expected_fact: st
     for item in prefix:
         if item == "k_sl_1a_b_r1":
             world = world_for(package, state.facts)
-            assert world.move("kristin_laptop", "truck_passenger_seat").ok
-            assert world.move("kristin", "truck_driver_seat").ok
+            assert world.move("player_laptop", "truck_passenger_seat").ok
+            assert world.move("player", "truck_driver_seat").ok
         _drive(engine, provider, item)
 
     assert state.current_scene_id == "2B"
@@ -121,7 +121,7 @@ def test_loader_documents_unproducible_positive_ledger_gate(tmp_path: Path) -> N
     sibling = copy.deepcopy(reveal["variants"]["r1"])
     sibling["realization_id"] = "SL-2C-C-R2"
     sibling["claim_id"] = "k_sl_2c_c_r2"
-    sibling["when"] = {**sibling["when"], "brandon_name_erased": True}
+    sibling["when"] = {**sibling["when"], "theorist_name_erased": True}
     reveal["variants"]["r2"] = sibling
     scene_source.write_text(yaml.safe_dump(scene, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
@@ -133,7 +133,7 @@ def test_loader_documents_unproducible_positive_ledger_gate(tmp_path: Path) -> N
     with pytest.raises(
         SourceError,
         match=re.escape(
-            "scene 2C reveal 'k_sl_2c_c_r2' requires 'brandon_name_erased', which scene entry does not guarantee "
+            "scene 2C reveal 'k_sl_2c_c_r2' requires 'theorist_name_erased', which scene entry does not guarantee "
             "and the scene cannot produce"
         ),
     ):

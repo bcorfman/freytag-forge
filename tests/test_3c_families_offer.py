@@ -18,7 +18,7 @@ COMMAND = "Answer the families with news of the captives."
 D2 = "k_sl_3c_d_r2"
 D1 = "k_sl_3c_d_r1"
 C_FACTS = ("k_sl_3c_c_r1", "k_sl_3c_c_r2")
-ENTRY_FACTS = ("broadcast_started", "brandon_confession_available", "detention_locations_secured")
+ENTRY_FACTS = ("broadcast_started", "theorist_confession_available", "detention_locations_secured")
 _COMPILED_COPIES: list[tempfile.TemporaryDirectory[str]] = []
 
 
