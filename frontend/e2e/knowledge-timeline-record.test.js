@@ -6,10 +6,11 @@ import {
   isFixedRefusalLine,
   recordTurnOutcome,
 } from "./knowledge-timeline-record.js";
+import { storyText } from "./story-view.js";
 
 test("records a committed redacted audit without segment text", () => {
   const record = recordTurnOutcome({
-    input: "Search the drawer for Michelle's research.",
+    input: storyText("Search the drawer for $friend.first's research."),
     status: 200,
     headers: {},
     body: {
@@ -54,7 +55,7 @@ test("recognizes only the fixed refusal lines", () => {
 });
 
 test("records diagnostic-off responses with empty and null audit values", () => {
-  const record = recordTurnOutcome({ input: "Examine Michelle's phone.", status: 200, headers: {}, body: {}, version: {} });
+  const record = recordTurnOutcome({ input: storyText("Examine $friend.first's phone."), status: 200, headers: {}, body: {}, version: {} });
   assert.deepEqual(record.context_candidate_ids, []);
   assert.deepEqual(record.accepted_segments, []);
   assert.equal(record.rejection_code, null);

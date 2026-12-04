@@ -570,3 +570,9 @@ Under the rule the player would get the first draft, with no reward and no secon
 ### First names in the request (free, 2026-12-03)
 
 The owner: story text must say "Kristin", not first and last name. The draft engine now sends and writes people's everyday names (`World.everyday_name`); the three dry payload sets are re-frozen. 166 saved live lines replay the same with names normalized. Charles Jenkins keeps the full name: a "Charles" alias changed the 2C entry-snapshot walkthrough (the purge branch fell into its missed-window recovery), so that edit was dropped. Next: [the story text test](step4-story-text-prereg.md), awaiting the owner's yes.
+
+## Version C and a ceiling of 1,400 requests (owner, 2026-12-04)
+
+Asked: keep the first draft when a review that ran only for a reward claim refuses it (1); add version C of the story text test to the game (2); raise the Step 4 ceiling from 1,000 to 1,400 requests with the $1.60 limit unchanged (3). **Owner's word:** "Explain more about what you're asking with item 1. I agree to the other 2." So 2 and 3 are approved; 1 is open. Spent before: 843 requests, $0.79.
+
+**Owner, 2026-12-04, on item 1's example:** "The back door has been forced open already, so whether the deadbolt is locked or unlocked makes no difference to the door's state; the door could be opened or closed, but the deadbolt won't keep anyone from getting inside now." Checked: the request says `back door deadbolt ... State: locked` and says nothing about the door being forced. Claude withdrew item 1 (its evidence is the deadbolt line) and proposed moving the tracked state from the deadbolt to the broken door; waiting for the owner.

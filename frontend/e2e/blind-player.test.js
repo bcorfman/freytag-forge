@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { aggregate, aggregateByScene, analyseRun, askPlayer, artifactReport, bundlesCategory, collectBundles, collectPrompts, formatMarkdown, gameBreakPolicy, handleGameBreak, playerModel, playerPrompt, profileInfo, promptsCategory, sceneIdsForRun, turnLog, turnRecord, unseenTerms, validateCommand } from "./blind-player.js";
 import { resolveWarningIfPresent } from "./helpers.js";
+import { storyText } from "./story-view.js";
 
 const response = (command, usage) => ({ ok: true, status: 200, json: async () => ({ output_text: JSON.stringify({ command }), ...(usage === undefined ? {} : { usage }) }) });
 const fakeMap = { scenes: [{ scene_id: "SECRET", location: { name: "Vault" }, gates: [{ sources: [{ id: "SECRET_SOURCE", player_earned: true }] }] }] };
@@ -506,14 +507,14 @@ const reportScene = {
       reportAffordance("friend_drawer", ["drawer"]),
       reportAffordance("workstation_chair", ["chair"]),
       reportAffordance("friend_workstation", ["workstation"]),
-      reportAffordance("key_evidence", ["memory card"]),
+      reportAffordance("key_evidence", [storyText("$key_evidence.noun")]),
     ],
     sources: [{ id: "earned", player_earned: true }],
   }],
 };
 const reportTurns = ({ chairShown }) => [
-  { turn: 1, input: "Inspect the workstation.", text: `${chairShown ? "The chair is overturned beside the workstation. " : ""}The drawer is ajar. Kristin's laptop is in her truck.`, state: { scene_id: "1A" } },
-  { turn: 2, input: "Examine the papers in the drawer.", text: "The workstation holds a drawer. Kristin finds the memory card.", state: { scene_id: "1A" } },
+  { turn: 1, input: "Inspect the workstation.", text: `${chairShown ? "The chair is overturned beside the workstation. " : ""}${storyText("The drawer is ajar. $player.first's laptop is in her truck.")}`, state: { scene_id: "1A" } },
+  { turn: 2, input: "Examine the papers in the drawer.", text: storyText("The workstation holds a drawer. $player.first finds the $key_evidence.noun."), state: { scene_id: "1A" } },
   { turn: 8, input: "Take the package.", text: "The park bench leads to the next scene.", state: { scene_id: "1B" } },
 ];
 

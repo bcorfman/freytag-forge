@@ -6,7 +6,7 @@ import { loadAuthoringView } from "./story-view.js";
 
 test("loads and caches the live authoring view", () => {
   const view = loadAuthoringView();
-  assert.deepEqual(Object.keys(view).sort(), ["frames", "handoffs", "knowledge", "pacing", "routes"]);
+  assert.deepEqual(Object.keys(view).sort(), ["frames", "handoffs", "knowledge", "pacing", "routes", "variables"]);
   assert.strictEqual(loadAuthoringView(), view);
 });
 

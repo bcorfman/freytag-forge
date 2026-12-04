@@ -21,6 +21,7 @@ def _scene_prompts() -> list[str]:
     strings = list(re.finditer(r'"(?:\\.|[^"\\])*"', body))
     assert len(strings) == 5, f'Expected exactly five strings in "2B", found {len(strings)}.'
     remainder = re.sub(r'"(?:\\.|[^"\\])*"', "", body)
+    remainder = re.sub(r"storyText\(", "", remainder).replace(")", "")
     assert not remainder.strip(" \t\r\n,"), 'The "2B" array contains non-string content.'
     return [json.loads(string.group(0)) for string in strings]
 
