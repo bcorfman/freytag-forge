@@ -9,6 +9,7 @@ import pytest
 
 from bench.affordance_map import _gate_metadata, build_affordance_map, check_affordance_map
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 CONTINUITY = Path("data/stories/continuity-initiative")
 LIGHTHOUSE = Path("tests/fixtures/stories/lighthouse-keeper")
@@ -237,9 +238,9 @@ def test_affordances_and_scene_location_include_aliases():
     assert amap["protagonist_id"] == package.protagonist_id
     assert scene["location"] == {
         "id": "friend_home",
-        "name": "Michelle's house",
+        "name": sw("$friend.first's house"),
         "aliases": [
-            "Michelle's home",
+            sw("$friend.first's home"),
             "the house",
             "inside",
             "indoors",

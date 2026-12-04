@@ -5,6 +5,7 @@ from pathlib import Path
 
 from storygame.runtime.draft_wire import request_data
 from storygame.runtime.step4_cues import run_dry
+from tests.story_words import sw_frozen, sw_frozen_data
 
 ROOT = Path(__file__).parents[1]
 CASES_ROOT = ROOT / ".plans/new-game-plan/step4-run"
@@ -24,7 +25,7 @@ def _detour_group(expect_lines: list[str] | None = None) -> dict:
         "scene": "1A",
         "facts": [{"predicate": "off_route", "subject": "story", "value": "true"}],
         "prelude": [],
-        "detour": {"thing": "mug of tea", "to": "Kristin", "at_risk": "reading glasses"},
+        "detour": {"thing": "mug of tea", "to": sw_frozen("$player.first"), "at_risk": "reading glasses"},
         "expect_lines": expect_lines
         or [
             "one new aim that can be done here in a few turns.",
@@ -84,8 +85,13 @@ def test_payloads_are_byte_deterministic(tmp_path: Path) -> None:
 
 
 def test_frozen_m6_and_m7_reach_every_line(tmp_path: Path) -> None:
-    m6 = run_dry(CASES_ROOT / "cases-m6.json", tmp_path / "m6")
-    m7 = run_dry(CASES_ROOT / "cases-m7.json", tmp_path / "m7")
+    paths = []
+    for name in ("cases-m6.json", "cases-m7.json"):
+        path = tmp_path / name
+        path.write_text(json.dumps(sw_frozen_data(json.loads((CASES_ROOT / name).read_text()))), encoding="utf-8")
+        paths.append(path)
+    m6 = run_dry(paths[0], tmp_path / "m6")
+    m7 = run_dry(paths[1], tmp_path / "m7")
     assert m6 == {"lines": 45, "requests": 45, "missing_line": [], "setup_failures": []}
     assert m7 == {"lines": 18, "requests": 18, "missing_line": [], "setup_failures": []}
 

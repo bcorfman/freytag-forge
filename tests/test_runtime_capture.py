@@ -15,6 +15,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import create_demo_app
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -73,13 +74,13 @@ def test_pickup_reaches_next_prompt(monkeypatch: pytest.MonkeyPatch) -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     provider = _provider(
         state,
-        {"refers": ["Michelle's phone"], "same_as": {}},
+        {"refers": [sw("$friend.first's phone")], "same_as": {}},
         {
-            **_turn("Kristin picks up Michelle's phone."),
-            "item_facts": {"Michelle's phone": {"held_by": "Kristin"}},
+            **_turn(sw("$player.first picks up $friend.first's phone.")),
+            "item_facts": {sw("$friend.first's phone"): {"held_by": sw("$player.first")}},
         },
-        {"refers": ["Michelle's phone"], "same_as": {}},
-        _turn("Kristin checks her pocket."),
+        {"refers": [sw("$friend.first's phone")], "same_as": {}},
+        _turn(sw("$player.first checks her pocket.")),
     )
 
     def ask(_state, questions):
@@ -89,13 +90,13 @@ def test_pickup_reaches_next_prompt(monkeypatch: pytest.MonkeyPatch) -> None:
 
     engine = RuntimeEngine(state, provider, capture=WorldCapture(provider, ask))
 
-    engine.turn("Pick up Michelle's phone.")
+    engine.turn(sw("Pick up $friend.first's phone."))
     assert provider.pickup_ids == frozenset({"friend_phone"})
-    engine.turn("Check that I still have Michelle's phone.")
+    engine.turn(sw("Check that I still have $friend.first's phone."))
     assert provider.pickup_ids == frozenset()
 
-    assert "Michelle's phone" in provider._things_block(narration=True)
-    assert "Held by: Kristin" in provider._things_block(narration=True)
+    assert sw("$friend.first's phone") in provider._things_block(narration=True)
+    assert sw("Held by: $player.first") in provider._things_block(narration=True)
 
 
 def test_after_commit_records_facts_after(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -103,14 +104,17 @@ def test_after_commit_records_facts_after(monkeypatch: pytest.MonkeyPatch) -> No
     state = RuntimeState.bootstrap(PACKAGE)
     provider = _provider(
         state,
-        {"refers": ["Michelle's phone"], "same_as": {}},
-        {**_turn("Kristin finds Michelle's phone."), "item_facts": {"Michelle's phone": {"place": "kitchen"}}},
+        {"refers": [sw("$friend.first's phone")], "same_as": {}},
+        {
+            **_turn(sw("$player.first finds $friend.first's phone.")),
+            "item_facts": {sw("$friend.first's phone"): {"place": "kitchen"}},
+        },
     )
     capture = _capture(state, provider)
 
-    RuntimeEngine(state, provider, capture=capture).turn("Inspect Michelle's phone.")
+    RuntimeEngine(state, provider, capture=capture).turn(sw("Inspect $friend.first's phone."))
 
-    assert capture.last_after["facts_after"]["Michelle's phone"]["place"] == "Michelle's kitchen"
+    assert capture.last_after["facts_after"][sw("$friend.first's phone")]["place"] == sw("$friend.first's kitchen")
 
 
 def test_rejected_turn_changes_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -122,7 +126,7 @@ def test_rejected_turn_changes_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
     before = state.snapshot()
     capture_provider = _provider(
         state,
-        {"refers": ["Kristin's laptop"], "same_as": {}},
+        {"refers": [sw("$player.first's laptop")], "same_as": {}},
     )
     engine = RuntimeEngine(state, lambda _command: {"not": "a valid turn"}, capture=_capture(state, capture_provider))
 
@@ -139,14 +143,14 @@ def test_malformed_item_facts_are_recorded(monkeypatch: pytest.MonkeyPatch) -> N
     state = RuntimeState.bootstrap(PACKAGE)
     provider = _provider(
         state,
-        {"refers": ["Michelle's phone"], "same_as": {}},
-        {**_turn(), "item_facts": {"Michelle's phone": {"place": {"bad": True}}}},
+        {"refers": [sw("$friend.first's phone")], "same_as": {}},
+        {**_turn(), "item_facts": {sw("$friend.first's phone"): {"place": {"bad": True}}}},
     )
     before = state.facts.clone()
-    RuntimeEngine(state, provider, capture=_capture(state, provider)).turn("Inspect Michelle's phone.")
+    RuntimeEngine(state, provider, capture=_capture(state, provider)).turn(sw("Inspect $friend.first's phone."))
 
     assert world_for(PACKAGE, state.facts).parent("player") == world_for(PACKAGE, before).parent("player")
-    assert any("Michelle's phone" in issue for issue in state.last_turn_delivery.capture_issues)
+    assert any(sw("$friend.first's phone") in issue for issue in state.last_turn_delivery.capture_issues)
 
 
 def test_game_break_proceed_applies_capture(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -154,14 +158,17 @@ def test_game_break_proceed_applies_capture(monkeypatch: pytest.MonkeyPatch) -> 
     state = RuntimeState.bootstrap(PACKAGE)
     provider = _provider(
         state,
-        {"refers": ["Michelle's phone"], "same_as": {}},
-        {**_turn("Kristin picks up Michelle's phone."), "item_facts": {"Michelle's phone": {"held_by": "Kristin"}}},
+        {"refers": [sw("$friend.first's phone")], "same_as": {}},
+        {
+            **_turn(sw("$player.first picks up $friend.first's phone.")),
+            "item_facts": {sw("$friend.first's phone"): {"held_by": sw("$player.first")}},
+        },
     )
     capture = _capture(state, provider)
     engine = RuntimeEngine(state, provider, capture=capture)
     monkeypatch.setattr(engine.validator, "validate", lambda *_args: ("theorist",))
 
-    proposal = engine.turn("Pick up Michelle's phone.")
+    proposal = engine.turn(sw("Pick up $friend.first's phone."))
     assert proposal.game_break is not None
     assert state.pending_capture is not None
 
@@ -179,12 +186,12 @@ def test_captured_unavailable_pole_raises_game_break(monkeypatch: pytest.MonkeyP
     state = _state_1b()
     provider = _provider(
         state,
-        {"refers": ["Transit token"], "same_as": {}},
-        {**_turn(), "item_facts": {"Transit token": {"state": "destroyed"}}},
+        {"refers": [sw("$route_clue.noun.cap")], "same_as": {}},
+        {**_turn(), "item_facts": {sw("$route_clue.noun.cap"): {"state": "destroyed"}}},
     )
     engine = RuntimeEngine(state, provider, capture=_capture(state, provider))
 
-    proposal = engine.turn("Inspect the transit token.")
+    proposal = engine.turn(sw("Inspect the $route_clue.noun."))
 
     assert proposal.game_break is not None
     assert "route_clue" in proposal.game_break.affected_ids
@@ -197,8 +204,8 @@ def test_captured_npc_unavailable_pole_raises_game_break(monkeypatch: pytest.Mon
     state = _state_1b()
     provider = _provider(
         state,
-        {"refers": ["the man watching Kristin"], "same_as": {}},
-        {**_turn(), "item_facts": {"the man watching Kristin": {"state": "unconscious"}}},
+        {"refers": [sw("the man watching $player.first")], "same_as": {}},
+        {**_turn(), "item_facts": {sw("the man watching $player.first"): {"state": "unconscious"}}},
     )
     engine = RuntimeEngine(state, provider, capture=_capture(state, provider))
 
@@ -214,8 +221,8 @@ def test_captured_npc_conscious_state_raises_nothing(monkeypatch: pytest.MonkeyP
     state = _state_1b()
     provider = _provider(
         state,
-        {"refers": ["the man watching Kristin"], "same_as": {}},
-        {**_turn(), "item_facts": {"the man watching Kristin": {"state": "conscious"}}},
+        {"refers": [sw("the man watching $player.first")], "same_as": {}},
+        {**_turn(), "item_facts": {sw("the man watching $player.first"): {"state": "conscious"}}},
     )
     engine = RuntimeEngine(state, provider, capture=_capture(state, provider))
 
@@ -230,12 +237,12 @@ def test_list_state_sets_pole(monkeypatch: pytest.MonkeyPatch) -> None:
     state = _state_1b()
     provider = _provider(
         state,
-        {"refers": ["Transit token"], "same_as": {}},
-        {**_turn(), "item_facts": {"Transit token": {"state": ["broken"]}}},
+        {"refers": [sw("$route_clue.noun.cap")], "same_as": {}},
+        {**_turn(), "item_facts": {sw("$route_clue.noun.cap"): {"state": ["broken"]}}},
     )
     engine = RuntimeEngine(state, provider, capture=_capture(state, provider))
 
-    engine.turn("Inspect the transit token.")
+    engine.turn(sw("Inspect the $route_clue.noun."))
     engine.resolve_break("proceed")
 
     assert world_for(PACKAGE, state.facts).axis_values("route_clue")["intact"] == "destroyed"
@@ -246,12 +253,12 @@ def test_list_state_unmatched_becomes_condition(monkeypatch: pytest.MonkeyPatch)
     state = _state_1b()
     provider = _provider(
         state,
-        {"refers": ["Transit token"], "same_as": {}},
-        {**_turn(), "item_facts": {"Transit token": {"state": ["broken into two pieces"]}}},
+        {"refers": [sw("$route_clue.noun.cap")], "same_as": {}},
+        {**_turn(), "item_facts": {sw("$route_clue.noun.cap"): {"state": ["broken into two pieces"]}}},
     )
     engine = RuntimeEngine(state, provider, capture=_capture(state, provider))
 
-    proposal = engine.turn("Inspect the transit token.")
+    proposal = engine.turn(sw("Inspect the $route_clue.noun."))
 
     assert proposal.game_break is None
     world = world_for(PACKAGE, state.facts)
@@ -264,12 +271,12 @@ def test_captured_unavailable_pole_proceed_commits(monkeypatch: pytest.MonkeyPat
     state = _state_1b()
     provider = _provider(
         state,
-        {"refers": ["Transit token"], "same_as": {}},
-        {**_turn(), "item_facts": {"Transit token": {"state": "destroyed"}}},
+        {"refers": [sw("$route_clue.noun.cap")], "same_as": {}},
+        {**_turn(), "item_facts": {sw("$route_clue.noun.cap"): {"state": "destroyed"}}},
     )
     engine = RuntimeEngine(state, provider, capture=_capture(state, provider))
 
-    engine.turn("Inspect the transit token.")
+    engine.turn(sw("Inspect the $route_clue.noun."))
     engine.resolve_break("proceed")
 
     assert world_for(PACKAGE, state.facts).axis_values("route_clue")["intact"] == "destroyed"
@@ -281,12 +288,12 @@ def test_captured_non_dependency_axis_raises_nothing(monkeypatch: pytest.MonkeyP
     state = _state_1b()
     provider = _provider(
         state,
-        {"refers": ["Transit token"], "same_as": {}},
-        {**_turn(), "item_facts": {"Transit token": {"state": "intact"}}},
+        {"refers": [sw("$route_clue.noun.cap")], "same_as": {}},
+        {**_turn(), "item_facts": {sw("$route_clue.noun.cap"): {"state": "intact"}}},
     )
     engine = RuntimeEngine(state, provider, capture=_capture(state, provider))
 
-    proposal = engine.turn("Inspect the transit token.")
+    proposal = engine.turn(sw("Inspect the $route_clue.noun."))
 
     assert proposal.game_break is None
     assert state.pending_break is None
@@ -310,14 +317,14 @@ def test_game_break_return_discards_capture(monkeypatch: pytest.MonkeyPatch) -> 
     state = RuntimeState.bootstrap(PACKAGE)
     provider = _provider(
         state,
-        {"refers": ["Michelle's phone"], "same_as": {}},
-        {**_turn(), "item_facts": {"Michelle's phone": {"held_by": "Kristin"}}},
+        {"refers": [sw("$friend.first's phone")], "same_as": {}},
+        {**_turn(), "item_facts": {sw("$friend.first's phone"): {"held_by": sw("$player.first")}}},
     )
     engine = RuntimeEngine(state, provider, capture=_capture(state, provider))
     monkeypatch.setattr(engine.validator, "validate", lambda *_args: ("theorist",))
     before = state.facts.clone()
 
-    engine.turn("Pick up Michelle's phone.")
+    engine.turn(sw("Pick up $friend.first's phone."))
     monkeypatch.setenv("CLOUDFLARE_WORKER_URL", "https://example.invalid")
     resumed_provider = build_capture_provider(state)
     RuntimeEngine(state, lambda _command: _turn(), capture=_capture(state, resumed_provider)).resolve_break(
@@ -394,7 +401,11 @@ def test_web_capture_flag(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> No
 def test_provider_gets_typed_command_not_added_steps() -> None:
     class StepCapture:
         def before_turn(self, command: str) -> dict[str, object]:
-            return {"command": f"Kristin sat down. {command}", "steps": ["Kristin sat down."], "issues": []}
+            return {
+                "command": sw(f"$player.first sat down. {command}"),
+                "steps": [sw("$player.first sat down.")],
+                "issues": [],
+            }
 
         def after_commit(self, *_args: object, **_kwargs: object) -> dict[str, object]:
             return {"issues": [], "unplaced": [], "changed": []}
@@ -415,4 +426,4 @@ def test_provider_gets_typed_command_not_added_steps() -> None:
     RuntimeEngine(state, provider, capture=StepCapture()).turn("Read the files on my laptop.")
 
     assert received == ["Read the files on my laptop."]
-    assert state.last_turn_delivery.capture_steps == ("Kristin sat down.",)
+    assert state.last_turn_delivery.capture_steps == (sw("$player.first sat down."),)

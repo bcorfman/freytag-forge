@@ -8,6 +8,7 @@ from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 SCENES = ("1A", "1B", "1C", "2A", "2B", "2C", "3A", "3B", "3C")
@@ -44,4 +45,4 @@ def test_kristin_bio_names_no_goal() -> None:
 @pytest.mark.parametrize("scene_id", SCENES)
 def test_every_scene_prompt_carries_its_own_goal_for_kristin(scene_id: str) -> None:
     _, user = _prompt(PACKAGE, scene_id)
-    assert "What presses on Kristin now: " in user
+    assert sw("What presses on $player.first now: ") in user

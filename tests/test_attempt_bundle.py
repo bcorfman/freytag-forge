@@ -16,6 +16,7 @@ from storygame.runtime.validation import NARRATION_RETRY_MESSAGE, ProposalValida
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import ActivationRule, CanonicalRouteEvent, FactPredicate, RouteOperation
 from storygame.web_demo import create_demo_app
+from tests.story_words import sw_frozen
 from tests.test_design_review_fixtures import _assert_story_facts, _scene_state
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -142,7 +143,7 @@ def test_accepted_and_rejected_attempts_are_recorded_and_rejection_restores_stat
 
     before = state.snapshot()
     engine.provider = _provider(
-        "Rebecca is in the room.",
+        sw_frozen("$executive.first is in the room."),
         {"outcome": "no_eligible_action", "universe_size": 2, "shortlist_size": 0},
     )
     with pytest.raises(ProposalValidationError) as caught:
@@ -383,7 +384,7 @@ class _WebProvider:
         return {"segments": [{"kind": "narration", "text": "A quiet opening."}]}
 
     def __call__(self, _command: str):
-        return {"segments": [{"kind": "narration", "text": "Rebecca is in the room."}]}
+        return {"segments": [{"kind": "narration", "text": sw_frozen("$executive.first is in the room.")}]}
 
 
 @pytest.mark.parametrize("enabled", [False, True])
@@ -401,6 +402,10 @@ def test_web_rejection_exposes_bundle_only_with_prompt_gate(monkeypatch, tmp_pat
         )
     assert response.status_code == 409
     assert response.headers["X-Freytag-Rejection-Code"] == "narration_known_term_leak"
-    expected_detail = "narration mentions an unavailable entity 'rebecca'" if enabled else NARRATION_RETRY_MESSAGE
+    expected_detail = (
+        f"narration mentions an unavailable entity '{sw_frozen('$executive.first').casefold()}'"
+        if enabled
+        else NARRATION_RETRY_MESSAGE
+    )
     assert response.json()["detail"] == expected_detail
     assert ("attempt_bundle" in response.json()) is enabled

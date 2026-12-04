@@ -15,6 +15,7 @@ from storygame.story_package.loader import load_story_package
 from storygame.story_source.diagnostics import SourceError
 from storygame.story_source.lookup import story_text
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw
 
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(PACKAGE_ROOT)
@@ -58,7 +59,9 @@ def test_1c_realizations_are_exclusive_once_the_storylet_fires() -> None:
 
         engine = RuntimeEngine(state, provider)
         command = (
-            "Copy the prisoner numbers." if first.endswith("copy_numbers") else "Ask Brandon about the transfer route."
+            "Copy the prisoner numbers."
+            if first.endswith("copy_numbers")
+            else sw("Ask $theorist.first about the transfer route.")
         )
         engine.turn(command)
 
@@ -95,14 +98,16 @@ def test_1c_incident_outcome_bypasses_min_turns_floor() -> None:
     engine = RuntimeEngine(
         state,
         lambda _: _turn(
-            "Kristin copies the prisoner numbers and matches them to missing-person records.",
+            sw("$player.first copies the prisoner numbers and matches them to missing-person records."),
             "k_sl_1c_c_copy_numbers",
         ),
     )
     result = engine.turn("Copy the prisoner numbers.")
     assert state.current_scene_id == "2A"
     assert state.turn_index - state.scene_entered_at_turn == 0
-    assert result.segments[1].text == "Kristin and Brandon withdraw from the terminal to prepare a way inside."
+    assert result.segments[1].text == sw(
+        "$player.first and $theorist.first withdraw from the terminal to prepare a way inside."
+    )
 
 
 def test_loader_rejects_pacing_event_beyond_scene_min_turns(tmp_path: Path) -> None:
@@ -119,7 +124,7 @@ def test_rejected_turn_restores_security_pacing_then_accepted_turn_fires_it() ->
     before = state.snapshot()
 
     def rejected(_input: str) -> dict[str, object]:
-        return {"segments": [{"kind": "narration", "text": "Rebecca is in the room."}]}
+        return {"segments": [{"kind": "narration", "text": sw("$executive.first is in the room.")}]}
 
     with pytest.raises(ProposalValidationError):
         RuntimeEngine(state, rejected).turn("Wait and watch the terminal.")
@@ -132,9 +137,9 @@ def test_rejected_turn_restores_security_pacing_then_accepted_turn_fires_it() ->
     assert Fact(predicate="transfer_window_missed", subject="story", value="true") in state.facts.asserted
     assert state.last_turn_delivery.complication_text == (
         re.split(r"(?<=[.!?])\s+", story_text("beat:transfer_window_1c.say[0].text"))[0]
-        + ' Brandon says, "That chance is gone. '
-        "We can still try the service entrance. Follow me through it if you want to try. "
-        'We will have to risk the sweep."'
+        + sw(' $theorist.first says, "That chance is gone. ')
+        + "We can still try the service entrance. Follow me through it if you want to try. "
+        + 'We will have to risk the sweep."'
     )
     assert all("transfer line goes dark" not in segment.text for segment in result.segments)
 

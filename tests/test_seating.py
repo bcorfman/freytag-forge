@@ -10,6 +10,7 @@ from storygame.runtime.world_model import world_for
 from storygame.story_package import StoryPackageError, load_story_package
 from storygame.story_source.diagnostics import SourceError
 from tests.story_source.helpers import DELETE, compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 PACKAGE_ROOT = ROOT / "data/stories/continuity-initiative"
@@ -42,14 +43,14 @@ def test_overturned_chair_is_righted_then_kristin_sits():
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
     assert result.steps == (
-        "Kristin set the wooden chair upright.",
-        "Kristin sat down in the wooden chair.",
-        "Kristin picked up her laptop.",
+        sw("$player.first set the wooden chair upright."),
+        sw("$player.first sat down in the wooden chair."),
+        sw("$player.first picked up her laptop."),
     )
     assert result.command == (
-        "Kristin set the wooden chair upright. Kristin sat down in the wooden chair. "
-        "Kristin picked up her laptop. "
-        "Read the files on my laptop."
+        sw("$player.first set the wooden chair upright. $player.first sat down in the wooden chair. ")
+        + sw("$player.first picked up her laptop. ")
+        + "Read the files on my laptop."
     )
     assert "upright" in world.axis_values("workstation_chair").values()
     assert world.parent("player") == "workstation_chair"
@@ -63,8 +64,8 @@ def test_upright_chair_only_seats_kristin():
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
     assert result.steps == (
-        "Kristin sat down in the wooden chair.",
-        "Kristin picked up her laptop.",
+        sw("$player.first sat down in the wooden chair."),
+        sw("$player.first picked up her laptop."),
     )
     assert world.parent("player") == "workstation_chair"
 
@@ -78,8 +79,8 @@ def test_laptop_on_chosen_seat_is_picked_up():
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
     assert result.steps == (
-        "Kristin sat down in the wooden chair.",
-        "Kristin picked up her laptop.",
+        sw("$player.first sat down in the wooden chair."),
+        sw("$player.first picked up her laptop."),
     )
     assert world.holder("player_laptop") == "player"
 
@@ -92,13 +93,13 @@ def test_laptop_on_a_seat_for_another_furniture_is_picked_up():
     result = seat_before_use(
         world,
         PACKAGE,
-        "Read the files on Michelle's memory card with my laptop.",
+        sw("Read the files on $friend.first's $key_evidence.noun with my laptop."),
         lambda *_: True,
     )
 
     assert result.steps == (
-        "Kristin sat down in the driver's seat.",
-        "Kristin picked up her laptop.",
+        sw("$player.first sat down in the driver's seat."),
+        sw("$player.first picked up her laptop."),
     )
     assert world.holder("player_laptop") == "player"
 
@@ -124,11 +125,11 @@ def test_already_seated_picks_up_thing_loose_in_vehicle():
     result = seat_before_use(
         world,
         PACKAGE,
-        "Read the files on Michelle's memory card with my laptop.",
+        sw("Read the files on $friend.first's $key_evidence.noun with my laptop."),
         lambda *_: True,
     )
 
-    assert result.steps == ("Kristin picked up her laptop.",)
+    assert result.steps == (sw("$player.first picked up her laptop."),)
     assert world.holder("player_laptop") == "player"
     assert world.parent("player") == "truck_driver_seat"
 
@@ -175,7 +176,7 @@ def test_no_seat_nearby_gets_no_steps():
     assert world.move("player", "outside_house").ok
     assert world.move("player_laptop", "kitchen").ok
 
-    result = seat_before_use(world, PACKAGE, "Inspect Michelle's phone.", lambda *_: True)
+    result = seat_before_use(world, PACKAGE, sw("Inspect $friend.first's phone."), lambda *_: True)
 
     assert result.steps == ()
     assert result.asked is False
@@ -203,12 +204,12 @@ def test_seating_names_possessive_head_still_asks_and_seats():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
 
-    result = seat_before_use(world, PACKAGE, "Search my laptop for Michelle's files.", lambda *_: True)
+    result = seat_before_use(world, PACKAGE, sw("Search my laptop for $friend.first's files."), lambda *_: True)
 
     assert result.steps == (
-        "Kristin set the wooden chair upright.",
-        "Kristin sat down in the wooden chair.",
-        "Kristin picked up her laptop.",
+        sw("$player.first set the wooden chair upright."),
+        sw("$player.first sat down in the wooden chair."),
+        sw("$player.first picked up her laptop."),
     )
     assert result.asked is True
 
@@ -234,13 +235,13 @@ def test_truck_laptop_uses_driver_seat_and_is_picked_up():
     result = seat_before_use(
         world,
         PACKAGE,
-        "Read the files on Michelle's memory card with my laptop.",
+        sw("Read the files on $friend.first's $key_evidence.noun with my laptop."),
         lambda *_: True,
     )
 
     assert result.steps == (
-        "Kristin sat down in the driver's seat.",
-        "Kristin picked up her laptop.",
+        sw("$player.first sat down in the driver's seat."),
+        sw("$player.first picked up her laptop."),
     )
     assert world.parent("player") == "truck_driver_seat"
     assert world.holder("player_laptop") == "player"
@@ -254,7 +255,7 @@ def test_laptop_on_workstation_is_not_picked_up():
 
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
-    assert result.steps == ("Kristin sat down in the wooden chair.",)
+    assert result.steps == (sw("$player.first sat down in the wooden chair."),)
     assert world.parent("player_laptop") == "friend_workstation"
 
 
@@ -271,8 +272,8 @@ def test_a_no_answer_gets_no_steps():
 
     assert result.steps == ()
     assert result.asked is True
-    assert result.issues == ("seating question unanswered for 'Kristin's laptop'",)
-    assert asked == [("Read the files on my laptop.", "Kristin's laptop")]
+    assert result.issues == (sw("seating question unanswered for '$player.first's laptop'"),)
+    assert asked == [("Read the files on my laptop.", sw("$player.first's laptop"))]
 
 
 def test_question_is_not_asked_when_the_thing_is_elsewhere():
@@ -312,8 +313,8 @@ def test_seated_kristin_stands_before_leaving():
 
     result = stand_before_leave(world, PACKAGE, "Go out to the truck.", answer)
 
-    assert result.command == "Kristin stood up from the wooden chair. Go out to the truck."
-    assert result.steps == ("Kristin stood up from the wooden chair.",)
+    assert result.command == sw("$player.first stood up from the wooden chair. Go out to the truck.")
+    assert result.steps == (sw("$player.first stood up from the wooden chair."),)
     assert result.asked is True
     assert result.issues == ()
     assert world.parent("player") == "kitchen"

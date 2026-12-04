@@ -9,6 +9,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_place_scoped_feed import _synthetic_package
 
 ROOT = Path(__file__).parents[1]
@@ -157,19 +158,19 @@ def _direct_prompt(state: RuntimeState, command: str) -> str:
 
 def test_committed_head_out_route_has_reach_fact_and_no_raw_player_command() -> None:
     user = _boarding_prompt("head out to the truck")
-    where = "- Kristin is in the driver's seat of Kristin's truck, outside the house."
-    reach = "- Kristin can reach anything inside Kristin's truck from the driver's seat."
+    where = sw("- $player.first is in the driver's seat of $player.first's truck, outside the house.")
+    reach = sw("- $player.first can reach anything inside $player.first's truck from the driver's seat.")
     assert f"SCENE:\n{where}\n{reach}" in user
     assert "Already done:" in user
-    assert "Kristin. Place: driver's seat." in user
+    assert sw("$player.first. Place: driver's seat.") in user
     assert "- head out to the truck" not in user.split("PLAYER:", 1)[1]
 
 
 def test_committed_go_to_route_has_reach_fact_and_no_raw_player_command() -> None:
     user = _boarding_prompt("go to the truck")
     assert (
-        "SCENE:\n- Kristin is in the driver's seat of Kristin's truck, outside the house.\n"
-        "- Kristin can reach anything inside Kristin's truck from the driver's seat."
+        sw("SCENE:\n- $player.first is in the driver's seat of $player.first's truck, outside the house.\n")
+        + sw("- $player.first can reach anything inside $player.first's truck from the driver's seat.")
     ) in user
     assert "- go to the truck" not in user.split("PLAYER:", 1)[1]
 

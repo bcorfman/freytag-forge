@@ -13,9 +13,10 @@ from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-CARD_NAME = "Michelle's memory card"
+CARD_NAME = sw("$friend.first's $key_evidence.noun")
 
 
 class _Response:
@@ -81,7 +82,7 @@ def test_discovery_removes_hidden_fact_and_carries_card(monkeypatch: pytest.Monk
     assert _card_facts(state) == (
         ("key_evidence_recovered", "story", None, "true"),
         ("wk_parent", "key_evidence", None, "player"),
-        ("wk_place_text", "key_evidence", None, "with Kristin"),
+        ("wk_place_text", "key_evidence", None, sw("with $player.first")),
         ("wk_relation", "key_evidence", None, "carried_by"),
     )
     assert {
@@ -113,13 +114,13 @@ def test_item_facts_move_card_without_rehiding(monkeypatch: pytest.MonkeyPatch) 
     )
 
     taken, take_issues = provider.apply_item_facts(
-        {CARD_NAME: {"held_by": "Kristin"}},
-        player_input="Kristin pockets the memory card.",
-        story="Kristin pockets the memory card.",
+        {CARD_NAME: {"held_by": sw("$player.first")}},
+        player_input=sw("$player.first pockets the $key_evidence.noun."),
+        story=sw("$player.first pockets the $key_evidence.noun."),
     )
     world = world_for(PACKAGE, state.facts)
     assert take_issues == []
-    assert taken[CARD_NAME]["place"] == "Kristin"
+    assert taken[CARD_NAME]["place"] == sw("$player.first")
     assert (world.parent("key_evidence"), world.relation("key_evidence"), world.is_hidden("key_evidence")) == (
         "player",
         "carried_by",
@@ -128,8 +129,8 @@ def test_item_facts_move_card_without_rehiding(monkeypatch: pytest.MonkeyPatch) 
 
     under_seat, under_issues = provider.apply_item_facts(
         {CARD_NAME: {"place": "passenger seat", "under": True}},
-        player_input="Kristin hides the card under the passenger seat.",
-        story="Kristin hides the card under the passenger seat.",
+        player_input=sw("$player.first hides the card under the passenger seat."),
+        story=sw("$player.first hides the card under the passenger seat."),
     )
     world = world_for(PACKAGE, state.facts)
     assert under_issues == []
@@ -161,8 +162,8 @@ def test_unresolved_glovebox_is_created_as_normal_container_move(monkeypatch: py
 
     facts, issues = provider.apply_item_facts(
         {CARD_NAME: {"place": "glovebox"}},
-        player_input="Kristin hides the card in the glovebox.",
-        story="Kristin hides the card in the glovebox.",
+        player_input=sw("$player.first hides the card in the glovebox."),
+        story=sw("$player.first hides the card in the glovebox."),
     )
     world = world_for(PACKAGE, state.facts)
     glovebox = world.resolve("glovebox")
@@ -208,15 +209,15 @@ def test_1b_narrator_request_omits_carried_card_and_npc_card_knowledge(
         seed_from_package=True,
         held_by=True,
     )
-    assembled = provider.assemble_turn_prompt("Talk to Brandon.")
+    assembled = provider.assemble_turn_prompt(sw("Talk to $theorist.first."))
     speaker_context = assembled["context"]["knowledge_context"]["speakers"]
     assert speaker_context["theorist"] == {"sayable_knowledge": []}
     assert CARD_NAME.casefold() not in json.dumps(speaker_context).casefold()
 
-    provider("Talk to Brandon.")
+    provider(sw("Talk to $theorist.first."))
     narrator_request = requests[-1]
     user_prompt = narrator_request["user"]
-    assert "- Kristin. Place: Los Angeles park." in user_prompt
-    for clue_name in ("Transit token", "handwritten number sequence", "Michelle's photograph"):
+    assert sw("- $player.first. Place: Los Angeles park.") in user_prompt
+    for clue_name in (sw("$route_clue.noun.cap"), sw("handwritten $coded_clue.noun"), sw("$friend.first's photograph")):
         assert clue_name.casefold() not in user_prompt.casefold()
     assert CARD_NAME.casefold() not in user_prompt.casefold()

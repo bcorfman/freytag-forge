@@ -27,7 +27,6 @@ FROZEN_WORDS = {
     "transit token": "$route_clue.noun",
     "number sequence": "$coded_clue.noun",
     "JANUS": "$secret_system",
-    "janus": "$secret_system",
     "Kristin Schweitzer": "$player.full",
     "Dr. Michelle McGehee": "$friend.full",
     "Dr. McGehee": "Dr. $friend.last",
@@ -37,12 +36,9 @@ FROZEN_WORDS = {
     "Walt Pruitt": "$neighbor.full",
     "Officer Reyes": "$officer.full",
     "Kristin": "$player.first",
-    "kristin": "$player.first",
     "Michelle": "$friend.first",
     "Shelly": "$friend.nickname",
     "Brandon": "$theorist.first",
-    "brandon": "$theorist.first",
-    "corfman": "$theorist.last",
     "Charles": "$antagonist.first",
     "Rebecca": "$executive.first",
     "Walt": "$neighbor.first",
@@ -59,9 +55,27 @@ def _catalog() -> Mapping[str, Any]:
 
 
 def _translate_frozen(value: str) -> str:
-    for literal, variable in sorted(FROZEN_WORDS.items(), key=lambda item: -len(item[0])):
-        value = re.sub(rf"(?<!\w){re.escape(literal)}(?!\w)", variable, value)
-    return value
+    literals = sorted(FROZEN_WORDS, key=len, reverse=True)
+    pattern = re.compile(
+        rf"(?<!\w)(?:{'|'.join(re.escape(literal) for literal in literals)})(?!\w)",
+        flags=re.IGNORECASE,
+    )
+
+    def replace(match: re.Match[str]) -> str:
+        matched = match.group(0)
+        literal = next(key for key in literals if key.casefold() == matched.casefold())
+        resolved = sw(FROZEN_WORDS[literal])
+        if matched == literal:
+            return resolved
+        if matched.islower():
+            return resolved.lower()
+        if matched.isupper():
+            return resolved.upper()
+        if matched == matched[:1].upper() + matched[1:].lower():
+            return resolved.capitalize()
+        return resolved
+
+    return pattern.sub(replace, value)
 
 
 @cache

@@ -10,21 +10,30 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
 OLD_OPENING = (
-    "Michelle's text came in a little after 4:00am, lost among the emergency alerts while Kristin finished a late-night shift. "  # noqa: E501
-    "She missed it by minutes. When she read it, her stomach dropped. Every call back failed. Kristin ran for her truck "  # noqa: E501
-    "and drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason "  # noqa: E501
+    sw(
+        "$friend.first's text came in a little after 4:00am, lost among the emergency alerts while $player.first finished a late-night shift. "  # noqa: E501
+    )  # noqa: E501
+    + sw(
+        "She missed it by minutes. When she read it, her stomach dropped. Every call back failed. $player.first ran for her truck "  # noqa: E501
+    )  # noqa: E501
+    + "and drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason "  # noqa: E501
     "anyone would explain. Was she hurt? Taken? Gone? Not knowing was the worst of it. She found the back door forced and "  # noqa: E501
     "let herself into the kitchen."
 )
 GLANCE = (
-    "The kitchen is wrong at a glance. Michelle's chair lies tipped over at her workstation across the room, and her tablet "  # noqa: E501
-    "and work bag are nowhere in sight. A mug sits on the workstation beside a stack of manuscript pages. The calendar and "  # noqa: E501
-    "the lake photograph hang by the refrigerator, where they always have. Kristin is too frantic to read any of it yet. "  # noqa: E501
-    "She calls for Shelly."
+    sw(
+        "The kitchen is wrong at a glance. $friend.first's chair lies tipped over at her workstation across the room, and her tablet "  # noqa: E501
+    )  # noqa: E501
+    + "and work bag are nowhere in sight. A mug sits on the workstation beside a stack of manuscript pages. The calendar and "  # noqa: E501
+    + sw(
+        "the lake photograph hang by the refrigerator, where they always have. $player.first is too frantic to read any of it yet. "  # noqa: E501
+    )  # noqa: E501
+    + sw("She calls for $friend.nickname.")
 )
 
 
@@ -154,7 +163,12 @@ def test_examining_the_door_early_earns_the_deduction_and_the_beat_stays_silent_
 
 
 def test_orienting_commands_do_not_earn_the_deduction_on_turn_one_control(monkeypatch) -> None:
-    for command in ("Look around.", "Examine the room.", "Search the house for Michelle.", "Call out for Michelle."):
+    for command in (
+        "Look around.",
+        "Examine the room.",
+        sw("Search the house for $friend.first."),
+        sw("Call out for $friend.first."),
+    ):
         _, engine = _engine(monkeypatch)
         assert not any("splinters" in text.casefold() for text in _texts(engine.turn(command)))
 
@@ -164,9 +178,9 @@ def test_the_drawer_hint_names_only_the_carving(monkeypatch) -> None:
         item for item in PACKAGE.deliveries if item.scene_id == "1A" and item.fact_id == "federal_program_known"
     )
     assert delivery.cue_text == (
-        "Kristin's initials, KMS, are newly carved into a drawer of "
-        "Michelle's workstation. Kristin did not carve them. "
-        "In college they left notes for each other under desk drawers."
+        sw("$player.first's initials, KMS, are newly carved into a drawer of ")
+        + sw("$friend.first's workstation. $player.first did not carve them. ")
+        + "In college they left notes for each other under desk drawers."
     )
     assert "gap" not in delivery.cue_text
     assert "lower edge" not in delivery.cue_text
@@ -190,16 +204,16 @@ def test_setting_facts_gain_the_house_line() -> None:
     assert PACKAGE.scenes[0].metadata.setting_facts == (
         "Sirens carry from the next street.",
         "A dog barks behind the empty house next door.",
-        "The rest of the house is quiet. Michelle is not in it.",
+        sw("The rest of the house is quiet. $friend.first is not in it."),
     )
 
 
 def test_the_house_line_reaches_the_narrator_on_a_house_search(monkeypatch) -> None:
     captured: list[str] = []
     engine = _cloudflare_engine(monkeypatch, captured)
-    engine.turn("Search the house for Michelle.")
+    engine.turn(sw("Search the house for $friend.first."))
     assert captured
-    assert "The rest of the house is quiet. Michelle is not in it." in captured[-1]
+    assert sw("The rest of the house is quiet. $friend.first is not in it.") in captured[-1]
 
 
 def test_scene_1a_budget_pins_are_untouched_control() -> None:

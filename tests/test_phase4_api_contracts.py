@@ -8,6 +8,7 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.validation import ProgressionValidator
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import create_demo_app
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -24,7 +25,7 @@ class _Provider:
 
 
 def test_rejected_http_turn_never_returns_rejected_segments(tmp_path) -> None:
-    text = "Brandon waits beside the door."
+    text = sw("$theorist.first waits beside the door.")
     app = create_demo_app(
         store_path=tmp_path / "rejected.sqlite",
         provider_factory=lambda _state: _Provider(

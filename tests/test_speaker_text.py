@@ -14,6 +14,7 @@ from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import KnowledgeDefinition
 from storygame.story_source.diagnostics import SourceError
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw
 
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(PACKAGE_ROOT)
@@ -116,10 +117,10 @@ def test_speaker_lines_use_only_the_listed_speaker_text() -> None:
             "sayable_knowledge": [{"id": item.id, "statement": item.statement, "spoken": "Dr. McGehee saw it."}]
         },
     }
-    lines = provider._speaker_constraint_lines(speakers, "Ask Michelle and Brandon.")
+    lines = provider._speaker_constraint_lines(speakers, sw("Ask $friend.first and $theorist.first."))
     assert lines == [
-        "Dr. Michelle McGehee may say this aloud: I saw it.",
-        "Brandon Corfman may say this aloud: Dr. McGehee saw it.",
+        sw("$friend.full may say this aloud: I saw it."),
+        sw("$theorist.full may say this aloud:") + " Dr. McGehee saw it.",
     ]
     assert item.statement not in "\n".join(lines)
     assert "Dr. McGehee saw it." not in lines[0]
@@ -129,8 +130,8 @@ def test_speaker_lines_fall_back_to_the_statement_without_authored_text() -> Non
     item = _definition()
     provider = CloudflareTurnProvider(worker_url="", token="", state=RuntimeState.bootstrap(_package_with(item)))
     speakers = {"friend": {"sayable_knowledge": [{"id": item.id, "statement": item.statement}]}}
-    assert provider._speaker_constraint_lines(speakers, "Ask Michelle.") == [
-        f"Dr. Michelle McGehee may say this aloud: {item.statement}"
+    assert provider._speaker_constraint_lines(speakers, sw("Ask $friend.first.")) == [
+        sw(f"$friend.full may say this aloud: {item.statement}")
     ]
 
 
@@ -168,7 +169,7 @@ def test_authored_speaker_text_does_not_change_projected_statement() -> None:
     state.facts.assert_fact(Fact(predicate="uprising_prepared", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject="k_sl_3a_a_r1", value="true"))
 
-    projection = KnowledgeProjector().project(state, "theorist", "Ask Brandon what Michelle did.")
+    projection = KnowledgeProjector().project(state, "theorist", sw("Ask $theorist.first what $friend.first did."))
     claim = next(claim for claim in projection.sayable_knowledge if claim.id == "k_sl_3a_a_r1")
     assert claim.statement == _source().statement
     assert "I've been organizing" not in claim.statement

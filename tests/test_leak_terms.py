@@ -8,6 +8,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import _compile_knowledge_indexes, load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -49,16 +50,16 @@ def test_recall_alias_is_not_a_leak_when_reviewed() -> None:
     assert package.knowledge_indexes.alias_to_knowledge["sealed letter"]
     result = RuntimeEngine(
         RuntimeState.bootstrap(package),
-        lambda _: {"segments": [{"kind": "narration", "text": "Kristin reads the sealed letter."}]},
+        lambda _: {"segments": [{"kind": "narration", "text": sw("$player.first reads the sealed letter.")}]},
     ).turn("Search the desk.")
 
-    assert result.segments[0].text == "Kristin reads the sealed letter."
+    assert result.segments[0].text == sw("$player.first reads the sealed letter.")
 
 
 def test_explicit_leak_term_rejects_before_its_item_is_earned() -> None:
     package = _package_for(leak_terms=("silver tunnel password",))
 
-    state, before, error = _run(package, "Kristin finds the silver tunnel password.")
+    state, before, error = _run(package, sw("$player.first finds the silver tunnel password."))
 
     assert error.code == "narration_known_term_leak"
     assert state.snapshot() == before
@@ -69,10 +70,12 @@ def test_must_convey_synonym_is_not_a_guard_for_reviewed_item() -> None:
 
     result = RuntimeEngine(
         RuntimeState.bootstrap(package),
-        lambda _: {"segments": [{"kind": "narration", "text": "Kristin mentions a harmless delivery phrase."}]},
+        lambda _: {
+            "segments": [{"kind": "narration", "text": sw("$player.first mentions a harmless delivery phrase.")}]
+        },
     ).turn("Search the desk.")
 
-    assert result.segments[0].text == "Kristin mentions a harmless delivery phrase."
+    assert result.segments[0].text == sw("$player.first mentions a harmless delivery phrase.")
 
 
 def test_empty_review_does_not_remove_another_items_shared_leak_owner() -> None:
@@ -89,8 +92,8 @@ def test_empty_review_does_not_remove_another_items_shared_leak_owner() -> None:
 def test_empty_review_does_not_bypass_protected_or_entity_checks() -> None:
     package = _package_for(leak_terms=())
 
-    _, _, protected_error = _run(package, "Brandon's history is finally clear.")
-    _, _, entity_error = _run(package, "Brandon waits beside the door.")
+    _, _, protected_error = _run(package, sw("$theorist.first's history is finally clear."))
+    _, _, entity_error = _run(package, sw("$theorist.first waits beside the door."))
 
     assert protected_error.code in {"protected_narration_leak", "narration_known_term_leak"}
     assert entity_error.code == "narration_known_term_leak"
@@ -129,28 +132,28 @@ def test_neutral_negotiation_is_not_a_leak_in_2c_before_commitment() -> None:
     result = RuntimeEngine(
         state,
         lambda _: {
-            "segments": [{"kind": "narration", "text": "Kristin weighs Rebecca's offer."}],
+            "segments": [{"kind": "narration", "text": sw("$player.first weighs $executive.first's offer.")}],
             "selected_knowledge_ids": [],
         },
-    ).turn("Ask Rebecca what she is offering.")
+    ).turn(sw("Ask $executive.first what she is offering."))
 
-    assert result.segments[0].text == "Kristin weighs Rebecca's offer."
+    assert result.segments[0].text == sw("$player.first weighs $executive.first's offer.")
 
 
 def test_neutral_negotiation_is_not_a_leak_outside_2c() -> None:
     result = _narrate(
         "1A",
-        "Kristin weighs the next move.",
+        sw("$player.first weighs the next move."),
         "Consider the next move.",
     )
 
-    assert result.segments[0].text == "Kristin weighs the next move."
+    assert result.segments[0].text == sw("$player.first weighs the next move.")
 
 
 def test_2c_route_and_office_disclosures_still_reject_before_their_reveals() -> None:
     for text in (
-        "Rebecca's secured office can broadcast the evidence.",
-        "Michelle's maintenance access route leads to her holding block.",
+        sw("$executive.first's secured office can broadcast the evidence."),
+        sw("$friend.first's maintenance access route leads to her holding block."),
     ):
         with pytest.raises(ProposalValidationError) as caught:
             _narrate(

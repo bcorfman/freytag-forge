@@ -14,6 +14,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 PHOTO_ID = "friend_photograph"
@@ -52,7 +53,7 @@ def _verdict(scene_id: str, text: str) -> tuple[str, str]:
 def test_photo_words_are_safe_in_1a_but_the_full_name_is_not() -> None:
     assert _verdict("1A", "The phone shows a photo of the two friends.") == ("accepted", "")
     assert _verdict("1A", "A photograph is not on the screen.") == ("accepted", "")
-    assert _verdict("1A", "Michelle's photograph is not on the screen.") == (
+    assert _verdict("1A", sw("$friend.first's photograph is not on the screen.")) == (
         "rejected",
         "narration_known_term_leak",
     )
@@ -73,8 +74,8 @@ def test_photo_scoped_aliases_resolve_in_1b_when_placed() -> None:
 @pytest.mark.parametrize(
     ("player_input", "expected_id", "storylet_id"),
     (
-        ("Examine Michelle's recovered photograph.", "k_sl_1b_a_r2", "SL-1B-A"),
-        ("Show Michelle's photograph to the man.", "k_sl_1b_b_r1", "SL-1B-B"),
+        (sw("Examine $friend.first's recovered photograph."), "k_sl_1b_a_r2", "SL-1B-A"),
+        (sw("Show $friend.first's photograph to the man."), "k_sl_1b_b_r1", "SL-1B-B"),
     ),
 )
 def test_photo_reveals_match_their_authored_commands(player_input: str, expected_id: str, storylet_id: str) -> None:
@@ -94,4 +95,4 @@ def test_photo_reveals_match_their_authored_commands(player_input: str, expected
 def test_photo_sentence_sweep_matches_the_verified_scene_verdicts() -> None:
     expected = {scene_id: ("accepted", "") for scene_id in SCENES}
 
-    assert {scene_id: _verdict(scene_id, "Kristin looks at a photo.") for scene_id in SCENES} == expected
+    assert {scene_id: _verdict(scene_id, sw("$player.first looks at a photo.")) for scene_id in SCENES} == expected

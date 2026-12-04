@@ -6,12 +6,13 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from tests import test_prompt_presence
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 OFFICER_BIO = (
     "A young, polite federal patrol officer who works from a printed list and does not like what the list asks of him."
 )
-OFFICER_LINE = f"- Officer Reyes is {OFFICER_BIO[0].lower()}{OFFICER_BIO[1:]}"
+OFFICER_LINE = sw(f"- $officer.full is {OFFICER_BIO[0].lower()}{OFFICER_BIO[1:]}")
 
 
 def test_package_character_uses_the_officer_narrator_bio() -> None:

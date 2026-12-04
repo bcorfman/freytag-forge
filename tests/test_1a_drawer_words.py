@@ -12,13 +12,16 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 CUE_TEXT = (
-    "Kristin's initials, KMS, are newly carved into a drawer of Michelle's workstation. Kristin did not carve them. "
-    "In college they left notes for each other under desk drawers."
+    sw(
+        "$player.first's initials, KMS, are newly carved into a drawer of $friend.first's workstation. $player.first did not carve them. "  # noqa: E501
+    )
+    + "In college they left notes for each other under desk drawers."
 )
-MICHELLE_KNEW_SENTENCE = "Michelle always knew where Kristin would look."
+MICHELLE_KNEW_SENTENCE = sw("$friend.first always knew where $player.first would look.")
 
 
 @pytest.mark.parametrize(
@@ -30,10 +33,9 @@ MICHELLE_KNEW_SENTENCE = "Michelle always knew where Kristin would look."
 )
 def test_1a_michelle_codes_reach_the_player(address: str) -> None:
     assert MICHELLE_KNEW_SENTENCE in story_text(address, package=PACKAGE)
-    assert (
-        "Michelle titled the folders after their old dorm, so only Kristin would read them as a message."
-        in story_text("claim:k_sl_1a_b_r1.text", package=PACKAGE)
-    )
+    assert sw(
+        "$friend.first titled the folders after their old dorm, so only $player.first would read them as a message."
+    ) in story_text("claim:k_sl_1a_b_r1.text", package=PACKAGE)
 
 
 def test_1a_handoff_does_not_repeat_the_card_find() -> None:
@@ -85,7 +87,7 @@ def _captured_engine(monkeypatch) -> tuple[RuntimeEngine, list[dict[str, object]
         "Feel along the drawer's lower edge.",
         "Inspect the bottom edge of the drawer.",
         "Check the lower edge of the KMS drawer.",
-        "Search the lower edge of Michelle's workstation.",
+        sw("Search the lower edge of $friend.first's workstation."),
         "Feel the drawer's lower edge.",
         "Inspect the gap beneath the KMS drawer.",
         "Search beneath the drawer.",
@@ -151,7 +153,7 @@ def test_1a_drawer_cue_is_only_composed_once_at_the_provider_boundary(monkeypatc
         assert "KMS initials carved in drawer" not in scene_material
         assert CUE_TEXT not in user_prompt
         guarded = user_prompt.casefold()
-        assert "memory card" not in guarded
+        assert sw("$key_evidence.noun") not in guarded
         assert "gap" not in guarded
         assert "taped" not in guarded
         assert "under the drawer" not in guarded
@@ -161,7 +163,7 @@ def test_1a_drawer_cue_is_only_composed_once_at_the_provider_boundary(monkeypatc
     assert sum(segment.text == CUE_TEXT for segment in second_turn.segments) == 0
 
 
-@pytest.mark.parametrize("player_input", ("Search the kitchen.", "Read the messages on Michelle's phone."))
+@pytest.mark.parametrize("player_input", ("Search the kitchen.", sw("Read the messages on $friend.first's phone.")))
 def test_shipped_capture_prompt_delivers_1a_beat_details_not_prose(
     monkeypatch: pytest.MonkeyPatch, player_input: str
 ) -> None:

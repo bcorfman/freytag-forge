@@ -6,6 +6,7 @@ from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import scene_entry_texts
 from storygame.story_source.diagnostics import SourceError
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw
 
 PACKAGE = Path("data/stories/continuity-initiative")
 
@@ -68,11 +69,13 @@ def test_loader_applies_entry_text_hygiene_to_variants(tmp_path: Path) -> None:
             {
                 "when": ["processing_numbers_copied"],
                 "text": (
-                    "Kristin still has the copied prisoner numbers. The codes on the supervisor's work orders "
-                    "look like the same system."
+                    sw(
+                        "$player.first still has the copied prisoner numbers. The codes on the supervisor's work orders "  # noqa: E501
+                    )
+                    + "look like the same system."
                 ),
             },
-            {"when": ["service_level_access_known"], "text": "Rebecca's secured office is ready."},
+            {"when": ["service_level_access_known"], "text": sw("$executive.first's secured office is ready.")},
         ],
     )
     with pytest.raises(SourceError, match="unavailable knowledge term"):
@@ -85,4 +88,4 @@ def test_variant_facts_are_read_as_player_facts() -> None:
     base = scene_entry_texts(metadata, set())
     with_numbers = scene_entry_texts(metadata, {"processing_numbers_copied"})
     assert with_numbers[0] == base[0]
-    assert with_numbers[1].startswith("Kristin still has the copied prisoner numbers.")
+    assert with_numbers[1].startswith(sw("$player.first still has the copied prisoner numbers."))

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from storygame.runtime.candidate_matcher import _matches_all
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw_frozen
 
 FRONTEND_ROOT = Path("frontend/e2e")
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
@@ -23,7 +24,7 @@ def _scene_prompts(scene: str, expected_count: int) -> list[str]:
     )
     remainder = re.sub(r'"(?:\\.|[^"\\])*"', "", body)
     assert not remainder.strip(" \t\r\n,"), f'The "{scene}" array contains non-string content.'
-    return [json.loads(string.group(0)) for string in strings]
+    return [sw_frozen(json.loads(string.group(0))) for string in strings]
 
 
 def _knowledge() -> dict[str, object]:

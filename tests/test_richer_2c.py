@@ -6,6 +6,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import authored_handoff, scene_engine
+from tests.story_words import sw_frozen
 
 ROOT = Path("data/stories/continuity-initiative")
 
@@ -138,7 +139,8 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         assert entry.entity_ids == entity_ids
         assert entry.must_convey and len(entry.statement) <= 90
         assert not any(word in entry.delivery_text.casefold() for word in forbidden)
-        assert all(phrase in entry.delivery_text.casefold() for phrase in phrases)
+        phrases = tuple(sw_frozen("$theorist.first") if phrase == "brandon" else phrase for phrase in phrases)
+        assert all(phrase.casefold() in entry.delivery_text.casefold() for phrase in phrases)
         assert {(operation.fact_id, operation.value) for operation in entry.establishes} == {(fact_id, True)}
         realization = routes[storylet_id].realizations[0]
         assert realization.protected_knowledge_boundaries == ("secret_system_phase_two",)
@@ -189,9 +191,9 @@ def test_michelles_second_message_travels_as_a_maintenance_ticket():
         assert len(variants) == 1, entry_id
         variant = variants[0].text.casefold()
         assert "maintenance ticket" in variant and "sensor fault" in variant and "archive" in variant, entry_id
-        assert "michelle" in text or "michelle" in variant
+        assert sw_frozen("$friend.first").casefold() in text or sw_frozen("$friend.first").casefold() in variant
         assert [list(group) for group in entry.must_convey][-2:] == [
-            ["Rebecca's secured office", "Rebecca's office"],
+            [sw_frozen("$executive.first's secured office"), sw_frozen("$executive.first's office")],
             ["broadcast the evidence", "open the detention cells", "combined plan"],
         ]
     pacing = {event.id: event for event in PACKAGE.pacing.events}

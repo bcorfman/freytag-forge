@@ -6,6 +6,7 @@ from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = load_story_package(ROOT / "data" / "stories" / "continuity-initiative")
@@ -44,7 +45,7 @@ def test_unnamed_man_updates_brandon_without_creating(monkeypatch):
     world = provider._world()
     assert world.axis_values("theorist")["conscious"] == "unconscious"
     assert not any(entity_id.startswith("item_") for entity_id in world.schema.entities)
-    assert any("mapped to existing 'Brandon Corfman'; not created" in issue for issue in issues)
+    assert any(sw("mapped to existing '$theorist.full'; not created") in issue for issue in issues)
 
 
 def test_named_brandon_allows_new_man(monkeypatch):

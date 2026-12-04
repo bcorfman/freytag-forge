@@ -15,6 +15,7 @@ from storygame.runtime.validation import (
 )
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import create_demo_app
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -52,8 +53,8 @@ def _session_id(client: TestClient) -> str:
     [
         (
             "narration_known_term_leak",
-            "Rebecca",
-            "Search for Rebecca.",
+            sw("$executive.first"),
+            sw("Search for $executive.first."),
             ITEM_NOT_VISIBLE_MESSAGE,
         ),
         (
@@ -64,7 +65,7 @@ def _session_id(client: TestClient) -> str:
         ),
         ("protected_narration_leak", None, "Search the room.", NARRATION_RETRY_MESSAGE),
         ("disclosure_guard_leak", "key", "Search the room.", NARRATION_RETRY_MESSAGE),
-        ("ineligible_selection", "Rebecca", "Search for Rebecca.", REJECTED_TURN_MESSAGE),
+        ("ineligible_selection", sw("$executive.first"), sw("Search for $executive.first."), REJECTED_TURN_MESSAGE),
     ],
 )
 def test_rejection_message_is_safe_and_classifies_guard_failures(
@@ -77,7 +78,7 @@ def test_rejection_message_is_safe_and_classifies_guard_failures(
 
 
 def test_typed_protected_term_returns_item_line_and_restores_state(tmp_path: Path) -> None:
-    provider = _Provider(_payload("Rebecca is in the room."))
+    provider = _Provider(_payload(sw("$executive.first is in the room.")))
     app = create_demo_app(
         store_path=tmp_path / "typed.sqlite",
         provider_factory=lambda _state: provider,
@@ -89,7 +90,7 @@ def test_typed_protected_term_returns_item_line_and_restores_state(tmp_path: Pat
         before = store.load(session_id, PACKAGE).snapshot()
         response = client.post(
             "/api/v1/turn",
-            json={"session_id": session_id, "player_input": "Search for Rebecca."},
+            json={"session_id": session_id, "player_input": sw("Search for $executive.first.")},
         )
         after = store.load(session_id, PACKAGE).snapshot()
 
@@ -101,7 +102,7 @@ def test_typed_protected_term_returns_item_line_and_restores_state(tmp_path: Pat
 
 
 def test_narrator_leak_after_guard_retry_returns_retry_line_without_term(tmp_path: Path) -> None:
-    provider = _Provider(_payload("Rebecca is in the room."))
+    provider = _Provider(_payload(sw("$executive.first is in the room.")))
     app = create_demo_app(
         store_path=tmp_path / "narrator.sqlite",
         provider_factory=lambda _state: provider,
@@ -153,7 +154,7 @@ def test_unexpected_exception_keeps_generic_line(monkeypatch: pytest.MonkeyPatch
     )
 
     def raise_unexpected(_engine: object, _player_input: str, *, clock_seconds: int | None = None) -> object:
-        raise ValueError("Rebecca secret")
+        raise ValueError(sw("$executive.first secret"))
 
     with TestClient(app) as client:
         session_id = _session_id(client)

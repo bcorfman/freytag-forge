@@ -11,6 +11,7 @@ from storygame.runtime.draft_cues import cue_lines
 from storygame.story_package import StoryPackageError, load_story_package
 from storygame.story_source.diagnostics import SourceError
 from tests.story_source.helpers import compiled_story_copy, patch_source
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 STORY = ROOT / "data" / "stories" / "continuity-initiative"
@@ -54,7 +55,7 @@ def test_wants_load_and_default(tmp_path):
             "storygame.story_cli",
             "set",
             "scene:1B.wants",
-            "{theorist: 'Keep Kristin moving.'}",
+            sw("{theorist: 'Keep $player.first moving.'}"),
         ],
         cwd=source,
         env={
@@ -66,7 +67,7 @@ def test_wants_load_and_default(tmp_path):
         check=False,
     )
     assert result.returncode == 0, result.stderr
-    assert "Keep Kristin moving." in (source / "scenes" / "1B.yaml").read_text(encoding="utf-8")
+    assert sw("Keep $player.first moving.") in (source / "scenes" / "1B.yaml").read_text(encoding="utf-8")
 
 
 def test_bad_wants_are_refused(tmp_path):
@@ -86,12 +87,12 @@ def test_bad_wants_are_refused(tmp_path):
 
 def test_want_is_sent_only_with_its_person():
     want = "Find a safe way through the park."
-    assert cue_lines({"kind": "pressure", "entity_id": "theorist"}, name="Brandon", wants=want)[-1] == (
-        "What Brandon wants: Find a safe way through the park."
+    assert cue_lines({"kind": "pressure", "entity_id": "theorist"}, name=sw("$theorist.first"), wants=want)[-1] == (
+        sw("What $theorist.first wants: Find a safe way through the park.")
     )
-    assert cue_lines({"kind": "pressure", "entity_id": "friend"}, name="Michelle", wants=None) == [
+    assert cue_lines({"kind": "pressure", "entity_id": "friend"}, name=sw("$friend.first"), wants=None) == [
         "Make one person or the clock act now.",
-        "This time use Michelle.",
+        sw("This time use $friend.first."),
     ]
     assert cue_lines({"kind": "pressure", "entity_id": None}, pressure="Follow the lead", wants=want) == [
         "Make one person or the clock act now.",
@@ -108,4 +109,4 @@ def test_authored_wants_are_safe():
 
     _assert_authored_want_safe("Keep searching the room.", package, "1A", "theorist")
     with pytest.raises(AssertionError):
-        _assert_authored_want_safe("Dr. Michelle McGehee knows the secret.", package, "1A", "theorist")
+        _assert_authored_want_safe(sw("$friend.full knows the secret."), package, "1A", "theorist")

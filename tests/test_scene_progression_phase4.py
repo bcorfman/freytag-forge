@@ -14,6 +14,7 @@ from storygame.runtime.validation import ProgressionValidator, ProposalValidatio
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -36,11 +37,11 @@ def test_recording_only_reveal_is_rejected_before_custody_is_committed() -> None
     state = RuntimeState.bootstrap(PACKAGE)
     state.active_event_ids.add("SL-1A-B")
     engine = RuntimeEngine(
-        state, lambda _: _turn("The damaged recording carries Michelle's warning.", ["k_sl_1a_b_r2"])
+        state, lambda _: _turn(sw("The damaged recording carries $friend.first's warning."), ["k_sl_1a_b_r2"])
     )
 
     with pytest.raises(ProposalValidationError, match="selected knowledge is not eligible"):
-        engine.turn("Play Michelle's damaged recording.")
+        engine.turn(sw("Play $friend.first's damaged recording."))
 
     assert Fact(predicate="key_evidence_recovered", subject="story", value="true") not in state.facts.asserted
     assert Fact(predicate="friend_warning_known", subject="story", value="true") not in state.facts.asserted
@@ -52,7 +53,7 @@ def test_warning_first_path_secures_card_then_reads_remaining_files() -> None:
     responses = iter(
         (
             _turn(
-                "A memory card is taped beneath the KMS drawer. Michelle left it there.",
+                sw("A $key_evidence.noun is taped beneath the KMS drawer. $friend.first left it there."),
                 ["k_sl_1a_b_r0"],
             ),
             _turn(
@@ -67,13 +68,13 @@ def test_warning_first_path_secures_card_then_reads_remaining_files() -> None:
     )
     engine = RuntimeEngine(state, lambda _: next(responses))
 
-    engine.turn("Search beneath the marked drawer for Michelle's memory card.")
+    engine.turn(sw("Search beneath the marked drawer for $friend.first's $key_evidence.noun."))
     assert Fact(predicate="key_evidence_recovered", subject="story", value="true") in state.facts.asserted
 
-    engine.turn("Play the damaged recording on Michelle's memory card.")
+    engine.turn(sw("Play the damaged recording on $friend.first's $key_evidence.noun."))
     assert Fact(predicate="friend_warning_known", subject="story", value="true") in state.facts.asserted
     state.active_event_ids.add("SL-1A-D")
-    engine.turn("Read the remaining files on Michelle's recovered memory card.")
+    engine.turn(sw("Read the remaining files on $friend.first's recovered $key_evidence.noun."))
 
     assert Fact(predicate="federal_program_known", subject="story", value="true") in state.facts.asserted
     assert Fact(predicate="friend_lead_actionable", subject="story", value="true") in state.facts.asserted
@@ -85,7 +86,10 @@ def test_complete_path_secures_card_with_files_and_park_lead() -> None:
     engine = RuntimeEngine(
         state,
         lambda player_input: (
-            _turn("A memory card is taped beneath the KMS drawer. Michelle left it there.", ["k_sl_1a_b_r0"])
+            _turn(
+                sw("A $key_evidence.noun is taped beneath the KMS drawer. $friend.first left it there."),
+                ["k_sl_1a_b_r0"],
+            )
             if "Search" in player_input
             else _turn(
                 story_text("claim:k_sl_1a_b_r1.text"),
@@ -94,14 +98,14 @@ def test_complete_path_secures_card_with_files_and_park_lead() -> None:
         ),
     )
 
-    engine.turn("Search beneath the marked drawer for Michelle's memory card.")
+    engine.turn(sw("Search beneath the marked drawer for $friend.first's $key_evidence.noun."))
     state.active_event_ids.add("SL-1A-B")
 
     with pytest.raises(ProposalValidationError, match="selected knowledge is not eligible"):
-        engine.turn("Read the files on Michelle's recovered memory card.")
+        engine.turn(sw("Read the files on $friend.first's recovered $key_evidence.noun."))
 
     _move_kristin_to_truck(state)
-    engine.turn("Read the files on Michelle's recovered memory card.")
+    engine.turn(sw("Read the files on $friend.first's recovered $key_evidence.noun."))
 
     assert Fact(predicate="key_evidence_recovered", subject="story", value="true") in state.facts.asserted
     assert Fact(predicate="federal_program_known", subject="story", value="true") in state.facts.asserted
@@ -117,7 +121,7 @@ def test_invalid_or_duplicate_selection_is_atomic(selected: list[str]) -> None:
     engine = RuntimeEngine(state, lambda _: _turn("The room yields no unearned revelation.", selected))
 
     with pytest.raises((ProposalValidationError, ValueError)):
-        engine.turn("Inspect Michelle's phone.")
+        engine.turn(sw("Inspect $friend.first's phone."))
 
     assert (state.facts.asserted, set(state.fired_event_ids), tuple(state.turn_records)) == before
 
@@ -140,13 +144,13 @@ def test_grounding_cannot_name_an_unselected_or_invented_source() -> None:
 
 
 def test_a_reveal_the_narration_never_delivers_cannot_commit_or_move_the_scene() -> None:
-    """A silent commit strands the player in the next scene with no reason to be there.
+    sw("""A silent commit strands the player in the next scene with no reason to be there.
 
     Selecting Scene 1A's memory-card reveal while narrating only a scratch and a
     few loose screws used to commit `federal_program_known`, fire the
-    canonical bridge, and carry Kristin to the park bench the player had never
+    canonical bridge, and carry $player.first to the park bench the player had never
     been told about. Nothing the player read explained the move.
-    """
+    """)
 
     state = RuntimeState.bootstrap(PACKAGE)
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
@@ -158,7 +162,7 @@ def test_a_reveal_the_narration_never_delivers_cannot_commit_or_move_the_scene()
             "segments": [
                 {
                     "kind": "narration",
-                    "text": "Michelle fears the emergency broadcasts.",
+                    "text": sw("$friend.first fears the emergency broadcasts."),
                     "grounding_ids": ["k_sl_1a_b_r1"],
                 }
             ],
@@ -166,7 +170,7 @@ def test_a_reveal_the_narration_never_delivers_cannot_commit_or_move_the_scene()
         },
     )
 
-    with pytest.raises(ProposalValidationError, match="memory card"):
+    with pytest.raises(ProposalValidationError, match=sw("$key_evidence.noun")):
         engine.turn("Look under the workstation.", clock_seconds=120)
 
     assert Fact(predicate="federal_program_known", subject="story", value="true") not in state.facts.asserted
@@ -194,7 +198,7 @@ def test_a_fully_conveyed_reveal_commits_and_opens_the_scene_exit() -> None:
                 "selected_knowledge_ids": ["k_sl_1a_b_r1"],
             }
             if not state.fired_event_ids
-            else _turn("The house holds its breath while Kristin decides what to do next.")
+            else _turn(sw("The house holds its breath while $player.first decides what to do next."))
         ),
     )
 
@@ -246,7 +250,7 @@ def test_an_ungrounded_partially_told_reveal_is_still_rejected() -> None:
     engine = RuntimeEngine(
         state,
         lambda _: {
-            "segments": [{"kind": "narration", "text": "Kristin finds Michelle's memory card."}],
+            "segments": [{"kind": "narration", "text": sw("$player.first finds $friend.first's $key_evidence.noun.")}],
             "selected_knowledge_ids": ["k_sl_1a_b_r1"],
         },
     )
@@ -279,7 +283,7 @@ def test_transition_rejects_lead_and_patrol_without_card_custody() -> None:
     state.facts.assert_fact(Fact(predicate="friend_lead_actionable", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="patrol_return_pressure", subject="story", value="true"))
     proposal = ResolvedTurnProposal(
-        segments=({"kind": "narration", "text": "Kristin leaves the house."},),
+        segments=({"kind": "narration", "text": sw("$player.first leaves the house.")},),
         transition=SceneTransitionProposal(transition_id="t_1a_1b"),
     )
 

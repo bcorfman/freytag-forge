@@ -24,6 +24,7 @@ from storygame.story_package.models import ItemPlacement, SceneFrame
 from storygame.story_source.diagnostics import SourceError
 from tests.story_source.helpers import DELETE, compiled_story_copy
 from tests.story_source.helpers import patch_source as _patch_source
+from tests.story_words import sw
 
 StoryPackageError = (_StoryPackageError, SourceError)
 
@@ -249,10 +250,10 @@ def test_group_scoped_alias_loader_rejects_declared_name(tmp_path: Path) -> None
     destination = copied_package(tmp_path)
     catalog_path = destination / "source" / "catalog.yaml"
     catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8"))
-    catalog["groups"]["corridor_guards"]["scoped_aliases"] = ["Kristin"]  # type: ignore[index]
+    catalog["groups"]["corridor_guards"]["scoped_aliases"] = [sw("$player.first")]  # type: ignore[index]
     catalog_path.write_text(yaml.safe_dump(catalog, sort_keys=False), encoding="utf-8")
 
-    with pytest.raises(StoryPackageError, match="scoped alias 'Kristin'.*declared entity name or alias"):
+    with pytest.raises(StoryPackageError, match=sw("scoped alias '$player.first'.*declared entity name or alias")):
         load_story_package(destination)
 
 
@@ -301,17 +302,21 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
     assert package.scenes[0].metadata.item_placements == {
         "key_evidence": ItemPlacement(parent="friend_drawer", under=True),
         "friend_phone": ItemPlacement(parent="kitchen", text="on the kitchen floor"),
-        "player_laptop": ItemPlacement(parent="truck_center_console", text="on the center console of Kristin's truck"),
+        "player_laptop": ItemPlacement(
+            parent="truck_center_console", text=sw("on the center console of $player.first's truck")
+        ),
         "truck_center_console": ItemPlacement(parent="player_truck"),
         "truck_driver_seat": ItemPlacement(parent="player_truck"),
         "truck_passenger_seat": ItemPlacement(parent="player_truck"),
         "player_truck": ItemPlacement(parent="outside_house"),
         "friend_workstation": ItemPlacement(parent="kitchen", text="across the kitchen from the back door"),
-        "friend_drawer": ItemPlacement(parent="friend_workstation", part_of=True, text="in Michelle's workstation"),
-        "workstation_chair": ItemPlacement(parent="kitchen", text="at Michelle's workstation"),
+        "friend_drawer": ItemPlacement(
+            parent="friend_workstation", part_of=True, text=sw("in $friend.first's workstation")
+        ),
+        "workstation_chair": ItemPlacement(parent="kitchen", text=sw("at $friend.first's workstation")),
         "back_door": ItemPlacement(parent="kitchen"),
         "house_gate": ItemPlacement(parent="outside_house", text="at the front of the house"),
-        "friend_tea_mug": ItemPlacement(parent="friend_workstation", text="on Michelle's workstation"),
+        "friend_tea_mug": ItemPlacement(parent="friend_workstation", text=sw("on $friend.first's workstation")),
         "friend_reading_glasses": ItemPlacement(parent="friend_workstation", text="folded on her manuscript pages"),
         "manuscript_pages": ItemPlacement(parent="friend_workstation", text="marked in red pen"),
         "kitchen_calendar": ItemPlacement(
@@ -319,7 +324,9 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         ),
         "lake_photograph": ItemPlacement(
             parent="kitchen",
-            text="held to the refrigerator by a pear-shaped magnet, showing Kristin and Michelle at a lake",
+            text=sw(
+                "held to the refrigerator by a pear-shaped magnet, showing $player.first and $friend.first at a lake"
+            ),
         ),
         "back_door_splinters": ItemPlacement(parent="kitchen", text="around the back door frame"),
         "back_door_deadbolt": ItemPlacement(parent="kitchen", text="on the back door"),
@@ -328,7 +335,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
     assert package.scenes[0].metadata.setting_facts == (
         "Sirens carry from the next street.",
         "A dog barks behind the empty house next door.",
-        "The rest of the house is quiet. Michelle is not in it.",
+        sw("The rest of the house is quiet. $friend.first is not in it."),
     )
     pacing_facts = {effect.fact_id for event in package.pacing.events for effect in event.effects}
     mapped_facts = set(package.knowledge_indexes.facts_to_knowledge)
@@ -717,8 +724,10 @@ def test_loader_rejects_invalid_knowledge_catalog(tmp_path: Path, mutate: object
 
 
 _AUTHORED_DELIVERY = (
-    "Michelle finds the memory card from under the drawer carved with her initials, KMS, and plays the damaged "
-    "recording. The warning concerns emergency broadcasts."
+    sw(
+        "$friend.first finds the $key_evidence.noun from under the drawer carved with her initials, KMS, and plays the damaged "  # noqa: E501
+    )
+    + "recording. The warning concerns emergency broadcasts."
 )
 
 
@@ -759,7 +768,9 @@ def test_complete_authored_handoff_loads_and_stays_out_of_runtime_serialization(
         ),
         (lambda data: data["variant"].update(text="   "), "blank"),
         (
-            lambda data: data["variant"].update(text="Michelle finds the memory card and plays the damaged recording."),
+            lambda data: data["variant"].update(
+                text=sw("$friend.first finds the $key_evidence.noun and plays the damaged recording.")
+            ),
             "must_convey",
         ),
         (
@@ -805,11 +816,11 @@ def test_scene_1a_recording_warning_handoff_matches_one_exact_action() -> None:
     projection = KnowledgeProjector().project(
         state,
         "player",
-        "Play the damaged recording on Michelle's memory card.",
+        sw("Play the damaged recording on $friend.first's $key_evidence.noun."),
     )
 
     handoff = uniquely_matched_authored_handoff(
-        "Play the damaged recording on Michelle's memory card.",
+        sw("Play the damaged recording on $friend.first's $key_evidence.noun."),
         projection.candidates,
     )
 
@@ -836,7 +847,7 @@ def test_scene_1a_files_evidence_requires_reading_saved_files() -> None:
         .project(
             state,
             "player",
-            "Recover Michelle's memory card and read the saved files.",
+            sw("Recover $friend.first's $key_evidence.noun and read the saved files."),
         )
         .candidates
     )
@@ -845,10 +856,13 @@ def test_scene_1a_files_evidence_requires_reading_saved_files() -> None:
         for candidate in kitchen_candidates
     )
 
-    assert uniquely_matched_candidate("Recover Michelle's memory card.", kitchen_evidence) is None
-    # 1A laptop reach: the files cannot be read while Kristin is still in the kitchen.
+    assert uniquely_matched_candidate(sw("Recover $friend.first's $key_evidence.noun."), kitchen_evidence) is None
+    # 1A laptop reach: the files cannot be read while the protagonist is still in the kitchen.
     assert (
-        uniquely_matched_candidate("Recover Michelle's memory card and read the saved files.", kitchen_evidence) is None
+        uniquely_matched_candidate(
+            sw("Recover $friend.first's $key_evidence.noun and read the saved files."), kitchen_evidence
+        )
+        is None
     )
 
     assert world_for(package, state.facts).move("player", "truck_driver_seat").ok
@@ -857,7 +871,7 @@ def test_scene_1a_files_evidence_requires_reading_saved_files() -> None:
         .project(
             state,
             "player",
-            "Recover Michelle's memory card and read the saved files.",
+            sw("Recover $friend.first's $key_evidence.noun and read the saved files."),
         )
         .candidates
     )
@@ -866,9 +880,11 @@ def test_scene_1a_files_evidence_requires_reading_saved_files() -> None:
         for candidate in laptop_candidates
     )
 
-    # 1A laptop reach: the same action resolves once Kristin is with her laptop.
+    # 1A laptop reach: the same action resolves once the protagonist is with her laptop.
     assert (
-        uniquely_matched_candidate("Recover Michelle's memory card and read the saved files.", laptop_evidence).id
+        uniquely_matched_candidate(
+            sw("Recover $friend.first's $key_evidence.noun and read the saved files."), laptop_evidence
+        ).id
         == "k_sl_1a_b_r1"
     )
 
@@ -876,10 +892,10 @@ def test_scene_1a_files_evidence_requires_reading_saved_files() -> None:
 @pytest.mark.parametrize(
     ("player_input", "expected_id"),
     [
-        ("Recover Michelle's memory card.", None),
-        ("Recover Michelle's damaged recording.", None),
-        ("Recover Michelle's memory card and read the saved files.", "k_sl_1a_b_r1"),
-        ("Do not recover Michelle's damaged recording or listen to it.", None),
+        (sw("Recover $friend.first's $key_evidence.noun."), None),
+        (sw("Recover $friend.first's damaged recording."), None),
+        (sw("Recover $friend.first's $key_evidence.noun and read the saved files."), "k_sl_1a_b_r1"),
+        (sw("Do not recover $friend.first's damaged recording or listen to it."), None),
     ],
 )
 def test_scene_1a_recording_warning_handoff_rejects_unsafe_partial_actions(
@@ -1306,8 +1322,8 @@ def test_a_biography_for_someone_who_is_not_an_npc_is_skipped_not_rejected() -> 
 
     plot_text = (
         "## Principal Characters\n\n"
-        "### Kristin Schweitzer\n\nA 33-year-old former assessment lead.\n\n"
-        "### A Stranger On The Bus\n\nSomeone with no runtime identity at all.\n\n"
+        + sw("### $player.full\n\nA 33-year-old former assessment lead.\n\n")
+        + "### A Stranger On The Bus\n\nSomeone with no runtime identity at all.\n\n"
         "# Expanded Scene Outline\n"
     )
     characters = _parse_characters(plot_text, _world())
