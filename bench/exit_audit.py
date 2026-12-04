@@ -14,7 +14,7 @@ from storygame.runtime.world_model import world_for
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENE = "3A"
-REQUIRED_ENTITY_IDS = ("player", "friend", "theorist", "captives", "stolen_radio")
+REQUIRED_ENTITY_IDS = ("player", "friend", "theorist", "captives", "secret_channel")
 ACCESSOR_USED = "world.parent(entity_id) for place and world.holder(entity_id) for holder"
 
 
@@ -95,7 +95,7 @@ def audit(variation_path: Path | str, out_path: Path | str | None = None) -> dic
         scene_before = state.current_scene_id
         engine.turn(command)
         placements = _placements(state, entity_ids)
-        radio = placements["stolen_radio"]
+        radio = placements["secret_channel"]
         records.append(
             {
                 "command": command,
@@ -108,7 +108,7 @@ def audit(variation_path: Path | str, out_path: Path | str | None = None) -> dic
         custody.append({"command": command, "holder": radio["holder"], "place": radio["place"]})
 
     final_placements = _placements(state, entity_ids)
-    final_radio = final_placements["stolen_radio"]
+    final_radio = final_placements["secret_channel"]
     if final_radio["holder"] is not None:
         radio_finding = f"the stolen radio is held by {final_radio['holder']} after c9."
     else:

@@ -143,7 +143,7 @@ def test_officer_demand_does_not_change_card_custody_or_transition_trigger() -> 
         card_challenged=True,
         officer_demanded_card=False,
     )
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     apply_world_effects(PACKAGE, state.facts)
     expected_transition_triggers = {
         trigger.fact_id
@@ -156,7 +156,7 @@ def test_officer_demand_does_not_change_card_custody_or_transition_trigger() -> 
     RuntimeEngine(state, _neutral_provider).turn("Wait.")
 
     assert _has_true(state, "officer_demanded_card")
-    assert world_for(PACKAGE, state.facts).parent("memory_card") == "player"
+    assert world_for(PACKAGE, state.facts).parent("key_evidence") == "player"
     transition = next(transition for transition in PACKAGE.pacing.transitions if transition.id == "t_1a_1b")
     assert {trigger.fact_id for trigger in transition.triggers} == expected_transition_triggers
     assert not any(trigger.fact_id == "officer_demanded_card" for trigger in transition.triggers)

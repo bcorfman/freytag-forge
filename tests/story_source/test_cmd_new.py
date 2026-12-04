@@ -159,7 +159,7 @@ def test_new_duplicate_id_refuses_without_changing_files(tmp_path: Path, monkeyp
     before = path.read_bytes()
     monkeypatch.chdir(root)
 
-    assert main(["new", "fact", "1A", "memory_card_recovered", "--purpose", "No change."]) == 1
+    assert main(["new", "fact", "1A", "key_evidence_recovered", "--purpose", "No change."]) == 1
     assert path.read_bytes() == before
     assert "id already used" in capsys.readouterr().err
 

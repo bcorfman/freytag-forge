@@ -506,7 +506,7 @@ const reportScene = {
       reportAffordance("friend_drawer", ["drawer"]),
       reportAffordance("workstation_chair", ["chair"]),
       reportAffordance("friend_workstation", ["workstation"]),
-      reportAffordance("memory_card", ["memory card"]),
+      reportAffordance("key_evidence", ["memory card"]),
     ],
     sources: [{ id: "earned", player_earned: true }],
   }],

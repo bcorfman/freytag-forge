@@ -45,8 +45,8 @@ def _real_drawer_context(kind: str):
     state = _state_at("kitchen")
     world = world_for(PACKAGE, state.facts)
     assert world.set_axis("friend_drawer", "open").ok
-    assert world.reveal("memory_card").ok
-    assert world.move("memory_card", "player").ok
+    assert world.reveal("key_evidence").ok
+    assert world.move("key_evidence", "player").ok
     return world, build_observation_context(
         world,
         "player",
@@ -67,8 +67,8 @@ def test_real_capture_under_scope_does_not_require_drawer_supplies(monkeypatch: 
     state = _state_at("kitchen")
     world = world_for(PACKAGE, state.facts)
     assert world.set_axis("friend_drawer", "open").ok
-    assert world.reveal("memory_card").ok
-    assert world.move("memory_card", "player").ok
+    assert world.reveal("key_evidence").ok
+    assert world.move("key_evidence", "player").ok
     provider = build_capture_provider(state)
     provider._referred_names = ["drawer"]
     ask = _answers(monkeypatch, {"opens_container": False, "searches_underneath": True}, calls)
@@ -257,7 +257,7 @@ def test_unrecovered_card_stays_hidden_on_an_under_search() -> None:
     state = _state_at("kitchen")
     world = world_for(PACKAGE, state.facts)
     assert world.set_axis("friend_drawer", "open").ok
-    assert world.is_hidden("memory_card")
+    assert world.is_hidden("key_evidence")
 
     context = build_observation_context(
         world,

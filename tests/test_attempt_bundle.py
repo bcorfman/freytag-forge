@@ -98,7 +98,7 @@ def test_engine_records_shortlist_ids_from_old_and_new_providers(
 
 def test_cloudflare_records_semantic_shortlist_ids_in_order() -> None:
     state = _scene_state("1A")
-    _assert_story_facts(state, "memory_card_recovered", "friend_warning_known")
+    _assert_story_facts(state, "key_evidence_recovered", "friend_warning_known")
     state.turn_index = 7
     RuntimeEngine(
         state, lambda _input: {"segments": [{"kind": "narration", "text": "The room is quiet."}]}
@@ -192,7 +192,7 @@ def test_operational_failure_is_separate_from_rejection() -> None:
 
 def test_real_staged_handoff_is_recorded_as_forced() -> None:
     state = _state()
-    for predicate in ("friend_lead_actionable", "patrol_return_pressure", "memory_card_recovered"):
+    for predicate in ("friend_lead_actionable", "patrol_return_pressure", "key_evidence_recovered"):
         state.facts.assert_fact(Fact(predicate=predicate, subject="story", value="true"))
     state.staged_handoff_fact_ids = ("continuity_initiative_known",)
     state.turn_index = 13
@@ -238,7 +238,7 @@ def test_late_earned_exit_is_recorded_as_earned() -> None:
     for predicate in (
         "friend_lead_actionable",
         "patrol_return_pressure",
-        "memory_card_recovered",
+        "key_evidence_recovered",
     ):
         forced_state.facts.assert_fact(Fact(predicate=predicate, subject="story", value="true"))
     forced_state.turn_index = window.handoff_after_turns + 1
@@ -258,7 +258,7 @@ def test_authored_exit_at_deadline_is_recorded_as_earned() -> None:
         "continuity_initiative_known",
         "friend_lead_actionable",
         "patrol_return_pressure",
-        "memory_card_recovered",
+        "key_evidence_recovered",
     ):
         state.facts.assert_fact(Fact(predicate=predicate, subject="story", value="true"))
     window = next(item for item in PACKAGE.pacing.scenes if item.scene_id == "1A")
@@ -280,7 +280,7 @@ def test_authored_transition_on_a_no_reveal_turn_is_earned() -> None:
     state = _state()
     for predicate in (
         "drawer_gap_pointed_out",
-        "memory_card_recovered",
+        "key_evidence_recovered",
         "continuity_initiative_known",
         "friend_lead_actionable",
         "friend_warning_known",

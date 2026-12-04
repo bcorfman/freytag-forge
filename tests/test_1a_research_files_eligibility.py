@@ -86,7 +86,7 @@ def test_b_r2_leaves_d_r1_as_the_research_files_fallback() -> None:
     engine.turn("Play the damaged recording on the memory card.")
 
     assert _has_fact(engine.state, "friend_warning_known"), "b_r2 should establish the warning fact"
-    assert _has_fact(engine.state, "memory_card_recovered"), "b_r0 should recover the memory card"
+    assert _has_fact(engine.state, "key_evidence_recovered"), "b_r0 should recover the memory card"
     assert not _has_fact(engine.state, "continuity_initiative_known"), "b_r2 must not establish continuity"
     assert not _has_fact(engine.state, "friend_lead_actionable"), "b_r2 must not establish an actionable lead"
 

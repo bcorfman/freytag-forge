@@ -39,13 +39,13 @@
     "check": 2,
     "scene_id": "2B",
     "gate": "t_2b_2c:friend_reply_received",
-    "subject": "memory_card"
+    "subject": "key_evidence"
   },
   {
     "check": 3,
     "scene_id": "2B",
     "gate": "t_2b_2c:friend_reply_received",
-    "subject": "memory_card"
+    "subject": "key_evidence"
   },
   {
     "check": 2,

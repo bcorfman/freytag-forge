@@ -187,8 +187,8 @@ def test_captured_unavailable_pole_raises_game_break(monkeypatch: pytest.MonkeyP
     proposal = engine.turn("Inspect the transit token.")
 
     assert proposal.game_break is not None
-    assert "transit_card" in proposal.game_break.affected_ids
-    assert world_for(PACKAGE, state.facts).axis_values("transit_card")["intact"] == "intact"
+    assert "route_clue" in proposal.game_break.affected_ids
+    assert world_for(PACKAGE, state.facts).axis_values("route_clue")["intact"] == "intact"
     assert state.pending_break is not None
 
 
@@ -238,7 +238,7 @@ def test_list_state_sets_pole(monkeypatch: pytest.MonkeyPatch) -> None:
     engine.turn("Inspect the transit token.")
     engine.resolve_break("proceed")
 
-    assert world_for(PACKAGE, state.facts).axis_values("transit_card")["intact"] == "destroyed"
+    assert world_for(PACKAGE, state.facts).axis_values("route_clue")["intact"] == "destroyed"
 
 
 def test_list_state_unmatched_becomes_condition(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -255,8 +255,8 @@ def test_list_state_unmatched_becomes_condition(monkeypatch: pytest.MonkeyPatch)
 
     assert proposal.game_break is None
     world = world_for(PACKAGE, state.facts)
-    assert world.axis_values("transit_card")["intact"] == "intact"
-    assert "broken into two pieces" in world.conditions("transit_card")
+    assert world.axis_values("route_clue")["intact"] == "intact"
+    assert "broken into two pieces" in world.conditions("route_clue")
 
 
 def test_captured_unavailable_pole_proceed_commits(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -272,7 +272,7 @@ def test_captured_unavailable_pole_proceed_commits(monkeypatch: pytest.MonkeyPat
     engine.turn("Inspect the transit token.")
     engine.resolve_break("proceed")
 
-    assert world_for(PACKAGE, state.facts).axis_values("transit_card")["intact"] == "destroyed"
+    assert world_for(PACKAGE, state.facts).axis_values("route_clue")["intact"] == "destroyed"
     assert state.pending_break is None
 
 
@@ -295,7 +295,7 @@ def test_captured_non_dependency_axis_raises_nothing(monkeypatch: pytest.MonkeyP
 def test_already_unavailable_dependency_does_not_break_again(monkeypatch: pytest.MonkeyPatch) -> None:
     _stub_request(monkeypatch)
     state = _state_1b()
-    world_for(PACKAGE, state.facts).set_axis("transit_card", "destroyed")
+    world_for(PACKAGE, state.facts).set_axis("route_clue", "destroyed")
     provider = _provider(state, {"refers": [], "same_as": {}}, _turn())
     engine = RuntimeEngine(state, provider, capture=_capture(state, provider))
 

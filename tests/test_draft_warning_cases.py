@@ -34,14 +34,14 @@ def _state(case_id: str) -> RuntimeState:
     if case_id in {"T19", "T20"}:
         for fact in (
             Fact(predicate="friend_warning_known", subject="story", value="true"),
-            Fact(predicate="memory_card_recovered", subject="story", value="true"),
+            Fact(predicate="key_evidence_recovered", subject="story", value="true"),
             Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r0", value="true"),
             Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r2", value="true"),
         ):
             state.facts.assert_fact(fact)
         assert world.set_status("friend_phone", "destroyed").ok
-        assert world.reveal("memory_card").ok
-        assert world.move("memory_card", "player", by="player").ok
+        assert world.reveal("key_evidence").ok
+        assert world.move("key_evidence", "player", by="player").ok
     else:
         assert world.move("friend", "kitchen", by="player").ok
     return state

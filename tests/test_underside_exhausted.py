@@ -90,10 +90,10 @@ def test_continuity_drawer_underside_is_derived_from_current_world() -> None:
     line = UNDERSIDE_LINE.format(name="drawer")
 
     assert line not in _prompt(provider)
-    assert world.reveal("memory_card").ok
-    assert world.move("memory_card", "player").ok
+    assert world.reveal("key_evidence").ok
+    assert world.move("key_evidence", "player").ok
     assert _prompt(provider).count(line) == 1
-    assert world.move("memory_card", "friend_drawer", under=True).ok
+    assert world.move("key_evidence", "friend_drawer", under=True).ok
     assert line not in _prompt(provider)
 
 
@@ -101,8 +101,8 @@ def test_continuity_drawer_underside_is_derived_from_current_world() -> None:
 def test_continuity_unrelated_focus_never_gets_drawer_underside_line(focus: str) -> None:
     state, provider = _provider(PACKAGE, focus)
     world = world_for(state.package, state.facts)
-    assert world.reveal("memory_card").ok
-    assert world.move("memory_card", "player").ok
+    assert world.reveal("key_evidence").ok
+    assert world.move("key_evidence", "player").ok
 
     assert UNDERSIDE_LINE.format(name="drawer") not in _prompt(provider)
 

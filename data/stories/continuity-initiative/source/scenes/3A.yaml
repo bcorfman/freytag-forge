@@ -21,7 +21,7 @@ participants:
 items:
 - copied_janus_files
 - override_codes
-- stolen_radio
+- secret_channel
 - gate_status_panel
 - emergency_surface_gates
 - wrist_tags
@@ -142,7 +142,7 @@ facts:
   detention_uprising_started:
     purpose: $friend’s resistance has openly begun coordinated action and the protagonists are committed to moving toward the command/broadcast levels.
     on_assert:
-    - move: stolen_radio
+    - move: secret_channel
       parent: player
       text: with $player
     delivery:
@@ -163,7 +163,7 @@ placements:
     parent: player
   override_codes:
     parent: senior_official
-  stolen_radio:
+  secret_channel:
     parent: detention_level
     text: tuned to the facility's own message, played on repeat
   gate_status_panel:
@@ -688,13 +688,13 @@ reveals:
       says: $friend's code words ride inside the facility's own repeating message.
       entities:
       - player
-      - stolen_radio
+      - secret_channel
       - friend
       reach:
-      - stolen_radio
+      - secret_channel
       relevance:
         entity_ids:
-        - stolen_radio
+        - secret_channel
         priority: -1
       audience:
         kind: public

@@ -19,7 +19,7 @@ participants:
 - theorist
 items:
 - copied_janus_files
-- portable_archive
+- evidence_backup
 - drainage_pump_controls
 - emergency_surface_gates
 - emergency_speakers
@@ -96,10 +96,10 @@ facts:
       source_kind: broadcast
       fallback_text: The national broadcast stays live while $antagonist.first speaks over $friend.
       cue_text: The national broadcast is live. $antagonist.first speaks over $friend while her evidence package waits to be sent.
-  portable_archive_secured:
+  evidence_backup_secured:
     purpose: The portable archive has been recovered from $executive’s sole control.
     on_assert:
-    - move: portable_archive
+    - move: evidence_backup
       parent: player
   archive_contains_prisoner_locations:
     purpose: The recovered archive is known to contain prisoner locations as well as conspirator identities.
@@ -177,7 +177,7 @@ facts:
 placements:
   copied_janus_files:
     parent: player
-  portable_archive:
+  evidence_backup:
     parent: executive
     text: with $executive in her hands
   drainage_pump_controls:
@@ -350,7 +350,7 @@ reveals:
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $executive.first $executive.last\n- Portable archive of conspirator identities and prisoner locations"
     dramatic_purpose: "- Turn a chase/capture into an information-custody problem.\n- Prevent “destroy the bad thing” from being an uncomplicated solution because the same archive can save captives."
     possible_realizations: "- $player stops $executive and learns what the archive contains.\n- $executive exploits the mixed contents to bargain.\n- $friend argues for duplication/distribution rather than destruction or sole custody.\n- The archive can be copied to independent networks once capability exists."
-    effects: "- May set `portable_archive_secured`.\n- May set `archive_contains_prisoner_locations`.\n- May set `archive_copies_distributed`.\n- May set `executive_captured` when the authored confrontation resolves."
+    effects: "- May set `evidence_backup_secured`.\n- May set `archive_contains_prisoner_locations`.\n- May set `archive_copies_distributed`.\n- May set `executive_captured` when the authored confrontation resolves."
     completion: '- The archive is preserved/distributed in a way that does not strand the prisoners whose locations it contains.'
     abort: '- The archive is destroyed or lost; future-satisfiability rules determine whether this is merely costly or game-breaking based on declared fallbacks.'
     protected_boundary: '- The archive does not automatically contain or reveal Phase Two unless that is explicitly declared elsewhere in the package.'
@@ -359,7 +359,7 @@ reveals:
       realization_id: SL-3C-B-R1
       intent: Secure the portable archive and establish that it contains prisoner locations as well as conspirator identities.
       commits:
-        portable_archive_secured: true
+        evidence_backup_secured: true
         archive_contains_prisoner_locations: true
         archive_copies_distributed: true
         executive_captured: true
@@ -385,7 +385,7 @@ reveals:
       realization_id: SL-3C-B-R2
       intent: Duplicate the archive to independent networks rather than leave sole custody with either $executive or the protagonists.
       commits:
-        portable_archive_secured: true
+        evidence_backup_secured: true
         archive_copies_distributed: true
         archive_contains_prisoner_locations: true
         executive_captured: true
@@ -807,7 +807,7 @@ bridge:
   when:
   - truth_no_longer_containable
   commits:
-    portable_archive_secured: true
+    evidence_backup_secured: true
     archive_copies_distributed: true
     executive_captured: true
   realized_by:

@@ -101,7 +101,7 @@ rules. Use short sentences. Write new ones at a 12th-grade reading level;
 existing 8th-grade sentences stay as they are.
 
 ```yaml
-item_ids: [memory_card, friend_phone]
+item_ids: [key_evidence, friend_phone]
 item_placements:
   friend_phone: on the kitchen floor
 ```

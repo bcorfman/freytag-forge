@@ -21,7 +21,7 @@ items:
 - archive_terminals
 - medical_terminal
 - cooling_service_archive_panel
-- build_record
+- author_record
 - transfer_queue
 setting:
 - The cooling-service archive panel connects the infrastructure corridors to the records archive.
@@ -188,7 +188,7 @@ placements:
     parent: janus_archive
   medical_terminal:
     parent: janus_archive
-  build_record:
+  author_record:
     parent: janus_archive
     text: below the personnel records on the archive terminals
   transfer_queue:
@@ -610,13 +610,13 @@ reveals:
       entities:
       - player
       - theorist
-      - build_record
+      - author_record
       - archive_terminals
       reach:
-      - build_record
+      - author_record
       relevance:
         entity_ids:
-        - build_record
+        - author_record
         - theorist
         priority: -1
       audience:

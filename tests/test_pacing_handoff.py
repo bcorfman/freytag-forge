@@ -110,11 +110,11 @@ def _synthetic_pacing_package(realizations: tuple[PacingRealization, ...], when:
 def test_pacing_realization_selects_first_matching_entry_and_default_fallback() -> None:
     realizations = (
         PacingRealization(
-            when=(FactPredicate(fact_id="memory_card_recovered", equals=True),),
+            when=(FactPredicate(fact_id="key_evidence_recovered", equals=True),),
             text="The first pressure is visible.",
         ),
         PacingRealization(
-            when=(FactPredicate(fact_id="memory_card_recovered", equals=True),),
+            when=(FactPredicate(fact_id="key_evidence_recovered", equals=True),),
             text="The second pressure is visible.",
         ),
         PacingRealization(text="The default pressure is visible."),
@@ -122,7 +122,7 @@ def test_pacing_realization_selects_first_matching_entry_and_default_fallback() 
 
     matching_package = _synthetic_pacing_package(realizations)
     matching_state = RuntimeState.bootstrap(matching_package)
-    matching_state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    matching_state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     RuntimeEngine(
         matching_state, lambda _input: {"segments": [{"kind": "narration", "text": "Search the kitchen."}]}
     ).turn("Search the kitchen.")
@@ -138,7 +138,7 @@ def test_pacing_realization_selects_first_matching_entry_and_default_fallback() 
 def test_guarded_pacing_event_waits_for_its_predicates_even_after_at_turn() -> None:
     package = _synthetic_pacing_package(
         (PacingRealization(text="The guarded pressure is visible."),),
-        when=(FactPredicate(fact_id="memory_card_recovered", equals=True),),
+        when=(FactPredicate(fact_id="key_evidence_recovered", equals=True),),
     )
     state = RuntimeState.bootstrap(package)
     state.turn_index = 2
@@ -150,7 +150,7 @@ def test_guarded_pacing_event_waits_for_its_predicates_even_after_at_turn() -> N
     assert Fact(predicate="patrol_return_pressure", subject="story", value="true") not in state.facts.asserted
     assert state.last_turn_delivery.complication_text is None
 
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     engine._activate_pacing(realize_complications=True)
 
     assert "synthetic_pressure" in state.fired_event_ids
@@ -161,10 +161,10 @@ def test_guarded_pacing_event_waits_for_its_predicates_even_after_at_turn() -> N
 def test_guarded_pacing_event_never_fires_before_at_turn() -> None:
     package = _synthetic_pacing_package(
         (PacingRealization(text="The guarded pressure is visible."),),
-        when=(FactPredicate(fact_id="memory_card_recovered", equals=True),),
+        when=(FactPredicate(fact_id="key_evidence_recovered", equals=True),),
     )
     state = RuntimeState.bootstrap(package)
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": []})
 
     engine._activate_pacing(realize_complications=True)

@@ -98,8 +98,8 @@ def _warning_state_and_result():
     state = _state()
     world = world_for(state.package, state.facts)
     world.set_status("friend_phone", "destroyed")
-    world.reveal("memory_card")
-    world.move("memory_card", "player", by="player")
+    world.reveal("key_evidence")
+    world.move("key_evidence", "player", by="player")
     model = FakeModel(
         [
             {

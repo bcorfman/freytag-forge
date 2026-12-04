@@ -128,14 +128,14 @@ def test_tampered_world_fact_is_reported_as_drift_with_entity_id(tmp_path: Path)
     path = root / "entry" / "1B.json"
     snapshot = json.loads(path.read_text(encoding="utf-8"))
     snapshot["world"]["facts"].append(
-        {"predicate": "wk_hidden", "subject": "memory_card", "object": None, "value": "true"}
+        {"predicate": "wk_hidden", "subject": "key_evidence", "object": None, "value": "true"}
     )
     path.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     problems = check_entry_snapshots(root)
 
     assert any(problem == "DRIFT in scene 1B" for problem in problems)
-    assert any("memory_card" in problem for problem in problems)
+    assert any("key_evidence" in problem for problem in problems)
 
 
 def test_removed_story_fact_is_reported_as_drift(tmp_path: Path) -> None:
@@ -172,9 +172,9 @@ def test_hidden_held_item_in_snapshot_is_refused(tmp_path: Path) -> None:
     path = root / "entry" / "1B.json"
     snapshot = json.loads(path.read_text(encoding="utf-8"))
     snapshot["world"]["facts"].append(
-        {"predicate": "wk_hidden", "subject": "memory_card", "object": None, "value": "true"}
+        {"predicate": "wk_hidden", "subject": "key_evidence", "object": None, "value": "true"}
     )
-    with pytest.raises(EntrySnapshotError, match="held item memory_card is hidden"):
+    with pytest.raises(EntrySnapshotError, match="held item key_evidence is hidden"):
         state_from_snapshot(load_story_package(root), snapshot, root)
 
 
