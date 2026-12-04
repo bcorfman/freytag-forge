@@ -8,7 +8,7 @@ from typing import Any
 
 import yaml
 
-_VARIABLE = re.compile(r"\$(?P<id>[a-z][a-z0-9_]*)(?P<parts>(?:\.[a-z0-9_]+)*)")
+_VARIABLE = re.compile(r"\$(?P<id>[A-Za-z][A-Za-z0-9_]*)(?P<parts>(?:\.[A-Za-z][A-Za-z0-9_]*)*)")
 _TITLE = re.compile(r"^[^\s]+\.$")
 _CASES = {"cap", "title", "lower", "upper"}
 

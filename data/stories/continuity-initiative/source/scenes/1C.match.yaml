@@ -152,7 +152,7 @@ claims:
     - - $theorist
       - transfer route
       - service entrance
-      - $route_clue.noun.lower
+      - $route_clue.noun
     must_convey:
     - - $theorist
       - $theorist's help
