@@ -29,7 +29,7 @@ added a protected list ([Settled](#settled)). Later changes are dated in
 | 3 | **Draft call** | infrastructure failure |
 | 4 | Parse strict JSON; unknown fields and values refused | repair |
 | 5 | Non-empty `clarify` | free stop: clarification |
-| 6 | **Fixed check** on `attempt.relocates` and on any `move` change | free stop: fixed refusal |
+| 6 | **Fixed check** on `attempt.relocates` and on any `move` change ([ruling](#fixed-things-ruling-2026-12-04)) | repair |
 | 7 | On a copy of state: bind names, apply `additions` as one batch, then `changes` in order, then `commitments` | repair |
 | 8 | If `discovery` is set: it was offered and is still eligible on the copy | repair |
 | 9 | Fun rules: role downgrade, no invented requirement, invention caps, promises name a thing, no harm to a listed entity unless `by` is the player character | repair (caps, requirement, harm by someone else); downgrade is not a failure |
@@ -137,7 +137,7 @@ with a deadline ([fun.md §5](fun.md)).
 | Rule | Behaviour |
 |---|---|
 | Ambiguity | A name the engine cannot resolve to one entity is never created and never guessed. The engine's own "Do you mean X or Y?" stays |
-| Fixed | If an attempted relocation names a visible fixed thing, discard the draft and give today's fixed reply, with no turn, whatever else the draft says. The reply says nothing else was done when other changes or pieces are dropped |
+| Fixed | A visible fixed thing never moves. A draft that tries to move one is sent back once and the model writes the failed attempt ([ruling](#fixed-things-ruling-2026-12-04)) |
 | Pacing | Cue order and per-phase bounds: [fun.md §4](fun.md). Never auto-award a reveal |
 | Threads | Opened by a lead, obstacle or promise. A counted piece that is about the thread's entity and neither pays it off nor reaches what it points to is a fruitless pursuit, even if it adds description facts; after two, the closing cue is pending, and goes before a line's last piece when the thing is present, visible or carried ([fun.md §5](fun.md)) |
 | Stall | Counted from **progress**, not from "any fact committed", at most once per typed line: inventions and their descriptions do not reset it; a line with a piece failure and no progress adds one ([fun.md §4](fun.md)) |
@@ -194,7 +194,6 @@ This is the one definition. Later pieces never run after a stop and use no turn.
 | At piece k | Piece k | Earlier pieces |
 |---|---|---|
 | Clarification | Free. Restore piece checkpoint, store the question. The answer reruns only k | Kept and published |
-| Fixed refusal | Free. Restore piece checkpoint; fixed reply | Kept and published |
 | Accepted attempt that changes nothing | Accepted; counts a turn | Kept; later pieces **do** run |
 | Warning | Pending (below) | Kept and published with the warning |
 | Piece failure | Restored; fallback; counted as failure. Whether it costs a turn: no | Kept and published |
@@ -206,7 +205,7 @@ This is the one definition. Later pieces never run after a stop and use no turn.
 
 | Case | Decided by | Player sees |
 |---|---|---|
-| Invalid world operation | `World` | A repaired, valid failed attempt, or the free fixed reply. Approval never overrides the world |
+| Invalid world operation | `World` | A repaired, valid failed attempt, or the fallback line. Approval never overrides the world |
 | The candidate leaves a required dependency unavailable | existing dependency check | Warning |
 | Draft conflicts with an established fact | review | Nothing; repair |
 | The candidate harms or destroys a [protected](#protected-list) person or thing | protected-list check | Warning |
@@ -258,7 +257,7 @@ field is new story schema: it is added test-first, and the story data only with 
 | Checkpoint | Taken | Restored by |
 |---|---|---|
 | Line | before splitting | infrastructure failure; composed-line rejection; a failed save at publish |
-| Piece | before step 1 counts the turn | clarification; fixed refusal; piece failure; go back |
+| Piece | before step 1 counts the turn | clarification; piece failure; go back |
 | Candidate copy | at step 7 | discarded on any refusal; a repair starts a new copy from the state after step 1 |
 | Pending candidate | when a warning is raised | continue (adopted); go back (discarded) |
 
@@ -422,6 +421,19 @@ probe or from the frozen examples).
 | Within one change | Names bind in the order `thing`, `to`, `by`, and the first problem decides. Across changes, the first change with a problem decides |
 | "Shown names all differ" | Compared without regard to case. If any two candidates share one, repair |
 | The record of a clarification stop | `text` is the published question; `line_restored` is false; no changes or fact differences |
+
+## Fixed things ruling (2026-12-04)
+
+Owner approved. It replaces the free fixed stop, its game-written sentence and, in the E4 rulings below, the rows on who the reply names, how the actor is written, "Nothing else in that command was done", several fixed things, the record and the fixed scorer terms (those terms still read saved records).
+
+| Case | Rule |
+|---|---|
+| A fixed thing listed in `attempt.relocates` whose only change is a `state` change | Not a move. The draft goes on as usual ("closing the door isn't treated as moving it") |
+| Any other try at moving a visible fixed thing, including a refused move after the game opens a container | The draft is refused (`fixed_in_place`) and sent back once with: "That thing is fixed in place and cannot be moved. Show the try failing. Do not list a move change for it." |
+| The second draft | Listing a thing the model was told about, with no `move` change, is accepted and counts a turn. A `move` change on it, or another fixed thing, ends in the fallback line |
+| No repair left | The fallback line ("That did not work.") |
+
+The second draft's words are not checked against its changes unless a review runs for another reason. The staging game still uses the old narrator and its own fixed refusal.
 
 ## E4 rulings
 
