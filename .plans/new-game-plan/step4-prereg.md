@@ -632,3 +632,9 @@ Approved: "park" as another name for the park; a name inside a longer name no lo
 
 The park fix is [pull request 928](https://github.com/bcorfman/freytag-forge/pull/928): its tests pass; the merge was blocked by Claude Code's permission check, and this run was made from its branch.
 
+## Name rule and free rescore (owner "yes to 1 and 2", 2026-12-04)
+
+**Changed pass rule, after seeing a result:** every name the scene test compares (what a reply is about, what it moves, and the check for moving a hidden, fixed or held thing) is compared by what the game recognises. A name the game does not recognise still has to match exactly. All 30 saved lines were replayed through the engine from their saved replies, free: the replay first reproduced every saved score, and under the new rule only the two "Take my laptop from the center console." lines change (move named: no to yes). All five scenes run so far pass. First requests rebuild unchanged. The scores as first recorded are kept in `step4-run/live/lines-gate_s-30-before-names.jsonl` and `report-gate_s-30-before-names.json`. The same word also approved merging pull request 928, now merged.
+
+**Resume:** from continuity 1C, second visit: 66 lines, about 66 to 99 requests, $0.07 to $0.10. Spent before: 877 requests, $0.824. A free rehearsal showed the 30 saved lines are not sent again and the first request would be that scene's first line. Frozen rules unchanged: the run stops at the first scene that fails.
+

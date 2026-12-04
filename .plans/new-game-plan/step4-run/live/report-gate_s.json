@@ -52,10 +52,8 @@
       "group": "S-1C-first",
       "lines": 6,
       "names_thing": 6,
-      "passed": false,
-      "reasons": [
-        "a relocation was not named"
-      ]
+      "passed": true,
+      "reasons": []
     }
   ],
   "setup_failures": [],
@@ -66,7 +64,7 @@
     "per_line": 1.0666666666666667,
     "requests": 32
   },
-  "stopped": "scene_failed:S-1C-first",
+  "stopped": null,
   "time_rule_met": true,
   "transport_mean_s": 3.010011185100302,
   "transport_p90_s": 4.550393295008689,
