@@ -16,9 +16,10 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
-CASES = {case["id"]: case for case in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())}
+CASES = {case["id"]: case for case in sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))}
 
 
 def _state(case: dict) -> RuntimeState:
@@ -57,11 +58,11 @@ def _score(case_id: str, monkeypatch: pytest.MonkeyPatch):
                     "kind": "draft",
                     "piece": 1,
                     "reply": {
-                        "prose": "Kristin pulls the drawer open.",
+                        "prose": sw("Kristin pulls the drawer open."),
                         "attempt": {"about": ["drawer"], "relocates": []},
                         "clarify": [],
                         "additions": [],
-                        "changes": [{"op": "state", "thing": "drawer", "value": "open", "by": "Kristin"}],
+                        "changes": [{"op": "state", "thing": "drawer", "value": "open", "by": sw("Kristin")}],
                         "commitments": [],
                         "discovery": None,
                     },

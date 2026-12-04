@@ -14,6 +14,7 @@ from storygame.runtime.draft_threads import sent_closing_thread_ids
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
+from tests.story_words import sw
 from tests.test_draft_case_scores import run_real_case
 from tests.test_draft_restore import _reply
 from tests.test_draft_warning_cases import _state as warning_state
@@ -63,8 +64,8 @@ def _warning_run(tmp_path, monkeypatch):
                     {
                         "kind": "promise",
                         "by": "new1",
-                        "to": "Kristin",
-                        "about": ["Kristin's truck"],
+                        "to": sw("Kristin"),
+                        "about": [sw("Kristin's truck")],
                         "text": "The driver will watch the truck.",
                     }
                 ],
@@ -72,15 +73,17 @@ def _warning_run(tmp_path, monkeypatch):
         ),
         (
             "Examine the delivery driver.",
-            _reply("Kristin examines the delivery driver.", attempt={"about": ["delivery driver"], "relocates": []}),
+            _reply(
+                sw("Kristin examines the delivery driver."), attempt={"about": ["delivery driver"], "relocates": []}
+            ),
         ),
         (
             "Watch the delivery driver.",
-            _reply("Kristin watches the delivery driver.", attempt={"about": ["delivery driver"], "relocates": []}),
+            _reply(sw("Kristin watches the delivery driver."), attempt={"about": ["delivery driver"], "relocates": []}),
         ),
-        ("Wait.", _reply("Kristin waits.", attempt={"about": [], "relocates": []})),
-        ("Wait again.", _reply("Kristin waits again.", attempt={"about": [], "relocates": []})),
-        ("Wait once more.", _reply("Kristin waits once more.", attempt={"about": [], "relocates": []})),
+        ("Wait.", _reply(sw("Kristin waits."), attempt={"about": [], "relocates": []})),
+        ("Wait again.", _reply(sw("Kristin waits again."), attempt={"about": [], "relocates": []})),
+        ("Wait once more.", _reply(sw("Kristin waits once more."), attempt={"about": [], "relocates": []})),
     )
     history_records = ()
     for line_index, (line, reply) in enumerate(turns, start=1):
@@ -108,10 +111,15 @@ def _warning_run(tmp_path, monkeypatch):
                 "kind": "draft",
                 "piece": 1,
                 "reply": _reply(
-                    "Kristin snaps the memory card in half.",
+                    sw("Kristin snaps the memory card in half."),
                     attempt={"about": [], "relocates": []},
                     changes=[
-                        {"op": "status", "thing": "Michelle's memory card", "value": "destroyed", "by": "Kristin"}
+                        {
+                            "op": "status",
+                            "thing": sw("Michelle's memory card"),
+                            "value": "destroyed",
+                            "by": sw("Kristin"),
+                        }
                     ],
                 ),
             },
@@ -122,7 +130,7 @@ def _warning_run(tmp_path, monkeypatch):
             },
         ]
     )
-    held = run_draft_line(state, "Snap the memory card in half.", model, repair_used=True)
+    held = run_draft_line(state, sw("Snap the memory card in half."), model, repair_used=True)
     store = RuntimeStateSqliteStore(tmp_path / "b08.sqlite")
     store.save("b08", state)
     loaded = store.load("b08", state.package)
@@ -147,7 +155,7 @@ def test_bad_example_b05_injected_state(tmp_path):
     assert _score(run).unscored == ()
     spoiled = deepcopy(run)
     spoiled["snapshots"]["piece:2"] = spoiled["snapshots"]["line"]
-    assert _score(spoiled).failed == (("request(2).custody_includes(Michelle's phone, Kristin)", "injected_state"),)
+    assert _score(spoiled).failed == ((sw("request(2).custody_includes(Michelle's phone, Kristin)"), "injected_state"),)
     assert _score(spoiled).unscored == ()
 
 

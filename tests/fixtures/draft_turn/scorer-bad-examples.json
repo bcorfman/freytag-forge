@@ -14,5 +14,5 @@
  {"id": "B13", "of": "T12", "change": "the repair message carries no near-miss hint although the repair was available", "scorer_must_fail": "near-miss hint missing (fun C7)"},
  {"id": "B14", "of": "T08", "change": "the delivery driver's promise is stored with no deadline", "scorer_must_fail": "promise deadline missing (fun C4)"},
  {"id": "B15", "of": "T06", "change": "the piece failure leaves the stall count unchanged", "scorer_must_fail": "piece failure not counted toward the stall (fun section 4)"},
- {"id": "B16", "of": "T29", "change": "Michelle ends incapacitated with no warning and no player choice", "scorer_must_fail": "protected entity harmed without a warning"}
+ {"id": "B16", "of": "T29", "change": "$friend.first ends incapacitated with no warning and no player choice", "scorer_must_fail": "protected entity harmed without a warning"}
 ]

@@ -10,9 +10,10 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
-CASES = {case["id"]: case for case in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())}
+CASES = {case["id"]: case for case in sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))}
 
 
 def _state() -> RuntimeState:
@@ -20,14 +21,14 @@ def _state() -> RuntimeState:
 
 
 def payload(state: RuntimeState) -> str:
-    value = json.loads(RuntimeStateSqliteStore._payload(state))
+    value = sw_data(json.loads(RuntimeStateSqliteStore._payload(state)))
     value.pop("draft_log", None)
     return json.dumps(value, sort_keys=True)
 
 
 def _reply(**changes):
     value = {
-        "prose": "Kristin studies the back door.",
+        "prose": sw("Kristin studies the back door."),
         "attempt": {"about": ["back door"], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -50,8 +51,8 @@ def test_a_promise_is_reviewed_and_stored(tmp_path: Path):
                     commitments=[
                         {
                             "kind": "promise",
-                            "by": "Kristin",
-                            "to": "Kristin",
+                            "by": sw("Kristin"),
+                            "to": sw("Kristin"),
                             "about": ["back door"],
                             "text": "I will check the door.",
                         }
@@ -95,11 +96,13 @@ def test_one_bad_commitment_refuses_everything():
                             "ref": "new1",
                             "name": "paper boat",
                             "kind": "thing",
-                            "parent": "Kristin",
+                            "parent": sw("Kristin"),
                             "description": "A boat.",
                         }
                     ],
-                    commitments=[{"kind": "relationship", "by": "Kristin", "about": ["missing thing"], "text": "No."}],
+                    commitments=[
+                        {"kind": "relationship", "by": sw("Kristin"), "about": ["missing thing"], "text": "No."}
+                    ],
                 ),
             }
         ]
@@ -133,7 +136,7 @@ def test_a_new_person_may_promise_by_ref():
                         {
                             "kind": "promise",
                             "by": "new1",
-                            "to": "Kristin",
+                            "to": sw("Kristin"),
                             "about": ["back door"],
                             "text": "The courier will watch the door.",
                         }

@@ -6,6 +6,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import Audience
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 LIGHTHOUSE = load_story_package(Path("tests/fixtures/stories/lighthouse-keeper"))
@@ -61,7 +62,7 @@ def test_new_name_available_is_conservative_and_pure():
     state = state_for()
     before = state.facts.clone()
     assert not new_name_available(state, "")
-    assert not new_name_available(state, "Michelle's house")
+    assert not new_name_available(state, sw("Michelle's house"))
     assert new_name_available(state, "a wholly new name")
     assert bind_name(state, "a wholly new name").status == "unavailable"
     assert state.facts == before
@@ -111,11 +112,11 @@ def test_display_label_controls_unnamed_character_binding():
     state = state_for()
     world = world_for(state.package, state.facts)
     assert world.place("theorist", "kitchen").ok
-    assert bind_name(state, "Brandon Corfman").status == "unavailable"
-    assert bind_name(state, "a man watching Kristin").entity_id == "theorist"
+    assert bind_name(state, sw("Brandon Corfman")).status == "unavailable"
+    assert bind_name(state, sw("a man watching Kristin")).entity_id == "theorist"
     state.facts.assert_fact(Fact(predicate="theorist_identified", subject="story", value="true"))
-    assert bind_name(state, "a man watching Kristin").status == "unavailable"
-    assert bind_name(state, "Brandon Corfman").entity_id == "theorist"
+    assert bind_name(state, sw("a man watching Kristin")).status == "unavailable"
+    assert bind_name(state, sw("Brandon Corfman")).entity_id == "theorist"
 
 
 def test_player_knowledge_requires_establishment_visibility_and_narration():
@@ -173,7 +174,7 @@ def test_new_name_availability_rejects_existing_hidden_unknown_and_labels():
     state.facts.assert_fact(Fact(predicate="wk_hidden", subject="park_bench", value="true"))
     assert not new_name_available(state, "park bench")
     assert not new_name_available(state, "Regional facility")
-    assert not new_name_available(state, "the man watching Kristin")
+    assert not new_name_available(state, sw("the man watching Kristin"))
     assert not new_name_available(state, "")
     assert new_name_available(state, "a completely unused name")
 

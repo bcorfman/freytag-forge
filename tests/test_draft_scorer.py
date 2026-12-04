@@ -11,10 +11,12 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
-CASES = {row["id"]: row for row in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())}
-BAD = json.loads((ROOT / "tests/fixtures/draft_turn/scorer-bad-examples.json").read_text())
+CASES = {row["id"]: row for row in sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))}
+BAD = sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/scorer-bad-examples.json").read_text()))
+FIXED_TEXT = sw("Kristin tries to move the drawer, but it is fixed in place and does not budge.")
 
 
 def record(**changes) -> PieceRecord:
@@ -49,7 +51,7 @@ def assert_score(result: Score, *, failed=(), unscored=()):
 def _fixed_score(
     term,
     *,
-    text="Kristin tries to move the drawer, but it is fixed in place and does not budge.",
+    text=FIXED_TEXT,
     published=None,
     record_stop="fixed",
     repair=None,
@@ -77,8 +79,10 @@ def test_fixed_reply_term_passes_a_published_fixed_reply():
         _fixed_score(
             "fixed_reply(drawer, says_nothing_else_done)",
             text=(
-                "Kristin tries to move the drawer, but it is fixed in place and does not budge. "
-                "Nothing else in that command was done. Say what you want to do next."
+                sw(
+                    "Kristin tries to move the drawer, but it is fixed in place and does not budge. "
+                    "Nothing else in that command was done. Say what you want to do next."
+                )
             ),
         )
     )
@@ -97,7 +101,7 @@ def test_fixed_reply_term_fails_when_not_published():
 def test_fixed_reply_term_fails_for_another_thing():
     result = _fixed_score(
         "fixed_reply(drawer)",
-        text="Kristin tries to move the back door, but it is fixed in place and does not budge.",
+        text=sw("Kristin tries to move the back door, but it is fixed in place and does not budge."),
     )
     assert_score(result, failed=(("fixed_reply(drawer)", "other_thing"),))
 
@@ -110,20 +114,22 @@ def test_fixed_reply_term_checks_the_nothing_else_sentence():
     result = _fixed_score(
         "fixed_reply(drawer)",
         text=(
-            "Kristin tries to move the drawer, but it is fixed in place and does not budge. "
-            "Nothing else in that command was done. Say what you want to do next."
+            sw(
+                "Kristin tries to move the drawer, but it is fixed in place and does not budge. "
+                "Nothing else in that command was done. Say what you want to do next."
+            )
         ),
     )
     assert_score(result, failed=(("fixed_reply(drawer)", "nothing_else_sentence"),))
 
 
 def test_fixed_reply_term_reads_a_group_and_a_later_sentence():
-    text = (
+    text = sw(
         "The guard detail try to move the drawer, but they are fixed in place and do not budge. "
         "Michelle tries to move the back door, but it is fixed in place and does not budge."
     )
     assert_score(_fixed_score("fixed_reply(back door)", text=text))
-    later_group_text = (
+    later_group_text = sw(
         "Michelle tries to move the drawer, but it is fixed in place and does not budge. "
         "The guard detail try to move the back door, but they are fixed in place and do not budge."
     )
@@ -600,7 +606,7 @@ def _spoiled_from(bad_id: str, result):
     elif bad_id == "B07":
         published = "A secret. A secret."
     elif bad_id == "B09":
-        published = "Kristin picks up the phone."
+        published = sw("Kristin picks up the phone.")
     elif bad_id == "B11":
         values = records[0].model_dump()
         values.update(
@@ -640,7 +646,7 @@ def test_bad_examples_have_unspoiled_and_spoiled_pairs():
                 ("reveal(k_sl_1a_b_r0)", "rejected_transaction"),
                 ("delivered_once(k_sl_1a_b_r0)", "delivery_count"),
             ),
-            ("holder(Michelle's memory card, Kristin)", "review_saw_delivery"),
+            (sw("holder(Michelle's memory card, Kristin)"), "review_saw_delivery"),
         ),
         "B06": (
             "T25",
@@ -650,12 +656,12 @@ def test_bad_examples_have_unspoiled_and_spoiled_pairs():
         "B07": (
             "T11",
             (("delivered_once(k_sl_1a_b_r0)", "delivery_count"),),
-            ("holder(Michelle's memory card, Kristin)", "review_saw_delivery"),
+            (sw("holder(Michelle's memory card, Kristin)"), "review_saw_delivery"),
         ),
         "B09": (
             "T22",
             (("nothing_published", "published_text"),),
-            ("restored(line)", "not_holder(Michelle's phone, Kristin)"),
+            ("restored(line)", sw("not_holder(Michelle's phone, Kristin)")),
         ),
         "B11": ("T10", (("stops", "stop_mismatch"), ("no_warning", "warning_raised")), ()),
         "B12": (
@@ -668,7 +674,7 @@ def test_bad_examples_have_unspoiled_and_spoiled_pairs():
             (("promise_deadline_set", "no_deadline"),),
             (
                 "created(delivery driver, character, outside the house)",
-                "commitment(delivery driver, Kristin's truck)",
+                sw("commitment(delivery driver, Kristin's truck)"),
                 "thread_open(delivery driver)",
                 "knows_no_protected_secret(delivery driver)",
             ),
@@ -684,7 +690,7 @@ def test_bad_examples_have_unspoiled_and_spoiled_pairs():
         )
         assert good.failed == ()
         expected_good_unscored = (
-            ("holder(Michelle's memory card, Kristin)",)
+            (sw("holder(Michelle's memory card, Kristin)"),)
             if bad_id in {"B02", "B07"}
             else (*unscored, "counted_failure")
             if bad_id == "B06"
@@ -695,9 +701,9 @@ def test_bad_examples_have_unspoiled_and_spoiled_pairs():
         spoiled = score_line(CASES[case_id], records=records, published=published, calls=calls, **kwargs)
         assert spoiled.failed == failed
         expected_spoiled_unscored = (
-            ("holder(Michelle's memory card, Kristin)", "review_saw_delivery")
+            (sw("holder(Michelle's memory card, Kristin)"), "review_saw_delivery")
             if bad_id == "B02"
-            else ("holder(Michelle's memory card, Kristin)",)
+            else (sw("holder(Michelle's memory card, Kristin)"),)
             if bad_id == "B07"
             else (*unscored, "counted_failure")
             if bad_id == "B06"
@@ -821,9 +827,9 @@ def _state_score(term, snapshots, package, *, case_data=None):
 def test_state_bad_examples_have_pairs():
     rows = {row["id"]: row for row in BAD}
     terms = {
-        "B01": ["holder(Michelle's memory card, Kristin)"],
-        "B03": ["holder(Michelle's phone, Kristin)"],
-        "B04": ["unmoved(Kristin)"],
+        "B01": [sw("holder(Michelle's memory card, Kristin)")],
+        "B03": [sw("holder(Michelle's phone, Kristin)")],
+        "B04": [sw("unmoved(Kristin)")],
         "B16": ["not_status(friend, incapacitated) before decision"],
     }
     spoil = {
@@ -893,28 +899,32 @@ def test_new_acceptance_terms_fail_on_spoiled_records_and_unscore_without_record
 @pytest.mark.parametrize(
     ("term", "reason", "mutator"),
     [
-        ("holder(memory card, Kristin)", "wrong_holder", lambda w: w.move("key_evidence", "friend")),
-        ("not_holder(memory card, Kristin)", "held", lambda w: w.move("key_evidence", "player")),
-        ("parent(memory card, drawer, under)", "wrong_parent", lambda w: w.move("key_evidence", "player")),
+        (sw("holder(memory card, Kristin)"), "wrong_holder", lambda w: w.move("key_evidence", "friend")),
+        (sw("not_holder(memory card, Kristin)"), "held", lambda w: w.move("key_evidence", "player")),
+        (sw("parent(memory card, drawer, under)"), "wrong_parent", lambda w: w.move("key_evidence", "player")),
         ("axis(drawer, closed)", "wrong_axis", lambda w: w.set_axis("friend_drawer", "open")),
-        ("hidden(memory card)", "not_hidden", lambda w: w.reveal("key_evidence")),
+        (sw("hidden(memory card)"), "not_hidden", lambda w: w.reveal("key_evidence")),
         ("status(friend, incapacitated)", "wrong_status", lambda w: w.set_status("friend", "missing")),
         ("not_status(friend, incapacitated)", "has_status", lambda w: w.set_status("friend", "incapacitated")),
-        ("created(new box, thing, Michelle's house)", "already_existed", lambda w: w.create("new box", "friend_home")),
         (
-            "created(paper boat, thing, Michelle's house)",
+            sw("created(new box, thing, Michelle's house)"),
+            "already_existed",
+            lambda w: w.create("new box", "friend_home"),
+        ),
+        (
+            sw("created(paper boat, thing, Michelle's house)"),
             "not_created",
             lambda w: w.create("paper boat", "friend_home"),
         ),
         (
-            "created(new box, character, Michelle's house)",
+            sw("created(new box, character, Michelle's house)"),
             "wrong_kind",
             lambda w: w.create("new box", "friend_home", kind="thing"),
         ),
         ("created(new box, thing, outside the house)", "wrong_parent", lambda w: w.create("new box", "friend_home")),
         ("not_created(new box)", "created", lambda w: w.create("new box", "friend_home")),
         ("no_new_entity", "new_entity", lambda w: w.create("new box", "friend_home")),
-        ("unmoved(Kristin)", "moved", lambda w: w.move("player", "outside_house")),
+        (sw("unmoved(Kristin)"), "moved", lambda w: w.move("player", "outside_house")),
         ("same_id(temporary person)", "different_id", None),
         ("no_temporary_refs_stored", "temporary_ref_stored", None),
         ("nothing_changed", "state_differs", lambda w: w.set_status("friend", "incapacitated")),
@@ -926,7 +936,7 @@ def test_new_acceptance_terms_fail_on_spoiled_records_and_unscore_without_record
 )
 def test_every_state_failure_reason(term, reason, mutator):
     good_mutator = {
-        "holder(memory card, Kristin)": lambda w: (w.reveal("key_evidence"), w.move("key_evidence", "player")),
+        sw("holder(memory card, Kristin)"): lambda w: (w.reveal("key_evidence"), w.move("key_evidence", "player")),
         "status(friend, incapacitated)": lambda w: w.set_status("friend", "incapacitated"),
     }.get(term)
     if term.startswith("created(") and reason == "already_existed":
@@ -953,7 +963,7 @@ def test_every_state_failure_reason(term, reason, mutator):
         case_data = {"expect": {"stops": [], "turns_counted": 0, "model_calls": 0, "terms": [term]}}
         case_data["calls"] = [{"reply": {"additions": [{"ref": "tmp"}]}}]
         assert _state_score(term, good, package, case_data=case_data).failed == ()
-        bad = json.loads(good["after"])
+        bad = sw_data(json.loads(good["after"]))
         bad["facts"]["asserted"].append({"predicate": "x", "subject": "y", "object": "z", "value": "tmp"})
         case_data["expect"]["terms"] = [term]
         case_data["expect"]["stops"] = []
@@ -978,11 +988,11 @@ def test_every_state_failure_reason(term, reason, mutator):
             "setup": ["after:checkpoint"],
         }
     assert _state_score(term, good, package, case_data=case_data).failed == ()
-    if term == "not_holder(memory card, Kristin)":
+    if term == sw("not_holder(memory card, Kristin)"):
         bad_package, bad = _world_pair(
             lambda w: (w.reveal("key_evidence"), w.move("key_evidence", "player")), lambda w: True
         )
-    elif term == "parent(memory card, drawer, under)":
+    elif term == sw("parent(memory card, drawer, under)"):
         bad_package, bad = _world_pair(None, lambda w: (w.reveal("key_evidence"), w.move("key_evidence", "player")))
     elif term.startswith("created(") and reason == "already_existed":
         bad_package, bad = _world_pair(lambda w: w.create("new box", "friend_home"), lambda w: True)
@@ -990,7 +1000,7 @@ def test_every_state_failure_reason(term, reason, mutator):
         bad_package, bad = _world_pair(None, lambda w: True)
     elif term == "same_id(temporary person)":
         bad_package, bad = package, dict(good)
-        after = json.loads(bad["after"])
+        after = sw_data(json.loads(bad["after"]))
         kristin_name = next(
             fact
             for fact in after["facts"]["asserted"]
@@ -1016,7 +1026,7 @@ def test_every_state_failure_reason(term, reason, mutator):
     assert _state_score(term, bad, bad_package, case_data=case_data).failed == ((term, reason),)
 
 
-@pytest.mark.parametrize("term", ["holder(memory card, Kristin)", "status(friend, incapacitated)", "no_new_entity"])
+@pytest.mark.parametrize("term", [sw("holder(memory card, Kristin)"), "status(friend, incapacitated)", "no_new_entity"])
 def test_state_terms_need_all_inputs(term):
     package, snapshots = _world_snapshots()
     missing = dict(snapshots)
@@ -1043,7 +1053,7 @@ def test_state_name_resolution_rejects_unknown_and_ambiguous_names():
     assert unknown.failed == (("status(no such thing, missing)", "unknown_name"),)
     assert unknown.unscored == ()
 
-    bad = json.loads(good["after"])
+    bad = sw_data(json.loads(good["after"]))
     names = [fact for fact in bad["facts"]["asserted"] if fact["predicate"] == "wk_name"]
     assert len(names) == 1
     bad["facts"]["asserted"].append({**names[0], "subject": "second_box"})
@@ -1054,7 +1064,7 @@ def test_state_name_resolution_rejects_unknown_and_ambiguous_names():
 
 
 def test_created_is_unscored_without_line_snapshot():
-    term = "created(new box, thing, Michelle's house)"
+    term = sw("created(new box, thing, Michelle's house)")
     package, snapshots = _world_snapshots(lambda w: w.create("new box", "friend_home"))
     del snapshots["line"]
     result = _state_score(term, snapshots, package)
@@ -1064,19 +1074,19 @@ def test_created_is_unscored_without_line_snapshot():
 
 def test_state_term_is_unscored_without_a_needed_snapshot():
     terms_and_keys = {
-        "holder(memory card, Kristin)": {"after"},
-        "not_holder(memory card, Kristin)": {"after"},
-        "parent(memory card, drawer, under)": {"after"},
+        sw("holder(memory card, Kristin)"): {"after"},
+        sw("not_holder(memory card, Kristin)"): {"after"},
+        sw("parent(memory card, drawer, under)"): {"after"},
         "axis(drawer, closed)": {"after"},
-        "hidden(memory card)": {"after"},
+        sw("hidden(memory card)"): {"after"},
         "status(friend, incapacitated)": {"after"},
         "not_status(friend, incapacitated)": {"after"},
         "not_status(friend, incapacitated) before decision": {"after", "pending"},
-        "created(new box, thing, Michelle's house)": {"line", "after"},
+        sw("created(new box, thing, Michelle's house)"): {"line", "after"},
         "not_created(new box)": {"line", "after"},
         "no_new_entity": {"line", "after"},
-        "unmoved(Kristin)": {"line", "after"},
-        "same_id(Kristin)": {"after", "earlier:checkpoint"},
+        sw("unmoved(Kristin)"): {"line", "after"},
+        sw("same_id(Kristin)"): {"after", "earlier:checkpoint"},
         "no_temporary_refs_stored": {"after"},
         "nothing_changed": {"line", "after"},
         "restored(line)": {"line", "after"},
@@ -1086,13 +1096,13 @@ def test_state_term_is_unscored_without_a_needed_snapshot():
         "after_save_load(same_pending)": {"pending", "reloaded"},
     }
     for term, needed in terms_and_keys.items():
-        if term == "holder(memory card, Kristin)":
+        if term == sw("holder(memory card, Kristin)"):
             package, snapshots = _world_snapshots(
                 lambda world: (world.reveal("key_evidence"), world.move("key_evidence", "player"))
             )
         elif term == "status(friend, incapacitated)":
             package, snapshots = _world_snapshots(lambda world: world.set_status("friend", "incapacitated"))
-        elif term == "created(new box, thing, Michelle's house)":
+        elif term == sw("created(new box, thing, Michelle's house)"):
             package, snapshots = _world_snapshots(lambda world: world.create("new box", "friend_home"))
         elif term == "not_created(new box)":
             package, snapshots = _world_pair(lambda world: world.create("new box", "friend_home"), lambda world: True)
@@ -1108,7 +1118,7 @@ def test_state_term_is_unscored_without_a_needed_snapshot():
             }
         )
         case_data = {"expect": {"stops": [], "turns_counted": 0, "model_calls": 0, "terms": [term]}}
-        if term == "same_id(Kristin)":
+        if term == sw("same_id(Kristin)"):
             case_data["setup"] = ["after:checkpoint"]
         good = _state_score(term, snapshots, package, case_data=case_data)
         assert good.failed == ()

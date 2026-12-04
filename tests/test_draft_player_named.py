@@ -14,6 +14,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 
@@ -24,7 +25,7 @@ def state_for() -> RuntimeState:
 
 def reply(*, additions=()):
     return {
-        "prose": "Kristin notices something.",
+        "prose": sw("Kristin notices something."),
         "attempt": {"about": ["workstation"], "relocates": []},
         "clarify": [],
         "additions": list(additions),
@@ -58,12 +59,12 @@ def test_player_named_creation_is_refused_without_a_turn_or_entity():
     state = state_for()
     result = run(
         state,
-        "Tape a blank memory card under the workstation.",
+        sw("Tape a blank memory card under the workstation."),
         [
             {
                 "kind": "draft",
                 "piece": 1,
-                "reply": reply(additions=[addition("blank memory card", parent="workstation")]),
+                "reply": reply(additions=[addition(sw("blank memory card"), parent="workstation")]),
             }
         ],
     )
@@ -71,16 +72,16 @@ def test_player_named_creation_is_refused_without_a_turn_or_entity():
     assert result.records[0].stop == "piece_failure"
     assert result.records[0].refusals[0].code == "player_named_creation"
     assert state.turn_index == 0
-    assert not world_for(state.package, state.facts).matching_ids("blank memory card")
+    assert not world_for(state.package, state.facts).matching_ids(sw("blank memory card"))
 
 
 def test_player_named_creation_repairs_to_an_uncommanded_enrichment():
     state = state_for()
     model = [
-        {"kind": "draft", "piece": 1, "reply": reply(additions=[addition("blank memory card")])},
+        {"kind": "draft", "piece": 1, "reply": reply(additions=[addition(sw("blank memory card"))])},
         {"kind": "draft", "piece": 1, "reply": reply(additions=[addition("small card")])},
     ]
-    result = run(state, "Tape a blank memory card under the workstation.", model, repair_used=False)
+    result = run(state, sw("Tape a blank memory card under the workstation."), model, repair_used=False)
 
     record = result.records[0]
     assert record.stop is None
@@ -88,12 +89,12 @@ def test_player_named_creation_repairs_to_an_uncommanded_enrichment():
     assert world_for(state.package, state.facts).matching_ids("small card")
 
 
-@pytest.mark.parametrize("name", ["the blank memory cards", "a blank memory card"])
+@pytest.mark.parametrize("name", [sw("the blank memory cards"), sw("a blank memory card")])
 def test_articles_and_simple_plural_forms_are_player_named(name):
     state = state_for()
     result = run(
         state,
-        "Tape blank memory card under the workstation.",
+        sw("Tape blank memory card under the workstation."),
         [{"kind": "draft", "piece": 1, "reply": reply(additions=[addition(name)])}],
     )
 
@@ -128,7 +129,9 @@ def test_made_from_allows_a_thing_made_from_a_known_named_thing():
             {
                 "kind": "draft",
                 "piece": 1,
-                "reply": reply(additions=[addition("paper boat", parent="Kristin", made_from=["manuscript pages"])]),
+                "reply": reply(
+                    additions=[addition("paper boat", parent=sw("Kristin"), made_from=["manuscript pages"])]
+                ),
             }
         ],
     )
@@ -149,7 +152,7 @@ def test_made_from_allows_a_thing_made_from_a_known_named_thing():
 )
 def test_invalid_made_from_does_not_license_player_named_creation(command, made_from):
     state = state_for()
-    parent = "workstation" if command.startswith("Make") else "Kristin"
+    parent = "workstation" if command.startswith("Make") else sw("Kristin")
     name = "blank card" if command.startswith("Make") else "paper boat"
     result = run(
         state,

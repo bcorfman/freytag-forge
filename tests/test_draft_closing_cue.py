@@ -8,12 +8,14 @@ from storygame.runtime.draft_threads import apply_thread_effects
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.world_model import world_for
+from tests.story_words import sw, sw_data
 from tests.test_draft_turn import state_for
 
 ROOT = Path(__file__).parents[1]
-CASES = json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())
+CASES = sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))
 T02 = next(case for case in CASES if case["id"] == "T02")
 T08 = next(case for case in CASES if case["id"] == "T08")
+DEFAULT_REPLY = sw("Kristin examines the paper boat.")
 
 
 def _quiet_choose(monkeypatch):
@@ -28,7 +30,7 @@ def _quiet_choose(monkeypatch):
     monkeypatch.setattr(wiring, "choose_cue", choose)
 
 
-def _reply(text="Kristin examines the paper boat."):
+def _reply(text=DEFAULT_REPLY):
     return {
         "prose": text,
         "attempt": {"about": ["paper boat"], "relocates": []},
@@ -91,7 +93,7 @@ def test_a_promise_about_a_plain_thing_starts_one_thread(monkeypatch):
 def test_the_closing_line_is_sent_after_two_pursuits(monkeypatch):
     state = state_for()
     earlier = _open_and_pursue(state, monkeypatch)
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin sets the paper boat down.")}])
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("Kristin sets the paper boat down."))}])
 
     result = run_draft_line(state, "Wait.", fake, earlier=earlier, line_index=4)
 
@@ -119,13 +121,13 @@ def test_an_expired_promise_is_cued(monkeypatch):
     state.facts.assert_fact(Fact(predicate="thread_target", subject=promise.thread_id, value="manuscript_pages"))
     assert world_for(state.package, state.facts).move(promise.promiser, "kitchen", by="player").ok
     state.turn_index = deadline - 2
-    before = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin waits.")}])
+    before = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("Kristin waits."))}])
 
     before_result = run_draft_line(state, "Wait.", before, earlier=earlier, line_index=2)
     assert not any("settle it now" in line for line in before.log[-1]["payload"]["instructions"])
     assert not any(cue.kind == "closing" for record in before_result.records for cue in record.cues)
 
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin waits again.")}])
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("Kristin waits again."))}])
 
     deadline_result = run_draft_line(state, "Wait.", fake, earlier=(*earlier, *before_result.records), line_index=3)
 
@@ -144,7 +146,7 @@ def test_out_of_view_sends_no_cue(monkeypatch):
     thing = earlier[-1].thread_events[-1].thing
     world = world_for(state.package, state.facts)
     assert world.move(thing, "outside_house", by="player").ok
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin waits.")}])
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("Kristin waits."))}])
 
     run_draft_line(state, "Wait.", fake, earlier=earlier, line_index=4)
 
@@ -160,7 +162,7 @@ def test_the_least_recently_sent_goes_first(monkeypatch):
             "cues": [{"kind": "closing", "thread_id": "t1", "entity_id": "n_paper_boat_1"}],
         }
     )
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin waits.")}])
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("Kristin waits."))}])
 
     run_draft_line(state, "Wait.", fake, earlier=(*earlier, first), line_index=5)
 
@@ -172,8 +174,8 @@ def test_only_the_last_piece_carries_it(monkeypatch):
     earlier = _open_and_pursue(state, monkeypatch)
     fake = FakeModel(
         [
-            {"kind": "draft", "piece": 1, "reply": _reply("Kristin examines the paper boat.")},
-            {"kind": "draft", "piece": 2, "reply": _reply("Kristin examines the paper boat.")},
+            {"kind": "draft", "piece": 1, "reply": _reply(sw("Kristin examines the paper boat."))},
+            {"kind": "draft", "piece": 2, "reply": _reply(sw("Kristin examines the paper boat."))},
         ]
     )
 
@@ -196,7 +198,7 @@ def test_off_route_drops_goal_cues(monkeypatch):
     assert world_for(state.package, state.facts).move(promise.promiser, "kitchen", by="player").ok
     state.turn_index = deadline - 1
     state.facts.assert_fact(Fact(predicate="off_route", subject="story", value="true"))
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin waits.")}])
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("Kristin waits."))}])
 
     run_draft_line(state, "Wait.", fake, earlier=earlier, line_index=4)
 

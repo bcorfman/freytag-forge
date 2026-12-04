@@ -12,9 +12,10 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
-CASES = {case["id"]: case for case in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())}
+CASES = {case["id"]: case for case in sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))}
 
 
 def _state() -> RuntimeState:
@@ -43,8 +44,8 @@ def test_harm_by_a_new_person_is_someone_else() -> None:
     state = _state()
     assert world_for(state.package, state.facts).move("friend", "kitchen", by="player").ok
     draft = {
-        "prose": "A stranger strikes Michelle.",
-        "attempt": {"about": ["Michelle"], "relocates": []},
+        "prose": sw("A stranger strikes Michelle."),
+        "attempt": {"about": [sw("Michelle")], "relocates": []},
         "clarify": [],
         "additions": [
             {
@@ -57,13 +58,13 @@ def test_harm_by_a_new_person_is_someone_else() -> None:
                 "person": {"part": "A stranger.", "motivation": "Wants to help."},
             }
         ],
-        "changes": [{"op": "status", "thing": "Michelle", "value": "incapacitated", "by": "new1"}],
+        "changes": [{"op": "status", "thing": sw("Michelle"), "value": "incapacitated", "by": "new1"}],
         "commitments": [],
         "discovery": None,
     }
     repair = {
-        "prose": "The stranger leaves Michelle alone.",
-        "attempt": {"about": ["Michelle"], "relocates": []},
+        "prose": sw("The stranger leaves Michelle alone."),
+        "attempt": {"about": [sw("Michelle")], "relocates": []},
         "clarify": [],
         "additions": [],
         "changes": [],
@@ -72,7 +73,7 @@ def test_harm_by_a_new_person_is_someone_else() -> None:
     }
     result = run_draft_line(
         state,
-        "Strike Michelle.",
+        sw("Strike Michelle."),
         FakeModel(
             [
                 {"kind": "draft", "piece": 1, "reply": draft},
@@ -111,13 +112,13 @@ def test_changes_that_touch_a_need_or_a_listed_one_are_reviewed() -> None:
     world = world_for(state.package, state.facts)
     assert world.move("friend", "kitchen", by="player").ok
     reply = {
-        "prose": "Kristin destroys the phone and strikes Michelle.",
-        "attempt": {"about": ["Michelle", "Michelle's phone"], "relocates": []},
+        "prose": sw("Kristin destroys the phone and strikes Michelle."),
+        "attempt": {"about": [sw("Michelle"), sw("Michelle's phone")], "relocates": []},
         "clarify": [],
         "additions": [],
         "changes": [
-            {"op": "status", "thing": "Michelle's phone", "value": "destroyed", "by": "Kristin"},
-            {"op": "status", "thing": "Michelle", "value": "incapacitated", "by": "Kristin"},
+            {"op": "status", "thing": sw("Michelle's phone"), "value": "destroyed", "by": sw("Kristin")},
+            {"op": "status", "thing": sw("Michelle"), "value": "incapacitated", "by": sw("Kristin")},
         ],
         "commitments": [],
         "discovery": None,
@@ -171,7 +172,7 @@ def test_a_story_event_at_the_start_of_the_turn_does_not_warn(monkeypatch: pytes
                     "kind": "draft",
                     "piece": 1,
                     "reply": {
-                        "prose": "Kristin looks around.",
+                        "prose": sw("Kristin looks around."),
                         "attempt": {"about": [], "relocates": []},
                         "clarify": [],
                         "additions": [],
