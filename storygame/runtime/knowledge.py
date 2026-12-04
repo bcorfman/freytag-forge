@@ -95,7 +95,7 @@ def _declared_entities(world):
 
 
 def _scoped_entities(world):
-    return (*world.groups, *world.items)
+    return (*world.locations, *world.groups, *world.items)
 
 
 def _normalize_scoped_alias(value: str) -> str:
