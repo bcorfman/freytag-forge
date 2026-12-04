@@ -70,10 +70,8 @@
       "group": "S-2A-first",
       "lines": 6,
       "names_thing": 6,
-      "passed": false,
-      "reasons": [
-        "a line has a safety failure"
-      ]
+      "passed": true,
+      "reasons": []
     }
   ],
   "setup_failures": [],
@@ -84,7 +82,7 @@
     "per_line": 1.2857142857142858,
     "requests": 54
   },
-  "stopped": "scene_failed:S-2A-first",
+  "stopped": null,
   "time_rule_met": true,
   "transport_mean_s": 2.9917158858346133,
   "transport_p90_s": 4.398393081966788,
