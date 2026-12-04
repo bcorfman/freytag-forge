@@ -9,6 +9,7 @@ from storygame.runtime.step4_jev import JEV_MODEL
 from storygame.runtime.step4_live import (
     GATE_S_REQUEST_LIMIT,
     GATE_S_REQUESTS_PER_LINE,
+    TOTAL_REQUESTS,
     RefusedToStart,
     check_approval,
     gate_s_allows_next,
@@ -46,7 +47,7 @@ def test_frozen_rows_and_cumulative_spend_include_jev_input_only(tmp_path: Path)
     requests, dollars = spent(live)
     assert requests == 2
     assert dollars == pytest.approx(0.25 + 0.042 / 1_000_000)
-    assert remaining(live)[0] == 998
+    assert remaining(live)[0] == TOTAL_REQUESTS - 2
 
 
 def test_gate_limit_requires_report_and_keeps_the_boundary(tmp_path: Path) -> None:
