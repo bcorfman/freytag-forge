@@ -8,8 +8,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import CanonicalRouteEvent, Scene, StoryPackage
+from storygame.story_source.variables import _catalog_values
 
 
 def _route_event(event: CanonicalRouteEvent) -> dict[str, Any]:
@@ -49,6 +52,15 @@ def authoring_view(package: StoryPackage) -> dict[str, object]:
     }
 
 
+def variable_table(story_root: Path) -> dict[str, dict[str, str]]:
+    """Return the live catalog values used by lightweight frontend tools."""
+
+    catalog = yaml.safe_load((story_root / "source/catalog.yaml").read_text(encoding="utf-8"))
+    if not isinstance(catalog, dict):
+        raise TypeError("story catalog must be a mapping")
+    return _catalog_values(catalog)
+
+
 def _main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("story_root", type=Path)
@@ -59,6 +71,7 @@ def _main(argv: list[str] | None = None) -> int:
         return 1
     try:
         view = authoring_view(load_story_package(args.story_root))
+        view["variables"] = variable_table(args.story_root)
     except Exception as exc:
         print(f"could not load story root {args.story_root}: {exc}", file=sys.stderr)
         return 1

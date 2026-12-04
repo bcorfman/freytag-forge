@@ -6,6 +6,7 @@ from pathlib import Path
 
 from storygame.runtime.narration_safety import NarrationSafetyValidator
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 FRONTEND_ROOT = Path("frontend/e2e")
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
@@ -20,8 +21,9 @@ def _scene_prompts(scene: str) -> list[str]:
     body = match.group("body")
     strings = list(re.finditer(r'"(?:\\.|[^"\\])*"', body))
     remainder = re.sub(r'"(?:\\.|[^"\\])*"', "", body)
+    remainder = re.sub(r"storyText\(", "", remainder).replace(")", "")
     assert not remainder.strip(" \t\r\n,"), f'The "{scene}" array contains non-string content.'
-    return [json.loads(string.group(0)) for string in strings]
+    return [sw(json.loads(string.group(0))) for string in strings]
 
 
 def _unavailable_character_forms(scene: str) -> dict[str, tuple[str, ...]]:
