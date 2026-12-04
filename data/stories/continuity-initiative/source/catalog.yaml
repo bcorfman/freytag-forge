@@ -1,6 +1,6 @@
 schema: 1
 places:
-  castillo_home:
+  friend_home:
     name: Josephine's house
     aliases:
     - Josephine's home
@@ -15,7 +15,7 @@ places:
     aliases:
     - kitchen
     - the kitchen
-    parent: castillo_home
+    parent: friend_home
   outside_house:
     name: outside the house
     aliases:
@@ -30,7 +30,7 @@ places:
     name: patrol staging area
   los_angeles_park:
     name: Los Angeles park
-  daniel_hideout:
+  theorist_hideout:
     name: Daniel's hideout
     aliases:
     - hideout
@@ -77,7 +77,7 @@ places:
   executive_office:
     name: executive office
     parent: regional_facility
-    owner: diana
+    owner: executive
   broadcast_chamber:
     name: broadcast chamber
     parent: executive_office
@@ -108,13 +108,13 @@ places:
     name: processing line
     parent: service_level
 characters:
-  claire:
+  player:
     name: Claire Donovan
     aliases:
     - Claire
     - Claire Donovan
     narrator_bio: A 47-year-old former assessment lead for the U.S. Army with a background in Army intelligence, infrastructure, and operations who is practical, persistent, and reluctant to trust conspiracy theories.
-  josephine:
+  friend:
     name: Dr. Josephine Castillo
     aliases:
     - Josephine
@@ -122,13 +122,13 @@ characters:
     - Josephine Castillo
     - Josie
     narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is Claire's closest friend; Claire alone calls her "Josie", while everyone else addresses her as Dr. Castillo.
-  daniel:
+  theorist:
     name: Daniel Voss
     aliases:
     - Daniel
     - Daniel Voss
     unnamed_label: the man watching Claire
-    named_by: daniel_identified
+    named_by: theorist_identified
     narrator_bio: A 54-year-old former software developer who now lives as an isolated conspiracy researcher estranged from his family. His warnings about a shadow emergency program were widely dismissed before the disappearances. He helps Claire, though he is guarded about his own past.
     axes:
     - conscious:
@@ -136,10 +136,10 @@ characters:
       unconscious:
       - knocked out
     unavailable: unconscious
-  preston:
+  antagonist:
     name: Preston Whitlock
     narrator_bio: A 58-year-old former senior government official with a forceful, disciplined manner and experience directing complex operations. He is Diana Whitlock's husband.
-  diana:
+  executive:
     name: Diana Whitlock
     aliases:
     - Diana
@@ -165,7 +165,7 @@ characters:
     - the officer
     - Delgado
     narrator_bio: A young, polite federal patrol officer who works from a printed list and does not like what the list asks of him.
-  frank_tillman:
+  neighbor:
     name: Frank Tillman
     aliases:
     - Frank
@@ -191,13 +191,13 @@ items:
     aliases:
     - memory card
     fallback_ids:
-    - josephine_phone
+    - friend_phone
     hidden: true
-  josephine_phone:
+  friend_phone:
     name: Josephine's phone
     scoped_aliases:
     - phone
-  claire_laptop:
+  player_laptop:
     name: Claire's laptop
     use_seated: true
     take_text: Claire picked up her laptop.
@@ -208,7 +208,7 @@ items:
       open: []
     scoped_aliases:
     - laptop
-  josephine_drawer:
+  friend_drawer:
     name: drawer
     fixed: true
     kind: container
@@ -232,23 +232,23 @@ items:
     - gate
     fixed: true
     kind: opening
-  claire_truck:
+  player_truck:
     name: Claire's truck
     kind: vehicle
-    owner: claire
+    owner: player
     scoped_aliases:
     - truck
-  josephine_workstation:
+  friend_workstation:
     name: workstation
     kind: desk
-    owner: josephine
+    owner: friend
   workstation_chair:
     name: wooden chair
     scoped_aliases:
     - chair
     kind: seat
     enter_pole: upright
-    seat_for: josephine_workstation
+    seat_for: friend_workstation
     right_text: Claire set the wooden chair upright.
     enter_text: Claire sat down in the wooden chair.
     leave_text: Claire stood up from the wooden chair.
@@ -256,14 +256,14 @@ items:
     - overturned: []
       upright:
       - standing
-  josephine_tea_mug:
+  friend_tea_mug:
     name: mug of tea
     aliases:
     - tea mug
     scoped_aliases:
     - mug
     - tea
-  josephine_reading_glasses:
+  friend_reading_glasses:
     name: reading glasses
     scoped_aliases:
     - glasses
@@ -394,7 +394,7 @@ items:
     name: driver's seat
     fixed: true
     kind: seat
-    seat_for: claire_truck
+    seat_for: player_truck
     enter_text: Claire sat down in the driver's seat.
     leave_text: Claire got out of the truck.
   truck_passenger_seat:
@@ -414,7 +414,7 @@ items:
       - crushed
     scoped_aliases:
     - token
-  josephine_photograph:
+  friend_photograph:
     name: photograph of an unknown person
     scoped_aliases:
     - photograph
@@ -565,7 +565,7 @@ items:
     - JANUS files
     - JANUS evidence
     disclosure: public
-    owner: claire
+    owner: player
   archive_terminals:
     name: archive terminals
     aliases:
@@ -592,12 +592,12 @@ items:
     scoped_aliases:
     - medical records
     - survivor records
-  diana_desk:
+  executive_desk:
     name: executive desk
     aliases:
     - Diana's executive desk
     kind: desk
-    owner: diana
+    owner: executive
   drainage_pump_controls:
     name: drainage pump controls
     fixed: true
@@ -637,16 +637,16 @@ kinds:
 props: {}
 connections:
   house_to_outside:
-    from: castillo_home
+    from: friend_home
     to: outside_house
     arrival: Claire steps outside. Her truck is parked at the curb.
   outside_to_house:
     from: outside_house
-    to: castillo_home
+    to: friend_home
     arrival: Claire goes back inside through the forced back door.
 protected_knowledge:
 - janus_selection_system
-- daniel_history
+- theorist_history
 - janus_phase_two
 disclosure_guards:
   memory_card_word_guard:
@@ -659,19 +659,19 @@ unplaced_facts:
   facility_perimeter_reached:
     purpose: Claire and Daniel have reached the facility perimeter and passed the initial identity checks.
     on_assert:
-    - move: claire
+    - move: player
       parent: facility_perimeter
   national_detention_network_known:
     purpose: Claire knows the Los Angeles site is part of a national detention network.
   architects_strategy_known:
     purpose: Claire knows Preston and Diana intend to leverage the manufactured catastrophe for political reconstruction/control.
-  daniel_prepared_before_event:
+  theorist_prepared_before_event:
     purpose: Claire knows Daniel prepared for the disappearance before it occurred.
   processing_numbers_used_in_confrontation:
     purpose: Claire used the copied prisoner numbers in the supervisor confrontation.
   service_route_used_in_confrontation:
     purpose: Claire used the known service approach in the supervisor confrontation.
-  claire_deliberately_left_behind:
+  player_deliberately_left_behind:
     purpose: JANUS records show Claire was deliberately left behind.
   identity_scrutiny_visible:
     purpose: Facility staff are visibly scrutinizing Claire’s inspector identity.
@@ -684,4 +684,4 @@ unplaced_facts:
   purge_transfers_underway:
     purpose: The purge has moved from an announced threat to visible prisoner transfers and killing preparations.
 protected_entities:
-- josephine
+- friend

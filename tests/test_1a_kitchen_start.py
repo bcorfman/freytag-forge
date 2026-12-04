@@ -34,9 +34,9 @@ def _opening_state():
 def test_1a_bootstrap_places_claire_in_the_kitchen_and_keeps_truck_cargo() -> None:
     _, world = _opening_state()
 
-    assert world.parent("claire") == "kitchen"
-    assert world.parent("claire_truck") == "outside_house"
-    assert world.parent("claire_laptop") == "truck_center_console"
+    assert world.parent("player") == "kitchen"
+    assert world.parent("player_truck") == "outside_house"
+    assert world.parent("player_laptop") == "truck_center_console"
 
 
 def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkeypatch) -> None:
@@ -94,8 +94,8 @@ def test_1a_boarding_from_the_kitchen_seats_claire_and_leaves_truck_outside() ->
     result = board_vehicle(world, PACKAGE, "Get in Claire's truck.", lambda *_args: True)
 
     assert result.steps[0] == "Claire sat down in the driver's seat."
-    assert world.parent("claire") == "truck_driver_seat"
-    assert world.parent("claire_truck") == "outside_house"
+    assert world.parent("player") == "truck_driver_seat"
+    assert world.parent("player_truck") == "outside_house"
 
 
 def test_1a_prompts_do_not_expose_the_hidden_card_placement(monkeypatch) -> None:

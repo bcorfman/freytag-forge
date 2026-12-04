@@ -38,10 +38,10 @@ def test_transmitting_janus_evidence_does_not_offer_2c_d_r3_before_diana_hears_a
 @pytest.mark.parametrize(
     ("facts", "expected_delivery"),
     [
-        (("daniel_name_kept",), True),
-        (("daniel_name_erased",), True),
+        (("theorist_name_kept",), True),
+        (("theorist_name_erased",), True),
         ((), True),
-        (("daniel_name_kept", "daniel_name_erased"), None),
+        (("theorist_name_kept", "theorist_name_erased"), None),
     ],
 )
 def test_daniel_ledger_colours_the_single_diana_observation_delivery(

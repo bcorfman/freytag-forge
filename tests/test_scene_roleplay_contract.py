@@ -29,8 +29,8 @@ POLICY_INPUTS = (
 
 def _move_claire_to_truck(state: RuntimeState) -> None:
     world = world_for(PACKAGE, state.facts)
-    assert world.move("claire", "outside_house").ok
-    assert world.move("claire", "truck_driver_seat").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player", "truck_driver_seat").ok
 
 
 def _selection_provider(state: RuntimeState, calls: list[str]) -> Callable[[str], object]:

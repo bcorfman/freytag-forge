@@ -62,8 +62,8 @@ def test_request_uses_everyday_protagonist_name_and_binds_both_forms():
     state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
 
     assert payload["scene"]["protagonist"] == "Claire"
-    assert bind_name(state, "Claire").entity_id == "claire"
-    assert bind_name(state, "Claire Donovan").entity_id == "claire"
+    assert bind_name(state, "Claire").entity_id == "player"
+    assert bind_name(state, "Claire Donovan").entity_id == "player"
 
 
 def test_request_sends_only_lines_the_scene_needs():

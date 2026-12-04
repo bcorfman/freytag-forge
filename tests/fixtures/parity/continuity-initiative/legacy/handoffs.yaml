@@ -2,7 +2,7 @@ deliveries:
 - fact_id: continuity_initiative_known
   scene_id: 1A
   source_kind: message
-  source_entity_id: josephine
+  source_entity_id: friend
   must_convey:
   - [Josephine's memory card, Josephine's files, Josephine's notes, Josephine's card, memory card, research files]
   - [Continuity Initiative, federal emergency program, Continuity program, federal Continuity program, Continuity project, population-selection program]
@@ -16,7 +16,7 @@ deliveries:
 - fact_id: park_pursuit_resolved
   scene_id: 1B
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [escaped through the storm-drain system, storm-drain system, secured service gate, escaped through the storm drains, storm drains, service gate]
   - [park pursuit ended, tactical team lost their trail, pursuit ended, the pursuit was over, they lost the tactical team, the ambush was behind them]
@@ -27,29 +27,29 @@ deliveries:
 - fact_id: transport_route_identified
   scene_id: 1B
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [transport route, freight route]
   - [freight terminal, freight yard, old freight yard]
   fallback_text: >-
     The transport route leads toward the supposedly abandoned freight terminal and its evacuation tunnels.
   cue_text: Josephine's trail points past this park, if Claire can work out where.
-- fact_id: daniel_identified
+- fact_id: theorist_identified
   scene_id: 1B
   source_kind: npc
-  source_entity_id: daniel
+  source_entity_id: theorist
   must_convey:
   - [Daniel Voss, Daniel]
   - [identified himself, introduced himself, says his name is, said his name was]
   costs:
-  - {op: retract, fact_id: trust_daniel, value: true}
+  - {op: retract, fact_id: trust_theorist, value: true}
   fallback_text: >-
     The man identified himself as Daniel Voss, Josephine's contact.
   cue_text: The man watching Claire waits near the service path.
 - fact_id: missing_may_be_alive
   scene_id: 1B
   source_kind: message
-  source_entity_id: daniel
+  source_entity_id: theorist
   must_convey:
   - [Daniel claims, Daniel says, Daniel's warning, Daniel's claim, Daniel maintains, Daniel's account]
   - [missing are still alive, missing people are alive, captives are alive, the disappeared are alive, people were taken alive, living survivors]
@@ -59,7 +59,7 @@ deliveries:
 - fact_id: facility_proof
   scene_id: 1C
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [fresh tire tracks, humming air vents, heavy electrical service, recent tire tracks, working air vents, electrical load]
   - [active facility, underground complex, site remains active, the terminal is operating, working facility, operation beneath the terminal]
@@ -71,7 +71,7 @@ deliveries:
 - fact_id: captives_confirmed_alive
   scene_id: 1C
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [observation shaft, Claire sees, processing area, the observation shaft, saw the processing line, prisoner processing area]
   - [sedated prisoners, captives are alive, prisoners alive, living prisoners, prisoners are alive, living captives]
@@ -83,7 +83,7 @@ deliveries:
 - fact_id: processing_numbers_copied
   scene_id: 2A
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [prisoner numbers, identification numbers]
   - [missing-person records, missing records]
@@ -91,7 +91,7 @@ deliveries:
 - fact_id: service_level_access_known
   scene_id: 2A
   source_kind: npc
-  source_entity_id: daniel
+  source_entity_id: theorist
   must_convey:
   - [Daniel, Daniel's help]
   - [transfer route, service entrance]
@@ -125,7 +125,7 @@ deliveries:
 - fact_id: inspection_console_used
   scene_id: 2A
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [inspection console, limited inspection console]
   - [report faults, cycle noncritical systems]
@@ -134,7 +134,7 @@ deliveries:
     Claire uses the limited inspection console.
     It can report faults and cycle noncritical systems.
     It cannot open detention cells or change the main flood controls.
-- fact_id: diana_observing_infiltrators
+- fact_id: executive_observing_infiltrators
   scene_id: 2A
   source_kind: inference
   must_convey:
@@ -170,7 +170,7 @@ deliveries:
 - fact_id: janus_evidence
   scene_id: 2B
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [Claire's own file, Claire's file, RETAINED]
   - [JANUS, JANUS build record, Daniel Voss]
@@ -181,30 +181,30 @@ deliveries:
     It says she was predicted to lead investigators to Voss.
     The file names JANUS.
     The build record below names Daniel Voss.
-- fact_id: daniel_janus_role_known
+- fact_id: theorist_janus_role_known
   scene_id: 2B
   source_kind: message
-  source_entity_id: daniel
+  source_entity_id: theorist
   must_convey:
   - [Daniel admits, Daniel's confession, Daniel says]
   - [helped write JANUS, helped build JANUS, helped develop the AI]
   fallback_text: >-
     Daniel admits that he helped write JANUS.
     He says he tried to stop it after he learned its purpose.
-- fact_id: daniel_claimed_reform_motive
+- fact_id: theorist_claimed_reform_motive
   scene_id: 2B
   source_kind: message
-  source_entity_id: daniel
+  source_entity_id: theorist
   must_convey:
   - [Daniel says, Daniel's explanation, Daniel claims]
   - [tried to destroy the project, expose the program, stop JANUS]
   fallback_text: >-
     Daniel says he tried to destroy JANUS after he learned its purpose.
     He meant to expose the program and stop it from becoming a tool of political control.
-- fact_id: claire_was_bait
+- fact_id: player_was_bait
   scene_id: 2B
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [Claire was bait, left Claire behind, retained]
   - [lead investigators to Daniel, seek Daniel, lead investigators to Voss]
@@ -212,10 +212,10 @@ deliveries:
     Claire was bait.
     Claire's file says she was left behind as bait.
     Preston expected her to lead investigators to Daniel.
-- fact_id: daniel_name_kept
+- fact_id: theorist_name_kept
   scene_id: 2B
   source_kind: message
-  source_entity_id: daniel
+  source_entity_id: theorist
   must_convey:
   - [keep Daniel's name, Daniel's name stays, name remains in the record]
   - [evidence intact, record stays intact, build record remains]
@@ -224,10 +224,10 @@ deliveries:
     Claire keeps Daniel's name in the JANUS build record.
     Evidence intact.
     The development evidence remains intact.
-- fact_id: daniel_name_erased
+- fact_id: theorist_name_erased
   scene_id: 2B
   source_kind: message
-  source_entity_id: daniel
+  source_entity_id: theorist
   must_convey:
   - [erase Daniel's name, Daniel's name erased, delete Daniel's name]
   - [development record gap, name is gone from the record, record has a gap]
@@ -236,10 +236,10 @@ deliveries:
     Claire lets Daniel erase his name from the JANUS build record.
     The record has a gap.
     The development record now has a gap.
-- fact_id: josephine_resistance_known
+- fact_id: friend_resistance_known
   scene_id: 2B
   source_kind: message
-  source_entity_id: josephine
+  source_entity_id: friend
   must_convey:
   - [Josephine's resistance, resistance inside the facility, Josephine is active]
   - [coded maintenance messages, hidden resistance, sabotage]
@@ -247,10 +247,10 @@ deliveries:
     Josephine's resistance is active inside the facility.
     Josephine's maintenance reply confirms that her hidden resistance is active inside the facility.
     Her coded messages have been delaying the program and helping people survive.
-- fact_id: josephine_reply_received
+- fact_id: friend_reply_received
   scene_id: 2B
   source_kind: message
-  source_entity_id: josephine
+  source_entity_id: friend
   must_convey:
   - [medical terminal, maintenance line, terminal message]
   - [Josie, Josephine]
@@ -272,7 +272,7 @@ deliveries:
 - fact_id: purge_clock_started
   scene_id: 2C
   source_kind: message
-  source_entity_id: diana
+  source_entity_id: executive
   must_convey:
   - [Preston's purge order, purge order, command order]
   - [purge begins within hours, purge deadline, hours remain before the purge]
@@ -282,7 +282,7 @@ deliveries:
 - fact_id: purge_window_missed
   scene_id: 2C
   source_kind: observation
-  source_entity_id: diana
+  source_entity_id: executive
   must_convey:
   - [purge alarm, purge window closes, purge forces them out]
   - [command corridor, corridor, guards]
@@ -290,17 +290,17 @@ deliveries:
 - fact_id: evidence_ready_to_transmit
   scene_id: 2C
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [copied JANUS files, copied files, JANUS evidence]
   - [evidence in hand, ready to transmit, transmit the evidence]
   fallback_text: >-
     Claire carries the copied JANUS files.
     The evidence is ready to transmit.
-- fact_id: diana_office_required_for_broadcast
+- fact_id: executive_office_required_for_broadcast
   scene_id: 2C
   source_kind: message
-  source_entity_id: josephine
+  source_entity_id: friend
   must_convey:
   - [Josephine's route, maintenance route, route to Josephine]
   - [Diana's secured office, Diana's office]
@@ -311,7 +311,7 @@ deliveries:
 - fact_id: combined_broadcast_rescue_plan_known
   scene_id: 2C
   source_kind: message
-  source_entity_id: josephine
+  source_entity_id: friend
   must_convey:
   - [broadcast the evidence, transmit the evidence]
   - [open the detention cells, rescue the captives]
@@ -322,7 +322,7 @@ deliveries:
 - fact_id: committed_to_transmit
   scene_id: 2C
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [heads to the uplink, goes to the uplink, starts sending]
   - [copied files, evidence]
@@ -331,7 +331,7 @@ deliveries:
 - fact_id: detention_sectors_sealed
   scene_id: 2C
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [detention sectors seal, detention sectors sealed, sectors lock]
   - [transmission starts, transmission begins, sending starts]
@@ -339,7 +339,7 @@ deliveries:
 - fact_id: committed_to_rescue
   scene_id: 2C
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [heads to the transfer carts, goes to the transfer carts, rescue]
   - [frees a cart of captives, frees captives, captives get out]
@@ -347,7 +347,7 @@ deliveries:
 - fact_id: evidence_not_transmitted
   scene_id: 2C
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [evidence not transmitted, nothing has been sent, no evidence sent]
   - [evidence in Claire's hands, copied files remain with Claire]
@@ -355,10 +355,10 @@ deliveries:
     Evidence not transmitted.
     The evidence in Claire's hands remains with her.
     Claire keeps the copied files with her.
-- fact_id: josephine_reached
+- fact_id: friend_reached
   scene_id: 3A
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [Claire reaches Josephine, reunion with Josephine, Josephine is reached, Claire finds Josephine, they are reunited, Claire reaches her]
   - [detention sector, holding blocks, Josephine's cell, prisoner block, detention holding block, the cell block]
@@ -382,7 +382,7 @@ deliveries:
 - fact_id: detention_uprising_started
   scene_id: 3A
   source_kind: message
-  source_entity_id: josephine
+  source_entity_id: friend
   must_convey:
   - [Josephine triggers, Josephine organizes prisoners, secret messages, Josephine sets it off, Josephine starts the disturbances, her secret messages, Claire gives the signal, Claire signals the prisoners, Josephine hands Claire the stolen radio, Claire radios the prisoners]
   - [uprising begins, prisoners rise, detention uprising, the prisoners revolt, the uprising is underway, prisoners seize checkpoints]
@@ -393,7 +393,7 @@ deliveries:
 - fact_id: relay_open
   scene_id: 3B
   source_kind: observation
-  source_entity_id: daniel
+  source_entity_id: theorist
   must_convey:
   - [Daniel holds the relay open, Daniel's relay, external communications relay, Daniel kept the relay open, Daniel held the relay open, Daniel leaves the relay open]
   - [relay is open, relay open, broadcast connection, open communications relay, the connection stays open, relay remains open]
@@ -404,7 +404,7 @@ deliveries:
 - fact_id: human_security_control
   scene_id: 3B
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [Claire overloads JANUS, conflicting emergencies, human operators, JANUS is overloaded, too many emergencies, security emergencies conflict]
   - [human operators take control, human security control, people control security, humans take over security, operators control the corridors, manual security takes over]
@@ -412,10 +412,10 @@ deliveries:
     Claire overloads JANUS with conflicting emergencies until human operators take control. Human security control
     replaces the system's predictions in the corridors.
   cue_text: The cameras track Claire move by move. The inspection console can send false water-pressure alarms into empty service corridors.
-- fact_id: preston_abandoned_diana
+- fact_id: antagonist_abandoned_executive
   scene_id: 3B
   source_kind: message
-  source_entity_id: diana
+  source_entity_id: executive
   must_convey:
   - [Preston locks down Diana's office, Preston abandons Diana, Diana understands, Preston cuts Diana off, Diana learns he abandoned her, Preston seals her office]
   - [was expendable, Diana is expendable, Preston left Diana, Diana was abandoned, Preston discarded Diana, he left her to die]
@@ -426,7 +426,7 @@ deliveries:
 - fact_id: detention_locations_secured
   scene_id: 3B
   source_kind: message
-  source_entity_id: diana
+  source_entity_id: executive
   must_convey:
   - [Diana offers, Diana's location data, Diana offers the locations, Diana gives, Diana's site list, the locations Diana offers]
   - [detention locations, every detention site, locations of every detention site, detention-site locations, the prison sites, all detention facilities]
@@ -436,10 +436,10 @@ deliveries:
   costs:
   - {op: assert, fact_id: evidence_gap_marked_site_list, value: true}
   cue_text: A marked site list lies beside Diana's national network controls.
-- fact_id: daniel_confession_available
+- fact_id: theorist_confession_available
   scene_id: 3B
   source_kind: message
-  source_entity_id: daniel
+  source_entity_id: theorist
   must_convey:
   - [Daniel's confession, Daniel admits, Daniel transmits, Daniel's admission, Daniel confesses, Daniel sends his confession]
   - [helped create JANUS, role in creating JANUS, authenticate Josephine's evidence, helped build the AI, JANUS development role, his part in JANUS]
@@ -455,10 +455,10 @@ deliveries:
   - [Preston speaks over Josephine, Preston's voice over Josephine]
   fallback_text: The national broadcast stays live while Preston speaks over Josephine.
   cue_text: The national broadcast is live. Preston speaks over Josephine while her evidence package waits to be sent.
-- fact_id: diana_captured
+- fact_id: executive_captured
   scene_id: 3C
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [Diana leaves the executive office, Diana is leaving the executive office]
   - [Portable data case, data case]
@@ -467,7 +467,7 @@ deliveries:
 - fact_id: evacuation_route_open
   scene_id: 3C
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [water rises, rising water]
   - [drainage pump controls, pump controls]
@@ -476,7 +476,7 @@ deliveries:
 - fact_id: national_network_fragmenting
   scene_id: 3C
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [reports from other detention sites, detention site reports]
   - [broadcast chamber, Josephine's broadcast]
@@ -485,7 +485,7 @@ deliveries:
 - fact_id: community_rescue_efforts_begun
   scene_id: 3C
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [families of the missing, missing families]
   - [ask, for word]
@@ -494,7 +494,7 @@ deliveries:
 - fact_id: phase_two_conflict_plan_known
   scene_id: 3C
   source_kind: observation
-  source_entity_id: claire
+  source_entity_id: player
   must_convey:
   - [recovered document, recovered file]
   - [Preston's signal, Preston's last remote channel]

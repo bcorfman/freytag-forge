@@ -45,9 +45,9 @@ def _reply(prose: str = "Claire studies the back door.", **overrides) -> dict:
 def test_a_go_back_record_carries_nothing_counted() -> None:
     state = _state()
     world = world_for(state.package, state.facts)
-    world.set_status("josephine_phone", "destroyed")
+    world.set_status("friend_phone", "destroyed")
     world.reveal("memory_card")
-    world.move("memory_card", "claire", by="claire")
+    world.move("memory_card", "player", by="player")
     model = FakeModel(
         [
             {

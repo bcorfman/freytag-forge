@@ -86,6 +86,8 @@ def _story_identifiers() -> set[str]:
         identifiers.update(character.id for character in package.world.npcs)
         identifiers.update(storylet.id for storylet in package.storylets)
         identifiers.update(route.id for route in package.storylet_routes.storylets)
+    # `player` is the owner's intentional protagonist ID, and is also the runtime's player-audience word.
+    identifiers.discard("player")
     return identifiers
 
 

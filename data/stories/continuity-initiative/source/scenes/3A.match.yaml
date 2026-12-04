@@ -430,7 +430,7 @@ claims:
     - Josephine
     - uprising
 deliveries:
-  josephine_reached:
+  friend_reached:
     must_convey:
     - - Claire reaches Josephine
       - reunion with Josephine

@@ -338,12 +338,13 @@ def main(argv: list[str] | None = None) -> int:
     except SystemExit as error:
         return int(error.code)
     command_modules = discover()
-    if args.command in command_modules:
+    if args.command in command_modules or args.command == "rename-many":
         root = _require_source_root(args.story)
         if root is None:
             return 2
         try:
-            return command_modules[args.command].run(args, root)
+            module = command_modules["rename"] if args.command == "rename-many" else command_modules[args.command]
+            return module.run(args, root)
         except Exception as error:
             from storygame.story_source.diagnostics import SourceError
 

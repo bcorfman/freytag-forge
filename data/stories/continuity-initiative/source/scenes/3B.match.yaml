@@ -651,7 +651,7 @@ deliveries:
       - humans take over security
       - operators control the corridors
       - manual security takes over
-  preston_abandoned_diana:
+  antagonist_abandoned_executive:
     must_convey:
     - - Preston locks down Diana's office
       - Preston abandons Diana
@@ -679,7 +679,7 @@ deliveries:
       - detention-site locations
       - the prison sites
       - all detention facilities
-  daniel_confession_available:
+  theorist_confession_available:
     must_convey:
     - - Daniel's confession
       - Daniel admits

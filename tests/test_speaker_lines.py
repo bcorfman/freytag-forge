@@ -60,8 +60,8 @@ def test_each_present_speaker_gets_one_line_per_statement_they_may_say():
 
 def test_a_speaker_who_is_neither_present_nor_named_is_not_listed():
     provider, _context = _provider_and_context()
-    assert provider._is_present("diana") is False
-    speakers = {"josephine": _sayable("Josephine one."), "diana": _sayable("Diana one.", "Diana two.")}
+    assert provider._is_present("executive") is False
+    speakers = {"friend": _sayable("Josephine one."), "executive": _sayable("Diana one.", "Diana two.")}
     assert provider._speaker_constraint_lines(speakers, "Look around.") == [
         "Dr. Josephine Castillo may say this aloud: Josephine one."
     ]
@@ -69,8 +69,8 @@ def test_a_speaker_who_is_neither_present_nor_named_is_not_listed():
 
 def test_a_speaker_the_command_names_is_listed_even_when_absent():
     provider, _context = _provider_and_context()
-    assert provider._is_present("diana") is False
-    speakers = {"josephine": _sayable("Josephine one."), "diana": _sayable("Diana one.", "Diana two.")}
+    assert provider._is_present("executive") is False
+    speakers = {"friend": _sayable("Josephine one."), "executive": _sayable("Diana one.", "Diana two.")}
     assert provider._speaker_constraint_lines(speakers, "Ask Diana about the lemon cake.") == [
         "Dr. Josephine Castillo may say this aloud: Josephine one.",
         "Diana Whitlock may say this aloud: Diana one.",
@@ -80,7 +80,7 @@ def test_a_speaker_the_command_names_is_listed_even_when_absent():
 
 def test_the_protagonist_is_never_listed_as_a_speaker():
     provider, _context = _provider_and_context()
-    speakers = {"claire": _sayable("Claire one."), "josephine": _sayable("Josephine one.")}
+    speakers = {"player": _sayable("Claire one."), "friend": _sayable("Josephine one.")}
     assert provider._speaker_constraint_lines(speakers, "Look around.") == [
         "Dr. Josephine Castillo may say this aloud: Josephine one."
     ]
@@ -90,7 +90,7 @@ def test_the_turn_prompt_applies_the_limit_with_the_player_s_command():
     # The wiring: _section_user_prompt passes the command to the speaker lines.
     for command, listed in (("Look around.", False), ("Ask Diana about the lemon cake.", True)):
         provider, context = _provider_and_context(command)
-        context["knowledge_context"]["speakers"]["diana"] = _sayable("Diana one.")
+        context["knowledge_context"]["speakers"]["executive"] = _sayable("Diana one.")
         lines = _constraint_lines(context, provider)
         assert ("- Diana Whitlock may say this aloud: Diana one." in lines) is listed, command
 

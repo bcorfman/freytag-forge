@@ -582,14 +582,14 @@ claims:
     aliases:
     - captives reach the surface
     - surviving captives
-  k_resolution_josephine_publishing:
+  k_resolution_friend_publishing:
     aliases:
     - Josephine publishing
     - archive publication
-  k_resolution_preston_at_large:
+  k_resolution_antagonist_at_large:
     aliases:
     - preston at large
-  k_resolution_claire_rescue:
+  k_resolution_player_rescue:
     aliases:
     - rescue efforts
     - remaining detention sites
@@ -607,7 +607,7 @@ deliveries:
       - evidence package
     - - Preston speaks over Josephine
       - Preston's voice over Josephine
-  diana_captured:
+  executive_captured:
     must_convey:
     - - Diana leaves the executive office
       - Diana is leaving the executive office

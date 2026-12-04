@@ -16,7 +16,7 @@
   "scripts": {
     "3A": [
       {
-        "name": "reaching-josephine",
+        "name": "reaching-friend",
         "inputs": [
           "Search the holding blocks for Josephine.",
           "Ask Josephine about the other sites.",

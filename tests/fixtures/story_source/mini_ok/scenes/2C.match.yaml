@@ -49,7 +49,7 @@ deliveries:
     must_convey:
       - [copied JANUS files, copied files, JANUS evidence]
       - [evidence in hand, ready to transmit, transmit the evidence]
-  diana_office_required_for_broadcast:
+  executive_office_required_for_broadcast:
     must_convey:
       - [Josephine's route, maintenance route, route to Josephine]
       - [Diana's secured office, Diana's office]

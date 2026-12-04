@@ -90,7 +90,7 @@ def test_pickup_reaches_next_prompt(monkeypatch: pytest.MonkeyPatch) -> None:
     engine = RuntimeEngine(state, provider, capture=WorldCapture(provider, ask))
 
     engine.turn("Pick up Josephine's phone.")
-    assert provider.pickup_ids == frozenset({"josephine_phone"})
+    assert provider.pickup_ids == frozenset({"friend_phone"})
     engine.turn("Check that I still have Josephine's phone.")
     assert provider.pickup_ids == frozenset()
 
@@ -117,8 +117,8 @@ def test_rejected_turn_changes_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
     _stub_request(monkeypatch)
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.move("claire", "kitchen").ok
-    assert world.move("claire_laptop", "kitchen").ok
+    assert world.move("player", "kitchen").ok
+    assert world.move("player_laptop", "kitchen").ok
     before = state.snapshot()
     capture_provider = _provider(
         state,
@@ -145,7 +145,7 @@ def test_malformed_item_facts_are_recorded(monkeypatch: pytest.MonkeyPatch) -> N
     before = state.facts.clone()
     RuntimeEngine(state, provider, capture=_capture(state, provider)).turn("Inspect Josephine's phone.")
 
-    assert world_for(PACKAGE, state.facts).parent("claire") == world_for(PACKAGE, before).parent("claire")
+    assert world_for(PACKAGE, state.facts).parent("player") == world_for(PACKAGE, before).parent("player")
     assert any("Josephine's phone" in issue for issue in state.last_turn_delivery.capture_issues)
 
 
@@ -159,7 +159,7 @@ def test_game_break_proceed_applies_capture(monkeypatch: pytest.MonkeyPatch) -> 
     )
     capture = _capture(state, provider)
     engine = RuntimeEngine(state, provider, capture=capture)
-    monkeypatch.setattr(engine.validator, "validate", lambda *_args: ("daniel",))
+    monkeypatch.setattr(engine.validator, "validate", lambda *_args: ("theorist",))
 
     proposal = engine.turn("Pick up Josephine's phone.")
     assert proposal.game_break is not None
@@ -170,7 +170,7 @@ def test_game_break_proceed_applies_capture(monkeypatch: pytest.MonkeyPatch) -> 
     resumed = RuntimeEngine(state, lambda _command: _turn(), capture=_capture(state, resumed_provider))
     resumed.resolve_break("proceed")
 
-    assert world_for(PACKAGE, state.facts).holder("josephine_phone") == "claire"
+    assert world_for(PACKAGE, state.facts).holder("friend_phone") == "player"
     assert state.pending_capture is None
 
 
@@ -205,8 +205,8 @@ def test_captured_npc_unavailable_pole_raises_game_break(monkeypatch: pytest.Mon
     proposal = engine.turn("Ask the man who he is.")
 
     assert proposal.game_break is not None
-    assert "daniel" in proposal.game_break.affected_ids
-    assert world_for(PACKAGE, state.facts).axis_values("daniel")["conscious"] == "conscious"
+    assert "theorist" in proposal.game_break.affected_ids
+    assert world_for(PACKAGE, state.facts).axis_values("theorist")["conscious"] == "conscious"
 
 
 def test_captured_npc_conscious_state_raises_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -314,7 +314,7 @@ def test_game_break_return_discards_capture(monkeypatch: pytest.MonkeyPatch) -> 
         {**_turn(), "item_facts": {"Josephine's phone": {"held_by": "Claire"}}},
     )
     engine = RuntimeEngine(state, provider, capture=_capture(state, provider))
-    monkeypatch.setattr(engine.validator, "validate", lambda *_args: ("daniel",))
+    monkeypatch.setattr(engine.validator, "validate", lambda *_args: ("theorist",))
     before = state.facts.clone()
 
     engine.turn("Pick up Josephine's phone.")
@@ -324,9 +324,7 @@ def test_game_break_return_discards_capture(monkeypatch: pytest.MonkeyPatch) -> 
         "return_to_scene"
     )
 
-    assert world_for(PACKAGE, state.facts).holder("josephine_phone") == world_for(PACKAGE, before).holder(
-        "josephine_phone"
-    )
+    assert world_for(PACKAGE, state.facts).holder("friend_phone") == world_for(PACKAGE, before).holder("friend_phone")
     assert state.pending_capture is None
 
 

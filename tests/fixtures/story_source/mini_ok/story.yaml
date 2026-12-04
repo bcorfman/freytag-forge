@@ -2,7 +2,7 @@ schema: 1
 story: continuity_initiative
 title: Story 1373
 genre: Adventure / Conspiracy Thriller
-protagonist: claire
+protagonist: player
 budget_seconds: 7200
 scenes: [1A, 2C]
-principal_characters: [claire, josephine, daniel, diana, patrol_officer, preston]
+principal_characters: [player, friend, theorist, executive, patrol_officer, antagonist]

@@ -11,12 +11,12 @@ turns:
   handoff: 14
 scripted_opening: false
 companions:
-- josephine
+- friend
 participants:
-- claire
-- josephine
-- diana
-- daniel
+- player
+- friend
+- executive
+- theorist
 items:
 - copied_janus_files
 - portable_archive
@@ -26,16 +26,13 @@ items:
 - watertight_barrier
 setting: []
 prop_pool: []
-entry: 'The broadcast chamber lights are steady. Daniel''s relay is open. Josephine''s evidence package is ready to send. Water is entering the outer access level.
-
-
-  '
+entry: "The broadcast chamber lights are steady. Daniel's relay is open. Josephine's evidence package is ready to send. Water is entering the outer access level.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_3c_entry
   says: Exposure and escape are both immediate under the collapsing operation.
   entities:
-  - claire
+  - player
   - facility_escape
   reach: []
   relevance:
@@ -47,24 +44,7 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: '**Setting:** Diana’s office, the collapsing facility, and the surface of post-disappearance Los Angeles
-
-
-  **Characters:**
-
-
-  * Claire Donovan
-
-  * Dr. Josephine Castillo
-
-  * Daniel Voss
-
-  * Diana Whitlock
-
-  * Preston Whitlock
-
-
-  **Plot:** The conspiracy is exposed, the captives escape, and the protagonists achieve a meaningful but incomplete victory.'
+brief: "**Setting:** Diana’s office, the collapsing facility, and the surface of post-disappearance Los Angeles\n\n**Characters:**\n\n* Claire Donovan\n* Dr. Josephine Castillo\n* Daniel Voss\n* Diana Whitlock\n* Preston Whitlock\n\n**Plot:** The conspiracy is exposed, the captives escape, and the protagonists achieve a meaningful but incomplete victory."
 outline:
 - id: 3C.1
   anchor: scene-3c1--the-national-transmission
@@ -75,37 +55,7 @@ outline:
   - detention network locations
   - behavioral-experiment records
   - Daniel’s confession
-  prose: 'A portable data case holding the archive is with Diana in the executive office.
-
-
-    Josephine has the evidence package ready at the national broadcast controls.
-
-
-    Josephine broadcasts:
-
-
-    * Video of the captives
-
-    * JANUS selection records
-
-    * Locations of the national detention network
-
-    * Preston and Diana’s planning sessions
-
-    * Evidence of the behavioral experiments
-
-    * Daniel’s confession
-
-    * Instructions for local authorities to verify nearby facilities
-
-
-    Preston interrupts the transmission and claims Josephine is part of a terrorist organization.
-
-
-    Josephine counters by displaying live images from multiple facilities where prisoners and sympathetic workers have begun revolting.
-
-
-    The truth can no longer be contained by controlling a single broadcast.'
+  prose: "A portable data case holding the archive is with Diana in the executive office.\n\nJosephine has the evidence package ready at the national broadcast controls.\n\nJosephine broadcasts:\n\n* Video of the captives\n* JANUS selection records\n* Locations of the national detention network\n* Preston and Diana’s planning sessions\n* Evidence of the behavioral experiments\n* Daniel’s confession\n* Instructions for local authorities to verify nearby facilities\n\nPreston interrupts the transmission and claims Josephine is part of a terrorist organization.\n\nJosephine counters by displaying live images from multiple facilities where prisoners and sympathetic workers have begun revolting.\n\nThe truth can no longer be contained by controlling a single broadcast."
 - id: 3C.2
   anchor: scene-3c2--the-final-confrontation
   title: The Final Confrontation
@@ -116,22 +66,7 @@ outline:
   - independent networks
   - captured Diana
   - remote command site
-  prose: 'Diana attempts to escape with a portable archive containing the identities of corporate and political conspirators.
-
-
-    Diana leaves the executive office with the portable data case in her hands.
-
-
-    Claire stops her, but she warns that destroying or surrendering the archive may leave innocent people trapped because it also contains prisoner locations.
-
-
-    Rather than destroy it, Josephine transmits copies to several independent networks.
-
-
-    Diana is captured by the prisoners she authorized for experimentation.
-
-
-    Preston escapes from his remote command site before authorities can locate him, preserving an ongoing threat.'
+  prose: "Diana attempts to escape with a portable archive containing the identities of corporate and political conspirators.\n\nDiana leaves the executive office with the portable data case in her hands.\n\nClaire stops her, but she warns that destroying or surrendering the archive may leave innocent people trapped because it also contains prisoner locations.\n\nRather than destroy it, Josephine transmits copies to several independent networks.\n\nDiana is captured by the prisoners she authorized for experimentation.\n\nPreston escapes from his remote command site before authorities can locate him, preserving an ongoing threat."
 - id: 3C.3
   anchor: scene-3c3--the-deluge
   title: The Deluge
@@ -142,25 +77,7 @@ outline:
   - pump controls
   - maintenance tunnel
   - surface-gate codes
-  prose: 'Preston''s deluge is already running, and water is forcing people out of the outer access level. Claire uses the same inspection access that created the false alarms to restore power to the drainage pumps and hold one watertight barrier long enough for the captives to pass. She cannot keep every route open.
-
-
-    Water rises around the drainage pump controls.
-
-
-    Josephine leads the prisoners through the maintenance tunnel while Claire keeps the pumps and barrier working.
-
-
-    This is the last hard thing the night asks of Claire, and it is finite. If she restores the pump power and holds the barrier until the last captive is through, everyone reaches the surface gates and the lower levels still stand. If she cannot hold both, she gives up the lower levels to the water so the captives can pass. Everyone still gets out, but the lower levels are lost. If she does nothing in time, the surge pushes the captives to the surface without her hand on the barrier, the lower levels are lost, and she has earned nothing. The evacuation is complete when the last captive is through the gates, and the story goes straight to dawn.
-
-
-    The surface gates remain shut above the waiting captives as the senior official''s authorization nears expiry.
-
-
-    From Diana''s office, Josephine uses the senior official''s expiring authorization to release the emergency surface gates once. Daniel remains at the relay so the broadcast stays live. His fate is initially uncertain.
-
-
-    Thousands of captives emerge into Los Angeles as news drones, civilians, and local responders begin arriving.'
+  prose: "Preston's deluge is already running, and water is forcing people out of the outer access level. Claire uses the same inspection access that created the false alarms to restore power to the drainage pumps and hold one watertight barrier long enough for the captives to pass. She cannot keep every route open.\n\nWater rises around the drainage pump controls.\n\nJosephine leads the prisoners through the maintenance tunnel while Claire keeps the pumps and barrier working.\n\nThis is the last hard thing the night asks of Claire, and it is finite. If she restores the pump power and holds the barrier until the last captive is through, everyone reaches the surface gates and the lower levels still stand. If she cannot hold both, she gives up the lower levels to the water so the captives can pass. Everyone still gets out, but the lower levels are lost. If she does nothing in time, the surge pushes the captives to the surface without her hand on the barrier, the lower levels are lost, and she has earned nothing. The evacuation is complete when the last captive is through the gates, and the story goes straight to dawn.\n\nThe surface gates remain shut above the waiting captives as the senior official's authorization nears expiry.\n\nFrom Diana's office, Josephine uses the senior official's expiring authorization to release the emergency surface gates once. Daniel remains at the relay so the broadcast stays live. His fate is initially uncertain.\n\nThousands of captives emerge into Los Angeles as news drones, civilians, and local responders begin arriving."
 - id: 3C.4
   anchor: scene-3c4--resolution-and-new-direction
   title: Resolution and New Direction
@@ -171,89 +88,7 @@ outline:
   - rogue officials
   - rescue efforts
   - partially recovered JANUS file
-  prose: 'The story ends at dawn, as soon as the evacuation is complete. The ending says plainly what is known. Josephine is alive, the captives are out, and Daniel''s fate is uncertain; he was last seen holding the relay. It changes with what Claire did: whether she held the barrier or gave up the lower levels, whether Diana was captured, whether the archive copies went out, and whether Daniel''s name was kept or erased from the build record. Preston is still out there, and the ending says so before it teases anything else.
-
-
-    The national detention network begins to fracture:
-
-
-    * Some facilities surrender.
-
-    * Others release their prisoners.
-
-    * Several remain under Preston’s control.
-
-    * Government agencies deny involvement and blame rogue officials.
-
-    * Communities begin organizing independent rescue efforts.
-
-    * Families learn that many of the missing may still be alive.
-
-
-    Reports from other detention sites reach the broadcast chamber as families of the missing call for news.
-
-
-    Claire’s personal goal is fulfilled when she and Josephine are reunited, but neither can return to their former life.
-
-
-    Josephine begins publishing the complete Continuity Initiative archive. Claire joins teams locating and opening the remaining facilities. Preston''s last remote channel still carries a signal.
-
-
-    One recovered document in the archive remains unopened.
-
-
-    If Claire opens it, the final revelation comes from a partially recovered JANUS file. This is an optional epilogue. It never decides whether the rescue counts as finished. The disappearance operation was labeled **Phase One**.
-
-
-    Phase Two was designed not to remove people, but to provoke conflict among those who remained.
-
-
-    The story closes with Preston observing the growing unrest from an unknown location. Although his conspiracy has been exposed, he believes the country is still moving toward the collapse he intended—and that frightened people may yet ask him to restore order.
-
-
-    # Freytag Structure Summary
-
-
-    ## Exposition
-
-
-    Claire and Josephine’s relationship, the post-disappearance crisis, Josephine’s investigation, and the unstable condition of Los Angeles are established.
-
-
-    ## Inciting Incident
-
-
-    Claire discovers evidence that Josephine was abducted and that her disappearance is connected to the Continuity Initiative.
-
-
-    ## Rising Action
-
-
-    Claire meets Daniel, discovers the secret facility, learns the missing are alive, infiltrates the installation, uncovers JANUS, and discovers both Daniel’s guilt and Josephine’s resistance network.
-
-
-    ## Crisis
-
-
-    Claire must seemingly choose between transmitting evidence and rescuing the captives. Josephine reveals a dangerous plan capable of accomplishing both.
-
-
-    ## Climax
-
-
-    Claire, Josephine, and Daniel seize the emergency broadcast system while the prisoners revolt. Claire defeats the facility’s predictive security system, Daniel holds open the communications relay, and Josephine begins the national exposure of the conspiracy; the transmission’s public contest and consequences continue into Scene 3C.
-
-
-    ## Falling Action
-
-
-    The captives escape, Diana is captured, the flooded Los Angeles facility is exposed, and detention centers across the country begin responding to the broadcast.
-
-
-    ## Resolution
-
-
-    Claire and Josephine reunite and commit themselves to freeing the remaining captives. Preston escapes, while the discovery of “Phase Two” creates a larger unresolved threat.'
+  prose: "The story ends at dawn, as soon as the evacuation is complete. The ending says plainly what is known. Josephine is alive, the captives are out, and Daniel's fate is uncertain; he was last seen holding the relay. It changes with what Claire did: whether she held the barrier or gave up the lower levels, whether Diana was captured, whether the archive copies went out, and whether Daniel's name was kept or erased from the build record. Preston is still out there, and the ending says so before it teases anything else.\n\nThe national detention network begins to fracture:\n\n* Some facilities surrender.\n* Others release their prisoners.\n* Several remain under Preston’s control.\n* Government agencies deny involvement and blame rogue officials.\n* Communities begin organizing independent rescue efforts.\n* Families learn that many of the missing may still be alive.\n\nReports from other detention sites reach the broadcast chamber as families of the missing call for news.\n\nClaire’s personal goal is fulfilled when she and Josephine are reunited, but neither can return to their former life.\n\nJosephine begins publishing the complete Continuity Initiative archive. Claire joins teams locating and opening the remaining facilities. Preston's last remote channel still carries a signal.\n\nOne recovered document in the archive remains unopened.\n\nIf Claire opens it, the final revelation comes from a partially recovered JANUS file. This is an optional epilogue. It never decides whether the rescue counts as finished. The disappearance operation was labeled **Phase One**.\n\nPhase Two was designed not to remove people, but to provoke conflict among those who remained.\n\nThe story closes with Preston observing the growing unrest from an unknown location. Although his conspiracy has been exposed, he believes the country is still moving toward the collapse he intended—and that frightened people may yet ask him to restore order.\n\n# Freytag Structure Summary\n\n## Exposition\n\nClaire and Josephine’s relationship, the post-disappearance crisis, Josephine’s investigation, and the unstable condition of Los Angeles are established.\n\n## Inciting Incident\n\nClaire discovers evidence that Josephine was abducted and that her disappearance is connected to the Continuity Initiative.\n\n## Rising Action\n\nClaire meets Daniel, discovers the secret facility, learns the missing are alive, infiltrates the installation, uncovers JANUS, and discovers both Daniel’s guilt and Josephine’s resistance network.\n\n## Crisis\n\nClaire must seemingly choose between transmitting evidence and rescuing the captives. Josephine reveals a dangerous plan capable of accomplishing both.\n\n## Climax\n\nClaire, Josephine, and Daniel seize the emergency broadcast system while the prisoners revolt. Claire defeats the facility’s predictive security system, Daniel holds open the communications relay, and Josephine begins the national exposure of the conspiracy; the transmission’s public contest and consequences continue into Scene 3C.\n\n## Falling Action\n\nThe captives escape, Diana is captured, the flooded Los Angeles facility is exposed, and detention centers across the country begin responding to the broadcast.\n\n## Resolution\n\nClaire and Josephine reunite and commit themselves to freeing the remaining captives. Preston escapes, while the discovery of “Phase Two” creates a larger unresolved threat."
 facts:
   truth_no_longer_containable:
     purpose: Enough independently verifiable evidence is public that Preston cannot contain the conspiracy by controlling one channel.
@@ -265,7 +100,7 @@ facts:
     purpose: The portable archive has been recovered from Diana’s sole control.
     on_assert:
     - move: portable_archive
-      parent: claire
+      parent: player
   archive_contains_prisoner_locations:
     purpose: The recovered archive is known to contain prisoner locations as well as conspirator identities.
   archive_copies_distributed:
@@ -274,7 +109,7 @@ facts:
     purpose: A viable evacuation path from the collapsing facility is open.
     delivery:
       source_kind: observation
-      source_entity: claire
+      source_entity: player
       fallback_text: Water rises around the drainage pump controls.
       cue_text: Water rises around the drainage pump controls.
   evacuation_complete:
@@ -301,14 +136,14 @@ facts:
     purpose: Public reports show the national detention network is fragmenting.
     delivery:
       source_kind: observation
-      source_entity: claire
+      source_entity: player
       fallback_text: Reports from other detention sites reach the broadcast chamber. Detention sites surrender or release prisoners as the national network breaks apart.
       cue_text: Reports from other detention sites reach the broadcast chamber.
   community_rescue_efforts_begun:
     purpose: Communities/families have begun independent rescue efforts.
     delivery:
       source_kind: observation
-      source_entity: claire
+      source_entity: player
       fallback_text: Families of the missing call the broadcast chamber for word. Families and communities organize independent rescue efforts. Many of the missing are still alive.
       cue_text: Families of the missing call the broadcast chamber for word. Claire can answer the families with news of the captives.
   phase_one_label_known:
@@ -317,23 +152,23 @@ facts:
     purpose: The recovered JANUS material states Phase Two was designed to provoke conflict among those who remained.
     delivery:
       source_kind: observation
-      source_entity: claire
+      source_entity: player
       fallback_text: A recovered document remains closed while Preston's signal runs through his last remote channel.
       cue_text: A recovered document remains closed. Preston's signal still runs through his last remote channel.
-  preston_at_large:
+  antagonist_at_large:
     purpose: Preston remains at large after the Los Angeles exposure.
   facility_collapse_escalating:
     purpose: Preston's emergency deluge is visibly spreading through the outer access level toward the escape route.
-  diana_captured:
+  executive_captured:
     purpose: Diana has been captured and no longer controls the portable archive or the local operation.
     delivery:
       source_kind: observation
-      source_entity: claire
+      source_entity: player
       fallback_text: Diana leaves the executive office with the Portable data case.
       cue_text: Diana is leaving the executive office with the Portable data case in her hands.
-  josephine_publishing_archive:
+  friend_publishing_archive:
     purpose: Josephine has begun distributing/publishing the Continuity Initiative archive after the exposure.
-  claire_joined_rescue_efforts:
+  player_joined_rescue_efforts:
     purpose: Claire has committed to helping locate and open remaining detention facilities.
   national_facility_locations_broadcast:
     purpose: National detention-site locations have been broadcast to enable distributed rescue responses.
@@ -341,9 +176,9 @@ facts:
     purpose: Rising water and sealed bulkheads are closing maintenance routes through the facility.
 placements:
   copied_janus_files:
-    parent: claire
+    parent: player
   portable_archive:
-    parent: diana
+    parent: executive
     text: with Diana in her hands
   drainage_pump_controls:
     parent: maintenance_network
@@ -353,11 +188,11 @@ placements:
     parent: maintenance_network
   watertight_barrier:
     parent: maintenance_network
-  claire:
+  player:
     parent: broadcast_chamber
-  diana:
+  executive:
     parent: executive_office
-  daniel:
+  theorist:
     parent: broadcast_relay
   captives:
     parent: maintenance_network
@@ -439,41 +274,11 @@ reveals:
   from_outline:
   - 3C.1
   notes:
-    available_when: '- `broadcast_started` is true.
-
-      - The broadcast path is open.
-
-      - Josephine has sufficient evidence to transmit.
-
-      - Preston still has remote communications capability.'
-    participants: '- Claire Donovan
-
-      - Dr. Josephine Castillo
-
-      - Preston Whitlock remotely
-
-      - Broadcast evidence
-
-      - Daniel’s confession, if available
-
-      - Live facility feeds where available'
-    dramatic_purpose: '- Make exposure a contest over credibility rather than a simple upload-success event.
-
-      - Let accumulated evidence qualities determine how convincingly Josephine can answer Preston.'
-    possible_realizations: '- Josephine presents captives, JANUS records, facility locations, experiment evidence, and planning records.
-
-      - Preston calls the group terrorists.
-
-      - Josephine counters with independently verifiable facility information or live images.
-
-      - Daniel’s confession can authenticate evidence without being the only possible credibility support if fallbacks are declared.'
-    effects: '- May make the public aware of the conspiracy.
-
-      - May set `national_facility_locations_broadcast`.
-
-      - May show Preston publicly denying the evidence.
-
-      - May set `truth_no_longer_containable` once declared credibility/evidence conditions are met.'
+    available_when: "- `broadcast_started` is true.\n- The broadcast path is open.\n- Josephine has sufficient evidence to transmit.\n- Preston still has remote communications capability."
+    participants: "- Claire Donovan\n- Dr. Josephine Castillo\n- Preston Whitlock remotely\n- Broadcast evidence\n- Daniel’s confession, if available\n- Live facility feeds where available"
+    dramatic_purpose: "- Make exposure a contest over credibility rather than a simple upload-success event.\n- Let accumulated evidence qualities determine how convincingly Josephine can answer Preston."
+    possible_realizations: "- Josephine presents captives, JANUS records, facility locations, experiment evidence, and planning records.\n- Preston calls the group terrorists.\n- Josephine counters with independently verifiable facility information or live images.\n- Daniel’s confession can authenticate evidence without being the only possible credibility support if fallbacks are declared."
+    effects: "- May make the public aware of the conspiracy.\n- May set `national_facility_locations_broadcast`.\n- May show Preston publicly denying the evidence.\n- May set `truth_no_longer_containable` once declared credibility/evidence conditions are met."
     completion: '- Enough independently checkable evidence is public that Preston cannot contain the story by controlling one broadcast channel.'
     abort: '- Broadcast capability is permanently lost through a validated non-canonical branch.'
     protected_boundary: '- Phase Two remains protected until the resolution discovery.'
@@ -541,33 +346,11 @@ reveals:
   from_outline:
   - 3C.2
   notes:
-    available_when: '- Diana is attempting to escape.
-
-      - The portable archive is present and recoverable.'
-    participants: '- Claire Donovan
-
-      - Dr. Josephine Castillo
-
-      - Diana Whitlock
-
-      - Portable archive of conspirator identities and prisoner locations'
-    dramatic_purpose: '- Turn a chase/capture into an information-custody problem.
-
-      - Prevent “destroy the bad thing” from being an uncomplicated solution because the same archive can save captives.'
-    possible_realizations: '- Claire stops Diana and learns what the archive contains.
-
-      - Diana exploits the mixed contents to bargain.
-
-      - Josephine argues for duplication/distribution rather than destruction or sole custody.
-
-      - The archive can be copied to independent networks once capability exists.'
-    effects: '- May set `portable_archive_secured`.
-
-      - May set `archive_contains_prisoner_locations`.
-
-      - May set `archive_copies_distributed`.
-
-      - May set `diana_captured` when the authored confrontation resolves.'
+    available_when: "- Diana is attempting to escape.\n- The portable archive is present and recoverable."
+    participants: "- Claire Donovan\n- Dr. Josephine Castillo\n- Diana Whitlock\n- Portable archive of conspirator identities and prisoner locations"
+    dramatic_purpose: "- Turn a chase/capture into an information-custody problem.\n- Prevent “destroy the bad thing” from being an uncomplicated solution because the same archive can save captives."
+    possible_realizations: "- Claire stops Diana and learns what the archive contains.\n- Diana exploits the mixed contents to bargain.\n- Josephine argues for duplication/distribution rather than destruction or sole custody.\n- The archive can be copied to independent networks once capability exists."
+    effects: "- May set `portable_archive_secured`.\n- May set `archive_contains_prisoner_locations`.\n- May set `archive_copies_distributed`.\n- May set `executive_captured` when the authored confrontation resolves."
     completion: '- The archive is preserved/distributed in a way that does not strand the prisoners whose locations it contains.'
     abort: '- The archive is destroyed or lost; future-satisfiability rules determine whether this is merely costly or game-breaking based on declared fallbacks.'
     protected_boundary: '- The archive does not automatically contain or reveal Phase Two unless that is explicitly declared elsewhere in the package.'
@@ -579,7 +362,7 @@ reveals:
         portable_archive_secured: true
         archive_contains_prisoner_locations: true
         archive_copies_distributed: true
-        diana_captured: true
+        executive_captured: true
       helps_exit: []
       claim_id: k_sl_3c_b_r1
       says: Claire stops Diana fleeing with the archive, and Josephine sends its prisoner locations to independent networks.
@@ -605,7 +388,7 @@ reveals:
         portable_archive_secured: true
         archive_copies_distributed: true
         archive_contains_prisoner_locations: true
-        diana_captured: true
+        executive_captured: true
       helps_exit: []
       claim_id: k_sl_3c_b_r2
       says: The prisoners capture Diana after her archive is copied beyond her reach, while Preston escapes his remote command site.
@@ -635,48 +418,18 @@ reveals:
       latest_turn: 12
     available_while:
       truth_no_longer_containable: true
-      diana_captured: true
+      executive_captured: true
     boundaries:
     - janus_phase_two
   from_outline:
   - 3C.3
   - 3C.4
   notes:
-    available_when: '- Preston’s emergency deluge is running, and rising water is closing the outer access level.
-
-      - The prisoners are moving toward escape routes.
-
-      - Claire can still use the inspection console to control drainage pumps and one watertight barrier.'
-    participants: '- Claire Donovan
-
-      - Dr. Josephine Castillo
-
-      - Daniel Voss only as allowed by his current status/fate
-
-      - Escaping prisoners
-
-      - Drainage pumps, a watertight barrier, and the maintenance tunnel
-
-      - Emergency surface gates'
-    dramatic_purpose: '- Give Claire one final infrastructure-and-operations problem while Josephine leads the human evacuation.
-
-      - Move the climax into falling action without removing danger too early.'
-    possible_realizations: '- Claire restores the pumps and holds the watertight barrier until the last captive passes.
-
-      - Claire gives the lower levels to the water so the captives can pass.
-
-      - Josephine organizes movement through maintenance tunnels.
-
-      - The group must accept that not every section can be saved.
-
-      - Josephine uses the senior official’s authorization to release the surface gates once.'
-    effects: '- May intensify the deluge as Preston seals more access routes.
-
-      - Sets `evacuation_route_open` and `evacuation_complete`.
-
-      - The clean realization sets `barrier_held`.
-
-      - The costly realization sets `captives_out_costly` and `lower_levels_lost`.'
+    available_when: "- Preston’s emergency deluge is running, and rising water is closing the outer access level.\n- The prisoners are moving toward escape routes.\n- Claire can still use the inspection console to control drainage pumps and one watertight barrier."
+    participants: "- Claire Donovan\n- Dr. Josephine Castillo\n- Daniel Voss only as allowed by his current status/fate\n- Escaping prisoners\n- Drainage pumps, a watertight barrier, and the maintenance tunnel\n- Emergency surface gates"
+    dramatic_purpose: "- Give Claire one final infrastructure-and-operations problem while Josephine leads the human evacuation.\n- Move the climax into falling action without removing danger too early."
+    possible_realizations: "- Claire restores the pumps and holds the watertight barrier until the last captive passes.\n- Claire gives the lower levels to the water so the captives can pass.\n- Josephine organizes movement through maintenance tunnels.\n- The group must accept that not every section can be saved.\n- Josephine uses the senior official’s authorization to release the surface gates once."
+    effects: "- May intensify the deluge as Preston seals more access routes.\n- Sets `evacuation_route_open` and `evacuation_complete`.\n- The clean realization sets `barrier_held`.\n- The costly realization sets `captives_out_costly` and `lower_levels_lost`."
     completion: '- The last captive has passed through the surface gates.'
     abort: '- None in the canonical incident.'
     protected_boundary: '- The final Phase Two revelation is delivered only by the authored recovered-JANUS resolution event, not by this escape storylet.'
@@ -711,7 +464,7 @@ reveals:
       repeatable: false
       when:
         truth_no_longer_containable: true
-        diana_captured: true
+        executive_captured: true
       text: Claire restores the pumps and holds the barrier until the last captive is through. The lower levels still stand.
       earn_when: restores the pumps and braces the watertight barrier
     r2:
@@ -746,7 +499,7 @@ reveals:
       repeatable: false
       when:
         truth_no_longer_containable: true
-        diana_captured: true
+        executive_captured: true
       text: Claire gives the lower levels to the water so the captives can pass. Josephine uses the authorization to release the surface gates. Daniel remains at the relay.
       earn_when: gives up the lower levels so the captives can pass
 - id: sl_3c_h
@@ -766,18 +519,10 @@ reveals:
   - 3C.3
   notes:
     available_when: '- The final evacuation window has been missed.'
-    participants: '- Claire Donovan
-
-      - Dr. Josephine Castillo
-
-      - Escaping prisoners
-
-      - The drainage pumps and watertight barrier'
+    participants: "- Claire Donovan\n- Dr. Josephine Castillo\n- Escaping prisoners\n- The drainage pumps and watertight barrier"
     dramatic_purpose: '- Resolve a stalled evacuation without crediting Claire with an outcome or a cost.'
-    possible_realizations: '- The surge carries the captives through the gates without Claire''s hand on the barrier.'
-    effects: '- Sets `evacuation_complete`.
-
-      - Sets `surge_forced_evacuation`.'
+    possible_realizations: "- The surge carries the captives through the gates without Claire's hand on the barrier."
+    effects: "- Sets `evacuation_complete`.\n- Sets `surge_forced_evacuation`."
     completion: '- The surge has carried the captives out.'
     abort: '- None in the canonical incident.'
     protected_boundary: '- The final Phase Two revelation remains optional.'
@@ -818,7 +563,7 @@ reveals:
         audience:
           kind: characters
           character_ids:
-          - preston
+          - antagonist
           player_visible: false
         voiceable: true
         repeatable: false
@@ -838,32 +583,16 @@ reveals:
       latest_turn: 12
     available_while:
       truth_no_longer_containable: true
-      diana_captured: true
+      executive_captured: true
     boundaries:
     - janus_phase_two
   from_outline:
   - 3C.3
   - 3C.4
   notes:
-    available_when: '- Preston’s emergency deluge is running, and rising water is closing the outer access level.
-
-      - The prisoners are moving toward escape routes.
-
-      - Claire can still use the inspection console to control drainage pumps and one watertight barrier.'
-    participants: '- Claire Donovan
-
-      - Dr. Josephine Castillo
-
-      - Daniel Voss only as allowed by his current status/fate
-
-      - Escaping prisoners
-
-      - Drainage pumps, a watertight barrier, and the maintenance tunnel
-
-      - Emergency surface gates'
-    dramatic_purpose: '- Give Claire one final infrastructure-and-operations problem while Josephine leads the human evacuation.
-
-      - Move the climax into falling action without removing danger too early.'
+    available_when: "- Preston’s emergency deluge is running, and rising water is closing the outer access level.\n- The prisoners are moving toward escape routes.\n- Claire can still use the inspection console to control drainage pumps and one watertight barrier."
+    participants: "- Claire Donovan\n- Dr. Josephine Castillo\n- Daniel Voss only as allowed by his current status/fate\n- Escaping prisoners\n- Drainage pumps, a watertight barrier, and the maintenance tunnel\n- Emergency surface gates"
+    dramatic_purpose: "- Give Claire one final infrastructure-and-operations problem while Josephine leads the human evacuation.\n- Move the climax into falling action without removing danger too early."
     possible_realizations: '- Josephine uses the senior official’s authorization to release the surface gates once.'
     effects: '- May set `los_angeles_facility_lost`.'
     completion: '- The surface gates are released and the Los Angeles operation can no longer be concealed.'
@@ -896,27 +625,11 @@ reveals:
   from_outline:
   - 3C.4
   notes:
-    available_when: '- `truth_no_longer_containable` is true.
-
-      - Captives have reached the surface.
-
-      - The broadcast consequences are being summarized.'
-    participants: '- Claire Donovan
-
-      - Dr. Josephine Castillo
-
-      - Public reports from other detention sites'
+    available_when: "- `truth_no_longer_containable` is true.\n- Captives have reached the surface.\n- The broadcast consequences are being summarized."
+    participants: "- Claire Donovan\n- Dr. Josephine Castillo\n- Public reports from other detention sites"
     dramatic_purpose: '- Show distributed consequences without pulling unrelated off-scene NPC private state into the prompt.'
-    possible_realizations: '- Reports indicate some facilities surrender while others resist.
-
-      - Families and communities begin independent rescue efforts.
-
-      - Official agencies issue conflicting denials.
-
-      - Claire and Josephine understand that Los Angeles was a victory, not an ending.'
-    effects: '- May set `national_network_fragmenting`.
-
-      - May establish Claire/Josephine’s next-direction facts.'
+    possible_realizations: "- Reports indicate some facilities surrender while others resist.\n- Families and communities begin independent rescue efforts.\n- Official agencies issue conflicting denials.\n- Claire and Josephine understand that Los Angeles was a victory, not an ending."
+    effects: "- May set `national_network_fragmenting`.\n- May establish Claire/Josephine’s next-direction facts."
     completion: '- Reports from other detention sites show the national network breaking apart.'
     abort: '- None in canonical resolution.'
     protected_boundary: '- Off-scene facilities are described only through public/currently-known reports.'
@@ -963,16 +676,8 @@ reveals:
   from_outline:
   - 3C.4
   notes:
-    available_when: '- `truth_no_longer_containable` is true.
-
-      - Captives have reached the surface.
-
-      - The broadcast consequences are being summarized.'
-    participants: '- Claire Donovan
-
-      - Dr. Josephine Castillo
-
-      - Public reports from other detention sites'
+    available_when: "- `truth_no_longer_containable` is true.\n- Captives have reached the surface.\n- The broadcast consequences are being summarized."
+    participants: "- Claire Donovan\n- Dr. Josephine Castillo\n- Public reports from other detention sites"
     dramatic_purpose: '- Show distributed consequences without pulling unrelated off-scene NPC private state into the prompt.'
     possible_realizations: '- Families and communities begin independent rescue efforts.'
     effects: '- May set `community_rescue_efforts_begun`.'
@@ -1020,34 +725,16 @@ reveals:
   from_outline:
   - 3C.4
   notes:
-    available_when: '- Copies of the portable archive have been distributed.
-
-      - A partially recovered JANUS file is available.'
-    participants: '- Claire Donovan
-
-      - Dr. Josephine Castillo
-
-      - Partially recovered JANUS file'
+    available_when: "- Copies of the portable archive have been distributed.\n- A partially recovered JANUS file is available."
+    participants: "- Claire Donovan\n- Dr. Josephine Castillo\n- Partially recovered JANUS file"
     dramatic_purpose: '- Offer the final sequel-scale reversal without deciding whether the evacuation is complete.'
-    possible_realizations: '- Josephine or Claire notices the operation label “Phase One.”
-
-      - The recovered material identifies Phase Two as an effort to provoke conflict among those who remained.
-
-      - The revelation changes the meaning of the unrest already visible outside the facility.'
-    effects: '- Sets `phase_one_label_known`.
-
-      - Sets `phase_two_conflict_plan_known`.
-
-      - Preserves `preston_at_large`.'
+    possible_realizations: "- Josephine or Claire notices the operation label “Phase One.”\n- The recovered material identifies Phase Two as an effort to provoke conflict among those who remained.\n- The revelation changes the meaning of the unrest already visible outside the facility."
+    effects: "- Sets `phase_one_label_known`.\n- Sets `phase_two_conflict_plan_known`.\n- Preserves `antagonist_at_large`."
     completion: '- The final unresolved threat is established.'
     abort: '- None in canonical resolution.'
     protected_boundary: '- Do not invent Phase Two mechanisms beyond the source statement that it was designed to provoke conflict among those who remained.'
     allowed_scene: '`3C` (final resolution only)'
-    pacing_window: '- earliest: `turn 0`
-
-      - target: `turn 14`
-
-      - latest: `turn 14`'
+    pacing_window: "- earliest: `turn 0`\n- target: `turn 14`\n- latest: `turn 14`"
   variants:
     r1:
       realization_id: SL-3C-E-R1
@@ -1073,7 +760,7 @@ reveals:
         truth_no_longer_containable: true
         captives_reaching_surface: true
         national_network_fragmenting: true
-        preston_at_large: true
+        antagonist_at_large: true
       text: A recovered JANUS file calls the disappearances Phase One. It names a second plan to provoke conflict among survivors.
       earn_when: opens the recovered JANUS file
     r2:
@@ -1100,7 +787,7 @@ reveals:
         truth_no_longer_containable: true
         captives_reaching_surface: true
         national_network_fragmenting: true
-        preston_at_large: true
+        antagonist_at_large: true
       text: A partially recovered JANUS file labels the disappearances Phase One. Phase Two was designed to provoke conflict among those who remained. From an unknown location, Preston watches the unrest, believing frightened people may yet ask him to restore order.
       earn_when: traces Preston's unknown location
 bridge:
@@ -1108,21 +795,21 @@ bridge:
   kind: resolution
   when:
   - broadcast_started
-  - daniel_confession_available
+  - theorist_confession_available
   - detention_locations_secured
   commits:
     truth_no_longer_containable: true
   realized_by:
   - sl_3c_a
   fallback_text: Josephine's broadcast carries the evidence, detention locations, and Daniel's confession across the country. Preston can no longer contain the truth through one channel.
-- id: resolution_archive_and_diana
+- id: resolution_archive_and_executive
   kind: resolution
   when:
   - truth_no_longer_containable
   commits:
     portable_archive_secured: true
     archive_copies_distributed: true
-    diana_captured: true
+    executive_captured: true
   realized_by:
   - sl_3c_b
   fallback_text: Claire stops Diana from escaping with the portable data case. Josephine sends copies to independent networks, and the prisoners capture Diana.
@@ -1163,18 +850,18 @@ bridge:
   commits: &id002
     national_network_fragmenting: true
     community_rescue_efforts_begun: true
-    josephine_publishing_archive: true
-    claire_joined_rescue_efforts: true
-    preston_at_large: true
+    friend_publishing_archive: true
+    player_joined_rescue_efforts: true
+    antagonist_at_large: true
   realized_by: &id003
   - sl_3c_d
   - sl_3c_g
   fallback_text: Detention sites surrender or release prisoners as the national network breaks apart. Communities begin rescue efforts. Josephine publishes the archive, Claire joins the rescue work, and Preston escapes.
   claim:
-    claim_id: k_resolution_josephine_publishing
+    claim_id: k_resolution_friend_publishing
     says: Josephine has begun publishing the recovered archive.
     entities:
-    - josephine
+    - friend
     - janus_archive
     reach: []
     relevance:
@@ -1187,15 +874,15 @@ bridge:
     voiceable: true
     repeatable: false
     commits_subset:
-      josephine_publishing_archive: true
-- id: resolution_network_consequences_claim_k_resolution_preston_at_large
+      friend_publishing_archive: true
+- id: resolution_network_consequences_claim_k_resolution_antagonist_at_large
   kind: resolution
   when: *id001
   commits: *id002
   realized_by: *id003
   fallback_text: Detention sites surrender or release prisoners as the national network breaks apart. Communities begin rescue efforts. Josephine publishes the archive, Claire joins the rescue work, and Preston escapes.
   claim:
-    claim_id: k_resolution_preston_at_large
+    claim_id: k_resolution_antagonist_at_large
     says: Preston remains at large after the national network consequences land.
     entities: []
     reach: []
@@ -1209,18 +896,18 @@ bridge:
     voiceable: true
     repeatable: false
     commits_subset:
-      preston_at_large: true
-- id: resolution_network_consequences_claim_k_resolution_claire_rescue
+      antagonist_at_large: true
+- id: resolution_network_consequences_claim_k_resolution_player_rescue
   kind: resolution
   when: *id001
   commits: *id002
   realized_by: *id003
   fallback_text: Detention sites surrender or release prisoners as the national network breaks apart. Communities begin rescue efforts. Josephine publishes the archive, Claire joins the rescue work, and Preston escapes.
   claim:
-    claim_id: k_resolution_claire_rescue
+    claim_id: k_resolution_player_rescue
     says: Claire has joined the wider rescue effort to find remaining detention sites.
     entities:
-    - claire
+    - player
     reach: []
     relevance:
       entity_ids: []
@@ -1232,12 +919,12 @@ bridge:
     voiceable: true
     repeatable: false
     commits_subset:
-      claire_joined_rescue_efforts: true
+      player_joined_rescue_efforts: true
 - id: resolution_phase_two
   kind: resolution
   when:
   - national_network_fragmenting
-  - preston_at_large
+  - antagonist_at_large
   commits:
     phase_one_label_known: true
     phase_two_conflict_plan_known: true
@@ -1273,13 +960,13 @@ ending:
     text: The surge, not a plan, carried the captives out. No one yet knows how many.
   - when:
     - archive_copies_distributed
-    - diana_captured
+    - executive_captured
     text: Copies are with independent networks. The prisoners hold Diana.
   - when:
-    - daniel_name_kept
+    - theorist_name_kept
     text: Daniel's confession stood beside the record.
   - when:
-    - daniel_name_erased
+    - theorist_name_erased
     text: Daniel's confession was the only proof.
   - when:
     - phase_two_conflict_plan_known
@@ -1288,7 +975,7 @@ ending:
 order:
   deliveries:
   - truth_no_longer_containable
-  - diana_captured
+  - executive_captured
   - evacuation_route_open
   - national_network_fragmenting
   - community_rescue_efforts_begun
@@ -1307,11 +994,11 @@ order:
   - k_sl_3c_e_r1
   - k_sl_3c_e_r2
   - k_resolution_escape
-  - k_resolution_josephine_publishing
-  - k_resolution_preston_at_large
-  - k_resolution_claire_rescue
+  - k_resolution_friend_publishing
+  - k_resolution_antagonist_at_large
+  - k_resolution_player_rescue
   - k_scene_3c_entry
 wants:
-  josephine: To send the evidence out and get every captive away from the rising water.
-  diana: To get away with the one thing she can still bargain with.
-  daniel: To keep the relay open for as long as the broadcast needs it.
+  friend: To send the evidence out and get every captive away from the rising water.
+  executive: To get away with the one thing she can still bargain with.
+  theorist: To keep the relay open for as long as the broadcast needs it.

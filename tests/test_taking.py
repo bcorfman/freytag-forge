@@ -23,23 +23,23 @@ class NPC:
 
 def package(items):
     class WorldPackage:
-        npcs = [NPC("claire", "Claire")]
-        protagonist_id = "claire"
+        npcs = [NPC("player", "Claire")]
+        protagonist_id = "player"
 
     WorldPackage.items = items
-    return type("Package", (), {"world": WorldPackage, "protagonist_id": "claire"})()
+    return type("Package", (), {"world": WorldPackage, "protagonist_id": "player"})()
 
 
 def make_world(items, parents=None, areas=None, fixed=(), vehicles=()):
     parents = parents or {item.id: "park_bench" for item in items}
-    areas = areas or {"claire": "park", **{item.id: "park" for item in items}}
+    areas = areas or {"player": "park", **{item.id: "park" for item in items}}
     item_ids = {item.id for item in items}
     area_ids = set(areas.values())
     area_refs = {area_id: area_id if area_id not in item_ids else f"{area_id}_location" for area_id in area_ids}
-    helper_ids = {parent_id for parent_id in parents.values() if parent_id not in item_ids | area_ids | {"claire"}}
+    helper_ids = {parent_id for parent_id in parents.values() if parent_id not in item_ids | area_ids | {"player"}}
     helper_names = {"park_bench": "park bench", "other_area": "other area"}
     entities = [{"id": area_refs[area_id], "name": area_id, "kind": "area"} for area_id in sorted(area_ids)]
-    entities.append({"id": "claire", "name": "Claire", "kind": "character"})
+    entities.append({"id": "player", "name": "Claire", "kind": "character"})
     entities.extend(
         {"id": helper_id, "name": helper_names.get(helper_id, helper_id), "kind": "supporter"}
         for helper_id in sorted(helper_ids)
@@ -57,7 +57,7 @@ def make_world(items, parents=None, areas=None, fixed=(), vehicles=()):
 
     world = World(WorldSchema.from_data({"entities": entities}), MemoryBackend())
     assert world.seed().ok
-    assert world.move("claire", area_refs[areas["claire"]]).ok
+    assert world.move("player", area_refs[areas["player"]]).ok
     for helper_id in sorted(helper_ids):
         helper_area = next(
             area_refs[areas[item_id]] for item_id in item_ids if parents.get(item_id) == helper_id and item_id in areas
@@ -77,7 +77,7 @@ def test_takes_named_photograph_and_formats_command():
     assert result.command == (
         "Claire picked up Josephine's photograph from the park bench. Put Josephine's photograph in my pocket."
     )
-    assert world.holder("photo") == "claire"
+    assert world.holder("photo") == "player"
 
 
 def test_question_answers_and_candidate_filters():
@@ -87,8 +87,8 @@ def test_question_answers_and_candidate_filters():
     other = Item("other", "other thing")
     world = make_world(
         [photo, held, fixed, other],
-        {"photo": "park_bench", "held": "claire", "bench": "park", "other": "other_area"},
-        {"claire": "park", "photo": "park", "held": "park", "bench": "park", "other": "other"},
+        {"photo": "park_bench", "held": "player", "bench": "park", "other": "other_area"},
+        {"player": "park", "photo": "park", "held": "park", "bench": "park", "other": "other"},
         fixed=("bench",),
     )
     seen = []
@@ -168,7 +168,7 @@ def test_pickup_kind_true_moves_and_false_does_not_record():
         kind_of_thing=lambda *_: (True, False),
     )
 
-    assert world.parent("photo") == "claire"
+    assert world.parent("photo") == "player"
     assert result.steps
     assert result.pickups == ()
 

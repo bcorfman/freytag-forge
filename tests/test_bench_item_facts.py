@@ -88,11 +88,11 @@ def test_runtime_has_no_setting_fact_parser():
         state_axes={"drawer": {"closed": ["shut"], "open": []}},
     )
     provider._world().seed()
-    provider._world().set_axis("josephine_drawer", "closed")
+    provider._world().set_axis("friend_drawer", "closed")
 
     provider._ensure_scene_seeded()
 
-    assert provider._world().axis_values("josephine_drawer")["open"] == "closed"
+    assert provider._world().axis_values("friend_drawer")["open"] == "closed"
 
 
 def test_laptop_starts_closed_from_world():
@@ -103,7 +103,7 @@ def test_laptop_starts_closed_from_world():
 
     provider._ensure_scene_seeded()
 
-    assert world_for(PACKAGE, state.facts).axis_values("claire_laptop")["closed"] == "closed"
+    assert world_for(PACKAGE, state.facts).axis_values("player_laptop")["closed"] == "closed"
 
 
 def test_scene_seeding_is_idempotent_across_providers():
@@ -112,14 +112,14 @@ def test_scene_seeding_is_idempotent_across_providers():
         worker_url="", token="", state=state, item_facts={}, mode="single_call", seed_from_package=True
     )
     first._ensure_scene_seeded()
-    world_for(PACKAGE, state.facts).set_axis("josephine_drawer", "open")
+    world_for(PACKAGE, state.facts).set_axis("friend_drawer", "open")
 
     second = ItemFactsProvider(
         worker_url="", token="", state=state, item_facts={}, mode="single_call", seed_from_package=True
     )
     second._ensure_scene_seeded()
 
-    assert world_for(PACKAGE, state.facts).axis_values("josephine_drawer")["open"] == "open"
+    assert world_for(PACKAGE, state.facts).axis_values("friend_drawer")["open"] == "open"
 
 
 def _facts_for(provider, *names):
@@ -139,7 +139,7 @@ def test_drawer_alias_closes_and_opening_reveals_declared_pens():
     opened, issues = provider.apply_item_facts({"drawer": {"condition": ["open"]}})
     assert not issues
     assert opened["pens"]["place"] == "drawer"
-    assert world_for(PACKAGE, provider.state.facts).axis_values("josephine_drawer")["open"] == "open"
+    assert world_for(PACKAGE, provider.state.facts).axis_values("friend_drawer")["open"] == "open"
 
     closed, issues = provider.apply_item_facts({"drawer": {"condition": ["shut"]}})
     assert not issues
@@ -157,8 +157,8 @@ def test_item_inside_closed_drawer_can_move_and_opens_drawer():
     assert not issues
     assert facts["stapler"]["place"] == "Claire"
     world = world_for(PACKAGE, provider.state.facts)
-    assert world.parent("josephine_drawer_stapler") == "claire"
-    assert world.axis_values("josephine_drawer")["open"] == "open"
+    assert world.parent("friend_drawer_stapler") == "player"
+    assert world.axis_values("friend_drawer")["open"] == "open"
 
 
 def test_item_facts_view_and_things_block_do_not_write_facts():
@@ -219,7 +219,7 @@ def test_item_facts_view_uses_josephine_for_a_thing_she_holds():
     provider = _seeded_provider()
     world = provider._world()
     assert world.reveal("memory_card").ok
-    assert world.move("memory_card", "josephine").ok
+    assert world.move("memory_card", "friend").ok
 
     assert provider.facts_for_names(["Josephine's memory card"])["Josephine's memory card"]["place"] == "Josephine"
 
@@ -236,7 +236,7 @@ def test_structural_place_stays_with_carried_thing_when_holder_moves():
     assert before["Claire's laptop"]["place"] == "Claire"
 
     world = world_for(PACKAGE, provider.state.facts)
-    assert world.move("claire", "kitchen").ok
+    assert world.move("player", "kitchen").ok
 
     after = provider.facts_for_names(["Claire's laptop"], structural=True)
     assert after["Claire's laptop"] == before["Claire's laptop"]
@@ -304,7 +304,7 @@ def test_unknown_item_names_share_one_match_call(monkeypatch):
 
 def test_parent_display_name_hook_remains_compatible_with_speaker_rendering():
     provider = _seeded_provider()
-    assert provider._display_name("claire") == "Claire Donovan"
+    assert provider._display_name("player") == "Claire Donovan"
 
 
 def _apply(provider, name, *, place=None, condition=None):
@@ -556,22 +556,22 @@ def test_drop_rules_rejects_unknown_text():
 def test_owner_possessive_name_resolves(monkeypatch):
     provider = _seeded_provider()
     world = world_for(PACKAGE, provider.state.facts)
-    assert world.resolve("Josephine's workstation") == "josephine_workstation"
+    assert world.resolve("Josephine's workstation") == "friend_workstation"
     monkeypatch.setattr(CloudflareTurnProvider, "_request", lambda *_args: pytest.fail("unexpected match"))
 
     facts, issues = provider.apply_item_facts({"Claire": {"place": "Josephine's workstation"}})
 
     assert issues == []
     assert facts["Claire"]["place"] == "Josephine's kitchen"
-    assert world_for(PACKAGE, provider.state.facts).parent("claire") == "kitchen"
+    assert world_for(PACKAGE, provider.state.facts).parent("player") == "kitchen"
     assert provider.item_facts_match_calls == 0
 
 
 def test_reply_moving_a_seated_claire_is_kept():
     provider = _seeded_provider()
     world = world_for(PACKAGE, provider.state.facts)
-    assert world.move("claire", "outside_house").ok
-    assert world.move("claire", "truck_driver_seat").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player", "truck_driver_seat").ok
 
     facts, issues = provider.apply_item_facts(
         {"Claire": {"place": "Claire's truck"}}, player_input="Go out to the truck."
@@ -579,7 +579,7 @@ def test_reply_moving_a_seated_claire_is_kept():
 
     assert issues == []
     assert facts["Claire"]["place"] == "driver's seat"
-    assert world_for(PACKAGE, provider.state.facts).parent("claire") == "truck_driver_seat"
+    assert world_for(PACKAGE, provider.state.facts).parent("player") == "truck_driver_seat"
 
 
 def test_self_named_place_is_a_no_op():
@@ -611,20 +611,20 @@ def test_prior_steps_are_a_separate_player_line():
 def test_seated_protagonist_gets_the_stay_seated_rule():
     provider = _seeded_provider()
     world = provider._world()
-    assert world.move("claire", "workstation_chair").ok
+    assert world.move("player", "workstation_chair").ok
     rule = "Claire stays sitting in the wooden chair."
 
     assert rule in provider._system_prompt(opening=False)
     assert rule not in provider._system_prompt(opening=True)
 
-    assert world.move("claire", "kitchen").ok
+    assert world.move("player", "kitchen").ok
     assert rule not in provider._system_prompt(opening=False)
 
 
 def test_dropped_start_place_rule_keeps_seat_rule_in_place():
     provider = _seeded_provider()
     world = provider._world()
-    assert world.move("claire", "workstation_chair").ok
+    assert world.move("player", "workstation_chair").ok
     provider.drop_rules = frozenset({START_PLACE_RULE_TEMPLATE})
 
     system = provider._system_prompt(opening=False)
@@ -649,7 +649,7 @@ def test_seat_place_named_as_its_furniture_is_a_quiet_no_op():
 
     assert issues == []
     assert facts["wooden chair"]["place"] == "Claire's truck"
-    assert world.parent("workstation_chair") == "claire_truck"
+    assert world.parent("workstation_chair") == "player_truck"
 
 
 def test_single_call_start_place_rule_is_turn_only_and_neutral(monkeypatch):
@@ -712,7 +712,7 @@ def test_match_payload_gives_placed_character_place_from_real_package():
 def test_referred_npc_line_shows_declared_state():
     provider = _scene_1b_provider()
     # An earlier turn's match call learns "man" as Daniel's name.
-    provider._world().add_alias("daniel", "man")
+    provider._world().add_alias("theorist", "man")
 
     lines = provider._referred_lines_for_command("Ask the man who he is.")
 
@@ -726,7 +726,7 @@ def test_referred_npc_line_shows_declared_state():
 def test_referred_npc_without_axes_has_no_state():
     provider = _scene_1b_provider()
     world = provider._world()
-    lines = [provider._state_text(world, "josephine", narration=True)]
+    lines = [provider._state_text(world, "friend", narration=True)]
 
     assert all("State:" not in line for line in lines)
 
@@ -886,7 +886,7 @@ def test_unnamed_label_shown_until_named():
     assert "the man watching Claire" in before
     assert "Daniel" not in before
 
-    provider.state.facts.assert_fact(Fact(predicate="daniel_identified", subject="story", value="true"))
+    provider.state.facts.assert_fact(Fact(predicate="theorist_identified", subject="story", value="true"))
     after = provider._things_block()
     assert "Daniel" in after
     assert "the man watching Claire" not in after
@@ -897,8 +897,8 @@ def test_unnamed_label_resolves_to_character():
     provider.apply_item_facts({"Josephine's phone": {"held_by": "the man watching Claire"}})
 
     world = provider._world()
-    assert world.resolve("the man watching Claire") == "daniel"
-    assert world.parent("josephine_phone") == "daniel"
+    assert world.resolve("the man watching Claire") == "theorist"
+    assert world.parent("friend_phone") == "theorist"
     assert not world.resolve("the man watching Claire").startswith("item_")
 
 
@@ -985,22 +985,22 @@ def test_held_by_flag_shows_held_by_in_things():
         pytest.param(
             "Josephine's phone",
             {"held_by": "Claire", "place": "Claire's pocket"},
-            "josephine_phone",
-            "claire",
+            "friend_phone",
+            "player",
             id="held_by_pocket_place_keeps_holder",
         ),
         pytest.param(
             "stapler",
             {"held_by": "Claire", "place": "in drawer"},
-            "josephine_drawer_stapler",
-            "josephine_drawer",
+            "friend_drawer_stapler",
+            "friend_drawer",
             id="held_by_place_with_prefix_resolves",
         ),
         pytest.param(
             "Claire's laptop",
             {"held_by": "Claire", "place": "kitchen"},
-            "claire_laptop",
-            "claire",
+            "player_laptop",
+            "player",
             id="held_by_holders_area_keeps_holder",
         ),
     ],
@@ -1016,15 +1016,15 @@ def test_held_by_naming_itself_keeps_place():
     provider = _scene_provider("1A")
     provider.held_by = True
     provider.apply_item_facts({"Claire": {"held_by": "Claire", "place": "kitchen"}})
-    assert provider._world().parent("claire") == provider._world().resolve("kitchen")
+    assert provider._world().parent("player") == provider._world().resolve("kitchen")
 
 
 def test_held_by_naming_itself_alone_is_ignored():
     provider = _scene_provider("1A")
     provider.held_by = True
-    old_parent = provider._world().parent("claire")
+    old_parent = provider._world().parent("player")
     _facts, issues = provider.apply_item_facts({"Claire": {"held_by": "Claire"}})
-    assert provider._world().parent("claire") == old_parent
+    assert provider._world().parent("player") == old_parent
     assert not any("to a character" in issue for issue in issues)
 
 
@@ -1037,7 +1037,7 @@ def test_held_by_place_is_holders_own_place_keeps_holder():
             "Claire's laptop": {"held_by": "Claire", "place": "workstation"},
         }
     )
-    assert provider._world().parent("claire_laptop") == "claire"
+    assert provider._world().parent("player_laptop") == "player"
 
 
 def test_held_by_place_elsewhere_with_holder_elsewhere_wins():
@@ -1049,7 +1049,7 @@ def test_held_by_place_elsewhere_with_holder_elsewhere_wins():
             "Claire's laptop": {"held_by": "Claire", "place": "driver's seat"},
         }
     )
-    assert provider._world().parent("claire_laptop") == "truck_driver_seat"
+    assert provider._world().parent("player_laptop") == "truck_driver_seat"
 
 
 def test_held_by_place_elsewhere_wins():
@@ -1057,7 +1057,7 @@ def test_held_by_place_elsewhere_wins():
     provider.held_by = True
     provider.apply_item_facts({"Claire's laptop": {"place": "Claire"}})
     provider.apply_item_facts({"Claire's laptop": {"held_by": "Claire", "place": "workstation"}})
-    assert provider._world().parent("claire_laptop") == "josephine_workstation"
+    assert provider._world().parent("player_laptop") == "friend_workstation"
 
 
 def test_held_by_alone_places_with_holder():
@@ -1065,7 +1065,7 @@ def test_held_by_alone_places_with_holder():
     provider.held_by = True
     _facts, issues = provider.apply_item_facts({"Josephine's phone": {"held_by": "Claire"}})
     assert not any("empty" in issue or "invalid" in issue for issue in issues)
-    assert provider._world().parent("josephine_phone") == "claire"
+    assert provider._world().parent("friend_phone") == "player"
 
 
 def test_held_by_flag_off_keeps_today():
@@ -1084,7 +1084,7 @@ def _office_reveal_provider():
     provider = _scene_provider("3B")
     provider.state.facts.assert_fact(Fact(predicate="human_security_control", subject="story", value="true"))
     provider.prepare_turn("Lead Josephine into the executive office.")
-    provider.state.facts.assert_fact(Fact(predicate="diana_office_reached", subject="story", value="true"))
+    provider.state.facts.assert_fact(Fact(predicate="executive_office_reached", subject="story", value="true"))
     apply_world_effects(PACKAGE, provider.state.facts)
     return provider
 
@@ -1097,11 +1097,11 @@ def test_new_authored_move_overrides_conflicting_reply_places_and_companion():
     )
     world = provider._world()
 
-    assert world.parent("claire") == "executive_office"
-    assert world.parent("josephine") == "executive_office"
-    assert world.parent("daniel") == "security_corridors"
+    assert world.parent("player") == "executive_office"
+    assert world.parent("friend") == "executive_office"
+    assert world.parent("theorist") == "security_corridors"
     overridden = [issue for issue in issues if "overridden" in issue]
-    assert any("diana_office_reached" in issue and "Claire" in issue for issue in overridden)
+    assert any("executive_office_reached" in issue and "Claire" in issue for issue in overridden)
 
 
 def test_reply_place_lands_when_no_fact_is_newly_set():
@@ -1110,19 +1110,19 @@ def test_reply_place_lands_when_no_fact_is_newly_set():
 
     _facts, issues = provider.apply_item_facts({"Claire": {"place": "security corridors"}})
 
-    assert provider._world().parent("claire") == "security_corridors"
+    assert provider._world().parent("player") == "security_corridors"
     assert not any("overridden" in issue for issue in issues)
 
 
 def test_fact_true_before_prepare_turn_does_not_pin_a_later_reply():
     provider = _scene_provider("3B")
-    provider.state.facts.assert_fact(Fact(predicate="diana_office_reached", subject="story", value="true"))
+    provider.state.facts.assert_fact(Fact(predicate="executive_office_reached", subject="story", value="true"))
     apply_world_effects(PACKAGE, provider.state.facts)
     provider.prepare_turn("Lead Josephine into the executive office.")
 
     _facts, issues = provider.apply_item_facts({"Claire": {"place": "security corridors"}})
 
-    assert provider._world().parent("claire") == "security_corridors"
+    assert provider._world().parent("player") == "security_corridors"
     assert not any("overridden" in issue for issue in issues)
 
 
@@ -1137,10 +1137,10 @@ def test_override_keeps_other_fields_and_other_entity_places():
     )
     world = provider._world()
 
-    assert world.parent("claire") == "executive_office"
-    assert world.parent("daniel") == "security_corridors"
-    assert world.conditions("daniel") == ("tired",)
-    assert world.parent("claire_laptop") == "josephine_workstation"
+    assert world.parent("player") == "executive_office"
+    assert world.parent("theorist") == "security_corridors"
+    assert world.conditions("theorist") == ("tired",)
+    assert world.parent("player_laptop") == "friend_workstation"
 
 
 def test_prepare_turn_gives_visible_contents_under_referred_park_bench(monkeypatch):
@@ -1154,7 +1154,7 @@ def test_prepare_turn_gives_visible_contents_under_referred_park_bench(monkeypat
     provider.prepare_turn("Look under the park bench.")
 
     world = provider._world()
-    clue_ids = ("transit_card", "number_sequence", "josephine_photograph")
+    clue_ids = ("transit_card", "number_sequence", "friend_photograph")
     assert all(world.is_hidden(clue_id) for clue_id in clue_ids)
     assert all(world.parent(clue_id) == "park_bench" for clue_id in clue_ids)
     names = provider._thing_names()
@@ -1170,7 +1170,7 @@ def test_prepare_turn_gives_visible_contents_under_referred_park_bench(monkeypat
 
     world = provider._world()
     assert all(not world.is_hidden(clue_id) for clue_id in clue_ids)
-    assert all(world.parent(clue_id) == "claire" for clue_id in clue_ids)
+    assert all(world.parent(clue_id) == "player" for clue_id in clue_ids)
     assert all(world.place_label(clue_id) == "with Claire" for clue_id in clue_ids)
 
 
@@ -1379,7 +1379,7 @@ def test_echo_of_fixed_part_is_not_a_refusal():
     facts, issues = provider.apply_item_facts({"drawer": {"place": "workstation"}}, player_input="Look at the drawer.")
     assert issues == []
     assert facts["drawer"]["place"] == "in Josephine's workstation"
-    assert world_for(PACKAGE, provider.state.facts).relation("josephine_drawer") == "part_of"
+    assert world_for(PACKAGE, provider.state.facts).relation("friend_drawer") == "part_of"
 
 
 def test_under_flag_moves_under():
@@ -1390,8 +1390,8 @@ def test_under_flag_moves_under():
     )
     assert not issues
     world = world_for(PACKAGE, provider.state.facts)
-    assert world.parent("josephine_phone") == "josephine_workstation"
-    assert world.relation("josephine_phone") == "under"
+    assert world.parent("friend_phone") == "friend_workstation"
+    assert world.relation("friend_phone") == "under"
 
 
 def test_under_an_area_keeps_the_move():
@@ -1413,7 +1413,7 @@ def test_protagonist_at_furniture_lands_in_its_area():
         {"Claire": {"place": "workstation"}}, player_input="Walk over to Josephine's workstation."
     )
     assert not any("refused" in issue for issue in issues)
-    assert world_for(PACKAGE, provider.state.facts).parent("claire") == "kitchen"
+    assert world_for(PACKAGE, provider.state.facts).parent("player") == "kitchen"
     assert facts["Claire"]["place"] == "Josephine's kitchen"
 
 
@@ -1437,7 +1437,7 @@ def test_unresolved_place_joins_the_single_match_call(monkeypatch):
     assert len(payloads) == 1
     assert "- the counter by the sink" in payloads[0]["user"]
     assert "- strange coin" in payloads[0]["user"]
-    assert world_for(PACKAGE, provider.state.facts).parent("josephine_phone") == "kitchen"
+    assert world_for(PACKAGE, provider.state.facts).parent("friend_phone") == "kitchen"
     assert facts["strange coin"]["place"] == "workstation"
 
 
@@ -1452,7 +1452,7 @@ def test_unresolved_place_is_created_as_fallback_container(monkeypatch):
     world = world_for(PACKAGE, provider.state.facts)
     assert provider.last_item_facts_unplaced() == []
     assert world.is_a(world.resolve("old porch"), "container")
-    assert world.parent("josephine_phone") == world.resolve("old porch")
+    assert world.parent("friend_phone") == world.resolve("old porch")
 
 
 def test_contents_reply_moves_each_thing():
@@ -1463,8 +1463,8 @@ def test_contents_reply_moves_each_thing():
     )
     assert not issues
     world = world_for(PACKAGE, provider.state.facts)
-    assert world.parent("josephine_phone") == "josephine_workstation"
-    assert world.parent("claire_laptop") == "josephine_workstation"
+    assert world.parent("friend_phone") == "friend_workstation"
+    assert world.parent("player_laptop") == "friend_workstation"
     assert facts["Josephine's phone"]["place"] == "workstation"
 
 
@@ -1475,7 +1475,7 @@ def test_explicit_entry_beats_contents():
         player_input="Pick up Josephine's phone.",
     )
     assert not issues
-    assert world_for(PACKAGE, provider.state.facts).parent("josephine_phone") == "claire"
+    assert world_for(PACKAGE, provider.state.facts).parent("friend_phone") == "player"
 
 
 def test_invalid_contents_is_reported():
@@ -1513,11 +1513,11 @@ def test_moves_apply_before_states():
         player_input="Take the stapler out of the drawer and shut it.",
     )
     world = world_for(PACKAGE, provider.state.facts)
-    assert not issues and world.parent("josephine_drawer_stapler") == "claire"
-    assert world.axis_values("josephine_drawer")["open"] == "closed"
+    assert not issues and world.parent("friend_drawer_stapler") == "player"
+    assert world.axis_values("friend_drawer")["open"] == "closed"
     other = _seeded_provider(state_axes={"drawer": {"closed": ["shut"], "open": []}})
     other.apply_item_facts({"stapler": {"place": "Claire"}}, player_input="Take the stapler out of the drawer.")
-    assert world_for(PACKAGE, other.state.facts).axis_values("josephine_drawer")["open"] == "open"
+    assert world_for(PACKAGE, other.state.facts).axis_values("friend_drawer")["open"] == "open"
     assert facts["stapler"]["place"] == "Claire"
 
 
@@ -2420,8 +2420,8 @@ def test_live_run_state_is_seeded_and_placed():
     _, state = core.package_and_state(variation, "1A")
     world = world_for(state.package, state.facts)
 
-    assert world.parent("claire") == "kitchen"
-    assert world.parent("josephine_workstation") == "kitchen"
+    assert world.parent("player") == "kitchen"
+    assert world.parent("friend_workstation") == "kitchen"
     things, _ = package_seed(state.package, state, "1A")
     assert things["wooden chair"]["condition"] == ["overturned"]
 
@@ -2440,8 +2440,8 @@ def test_sitting_in_the_chair_rights_it():
     )
     assert not issues
     world = world_for(PACKAGE, provider.state.facts)
-    assert world.parent("claire") == "workstation_chair"
-    assert world.relation("claire") == "on"
+    assert world.parent("player") == "workstation_chair"
+    assert world.relation("player") == "on"
     assert facts["wooden chair"]["condition"] == ["upright"]
 
 
@@ -2459,7 +2459,7 @@ def test_claire_at_the_workstation_is_not_seated():
         {"Claire": {"place": "workstation"}}, player_input="Go to the workstation."
     )
     assert not issues
-    assert world_for(PACKAGE, provider.state.facts).parent("claire") == "kitchen"
+    assert world_for(PACKAGE, provider.state.facts).parent("player") == "kitchen"
     assert facts["wooden chair"]["condition"] == ["overturned"]
 
 
@@ -2790,7 +2790,7 @@ def test_bare_name_shortcut_keeps_a_tracked_thing_in_the_scene_area():
     assert world.resolve("laptop") is None
     assert _resolve_refer("laptop", provider.item_facts) == "Claire's laptop"
     assert provider._name_in_scene_scope(world, "Claire's laptop")
-    assert provider._resolve_name(world, "laptop") == "claire_laptop"
+    assert provider._resolve_name(world, "laptop") == "player_laptop"
 
 
 def test_prepare_turn_resolves_short_names(monkeypatch):
@@ -2985,7 +2985,7 @@ def test_prepare_turn_adds_referred_people_and_places_only_to_narration_things()
 
     assert provider._things_block(narration=True).splitlines() == [
         "THINGS:",
-        "- Claire. Place: security corridors. With Claire: the man watching Claire, Josephine.",
+        "- Claire. Place: security corridors. With Claire: Josephine, the man watching Claire.",
         "- Josephine. Place: security corridors.",
         "- executive office. This is a place.",
     ]
@@ -3006,7 +3006,7 @@ def test_with_line_is_absent_when_no_companion_is_present():
     provider = _scene_provider("3B")
     provider.state.facts.assert_fact(Fact(predicate="relay_open", subject="story", value="true"))
     assert apply_world_effects(PACKAGE, provider.state.facts) == ()
-    assert provider._world().move("josephine", "broadcast_relay").ok
+    assert provider._world().move("friend", "broadcast_relay").ok
 
     line = next(line for line in provider._things_block(narration=True).splitlines() if line.startswith("- Claire."))
     assert line == "- Claire. Place: security corridors."
@@ -3071,9 +3071,9 @@ def test_prepare_turn_orders_possessive_place_without_error():
 def test_entity_label_uses_first_declared_alias():
     provider = _scene_provider("3B")
 
-    npc = next(npc for npc in PACKAGE.world.npcs if npc.id == "josephine")
+    npc = next(npc for npc in PACKAGE.world.npcs if npc.id == "friend")
     assert provider._entity_label(provider._world(), npc.id) == npc.aliases[0]
-    assert "With Claire: the man watching Claire, Josephine." in provider._things_block(narration=True)
+    assert "With Claire: Josephine, the man watching Claire." in provider._things_block(narration=True)
 
 
 @pytest.mark.nightly
@@ -3750,7 +3750,7 @@ def test_fact_tracking_is_wired_into_cli_summary_and_ledger(monkeypatch, tmp_pat
 def test_package_location_owner_reaches_world():
     provider = _provider()
 
-    assert provider._world().owner("executive_office") == "diana"
+    assert provider._world().owner("executive_office") == "executive"
 
 
 def test_mapping_state_includes_owned_entity_owner_only():

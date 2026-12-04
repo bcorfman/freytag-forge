@@ -47,7 +47,7 @@ GAPS = (
 )
 DELIVERY_FACTS = (
     "captives_confirmed_alive",
-    "daniel_janus_role_known",
+    "theorist_janus_role_known",
     "detention_locations_secured",
 )
 WITHHELD_REALIZATIONS = (

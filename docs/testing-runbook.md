@@ -33,3 +33,33 @@ variations).
 - [Staged deployment and hosted E2E](testing-runbook/hosted-e2e.md): read this when you need to deploy to staging or run hosted browser categories.
 - [Hosted canon, clock, and timeline probes](testing-runbook/hosted-probes.md): read this when you need the canon judge, staging test clock, or knowledge-timeline probe.
 - [Worker source check and hosted failure diagnosis](testing-runbook/worker-and-failures.md): read this when you need to check the Worker contract or interpret a hosted failure.
+
+## Role identifier rename verification (2026-12-03)
+
+**Purpose:** Verify a story-only identifier migration while preserving prose,
+typed phrases, snapshots, and saved model requests.
+
+**Setup / seed:** Run from the repository root with `.venv/bin/python`,
+`PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src`, `TMPDIR=/tmp`, and the local
+narrator-worker URL override.
+
+**Safe actions:** Run the residue, dump comparison, snapshot, formatting,
+focused pytest, and dry-run payload checks. These do not call a model or network.
+
+**Destructive or external actions:** None.
+
+**Steps:**
+
+1. Run `python -m storygame.story_cli fmt --check` and `python -m storygame.runtime.entry_snapshots check`.
+2. Run the grader residue/dump/snapshot checks.
+3. Run changed tests with `pytest -q -p no:cacheprovider -n 16` in batches.
+4. Run the three runtime dry-run comparisons and compare generated payloads with their saved counterparts.
+
+**Verify:** Residue, dump comparison, snapshots, formatting, and changed tests
+should pass. Saved payload comparisons should remain byte-identical; this
+migration currently exposes runtime ordering changes caused by renamed IDs.
+
+**Cleanup:** Restore any generated payload file before handoff; do not modify
+saved plan records.
+
+**Notes:** See `NOTES.md` for the complete mapping, results, and limitation.

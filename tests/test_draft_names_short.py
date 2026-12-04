@@ -70,7 +70,7 @@ def test_hidden_and_shared_short_forms() -> None:
     )
     shared = bind_name(RuntimeState.bootstrap(PACKAGE.model_copy(update={"world": world})), "phone")
     assert shared.status == "ambiguous"
-    assert set(shared.candidates) == {"josephine_phone", "workstation_chair"}
+    assert set(shared.candidates) == {"friend_phone", "workstation_chair"}
 
 
 def test_new_name_cannot_take_a_short_name() -> None:
@@ -84,9 +84,9 @@ def test_todays_game_reads_the_new_short_names() -> None:
     result = resolve_references(_state("1A"), "Inspect the phone, truck, and laptop.")
     assert result.outcome == "resolved"
     assert dict(result.resolutions) == {
-        "phone": "josephine_phone",
-        "truck": "claire_truck",
-        "laptop": "claire_laptop",
+        "phone": "friend_phone",
+        "truck": "player_truck",
+        "laptop": "player_laptop",
     }
 
 
@@ -95,7 +95,7 @@ def test_withheld_real_name_never_binds(monkeypatch: pytest.MonkeyPatch) -> None
     world = world_for(PACKAGE, state.facts)
     labels = {
         "senior_official": "The Liaison",
-        "diana": "The Prisoner",
+        "executive": "The Prisoner",
     }
     original_display_name = display_name
 
