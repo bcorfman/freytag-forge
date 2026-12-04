@@ -12,6 +12,7 @@ branch that a row names, and merge it with a merge commit so the commits survive
 
 | What it was for | Paths | Last commit with it | On GitHub |
 |---|---|---|---|
+| The draft engine's own "tries to move ..., but it is fixed in place" reply, its free `fixed` stop, who-tried naming and the tests of that wording, replaced by one repair in which the model writes the failure | `storygame/runtime/draft_records.py`, `draft_judge.py`, `tests/test_draft_turn.py` | `b5ed8123` | yes, in `main` |
 | Ringer manifests for draft-turn build rounds 1 to 10: reply parsing, turn record, first scorer, World rungs, groups and opening, the must-not audit | `scripts/ringer/draft-turn/` | `6f1725a8` | yes |
 | Ringer manifests for rounds 11 to 23: name binding, pacing counters, story edits, the world-state reader, the one-piece transaction. The round 19 spec lists the state reader's snapshot keys and failure reasons | `scripts/ringer/draft-turn/` | `6f1725a8` | yes, in `main` since PR #846 |
 | One-off offline probes of six design choices, their output and write-up (a design since replaced by the contract) | `.plans/outcome-prototype/isolation/`, `isolation-tests.md` | `6f1725a8` | yes |

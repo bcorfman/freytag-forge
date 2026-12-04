@@ -82,8 +82,9 @@ def test_where_a_line_stops() -> None:
     fake = FakeModel(case["calls"])
     result = run_draft_line(_state(case), case["line"], fake)
 
-    assert [record.stop for record in result.records] == ["fixed"]
-    assert len(fake.requests) == 1
+    assert [record.stop for record in result.records] == [None, None]
+    assert len(fake.requests) == 3
+    assert "tries to move the drawer" in result.published
 
 
 def test_one_repair_and_four_calls_for_the_whole_line() -> None:
