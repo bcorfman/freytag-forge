@@ -6,7 +6,7 @@ import pytest
 
 from storygame.personas import _ScriptedProvider
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.reveal_eligibility import explain_reveal
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
 from tests.test_continuity_1c_incident import _assert_fact, _facts, _state
@@ -23,11 +23,12 @@ def test_1c_arrival_offers_all_three_reveals_in_authored_order() -> None:
     ]
 
     assert candidates == ["k_sl_1c_a_r1", "k_sl_1c_b_r1", "k_sl_1c_b_r2"]
-    assert explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[candidates[0]]).eligible
+    assert explain_reveal(state, PLAYER_AUDIENCE, PACKAGE.knowledge_indexes.by_id[candidates[0]]).eligible
 
     _assert_fact(state, "facility_proof")
     assert all(
-        explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[item_id]).eligible for item_id in candidates[1:]
+        explain_reveal(state, PLAYER_AUDIENCE, PACKAGE.knowledge_indexes.by_id[item_id]).eligible
+        for item_id in candidates[1:]
     )
 
 

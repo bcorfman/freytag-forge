@@ -10,6 +10,7 @@ from storygame.runtime.draft_request import build_draft_payload
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.world_model import world_for
 from tests.test_draft_request import _state
 
@@ -18,7 +19,7 @@ STORY_ROOT = ROOT / "data" / "stories" / "continuity-initiative"
 
 
 def _payload(state, command: str = "Inspect the room.") -> dict:
-    projection = KnowledgeProjector().project(state, "player", "")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     return build_draft_payload(state, command=command, projection=projection)
 
 

@@ -9,6 +9,7 @@ from storygame.runtime.candidate_matcher import (
     uniquely_matched_candidate,
 )
 from storygame.runtime.knowledge import KnowledgeProjector, RevealCandidate
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 
@@ -263,7 +264,7 @@ def test_synonym_expansion_does_not_break_uniqueness() -> None:
 def test_scene_1a_card_reveal_accepts_natural_synonyms(player_input: str) -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     state.active_event_ids.add("SL-1A-E")
-    projection = KnowledgeProjector().project(state, "player", "")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
 
     handoff = uniquely_matched_authored_handoff(player_input, projection.candidates)
 

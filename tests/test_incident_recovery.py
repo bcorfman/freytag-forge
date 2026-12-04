@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.reveal_eligibility import explain_reveal
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeSnapshot, RuntimeState
 from storygame.story_package.loader import load_story_package
 
@@ -33,13 +33,13 @@ def _facts(state: RuntimeState) -> set[str]:
 def test_recovery_is_ineligible_before_window_and_eligible_after_it_fires() -> None:
     state = _state()
     recovery = state.package.knowledge_indexes.by_id["k_recover_chart"]
-    assert explain_reveal(state, "player", recovery).eligible is False
+    assert explain_reveal(state, PLAYER_AUDIENCE, recovery).eligible is False
 
     engine = RuntimeEngine(state, _provider())
     engine.turn("Wait.")
     engine.turn("Wait again.")
     assert "tide_has_turned" in _facts(state)
-    assert explain_reveal(state, "player", recovery).reason == "eligible"
+    assert explain_reveal(state, PLAYER_AUDIENCE, recovery).reason == "eligible"
 
 
 def test_recovery_reuses_outcome_at_cost_and_transitions_same_turn_without_floor() -> None:

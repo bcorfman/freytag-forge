@@ -7,6 +7,7 @@ from pathlib import Path
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
@@ -52,7 +53,7 @@ def _engine(*, true_facts: tuple[str, ...] = ()) -> tuple[RuntimeState, RuntimeE
 
 def _handoff(engine: RuntimeEngine, state: RuntimeState, command: str):
     engine._activate_pacing()
-    candidates = engine.projector.project(state, "player", command).candidates
+    candidates = engine.projector.project(state, PLAYER_AUDIENCE, command).candidates
     return uniquely_matched_authored_handoff(command, candidates)
 
 

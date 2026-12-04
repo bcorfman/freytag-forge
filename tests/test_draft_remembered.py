@@ -7,6 +7,7 @@ from storygame.runtime.draft_review import review_payload
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.world_model import world_for
 from tests.test_draft_turn import state_for
 
@@ -15,7 +16,7 @@ def _payload(state, earlier=()):
     return build_draft_payload(
         state,
         command="Wait.",
-        projection=KnowledgeProjector().project(state, "player", ""),
+        projection=KnowledgeProjector().project(state, PLAYER_AUDIENCE, ""),
         earlier=earlier,
     )
 

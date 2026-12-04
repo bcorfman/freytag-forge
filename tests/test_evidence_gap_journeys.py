@@ -32,6 +32,7 @@ from storygame.personas import (
 from storygame.runtime.contracts import RuntimeContractError
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
@@ -104,7 +105,7 @@ def _play(withheld: set[str]) -> Journey:
         engine._activate_pacing()
         offered = tuple(
             candidate
-            for candidate in engine.projector.project(state, "player", "").candidates
+            for candidate in engine.projector.project(state, PLAYER_AUDIENCE, "").candidates
             if candidate.id not in blocked
         )
         selected = _select_thorough(PLAYED, state, offered)

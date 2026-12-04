@@ -12,6 +12,7 @@ from storygame.runtime.contracts import ResolvedTurnProposal
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState, TurnDelivery
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
@@ -409,7 +410,7 @@ def test_scene_2a_missed_window_waits_for_incident_recovery_without_an_outcome()
     assert Fact(predicate="restricted_corridor_access", subject="story", value="true") not in state.facts.asserted
     assert Fact(predicate="cover_suspected", subject="story", value="true") not in state.facts.asserted
 
-    projection = KnowledgeProjector().project(state, "player", "Look around.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Look around.")
     projected_ids = {item.id for item in (*projection.committed_knowledge, *projection.candidates)}
     assert "k_sl_2a_c_r5" not in projected_ids
     assert "k_sl_2a_c_r6" not in projected_ids
@@ -429,7 +430,7 @@ def test_projected_handoff_contract_is_player_safe_and_prompt_preserves_agency(m
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
     provider("Inspect the security desk.")
-    projection = KnowledgeProjector().project(state, "player", "Inspect the security desk.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the security desk.")
     assert [item.fact_id for item in projection.handoff_deliveries] == ["transport_route_identified"]
     serialized = json.dumps(captured["payload"]).casefold()
     assert "executive_observing_infiltrators" not in serialized

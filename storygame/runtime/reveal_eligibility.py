@@ -17,6 +17,10 @@ PREREQUISITE_MISSING = "prerequisite_missing"
 NOT_REACHABLE = "not_reachable"
 SOURCE_INACTIVE = "source_inactive"
 
+# This is the audience representing the player, distinct from the protagonist's
+# story identifier, which is also "player".
+PLAYER_AUDIENCE = "@player"
+
 
 @dataclass(frozen=True, slots=True)
 class RevealEligibility:
@@ -42,7 +46,7 @@ def _established(item: KnowledgeDefinition, state: RuntimeState) -> bool:
 def _visible_to(item: KnowledgeDefinition, audience_id: str) -> bool:
     if item.audience.kind == "world_only":
         return False
-    if audience_id == "player":
+    if audience_id == PLAYER_AUDIENCE:
         return item.audience.player_visible
     return item.audience.kind == "public" or audience_id in item.audience.character_ids
 

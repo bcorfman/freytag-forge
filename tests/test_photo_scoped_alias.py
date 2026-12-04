@@ -9,6 +9,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects
@@ -83,7 +84,7 @@ def test_photo_reveals_match_their_authored_commands(player_input: str, expected
     state.facts.assert_fact(Fact(predicate="bench_clues_recovered", subject="story", value="true"))
     apply_world_effects(PACKAGE, state.facts)
     state.active_event_ids.add(storylet_id)
-    projection = KnowledgeProjector().project(state, "player", player_input)
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, player_input)
     handoff = uniquely_matched_authored_handoff(player_input, projection.candidates)
 
     assert handoff is not None

@@ -6,6 +6,7 @@ import three_c_probe as probe
 
 from bench.core import load_variation, package_and_state
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
@@ -57,7 +58,7 @@ def _parents(package: object, engine: RuntimeEngine) -> dict[str, str | None]:
 
 
 def _eligibility(engine: RuntimeEngine) -> list[str]:
-    projection = engine.projector.project(engine.state, "player", "Check reports from other detention sites.")
+    projection = engine.projector.project(engine.state, PLAYER_AUDIENCE, "Check reports from other detention sites.")
     return sorted(candidate.id for candidate in projection.reveal_universe)
 
 

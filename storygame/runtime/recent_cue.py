@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 from storygame.runtime.candidate_matcher import _SYNONYM_CLASSES, _words
 from storygame.runtime.knowledge import _entity_surface_forms
-from storygame.runtime.reveal_eligibility import explain_reveal
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 
 _STOPWORDS = frozenset(
     {
@@ -162,7 +162,10 @@ def _staged_cue_entries(state) -> tuple[tuple[str, object, str], ...]:
         )
         for knowledge_id in knowledge_ids:
             entry = state.package.knowledge_indexes.by_id[knowledge_id]
-            if state.current_scene_id in entry.available_in_scenes and explain_reveal(state, "player", entry).eligible:
+            if (
+                state.current_scene_id in entry.available_in_scenes
+                and explain_reveal(state, PLAYER_AUDIENCE, entry).eligible
+            ):
                 evidence.append((delivery.fact_id, entry, cue_text))
     return tuple(evidence)
 

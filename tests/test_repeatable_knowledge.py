@@ -12,6 +12,7 @@ from storygame.runtime.reveal_eligibility import (
     ELIGIBLE,
     NOT_REACHABLE,
     NOT_VISIBLE,
+    PLAYER_AUDIENCE,
     PREREQUISITE_MISSING,
     SOURCE_INACTIVE,
     STORYLET_SPENT,
@@ -136,11 +137,11 @@ def test_repeatable_defaults_false_and_false_entries_stay_spent_or_established_i
 
     established_state = _state(item)
     _establish(established_state)
-    assert explain_reveal(established_state, "player", item).reason == ALREADY_ESTABLISHED
+    assert explain_reveal(established_state, PLAYER_AUDIENCE, item).reason == ALREADY_ESTABLISHED
 
     spent_state = _state(item)
     spent_state.fired_event_ids.add(SOURCE_ID)
-    assert explain_reveal(spent_state, "player", item).reason == STORYLET_SPENT
+    assert explain_reveal(spent_state, PLAYER_AUDIENCE, item).reason == STORYLET_SPENT
 
 
 def test_projected_repeatable_flag_is_carried_but_not_serialized() -> None:
@@ -160,7 +161,7 @@ def test_repeatable_entry_remains_eligible_after_establishment_spending_and_sour
     state.fired_event_ids.add(SOURCE_ID)
     state.active_event_ids.remove(SOURCE_ID)
 
-    result = explain_reveal(state, "player", item)
+    result = explain_reveal(state, PLAYER_AUDIENCE, item)
 
     assert result.eligible
     assert result.reason == ELIGIBLE
@@ -171,7 +172,7 @@ def test_repeatable_entry_with_unestablished_effects_is_ineligible_when_source_i
     state = _state(item)
     state.active_event_ids.remove(SOURCE_ID)
 
-    result = explain_reveal(state, "player", item)
+    result = explain_reveal(state, PLAYER_AUDIENCE, item)
 
     assert not result.eligible
     assert result.reason == SOURCE_INACTIVE
@@ -182,7 +183,7 @@ def test_repeatable_entry_with_unestablished_effects_is_ineligible_when_storylet
     state = _state(item)
     state.fired_event_ids.add(SOURCE_ID)
 
-    result = explain_reveal(state, "player", item)
+    result = explain_reveal(state, PLAYER_AUDIENCE, item)
 
     assert not result.eligible
     assert result.reason == STORYLET_SPENT
@@ -194,7 +195,7 @@ def test_repeatable_entry_is_eligible_when_another_route_established_its_effects
     _establish(state)
     state.active_event_ids.remove(SOURCE_ID)
 
-    result = explain_reveal(state, "player", item)
+    result = explain_reveal(state, PLAYER_AUDIENCE, item)
 
     assert result.eligible
     assert result.reason == ELIGIBLE
@@ -205,7 +206,7 @@ def test_non_repeatable_entry_still_requires_an_active_source() -> None:
     state = _state(item)
     state.active_event_ids.remove(SOURCE_ID)
 
-    result = explain_reveal(state, "player", item)
+    result = explain_reveal(state, PLAYER_AUDIENCE, item)
 
     assert not result.eligible
     assert result.reason == SOURCE_INACTIVE
@@ -216,11 +217,15 @@ def test_non_repeatable_entry_still_requires_an_active_source() -> None:
     [
         (
             _item(repeatable=True, requires=(FactPredicate(fact_id="needed_fact", equals=True),)),
-            "player",
+            PLAYER_AUDIENCE,
             PREREQUISITE_MISSING,
         ),
-        (_item(repeatable=True, reach_entity_ids=("remote_marker",)), "player", NOT_REACHABLE),
-        (_item(repeatable=True, audience=Audience(kind="public", player_visible=False)), "player", NOT_VISIBLE),
+        (_item(repeatable=True, reach_entity_ids=("remote_marker",)), PLAYER_AUDIENCE, NOT_REACHABLE),
+        (
+            _item(repeatable=True, audience=Audience(kind="public", player_visible=False)),
+            PLAYER_AUDIENCE,
+            NOT_VISIBLE,
+        ),
     ],
 )
 def test_repeatable_entry_still_obeys_requires_reach_and_audience(item, audience_id: str, expected: str) -> None:

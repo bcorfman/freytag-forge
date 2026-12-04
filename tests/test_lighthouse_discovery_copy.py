@@ -4,6 +4,7 @@ from pathlib import Path
 
 from storygame.runtime.draft_request import build_draft_payload, offered_opportunities
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
@@ -21,7 +22,7 @@ def _state(story_path: Path) -> RuntimeState:
 
 
 def _projection(state: RuntimeState):
-    return KnowledgeProjector().project(state, "player", "Search the bench.")
+    return KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Search the bench.")
 
 
 def test_copy_offers_find_key_and_draft_opportunity():

@@ -11,6 +11,7 @@ from bench.core import advance_state_to_scene
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 
@@ -57,7 +58,7 @@ def _normal_response(_request: object, **_kwargs: object) -> _Response:
 @pytest.mark.nightly
 def test_semantic_match_inside_projection_cap_still_commits(monkeypatch: pytest.MonkeyPatch) -> None:
     state = _state_at_2c()
-    target = KnowledgeProjector().project(state, "player", "Inspect the wall.").candidates[-1]
+    target = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the wall.").candidates[-1]
 
     def semantic_ask(_state: object, questions: dict[str, object]) -> dict[str, object]:
         assert target.id in questions

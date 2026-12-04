@@ -6,6 +6,7 @@ from typing import Any
 
 from storygame.runtime.contracts import RuntimeContractError
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
@@ -53,7 +54,7 @@ def _advance_state_to_scene(package: Any, state: RuntimeState, scene_id: str, pe
         if state.current_scene_id == scene_id:
             return True, turns
         engine._activate_pacing()
-        projection = engine.projector.project(state, "player", "")
+        projection = engine.projector.project(state, PLAYER_AUDIENCE, "")
         selected = selector(persona_package, state, projection.candidates)
         provider.selected = (selected,) if selected else ()
         try:

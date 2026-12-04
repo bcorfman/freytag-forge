@@ -12,6 +12,7 @@ from storygame.runtime.candidate_matcher import uniquely_matched_authored_handof
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 
@@ -77,7 +78,7 @@ def _run_until_exit(
     for turn_number in range(1, 61):
         command = commands[turn_number - 1] if turn_number <= len(commands) else "Look around."
         if assert_no_copy_match:
-            projection = projector.project(state, "player", command)
+            projection = projector.project(state, PLAYER_AUDIENCE, command)
             matched = uniquely_matched_authored_handoff(command, projection.candidates)
             assert matched is None or matched.candidate.id not in COPY_REVEALS
         result = engine.turn(command)

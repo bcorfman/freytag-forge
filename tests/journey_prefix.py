@@ -16,6 +16,7 @@ from storygame.personas import (
 )
 from storygame.runtime.contracts import RuntimeContractError
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeSnapshot, RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_world_effects, world_for
@@ -131,7 +132,7 @@ def _offered(engine: RuntimeEngine, state: RuntimeState, blocked: set[str], play
     engine._activate_pacing()
     return tuple(
         candidate
-        for candidate in engine.projector.project(state, "player", player_input).candidates
+        for candidate in engine.projector.project(state, PLAYER_AUDIENCE, player_input).candidates
         if candidate.id not in blocked
     )
 

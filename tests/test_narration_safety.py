@@ -381,7 +381,7 @@ def test_wrong_speaker_dialogue_cannot_use_a_private_projection() -> None:
         "segments": [
             {
                 "kind": "dialogue",
-                "speaker_id": "theorist",
+                "speaker_id": "player",
                 "text": text,
                 "grounding_ids": [knowledge_id],
             }

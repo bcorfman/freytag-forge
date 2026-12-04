@@ -13,6 +13,7 @@ from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.persistence import RuntimeStateSqliteStore
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 
@@ -214,7 +215,7 @@ def test_review_lines_are_trimmed():
 
 def test_every_eligible_clue_is_offered():
     state = _state()
-    projection = KnowledgeProjector().project(state, "player", "")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     assert len(offered_opportunities(projection)) == len(
         tuple(item for item in projection.reveal_universe if item.earn_when and item.delivery_text)
     )

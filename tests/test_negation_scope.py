@@ -12,6 +12,7 @@ from storygame.runtime.candidate_matcher import (
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 
@@ -65,7 +66,7 @@ def test_negation_scoped_command(player_input: str, expected: str | None) -> Non
 def _scene_1a_candidates():
     state = RuntimeState.bootstrap(PACKAGE)
     state.active_event_ids.update({"SL-1A-E", "SL-1A-F"})
-    return KnowledgeProjector().project(state, "player", "Open the drawer").candidates
+    return KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Open the drawer").candidates
 
 
 @pytest.mark.parametrize(
