@@ -130,7 +130,7 @@ def test_premature_secret_rejected(scene_id: str, knowledge_id: str, text: str, 
     _assert_not_earned(state, knowledge_id)
     if "Rebecca" in text:
         scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == scene_id)
-        assert "rebecca" not in {
+        assert "executive" not in {
             scene.metadata.location_id,
             *scene.metadata.participant_ids,
             *scene.metadata.item_ids,
@@ -138,7 +138,7 @@ def test_premature_secret_rejected(scene_id: str, knowledge_id: str, text: str, 
         assert all(
             not KnowledgeProjector._established(item, state)
             for item in PACKAGE.knowledge.knowledge
-            if "rebecca" in item.entity_ids
+            if "executive" in item.entity_ids
         )
     assert _rejected_code(state, text) == expected_code
 
@@ -206,9 +206,9 @@ def test_more_than_four_eligible() -> None:
     """The prompt stays capped while exact matching sees the full universe."""
 
     state = _scene_state("1A")
-    _assert_story_facts(state, "memory_card_recovered", "michelle_warning_known")
-    _assert_story_facts(state, "michelle_abduction_suspicion")
-    state.fired_event_ids.add("kristin_steadies_1a")
+    _assert_story_facts(state, "memory_card_recovered", "friend_warning_known")
+    _assert_story_facts(state, "friend_abduction_suspicion")
+    state.fired_event_ids.add("player_steadies_1a")
     state.turn_index = 6
     RuntimeEngine(state, _narration("The workstation is quiet."))._activate_pacing(realize_complications=True)
 

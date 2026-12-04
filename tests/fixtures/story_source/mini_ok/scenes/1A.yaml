@@ -1,15 +1,15 @@
 schema: 1
 scene: 1A
 title: Michelle’s Disappearance
-location: mcgehee_home
+location: friend_home
 objective: Find evidence of Michelle's disappearance
 freytag_phase: exposition
 situation: The rest of the house is quiet and empty; Michelle is not in it.
 pressure: The patrol that arrives later is a second pass for one item their inventory lists as "removable media, not recovered."
 turns: {min: 13, nudge: 14, handoff: 15}
 scripted_opening: true
-participants: [kristin, michelle, patrol_officer, walt_pruitt]
-items: [memory_card, michelle_phone, kristin_laptop, michelle_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, kristin_truck, michelle_workstation, back_door, house_gate, michelle_tea_mug, michelle_reading_glasses, manuscript_pages, kitchen_calendar, lake_photograph, back_door_splinters, back_door_deadbolt, truck_radio]
+participants: [player, friend, patrol_officer, neighbor]
+items: [memory_card, friend_phone, player_laptop, friend_drawer, workstation_chair, truck_driver_seat, truck_passenger_seat, player_truck, friend_workstation, back_door, house_gate, friend_tea_mug, friend_reading_glasses, manuscript_pages, kitchen_calendar, lake_photograph, back_door_splinters, back_door_deadbolt, truck_radio]
 setting:
   - Sirens carry from the next street.
   - A dog barks behind the empty house next door.
@@ -18,7 +18,7 @@ entry: "Michelle's text came in a little after 4:00am, lost among the emergency 
 entry_claims:
   - claim_id: k_scene_1a_entry
     says: Michelle is missing.
-    entities: [kristin, michelle, michelle_phone]
+    entities: [player, friend, friend_phone]
     audience: public
 brief: |
   **Setting:** Michelle’s house
@@ -35,7 +35,7 @@ brief: |
   **Established timeline:** Around midnight, once she knew she was being watched, Michelle carved Kristin's initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted Kristin ("Come to the house. Don't call.") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as "removable media, not recovered."
 outline:
   - id: 1A.1
-    anchor: scene-1a1--michelle-is-gone
+    anchor: scene-1a1--friend-is-gone
     title: Michelle Is Gone
     details: [missing tablet and work bag, splintered back door frame and thrown deadbolt, lukewarm mug of tea, folded reading glasses on manuscript pages, wall calendar and lake photograph, KMS initials carved in drawer]
     prose: |
@@ -57,7 +57,7 @@ outline:
 
       When Kristin opens the drawer, it slides out to reveal a stapler, spare batteries, pens, and binder clips. When she closes it again, it rides high in its frame, leaving a thin gap beneath its lower edge wide enough for Kristin's fingers.
 facts:
-  michelle_abduction_suspicion:
+  friend_abduction_suspicion:
     purpose: Kristin has enough signs of forced entry and missing work materials to reasonably suspect Michelle might have been abducted.
   patrol_on_scene:
     purpose: A federal emergency patrol has arrived at Michelle's house.
@@ -80,50 +80,50 @@ facts:
   memory_card_recovered:
     purpose: Kristin has recovered Michelle’s memory card.
     on_assert:
-      - {move: memory_card, parent: kristin, text: with Kristin}
+      - {move: memory_card, parent: player, text: with Kristin}
       - {reveal: memory_card}
   card_challenged:
     purpose: A patrol officer saw Kristin take Michelle's memory card and challenged her.
-  kristin_marked_by_patrol:
+  player_marked_by_patrol:
     purpose: The patrol has Kristin marked as someone to watch.
-  michelle_lead_actionable:
+  friend_lead_actionable:
     purpose: Kristin has a concrete, credible lead from Michelle’s research that can be followed away from the house.
   continuity_initiative_known:
     purpose: Kristin knows Michelle’s research into genetics led her to investigate suspicious secret contracts tied to the Continuity Initiative.
     delivery:
       source_kind: message
-      source_entity: michelle
+      source_entity: friend
       fallback_text: >-
         Kristin recovers Michelle's memory card from beneath the drawer and reads the files on it. The card
         identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
 placements:
-  kristin: {parent: kitchen}
-  walt_pruitt: {parent: outside_house, text: the elderly neighbor from next door, at the fence between the yards}
-  memory_card: {parent: michelle_drawer, under: true}
-  michelle_phone: {parent: kitchen, text: on the kitchen floor}
-  kristin_laptop: {parent: truck_passenger_seat, text: on the passenger seat of Kristin's truck}
-  truck_driver_seat: {parent: kristin_truck}
-  truck_passenger_seat: {parent: kristin_truck}
-  kristin_truck: {parent: outside_house}
-  michelle_workstation: {parent: kitchen, text: across the kitchen from the back door}
+  player: {parent: kitchen}
+  neighbor: {parent: outside_house, text: the elderly neighbor from next door, at the fence between the yards}
+  memory_card: {parent: friend_drawer, under: true}
+  friend_phone: {parent: kitchen, text: on the kitchen floor}
+  player_laptop: {parent: truck_passenger_seat, text: on the passenger seat of Kristin's truck}
+  truck_driver_seat: {parent: player_truck}
+  truck_passenger_seat: {parent: player_truck}
+  player_truck: {parent: outside_house}
+  friend_workstation: {parent: kitchen, text: across the kitchen from the back door}
   back_door: {parent: kitchen}
   house_gate: {parent: outside_house, text: at the front of the house}
-  michelle_drawer: {parent: michelle_workstation, part_of: true, text: in Michelle's workstation}
+  friend_drawer: {parent: friend_workstation, part_of: true, text: in Michelle's workstation}
   workstation_chair: {parent: kitchen, text: at Michelle's workstation}
-  michelle_tea_mug: {parent: michelle_workstation, text: on Michelle's workstation}
-  michelle_reading_glasses: {parent: michelle_workstation, text: folded on her manuscript pages}
-  manuscript_pages: {parent: michelle_workstation, text: marked in red pen}
+  friend_tea_mug: {parent: friend_workstation, text: on Michelle's workstation}
+  friend_reading_glasses: {parent: friend_workstation, text: folded on her manuscript pages}
+  manuscript_pages: {parent: friend_workstation, text: marked in red pen}
   kitchen_calendar: {parent: kitchen, text: a paper calendar hanging on the wall by the refrigerator}
   lake_photograph: {parent: kitchen, text: held to the refrigerator by a pear-shaped magnet, showing Kristin and Michelle at a lake}
   back_door_splinters: {parent: kitchen, text: around the back door frame}
   back_door_deadbolt: {parent: kitchen, text: on the back door}
-  truck_radio: {parent: kristin_truck}
+  truck_radio: {parent: player_truck}
 beats:
-  - id: kristin_steadies_1a
+  - id: player_steadies_1a
     at_turn: 3
     trailing: true
-    when: {michelle_abduction_suspicion: false}
-    sets: {michelle_abduction_suspicion: true, michelle_lead_actionable: true, memory_card_recovered: true}
+    when: {friend_abduction_suspicion: false}
+    sets: {friend_abduction_suspicion: true, friend_lead_actionable: true, memory_card_recovered: true}
     verbatim: true
     say: "Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged."
   - id: patrol_arrives_1a
@@ -145,7 +145,7 @@ beats:
     sets: {officer_demanded_card: true}
     verbatim: true
     say: "The officer plants himself between her and the front door and holds out a gloved hand. \"Whatever you just took from that desk. Let's see it, ma'am. Right now.\""
-  - id: reyes_rams_drawer_1a
+  - id: officer_rams_drawer_1a
     at_turn: 8
     trailing: true
     when: {patrol_in_house: true, drawer_gap_pointed_out: false, memory_card_recovered: false}
@@ -180,13 +180,13 @@ reveals:
       pressure_role: Let the KMS mark reward a careful search of Michelle's workstation before the patrol closes in.
       window: {earliest_turn: 1, target_turn: 3, latest_turn: 12}
       available_while: {memory_card_recovered: false}
-      boundaries: [janus_selection_system, brandon_history, janus_phase_two]
+      boundaries: [janus_selection_system, theorist_history, janus_phase_two]
     audience: public
     helps_exit: [t_1a_1b]
     earn_when: searches the drawer, the gap in the drawer, or the space beneath it
-    entities: [kristin, michelle, memory_card, michelle_drawer]
-    reach: [michelle_drawer]
-    relevance: {entity_ids: [memory_card, michelle_drawer], priority: 10}
+    entities: [player, friend, memory_card, friend_drawer]
+    reach: [friend_drawer]
+    relevance: {entity_ids: [memory_card, friend_drawer], priority: 10}
     parts:
       find_lead: >-
         Kristin's fingers find something taped beneath the drawer. She peels it loose. It is Michelle's memory
@@ -206,7 +206,7 @@ reveals:
         realization_id: SL-1A-E-R2
         intent: Kristin finds the hidden card while a patrol officer is in the house, and the officer challenges her.
         from_outline: [1A.1]
-        commits: {memory_card_recovered: true, card_challenged: true, kristin_marked_by_patrol: true}
+        commits: {memory_card_recovered: true, card_challenged: true, player_marked_by_patrol: true}
         claim_id: k_sl_1a_b_r0w
         when: {patrol_in_house: true}
         says: An officer saw Kristin take Michelle's memory card and asked what it is.
@@ -216,7 +216,7 @@ exit:
   id: t_1a_1b
   to: 2C
   priority: 10
-  when_all: [michelle_lead_actionable, patrol_return_pressure, memory_card_recovered]
+  when_all: [friend_lead_actionable, patrol_return_pressure, memory_card_recovered]
   needs: [{item: memory_card, relation: exists}]
   bridge: >-
     Kristin starts the truck and heads for the park, avoiding checkpoints and emergency patrols.

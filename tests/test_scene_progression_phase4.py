@@ -28,8 +28,8 @@ def _turn(text: str, selected: list[str] | None = None) -> dict[str, object]:
 
 def _move_kristin_to_truck(state: RuntimeState) -> None:
     world = world_for(PACKAGE, state.facts)
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player", "truck_driver_seat").ok
 
 
 def test_recording_only_reveal_is_rejected_before_custody_is_committed() -> None:
@@ -43,7 +43,7 @@ def test_recording_only_reveal_is_rejected_before_custody_is_committed() -> None
         engine.turn("Play Michelle's damaged recording.")
 
     assert Fact(predicate="memory_card_recovered", subject="story", value="true") not in state.facts.asserted
-    assert Fact(predicate="michelle_warning_known", subject="story", value="true") not in state.facts.asserted
+    assert Fact(predicate="friend_warning_known", subject="story", value="true") not in state.facts.asserted
 
 
 def test_warning_first_path_secures_card_then_reads_remaining_files() -> None:
@@ -71,12 +71,12 @@ def test_warning_first_path_secures_card_then_reads_remaining_files() -> None:
     assert Fact(predicate="memory_card_recovered", subject="story", value="true") in state.facts.asserted
 
     engine.turn("Play the damaged recording on Michelle's memory card.")
-    assert Fact(predicate="michelle_warning_known", subject="story", value="true") in state.facts.asserted
+    assert Fact(predicate="friend_warning_known", subject="story", value="true") in state.facts.asserted
     state.active_event_ids.add("SL-1A-D")
     engine.turn("Read the remaining files on Michelle's recovered memory card.")
 
     assert Fact(predicate="continuity_initiative_known", subject="story", value="true") in state.facts.asserted
-    assert Fact(predicate="michelle_lead_actionable", subject="story", value="true") in state.facts.asserted
+    assert Fact(predicate="friend_lead_actionable", subject="story", value="true") in state.facts.asserted
 
 
 def test_complete_path_secures_card_with_files_and_park_lead() -> None:
@@ -105,7 +105,7 @@ def test_complete_path_secures_card_with_files_and_park_lead() -> None:
 
     assert Fact(predicate="memory_card_recovered", subject="story", value="true") in state.facts.asserted
     assert Fact(predicate="continuity_initiative_known", subject="story", value="true") in state.facts.asserted
-    assert Fact(predicate="michelle_lead_actionable", subject="story", value="true") in state.facts.asserted
+    assert Fact(predicate="friend_lead_actionable", subject="story", value="true") in state.facts.asserted
 
 
 @pytest.mark.parametrize(
@@ -136,7 +136,7 @@ def test_grounding_cannot_name_an_unselected_or_invented_source() -> None:
 
     with pytest.raises(ProposalValidationError, match="grounding"):
         engine.turn("Recover the damaged recording.")
-    assert Fact(predicate="michelle_warning_known", subject="story", value="true") not in state.facts.asserted
+    assert Fact(predicate="friend_warning_known", subject="story", value="true") not in state.facts.asserted
 
 
 def test_a_reveal_the_narration_never_delivers_cannot_commit_or_move_the_scene() -> None:
@@ -170,7 +170,7 @@ def test_a_reveal_the_narration_never_delivers_cannot_commit_or_move_the_scene()
         engine.turn("Look under the workstation.", clock_seconds=120)
 
     assert Fact(predicate="continuity_initiative_known", subject="story", value="true") not in state.facts.asserted
-    assert Fact(predicate="michelle_lead_actionable", subject="story", value="true") not in state.facts.asserted
+    assert Fact(predicate="friend_lead_actionable", subject="story", value="true") not in state.facts.asserted
     assert "SL-1A-B" not in state.fired_event_ids
     assert state.current_scene_id == "1A", "the story may not leave the house on a reveal the player never read"
 
@@ -201,7 +201,7 @@ def test_a_fully_conveyed_reveal_commits_and_opens_the_scene_exit() -> None:
     engine.turn("Look under the workstation.", clock_seconds=120)
 
     assert Fact(predicate="continuity_initiative_known", subject="story", value="true") in state.facts.asserted
-    assert Fact(predicate="michelle_lead_actionable", subject="story", value="true") in state.facts.asserted
+    assert Fact(predicate="friend_lead_actionable", subject="story", value="true") in state.facts.asserted
     assert Fact(predicate="memory_card_recovered", subject="story", value="true") in state.facts.asserted
     assert "SL-1A-B" in state.fired_event_ids
     assert state.current_scene_id == "1A"
@@ -276,7 +276,7 @@ def test_declared_pressure_event_advances_without_provider_timing_or_prose_parsi
 
 def test_transition_rejects_lead_and_patrol_without_card_custody() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
-    state.facts.assert_fact(Fact(predicate="michelle_lead_actionable", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_lead_actionable", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="patrol_return_pressure", subject="story", value="true"))
     proposal = ResolvedTurnProposal(
         segments=({"kind": "narration", "text": "Kristin leaves the house."},),
@@ -306,7 +306,7 @@ def test_untrusted_provider_operations_and_transitions_fail_closed() -> None:
 def test_internal_game_break_path_keeps_the_resolved_candidate_pending_until_proceed(monkeypatch) -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     engine = RuntimeEngine(state, lambda _: _turn("The choice would strand a future dependency."))
-    monkeypatch.setattr(engine.validator, "validate", lambda *_: ("brandon",))
+    monkeypatch.setattr(engine.validator, "validate", lambda *_: ("theorist",))
 
     proposal = engine.turn("Make the risky attempt.")
 

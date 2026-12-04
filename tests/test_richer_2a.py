@@ -50,11 +50,11 @@ def test_the_badge_log_line_and_camera_things_are_declared_plainly_and_placed_in
     assert items["alarm_log"].scoped_aliases == ("log", "tablet")
     assert items["security_camera"].scoped_aliases == ("camera",)
     placements = _scene().item_placements
-    assert placements["inspector_badges"].parent == "kristin"
+    assert placements["inspector_badges"].parent == "player"
     for item_id in ("alarm_log", "return_line", "security_camera"):
         assert placements[item_id].parent == "facility_perimeter"
     assert all(placements[item_id].text for item_id in NEW_THINGS)
-    assert {"badge_craft_noted", "alarm_log_read", "return_line_traced", "camera_on_brandon_seen"} <= set(
+    assert {"badge_craft_noted", "alarm_log_read", "return_line_traced", "camera_on_theorist_seen"} <= set(
         PACKAGE.world.facts
     )
 
@@ -97,7 +97,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         "k_sl_2a_e_r1": "badge_craft_noted",
         "k_sl_2a_f_r1": "alarm_log_read",
         "k_sl_2a_g_r1": "return_line_traced",
-        "k_sl_2a_h_r1": "camera_on_brandon_seen",
+        "k_sl_2a_h_r1": "camera_on_theorist_seen",
     }
     required_phrases = {
         "k_sl_2a_e_r1": ("three things",),
@@ -105,7 +105,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         "k_sl_2a_g_r1": ("pumps", "heavy door"),
         "k_sl_2a_h_r1": ("camera", "brandon"),
     }
-    forbidden = ("rebecca", "janus", "recogni", "alert", "selection", "barrier", "drainage")
+    forbidden = ("executive", "janus", "recogni", "alert", "selection", "barrier", "drainage")
     for entry_id, groups in expected_evidence.items():
         entry = entries[entry_id]
         assert entry.audience.kind == "public" and entry.audience.player_visible is True
@@ -122,7 +122,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         assert all(phrase in entry.delivery_text.casefold() for phrase in required_phrases[entry_id])
         establishes = {(operation.fact_id, operation.value) for operation in entry.establishes}
         assert establishes == {(expected_establishes[entry_id], True)}
-        assert "rebecca_observing_infiltrators" not in {fact_id for fact_id, _value in establishes}
+        assert "executive_observing_infiltrators" not in {fact_id for fact_id, _value in establishes}
 
 
 def test_the_badges_and_the_alarm_log_are_reachable_from_the_start():

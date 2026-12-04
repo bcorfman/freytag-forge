@@ -14,7 +14,7 @@ def test_outcome_fixture_changes_only_the_advantage(tmp_path: Path) -> None:
     patch_source(
         root,
         "scenes/2C.yaml",
-        "reveals[michelle_changes_the_choice].variants.transmit.outcome.advantages",
+        "reveals[friend_changes_the_choice].variants.transmit.outcome.advantages",
         ["evidence_not_transmitted"],
     )
 
@@ -34,7 +34,7 @@ def test_uncommitted_outcome_is_rejected_by_the_loader(tmp_path: Path) -> None:
     patch_source(
         root,
         "scenes/2C.yaml",
-        "reveals[michelle_changes_the_choice].variants.transmit.outcome.advantages",
+        "reveals[friend_changes_the_choice].variants.transmit.outcome.advantages",
         ["evidence_not_transmitted"],
     )
     with pytest.raises(story_source.SourceError):

@@ -51,16 +51,16 @@ def test_b_r1_establishes_research_files_and_closes_d_r1() -> None:
     engine = _engine(CARD_REVEAL)
     engine.turn("Feel underneath the drawer.")
     world = world_for(PACKAGE, engine.state.facts)
-    assert world.move("kristin_laptop", "truck_passenger_seat").ok
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player_laptop", "truck_passenger_seat").ok
+    assert world.move("player", "truck_driver_seat").ok
     engine.provider = _provider(CARD_FILES_REVEAL)
     engine.turn("Insert Michelle's memory card into my laptop.")
 
     for fact_id in (
-        "michelle_warning_known",
+        "friend_warning_known",
         "continuity_initiative_known",
-        "michelle_abduction_suspicion",
-        "michelle_lead_actionable",
+        "friend_abduction_suspicion",
+        "friend_lead_actionable",
     ):
         assert _has_fact(engine.state, fact_id), f"b_r1 should establish {fact_id}"
 
@@ -85,10 +85,10 @@ def test_b_r2_leaves_d_r1_as_the_research_files_fallback() -> None:
     engine.provider = _provider(RECORDING_REVEAL)
     engine.turn("Play the damaged recording on the memory card.")
 
-    assert _has_fact(engine.state, "michelle_warning_known"), "b_r2 should establish the warning fact"
+    assert _has_fact(engine.state, "friend_warning_known"), "b_r2 should establish the warning fact"
     assert _has_fact(engine.state, "memory_card_recovered"), "b_r0 should recover the memory card"
     assert not _has_fact(engine.state, "continuity_initiative_known"), "b_r2 must not establish continuity"
-    assert not _has_fact(engine.state, "michelle_lead_actionable"), "b_r2 must not establish an actionable lead"
+    assert not _has_fact(engine.state, "friend_lead_actionable"), "b_r2 must not establish an actionable lead"
 
     if RESEARCH_FILES_STORYLET not in engine.state.active_event_ids:
         # The D storylet is the fallback route for players who read the recording first.

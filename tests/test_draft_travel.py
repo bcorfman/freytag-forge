@@ -46,7 +46,7 @@ def _far_cellar(state):
 def test_travel_ground_of_the_opening_scene():
     state = state_for()
 
-    assert ground_root(state) == "mcgehee_home"
+    assert ground_root(state) == "friend_home"
     assert "outside_house" in reachable_places(state)[0]
 
 
@@ -79,19 +79,19 @@ def test_travel_player_goes_along_a_route():
     result = _travel_result(state, {"op": "move", "thing": "Kristin", "to": "outside the house", "by": "Kristin"})
 
     assert result.records[0].refusals == []
-    assert world_for(state.package, state.facts).parent("kristin") == "outside_house"
+    assert world_for(state.package, state.facts).parent("player") == "outside_house"
 
 
 def test_travel_companion_follows_as_an_engine_move():
     state = state_for()
     world = world_for(state.package, state.facts)
-    assert world.place("brandon", "kitchen")
-    assert world.set_companion("brandon", "kristin").ok
+    assert world.place("theorist", "kitchen")
+    assert world.set_companion("theorist", "player").ok
     result = _travel_result(state, {"op": "move", "thing": "Kristin", "to": "outside the house", "by": "Kristin"})
 
-    assert [change.thing for change in result.records[0].changes] == ["kristin", "brandon"]
+    assert [change.thing for change in result.records[0].changes] == ["player", "theorist"]
     assert result.records[0].changes[1].engine_added is True
-    assert world_for(state.package, state.facts).parent("brandon") == "outside_house"
+    assert world_for(state.package, state.facts).parent("theorist") == "outside_house"
 
 
 def test_travel_unreachable_place_is_refused():
@@ -117,9 +117,9 @@ def test_travel_shut_way_is_refused_with_its_own_code():
 def test_travel_loaded_vehicle_follows_the_rule():
     state = state_for()
     world = world_for(state.package, state.facts)
-    assert world.place("kristin", "outside_house")
-    assert world.place("kristin_truck", "outside_house")
-    assert world.place("kristin", "kristin_truck")
+    assert world.place("player", "outside_house")
+    assert world.place("player_truck", "outside_house")
+    assert world.place("player", "player_truck")
     _far_cellar(state)
     result = _travel_result(state, {"op": "move", "thing": "Kristin's truck", "to": "far cellar", "by": "Kristin"})
 
@@ -132,12 +132,12 @@ def test_travel_other_character_may_walk_off():
         update={"world": state.package.world.model_copy(update={"protected_entities": ()})}
     )
     world = world_for(state.package, state.facts)
-    assert world.place("michelle", "kitchen")
+    assert world.place("friend", "kitchen")
     far_cellar = _far_cellar(state)
     result = _travel_result(state, {"op": "move", "thing": "Michelle", "to": "far cellar", "by": "Michelle"})
 
     assert result.records[0].refusals == []
-    assert world_for(state.package, state.facts).parent("michelle") == far_cellar
+    assert world_for(state.package, state.facts).parent("friend") == far_cellar
 
 
 def test_travel_walking_back_is_not_progress():

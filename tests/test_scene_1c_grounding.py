@@ -23,14 +23,14 @@ def test_scene_1c_places_the_facility_arrival() -> None:
     state = _scene_1c_state()
     world = world_for(PACKAGE, state.facts)
 
-    assert world.parent("kristin") == "freight_terminal"
-    assert world.parent("brandon") == "freight_terminal"
-    assert world.parent("kristin_truck") == "freight_terminal"
-    assert "brandon" in world.companions("kristin")
-    assert "regional_facility" in world.chain("kristin_laptop")
+    assert world.parent("player") == "freight_terminal"
+    assert world.parent("theorist") == "freight_terminal"
+    assert world.parent("player_truck") == "freight_terminal"
+    assert "theorist" in world.companions("player")
+    assert "regional_facility" in world.chain("player_laptop")
 
-    assert world.move("kristin", "observation_shaft").ok
-    assert world.parent("brandon") == "observation_shaft"
+    assert world.move("player", "observation_shaft").ok
+    assert world.parent("theorist") == "observation_shaft"
 
     locations = {location.id: location for location in PACKAGE.world.locations}
     for location_id in (
@@ -50,7 +50,7 @@ def test_scene_1c_declares_the_service_entrance() -> None:
     world = world_for(PACKAGE, state.facts)
 
     assert world.parent("service_entrance") == "freight_terminal"
-    assert not world.move("service_entrance", "kristin").ok
+    assert not world.move("service_entrance", "player").ok
     assert "freight_terminal" in world.chain("service_entrance")
 
 

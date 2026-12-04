@@ -33,12 +33,12 @@ def _add_real_members(package, engine) -> tuple[str, ...]:
     world = world_for(package, engine.state.facts)
     members = world.members("captives")
     if not members:
-        for member in ("charles", "rebecca", "senior_official"):
+        for member in ("antagonist", "executive", "senior_official"):
             result = world.place(member, "captives")
             assert result.ok, result.reason
         members = world.members("captives")
     assert members
-    assert set(members).isdisjoint({"kristin", "michelle", "brandon"})
+    assert set(members).isdisjoint({"player", "friend", "theorist"})
     return members
 
 
@@ -47,7 +47,7 @@ def _parents(package, engine, members):
     return {
         "captives": world.parent("captives"),
         "members": {member: world.area(member) for member in members},
-        "people": {person: world.parent(person) for person in ("kristin", "michelle", "brandon")},
+        "people": {person: world.parent(person) for person in ("player", "friend", "theorist")},
     }
 
 

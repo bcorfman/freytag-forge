@@ -38,22 +38,22 @@ incidents:
 - id: i_2b_audit
   scene_id: 2B
   outcomes:
-  - id: brandon_name_kept
+  - id: theorist_name_kept
     storylet_id: SL-2B-B
     realization_id: SL-2B-B-R4
-    advantages: [brandon_name_kept]
+    advantages: [theorist_name_kept]
     costs: []
-  - id: brandon_name_erased
+  - id: theorist_name_erased
     storylet_id: SL-2B-B
     realization_id: SL-2B-B-R5
-    advantages: [brandon_name_erased]
+    advantages: [theorist_name_erased]
     costs: [evidence_gap_development_record]
   recovery_storylet_id: SL-2B-D
   missed_window_event_id: audit_window_2b
   successor_transition_id: t_2b_2c
   observation_knowledge_ids: [k_sl_2b_a_r1, k_sl_2b_b_r4, k_sl_2b_b_r5, k_sl_2b_c_r3]
   completes_scene: true
-- id: i_2c_rebecca_corridor
+- id: i_2c_executive_corridor
   scene_id: 2C
   outcomes:
   - id: committed_to_transmit

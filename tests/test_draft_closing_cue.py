@@ -79,7 +79,7 @@ def test_a_promise_about_a_plain_thing_starts_one_thread(monkeypatch):
             "turn_before": 1,
             "turn_after": 2,
             "about_ids": [paper_boat],
-            "commitments": [{"kind": "promise", "by": "kristin", "to": "kristin", "about": [paper_boat]}],
+            "commitments": [{"kind": "promise", "by": "player", "to": "player", "about": [paper_boat]}],
             "thread_events": [],
         }
     )
@@ -117,7 +117,7 @@ def test_an_expired_promise_is_cued(monkeypatch):
     for fact in state.facts.matching("thread_target", promise.thread_id):
         state.facts.retract_fact(fact)
     state.facts.assert_fact(Fact(predicate="thread_target", subject=promise.thread_id, value="manuscript_pages"))
-    assert world_for(state.package, state.facts).move(promise.promiser, "kitchen", by="kristin").ok
+    assert world_for(state.package, state.facts).move(promise.promiser, "kitchen", by="player").ok
     state.turn_index = deadline - 2
     before = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin waits.")}])
 
@@ -143,7 +143,7 @@ def test_out_of_view_sends_no_cue(monkeypatch):
     earlier = _open_and_pursue(state, monkeypatch)
     thing = earlier[-1].thread_events[-1].thing
     world = world_for(state.package, state.facts)
-    assert world.move(thing, "outside_house", by="kristin").ok
+    assert world.move(thing, "outside_house", by="player").ok
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin waits.")}])
 
     run_draft_line(state, "Wait.", fake, earlier=earlier, line_index=4)
@@ -193,7 +193,7 @@ def test_off_route_drops_goal_cues(monkeypatch):
     for fact in state.facts.matching("thread_target", promise.thread_id):
         state.facts.retract_fact(fact)
     state.facts.assert_fact(Fact(predicate="thread_target", subject=promise.thread_id, value="manuscript_pages"))
-    assert world_for(state.package, state.facts).move(promise.promiser, "kitchen", by="kristin").ok
+    assert world_for(state.package, state.facts).move(promise.promiser, "kitchen", by="player").ok
     state.turn_index = deadline - 1
     state.facts.assert_fact(Fact(predicate="off_route", subject="story", value="true"))
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin waits.")}])

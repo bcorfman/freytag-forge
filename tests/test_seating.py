@@ -22,17 +22,17 @@ def _world():
 
 
 def _put_player_and_laptop_in_kitchen(world):
-    assert world.move("kristin", "kitchen").ok
-    assert world.move("kristin_laptop", "kitchen").ok
+    assert world.move("player", "kitchen").ok
+    assert world.move("player_laptop", "kitchen").ok
 
 
 def test_passenger_seat_resolves_in_1a():
     _, world = _world()
 
     assert world.resolve("passenger seat") == "truck_passenger_seat"
-    assert world.parent("truck_passenger_seat") == "kristin_truck"
-    assert world.move("kristin_laptop", "truck_passenger_seat").ok
-    assert world.parent("kristin_laptop") == "truck_passenger_seat"
+    assert world.parent("truck_passenger_seat") == "player_truck"
+    assert world.move("player_laptop", "truck_passenger_seat").ok
+    assert world.parent("player_laptop") == "truck_passenger_seat"
 
 
 def test_overturned_chair_is_righted_then_kristin_sits():
@@ -52,7 +52,7 @@ def test_overturned_chair_is_righted_then_kristin_sits():
         "Read the files on my laptop."
     )
     assert "upright" in world.axis_values("workstation_chair").values()
-    assert world.parent("kristin") == "workstation_chair"
+    assert world.parent("player") == "workstation_chair"
 
 
 def test_upright_chair_only_seats_kristin():
@@ -66,13 +66,13 @@ def test_upright_chair_only_seats_kristin():
         "Kristin sat down in the wooden chair.",
         "Kristin picked up her laptop.",
     )
-    assert world.parent("kristin") == "workstation_chair"
+    assert world.parent("player") == "workstation_chair"
 
 
 def test_laptop_on_chosen_seat_is_picked_up():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
-    assert world.move("kristin_laptop", "workstation_chair").ok
+    assert world.move("player_laptop", "workstation_chair").ok
     world.set_axis("workstation_chair", "upright")
 
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
@@ -81,13 +81,13 @@ def test_laptop_on_chosen_seat_is_picked_up():
         "Kristin sat down in the wooden chair.",
         "Kristin picked up her laptop.",
     )
-    assert world.holder("kristin_laptop") == "kristin"
+    assert world.holder("player_laptop") == "player"
 
 
 def test_laptop_on_a_seat_for_another_furniture_is_picked_up():
     _, world = _world()
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin_laptop", "truck_driver_seat").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player_laptop", "truck_driver_seat").ok
 
     result = seat_before_use(
         world,
@@ -100,14 +100,14 @@ def test_laptop_on_a_seat_for_another_furniture_is_picked_up():
         "Kristin sat down in the driver's seat.",
         "Kristin picked up her laptop.",
     )
-    assert world.holder("kristin_laptop") == "kristin"
+    assert world.holder("player_laptop") == "player"
 
 
 def test_seated_kristin_gets_no_steps():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
-    assert world.move("kristin_laptop", "michelle_workstation").ok
-    assert world.move("kristin", "workstation_chair").ok
+    assert world.move("player_laptop", "friend_workstation").ok
+    assert world.move("player", "workstation_chair").ok
 
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
@@ -117,9 +117,9 @@ def test_seated_kristin_gets_no_steps():
 
 def test_already_seated_picks_up_thing_loose_in_vehicle():
     _, world = _world()
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin_laptop", "kristin_truck").ok
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player_laptop", "player_truck").ok
+    assert world.move("player", "truck_driver_seat").ok
 
     result = seat_before_use(
         world,
@@ -129,40 +129,40 @@ def test_already_seated_picks_up_thing_loose_in_vehicle():
     )
 
     assert result.steps == ("Kristin picked up her laptop.",)
-    assert world.holder("kristin_laptop") == "kristin"
-    assert world.parent("kristin") == "truck_driver_seat"
+    assert world.holder("player_laptop") == "player"
+    assert world.parent("player") == "truck_driver_seat"
 
 
 def test_already_seated_at_desk_leaves_thing_on_desk():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
-    assert world.move("kristin_laptop", "michelle_workstation").ok
-    assert world.move("kristin", "workstation_chair").ok
+    assert world.move("player_laptop", "friend_workstation").ok
+    assert world.move("player", "workstation_chair").ok
 
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
     assert result.steps == ()
-    assert world.parent("kristin_laptop") == "michelle_workstation"
-    assert world.parent("kristin") == "workstation_chair"
+    assert world.parent("player_laptop") == "friend_workstation"
+    assert world.parent("player") == "workstation_chair"
 
 
 def test_already_seated_holding_thing_needs_no_pickup():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
-    assert world.move("kristin_laptop", "kristin").ok
-    assert world.move("kristin", "workstation_chair").ok
+    assert world.move("player_laptop", "player").ok
+    assert world.move("player", "workstation_chair").ok
 
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
     assert result.steps == ()
-    assert world.holder("kristin_laptop") == "kristin"
-    assert world.parent("kristin") == "workstation_chair"
+    assert world.holder("player_laptop") == "player"
+    assert world.parent("player") == "workstation_chair"
 
 
 def test_kristin_in_an_enterable_thing_gets_no_steps():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
-    assert world.move("kristin", "workstation_chair").ok
+    assert world.move("player", "workstation_chair").ok
 
     result = seat_before_use(world, PACKAGE, "Look at the wooden chair.", lambda *_: False)
 
@@ -172,8 +172,8 @@ def test_kristin_in_an_enterable_thing_gets_no_steps():
 
 def test_no_seat_nearby_gets_no_steps():
     _, world = _world()
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin_laptop", "kitchen").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player_laptop", "kitchen").ok
 
     result = seat_before_use(world, PACKAGE, "Inspect Michelle's phone.", lambda *_: True)
 
@@ -215,21 +215,21 @@ def test_seating_names_possessive_head_still_asks_and_seats():
 
 def test_seating_nearby_nested_area_does_not_use_seat():
     _, world = _world()
-    assert world.move("kristin", "observation_shaft").ok
-    assert world.move("kristin_laptop", "observation_shaft").ok
+    assert world.move("player", "observation_shaft").ok
+    assert world.move("player_laptop", "observation_shaft").ok
     assert world.move("workstation_chair", "freight_terminal").ok
 
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
     assert result.steps == ()
     assert result.asked is False
-    assert world.parent("kristin") == "observation_shaft"
+    assert world.parent("player") == "observation_shaft"
 
 
 def test_truck_laptop_uses_driver_seat_and_is_picked_up():
     _, world = _world()
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin_laptop", "kristin_truck").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player_laptop", "player_truck").ok
 
     result = seat_before_use(
         world,
@@ -242,20 +242,20 @@ def test_truck_laptop_uses_driver_seat_and_is_picked_up():
         "Kristin sat down in the driver's seat.",
         "Kristin picked up her laptop.",
     )
-    assert world.parent("kristin") == "truck_driver_seat"
-    assert world.holder("kristin_laptop") == "kristin"
+    assert world.parent("player") == "truck_driver_seat"
+    assert world.holder("player_laptop") == "player"
 
 
 def test_laptop_on_workstation_is_not_picked_up():
     _, world = _world()
-    assert world.move("kristin", "kitchen").ok
-    assert world.move("kristin_laptop", "michelle_workstation").ok
+    assert world.move("player", "kitchen").ok
+    assert world.move("player_laptop", "friend_workstation").ok
     world.set_axis("workstation_chair", "upright")
 
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
     assert result.steps == ("Kristin sat down in the wooden chair.",)
-    assert world.parent("kristin_laptop") == "michelle_workstation"
+    assert world.parent("player_laptop") == "friend_workstation"
 
 
 def test_a_no_answer_gets_no_steps():
@@ -277,7 +277,7 @@ def test_a_no_answer_gets_no_steps():
 
 def test_question_is_not_asked_when_the_thing_is_elsewhere():
     _, world = _world()
-    assert world.move("kristin", "kitchen").ok
+    assert world.move("player", "kitchen").ok
 
     asked = []
     result = seat_before_use(
@@ -303,7 +303,7 @@ def test_loader_rejects_a_seat_without_its_lines(tmp_path):
 def test_seated_kristin_stands_before_leaving():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
-    assert world.move("kristin", "workstation_chair").ok
+    assert world.move("player", "workstation_chair").ok
     asked = []
 
     def answer(command, seat_name, within_reach):
@@ -316,12 +316,12 @@ def test_seated_kristin_stands_before_leaving():
     assert result.steps == ("Kristin stood up from the wooden chair.",)
     assert result.asked is True
     assert result.issues == ()
-    assert world.parent("kristin") == "kitchen"
+    assert world.parent("player") == "kitchen"
     assert asked == [
         (
             "Go out to the truck.",
             "wooden chair",
-            ("manuscript pages", "drawer", "reading glasses", "mug of tea", "workstation", "wooden chair"),
+            ("drawer", "reading glasses", "mug of tea", "workstation", "manuscript pages", "wooden chair"),
         )
     ]
 
@@ -329,14 +329,14 @@ def test_seated_kristin_stands_before_leaving():
 def test_seated_kristin_stays_on_a_no():
     _, world = _world()
     _put_player_and_laptop_in_kitchen(world)
-    assert world.move("kristin", "workstation_chair").ok
+    assert world.move("player", "workstation_chair").ok
 
     result = stand_before_leave(world, PACKAGE, "Read the files on my laptop.", lambda *_: False)
 
     assert result.command == "Read the files on my laptop."
     assert result.steps == ()
     assert result.asked is True
-    assert world.parent("kristin") == "workstation_chair"
+    assert world.parent("player") == "workstation_chair"
 
 
 def test_standing_kristin_is_not_asked_to_stand():

@@ -23,7 +23,7 @@ def _state(*, on_route: bool = False, phone_destroyed: bool = True) -> RuntimeSt
     world = world_for(state.package, state.facts)
     assert world.set_status("memory_card", "destroyed").ok
     if phone_destroyed:
-        assert world.set_status("michelle_phone", "destroyed").ok
+        assert world.set_status("friend_phone", "destroyed").ok
     if not on_route:
         state.facts.assert_fact(Fact(predicate="off_route", subject="story", value="true"))
     return state
@@ -69,7 +69,7 @@ def _detour_thing(state: RuntimeState) -> str:
 def test_a_detour_is_won() -> None:
     state = _state()
     _start(state)
-    assert world_for(state.package, state.facts).move(_detour_thing(state), "kristin", by="kristin").ok
+    assert world_for(state.package, state.facts).move(_detour_thing(state), "player", by="player").ok
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply()}])
     result = run_draft_line(state, "Pick up the mug.", model, repair_used=True)
     record = result.records[0]
@@ -98,7 +98,7 @@ def test_a_detour_runs_out_of_time() -> None:
         "Time runs out. Kristin has lost the reading glasses for good. "
         "The story as planned still cannot finish. Kristin can keep going, with no set goal."
     )
-    assert world_for(state.package, state.facts).status("michelle_reading_glasses") == "destroyed"
+    assert world_for(state.package, state.facts).status("friend_reading_glasses") == "destroyed"
 
 
 def test_leaving_the_scene_ends_the_detour() -> None:
@@ -110,7 +110,7 @@ def test_leaving_the_scene_ends_the_detour() -> None:
     record = result.records[0]
     assert record.detour.event == "left"
     assert record.text.endswith("The story as planned still cannot finish. Kristin can keep going, with no set goal.")
-    assert world_for(state.package, state.facts).status("michelle_reading_glasses") is None
+    assert world_for(state.package, state.facts).status("friend_reading_glasses") is None
     assert state.facts.matching("detour_scene", "d1")[0].value == "0Z"
 
 
@@ -119,7 +119,7 @@ def test_the_story_returns_when_a_route_exists(active: bool) -> None:
     state = _state()
     if active:
         _start(state)
-    _retract_status(state, "michelle_phone")
+    _retract_status(state, "friend_phone")
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply()}])
     result = run_draft_line(state, "Study the mug.", model, repair_used=True)
     record = result.records[0]
@@ -136,7 +136,7 @@ def test_the_clock_waits_for_a_warned_turn(tmp_path: Path, decision: str) -> Non
     state = _state()
     _start(state)
     _replace_detour_fact(state, "detour_deadline", str(state.turn_index + 1))
-    assert world_for(state.package, state.facts).move("michelle", "kitchen", by="kristin").ok
+    assert world_for(state.package, state.facts).move("friend", "kitchen", by="player").ok
     model = FakeModel(
         [
             {
@@ -161,18 +161,18 @@ def test_the_clock_waits_for_a_warned_turn(tmp_path: Path, decision: str) -> Non
     result = resolve_draft_warning(state, decision)
     if decision == "go_back":
         assert result.records[0].detour is None
-        assert world_for(state.package, state.facts).status("michelle_reading_glasses") is None
+        assert world_for(state.package, state.facts).status("friend_reading_glasses") is None
     else:
         assert result.records[0].detour.event == "out_of_time"
-        assert world_for(state.package, state.facts).status("michelle_reading_glasses") == "destroyed"
+        assert world_for(state.package, state.facts).status("friend_reading_glasses") == "destroyed"
 
 
 def test_pacing_during_a_detour(monkeypatch: pytest.MonkeyPatch) -> None:
     state = _state()
     _start(state)
     world = world_for(state.package, state.facts)
-    assert world.move(_detour_thing(state), "outside_house", by="kristin").ok
-    assert world.move("michelle_reading_glasses", "outside_house", by="kristin").ok
+    assert world.move(_detour_thing(state), "outside_house", by="player").ok
+    assert world.move("friend_reading_glasses", "outside_house", by="player").ok
     failed = FakeModel([{"kind": "draft", "piece": 1, "raw": "not json"}])
     result = run_draft_line(state, "Move the moon.", failed, repair_used=True)
     assert result.published == "That did not work. Goal: Kristin must get hold of the mug of tea."
@@ -197,7 +197,7 @@ def test_an_ordinary_turn_never_leaves_the_route() -> None:
     state = _state(on_route=True)
     world = world_for(state.package, state.facts)
     assert world.set_status("memory_card", "destroyed").ok
-    assert world.set_status("michelle_phone", "destroyed").ok
+    assert world.set_status("friend_phone", "destroyed").ok
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply()}])
     result = run_draft_line(state, "Study the mug.", model, repair_used=True)
     record = result.records[0]
@@ -209,8 +209,8 @@ def test_an_ordinary_turn_never_leaves_the_route() -> None:
 def test_winning_as_the_route_returns_says_both() -> None:
     state = _state()
     _start(state)
-    _retract_status(state, "michelle_phone")
-    assert world_for(state.package, state.facts).move(_detour_thing(state), "kristin", by="kristin").ok
+    _retract_status(state, "friend_phone")
+    assert world_for(state.package, state.facts).move(_detour_thing(state), "player", by="player").ok
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply()}])
     result = run_draft_line(state, "Pick up the mug.", model, repair_used=True)
     record = result.records[0]

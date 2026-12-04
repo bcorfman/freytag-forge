@@ -71,7 +71,7 @@ def test_every_contract_lookup_kind_resolves_and_unknown_addresses_fail(tmp_path
     )
     for address in text_addresses:
         assert story_source.story_text(address, package=package)
-    assert story_source.story_value("outcome:i_2c_rebecca_corridor/committed_to_transmit.advantages", package=package)
+    assert story_source.story_value("outcome:i_2c_executive_corridor/committed_to_transmit.advantages", package=package)
 
     template = story_source.story_text("claim:k_sl_1a_b_r0.text", package=package, source=True)
     assert "{find_lead}" in template

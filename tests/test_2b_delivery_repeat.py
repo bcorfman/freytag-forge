@@ -24,6 +24,26 @@ def _entries(package_path: Path) -> dict[str, object]:
     return {entry.id: entry for entry in package.knowledge.knowledge}
 
 
+def _rename_legacy_ids(value):
+    if isinstance(value, str):
+        for old, new in (
+            ("walt_pruitt", "neighbor"),
+            ("mcgehee", "friend"),
+            ("michelle", "friend"),
+            ("rebecca", "executive"),
+            ("brandon", "theorist"),
+            ("kristin", "player"),
+        ):
+            if value == old or value.startswith(old + "_"):
+                return new + value[len(old) :]
+        return value
+    if isinstance(value, list):
+        return [_rename_legacy_ids(item) for item in value]
+    if isinstance(value, dict):
+        return {_rename_legacy_ids(key): _rename_legacy_ids(item) for key, item in value.items()}
+    return value
+
+
 def _probe_copy(selected: str) -> str:
     payload = act2_probe._provider_payload(selected)
     return payload["segments"][0]["text"]
@@ -97,7 +117,7 @@ def test_the_gating_of_the_two_entries_is_unchanged() -> None:
 
     for entry_id in ENTRY_IDS:
         live = live_entries[entry_id].model_dump(mode="json")
-        frozen = frozen_entries[entry_id].model_dump(mode="json")
+        frozen = _rename_legacy_ids(frozen_entries[entry_id].model_dump(mode="json"))
         for field in excluded:
             live.pop(field, None)
             frozen.pop(field, None)

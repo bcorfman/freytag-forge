@@ -368,7 +368,7 @@ def test_escalation_is_last_segment_once_and_not_repeated(monkeypatch) -> None:
         after,
         cue_stages=(),
         delivered_cue_ids=(),
-        staged_cue_fact_id="brandon_identified",
+        staged_cue_fact_id="theorist_identified",
         staged_cue_stage=1,
         current_scene_id="1B",
     )

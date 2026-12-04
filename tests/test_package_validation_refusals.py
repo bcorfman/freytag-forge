@@ -135,7 +135,7 @@ def _package_with(package, **updates: object):
                     update={"locations": _replace(p.world.locations, 0, fallback_ids=("missing",))}
                 ),
             ),
-            "entity 'mcgehee_home' has an unknown fallback",
+            "entity 'friend_home' has an unknown fallback",
         ),
         ("protagonist-not-npc", lambda p: _package_with(p, protagonist_id="home"), "protagonist_id must name an NPC"),
         (
@@ -238,21 +238,21 @@ def _package_with(package, **updates: object):
             lambda p: _package_with(
                 p, pacing=p.pacing.model_copy(update={"events": p.pacing.events + (p.pacing.events[0],)})
             ),
-            r"duplicate pacing event ID 'kristin_steadies_1a'",
+            r"duplicate pacing event ID 'player_steadies_1a'",
         ),
         (
             "event-unknown-scene",
             lambda p: _package_with(
                 p, pacing=p.pacing.model_copy(update={"events": _replace(p.pacing.events, 0, scene_id="missing")})
             ),
-            r"pacing event 'kristin_steadies_1a' references an unknown scene",
+            r"pacing event 'player_steadies_1a' references an unknown scene",
         ),
         (
             "event-unknown-transition",
             lambda p: _package_with(
                 p, pacing=p.pacing.model_copy(update={"events": _replace(p.pacing.events, 0, transition_id="missing")})
             ),
-            r"pacing event 'kristin_steadies_1a' references an unknown transition",
+            r"pacing event 'player_steadies_1a' references an unknown transition",
         ),
         (
             "event-unknown-effect",
@@ -268,7 +268,7 @@ def _package_with(package, **updates: object):
                     }
                 ),
             ),
-            r"pacing event 'kristin_steadies_1a' has an unknown effect predicate",
+            r"pacing event 'player_steadies_1a' has an unknown effect predicate",
         ),
         (
             "event-unknown-guard",
@@ -284,7 +284,7 @@ def _package_with(package, **updates: object):
                     }
                 ),
             ),
-            r"pacing event 'kristin_steadies_1a' has an unknown event guard predicate",
+            r"pacing event 'player_steadies_1a' has an unknown event guard predicate",
         ),
         (
             "storylet-unknown-scene",

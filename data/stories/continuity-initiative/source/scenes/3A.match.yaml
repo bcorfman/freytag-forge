@@ -430,7 +430,7 @@ claims:
     - Michelle
     - uprising
 deliveries:
-  michelle_reached:
+  friend_reached:
     must_convey:
     - - Kristin reaches Michelle
       - reunion with Michelle

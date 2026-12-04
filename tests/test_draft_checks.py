@@ -28,20 +28,20 @@ def _review() -> dict:
 def test_harm_by_someone_else_is_repaired() -> None:
     case = CASES["T31"]
     state = _state()
-    assert world_for(state.package, state.facts).move("michelle", "kitchen", by="kristin").ok
+    assert world_for(state.package, state.facts).move("friend", "kitchen", by="player").ok
     result = run_draft_line(state, case["line"], FakeModel(case["calls"]))
 
     record = result.records[0]
     assert [item.code for item in record.refusals] == ["protected_harm_not_by_player"]
     assert record.refusals[0].fields == ["changes.0"]
     assert record.repair.reasons == ["protected_harm_not_by_player"]
-    assert world_for(state.package, state.facts).status("michelle") is None
+    assert world_for(state.package, state.facts).status("friend") is None
     assert "faints" not in result.published
 
 
 def test_harm_by_a_new_person_is_someone_else() -> None:
     state = _state()
-    assert world_for(state.package, state.facts).move("michelle", "kitchen", by="kristin").ok
+    assert world_for(state.package, state.facts).move("friend", "kitchen", by="player").ok
     draft = {
         "prose": "A stranger strikes Michelle.",
         "attempt": {"about": ["Michelle"], "relocates": []},
@@ -85,7 +85,7 @@ def test_harm_by_a_new_person_is_someone_else() -> None:
     assert [item.code for item in record.refusals] == ["protected_harm_not_by_player"]
     assert record.refusals[0].fields == ["changes.0"]
     assert record.repair.reasons == ["protected_harm_not_by_player"]
-    assert world_for(state.package, state.facts).status("michelle") is None
+    assert world_for(state.package, state.facts).status("friend") is None
 
 
 def test_player_harm_and_lost_needs_wait_for_the_warning() -> None:
@@ -109,7 +109,7 @@ def test_player_harm_and_lost_needs_wait_for_the_warning() -> None:
 def test_changes_that_touch_a_need_or_a_listed_one_are_reviewed() -> None:
     state = _state()
     world = world_for(state.package, state.facts)
-    assert world.move("michelle", "kitchen", by="kristin").ok
+    assert world.move("friend", "kitchen", by="player").ok
     reply = {
         "prose": "Kristin destroys the phone and strikes Michelle.",
         "attempt": {"about": ["Michelle", "Michelle's phone"], "relocates": []},
@@ -141,15 +141,15 @@ def test_changes_that_touch_a_need_or_a_listed_one_are_reviewed() -> None:
     assert record.stop == "warning"
     assert record.line_restored is False
     assert len(record.changes) == 2
-    assert world_for(state.package, state.facts).status("michelle") is None
+    assert world_for(state.package, state.facts).status("friend") is None
 
 
 def test_a_story_event_at_the_start_of_the_turn_does_not_warn(monkeypatch: pytest.MonkeyPatch) -> None:
     state = _state()
     world = world_for(state.package, state.facts)
-    assert world.set_status("michelle_phone", "destroyed").ok
+    assert world.set_status("friend_phone", "destroyed").ok
     assert world.reveal("memory_card").ok
-    assert world.move("memory_card", "kristin", by="kristin").ok
+    assert world.move("memory_card", "player", by="player").ok
 
     original_activate_pacing = RuntimeEngine._activate_pacing
     activated = False

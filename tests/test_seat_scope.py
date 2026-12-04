@@ -35,7 +35,7 @@ def _capture_prompt(laptop_parent: str, focus: str) -> str:
         provider.observe_automatically = False
         provider.observation_request = request
         world = world_for(PACKAGE, state.facts)
-        assert world.move("kristin_laptop", laptop_parent).ok
+        assert world.move("player_laptop", laptop_parent).ok
 
         captured: dict[str, str] = {}
 
@@ -62,7 +62,7 @@ def test_only_passenger_seat_is_declared_complete() -> None:
 
 
 def test_empty_passenger_seat_gets_empty_constraint() -> None:
-    user = _capture_prompt("kristin", PASSENGER_SEAT)
+    user = _capture_prompt("player", PASSENGER_SEAT)
 
     assert user.count(EMPTY_LINE) == 1
 
@@ -74,8 +74,8 @@ def test_passenger_seat_with_laptop_has_required_mention_without_empty_constrain
     assert "- Show these in your reply: Kristin's laptop." in user
 
 
-@pytest.mark.parametrize("focus", ("truck_driver_seat", "kristin_truck"))
+@pytest.mark.parametrize("focus", ("truck_driver_seat", "player_truck"))
 def test_other_truck_scopes_never_get_passenger_seat_empty_constraint(focus: str) -> None:
-    user = _capture_prompt("kristin", focus)
+    user = _capture_prompt("player", focus)
 
     assert EMPTY_LINE not in user

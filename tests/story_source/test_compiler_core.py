@@ -28,7 +28,7 @@ def test_compiler_runs_inherited_loader_checks(tmp_path: Path) -> None:
     patch_source(
         root,
         "scenes/2C.yaml",
-        "reveals[michelle_changes_the_choice].variants.transmit.outcome.advantages",
+        "reveals[friend_changes_the_choice].variants.transmit.outcome.advantages",
         ["evidence_not_transmitted"],
     )
     assert story_source.check_source_tree(root) == []

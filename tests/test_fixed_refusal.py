@@ -22,7 +22,7 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 def _state_and_world():
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.move("kristin", "kitchen").ok
+    assert world.move("player", "kitchen").ok
     return state, world
 
 
@@ -76,7 +76,7 @@ def test_fixed_move_is_refused_without_changing_world():
     state, world, result = _refusal(True)
     assert result.steps == ("Kristin tried to move the workstation. It is fixed in place and did not move.",)
     assert result.refused == ("workstation",)
-    assert world.parent("michelle_workstation") == "kitchen"
+    assert world.parent("friend_workstation") == "kitchen"
 
 
 def test_fixed_move_false_and_unanswered_do_not_add_steps():
@@ -132,7 +132,7 @@ def test_capture_fixed_refusal_skips_other_prerequisites():
     assert record["steps"][0] == step
     assert provider.prior_steps[0] == step
     assert requested == ["relocates_thing"]
-    assert world.parent("michelle_workstation") == "kitchen"
+    assert world.parent("friend_workstation") == "kitchen"
 
 
 def test_capture_default_does_not_ask_relocation():
@@ -218,7 +218,7 @@ def test_capture_real_scene_1a_fixed_refusal_precedes_other_questions(monkeypatc
     assert record["taking_steps"] == []
     assert record["boarding_steps"] == []
     assert record["seating_steps"] == []
-    assert world.parent("michelle_workstation") == "kitchen"
+    assert world.parent("friend_workstation") == "kitchen"
 
 
 def test_real_scene_1a_false_fixed_refusal_does_not_prepend_prompt(monkeypatch: pytest.MonkeyPatch):
@@ -239,7 +239,7 @@ def test_real_scene_1a_false_fixed_refusal_does_not_prepend_prompt(monkeypatch: 
 
 def _engine_1a(monkeypatch: pytest.MonkeyPatch, classifier, *, engine_refusal: bool):
     provider, _ = _real_scene_1a(monkeypatch)
-    assert provider._world().move("kristin", "kitchen").ok
+    assert provider._world().move("player", "kitchen").ok
     monkeypatch.setattr(CloudflareTurnProvider, "_request", lambda *_args: {"refers": [], "same_as": {}})
     capture = WorldCapture(provider, classifier, fixed_refusal=True, engine_refusal=engine_refusal)
     calls: list[str] = []
@@ -354,7 +354,7 @@ def test_unanswered_other_action_appends_clarification(monkeypatch: pytest.Monke
 
 def test_names_other_action_question_joins_refused_names(monkeypatch: pytest.MonkeyPatch):
     provider, _ = _real_scene_1a(monkeypatch)
-    assert provider._world().move("kristin", "kitchen").ok
+    assert provider._world().move("player", "kitchen").ok
     requested: list[tuple[str, dict, dict]] = []
 
     def ask(state, questions):

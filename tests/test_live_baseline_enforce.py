@@ -169,7 +169,7 @@ def test_enforce_records_each_verifier_attempt_and_turn_elapsed(
 
     def force_observation(self, command):
         result = original_before_turn(self, command)
-        self.provider.observation_request = ObservationRequest(command, "look", "michelle_drawer")
+        self.provider.observation_request = ObservationRequest(command, "look", "friend_drawer")
         return result
 
     monkeypatch.setattr(WorldCapture, "before_turn", force_observation)

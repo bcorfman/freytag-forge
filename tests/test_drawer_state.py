@@ -49,31 +49,31 @@ def test_drawer_starts_flush_and_opening_and_closing_still_work() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
 
-    assert world.axis_values("michelle_drawer") == {"open": "closed", "flush": "flush"}
-    assert world.is_openable("michelle_drawer")
-    assert world.set_axis("michelle_drawer", "open").ok
-    assert world.axis_values("michelle_drawer") == {"open": "open", "flush": "flush"}
-    assert world.set_axis("michelle_drawer", "closed").ok
-    assert world.axis_values("michelle_drawer") == {"open": "closed", "flush": "flush"}
+    assert world.axis_values("friend_drawer") == {"open": "closed", "flush": "flush"}
+    assert world.is_openable("friend_drawer")
+    assert world.set_axis("friend_drawer", "open").ok
+    assert world.axis_values("friend_drawer") == {"open": "open", "flush": "flush"}
+    assert world.set_axis("friend_drawer", "closed").ok
+    assert world.axis_values("friend_drawer") == {"open": "closed", "flush": "flush"}
 
 
 def test_gap_fact_sets_gapped_without_changing_open_state() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.set_axis("michelle_drawer", "open").ok
+    assert world.set_axis("friend_drawer", "open").ok
     _set_fact(state, GAP_FACT, True)
 
     assert apply_world_effects(PACKAGE, state.facts) == ()
-    assert world_for(PACKAGE, state.facts).axis_values("michelle_drawer") == {"open": "open", "flush": "gapped"}
+    assert world_for(PACKAGE, state.facts).axis_values("friend_drawer") == {"open": "open", "flush": "gapped"}
 
 
 def test_memory_card_stays_hidden_under_drawer_and_close_turn_sets_gap(monkeypatch) -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
     assert world.is_hidden("memory_card")
-    assert world.parent("memory_card") == "michelle_drawer"
+    assert world.parent("memory_card") == "friend_drawer"
     assert world.relation("memory_card") == "under"
-    assert world.set_axis("michelle_drawer", "open").ok
+    assert world.set_axis("friend_drawer", "open").ok
     _set_fact(state, "drawer_opened", True)
     _set_fact(state, "memory_card_recovered", False)
 
@@ -97,7 +97,7 @@ def test_memory_card_stays_hidden_under_drawer_and_close_turn_sets_gap(monkeypat
 
     assert result.selected_knowledge_ids == ("k_sl_1a_f_r3",)
     assert Fact(predicate=GAP_FACT, subject="story", value="true") in state.facts.asserted
-    assert world_for(PACKAGE, state.facts).axis_values("michelle_drawer") == {"open": "open", "flush": "gapped"}
+    assert world_for(PACKAGE, state.facts).axis_values("friend_drawer") == {"open": "open", "flush": "gapped"}
     assert world_for(PACKAGE, state.facts).is_hidden("memory_card")
     assert world_for(PACKAGE, state.facts).relation("memory_card") == "under"
 
@@ -121,5 +121,5 @@ def test_draft_request_shows_drawer_state_before_and_after_gap_fact() -> None:
 
 
 def test_gap_fact_is_in_the_real_world_effect_index() -> None:
-    assert PACKAGE.world.fact_effects[GAP_FACT][0].set_axis == "michelle_drawer"
+    assert PACKAGE.world.fact_effects[GAP_FACT][0].set_axis == "friend_drawer"
     assert PACKAGE.world.fact_effects[GAP_FACT][0].value == "gapped"

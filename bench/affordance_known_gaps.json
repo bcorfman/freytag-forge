@@ -2,85 +2,85 @@
   {
     "check": 2,
     "scene_id": "1A",
-    "gate": "t_1a_1b:michelle_lead_actionable",
+    "gate": "t_1a_1b:friend_lead_actionable",
     "subject": "copied_janus_files"
   },
   {
     "check": 3,
     "scene_id": "1A",
-    "gate": "t_1a_1b:michelle_lead_actionable",
+    "gate": "t_1a_1b:friend_lead_actionable",
     "subject": "copied_janus_files"
   },
   {
     "check": 2,
-    "scene_id": "1A",
-    "gate": "t_1a_1b:patrol_return_pressure",
-    "subject": "copied_janus_files"
-  },
-  {
-    "check": 3,
     "scene_id": "1A",
     "gate": "t_1a_1b:patrol_return_pressure",
     "subject": "copied_janus_files"
   },
   {
+    "check": 3,
+    "scene_id": "1A",
+    "gate": "t_1a_1b:patrol_return_pressure",
+    "subject": "copied_janus_files"
+  },
+  {
     "check": 2,
     "scene_id": "2B",
-    "gate": "t_2b_2c:michelle_reply_received",
-    "subject": "mcgehee_home"
+    "gate": "t_2b_2c:friend_reply_received",
+    "subject": "friend_home"
   },
   {
     "check": 3,
     "scene_id": "2B",
-    "gate": "t_2b_2c:michelle_reply_received",
-    "subject": "mcgehee_home"
+    "gate": "t_2b_2c:friend_reply_received",
+    "subject": "friend_home"
   },
   {
     "check": 2,
     "scene_id": "2B",
-    "gate": "t_2b_2c:michelle_reply_received",
+    "gate": "t_2b_2c:friend_reply_received",
     "subject": "memory_card"
   },
   {
     "check": 3,
     "scene_id": "2B",
-    "gate": "t_2b_2c:michelle_reply_received",
+    "gate": "t_2b_2c:friend_reply_received",
     "subject": "memory_card"
   },
   {
     "check": 2,
     "scene_id": "2B",
-    "gate": "t_2b_2c:michelle_reply_received",
-    "subject": "michelle_phone"
+    "gate": "t_2b_2c:friend_reply_received",
+    "subject": "friend_phone"
   },
   {
     "check": 3,
     "scene_id": "2B",
-    "gate": "t_2b_2c:michelle_reply_received",
-    "subject": "michelle_phone"
+    "gate": "t_2b_2c:friend_reply_received",
+    "subject": "friend_phone"
   },
   {
     "check": 2,
     "scene_id": "2B",
-    "gate": "t_2b_2c:michelle_reply_received",
+    "gate": "t_2b_2c:friend_reply_received",
     "subject": "kitchen"
   },
   {
     "check": 3,
     "scene_id": "2B",
-    "gate": "t_2b_2c:michelle_reply_received",
+    "gate": "t_2b_2c:friend_reply_received",
     "subject": "kitchen"
   },
   {
     "check": 2,
     "scene_id": "2C",
     "gate": "t_2c_3a:combined_broadcast_rescue_plan_known",
-    "subject": "rebecca_desk"
+    "subject": "executive_desk"
   },
   {
     "check": 3,
     "scene_id": "2C",
     "gate": "t_2c_3a:combined_broadcast_rescue_plan_known",
-    "subject": "rebecca_desk"
+    "subject": "executive_desk"
   }
 ]

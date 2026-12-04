@@ -16,7 +16,7 @@ def fake_worker_url(monkeypatch: pytest.MonkeyPatch) -> None:
 def _provider():
     state = _state_at("outside_house", already_aboard=True)
     provider = build_capture_provider(state)
-    provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "kristin_truck")
+    provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "player_truck")
     return state, provider
 
 

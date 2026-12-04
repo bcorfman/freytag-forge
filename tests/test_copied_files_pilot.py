@@ -117,7 +117,7 @@ def _resolver(scene_id: str) -> ItemFactsProvider:
 
 
 def test_copied_files_are_placed_under_kristin_in_2c() -> None:
-    assert world_for(PACKAGE, _state("2C").facts).parent("copied_janus_files") == "kristin"
+    assert world_for(PACKAGE, _state("2C").facts).parent("copied_janus_files") == "player"
 
 
 def test_scoped_aliases_resolve_only_in_2c() -> None:

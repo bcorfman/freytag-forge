@@ -1,12 +1,12 @@
 schema: 1
 places:
-  mcgehee_home:
+  friend_home:
     name: Michelle's house
     aliases: [Michelle's home, the house, inside, indoors, the living room, the front room, the hallway]
   kitchen:
     name: Michelle's kitchen
     aliases: [kitchen, the kitchen]
-    parent: mcgehee_home
+    parent: friend_home
   outside_house:
     name: outside the house
     aliases: [outside, the yard, the driveway, the street, the curb, the front of the house]
@@ -27,36 +27,36 @@ places:
   executive_office:
     name: executive office
     parent: regional_facility
-    owner: rebecca
+    owner: executive
 characters:
-  kristin:
+  player:
     name: Kristin Schweitzer
     aliases: [Kristin, Kristin Schweitzer]
     narrator_bio: A 47-year-old former assessment lead for the U.S. Army with a background in Army intelligence, infrastructure, and operations who is practical, persistent, and reluctant to trust conspiracy theories.
-  michelle:
+  friend:
     name: Dr. Michelle McGehee
     aliases: [Michelle, Dr. McGehee, Michelle McGehee, Shelly]
     narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is Kristin's closest friend; Kristin alone calls her "Shelly", while everyone else addresses her as Dr. McGehee.
-  brandon:
+  theorist:
     name: Brandon Corfman
     aliases: [Brandon, Brandon Corfman]
     unnamed_label: the man watching Kristin
-    named_by: brandon_identified
+    named_by: theorist_identified
     axes: [{conscious: [awake], unconscious: [knocked out]}]
     unavailable: unconscious
     narrator_bio: A 54-year-old former software developer who now lives as an isolated conspiracy researcher estranged from his family. His warnings about a shadow emergency program were widely dismissed before the disappearances. He helps Kristin, though he is guarded about his own past.
-  rebecca:
+  executive:
     name: Rebecca Jenkins
     aliases: [Rebecca]
     narrator_bio: Charles's 56-year-old wife and the chief executive of a biotechnology and defense contractor. She is exacting and technically capable.
-  charles:
+  antagonist:
     name: Charles Jenkins
     narrator_bio: A 58-year-old former senior government official with a forceful, disciplined manner and experience directing complex operations. He is Rebecca Jenkins's husband.
   patrol_officer:
     name: Officer Reyes
     aliases: [federal patrol officer, patrol officer, the officer, Reyes]
     narrator_bio: A young, polite federal patrol officer who works from a printed list and does not like what the list asks of him.
-  walt_pruitt:
+  neighbor:
     name: Walt Pruitt
     aliases: [Walt, Mr. Pruitt, the neighbor]
     narrator_bio: A retired bus driver in his seventies whose wife is one of the missing. He is tired, careful with his words, and unsure what he saw.
@@ -68,17 +68,17 @@ items:
   memory_card:
     name: Michelle's memory card
     aliases: [memory card]
-    fallback_ids: [michelle_phone]
+    fallback_ids: [friend_phone]
     hidden: true
-  michelle_phone:
+  friend_phone:
     name: Michelle's phone
-  kristin_laptop:
+  player_laptop:
     name: Kristin's laptop
     axes: [{closed: [shut], open: []}]
     use_seated: true
     take_text: Kristin picked up her laptop.
     notice_text: Kristin's laptop sat on the passenger seat.
-  michelle_drawer:
+  friend_drawer:
     name: drawer
     fixed: true
     kind: container
@@ -93,15 +93,15 @@ items:
     kind: opening
     scoped_aliases: [front gate, gate]
     fixed: true
-  kristin_truck:
+  player_truck:
     name: Kristin's truck
     kind: vehicle
-    owner: kristin
+    owner: player
   truck_driver_seat:
     name: driver's seat
     kind: seat
     fixed: true
-    seat_for: kristin_truck
+    seat_for: player_truck
     enter_text: Kristin sat down in the driver's seat.
     leave_text: Kristin got out of the truck.
   truck_passenger_seat:
@@ -109,25 +109,25 @@ items:
     kind: seat
     fixed: true
     contents_complete: true
-  michelle_workstation:
+  friend_workstation:
     name: workstation
     kind: desk
-    owner: michelle
+    owner: friend
   workstation_chair:
     name: workstation chair
     scoped_aliases: [chair]
     kind: seat
     axes: [{overturned: [], upright: [standing]}]
     enter_pole: upright
-    seat_for: michelle_workstation
+    seat_for: friend_workstation
     right_text: Kristin set the workstation chair upright.
     enter_text: Kristin sat down in the workstation chair.
     leave_text: Kristin stood up from the workstation chair.
-  michelle_tea_mug:
+  friend_tea_mug:
     name: mug of tea
     aliases: [tea mug]
     scoped_aliases: [mug, tea]
-  michelle_reading_glasses:
+  friend_reading_glasses:
     name: reading glasses
     scoped_aliases: [glasses]
   manuscript_pages:
@@ -159,7 +159,7 @@ items:
   copied_janus_files:
     name: copied JANUS files
     disclosure: public
-    owner: kristin
+    owner: player
     scoped_aliases: [copied files, JANUS files, JANUS evidence]
   broadcast_uplink:
     name: broadcast uplink
@@ -189,7 +189,7 @@ kinds:
   seat: {is: [furniture, supporter], fixed: false, enterable: true}
 props: {}
 connections: {}
-protected_knowledge: [janus_selection_system, brandon_history, janus_phase_two]
+protected_knowledge: [janus_selection_system, theorist_history, janus_phase_two]
 disclosure_guards:
   memory_card_word_guard: {terms: [card], unlock_fact: memory_card_recovered}
 unplaced_facts: {}

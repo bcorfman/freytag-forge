@@ -94,8 +94,8 @@ def test_recovered_capture_state_uses_on_assert_world_effects() -> None:
         fact.predicate == "world_effects_applied" and fact.object == "bench_clues_recovered"
         for fact in state.facts.asserted
     )
-    for item_id in ("transit_card", "number_sequence", "michelle_photograph"):
-        assert world.parent(item_id) == "kristin"
+    for item_id in ("transit_card", "number_sequence", "friend_photograph"):
+        assert world.parent(item_id) == "player"
         assert not world.is_hidden(item_id)
 
 

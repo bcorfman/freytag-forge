@@ -37,13 +37,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -67,13 +67,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -97,13 +97,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -127,13 +127,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -157,13 +157,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -187,13 +187,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -217,13 +217,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -247,13 +247,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -277,13 +277,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -307,13 +307,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -337,13 +337,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -367,13 +367,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -397,13 +397,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -427,13 +427,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -457,13 +457,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -487,13 +487,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -517,13 +517,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -547,13 +547,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -577,13 +577,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -604,13 +604,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -631,13 +631,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -658,13 +658,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -685,13 +685,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -712,13 +712,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -739,13 +739,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -766,13 +766,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -793,13 +793,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -820,13 +820,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -847,13 +847,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -874,13 +874,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -901,13 +901,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -928,13 +928,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -955,13 +955,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -982,13 +982,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -1009,13 +1009,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -1036,13 +1036,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -1063,13 +1063,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -1090,13 +1090,13 @@
         "focus_open_state_after": null,
         "focus_open_state_committed": null,
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }
@@ -1117,13 +1117,13 @@
         "focus_open_state_after": "closed",
         "focus_open_state_committed": "closed",
         "before": {
-          "kristin": "mcgehee_home",
-          "kristin_laptop": "truck_passenger_seat",
-          "memory_card": "michelle_drawer",
-          "michelle_drawer": "michelle_workstation",
-          "kristin_truck": "outside_house",
-          "truck_driver_seat": "kristin_truck",
-          "truck_passenger_seat": "kristin_truck",
+          "player": "friend_home",
+          "player_laptop": "truck_passenger_seat",
+          "memory_card": "friend_drawer",
+          "friend_drawer": "friend_workstation",
+          "player_truck": "outside_house",
+          "truck_driver_seat": "player_truck",
+          "truck_passenger_seat": "player_truck",
           "patrol_officer": null
         }
       }

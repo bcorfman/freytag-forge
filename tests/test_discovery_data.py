@@ -17,7 +17,7 @@ def _state(*, warning: bool = False, patrol: bool = False, card: bool = False) -
     state = RuntimeState.bootstrap(PACKAGE)
     state.active_event_ids.update({"SL-1A-H", "SL-1A-C", "SL-1A-D"})
     facts = (
-        ("michelle_warning_known", warning),
+        ("friend_warning_known", warning),
         ("patrol_in_house", patrol),
         ("memory_card_recovered", card),
     )

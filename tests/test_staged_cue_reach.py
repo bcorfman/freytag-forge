@@ -124,6 +124,6 @@ def test_continuity_cue_is_hidden_in_the_truck_but_available_in_the_house() -> N
     assert state.staged_cue_fact_id == delivery.fact_id
     assert delivery.fact_id not in state.delivered_cue_ids
 
-    assert world_for(package, state.facts).move("kristin", "mcgehee_home").ok
+    assert world_for(package, state.facts).move("player", "friend_home").ok
     proposal = TurnProposal(segments=(NarrationSegment(kind="narration", text="The house is quiet."),))
     assert delivery.cue_text in provider._compose_staged_cue(proposal).narration

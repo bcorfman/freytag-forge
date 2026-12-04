@@ -94,7 +94,7 @@ def test_refusal_clause_survives_save_load_before_follow_up() -> None:
 
 def test_refusal_clause_is_composed_when_a_saved_turn_resumes(monkeypatch: pytest.MonkeyPatch) -> None:
     engine, _capture, _state = _engine({"drawer": {"place": "Kristin's truck"}})
-    monkeypatch.setattr(engine.validator, "validate", lambda *_args: ("brandon",))
+    monkeypatch.setattr(engine.validator, "validate", lambda *_args: ("theorist",))
 
     blocked = engine.turn("Move the drawer to the truck.")
     assert blocked.game_break is not None

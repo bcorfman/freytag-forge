@@ -20,7 +20,7 @@ class _CaptureProvider:
         return self.values.get("unplaced", [{"name": "Kristin", "place": "nowhere"}])
 
     def last_item_facts_refused(self):
-        return self.values.get("refused", [{"name": "Kristin", "id": "kristin"}])
+        return self.values.get("refused", [{"name": "Kristin", "id": "player"}])
 
 
 class _ProviderWithoutCaptureAccessors:

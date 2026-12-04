@@ -40,7 +40,7 @@ def _package(tmp_path: Path, *, alternate: bool = False, with_knowledge: bool = 
         {"deep_statement_known": True},
     )
     patch_source(source, "scenes/1A.yaml", "bridge[bridge_1a_actionable_lead].when", ["deep_statement_known"])
-    patch_source(source, "scenes/1A.yaml", "beats[kristin_steadies_1a].sets", {"deep_statement_known": True})
+    patch_source(source, "scenes/1A.yaml", "beats[player_steadies_1a].sets", {"deep_statement_known": True})
 
     if not with_knowledge:
         scene["facts"]["continuity_initiative_known"]["delivery"] = scene["facts"]["deep_statement_known"].pop(

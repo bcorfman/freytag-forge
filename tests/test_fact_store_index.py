@@ -17,12 +17,12 @@ def fact(predicate: str, subject: str = "story", value: str = "true") -> Fact:
 
 def test_index_tracks_assert_retract_and_direct_replacement() -> None:
     first = fact("lead_known")
-    second = fact("lead_known", "rebecca")
+    second = fact("lead_known", "executive")
     store = FactStore(asserted={first})
 
     assert store.matching("lead_known") == (first,)
     store.assert_fact(second)
-    assert store.matching("lead_known", "rebecca") == (second,)
+    assert store.matching("lead_known", "executive") == (second,)
 
     store.retract_fact(first)
     assert store.matching("lead_known") == (second,)
@@ -36,19 +36,19 @@ def test_index_tracks_assert_retract_and_direct_replacement() -> None:
 
 def test_matching_cache_updates_for_all_and_subject_queries() -> None:
     first = fact("lead_known")
-    second = fact("lead_known", "rebecca")
+    second = fact("lead_known", "executive")
     store = FactStore(asserted={first})
 
     assert store.matching("lead_known") == (first,)
-    assert store.matching("lead_known", "rebecca") == ()
+    assert store.matching("lead_known", "executive") == ()
 
     store.asserted.add(second)
     assert store.matching("lead_known") == (second, first)
-    assert store.matching("lead_known", "rebecca") == (second,)
+    assert store.matching("lead_known", "executive") == (second,)
 
     store.asserted.discard(second)
     assert store.matching("lead_known") == (first,)
-    assert store.matching("lead_known", "rebecca") == ()
+    assert store.matching("lead_known", "executive") == ()
 
 
 def test_deepcopy_shares_facts_but_changes_independently() -> None:
@@ -146,14 +146,14 @@ def test_non_boolean_fact_values_are_not_retracted() -> None:
 
 def test_boolean_facts_for_different_subjects_do_not_replace_each_other() -> None:
     story_fact = fact("patrol_in_house", "story", "true")
-    rebecca_false = fact("patrol_in_house", "rebecca", "false")
-    rebecca_true = fact("patrol_in_house", "rebecca", "true")
+    rebecca_false = fact("patrol_in_house", "executive", "false")
+    rebecca_true = fact("patrol_in_house", "executive", "true")
     store = FactStore(asserted={story_fact, rebecca_false})
 
     store.assert_fact(rebecca_true)
 
     assert store.matching("patrol_in_house", "story") == (story_fact,)
-    assert store.matching("patrol_in_house", "rebecca") == (rebecca_true,)
+    assert store.matching("patrol_in_house", "executive") == (rebecca_true,)
 
 
 def test_clone_and_model_copy_keep_boolean_replacement_indexes_working() -> None:

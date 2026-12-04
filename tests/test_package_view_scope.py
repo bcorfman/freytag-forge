@@ -17,7 +17,7 @@ from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, 
 ROOT = Path(__file__).parents[1]
 PACKAGE_ROOT = ROOT / "data/stories/continuity-initiative"
 PACKAGE = load_story_package(PACKAGE_ROOT)
-EXPECTED_SCHEMA_HASH = "8e76e4d7b6071bc940d74b5f4b746311ee38fb6a58d137c0de4d85008ccced88"
+EXPECTED_SCHEMA_HASH = "8aebee34efafaf2aac0b78adc0c787b4d718531e33883d69b72f94e37610284e"
 
 
 def _schema_hash(package, schema_data=None) -> str:
@@ -68,28 +68,28 @@ def test_item_view_is_passed_through_to_worldkeeper(tmp_path):
     patch_source(
         root,
         "source/catalog.yaml",
-        "items.kristin_truck.view",
-        [{"from": "outside_house", "blocked_by": {"axis": "kristin_laptop", "pole": "open"}}],
+        "items.player_truck.view",
+        [{"from": "outside_house", "blocked_by": {"axis": "player_laptop", "pole": "open"}}],
     )
 
     package = load_compiled_copy(root)
     state = RuntimeState.bootstrap(package)
     loaded_world = world_for(package, state.facts)
-    assert loaded_world.move("kristin", "outside_house").ok
-    assert loaded_world.move("kristin_laptop", "kristin_truck").ok
+    assert loaded_world.move("player", "outside_house").ok
+    assert loaded_world.move("player_laptop", "player_truck").ok
 
     shipped_state = RuntimeState.bootstrap(PACKAGE)
     shipped_world = world_for(PACKAGE, shipped_state.facts)
-    assert shipped_world.move("kristin", "outside_house").ok
-    assert shipped_world.move("kristin_laptop", "kristin_truck").ok
+    assert shipped_world.move("player", "outside_house").ok
+    assert shipped_world.move("player_laptop", "player_truck").ok
 
-    assert loaded_world.sees("kristin", "kristin_laptop") is True
-    assert shipped_world.sees("kristin", "kristin_laptop") is False
+    assert loaded_world.sees("player", "player_laptop") is True
+    assert shipped_world.sees("player", "player_laptop") is False
 
 
 def test_contents_complete_is_passed_through_to_worldkeeper(tmp_path):
     root = _copy_package(tmp_path)
-    patch_source(root, "source/catalog.yaml", "items.michelle_drawer.contents_complete", True)
+    patch_source(root, "source/catalog.yaml", "items.friend_drawer.contents_complete", True)
 
     package = load_compiled_copy(root)
     state = RuntimeState.bootstrap(package)
@@ -97,8 +97,8 @@ def test_contents_complete_is_passed_through_to_worldkeeper(tmp_path):
     shipped_state = RuntimeState.bootstrap(PACKAGE)
     shipped_world = world_for(PACKAGE, shipped_state.facts)
 
-    assert loaded_world.contents_complete("michelle_drawer") is True
-    assert shipped_world.contents_complete("michelle_drawer") is False
+    assert loaded_world.contents_complete("friend_drawer") is True
+    assert shipped_world.contents_complete("friend_drawer") is False
 
 
 @pytest.mark.parametrize(
@@ -106,14 +106,14 @@ def test_contents_complete_is_passed_through_to_worldkeeper(tmp_path):
     [
         ("from", "unknown_entity"),
         ("blocked_by", {"axis": "unknown_axis", "pole": "open"}),
-        ("blocked_by", {"axis": "kristin_laptop", "pole": "unknown_pole"}),
+        ("blocked_by", {"axis": "player_laptop", "pole": "unknown_pole"}),
     ],
 )
 def test_invalid_item_view_declarations_are_story_package_errors(tmp_path, field, value):
     root = _copy_package(tmp_path)
     view = {"from": "outside_house"}
     view[field] = value
-    patch_source(root, "source/catalog.yaml", "items.kristin_truck.view", [view])
+    patch_source(root, "source/catalog.yaml", "items.player_truck.view", [view])
 
     with pytest.raises((StoryPackageError, SourceError)):
         load_compiled_copy(root)
@@ -122,7 +122,7 @@ def test_invalid_item_view_declarations_are_story_package_errors(tmp_path, field
 @pytest.mark.parametrize("value", ([True], "yes", 1))
 def test_non_boolean_contents_complete_is_story_package_error(tmp_path, value):
     root = _copy_package(tmp_path)
-    patch_source(root, "source/catalog.yaml", "items.michelle_drawer.contents_complete", value)
+    patch_source(root, "source/catalog.yaml", "items.friend_drawer.contents_complete", value)
 
     with pytest.raises((StoryPackageError, SourceError)):
         load_compiled_copy(root)

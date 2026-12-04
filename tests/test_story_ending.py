@@ -78,15 +78,15 @@ def test_ending_variants_append_in_order_only_when_all_required_facts_are_true()
         variants=(
             EndingVariant(requires=("evacuation_complete",), text="First aftermath."),
             EndingVariant(
-                requires=("evacuation_complete", "charles_at_large"),
+                requires=("evacuation_complete", "antagonist_at_large"),
                 text="Second aftermath.",
             ),
-            EndingVariant(requires=("charles_at_large",), text="Third aftermath."),
+            EndingVariant(requires=("antagonist_at_large",), text="Third aftermath."),
         )
     )
     state = state_for(package)
     state.facts.assert_fact(Fact(predicate="evacuation_complete", subject="story", value="true"))
-    state.facts.assert_fact(Fact(predicate="charles_at_large", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="antagonist_at_large", subject="story", value="true"))
     result = RuntimeEngine(state, lambda _: {"segments": [{"kind": "narration", "text": "Ready."}]}).turn("Wait.")
 
     assert [segment.text for segment in result.segments[-5:]] == [
@@ -97,7 +97,9 @@ def test_ending_variants_append_in_order_only_when_all_required_facts_are_true()
         "Third aftermath.",
     ]
 
-    absent_state = state_for(ending_package(variants=(EndingVariant(requires=("charles_at_large",), text="Absent."),)))
+    absent_state = state_for(
+        ending_package(variants=(EndingVariant(requires=("antagonist_at_large",), text="Absent."),))
+    )
     absent_state.facts.assert_fact(Fact(predicate="evacuation_complete", subject="story", value="true"))
     absent_result = RuntimeEngine(absent_state, lambda _: {"segments": [{"kind": "narration", "text": "Ready."}]}).turn(
         "Wait."

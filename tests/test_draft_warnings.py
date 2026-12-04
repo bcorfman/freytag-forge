@@ -19,7 +19,7 @@ ROOT = Path(__file__).parents[1]
 
 def _state() -> RuntimeState:
     state = RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
-    assert world_for(state.package, state.facts).move("michelle", "kitchen", by="kristin").ok
+    assert world_for(state.package, state.facts).move("friend", "kitchen", by="player").ok
     return state
 
 
@@ -36,7 +36,7 @@ def _state_without_warning() -> RuntimeState:
         update={"pacing": pacing, "world": package.world.model_copy(update={"protected_entities": ()})}
     )
     state = RuntimeState.bootstrap(package)
-    assert world_for(state.package, state.facts).move("michelle", "kitchen", by="kristin").ok
+    assert world_for(state.package, state.facts).move("friend", "kitchen", by="player").ok
     return state
 
 
@@ -95,7 +95,7 @@ def test_a_warning_waits_and_survives_save_and_load(tmp_path) -> None:
     result = run_draft_line(state, "Knock out Michelle.", _model(), repair_used=True)
     assert result.records[0].stop == "warning"
     assert state.pending_draft is not None
-    assert world_for(state.package, state.facts).status("michelle") is None
+    assert world_for(state.package, state.facts).status("friend") is None
     store = RuntimeStateSqliteStore(tmp_path / "warning.sqlite")
     store.save("warning", state)
     loaded = store.load("warning", state.package)
@@ -109,7 +109,7 @@ def test_continue_adopts_the_saved_candidate() -> None:
     run_draft_line(state, "Knock out Michelle.", _model(), repair_used=True)
     result = resolve_draft_warning(state, "continue")
     assert state.pending_draft is None
-    assert world_for(state.package, state.facts).status("michelle") == "incapacitated"
+    assert world_for(state.package, state.facts).status("friend") == "incapacitated"
     assert result.records[0].outcome == "committed"
     assert result.records[0].warning.choice == "continue"
 

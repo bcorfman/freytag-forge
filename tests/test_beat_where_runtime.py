@@ -59,7 +59,7 @@ def test_where_beat_waits_and_fires_once() -> None:
     )
 
     assert first.records[0].stop is None
-    assert world_for(state.package, state.facts).area("kristin") == "outside_house"
+    assert world_for(state.package, state.facts).area("player") == "outside_house"
     assert "where_pressure" not in state.fired_event_ids
     assert EFFECT not in state.facts.asserted
     assert state.last_turn_delivery.complication_text is None
@@ -81,7 +81,7 @@ def test_where_beat_is_judged_after_the_move() -> None:
         changes=({"op": "move", "thing": "Kristin", "to": "outside the house", "by": "Kristin"},),
     )
 
-    assert result.records[0].changes[0].thing == "kristin"
+    assert result.records[0].changes[0].thing == "player"
     assert "where_pressure" not in state.fired_event_ids
     assert EFFECT not in state.facts.asserted
     assert state.last_turn_delivery.complication_text is None
@@ -117,7 +117,7 @@ def test_where_beat_shows_elsewhere() -> None:
         )
     )
     state = RuntimeState.bootstrap(package)
-    assert world_for(package, state.facts).move("kristin", "outside_house").ok
+    assert world_for(package, state.facts).move("player", "outside_house").ok
 
     RuntimeEngine(state, lambda _command: {"segments": [{"kind": "narration", "text": "The yard is quiet."}]}).turn(
         "Search the yard."
@@ -129,7 +129,7 @@ def test_where_beat_shows_elsewhere() -> None:
 
 
 def test_where_beat_counts_a_sub_area_as_inside() -> None:
-    package = _package(where="mcgehee_home")
+    package = _package(where="friend_home")
     state = RuntimeState.bootstrap(package)
 
     RuntimeEngine(state, lambda _command: {"segments": [{"kind": "narration", "text": "The kitchen is warm."}]}).turn(
@@ -199,7 +199,7 @@ def test_narrated_move_out_of_where_makes_a_beat_wait(monkeypatch) -> None:
     )
     proposal = RuntimeEngine(state, narrator, capture=capture).turn("Walk outside.")
 
-    assert world_for(state.package, state.facts).area("kristin") == "outside_house"
+    assert world_for(state.package, state.facts).area("player") == "outside_house"
     assert "where_pressure" not in state.fired_event_ids
     assert EFFECT not in state.facts.asserted
     assert all(segment.text != "The kitchen pressure arrives." for segment in proposal.segments)

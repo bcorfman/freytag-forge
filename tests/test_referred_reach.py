@@ -49,7 +49,7 @@ def _synthetic_package() -> StoryPackage:
             },
             character_placements={
                 "hero": CharacterPlacement(parent="room_a"),
-                "michelle": CharacterPlacement(parent="room_a"),
+                "friend": CharacterPlacement(parent="room_a"),
             },
         ),
         prose="A room.",
@@ -77,7 +77,7 @@ def _synthetic_package() -> StoryPackage:
         story_id="synthetic",
         protagonist_id="hero",
         locations=(Location(id="room_a", name="Room A"), Location(id="room_b", name="Room B")),
-        npcs=(Npc(id="hero", name="Ari"), Npc(id="michelle", name="Michelle", axes=[{"awake": [], "unconscious": []}])),
+        npcs=(Npc(id="hero", name="Ari"), Npc(id="friend", name="Michelle", axes=[{"awake": [], "unconscious": []}])),
         items=(
             Item(id="lamp", name="lamp"),
             Item(id="stone_statue", name="stone statue"),
@@ -112,7 +112,7 @@ def _synthetic_package() -> StoryPackage:
         protagonist_id="hero",
         characters=(
             Character(id="hero", name="Ari", bio="A traveler."),
-            Character(id="michelle", name="Michelle", bio="A medic."),
+            Character(id="friend", name="Michelle", bio="A medic."),
         ),
         scenes=(scene,),
         world=world,
@@ -206,7 +206,7 @@ def test_narration_things_lists_present_npc_with_ordinary_state(monkeypatch):
 
 
 def test_command_named_npc_uses_command_state_form_once(monkeypatch):
-    provider = _provider(monkeypatch, referred="michelle", command="Ask Michelle about the cake.")
+    provider = _provider(monkeypatch, referred="friend", command="Ask Michelle about the cake.")
 
     things = provider._things_block(narration=True)
 

@@ -40,7 +40,7 @@ def test_world_structure_records_every_entity_and_all_mutable_world_fields() -> 
     first_digest = module._state_digest(state)
     first = module._world_structure(state)
     world.place("transit_card", "park_bench")
-    world.set_axis("michelle_drawer", "open")
+    world.set_axis("friend_drawer", "open")
     state.facts.assert_fact(Fact(predicate="wk_hidden", subject="number_sequence", value="true"))
     created = world.create("borrowed lantern", parent="park_bench")
     assert created.ok
@@ -54,7 +54,7 @@ def test_world_structure_records_every_entity_and_all_mutable_world_fields() -> 
     assert places_after == places_before
     assert first_digest != second_digest
     assert after["number_sequence"]["hidden"] is True
-    assert after["michelle_drawer"]["axes"] != first["michelle_drawer"]["axes"]
+    assert after["friend_drawer"]["axes"] != first["friend_drawer"]["axes"]
     assert created.id in after
 
 
@@ -235,7 +235,7 @@ def test_real_call_cap_inside_preview_records_logical_request_without_http_call(
 
     def force_observation(self, command):
         result = original_before_turn(self, command)
-        self.provider.observation_request = ObservationRequest(command, "look", "michelle_drawer")
+        self.provider.observation_request = ObservationRequest(command, "look", "friend_drawer")
         return result
 
     monkeypatch.setattr(WorldCapture, "before_turn", force_observation)

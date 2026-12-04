@@ -73,7 +73,7 @@ def test_declared_costs_distinguish_unset_and_unread(tmp_path: Path) -> None:
     def seed(data: dict) -> None:
         _outcome(data, "committed_to_transmit")["costs"] = [
             "evidence_ready_to_transmit",
-            "rebecca_offer_active",
+            "executive_offer_active",
         ]
 
     _edit_source(package_root, "scenes/2C.yaml", seed)
@@ -92,20 +92,20 @@ def test_declared_costs_distinguish_unset_and_unread(tmp_path: Path) -> None:
     report = render_branch_report(package_root, _incident(package).id)
     assert "declares cost `evidence_ready_to_transmit`" in report
     assert "but the realization does not set it" in report
-    assert "declares cost `rebecca_offer_active`" in report
+    assert "declares cost `executive_offer_active`" in report
     assert "but nothing later reads it, so the cost has no effect" in report
 
     def clean(data: dict) -> None:
-        _outcome(data, "committed_to_transmit")["costs"] = ["rebecca_offer_active"]
+        _outcome(data, "committed_to_transmit")["costs"] = ["executive_offer_active"]
 
     _edit_source(package_root, "scenes/2C.yaml", clean)
-    clean_report = render_branch_report(package_root, "i_2c_rebecca_corridor")
+    clean_report = render_branch_report(package_root, "i_2c_executive_corridor")
     assert "declares cost `evidence_ready_to_transmit`" not in clean_report
 
 
 def test_entry_variant_applies_only_to_branch_that_sets_advantage(tmp_path: Path) -> None:
     package_root = _copy_package(tmp_path)
-    report = render_branch_report(package_root, "i_2c_rebecca_corridor")
+    report = render_branch_report(package_root, "i_2c_executive_corridor")
     rescue = report.split("## Branch `committed_to_rescue`", 1)[1].split("## Branch", 1)[0]
     transmit = report.split("## Branch `committed_to_transmit`", 1)[1].split("## Branch", 1)[0]
     rescue_applicable = rescue.split("Entry variants that apply", 1)[1].split("Entry variants that do not", 1)[0]
@@ -114,19 +114,19 @@ def test_entry_variant_applies_only_to_branch_that_sets_advantage(tmp_path: Path
     assert "requires ('committed_to_rescue',)" not in transmit_applicable
 
     _remove_entry_variants(package_root)
-    clean_report = render_branch_report(package_root, "i_2c_rebecca_corridor")
+    clean_report = render_branch_report(package_root, "i_2c_executive_corridor")
     assert "requires ('committed_to_rescue',)" not in clean_report
 
 
 def test_target_placement_reports_loss_of_custody_and_clean_variant(tmp_path: Path) -> None:
     package_root = _copy_package(tmp_path)
     _move_target_item(package_root, "detention_level")
-    report = render_branch_report(package_root, "i_2c_rebecca_corridor")
+    report = render_branch_report(package_root, "i_2c_executive_corridor")
     assert "Result: Item `copied_janus_files` loses custody" in report
     assert "purge_chamber" in report and "detention_level" in report
 
-    _move_target_item(package_root, "kristin")
-    clean_report = render_branch_report(package_root, "i_2c_rebecca_corridor")
+    _move_target_item(package_root, "player")
+    clean_report = render_branch_report(package_root, "i_2c_executive_corridor")
     assert "Item `copied_janus_files` loses custody" not in clean_report
 
 
@@ -146,7 +146,7 @@ def test_handoff_bridge_text_is_once_per_branch_and_uses_plain_read_wording() ->
 def test_handoff_separates_scene_setup_from_carried_state(tmp_path: Path) -> None:
     package_root = _copy_package(tmp_path)
     _move_target_item(package_root, "detention_level")
-    report = render_branch_report(package_root, "i_2c_rebecca_corridor")
+    report = render_branch_report(package_root, "i_2c_executive_corridor")
     handoff = report.split("### Handoff analysis", 1)[1].split("### Evidence for judgment", 1)[0]
     assert "\n\n- Handoff from `2C` to `3A`:" in handoff
     assert "\n- Carried over from the branch:\n  - " in handoff
@@ -159,12 +159,12 @@ def test_handoff_separates_scene_setup_from_carried_state(tmp_path: Path) -> Non
 
 
 def test_exit_transition_consumes_branch_fact() -> None:
-    report = render_branch_report(ROOT, "i_2c_rebecca_corridor")
+    report = render_branch_report(ROOT, "i_2c_executive_corridor")
     assert "read by: transition t_2c_3a requires it (scene 2C)" in report
 
 
 def test_real_incident_no_trace_line_names_only_later_scene_branches() -> None:
-    report = render_branch_report(ROOT, "i_2c_rebecca_corridor")
+    report = render_branch_report(ROOT, "i_2c_executive_corridor")
     line = next(line for line in report.splitlines() if line.startswith("Branches that leave no trace"))
     assert line == "Branches that leave no trace in any later scene: `SL-2C-E`, `purge_window_2c`."
     assert "`committed_to_rescue`" not in line
@@ -176,7 +176,7 @@ def test_exit_transition_only_reader_does_not_leave_later_trace(tmp_path: Path) 
 
     _edit_source(package_root, "scenes/2C.yaml", lambda data: data["exit"].update(when_all=["committed_to_transmit"]))
     _remove_entry_variants(package_root)
-    report = render_branch_report(package_root, "i_2c_rebecca_corridor")
+    report = render_branch_report(package_root, "i_2c_executive_corridor")
     line = next(line for line in report.splitlines() if line.startswith("Branches that leave no trace"))
     assert "`committed_to_transmit`" in line
 
@@ -190,7 +190,7 @@ def test_next_scene_reader_removes_branch_from_no_trace_line(tmp_path: Path) -> 
         ]
 
     _edit_source(package_root, "scenes/3A.yaml", seed)
-    report = render_branch_report(package_root, "i_2c_rebecca_corridor")
+    report = render_branch_report(package_root, "i_2c_executive_corridor")
     line = next(line for line in report.splitlines() if line.startswith("Branches that leave no trace"))
     assert "`committed_to_transmit`" not in line
 
@@ -201,7 +201,7 @@ def test_branch_without_trigger_is_reported_as_dead_end_and_clean_variant(tmp_pa
     _edit_source(package_root, "scenes/2C.yaml", lambda data: data["exit"].update(when_all=["committed_to_transmit"]))
 
     _remove_delivery(package_root, "committed_to_transmit")
-    report = render_branch_report(package_root, "i_2c_rebecca_corridor")
+    report = render_branch_report(package_root, "i_2c_executive_corridor")
     rescue = report.split("## Branch `committed_to_rescue`", 1)[1].split("## Branch", 1)[0]
     assert "Result: dead end" in rescue
     assert "unmet trigger facts: `committed_to_transmit`" in rescue
@@ -211,7 +211,7 @@ def test_branch_without_trigger_is_reported_as_dead_end_and_clean_variant(tmp_pa
         "scenes/2C.yaml",
         lambda data: data["exit"].update(when_all=["combined_broadcast_rescue_plan_known"]),
     )
-    clean_report = render_branch_report(package_root, "i_2c_rebecca_corridor")
+    clean_report = render_branch_report(package_root, "i_2c_executive_corridor")
     assert "Result: dead end" not in clean_report
 
 

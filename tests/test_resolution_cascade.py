@@ -14,7 +14,7 @@ from tests.story_source.helpers import DELETE, compiled_story_copy, patch_source
 
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(PACKAGE_ROOT)
-PREREQUISITES = ("broadcast_started", "brandon_confession_available", "detention_locations_secured")
+PREREQUISITES = ("broadcast_started", "theorist_confession_available", "detention_locations_secured")
 
 
 def _state_3c(*, turn_index: int = 0) -> RuntimeState:
@@ -55,7 +55,7 @@ def test_showing_exposure_does_not_commit_later_resolution_events() -> None:
     RuntimeEngine(state, _Provider("k_sl_3c_a_r1")).turn("Keep the broadcast running.")
 
     assert Fact(predicate="truth_no_longer_containable", subject="story", value="true") in state.facts.asserted
-    assert Fact(predicate="rebecca_captured", subject="story", value="true") not in state.facts.asserted
+    assert Fact(predicate="executive_captured", subject="story", value="true") not in state.facts.asserted
     assert Fact(predicate="captives_reaching_surface", subject="story", value="true") not in state.facts.asserted
     assert Fact(predicate="evacuation_complete", subject="story", value="true") not in state.facts.asserted
 
@@ -127,7 +127,7 @@ def test_portable_archive_starts_with_rebecca() -> None:
     scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "3C")
     placement = scene.metadata.item_placements["portable_archive"]
 
-    assert placement.parent == "rebecca"
+    assert placement.parent == "executive"
     assert "Rebecca" in placement.text
     assert "portable_archive" in scene.metadata.item_ids
     assert "portable_archive_secured" in PACKAGE.world.fact_effects
@@ -163,14 +163,14 @@ def test_loader_rejects_resolution_fact_not_guaranteed_by_scene_entry(tmp_path: 
         "bridge[bridge_3b_broadcast].when_any",
         [
             "human_security_control",
-            "charles_abandoned_rebecca",
+            "antagonist_abandoned_executive",
             "detention_locations_secured",
-            "brandon_confession_available",
+            "theorist_confession_available",
         ],
     )
     patch_source(root / "source", "scenes/3B.yaml", "bridge[bridge_3b_broadcast].at_least", 3)
 
-    with pytest.raises(SourceError, match="scene 3C.*brandon_confession_available"):
+    with pytest.raises(SourceError, match="scene 3C.*detention_locations_secured"):
         load_story_package(root)
 
 

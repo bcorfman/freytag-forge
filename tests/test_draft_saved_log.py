@@ -97,9 +97,9 @@ def test_a_restored_line_adds_nothing():
 def _warning_state_and_result():
     state = _state()
     world = world_for(state.package, state.facts)
-    world.set_status("michelle_phone", "destroyed")
+    world.set_status("friend_phone", "destroyed")
     world.reveal("memory_card")
-    world.move("memory_card", "kristin", by="kristin")
+    world.move("memory_card", "player", by="player")
     model = FakeModel(
         [
             {

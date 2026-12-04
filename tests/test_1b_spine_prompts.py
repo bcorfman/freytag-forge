@@ -83,7 +83,7 @@ def test_1b_spine_prompts_match_their_authored_reveals_in_order() -> None:
             "Get out through the storm drains and watch how he opens the secured gate.",
             "k_sl_1b_c_r1",
             True,
-            ("brandon_identified", "missing_may_be_alive"),
+            ("theorist_identified", "missing_may_be_alive"),
             ("SL-1B-C",),
         ),
     ),

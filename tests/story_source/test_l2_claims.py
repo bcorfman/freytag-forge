@@ -63,13 +63,13 @@ def test_incident_observes_outcomes_rejects_missing_outcome_claim(tmp_path: Path
     clean = copy_fixture("mini_ok", tmp_path / "clean")
     _assert_clean(story_source, clean)
     root = copy_fixture("mini_ok", tmp_path / "mutated")
-    patch_source(root, "scenes/2C.yaml", "incidents[i_2c_rebecca_corridor].observed_by", ["k_sl_2c_c_r1"])
+    patch_source(root, "scenes/2C.yaml", "incidents[i_2c_executive_corridor].observed_by", ["k_sl_2c_c_r1"])
 
     diagnostics = story_source.check_source_tree(root)
 
     matches = [item for item in diagnostics if item.name == "L2.incident_observes_outcomes"]
     assert {item.field for item in matches} == {"observed_by"}
-    assert all("i_2c_rebecca_corridor" in item.message for item in matches)
+    assert all("i_2c_executive_corridor" in item.message for item in matches)
 
 
 def test_scene_scope_rejects_reach_outside_scene_items(tmp_path: Path) -> None:

@@ -72,6 +72,8 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
+**2026-12-03, names and items (owner approved):** story labels are now named for roles (`player`, `friend`, `theorist`, `antagonist`, `executive`, `neighbor`, `officer`; `friend_home`). Built story unchanged apart from labels; model requests differ only in list order (dry payloads re-frozen; story text round 1 payloads kept as sent). Next: variables `$player`, `$friend`, ... in story text, names defined once in the catalog; then items. Old staging saves use old labels.
+
 **Step 4, 2026-12-03 (story text round 1):** run and recorded (244 requests, $0.217; 749 / $0.716 of 1,000 / $1.60). **Waiting for the owner's blind grades** ([result](new-game-plan/step4-story-text-prereg.md#round-1-result-2026-12-03)), then round 2 (deadbolt state line; needs about 19 requests over the test's 300 cap, owner's word).
 
 **Step 4, 2026-12-03 (names and story text):** the draft engine now names people by first name (free; Charles Jenkins still in full). The owner finds the story text reads like object-and-state reporting; [the story text test](new-game-plan/step4-story-text-prereg.md) (three prose changes in all combinations, then the deadbolt state line; cap 300 requests / $0.35) is drafted and **awaits the owner's yes**. Nothing sent.

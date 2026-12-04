@@ -32,8 +32,8 @@ def _drive(engine: RuntimeEngine, provider: _ScriptedProvider, selection: str | 
     provider.selected = [selection] if selection else []
     if selection == "k_sl_1a_b_r1":
         world = world_for(engine.state.package, engine.state.facts)
-        assert world.move("kristin", "outside_house").ok
-        assert world.move("kristin", "truck_driver_seat").ok
+        assert world.move("player", "outside_house").ok
+        assert world.move("player", "truck_driver_seat").ok
     command = {
         "k_sl_1a_b_r1": "Read the files on Michelle's memory card.",
         "k_sl_1b_d_r1": "Look under the park bench.",

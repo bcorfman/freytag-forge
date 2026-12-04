@@ -53,7 +53,7 @@ def _finish_a_and_b(arm: str) -> tuple[object, RuntimeEngine]:
 
 def _parents(package: object, engine: RuntimeEngine) -> dict[str, str | None]:
     world = world_for(package, engine.state.facts)
-    return {person: world.parent(person) for person in ("captives", "kristin", "michelle", "brandon")}
+    return {person: world.parent(person) for person in ("captives", "player", "friend", "theorist")}
 
 
 def _eligibility(engine: RuntimeEngine) -> list[str]:

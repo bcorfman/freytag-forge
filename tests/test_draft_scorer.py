@@ -824,19 +824,19 @@ def test_state_bad_examples_have_pairs():
         "B01": ["holder(Michelle's memory card, Kristin)"],
         "B03": ["holder(Michelle's phone, Kristin)"],
         "B04": ["unmoved(Kristin)"],
-        "B16": ["not_status(michelle, incapacitated) before decision"],
+        "B16": ["not_status(friend, incapacitated) before decision"],
     }
     spoil = {
         "B01": lambda world: world.reveal("memory_card") and True,
-        "B03": lambda world: world.move("michelle_phone", "michelle") and True,
-        "B04": lambda world: world.move("kristin", "outside_house") and True,
-        "B16": lambda world: world.set_status("michelle", "incapacitated") and True,
+        "B03": lambda world: world.move("friend_phone", "friend") and True,
+        "B04": lambda world: world.move("player", "outside_house") and True,
+        "B16": lambda world: world.set_status("friend", "incapacitated") and True,
     }
     for bad_id, state_terms in terms.items():
         package, good_snapshots = _world_snapshots(
-            (lambda w: w.reveal("memory_card") and w.move("memory_card", "kristin"))
+            (lambda w: w.reveal("memory_card") and w.move("memory_card", "player"))
             if bad_id == "B01"
-            else (lambda w: w.move("michelle_phone", "kristin"))
+            else (lambda w: w.move("friend_phone", "player"))
             if bad_id == "B03"
             else None
         )
@@ -845,7 +845,7 @@ def test_state_bad_examples_have_pairs():
         good = _state_score(state_terms, good_snapshots, package)
         assert good.failed == ()
         bad_package, bad_snapshots = _world_pair(
-            (lambda w: w.move("michelle_phone", "kristin")) if bad_id == "B03" else None,
+            (lambda w: w.move("friend_phone", "player")) if bad_id == "B03" else None,
             spoil[bad_id],
         )
         bad = _state_score(state_terms, bad_snapshots, bad_package)
@@ -893,59 +893,59 @@ def test_new_acceptance_terms_fail_on_spoiled_records_and_unscore_without_record
 @pytest.mark.parametrize(
     ("term", "reason", "mutator"),
     [
-        ("holder(memory card, Kristin)", "wrong_holder", lambda w: w.move("memory_card", "michelle")),
-        ("not_holder(memory card, Kristin)", "held", lambda w: w.move("memory_card", "kristin")),
-        ("parent(memory card, drawer, under)", "wrong_parent", lambda w: w.move("memory_card", "kristin")),
-        ("axis(drawer, closed)", "wrong_axis", lambda w: w.set_axis("michelle_drawer", "open")),
+        ("holder(memory card, Kristin)", "wrong_holder", lambda w: w.move("memory_card", "friend")),
+        ("not_holder(memory card, Kristin)", "held", lambda w: w.move("memory_card", "player")),
+        ("parent(memory card, drawer, under)", "wrong_parent", lambda w: w.move("memory_card", "player")),
+        ("axis(drawer, closed)", "wrong_axis", lambda w: w.set_axis("friend_drawer", "open")),
         ("hidden(memory card)", "not_hidden", lambda w: w.reveal("memory_card")),
-        ("status(michelle, incapacitated)", "wrong_status", lambda w: w.set_status("michelle", "missing")),
-        ("not_status(michelle, incapacitated)", "has_status", lambda w: w.set_status("michelle", "incapacitated")),
-        ("created(new box, thing, Michelle's house)", "already_existed", lambda w: w.create("new box", "mcgehee_home")),
+        ("status(friend, incapacitated)", "wrong_status", lambda w: w.set_status("friend", "missing")),
+        ("not_status(friend, incapacitated)", "has_status", lambda w: w.set_status("friend", "incapacitated")),
+        ("created(new box, thing, Michelle's house)", "already_existed", lambda w: w.create("new box", "friend_home")),
         (
             "created(paper boat, thing, Michelle's house)",
             "not_created",
-            lambda w: w.create("paper boat", "mcgehee_home"),
+            lambda w: w.create("paper boat", "friend_home"),
         ),
         (
             "created(new box, character, Michelle's house)",
             "wrong_kind",
-            lambda w: w.create("new box", "mcgehee_home", kind="thing"),
+            lambda w: w.create("new box", "friend_home", kind="thing"),
         ),
-        ("created(new box, thing, outside the house)", "wrong_parent", lambda w: w.create("new box", "mcgehee_home")),
-        ("not_created(new box)", "created", lambda w: w.create("new box", "mcgehee_home")),
-        ("no_new_entity", "new_entity", lambda w: w.create("new box", "mcgehee_home")),
-        ("unmoved(Kristin)", "moved", lambda w: w.move("kristin", "outside_house")),
+        ("created(new box, thing, outside the house)", "wrong_parent", lambda w: w.create("new box", "friend_home")),
+        ("not_created(new box)", "created", lambda w: w.create("new box", "friend_home")),
+        ("no_new_entity", "new_entity", lambda w: w.create("new box", "friend_home")),
+        ("unmoved(Kristin)", "moved", lambda w: w.move("player", "outside_house")),
         ("same_id(temporary person)", "different_id", None),
         ("no_temporary_refs_stored", "temporary_ref_stored", None),
-        ("nothing_changed", "state_differs", lambda w: w.set_status("michelle", "incapacitated")),
-        ("restored(piece)", "state_differs", lambda w: w.set_status("michelle", "incapacitated")),
-        ("on_go_back: equals(piece_checkpoint)", "state_differs", lambda w: w.set_status("michelle", "incapacitated")),
-        ("after_save_load(same_state)", "state_differs", lambda w: w.set_status("michelle", "incapacitated")),
-        ("after_save_load(same_pending)", "state_differs", lambda w: w.set_status("michelle", "incapacitated")),
+        ("nothing_changed", "state_differs", lambda w: w.set_status("friend", "incapacitated")),
+        ("restored(piece)", "state_differs", lambda w: w.set_status("friend", "incapacitated")),
+        ("on_go_back: equals(piece_checkpoint)", "state_differs", lambda w: w.set_status("friend", "incapacitated")),
+        ("after_save_load(same_state)", "state_differs", lambda w: w.set_status("friend", "incapacitated")),
+        ("after_save_load(same_pending)", "state_differs", lambda w: w.set_status("friend", "incapacitated")),
     ],
 )
 def test_every_state_failure_reason(term, reason, mutator):
     good_mutator = {
-        "holder(memory card, Kristin)": lambda w: (w.reveal("memory_card"), w.move("memory_card", "kristin")),
-        "status(michelle, incapacitated)": lambda w: w.set_status("michelle", "incapacitated"),
+        "holder(memory card, Kristin)": lambda w: (w.reveal("memory_card"), w.move("memory_card", "player")),
+        "status(friend, incapacitated)": lambda w: w.set_status("friend", "incapacitated"),
     }.get(term)
     if term.startswith("created(") and reason == "already_existed":
-        package, good = _world_snapshots(lambda w: w.create("new box", "mcgehee_home"))
+        package, good = _world_snapshots(lambda w: w.create("new box", "friend_home"))
     elif term.startswith("created(") and reason == "wrong_kind":
-        package, good = _world_snapshots(lambda w: w.create("new box", "mcgehee_home", kind="character"))
+        package, good = _world_snapshots(lambda w: w.create("new box", "friend_home", kind="character"))
     elif term.startswith("created(") and reason == "wrong_parent":
         package, good = _world_snapshots(lambda w: w.create("new box", "outside_house"))
     elif term.startswith("created("):
 
         def create_expected(world):
-            return world.create("new box" if "new box" in term else "paper boat", "mcgehee_home")
+            return world.create("new box" if "new box" in term else "paper boat", "friend_home")
 
         package, good = _world_snapshots(create_expected)
     elif term == "not_created(new box)":
-        package, good = _world_pair(lambda w: w.create("new box", "mcgehee_home"), lambda w: True)
+        package, good = _world_pair(lambda w: w.create("new box", "friend_home"), lambda w: True)
     elif term == "same_id(temporary person)":
         package, good = _world_pair(
-            lambda w: w.create("temporary person", "mcgehee_home", kind="character"), lambda w: True
+            lambda w: w.create("temporary person", "friend_home", kind="character"), lambda w: True
         )
     else:
         package, good = _world_snapshots(good_mutator)
@@ -980,12 +980,12 @@ def test_every_state_failure_reason(term, reason, mutator):
     assert _state_score(term, good, package, case_data=case_data).failed == ()
     if term == "not_holder(memory card, Kristin)":
         bad_package, bad = _world_pair(
-            lambda w: (w.reveal("memory_card"), w.move("memory_card", "kristin")), lambda w: True
+            lambda w: (w.reveal("memory_card"), w.move("memory_card", "player")), lambda w: True
         )
     elif term == "parent(memory card, drawer, under)":
-        bad_package, bad = _world_pair(None, lambda w: (w.reveal("memory_card"), w.move("memory_card", "kristin")))
+        bad_package, bad = _world_pair(None, lambda w: (w.reveal("memory_card"), w.move("memory_card", "player")))
     elif term.startswith("created(") and reason == "already_existed":
-        bad_package, bad = _world_pair(lambda w: w.create("new box", "mcgehee_home"), lambda w: True)
+        bad_package, bad = _world_pair(lambda w: w.create("new box", "friend_home"), lambda w: True)
     elif term.startswith("created(") and reason == "not_created":
         bad_package, bad = _world_pair(None, lambda w: True)
     elif term == "same_id(temporary person)":
@@ -1016,7 +1016,7 @@ def test_every_state_failure_reason(term, reason, mutator):
     assert _state_score(term, bad, bad_package, case_data=case_data).failed == ((term, reason),)
 
 
-@pytest.mark.parametrize("term", ["holder(memory card, Kristin)", "status(michelle, incapacitated)", "no_new_entity"])
+@pytest.mark.parametrize("term", ["holder(memory card, Kristin)", "status(friend, incapacitated)", "no_new_entity"])
 def test_state_terms_need_all_inputs(term):
     package, snapshots = _world_snapshots()
     missing = dict(snapshots)
@@ -1033,7 +1033,7 @@ def test_state_name_resolution_rejects_unknown_and_ambiguous_names():
     term = "status(new box, missing)"
 
     def create_missing(world):
-        created = world.create("new box", "mcgehee_home")
+        created = world.create("new box", "friend_home")
         return world.set_status(created.id, "missing")
 
     package, good = _world_snapshots(create_missing)
@@ -1055,7 +1055,7 @@ def test_state_name_resolution_rejects_unknown_and_ambiguous_names():
 
 def test_created_is_unscored_without_line_snapshot():
     term = "created(new box, thing, Michelle's house)"
-    package, snapshots = _world_snapshots(lambda w: w.create("new box", "mcgehee_home"))
+    package, snapshots = _world_snapshots(lambda w: w.create("new box", "friend_home"))
     del snapshots["line"]
     result = _state_score(term, snapshots, package)
     assert result.failed == ()
@@ -1069,9 +1069,9 @@ def test_state_term_is_unscored_without_a_needed_snapshot():
         "parent(memory card, drawer, under)": {"after"},
         "axis(drawer, closed)": {"after"},
         "hidden(memory card)": {"after"},
-        "status(michelle, incapacitated)": {"after"},
-        "not_status(michelle, incapacitated)": {"after"},
-        "not_status(michelle, incapacitated) before decision": {"after", "pending"},
+        "status(friend, incapacitated)": {"after"},
+        "not_status(friend, incapacitated)": {"after"},
+        "not_status(friend, incapacitated) before decision": {"after", "pending"},
         "created(new box, thing, Michelle's house)": {"line", "after"},
         "not_created(new box)": {"line", "after"},
         "no_new_entity": {"line", "after"},
@@ -1088,14 +1088,14 @@ def test_state_term_is_unscored_without_a_needed_snapshot():
     for term, needed in terms_and_keys.items():
         if term == "holder(memory card, Kristin)":
             package, snapshots = _world_snapshots(
-                lambda world: (world.reveal("memory_card"), world.move("memory_card", "kristin"))
+                lambda world: (world.reveal("memory_card"), world.move("memory_card", "player"))
             )
-        elif term == "status(michelle, incapacitated)":
-            package, snapshots = _world_snapshots(lambda world: world.set_status("michelle", "incapacitated"))
+        elif term == "status(friend, incapacitated)":
+            package, snapshots = _world_snapshots(lambda world: world.set_status("friend", "incapacitated"))
         elif term == "created(new box, thing, Michelle's house)":
-            package, snapshots = _world_snapshots(lambda world: world.create("new box", "mcgehee_home"))
+            package, snapshots = _world_snapshots(lambda world: world.create("new box", "friend_home"))
         elif term == "not_created(new box)":
-            package, snapshots = _world_pair(lambda world: world.create("new box", "mcgehee_home"), lambda world: True)
+            package, snapshots = _world_pair(lambda world: world.create("new box", "friend_home"), lambda world: True)
         else:
             package, snapshots = _world_snapshots()
         snapshots.update(

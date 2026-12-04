@@ -160,9 +160,9 @@ def test_state_summary_hides_hidden_things() -> None:
 def test_state_summary_shows_held_thing_holder() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.move("michelle_phone", PACKAGE.world.protagonist_id).ok
+    assert world.move("friend_phone", PACKAGE.world.protagonist_id).ok
 
-    thing = _state_summary(state)["things"][world.name("michelle_phone")]
+    thing = _state_summary(state)["things"][world.name("friend_phone")]
 
     assert thing["held_by"] == world.name(PACKAGE.world.protagonist_id)
 
@@ -170,19 +170,19 @@ def test_state_summary_shows_held_thing_holder() -> None:
 def test_state_summary_uses_unnamed_label_until_named() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.move("michelle_phone", "brandon").ok
+    assert world.move("friend_phone", "theorist").ok
 
     before = _state_summary(state)
-    phone = before["things"][world.name("michelle_phone")]
-    unnamed_label = next(npc.unnamed_label for npc in PACKAGE.world.npcs if npc.id == "brandon")
-    real_name = world.name("brandon")
+    phone = before["things"][world.name("friend_phone")]
+    unnamed_label = next(npc.unnamed_label for npc in PACKAGE.world.npcs if npc.id == "theorist")
+    real_name = world.name("theorist")
     assert phone["held_by"] == unnamed_label
     assert real_name not in json.dumps(before["things"])
 
-    state.facts.assert_fact(Fact(predicate="brandon_identified", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="theorist_identified", subject="story", value="true"))
 
     after = _state_summary(state)
-    assert after["things"][world.name("michelle_phone")]["held_by"] == real_name
+    assert after["things"][world.name("friend_phone")]["held_by"] == real_name
 
 
 def test_prompt_is_absent_by_default(monkeypatch, tmp_path) -> None:
@@ -274,7 +274,7 @@ def test_provider_authored_operations_are_rejected_before_session_mutation(tmp_p
         provider_factory=lambda _state: _TurnFailureProvider(
             lambda _input: {
                 "segments": [{"kind": "narration", "text": "Incapacitate Brandon."}],
-                "operations": [{"operation": "assert", "fact": {"predicate": "incapacitated", "subject": "brandon"}}],
+                "operations": [{"operation": "assert", "fact": {"predicate": "incapacitated", "subject": "theorist"}}],
             }
         ),
     )
@@ -703,7 +703,7 @@ def test_phase3_api_timeline_resolves_only_an_eligible_recording_selection(tmp_p
     invalid_restored = RuntimeStateSqliteStore(store_path).load(invalid_session_id, PACKAGE)
     assert accepted.status_code == 200
     assert accepted.json()["segments"][0]["grounding_ids"] == ["k_sl_1a_b_r2"]
-    assert Fact(predicate="michelle_warning_known", subject="story", value="true") in restored.facts.asserted
+    assert Fact(predicate="friend_warning_known", subject="story", value="true") in restored.facts.asserted
     assert rejected.status_code == 409
     assert rejected.headers["X-Freytag-Rejection-Code"] == "ineligible_selection"
     assert invalid_restored.snapshot() == before_rejection

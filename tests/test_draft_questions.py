@@ -33,7 +33,7 @@ def test_a_question_is_stored_with_its_command() -> None:
     assert question is not None
     assert question.original_command == "Open the drawer."
     assert question.noun == ""
-    assert question.options == (("michelle_drawer", "drawer"), ("back_door", "back door"))
+    assert question.options == (("friend_drawer", "drawer"), ("back_door", "back door"))
     assert question.turn_index == 1
     assert question.scene_entered_at_turn == 0
 
@@ -71,7 +71,7 @@ def test_the_stored_choices_are_the_published_ones(tmp_path: Path) -> None:
 
     question = state.pending_reference_question
     assert question is not None
-    assert question.options == (("michelle_phone", "Michelle's phone"), ("workstation_chair", "wooden chair"))
+    assert question.options == (("friend_phone", "Michelle's phone"), ("workstation_chair", "wooden chair"))
     assert all(shown_name in result.published for _entity_id, shown_name in question.options)
 
 

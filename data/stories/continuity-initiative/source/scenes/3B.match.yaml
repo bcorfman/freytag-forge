@@ -651,7 +651,7 @@ deliveries:
       - humans take over security
       - operators control the corridors
       - manual security takes over
-  charles_abandoned_rebecca:
+  antagonist_abandoned_executive:
     must_convey:
     - - Charles locks down Rebecca's office
       - Charles abandons Rebecca
@@ -679,7 +679,7 @@ deliveries:
       - detention-site locations
       - the prison sites
       - all detention facilities
-  brandon_confession_available:
+  theorist_confession_available:
     must_convey:
     - - Brandon's confession
       - Brandon admits

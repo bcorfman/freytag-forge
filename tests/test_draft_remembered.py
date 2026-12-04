@@ -39,7 +39,7 @@ def test_open_threads_are_sent_in_view_up_to_three():
     state = state_for()
     _thread(state, 1, "lead", "back_door", "goal")
     _thread(state, 2, "obstacle", "back_door_deadbolt", "back_door")
-    _thread(state, 3, "promise", "manuscript_pages", "manuscript_pages", "kristin", 0, "Keep the pages safe.")
+    _thread(state, 3, "promise", "manuscript_pages", "manuscript_pages", "player", 0, "Keep the pages safe.")
     _thread(state, 4, "lead", "back_door_splinters", "goal")
     _thread(state, 5, "plain", "back_door")
 
@@ -70,7 +70,7 @@ def test_plain_things_are_not_listed():
 def test_a_new_scene_brings_back_one_detail_once():
     state = state_for()
     world = world_for(state.package, state.facts)
-    created = world.create("brass key", "kristin", player_turn=True)
+    created = world.create("brass key", "player", player_turn=True)
     assert created.ok
     assert world.set_description(created.id, "A warm brass key with a nick in its bow.").ok
     state.current_scene_id = "1B"

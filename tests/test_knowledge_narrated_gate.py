@@ -18,7 +18,7 @@ def _state_3a() -> RuntimeState:
     state.current_scene_id = "3A"
     state.phase = next(scene.metadata.freytag_phase for scene in PACKAGE.scenes if scene.metadata.scene_id == "3A")
     state._assert_scene_entry_fact("3A")
-    for fact_id in ("michelle_reached", "uprising_prepared"):
+    for fact_id in ("friend_reached", "uprising_prepared"):
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
     return state
 
@@ -38,20 +38,20 @@ def _proposal(*knowledge_ids: str, game_break: GameBreakWarning | None = None) -
 def test_realization_is_sayable_only_after_narration() -> None:
     state = _state_3a()
 
-    before = PROJECTOR.project(state, "michelle", "Ask Michelle what happened.")
+    before = PROJECTOR.project(state, "friend", "Ask Michelle what happened.")
     assert "k_sl_3a_a_r1" not in _ids(before.sayable_knowledge)
     assert "k_sl_3a_a_r1" in _ids(before.committed_knowledge)
 
     state.apply_proposal(_proposal("k_sl_3a_a_r1"))
 
-    after = PROJECTOR.project(state, "michelle", "Ask Michelle what happened.")
+    after = PROJECTOR.project(state, "friend", "Ask Michelle what happened.")
     assert "k_sl_3a_a_r1" in _ids(after.sayable_knowledge)
 
 
 def test_committed_knowledge_still_includes_unnarrated_established_realization() -> None:
     state = _state_3a()
 
-    projection = PROJECTOR.project(state, "michelle", "Ask Michelle what happened.")
+    projection = PROJECTOR.project(state, "friend", "Ask Michelle what happened.")
 
     assert "k_sl_3a_a_r1" in _ids(projection.committed_knowledge)
     assert "k_sl_3a_a_r1" not in _ids(projection.sayable_knowledge)
@@ -61,7 +61,7 @@ def test_narrating_one_realization_does_not_make_its_sibling_sayable() -> None:
     state = _state_3a()
     state.apply_proposal(_proposal("k_sl_3a_a_r1"))
 
-    projection = PROJECTOR.project(state, "michelle", "Ask Michelle what happened.")
+    projection = PROJECTOR.project(state, "friend", "Ask Michelle what happened.")
     assert "k_sl_3a_a_r1" in _ids(projection.sayable_knowledge)
     assert "k_sl_3a_a_r2" not in _ids(projection.sayable_knowledge)
 
@@ -69,7 +69,7 @@ def test_narrating_one_realization_does_not_make_its_sibling_sayable() -> None:
 def test_non_realization_sources_remain_sayable_without_narration() -> None:
     state = _state_3a()
     state.facts.assert_fact(Fact(predicate="command_levels_assault_underway", subject="story", value="true"))
-    canonical = PROJECTOR.project(state, "michelle", "Look around.")
+    canonical = PROJECTOR.project(state, "friend", "Look around.")
     assert "k_bridge_3a_command_assault" in _ids(canonical.sayable_knowledge)
 
     scene_state = RuntimeState.bootstrap(PACKAGE)
@@ -78,7 +78,7 @@ def test_non_realization_sources_remain_sayable_without_narration() -> None:
         scene.metadata.freytag_phase for scene in PACKAGE.scenes if scene.metadata.scene_id == "1B"
     )
     scene_state._assert_scene_entry_fact("1B")
-    scene = PROJECTOR.project(scene_state, "brandon", "Search the park.")
+    scene = PROJECTOR.project(scene_state, "theorist", "Search the park.")
     assert "k_1b_stranger_evasion" in _ids(scene.sayable_knowledge)
 
 
@@ -118,6 +118,6 @@ def test_narration_fact_survives_save_load_and_gate_holds(tmp_path: Path) -> Non
 
     restored = store.load("session", PACKAGE)
     assert restored.facts.matching("knowledge_narrated", "k_sl_3a_a_r1")
-    projection = PROJECTOR.project(restored, "michelle", "Ask Michelle what happened.")
+    projection = PROJECTOR.project(restored, "friend", "Ask Michelle what happened.")
     assert "k_sl_3a_a_r1" in _ids(projection.sayable_knowledge)
     assert "k_sl_3a_a_r2" not in _ids(projection.sayable_knowledge)

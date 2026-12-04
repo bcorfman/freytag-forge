@@ -26,8 +26,8 @@ OPENED_FACT = "drawer_opened"
 CARD_FACT = "memory_card_recovered"
 STORYLET = "SL-1A-F"
 CARD_FIND = "k_sl_1a_b_r0"
-RAM_EVENT = "reyes_rams_drawer_1a"
-RAM_TEXT = story_text("beat:reyes_rams_drawer_1a.say[0].text", package=PACKAGE)
+RAM_EVENT = "officer_rams_drawer_1a"
+RAM_TEXT = story_text("beat:officer_rams_drawer_1a.say[0].text", package=PACKAGE)
 BARE_DRAWER_COMMANDS = (
     "Inspect the drawer.",
     "Examine the drawer.",

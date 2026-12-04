@@ -11,12 +11,12 @@ turns:
   handoff: 14
 scripted_opening: false
 companions:
-- michelle
+- friend
 participants:
-- kristin
-- michelle
-- rebecca
-- brandon
+- player
+- friend
+- executive
+- theorist
 items:
 - copied_janus_files
 - portable_archive
@@ -26,16 +26,13 @@ items:
 - watertight_barrier
 setting: []
 prop_pool: []
-entry: 'The broadcast chamber lights are steady. Brandon''s relay is open. Michelle''s evidence package is ready to send. Water is entering the outer access level.
-
-
-  '
+entry: "The broadcast chamber lights are steady. Brandon's relay is open. Michelle's evidence package is ready to send. Water is entering the outer access level.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_3c_entry
   says: Exposure and escape are both immediate under the collapsing operation.
   entities:
-  - kristin
+  - player
   - facility_escape
   reach: []
   relevance:
@@ -47,24 +44,7 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: '**Setting:** Rebecca’s office, the collapsing facility, and the surface of post-disappearance Los Angeles
-
-
-  **Characters:**
-
-
-  * Kristin Schweitzer
-
-  * Dr. Michelle McGehee
-
-  * Brandon Corfman
-
-  * Rebecca Jenkins
-
-  * Charles Jenkins
-
-
-  **Plot:** The conspiracy is exposed, the captives escape, and the protagonists achieve a meaningful but incomplete victory.'
+brief: "**Setting:** Rebecca’s office, the collapsing facility, and the surface of post-disappearance Los Angeles\n\n**Characters:**\n\n* Kristin Schweitzer\n* Dr. Michelle McGehee\n* Brandon Corfman\n* Rebecca Jenkins\n* Charles Jenkins\n\n**Plot:** The conspiracy is exposed, the captives escape, and the protagonists achieve a meaningful but incomplete victory."
 outline:
 - id: 3C.1
   anchor: scene-3c1--the-national-transmission
@@ -75,37 +55,7 @@ outline:
   - detention network locations
   - behavioral-experiment records
   - Brandon’s confession
-  prose: 'A portable data case holding the archive is with Rebecca in the executive office.
-
-
-    Michelle has the evidence package ready at the national broadcast controls.
-
-
-    Michelle broadcasts:
-
-
-    * Video of the captives
-
-    * JANUS selection records
-
-    * Locations of the national detention network
-
-    * Charles and Rebecca’s planning sessions
-
-    * Evidence of the behavioral experiments
-
-    * Brandon’s confession
-
-    * Instructions for local authorities to verify nearby facilities
-
-
-    Charles interrupts the transmission and claims Michelle is part of a terrorist organization.
-
-
-    Michelle counters by displaying live images from multiple facilities where prisoners and sympathetic workers have begun revolting.
-
-
-    The truth can no longer be contained by controlling a single broadcast.'
+  prose: "A portable data case holding the archive is with Rebecca in the executive office.\n\nMichelle has the evidence package ready at the national broadcast controls.\n\nMichelle broadcasts:\n\n* Video of the captives\n* JANUS selection records\n* Locations of the national detention network\n* Charles and Rebecca’s planning sessions\n* Evidence of the behavioral experiments\n* Brandon’s confession\n* Instructions for local authorities to verify nearby facilities\n\nCharles interrupts the transmission and claims Michelle is part of a terrorist organization.\n\nMichelle counters by displaying live images from multiple facilities where prisoners and sympathetic workers have begun revolting.\n\nThe truth can no longer be contained by controlling a single broadcast."
 - id: 3C.2
   anchor: scene-3c2--the-final-confrontation
   title: The Final Confrontation
@@ -116,22 +66,7 @@ outline:
   - independent networks
   - captured Rebecca
   - remote command site
-  prose: 'Rebecca attempts to escape with a portable archive containing the identities of corporate and political conspirators.
-
-
-    Rebecca leaves the executive office with the portable data case in her hands.
-
-
-    Kristin stops her, but she warns that destroying or surrendering the archive may leave innocent people trapped because it also contains prisoner locations.
-
-
-    Rather than destroy it, Michelle transmits copies to several independent networks.
-
-
-    Rebecca is captured by the prisoners she authorized for experimentation.
-
-
-    Charles escapes from his remote command site before authorities can locate him, preserving an ongoing threat.'
+  prose: "Rebecca attempts to escape with a portable archive containing the identities of corporate and political conspirators.\n\nRebecca leaves the executive office with the portable data case in her hands.\n\nKristin stops her, but she warns that destroying or surrendering the archive may leave innocent people trapped because it also contains prisoner locations.\n\nRather than destroy it, Michelle transmits copies to several independent networks.\n\nRebecca is captured by the prisoners she authorized for experimentation.\n\nCharles escapes from his remote command site before authorities can locate him, preserving an ongoing threat."
 - id: 3C.3
   anchor: scene-3c3--the-deluge
   title: The Deluge
@@ -142,25 +77,7 @@ outline:
   - pump controls
   - maintenance tunnel
   - surface-gate codes
-  prose: 'Charles''s deluge is already running, and water is forcing people out of the outer access level. Kristin uses the same inspection access that created the false alarms to restore power to the drainage pumps and hold one watertight barrier long enough for the captives to pass. She cannot keep every route open.
-
-
-    Water rises around the drainage pump controls.
-
-
-    Michelle leads the prisoners through the maintenance tunnel while Kristin keeps the pumps and barrier working.
-
-
-    This is the last hard thing the night asks of Kristin, and it is finite. If she restores the pump power and holds the barrier until the last captive is through, everyone reaches the surface gates and the lower levels still stand. If she cannot hold both, she gives up the lower levels to the water so the captives can pass. Everyone still gets out, but the lower levels are lost. If she does nothing in time, the surge pushes the captives to the surface without her hand on the barrier, the lower levels are lost, and she has earned nothing. The evacuation is complete when the last captive is through the gates, and the story goes straight to dawn.
-
-
-    The surface gates remain shut above the waiting captives as the senior official''s authorization nears expiry.
-
-
-    From Rebecca''s office, Michelle uses the senior official''s expiring authorization to release the emergency surface gates once. Brandon remains at the relay so the broadcast stays live. His fate is initially uncertain.
-
-
-    Thousands of captives emerge into Los Angeles as news drones, civilians, and local responders begin arriving.'
+  prose: "Charles's deluge is already running, and water is forcing people out of the outer access level. Kristin uses the same inspection access that created the false alarms to restore power to the drainage pumps and hold one watertight barrier long enough for the captives to pass. She cannot keep every route open.\n\nWater rises around the drainage pump controls.\n\nMichelle leads the prisoners through the maintenance tunnel while Kristin keeps the pumps and barrier working.\n\nThis is the last hard thing the night asks of Kristin, and it is finite. If she restores the pump power and holds the barrier until the last captive is through, everyone reaches the surface gates and the lower levels still stand. If she cannot hold both, she gives up the lower levels to the water so the captives can pass. Everyone still gets out, but the lower levels are lost. If she does nothing in time, the surge pushes the captives to the surface without her hand on the barrier, the lower levels are lost, and she has earned nothing. The evacuation is complete when the last captive is through the gates, and the story goes straight to dawn.\n\nThe surface gates remain shut above the waiting captives as the senior official's authorization nears expiry.\n\nFrom Rebecca's office, Michelle uses the senior official's expiring authorization to release the emergency surface gates once. Brandon remains at the relay so the broadcast stays live. His fate is initially uncertain.\n\nThousands of captives emerge into Los Angeles as news drones, civilians, and local responders begin arriving."
 - id: 3C.4
   anchor: scene-3c4--resolution-and-new-direction
   title: Resolution and New Direction
@@ -171,89 +88,7 @@ outline:
   - rogue officials
   - rescue efforts
   - partially recovered JANUS file
-  prose: 'The story ends at dawn, as soon as the evacuation is complete. The ending says plainly what is known. Michelle is alive, the captives are out, and Brandon''s fate is uncertain; he was last seen holding the relay. It changes with what Kristin did: whether she held the barrier or gave up the lower levels, whether Rebecca was captured, whether the archive copies went out, and whether Brandon''s name was kept or erased from the build record. Charles is still out there, and the ending says so before it teases anything else.
-
-
-    The national detention network begins to fracture:
-
-
-    * Some facilities surrender.
-
-    * Others release their prisoners.
-
-    * Several remain under Charles’s control.
-
-    * Government agencies deny involvement and blame rogue officials.
-
-    * Communities begin organizing independent rescue efforts.
-
-    * Families learn that many of the missing may still be alive.
-
-
-    Reports from other detention sites reach the broadcast chamber as families of the missing call for news.
-
-
-    Kristin’s personal goal is fulfilled when she and Michelle are reunited, but neither can return to their former life.
-
-
-    Michelle begins publishing the complete Continuity Initiative archive. Kristin joins teams locating and opening the remaining facilities. Charles''s last remote channel still carries a signal.
-
-
-    One recovered document in the archive remains unopened.
-
-
-    If Kristin opens it, the final revelation comes from a partially recovered JANUS file. This is an optional epilogue. It never decides whether the rescue counts as finished. The disappearance operation was labeled **Phase One**.
-
-
-    Phase Two was designed not to remove people, but to provoke conflict among those who remained.
-
-
-    The story closes with Charles observing the growing unrest from an unknown location. Although his conspiracy has been exposed, he believes the country is still moving toward the collapse he intended—and that frightened people may yet ask him to restore order.
-
-
-    # Freytag Structure Summary
-
-
-    ## Exposition
-
-
-    Kristin and Michelle’s relationship, the post-disappearance crisis, Michelle’s investigation, and the unstable condition of Los Angeles are established.
-
-
-    ## Inciting Incident
-
-
-    Kristin discovers evidence that Michelle was abducted and that her disappearance is connected to the Continuity Initiative.
-
-
-    ## Rising Action
-
-
-    Kristin meets Brandon, discovers the secret facility, learns the missing are alive, infiltrates the installation, uncovers JANUS, and discovers both Brandon’s guilt and Michelle’s resistance network.
-
-
-    ## Crisis
-
-
-    Kristin must seemingly choose between transmitting evidence and rescuing the captives. Michelle reveals a dangerous plan capable of accomplishing both.
-
-
-    ## Climax
-
-
-    Kristin, Michelle, and Brandon seize the emergency broadcast system while the prisoners revolt. Kristin defeats the facility’s predictive security system, Brandon holds open the communications relay, and Michelle begins the national exposure of the conspiracy; the transmission’s public contest and consequences continue into Scene 3C.
-
-
-    ## Falling Action
-
-
-    The captives escape, Rebecca is captured, the flooded Los Angeles facility is exposed, and detention centers across the country begin responding to the broadcast.
-
-
-    ## Resolution
-
-
-    Kristin and Michelle reunite and commit themselves to freeing the remaining captives. Charles escapes, while the discovery of “Phase Two” creates a larger unresolved threat.'
+  prose: "The story ends at dawn, as soon as the evacuation is complete. The ending says plainly what is known. Michelle is alive, the captives are out, and Brandon's fate is uncertain; he was last seen holding the relay. It changes with what Kristin did: whether she held the barrier or gave up the lower levels, whether Rebecca was captured, whether the archive copies went out, and whether Brandon's name was kept or erased from the build record. Charles is still out there, and the ending says so before it teases anything else.\n\nThe national detention network begins to fracture:\n\n* Some facilities surrender.\n* Others release their prisoners.\n* Several remain under Charles’s control.\n* Government agencies deny involvement and blame rogue officials.\n* Communities begin organizing independent rescue efforts.\n* Families learn that many of the missing may still be alive.\n\nReports from other detention sites reach the broadcast chamber as families of the missing call for news.\n\nKristin’s personal goal is fulfilled when she and Michelle are reunited, but neither can return to their former life.\n\nMichelle begins publishing the complete Continuity Initiative archive. Kristin joins teams locating and opening the remaining facilities. Charles's last remote channel still carries a signal.\n\nOne recovered document in the archive remains unopened.\n\nIf Kristin opens it, the final revelation comes from a partially recovered JANUS file. This is an optional epilogue. It never decides whether the rescue counts as finished. The disappearance operation was labeled **Phase One**.\n\nPhase Two was designed not to remove people, but to provoke conflict among those who remained.\n\nThe story closes with Charles observing the growing unrest from an unknown location. Although his conspiracy has been exposed, he believes the country is still moving toward the collapse he intended—and that frightened people may yet ask him to restore order.\n\n# Freytag Structure Summary\n\n## Exposition\n\nKristin and Michelle’s relationship, the post-disappearance crisis, Michelle’s investigation, and the unstable condition of Los Angeles are established.\n\n## Inciting Incident\n\nKristin discovers evidence that Michelle was abducted and that her disappearance is connected to the Continuity Initiative.\n\n## Rising Action\n\nKristin meets Brandon, discovers the secret facility, learns the missing are alive, infiltrates the installation, uncovers JANUS, and discovers both Brandon’s guilt and Michelle’s resistance network.\n\n## Crisis\n\nKristin must seemingly choose between transmitting evidence and rescuing the captives. Michelle reveals a dangerous plan capable of accomplishing both.\n\n## Climax\n\nKristin, Michelle, and Brandon seize the emergency broadcast system while the prisoners revolt. Kristin defeats the facility’s predictive security system, Brandon holds open the communications relay, and Michelle begins the national exposure of the conspiracy; the transmission’s public contest and consequences continue into Scene 3C.\n\n## Falling Action\n\nThe captives escape, Rebecca is captured, the flooded Los Angeles facility is exposed, and detention centers across the country begin responding to the broadcast.\n\n## Resolution\n\nKristin and Michelle reunite and commit themselves to freeing the remaining captives. Charles escapes, while the discovery of “Phase Two” creates a larger unresolved threat."
 facts:
   truth_no_longer_containable:
     purpose: Enough independently verifiable evidence is public that Charles cannot contain the conspiracy by controlling one channel.
@@ -265,7 +100,7 @@ facts:
     purpose: The portable archive has been recovered from Rebecca’s sole control.
     on_assert:
     - move: portable_archive
-      parent: kristin
+      parent: player
   archive_contains_prisoner_locations:
     purpose: The recovered archive is known to contain prisoner locations as well as conspirator identities.
   archive_copies_distributed:
@@ -274,7 +109,7 @@ facts:
     purpose: A viable evacuation path from the collapsing facility is open.
     delivery:
       source_kind: observation
-      source_entity: kristin
+      source_entity: player
       fallback_text: Water rises around the drainage pump controls.
       cue_text: Water rises around the drainage pump controls.
   evacuation_complete:
@@ -301,14 +136,14 @@ facts:
     purpose: Public reports show the national detention network is fragmenting.
     delivery:
       source_kind: observation
-      source_entity: kristin
+      source_entity: player
       fallback_text: Reports from other detention sites reach the broadcast chamber. Detention sites surrender or release prisoners as the national network breaks apart.
       cue_text: Reports from other detention sites reach the broadcast chamber.
   community_rescue_efforts_begun:
     purpose: Communities/families have begun independent rescue efforts.
     delivery:
       source_kind: observation
-      source_entity: kristin
+      source_entity: player
       fallback_text: Families of the missing call the broadcast chamber for word. Families and communities organize independent rescue efforts. Many of the missing are still alive.
       cue_text: Families of the missing call the broadcast chamber for word. Kristin can answer the families with news of the captives.
   phase_one_label_known:
@@ -317,23 +152,23 @@ facts:
     purpose: The recovered JANUS material states Phase Two was designed to provoke conflict among those who remained.
     delivery:
       source_kind: observation
-      source_entity: kristin
+      source_entity: player
       fallback_text: A recovered document remains closed while Charles's signal runs through his last remote channel.
       cue_text: A recovered document remains closed. Charles's signal still runs through his last remote channel.
-  charles_at_large:
+  antagonist_at_large:
     purpose: Charles remains at large after the Los Angeles exposure.
   facility_collapse_escalating:
     purpose: Charles's emergency deluge is visibly spreading through the outer access level toward the escape route.
-  rebecca_captured:
+  executive_captured:
     purpose: Rebecca has been captured and no longer controls the portable archive or the local operation.
     delivery:
       source_kind: observation
-      source_entity: kristin
+      source_entity: player
       fallback_text: Rebecca leaves the executive office with the Portable data case.
       cue_text: Rebecca is leaving the executive office with the Portable data case in her hands.
-  michelle_publishing_archive:
+  friend_publishing_archive:
     purpose: Michelle has begun distributing/publishing the Continuity Initiative archive after the exposure.
-  kristin_joined_rescue_efforts:
+  player_joined_rescue_efforts:
     purpose: Kristin has committed to helping locate and open remaining detention facilities.
   national_facility_locations_broadcast:
     purpose: National detention-site locations have been broadcast to enable distributed rescue responses.
@@ -341,9 +176,9 @@ facts:
     purpose: Rising water and sealed bulkheads are closing maintenance routes through the facility.
 placements:
   copied_janus_files:
-    parent: kristin
+    parent: player
   portable_archive:
-    parent: rebecca
+    parent: executive
     text: with Rebecca in her hands
   drainage_pump_controls:
     parent: maintenance_network
@@ -353,11 +188,11 @@ placements:
     parent: maintenance_network
   watertight_barrier:
     parent: maintenance_network
-  kristin:
+  player:
     parent: broadcast_chamber
-  rebecca:
+  executive:
     parent: executive_office
-  brandon:
+  theorist:
     parent: broadcast_relay
   captives:
     parent: maintenance_network
@@ -439,41 +274,11 @@ reveals:
   from_outline:
   - 3C.1
   notes:
-    available_when: '- `broadcast_started` is true.
-
-      - The broadcast path is open.
-
-      - Michelle has sufficient evidence to transmit.
-
-      - Charles still has remote communications capability.'
-    participants: '- Kristin Schweitzer
-
-      - Dr. Michelle McGehee
-
-      - Charles Jenkins remotely
-
-      - Broadcast evidence
-
-      - Brandon’s confession, if available
-
-      - Live facility feeds where available'
-    dramatic_purpose: '- Make exposure a contest over credibility rather than a simple upload-success event.
-
-      - Let accumulated evidence qualities determine how convincingly Michelle can answer Charles.'
-    possible_realizations: '- Michelle presents captives, JANUS records, facility locations, experiment evidence, and planning records.
-
-      - Charles calls the group terrorists.
-
-      - Michelle counters with independently verifiable facility information or live images.
-
-      - Brandon’s confession can authenticate evidence without being the only possible credibility support if fallbacks are declared.'
-    effects: '- May make the public aware of the conspiracy.
-
-      - May set `national_facility_locations_broadcast`.
-
-      - May show Charles publicly denying the evidence.
-
-      - May set `truth_no_longer_containable` once declared credibility/evidence conditions are met.'
+    available_when: "- `broadcast_started` is true.\n- The broadcast path is open.\n- Michelle has sufficient evidence to transmit.\n- Charles still has remote communications capability."
+    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee\n- Charles Jenkins remotely\n- Broadcast evidence\n- Brandon’s confession, if available\n- Live facility feeds where available"
+    dramatic_purpose: "- Make exposure a contest over credibility rather than a simple upload-success event.\n- Let accumulated evidence qualities determine how convincingly Michelle can answer Charles."
+    possible_realizations: "- Michelle presents captives, JANUS records, facility locations, experiment evidence, and planning records.\n- Charles calls the group terrorists.\n- Michelle counters with independently verifiable facility information or live images.\n- Brandon’s confession can authenticate evidence without being the only possible credibility support if fallbacks are declared."
+    effects: "- May make the public aware of the conspiracy.\n- May set `national_facility_locations_broadcast`.\n- May show Charles publicly denying the evidence.\n- May set `truth_no_longer_containable` once declared credibility/evidence conditions are met."
     completion: '- Enough independently checkable evidence is public that Charles cannot contain the story by controlling one broadcast channel.'
     abort: '- Broadcast capability is permanently lost through a validated non-canonical branch.'
     protected_boundary: '- Phase Two remains protected until the resolution discovery.'
@@ -541,33 +346,11 @@ reveals:
   from_outline:
   - 3C.2
   notes:
-    available_when: '- Rebecca is attempting to escape.
-
-      - The portable archive is present and recoverable.'
-    participants: '- Kristin Schweitzer
-
-      - Dr. Michelle McGehee
-
-      - Rebecca Jenkins
-
-      - Portable archive of conspirator identities and prisoner locations'
-    dramatic_purpose: '- Turn a chase/capture into an information-custody problem.
-
-      - Prevent “destroy the bad thing” from being an uncomplicated solution because the same archive can save captives.'
-    possible_realizations: '- Kristin stops Rebecca and learns what the archive contains.
-
-      - Rebecca exploits the mixed contents to bargain.
-
-      - Michelle argues for duplication/distribution rather than destruction or sole custody.
-
-      - The archive can be copied to independent networks once capability exists.'
-    effects: '- May set `portable_archive_secured`.
-
-      - May set `archive_contains_prisoner_locations`.
-
-      - May set `archive_copies_distributed`.
-
-      - May set `rebecca_captured` when the authored confrontation resolves.'
+    available_when: "- Rebecca is attempting to escape.\n- The portable archive is present and recoverable."
+    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee\n- Rebecca Jenkins\n- Portable archive of conspirator identities and prisoner locations"
+    dramatic_purpose: "- Turn a chase/capture into an information-custody problem.\n- Prevent “destroy the bad thing” from being an uncomplicated solution because the same archive can save captives."
+    possible_realizations: "- Kristin stops Rebecca and learns what the archive contains.\n- Rebecca exploits the mixed contents to bargain.\n- Michelle argues for duplication/distribution rather than destruction or sole custody.\n- The archive can be copied to independent networks once capability exists."
+    effects: "- May set `portable_archive_secured`.\n- May set `archive_contains_prisoner_locations`.\n- May set `archive_copies_distributed`.\n- May set `executive_captured` when the authored confrontation resolves."
     completion: '- The archive is preserved/distributed in a way that does not strand the prisoners whose locations it contains.'
     abort: '- The archive is destroyed or lost; future-satisfiability rules determine whether this is merely costly or game-breaking based on declared fallbacks.'
     protected_boundary: '- The archive does not automatically contain or reveal Phase Two unless that is explicitly declared elsewhere in the package.'
@@ -579,7 +362,7 @@ reveals:
         portable_archive_secured: true
         archive_contains_prisoner_locations: true
         archive_copies_distributed: true
-        rebecca_captured: true
+        executive_captured: true
       helps_exit: []
       claim_id: k_sl_3c_b_r1
       says: Kristin stops Rebecca fleeing with the archive, and Michelle sends its prisoner locations to independent networks.
@@ -605,7 +388,7 @@ reveals:
         portable_archive_secured: true
         archive_copies_distributed: true
         archive_contains_prisoner_locations: true
-        rebecca_captured: true
+        executive_captured: true
       helps_exit: []
       claim_id: k_sl_3c_b_r2
       says: The prisoners capture Rebecca after her archive is copied beyond her reach, while Charles escapes his remote command site.
@@ -635,48 +418,18 @@ reveals:
       latest_turn: 12
     available_while:
       truth_no_longer_containable: true
-      rebecca_captured: true
+      executive_captured: true
     boundaries:
     - janus_phase_two
   from_outline:
   - 3C.3
   - 3C.4
   notes:
-    available_when: '- Charles’s emergency deluge is running, and rising water is closing the outer access level.
-
-      - The prisoners are moving toward escape routes.
-
-      - Kristin can still use the inspection console to control drainage pumps and one watertight barrier.'
-    participants: '- Kristin Schweitzer
-
-      - Dr. Michelle McGehee
-
-      - Brandon Corfman only as allowed by his current status/fate
-
-      - Escaping prisoners
-
-      - Drainage pumps, a watertight barrier, and the maintenance tunnel
-
-      - Emergency surface gates'
-    dramatic_purpose: '- Give Kristin one final infrastructure-and-operations problem while Michelle leads the human evacuation.
-
-      - Move the climax into falling action without removing danger too early.'
-    possible_realizations: '- Kristin restores the pumps and holds the watertight barrier until the last captive passes.
-
-      - Kristin gives the lower levels to the water so the captives can pass.
-
-      - Michelle organizes movement through maintenance tunnels.
-
-      - The group must accept that not every section can be saved.
-
-      - Michelle uses the senior official’s authorization to release the surface gates once.'
-    effects: '- May intensify the deluge as Charles seals more access routes.
-
-      - Sets `evacuation_route_open` and `evacuation_complete`.
-
-      - The clean realization sets `barrier_held`.
-
-      - The costly realization sets `captives_out_costly` and `lower_levels_lost`.'
+    available_when: "- Charles’s emergency deluge is running, and rising water is closing the outer access level.\n- The prisoners are moving toward escape routes.\n- Kristin can still use the inspection console to control drainage pumps and one watertight barrier."
+    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee\n- Brandon Corfman only as allowed by his current status/fate\n- Escaping prisoners\n- Drainage pumps, a watertight barrier, and the maintenance tunnel\n- Emergency surface gates"
+    dramatic_purpose: "- Give Kristin one final infrastructure-and-operations problem while Michelle leads the human evacuation.\n- Move the climax into falling action without removing danger too early."
+    possible_realizations: "- Kristin restores the pumps and holds the watertight barrier until the last captive passes.\n- Kristin gives the lower levels to the water so the captives can pass.\n- Michelle organizes movement through maintenance tunnels.\n- The group must accept that not every section can be saved.\n- Michelle uses the senior official’s authorization to release the surface gates once."
+    effects: "- May intensify the deluge as Charles seals more access routes.\n- Sets `evacuation_route_open` and `evacuation_complete`.\n- The clean realization sets `barrier_held`.\n- The costly realization sets `captives_out_costly` and `lower_levels_lost`."
     completion: '- The last captive has passed through the surface gates.'
     abort: '- None in the canonical incident.'
     protected_boundary: '- The final Phase Two revelation is delivered only by the authored recovered-JANUS resolution event, not by this escape storylet.'
@@ -711,7 +464,7 @@ reveals:
       repeatable: false
       when:
         truth_no_longer_containable: true
-        rebecca_captured: true
+        executive_captured: true
       text: Kristin restores the pumps and holds the barrier until the last captive is through. The lower levels still stand.
       earn_when: restores the pumps and braces the watertight barrier
     r2:
@@ -746,7 +499,7 @@ reveals:
       repeatable: false
       when:
         truth_no_longer_containable: true
-        rebecca_captured: true
+        executive_captured: true
       text: Kristin gives the lower levels to the water so the captives can pass. Michelle uses the authorization to release the surface gates. Brandon remains at the relay.
       earn_when: gives up the lower levels so the captives can pass
 - id: sl_3c_h
@@ -766,18 +519,10 @@ reveals:
   - 3C.3
   notes:
     available_when: '- The final evacuation window has been missed.'
-    participants: '- Kristin Schweitzer
-
-      - Dr. Michelle McGehee
-
-      - Escaping prisoners
-
-      - The drainage pumps and watertight barrier'
+    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee\n- Escaping prisoners\n- The drainage pumps and watertight barrier"
     dramatic_purpose: '- Resolve a stalled evacuation without crediting Kristin with an outcome or a cost.'
-    possible_realizations: '- The surge carries the captives through the gates without Kristin''s hand on the barrier.'
-    effects: '- Sets `evacuation_complete`.
-
-      - Sets `surge_forced_evacuation`.'
+    possible_realizations: "- The surge carries the captives through the gates without Kristin's hand on the barrier."
+    effects: "- Sets `evacuation_complete`.\n- Sets `surge_forced_evacuation`."
     completion: '- The surge has carried the captives out.'
     abort: '- None in the canonical incident.'
     protected_boundary: '- The final Phase Two revelation remains optional.'
@@ -818,7 +563,7 @@ reveals:
         audience:
           kind: characters
           character_ids:
-          - charles
+          - antagonist
           player_visible: false
         voiceable: true
         repeatable: false
@@ -838,32 +583,16 @@ reveals:
       latest_turn: 12
     available_while:
       truth_no_longer_containable: true
-      rebecca_captured: true
+      executive_captured: true
     boundaries:
     - janus_phase_two
   from_outline:
   - 3C.3
   - 3C.4
   notes:
-    available_when: '- Charles’s emergency deluge is running, and rising water is closing the outer access level.
-
-      - The prisoners are moving toward escape routes.
-
-      - Kristin can still use the inspection console to control drainage pumps and one watertight barrier.'
-    participants: '- Kristin Schweitzer
-
-      - Dr. Michelle McGehee
-
-      - Brandon Corfman only as allowed by his current status/fate
-
-      - Escaping prisoners
-
-      - Drainage pumps, a watertight barrier, and the maintenance tunnel
-
-      - Emergency surface gates'
-    dramatic_purpose: '- Give Kristin one final infrastructure-and-operations problem while Michelle leads the human evacuation.
-
-      - Move the climax into falling action without removing danger too early.'
+    available_when: "- Charles’s emergency deluge is running, and rising water is closing the outer access level.\n- The prisoners are moving toward escape routes.\n- Kristin can still use the inspection console to control drainage pumps and one watertight barrier."
+    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee\n- Brandon Corfman only as allowed by his current status/fate\n- Escaping prisoners\n- Drainage pumps, a watertight barrier, and the maintenance tunnel\n- Emergency surface gates"
+    dramatic_purpose: "- Give Kristin one final infrastructure-and-operations problem while Michelle leads the human evacuation.\n- Move the climax into falling action without removing danger too early."
     possible_realizations: '- Michelle uses the senior official’s authorization to release the surface gates once.'
     effects: '- May set `los_angeles_facility_lost`.'
     completion: '- The surface gates are released and the Los Angeles operation can no longer be concealed.'
@@ -896,27 +625,11 @@ reveals:
   from_outline:
   - 3C.4
   notes:
-    available_when: '- `truth_no_longer_containable` is true.
-
-      - Captives have reached the surface.
-
-      - The broadcast consequences are being summarized.'
-    participants: '- Kristin Schweitzer
-
-      - Dr. Michelle McGehee
-
-      - Public reports from other detention sites'
+    available_when: "- `truth_no_longer_containable` is true.\n- Captives have reached the surface.\n- The broadcast consequences are being summarized."
+    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee\n- Public reports from other detention sites"
     dramatic_purpose: '- Show distributed consequences without pulling unrelated off-scene NPC private state into the prompt.'
-    possible_realizations: '- Reports indicate some facilities surrender while others resist.
-
-      - Families and communities begin independent rescue efforts.
-
-      - Official agencies issue conflicting denials.
-
-      - Kristin and Michelle understand that Los Angeles was a victory, not an ending.'
-    effects: '- May set `national_network_fragmenting`.
-
-      - May establish Kristin/Michelle’s next-direction facts.'
+    possible_realizations: "- Reports indicate some facilities surrender while others resist.\n- Families and communities begin independent rescue efforts.\n- Official agencies issue conflicting denials.\n- Kristin and Michelle understand that Los Angeles was a victory, not an ending."
+    effects: "- May set `national_network_fragmenting`.\n- May establish Kristin/Michelle’s next-direction facts."
     completion: '- Reports from other detention sites show the national network breaking apart.'
     abort: '- None in canonical resolution.'
     protected_boundary: '- Off-scene facilities are described only through public/currently-known reports.'
@@ -963,16 +676,8 @@ reveals:
   from_outline:
   - 3C.4
   notes:
-    available_when: '- `truth_no_longer_containable` is true.
-
-      - Captives have reached the surface.
-
-      - The broadcast consequences are being summarized.'
-    participants: '- Kristin Schweitzer
-
-      - Dr. Michelle McGehee
-
-      - Public reports from other detention sites'
+    available_when: "- `truth_no_longer_containable` is true.\n- Captives have reached the surface.\n- The broadcast consequences are being summarized."
+    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee\n- Public reports from other detention sites"
     dramatic_purpose: '- Show distributed consequences without pulling unrelated off-scene NPC private state into the prompt.'
     possible_realizations: '- Families and communities begin independent rescue efforts.'
     effects: '- May set `community_rescue_efforts_begun`.'
@@ -1020,34 +725,16 @@ reveals:
   from_outline:
   - 3C.4
   notes:
-    available_when: '- Copies of the portable archive have been distributed.
-
-      - A partially recovered JANUS file is available.'
-    participants: '- Kristin Schweitzer
-
-      - Dr. Michelle McGehee
-
-      - Partially recovered JANUS file'
+    available_when: "- Copies of the portable archive have been distributed.\n- A partially recovered JANUS file is available."
+    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee\n- Partially recovered JANUS file"
     dramatic_purpose: '- Offer the final sequel-scale reversal without deciding whether the evacuation is complete.'
-    possible_realizations: '- Michelle or Kristin notices the operation label “Phase One.”
-
-      - The recovered material identifies Phase Two as an effort to provoke conflict among those who remained.
-
-      - The revelation changes the meaning of the unrest already visible outside the facility.'
-    effects: '- Sets `phase_one_label_known`.
-
-      - Sets `phase_two_conflict_plan_known`.
-
-      - Preserves `charles_at_large`.'
+    possible_realizations: "- Michelle or Kristin notices the operation label “Phase One.”\n- The recovered material identifies Phase Two as an effort to provoke conflict among those who remained.\n- The revelation changes the meaning of the unrest already visible outside the facility."
+    effects: "- Sets `phase_one_label_known`.\n- Sets `phase_two_conflict_plan_known`.\n- Preserves `antagonist_at_large`."
     completion: '- The final unresolved threat is established.'
     abort: '- None in canonical resolution.'
     protected_boundary: '- Do not invent Phase Two mechanisms beyond the source statement that it was designed to provoke conflict among those who remained.'
     allowed_scene: '`3C` (final resolution only)'
-    pacing_window: '- earliest: `turn 0`
-
-      - target: `turn 14`
-
-      - latest: `turn 14`'
+    pacing_window: "- earliest: `turn 0`\n- target: `turn 14`\n- latest: `turn 14`"
   variants:
     r1:
       realization_id: SL-3C-E-R1
@@ -1073,7 +760,7 @@ reveals:
         truth_no_longer_containable: true
         captives_reaching_surface: true
         national_network_fragmenting: true
-        charles_at_large: true
+        antagonist_at_large: true
       text: A recovered JANUS file calls the disappearances Phase One. It names a second plan to provoke conflict among survivors.
       earn_when: opens the recovered JANUS file
     r2:
@@ -1100,7 +787,7 @@ reveals:
         truth_no_longer_containable: true
         captives_reaching_surface: true
         national_network_fragmenting: true
-        charles_at_large: true
+        antagonist_at_large: true
       text: A partially recovered JANUS file labels the disappearances Phase One. Phase Two was designed to provoke conflict among those who remained. From an unknown location, Charles watches the unrest, believing frightened people may yet ask him to restore order.
       earn_when: traces Charles's unknown location
 bridge:
@@ -1108,21 +795,21 @@ bridge:
   kind: resolution
   when:
   - broadcast_started
-  - brandon_confession_available
+  - theorist_confession_available
   - detention_locations_secured
   commits:
     truth_no_longer_containable: true
   realized_by:
   - sl_3c_a
   fallback_text: Michelle's broadcast carries the evidence, detention locations, and Brandon's confession across the country. Charles can no longer contain the truth through one channel.
-- id: resolution_archive_and_rebecca
+- id: resolution_archive_and_executive
   kind: resolution
   when:
   - truth_no_longer_containable
   commits:
     portable_archive_secured: true
     archive_copies_distributed: true
-    rebecca_captured: true
+    executive_captured: true
   realized_by:
   - sl_3c_b
   fallback_text: Kristin stops Rebecca from escaping with the portable data case. Michelle sends copies to independent networks, and the prisoners capture Rebecca.
@@ -1163,18 +850,18 @@ bridge:
   commits: &id002
     national_network_fragmenting: true
     community_rescue_efforts_begun: true
-    michelle_publishing_archive: true
-    kristin_joined_rescue_efforts: true
-    charles_at_large: true
+    friend_publishing_archive: true
+    player_joined_rescue_efforts: true
+    antagonist_at_large: true
   realized_by: &id003
   - sl_3c_d
   - sl_3c_g
   fallback_text: Detention sites surrender or release prisoners as the national network breaks apart. Communities begin rescue efforts. Michelle publishes the archive, Kristin joins the rescue work, and Charles escapes.
   claim:
-    claim_id: k_resolution_michelle_publishing
+    claim_id: k_resolution_friend_publishing
     says: Michelle has begun publishing the recovered archive.
     entities:
-    - michelle
+    - friend
     - janus_archive
     reach: []
     relevance:
@@ -1187,15 +874,15 @@ bridge:
     voiceable: true
     repeatable: false
     commits_subset:
-      michelle_publishing_archive: true
-- id: resolution_network_consequences_claim_k_resolution_charles_at_large
+      friend_publishing_archive: true
+- id: resolution_network_consequences_claim_k_resolution_antagonist_at_large
   kind: resolution
   when: *id001
   commits: *id002
   realized_by: *id003
   fallback_text: Detention sites surrender or release prisoners as the national network breaks apart. Communities begin rescue efforts. Michelle publishes the archive, Kristin joins the rescue work, and Charles escapes.
   claim:
-    claim_id: k_resolution_charles_at_large
+    claim_id: k_resolution_antagonist_at_large
     says: Charles remains at large after the national network consequences land.
     entities: []
     reach: []
@@ -1209,18 +896,18 @@ bridge:
     voiceable: true
     repeatable: false
     commits_subset:
-      charles_at_large: true
-- id: resolution_network_consequences_claim_k_resolution_kristin_rescue
+      antagonist_at_large: true
+- id: resolution_network_consequences_claim_k_resolution_player_rescue
   kind: resolution
   when: *id001
   commits: *id002
   realized_by: *id003
   fallback_text: Detention sites surrender or release prisoners as the national network breaks apart. Communities begin rescue efforts. Michelle publishes the archive, Kristin joins the rescue work, and Charles escapes.
   claim:
-    claim_id: k_resolution_kristin_rescue
+    claim_id: k_resolution_player_rescue
     says: Kristin has joined the wider rescue effort to find remaining detention sites.
     entities:
-    - kristin
+    - player
     reach: []
     relevance:
       entity_ids: []
@@ -1232,12 +919,12 @@ bridge:
     voiceable: true
     repeatable: false
     commits_subset:
-      kristin_joined_rescue_efforts: true
+      player_joined_rescue_efforts: true
 - id: resolution_phase_two
   kind: resolution
   when:
   - national_network_fragmenting
-  - charles_at_large
+  - antagonist_at_large
   commits:
     phase_one_label_known: true
     phase_two_conflict_plan_known: true
@@ -1273,13 +960,13 @@ ending:
     text: The surge, not a plan, carried the captives out. No one yet knows how many.
   - when:
     - archive_copies_distributed
-    - rebecca_captured
+    - executive_captured
     text: Copies are with independent networks. The prisoners hold Rebecca.
   - when:
-    - brandon_name_kept
+    - theorist_name_kept
     text: Brandon's confession stood beside the record.
   - when:
-    - brandon_name_erased
+    - theorist_name_erased
     text: Brandon's confession was the only proof.
   - when:
     - phase_two_conflict_plan_known
@@ -1288,7 +975,7 @@ ending:
 order:
   deliveries:
   - truth_no_longer_containable
-  - rebecca_captured
+  - executive_captured
   - evacuation_route_open
   - national_network_fragmenting
   - community_rescue_efforts_begun
@@ -1307,11 +994,11 @@ order:
   - k_sl_3c_e_r1
   - k_sl_3c_e_r2
   - k_resolution_escape
-  - k_resolution_michelle_publishing
-  - k_resolution_charles_at_large
-  - k_resolution_kristin_rescue
+  - k_resolution_friend_publishing
+  - k_resolution_antagonist_at_large
+  - k_resolution_player_rescue
   - k_scene_3c_entry
 wants:
-  michelle: To send the evidence out and get every captive away from the rising water.
-  rebecca: To get away with the one thing she can still bargain with.
-  brandon: To keep the relay open for as long as the broadcast needs it.
+  friend: To send the evidence out and get every captive away from the rising water.
+  executive: To get away with the one thing she can still bargain with.
+  theorist: To keep the relay open for as long as the broadcast needs it.

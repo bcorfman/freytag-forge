@@ -60,14 +60,14 @@ def test_three_new_optional_storylets_share_their_beats_windows_and_conditions()
     expected = {
         "SL-2B-E": (
             (0, 6, 6),
-            {("audit_window_missed", False), ("kristin_file_read", True)},
-            "scene-2b3--brandons-role",
+            {("audit_window_missed", False), ("player_file_read", True)},
+            "scene-2b3--theorists-role",
         ),
-        "SL-2B-F": ((0, 6, 6), {("audit_window_missed", False)}, "scene-2b2--kristin-was-bait"),
+        "SL-2B-F": ((0, 6, 6), {("audit_window_missed", False)}, "scene-2b2--player-was-bait"),
         "SL-2B-G": (
             (4, 6, 7),
             {("archive_crisis_understood", True), ("held_transfers_seen", True)},
-            "scene-2b4--michelles-hidden-resistance",
+            "scene-2b4--friends-hidden-resistance",
         ),
     }
     for storylet_id, (window, conditions, source_beat) in expected.items():
@@ -91,13 +91,13 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         "k_sl_2b_e_r1": (
             "SL-2B-E",
             "badge_checks_read",
-            {("audit_window_missed", False), ("kristin_file_read", True)},
+            {("audit_window_missed", False), ("player_file_read", True)},
             (
                 ["read", "look at", "check", "examine", "inspect", "study", "open", "pull up"],
                 ["build record", "access section", "badge readers", "readers", "badge checks"],
             ),
             ["build_record"],
-            ("kristin", "brandon", "build_record", "archive_terminals"),
+            ("player", "theorist", "build_record", "archive_terminals"),
             ("badge readers", "three", "brandon"),
         ),
         "k_sl_2b_f_r1": (
@@ -109,7 +109,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
                 ["transfer queue", "queue", "transfers", "held transfers", "transfer listing"],
             ),
             ["transfer_queue"],
-            ("kristin", "transfer_queue", "archive_terminals"),
+            ("player", "transfer_queue", "archive_terminals"),
             ("held", "sensor fault", "week"),
         ),
         "k_sl_2b_g_r1": (
@@ -121,11 +121,11 @@ def test_the_new_reveals_are_quiet_short_and_exact():
                 ["maintenance line", "ticket header", "header", "printout"],
             ),
             ["medical_terminal"],
-            ("kristin", "medical_terminal", "transfer_queue"),
+            ("player", "medical_terminal", "transfer_queue"),
             ("ticket header", "sensor fault"),
         ),
     }
-    forbidden = ("rebecca", "michelle", "uprising", "broadcast", "phase two", "route")
+    forbidden = ("executive", "friend", "uprising", "broadcast", "phase two", "route")
     for entry_id, (storylet_id, fact_id, required, evidence, reach_entity_ids, entity_ids, phrases) in expected.items():
         entry = entries[entry_id]
         assert entry.audience.kind == "public" and entry.audience.player_visible is True
@@ -150,7 +150,7 @@ def test_the_transfer_queue_and_the_build_record_are_reachable_when_earned():
     state, engine = _engine(true_facts=("audit_window_missed",))
     handoff = _handoff(engine, state, "Read the transfer queue.")
     assert handoff is None or handoff.candidate.id != "k_sl_2b_f_r1"
-    state, engine = _engine(true_facts=("kristin_file_read",))
+    state, engine = _engine(true_facts=("player_file_read",))
     handoff = _handoff(engine, state, "Read the access section of the build record.")
     assert handoff is not None and handoff.candidate.id == "k_sl_2b_e_r1"
     state, engine = _engine()

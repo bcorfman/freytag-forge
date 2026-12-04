@@ -15,7 +15,7 @@ from storygame.runtime.world_model import apply_scene_placements, apply_world_ef
 from storygame.story_package.loader import load_story_package
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-PHOTO_ID = "michelle_photograph"
+PHOTO_ID = "friend_photograph"
 SCENES = tuple(scene.metadata.scene_id for scene in PACKAGE.scenes)
 
 

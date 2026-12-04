@@ -87,7 +87,7 @@ def _observing_state() -> RuntimeState:
 def _observing_provider(state: RuntimeState, replies: list[tuple[str, dict[str, object] | None]]) -> _ScriptedProvider:
     provider = _ScriptedProvider(state, replies)
     provider.observe_automatically = False
-    provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "kristin_truck")
+    provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "player_truck")
     return provider
 
 
@@ -121,7 +121,7 @@ def test_enforcement_off_does_not_snapshot_or_discard_on_provider_error(
     state = _observing_state()
     provider = FailingProvider(state, [])
     provider.observe_automatically = False
-    provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "kristin_truck")
+    provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "player_truck")
     capture, _asks = _capture(provider, [0.0], enforcing=False)
     calls: list[str] = []
     original_discard = capture.discard
@@ -158,7 +158,7 @@ def test_accepted_preview_replays_item_facts_once(monkeypatch: pytest.MonkeyPatc
     assert len(fact_asks) == 2
     assert capture.last_after["observation_preview"]["accepted"] is True
     assert capture.last_after["observation_diverged"] is False
-    assert world_for(PACKAGE, state.facts).parent("kristin_laptop") == "truck_driver_seat"
+    assert world_for(PACKAGE, state.facts).parent("player_laptop") == "truck_driver_seat"
 
 
 def test_rejected_preview_retries_and_does_not_commit_first_facts(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -258,7 +258,7 @@ def test_verifier_request_budget_is_per_attempt_and_resets(monkeypatch: pytest.M
 
     engine.turn("Inspect the truck.")
     first_turn_requests = len([item for item in asks if isinstance(item[1], dict) and "relation_0" in item[1]])
-    provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "kristin_truck")
+    provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "player_truck")
     engine.turn("Inspect the truck.")
     second_turn_requests = len([item for item in asks if isinstance(item[1], dict) and "relation_0" in item[1]])
 
@@ -282,7 +282,7 @@ def test_commit_divergence_rolls_back_everything(monkeypatch: pytest.MonkeyPatch
     def diverging_apply(raw, **kwargs):
         result = apply_item_facts(raw, **kwargs)
         if provider.state is state:
-            world_for(PACKAGE, state.facts).move("kristin_laptop", "kitchen")
+            world_for(PACKAGE, state.facts).move("player_laptop", "kitchen")
         return result
 
     monkeypatch.setattr(provider, "apply_item_facts", diverging_apply)
@@ -309,7 +309,7 @@ def test_boarding_retry_seats_once_and_paces_once(monkeypatch: pytest.MonkeyPatc
         ],
     )
     provider.observe_automatically = False
-    provider.observation_request = ObservationRequest("Enter the truck.", "enter", "kristin_truck")
+    provider.observation_request = ObservationRequest("Enter the truck.", "enter", "player_truck")
     capture, _asks = _capture(provider, [0.0, 1.0], boarding=True)
     monkeypatch.setattr(
         CloudflareTurnProvider,
@@ -321,7 +321,7 @@ def test_boarding_retry_seats_once_and_paces_once(monkeypatch: pytest.MonkeyPatc
     engine.turn("Enter the truck.")
 
     assert provider.narration_calls == 2
-    assert world_for(PACKAGE, state.facts).parent("kristin") == "truck_driver_seat"
+    assert world_for(PACKAGE, state.facts).parent("player") == "truck_driver_seat"
     assert state.turn_index == 1
     assert len(state.turn_records) == 1
 

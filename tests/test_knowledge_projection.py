@@ -126,7 +126,7 @@ def test_michelles_route_terms_no_longer_collide_with_ordinary_phone_talk() -> N
     assert set(leak_term_to_knowledge.get("coded message", ())) == set()
     assert set(leak_term_to_knowledge.get("rescue efforts", ())) == set()
     assert set(leak_term_to_knowledge.get("security officer", ())) == set()
-    assert set(term_to_knowledge.get("rescue efforts", ())) == {"k_resolution_kristin_rescue"}
+    assert set(term_to_knowledge.get("rescue efforts", ())) == {"k_resolution_player_rescue"}
     assert set(term_to_knowledge.get("security officer", ())) == set()
 
 
@@ -134,7 +134,7 @@ def test_michelles_route_terms_no_longer_collide_with_ordinary_phone_talk() -> N
     ("audience", "kind", "player_visible", "expected"),
     [
         ("player", "public", True, True),
-        ("michelle", "characters", False, True),
+        ("friend", "characters", False, True),
         ("player", "characters", False, False),
         ("player", "world_only", False, False),
     ],
@@ -142,7 +142,7 @@ def test_michelles_route_terms_no_longer_collide_with_ordinary_phone_talk() -> N
 def test_audience_visibility_matrix(audience: str, kind: str, player_visible: bool, expected: bool) -> None:
     scoped_audience = Audience(
         kind=kind,
-        character_ids=("michelle",) if kind == "characters" else (),
+        character_ids=("friend",) if kind == "characters" else (),
         player_visible=player_visible,
     )
     item = PACKAGE.knowledge.knowledge[0].model_copy(update={"audience": scoped_audience})
@@ -151,7 +151,7 @@ def test_audience_visibility_matrix(audience: str, kind: str, player_visible: bo
 
 
 def test_public_scene_entry_is_not_sayable_by_an_npc() -> None:
-    projection = KnowledgeProjector().project(_scene_1b_state(), "brandon", "Search the park.")
+    projection = KnowledgeProjector().project(_scene_1b_state(), "theorist", "Search the park.")
 
     assert "k_scene_1b_entry" not in _ids(projection.sayable_knowledge)
 
@@ -165,7 +165,7 @@ def test_public_scene_entry_remains_in_players_committed_knowledge() -> None:
 def test_moving_3b_knowledge_hides_frame_and_scene_line_but_stays_projected() -> None:
     state = _scene_state("3B")
     _assert_story_fact(state, "human_security_control")
-    _assert_story_fact(state, "rebecca_office_reached")
+    _assert_story_fact(state, "executive_office_reached")
     state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject="k_sl_3b_e_r1", value="true"))
 
     projection = KnowledgeProjector().project(state, "player", "Inspect the executive office.")
@@ -210,7 +210,7 @@ def test_3c_effect_knowledge_stays_committed_when_hidden() -> None:
 def test_protagonist_effect_knowledge_still_blanks_frame() -> None:
     state = _scene_state("3B")
     _assert_story_fact(state, "human_security_control")
-    _assert_story_fact(state, "rebecca_office_reached")
+    _assert_story_fact(state, "executive_office_reached")
 
     projection = KnowledgeProjector().project(state, "player", "Inspect the executive office.")
 
@@ -283,7 +283,7 @@ def test_scene_entry_is_not_recalled_after_leaving_its_scene() -> None:
 def test_character_scoped_scene_entry_remains_sayable_by_that_character() -> None:
     public_entry = next(item for item in PACKAGE.knowledge.knowledge if item.id == "k_scene_1b_entry")
     scoped_entry = public_entry.model_copy(
-        update={"audience": Audience(kind="characters", character_ids=("brandon",), player_visible=False)}
+        update={"audience": Audience(kind="characters", character_ids=("theorist",), player_visible=False)}
     )
     knowledge = PACKAGE.knowledge.model_copy(
         update={
@@ -294,7 +294,7 @@ def test_character_scoped_scene_entry_remains_sayable_by_that_character() -> Non
     )
     package = PACKAGE.model_copy(update={"knowledge": knowledge})
 
-    projection = KnowledgeProjector().project(_scene_1b_state(package), "brandon", "Search the park.")
+    projection = KnowledgeProjector().project(_scene_1b_state(package), "theorist", "Search the park.")
 
     assert "k_scene_1b_entry" in _ids(projection.sayable_knowledge)
 
@@ -359,7 +359,7 @@ def test_scene_1a_route_windows_preserve_the_recording_timeline() -> None:
     package = legacy_package(PACKAGE, {"k_sl_1a_a_r1", "k_sl_1a_c_r1"}, strip_must_convey=True)
     state = RuntimeState.bootstrap(package)
     world = world_for(package, state.facts)
-    assert world.move("kristin_laptop", "kristin").ok
+    assert world.move("player_laptop", "player").ok
     responses = iter(
         (
             {
@@ -582,8 +582,8 @@ def test_entity_references_use_whole_words_and_authored_aliases() -> None:
     from storygame.runtime.knowledge import _input_referenced_entity_ids
 
     world = PACKAGE.world
-    assert "michelle" in _input_referenced_entity_ids(world, "Call Shelly again.")
+    assert "friend" in _input_referenced_entity_ids(world, "Call Shelly again.")
     assert "memory_card" in _input_referenced_entity_ids(world, "Turn the memory card over in my hand.")
     assert "memory_card" in _input_referenced_entity_ids(world, "Check Shelly's memory card.")
-    assert "mcgehee_home" not in _input_referenced_entity_ids(world, "Inspect Shelly's housework.")
+    assert "friend_home" not in _input_referenced_entity_ids(world, "Inspect Shelly's housework.")
     assert _input_referenced_entity_ids(world, "Inspect the blank wall.") == frozenset()

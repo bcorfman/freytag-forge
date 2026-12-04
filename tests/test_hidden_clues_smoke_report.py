@@ -5,13 +5,16 @@ import json
 from pathlib import Path
 
 from scripts.ringer.environment_narration import hidden_clues_smoke_report as report
+from scripts.ringer.environment_narration.enforce_report import PLAYER_THING
+
+REPORT_PLAYER = PLAYER_THING
 
 
 def _world(parent: str, hidden: bool) -> dict[str, dict[str, object]]:
     return {
         clue: {
             "parent": parent,
-            "relation": "carried_by" if parent == "kristin" else "under",
+            "relation": "carried_by" if parent == REPORT_PLAYER else "under",
             "hidden": hidden,
             "axes": {},
         }
@@ -20,7 +23,7 @@ def _world(parent: str, hidden: bool) -> dict[str, dict[str, object]]:
 
 
 def _turn(command: str, index: int, *, recovered: bool = False, outcome: str = "committed") -> dict:
-    world = _world("kristin", False) if recovered else _world("park_bench", True)
+    world = _world(REPORT_PLAYER, False) if recovered else _world("park_bench", True)
     selected = [report.RECOVERY_KNOWLEDGE] if recovered else []
     return {
         "route": report.ROUTE,

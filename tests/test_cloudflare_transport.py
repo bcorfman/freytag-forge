@@ -92,7 +92,7 @@ def _activate_card_reading(state: RuntimeState) -> None:
 
 def _activate_card_reading_at_laptop(state: RuntimeState, package=PACKAGE) -> None:
     _activate_card_reading(state)
-    assert world_for(package, state.facts).move("kristin", "truck_driver_seat").ok
+    assert world_for(package, state.facts).move("player", "truck_driver_seat").ok
 
 
 AUTHORED_DELIVERY = (
@@ -229,7 +229,7 @@ def test_transport_sends_bounded_context_and_optional_token(monkeypatch, compile
     for forbidden in ("janus", "plot_beats", "active_storylets", "narrative_history"):
         assert forbidden not in serialized
     _assert_memory_card_in_custody(state)
-    state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_warning_known", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-C")
     provider("Inspect the gate after the patrol leaves.")
@@ -281,7 +281,7 @@ def test_moving_knowledge_stays_in_constraints_but_not_scene(monkeypatch) -> Non
     state.phase = next(scene.metadata.freytag_phase for scene in PACKAGE.scenes if scene.metadata.scene_id == "3B")
     state._assert_scene_entry_fact("3B")
     state.facts.assert_fact(Fact(predicate="human_security_control", subject="story", value="true"))
-    state.facts.assert_fact(Fact(predicate="rebecca_office_reached", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="executive_office_reached", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject="k_sl_3b_e_r1", value="true"))
 
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
@@ -489,7 +489,7 @@ def test_transport_refuses_reply_with_only_malformed_segments(monkeypatch) -> No
 def test_transport_keeps_selected_reveal_delivery_after_segment_cap(monkeypatch, compiled_package) -> None:
     package = compiled_package({"k_sl_1a_c_r1", "k_sl_1a_c_r2"})
     state = RuntimeState.bootstrap(package)
-    state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_warning_known", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-C")
     filler = [{"kind": "narration", "text": f"Filler {index}."} for index in range(MAX_TURN_SEGMENTS + 1)]
     delivery = {
@@ -512,7 +512,7 @@ def test_beat_covered_candidate_without_must_convey_keeps_its_statement(compiled
     package = compiled_package({"k_sl_1a_c_r1"}, strip_must_convey=True)
     state = RuntimeState.bootstrap(package)
     _assert_memory_card_in_custody(state)
-    state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_warning_known", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-C")
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
@@ -532,7 +532,7 @@ def test_candidate_beats_project_the_1b_dead_drop_for_offered_candidates() -> No
         candidates=(SimpleNamespace(id="k_sl_1b_a_r1"), SimpleNamespace(id="k_sl_1b_a_r2"))
     )
 
-    assert tuple(beat.anchor for beat in provider._candidate_beats()) == ("scene-1b1--michelles-dead-drop",)
+    assert tuple(beat.anchor for beat in provider._candidate_beats()) == ("scene-1b1--friends-dead-drop",)
 
 
 def test_runtime_owned_later_beat_is_not_projected_while_merely_eligible() -> None:
@@ -560,7 +560,7 @@ def test_runtime_owned_opening_beat_is_still_projected() -> None:
         candidates=(SimpleNamespace(id="k_sl_1a_a_r1", action_evidence=(("search",),), delivery_text="reveal"),)
     )
 
-    assert tuple(beat.anchor for beat in provider._candidate_beats()) == ("scene-1a1--michelle-is-gone",)
+    assert tuple(beat.anchor for beat in provider._candidate_beats()) == ("scene-1a1--friend-is-gone",)
 
 
 @pytest.mark.parametrize(
@@ -578,7 +578,7 @@ def test_runtime_owned_opening_beat_is_still_projected() -> None:
         ),
         pytest.param(
             "k_sl_1b_a_r1",
-            "scene-1b1--michelles-dead-drop",
+            "scene-1b1--friends-dead-drop",
             id="candidate_beats_omit_unoffered_storylet_realizations",
         ),
     ],
@@ -1091,7 +1091,7 @@ def test_transport_derives_grounding_without_a_recovery_request(monkeypatch, com
     payloads: list[dict[str, object]] = []
     package = compiled_package({"k_sl_1a_c_r1", "k_sl_1a_c_r2"})
     state = RuntimeState.bootstrap(package)
-    state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_warning_known", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-C")
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
 
@@ -1195,7 +1195,7 @@ def test_authored_handoff_uses_normal_validation_and_commits_atomically(monkeypa
 
     assert proposal.selected_knowledge_ids == ("k_sl_1a_b_r2",)
     assert proposal.segments[-1].text == AUTHORED_DELIVERY
-    assert Fact(predicate="michelle_warning_known", subject="story", value="true") in state.facts.asserted
+    assert Fact(predicate="friend_warning_known", subject="story", value="true") in state.facts.asserted
 
     state = RuntimeState.bootstrap(package)
     _activate_card_reading(state)
@@ -1326,7 +1326,7 @@ def test_authored_handoff_with_positive_selection_example_uses_the_default_examp
 def test_harness_selected_candidate_still_uses_the_normal_runtime_resolver(monkeypatch, compiled_package) -> None:
     package = compiled_package({"k_sl_1a_c_r1", "k_sl_1a_c_r2"})
     state = RuntimeState.bootstrap(package)
-    state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_warning_known", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-C")
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
     reply = {
@@ -1544,7 +1544,7 @@ def test_transport_retries_a_reveal_the_narration_never_delivers(monkeypatch, co
     payloads: list[dict[str, object]] = []
     package = compiled_package({"k_sl_1a_c_r1", "k_sl_1a_c_r2"})
     state = RuntimeState.bootstrap(package)
-    state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_warning_known", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-C")
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
 
@@ -1592,7 +1592,7 @@ def test_transport_retries_a_partially_conveyed_reveal(monkeypatch, compiled_pac
     package = compiled_package({"k_sl_1a_d_r1"})
     state = RuntimeState.bootstrap(package)
     _assert_memory_card_in_custody(state)
-    state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_warning_known", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-D")
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
 
@@ -1669,7 +1669,7 @@ def test_transport_accepts_grounding_on_the_selected_candidate(monkeypatch, comp
     payloads: list[dict[str, object]] = []
     package = compiled_package({"k_sl_1a_c_r1", "k_sl_1a_c_r2"})
     state = RuntimeState.bootstrap(package)
-    state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_warning_known", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-C")
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
 
@@ -1770,7 +1770,7 @@ def test_turn_prompt_matches_what_the_turn_actually_offers(monkeypatch, compiled
     assert '"grounding_ids":[' not in payloads[-1]["system"]
     assert '"selected_knowledge_ids":[]' in payloads[-1]["system"]
 
-    state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="friend_warning_known", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-C")
     provider("Inspect the gate after the patrol leaves.")
     offered_prompt = payloads[-1]["user"]
@@ -2011,7 +2011,7 @@ def test_opening_prompt_carries_the_authored_scene_frame_without_player_input(mo
     user = captured["payload"]["user"]
     assert "<player_input>" not in user
     beat = PACKAGE.scenes[0].opening_beat
-    assert _rendered_character_line("kristin") in user
+    assert _rendered_character_line("player") in user
     assert "The scene takes place at Michelle's kitchen." in user
     objective = PACKAGE.scenes[0].metadata.objective
     assert f"objective is to {objective[0].lower()}{objective[1:]}." in user
@@ -2314,7 +2314,7 @@ def test_turn_rules_omit_inapplicable_scene_rules(absent_rule_text: str, scene_i
 
 
 def test_turn_rules_derive_owner_name_from_the_package() -> None:
-    phone = next(item for item in PACKAGE.world.items if item.id == "michelle_phone")
+    phone = next(item for item in PACKAGE.world.items if item.id == "friend_phone")
     custom_phone = phone.model_copy(update={"name": "Avery's handset"})
     custom_world = PACKAGE.world.model_copy(
         update={"items": tuple(custom_phone if item.id == phone.id else item for item in PACKAGE.world.items)}
@@ -2336,7 +2336,7 @@ def test_turn_rules_derive_owner_name_from_the_package() -> None:
         ),
         pytest.param(
             "Kristin's laptop is on the center console of Kristin's truck.",
-            id="turn_rules_include_kristins_laptop_placement",
+            id="turn_rules_include_players_laptop_placement",
         ),
     ],
 )
@@ -2348,13 +2348,13 @@ def test_turn_rules_include_authored_item_placements(expected_rule: str) -> None
 
 
 def test_item_placement_rule_uses_package_name_and_placement() -> None:
-    phone = next(item for item in PACKAGE.world.items if item.id == "michelle_phone")
+    phone = next(item for item in PACKAGE.world.items if item.id == "friend_phone")
     custom_phone = phone.model_copy(update={"name": "Avery's handset"})
     custom_world = PACKAGE.world.model_copy(
         update={"items": tuple(custom_phone if item.id == phone.id else item for item in PACKAGE.world.items)}
     )
     scene = PACKAGE.scenes[0]
-    custom_metadata = scene.metadata.model_copy(update={"item_placements": {"michelle_phone": "beneath the window"}})
+    custom_metadata = scene.metadata.model_copy(update={"item_placements": {"friend_phone": "beneath the window"}})
     custom_scene = scene.model_copy(update={"metadata": custom_metadata})
     custom_package = PACKAGE.model_copy(update={"world": custom_world, "scenes": (custom_scene, *PACKAGE.scenes[1:])})
     provider = CloudflareTurnProvider(worker_url="", token="", state=RuntimeState.bootstrap(custom_package))
@@ -2364,7 +2364,7 @@ def test_item_placement_rule_uses_package_name_and_placement() -> None:
 
 def test_guarded_item_placement_rule_tracks_guard_fact() -> None:
     scene = PACKAGE.scenes[0]
-    synthetic_item = next(item for item in PACKAGE.world.items if item.id == "michelle_phone").model_copy(
+    synthetic_item = next(item for item in PACKAGE.world.items if item.id == "friend_phone").model_copy(
         update={"id": "synthetic_item", "name": "Test item"}
     )
     custom_world = PACKAGE.world.model_copy(update={"items": (*PACKAGE.world.items, synthetic_item)})
@@ -2393,7 +2393,7 @@ def test_guarded_item_placement_rule_tracks_guard_fact() -> None:
 
 def test_true_guarded_item_placement_rule_appears_after_fact() -> None:
     scene = PACKAGE.scenes[0]
-    synthetic_item = next(item for item in PACKAGE.world.items if item.id == "michelle_phone").model_copy(
+    synthetic_item = next(item for item in PACKAGE.world.items if item.id == "friend_phone").model_copy(
         update={"id": "synthetic_item", "name": "Test item"}
     )
     custom_world = PACKAGE.world.model_copy(update={"items": (*PACKAGE.world.items, synthetic_item)})
@@ -2420,7 +2420,7 @@ def test_setting_facts_follow_placements_in_opening_and_turn_rules(monkeypatch) 
     scene = PACKAGE.scenes[0]
     metadata = scene.metadata.model_copy(
         update={
-            "item_placements": {"michelle_phone": "beneath the test window"},
+            "item_placements": {"friend_phone": "beneath the test window"},
             "setting_facts": ("The test shutters are closed.",),
         }
     )
@@ -2679,21 +2679,21 @@ def test_matcher_composes_migrated_reveal_on_the_action_that_earns_it(monkeypatc
             "k_sl_1a_c_r1",
             "SL-1A-C",
             "Listen to the officers ask about her research.",
-            ("michelle_warning_known", "patrol_in_house"),
+            ("friend_warning_known", "patrol_in_house"),
             id="officers-research",
         ),
         pytest.param(
             "k_sl_1a_c_r2",
             "SL-1A-C",
             "Check the front gate after the patrol leaves.",
-            ("michelle_warning_known",),
+            ("friend_warning_known",),
             id="front-gate",
         ),
         pytest.param(
             "k_sl_1a_d_r1",
             "SL-1A-D",
             "Read the rest of the files.",
-            ("michelle_warning_known", "memory_card_recovered"),
+            ("friend_warning_known", "memory_card_recovered"),
             id="remaining-files",
         ),
     ],
@@ -2729,7 +2729,7 @@ def test_scene_1a_migrated_reveal_composes_through_engine(
         pytest.param(
             "k_sl_1a_c_r2",
             "SL-1A-C",
-            ("michelle_warning_known",),
+            ("friend_warning_known",),
             "Check the front gate after the patrol leaves.",
             "Kristin walks out to the front gate after the patrol leaves.",
             id="front-gate",
@@ -2948,8 +2948,8 @@ def test_sections_prompt_introduces_only_the_characters_this_scene_involves() ->
     user = provider._section_user_prompt(provider.assemble_turn_prompt("Look around the kitchen.")["context"])
     characters = user.split("SCENE:")[0]
 
-    assert _rendered_character_line("kristin") in characters
-    assert _rendered_character_line("michelle") in characters
+    assert _rendered_character_line("player") in characters
+    assert _rendered_character_line("friend") in characters
     for absent in ("Charles Jenkins", "Rebecca Jenkins", "Brandon Corfman"):
         assert absent not in characters, f"{absent} does not appear in Scene 1A"
 
@@ -2967,18 +2967,18 @@ def test_a_characters_concealed_history_never_reaches_the_narrator() -> None:
     """Authored character history may state what a character hides; the narrator may not be told it.
 
     Brandon Corfman's authored biography names the involvement he conceals, and
-    that is brandon_history, which the source catalog declares protected. Protected
+    that is theorist_history, which the source catalog declares protected. Protected
     knowledge is otherwise enforced only against fact mutation, so nothing but
     this substitution keeps it out of the prompt.
     """
 
-    brandon = next(item for item in PACKAGE.characters if item.id == "brandon")
+    brandon = next(item for item in PACKAGE.characters if item.id == "theorist")
     catalog_source = yaml.safe_load(
         Path("data/stories/continuity-initiative/source/catalog.yaml").read_text(encoding="utf-8")
     )
-    brandon_source = catalog_source["characters"]["brandon"]["narrator_bio"]
+    brandon_source = catalog_source["characters"]["theorist"]["narrator_bio"]
 
     assert "guarded about his own past" in brandon_source
-    assert "brandon_history" in PACKAGE.world.protected_knowledge
+    assert "theorist_history" in PACKAGE.world.protected_knowledge
     assert "conceals" not in brandon.bio
     assert "AI software" not in brandon.bio

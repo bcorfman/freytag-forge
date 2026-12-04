@@ -33,7 +33,7 @@ def test_protagonist_landing_at_vehicle_stays_at_its_area_when_not_aboard():
     )
 
     assert issues
-    assert provider._world().parent("kristin") == "outside_house"
+    assert provider._world().parent("player") == "outside_house"
 
 
 def test_protagonist_landing_at_outside_area_stays_in_the_area():
@@ -42,7 +42,7 @@ def test_protagonist_landing_at_outside_area_stays_in_the_area():
     _facts, issues = provider.apply_item_facts({"Kristin": {"place": "outside the house"}}, player_input="Go outside.")
 
     assert not issues
-    assert provider._world().parent("kristin") == "outside_house"
+    assert provider._world().parent("player") == "outside_house"
 
 
 def test_non_protagonist_landing_at_vehicle_is_not_seated():
@@ -53,7 +53,7 @@ def test_non_protagonist_landing_at_vehicle_is_not_seated():
     )
 
     assert not issues
-    assert provider._world().parent("kristin_laptop") == "kristin_truck"
+    assert provider._world().parent("player_laptop") == "player_truck"
 
 
 def test_synthetic_vehicle_landing_stays_at_its_area_without_story_names():
@@ -72,11 +72,11 @@ def test_reachable_kitchen_reveal_is_not_offered_outside():
     state.active_event_ids.add("SL-1A-A")
     state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
     world = world_for(PACKAGE, state.facts)
-    assert world.move("kristin", "outside_house").ok
+    assert world.move("player", "outside_house").ok
 
     candidates = KnowledgeProjector().project(state, "player", "Search the kitchen.").candidates
     assert "k_sl_1a_a_r1" not in {candidate.id for candidate in candidates}
 
-    assert world.move("kristin", "kitchen").ok
+    assert world.move("player", "kitchen").ok
     candidates = KnowledgeProjector().project(state, "player", "Search the kitchen.").candidates
     assert "k_sl_1a_a_r1" in {candidate.id for candidate in candidates}

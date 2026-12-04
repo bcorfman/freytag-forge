@@ -20,6 +20,26 @@ def _entries(package_path: Path) -> dict[str, object]:
     return {entry.id: entry for entry in package.knowledge.knowledge}
 
 
+def _rename_legacy_ids(value):
+    if isinstance(value, str):
+        for old, new in (
+            ("walt_pruitt", "neighbor"),
+            ("mcgehee", "friend"),
+            ("michelle", "friend"),
+            ("rebecca", "executive"),
+            ("brandon", "theorist"),
+            ("kristin", "player"),
+        ):
+            if value == old or value.startswith(old + "_"):
+                return new + value[len(old) :]
+        return value
+    if isinstance(value, list):
+        return [_rename_legacy_ids(item) for item in value]
+    if isinstance(value, dict):
+        return {_rename_legacy_ids(key): _rename_legacy_ids(item) for key, item in value.items()}
+    return value
+
+
 def test_the_door_delivery_is_only_the_quote() -> None:
     entry = _entries(LIVE_PACKAGE)["k_sl_1c_f_r1"]
 
@@ -52,7 +72,7 @@ def test_gating_and_conveyance_are_unchanged() -> None:
     frozen_entries = _entries(FROZEN_PACKAGE)
 
     live = live_entries["k_sl_1c_f_r1"].model_dump(mode="json")
-    frozen = frozen_entries["k_sl_1c_f_r1"].model_dump(mode="json")
+    frozen = _rename_legacy_ids(frozen_entries["k_sl_1c_f_r1"].model_dump(mode="json"))
     live.pop("delivery_text")
     frozen.pop("delivery_text")
     assert live == frozen

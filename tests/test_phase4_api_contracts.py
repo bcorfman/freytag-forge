@@ -52,7 +52,7 @@ def test_accepted_http_turn_preserves_validated_segment_structure(tmp_path) -> N
             "segments": [
                 {
                     "kind": "dialogue",
-                    "speaker_id": "kristin",
+                    "speaker_id": "player",
                     "text": text,
                     "grounding_ids": [],
                 }
@@ -70,13 +70,13 @@ def test_accepted_http_turn_preserves_validated_segment_structure(tmp_path) -> N
 
     assert response.status_code == 200
     assert response.json()["segments"] == [
-        {"kind": "dialogue", "text": text, "speaker_id": "kristin", "grounding_ids": []}
+        {"kind": "dialogue", "text": text, "speaker_id": "player", "grounding_ids": []}
     ]
 
 
 def test_game_break_response_hides_candidate_until_proceed(monkeypatch, tmp_path) -> None:
     candidate_text = "The risky route exposes an unverified future consequence."
-    monkeypatch.setattr(ProgressionValidator, "validate", lambda *_: ("brandon",))
+    monkeypatch.setattr(ProgressionValidator, "validate", lambda *_: ("theorist",))
     provider = _Provider({"segments": [{"kind": "narration", "text": candidate_text}]})
     store_path = tmp_path / "break.sqlite"
     app = create_demo_app(store_path=store_path, provider_factory=lambda _state: provider)
@@ -106,7 +106,7 @@ def test_game_break_response_hides_candidate_until_proceed(monkeypatch, tmp_path
 
 
 def test_return_to_scene_restores_the_persisted_pre_break_snapshot(monkeypatch, tmp_path) -> None:
-    monkeypatch.setattr(ProgressionValidator, "validate", lambda *_: ("brandon",))
+    monkeypatch.setattr(ProgressionValidator, "validate", lambda *_: ("theorist",))
     store_path = tmp_path / "return.sqlite"
     app = create_demo_app(
         store_path=store_path,

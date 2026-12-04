@@ -64,7 +64,7 @@ def _real_recovery_state(*, witnessed: bool) -> RuntimeState:
     state.facts.assert_fact(Fact(predicate="drawer_opened", subject="story", value="true"))
     if witnessed:
         state.facts.assert_fact(Fact(predicate="card_challenged", subject="story", value="true"))
-        state.facts.assert_fact(Fact(predicate="kristin_marked_by_patrol", subject="story", value="true"))
+        state.facts.assert_fact(Fact(predicate="player_marked_by_patrol", subject="story", value="true"))
         state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r0w", value="true"))
     apply_world_effects(PACKAGE, state.facts)
     return state
@@ -84,7 +84,7 @@ def _real_gap_and_patrol_state() -> RuntimeState:
 
 def test_default_voiceable_claim_is_sayable_for_a_present_speaker() -> None:
     item = _generic_item()
-    projection = KnowledgeProjector().project(_generic_state(item), "brandon", "Inspect the survey marker.")
+    projection = KnowledgeProjector().project(_generic_state(item), "theorist", "Inspect the survey marker.")
 
     assert {claim.id for claim in projection.sayable_knowledge} == {item.id}
 
@@ -94,7 +94,7 @@ def test_non_voiceable_claim_is_committed_but_never_sayable_for_any_audience() -
     state = _generic_state(item)
     projector = KnowledgeProjector()
 
-    for audience in ("player", "brandon", "another_npc"):
+    for audience in ("player", "theorist", "another_npc"):
         projection = projector.project(state, audience, "Inspect the survey marker.")
         assert item.id in {claim.id for claim in projection.committed_knowledge}
         assert item.id not in {claim.id for claim in projection.sayable_knowledge}

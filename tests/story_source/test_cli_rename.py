@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import shutil
 from pathlib import Path
 
@@ -61,6 +62,24 @@ def test_rename_refuses_fact_outcome_collision(tmp_path: Path, monkeypatch, caps
     monkeypatch.chdir(root)
     before = {path: path.read_bytes() for path in root.rglob("*.yaml")}
 
-    assert main(["rename", "fact:brandon_name_erased", "brandon_name_renamed"]) == 1
+    assert main(["rename", "fact:theorist_name_erased", "brandon_name_renamed"]) == 1
     assert "outcome" in capsys.readouterr().err
     assert {path: path.read_bytes() for path in root.rglob("*.yaml")} == before
+
+
+def test_rename_many_rewrites_exact_ids_without_retiring_or_changing_phrases(tmp_path: Path, monkeypatch) -> None:
+    root = _copy(tmp_path)
+    monkeypatch.chdir(root)
+    mapping_path = tmp_path / "mapping.json"
+    mapping_path.write_text(json.dumps({"player": "actor", "player_truck": "actor_truck"}))
+    before = root.joinpath("scenes/1A.yaml").read_text()
+
+    assert main(["rename-many", str(mapping_path)]) == 0
+
+    after = root.joinpath("scenes/1A.yaml").read_text()
+    assert "actor_truck" in after
+    assert "player_truck" not in after
+    assert "Kristin" in after
+    assert "retired_ids: {}" in root.joinpath("story.yaml").read_text()
+    assert before != after
+    assert main(["fmt", "--check"]) == 0

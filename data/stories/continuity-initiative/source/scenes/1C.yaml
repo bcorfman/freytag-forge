@@ -11,14 +11,14 @@ turns:
   handoff: 11
 scripted_opening: false
 companions:
-- brandon
+- theorist
 participants:
-- kristin
-- brandon
-- michelle
+- player
+- theorist
+- friend
 items:
 - transit_card
-- kristin_truck
+- player_truck
 - service_entrance
 - prisoner_number_record
 - tire_tracks
@@ -35,7 +35,7 @@ entry_claims:
 - claim_id: k_scene_1c_entry
   says: The regional facility is the immediate, dangerous destination.
   entities:
-  - kristin
+  - player
   - regional_facility
   reach: []
   relevance:
@@ -47,17 +47,7 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: '**Setting:** The freight terminal, its loading docks, and the observation shaft above the processing line
-
-
-  **Characters:**
-
-
-  * Kristin Schweitzer
-
-  * Brandon Corfman
-
-  **Plot:** Kristin and Brandon investigate an active freight terminal. Brandon points Kristin toward the observation shaft. Once she has studied the captives, he offers a choice: copy their numbers or ask him about the transfer route. If the transfer leaves first, he offers a riskier attempt through the service entrance.'
+brief: "**Setting:** The freight terminal, its loading docks, and the observation shaft above the processing line\n\n**Characters:**\n\n* Kristin Schweitzer\n* Brandon Corfman\n**Plot:** Kristin and Brandon investigate an active freight terminal. Brandon points Kristin toward the observation shaft. Once she has studied the captives, he offers a choice: copy their numbers or ask him about the transfer route. If the transfer leaves first, he offers a riskier attempt through the service entrance."
 outline:
 - id: 1C.1
   anchor: scene-1c1--following-the-transport-route
@@ -70,16 +60,7 @@ outline:
   - heavy electrical service
   - water pallets by the loading doors
   - the park's emergency statement from below
-  prose: 'Michelle’s lead brings Kristin and Brandon to a supposedly abandoned freight terminal. Kristin recognizes that recent structural modifications conceal something larger below.
-
-
-    Fresh tire tracks, air vents, and unusually heavy electrical service confirm that the site remains active.
-
-
-    Pallets of bottled emergency water stand shrink-wrapped by the loading doors. If Kristin read the thermos in the park, the lot numbers match: the water in the park came from here. Under the hum of the vents a speaker below plays the same emergency statement as the park loudspeaker, word for word. Nothing here is proof yet. It ties the park to the terminal.
-
-
-    Brandon points Kristin toward the observation shaft. He asks her to study the people on the processing line before they try to enter.'
+  prose: "Michelle’s lead brings Kristin and Brandon to a supposedly abandoned freight terminal. Kristin recognizes that recent structural modifications conceal something larger below.\n\nFresh tire tracks, air vents, and unusually heavy electrical service confirm that the site remains active.\n\nPallets of bottled emergency water stand shrink-wrapped by the loading doors. If Kristin read the thermos in the park, the lot numbers match: the water in the park came from here. Under the hum of the vents a speaker below plays the same emergency statement as the park loudspeaker, word for word. Nothing here is proof yet. It ties the park to the terminal.\n\nBrandon points Kristin toward the observation shaft. He asks her to study the people on the processing line before they try to enter."
 - id: 1C.2
   anchor: scene-1c2--proof-of-the-captives
   title: Proof of the Captives
@@ -91,25 +72,7 @@ outline:
   - woman resembling Michelle
   - service entrance
   - Brandon at the top of the stairs with his back to the processing line, watching the door
-  prose: 'Through the observation shaft, Kristin can study the sedated prisoners moving along the processing line. Studying them confirms that they are alive. If she looks for Michelle, she spots someone in the line who looks like Michelle, but she can''t be sure. The woman goes around the corner out of sight before Kristin can be certain, and guards standing over the prisoners block her from investigating further. The transfer is still moving.
-
-
-    While Kristin studies the line, Brandon stays at the top of the stairs with his back to it. He watches the door. If she looks at him, he says only, "Somebody has to watch the door." He does not say what he knows about the line.
-
-
-    Brandon offers two ways to use the remaining time. Kristin can copy the prisoner numbers for stronger proof. She can instead ask him about the transfer route. His help gives them a service approach, but costs Kristin the chance to copy the full number set. There is time for one choice.
-
-
-    Copying the numbers produces the prisoner number record. Asking Brandon earns the service approach. Either choice gives them a reason to pull back and prepare their entry into the facility.
-
-
-    If the window closes first, the view down the observation shaft goes dark. Brandon offers to lead Kristin through the service entrance at greater risk. His offer does not open the entrance, establish the route, or move Kristin. Following him earns the service approach. Kristin loses the number set. The sweep closes in. They then withdraw to prepare their entry.
-
-
-    If Kristin still does not act, Brandon urges her to take the service entrance. If she waits three turns after the window closes, the sweep reaches the loading docks and Brandon pulls her out. They leave with no numbers and no route, and they must find another way in. The withdrawal grants no proof, copied numbers, route or trust.
-
-
-    The closure alone grants no proof, confirmed sighting, copied numbers, route, or decision to infiltrate. Michelle''s identity remains uncertain. Brandon says nothing about his past work or the wider conspiracy.'
+  prose: "Through the observation shaft, Kristin can study the sedated prisoners moving along the processing line. Studying them confirms that they are alive. If she looks for Michelle, she spots someone in the line who looks like Michelle, but she can't be sure. The woman goes around the corner out of sight before Kristin can be certain, and guards standing over the prisoners block her from investigating further. The transfer is still moving.\n\nWhile Kristin studies the line, Brandon stays at the top of the stairs with his back to it. He watches the door. If she looks at him, he says only, \"Somebody has to watch the door.\" He does not say what he knows about the line.\n\nBrandon offers two ways to use the remaining time. Kristin can copy the prisoner numbers for stronger proof. She can instead ask him about the transfer route. His help gives them a service approach, but costs Kristin the chance to copy the full number set. There is time for one choice.\n\nCopying the numbers produces the prisoner number record. Asking Brandon earns the service approach. Either choice gives them a reason to pull back and prepare their entry into the facility.\n\nIf the window closes first, the view down the observation shaft goes dark. Brandon offers to lead Kristin through the service entrance at greater risk. His offer does not open the entrance, establish the route, or move Kristin. Following him earns the service approach. Kristin loses the number set. The sweep closes in. They then withdraw to prepare their entry.\n\nIf Kristin still does not act, Brandon urges her to take the service entrance. If she waits three turns after the window closes, the sweep reaches the loading docks and Brandon pulls her out. They leave with no numbers and no route, and they must find another way in. The withdrawal grants no proof, copied numbers, route or trust.\n\nThe closure alone grants no proof, confirmed sighting, copied numbers, route, or decision to infiltrate. Michelle's identity remains uncertain. Brandon says nothing about his past work or the wider conspiracy."
 - id: 1C.3
   anchor: scene-1c3--relocated
   title: Relocated
@@ -117,69 +80,46 @@ outline:
   - transfer window
   - empty processing line
   - later-scene evidence
-  prose: 'Scenes 1C.3 and 1C.4 await relocation to a later scene. Candidate homes are 2C.1 and 3B.2.
-
-
-    # Scene 2 — The Infiltration
-
-
-    **Freytag Function:** Rising action, progressive complications, midpoint revelation, and crisis
-
-
-    **Central Plot:** Kristin and Brandon prepare to enter the facility, gather evidence, and locate Michelle. Their alliance is strained when Kristin discovers Brandon’s connection to the conspiracy.
-
-
-    **Primary Characters:**
-
-
-    * Kristin Schweitzer
-
-    * Brandon Corfman
-
-    * Charles Jenkins
-
-    * Rebecca Jenkins
-
-    * Dr. Michelle McGehee'
+  prose: "Scenes 1C.3 and 1C.4 await relocation to a later scene. Candidate homes are 2C.1 and 3B.2.\n\n# Scene 2 — The Infiltration\n\n**Freytag Function:** Rising action, progressive complications, midpoint revelation, and crisis\n\n**Central Plot:** Kristin and Brandon prepare to enter the facility, gather evidence, and locate Michelle. Their alliance is strained when Kristin discovers Brandon’s connection to the conspiracy.\n\n**Primary Characters:**\n\n* Kristin Schweitzer\n* Brandon Corfman\n* Charles Jenkins\n* Rebecca Jenkins\n* Dr. Michelle McGehee"
 facts:
   facility_proof:
     purpose: Kristin has confirmed that the supposedly abandoned terminal conceals an active underground detention facility.
     delivery:
       source_kind: observation
-      source_entity: kristin
+      source_entity: player
       fallback_text: Fresh tire tracks, humming air vents, and heavy electrical service prove that the supposedly abandoned terminal hides an active facility. The signs point to an underground complex beneath the loading docks.
       cue_text: Brandon says, "Check the loading docks for signs of activity."
   processing_numbers_copied:
     purpose: Kristin copied the visible prisoner numbers from the processing line.
     on_assert:
     - move: prisoner_number_record
-      parent: kristin
+      parent: player
       text: with Kristin
     - reveal: prisoner_number_record
     delivery:
       scene: 2A
       source_kind: observation
-      source_entity: kristin
+      source_entity: player
       fallback_text: Kristin copies the prisoner numbers and matches them to missing-person records.
   service_level_access_known:
     purpose: Kristin and Brandon know a credible service-level route into the regional facility.
     delivery:
       scene: 2A
       source_kind: npc
-      source_entity: brandon
+      source_entity: theorist
       fallback_text: Brandon explains the transfer route and opens the service entrance.
   captives_confirmed_alive:
     purpose: Kristin has directly confirmed living captives inside the regional facility.
     delivery:
       source_kind: observation
-      source_entity: kristin
+      source_entity: player
       fallback_text: From the observation shaft, Kristin sees sedated prisoners moving through the processing area. The captives are alive, even if the view is too brief to confirm whether Michelle is among them.
       cue_text: Brandon says, "Study the people through the observation shaft."
   transfer_window_missed:
     purpose: The transfer window closed before Kristin resolved the incident.
-  brandon_urges_retreat:
+  theorist_urges_retreat:
     purpose: Brandon urged Kristin to take the service entrance before the sweep closed in.
-  michelle_possible_sighting:
+  friend_possible_sighting:
     purpose: Kristin has an obscured, unconfirmed possible sighting of Michelle inside the facility.
   evidence_gap_processing_numbers:
     purpose: Kristin missed copying the full set of prisoner numbers from the processing line when time ran out.
@@ -188,7 +128,7 @@ facts:
   dock_water_matched:
     purpose: Kristin has matched the dock's water pallets to the lot number on the thermos from the park.
     on_assert: []
-  brandon_watches_door:
+  theorist_watches_door:
     purpose: Kristin has noticed Brandon watching the door and not the processing line.
     on_assert: []
   line_broadcast_heard:
@@ -197,7 +137,7 @@ facts:
   terminal_sweep_closing:
     purpose: The terminal sweep is reaching the upper level.
 placements:
-  kristin_truck:
+  player_truck:
     parent: freight_terminal
   service_entrance:
     parent: freight_terminal
@@ -222,7 +162,7 @@ placements:
     parent: processing_line
     text: moving through the processing line below
   truck_center_console:
-    parent: kristin_truck
+    parent: player_truck
 beats:
 - id: transfer_window_1c
   at_turn: 5
@@ -234,7 +174,7 @@ beats:
 - id: transfer_nudge_1c
   at_turn: 6
   sets:
-    brandon_urges_retreat: true
+    theorist_urges_retreat: true
   say:
   - text: A siren sounds somewhere below. The sweep is coming closer. Brandon grabs Kristin's arm. "We are almost out of time," he says. "The service entrance is still open. Follow me through it, or we leave with nothing."
     verbatim: true
@@ -267,32 +207,16 @@ reveals:
       transfer_window_missed: false
     boundaries:
     - janus_selection_system
-    - brandon_history
+    - theorist_history
     - janus_phase_two
   from_outline:
   - 1C.1
   notes:
-    available_when: '- Kristin and Brandon are at the freight terminal/industrial site.
-
-      - The underground complex has not yet been fully confirmed.
-
-      - The transfer window remains open.'
-    participants: '- Kristin Schweitzer
-
-      - Brandon Corfman
-
-      - Transit token
-
-      - Freight-terminal infrastructure'
-    dramatic_purpose: '- Give Kristin’s Army infrastructure and operations background real investigative weight.
-
-      - Make discovery of the facility emerge from physical contradictions in the site.'
-    possible_realizations: '- Kristin compares declared abandonment with electrical load, ventilation, and recent infrastructure work.
-
-      - Brandon supplies operational context while Kristin supplies infrastructure and operations analysis.'
-    effects: '- May set `facility_proof`.
-
-      - May reveal evidence of continuing facility activity.'
+    available_when: "- Kristin and Brandon are at the freight terminal/industrial site.\n- The underground complex has not yet been fully confirmed.\n- The transfer window remains open."
+    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Transit token\n- Freight-terminal infrastructure"
+    dramatic_purpose: "- Give Kristin’s Army infrastructure and operations background real investigative weight.\n- Make discovery of the facility emerge from physical contradictions in the site."
+    possible_realizations: "- Kristin compares declared abandonment with electrical load, ventilation, and recent infrastructure work.\n- Brandon supplies operational context while Kristin supplies infrastructure and operations analysis."
+    effects: "- May set `facility_proof`.\n- May reveal evidence of continuing facility activity."
     completion: '- Kristin and Brandon have proof that the terminal is active.'
     abort: '- The facility becomes openly alerted and the subtle-entry situation ends.'
     protected_boundary: '- Does not reveal the full national network before the logistics evidence is reached.'
@@ -335,42 +259,16 @@ reveals:
       transfer_window_missed: false
     boundaries:
     - janus_selection_system
-    - brandon_history
+    - theorist_history
     - janus_phase_two
   from_outline:
   - 1C.2
   notes:
-    available_when: '- The active underground facility has been credibly confirmed.
-
-      - Kristin can observe the captive-processing area.
-
-      - Michelle’s status remains unconfirmed.
-
-      - The transfer window remains open.'
-    participants: '- Kristin Schweitzer
-
-      - Brandon Corfman
-
-      - Sedated prisoners
-
-      - Dr. Michelle McGehee only as a possible, obscured sighting
-
-      - Michelle’s missing-person evidence/identification records, if available'
-    dramatic_purpose: '- Convert abstract conspiracy evidence into immediate human stakes.
-
-      - Intensify Kristin’s rescue impulse while preserving uncertainty about Michelle.'
-    possible_realizations: '- Kristin studies the prisoners through the observation shaft.
-
-      - She watches a woman who might be Michelle but cannot obtain certainty.
-
-      - Brandon offers copying the prisoner numbers for stronger proof.
-
-      - Brandon offers help with the transfer route at the cost of the full number set.'
-    effects: '- May set `captives_confirmed_alive`.
-
-      - May make rescue more urgent.
-
-      - May set `michelle_possible_sighting` without confirming Michelle''s location.'
+    available_when: "- The active underground facility has been credibly confirmed.\n- Kristin can observe the captive-processing area.\n- Michelle’s status remains unconfirmed.\n- The transfer window remains open."
+    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Sedated prisoners\n- Dr. Michelle McGehee only as a possible, obscured sighting\n- Michelle’s missing-person evidence/identification records, if available"
+    dramatic_purpose: "- Convert abstract conspiracy evidence into immediate human stakes.\n- Intensify Kristin’s rescue impulse while preserving uncertainty about Michelle."
+    possible_realizations: "- Kristin studies the prisoners through the observation shaft.\n- She watches a woman who might be Michelle but cannot obtain certainty.\n- Brandon offers copying the prisoner numbers for stronger proof.\n- Brandon offers help with the transfer route at the cost of the full number set."
+    effects: "- May set `captives_confirmed_alive`.\n- May make rescue more urgent.\n- May set `friend_possible_sighting` without confirming Michelle's location."
     completion: '- Kristin accepts that living captives are being held here.'
     abort: '- Observation becomes impossible because of security movement or scene progression.'
     protected_boundary: '- Michelle’s exact position and resistance network remain protected.'
@@ -405,7 +303,7 @@ reveals:
       intent: Confirm the sedated captives are alive and catch an obscured possible glimpse of Michelle without converting uncertainty into confirmed location.
       commits:
         captives_confirmed_alive: true
-        michelle_possible_sighting: true
+        friend_possible_sighting: true
       helps_exit:
       - t_1c_2a
       claim_id: k_sl_1c_b_r2
@@ -440,30 +338,16 @@ reveals:
       captives_confirmed_alive: true
     boundaries:
     - janus_selection_system
-    - brandon_history
+    - theorist_history
     - janus_phase_two
   from_outline:
   - 1C.2
   notes:
-    available_when: '- The active facility and living captives have been credibly confirmed.
-
-      - Kristin knows captives are present.
-
-      - The transfer window remains open.'
-    participants: '- Kristin Schweitzer
-
-      - Brandon Corfman
-
-      - Prisoner number record
-
-      - Service entrance'
+    available_when: "- The active facility and living captives have been credibly confirmed.\n- Kristin knows captives are present.\n- The transfer window remains open."
+    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Prisoner number record\n- Service entrance"
     dramatic_purpose: '- Force a meaningful choice while the transfer window remains open.'
-    possible_realizations: '- Kristin copies the visible prisoner numbers and matches them to missing-person records.
-
-      - Kristin asks Brandon about the transfer route or has him open the service entrance with the transit token.'
-    effects: '- The copy outcome establishes `processing_numbers_copied` and `facility_infiltration_needed`.
-
-      - The route outcome establishes `service_level_access_known`, `evidence_gap_processing_numbers`, `facility_infiltration_needed`, and `trust_brandon`.'
+    possible_realizations: "- Kristin copies the visible prisoner numbers and matches them to missing-person records.\n- Kristin asks Brandon about the transfer route or has him open the service entrance with the transit token."
+    effects: "- The copy outcome establishes `processing_numbers_copied` and `facility_infiltration_needed`.\n- The route outcome establishes `service_level_access_known`, `evidence_gap_processing_numbers`, `facility_infiltration_needed`, and `trust_theorist`."
     completion: '- Kristin has chosen proof or a route into the facility.'
     abort: '- The transfer window closes.'
     protected_boundary: '- The national network and the architects’ strategy remain for a later scene.'
@@ -508,7 +392,7 @@ reveals:
         service_level_access_known: true
         evidence_gap_processing_numbers: true
         facility_infiltration_needed: true
-        trust_brandon: true
+        trust_theorist: true
       helps_exit:
       - t_1c_2a
       from_outline:
@@ -525,7 +409,7 @@ reveals:
       reach: []
       relevance:
         entity_ids:
-        - brandon
+        - theorist
         - service_entrance
         priority: 0
       audience:
@@ -552,24 +436,16 @@ reveals:
       transfer_window_missed: true
     boundaries:
     - janus_selection_system
-    - brandon_history
+    - theorist_history
     - janus_phase_two
   from_outline:
   - 1C.2
   notes:
     available_when: '- The transfer window has been missed.'
-    participants: '- Kristin Schweitzer
-
-      - Brandon Corfman
-
-      - Service entrance'
+    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Service entrance"
     dramatic_purpose: '- Turn the missed window into a costly final chance to enter.'
-    possible_realizations: '- Brandon invites Kristin to follow him through the service entrance. The offer alone grants nothing.
-
-      - Brandon leads Kristin through the service entrance while the sweep closes in.'
-    effects: '- Reuses the secure-route outcome.
-
-      - Establishes `terminal_sweep_closing` as the recovery cost.'
+    possible_realizations: "- Brandon invites Kristin to follow him through the service entrance. The offer alone grants nothing.\n- Brandon leads Kristin through the service entrance while the sweep closes in."
+    effects: "- Reuses the secure-route outcome.\n- Establishes `terminal_sweep_closing` as the recovery cost."
     completion: '- Kristin reaches the next scene.'
     abort: '- Kristin leaves the scene.'
     protected_boundary: '- The national network and the architects’ strategy remain undisclosed.'
@@ -581,7 +457,7 @@ reveals:
         service_level_access_known: true
         evidence_gap_processing_numbers: true
         facility_infiltration_needed: true
-        trust_brandon: true
+        trust_theorist: true
         terminal_sweep_closing: true
       helps_exit:
       - t_1c_2a
@@ -593,7 +469,7 @@ reveals:
       reach: []
       relevance:
         entity_ids:
-        - brandon
+        - theorist
         - service_entrance
         priority: 0
       audience:
@@ -618,23 +494,19 @@ reveals:
       emergency_water_label_read: true
     boundaries:
     - janus_selection_system
-    - brandon_history
+    - theorist_history
     - janus_phase_two
   from_outline:
   - 1C.1
   notes:
-    available_when: '- The transfer window remains open.
-
-      - Kristin has read the emergency-water label.'
-    participants: '- Kristin Schweitzer
-
-      - Water pallets'
-    dramatic_purpose: '- Tie the park''s emergency water to the active terminal.'
+    available_when: "- The transfer window remains open.\n- Kristin has read the emergency-water label."
+    participants: "- Kristin Schweitzer\n- Water pallets"
+    dramatic_purpose: "- Tie the park's emergency water to the active terminal."
     possible_realizations: '- Kristin inspects the water pallets, their bottles, or their label.'
     effects: '- Sets `dock_water_matched`.'
-    completion: '- Kristin has matched the dock''s water pallets to the thermos lot number.'
+    completion: "- Kristin has matched the dock's water pallets to the thermos lot number."
     abort: '- Kristin leaves scene 1C.'
-    protected_boundary: '- Does not reveal the protected system, Brandon''s history, or the later phase.'
+    protected_boundary: "- Does not reveal the protected system, Brandon's history, or the later phase."
   variants:
     r1:
       realization_id: SL-1C-E-R1
@@ -647,7 +519,7 @@ reveals:
       claim_id: k_sl_1c_e_r1
       says: Pallets of county emergency water stand by the loading doors.
       entities:
-      - kristin
+      - player
       - water_pallets
       reach:
       - water_pallets
@@ -680,42 +552,38 @@ reveals:
       transfer_window_missed: false
     boundaries:
     - janus_selection_system
-    - brandon_history
+    - theorist_history
     - janus_phase_two
   from_outline:
   - 1C.2
   notes:
-    available_when: '- The facility has been credibly confirmed.
-
-      - The transfer window remains open.'
-    participants: '- Kristin Schweitzer
-
-      - Brandon Corfman'
+    available_when: "- The facility has been credibly confirmed.\n- The transfer window remains open."
+    participants: "- Kristin Schweitzer\n- Brandon Corfman"
     dramatic_purpose: '- Show Brandon keeping watch while Kristin studies the processing line.'
     possible_realizations: '- Kristin watches Brandon while the shaft view is open.'
-    effects: '- Sets `brandon_watches_door`.'
+    effects: '- Sets `theorist_watches_door`.'
     completion: '- Kristin has noticed Brandon watching the door.'
     abort: '- Kristin leaves scene 1C.'
-    protected_boundary: '- Does not reveal the protected system, Brandon''s history, or the later phase.'
+    protected_boundary: "- Does not reveal the protected system, Brandon's history, or the later phase."
   variants:
     r1:
       realization_id: SL-1C-F-R1
       intent: Notice Brandon watching the door instead of the processing line.
       commits:
-        brandon_watches_door: true
+        theorist_watches_door: true
       helps_exit: []
       from_outline:
       - 1C.2
       claim_id: k_sl_1c_f_r1
       says: Brandon keeps his back to the processing line and watches the door.
       entities:
-      - kristin
-      - brandon
+      - player
+      - theorist
       reach:
-      - brandon
+      - theorist
       relevance:
         entity_ids:
-        - brandon
+        - theorist
         priority: -1
       audience:
         kind: public
@@ -741,34 +609,20 @@ reveals:
       transfer_window_missed: false
     boundaries:
     - janus_selection_system
-    - brandon_history
+    - theorist_history
     - janus_phase_two
   from_outline:
   - 1C.1
   notes:
     available_when: '- The transfer window remains open.'
-    participants: '- Kristin Schweitzer
-
-      - Overhead speaker
-
-      - Air vents'
-    dramatic_purpose: '- Connect the terminal''s broadcast to the park''s emergency statement.'
+    participants: "- Kristin Schweitzer\n- Overhead speaker\n- Air vents"
+    dramatic_purpose: "- Connect the terminal's broadcast to the park's emergency statement."
     possible_realizations: '- Kristin listens to the air vents, the speaker, or the sound from below.'
     effects: '- Sets `line_broadcast_heard`.'
-    completion: '- Kristin has heard the park''s emergency statement over the processing line.'
+    completion: "- Kristin has heard the park's emergency statement over the processing line."
     abort: '- Kristin leaves scene 1C.'
-    protected_boundary: '- Does not reveal the protected system, Brandon''s history, or the later phase.'
-    pacing_window: '- earliest: `turn 0`
-
-      - target: `turn 2`
-
-      - latest: `turn 4`
-
-
-      # Scene 2 — The Infiltration
-
-
-      ## Storylets for [Scene 2A — False Identities](plot.md#scene-2a--false-identities)'
+    protected_boundary: "- Does not reveal the protected system, Brandon's history, or the later phase."
+    pacing_window: "- earliest: `turn 0`\n- target: `turn 2`\n- latest: `turn 4`\n\n# Scene 2 — The Infiltration\n\n## Storylets for [Scene 2A — False Identities](plot.md#scene-2a--false-identities)"
   variants:
     r1:
       realization_id: SL-1C-G-R1
@@ -781,7 +635,7 @@ reveals:
       claim_id: k_sl_1c_g_r1
       says: A speaker below plays the park's emergency statement.
       entities:
-      - kristin
+      - player
       - overhead_speaker
       - air_vents
       reach:
@@ -822,8 +676,8 @@ bridge:
     claim_id: k_bridge_1c_infiltration
     says: Direct observation is no longer enough; the facility must be entered.
     entities:
-    - kristin
-    - brandon
+    - player
+    - theorist
     - regional_facility
     reach: []
     relevance:
@@ -873,4 +727,4 @@ order:
   - k_bridge_1c_infiltration
   - k_scene_1c_entry
 wants:
-  brandon: To see what is happening below before either of them tries to get inside.
+  theorist: To see what is happening below before either of them tries to get inside.

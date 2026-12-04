@@ -138,7 +138,7 @@ def test_direct_search_commits_recovery_and_custody_together() -> None:
     _play(state, [("Search beneath the drawer.", "k_sl_1a_b_r0"), ("Examine the drawer.", None)])
 
     assert "memory_card_recovered" in _true_facts(state)
-    assert _card_parent(state) == "kristin"
+    assert _card_parent(state) == "player"
     assert "thin gap" not in (_staged_cue_text(state) or "")
     assert "SL-1A-E" not in state.active_event_ids
 
@@ -167,29 +167,29 @@ def test_recovery_and_custody_survive_a_snapshot_round_trip() -> None:
     restored = RuntimeState.bootstrap(PACKAGE)
     restored.restore_snapshot(RuntimeSnapshot.model_validate_json(state.snapshot().model_dump_json()))
     world = world_for(PACKAGE, restored.facts)
-    assert world.move("kristin_laptop", "truck_passenger_seat").ok
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player_laptop", "truck_passenger_seat").ok
+    assert world.move("player", "truck_driver_seat").ok
     engine = RuntimeEngine(restored, _reveal_provider("k_sl_1a_b_r1"))
     engine.turn("Read Michelle's memory card.")
 
     assert "memory_card_recovered" in _true_facts(restored)
     assert "continuity_initiative_known" in _true_facts(restored)
-    assert _card_parent(restored) == "kristin"
+    assert _card_parent(restored) == "player"
 
 
 def test_putting_the_card_down_and_picking_it_up_changes_custody_only() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     _play(state, [("Search beneath the drawer.", "k_sl_1a_b_r0")])
 
-    world_for(PACKAGE, state.facts).place("memory_card", "mcgehee_home")
-    assert _card_parent(state) == "mcgehee_home"
+    world_for(PACKAGE, state.facts).place("memory_card", "friend_home")
+    assert _card_parent(state) == "friend_home"
     assert "memory_card_recovered" in _true_facts(state)
     RuntimeEngine(state, _reveal_provider(None)).turn("Look around.")
     assert "thin gap" not in (_staged_cue_text(state) or "")
 
-    world_for(PACKAGE, state.facts).place("memory_card", "kristin")
+    world_for(PACKAGE, state.facts).place("memory_card", "player")
     RuntimeEngine(state, _reveal_provider(None)).turn("Look around.")
-    assert _card_parent(state) == "kristin"
+    assert _card_parent(state) == "player"
     assert "memory_card_recovered" in _true_facts(state)
     assert "thin gap" not in (_staged_cue_text(state) or "")
 
@@ -207,7 +207,7 @@ def test_rejected_acquisition_leaves_facts_custody_and_cue_state_untouched() -> 
     assert _canonical_snapshot(state) == before
     assert state.staged_cue_fact_id == cue_before
     assert "memory_card_recovered" not in _true_facts(state)
-    assert _card_parent(state) != "kristin"
+    assert _card_parent(state) != "player"
 
 
 def test_acquire_then_recording_then_remaining_files_keeps_each_lead_distinct() -> None:
@@ -221,14 +221,14 @@ def test_acquire_then_recording_then_remaining_files_keeps_each_lead_distinct() 
         ],
     )
     facts = _true_facts(state)
-    assert {"memory_card_recovered", "michelle_warning_known"} <= facts
-    assert "michelle_lead_actionable" not in facts
+    assert {"memory_card_recovered", "friend_warning_known"} <= facts
+    assert "friend_lead_actionable" not in facts
     assert "SL-1A-B" in state.fired_event_ids
 
     RuntimeEngine(state, _reveal_provider("k_sl_1a_d_r1")).turn("Read the remaining files on the card.")
 
-    assert "michelle_lead_actionable" in _true_facts(state)
-    assert _card_parent(state) == "kristin"
+    assert "friend_lead_actionable" in _true_facts(state)
+    assert _card_parent(state) == "player"
 
 
 @pytest.mark.parametrize("turn_index", [3, 8, 11, 13])
@@ -287,7 +287,7 @@ def test_live_provider_commits_the_card_for_a_command_that_reaches_it(monkeypatc
 
     assert engine.last_attempt.outcome == "committed"
     assert "memory_card_recovered" in _true_facts(state)
-    assert _card_parent(state) == "kristin"
+    assert _card_parent(state) == "player"
 
 
 @pytest.mark.parametrize(
@@ -301,7 +301,7 @@ def test_live_provider_does_not_commit_the_card_for_a_command_that_misses_it(mon
 
     assert engine.last_attempt.outcome == "rejected"
     assert "memory_card_recovered" not in _true_facts(state)
-    assert _card_parent(state) != "kristin"
+    assert _card_parent(state) != "player"
 
 
 _MOVE_EFFECTS = [
@@ -332,7 +332,7 @@ def test_every_declared_custody_effect_lands_and_survives_a_snapshot(fact_id, it
 @pytest.mark.parametrize(("fact_id", "item_id", "parent_id"), _MOVE_EFFECTS)
 def test_a_custody_effect_is_applied_once_so_later_moves_stand(fact_id, item_id, parent_id) -> None:
     state = _after_fact(fact_id)
-    elsewhere = "mcgehee_home" if parent_id != "mcgehee_home" else "kristin"
+    elsewhere = "friend_home" if parent_id != "friend_home" else "player"
     world_for(PACKAGE, state.facts).place(item_id, elsewhere)
 
     assert apply_world_effects(PACKAGE, state.facts) == ()

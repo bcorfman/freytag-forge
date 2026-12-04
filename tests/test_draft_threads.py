@@ -102,16 +102,16 @@ def test_a_held_piece_applies_threads_only_on_continue() -> None:
     case = CASES["T19"]
     state = state_for()
     for fact in (
-        Fact(predicate="michelle_warning_known", subject="story", value="true"),
+        Fact(predicate="friend_warning_known", subject="story", value="true"),
         Fact(predicate="memory_card_recovered", subject="story", value="true"),
         Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r0", value="true"),
         Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r2", value="true"),
     ):
         state.facts.assert_fact(fact)
     world = world_for(state.package, state.facts)
-    world.set_status("michelle_phone", "destroyed")
+    world.set_status("friend_phone", "destroyed")
     world.reveal("memory_card")
-    world.move("memory_card", "kristin", by="kristin")
+    world.move("memory_card", "player", by="player")
     held = run_draft_line(state, case["line"], FakeModel(case["calls"]), repair_used=True)
     assert held.records[0].stop == "warning"
     assert not held.records[0].thread_events
@@ -143,8 +143,8 @@ def test_every_promise_opens_its_own_thread() -> None:
     first = run_draft_line(state, case["line"], FakeModel(case["calls"]), line_index=1)
     record = first.records[0].model_dump(mode="python")
     record["commitments"] = [
-        {"kind": "promise", "by": "delivery driver", "to": "kristin", "about": ["kristin_truck"]},
-        {"kind": "promise", "by": "delivery driver", "to": "kristin", "about": ["kristin_truck"]},
+        {"kind": "promise", "by": "delivery driver", "to": "player", "about": ["player_truck"]},
+        {"kind": "promise", "by": "delivery driver", "to": "player", "about": ["player_truck"]},
     ]
     record = first.records[0].model_validate(record)
     opened = [event for event in apply_thread_effects(state, record).thread_events if event.event == "opened"]
@@ -197,16 +197,16 @@ def test_a_held_warning_saves_no_earlier_records() -> None:
     case = CASES["T19"]
     first = run_draft_line(state, CASES["T08"]["line"], FakeModel(CASES["T08"]["calls"]), line_index=1)
     for fact in (
-        Fact(predicate="michelle_warning_known", subject="story", value="true"),
+        Fact(predicate="friend_warning_known", subject="story", value="true"),
         Fact(predicate="memory_card_recovered", subject="story", value="true"),
         Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r0", value="true"),
         Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r2", value="true"),
     ):
         state.facts.assert_fact(fact)
     world = world_for(state.package, state.facts)
-    world.set_status("michelle_phone", "destroyed")
+    world.set_status("friend_phone", "destroyed")
     world.reveal("memory_card")
-    world.move("memory_card", "kristin", by="kristin")
+    world.move("memory_card", "player", by="player")
     run_draft_line(state, case["line"], FakeModel(case["calls"]), earlier=first.records, repair_used=True)
     assert state.pending_draft is not None
     assert "earlier" not in state.pending_draft

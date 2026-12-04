@@ -17,10 +17,10 @@ from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-ENTRY_FACTS = ("broadcast_started", "brandon_confession_available", "detention_locations_secured")
+ENTRY_FACTS = ("broadcast_started", "theorist_confession_available", "detention_locations_secured")
 CUE_FACTS = (
     "truth_no_longer_containable",
-    "rebecca_captured",
+    "executive_captured",
     "evacuation_route_open",
     "national_network_fragmenting",
     "community_rescue_efforts_begun",
@@ -206,7 +206,7 @@ def test_3c_cue_chain_stages_each_next_fact() -> None:
     assert engine.state.staged_cue_fact_id == "truth_no_longer_containable"
 
     _reveal(engine, "k_sl_3c_a_r1", "Send the evidence package.")
-    assert engine.state.staged_cue_fact_id == "rebecca_captured"
+    assert engine.state.staged_cue_fact_id == "executive_captured"
     _reveal(engine, "k_sl_3c_b_r1", "Take the Portable data case from Rebecca.")
     assert engine.state.staged_cue_fact_id == "evacuation_route_open"
     _reveal(engine, "k_sl_3c_c_r1", "Restore the drainage pumps.")

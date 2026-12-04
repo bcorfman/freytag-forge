@@ -124,7 +124,7 @@ def test_neutral_negotiation_is_not_a_leak_in_2c_before_commitment() -> None:
     state = _scene_state("2C")
     assert not state.facts.matching("evidence_ready_to_transmit")
     assert not state.facts.matching("combined_broadcast_rescue_plan_known")
-    assert not state.facts.matching("rebecca_office_required_for_broadcast")
+    assert not state.facts.matching("executive_office_required_for_broadcast")
 
     result = RuntimeEngine(
         state,

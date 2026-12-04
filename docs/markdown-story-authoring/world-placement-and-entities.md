@@ -68,7 +68,7 @@ items:
   kind: seat
   axes: [{overturned: [], upright: [standing]}]
   enter_pole: upright
-  seat_for: michelle_workstation
+  seat_for: friend_workstation
 ```
 
 An item with `use_seated: true` needs the engine to seat the protagonist before
@@ -101,7 +101,7 @@ rules. Use short sentences. Write new ones at a 12th-grade reading level;
 existing 8th-grade sentences stay as they are.
 
 ```yaml
-item_ids: [memory_card, michelle_phone]
+item_ids: [memory_card, friend_phone]
 item_placements:
-  michelle_phone: on the kitchen floor
+  friend_phone: on the kitchen floor
 ```

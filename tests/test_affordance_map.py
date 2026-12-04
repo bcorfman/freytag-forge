@@ -162,11 +162,11 @@ def test_whole_package_findings_match_recorded_gaps():
             "loading_docks",
             "observation_shaft",
             "processing_line",
-            "mcgehee_home",
+            "friend_home",
             "kitchen",
             "memory_card",
-            "michelle_phone",
-            "brandon_hideout",
+            "friend_phone",
+            "theorist_hideout",
             "service_level",
             "transit_card",
         )
@@ -174,8 +174,8 @@ def test_whole_package_findings_match_recorded_gaps():
         {"check": 3, "scene_id": "1C", "gate": "t_1c_2a:facility_infiltration_needed", "subject": subject}
         for subject in (
             "memory_card",
-            "michelle_phone",
-            "brandon_hideout",
+            "friend_phone",
+            "theorist_hideout",
             "kitchen",
             "transit_card",
         )
@@ -196,15 +196,15 @@ def test_continuity_1a_gate_affordances_include_drawer_and_memory_card():
     scene = next(scene for scene in amap["scenes"] if scene["scene_id"] == "1A")
     affordances = [affordance for gate in scene["gates"] for affordance in gate["affordances"]]
     affordance_ids = {affordance["entity_id"] for affordance in affordances}
-    assert {"michelle_drawer", "michelle_workstation", "kristin_laptop"} <= affordance_ids
+    assert {"friend_drawer", "friend_workstation", "player_laptop"} <= affordance_ids
     assert all(
         affordance["visible_at_entry"]
         for affordance in affordances
         if affordance["entity_id"]
         in {
-            "michelle_drawer",
-            "michelle_workstation",
-            "kristin_laptop",
+            "friend_drawer",
+            "friend_workstation",
+            "player_laptop",
         }
     )
     assert any("memory_card" in source["reveals"] for gate in scene["gates"] for source in gate["sources"])
@@ -236,7 +236,7 @@ def test_affordances_and_scene_location_include_aliases():
     scene = next(scene for scene in amap["scenes"] if scene["scene_id"] == "1A")
     assert amap["protagonist_id"] == package.protagonist_id
     assert scene["location"] == {
-        "id": "mcgehee_home",
+        "id": "friend_home",
         "name": "Michelle's house",
         "aliases": [
             "Michelle's home",
@@ -306,7 +306,7 @@ def test_bridge_activation_facts_are_requires(lighthouse):
     assert [requirement["fact_id"] for requirement in source["requires"]] == [
         "park_pursuit_resolved",
         "transport_route_identified",
-        "brandon_identified",
+        "theorist_identified",
         "missing_may_be_alive",
     ]
 

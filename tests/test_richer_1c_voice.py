@@ -51,7 +51,7 @@ def test_brandon_is_not_offered_the_1c_observations_as_speech():
     state, engine = _engine()
     _commit(state, OBSERVATION_IDS + ("k_sl_1c_c_secure_route",))
 
-    projection = engine.projector.project(state, "brandon", "Search the processing line.")
+    projection = engine.projector.project(state, "theorist", "Search the processing line.")
     sayable_ids = {entry.id for entry in projection.sayable_knowledge}
     assert not set(OBSERVATION_IDS) & sayable_ids
     assert "k_sl_1c_c_secure_route" in sayable_ids

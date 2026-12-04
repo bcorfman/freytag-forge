@@ -36,7 +36,7 @@ def _card_collision_package():
                         "item_ids": (*scene.metadata.item_ids, "transit_card"),
                         "item_placements": {
                             **scene.metadata.item_placements,
-                            "transit_card": ItemPlacement(parent="kristin"),
+                            "transit_card": ItemPlacement(parent="player"),
                         },
                     }
                 )
@@ -131,7 +131,7 @@ def test_characterization_held_transit_card_bare_and_article_are_guarded() -> No
     from storygame.runtime.world_model import world_for
 
     state = _state(_card_collision_package())
-    assert world_for(state.package, state.facts).parent("transit_card") == "kristin"
+    assert world_for(state.package, state.facts).parent("transit_card") == "player"
     indexes = state.package.knowledge_indexes
     from storygame.story_package.loader import guarded_narration_terms
 

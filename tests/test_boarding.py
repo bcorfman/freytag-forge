@@ -23,8 +23,8 @@ def _world():
 
 def _at_truck():
     state, world = _world()
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin_laptop", "truck_passenger_seat").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player_laptop", "truck_passenger_seat").ok
     return state, world
 
 
@@ -45,7 +45,7 @@ def test_going_to_vehicle_boards():
     )
     assert result.asked is True
     assert asked == [("Go out to Kristin's truck.", "Kristin's truck")]
-    assert world.parent("kristin") == "truck_driver_seat"
+    assert world.parent("player") == "truck_driver_seat"
 
 
 def test_only_boarding_command_is_consumed_after_seating():
@@ -61,7 +61,7 @@ def test_only_boarding_command_is_consumed_after_seating():
 
     assert result.command == "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console."
     assert result.command_consumed is True
-    assert world.parent("kristin") == "truck_driver_seat"
+    assert world.parent("player") == "truck_driver_seat"
 
 
 def test_boarding_command_with_another_action_is_not_consumed():
@@ -93,7 +93,7 @@ def test_boards_vehicle_and_notices_visible_laptop():
     assert result.command == (
         "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console. Get in Kristin's truck."
     )
-    assert world.parent("kristin") == "truck_driver_seat"
+    assert world.parent("player") == "truck_driver_seat"
 
 
 def test_boarding_false_does_not_move():
@@ -103,7 +103,7 @@ def test_boarding_false_does_not_move():
 
     assert result.steps == ()
     assert result.asked is True
-    assert world.parent("kristin") == "outside_house"
+    assert world.parent("player") == "outside_house"
 
 
 def test_boarding_unanswered_records_issue_without_moving():
@@ -113,7 +113,7 @@ def test_boarding_unanswered_records_issue_without_moving():
 
     assert result.steps == ()
     assert result.issues == ("boarding question unanswered for 'Kristin's truck'",)
-    assert world.parent("kristin") == "outside_house"
+    assert world.parent("player") == "outside_house"
 
 
 def test_contextual_boarding_uses_the_only_vehicle_in_the_area():
@@ -127,12 +127,12 @@ def test_contextual_boarding_uses_the_only_vehicle_in_the_area():
         "Kristin's laptop sat on the center console.",
     )
     assert asked == [("Get in.", "Kristin's truck")]
-    assert world.parent("kristin") == "truck_driver_seat"
+    assert world.parent("player") == "truck_driver_seat"
 
 
 def test_contextual_boarding_does_not_ask_inside_the_house():
     _, world = _world()
-    initial_parent = world.parent("kristin")
+    initial_parent = world.parent("player")
     asked = []
 
     result = board_vehicle(world, PACKAGE, "Get in.", lambda *args: asked.append(args) or True)
@@ -140,12 +140,12 @@ def test_contextual_boarding_does_not_ask_inside_the_house():
     assert result.steps == ()
     assert result.asked is False
     assert asked == []
-    assert world.parent("kristin") == initial_parent
+    assert world.parent("player") == initial_parent
 
 
 def test_boarding_omits_a_carried_laptop_notice():
     _, world = _at_truck()
-    assert world.move("kristin_laptop", "kristin").ok
+    assert world.move("player_laptop", "player").ok
 
     result = board_vehicle(world, PACKAGE, "Get in.", lambda *_: True)
 
@@ -154,8 +154,8 @@ def test_boarding_omits_a_carried_laptop_notice():
 
 def test_boarding_omits_a_laptop_left_in_the_house():
     _, world = _world()
-    assert world.move("kristin", "outside_house").ok
-    assert world.move("kristin_laptop", "mcgehee_home").ok
+    assert world.move("player", "outside_house").ok
+    assert world.move("player_laptop", "friend_home").ok
 
     result = board_vehicle(world, PACKAGE, "Get in.", lambda *_: True)
 
@@ -164,7 +164,7 @@ def test_boarding_omits_a_laptop_left_in_the_house():
 
 def test_already_aboard_is_asked_but_not_consumed():
     _, world = _at_truck()
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player", "truck_driver_seat").ok
     asked = []
 
     result = board_vehicle(world, PACKAGE, "Drive Kristin's truck.", lambda *args: asked.append(args) or True)
@@ -176,7 +176,7 @@ def test_already_aboard_is_asked_but_not_consumed():
 
 def test_repeated_contextual_boarding_while_seated_is_asked_but_not_consumed():
     _, world = _at_truck()
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player", "truck_driver_seat").ok
     asked = []
 
     result = board_vehicle(world, PACKAGE, "Get in.", lambda *args: asked.append(args) or True)
@@ -310,7 +310,7 @@ def test_capture_records_boarding_steps_and_prefix():
     assert record["command"].startswith("Kristin sat down in the driver's seat.")
     assert "boards_vehicle" in seen_questions
     assert "only_boards_vehicle" in seen_questions
-    assert world.parent("kristin") == "truck_driver_seat"
+    assert world.parent("player") == "truck_driver_seat"
 
 
 def test_capture_consumes_a_command_that_only_boards():
@@ -335,7 +335,7 @@ def test_capture_consumes_a_command_that_only_boards():
     assert record["command"] == expected_steps
     assert record["boarding_command_consumed"] is True
     assert provider.prior_steps == tuple(record["boarding_steps"])
-    assert world.parent("kristin") == "truck_driver_seat"
+    assert world.parent("player") == "truck_driver_seat"
 
 
 @pytest.mark.parametrize("only_boards", [True, False])
@@ -373,10 +373,10 @@ def test_product_provider_omits_only_consumed_boarding_command_from_prompt(
 
 def test_getting_out_of_a_vehicle_moves_to_the_seat_area():
     _, world = _at_truck()
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player", "truck_driver_seat").ok
 
     result = stand_before_leave(world, PACKAGE, "Get out of the truck.", lambda *_: True)
 
     assert result.command == "Kristin got out of the truck. Get out of the truck."
     assert result.steps == ("Kristin got out of the truck.",)
-    assert world.parent("kristin") == "outside_house"
+    assert world.parent("player") == "outside_house"

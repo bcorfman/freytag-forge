@@ -37,7 +37,7 @@ def _prompt(package, scene_id: str) -> tuple[str, str]:
 def test_kristin_bio_names_no_goal() -> None:
     """A goal changes by scene; the scene's own pressure line carries it."""
 
-    bio = next(npc.narrator_bio for npc in PACKAGE.world.npcs if npc.id == "kristin")
+    bio = next(npc.narrator_bio for npc in PACKAGE.world.npcs if npc.id == "player")
     assert "wants" not in bio
 
 

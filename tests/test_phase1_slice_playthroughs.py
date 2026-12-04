@@ -52,7 +52,7 @@ def test_slice_c_missed_window_recovery_requires_the_inspection_window_fact() ->
         ("2B", "i_2b_audit", "audit_window_2b", "audit_nudge_2b", "audit_window_missed", "audit_reaches_stacks"),
         (
             "2C",
-            "i_2c_rebecca_corridor",
+            "i_2c_executive_corridor",
             "purge_window_2c",
             "purge_nudge_2c",
             "purge_window_missed",

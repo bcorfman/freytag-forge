@@ -120,9 +120,9 @@ def test_changes_pick_up_phone_records_ids_and_every_move_field():
         [
             {
                 "op": "move",
-                "thing": "michelle_phone",
-                "by": "kristin",
-                "to": "kristin",
+                "thing": "friend_phone",
+                "by": "player",
+                "to": "player",
                 "value": None,
                 "under": False,
                 "axis": None,
@@ -130,7 +130,7 @@ def test_changes_pick_up_phone_records_ids_and_every_move_field():
                 "previous_under": False,
             }
         ],
-        {"michelle_phone": {"parent": "kristin", "axis_values": {}, "status": None}},
+        {"friend_phone": {"parent": "player", "axis_values": {}, "status": None}},
         progress_kind="change",
     )
 
@@ -142,8 +142,8 @@ def test_changes_open_drawer_records_axis_and_previous_value():
         [
             {
                 "op": "state",
-                "thing": "michelle_drawer",
-                "by": "kristin",
+                "thing": "friend_drawer",
+                "by": "player",
                 "to": None,
                 "value": "open",
                 "under": False,
@@ -153,8 +153,8 @@ def test_changes_open_drawer_records_axis_and_previous_value():
             }
         ],
         {
-            "michelle_drawer": {
-                "parent": "michelle_workstation",
+            "friend_drawer": {
+                "parent": "friend_workstation",
                 "axis_values": {"flush": "flush", "open": "open"},
                 "status": None,
             }
@@ -166,7 +166,7 @@ def test_changes_open_drawer_records_axis_and_previous_value():
 def test_repeating_drawer_values_is_not_progress():
     state = state_for()
     world = world_for(state.package, state.facts)
-    world.set_axis("michelle_drawer", "open")
+    world.set_axis("friend_drawer", "open")
     result = run_draft_line(
         state,
         "Open it again.",
@@ -195,8 +195,8 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
         [
             {
                 "op": "state",
-                "thing": "michelle_drawer",
-                "by": "kristin",
+                "thing": "friend_drawer",
+                "by": "player",
                 "to": None,
                 "value": "open",
                 "under": False,
@@ -206,9 +206,9 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
             },
             {
                 "op": "move",
-                "thing": "michelle_phone",
-                "by": "kristin",
-                "to": "michelle_drawer",
+                "thing": "friend_phone",
+                "by": "player",
+                "to": "friend_drawer",
                 "value": None,
                 "under": False,
                 "axis": None,
@@ -217,12 +217,12 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
             },
         ],
         {
-            "michelle_drawer": {
-                "parent": "michelle_workstation",
+            "friend_drawer": {
+                "parent": "friend_workstation",
                 "axis_values": {"flush": "flush", "open": "open"},
                 "status": None,
             },
-            "michelle_phone": {"parent": "michelle_drawer", "axis_values": {}, "status": None},
+            "friend_phone": {"parent": "friend_drawer", "axis_values": {}, "status": None},
         },
         progress_kind="change",
     )
@@ -232,9 +232,9 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
         [
             {
                 "op": "move",
-                "thing": "michelle_phone",
-                "by": "kristin",
-                "to": "michelle_drawer",
+                "thing": "friend_phone",
+                "by": "player",
+                "to": "friend_drawer",
                 "value": None,
                 "under": True,
                 "axis": None,
@@ -243,12 +243,12 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
             }
         ],
         {
-            "michelle_drawer": {
-                "parent": "michelle_workstation",
+            "friend_drawer": {
+                "parent": "friend_workstation",
                 "axis_values": {"flush": "flush", "open": "closed"},
                 "status": None,
             },
-            "michelle_phone": {"parent": "michelle_drawer", "axis_values": {}, "status": None},
+            "friend_phone": {"parent": "friend_drawer", "axis_values": {}, "status": None},
         },
         progress_kind="change",
     )
@@ -310,7 +310,7 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
         ),
         (
             "container closed",
-            lambda s: world_for(s.package, s.facts).move("michelle", "kitchen", by="kristin"),
+            lambda s: world_for(s.package, s.facts).move("friend", "kitchen", by="player"),
             [{"op": "move", "thing": "Michelle's phone", "to": "drawer", "by": "Michelle"}],
             [{"step": 7, "code": "container_closed", "fields": ["changes.0"]}],
         ),
@@ -347,7 +347,7 @@ def test_each_change_refusal_is_atomic(name, setup, changes, expected):
 
 def test_engine_opens_the_drawer_for_the_player_before_a_move():
     def setup(state):
-        assert world_for(state.package, state.facts).place("michelle_phone", "michelle_drawer")
+        assert world_for(state.package, state.facts).place("friend_phone", "friend_drawer")
 
     state = state_for()
     setup(state)
@@ -368,8 +368,8 @@ def test_engine_opens_the_drawer_for_the_player_before_a_move():
     )
     assert result.published == "Kristin opens the drawer. Kristin changes the scene."
     assert [(change.thing, change.engine_added) for change in result.records[0].changes] == [
-        ("michelle_drawer", True),
-        ("michelle_phone", False),
+        ("friend_drawer", True),
+        ("friend_phone", False),
     ]
 
 
@@ -392,15 +392,15 @@ def test_engine_opens_a_closed_destination_for_the_player():
     )
     assert result.published == "Kristin opens the drawer. Kristin changes the scene."
     assert [(change.thing, change.engine_added) for change in result.records[0].changes] == [
-        ("michelle_drawer", True),
-        ("michelle_phone", False),
+        ("friend_drawer", True),
+        ("friend_phone", False),
     ]
 
 
 def test_engine_opens_a_container_for_a_player_state_change(monkeypatch):
     state = state_for()
     world = world_for(state.package, state.facts)
-    assert world.place("cooling_service_archive_panel", "michelle_drawer")
+    assert world.place("cooling_service_archive_panel", "friend_drawer")
     from storygame.runtime import draft_names
 
     original_known_ids = draft_names.known_ids
@@ -426,14 +426,14 @@ def test_engine_opens_a_container_for_a_player_state_change(monkeypatch):
     )
     assert result.published == "Kristin opens the drawer. Kristin changes the scene."
     assert [(change.thing, change.engine_added) for change in result.records[0].changes] == [
-        ("michelle_drawer", True),
+        ("friend_drawer", True),
         ("cooling_service_archive_panel", False),
     ]
 
 
 def test_engine_does_not_open_for_a_status_change():
     state = state_for()
-    assert world_for(state.package, state.facts).place("michelle_phone", "michelle_drawer")
+    assert world_for(state.package, state.facts).place("friend_phone", "friend_drawer")
     result = run_draft_line(
         state,
         "Destroy Michelle's phone.",
@@ -452,7 +452,7 @@ def test_engine_does_not_open_for_a_status_change():
     )
     assert [refusal.code for refusal in result.records[0].refusals] == ["container_closed"]
     assert result.published == result.records[0].text
-    assert world_for(state.package, state.facts).axis_values("michelle_drawer")["open"] == "closed"
+    assert world_for(state.package, state.facts).axis_values("friend_drawer")["open"] == "closed"
 
 
 def test_engine_openings_are_discarded_when_a_later_change_is_refused():
@@ -576,9 +576,9 @@ def test_review_refusal_does_not_destroy_phone():
 def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
     def setup(state):
         world = world_for(state.package, state.facts)
-        assert world.set_status("michelle_phone", "destroyed").ok
+        assert world.set_status("friend_phone", "destroyed").ok
         assert world.reveal("memory_card").ok
-        assert world.move("memory_card", "kristin", by="kristin").ok
+        assert world.move("memory_card", "player", by="player").ok
 
     state = state_for()
     setup(state)
@@ -614,7 +614,7 @@ def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
 
 def test_npc_move_is_recorded_with_actor():
     def setup(state):
-        assert world_for(state.package, state.facts).move("michelle", "kitchen", by="kristin").ok
+        assert world_for(state.package, state.facts).move("friend", "kitchen", by="player").ok
 
     assert_accepted_piece(
         setup,
@@ -622,9 +622,9 @@ def test_npc_move_is_recorded_with_actor():
         [
             {
                 "op": "move",
-                "thing": "michelle_phone",
-                "by": "michelle",
-                "to": "michelle_workstation",
+                "thing": "friend_phone",
+                "by": "friend",
+                "to": "friend_workstation",
                 "value": None,
                 "under": False,
                 "axis": None,
@@ -632,7 +632,7 @@ def test_npc_move_is_recorded_with_actor():
                 "previous_under": False,
             }
         ],
-        {"michelle_phone": {"parent": "michelle_workstation", "axis_values": {}, "status": None}},
+        {"friend_phone": {"parent": "friend_workstation", "axis_values": {}, "status": None}},
         progress_kind="change",
     )
 
@@ -960,7 +960,7 @@ def test_a_shared_thing_name_asks_which_one():
 
 def test_a_shared_thing_name_after_an_opening_discards_it():
     state = state_for()
-    assert world_for(state.package, state.facts).place("michelle_phone", "michelle_drawer")
+    assert world_for(state.package, state.facts).place("friend_phone", "friend_drawer")
     _add_shared(state, [("created_z", "zebra", "thing"), ("created_a", "apple", "thing")], shared="same thing")
     before, result = _clarify_result(
         state,
@@ -1180,13 +1180,13 @@ def test_fixed_thing_in_a_shut_container_stops_free_when_the_move_is_refused():
         attempt={"about": [], "relocates": []},
         changes=({"op": "move", "thing": "brass weight", "to": "Kristin", "by": "Kristin"},),
         setup=lambda current: world_for(current.package, current.facts).create(
-            "brass weight", "michelle_drawer", fixed=True
+            "brass weight", "friend_drawer", fixed=True
         ),
     )
     _assert_fixed(
         state, result, before, "Kristin tries to move the brass weight, but it is fixed in place and does not budge."
     )
-    assert world_for(state.package, state.facts).open_state("michelle_drawer") == "closed"
+    assert world_for(state.package, state.facts).open_state("friend_drawer") == "closed"
 
 
 def test_fixed_refused_move_after_an_earlier_change_says_nothing_else_done():
@@ -1199,7 +1199,7 @@ def test_fixed_refused_move_after_an_earlier_change_says_nothing_else_done():
             {"op": "move", "thing": "brass weight", "to": "Kristin", "by": "Kristin"},
         ),
         setup=lambda current: world_for(current.package, current.facts).create(
-            "brass weight", "michelle_drawer", fixed=True
+            "brass weight", "friend_drawer", fixed=True
         ),
     )
     _assert_fixed(
@@ -1260,7 +1260,7 @@ def test_fixed_actor_is_the_character_who_moves_it():
         state,
         attempt={"about": [], "relocates": []},
         changes=({"op": "move", "thing": "drawer", "to": "Kristin", "by": "Michelle"},),
-        setup=lambda current: world_for(current.package, current.facts).place("michelle", "kitchen"),
+        setup=lambda current: world_for(current.package, current.facts).place("friend", "kitchen"),
     )
     _assert_fixed(
         state, result, before, "Michelle tries to move the drawer, but it is fixed in place and does not budge."
@@ -1273,7 +1273,7 @@ def test_fixed_actor_uses_the_label_before_the_name_is_known():
         state,
         attempt={"about": [], "relocates": []},
         changes=({"op": "move", "thing": "drawer", "to": "Kristin", "by": "the man watching Kristin"},),
-        setup=lambda current: world_for(current.package, current.facts).place("brandon", "kitchen"),
+        setup=lambda current: world_for(current.package, current.facts).place("theorist", "kitchen"),
     )
     _assert_fixed(
         state,
@@ -1310,7 +1310,7 @@ def test_fixed_actor_each_gets_a_sentence():
             {"op": "move", "thing": "drawer", "to": "Kristin", "by": "Michelle"},
             {"op": "move", "thing": "back door", "to": "Kristin", "by": "Kristin"},
         ),
-        setup=lambda current: world_for(current.package, current.facts).place("michelle", "kitchen"),
+        setup=lambda current: world_for(current.package, current.facts).place("friend", "kitchen"),
     )
     _assert_fixed(
         state,

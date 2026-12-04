@@ -26,21 +26,21 @@ def test_scene_2a_places_the_gate_and_supervisor() -> None:
     state = _scene_2a_state()
     world = world_for(PACKAGE, state.facts)
 
-    assert world.parent("kristin") == "facility_perimeter"
-    assert world.parent("brandon") == "facility_perimeter"
+    assert world.parent("player") == "facility_perimeter"
+    assert world.parent("theorist") == "facility_perimeter"
     assert world.parent("shift_supervisor") == "facility_perimeter"
-    assert world.parent("hideout_servers") == "brandon_hideout"
-    assert "brandon" in world.companions("kristin")
-    assert not world.move("hideout_servers", "kristin").ok
+    assert world.parent("hideout_servers") == "theorist_hideout"
+    assert "theorist" in world.companions("player")
+    assert not world.move("hideout_servers", "player").ok
 
 
 def test_scene_2a_does_not_need_a_hideout_travel_fact() -> None:
     state = _scene_2a_state()
     world = world_for(PACKAGE, state.facts)
-    assert world.parent("kristin") == "facility_perimeter"
-    assert world.parent("brandon") == "facility_perimeter"
+    assert world.parent("player") == "facility_perimeter"
+    assert world.parent("theorist") == "facility_perimeter"
     assert world.parent("shift_supervisor") == "facility_perimeter"
-    assert "regional_facility" in world.chain("kristin")
+    assert "regional_facility" in world.chain("player")
 
 
 def test_scene_2a_narration_uses_gate_grounding() -> None:
@@ -177,4 +177,4 @@ def test_warning_the_supervisor_earns_corridor_access_by_handoff(monkeypatch: py
         "Kristin proves the genuine cooling-water pressure fault and the real ventilation fault to the supervisor."
     )
     assert state.facts.matching("restricted_corridor_access")
-    assert state.facts.matching("rebecca_observing_infiltrators")
+    assert state.facts.matching("executive_observing_infiltrators")

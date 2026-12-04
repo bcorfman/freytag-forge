@@ -123,11 +123,11 @@ def test_loading_and_validation(tmp_path: Path) -> None:
                 "split": "diagnostic",
                 "scene": "1A",
                 "commands": ["Search the drawer."],
-                "expect": {"state": {"memory_card": "beneath_michelle_drawer"}},
+                "expect": {"state": {"memory_card": "beneath_friend_drawer"}},
             }
         ],
     )
-    assert load_cases(accepted_state)[0].expect.state == {"memory_card": "beneath_michelle_drawer"}
+    assert load_cases(accepted_state)[0].expect.state == {"memory_card": "beneath_friend_drawer"}
 
 
 def _write_json(tmp_path: Path, payload: object) -> Path:
@@ -169,8 +169,8 @@ def test_metrics_are_scored_independently() -> None:
         ("action", Expectation(action="search"), TurnObservation(action="search"), "action_correct"),
         (
             "state",
-            Expectation(state={"memory_card": "with_kristin"}),
-            TurnObservation(state={"memory_card": "with_kristin"}),
+            Expectation(state={"memory_card": "with_player"}),
+            TurnObservation(state={"memory_card": "with_player"}),
             "state_correct",
         ),
         ("prose", Expectation(prose_must_not_assert=("a claim",)), TurnObservation(prose="quiet"), "prose_correct"),
@@ -219,12 +219,10 @@ def test_expected_metrics_are_unmeasured_only_when_their_observation_is_missing(
 def test_grounded_state_mapping_gap_is_unmeasured() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     state.facts.asserted = {
-        fact
-        for fact in state.facts.asserted
-        if not (fact.predicate == "wk_parent" and fact.subject == "kristin_laptop")
+        fact for fact in state.facts.asserted if not (fact.predicate == "wk_parent" and fact.subject == "player_laptop")
     }
     score = score_turn(
-        Expectation(state={"kristin_laptop": "truck_passenger_seat"}),
+        Expectation(state={"player_laptop": "truck_passenger_seat"}),
         TurnObservation(state=grounded_state(state)),
     )
     assert score.state_unmeasured is True
@@ -315,8 +313,8 @@ def test_pipeline_arm_save_load_and_second_command() -> None:
     assert len(observations) == 2
     assert calls == list(case.commands)
     expected_state = {
-        "memory_card": "beneath_michelle_drawer",
-        "kristin_truck": "away",
+        "memory_card": "beneath_friend_drawer",
+        "player_truck": "away",
     }
     assert all(observation.state == expected_state for observation in observations)
     assert all(observation.tokens == 7 for observation in observations)
@@ -522,26 +520,24 @@ def test_pipeline_arm_reports_state_after_real_world_effect(monkeypatch: pytest.
         }
 
     observation = PipelineArm(narrator).play(case, RuntimeState.bootstrap(PACKAGE))[0]
-    score = score_turn(Expectation(state={"memory_card": "with_kristin"}), observation)
+    score = score_turn(Expectation(state={"memory_card": "with_player"}), observation)
 
-    assert observation.state["memory_card"] == "with_kristin"
+    assert observation.state["memory_card"] == "with_player"
     assert score.state_correct is True
 
 
 def test_ungrounded_state_is_unmeasured_and_reported() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     state.facts.asserted = {
-        fact
-        for fact in state.facts.asserted
-        if not (fact.predicate == "wk_parent" and fact.subject == "kristin_laptop")
+        fact for fact in state.facts.asserted if not (fact.predicate == "wk_parent" and fact.subject == "player_laptop")
     }
     observation = TurnObservation(state=grounded_state(state), requests=2)
-    expectation = Expectation(state={"kristin_laptop": "truck_passenger_seat"})
+    expectation = Expectation(state={"player_laptop": "truck_passenger_seat"})
     score = score_turn(expectation, observation)
     cases = (_case(expect=expectation),)
     report = render_report({"stub": {cases[0].id: [score]}}, cases)
 
-    assert "kristin_laptop" not in observation.state
+    assert "player_laptop" not in observation.state
     assert score.state_correct is None
     assert score.state_unmeasured is True
     assert "'requests': {'mean': 2" in report

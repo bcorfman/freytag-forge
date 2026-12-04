@@ -69,11 +69,11 @@ def test_shipped_story_uses_short_protagonist_name_in_observation_path() -> None
     protagonist = next(npc for npc in PACKAGE.world.npcs if npc.id == PACKAGE.world.protagonist_id)
     short_name = protagonist.aliases[0] if protagonist.aliases else protagonist.name
     full_name = world.name(PACKAGE.world.protagonist_id)
-    assert world.move("kristin_laptop", PACKAGE.world.protagonist_id).ok
+    assert world.move("player_laptop", PACKAGE.world.protagonist_id).ok
 
     _world, _provider_instance, context, prompt = _artifacts(
         state,
-        ObservationRequest("Examine my laptop.", "look", "kristin_laptop"),
+        ObservationRequest("Examine my laptop.", "look", "player_laptop"),
     )
     laptop = next(thing for thing in context.visible_things if thing.name == "Kristin's laptop")
     relation = relations_from_context(context)[0]

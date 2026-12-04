@@ -19,13 +19,13 @@ def provider_must_not_be_called(_command: str) -> dict[str, object]:
     raise AssertionError("traversal turns must not call the narrator provider")
 
 
-def _state_at(place_id: str = "mcgehee_home") -> RuntimeState:
+def _state_at(place_id: str = "friend_home") -> RuntimeState:
     state = RuntimeState.bootstrap(PACKAGE)
-    assert world_for(PACKAGE, state.facts).move("kristin", place_id).ok
+    assert world_for(PACKAGE, state.facts).move("player", place_id).ok
     return state
 
 
-@pytest.mark.parametrize("place_id", ["mcgehee_home", "kitchen"])
+@pytest.mark.parametrize("place_id", ["friend_home", "kitchen"])
 @pytest.mark.parametrize("command", ["Go outside.", "Walk outside."])
 def test_house_to_outside_is_engine_owned(place_id: str, command: str) -> None:
     state = _state_at(place_id)
@@ -33,7 +33,7 @@ def test_house_to_outside_is_engine_owned(place_id: str, command: str) -> None:
     result = RuntimeEngine(state, provider_must_not_be_called).turn(command)
 
     assert result.narration == HOUSE_ARRIVAL
-    assert world_for(PACKAGE, state.facts).parent("kristin") == "outside_house"
+    assert world_for(PACKAGE, state.facts).parent("player") == "outside_house"
 
 
 @pytest.mark.parametrize("command", ["Go inside.", "Go back inside."])
@@ -43,23 +43,23 @@ def test_outside_to_house_is_engine_owned(command: str) -> None:
     result = RuntimeEngine(state, provider_must_not_be_called).turn(command)
 
     assert result.narration == OUTSIDE_ARRIVAL
-    assert world_for(PACKAGE, state.facts).parent("kristin") == "mcgehee_home"
+    assert world_for(PACKAGE, state.facts).parent("player") == "friend_home"
 
 
 def test_traversal_from_truck_seat_moves_kristin_to_house() -> None:
     state = _state_at("truck_driver_seat")
     world = world_for(PACKAGE, state.facts)
-    assert world.parent("kristin") == "truck_driver_seat"
+    assert world.parent("player") == "truck_driver_seat"
 
     result = RuntimeEngine(state, provider_must_not_be_called).turn("Go inside.")
 
     assert result.narration == OUTSIDE_ARRIVAL
-    assert world.parent("kristin") == "mcgehee_home"
-    assert world.parent("kristin") != "truck_driver_seat"
+    assert world.parent("player") == "friend_home"
+    assert world.parent("player") != "truck_driver_seat"
 
 
 @pytest.mark.parametrize("command", ["Go out to the truck.", "Get in the truck.", "Look around."])
-@pytest.mark.parametrize("place_id", ["mcgehee_home", "outside_house"])
+@pytest.mark.parametrize("place_id", ["friend_home", "outside_house"])
 def test_truck_and_observation_commands_are_not_traversals(place_id: str, command: str) -> None:
     state = _state_at(place_id)
     world = world_for(PACKAGE, state.facts)
@@ -81,14 +81,14 @@ def test_location_aliases_resolve() -> None:
     assert world.resolve("the yard") == "outside_house"
     assert world.resolve("driveway") == "outside_house"
     assert world.resolve("outside") == "outside_house"
-    assert world.resolve("inside") == "mcgehee_home"
-    assert world.resolve("the living room") == "mcgehee_home"
-    assert world.resolve("the front room") == "mcgehee_home"
-    assert world.resolve("the hallway") == "mcgehee_home"
+    assert world.resolve("inside") == "friend_home"
+    assert world.resolve("the living room") == "friend_home"
+    assert world.resolve("the front room") == "friend_home"
+    assert world.resolve("the hallway") == "friend_home"
 
 
 def test_scene_entry_bootstraps_kristin_in_the_house_and_connections_load() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
 
     assert PACKAGE.connections is not None
-    assert world_for(PACKAGE, state.facts).parent("kristin") == "kitchen"
+    assert world_for(PACKAGE, state.facts).parent("player") == "kitchen"

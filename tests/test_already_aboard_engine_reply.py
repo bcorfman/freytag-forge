@@ -22,8 +22,8 @@ def fake_worker_url(monkeypatch: pytest.MonkeyPatch) -> None:
 def _seated_continuity_state() -> RuntimeState:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.move("kristin_laptop", "truck_passenger_seat").ok
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player_laptop", "truck_passenger_seat").ok
+    assert world.move("player", "truck_driver_seat").ok
     return state
 
 
@@ -56,10 +56,10 @@ def test_already_aboard_reply_precedes_standing_and_narration() -> None:
     )
     world = world_for(PACKAGE, state.facts)
     before = {
-        "protagonist": world.parent("kristin"),
+        "protagonist": world.parent("player"),
         "seat": world.parent("truck_driver_seat"),
-        "vehicle": world.parent("kristin_truck"),
-        "laptop": world.parent("kristin_laptop"),
+        "vehicle": world.parent("player_truck"),
+        "laptop": world.parent("player_laptop"),
     }
 
     record = capture.before_turn("Get in the truck.")
@@ -71,10 +71,10 @@ def test_already_aboard_reply_precedes_standing_and_narration() -> None:
     assert "needs_to_stand" not in requested
     assert "moves_thing" not in requested
     assert "uses_thing" not in requested
-    assert world.parent("kristin") == before["protagonist"]
+    assert world.parent("player") == before["protagonist"]
     assert world.parent("truck_driver_seat") == before["seat"]
-    assert world.parent("kristin_truck") == before["vehicle"]
-    assert world.parent("kristin_laptop") == before["laptop"]
+    assert world.parent("player_truck") == before["vehicle"]
+    assert world.parent("player_laptop") == before["laptop"]
     assert provider.observation_request is None
 
 
@@ -128,7 +128,7 @@ def test_compound_boarding_rechecks_after_standing_changes_world() -> None:
     assert record["engine_refusal"] == ""
     assert record["boarding_command_consumed"] is False
     assert record["boarding_steps"]
-    assert world_for(PACKAGE, state.facts).parent("kristin") == "truck_driver_seat"
+    assert world_for(PACKAGE, state.facts).parent("player") == "truck_driver_seat"
     assert requested.count("boards_vehicle") == 1
 
 
@@ -141,13 +141,13 @@ def test_explicit_exit_still_stands_the_protagonist_up() -> None:
     record = capture.before_turn("Get out of the truck.")
 
     assert record["engine_refusal"] == ""
-    assert world_for(PACKAGE, state.facts).parent("kristin") == "outside_house"
+    assert world_for(PACKAGE, state.facts).parent("player") == "outside_house"
 
 
 def test_boarding_from_outside_still_seats_the_protagonist() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.move("kristin", "outside_house").ok
+    assert world.move("player", "outside_house").ok
     provider, capture, _requested = _capture(
         state,
         {"boards_vehicle": True, "only_boards_vehicle": True},
@@ -157,7 +157,7 @@ def test_boarding_from_outside_still_seats_the_protagonist() -> None:
 
     assert record["engine_refusal"] == ""
     assert record["boarding_command_consumed"] is True
-    assert world_for(PACKAGE, state.facts).parent("kristin") == "truck_driver_seat"
+    assert world_for(PACKAGE, state.facts).parent("player") == "truck_driver_seat"
 
 
 def test_engine_refusal_off_keeps_the_legacy_seated_flow() -> None:

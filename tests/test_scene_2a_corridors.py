@@ -29,7 +29,7 @@ def test_inspection_console_is_fixed_in_the_infrastructure_corridors(scene_id: s
     world = world_for(PACKAGE, state.facts)
 
     assert world.parent("inspection_console") == "infrastructure_corridors"
-    assert not world.move("inspection_console", "kristin").ok
+    assert not world.move("inspection_console", "player").ok
 
 
 def test_scene_2a_rejects_narration_about_unearned_corridor_access() -> None:

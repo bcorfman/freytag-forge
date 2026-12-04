@@ -32,8 +32,8 @@ def _engine(knowledge_id: str) -> RuntimeEngine:
 def _put_laptop_with_kristin(engine: RuntimeEngine) -> None:
     engine.state.active_event_ids.update({"SL-1A-B", "SL-1A-D"})
     world = world_for(PACKAGE, engine.state.facts)
-    assert world.move("kristin_laptop", "truck_passenger_seat").ok
-    assert world.move("kristin", "truck_driver_seat").ok
+    assert world.move("player_laptop", "truck_passenger_seat").ok
+    assert world.move("player", "truck_driver_seat").ok
 
 
 def _card_recovered_engine() -> RuntimeEngine:

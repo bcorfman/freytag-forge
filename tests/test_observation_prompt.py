@@ -47,7 +47,7 @@ def _capture(
         provider.observation_request = request
         world = world_for(PACKAGE, state.facts)
         if move_laptop_to_kristin:
-            assert world.move("kristin_laptop", "kristin").ok
+            assert world.move("player_laptop", "player").ok
 
         captured: dict[str, str] = {}
 
@@ -84,7 +84,7 @@ def test_manual_observation_request_off_keeps_legacy_prompt_shape() -> None:
 def test_observation_request_projects_entering_context_and_calls_narrator() -> None:
     user, provider, _world = _capture(
         "Enter the truck.",
-        ObservationRequest("Enter the truck.", "enter", "kristin_truck"),
+        ObservationRequest("Enter the truck.", "enter", "player_truck"),
     )
 
     assert provider.last_turn_engine_text is False
@@ -98,7 +98,7 @@ def test_observation_request_projects_entering_context_and_calls_narrator() -> N
 def test_observation_request_uses_current_holder_not_stale_place() -> None:
     user, _provider, _world = _capture(
         "Enter the truck.",
-        ObservationRequest("Enter the truck.", "enter", "kristin_truck"),
+        ObservationRequest("Enter the truck.", "enter", "player_truck"),
         move_laptop_to_kristin=True,
     )
 
@@ -109,7 +109,7 @@ def test_observation_request_uses_current_holder_not_stale_place() -> None:
 def test_observation_request_never_exposes_hidden_story_item() -> None:
     user, _provider, _world = _capture(
         "Enter the truck.",
-        ObservationRequest("Enter the truck.", "enter", "kristin_truck"),
+        ObservationRequest("Enter the truck.", "enter", "player_truck"),
     )
 
     assert "Michelle's memory card" not in user
@@ -119,7 +119,7 @@ def test_observation_request_never_exposes_hidden_story_item() -> None:
 def test_non_observation_action_adds_no_projection_lines() -> None:
     user, _provider, _world = _capture(
         "Approach the truck.",
-        ObservationRequest("Approach the truck.", "none", "kristin_truck"),
+        ObservationRequest("Approach the truck.", "none", "player_truck"),
     )
 
     assert "Kristin's laptop" not in user
@@ -127,7 +127,7 @@ def test_non_observation_action_adds_no_projection_lines() -> None:
 
 
 def test_observation_prompt_is_deterministic() -> None:
-    request = ObservationRequest("Enter the truck.", "enter", "kristin_truck")
+    request = ObservationRequest("Enter the truck.", "enter", "player_truck")
 
     first, _provider, _world = _capture("Enter the truck.", request)
     second, _provider, _world = _capture("Enter the truck.", request)
@@ -138,7 +138,7 @@ def test_observation_prompt_is_deterministic() -> None:
 def test_observation_added_lines_do_not_contain_entity_ids() -> None:
     user, _provider, world = _capture(
         "Enter the truck.",
-        ObservationRequest("Enter the truck.", "enter", "kristin_truck"),
+        ObservationRequest("Enter the truck.", "enter", "player_truck"),
     )
     added_lines = [
         line for line in user.splitlines() if "Kristin's laptop" in line or "Show these in your reply:" in line
@@ -151,7 +151,7 @@ def test_observation_added_lines_do_not_contain_entity_ids() -> None:
 def test_observation_request_excludes_boarding_notice_from_completed_actions() -> None:
     user, _provider, _world = _capture(
         "Enter the truck.",
-        ObservationRequest("Enter the truck.", "enter", "kristin_truck"),
+        ObservationRequest("Enter the truck.", "enter", "player_truck"),
     )
 
     assert "- Already done: Kristin sat down in the driver's seat." in user
@@ -184,7 +184,7 @@ def test_observation_prompt_without_notice_steps_keeps_only_the_seat_step(
     monkeypatch.setattr(capture_module, "board_vehicle", board_without_notice)
     user, _provider, _world = _capture(
         "Enter the truck.",
-        ObservationRequest("Enter the truck.", "enter", "kristin_truck"),
+        ObservationRequest("Enter the truck.", "enter", "player_truck"),
     )
 
     assert "- Already done: Kristin sat down in the driver's seat." in user
@@ -223,7 +223,7 @@ def _capture_drawer_observation_prompt(
 
     root = compiled_story_copy(tmp_path)
     if contents_complete:
-        patch_source(root, "source/catalog.yaml", "items.michelle_drawer.contents_complete", True)
+        patch_source(root, "source/catalog.yaml", "items.friend_drawer.contents_complete", True)
 
     package = load_story_package(root)
     state = boarding_probe._state_at(package, "kitchen")
@@ -235,9 +235,9 @@ def _capture_drawer_observation_prompt(
         if move_card:
             state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
             apply_world_effects(package, state.facts)
-            assert world.parent("memory_card") == "kristin"
+            assert world.parent("memory_card") == "player"
         if keep_item_in_drawer:
-            assert world.move("michelle_phone", "michelle_drawer").ok
+            assert world.move("friend_phone", "friend_drawer").ok
 
         captured: dict[str, str] = {}
 
@@ -262,7 +262,7 @@ def test_complete_empty_drawer_scope_gets_empty_constraint_after_card_is_taken(t
         tmp_path,
         contents_complete=True,
         move_card=True,
-        request=ObservationRequest("Search beneath the drawer.", "look", "michelle_drawer"),
+        request=ObservationRequest("Search beneath the drawer.", "look", "friend_drawer"),
     )
 
     assert "- Nothing is left in or under the drawer. Searching the drawer finds nothing." in user
@@ -276,7 +276,7 @@ def test_unmarked_empty_drawer_scope_gets_no_empty_constraint(tmp_path) -> None:
         tmp_path,
         contents_complete=False,
         move_card=True,
-        request=ObservationRequest("Search beneath the drawer.", "look", "michelle_drawer"),
+        request=ObservationRequest("Search beneath the drawer.", "look", "friend_drawer"),
     )
 
     assert "- Nothing is left in or under the drawer. Searching the drawer finds nothing." not in user
@@ -287,7 +287,7 @@ def test_complete_drawer_scope_with_known_item_gets_no_empty_constraint(tmp_path
         tmp_path,
         contents_complete=True,
         keep_item_in_drawer=True,
-        request=ObservationRequest("Search beneath the drawer.", "look", "michelle_drawer"),
+        request=ObservationRequest("Search beneath the drawer.", "look", "friend_drawer"),
     )
 
     assert "- Michelle's phone. Place: drawer." in user

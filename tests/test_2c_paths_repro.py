@@ -18,7 +18,7 @@ from storygame.story_package.loader import load_story_package
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 COPY_REVEALS = {"k_sl_2c_d_r3", "k_sl_2c_d_r4"}
 MESSAGE_REVEALS = COPY_REVEALS
-COPY_PATH_FACTS = {"evidence_ready_to_transmit", "rebecca_office_required_for_broadcast"}
+COPY_PATH_FACTS = {"evidence_ready_to_transmit", "executive_office_required_for_broadcast"}
 
 
 class _Response:
@@ -106,31 +106,31 @@ def _continue_3a(state: RuntimeState, engine: RuntimeEngine) -> tuple[tuple[str,
 def test_2c_static_requires_establishes_and_bridges() -> None:
     knowledge = PACKAGE.knowledge_indexes.by_id
     expected_2c = {
-        "k_sl_2c_c_r1": (("purge_window_missed",), ("rebecca_offer_heard",)),
+        "k_sl_2c_c_r1": (("purge_window_missed",), ("executive_offer_heard",)),
         "k_sl_2c_d_r3": (
-            ("rebecca_offer_heard",),
+            ("executive_offer_heard",),
             (
-                "rebecca_offer_active",
+                "executive_offer_active",
                 "antagonist_split_known",
                 "committed_to_transmit",
                 "detention_sectors_sealed",
                 "purge_clock_started",
                 "evidence_ready_to_transmit",
                 "combined_broadcast_rescue_plan_known",
-                "rebecca_office_required_for_broadcast",
+                "executive_office_required_for_broadcast",
             ),
         ),
         "k_sl_2c_d_r4": (
-            ("rebecca_offer_heard",),
+            ("executive_offer_heard",),
             (
-                "rebecca_offer_active",
+                "executive_offer_active",
                 "antagonist_split_known",
                 "committed_to_rescue",
                 "evidence_not_transmitted",
                 "purge_clock_started",
                 "evidence_ready_to_transmit",
                 "combined_broadcast_rescue_plan_known",
-                "rebecca_office_required_for_broadcast",
+                "executive_office_required_for_broadcast",
             ),
         ),
     }
@@ -142,14 +142,14 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
     expected_3a = {
         "k_sl_3a_a_r1": (),
         "k_sl_3a_a_r2": (),
-        "k_sl_3a_b_r1": ("michelle_reached",),
-        "k_sl_3a_b_r2": ("michelle_reached",),
-        "k_sl_3a_e_r1": ("michelle_reached", "behavioral_experiments_known"),
-        "k_sl_3a_d_r1": ("michelle_reached", "behavioral_experiments_known"),
-        "k_sl_3a_d_r2": ("michelle_reached", "behavioral_experiments_known"),
-        "k_sl_3a_c_r1": ("michelle_reached", "uprising_prepared", "military_override_codes_available"),
+        "k_sl_3a_b_r1": ("friend_reached",),
+        "k_sl_3a_b_r2": ("friend_reached",),
+        "k_sl_3a_e_r1": ("friend_reached", "behavioral_experiments_known"),
+        "k_sl_3a_d_r1": ("friend_reached", "behavioral_experiments_known"),
+        "k_sl_3a_d_r2": ("friend_reached", "behavioral_experiments_known"),
+        "k_sl_3a_c_r1": ("friend_reached", "uprising_prepared", "military_override_codes_available"),
         "k_sl_3a_c_r2": (
-            "michelle_reached",
+            "friend_reached",
             "uprising_prepared",
             "military_override_codes_available",
             "override_codes_deadline_known",
@@ -164,19 +164,19 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
     assert [(item.fact_id, item.equals) for item in transition.triggers] == [
         ("combined_broadcast_rescue_plan_known", True)
     ]
-    assert transition.required_dependencies == ("brandon",)
+    assert transition.required_dependencies == ("theorist",)
 
     bridge = next(item for item in PACKAGE.storylet_routes.bridge_events if item.id == "bridge_2c_combined_plan")
     assert bridge.activation.all_facts_true == (
         "purge_clock_started",
         "evidence_ready_to_transmit",
-        "rebecca_office_required_for_broadcast",
+        "executive_office_required_for_broadcast",
     )
     assert tuple(item.fact_id for item in bridge.operations) == ("combined_broadcast_rescue_plan_known",)
 
     bridge_3a = next(item for item in PACKAGE.storylet_routes.bridge_events if item.id == "bridge_3a_command_assault")
     assert bridge_3a.activation.all_facts_true == (
-        "michelle_reached",
+        "friend_reached",
         "detention_uprising_started",
         "military_override_codes_available",
     )

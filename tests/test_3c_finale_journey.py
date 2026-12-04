@@ -10,7 +10,7 @@ from storygame.story_package.loader import load_story_package
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 ENTRY_FACTS = (
     "broadcast_started",
-    "brandon_confession_available",
+    "theorist_confession_available",
     "detention_locations_secured",
 )
 OUTCOME_FACTS = {"barrier_held", "captives_out_costly", "lower_levels_lost"}

@@ -28,7 +28,7 @@ def _provider():
 def _apply(monkeypatch, key, *, identified=False):
     provider = _provider()
     if identified:
-        provider.state.facts.assert_fact(Fact(predicate="brandon_identified", subject="story", value="true"))
+        provider.state.facts.assert_fact(Fact(predicate="theorist_identified", subject="story", value="true"))
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request",
@@ -42,7 +42,7 @@ def test_unnamed_man_updates_brandon_without_creating(monkeypatch):
     provider, _facts, issues = _apply(monkeypatch, "man")
 
     world = provider._world()
-    assert world.axis_values("brandon")["conscious"] == "unconscious"
+    assert world.axis_values("theorist")["conscious"] == "unconscious"
     assert not any(entity_id.startswith("item_") for entity_id in world.schema.entities)
     assert any("mapped to existing 'Brandon Corfman'; not created" in issue for issue in issues)
 
@@ -51,7 +51,7 @@ def test_named_brandon_allows_new_man(monkeypatch):
     provider, _facts, _issues = _apply(monkeypatch, "man", identified=True)
 
     world = provider._world()
-    assert world.resolve("man") != "brandon"
+    assert world.resolve("man") != "theorist"
     assert world.is_a(world.resolve("man"), "character")
 
 
@@ -59,7 +59,7 @@ def test_specific_unknown_description_allows_new_person(monkeypatch):
     provider, _facts, _issues = _apply(monkeypatch, "man in the hoodie")
 
     world = provider._world()
-    assert world.resolve("man in the hoodie") != "brandon"
+    assert world.resolve("man in the hoodie") != "theorist"
     assert world.is_a(world.resolve("man in the hoodie"), "character")
 
 
@@ -68,7 +68,7 @@ def test_unrelated_name_allows_new_person(monkeypatch):
 
     world = provider._world()
     assert world.resolve("crate") is not None
-    assert world.resolve("crate") != "brandon"
+    assert world.resolve("crate") != "theorist"
 
 
 def test_unnamed_helper_does_not_match_protagonist():

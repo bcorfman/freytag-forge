@@ -133,7 +133,7 @@ def test_near_miss_is_spaced():
     state = _state()
     reveal_id = "k_sl_1a_b_r0"
     item = state.package.knowledge_indexes.by_id[reveal_id].model_copy(
-        update={"reach_entity_ids": ("michelle_drawer", "michelle_workstation")}
+        update={"reach_entity_ids": ("friend_drawer", "friend_workstation")}
     )
     knowledge = state.package.knowledge.model_copy(
         update={
@@ -145,7 +145,7 @@ def test_near_miss_is_spaced():
     )
     state.package = state.package.model_copy(update={"knowledge": knowledge, "knowledge_indexes": indexes})
 
-    assert near_miss_entity(state, reveal_id, [], line_index=1) == "michelle_drawer"
+    assert near_miss_entity(state, reveal_id, [], line_index=1) == "friend_drawer"
     cue = PieceRecord(
         line_index=5,
         piece_index=1,
@@ -156,10 +156,10 @@ def test_near_miss_is_spaced():
         turn_before=0,
         turn_after=1,
         outcome="committed",
-        cues=[{"kind": "near_miss", "opportunity_id": reveal_id, "entity_id": "michelle_drawer"}],
+        cues=[{"kind": "near_miss", "opportunity_id": reveal_id, "entity_id": "friend_drawer"}],
     )
     assert near_miss_entity(state, reveal_id, [cue], line_index=6) is None
-    assert near_miss_entity(state, reveal_id, [cue], line_index=8) == "michelle_workstation"
+    assert near_miss_entity(state, reveal_id, [cue], line_index=8) == "friend_workstation"
 
 
 def test_t11_scores_pass_end_to_end():

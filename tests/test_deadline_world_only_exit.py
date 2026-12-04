@@ -54,7 +54,7 @@ def test_resolution_deadline_does_not_stage_world_only_bridge_fact() -> None:
     bridge = CanonicalRouteEvent(
         id="world_only_resolution_bridge",
         scene_id="3C",
-        activation=ActivationRule(all_facts_true=("rebecca_observing_infiltrators",)),
+        activation=ActivationRule(all_facts_true=("executive_observing_infiltrators",)),
         operations=(RouteOperation(op="assert", fact_id="resolution_complete", value=True),),
     )
     routes = package.storylet_routes.model_copy(update={"bridge_events": (bridge,)})
@@ -71,5 +71,5 @@ def test_resolution_deadline_does_not_stage_world_only_bridge_fact() -> None:
 
     assert state.current_scene_id == "3C"
     assert state.staged_handoff_fact_ids == ()
-    assert not _is_true(state, "rebecca_observing_infiltrators")
+    assert not _is_true(state, "executive_observing_infiltrators")
     assert state.last_turn_delivery.handoff_staged is False

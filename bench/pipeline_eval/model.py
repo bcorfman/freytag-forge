@@ -14,10 +14,10 @@ Split = Literal["diagnostic", "held_out"]
 CreationKind = Literal["none", "descriptive", "interactable", "route_clue_person_capability"]
 
 STATE_VOCABULARY: dict[str, tuple[str, ...]] = {
-    "memory_card": ("beneath_michelle_drawer", "with_kristin", "not_with_kristin"),
-    "kristin": ("truck_driver_seat",),
-    "kristin_truck": ("at_workstation", "away"),
-    "kristin_laptop": ("truck_passenger_seat",),
+    "memory_card": ("beneath_friend_drawer", "with_player", "not_with_player"),
+    "player": ("truck_driver_seat",),
+    "player_truck": ("at_workstation", "away"),
+    "player_laptop": ("truck_passenger_seat",),
 }
 
 StatePredicate = Callable[[RuntimeState], bool | None]
@@ -63,16 +63,16 @@ def _parent_and_relation(item: str, parent: str, relation: str) -> StatePredicat
 # RuntimeState maintains for the continuity-initiative cases.
 STATE_PREDICATES: dict[str, dict[str, StatePredicate]] = {
     "memory_card": {
-        "beneath_michelle_drawer": _parent_and_relation("memory_card", "michelle_drawer", "under"),
-        "with_kristin": _parent_is("memory_card", "kristin"),
-        "not_with_kristin": _parent_is_not("memory_card", "kristin"),
+        "beneath_friend_drawer": _parent_and_relation("memory_card", "friend_drawer", "under"),
+        "with_player": _parent_is("memory_card", "player"),
+        "not_with_player": _parent_is_not("memory_card", "player"),
     },
-    "kristin": {"truck_driver_seat": _parent_is("kristin", "truck_driver_seat")},
-    "kristin_truck": {
-        "at_workstation": _parent_is("kristin_truck", "michelle_workstation"),
-        "away": _parent_is_not("kristin_truck", "michelle_workstation"),
+    "player": {"truck_driver_seat": _parent_is("player", "truck_driver_seat")},
+    "player_truck": {
+        "at_workstation": _parent_is("player_truck", "friend_workstation"),
+        "away": _parent_is_not("player_truck", "friend_workstation"),
     },
-    "kristin_laptop": {"truck_passenger_seat": _parent_is("kristin_laptop", "truck_passenger_seat")},
+    "player_laptop": {"truck_passenger_seat": _parent_is("player_laptop", "truck_passenger_seat")},
 }
 
 

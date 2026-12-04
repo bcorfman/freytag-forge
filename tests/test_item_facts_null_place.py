@@ -24,7 +24,7 @@ def _office_reveal_provider():
     )
     provider.state.facts.assert_fact(Fact(predicate="human_security_control", subject="story", value="true"))
     provider.prepare_turn("Lead Michelle into the executive office.")
-    provider.state.facts.assert_fact(Fact(predicate="rebecca_office_reached", subject="story", value="true"))
+    provider.state.facts.assert_fact(Fact(predicate="executive_office_reached", subject="story", value="true"))
     apply_world_effects(PACKAGE, provider.state.facts)
     return provider
 

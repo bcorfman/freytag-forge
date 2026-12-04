@@ -29,7 +29,7 @@ def _prompt(variation_path: Path) -> tuple[str, str]:
     package, state = package_and_state(variation, "3C")
     for fact_id in (
         "truth_no_longer_containable",
-        "rebecca_captured",
+        "executive_captured",
         "evacuation_route_open",
         "los_angeles_facility_lost",
     ):

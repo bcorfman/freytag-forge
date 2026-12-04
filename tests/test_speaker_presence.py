@@ -60,21 +60,21 @@ def test_inherited_skip_is_not_transitive() -> None:
 
 
 EXPECTED_PRESENCE = {
-    "1A": {"kristin": True, "michelle": False, "patrol_officer": False, "walt_pruitt": False},
-    "1B": {"kristin": True, "brandon": True, "michelle": False},
-    "1C": {"kristin": True, "brandon": True, "michelle": False},
-    "2A": {"kristin": True, "brandon": True, "shift_supervisor": True},
-    "2B": {"kristin": True, "brandon": True, "michelle": False, "shift_supervisor": False},
-    "2C": {"kristin": True, "brandon": True, "michelle": True, "rebecca": False},
+    "1A": {"player": True, "friend": False, "patrol_officer": False, "neighbor": False},
+    "1B": {"player": True, "theorist": True, "friend": False},
+    "1C": {"player": True, "theorist": True, "friend": False},
+    "2A": {"player": True, "theorist": True, "shift_supervisor": True},
+    "2B": {"player": True, "theorist": True, "friend": False, "shift_supervisor": False},
+    "2C": {"player": True, "theorist": True, "friend": True, "executive": False},
     "3A": {
-        "kristin": True,
-        "michelle": True,
-        "brandon": True,
+        "player": True,
+        "friend": True,
+        "theorist": True,
         "senior_official": False,
-        "rebecca": False,
+        "executive": False,
     },
-    "3B": {"kristin": True, "michelle": True, "brandon": True, "rebecca": False, "charles": False},
-    "3C": {"kristin": True, "michelle": True, "rebecca": True, "brandon": False},
+    "3B": {"player": True, "friend": True, "theorist": True, "executive": False, "antagonist": False},
+    "3C": {"player": True, "friend": True, "executive": True, "theorist": False},
 }
 
 
@@ -102,7 +102,7 @@ def test_1a_speaker_context_excludes_michelle(monkeypatch: pytest.MonkeyPatch) -
     state.current_scene_id = "1A"
     provider = build_capture_provider(state)
 
-    assert "michelle" not in provider._speaker_contexts("inspect the drawer")
+    assert "friend" not in provider._speaker_contexts("inspect the drawer")
 
 
 def _patrol_in_house_state() -> RuntimeState:
@@ -129,11 +129,11 @@ def test_1a_officer_placed_elsewhere_is_not_present(monkeypatch: pytest.MonkeyPa
     monkeypatch.delenv("CLOUDFLARE_WORKER_TOKEN", raising=False)
     state = _patrol_in_house_state()
     world = world_for(PACKAGE, state.facts)
-    assert world.area("kristin") == "kitchen"
+    assert world.area("player") == "kitchen"
     assert world.move("patrol_officer", "outside_house").ok
     provider = build_capture_provider(state)
 
-    assert world_for(PACKAGE, state.facts).together("kristin", "patrol_officer") is False
+    assert world_for(PACKAGE, state.facts).together("player", "patrol_officer") is False
     assert provider._is_present("patrol_officer") is False
 
 
@@ -143,5 +143,5 @@ def test_1a_unplaced_michelle_is_absent(monkeypatch: pytest.MonkeyPatch) -> None
     state = RuntimeState.bootstrap(PACKAGE)
     provider = build_capture_provider(state)
 
-    assert world_for(PACKAGE, state.facts).parent("michelle") is None
-    assert provider._is_present("michelle") is False
+    assert world_for(PACKAGE, state.facts).parent("friend") is None
+    assert provider._is_present("friend") is False

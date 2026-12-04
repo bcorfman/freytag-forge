@@ -82,7 +82,7 @@ def test_three_new_optional_storylets_share_their_beats_earliest_turn():
         for storylet_id in ("SL-1B-F", "SL-1B-G", "SL-1B-H")
     }
     assert conditions["SL-1B-F"] == set()
-    assert conditions["SL-1B-G"] == {("brandon_identified", False)}
+    assert conditions["SL-1B-G"] == {("theorist_identified", False)}
     assert conditions["SL-1B-H"] == {("missing_may_be_alive", True)}
 
 
@@ -122,7 +122,7 @@ def test_the_stranger_mouthing_the_broadcast_is_only_noticed_before_he_is_identi
     state, engine = _engine()
     handoff = _handoff(engine, state, "Watch the stranger.")
     assert handoff is not None and handoff.candidate.id == "k_sl_1b_g_r1"
-    state, engine = _engine(true_facts=("brandon_identified",))
+    state, engine = _engine(true_facts=("theorist_identified",))
     handoff = _handoff(engine, state, "Watch the stranger.")
     assert handoff is None or handoff.candidate.id != "k_sl_1b_g_r1"
 

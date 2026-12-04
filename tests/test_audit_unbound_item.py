@@ -11,21 +11,21 @@ from tests.story_source.helpers import DELETE, copy_fixture, load_compiled_copy,
 # move on detention_uprising_started; the rest may be real missing effects or benign.
 KNOWN_UNBOUND = frozenset(
     {
-        ("k_sl_1a_a_r1", "michelle_phone"),
+        ("k_sl_1a_a_r1", "friend_phone"),
         ("k_sl_1a_a_r1", "workstation_chair"),
         ("k_sl_1a_c_r1", "lake_photograph"),
-        ("k_sl_1a_g_r1", "michelle_reading_glasses"),
-        ("k_sl_1a_g_r1", "michelle_tea_mug"),
+        ("k_sl_1a_g_r1", "friend_reading_glasses"),
+        ("k_sl_1a_g_r1", "friend_tea_mug"),
         ("k_sl_1a_g_r1", "manuscript_pages"),
         ("k_sl_1c_c_secure_route", "transit_card"),
         ("k_sl_3c_a_r1", "portable_archive"),
         ("k_sl_3c_a_r2", "portable_archive"),
         # Passing mentions appeared when "truck" and "laptop" became short names.
-        ("k_sl_1a_b_r0", "kristin_laptop"),
-        ("k_sl_1a_b_r0", "kristin_truck"),
-        ("k_sl_1a_b_r0w", "kristin_laptop"),
-        ("k_sl_1a_b_r0w", "kristin_truck"),
-        ("k_sl_1a_h_r1", "kristin_truck"),
+        ("k_sl_1a_b_r0", "player_laptop"),
+        ("k_sl_1a_b_r0", "player_truck"),
+        ("k_sl_1a_b_r0w", "player_laptop"),
+        ("k_sl_1a_b_r0w", "player_truck"),
+        ("k_sl_1a_h_r1", "player_truck"),
     }
 )
 SCENE_ITEM_OVERRIDES: dict[Path, list[str]] = {}
@@ -50,8 +50,8 @@ def _package(
         "schema: 1\ncatalog: compiled\nscenes:\n  1A: compiled\n  2C: compiled\n", encoding="utf-8"
     )
     entry = (knowledge or [_entry()])[0]
-    patch_source(root, "source/catalog.yaml", "characters.kristin.name", "Ada")
-    patch_source(root, "source/catalog.yaml", "characters.kristin.aliases", ["Ada"])
+    patch_source(root, "source/catalog.yaml", "characters.player.name", "Ada")
+    patch_source(root, "source/catalog.yaml", "characters.player.aliases", ["Ada"])
     patch_source(root, "source/catalog.yaml", "items.memory_card.name", "brass lantern")
     patch_source(root, "source/catalog.yaml", "items.memory_card.aliases", [])
     patch_source(root, "source/catalog.yaml", "items.memory_card.fixed", (items or [{}])[0].get("fixed", False))
@@ -76,7 +76,7 @@ def _package(
         "source/scenes/1A.yaml",
         "reveals[find_card].variants.quiet.commits",
         {
-            "michelle_abduction_suspicion": True,
+            "friend_abduction_suspicion": True,
             **{effect["fact_id"]: True for effect in entry.get("establishes", [])},
         },
     )
@@ -105,7 +105,7 @@ def _package(
                 f"facts.{fact_id}",
                 {
                     "purpose": f"The fact {fact_id} is true.",
-                    "on_assert": [{**effect, "parent": "kristin"} for effect in effects],
+                    "on_assert": [{**effect, "parent": "player"} for effect in effects],
                 },
             )
     load_compiled_copy(root)

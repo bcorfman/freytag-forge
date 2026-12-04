@@ -51,7 +51,7 @@ def test_new_beat_writes_unguarded_default_say(tmp_path: Path, monkeypatch) -> N
     assert beats[-1] == {
         "id": "new_pacing_event",
         "at_turn": 0,
-        "sets": {"michelle_abduction_suspicion": False},
+        "sets": {"friend_abduction_suspicion": False},
         "say": "A new pacing line.",
     }
     assert_fmt_clean(root, monkeypatch)
@@ -67,7 +67,7 @@ def test_new_beat_at_turn_inserts_in_the_middle(tmp_path: Path, monkeypatch) -> 
     ids = [beat["id"] for beat in beats]
     assert ids.index("inserted_middle") + 1 == ids.index("patrol_leaves_1a")
     assert beats[ids.index("inserted_middle")]["at_turn"] == 9
-    assert ids[ids.index("inserted_middle") - 1] == "reyes_rams_drawer_1a"
+    assert ids[ids.index("inserted_middle") - 1] == "officer_rams_drawer_1a"
     assert_fmt_clean(root, monkeypatch)
 
 
@@ -92,7 +92,7 @@ def test_new_beat_at_turn_goes_after_equal_turns(tmp_path: Path, monkeypatch) ->
     beats = load_document(root / "scenes" / "1A.yaml")["beats"]
     ids = [beat["id"] for beat in beats]
     assert ids[ids.index("inserted_tie") - 1] == "officer_presses_1a"
-    assert ids[ids.index("inserted_tie") + 1] == "reyes_rams_drawer_1a"
+    assert ids[ids.index("inserted_tie") + 1] == "officer_rams_drawer_1a"
     assert_fmt_clean(root, monkeypatch)
 
 

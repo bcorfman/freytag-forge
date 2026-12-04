@@ -85,24 +85,24 @@ def test_synthetic_other_focus_and_scene_without_under_placements_never_get_line
 
 
 def test_continuity_drawer_underside_is_derived_from_current_world() -> None:
-    state, provider = _provider(PACKAGE, "michelle_drawer")
+    state, provider = _provider(PACKAGE, "friend_drawer")
     world = world_for(state.package, state.facts)
     line = UNDERSIDE_LINE.format(name="drawer")
 
     assert line not in _prompt(provider)
     assert world.reveal("memory_card").ok
-    assert world.move("memory_card", "kristin").ok
+    assert world.move("memory_card", "player").ok
     assert _prompt(provider).count(line) == 1
-    assert world.move("memory_card", "michelle_drawer", under=True).ok
+    assert world.move("memory_card", "friend_drawer", under=True).ok
     assert line not in _prompt(provider)
 
 
-@pytest.mark.parametrize("focus", ("michelle_workstation", "kristin_truck"))
+@pytest.mark.parametrize("focus", ("friend_workstation", "player_truck"))
 def test_continuity_unrelated_focus_never_gets_drawer_underside_line(focus: str) -> None:
     state, provider = _provider(PACKAGE, focus)
     world = world_for(state.package, state.facts)
     assert world.reveal("memory_card").ok
-    assert world.move("memory_card", "kristin").ok
+    assert world.move("memory_card", "player").ok
 
     assert UNDERSIDE_LINE.format(name="drawer") not in _prompt(provider)
 
@@ -155,7 +155,7 @@ def test_real_recovered_drawer_prompt_has_underside_line_and_no_recovery_cue() -
         seed_from_package=True,
         held_by=True,
     )
-    provider.observation_request = ObservationRequest("Feel under the drawer.", "look", "michelle_drawer")
+    provider.observation_request = ObservationRequest("Feel under the drawer.", "look", "friend_drawer")
 
     context = provider.assemble_turn_prompt("Feel under the drawer.")["context"]
     prompt = provider._section_user_prompt(context)

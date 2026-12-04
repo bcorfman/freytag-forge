@@ -116,7 +116,7 @@ def _seed_bench_card_read(monkeypatch) -> None:
 
     def package_and_state_with_warning(variation, scene_id=None):
         package, state = original_package_and_state(variation, scene_id)
-        state.facts.assert_fact(Fact(predicate="michelle_warning_known", subject="story", value="true"))
+        state.facts.assert_fact(Fact(predicate="friend_warning_known", subject="story", value="true"))
         return package, state
 
     monkeypatch.setattr(core, "package_and_state", package_and_state_with_warning)
@@ -634,8 +634,8 @@ def test_before_state_seating_records_post_step_place(monkeypatch) -> None:
     def package_and_state_with_laptop(variation, scene_id=None):
         package, state = original_package_and_state(variation, scene_id)
         world = world_for(package, state.facts)
-        assert world.move("kristin", "kitchen").ok
-        assert world.move("kristin_laptop", "kitchen").ok
+        assert world.move("player", "kitchen").ok
+        assert world.move("player_laptop", "kitchen").ok
         return package, state
 
     class RecordingItemFactsProvider(ItemFactsProvider):
@@ -701,7 +701,7 @@ def test_before_state_scene_leaving_turn_records_pre_turn_place(monkeypatch) -> 
     def package_and_state_with_player(variation, scene_id=None):
         package, state = original_package_and_state(variation, scene_id)
         world = world_for(package, state.facts)
-        assert world.move("kristin", "kitchen").ok
+        assert world.move("player", "kitchen").ok
         return package, state
 
     def provider_for_with_item_facts(state, _variation):
@@ -722,7 +722,7 @@ def test_before_state_scene_leaving_turn_records_pre_turn_place(monkeypatch) -> 
     def turn_and_leave(engine, player_input):
         proposal = original_turn(engine, player_input)
         engine.state.current_scene_id = "1B"
-        assert world_for(engine.state.package, engine.state.facts).move("kristin", "los_angeles_park").ok
+        assert world_for(engine.state.package, engine.state.facts).move("player", "los_angeles_park").ok
         return proposal
 
     monkeypatch.setattr(core, "package_and_state", package_and_state_with_player)
@@ -753,8 +753,8 @@ def test_bench_turn_stands_before_leaving_and_skips_seating(monkeypatch) -> None
     def package_and_state_with_seated_player(variation, scene_id=None):
         package, state = original_package_and_state(variation, scene_id)
         world = world_for(package, state.facts)
-        assert world.move("kristin", "kitchen").ok
-        assert world.move("kristin", "workstation_chair").ok
+        assert world.move("player", "kitchen").ok
+        assert world.move("player", "workstation_chair").ok
         return package, state
 
     class RecordingItemFactsProvider(ItemFactsProvider):
@@ -1697,7 +1697,7 @@ def test_a_beat_may_be_named_by_id_ordinal_or_anchor() -> None:
 
     assert resolve_beat(package, "1A", "1A.2").id == "1A.2"
     assert resolve_beat(package, "1A", "2").id == "1A.2"
-    assert resolve_beat(package, "1A", "scene-1a2--michelles-last-investigation").id == "1A.2"
+    assert resolve_beat(package, "1A", "scene-1a2--friends-last-investigation").id == "1A.2"
 
 
 def test_an_unknown_beat_names_the_beats_the_scene_actually_has() -> None:
@@ -1768,8 +1768,8 @@ def test_one_storylet_can_be_read_in_isolation(monkeypatch) -> None:
     def package_and_state_with_laptop(variation, scene_id=None):
         package, state = original_package_and_state(variation, scene_id)
         world = world_for(package, state.facts)
-        assert world.move("kristin_laptop", "truck_passenger_seat").ok
-        assert world.move("kristin", "truck_driver_seat").ok
+        assert world.move("player_laptop", "truck_passenger_seat").ok
+        assert world.move("player", "truck_driver_seat").ok
         return package, state
 
     monkeypatch.setattr(core, "package_and_state", package_and_state_with_laptop)

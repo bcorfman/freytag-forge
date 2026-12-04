@@ -79,7 +79,7 @@ def test_the_kitchen_storylet_has_two_separate_reveals():
     assert walls.source.realization_id == "SL-1A-L-R1"
     assert {operation.fact_id for operation in workstation.establishes} == {
         "kitchen_last_hour_read",
-        "michelle_abduction_suspicion",
+        "friend_abduction_suspicion",
     }
     assert {operation.fact_id for operation in walls.establishes} == {
         "lemon_cake_calendar_read",
@@ -216,6 +216,6 @@ def test_talking_to_the_neighbor_earns_his_account_exactly():
 
 def test_the_narrator_is_told_who_the_neighbor_and_the_calendar_are():
     scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "1A")
-    walt = scene.metadata.character_placements["walt_pruitt"].text
+    walt = scene.metadata.character_placements["neighbor"].text
     assert "neighbor" in walt and "fence" in walt
     assert "paper calendar" in scene.metadata.item_placements["kitchen_calendar"].text
