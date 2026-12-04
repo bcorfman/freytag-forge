@@ -24,14 +24,14 @@ def test_scene_1b_places_the_drop_and_truck() -> None:
     state = _scene_1b_state()
     world = world_for(PACKAGE, state.facts)
 
-    for item_id in ("transit_card", "number_sequence", "friend_photograph"):
+    for item_id in ("route_clue", "coded_clue", "friend_photograph"):
         assert world.parent(item_id) == "park_bench"
         assert world.relation(item_id) == "under"
         assert world.is_hidden(item_id)
 
     state.facts.assert_fact(Fact(predicate="bench_clues_recovered", subject="story", value="true"))
     apply_world_effects(PACKAGE, state.facts)
-    for item_id in ("transit_card", "number_sequence", "friend_photograph"):
+    for item_id in ("route_clue", "coded_clue", "friend_photograph"):
         assert world.parent(item_id) == "player"
         assert not world.is_hidden(item_id)
 

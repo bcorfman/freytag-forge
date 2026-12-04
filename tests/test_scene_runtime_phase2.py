@@ -100,7 +100,7 @@ def test_invalid_transition_or_event_is_atomic() -> None:
     original = set(state.facts.asserted)
     proposal = ResolvedTurnProposal(
         segments=(NarrationSegment(kind="narration", text="This cannot commit."),),
-        operations=(FactOperation(operation="assert", fact=Fact(predicate="noticed", subject="memory_card")),),
+        operations=(FactOperation(operation="assert", fact=Fact(predicate="noticed", subject="key_evidence")),),
         transition=SceneTransitionProposal(transition_id="t_1b_1c"),
     )
 
@@ -117,13 +117,13 @@ def test_warning_persists_and_return_restores_exact_snapshot(tmp_path) -> None:
     warning = GameBreakWarning(
         warning_id="destroyed_dependency",
         reason="The remaining route may be unsatisfiable.",
-        affected_ids=("memory_card",),
+        affected_ids=("key_evidence",),
         snapshot_id="snapshot_before_card",
     )
     state.apply_proposal(
         ResolvedTurnProposal(
             segments=(NarrationSegment(kind="narration", text="The card is ruined."),),
-            operations=(FactOperation(operation="assert", fact=Fact(predicate="destroyed", subject="memory_card")),),
+            operations=(FactOperation(operation="assert", fact=Fact(predicate="destroyed", subject="key_evidence")),),
             game_break=warning,
         )
     )
@@ -199,7 +199,7 @@ def test_successful_proposal_commits_events_and_transition() -> None:
             events=(
                 {
                     "event_id": "SL-1A-A",
-                    "operations": [{"operation": "assert", "fact": {"predicate": "seen", "subject": "memory_card"}}],
+                    "operations": [{"operation": "assert", "fact": {"predicate": "seen", "subject": "key_evidence"}}],
                 },
             ),
             transition=SceneTransitionProposal(transition_id="t_1a_1b"),
@@ -209,7 +209,7 @@ def test_successful_proposal_commits_events_and_transition() -> None:
     assert state.current_scene_id == "1B"
     assert state.phase == "rising_action"
     assert Fact(predicate="noticed", subject="friend_phone") in state.facts.asserted
-    assert Fact(predicate="seen", subject="memory_card") in state.facts.asserted
+    assert Fact(predicate="seen", subject="key_evidence") in state.facts.asserted
     assert state.fired_event_ids == {"SL-1A-A"}
 
 
@@ -271,7 +271,7 @@ def test_internal_validator_checks_event_ownership_and_transition_triggers() -> 
 def test_internal_dependency_analysis_honors_declared_fallbacks() -> None:
     validator = ProgressionValidator(PACKAGE)
     facts = RuntimeState.bootstrap(PACKAGE).facts.clone()
-    facts.assert_fact(Fact(predicate="incapacitated", subject="memory_card"))
+    facts.assert_fact(Fact(predicate="incapacitated", subject="key_evidence"))
     assert validator.unsatisfied_dependencies("1A", facts) == ()
     facts.assert_fact(Fact(predicate="destroyed", subject="theorist"))
     assert "theorist" in validator.unsatisfied_dependencies("1A", facts)
@@ -283,12 +283,12 @@ def test_dependency_unavailable_by_axis_pole() -> None:
     world = world_for(PACKAGE, state.facts)
     validator = ProgressionValidator(PACKAGE)
 
-    assert "transit_card" not in validator.unsatisfied_dependencies("1B", state.facts)
-    world.set_axis("transit_card", "destroyed")
-    assert "transit_card" in validator.unsatisfied_dependencies("1B", state.facts)
+    assert "route_clue" not in validator.unsatisfied_dependencies("1B", state.facts)
+    world.set_axis("route_clue", "destroyed")
+    assert "route_clue" in validator.unsatisfied_dependencies("1B", state.facts)
 
-    world.set_axis("transit_card", "intact")
-    assert "transit_card" not in validator.unsatisfied_dependencies("1B", state.facts)
+    world.set_axis("route_clue", "intact")
+    assert "route_clue" not in validator.unsatisfied_dependencies("1B", state.facts)
 
 
 def test_npc_dependency_unavailable_by_axis_pole() -> None:
@@ -305,12 +305,12 @@ def test_npc_dependency_unavailable_by_axis_pole() -> None:
 
 
 def test_dependency_axis_pole_honours_fallback() -> None:
-    item = next(item for item in PACKAGE.world.items if item.id == "memory_card")
+    item = next(item for item in PACKAGE.world.items if item.id == "key_evidence")
     world_source = PACKAGE.world.model_copy(
         update={
             "items": tuple(
                 item.model_copy(update={"axes": [{"intact": [], "destroyed": []}], "unavailable": "destroyed"})
-                if current.id == "memory_card"
+                if current.id == "key_evidence"
                 else current
                 for current in PACKAGE.world.items
             )
@@ -318,17 +318,17 @@ def test_dependency_axis_pole_honours_fallback() -> None:
     )
     package = PACKAGE.model_copy(update={"world": world_source})
     state = RuntimeState.bootstrap(package)
-    world_for(package, state.facts).set_axis("memory_card", "destroyed")
+    world_for(package, state.facts).set_axis("key_evidence", "destroyed")
 
-    assert "memory_card" in unavailable_entity_ids(package, state.facts)
-    assert "memory_card" not in ProgressionValidator(package).unsatisfied_dependencies("1A", state.facts)
+    assert "key_evidence" in unavailable_entity_ids(package, state.facts)
+    assert "key_evidence" not in ProgressionValidator(package).unsatisfied_dependencies("1A", state.facts)
 
 
 def test_internal_validator_accepts_a_satisfied_transition_and_false_predicates() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     state.facts.assert_fact(Fact(predicate="friend_lead_actionable", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="patrol_return_pressure", subject="story", value="true"))
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     validator = ProgressionValidator(PACKAGE)
     proposal = ResolvedTurnProposal(
         segments=(NarrationSegment(kind="narration", text="The route out is ready."),),

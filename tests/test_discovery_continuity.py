@@ -39,7 +39,7 @@ def _state_1a(*, card_recovered: bool) -> RuntimeState:
     state = RuntimeState.bootstrap(PACKAGE)
     state.turn_index = 3
     if card_recovered:
-        state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+        state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     return state
 
 
@@ -118,7 +118,7 @@ def _true_facts(state: RuntimeState) -> set[str]:
 
 
 def _card_parent(state: RuntimeState) -> str:
-    return world_for(PACKAGE, state.facts).parent("memory_card")
+    return world_for(PACKAGE, state.facts).parent("key_evidence")
 
 
 def _play(state: RuntimeState, commands: list[tuple[str, str | None]]) -> RuntimeEngine:
@@ -137,7 +137,7 @@ def test_direct_search_commits_recovery_and_custody_together() -> None:
 
     _play(state, [("Search beneath the drawer.", "k_sl_1a_b_r0"), ("Examine the drawer.", None)])
 
-    assert "memory_card_recovered" in _true_facts(state)
+    assert "key_evidence_recovered" in _true_facts(state)
     assert _card_parent(state) == "player"
     assert "thin gap" not in (_staged_cue_text(state) or "")
     assert "SL-1A-E" not in state.active_event_ids
@@ -155,7 +155,7 @@ def test_gap_then_acquire_does_not_redeliver_either_discovery() -> None:
         ],
     )
 
-    assert "memory_card_recovered" in _true_facts(state)
+    assert "key_evidence_recovered" in _true_facts(state)
     assert "thin gap" not in (_staged_cue_text(state) or "")
     assert "SL-1A-F" not in state.active_event_ids
 
@@ -172,7 +172,7 @@ def test_recovery_and_custody_survive_a_snapshot_round_trip() -> None:
     engine = RuntimeEngine(restored, _reveal_provider("k_sl_1a_b_r1"))
     engine.turn("Read Michelle's memory card.")
 
-    assert "memory_card_recovered" in _true_facts(restored)
+    assert "key_evidence_recovered" in _true_facts(restored)
     assert "continuity_initiative_known" in _true_facts(restored)
     assert _card_parent(restored) == "player"
 
@@ -181,16 +181,16 @@ def test_putting_the_card_down_and_picking_it_up_changes_custody_only() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     _play(state, [("Search beneath the drawer.", "k_sl_1a_b_r0")])
 
-    world_for(PACKAGE, state.facts).place("memory_card", "friend_home")
+    world_for(PACKAGE, state.facts).place("key_evidence", "friend_home")
     assert _card_parent(state) == "friend_home"
-    assert "memory_card_recovered" in _true_facts(state)
+    assert "key_evidence_recovered" in _true_facts(state)
     RuntimeEngine(state, _reveal_provider(None)).turn("Look around.")
     assert "thin gap" not in (_staged_cue_text(state) or "")
 
-    world_for(PACKAGE, state.facts).place("memory_card", "player")
+    world_for(PACKAGE, state.facts).place("key_evidence", "player")
     RuntimeEngine(state, _reveal_provider(None)).turn("Look around.")
     assert _card_parent(state) == "player"
-    assert "memory_card_recovered" in _true_facts(state)
+    assert "key_evidence_recovered" in _true_facts(state)
     assert "thin gap" not in (_staged_cue_text(state) or "")
 
 
@@ -206,7 +206,7 @@ def test_rejected_acquisition_leaves_facts_custody_and_cue_state_untouched() -> 
     assert engine.last_attempt.outcome == "rejected"
     assert _canonical_snapshot(state) == before
     assert state.staged_cue_fact_id == cue_before
-    assert "memory_card_recovered" not in _true_facts(state)
+    assert "key_evidence_recovered" not in _true_facts(state)
     assert _card_parent(state) != "player"
 
 
@@ -221,7 +221,7 @@ def test_acquire_then_recording_then_remaining_files_keeps_each_lead_distinct() 
         ],
     )
     facts = _true_facts(state)
-    assert {"memory_card_recovered", "friend_warning_known"} <= facts
+    assert {"key_evidence_recovered", "friend_warning_known"} <= facts
     assert "friend_lead_actionable" not in facts
     assert "SL-1A-B" in state.fired_event_ids
 
@@ -286,7 +286,7 @@ def test_live_provider_commits_the_card_for_a_command_that_reaches_it(monkeypatc
     state, engine = _live_provider_turn("Search beneath the drawer.")
 
     assert engine.last_attempt.outcome == "committed"
-    assert "memory_card_recovered" in _true_facts(state)
+    assert "key_evidence_recovered" in _true_facts(state)
     assert _card_parent(state) == "player"
 
 
@@ -300,7 +300,7 @@ def test_live_provider_does_not_commit_the_card_for_a_command_that_misses_it(mon
     state, engine = _live_provider_turn(command)
 
     assert engine.last_attempt.outcome == "rejected"
-    assert "memory_card_recovered" not in _true_facts(state)
+    assert "key_evidence_recovered" not in _true_facts(state)
     assert _card_parent(state) != "player"
 
 

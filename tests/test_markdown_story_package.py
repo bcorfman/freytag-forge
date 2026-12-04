@@ -90,7 +90,7 @@ def test_scene_3a_applies_detention_group_and_codes_placements() -> None:
     assert apply_scene_placements(package, state.facts, "3A") == ()
 
     world = world_for(package, state.facts)
-    for entity_id in ("player", "theorist", "friend", "captives", "stolen_radio", "gate_status_panel"):
+    for entity_id in ("player", "theorist", "friend", "captives", "secret_channel", "gate_status_panel"):
         assert world.parent(entity_id) == "detention_level"
     assert world.parent("senior_official") == "captives"
     assert world.members("captives") == ("senior_official",)
@@ -144,12 +144,12 @@ def test_scene_3c_places_broadcast_chamber_and_moves_archive_to_kristin() -> Non
     assert world.parent("friend") == "broadcast_chamber"
     assert world.parent("executive") == "executive_office"
     assert world.parent("theorist") == "broadcast_relay"
-    assert world.parent("portable_archive") == "executive"
+    assert world.parent("evidence_backup") == "executive"
     assert set(world.companions("player")) == {"friend"}
 
-    state.facts.assert_fact(Fact(predicate="portable_archive_secured", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="evidence_backup_secured", subject="story", value="true"))
     assert apply_world_effects(package, state.facts) == ()
-    assert world_for(package, state.facts).parent("portable_archive") == "player"
+    assert world_for(package, state.facts).parent("evidence_backup") == "player"
 
 
 def test_scene_3c_places_captives_in_maintenance_network() -> None:
@@ -299,7 +299,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
     assert all(storylet.source_links and storylet.sections["Protected boundary"] for storylet in package.storylets)
     assert package.knowledge.schema_version == "2.0"
     assert package.scenes[0].metadata.item_placements == {
-        "memory_card": ItemPlacement(parent="friend_drawer", under=True),
+        "key_evidence": ItemPlacement(parent="friend_drawer", under=True),
         "friend_phone": ItemPlacement(parent="kitchen", text="on the kitchen floor"),
         "player_laptop": ItemPlacement(parent="truck_center_console", text="on the center console of Kristin's truck"),
         "truck_center_console": ItemPlacement(parent="player_truck"),
@@ -408,9 +408,9 @@ def test_loader_rejects_invalid_realization_source_beats(tmp_path: Path, mutate:
 
 def test_loader_rejects_item_placement_for_an_item_not_in_the_scene(tmp_path: Path) -> None:
     package = copied_package(tmp_path)
-    patch_source(package, "scenes/1A.yaml", "placements.stolen_radio", {"parent": "kitchen", "text": "on the table"})
+    patch_source(package, "scenes/1A.yaml", "placements.secret_channel", {"parent": "kitchen", "text": "on the table"})
 
-    with pytest.raises(StoryPackageError, match="scene 1A.*stolen_radio"):
+    with pytest.raises(StoryPackageError, match="scene 1A.*secret_channel"):
         load_story_package(package)
 
 
@@ -446,14 +446,14 @@ def test_guarded_item_placement_loads_with_text_and_guard_fact(tmp_path: Path) -
 
 
 def test_item_placement_accepts_true_guard_and_rejects_two_guards() -> None:
-    placement = ItemPlacement(placement="under the drawer", while_fact_true="memory_card_recovered")
+    placement = ItemPlacement(placement="under the drawer", while_fact_true="key_evidence_recovered")
 
-    assert placement.while_fact_true == "memory_card_recovered"
+    assert placement.while_fact_true == "key_evidence_recovered"
     with pytest.raises(ValidationError, match="at most one"):
         ItemPlacement(
             placement="under the drawer",
-            while_fact_false="memory_card_recovered",
-            while_fact_true="memory_card_recovered",
+            while_fact_false="key_evidence_recovered",
+            while_fact_true="key_evidence_recovered",
         )
 
 
@@ -800,7 +800,7 @@ def test_evidence_without_delivery_text_still_loads(tmp_path: Path) -> None:
 def test_scene_1a_recording_warning_handoff_matches_one_exact_action() -> None:
     package = load_story_package(PACKAGE)
     state = RuntimeState.bootstrap(package)
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
     projection = KnowledgeProjector().project(
         state,
@@ -831,7 +831,7 @@ def test_1a_deadline_fallback_names_the_drawer() -> None:
 def test_scene_1a_files_evidence_requires_reading_saved_files() -> None:
     package = load_story_package(PACKAGE)
     state = RuntimeState.bootstrap(package)
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
     kitchen_candidates = (
         KnowledgeProjector()
@@ -889,7 +889,7 @@ def test_scene_1a_recording_warning_handoff_rejects_unsafe_partial_actions(
 ) -> None:
     package = load_story_package(PACKAGE)
     state = RuntimeState.bootstrap(package)
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
     if expected_id is not None:
         assert world_for(package, state.facts).move("player", "truck_driver_seat").ok
@@ -1130,7 +1130,7 @@ def test_loader_rejects_unknown_trigger_predicate_and_fallback(tmp_path: Path) -
 
     root = copied_package(tmp_path / "fallback")
     source, scene = _source_document(root, "scenes/1A.yaml")
-    scene["placements"]["memory_card"]["parent"] = "missing_item"  # type: ignore[index]
+    scene["placements"]["key_evidence"]["parent"] = "missing_item"  # type: ignore[index]
     _write_source(source, scene)
     with pytest.raises(StoryPackageError, match="scene scope|does not resolve"):
         load_story_package(root)

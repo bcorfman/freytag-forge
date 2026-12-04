@@ -304,7 +304,7 @@ def test_scene_1a_shadow_timeline_is_fact_backed_and_causal() -> None:
     """Temporary deterministic E2E fixture retained through every redesign phase."""
 
     state = RuntimeState.bootstrap(PACKAGE)
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     projector = KnowledgeProjector(max_candidates=8)
 
     opening = projector.project(state, PLAYER_AUDIENCE, "Inspect Michelle's phone.")
@@ -584,7 +584,7 @@ def test_entity_references_use_whole_words_and_authored_aliases() -> None:
 
     world = PACKAGE.world
     assert "friend" in _input_referenced_entity_ids(world, "Call Shelly again.")
-    assert "memory_card" in _input_referenced_entity_ids(world, "Turn the memory card over in my hand.")
-    assert "memory_card" in _input_referenced_entity_ids(world, "Check Shelly's memory card.")
+    assert "key_evidence" in _input_referenced_entity_ids(world, "Turn the memory card over in my hand.")
+    assert "key_evidence" in _input_referenced_entity_ids(world, "Check Shelly's memory card.")
     assert "friend_home" not in _input_referenced_entity_ids(world, "Inspect Shelly's housework.")
     assert _input_referenced_entity_ids(world, "Inspect the blank wall.") == frozenset()

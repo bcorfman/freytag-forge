@@ -473,8 +473,8 @@ def test_the_new_reveals_are_quiet_short_and_exact():
                     "loop",
                 ],
             ),
-            ["stolen_radio"],
-            ("player", "stolen_radio", "friend"),
+            ["secret_channel"],
+            ("player", "secret_channel", "friend"),
             ("one word", "guards", "stops"),
         ),
         "k_sl_3a_h_r1": (
@@ -527,7 +527,7 @@ def test_the_probe_defects_are_cured_at_the_source():
     # Echo: what the narrator would write before the delivery lives in the thing's placement text, so the
     # delivery says only what is new (the 1C door and 2B badge technique).
     assert "same transfer date" in placements["wrist_tags"].text and "week" in placements["wrist_tags"].text
-    assert "repeat" in placements["stolen_radio"].text
+    assert "repeat" in placements["secret_channel"].text
     tags = entries["k_sl_3a_f_r1"]
     assert "week" not in tags.delivery_text.casefold()
     assert all("week" not in variant.text.casefold() for variant in tags.delivery_variants)
@@ -594,11 +594,11 @@ def test_the_radios_give_up_their_loop_after_arriving():
 def test_the_uprising_signal_puts_the_stolen_radio_in_kristins_hands():
     state, _ = _engine()
     before = world_for(PACKAGE, state.facts)
-    assert before.holder("stolen_radio") is None
+    assert before.holder("secret_channel") is None
     state.facts.assert_fact(Fact(predicate="detention_uprising_started", subject="story", value="true"))
     assert apply_world_effects(PACKAGE, state.facts) == ()
     after = world_for(PACKAGE, state.facts)
-    assert after.holder("stolen_radio") == "player"
+    assert after.holder("secret_channel") == "player"
 
 
 def test_michelles_proof_needs_the_medical_level_and_the_kitchen_calendar():

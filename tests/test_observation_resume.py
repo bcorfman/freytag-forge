@@ -101,7 +101,7 @@ def _break_with_preview(
 ) -> tuple[RuntimeState, _ScriptedProvider, WorldCapture, list[tuple[object, object]]]:
     if post_commit:
         state = _state_1b()
-        request = ObservationRequest("Inspect the transit token.", "look", "transit_card")
+        request = ObservationRequest("Inspect the transit token.", "look", "route_clue")
         replies = [("The token is damaged.", {"Transit token": {"state": "destroyed"}})]
     else:
         state = _observing_state()
@@ -150,7 +150,7 @@ def test_game_break_json_resume_proceeds_once_or_returns_cleanly(
     expected_turn = before_turn + 1 if before_turn is not None and not post_commit else before_turn
     assert restored.turn_index == expected_turn
     if post_commit:
-        assert world_for(PACKAGE, restored.facts).axis_values("transit_card")["intact"] == "destroyed"
+        assert world_for(PACKAGE, restored.facts).axis_values("route_clue")["intact"] == "destroyed"
     else:
         assert world_for(PACKAGE, restored.facts).parent("player_laptop") == "truck_driver_seat"
     assert before_facts != restored.facts

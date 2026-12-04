@@ -61,7 +61,7 @@ def _generic_state(item: KnowledgeDefinition) -> RuntimeState:
 def _real_recovery_state(*, witnessed: bool) -> RuntimeState:
     state = RuntimeState.bootstrap(PACKAGE)
     state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="drawer_opened", subject="story", value="true"))
     if witnessed:
         state.facts.assert_fact(Fact(predicate="card_challenged", subject="story", value="true"))

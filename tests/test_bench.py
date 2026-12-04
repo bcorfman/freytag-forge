@@ -105,7 +105,7 @@ def _seed_bench_custody(monkeypatch) -> None:
 
     def package_and_state_with_custody(variation, scene_id=None):
         package, state = original_package_and_state(variation, scene_id)
-        state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+        state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
         return package, state
 
     monkeypatch.setattr(core, "package_and_state", package_and_state_with_custody)
@@ -846,7 +846,7 @@ def test_run_scene_records_selection_and_offered_candidates(monkeypatch) -> None
     }
 
     def provider_for_with_active_storylet(state, _variation):
-        state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+        state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
         state.active_event_ids.add("SL-1A-B")
         return provider
 

@@ -218,8 +218,8 @@ def test_match_things_keep_axis_line_for_referred_thing():
 def test_item_facts_view_uses_michelle_for_a_thing_she_holds():
     provider = _seeded_provider()
     world = provider._world()
-    assert world.reveal("memory_card").ok
-    assert world.move("memory_card", "friend").ok
+    assert world.reveal("key_evidence").ok
+    assert world.move("key_evidence", "friend").ok
 
     assert provider.facts_for_names(["Michelle's memory card"])["Michelle's memory card"]["place"] == "Michelle"
 
@@ -272,7 +272,7 @@ def test_authored_text_remains_for_thing_not_held_by_person():
 def test_revealed_hidden_thing_can_move_without_being_hidden_again():
     provider = _seeded_provider()
     world = world_for(PACKAGE, provider.state.facts)
-    assert world.reveal("memory_card").ok
+    assert world.reveal("key_evidence").ok
 
     facts, issues = provider.apply_item_facts(
         {"memory card": {"place": "workstation"}}, player_input="Put the memory card on the workstation."
@@ -280,7 +280,7 @@ def test_revealed_hidden_thing_can_move_without_being_hidden_again():
 
     assert not issues
     assert facts["Michelle's memory card"]["place"] == "workstation"
-    assert not world_for(PACKAGE, provider.state.facts).is_hidden("memory_card")
+    assert not world_for(PACKAGE, provider.state.facts).is_hidden("key_evidence")
 
 
 def test_unknown_item_names_share_one_match_call(monkeypatch):
@@ -1154,7 +1154,7 @@ def test_prepare_turn_gives_visible_contents_under_referred_park_bench(monkeypat
     provider.prepare_turn("Look under the park bench.")
 
     world = provider._world()
-    clue_ids = ("transit_card", "number_sequence", "friend_photograph")
+    clue_ids = ("route_clue", "coded_clue", "friend_photograph")
     assert all(world.is_hidden(clue_id) for clue_id in clue_ids)
     assert all(world.parent(clue_id) == "park_bench" for clue_id in clue_ids)
     names = provider._thing_names()
@@ -2497,15 +2497,15 @@ def test_package_seed_moves_3c_archive_to_kristin():
     state._assert_scene_entry_fact("3C")
     things, _ = package_seed(PACKAGE, state, "3C")
     assert things["Portable data case"] == {"place": "Rebecca", "condition": []}
-    state.facts.assert_fact(core.Fact(predicate="portable_archive_secured", subject="story", value="true"))
+    state.facts.assert_fact(core.Fact(predicate="evidence_backup_secured", subject="story", value="true"))
     things, _ = package_seed(PACKAGE, state, "3C")
     assert things["Portable data case"] == {"place": "Kristin", "condition": []}
 
 
 def test_package_seed_honors_true_guarded_placement():
     scene = next(item for item in PACKAGE.scenes if item.metadata.scene_id == "3C")
-    guarded = ItemPlacement(placement="with Rebecca in her hands", while_fact_true="portable_archive_secured")
-    metadata = scene.metadata.model_copy(update={"item_placements": {"portable_archive": guarded}})
+    guarded = ItemPlacement(placement="with Rebecca in her hands", while_fact_true="evidence_backup_secured")
+    metadata = scene.metadata.model_copy(update={"item_placements": {"evidence_backup": guarded}})
     package = PACKAGE.model_copy(
         update={
             "scenes": tuple(
@@ -2518,7 +2518,7 @@ def test_package_seed_honors_true_guarded_placement():
 
     things, _ = package_seed(package, state, "3C")
     assert "Portable data case" not in things
-    state.facts.assert_fact(core.Fact(predicate="portable_archive_secured", subject="story", value="true"))
+    state.facts.assert_fact(core.Fact(predicate="evidence_backup_secured", subject="story", value="true"))
     things, _ = package_seed(package, state, "3C")
     assert things["Portable data case"] == {"place": "with Rebecca in her hands", "condition": []}
 

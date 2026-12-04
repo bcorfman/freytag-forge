@@ -16,9 +16,9 @@ participants:
 - theorist
 - friend
 items:
-- memory_card
-- transit_card
-- number_sequence
+- key_evidence
+- route_clue
+- coded_clue
 - friend_photograph
 - park_bench
 - service_gate
@@ -124,14 +124,14 @@ facts:
   bench_clues_recovered:
     purpose: $player has recovered the three clues hidden under the park bench.
     on_assert:
-    - move: transit_card
+    - move: route_clue
       parent: player
       text: with $player
-    - reveal: transit_card
-    - move: number_sequence
+    - reveal: route_clue
+    - move: coded_clue
       parent: player
       text: with $player
-    - reveal: number_sequence
+    - reveal: coded_clue
     - move: friend_photograph
       parent: player
       text: with $player
@@ -220,10 +220,10 @@ placements:
     parent: los_angeles_park
   storm_drain:
     parent: los_angeles_park
-  transit_card:
+  route_clue:
     parent: park_bench
     under: true
-  number_sequence:
+  coded_clue:
     parent: park_bench
     under: true
   friend_photograph:
@@ -296,8 +296,8 @@ reveals:
       entities:
       - player
       - park_bench
-      - transit_card
-      - number_sequence
+      - route_clue
+      - coded_clue
       - friend_photograph
       reach:
       - park_bench
@@ -350,8 +350,8 @@ reveals:
       claim_id: k_sl_1b_a_r1
       says: $player matches the transit token and number sequence to a freight route leading out of the city.
       entities:
-      - transit_card
-      - number_sequence
+      - route_clue
+      - coded_clue
       reach: []
       relevance:
         entity_ids: []
@@ -805,7 +805,7 @@ bridge:
     entities:
     - player
     - theorist
-    - transit_card
+    - route_clue
     reach: []
     relevance:
       entity_ids: []
@@ -826,7 +826,7 @@ exit:
   when_all:
   - transport_route_departure_ready
   needs:
-  - item: transit_card
+  - item: route_clue
     relation: exists
   - item: theorist
     relation: exists

@@ -32,7 +32,7 @@ def copy_source(tmp_path: Path) -> Path:
             "scenes/1A.match.yaml",
         ),
         ("claim:k_sl_1a_a_r1.aliases[0]", "edited alias", "scenes/1A.match.yaml"),
-        ("entity:memory_card.name", "Edited card", "catalog.yaml"),
+        ("entity:key_evidence.name", "Edited card", "catalog.yaml"),
         ("beat:player_steadies_1a.say[0].text", "Edited beat", "scenes/1A.yaml"),
         ("bridge:bridge_1a_actionable_lead.when[0]", "continuity_initiative_known", "scenes/1A.yaml"),
         ("exit:t_1a_1b.bridge", "Edited exit", "scenes/1A.yaml"),

@@ -67,13 +67,13 @@ def test_real_data_reports_the_known_results() -> None:
     results = run_gap_rules(ROOT, "officer_presses_1a")
 
     assert any(
-        result.rule == "custody" and result.subject == "k_sl_1a_d_r1" and "memory_card" in result.summary
+        result.rule == "custody" and result.subject == "k_sl_1a_d_r1" and "key_evidence" in result.summary
         for result in results
     )
     # 1A laptop reach: the fixed b_r1 claim no longer produces a co-location gap.
     assert not any(result.rule == "co_location" and result.subject == "k_sl_1a_b_r1" for result in results)
     assert any(
-        result.rule == "no_strand" and result.subject == "k_sl_1a_d_r1" and "memory_card" in result.summary
+        result.rule == "no_strand" and result.subject == "k_sl_1a_d_r1" and "key_evidence" in result.summary
         for result in results
     )
 
@@ -161,16 +161,16 @@ def test_custody_seeded_defect_and_clean_variant(tmp_path: Path) -> None:
     _edit_source(
         package_root,
         "scenes/1A.yaml",
-        lambda data: _claim(data, "k_sl_1a_d_r1")["entities"].append("memory_card"),
+        lambda data: _claim(data, "k_sl_1a_d_r1")["entities"].append("key_evidence"),
     )
     results = run_gap_rules(package_root, "officer_presses_1a", ["custody"])
-    assert any(result.subject == "k_sl_1a_d_r1" and "memory_card" in result.summary for result in results)
+    assert any(result.subject == "k_sl_1a_d_r1" and "key_evidence" in result.summary for result in results)
 
     def clean(data: dict) -> None:
         claim = _claim(data, "k_sl_1a_d_r1")
-        claim["entities"] = [entity for entity in claim["entities"] if entity != "memory_card"]
+        claim["entities"] = [entity for entity in claim["entities"] if entity != "key_evidence"]
         claim["relevance"]["entity_ids"] = [
-            entity for entity in claim["relevance"]["entity_ids"] if entity != "memory_card"
+            entity for entity in claim["relevance"]["entity_ids"] if entity != "key_evidence"
         ]
 
     _edit_source(package_root, "scenes/1A.yaml", clean)
@@ -311,7 +311,7 @@ def test_single_reveal_strand_seeded_defect_and_clean_variant(tmp_path: Path) ->
             for variant in reveal["variants"].values()
             if variant.get("realization_id") == "SL-1A-E-R1"
         )
-        realization["commits"]["drawer_opened"] = realization["commits"].pop("memory_card_recovered")
+        realization["commits"]["drawer_opened"] = realization["commits"].pop("key_evidence_recovered")
 
     def restore_exit_fact(data: dict) -> None:
         realization = next(
@@ -320,11 +320,11 @@ def test_single_reveal_strand_seeded_defect_and_clean_variant(tmp_path: Path) ->
             for variant in reveal["variants"].values()
             if variant.get("realization_id") == "SL-1A-E-R1"
         )
-        realization["commits"]["memory_card_recovered"] = realization["commits"].pop("drawer_opened")
+        realization["commits"]["key_evidence_recovered"] = realization["commits"].pop("drawer_opened")
 
     def edit_knowledge(data: dict, fact_id: str) -> None:
         claim = _claim(data, "k_sl_1a_b_r0")
-        old_fact = "memory_card_recovered" if fact_id == "drawer_opened" else "drawer_opened"
+        old_fact = "key_evidence_recovered" if fact_id == "drawer_opened" else "drawer_opened"
         claim["commits_subset"] = {fact_id: claim["commits"].get(old_fact, True)}
 
     def remove_exit_and_edit_claim(data: dict) -> None:
@@ -334,11 +334,11 @@ def test_single_reveal_strand_seeded_defect_and_clean_variant(tmp_path: Path) ->
     _edit_source(package_root, "scenes/1A.yaml", remove_exit_and_edit_claim)
     results = run_gap_rules(package_root, "t_1a_1b", ["single_reveal_strand"])
     assert any(
-        result.subject == "SL-1A-E/SL-1A-E-R1" and "memory_card_recovered" in result.summary for result in results
+        result.subject == "SL-1A-E/SL-1A-E-R1" and "key_evidence_recovered" in result.summary for result in results
     )
 
     _edit_source(package_root, "scenes/1A.yaml", restore_exit_fact)
-    _edit_source(package_root, "scenes/1A.yaml", lambda data: edit_knowledge(data, "memory_card_recovered"))
+    _edit_source(package_root, "scenes/1A.yaml", lambda data: edit_knowledge(data, "key_evidence_recovered"))
     results = run_gap_rules(package_root, "t_1a_1b", ["single_reveal_strand"])
     assert not any(result.subject == "SL-1A-E/SL-1A-E-R1" for result in results)
 
@@ -380,7 +380,7 @@ def test_output_and_inputs_are_deterministic_and_read_only() -> None:
 
 def test_module_has_no_story_specific_words() -> None:
     source = MODULE.read_text(encoding="utf-8")
-    for word in ("memory_card", "patrol", "laptop", "k_sl_", "t_1a", "continuity", "kristin"):
+    for word in ("memory_card", "key_evidence", "patrol", "laptop", "k_sl_", "t_1a", "continuity", "kristin"):
         assert word not in source
 
 

@@ -103,15 +103,15 @@ def test_a_held_piece_applies_threads_only_on_continue() -> None:
     state = state_for()
     for fact in (
         Fact(predicate="friend_warning_known", subject="story", value="true"),
-        Fact(predicate="memory_card_recovered", subject="story", value="true"),
+        Fact(predicate="key_evidence_recovered", subject="story", value="true"),
         Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r0", value="true"),
         Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r2", value="true"),
     ):
         state.facts.assert_fact(fact)
     world = world_for(state.package, state.facts)
     world.set_status("friend_phone", "destroyed")
-    world.reveal("memory_card")
-    world.move("memory_card", "player", by="player")
+    world.reveal("key_evidence")
+    world.move("key_evidence", "player", by="player")
     held = run_draft_line(state, case["line"], FakeModel(case["calls"]), repair_used=True)
     assert held.records[0].stop == "warning"
     assert not held.records[0].thread_events
@@ -198,15 +198,15 @@ def test_a_held_warning_saves_no_earlier_records() -> None:
     first = run_draft_line(state, CASES["T08"]["line"], FakeModel(CASES["T08"]["calls"]), line_index=1)
     for fact in (
         Fact(predicate="friend_warning_known", subject="story", value="true"),
-        Fact(predicate="memory_card_recovered", subject="story", value="true"),
+        Fact(predicate="key_evidence_recovered", subject="story", value="true"),
         Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r0", value="true"),
         Fact(predicate="knowledge_narrated", subject="k_sl_1a_b_r2", value="true"),
     ):
         state.facts.assert_fact(fact)
     world = world_for(state.package, state.facts)
     world.set_status("friend_phone", "destroyed")
-    world.reveal("memory_card")
-    world.move("memory_card", "player", by="player")
+    world.reveal("key_evidence")
+    world.move("key_evidence", "player", by="player")
     run_draft_line(state, case["line"], FakeModel(case["calls"]), earlier=first.records, repair_used=True)
     assert state.pending_draft is not None
     assert "earlier" not in state.pending_draft

@@ -50,13 +50,13 @@ def _state(case: dict) -> RuntimeState:
             state.facts.assert_fact(Fact(predicate="wk_alias", subject=subject, value="spare key"))
         assert len(world_for(package, state.facts).matching_ids("spare key")) == 2
     if "K3X" in setup:
-        for predicate in ("friend_warning_known", "memory_card_recovered"):
+        for predicate in ("friend_warning_known", "key_evidence_recovered"):
             state.facts.assert_fact(Fact(predicate=predicate, subject="story", value="true"))
         for subject in ("k_sl_1a_b_r0", "k_sl_1a_b_r2"):
             state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject=subject, value="true"))
         world.set_status("friend_phone", "destroyed")
-        world.reveal("memory_card")
-        world.move("memory_card", "player", by="player")
+        world.reveal("key_evidence")
+        world.move("key_evidence", "player", by="player")
     return state
 
 

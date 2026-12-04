@@ -36,24 +36,24 @@ def test_world_structure_records_every_entity_and_all_mutable_world_fields() -> 
     assert set(before) == set(world.entity_ids())
     assert all(set(value) == {"parent", "relation", "hidden", "axes"} for value in before.values())
 
-    world.place("transit_card", "park_bench", under=True)
+    world.place("route_clue", "park_bench", under=True)
     first_digest = module._state_digest(state)
     first = module._world_structure(state)
-    world.place("transit_card", "park_bench")
+    world.place("route_clue", "park_bench")
     world.set_axis("friend_drawer", "open")
-    state.facts.assert_fact(Fact(predicate="wk_hidden", subject="number_sequence", value="true"))
+    state.facts.assert_fact(Fact(predicate="wk_hidden", subject="coded_clue", value="true"))
     created = world.create("borrowed lantern", parent="park_bench")
     assert created.ok
     second_digest = module._state_digest(state)
     after = module._world_structure(state)
     places_after = module._places(state)
 
-    assert first["transit_card"]["parent"] == after["transit_card"]["parent"] == "park_bench"
-    assert first["transit_card"]["relation"] == "under"
-    assert after["transit_card"]["relation"] == "on"
+    assert first["route_clue"]["parent"] == after["route_clue"]["parent"] == "park_bench"
+    assert first["route_clue"]["relation"] == "under"
+    assert after["route_clue"]["relation"] == "on"
     assert places_after == places_before
     assert first_digest != second_digest
-    assert after["number_sequence"]["hidden"] is True
+    assert after["coded_clue"]["hidden"] is True
     assert after["friend_drawer"]["axes"] != first["friend_drawer"]["axes"]
     assert created.id in after
 

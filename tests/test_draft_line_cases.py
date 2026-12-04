@@ -24,15 +24,15 @@ CASES = {case["id"]: case for case in json.loads((ROOT / "tests/fixtures/draft_t
 def _state(case: dict) -> RuntimeState:
     state = RuntimeState.bootstrap(load_story_package(ROOT / "data/stories" / case["story"]))
     if "K3X" in case["setup"]:
-        for predicate in ("friend_warning_known", "memory_card_recovered"):
+        for predicate in ("friend_warning_known", "key_evidence_recovered"):
             state.facts.assert_fact(Fact(predicate=predicate, subject="story", value="true"))
         for subject in ("k_sl_1a_b_r0", "k_sl_1a_b_r2"):
             state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject=subject, value="true"))
         world = world_for(state.package, state.facts)
         protagonist = state.package.world.protagonist_id
         world.set_status("friend_phone", "destroyed")
-        world.reveal("memory_card")
-        world.move("memory_card", protagonist, by=protagonist)
+        world.reveal("key_evidence")
+        world.move("key_evidence", protagonist, by=protagonist)
     return state
 
 

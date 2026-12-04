@@ -22,7 +22,7 @@ def test_same_turn_discovery_does_not_show_the_staged_cue() -> None:
     result = engine.turn("Search beneath the drawer.")
 
     cue = next(item.cue_text for item in PACKAGE.deliveries if item.fact_id == "continuity_initiative_known")
-    assert "memory_card_recovered" in _true_facts(state)
+    assert "key_evidence_recovered" in _true_facts(state)
     assert all(segment.text != cue for segment in result.segments)
     assert state.staged_cue_fact_id is None
     assert state.staged_cue_stage == 1

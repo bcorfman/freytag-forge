@@ -190,7 +190,7 @@ def test_explicit_owner_follow_up_earns_memory_card(monkeypatch: pytest.MonkeyPa
     second = engine.turn("Search the gap beneath the drawer.")
 
     assert second.selected_knowledge_ids == (CARD_REVEAL,)
-    assert _has_fact(state, "memory_card_recovered")
+    assert _has_fact(state, "key_evidence_recovered")
 
 
 @pytest.mark.parametrize("semantic", ("0", "1"))
@@ -200,7 +200,7 @@ def test_gap_without_prior_cue_earns_nothing(monkeypatch: pytest.MonkeyPatch, se
     result = _engine(monkeypatch, state).turn("Search the gap.")
 
     assert result.selected_knowledge_ids == ()
-    assert not _has_fact(state, "memory_card_recovered")
+    assert not _has_fact(state, "key_evidence_recovered")
 
 
 @pytest.mark.parametrize("semantic", ("0", "1"))
@@ -220,7 +220,7 @@ def test_staged_cue_referent_follow_up_earns_memory_card(
     assert cue_text in tuple(segment.text for segment in first.segments)
     assert state.cue_stages[-1].last_turn == state.turn_index - 1
     assert result.selected_knowledge_ids == (CARD_REVEAL,)
-    assert _has_fact(state, "memory_card_recovered")
+    assert _has_fact(state, "key_evidence_recovered")
 
 
 def test_recent_cue_owner_is_rendered_in_the_narrator_player_line(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -482,12 +482,12 @@ def test_unusable_recent_reference_stays_plain_and_earns_no_reference_only_revea
     if command == "Search beneath KMS.":
         # The command's own words meet the written action evidence.
         assert CARD_REVEAL in result.selected_knowledge_ids
-        assert _has_fact(state, "memory_card_recovered")
+        assert _has_fact(state, "key_evidence_recovered")
     elif command == "Read the text again.":
         assert result.selected_knowledge_ids == ()
     else:
         assert CARD_REVEAL not in result.selected_knowledge_ids
-        assert not _has_fact(state, "memory_card_recovered")
+        assert not _has_fact(state, "key_evidence_recovered")
     if with_capture:
         assert "(meaning the " not in captured[-1]["user"]
     else:
@@ -680,7 +680,7 @@ def test_recent_cue_referent_follow_up_earns_memory_card(
     result = engine.turn(command)
 
     assert result.selected_knowledge_ids == (CARD_REVEAL,)
-    assert _has_fact(state, "memory_card_recovered")
+    assert _has_fact(state, "key_evidence_recovered")
 
 
 @pytest.mark.parametrize("semantic", ("0", "1"))
@@ -694,7 +694,7 @@ def test_unrelated_follow_up_does_not_use_recent_cue(monkeypatch: pytest.MonkeyP
 
     assert first.selected_knowledge_ids == ()
     assert result.selected_knowledge_ids == ()
-    assert not _has_fact(state, "memory_card_recovered")
+    assert not _has_fact(state, "key_evidence_recovered")
 
 
 @pytest.mark.parametrize("semantic", ("0", "1"))
@@ -708,7 +708,7 @@ def test_unrelated_referent_never_resolves(monkeypatch: pytest.MonkeyPatch, sema
 
     assert first.selected_knowledge_ids == ()
     assert result.selected_knowledge_ids == (KITCHEN_REVEAL,)
-    assert not _has_fact(state, "memory_card_recovered")
+    assert not _has_fact(state, "key_evidence_recovered")
 
 
 @pytest.mark.parametrize("semantic", ("0", "1"))
@@ -724,7 +724,7 @@ def test_staged_cue_referent_expires_after_unrelated_turn(monkeypatch: pytest.Mo
     assert first.selected_knowledge_ids == ()
     assert unrelated.selected_knowledge_ids == (KITCHEN_REVEAL,)
     assert result.selected_knowledge_ids == ()
-    assert not _has_fact(state, "memory_card_recovered")
+    assert not _has_fact(state, "key_evidence_recovered")
 
 
 @pytest.mark.parametrize("semantic", ("0", "1"))
@@ -734,7 +734,7 @@ def test_staged_cue_does_not_select_recovered_card(monkeypatch: pytest.MonkeyPat
     engine = _engine(monkeypatch, state)
 
     first = engine.turn("Go in the house.")
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     result = engine.turn("Feel in the gap.")
 
     assert first.selected_knowledge_ids == ()

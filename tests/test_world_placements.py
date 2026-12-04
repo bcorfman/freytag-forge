@@ -37,7 +37,7 @@ def placement_package(tmp_path: Path, *, phone_parent: str = "kitchen"):
         }
     )
     catalog["items"]["friend_drawer"].update(kind="container", openable=True, contents=["pens"])
-    catalog["items"]["memory_card"]["hidden"] = True
+    catalog["items"]["key_evidence"]["hidden"] = True
     catalog_path.write_text(yaml.safe_dump(catalog, sort_keys=False), encoding="utf-8")
 
     patch_source(
@@ -45,7 +45,7 @@ def placement_package(tmp_path: Path, *, phone_parent: str = "kitchen"):
         "source/scenes/1A.yaml",
         "placements",
         {
-            "memory_card": {"parent": "friend_drawer", "under": True},
+            "key_evidence": {"parent": "friend_drawer", "under": True},
             "friend_phone": {"parent": phone_parent},
             "player_truck": {"parent": "outside_house"},
             "friend_workstation": {"parent": "kitchen"},
@@ -58,9 +58,9 @@ def placement_package(tmp_path: Path, *, phone_parent: str = "kitchen"):
         "source/scenes/1B.yaml",
         "items",
         [
-            "memory_card",
-            "transit_card",
-            "number_sequence",
+            "key_evidence",
+            "route_clue",
+            "coded_clue",
             "friend_photograph",
             "park_bench",
             "service_gate",
@@ -97,8 +97,8 @@ def test_bootstrap_applies_structural_scene_placements(tmp_path):
 
     assert world.parent("friend_phone") == "kitchen"
     assert world.place_label("friend_phone") == "Michelle's kitchen"
-    assert world.parent("memory_card") == "friend_drawer"
-    assert world.relation("memory_card") == "under"
+    assert world.parent("key_evidence") == "friend_drawer"
+    assert world.relation("key_evidence") == "under"
     assert world.parent("friend_drawer") == "friend_workstation"
     assert world.relation("friend_drawer") == "part_of"
     assert world.owner("player_truck") == "player"

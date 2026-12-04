@@ -61,7 +61,7 @@ def _signature(package, facts):
 
 def _played(package):
     state = RuntimeState.bootstrap(package)
-    found = "memory_card_recovered" if package.story_id == "continuity_initiative" else "brass_key_found"
+    found = "key_evidence_recovered" if package.story_id == "continuity_initiative" else "brass_key_found"
     state.facts.assert_fact(_fact(found))
     apply_world_effects(package, state.facts)
     world = world_for(package, state.facts)
@@ -69,7 +69,7 @@ def _played(package):
     created = world.create("tin cup", parent=area)
     assert created.ok and created.id and created.id.startswith("n_tin_cup")
     container = "friend_drawer" if package.story_id == "continuity_initiative" else "sea_chest"
-    thing = "memory_card" if package.story_id == "continuity_initiative" else "logbook"
+    thing = "key_evidence" if package.story_id == "continuity_initiative" else "logbook"
     assert world.set_axis(container, "open").ok
     assert world.set_conditions(thing, ["damp", "marked"]).ok
     assert world.move(thing, area).ok
@@ -115,8 +115,8 @@ def test_refused_protagonist_placement_is_returned_and_logged(monkeypatch, caplo
 
 def test_found_effect_and_scene_change_carry_the_hidden_item(package):
     state = RuntimeState.bootstrap(package)
-    found = "memory_card_recovered" if package.story_id == "continuity_initiative" else "brass_key_found"
-    hidden = "memory_card" if package.story_id == "continuity_initiative" else "brass_key"
+    found = "key_evidence_recovered" if package.story_id == "continuity_initiative" else "brass_key_found"
+    hidden = "key_evidence" if package.story_id == "continuity_initiative" else "brass_key"
     state.facts.assert_fact(_fact(found))
     apply_world_effects(package, state.facts)
     world = world_for(package, state.facts)
@@ -165,7 +165,7 @@ def test_worldkeeper_memory_backend_matches_fact_store(package):
         world.apply_effects(
             [
                 {
-                    "move": "memory_card" if package.story_id == "continuity_initiative" else "brass_key",
+                    "move": "key_evidence" if package.story_id == "continuity_initiative" else "brass_key",
                     "parent": package.protagonist_id,
                 }
             ]
@@ -184,7 +184,7 @@ def test_narrator_bench_and_audit_boundaries(package):
     provider = CloudflareTurnProvider(worker_url="offline", token="", state=state)
     hidden_name = "Michelle's memory card" if package.story_id == "continuity_initiative" else "brass key"
     assert hidden_name not in " ".join(provider._placement_rules())
-    found = "memory_card_recovered" if package.story_id == "continuity_initiative" else "brass_key_found"
+    found = "key_evidence_recovered" if package.story_id == "continuity_initiative" else "brass_key_found"
     state.facts.assert_fact(_fact(found))
     assert hidden_name in " ".join(provider._placement_rules())
     seeded, _ = package_seed(package, state, "1A")
@@ -202,7 +202,7 @@ def package_root(package):
 
 def test_loader_rejects_unknown_compiled_parent(tmp_path):
     root = compiled_story_copy(tmp_path)
-    patch_source(root, "source/scenes/1A.yaml", "placements.memory_card.parent", "nowhere")
+    patch_source(root, "source/scenes/1A.yaml", "placements.key_evidence.parent", "nowhere")
 
     with pytest.raises(SourceError, match="entity reference 'nowhere' does not resolve"):
         load_story_package(root)

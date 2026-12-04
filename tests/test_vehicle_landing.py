@@ -71,7 +71,7 @@ def test_synthetic_vehicle_landing_stays_at_its_area_without_story_names():
 def test_reachable_kitchen_reveal_is_not_offered_outside():
     state = RuntimeState.bootstrap(PACKAGE)
     state.active_event_ids.add("SL-1A-A")
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     world = world_for(PACKAGE, state.facts)
     assert world.move("player", "outside_house").ok
 

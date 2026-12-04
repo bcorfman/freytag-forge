@@ -28,7 +28,7 @@ def _state(case: dict) -> RuntimeState:
     if "K3X" in case["setup"]:
         for predicate, subject in (
             ("friend_warning_known", "friend"),
-            ("memory_card_recovered", "memory_card"),
+            ("key_evidence_recovered", "key_evidence"),
         ):
             state.facts.assert_fact(Fact(predicate=predicate, subject=subject, value="true"))
         for subject in ("k_sl_1a_b_r0", "k_sl_1a_b_r2"):
@@ -36,8 +36,8 @@ def _state(case: dict) -> RuntimeState:
         world = world_for(state.package, state.facts)
         protagonist = state.package.world.protagonist_id
         world.set_status("friend_phone", "destroyed")
-        world.reveal("memory_card")
-        world.move("memory_card", protagonist, by=protagonist)
+        world.reveal("key_evidence")
+        world.move("key_evidence", protagonist, by=protagonist)
     return state
 
 

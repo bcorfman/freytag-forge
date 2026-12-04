@@ -40,7 +40,7 @@
   },
   "scene_id": "1B",
   "schema": 1,
-  "source_fingerprint": "6783a19e4fd8d1a386f7c06e43eef3b6cd354361625ee929fc3a25ec9b6abd05",
+  "source_fingerprint": "7850312aacf7316d6c070ea8ae8bb65373ab60570b3b60914cae01f31f41ce11",
   "story_facts": [
     {
       "object": null,
@@ -74,6 +74,12 @@
     },
     {
       "object": null,
+      "predicate": "key_evidence_recovered",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "knowledge_narrated",
       "subject": "k_sl_1a_b_r0",
       "value": "true"
@@ -88,12 +94,6 @@
       "object": null,
       "predicate": "knowledge_narrated",
       "subject": "k_sl_1a_d_r1",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "memory_card_recovered",
-      "subject": "story",
       "value": "true"
     },
     {
@@ -139,7 +139,7 @@
       "value": "780"
     },
     {
-      "object": "memory_card_recovered",
+      "object": "key_evidence_recovered",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
@@ -233,6 +233,12 @@
         "value": "closed"
       },
       {
+        "object": "intact",
+        "predicate": "wk_axis",
+        "subject": "route_clue",
+        "value": "intact"
+      },
+      {
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "senior_official",
@@ -257,12 +263,6 @@
         "value": "conscious"
       },
       {
-        "object": "intact",
-        "predicate": "wk_axis",
-        "subject": "transit_card",
-        "value": "intact"
-      },
-      {
         "object": "overturned",
         "predicate": "wk_axis",
         "subject": "workstation_chair",
@@ -271,13 +271,13 @@
       {
         "object": "true",
         "predicate": "wk_hidden",
-        "subject": "friend_photograph",
+        "subject": "coded_clue",
         "value": null
       },
       {
         "object": "true",
         "predicate": "wk_hidden",
-        "subject": "number_sequence",
+        "subject": "friend_photograph",
         "value": null
       },
       {
@@ -295,7 +295,7 @@
       {
         "object": "true",
         "predicate": "wk_hidden",
-        "subject": "transit_card",
+        "subject": "route_clue",
         "value": null
       },
       {
@@ -339,6 +339,12 @@
         "predicate": "wk_parent",
         "subject": "checkpoint_barrier",
         "value": "los_angeles_park"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "coded_clue",
+        "value": "park_bench"
       },
       {
         "object": null,
@@ -469,6 +475,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "key_evidence",
+        "value": "player"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "kitchen",
         "value": "friend_home"
       },
@@ -511,20 +523,8 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "memory_card",
-        "value": "player"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "neighbor",
         "value": "outside_house"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "number_sequence",
-        "value": "park_bench"
       },
       {
         "object": null,
@@ -613,6 +613,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "route_clue",
+        "value": "park_bench"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "security_corridors",
         "value": "regional_facility"
       },
@@ -639,12 +645,6 @@
         "predicate": "wk_parent",
         "subject": "theorist",
         "value": "los_angeles_park"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "transit_card",
-        "value": "park_bench"
       },
       {
         "object": null,
@@ -745,6 +745,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "key_evidence",
+        "value": "with Kristin"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "kitchen_calendar",
         "value": "a paper calendar hanging on the wall by the refrigerator"
       },
@@ -759,12 +765,6 @@
         "predicate": "wk_place_text",
         "subject": "manuscript_pages",
         "value": "marked in red pen"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "memory_card",
-        "value": "with Kristin"
       },
       {
         "object": null,
@@ -867,6 +867,12 @@
         "predicate": "wk_relation",
         "subject": "checkpoint_barrier",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "coded_clue",
+        "value": "under"
       },
       {
         "object": null,
@@ -997,6 +1003,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "key_evidence",
+        "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "kitchen",
         "value": "in"
       },
@@ -1039,20 +1051,8 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "memory_card",
-        "value": "carried_by"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "neighbor",
         "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "number_sequence",
-        "value": "under"
       },
       {
         "object": null,
@@ -1141,6 +1141,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "route_clue",
+        "value": "under"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "security_corridors",
         "value": "in"
       },
@@ -1167,12 +1173,6 @@
         "predicate": "wk_relation",
         "subject": "theorist",
         "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "transit_card",
-        "value": "under"
       },
       {
         "object": null,

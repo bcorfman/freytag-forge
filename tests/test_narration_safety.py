@@ -51,7 +51,7 @@ def _run_rejected(
 
 def _run_accepted(text: str, *, beats: tuple[str, ...] = (), package=PACKAGE):
     state = RuntimeState.bootstrap(package)
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
 
     def provider(_player_input: str) -> dict[str, object]:
@@ -149,7 +149,7 @@ def test_earned_memory_card_accepts_determiner_but_unearned_term_is_rejected() -
     state = RuntimeState.bootstrap(PACKAGE)
     for effect in knowledge.establishes:
         state.facts.assert_fact(Fact(predicate=effect.fact_id, subject="story", value=str(effect.value).lower()))
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
 
     proposal = RuntimeEngine(
         state,
@@ -374,7 +374,7 @@ def test_wrong_speaker_dialogue_cannot_use_a_private_projection() -> None:
         }
     )
     state = RuntimeState.bootstrap(package)
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
     text = "Michelle's memory card was under the KMS drawer and plays the damaged recording about emergency broadcasts."
     payload = {

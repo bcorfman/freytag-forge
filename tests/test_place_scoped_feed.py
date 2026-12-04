@@ -334,7 +334,7 @@ def test_reach_scoped_committed_statements_follow_the_protagonist(monkeypatch: p
     inside = _state_at("friend_home")
     outside = _state_at("outside_house")
     for state in (inside, outside):
-        state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="false"))
+        state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="false"))
         state.facts.assert_fact(Fact(predicate="drawer_gap_pointed_out", subject="story", value="true"))
         state.facts.assert_fact(Fact(predicate="drawer_gap_rechecked", subject="story", value="true"))
         state.facts.assert_fact(Fact(predicate="drawer_opened", subject="story", value="true"))

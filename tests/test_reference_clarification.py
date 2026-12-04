@@ -54,7 +54,7 @@ def test_answer_splices_only_the_ambiguous_noun() -> None:
     assert engine.last_reference_resolution is not None
     assert engine.last_reference_resolution.resolutions == (
         ("terminal", "medical_terminal"),
-        ("card", "memory_card"),
+        ("card", "key_evidence"),
     )
 
 

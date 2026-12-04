@@ -111,30 +111,30 @@ def test_bootstrap_seeds_world_facts() -> None:
 def test_w9_progression_dependencies_honor_world_status_unavailability() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.set_status("memory_card", "destroyed").ok
+    assert world.set_status("key_evidence", "destroyed").ok
 
     validator = ProgressionValidator(PACKAGE)
-    assert "memory_card" not in validator.unsatisfied_dependencies("1A", state.facts)
+    assert "key_evidence" not in validator.unsatisfied_dependencies("1A", state.facts)
 
     assert world.set_status("friend_phone", "destroyed").ok
-    assert "memory_card" in validator.unsatisfied_dependencies("1A", state.facts)
+    assert "key_evidence" in validator.unsatisfied_dependencies("1A", state.facts)
 
 
 def test_w9_progression_dependencies_must_not_name_missing_fallback_dependency() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.set_status("memory_card", "missing").ok
+    assert world.set_status("key_evidence", "missing").ok
     assert world.set_status("friend_phone", "missing").ok
 
-    assert "memory_card" not in ProgressionValidator(PACKAGE).unsatisfied_dependencies("1A", state.facts)
+    assert "key_evidence" not in ProgressionValidator(PACKAGE).unsatisfied_dependencies("1A", state.facts)
 
 
 @pytest.mark.component
 def test_every_world_effect_shape_is_applied() -> None:
     package = effect_package(
-        {"move": "memory_card", "parent": "friend_home"},
-        {"move": "memory_card", "parent": "n_test_box_1", "under": True},
-        {"reveal": "memory_card"},
+        {"move": "key_evidence", "parent": "friend_home"},
+        {"move": "key_evidence", "parent": "n_test_box_1", "under": True},
+        {"reveal": "key_evidence"},
         {"accompany": "friend", "with": "player"},
         {"set_axis": "player", "value": "captive"},
     )
@@ -146,27 +146,27 @@ def test_every_world_effect_shape_is_applied() -> None:
     refusals = apply_world_effects(package, facts)
 
     assert not refusals
-    assert world_for(package, facts).parent("memory_card") == "n_test_box_1"
-    assert world_for(package, facts).relation("memory_card") == "under"
+    assert world_for(package, facts).parent("key_evidence") == "n_test_box_1"
+    assert world_for(package, facts).relation("key_evidence") == "under"
     assert world_for(package, facts).companions("player") == ("friend",)
     assert world_for(package, facts).axis_values("player")["captive"] == "captive"
 
 
 @pytest.mark.component
 def test_world_effects_apply_once_and_mark_the_fact() -> None:
-    package = effect_package({"move": "memory_card", "parent": "los_angeles_park"})
+    package = effect_package({"move": "key_evidence", "parent": "los_angeles_park"})
     state = RuntimeState.bootstrap(package)
     state.facts.assert_fact(asserted("facility_proof"))
 
     assert apply_world_effects(package, state.facts) == ()
     state_world = world_for(package, state.facts)
-    assert state_world.parent("memory_card") == "los_angeles_park"
+    assert state_world.parent("key_evidence") == "los_angeles_park"
     assert Fact(predicate=WORLD_EFFECTS_APPLIED, subject="story", object="facility_proof") in state.facts.asserted
 
-    state_world.reveal("memory_card")
-    assert state_world.move("memory_card", "regional_facility").ok
+    state_world.reveal("key_evidence")
+    assert state_world.move("key_evidence", "regional_facility").ok
     assert apply_world_effects(package, state.facts) == ()
-    assert world_for(package, state.facts).parent("memory_card") == "regional_facility"
+    assert world_for(package, state.facts).parent("key_evidence") == "regional_facility"
 
 
 @pytest.mark.component
@@ -186,7 +186,7 @@ def test_refused_effect_is_logged_and_marked(caplog) -> None:
 
 @pytest.mark.component
 def test_runtime_state_apply_proposal_applies_asserted_world_effects() -> None:
-    package = effect_package({"move": "memory_card", "parent": "los_angeles_park"})
+    package = effect_package({"move": "key_evidence", "parent": "los_angeles_park"})
     state = RuntimeState.bootstrap(package)
     proposal = ResolvedTurnProposal(
         segments=(NarrationSegment(kind="narration", text="The evidence shifts."),),
@@ -194,22 +194,22 @@ def test_runtime_state_apply_proposal_applies_asserted_world_effects() -> None:
     )
 
     state.apply_proposal(proposal)
-    assert world_for(package, state.facts).parent("memory_card") == "los_angeles_park"
+    assert world_for(package, state.facts).parent("key_evidence") == "los_angeles_park"
 
 
 @pytest.mark.component
 def test_pacing_applies_effects_from_fact_asserted_directly() -> None:
-    package = effect_package({"move": "memory_card", "parent": "los_angeles_park"})
+    package = effect_package({"move": "key_evidence", "parent": "los_angeles_park"})
     state = RuntimeState.bootstrap(package)
     state.facts.assert_fact(asserted("facility_proof"))
 
     RuntimeEngine(state, lambda _: {})._activate_pacing()
-    assert world_for(package, state.facts).parent("memory_card") == "los_angeles_park"
+    assert world_for(package, state.facts).parent("key_evidence") == "los_angeles_park"
 
 
 @pytest.mark.component
 def test_canonical_route_path_applies_world_effects(monkeypatch) -> None:
-    package = effect_package({"move": "memory_card", "parent": "los_angeles_park"})
+    package = effect_package({"move": "key_evidence", "parent": "los_angeles_park"})
     package = package.model_copy(
         update={
             "storylet_routes": package.storylet_routes.model_copy(update={"bridge_events": (), "resolution_events": ()})
@@ -221,12 +221,12 @@ def test_canonical_route_path_applies_world_effects(monkeypatch) -> None:
 
     engine._apply_canonical_route_events()
 
-    assert world_for(package, state.facts).parent("memory_card") == "los_angeles_park"
+    assert world_for(package, state.facts).parent("key_evidence") == "los_angeles_park"
 
 
 @pytest.mark.component
 def test_world_facts_and_effect_markers_survive_sqlite_save_load(tmp_path) -> None:
-    package = effect_package({"move": "memory_card", "parent": "los_angeles_park"})
+    package = effect_package({"move": "key_evidence", "parent": "los_angeles_park"})
     state = RuntimeState.bootstrap(package)
     state.facts.assert_fact(asserted("facility_proof"))
     apply_world_effects(package, state.facts)
@@ -237,7 +237,7 @@ def test_world_facts_and_effect_markers_survive_sqlite_save_load(tmp_path) -> No
 
     assert any(fact.predicate.startswith("wk_") for fact in restored.facts.asserted)
     assert Fact(predicate=WORLD_EFFECTS_APPLIED, subject="story", object="facility_proof") in restored.facts.asserted
-    assert world_for(package, restored.facts).parent("memory_card") == "los_angeles_park"
+    assert world_for(package, restored.facts).parent("key_evidence") == "los_angeles_park"
 
 
 @pytest.mark.component
@@ -274,12 +274,12 @@ def test_loader_reads_on_assert_effects_and_rejects_bad_world_effects(tmp_path) 
     expected = load_compiled_copy(compiled_story_copy(tmp_path / "expected"))
     root = compiled_story_copy(tmp_path)
     fact_id = "facility_proof"
-    effect = [{"move": "memory_card", "parent": "los_angeles_park"}]
+    effect = [{"move": "key_evidence", "parent": "los_angeles_park"}]
     patch_source(root, "source/scenes/1C.yaml", f"facts.{fact_id}.on_assert", effect)
     package = load_compiled_copy(root)
     assert package.world.facts == expected.world.facts
     assert all(isinstance(fact, str) for fact in package.world.facts)
-    assert package.world.fact_effects[fact_id][0].move == "memory_card"
+    assert package.world.fact_effects[fact_id][0].move == "key_evidence"
 
     unknown_root = compiled_story_copy(tmp_path / "unknown")
     patch_source(
@@ -297,7 +297,7 @@ def test_loader_reads_on_assert_effects_and_rejects_bad_world_effects(tmp_path) 
     assert refusals[0].effect["move"] == "not_an_entity"
 
     for index, bad_effect in enumerate(
-        ({"teleport": "memory_card"}, {"move": "memory_card"}, {"reveal": "memory_card", "under": True})
+        ({"teleport": "key_evidence"}, {"move": "key_evidence"}, {"reveal": "key_evidence", "under": True})
     ):
         bad_root = compiled_story_copy(tmp_path / f"bad-{index}")
         patch_source(bad_root, "source/scenes/1C.yaml", f"facts.{fact_id}.on_assert", [bad_effect])
@@ -309,14 +309,14 @@ def test_loader_reads_on_assert_effects_and_rejects_bad_world_effects(tmp_path) 
 def test_shipped_package_declares_no_world_effects() -> None:
     assert set(PACKAGE.world.fact_effects) == {
         "behavioral_experiments_known",
-        "memory_card_recovered",
+        "key_evidence_recovered",
         "bench_clues_recovered",
         "theorist_identified",
         "facility_perimeter_reached",
         "relay_open",
         "executive_office_reached",
         "military_override_codes_available",
-        "portable_archive_secured",
+        "evidence_backup_secured",
         "processing_numbers_copied",
         "patrol_on_scene",
         "patrol_in_house",

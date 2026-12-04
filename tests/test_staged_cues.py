@@ -35,7 +35,7 @@ def _package_gating_all_reveals_for_1a(package=PACKAGE, *, remove_costs: bool = 
         delivery = delivery.model_copy(update={"costs": ()})
     elif retract_costs:
         delivery = delivery.model_copy(
-            update={"costs": (RouteOperation(op="retract", fact_id="memory_card_recovered", value=True),)}
+            update={"costs": (RouteOperation(op="retract", fact_id="key_evidence_recovered", value=True),)}
         )
     deliveries = tuple(delivery if item.fact_id == delivery.fact_id else item for item in package.deliveries)
     return package.model_copy(update={"knowledge": knowledge, "deliveries": deliveries})

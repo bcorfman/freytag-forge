@@ -63,7 +63,7 @@ def test_trace_includes_authored_source_scene_frame(anchor: str) -> None:
 def test_trace_reports_computed_holder_check() -> None:
     package = load_story_package(ROOT)
     checks = custody_checks(package, "officer_presses_1a")
-    check = next(check for check in checks if check.item_id == "memory_card")
+    check = next(check for check in checks if check.item_id == "key_evidence")
 
     text = render_situation_trace(ROOT, "officer_presses_1a")
 
@@ -90,7 +90,7 @@ def test_transition_trace_reports_untested_holder_check() -> None:
 def test_trace_can_render_holder_checked_for_seeded_clean_copy(tmp_path: Path, monkeypatch) -> None:
     package_root = compiled_story_copy(tmp_path)
     package = load_compiled_copy(package_root)
-    check = next(check for check in custody_checks(package, "officer_presses_1a") if check.item_id == "memory_card")
+    check = next(check for check in custody_checks(package, "officer_presses_1a") if check.item_id == "key_evidence")
     patched_check = CustodyCheck(check.claim_id, check.item_id, check.character_id, status="checked")
     monkeypatch.setattr(situation_trace, "custody_checks", lambda _package, _anchor: [patched_check])
 

@@ -12,7 +12,7 @@ ROOT = Path("data/stories/continuity-initiative")
 
 PACKAGE = load_story_package(ROOT)
 NEW_THINGS = {
-    "build_record": "build record",
+    "author_record": "build record",
     "transfer_queue": "transfer queue",
 }
 
@@ -47,7 +47,7 @@ def test_the_build_record_and_transfer_queue_things_are_declared_plainly_and_pla
         assert item.kind == "thing"
         assert item.owner is None and "'s " not in item.name
         assert item_id in _scene().item_ids and item_id in _scene().item_placements, item_id
-    assert items["build_record"].scoped_aliases == ("access section", "build files")
+    assert items["author_record"].scoped_aliases == ("access section", "build files")
     assert items["transfer_queue"].scoped_aliases == ("queue", "transfers", "held transfers")
     placements = _scene().item_placements
     assert all(placements[item_id].text for item_id in NEW_THINGS)
@@ -96,8 +96,8 @@ def test_the_new_reveals_are_quiet_short_and_exact():
                 ["read", "look at", "check", "examine", "inspect", "study", "open", "pull up"],
                 ["build record", "access section", "badge readers", "readers", "badge checks"],
             ),
-            ["build_record"],
-            ("player", "theorist", "build_record", "archive_terminals"),
+            ["author_record"],
+            ("player", "theorist", "author_record", "archive_terminals"),
             ("badge readers", "three", "brandon"),
         ),
         "k_sl_2b_f_r1": (
