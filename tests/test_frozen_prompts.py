@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from bench.frozen_prompts import capture, main, replay
+from tests.story_words import sw
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIATION = ROOT / "bench" / "variations" / "richer-3a-candidate.json"
@@ -35,7 +36,7 @@ def test_capture_is_deterministic_and_replays_the_requested_prefix(monkeypatch, 
     endpoints = {item["n"]: item for item in first["endpoints"]}
     assert set(endpoints) == {4, 5}
     assert endpoints[4]["command"] == "Enter the medical level."
-    assert endpoints[5]["command"] == "Ask Michelle about the lemon cake."
+    assert endpoints[5]["command"] == sw("Ask $friend.first about the lemon cake.")
     assert endpoints[4]["wire_payload"]["system"]
     assert "CHARACTERS:" in endpoints[4]["wire_payload"]["user"]
     assert "SCENE:" in endpoints[4]["wire_payload"]["user"]
