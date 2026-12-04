@@ -660,3 +660,11 @@ The clue's condition is now "reads or checks the alarm log" (it no longer says "
 
 **Resume:** from continuity 2B: 54 lines, about 54 to 81 requests, $0.06 to $0.08. Spent before: 899 requests, $0.846. The gate S ledger holds 54 of its 144 requests (stop rule). A free rehearsal showed the first request would be 2B's first line. Frozen rules unchanged.
 
+### Resume result (2026-12-04): 2B passed, stopped at continuity 2C, first visit
+
+12 more lines, 15 requests, $0.015. Step 4 total 914 requests, $0.861. Gate S ledger: 69 of 144 requests for 54 lines. Continuity 2B passed 6 of 6, all first-try valid. Continuity 2C, first visit: 3 of 6 first-try valid and valid after repair, so the scene failed and the test stopped. [All replies](step4-run/gate-s-door/replies-2c.md).
+
+**Cause (free replay):** all three failed lines were refused twice (draft and repair) as `narration_known_term_leak` for the words "cart tags". The request lists the cart tags as a thing in the scene, and one command is "Take the cart tags.". The words are guarded because the cart tags can be carried and belong to a clue not yet earned (a fixed thing in view is let through), and the new turn passes the narration check no player command, unlike the old turn. A free sweep of the listed things and people in all 16 gate S scenes found only this name refused (both 2C visits). With the name let through, the three saved first replies each commit with no further request.
+
+**Waiting for the owner:** a fix and a free rescore. Nothing is changed.
+

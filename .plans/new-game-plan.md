@@ -74,7 +74,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: resuming the scene test (gate S) from continuity 2B.** The owner approved judging each move by who holds the thing at that moment; the free rescore changed only the hand-back flag and 2A, first visit, passes ([record](new-game-plan/step4-prereg.md#hand-back-rule-and-free-rescore-owner-yes-to-both-2026-12-04)). Pull requests 928 to 930 are merged.
+**2026-12-04, now: waiting for the owner.** The scene test passed continuity 2B and stopped at 2C, first visit: the game lists the cart tags in the scene and then refuses any reply that names them ([record](new-game-plan/step4-prereg.md#resume-result-2026-12-04-2b-passed-stopped-at-continuity-2c-first-visit)). Question: may a thing the request lists, and words the player typed, be named, then rescore free (the three saved first replies commit) and carry on (42 lines, about 42 to 63 requests, $0.04 to $0.06)? **Merge:** [pull request 931](https://github.com/bcorfman/freytag-forge/pull/931) is open.
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
