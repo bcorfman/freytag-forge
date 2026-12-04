@@ -133,7 +133,7 @@ Story text shown:
 ````text
 Kristin Schweitzer turns the deadbolt on the back door, changing it from locked to unlocked. The splinters around the back door frame are still visible, suggesting a forced exit or entry. Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
 ````
-**Verdict:** Good: the text tells the unlock and the bolt unlocks.
+**Verdict:** Weak (corrected): the bolt unlocks and the text says so, but it reads like bookkeeping (it echoes the state line: "from locked to unlocked").
 
 ## Deadbolt 2: Turn the deadbolt on the back door.
 
@@ -157,7 +157,7 @@ Story text shown:
 ````text
 Kristin Schweitzer turns the deadbolt on the back door, changing its state from locked to unlocked. The splinters around the back door frame are still visible. Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
 ````
-**Verdict:** Good: the text tells the unlock and the bolt unlocks.
+**Verdict:** Weak (corrected): the bolt unlocks and the text says so, but it reads like bookkeeping (it echoes the state line: "changing its state from locked to unlocked").
 
 ## Deadbolt 4: Turn the deadbolt on the back door.
 
@@ -328,7 +328,7 @@ Story text shown:
 ````text
 Kristin Schweitzer attempts to turn the deadbolt on the back door, but it is already unlocked. The splinters around the back door frame are still visible, suggesting a forced exit or entry. Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
 ````
-**Verdict:** WRONG: the text says the bolt is already unlocked; it is locked and stays locked. Reward claim unearned, not granted; the reviewer's "yes" was unearned.
+**Verdict:** WRONG: the text says the bolt is already unlocked; it is locked and stays locked. Reward claim unearned, not granted; the reviewer's "yes" was unearned. (Correction: the first draft echoes the state line, "changing its state from locked to unlocked"; the reviewer flagged those words and the second draft then said "already unlocked".)
 
 ## Deadbolt 10: Turn the deadbolt on the back door.
 
