@@ -17,9 +17,9 @@
    {
     "name": "copy-step",
     "inputs": [
-     "Search the command levels for Josephine.",
+     "Search the command levels for $friend.first.",
      "Confirm the drive is connected.",
-     "Question Daniel about the JANUS files.",
+     "Question $theorist.first about the $secret_system files.",
      "Save the evidence onto the drive."
     ]
    }

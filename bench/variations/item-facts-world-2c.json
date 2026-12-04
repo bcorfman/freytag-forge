@@ -19,15 +19,15 @@
         "name": "purge-clock",
         "inputs": [
           "Read the transfer orders moving through the command levels.",
-          "Ask Daniel what he is hiding.",
+          "Ask $theorist.first what he is hiding.",
           "Search the command levels for the purge schedule.",
           "Check the copied files for proof of the purge order.",
-          "Argue with Daniel about sending the copied files now.",
-          "Search the maintenance reports for Josephine's route marker.",
-          "Decode Josephine's coded message.",
-          "Lead Daniel down the upper command corridors.",
-          "Hand Daniel the copied files.",
-          "Follow Josephine's route through the maintenance network."
+          "Argue with $theorist.first about sending the copied files now.",
+          "Search the maintenance reports for $friend.first's route marker.",
+          "Decode $friend.first's coded message.",
+          "Lead $theorist.first down the upper command corridors.",
+          "Hand $theorist.first the copied files.",
+          "Follow $friend.first's route through the maintenance network."
         ]
       }
     ]

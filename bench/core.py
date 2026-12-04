@@ -52,6 +52,7 @@ from storygame.runtime.validation import ProposalValidationError, predicate_matc
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import scene_entry_texts
+from storygame.story_source.variables import resolve_text
 
 
 def _record_authored_segments(
@@ -171,11 +172,36 @@ def read_json(path: Path) -> dict[str, Any]:
         raise ValueError(f"cannot read JSON file {path}: {error}") from error
     if not isinstance(value, dict):
         raise ValueError(f"JSON file {path} must contain an object")
+
+    return value
+
+
+def read_variation_json(path: Path) -> dict[str, Any]:
+    value = read_json(path)
+    package_value = value.get("story_package", value.get("package", DEFAULT_PACKAGE))
+    package_path = resolve_package(path, package_value) if isinstance(package_value, str) else None
+    catalog_path = package_path / "source" / "catalog.yaml" if package_path is not None else None
+    if catalog_path is not None and catalog_path.is_file():
+        catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8"))
+
+        def resolve(value: Any) -> Any:
+            if isinstance(value, str):
+                return resolve_text(value, catalog)
+            if isinstance(value, dict):
+                return {
+                    resolve_text(key, catalog) if isinstance(key, str) else key: resolve(child)
+                    for key, child in value.items()
+                }
+            if isinstance(value, list):
+                return [resolve(child) for child in value]
+            return value
+
+        value = resolve(value)
     return value
 
 
 def load_variation(path: Path) -> dict[str, Any]:
-    return resolve_variation(read_json(path), path)
+    return resolve_variation(read_variation_json(path), path)
 
 
 def default_variation(package: str = DEFAULT_PACKAGE) -> dict[str, Any]:
