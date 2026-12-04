@@ -133,7 +133,7 @@ def test_late_scene_cue_survives_saturated_turn_record_ids(monkeypatch: pytest.M
     result = engine.turn("Search the gap.")
 
     assert result.selected_knowledge_ids == (CARD_REVEAL,)
-    assert _has_fact(state, "memory_card_recovered")
+    assert _has_fact(state, "key_evidence_recovered")
 
 
 def test_transition_record_does_not_provide_recent_cue(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -201,7 +201,7 @@ def test_exact_negatives_keep_their_existing_targets(monkeypatch: pytest.MonkeyP
     state, engine, _provider = _cue_state(monkeypatch)
     wrong_target = engine.turn("Search the kitchen.")
     assert wrong_target.selected_knowledge_ids == (KITCHEN_REVEAL,)
-    assert not _has_fact(state, "memory_card_recovered")
+    assert not _has_fact(state, "key_evidence_recovered")
 
 
 def test_cue_word_does_not_grant_reveal_without_action_evidence(monkeypatch: pytest.MonkeyPatch) -> None:

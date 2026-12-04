@@ -39,10 +39,10 @@ def test_protected_entities_loads_as_tuple_and_is_optional(tmp_path: Path) -> No
 
 def test_protected_entities_round_trip_is_preserved(tmp_path: Path) -> None:
     root = _copy_source(tmp_path)
-    _write_catalog(root, ["friend", "memory_card"])
+    _write_catalog(root, ["friend", "key_evidence"])
     package = compile_source_tree(root)
-    assert package.world.protected_entities == ("friend", "memory_card")
-    assert convert_catalog(package, {})["protected_entities"] == ["friend", "memory_card"]
+    assert package.world.protected_entities == ("friend", "key_evidence")
+    assert convert_catalog(package, {})["protected_entities"] == ["friend", "key_evidence"]
 
 
 @pytest.mark.parametrize(
@@ -66,9 +66,9 @@ def test_story_tool_replaces_adds_and_drops_only_the_protected_list(tmp_path: Pa
     monkeypatch.chdir(root)
     catalog = root / "catalog.yaml"
     assert main(["set", "catalog:story.protected_entities", "[friend]"]) == 0
-    assert main(["set", "catalog:story.protected_entities", "--add", "memory_card"]) == 0
+    assert main(["set", "catalog:story.protected_entities", "--add", "key_evidence"]) == 0
     assert main(["set", "catalog:story.protected_entities", "--drop", "friend"]) == 0
-    assert load_document(catalog)["protected_entities"] == ["memory_card"]
+    assert load_document(catalog)["protected_entities"] == ["key_evidence"]
 
 
 def test_story_tool_add_creates_the_missing_protected_list(tmp_path: Path, monkeypatch) -> None:

@@ -90,7 +90,7 @@ def test_the_text_variants_establish_the_text_fact_and_nothing_about_the_card():
     }
     assert {operation.fact_id for operation in entries["k_sl_1a_j_r3"].establishes} == {"player_calls_read"}
     protected = {
-        "memory_card_recovered",
+        "key_evidence_recovered",
         "continuity_initiative_known",
         "friend_warning_known",
         "friend_lead_actionable",

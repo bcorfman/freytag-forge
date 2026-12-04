@@ -53,7 +53,7 @@ def test_rename_refuses_cross_kind_collision_and_existing_new_id(tmp_path: Path,
     assert "also defined as" in capsys.readouterr().err
     assert {path: path.read_bytes() for path in root.rglob("*.yaml")} == before
 
-    assert main(["rename", "fact:alarm_log_read", "memory_card_recovered"]) == 1
+    assert main(["rename", "fact:alarm_log_read", "key_evidence_recovered"]) == 1
     assert "already exists" in capsys.readouterr().err
     assert {path: path.read_bytes() for path in root.rglob("*.yaml")} == before
 

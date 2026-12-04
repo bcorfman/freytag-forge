@@ -94,7 +94,7 @@ def test_park_bench_entry_world_structure_records_under_clues_and_checkpoint() -
     assert checkpoint_index == next(
         index for index, checkpoint in enumerate(walk.checkpoints) if checkpoint.snapshot.current_scene_id == "1B"
     )
-    for entity_id in ("transit_card", "number_sequence", "friend_photograph"):
+    for entity_id in ("route_clue", "coded_clue", "friend_photograph"):
         assert structure[entity_id]["parent"] == "park_bench"
         assert structure[entity_id]["relation"] == "under"
         assert structure[entity_id]["hidden"] is True

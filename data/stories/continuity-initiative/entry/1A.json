@@ -20,7 +20,7 @@
   },
   "scene_id": "1A",
   "schema": 1,
-  "source_fingerprint": "6783a19e4fd8d1a386f7c06e43eef3b6cd354361625ee929fc3a25ec9b6abd05",
+  "source_fingerprint": "7850312aacf7316d6c070ea8ae8bb65373ab60570b3b60914cae01f31f41ce11",
   "story_facts": [
     {
       "object": null,
@@ -99,6 +99,12 @@
         "value": "closed"
       },
       {
+        "object": "intact",
+        "predicate": "wk_axis",
+        "subject": "route_clue",
+        "value": "intact"
+      },
+      {
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "senior_official",
@@ -123,16 +129,16 @@
         "value": "conscious"
       },
       {
-        "object": "intact",
-        "predicate": "wk_axis",
-        "subject": "transit_card",
-        "value": "intact"
-      },
-      {
         "object": "overturned",
         "predicate": "wk_axis",
         "subject": "workstation_chair",
         "value": "overturned"
+      },
+      {
+        "object": "true",
+        "predicate": "wk_hidden",
+        "subject": "coded_clue",
+        "value": null
       },
       {
         "object": "true",
@@ -143,13 +149,7 @@
       {
         "object": "true",
         "predicate": "wk_hidden",
-        "subject": "memory_card",
-        "value": null
-      },
-      {
-        "object": "true",
-        "predicate": "wk_hidden",
-        "subject": "number_sequence",
+        "subject": "key_evidence",
         "value": null
       },
       {
@@ -167,7 +167,7 @@
       {
         "object": "true",
         "predicate": "wk_hidden",
-        "subject": "transit_card",
+        "subject": "route_clue",
         "value": null
       },
       {
@@ -311,6 +311,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "key_evidence",
+        "value": "friend_drawer"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "kitchen",
         "value": "friend_home"
       },
@@ -349,12 +355,6 @@
         "predicate": "wk_parent",
         "subject": "medical_level",
         "value": "detention_level"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "memory_card",
-        "value": "friend_drawer"
       },
       {
         "object": null,
@@ -665,6 +665,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "key_evidence",
+        "value": "under"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "kitchen",
         "value": "in"
       },
@@ -703,12 +709,6 @@
         "predicate": "wk_relation",
         "subject": "medical_level",
         "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "memory_card",
-        "value": "under"
       },
       {
         "object": null,

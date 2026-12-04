@@ -108,7 +108,7 @@ def test_loading_and_validation(tmp_path: Path) -> None:
                 "split": "diagnostic",
                 "scene": "1A",
                 "commands": ["Search the drawer."],
-                "expect": {"state": {"memory_card": "floating"}},
+                "expect": {"state": {"key_evidence": "floating"}},
             }
         ],
     )
@@ -123,11 +123,11 @@ def test_loading_and_validation(tmp_path: Path) -> None:
                 "split": "diagnostic",
                 "scene": "1A",
                 "commands": ["Search the drawer."],
-                "expect": {"state": {"memory_card": "beneath_friend_drawer"}},
+                "expect": {"state": {"key_evidence": "beneath_friend_drawer"}},
             }
         ],
     )
-    assert load_cases(accepted_state)[0].expect.state == {"memory_card": "beneath_friend_drawer"}
+    assert load_cases(accepted_state)[0].expect.state == {"key_evidence": "beneath_friend_drawer"}
 
 
 def _write_json(tmp_path: Path, payload: object) -> Path:
@@ -169,8 +169,8 @@ def test_metrics_are_scored_independently() -> None:
         ("action", Expectation(action="search"), TurnObservation(action="search"), "action_correct"),
         (
             "state",
-            Expectation(state={"memory_card": "with_player"}),
-            TurnObservation(state={"memory_card": "with_player"}),
+            Expectation(state={"key_evidence": "with_player"}),
+            TurnObservation(state={"key_evidence": "with_player"}),
             "state_correct",
         ),
         ("prose", Expectation(prose_must_not_assert=("a claim",)), TurnObservation(prose="quiet"), "prose_correct"),
@@ -313,7 +313,7 @@ def test_pipeline_arm_save_load_and_second_command() -> None:
     assert len(observations) == 2
     assert calls == list(case.commands)
     expected_state = {
-        "memory_card": "beneath_friend_drawer",
+        "key_evidence": "beneath_friend_drawer",
         "player_truck": "away",
     }
     assert all(observation.state == expected_state for observation in observations)
@@ -520,9 +520,9 @@ def test_pipeline_arm_reports_state_after_real_world_effect(monkeypatch: pytest.
         }
 
     observation = PipelineArm(narrator).play(case, RuntimeState.bootstrap(PACKAGE))[0]
-    score = score_turn(Expectation(state={"memory_card": "with_player"}), observation)
+    score = score_turn(Expectation(state={"key_evidence": "with_player"}), observation)
 
-    assert observation.state["memory_card"] == "with_player"
+    assert observation.state["key_evidence"] == "with_player"
     assert score.state_correct is True
 
 

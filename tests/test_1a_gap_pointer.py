@@ -158,7 +158,7 @@ def test_gap_commands_still_match_the_card_and_not_the_pointer(command: str) -> 
 
 def test_drawer_gap_pointers_are_unavailable_after_card_recovery() -> None:
     state = _state()
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
 
     candidates = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "").candidates
 
@@ -200,7 +200,7 @@ def test_pointer_fires_then_leaves_the_card_candidate_available() -> None:
     engine.turn("Search the gap beneath the drawer.")
 
     assert CARD_STORYLET in engine.state.fired_event_ids
-    assert _has_fact(engine.state, "memory_card_recovered")
+    assert _has_fact(engine.state, "key_evidence_recovered")
     candidates = {candidate.id for candidate in engine.projector.project(engine.state, PLAYER_AUDIENCE, "").candidates}
     assert F_R1 not in candidates
     assert F_R2 not in candidates
@@ -212,7 +212,7 @@ def test_pointer_realization_r2_fires_its_own_storylet() -> None:
 
     assert F_STORYLET in engine.state.fired_event_ids
     assert _has_fact(engine.state, NEW_FACT)
-    assert not _has_fact(engine.state, "memory_card_recovered")
+    assert not _has_fact(engine.state, "key_evidence_recovered")
 
 
 def test_pointer_fact_is_catalogued_but_read_by_no_gate_or_transition() -> None:
@@ -223,7 +223,7 @@ def test_pointer_fact_is_catalogued_but_read_by_no_gate_or_transition() -> None:
     assert {knowledge.id for knowledge in fact_claims} == {F_R1, "k_sl_1a_f_r3"}
     assert all(
         any(
-            requirement.fact_id == "memory_card_recovered" and requirement.equals is False
+            requirement.fact_id == "key_evidence_recovered" and requirement.equals is False
             for requirement in knowledge.requires
         )
         for knowledge in fact_claims
@@ -255,7 +255,7 @@ def test_1a_transition_and_timer_remain_authored_values() -> None:
     assert tuple(predicate.fact_id for predicate in transition.triggers) == (
         "friend_lead_actionable",
         "patrol_return_pressure",
-        "memory_card_recovered",
+        "key_evidence_recovered",
     )
-    assert transition.required_dependencies == ("memory_card",)
+    assert transition.required_dependencies == ("key_evidence",)
     assert (scene.min_turns, scene.nudge_after_turns, scene.handoff_after_turns) == (13, 14, 15)

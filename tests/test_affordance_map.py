@@ -164,20 +164,20 @@ def test_whole_package_findings_match_recorded_gaps():
             "processing_line",
             "friend_home",
             "kitchen",
-            "memory_card",
+            "key_evidence",
             "friend_phone",
             "theorist_hideout",
             "service_level",
-            "transit_card",
+            "route_clue",
         )
     ] + [
         {"check": 3, "scene_id": "1C", "gate": "t_1c_2a:facility_infiltration_needed", "subject": subject}
         for subject in (
-            "memory_card",
+            "key_evidence",
             "friend_phone",
             "theorist_hideout",
             "kitchen",
-            "transit_card",
+            "route_clue",
         )
     ]
     assert sorted(actual_1c, key=lambda item: (item["check"], item["subject"])) == sorted(
@@ -207,7 +207,7 @@ def test_continuity_1a_gate_affordances_include_drawer_and_memory_card():
             "player_laptop",
         }
     )
-    assert any("memory_card" in source["reveals"] for gate in scene["gates"] for source in gate["sources"])
+    assert any("key_evidence" in source["reveals"] for gate in scene["gates"] for source in gate["sources"])
 
 
 def test_protagonist_is_never_an_affordance():
@@ -226,8 +226,8 @@ def test_source_reveal_is_separate_from_its_affordances():
     amap = build_affordance_map(package)
     sources = [source for scene in amap["scenes"] for gate in scene["gates"] for source in gate["sources"]]
     source = next(source for source in sources if source["id"] == "k_sl_1a_b_r0")
-    assert source["reveals"] == ["memory_card"]
-    assert "memory_card" not in {affordance["entity_id"] for affordance in source["affordances"]}
+    assert source["reveals"] == ["key_evidence"]
+    assert "key_evidence" not in {affordance["entity_id"] for affordance in source["affordances"]}
 
 
 def test_affordances_and_scene_location_include_aliases():

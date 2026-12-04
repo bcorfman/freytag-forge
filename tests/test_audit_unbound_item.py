@@ -17,9 +17,9 @@ KNOWN_UNBOUND = frozenset(
         ("k_sl_1a_g_r1", "friend_reading_glasses"),
         ("k_sl_1a_g_r1", "friend_tea_mug"),
         ("k_sl_1a_g_r1", "manuscript_pages"),
-        ("k_sl_1c_c_secure_route", "transit_card"),
-        ("k_sl_3c_a_r1", "portable_archive"),
-        ("k_sl_3c_a_r2", "portable_archive"),
+        ("k_sl_1c_c_secure_route", "route_clue"),
+        ("k_sl_3c_a_r1", "evidence_backup"),
+        ("k_sl_3c_a_r2", "evidence_backup"),
         # Passing mentions appeared when "truck" and "laptop" became short names.
         ("k_sl_1a_b_r0", "player_laptop"),
         ("k_sl_1a_b_r0", "player_truck"),

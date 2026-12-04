@@ -21,7 +21,7 @@ def test_audit_records_each_command_and_authoritative_world_shape() -> None:
     assert len(report["radio_custody_by_command"]) == 9
     assert report["exit"]["scene_id"] != "3A"
 
-    required_ids = {"player", "friend", "theorist", "captives", "stolen_radio"}
+    required_ids = {"player", "friend", "theorist", "captives", "secret_channel"}
     for record in report["commands"]:
         assert set(record) >= {"command", "scene_id", "left_scene", "true_fact_ids", "placements"}
         assert record["true_fact_ids"] == sorted(record["true_fact_ids"])

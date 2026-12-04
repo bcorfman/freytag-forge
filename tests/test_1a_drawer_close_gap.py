@@ -24,7 +24,7 @@ CLOSE_ID = "k_sl_1a_f_r3"
 CLOSE_TEXT = story_text("claim:k_sl_1a_f_r3.text", package=PACKAGE)
 GAP_FACT = "drawer_gap_pointed_out"
 OPENED_FACT = "drawer_opened"
-CARD_FACT = "memory_card_recovered"
+CARD_FACT = "key_evidence_recovered"
 STORYLET = "SL-1A-F"
 CARD_FIND = "k_sl_1a_b_r0"
 RAM_EVENT = "officer_rams_drawer_1a"

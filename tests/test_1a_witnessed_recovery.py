@@ -100,10 +100,10 @@ def test_witnessed_recovery_hands_off_challenge_and_commits_patrol_facts(monkeyp
     result = engine.turn(COMMAND)
 
     assert result.selected_knowledge_ids == (WITNESSED_CARD_REVEAL,)
-    assert _has_true(state, "memory_card_recovered")
+    assert _has_true(state, "key_evidence_recovered")
     assert _has_true(state, "card_challenged")
     assert _has_true(state, "player_marked_by_patrol")
-    assert world_for(PACKAGE, state.facts).parent("memory_card") == "player"
+    assert world_for(PACKAGE, state.facts).parent("key_evidence") == "player"
     assert world_for(PACKAGE, state.facts).parent("officer") == "kitchen"
     assert sum(text.count(CHALLENGE) for text in _texts(result)) == 1
 
@@ -137,7 +137,7 @@ def test_unwitnessed_recovery_keeps_plain_card_handoff(monkeypatch: pytest.Monke
     result = engine.turn(COMMAND)
 
     assert result.selected_knowledge_ids == (CARD_REVEAL,)
-    assert _has_true(state, "memory_card_recovered")
+    assert _has_true(state, "key_evidence_recovered")
     assert not _has_true(state, "card_challenged")
     assert not _has_true(state, "player_marked_by_patrol")
 

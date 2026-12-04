@@ -14,7 +14,7 @@ Split = Literal["diagnostic", "held_out"]
 CreationKind = Literal["none", "descriptive", "interactable", "route_clue_person_capability"]
 
 STATE_VOCABULARY: dict[str, tuple[str, ...]] = {
-    "memory_card": ("beneath_friend_drawer", "with_player", "not_with_player"),
+    "key_evidence": ("beneath_friend_drawer", "with_player", "not_with_player"),
     "player": ("truck_driver_seat",),
     "player_truck": ("at_workstation", "away"),
     "player_laptop": ("truck_passenger_seat",),
@@ -62,10 +62,10 @@ def _parent_and_relation(item: str, parent: str, relation: str) -> StatePredicat
 # remains story-agnostic; these predicates read the canonical world facts that
 # RuntimeState maintains for the continuity-initiative cases.
 STATE_PREDICATES: dict[str, dict[str, StatePredicate]] = {
-    "memory_card": {
-        "beneath_friend_drawer": _parent_and_relation("memory_card", "friend_drawer", "under"),
-        "with_player": _parent_is("memory_card", "player"),
-        "not_with_player": _parent_is_not("memory_card", "player"),
+    "key_evidence": {
+        "beneath_friend_drawer": _parent_and_relation("key_evidence", "friend_drawer", "under"),
+        "with_player": _parent_is("key_evidence", "player"),
+        "not_with_player": _parent_is_not("key_evidence", "player"),
     },
     "player": {"truck_driver_seat": _parent_is("player", "truck_driver_seat")},
     "player_truck": {

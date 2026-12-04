@@ -20,7 +20,7 @@ def _state(*, warning: bool = False, patrol: bool = False, card: bool = False) -
     facts = (
         ("friend_warning_known", warning),
         ("patrol_in_house", patrol),
-        ("memory_card_recovered", card),
+        ("key_evidence_recovered", card),
     )
     for fact_id, enabled in facts:
         if enabled:
