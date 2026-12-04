@@ -187,7 +187,7 @@ groups:
     - guards
     - guard
 items:
-  memory_card:
+  key_evidence:
     name: $friend's memory card
     aliases:
     - memory card
@@ -403,7 +403,7 @@ items:
     fixed: true
     kind: seat
     contents_complete: true
-  transit_card:
+  route_clue:
     name: Transit token
     hidden: true
     unavailable: destroyed
@@ -423,7 +423,7 @@ items:
     - $friend's photograph
     - $friend's photo
     hidden: true
-  number_sequence:
+  coded_clue:
     name: handwritten number sequence
     aliases:
     - number sequence
@@ -432,12 +432,12 @@ items:
   override_codes:
     name: emergency override codes
     hidden: true
-  stolen_radio:
+  secret_channel:
     name: stolen radio
   gate_status_panel:
     name: gate-status panel
     fixed: true
-  portable_archive:
+  evidence_backup:
     name: Portable data case
     aliases:
     - data case
@@ -572,7 +572,7 @@ items:
     aliases:
     - archive terminal
     fixed: true
-  build_record:
+  author_record:
     name: build record
     scoped_aliases:
     - access section
@@ -650,10 +650,10 @@ protected_knowledge:
 - theorist_history
 - janus_phase_two
 disclosure_guards:
-  memory_card_word_guard:
+  key_evidence_word_guard:
     terms:
     - card
-    unlock_fact: memory_card_recovered
+    unlock_fact: key_evidence_recovered
 unplaced_facts:
   false_identities_ready:
     purpose: $player and $theorist have credible technical-inspector identities and a cooling-water/ventilation cover story for entering the facility.

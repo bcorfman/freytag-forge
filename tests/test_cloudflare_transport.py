@@ -87,7 +87,7 @@ def _package_without_authored_fields(package, knowledge_ids: set[str], *, strip_
 
 
 def _activate_card_reading(state: RuntimeState) -> None:
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
 
 
@@ -143,7 +143,7 @@ def _groupless_3c_package():
 
 
 def _assert_memory_card_in_custody(state: RuntimeState) -> None:
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
 
 
 def _rendered_character_line(character_id: str) -> str:
@@ -628,7 +628,7 @@ def test_opening_scene_details_omit_unrevealed_items(monkeypatch) -> None:
 
 def test_established_item_details_are_kept() -> None:
     provider = CloudflareTurnProvider(worker_url="", token="", state=RuntimeState.bootstrap(PACKAGE))
-    provider.last_projection = SimpleNamespace(established_entity_ids=("memory_card",))
+    provider.last_projection = SimpleNamespace(established_entity_ids=("key_evidence",))
 
     assert provider._revealed_details(("Michelle's memory card",)) == ["Michelle's memory card"]
 
@@ -2214,7 +2214,7 @@ def test_turn_rules_name_possessive_items_in_the_current_scene() -> None:
 
 
 def test_turn_rules_omit_unplaced_possessive_scene_item() -> None:
-    memory_card = next(item for item in PACKAGE.world.items if item.id == "memory_card")
+    memory_card = next(item for item in PACKAGE.world.items if item.id == "key_evidence")
     custom_card = memory_card.model_copy(update={"name": "Avery's hidden card"})
     custom_world = PACKAGE.world.model_copy(
         update={"items": tuple(custom_card if item.id == memory_card.id else item for item in PACKAGE.world.items)}
@@ -2230,7 +2230,7 @@ def test_turn_rules_omit_unplaced_possessive_scene_item() -> None:
 
 
 def test_turn_rules_omit_guarded_placement_after_fact_is_asserted() -> None:
-    archive = next(item for item in PACKAGE.world.items if item.id == "portable_archive")
+    archive = next(item for item in PACKAGE.world.items if item.id == "evidence_backup")
     custom_archive = archive.model_copy(update={"name": "Rebecca's data case"})
     custom_world = PACKAGE.world.model_copy(
         update={"items": tuple(custom_archive if item.id == archive.id else item for item in PACKAGE.world.items)}
@@ -2243,7 +2243,7 @@ def test_turn_rules_omit_guarded_placement_after_fact_is_asserted() -> None:
 
     assert "Rebecca's data case is with Rebecca in her hands." in provider._turn_rules()
 
-    state.facts.assert_fact(Fact(predicate="portable_archive_secured", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="evidence_backup_secured", subject="story", value="true"))
     apply_world_effects(package, state.facts)
 
     assert not any("Rebecca's data case" in rule for rule in provider._turn_rules())
@@ -2375,7 +2375,7 @@ def test_guarded_item_placement_rule_tracks_guard_fact() -> None:
             "item_placements": {
                 "synthetic_item": ItemPlacement(
                     placement="beneath the test desk",
-                    while_fact_false="memory_card_recovered",
+                    while_fact_false="key_evidence_recovered",
                 )
             },
         }
@@ -2402,7 +2402,7 @@ def test_true_guarded_item_placement_rule_appears_after_fact() -> None:
         update={
             "item_ids": (*scene.metadata.item_ids, "synthetic_item"),
             "item_placements": {
-                "synthetic_item": ItemPlacement(placement="with Kristin", while_fact_true="memory_card_recovered")
+                "synthetic_item": ItemPlacement(placement="with Kristin", while_fact_true="key_evidence_recovered")
             },
         }
     )
@@ -2651,7 +2651,7 @@ def test_model_selection_of_migrated_candidate_on_nonmatching_turn_does_not_comm
     proposal = RuntimeEngine(state, provider).turn("Search the kitchen for signs of a struggle.")
 
     assert proposal.selected_knowledge_ids == ()
-    assert Fact(predicate="memory_card_recovered", subject="story", value="true") not in state.facts.asserted
+    assert Fact(predicate="key_evidence_recovered", subject="story", value="true") not in state.facts.asserted
     assert provider.recovery_count == 1
     assert len(payloads) == 2
     assert "k_sl_1a_b_r1" not in payloads[1]["system"]
@@ -2694,7 +2694,7 @@ def test_matcher_composes_migrated_reveal_on_the_action_that_earns_it(monkeypatc
             "k_sl_1a_d_r1",
             "SL-1A-D",
             "Read the rest of the files.",
-            ("friend_warning_known", "memory_card_recovered"),
+            ("friend_warning_known", "key_evidence_recovered"),
             id="remaining-files",
         ),
     ],

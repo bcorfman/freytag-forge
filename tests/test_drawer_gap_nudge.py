@@ -21,7 +21,7 @@ CARD_FIND_PATROL = "k_sl_1a_b_r0w"
 OPEN_DRAWER = "k_sl_1a_f_r1"
 GAP_STORYLET = "SL-1A-F"
 GAP_FACT = "drawer_gap_pointed_out"
-CARD_FACT = "memory_card_recovered"
+CARD_FACT = "key_evidence_recovered"
 NUDGE_TEXT = story_text("claim:k_sl_1a_f_r2.text")
 
 BARE_DRAWER_COMMANDS = (

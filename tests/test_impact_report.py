@@ -135,7 +135,17 @@ def test_new_report_files_contain_no_story_words() -> None:
         Path("storygame/story_package/impact_report.py"),
         Path("scripts/impact_report.py"),
     )
-    forbidden = ("memory_card", "patrol", "laptop", "k_sl_", "t_1a", "pursuit_1b", "continuity", "kristin")
+    forbidden = (
+        "memory_card",
+        "key_evidence",
+        "patrol",
+        "laptop",
+        "k_sl_",
+        "t_1a",
+        "pursuit_1b",
+        "continuity",
+        "kristin",
+    )
     for path in paths:
         contents = path.read_text(encoding="utf-8").casefold()
         assert not any(word in contents for word in forbidden), path

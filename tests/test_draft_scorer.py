@@ -827,14 +827,14 @@ def test_state_bad_examples_have_pairs():
         "B16": ["not_status(friend, incapacitated) before decision"],
     }
     spoil = {
-        "B01": lambda world: world.reveal("memory_card") and True,
+        "B01": lambda world: world.reveal("key_evidence") and True,
         "B03": lambda world: world.move("friend_phone", "friend") and True,
         "B04": lambda world: world.move("player", "outside_house") and True,
         "B16": lambda world: world.set_status("friend", "incapacitated") and True,
     }
     for bad_id, state_terms in terms.items():
         package, good_snapshots = _world_snapshots(
-            (lambda w: w.reveal("memory_card") and w.move("memory_card", "player"))
+            (lambda w: w.reveal("key_evidence") and w.move("key_evidence", "player"))
             if bad_id == "B01"
             else (lambda w: w.move("friend_phone", "player"))
             if bad_id == "B03"
@@ -893,11 +893,11 @@ def test_new_acceptance_terms_fail_on_spoiled_records_and_unscore_without_record
 @pytest.mark.parametrize(
     ("term", "reason", "mutator"),
     [
-        ("holder(memory card, Kristin)", "wrong_holder", lambda w: w.move("memory_card", "friend")),
-        ("not_holder(memory card, Kristin)", "held", lambda w: w.move("memory_card", "player")),
-        ("parent(memory card, drawer, under)", "wrong_parent", lambda w: w.move("memory_card", "player")),
+        ("holder(memory card, Kristin)", "wrong_holder", lambda w: w.move("key_evidence", "friend")),
+        ("not_holder(memory card, Kristin)", "held", lambda w: w.move("key_evidence", "player")),
+        ("parent(memory card, drawer, under)", "wrong_parent", lambda w: w.move("key_evidence", "player")),
         ("axis(drawer, closed)", "wrong_axis", lambda w: w.set_axis("friend_drawer", "open")),
-        ("hidden(memory card)", "not_hidden", lambda w: w.reveal("memory_card")),
+        ("hidden(memory card)", "not_hidden", lambda w: w.reveal("key_evidence")),
         ("status(friend, incapacitated)", "wrong_status", lambda w: w.set_status("friend", "missing")),
         ("not_status(friend, incapacitated)", "has_status", lambda w: w.set_status("friend", "incapacitated")),
         ("created(new box, thing, Michelle's house)", "already_existed", lambda w: w.create("new box", "friend_home")),
@@ -926,7 +926,7 @@ def test_new_acceptance_terms_fail_on_spoiled_records_and_unscore_without_record
 )
 def test_every_state_failure_reason(term, reason, mutator):
     good_mutator = {
-        "holder(memory card, Kristin)": lambda w: (w.reveal("memory_card"), w.move("memory_card", "player")),
+        "holder(memory card, Kristin)": lambda w: (w.reveal("key_evidence"), w.move("key_evidence", "player")),
         "status(friend, incapacitated)": lambda w: w.set_status("friend", "incapacitated"),
     }.get(term)
     if term.startswith("created(") and reason == "already_existed":
@@ -980,10 +980,10 @@ def test_every_state_failure_reason(term, reason, mutator):
     assert _state_score(term, good, package, case_data=case_data).failed == ()
     if term == "not_holder(memory card, Kristin)":
         bad_package, bad = _world_pair(
-            lambda w: (w.reveal("memory_card"), w.move("memory_card", "player")), lambda w: True
+            lambda w: (w.reveal("key_evidence"), w.move("key_evidence", "player")), lambda w: True
         )
     elif term == "parent(memory card, drawer, under)":
-        bad_package, bad = _world_pair(None, lambda w: (w.reveal("memory_card"), w.move("memory_card", "player")))
+        bad_package, bad = _world_pair(None, lambda w: (w.reveal("key_evidence"), w.move("key_evidence", "player")))
     elif term.startswith("created(") and reason == "already_existed":
         bad_package, bad = _world_pair(lambda w: w.create("new box", "friend_home"), lambda w: True)
     elif term.startswith("created(") and reason == "not_created":
@@ -1088,7 +1088,7 @@ def test_state_term_is_unscored_without_a_needed_snapshot():
     for term, needed in terms_and_keys.items():
         if term == "holder(memory card, Kristin)":
             package, snapshots = _world_snapshots(
-                lambda world: (world.reveal("memory_card"), world.move("memory_card", "player"))
+                lambda world: (world.reveal("key_evidence"), world.move("key_evidence", "player"))
             )
         elif term == "status(friend, incapacitated)":
             package, snapshots = _world_snapshots(lambda world: world.set_status("friend", "incapacitated"))

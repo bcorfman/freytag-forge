@@ -67,7 +67,7 @@ def test_new_item_creates_the_record_and_placements(tmp_path: Path, capsys: pyte
     "arguments",
     [
         ["Bad-ID", "--name", "Probe", "--kind", "supporter", "--scene", "1A=kitchen"],
-        ["memory_card", "--name", "Probe", "--kind", "supporter", "--scene", "1A=kitchen"],
+        ["key_evidence", "--name", "Probe", "--kind", "supporter", "--scene", "1A=kitchen"],
         ["new_probe", "--name", "Probe", "--kind", "supporter", "--scene", "bad"],
         ["new_probe", "--name", "Probe", "--kind", "supporter", "--scene", "9Z=kitchen"],
         ["new_probe", "--name", "Probe", "--kind", "supporter", "--scene", "1A=kitchen", "--scene", "1A=outside_house"],

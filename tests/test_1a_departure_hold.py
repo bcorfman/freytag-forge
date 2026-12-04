@@ -92,7 +92,7 @@ def test_the_hold_answers_a_departure_command_at_the_truck() -> None:
         "Head for the park.",
         "Pull away and go to the park bench.",
     ):
-        assert _handoff_id(command, memory_card_recovered=True) == KNOWLEDGE_ID
+        assert _handoff_id(command, key_evidence_recovered=True) == KNOWLEDGE_ID
 
 
 def test_the_hold_stays_quiet_for_other_commands_and_places() -> None:
@@ -111,14 +111,14 @@ def test_the_hold_text_is_the_approved_wording_for_each_patrol_state() -> None:
 
 
 def test_the_hold_can_repeat() -> None:
-    assert _handoff_id("Drive to the park.", memory_card_recovered=True, departure_held=True) == KNOWLEDGE_ID
+    assert _handoff_id("Drive to the park.", key_evidence_recovered=True, departure_held=True) == KNOWLEDGE_ID
 
 
 def test_the_hold_sets_only_its_own_fact() -> None:
     entry = _knowledge()[KNOWLEDGE_ID]
     assert {(operation.fact_id, operation.value) for operation in entry.establishes} == {("departure_held", True)}
     protected = {
-        "memory_card_recovered",
+        "key_evidence_recovered",
         "friend_lead_actionable",
         "patrol_return_pressure",
         "patrol_departed",
@@ -165,7 +165,7 @@ def test_an_early_drive_command_keeps_the_scene_and_shows_the_hold(monkeypatch) 
         ({"patrol_on_scene": True}, ON_SCENE_TEXT),
         ({"patrol_departed": True}, DEPARTED_TEXT),
     ):
-        state = _state(truck=True, memory_card_recovered=True, **facts)
+        state = _state(truck=True, key_evidence_recovered=True, **facts)
         engine = RuntimeEngine(
             state, CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
         )
@@ -178,7 +178,7 @@ def test_an_early_drive_command_keeps_the_scene_and_shows_the_hold(monkeypatch) 
 def test_the_scene_still_leaves_once_the_floor_and_triggers_hold() -> None:
     state = _state(
         turn_index=13,
-        memory_card_recovered=True,
+        key_evidence_recovered=True,
         patrol_return_pressure=True,
     )
     engine = RuntimeEngine(state, lambda _command: {"segments": []})

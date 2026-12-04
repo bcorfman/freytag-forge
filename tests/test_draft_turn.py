@@ -577,8 +577,8 @@ def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
     def setup(state):
         world = world_for(state.package, state.facts)
         assert world.set_status("friend_phone", "destroyed").ok
-        assert world.reveal("memory_card").ok
-        assert world.move("memory_card", "player", by="player").ok
+        assert world.reveal("key_evidence").ok
+        assert world.move("key_evidence", "player", by="player").ok
 
     state = state_for()
     setup(state)

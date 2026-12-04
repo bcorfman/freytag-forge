@@ -113,7 +113,7 @@ def test_observation_request_never_exposes_hidden_story_item() -> None:
     )
 
     assert "Michelle's memory card" not in user
-    assert "memory_card" not in user
+    assert "key_evidence" not in user
 
 
 def test_non_observation_action_adds_no_projection_lines() -> None:
@@ -233,9 +233,9 @@ def _capture_drawer_observation_prompt(
         provider.observation_request = request
         world = world_for(package, state.facts)
         if move_card:
-            state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+            state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
             apply_world_effects(package, state.facts)
-            assert world.parent("memory_card") == "player"
+            assert world.parent("key_evidence") == "player"
         if keep_item_in_drawer:
             assert world.move("friend_phone", "friend_drawer").ok
 

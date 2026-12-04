@@ -31,7 +31,7 @@ def _real_ids(world):
         "drawer": world.resolve("drawer"),
         "workstation": world.resolve("workstation"),
         "kitchen": world.resolve("kitchen"),
-        "memory_card": world.resolve("Michelle's memory card"),
+        "key_evidence": world.resolve("Michelle's memory card"),
     }
 
 
@@ -96,7 +96,7 @@ def test_real_package_facts_cover_observation_cases():
         "drawer": "friend_drawer",
         "workstation": "friend_workstation",
         "kitchen": "kitchen",
-        "memory_card": "memory_card",
+        "key_evidence": "key_evidence",
     }
     assert world.parent(ids["truck"]) == "outside_house"
     assert world.parent(ids["laptop"]) == "truck_center_console"
@@ -104,9 +104,9 @@ def test_real_package_facts_cover_observation_cases():
     assert world.holder(ids["laptop"]) is None
     assert world.place_label(ids["laptop"]) == "on the center console of Kristin's truck"
     assert world.axis_values(ids["drawer"])["open"] == "closed"
-    assert world.parent(ids["memory_card"]) == ids["drawer"]
-    assert world.relation(ids["memory_card"]) == "under"
-    assert world.is_hidden(ids["memory_card"])
+    assert world.parent(ids["key_evidence"]) == ids["drawer"]
+    assert world.relation(ids["key_evidence"]) == "under"
+    assert world.is_hidden(ids["key_evidence"])
     public_contents = tuple(child for child in world.contents(ids["drawer"]) if not world.is_hidden(child))
     assert public_contents
     assert all(world.is_shut_away(child) for child in public_contents)
@@ -150,7 +150,7 @@ def test_given_with_closed_container_mixes_shut_away_and_visible_queries():
     assert world.axis_values(ids["drawer"])["open"] == "closed"
     assert all(not world.is_visible(child) and world.is_shut_away(child) for child in public_contents)
     assert set(public_contents).issubset(world.given_with(ids["drawer"]))
-    assert ids["memory_card"] not in world.given_with(ids["drawer"])
+    assert ids["key_evidence"] not in world.given_with(ids["drawer"])
 
     assert world.set_axis(ids["drawer"], "open").ok
     assert all(world.is_visible(child) and not world.is_shut_away(child) for child in public_contents)
@@ -252,10 +252,10 @@ def test_open_drawer_exposes_public_contents_but_not_hidden_story_item():
     ids = _real_ids(world)
     public_id = next(child for child in world.contents(ids["drawer"]) if not world.is_hidden(child))
     public_name = world.name(public_id)
-    hidden_name = world.name(ids["memory_card"])
+    hidden_name = world.name(ids["key_evidence"])
     assert world.axis_values(ids["drawer"])["open"] == "closed"
     assert world.is_shut_away(public_id)
-    assert world.is_hidden(ids["memory_card"])
+    assert world.is_hidden(ids["key_evidence"])
 
     _, ObservationRequest, _, _, build = _observation_api()
     context = build(
@@ -292,11 +292,11 @@ def test_inspect_closed_drawer_does_not_describe_contingent_contents():
 def test_search_beneath_drawer_does_not_refind_recovered_item():
     _, world = _real_world()
     ids = _real_ids(world)
-    assert world.reveal(ids["memory_card"]).ok
-    assert world.move(ids["memory_card"], ids["observer"]).ok
-    assert world.holder(ids["memory_card"]) == ids["observer"]
-    assert world.parent(ids["memory_card"]) == ids["observer"]
-    assert world.parent(ids["memory_card"]) != ids["drawer"]
+    assert world.reveal(ids["key_evidence"]).ok
+    assert world.move(ids["key_evidence"], ids["observer"]).ok
+    assert world.holder(ids["key_evidence"]) == ids["observer"]
+    assert world.parent(ids["key_evidence"]) == ids["observer"]
+    assert world.parent(ids["key_evidence"]) != ids["drawer"]
 
     _, ObservationRequest, _, _, build = _observation_api()
     context = build(
@@ -487,8 +487,8 @@ def test_prompt_fields_are_safe_public_json_values():
     _, world = _real_world()
     ids = _real_ids(world)
     shut_away_names = tuple(world.name(child) for child in world.contents(ids["drawer"]) if world.is_shut_away(child))
-    hidden_names = (world.name(ids["memory_card"]),)
-    assert world.is_hidden(ids["memory_card"])
+    hidden_names = (world.name(ids["key_evidence"]),)
+    assert world.is_hidden(ids["key_evidence"])
     assert world.axis_values(ids["drawer"])["open"] == "closed"
 
     _, ObservationRequest, _, _, build = _observation_api()

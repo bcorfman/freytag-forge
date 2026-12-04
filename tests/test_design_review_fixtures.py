@@ -206,7 +206,7 @@ def test_more_than_four_eligible() -> None:
     """The prompt stays capped while exact matching sees the full universe."""
 
     state = _scene_state("1A")
-    _assert_story_facts(state, "memory_card_recovered", "friend_warning_known")
+    _assert_story_facts(state, "key_evidence_recovered", "friend_warning_known")
     _assert_story_facts(state, "friend_abduction_suspicion")
     state.fired_event_ids.add("player_steadies_1a")
     state.turn_index = 6

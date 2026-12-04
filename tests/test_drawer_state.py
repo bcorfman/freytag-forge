@@ -70,12 +70,12 @@ def test_gap_fact_sets_gapped_without_changing_open_state() -> None:
 def test_memory_card_stays_hidden_under_drawer_and_close_turn_sets_gap(monkeypatch) -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     world = world_for(PACKAGE, state.facts)
-    assert world.is_hidden("memory_card")
-    assert world.parent("memory_card") == "friend_drawer"
-    assert world.relation("memory_card") == "under"
+    assert world.is_hidden("key_evidence")
+    assert world.parent("key_evidence") == "friend_drawer"
+    assert world.relation("key_evidence") == "under"
     assert world.set_axis("friend_drawer", "open").ok
     _set_fact(state, "drawer_opened", True)
-    _set_fact(state, "memory_card_recovered", False)
+    _set_fact(state, "key_evidence_recovered", False)
 
     class Response:
         def __enter__(self):
@@ -98,8 +98,8 @@ def test_memory_card_stays_hidden_under_drawer_and_close_turn_sets_gap(monkeypat
     assert result.selected_knowledge_ids == ("k_sl_1a_f_r3",)
     assert Fact(predicate=GAP_FACT, subject="story", value="true") in state.facts.asserted
     assert world_for(PACKAGE, state.facts).axis_values("friend_drawer") == {"open": "open", "flush": "gapped"}
-    assert world_for(PACKAGE, state.facts).is_hidden("memory_card")
-    assert world_for(PACKAGE, state.facts).relation("memory_card") == "under"
+    assert world_for(PACKAGE, state.facts).is_hidden("key_evidence")
+    assert world_for(PACKAGE, state.facts).relation("key_evidence") == "under"
 
 
 def test_draft_request_shows_drawer_state_before_and_after_gap_fact() -> None:

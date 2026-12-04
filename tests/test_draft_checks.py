@@ -148,8 +148,8 @@ def test_a_story_event_at_the_start_of_the_turn_does_not_warn(monkeypatch: pytes
     state = _state()
     world = world_for(state.package, state.facts)
     assert world.set_status("friend_phone", "destroyed").ok
-    assert world.reveal("memory_card").ok
-    assert world.move("memory_card", "player", by="player").ok
+    assert world.reveal("key_evidence").ok
+    assert world.move("key_evidence", "player", by="player").ok
 
     original_activate_pacing = RuntimeEngine._activate_pacing
     activated = False
@@ -159,7 +159,7 @@ def test_a_story_event_at_the_start_of_the_turn_does_not_warn(monkeypatch: pytes
         original_activate_pacing(self, **kwargs)
         if not activated:
             activated = True
-            assert world_for(self.state.package, self.state.facts).set_status("memory_card", "destroyed").ok
+            assert world_for(self.state.package, self.state.facts).set_status("key_evidence", "destroyed").ok
 
     monkeypatch.setattr(RuntimeEngine, "_activate_pacing", activate_pacing)
     result = run_draft_line(

@@ -125,12 +125,12 @@ def test_resolution_d_chain_then_e_completes_without_deadline_events(first_d: st
 
 def test_portable_archive_starts_with_rebecca() -> None:
     scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "3C")
-    placement = scene.metadata.item_placements["portable_archive"]
+    placement = scene.metadata.item_placements["evidence_backup"]
 
     assert placement.parent == "executive"
     assert "Rebecca" in placement.text
-    assert "portable_archive" in scene.metadata.item_ids
-    assert "portable_archive_secured" in PACKAGE.world.fact_effects
+    assert "evidence_backup" in scene.metadata.item_ids
+    assert "evidence_backup_secured" in PACKAGE.world.fact_effects
 
 
 def test_loader_rejects_resolution_event_without_fallback_text(tmp_path: Path) -> None:

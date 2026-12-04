@@ -119,7 +119,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "photograph": "friend_photograph",
         "photo": "friend_photograph",
         "truck": "player_truck",
-        "token": "transit_card",
+        "token": "route_clue",
         "Michelle's photograph": "friend_photograph",
         "Michelle's photo": "friend_photograph",
     },
@@ -135,7 +135,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "pallet": "water_pallets",
         "speaker": "overhead_speaker",
         "truck": "player_truck",
-        "token": "transit_card",
+        "token": "route_clue",
     },
     "2A": {
         "servers": "hideout_servers",
@@ -154,7 +154,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "log": "alarm_log",
         "tablet": "alarm_log",
         "camera": "security_camera",
-        "token": "transit_card",
+        "token": "route_clue",
     },
     "2B": {
         "access panel": "cooling_service_archive_panel",
@@ -164,8 +164,8 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "grille": "cooling_service_archive_panel",
         "ventilation grille": "cooling_service_archive_panel",
         "seam": "cooling_service_archive_panel",
-        "access section": "build_record",
-        "build files": "build_record",
+        "access section": "author_record",
+        "build files": "author_record",
         "queue": "transfer_queue",
         "transfers": "transfer_queue",
         "held transfers": "transfer_queue",
@@ -460,7 +460,7 @@ EXPECTED_HANDOFF_PLACEMENTS = {
     "3A": {
         "copied_janus_files": ("player", "carried_by"),
         "override_codes": ("senior_official", "carried_by"),
-        "stolen_radio": ("detention_level", "in"),
+        "secret_channel": ("detention_level", "in"),
         "gate_status_panel": ("detention_level", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),
         "captives": ("detention_level", "in"),
@@ -478,7 +478,7 @@ EXPECTED_HANDOFF_PLACEMENTS = {
     },
     "3C": {
         "copied_janus_files": ("player", "carried_by"),
-        "portable_archive": ("executive", "carried_by"),
+        "evidence_backup": ("executive", "carried_by"),
         "drainage_pump_controls": ("maintenance_network", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),
         "captives": ("maintenance_network", "in"),
@@ -525,6 +525,6 @@ def test_nonmatching_filler_preserves_authored_custody_across_2a_to_3c(
         assert {entity_id: (world.parent(entity_id), world.relation(entity_id)) for entity_id in expected} == expected
 
     world = world_for(PACKAGE, state.facts)
-    for entity_id in ("transit_card", "number_sequence", "friend_photograph"):
+    for entity_id in ("route_clue", "coded_clue", "friend_photograph"):
         assert (world.parent(entity_id), world.relation(entity_id)) == ("park_bench", "under")
         assert world.is_hidden(entity_id)

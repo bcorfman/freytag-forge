@@ -17,7 +17,7 @@ participants:
 - officer
 - neighbor
 items:
-- memory_card
+- key_evidence
 - friend_phone
 - player_laptop
 - friend_drawer
@@ -131,16 +131,16 @@ facts:
       fallback_text: $player recovers $friend's memory card from beneath the drawer and reads the files on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
       cue_text: $player's initials, KMS, are newly carved into a drawer of $friend's workstation. $player did not carve them. In college they left notes for each other under desk drawers.
       costs:
-        memory_card_recovered: true
+        key_evidence_recovered: true
   friend_warning_known:
     purpose: $player has recovered $friend’s warning not to trust emergency broadcasts.
-  memory_card_recovered:
+  key_evidence_recovered:
     purpose: $player has recovered $friend’s memory card.
     on_assert:
-    - move: memory_card
+    - move: key_evidence
       parent: player
       text: with $player
-    - reveal: memory_card
+    - reveal: key_evidence
   drawer_gap_pointed_out:
     purpose: $player has been pointed toward the thin gap beneath $friend’s workstation drawer.
     on_assert:
@@ -187,7 +187,7 @@ facts:
   home_search_window_narrowing:
     purpose: The returning patrol is widening its search around $friend's house, making a careful exit urgent.
 placements:
-  memory_card:
+  key_evidence:
     parent: friend_drawer
     under: true
   friend_phone:
@@ -301,7 +301,7 @@ beats:
   when:
     patrol_in_house: true
     drawer_gap_pointed_out: false
-    memory_card_recovered: false
+    key_evidence_recovered: false
   trailing: true
   where: kitchen
 - id: patrol_leaves_1a
@@ -345,7 +345,7 @@ beats:
   at_turn: 12
   when:
     drawer_opened: false
-    memory_card_recovered: false
+    key_evidence_recovered: false
     patrol_in_house: false
   sets:
     drawer_opened: true
@@ -756,7 +756,7 @@ reveals:
       target_turn: 3
       latest_turn: 12
     available_while:
-      memory_card_recovered: false
+      key_evidence_recovered: false
     boundaries:
     - janus_selection_system
     - theorist_history
@@ -768,7 +768,7 @@ reveals:
     participants: "- $player.first $player.last\n- $friend's workstation drawer carved KMS\n- Hidden memory card"
     dramatic_purpose: "- Let the KMS mark reward a careful search of $friend's workstation before the patrol closes in."
     possible_realizations: "- $player searches beneath the KMS drawer, finds $friend's hidden memory card, and keeps it with her.\n- While a patrol officer is in the house, $player finds the card in plain sight of the officer, who challenges her."
-    effects: "- May set `memory_card_recovered` when $player finds the card.\n- May set `card_challenged` and `player_marked_by_patrol` when an officer sees $player take the card.\n- The officer then demands the card (`officer_demanded_card`), and the departure line acknowledges the demand; custody remains the player's choice."
+    effects: "- May set `key_evidence_recovered` when $player finds the card.\n- May set `card_challenged` and `player_marked_by_patrol` when an officer sees $player take the card.\n- The officer then demands the card (`officer_demanded_card`), and the departure line acknowledges the demand; custody remains the player's choice."
     completion: "- $player has $friend's memory card."
     abort: '- $player leaves scene 1A.'
     protected_boundary: '- Does not reveal who took $friend, JANUS, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
@@ -777,7 +777,7 @@ reveals:
       realization_id: SL-1A-E-R1
       intent: $player searches beneath the KMS drawer, finds $friend's hidden memory card, and keeps it with her.
       commits:
-        memory_card_recovered: true
+        key_evidence_recovered: true
       helps_exit:
       - t_1a_1b
       from_outline:
@@ -787,13 +787,13 @@ reveals:
       entities:
       - player
       - friend
-      - memory_card
+      - key_evidence
       - friend_drawer
       reach:
       - friend_drawer
       relevance:
         entity_ids:
-        - memory_card
+        - key_evidence
         - friend_drawer
         priority: 10
       audience:
@@ -810,7 +810,7 @@ reveals:
       realization_id: SL-1A-E-R2
       intent: $player finds the hidden card while a patrol officer is in the house, and the officer challenges her.
       commits:
-        memory_card_recovered: true
+        key_evidence_recovered: true
         card_challenged: true
         player_marked_by_patrol: true
       helps_exit:
@@ -822,13 +822,13 @@ reveals:
       entities:
       - player
       - friend
-      - memory_card
+      - key_evidence
       - friend_drawer
       reach:
       - friend_drawer
       relevance:
         entity_ids:
-        - memory_card
+        - key_evidence
         - friend_drawer
         priority: 10
       audience:
@@ -851,7 +851,7 @@ reveals:
       target_turn: 3
       latest_turn: 12
     available_while:
-      memory_card_recovered: false
+      key_evidence_recovered: false
     boundaries:
     - janus_selection_system
     - theorist_history
@@ -897,7 +897,7 @@ reveals:
       voiceable: false
       repeatable: false
       when:
-        memory_card_recovered: false
+        key_evidence_recovered: false
       text: The drawer slides out. It holds a stapler, spare batteries, pens, and binder clips.
       earn_when: pulls or opens the drawer
     r2:
@@ -928,7 +928,7 @@ reveals:
       repeatable: true
       when:
         drawer_gap_pointed_out: true
-        memory_card_recovered: false
+        key_evidence_recovered: false
       text: The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for $player's fingers.
       earn_when: examines, inspects, searches or checks the drawer without going underneath it
     r3:
@@ -959,7 +959,7 @@ reveals:
       repeatable: false
       when:
         drawer_opened: true
-        memory_card_recovered: false
+        key_evidence_recovered: false
       text: $player slides the drawer shut. It rides high in its frame. A thin gap beneath its lower edge is wide enough for $player's fingers.
       earn_when: closes or shuts the drawer
 - id: sl_1a_b
@@ -972,7 +972,7 @@ reveals:
       target_turn: 5
       latest_turn: 6
     available_while:
-      memory_card_recovered: true
+      key_evidence_recovered: true
       continuity_initiative_known: false
     boundaries:
     - janus_selection_system
@@ -986,7 +986,7 @@ reveals:
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last through research notes, author drafts, and recordings\n- Hidden memory card\n- Damaged voice recording"
     dramatic_purpose: "- Provide a compact investigative situation in which $friend’s own preparation gives her best friend $player direction.\n- Reinforce $friend as an active researcher rather than merely a missing objective."
     possible_realizations: "- $player discovers and secures the memory card through careful searching before reading its files.\n- $player then reads the damaged recording and card files in either authored order, but the recording is never heard before the card is secured.\n- $player may initially mistrust the material and only later connect it to the forced entry.\n- The recording can emotionally sharpen the danger without adding facts beyond $friend’s authored warning."
-    effects: "- May set `memory_card_recovered` when $player secures the card.\n- May set `continuity_initiative_known`.\n- May establish $player's distrust of the emergency broadcasts as part of the warning's emotional force.\n- May deepen the context for $friend's investigation.\n- May set `friend_lead_actionable` once $player has a concrete lead she can follow away from the house."
+    effects: "- May set `key_evidence_recovered` when $player secures the card.\n- May set `continuity_initiative_known`.\n- May establish $player's distrust of the emergency broadcasts as part of the warning's emotional force.\n- May deepen the context for $friend's investigation.\n- May set `friend_lead_actionable` once $player has a concrete lead she can follow away from the house."
     completion: '- $player possesses or has securely copied the relevant evidence and understands that $friend expected danger.'
     abort: '- The evidence becomes inaccessible through a player-caused destructive proposal; if it is a required future dependency with no fallback, normal game-break handling applies.'
     protected_boundary: '- “Continuity Initiative” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
@@ -1009,14 +1009,14 @@ reveals:
       entities:
       - player
       - friend
-      - memory_card
+      - key_evidence
       - player_laptop
       - park_bench
       reach:
       - player_laptop
       relevance:
         entity_ids:
-        - memory_card
+        - key_evidence
         - player_laptop
         priority: 10
       audience:
@@ -1026,7 +1026,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
-        memory_card_recovered: true
+        key_evidence_recovered: true
       text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the Continuity Initiative and point to a dead drop at a bench in the park.
       earn_when: reads the files on $friend's recovered memory card
     r2:
@@ -1043,12 +1043,12 @@ reveals:
       entities:
       - player
       - friend
-      - memory_card
+      - key_evidence
       - player_laptop
       reach: []
       relevance:
         entity_ids:
-        - memory_card
+        - key_evidence
         - player_laptop
         priority: 10
       audience:
@@ -1058,7 +1058,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
-        memory_card_recovered: true
+        key_evidence_recovered: true
       text: The card holds a damaged recording. $friend's voice warns, "Do not trust the emergency broadcasts."
       earn_when: plays $friend's damaged recording
 - id: sl_1a_c
@@ -1161,7 +1161,7 @@ reveals:
     effects: "- Sets `departure_held`.\n- Does not change pacing, transition, or the scene floor."
     completion: '- $player has held back from driving to the park while the street is not clear.'
     abort: '- $player leaves scene 1A.'
-    protected_boundary: "- Does not reveal JANUS, $theorist, detention, or dead-drop contents.\n- Does not set `memory_card_recovered`, `friend_lead_actionable`, `patrol_return_pressure`, `patrol_departed`, or any transition trigger."
+    protected_boundary: "- Does not reveal JANUS, $theorist, detention, or dead-drop contents.\n- Does not set `key_evidence_recovered`, `friend_lead_actionable`, `patrol_return_pressure`, `patrol_departed`, or any transition trigger."
     pacing_window: "- earliest: `turn 4`\n- target: `turn 10`\n- latest: `turn 12`\n\n## Storylets for [Scene 1B — The Lead in the Park](plot.md#scene-1b--the-lead-in-the-park)"
   variants:
     r1:
@@ -1213,7 +1213,7 @@ reveals:
     available_while:
       continuity_initiative_known: false
       friend_warning_known: true
-      memory_card_recovered: true
+      key_evidence_recovered: true
     boundaries:
     - janus_selection_system
     - theorist_history
@@ -1244,11 +1244,11 @@ reveals:
       entities:
       - player
       - friend
-      - memory_card
+      - key_evidence
       reach: []
       relevance:
         entity_ids:
-        - memory_card
+        - key_evidence
         priority: 10
       audience:
         kind: public
@@ -1257,7 +1257,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
-        memory_card_recovered: true
+        key_evidence_recovered: true
         friend_warning_known: true
       text: The rest of the files on $friend's memory card hold her research. They name the exchange point where she traded information.
       earn_when: reads the rest of the files on the memory card
@@ -1279,9 +1279,9 @@ exit:
   when_all:
   - friend_lead_actionable
   - patrol_return_pressure
-  - memory_card_recovered
+  - key_evidence_recovered
   needs:
-  - item: memory_card
+  - item: key_evidence
     relation: exists
   bridge: $player starts the truck and heads for the park, avoiding checkpoints and emergency patrols.
 order:

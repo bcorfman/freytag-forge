@@ -13,7 +13,7 @@ from tests.test_scene_1b_grounding import PACKAGE, _scene_1b_state
 
 DISCOVERY = "k_sl_1b_d_r1"
 POINTER = "k_sl_1b_e_r1"
-CLUES = ("transit_card", "number_sequence", "friend_photograph")
+CLUES = ("route_clue", "coded_clue", "friend_photograph")
 RECOVERY_FACT = "bench_clues_recovered"
 POINTER_FACT = "bench_underside_pointed_out"
 INTERPRETATION_FACTS = ("theorist_face_known", "theorist_identified", "transport_route_identified")

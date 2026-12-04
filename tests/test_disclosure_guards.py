@@ -173,9 +173,9 @@ def test_guard_validation_names_guard_id(guard, message):
 
 
 def test_public_item_restrictions_name_the_entity():
-    hidden = next(item for item in PACKAGE.world.items if item.id == "memory_card")
+    hidden = next(item for item in PACKAGE.world.items if item.id == "key_evidence")
     package = _with_item(PACKAGE, hidden.model_copy(update={"disclosure": "public"}))
-    with pytest.raises(StoryPackageError, match="memory_card"):
+    with pytest.raises(StoryPackageError, match="key_evidence"):
         _validate_disclosure_guards(package)
 
 
@@ -187,7 +187,7 @@ def test_memory_card_words_are_guarded_before_recovery(text):
 
 def test_memory_card_word_guard_allows_card_after_recovery():
     state = _state()
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
 
     _narrate(state, "Kristin notices the card.")
     _narrate(state, "Kristin notices card.")
@@ -199,7 +199,7 @@ def test_memory_card_word_guard_does_not_match_discard():
 
 def test_memory_card_word_guard_allows_transit_card_in_scene_1b_after_recovery():
     state = _state(scene_id="1B")
-    state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
 
     _narrate(state, "Kristin examines the transit card.")
     _narrate(state, "Kristin examines the card.")

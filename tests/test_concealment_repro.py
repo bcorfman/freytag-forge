@@ -49,10 +49,10 @@ def _discovered_state(monkeypatch: pytest.MonkeyPatch) -> tuple[RuntimeState, li
     state.active_event_ids.update({"SL-1A-E", "SL-1A-F"})
     world = world_for(PACKAGE, state.facts)
     assert {
-        "hidden": world.is_hidden("memory_card"),
-        "parent": world.parent("memory_card"),
-        "relation": world.relation("memory_card"),
-        "visible": world.is_visible("memory_card"),
+        "hidden": world.is_hidden("key_evidence"),
+        "parent": world.parent("key_evidence"),
+        "relation": world.relation("key_evidence"),
+        "visible": world.is_visible("key_evidence"),
     } == {"hidden": True, "parent": "friend_drawer", "relation": "under", "visible": False}
 
     result = RuntimeEngine(
@@ -69,7 +69,7 @@ def _card_facts(state: RuntimeState) -> tuple[tuple[str, str | None, str | None,
         sorted(
             (fact.predicate, fact.subject, fact.object, fact.value)
             for fact in state.facts.asserted
-            if fact.subject == "memory_card" or fact.predicate == "memory_card_recovered"
+            if fact.subject == "key_evidence" or fact.predicate == "key_evidence_recovered"
         )
     )
 
@@ -79,17 +79,17 @@ def test_discovery_removes_hidden_fact_and_carries_card(monkeypatch: pytest.Monk
     world = world_for(PACKAGE, state.facts)
 
     assert _card_facts(state) == (
-        ("memory_card_recovered", "story", None, "true"),
-        ("wk_parent", "memory_card", None, "player"),
-        ("wk_place_text", "memory_card", None, "with Kristin"),
-        ("wk_relation", "memory_card", None, "carried_by"),
+        ("key_evidence_recovered", "story", None, "true"),
+        ("wk_parent", "key_evidence", None, "player"),
+        ("wk_place_text", "key_evidence", None, "with Kristin"),
+        ("wk_relation", "key_evidence", None, "carried_by"),
     )
     assert {
-        "hidden": world.is_hidden("memory_card"),
-        "parent": world.parent("memory_card"),
-        "relation": world.relation("memory_card"),
-        "holder": world.holder("memory_card"),
-        "visible": world.is_visible("memory_card"),
+        "hidden": world.is_hidden("key_evidence"),
+        "parent": world.parent("key_evidence"),
+        "relation": world.relation("key_evidence"),
+        "holder": world.holder("key_evidence"),
+        "visible": world.is_visible("key_evidence"),
     } == {
         "hidden": False,
         "parent": "player",
@@ -120,7 +120,7 @@ def test_item_facts_move_card_without_rehiding(monkeypatch: pytest.MonkeyPatch) 
     world = world_for(PACKAGE, state.facts)
     assert take_issues == []
     assert taken[CARD_NAME]["place"] == "Kristin"
-    assert (world.parent("memory_card"), world.relation("memory_card"), world.is_hidden("memory_card")) == (
+    assert (world.parent("key_evidence"), world.relation("key_evidence"), world.is_hidden("key_evidence")) == (
         "player",
         "carried_by",
         False,
@@ -134,12 +134,12 @@ def test_item_facts_move_card_without_rehiding(monkeypatch: pytest.MonkeyPatch) 
     world = world_for(PACKAGE, state.facts)
     assert under_issues == []
     assert under_seat[CARD_NAME]["place"] == "passenger seat"
-    assert (world.parent("memory_card"), world.relation("memory_card"), world.is_hidden("memory_card")) == (
+    assert (world.parent("key_evidence"), world.relation("key_evidence"), world.is_hidden("key_evidence")) == (
         "truck_passenger_seat",
         "under",
         False,
     )
-    assert world.is_visible("memory_card")
+    assert world.is_visible("key_evidence")
 
 
 def test_unresolved_glovebox_is_created_as_normal_container_move(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -170,21 +170,21 @@ def test_unresolved_glovebox_is_created_as_normal_container_move(monkeypatch: py
     assert issues == []
     assert facts[CARD_NAME]["place"] == "glovebox"
     assert glovebox is not None
-    assert world.parent("memory_card") == glovebox
-    assert world.relation("memory_card") == "in"
-    assert not world.is_hidden("memory_card")
-    assert world.is_visible("memory_card")
+    assert world.parent("key_evidence") == glovebox
+    assert world.relation("key_evidence") == "in"
+    assert not world.is_hidden("key_evidence")
+    assert world.is_visible("key_evidence")
 
 
 def test_authored_place_operation_cannot_restore_discovery_hidden_fact(monkeypatch: pytest.MonkeyPatch) -> None:
     state, _requests = _discovered_state(monkeypatch)
     world = world_for(PACKAGE, state.facts)
 
-    result = world.place("memory_card", "friend_drawer", under=True)
+    result = world.place("key_evidence", "friend_drawer", under=True)
 
     assert result.ok
-    assert not world.is_hidden("memory_card")
-    assert not any(fact.predicate == "wk_hidden" and fact.subject == "memory_card" for fact in state.facts.asserted)
+    assert not world.is_hidden("key_evidence")
+    assert not any(fact.predicate == "wk_hidden" and fact.subject == "key_evidence" for fact in state.facts.asserted)
     assert not hasattr(world, "hide")
 
 
@@ -196,8 +196,8 @@ def test_1b_narrator_request_omits_carried_card_and_npc_card_knowledge(
     state.phase = next(scene.metadata.freytag_phase for scene in PACKAGE.scenes if scene.metadata.scene_id == "1B")
     apply_scene_placements(PACKAGE, state.facts, "1B")
     world = world_for(PACKAGE, state.facts)
-    assert world.parent("memory_card") == "player"
-    assert world.is_visible("memory_card")
+    assert world.parent("key_evidence") == "player"
+    assert world.is_visible("key_evidence")
 
     provider = ItemFactsProvider(
         worker_url="https://worker.example/turn",

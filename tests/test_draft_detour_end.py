@@ -21,7 +21,7 @@ DET0UR = {"thing": "mug of tea", "to": "Kristin", "at_risk": "reading glasses"}
 def _state(*, on_route: bool = False, phone_destroyed: bool = True) -> RuntimeState:
     state = RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
     world = world_for(state.package, state.facts)
-    assert world.set_status("memory_card", "destroyed").ok
+    assert world.set_status("key_evidence", "destroyed").ok
     if phone_destroyed:
         assert world.set_status("friend_phone", "destroyed").ok
     if not on_route:
@@ -196,7 +196,7 @@ def test_pacing_during_a_detour(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_an_ordinary_turn_never_leaves_the_route() -> None:
     state = _state(on_route=True)
     world = world_for(state.package, state.facts)
-    assert world.set_status("memory_card", "destroyed").ok
+    assert world.set_status("key_evidence", "destroyed").ok
     assert world.set_status("friend_phone", "destroyed").ok
     model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply()}])
     result = run_draft_line(state, "Study the mug.", model, repair_used=True)
