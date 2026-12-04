@@ -7,9 +7,10 @@ import pytest
 
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import authored_handoff, scene_engine
+from tests.story_words import sw_frozen_data
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-CASES = json.loads(Path("tests/fixtures/scene_commands.json").read_text())
+CASES = sw_frozen_data(json.loads(Path("tests/fixtures/scene_commands.json").read_text()))
 
 
 @pytest.mark.parametrize(

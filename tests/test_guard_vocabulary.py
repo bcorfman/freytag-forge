@@ -15,6 +15,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 VALIDATOR = NarrationSafetyValidator()
@@ -77,7 +78,9 @@ def test_inspection_reveal_requires_diagnosis_evidence() -> None:
     assert matched.id == "k_sl_2a_c_r5"
 
 
-@pytest.mark.parametrize("term", ("JANUS", "Phase Two", "cooling-water pressure fault", "memory card"))
+@pytest.mark.parametrize(
+    "term", (sw("$secret_system"), "Phase Two", "cooling-water pressure fault", sw("$key_evidence.noun"))
+)
 def test_existing_protected_secrets_remain_refused_in_scene_1a(term: str) -> None:
     with pytest.raises(ProposalValidationError):
         _probe("1A", term)

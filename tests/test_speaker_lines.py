@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.facts import Fact
+from tests.story_words import sw
 from tests.test_richer_3a import _engine, _entries
 
 COMMITTED = ("k_sl_3a_a_r1", "k_sl_3a_b_r2", "k_sl_3a_d_r1", "k_sl_3a_c_r1")
@@ -61,38 +62,44 @@ def test_each_present_speaker_gets_one_line_per_statement_they_may_say():
 def test_a_speaker_who_is_neither_present_nor_named_is_not_listed():
     provider, _context = _provider_and_context()
     assert provider._is_present("executive") is False
-    speakers = {"friend": _sayable("Josephine one."), "executive": _sayable("Diana one.", "Diana two.")}
+    speakers = {
+        "friend": _sayable(sw("$friend.first one.")),
+        "executive": _sayable(sw("$executive.first one."), sw("$executive.first two.")),
+    }
     assert provider._speaker_constraint_lines(speakers, "Look around.") == [
-        "Dr. Josephine Castillo may say this aloud: Josephine one."
+        sw("$friend.full may say this aloud: $friend.first one.")
     ]
 
 
 def test_a_speaker_the_command_names_is_listed_even_when_absent():
     provider, _context = _provider_and_context()
     assert provider._is_present("executive") is False
-    speakers = {"friend": _sayable("Josephine one."), "executive": _sayable("Diana one.", "Diana two.")}
-    assert provider._speaker_constraint_lines(speakers, "Ask Diana about the lemon cake.") == [
-        "Dr. Josephine Castillo may say this aloud: Josephine one.",
-        "Diana Whitlock may say this aloud: Diana one.",
-        "Diana Whitlock may say this aloud: Diana two.",
+    speakers = {
+        "friend": _sayable(sw("$friend.first one.")),
+        "executive": _sayable(sw("$executive.first one."), sw("$executive.first two.")),
+    }
+    assert provider._speaker_constraint_lines(speakers, sw("Ask $executive.first about the lemon cake.")) == [
+        sw("$friend.full may say this aloud: $friend.first one."),
+        sw("$executive.full may say this aloud: $executive.first one."),
+        sw("$executive.full may say this aloud: $executive.first two."),
     ]
 
 
 def test_the_protagonist_is_never_listed_as_a_speaker():
     provider, _context = _provider_and_context()
-    speakers = {"player": _sayable("Claire one."), "friend": _sayable("Josephine one.")}
+    speakers = {"player": _sayable(sw("$player.first one.")), "friend": _sayable(sw("$friend.first one."))}
     assert provider._speaker_constraint_lines(speakers, "Look around.") == [
-        "Dr. Josephine Castillo may say this aloud: Josephine one."
+        sw("$friend.full may say this aloud: $friend.first one.")
     ]
 
 
 def test_the_turn_prompt_applies_the_limit_with_the_player_s_command():
     # The wiring: _section_user_prompt passes the command to the speaker lines.
-    for command, listed in (("Look around.", False), ("Ask Diana about the lemon cake.", True)):
+    for command, listed in (("Look around.", False), (sw("Ask $executive.first about the lemon cake."), True)):
         provider, context = _provider_and_context(command)
-        context["knowledge_context"]["speakers"]["executive"] = _sayable("Diana one.")
+        context["knowledge_context"]["speakers"]["executive"] = _sayable(sw("$executive.first one."))
         lines = _constraint_lines(context, provider)
-        assert ("- Diana Whitlock may say this aloud: Diana one." in lines) is listed, command
+        assert (sw("- $executive.full may say this aloud: $executive.first one.") in lines) is listed, command
 
 
 def speaker_may_say(prompt: str, name: str, statement: str) -> bool:
