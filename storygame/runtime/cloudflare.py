@@ -51,7 +51,7 @@ from storygame.runtime.reference_binding import (
     validate_reference_reply,
 )
 from storygame.runtime.reference_resolution import resolved_reference_names
-from storygame.runtime.reveal_eligibility import together_or_unplaced
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, together_or_unplaced
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import (
     derive_grounding,
@@ -549,7 +549,7 @@ class CloudflareTurnProvider:
             "agrees": False,
             "skipped": "disabled",
         }
-        self.last_projection = self.projector.project(self.state, "player", player_input)
+        self.last_projection = self.projector.project(self.state, PLAYER_AUDIENCE, player_input)
         universe = self._reveal_universe()
         self.last_reveal_selection["universe_size"] = len(universe)
         evidence_input = self._evidence_input(player_input)
@@ -1231,7 +1231,7 @@ class CloudflareTurnProvider:
         """Continue the authored entry text, before any player input exists."""
 
         self._example_player_input = ""
-        self.last_projection = self.projector.project(self.state, "player", "")
+        self.last_projection = self.projector.project(self.state, PLAYER_AUDIENCE, "")
         self.shadow_matched_candidate_id = None
         self.authored_handoff = None
         self.prompt_candidate_ids = tuple(candidate.id for candidate in self._model_candidates())

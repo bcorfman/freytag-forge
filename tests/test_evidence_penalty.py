@@ -10,7 +10,7 @@ import pytest
 
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
-from storygame.runtime.reveal_eligibility import explain_reveal
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
@@ -142,9 +142,9 @@ def _resolution_reachability(gap_ids: tuple[str, ...]) -> tuple[object, ...]:
         and event.activation.is_satisfied(true_facts)
         and event.id not in state.fired_event_ids
     )
-    reveal_ids = tuple(candidate.id for candidate in engine.projector.project(state, "player", "").candidates)
+    reveal_ids = tuple(candidate.id for candidate in engine.projector.project(state, PLAYER_AUDIENCE, "").candidates)
     reveal_reasons = tuple(
-        (item.id, explain_reveal(state, "player", item).eligible)
+        (item.id, explain_reveal(state, PLAYER_AUDIENCE, item).eligible)
         for item in PACKAGE.knowledge.knowledge
         if item.available_in_scenes and "3C" in item.available_in_scenes
     )

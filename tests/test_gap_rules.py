@@ -380,7 +380,7 @@ def test_output_and_inputs_are_deterministic_and_read_only() -> None:
 
 def test_module_has_no_story_specific_words() -> None:
     source = MODULE.read_text(encoding="utf-8")
-    for word in ("memory_card", "patrol", "laptop", "k_sl_", "t_1a", "continuity"):
+    for word in ("memory_card", "patrol", "laptop", "k_sl_", "t_1a", "continuity", "kristin"):
         assert word not in source
 
 

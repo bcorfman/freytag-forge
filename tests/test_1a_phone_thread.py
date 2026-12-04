@@ -4,6 +4,7 @@ from pathlib import Path
 
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 
@@ -29,7 +30,7 @@ def _candidate_ids(command: str, *, true_facts: tuple[str, ...] = (), false_fact
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="false"))
     engine = RuntimeEngine(state, lambda _command: {"segments": [{"kind": "narration", "text": "Kristin looks."}]})
     engine._activate_pacing()
-    return {candidate.id for candidate in engine.projector.project(state, "player", command).candidates}
+    return {candidate.id for candidate in engine.projector.project(state, PLAYER_AUDIENCE, command).candidates}
 
 
 def test_phone_thread_storylet_is_declared():

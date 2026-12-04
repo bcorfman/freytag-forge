@@ -9,6 +9,7 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
@@ -55,14 +56,14 @@ def _candidate_ids(command: str, *, truck: bool = True, lead: bool = True, **fac
     state = _state(truck=truck, lead=lead, **facts)
     engine = RuntimeEngine(state, lambda _command: {"segments": [{"kind": "narration", "text": "The street waits."}]})
     engine._activate_pacing()
-    return {candidate.id for candidate in engine.projector.project(state, "player", command).candidates}
+    return {candidate.id for candidate in engine.projector.project(state, PLAYER_AUDIENCE, command).candidates}
 
 
 def _handoff_id(command: str, *, truck: bool = True, lead: bool = True, **facts: bool) -> str | None:
     state = _state(truck=truck, lead=lead, **facts)
     engine = RuntimeEngine(state, lambda _command: {"segments": [{"kind": "narration", "text": "The street waits."}]})
     engine._activate_pacing()
-    candidates = engine.projector.project(state, "player", command).candidates
+    candidates = engine.projector.project(state, PLAYER_AUDIENCE, command).candidates
     handoff = uniquely_matched_authored_handoff(command, candidates)
     return handoff.candidate.id if handoff else None
 

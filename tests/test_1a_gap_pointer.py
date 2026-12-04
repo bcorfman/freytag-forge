@@ -12,6 +12,7 @@ from storygame.runtime.candidate_matcher import (
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
@@ -35,7 +36,7 @@ def _state() -> RuntimeState:
 
 
 def _candidates(command: str):
-    return KnowledgeProjector().project(_state(), "player", command).candidates
+    return KnowledgeProjector().project(_state(), PLAYER_AUDIENCE, command).candidates
 
 
 def _handoff(command: str):
@@ -159,7 +160,7 @@ def test_drawer_gap_pointers_are_unavailable_after_card_recovery() -> None:
     state = _state()
     state.facts.assert_fact(Fact(predicate="memory_card_recovered", subject="story", value="true"))
 
-    candidates = KnowledgeProjector().project(state, "player", "").candidates
+    candidates = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "").candidates
 
     assert F_R1 not in {candidate.id for candidate in candidates}
     assert F_R2 not in {candidate.id for candidate in candidates}
@@ -190,7 +191,7 @@ def test_pointer_fires_then_leaves_the_card_candidate_available() -> None:
 
     assert F_STORYLET in engine.state.fired_event_ids
     assert _has_fact(engine.state, "drawer_opened")
-    candidates = {candidate.id for candidate in engine.projector.project(engine.state, "player", "").candidates}
+    candidates = {candidate.id for candidate in engine.projector.project(engine.state, PLAYER_AUDIENCE, "").candidates}
     assert CARD_REVEAL in candidates
     assert F_R1 not in candidates
     assert F_R2 not in candidates
@@ -200,7 +201,7 @@ def test_pointer_fires_then_leaves_the_card_candidate_available() -> None:
 
     assert CARD_STORYLET in engine.state.fired_event_ids
     assert _has_fact(engine.state, "memory_card_recovered")
-    candidates = {candidate.id for candidate in engine.projector.project(engine.state, "player", "").candidates}
+    candidates = {candidate.id for candidate in engine.projector.project(engine.state, PLAYER_AUDIENCE, "").candidates}
     assert F_R1 not in candidates
     assert F_R2 not in candidates
 

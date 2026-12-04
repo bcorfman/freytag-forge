@@ -15,7 +15,7 @@ from storygame.runtime.candidate_matcher import (
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
-from storygame.runtime.reveal_eligibility import explain_reveal
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
@@ -215,7 +215,7 @@ def test_more_than_four_eligible() -> None:
     eligible = tuple(
         item
         for item in PACKAGE.knowledge.knowledge
-        if "1A" in item.available_in_scenes and explain_reveal(state, "player", item).eligible
+        if "1A" in item.available_in_scenes and explain_reveal(state, PLAYER_AUDIENCE, item).eligible
     )
     # Turn-3 pacing and the laptop reach requirement leave eight eligible 1A claims in the kitchen.
     assert len(eligible) == 7
@@ -224,7 +224,7 @@ def test_more_than_four_eligible() -> None:
     assert handoff is not None
     assert handoff.candidate.id == "k_sl_1a_c_r2"
 
-    projection = KnowledgeProjector().project(state, "player", "Inspect the reflective tape.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the reflective tape.")
     assert len(projection.candidates) == 4
     assert "k_sl_1a_c_r2" in {candidate.id for candidate in projection.candidates}
     # 1A laptop reach: b_r1 is excluded while Kristin remains in the kitchen.

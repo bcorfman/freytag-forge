@@ -10,6 +10,7 @@ from storygame.personas import PERSONAS, _legacy_package, _ScriptedProvider, _se
 from storygame.runtime.contracts import RuntimeContractError
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
@@ -28,7 +29,7 @@ def _seeded_3b() -> RuntimeState:
             assert state.package is PACKAGE
             return state
         engine._activate_pacing()
-        projection = engine.projector.project(state, "player", "")
+        projection = engine.projector.project(state, PLAYER_AUDIENCE, "")
         selected = _select_thorough(persona_package, state, projection.candidates)
         provider.selected = (selected,) if selected else ()
         try:

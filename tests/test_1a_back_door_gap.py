@@ -8,6 +8,7 @@ from storygame.runtime.candidate_matcher import (
     uniquely_matched_candidate,
 )
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 
@@ -26,7 +27,7 @@ def _state() -> RuntimeState:
 
 
 def _candidates(command: str):
-    return KnowledgeProjector().project(_state(), "player", command).candidates
+    return KnowledgeProjector().project(_state(), PLAYER_AUDIENCE, command).candidates
 
 
 def _handoff(command: str):

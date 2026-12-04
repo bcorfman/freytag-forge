@@ -14,6 +14,7 @@ from storygame.runtime.candidate_matcher import (
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.narration_safety import NarrationSafetyValidator
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import unconveyed_terms
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
@@ -892,7 +893,7 @@ def test_scene_1a_recording_warning_handoff_rejects_unsafe_partial_actions(
     state.active_event_ids.add("SL-1A-B")
     if expected_id is not None:
         assert world_for(package, state.facts).move("player", "truck_driver_seat").ok
-    candidates = KnowledgeProjector().project(state, "player", player_input).candidates
+    candidates = KnowledgeProjector().project(state, PLAYER_AUDIENCE, player_input).candidates
 
     handoff = uniquely_matched_authored_handoff(player_input, candidates)
     if expected_id is None:

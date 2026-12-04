@@ -12,7 +12,7 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
-from storygame.runtime.reveal_eligibility import explain_reveal
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
@@ -67,7 +67,7 @@ def _state(*, patrol_in_house: bool | None = None, patrol_departed: bool = False
 
 
 def _candidate_ids(state: RuntimeState, command: str = COMMAND) -> set[str]:
-    projection = KnowledgeProjector().project(state, "player", command)
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, command)
     return {candidate.id for candidate in projection.candidates}
 
 
@@ -90,7 +90,7 @@ def test_witnessed_recovery_hands_off_challenge_and_commits_patrol_facts(monkeyp
     assert world_for(PACKAGE, state.facts).parent("patrol_officer") == "kitchen"
 
     handoff = uniquely_matched_authored_handoff(
-        COMMAND, KnowledgeProjector().project(state, "player", COMMAND).candidates
+        COMMAND, KnowledgeProjector().project(state, PLAYER_AUDIENCE, COMMAND).candidates
     )
     assert handoff is not None
     assert handoff.candidate.id == WITNESSED_CARD_REVEAL
@@ -113,20 +113,20 @@ def test_patrol_fact_flip_selects_only_the_matching_drawer_reveal() -> None:
     plain_reveal = PACKAGE.knowledge_indexes.by_id[CARD_REVEAL]
     witnessed_reveal = PACKAGE.knowledge_indexes.by_id[WITNESSED_CARD_REVEAL]
 
-    assert not explain_reveal(state, "player", plain_reveal).eligible
-    assert explain_reveal(state, "player", witnessed_reveal).eligible
+    assert not explain_reveal(state, PLAYER_AUDIENCE, plain_reveal).eligible
+    assert explain_reveal(state, PLAYER_AUDIENCE, witnessed_reveal).eligible
 
     state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="false"))
 
-    assert explain_reveal(state, "player", plain_reveal).eligible
-    assert not explain_reveal(state, "player", witnessed_reveal).eligible
+    assert explain_reveal(state, PLAYER_AUDIENCE, plain_reveal).eligible
+    assert not explain_reveal(state, PLAYER_AUDIENCE, witnessed_reveal).eligible
 
 
 @pytest.mark.parametrize("departed", [False, True], ids=["before_patrol", "after_departure"])
 def test_unwitnessed_recovery_keeps_plain_card_handoff(monkeypatch: pytest.MonkeyPatch, departed: bool) -> None:
     state = _state(patrol_in_house=False if departed else None, patrol_departed=departed)
     handoff = uniquely_matched_authored_handoff(
-        COMMAND, KnowledgeProjector().project(state, "player", COMMAND).candidates
+        COMMAND, KnowledgeProjector().project(state, PLAYER_AUDIENCE, COMMAND).candidates
     )
 
     assert handoff is not None
@@ -156,7 +156,9 @@ def test_recovery_before_patrol_never_gains_a_witnessed_reveal(monkeypatch: pyte
 
     assert WITNESSED_CARD_REVEAL not in _candidate_ids(state)
     assert (
-        uniquely_matched_authored_handoff(COMMAND, KnowledgeProjector().project(state, "player", COMMAND).candidates)
+        uniquely_matched_authored_handoff(
+            COMMAND, KnowledgeProjector().project(state, PLAYER_AUDIENCE, COMMAND).candidates
+        )
         is None
     )
     assert not _has_true(state, "card_challenged")
@@ -171,7 +173,7 @@ def test_unreachable_witnessed_recovery_offers_neither_card_reveal() -> None:
     assert not {CARD_REVEAL, WITNESSED_CARD_REVEAL} & candidate_ids
     assert (
         uniquely_matched_authored_handoff(
-            "Feel in the gap.", KnowledgeProjector().project(state, "player", "Feel in the gap.").candidates
+            "Feel in the gap.", KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Feel in the gap.").candidates
         )
         is None
     )

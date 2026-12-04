@@ -12,6 +12,7 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.contracts import RuntimeContractError
 from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
@@ -240,7 +241,7 @@ def _run(
         if _resolution_complete(state):
             break
         engine._activate_pacing()
-        projection = engine.projector.project(state, "player", "")
+        projection = engine.projector.project(state, PLAYER_AUDIENCE, "")
         if name == "thorough":
             selected = _select_thorough(package, state, projection.candidates)
         elif name == "canonical":

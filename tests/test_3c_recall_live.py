@@ -12,6 +12,7 @@ from scripts.ringer.stage7 import three_c_recall_replay as replay
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
 from storygame.story_package.loader import load_legacy_story_package
@@ -149,7 +150,9 @@ def test_c1_only_does_not_make_surface_fact_true_and_c_orders_unlock_d() -> None
             (second, "Restore the drainage pumps." if second.endswith("r1") else "Give up the lower levels."),
         ):
             _legacy_reveal(engine, package, knowledge_id, command)
-        projection = engine.projector.project(engine.state, "player", "Check reports from other detention sites.")
+        projection = engine.projector.project(
+            engine.state, PLAYER_AUDIENCE, "Check reports from other detention sites."
+        )
         assert (
             uniquely_matched_authored_handoff("Check reports from other detention sites.", projection.reveal_universe)
             is not None

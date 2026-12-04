@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Literal
 
 from storygame.runtime.facts import Fact
-from storygame.runtime.reveal_eligibility import explain_reveal
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import predicate_matches
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
@@ -225,7 +225,7 @@ def _candidate_items(package: StoryPackage, state: RuntimeState, claim: Knowledg
 
 
 def _eligible(state: RuntimeState, claim: KnowledgeDefinition) -> bool:
-    return explain_reveal(state, "player", claim).reason == "eligible"
+    return explain_reveal(state, PLAYER_AUDIENCE, claim).reason == "eligible"
 
 
 def _other_character(world, protagonist_id: str) -> str | None:

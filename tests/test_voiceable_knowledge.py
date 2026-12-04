@@ -8,6 +8,7 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_world_effects
@@ -118,7 +119,9 @@ def test_real_gap_prompt_omits_non_voiceable_player_actions_but_keeps_committed_
 
     prompt = provider.assemble_turn_prompt(command)["context"]
     user_prompt = provider._section_user_prompt(prompt)
-    committed_ids = {item.id for item in KnowledgeProjector().project(state, "player", command).committed_knowledge}
+    committed_ids = {
+        item.id for item in KnowledgeProjector().project(state, PLAYER_AUDIENCE, command).committed_knowledge
+    }
 
     assert "may say this aloud: Kristin looks over the drawer" not in user_prompt
     assert "may say this aloud: Kristin opens the drawer" not in user_prompt

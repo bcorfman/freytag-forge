@@ -14,6 +14,7 @@ from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
@@ -31,7 +32,7 @@ def _state(root: Path, scene_id: str = "1A"):
 
 def _payload(root: Path, scene_id: str = "1A", command: str = "Inspect the room."):
     state = _state(root, scene_id)
-    projection = KnowledgeProjector().project(state, "player", "")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     return state, build_draft_payload(state, command=command, projection=projection)
 
 
@@ -95,7 +96,7 @@ def test_discovery_instruction_and_reply_format_follow_offered_opportunity():
         offered_state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject=reveal_id, value="true"))
         offered_state.fired_event_ids.add(reveal.source.storylet_id)
 
-    offered_projection = KnowledgeProjector().project(offered_state, "player", "")
+    offered_projection = KnowledgeProjector().project(offered_state, PLAYER_AUDIENCE, "")
     offered_payload = build_draft_payload(offered_state, command="Inspect the drawer.", projection=offered_projection)
     discovery_lines = [line for line in offered_payload["instructions"] if "discovery" in line.casefold()]
     assert discovery_lines == [
@@ -109,7 +110,7 @@ def test_discovery_instruction_and_reply_format_follow_offered_opportunity():
     )
 
     state = RuntimeState.bootstrap(package)
-    projection = KnowledgeProjector().project(state, "player", "")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     payload = build_draft_payload(state, command="Inspect the room.", projection=projection)
     assert all("discovery" not in line.casefold() for line in payload["instructions"])
     assert payload["reply_format"]["discovery"] is None
@@ -177,7 +178,7 @@ def test_request_names_bind_back():
         package = load_story_package(root)
         for scene in package.scenes:
             state = _state(root, scene.metadata.scene_id)
-            projection = KnowledgeProjector().project(state, "player", "")
+            projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
             payload = build_draft_payload(state, command="Inspect the room.", projection=projection)
             names = [row["name"] for group in (payload["scene"]["things"], payload["scene"]["people"]) for row in group]
             places = payload["PLACES"]
@@ -217,7 +218,7 @@ def test_request_describes_carrying_and_nested_things_without_relations():
 def test_request_omits_pressure_when_only_punctuation_and_spacing_differ():
     root = ROOT / "data" / "stories" / "continuity-initiative"
     state, payload = _payload(root)
-    projection = KnowledgeProjector().project(state, "player", "")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     projection = projection.model_copy(update={"pressure": "  FIND evidence of Michelle's disappearance!!!  "})
 
     rebuilt = build_draft_payload(state, command="Inspect the room.", projection=projection)

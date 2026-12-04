@@ -6,7 +6,7 @@ from pathlib import Path
 
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
-from storygame.runtime.reveal_eligibility import explain_reveal
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.dependencies import producers
 from storygame.story_package.loader import load_story_package
@@ -21,7 +21,7 @@ def _knowledge() -> dict[str, dict]:
 
 def _candidate_ids(state: RuntimeState, engine: RuntimeEngine, command: str) -> set[str]:
     engine._activate_pacing()
-    return {candidate.id for candidate in engine.projector.project(state, "player", command).candidates}
+    return {candidate.id for candidate in engine.projector.project(state, PLAYER_AUDIENCE, command).candidates}
 
 
 def test_1a_frame_uses_deadbolt_wording_and_keeps_outward_splinters_clue():
@@ -91,7 +91,8 @@ def test_a_calendar_command_offers_only_the_walls_reveal():
     engine = RuntimeEngine(state, lambda _command: {"segments": [{"kind": "narration", "text": "Kristin looks."}]})
     engine._activate_pacing()
     ranked = [
-        candidate.id for candidate in engine.projector.project(state, "player", "Look at the wall calendar.").candidates
+        candidate.id
+        for candidate in engine.projector.project(state, PLAYER_AUDIENCE, "Look at the wall calendar.").candidates
     ]
     assert ranked[0] == "k_sl_1a_g_r2"  # the command's own evidence ranks first; free slots may hold ambient reveals
 
@@ -108,7 +109,7 @@ def _deliver_1a_claim(claim_id: str, command: str) -> tuple[RuntimeState, Runtim
 
     engine = RuntimeEngine(state, provider)
     engine._activate_pacing()
-    assert explain_reveal(state, "player", entry).eligible
+    assert explain_reveal(state, PLAYER_AUDIENCE, entry).eligible
     engine.turn(command)
     return state, engine
 
@@ -121,8 +122,8 @@ def test_workstation_first_leaves_the_calendar_reveal_eligible_and_deliverable()
     state, _engine = _deliver_1a_claim("k_sl_1a_g_r1", "Look closely at the workstation.")
     calendar = _knowledge()["k_sl_1a_g_r2"]
 
-    assert explain_reveal(state, "player", calendar).reason != "storylet_spent"
-    assert explain_reveal(state, "player", calendar).eligible
+    assert explain_reveal(state, PLAYER_AUDIENCE, calendar).reason != "storylet_spent"
+    assert explain_reveal(state, PLAYER_AUDIENCE, calendar).eligible
 
     _deliver_1a_claim_after_state = RuntimeEngine(
         state,
@@ -140,8 +141,8 @@ def test_calendar_first_leaves_the_workstation_reveal_eligible_and_deliverable()
     state, _engine = _deliver_1a_claim("k_sl_1a_g_r2", "Look closely at the wall calendar.")
     workstation = _knowledge()["k_sl_1a_g_r1"]
 
-    assert explain_reveal(state, "player", workstation).reason != "storylet_spent"
-    assert explain_reveal(state, "player", workstation).eligible
+    assert explain_reveal(state, PLAYER_AUDIENCE, workstation).reason != "storylet_spent"
+    assert explain_reveal(state, PLAYER_AUDIENCE, workstation).eligible
 
     workstation_engine = RuntimeEngine(
         state,
@@ -162,7 +163,7 @@ def test_kitchen_reveals_are_blocked_while_the_patrol_is_in_the_house():
     engine._activate_pacing()
 
     for claim_id in ("k_sl_1a_g_r1", "k_sl_1a_g_r2"):
-        result = explain_reveal(state, "player", _knowledge()[claim_id])
+        result = explain_reveal(state, PLAYER_AUDIENCE, _knowledge()[claim_id])
         assert not result.eligible
         assert result.reason == "prerequisite_missing"
 
@@ -173,7 +174,7 @@ def test_kitchen_reveals_are_not_repeatable():
         ("k_sl_1a_g_r2", "Look closely at the wall calendar."),
     ):
         state, _engine = _deliver_1a_claim(claim_id, command)
-        result = explain_reveal(state, "player", _knowledge()[claim_id])
+        result = explain_reveal(state, PLAYER_AUDIENCE, _knowledge()[claim_id])
         assert not result.eligible
         assert result.reason == "already_established"
 
@@ -208,7 +209,7 @@ def test_talking_to_the_neighbor_earns_his_account_exactly():
 
     state, engine = _walk_to_the_neighbor()
     engine._activate_pacing()
-    candidates = engine.projector.project(state, "player", "Talk to the neighbor.").candidates
+    candidates = engine.projector.project(state, PLAYER_AUDIENCE, "Talk to the neighbor.").candidates
     for command in ("Talk to the neighbor.", "Talk to Walt.", "Ask the neighbor what he saw."):
         handoff = uniquely_matched_authored_handoff(command, candidates)
         assert handoff is not None and handoff.candidate.id == "k_sl_1a_i_r1", command
