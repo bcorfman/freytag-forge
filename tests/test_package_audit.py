@@ -15,7 +15,7 @@ def _package(tmp_path: Path, *, plot: str = "The house is quiet.", **files: obje
     (root / "plot.md").write_text("## Scene 1A — House\n---\n" + plot, encoding="utf-8")
     defaults = {
         "knowledge.yaml": {"knowledge": [], "scene_frames": []},
-        "world.yaml": {"protagonist_id": "claire", "npcs": [], "locations": [], "items": []},
+        "world.yaml": {"protagonist_id": "player", "npcs": [], "locations": [], "items": []},
         "pacing.yaml": {"scenes": []},
         "storylet-routes.yaml": {"storylets": []},
         "storylets.md": "",
@@ -44,7 +44,8 @@ def test_unattested_detail_fixture(tmp_path: Path) -> None:
 
 
 def _phones(*owners: str) -> dict:
-    return {"items": [{"id": f"phone_{owner.lower()}", "name": f"{owner}'s phone"} for owner in owners]}
+    role_ids = {"Josephine": "friend", "Claire": "player"}
+    return {"items": [{"id": f"phone_{role_ids[owner]}", "name": f"{owner}'s phone"} for owner in owners]}
 
 
 def _scene_plot(item_ids: list[str], details: str) -> str:
@@ -58,7 +59,7 @@ def _owned_findings(root: Path) -> list[dict]:
 def test_two_owned_things_of_one_kind_in_a_scene_are_ambiguous_when_the_owner_is_unnamed(tmp_path: Path) -> None:
     root = _package(
         tmp_path,
-        plot=_scene_plot(["phone_josephine", "phone_claire"], "kitchen floor phone; open drawer; back door"),
+        plot=_scene_plot(["phone_friend", "phone_player"], "kitchen floor phone; open drawer; back door"),
         **{"world.yaml": _phones("Josephine", "Claire")},
     )
     matching = _owned_findings(root)
@@ -69,7 +70,7 @@ def test_two_owned_things_of_one_kind_in_a_scene_are_ambiguous_when_the_owner_is
 def test_a_lone_owned_thing_in_a_scene_needs_no_owner_named(tmp_path: Path) -> None:
     root = _package(
         tmp_path,
-        plot=_scene_plot(["phone_josephine"], "kitchen floor phone; open drawer; back door"),
+        plot=_scene_plot(["phone_friend"], "kitchen floor phone; open drawer; back door"),
         **{"world.yaml": _phones("Josephine", "Claire")},
     )
     assert _owned_findings(root) == []
@@ -77,8 +78,8 @@ def test_a_lone_owned_thing_in_a_scene_needs_no_owner_named(tmp_path: Path) -> N
 
 def test_an_owned_thing_in_another_scene_does_not_make_this_scene_ambiguous(tmp_path: Path) -> None:
     plot = (
-        _scene_plot(["phone_josephine"], "kitchen floor phone; open drawer; back door")
-        + "## Scene 1B — Park\n---\nscene_id: 1B\nitem_ids: [phone_claire]\n---\n### Scene 1B.1 — Bench\n"
+        _scene_plot(["phone_friend"], "kitchen floor phone; open drawer; back door")
+        + "## Scene 1B — Park\n---\nscene_id: 1B\nitem_ids: [phone_player]\n---\n### Scene 1B.1 — Bench\n"
         "**Details:** park bench; a phone; open lawn\n"
     )
     root = _package(tmp_path, plot=plot, **{"world.yaml": _phones("Josephine", "Claire")})
@@ -89,7 +90,7 @@ def test_naming_one_owner_in_the_same_unit_settles_it(tmp_path: Path) -> None:
     root = _package(
         tmp_path,
         plot=_scene_plot(
-            ["phone_josephine", "phone_claire"], "Josephine's phone on the kitchen floor; open drawer; back door"
+            ["phone_friend", "phone_player"], "Josephine's phone on the kitchen floor; open drawer; back door"
         ),
         **{"world.yaml": _phones("Josephine", "Claire")},
     )
@@ -105,12 +106,12 @@ def test_knowledge_statements_use_the_same_scene_rule(tmp_path: Path) -> None:
     (tmp_path / "one").mkdir()
     both = _package(
         tmp_path / "both",
-        plot=_scene_plot(["phone_josephine", "phone_claire"], "back door; open drawer; kitchen floor"),
+        plot=_scene_plot(["phone_friend", "phone_player"], "back door; open drawer; kitchen floor"),
         **{"world.yaml": _phones("Josephine", "Claire"), "knowledge.yaml": knowledge},
     )
     one = _package(
         tmp_path / "one",
-        plot=_scene_plot(["phone_josephine"], "back door; open drawer; kitchen floor"),
+        plot=_scene_plot(["phone_friend"], "back door; open drawer; kitchen floor"),
         **{"world.yaml": _phones("Josephine", "Claire"), "knowledge.yaml": knowledge},
     )
     assert any(item["detail"].startswith("Knowledge statement") for item in _owned_findings(both))
@@ -155,8 +156,8 @@ def test_audit_reports_inconsistent_scene_structure(
 def test_absent_speaker_fixture(tmp_path: Path) -> None:
     root = _package(
         tmp_path,
-        plot="participant_ids: [josephine]\nJosephine is missing.",
-        **{"world.yaml": {"protagonist_id": "claire", "npcs": [{"id": "josephine", "name": "Josephine"}]}},
+        plot="participant_ids: [friend]\nJosephine is missing.",
+        **{"world.yaml": {"protagonist_id": "player", "npcs": [{"id": "friend", "name": "Josephine"}]}},
     )
     assert "absent_speaker" in _checks(audit_package(root))
 
@@ -228,11 +229,11 @@ def test_package_prompt_finding_is_emitted_once(tmp_path: Path) -> None:
 def test_present_protagonist_and_authored_participant_are_not_absent(tmp_path: Path) -> None:
     root = _package(
         tmp_path,
-        plot="participant_ids: [claire, daniel]\nDaniel meets Claire and helps her; Daniel is not missing.",
+        plot="participant_ids: [player, theorist]\nDaniel meets Claire and helps her; Daniel is not missing.",
         **{
             "world.yaml": {
-                "protagonist_id": "claire",
-                "npcs": [{"id": "claire", "name": "Claire"}, {"id": "daniel", "name": "Daniel"}],
+                "protagonist_id": "player",
+                "npcs": [{"id": "player", "name": "Claire"}, {"id": "theorist", "name": "Daniel"}],
             }
         },
     )

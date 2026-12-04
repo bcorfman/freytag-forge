@@ -49,4 +49,4 @@ def test_item_facts_apply_path_moves_claire_to_broadcast_chamber() -> None:
 
     provider.apply_item_facts({"Claire": {"place": "broadcast chamber"}})
 
-    assert provider._world().parent("claire") == provider._world().resolve("broadcast chamber")
+    assert provider._world().parent("player") == provider._world().resolve("broadcast chamber")

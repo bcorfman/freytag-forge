@@ -14,10 +14,10 @@ Split = Literal["diagnostic", "held_out"]
 CreationKind = Literal["none", "descriptive", "interactable", "route_clue_person_capability"]
 
 STATE_VOCABULARY: dict[str, tuple[str, ...]] = {
-    "memory_card": ("beneath_josephine_drawer", "with_claire", "not_with_claire"),
-    "claire": ("truck_driver_seat",),
-    "claire_truck": ("at_workstation", "away"),
-    "claire_laptop": ("truck_passenger_seat",),
+    "memory_card": ("beneath_friend_drawer", "with_player", "not_with_player"),
+    "player": ("truck_driver_seat",),
+    "player_truck": ("at_workstation", "away"),
+    "player_laptop": ("truck_passenger_seat",),
 }
 
 StatePredicate = Callable[[RuntimeState], bool | None]
@@ -63,16 +63,16 @@ def _parent_and_relation(item: str, parent: str, relation: str) -> StatePredicat
 # RuntimeState maintains for the continuity-initiative cases.
 STATE_PREDICATES: dict[str, dict[str, StatePredicate]] = {
     "memory_card": {
-        "beneath_josephine_drawer": _parent_and_relation("memory_card", "josephine_drawer", "under"),
-        "with_claire": _parent_is("memory_card", "claire"),
-        "not_with_claire": _parent_is_not("memory_card", "claire"),
+        "beneath_friend_drawer": _parent_and_relation("memory_card", "friend_drawer", "under"),
+        "with_player": _parent_is("memory_card", "player"),
+        "not_with_player": _parent_is_not("memory_card", "player"),
     },
-    "claire": {"truck_driver_seat": _parent_is("claire", "truck_driver_seat")},
-    "claire_truck": {
-        "at_workstation": _parent_is("claire_truck", "josephine_workstation"),
-        "away": _parent_is_not("claire_truck", "josephine_workstation"),
+    "player": {"truck_driver_seat": _parent_is("player", "truck_driver_seat")},
+    "player_truck": {
+        "at_workstation": _parent_is("player_truck", "friend_workstation"),
+        "away": _parent_is_not("player_truck", "friend_workstation"),
     },
-    "claire_laptop": {"truck_passenger_seat": _parent_is("claire_laptop", "truck_passenger_seat")},
+    "player_laptop": {"truck_passenger_seat": _parent_is("player_laptop", "truck_passenger_seat")},
 }
 
 

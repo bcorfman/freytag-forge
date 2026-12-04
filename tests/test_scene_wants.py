@@ -41,10 +41,10 @@ def test_wants_load_and_default(tmp_path):
     assert all(scene.metadata.wants == {} for scene in unauthored.scenes)
 
     root = compiled_story_copy(tmp_path)
-    patch_source(root, "source/scenes/1B.yaml", "wants", {"daniel": "Find a safe way through the park."})
+    patch_source(root, "source/scenes/1B.yaml", "wants", {"theorist": "Find a safe way through the park."})
     loaded = load_story_package(root)
     scene = next(scene for scene in loaded.scenes if scene.metadata.scene_id == "1B")
-    assert scene.metadata.wants == {"daniel": "Find a safe way through the park."}
+    assert scene.metadata.wants == {"theorist": "Find a safe way through the park."}
 
     source = root / "source"
     result = subprocess.run(
@@ -54,7 +54,7 @@ def test_wants_load_and_default(tmp_path):
             "storygame.story_cli",
             "set",
             "scene:1B.wants",
-            "{daniel: 'Keep Claire moving.'}",
+            "{theorist: 'Keep Claire moving.'}",
         ],
         cwd=source,
         env={"PATH": "/usr/bin:/bin", "PYTHONPATH": str(ROOT)},
@@ -68,11 +68,11 @@ def test_wants_load_and_default(tmp_path):
 
 def test_bad_wants_are_refused(tmp_path):
     cases = (
-        ({"preston": "Watch the park."}, "wants"),
-        ({"claire": "Watch the park."}, "wants"),
+        ({"antagonist": "Watch the park."}, "wants"),
+        ({"player": "Watch the park."}, "wants"),
         ({"los_angeles_park": "Watch the park."}, "wants"),
-        ({"daniel": "   "}, "wants"),
-        ({"daniel": "Watch\nthe park."}, "wants"),
+        ({"theorist": "   "}, "wants"),
+        ({"theorist": "Watch\nthe park."}, "wants"),
     )
     for wants, message in cases:
         root = compiled_story_copy(tmp_path / str(len(list((tmp_path).iterdir()))))
@@ -83,10 +83,10 @@ def test_bad_wants_are_refused(tmp_path):
 
 def test_want_is_sent_only_with_its_person():
     want = "Find a safe way through the park."
-    assert cue_lines({"kind": "pressure", "entity_id": "daniel"}, name="Daniel", wants=want)[-1] == (
+    assert cue_lines({"kind": "pressure", "entity_id": "theorist"}, name="Daniel", wants=want)[-1] == (
         "What Daniel wants: Find a safe way through the park."
     )
-    assert cue_lines({"kind": "pressure", "entity_id": "josephine"}, name="Josephine", wants=None) == [
+    assert cue_lines({"kind": "pressure", "entity_id": "friend"}, name="Josephine", wants=None) == [
         "Make one person or the clock act now.",
         "This time use Josephine.",
     ]
@@ -103,6 +103,6 @@ def test_authored_wants_are_safe():
         for character_id, want in scene.metadata.wants.items():
             _assert_authored_want_safe(want, package, scene.metadata.scene_id, character_id)
 
-    _assert_authored_want_safe("Keep searching the room.", package, "1A", "daniel")
+    _assert_authored_want_safe("Keep searching the room.", package, "1A", "theorist")
     with pytest.raises(AssertionError):
-        _assert_authored_want_safe("Dr. Josephine Castillo knows the secret.", package, "1A", "daniel")
+        _assert_authored_want_safe("Dr. Josephine Castillo knows the secret.", package, "1A", "theorist")

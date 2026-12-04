@@ -48,7 +48,7 @@ def _write_lexicon(root: Path) -> None:
         "schema": 1,
         "entities": {
             "memory_card": {"names": _MEMORY_NAMES, "hidden_names": _MEMORY_HIDDEN_NAMES},
-            "josephine_drawer": {"names": ["drawer", "CJD", "workstation", "drawer's"]},
+            "friend_drawer": {"names": ["drawer", "CJD", "workstation", "drawer's"]},
         },
         "concepts": {"dead_drop": {"names": ["dead drop", "exchange point"]}},
         "verb_classes": {"connect": {"words": ["plug", "insert", "connect"]}},

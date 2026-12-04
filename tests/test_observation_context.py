@@ -88,13 +88,13 @@ def test_real_package_facts_cover_observation_cases():
     ids = _real_ids(world)
 
     assert ids == {
-        "observer": "claire",
-        "truck": "claire_truck",
+        "observer": "player",
+        "truck": "player_truck",
         "driver_seat": "truck_driver_seat",
         "passenger_seat": "truck_passenger_seat",
-        "laptop": "claire_laptop",
-        "drawer": "josephine_drawer",
-        "workstation": "josephine_workstation",
+        "laptop": "player_laptop",
+        "drawer": "friend_drawer",
+        "workstation": "friend_workstation",
         "kitchen": "kitchen",
         "memory_card": "memory_card",
     }

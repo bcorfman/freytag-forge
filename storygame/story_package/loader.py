@@ -439,8 +439,14 @@ def _compile_knowledge_indexes(catalog: KnowledgeCatalog, world: WorldSource) ->
     entity_forms = {
         form for entity in (*world.locations, *world.npcs, *world.items) for form in entity_surface_forms(entity)
     }
+    entity_by_id = {entity.id: entity for entity in (*world.locations, *world.npcs, *world.items)}
     for protected in world.protected_knowledge:
-        spaced = protected.replace("_", " ").replace("-", " ").casefold()
+        prefix, separator, suffix = protected.partition("_")
+        owner = entity_by_id.get(prefix) if separator else None
+        if owner is not None and owner.aliases:
+            spaced = f"{owner.aliases[0]} {suffix.replace('_', ' ').replace('-', ' ')}".casefold()
+        else:
+            spaced = protected.replace("_", " ").replace("-", " ").casefold()
         for protected_form in term_lookup_forms(spaced):
             protected_terms.add(protected_form)
             words = protected_form.split()

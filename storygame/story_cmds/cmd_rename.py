@@ -27,6 +27,9 @@ def add_parser(commands: Any, add_global_options: Any) -> None:
     parser.add_argument("address")
     parser.add_argument("new_id")
     parser.add_argument("--retire")
+    bulk = commands.add_parser("rename-many", help="rename many story identifiers from a JSON mapping")
+    add_global_options(bulk, defaults=False)
+    bulk.add_argument("mapping", type=Path)
 
 
 def _valid_id(kind: str, identifier: str) -> bool:
@@ -164,6 +167,66 @@ def _replace(value: Any, old: str, new: str) -> Any:
     return new if value == old else value
 
 
+def _replace_many(value: Any, mapping: dict[str, str]) -> Any:
+    if isinstance(value, dict):
+        for key in list(value):
+            child = value.pop(key)
+            replacement_key = mapping.get(str(key), key)
+            value[replacement_key] = _replace_many(child, mapping)
+        return value
+    if isinstance(value, list):
+        for index, child in enumerate(value):
+            value[index] = _replace_many(child, mapping)
+        return value
+    if not isinstance(value, str):
+        return value
+    if value in mapping:
+        return mapping[value]
+    if " " not in value:
+        return value
+    return re.sub(
+        r"[A-Za-z0-9_-]+",
+        lambda match: (
+            mapping.get(match.group(), match.group())
+            if ("_" in match.group() or re.search(r"[a-z]-[-a-z]", match.group()))
+            else match.group()
+        ),
+        value,
+    )
+
+
+def _all_exact_values(value: Any, values: set[str] | None = None) -> set[str]:
+    if values is None:
+        values = set()
+    if isinstance(value, dict):
+        for key, child in value.items():
+            values.add(str(key))
+            _all_exact_values(child, values)
+    elif isinstance(value, list):
+        for child in value:
+            _all_exact_values(child, values)
+    elif isinstance(value, str):
+        values.add(value)
+    return values
+
+
+def _embedded_values(value: Any, values: set[str] | None = None) -> set[str]:
+    if values is None:
+        values = set()
+    if isinstance(value, dict):
+        for key, child in value.items():
+            _embedded_values(str(key), values)
+            _embedded_values(child, values)
+    elif isinstance(value, list):
+        for child in value:
+            _embedded_values(child, values)
+    elif isinstance(value, str) and " " in value:
+        values.update(
+            token for token in re.findall(r"[A-Za-z0-9_-]+", value) if "_" in token or re.search(r"[a-z]-[-a-z]", token)
+        )
+    return values
+
+
 def _diagnostics(root: Path) -> list[Any]:
     problems = list(check_source_tree(root))
     try:
@@ -179,6 +242,8 @@ def _print_problems(problems: list[Any]) -> None:
 
 
 def run(args: Any, root: Path) -> int:
+    if args.command == "rename-many":
+        return _run_many(args, root)
     kind, separator, old = args.address.partition(":")
     if not separator or not kind or not old or not _valid_id(kind, args.new_id):
         print(f"invalid rename address or id: {args.address} {args.new_id}", file=sys.stderr)
@@ -268,3 +333,98 @@ def run(args: Any, root: Path) -> int:
         print("tests: " + (", ".join(tests) if tests else "none"))
         print("readers: " + (", ".join(readers) if readers else "none"))
     return 0
+
+
+def _run_many(args: Any, root: Path) -> int:
+    try:
+        mapping = json.loads(args.mapping.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"invalid rename mapping: {error}", file=sys.stderr)
+        return 2
+    if (
+        not isinstance(mapping, dict)
+        or not mapping
+        or any(
+            not isinstance(old, str) or not isinstance(new, str) or not _valid_bulk_id(old) or not _valid_bulk_id(new)
+            for old, new in mapping.items()
+        )
+    ):
+        print("invalid rename mapping: expected a non-empty object of identifier strings", file=sys.stderr)
+        return 2
+    mapping = {str(old): new for old, new in mapping.items()}
+    if len(mapping) != len(set(mapping.values())):
+        print("rename mapping has colliding new ids", file=sys.stderr)
+        return 1
+
+    paths = sorted(root.rglob("*.yaml"))
+    documents: dict[Path, Any] = {}
+    original: dict[Path, bytes] = {}
+    all_values: set[str] = set()
+    embedded_values: set[str] = set()
+    defined_values: set[str] = set()
+    for path in paths:
+        original[path] = path.read_bytes()
+        documents[path] = load_document(path)
+        _all_exact_values(documents[path], all_values)
+        _embedded_values(documents[path], embedded_values)
+        for values in _collect_ids(documents[path]).values():
+            defined_values.update(values)
+    missing = sorted(set(mapping) - all_values - embedded_values)
+    if missing:
+        print("unknown identifiers in rename mapping: " + ", ".join(missing), file=sys.stderr)
+        return 2
+    collisions = sorted(
+        new for old, new in mapping.items() if old in defined_values and new in defined_values and old != new
+    )
+    if collisions:
+        print("rename mapping collides with existing ids: " + ", ".join(collisions), file=sys.stderr)
+        return 1
+
+    rendered_documents: dict[Path, str] = {}
+    try:
+        for path, document in documents.items():
+            rendered_documents[path] = dumps_document(_replace_many(document, mapping))
+    except Exception as error:
+        print(f"rename-many failed before writing: {error}", file=sys.stderr)
+        return 1
+
+    changed: list[str] = []
+    diffs: list[str] = []
+    try:
+        for path, rendered in rendered_documents.items():
+            before = original[path].decode("utf-8")
+            if rendered == before:
+                continue
+            path.write_text(rendered, encoding="utf-8")
+            relative = path.relative_to(root).as_posix()
+            changed.append(relative)
+            diffs.extend(
+                difflib.unified_diff(
+                    before.splitlines(keepends=True),
+                    rendered.splitlines(keepends=True),
+                    fromfile=relative,
+                    tofile=relative,
+                )
+            )
+    except Exception as error:
+        for path, data in original.items():
+            path.write_bytes(data)
+        print(f"rename-many failed while writing: {error}", file=sys.stderr)
+        return 1
+    problems = _diagnostics(root)
+    if problems:
+        for path, data in original.items():
+            path.write_bytes(data)
+        _print_problems(problems)
+        return 1
+    if args.json:
+        print(json.dumps({"changed": changed, "diff": "".join(diffs)}, ensure_ascii=False))
+    else:
+        print("".join(diffs), end="")
+        print("renamed: " + str(len(mapping)))
+        print("changed: " + (", ".join(changed) if changed else "none"))
+    return 0
+
+
+def _valid_bulk_id(identifier: str) -> bool:
+    return bool(re.fullmatch(r"[a-z][a-z0-9_-]*", identifier))
