@@ -40,10 +40,11 @@ places:
   facility_perimeter:
     name: Facility perimeter
     parent: regional_facility
-  janus_archive:
+  secret_system_archive:
     name: records archive
     aliases:
     - restricted records archive
+    - $secret_system archive
     parent: regional_facility
   purge_chamber:
     name: command levels
@@ -564,7 +565,7 @@ items:
     - seam
     fixed: true
     openable: true
-  copied_janus_files:
+  copied_secret_system_files:
     name: copied $secret_system files
     scoped_aliases:
     - copied files
@@ -652,9 +653,9 @@ connections:
     to: friend_home
     arrival: $player goes back inside through the forced back door.
 protected_knowledge:
-- janus_selection_system
+- secret_system_selection_system
 - theorist_history
-- janus_phase_two
+- secret_system_phase_two
 disclosure_guards:
   key_evidence_word_guard:
     terms:

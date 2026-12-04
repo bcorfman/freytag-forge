@@ -58,6 +58,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
     "2B": (
         "records archive",
         "restricted records archive",
+        "JANUS archive",
         "infrastructure corridors",
         "restricted infrastructure corridors",
         "infrastructure corridor",
@@ -173,9 +174,9 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
     "2C": {
         "guards": "corridor_guards",
         "guard": "corridor_guards",
-        "copied files": "copied_janus_files",
-        "JANUS files": "copied_janus_files",
-        "JANUS evidence": "copied_janus_files",
+        "copied files": "copied_secret_system_files",
+        "JANUS files": "copied_secret_system_files",
+        "JANUS evidence": "copied_secret_system_files",
         "uplink": "broadcast_uplink",
         "camera": "corridor_camera",
         "status light": "monitor_light",
@@ -186,9 +187,9 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "cart tag": "cart_tags",
     },
     "3A": {
-        "copied files": "copied_janus_files",
-        "JANUS files": "copied_janus_files",
-        "JANUS evidence": "copied_janus_files",
+        "copied files": "copied_secret_system_files",
+        "JANUS files": "copied_secret_system_files",
+        "JANUS evidence": "copied_secret_system_files",
         "tags": "wrist_tags",
         "tag": "wrist_tags",
         "wrist tag": "wrist_tags",
@@ -200,14 +201,14 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "captive": "captives",
     },
     "3B": {
-        "copied files": "copied_janus_files",
-        "JANUS files": "copied_janus_files",
-        "JANUS evidence": "copied_janus_files",
+        "copied files": "copied_secret_system_files",
+        "JANUS files": "copied_secret_system_files",
+        "JANUS evidence": "copied_secret_system_files",
     },
     "3C": {
-        "copied files": "copied_janus_files",
-        "JANUS files": "copied_janus_files",
-        "JANUS evidence": "copied_janus_files",
+        "copied files": "copied_secret_system_files",
+        "JANUS files": "copied_secret_system_files",
+        "JANUS evidence": "copied_secret_system_files",
         "prisoners": "captives",
         "prisoner": "captives",
         "captives": "captives",
@@ -326,6 +327,7 @@ def test_declared_place_forms_are_nameable_in_their_scene(scene_id: str) -> None
         "infrastructure corridors",
         "restricted infrastructure corridors",
         "infrastructure corridor",
+        "JANUS archive",
         "maintenance route",
         "maintenance routes",
         "maintenance tunnel",
@@ -429,7 +431,7 @@ def test_medical_file_bare_head_resolves_to_existing_copied_files(
     scene_id: str,
 ) -> None:
     result = resolve_references(_scene_state(scene_id), "Read the medical file.")
-    assert result.resolutions == (("file", "copied_janus_files"),)
+    assert result.resolutions == (("file", "copied_secret_system_files"),)
 
 
 def test_2b_medical_terminal_does_not_collide_with_medical_records() -> None:
@@ -453,12 +455,12 @@ def test_2b_medical_terminal_does_not_collide_with_medical_records() -> None:
 
 EXPECTED_HANDOFF_PLACEMENTS = {
     "2B": {
-        "archive_terminals": ("janus_archive", "in"),
-        "medical_terminal": ("janus_archive", "in"),
+        "archive_terminals": ("secret_system_archive", "in"),
+        "medical_terminal": ("secret_system_archive", "in"),
     },
-    "2C": {"copied_janus_files": ("player", "carried_by")},
+    "2C": {"copied_secret_system_files": ("player", "carried_by")},
     "3A": {
-        "copied_janus_files": ("player", "carried_by"),
+        "copied_secret_system_files": ("player", "carried_by"),
         "override_codes": ("senior_official", "carried_by"),
         "secret_channel": ("detention_level", "in"),
         "gate_status_panel": ("detention_level", "in"),
@@ -469,7 +471,7 @@ EXPECTED_HANDOFF_PLACEMENTS = {
         "theorist": ("detention_level", "in"),
     },
     "3B": {
-        "copied_janus_files": ("player", "carried_by"),
+        "copied_secret_system_files": ("player", "carried_by"),
         "executive_desk": ("executive_office", "in"),
         "inspection_console": ("infrastructure_corridors", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),
@@ -477,7 +479,7 @@ EXPECTED_HANDOFF_PLACEMENTS = {
         "friend": ("security_corridors", "in"),
     },
     "3C": {
-        "copied_janus_files": ("player", "carried_by"),
+        "copied_secret_system_files": ("player", "carried_by"),
         "evidence_backup": ("executive", "carried_by"),
         "drainage_pump_controls": ("maintenance_network", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),

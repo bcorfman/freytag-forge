@@ -237,5 +237,5 @@ def test_scene_1a_handoff_recovers_card_atomically_with_continuity_files() -> No
         _drive(engine, provider, None)
 
     assert state.current_scene_id == "1B"
-    assert Fact(predicate="continuity_initiative_known", subject="story", value="true") in state.facts.asserted
+    assert Fact(predicate="federal_program_known", subject="story", value="true") in state.facts.asserted
     assert Fact(predicate="key_evidence_recovered", subject="story", value="true") in state.facts.asserted

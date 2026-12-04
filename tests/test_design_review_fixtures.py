@@ -176,7 +176,7 @@ def test_missed_pointer() -> None:
         update={
             "deliveries": tuple(
                 delivery.model_copy(update={"escalation_text": "The workstation still holds a lead worth examining."})
-                if delivery.fact_id == "continuity_initiative_known"
+                if delivery.fact_id == "federal_program_known"
                 else delivery
                 for delivery in PACKAGE.deliveries
             )
@@ -189,8 +189,8 @@ def test_missed_pointer() -> None:
         engine.turn("Inspect the workstation.")
 
     assert state.cue_stages[-1].stage == 2
-    assert state.cue_stages[-1].fact_id == "continuity_initiative_known"
-    assert state.delivered_cue_ids == ("continuity_initiative_known",)
+    assert state.cue_stages[-1].fact_id == "federal_program_known"
+    assert state.delivered_cue_ids == ("federal_program_known",)
 
 
 def test_matcher_tie() -> None:

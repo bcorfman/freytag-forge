@@ -102,7 +102,7 @@ def _state(scene_id: str, *, records_placed: bool = False) -> RuntimeState:
     state.current_scene_id = scene_id
     state.phase = scene.metadata.freytag_phase
     state._assert_scene_entry_fact(scene_id)
-    state.facts.assert_fact(Fact(predicate="janus_evidence", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="secret_system_evidence", subject="story", value="true"))
     if records_placed:
         state.facts.assert_fact(Fact(predicate="behavioral_experiments_known", subject="story", value="true"))
         apply_world_effects(PACKAGE, state.facts)

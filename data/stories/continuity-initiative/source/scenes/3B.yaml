@@ -20,7 +20,7 @@ participants:
 - executive
 - antagonist
 items:
-- copied_janus_files
+- copied_secret_system_files
 - executive_desk
 - inspection_console
 - emergency_surface_gates
@@ -155,7 +155,7 @@ facts:
   relay_power_failing:
     purpose: The relay's power path is failing under $antagonist.first's countermeasures, shortening the time available to begin the broadcast.
 placements:
-  copied_janus_files:
+  copied_secret_system_files:
     parent: player
   executive_desk:
     parent: executive_office
@@ -196,7 +196,7 @@ reveals:
       latest_turn: 4
     available_while: {}
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3B.1
   notes:
@@ -263,7 +263,7 @@ reveals:
     available_while:
       human_security_control: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3B.2
   notes:
@@ -312,7 +312,7 @@ reveals:
       human_security_control: true
       executive_office_reached: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3B.2
   notes:
@@ -389,7 +389,7 @@ reveals:
       human_security_control: true
       detention_locations_secured: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3B.3
   notes:
@@ -466,7 +466,7 @@ reveals:
       antagonist_abandoned_executive: true
       detention_locations_secured: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3B.4
   notes:

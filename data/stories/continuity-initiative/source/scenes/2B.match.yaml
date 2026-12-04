@@ -258,7 +258,7 @@ claims:
     - audit reaches the stacks
     leak_terms: []
 deliveries:
-  janus_evidence:
+  secret_system_evidence:
     must_convey:
     - - $player's own file
       - $player's file
@@ -268,7 +268,7 @@ deliveries:
       - $theorist.first $theorist.last
     - - predicted to lead investigators to $theorist.last
       - left behind as bait
-  theorist_janus_role_known:
+  theorist_secret_system_role_known:
     must_convey:
     - - $theorist admits
       - $theorist's confession

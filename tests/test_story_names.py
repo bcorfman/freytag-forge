@@ -5,6 +5,8 @@ import shutil
 from pathlib import Path
 
 from storygame.story_cli import main
+from storygame.story_package.loader import _compile_knowledge_indexes
+from storygame.story_package.models import KnowledgeCatalog, Npc, WorldSource
 from storygame.story_source.reader import read_source_tree
 
 
@@ -214,6 +216,36 @@ def test_names_entry_forms_resolve(tmp_path: Path):
     tree, diagnostics = read_source_tree(root)
     assert not diagnostics
     assert tree.files["scene.yaml"]["text"] == "JANUS|janus|JANUS|Janus"
+
+
+def test_protected_terms_use_name_for_multiword_catalog_id() -> None:
+    world = WorldSource(
+        story_id="demo",
+        protagonist_id="player",
+        locations=(),
+        npcs=(),
+        items=(),
+        names={"secret_system": "JANUS"},
+        protected_knowledge=("secret_system_phase_two",),
+    )
+    indexes = _compile_knowledge_indexes(KnowledgeCatalog.model_construct(knowledge=()), world)
+
+    assert "janus phase two" in indexes.protected_terms
+    assert "secret system phase two" not in indexes.protected_terms
+
+
+def test_protected_terms_still_use_entity_alias_prefix() -> None:
+    world = WorldSource(
+        story_id="demo",
+        protagonist_id="player",
+        locations=(),
+        npcs=(Npc(id="theorist", name="The Theorist", aliases=("Dr. Vale",)),),
+        items=(),
+        protected_knowledge=("theorist_private_history",),
+    )
+    indexes = _compile_knowledge_indexes(KnowledgeCatalog.model_construct(knowledge=()), world)
+
+    assert "dr. vale private history" in indexes.protected_terms
 
 
 def test_variable_cycle_and_unknown_form_are_build_errors(tmp_path: Path):

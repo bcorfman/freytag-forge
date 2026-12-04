@@ -128,7 +128,7 @@ def test_unconveyed_terms_requires_multi_word_phrasings_to_be_contiguous() -> No
 
 def test_no_delivery_is_conveyed_by_another_delivery_fallback() -> None:
     package = load_story_package(PACKAGE)
-    merged_discovery = {("player_was_bait", "janus_evidence")}
+    merged_discovery = {("player_was_bait", "secret_system_evidence")}
 
     for delivery in package.deliveries:
         for other_delivery in package.deliveries:

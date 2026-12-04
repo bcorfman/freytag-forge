@@ -19,7 +19,7 @@ participants:
 - senior_official
 - executive
 items:
-- copied_janus_files
+- copied_secret_system_files
 - override_codes
 - secret_channel
 - gate_status_panel
@@ -159,7 +159,7 @@ facts:
   detention_lockdown_spreading:
     purpose: Armed teams are sealing detention blocks and cutting the uprising's routes before it can reach the command levels.
 placements:
-  copied_janus_files:
+  copied_secret_system_files:
     parent: player
   override_codes:
     parent: senior_official
@@ -210,7 +210,7 @@ reveals:
       latest_turn: 3
     available_while: {}
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3A.1
   notes:
@@ -287,7 +287,7 @@ reveals:
     available_while:
       friend_reached: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3A.2
   notes:
@@ -371,7 +371,7 @@ reveals:
       behavioral_experiments_known: true
       conditioned_release_plan_known: false
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3A.2
   notes:
@@ -429,7 +429,7 @@ reveals:
       friend_reached: true
       behavioral_experiments_known: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3A.3
   notes:
@@ -517,7 +517,7 @@ reveals:
       uprising_prepared: true
       military_override_codes_available: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3A.4
   notes:
@@ -603,7 +603,7 @@ reveals:
     available_while:
       friend_reached: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3A.1
   notes:
@@ -663,7 +663,7 @@ reveals:
     available_while:
       friend_reached: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3A.1
   notes:
@@ -724,7 +724,7 @@ reveals:
       behavioral_experiments_known: true
       lemon_cake_calendar_read: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3A.2
   notes:
@@ -779,7 +779,7 @@ reveals:
     available_while:
       friend_reached: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3A.4
   notes:

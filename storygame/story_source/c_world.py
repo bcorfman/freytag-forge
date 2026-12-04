@@ -67,6 +67,7 @@ def build_world(
         if "on_assert" in declaration
     }
     guards = tuple(_guard(identifier, record) for identifier, record in _records(catalog.get("disclosure_guards")))
+    names = {identifier: record["name"] for identifier, record in _records(catalog.get("names"))}
     protected_entities = catalog.get("protected_entities", [])
     if not isinstance(protected_entities, list) or not all(isinstance(item, str) for item in protected_entities):
         raise ValueError("catalog protected_entities must be a list of strings")
@@ -92,6 +93,7 @@ def build_world(
         props=props,
         facts=ordered_fact_ids,
         fact_effects=effects,
+        names=names,
         protected_knowledge=tuple(catalog.get("protected_knowledge", ())),
         protected_entities=tuple(protected_entities),
         disclosure_guards=guards,

@@ -28,7 +28,7 @@ def _provider() -> CloudflareTurnProvider:
     state.current_scene_id = "2C"
     state.phase = next(scene.metadata.freytag_phase for scene in PACKAGE.scenes if scene.metadata.scene_id == "2C")
     state._assert_scene_entry_fact("2C")
-    state.facts.assert_fact(Fact(predicate="janus_evidence", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="secret_system_evidence", subject="story", value="true"))
     RuntimeEngine(state, lambda _input: {})._activate_pacing()
     return CloudflareTurnProvider(worker_url="", token="", state=state)
 

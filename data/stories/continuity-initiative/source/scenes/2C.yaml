@@ -18,7 +18,7 @@ participants:
 - friend
 - executive
 items:
-- copied_janus_files
+- copied_secret_system_files
 - broadcast_uplink
 - transfer_carts
 - corridor_camera
@@ -173,7 +173,7 @@ facts:
       source_entity: friend
       fallback_text: $friend's route leads to $executive's secured office. The office contains the manual command controls.
 placements:
-  copied_janus_files:
+  copied_secret_system_files:
     parent: player
   broadcast_uplink:
     parent: purge_chamber
@@ -241,7 +241,7 @@ reveals:
     available_while:
       purge_window_missed: false
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2C.1
   - 2C.2
@@ -311,7 +311,7 @@ reveals:
     available_while:
       executive_offer_heard: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2C.1
   - 2C.2
@@ -361,7 +361,7 @@ reveals:
       - friend
       - executive
       - purge_chamber
-      - copied_janus_files
+      - copied_secret_system_files
       reach: []
       relevance:
         entity_ids:
@@ -370,7 +370,7 @@ reveals:
         - friend
         - executive
         - purge_chamber
-        - copied_janus_files
+        - copied_secret_system_files
         priority: 10
       audience:
         kind: public
@@ -419,7 +419,7 @@ reveals:
       - friend
       - executive
       - purge_chamber
-      - copied_janus_files
+      - copied_secret_system_files
       reach: []
       relevance:
         entity_ids:
@@ -428,7 +428,7 @@ reveals:
         - friend
         - executive
         - purge_chamber
-        - copied_janus_files
+        - copied_secret_system_files
         priority: 10
       audience:
         kind: public
@@ -456,7 +456,7 @@ reveals:
     available_while:
       purge_window_missed: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2C.1
   - 2C.2
@@ -540,7 +540,7 @@ reveals:
       purge_window_missed: false
       executive_offer_heard: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2C.2
   notes:
@@ -598,7 +598,7 @@ reveals:
       purge_window_missed: false
       held_transfers_seen: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2C.3
   notes:
@@ -654,7 +654,7 @@ reveals:
     available_while:
       purge_window_missed: false
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2C.3
   notes:

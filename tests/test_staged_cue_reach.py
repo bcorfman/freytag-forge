@@ -114,7 +114,7 @@ def test_cue_without_reach_requirement_is_unchanged() -> None:
 def test_continuity_cue_is_hidden_in_the_truck_but_available_in_the_house() -> None:
     state, provider, engine = _real_boarding_engine()
     package = state.package
-    delivery = next(item for item in package.deliveries if item.fact_id == "continuity_initiative_known")
+    delivery = next(item for item in package.deliveries if item.fact_id == "federal_program_known")
     state.staged_cue_fact_id = delivery.fact_id
     state.staged_cue_stage = 1
 

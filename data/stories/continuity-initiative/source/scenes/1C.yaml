@@ -206,9 +206,9 @@ reveals:
     available_while:
       transfer_window_missed: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1C.1
   notes:
@@ -258,9 +258,9 @@ reveals:
       facility_proof: true
       transfer_window_missed: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1C.2
   notes:
@@ -337,9 +337,9 @@ reveals:
       facility_proof: true
       captives_confirmed_alive: true
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1C.2
   notes:
@@ -435,9 +435,9 @@ reveals:
     available_while:
       transfer_window_missed: true
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1C.2
   notes:
@@ -493,9 +493,9 @@ reveals:
       transfer_window_missed: false
       emergency_water_label_read: true
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1C.1
   notes:
@@ -551,9 +551,9 @@ reveals:
       facility_proof: true
       transfer_window_missed: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1C.2
   notes:
@@ -608,9 +608,9 @@ reveals:
     available_while:
       transfer_window_missed: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1C.1
   notes:

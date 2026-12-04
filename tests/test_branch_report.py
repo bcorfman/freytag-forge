@@ -62,7 +62,7 @@ def _remove_entry_variants(root: Path) -> None:
 
 def _move_target_item(root: Path, parent: str) -> None:
     def edit(data: dict) -> None:
-        data["placements"]["copied_janus_files"]["parent"] = parent
+        data["placements"]["copied_secret_system_files"]["parent"] = parent
 
     _edit_source(root, "scenes/3A.yaml", edit)
 
@@ -122,12 +122,12 @@ def test_target_placement_reports_loss_of_custody_and_clean_variant(tmp_path: Pa
     package_root = _copy_package(tmp_path)
     _move_target_item(package_root, "detention_level")
     report = render_branch_report(package_root, "i_2c_executive_corridor")
-    assert "Result: Item `copied_janus_files` loses custody" in report
+    assert "Result: Item `copied_secret_system_files` loses custody" in report
     assert "purge_chamber" in report and "detention_level" in report
 
     _move_target_item(package_root, "player")
     clean_report = render_branch_report(package_root, "i_2c_executive_corridor")
-    assert "Item `copied_janus_files` loses custody" not in clean_report
+    assert "Item `copied_secret_system_files` loses custody" not in clean_report
 
 
 def test_handoff_bridge_text_is_once_per_branch_and_uses_plain_read_wording() -> None:
@@ -155,7 +155,7 @@ def test_handoff_separates_scene_setup_from_carried_state(tmp_path: Path) -> Non
     appearing = handoff.split("Appears with the next scene:", 1)[1]
     assert "Item `emergency_surface_gates`" in appearing
     assert "Item `emergency_surface_gates`" not in carried
-    assert "Result: Item `copied_janus_files` loses custody" in carried
+    assert "Result: Item `copied_secret_system_files` loses custody" in carried
 
 
 def test_exit_transition_consumes_branch_fact() -> None:

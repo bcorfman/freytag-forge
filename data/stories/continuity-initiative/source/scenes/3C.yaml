@@ -18,7 +18,7 @@ participants:
 - executive
 - theorist
 items:
-- copied_janus_files
+- copied_secret_system_files
 - evidence_backup
 - drainage_pump_controls
 - emergency_surface_gates
@@ -175,7 +175,7 @@ facts:
   escape_routes_collapsing:
     purpose: Rising water and sealed bulkheads are closing maintenance routes through the facility.
 placements:
-  copied_janus_files:
+  copied_secret_system_files:
     parent: player
   evidence_backup:
     parent: executive
@@ -270,7 +270,7 @@ reveals:
     available_while:
       broadcast_started: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3C.1
   notes:
@@ -342,7 +342,7 @@ reveals:
     available_while:
       truth_no_longer_containable: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3C.2
   notes:
@@ -420,7 +420,7 @@ reveals:
       truth_no_longer_containable: true
       executive_captured: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3C.3
   - 3C.4
@@ -514,7 +514,7 @@ reveals:
     available_while:
       evacuation_window_missed: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3C.3
   notes:
@@ -585,7 +585,7 @@ reveals:
       truth_no_longer_containable: true
       executive_captured: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3C.3
   - 3C.4
@@ -621,7 +621,7 @@ reveals:
       truth_no_longer_containable: true
       captives_reaching_surface: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3C.4
   notes:
@@ -672,7 +672,7 @@ reveals:
       truth_no_longer_containable: true
       captives_reaching_surface: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 3C.4
   notes:
@@ -862,7 +862,7 @@ bridge:
     says: $friend has begun publishing the recovered archive.
     entities:
     - friend
-    - janus_archive
+    - secret_system_archive
     reach: []
     relevance:
       entity_ids: []

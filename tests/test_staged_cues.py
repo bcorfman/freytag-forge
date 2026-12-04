@@ -22,15 +22,14 @@ def _package_gating_all_reveals_for_1a(package=PACKAGE, *, remove_costs: bool = 
                 item.model_copy(update={"requires": (FactPredicate(fact_id="cue_gate", equals=True),)})
                 if "1A" in item.available_in_scenes
                 and any(
-                    effect.op == "assert" and effect.fact_id == "continuity_initiative_known"
-                    for effect in item.establishes
+                    effect.op == "assert" and effect.fact_id == "federal_program_known" for effect in item.establishes
                 )
                 else item
                 for item in package.knowledge.knowledge
             )
         }
     )
-    delivery = next(item for item in package.deliveries if item.fact_id == "continuity_initiative_known")
+    delivery = next(item for item in package.deliveries if item.fact_id == "federal_program_known")
     if remove_costs:
         delivery = delivery.model_copy(update={"costs": ()})
     elif retract_costs:
@@ -81,7 +80,7 @@ def test_unavailable_first_ranked_cue_skips_to_next_available_cue() -> None:
 def test_1a_cue_is_available_from_its_assert_cost() -> None:
     state = _state_1a()
 
-    assert RuntimeEngine(state, lambda _input: {"segments": []})._cue_reveal_available("continuity_initiative_known")
+    assert RuntimeEngine(state, lambda _input: {"segments": []})._cue_reveal_available("federal_program_known")
 
 
 def test_1a_turn_1_stages_continuity_initiative_cue() -> None:
@@ -90,25 +89,21 @@ def test_1a_turn_1_stages_continuity_initiative_cue() -> None:
 
     RuntimeEngine(state, lambda _input: {"segments": []})._activate_pacing()
 
-    assert state.staged_cue_fact_id == "continuity_initiative_known"
+    assert state.staged_cue_fact_id == "federal_program_known"
 
 
 def test_gated_own_fact_without_assert_cost_stays_hidden() -> None:
     package = _package_gating_all_reveals_for_1a(remove_costs=True)
     state = _state_1a(package)
 
-    assert not RuntimeEngine(state, lambda _input: {"segments": []})._cue_reveal_available(
-        "continuity_initiative_known"
-    )
+    assert not RuntimeEngine(state, lambda _input: {"segments": []})._cue_reveal_available("federal_program_known")
 
 
 def test_retract_cost_does_not_widen_cue_availability() -> None:
     package = _package_gating_all_reveals_for_1a(retract_costs=True)
     state = _state_1a(package)
 
-    assert not RuntimeEngine(state, lambda _input: {"segments": []})._cue_reveal_available(
-        "continuity_initiative_known"
-    )
+    assert not RuntimeEngine(state, lambda _input: {"segments": []})._cue_reveal_available("federal_program_known")
 
 
 def test_withheld_cue_stages_after_required_fact_is_asserted() -> None:
