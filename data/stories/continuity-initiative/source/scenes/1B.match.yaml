@@ -16,9 +16,9 @@ claims:
       - bench
     must_convey: []
     leak_terms:
-    - transit token
-    - handwritten number sequence
-    - number sequence
+    - $route_clue.noun
+    - handwritten $coded_clue.noun
+    - $coded_clue.noun
     - handwritten sequence
     - $friend's photograph
     - $friend's photo
@@ -45,10 +45,10 @@ claims:
       - compare
       - line up
       - check
-    - - transit token
+    - - $route_clue.noun
       - token
-    - - handwritten number sequence
-      - number sequence
+    - - handwritten $coded_clue.noun
+      - $coded_clue.noun
       - numbers
     must_convey: []
   k_sl_1b_a_r2:

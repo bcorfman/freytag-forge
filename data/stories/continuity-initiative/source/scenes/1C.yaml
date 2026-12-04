@@ -213,7 +213,7 @@ reveals:
   - 1C.1
   notes:
     available_when: "- $player and $theorist are at the freight terminal/industrial site.\n- The underground complex has not yet been fully confirmed.\n- The transfer window remains open."
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Transit token\n- Freight-terminal infrastructure"
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $route_clue.noun.cap\n- Freight-terminal infrastructure"
     dramatic_purpose: "- Give $player’s Army infrastructure and operations background real investigative weight.\n- Make discovery of the facility emerge from physical contradictions in the site."
     possible_realizations: "- $player compares declared abandonment with electrical load, ventilation, and recent infrastructure work.\n- $theorist supplies operational context while $player supplies infrastructure and operations analysis."
     effects: "- May set `facility_proof`.\n- May reveal evidence of continuing facility activity."
@@ -346,7 +346,7 @@ reveals:
     available_when: "- The active facility and living captives have been credibly confirmed.\n- $player knows captives are present.\n- The transfer window remains open."
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Prisoner number record\n- Service entrance"
     dramatic_purpose: '- Force a meaningful choice while the transfer window remains open.'
-    possible_realizations: "- $player copies the visible prisoner numbers and matches them to missing-person records.\n- $player asks $theorist about the transfer route or has him open the service entrance with the transit token."
+    possible_realizations: "- $player copies the visible prisoner numbers and matches them to missing-person records.\n- $player asks $theorist about the transfer route or has him open the service entrance with the $route_clue.noun."
     effects: "- The copy outcome establishes `processing_numbers_copied` and `facility_infiltration_needed`.\n- The route outcome establishes `service_level_access_known`, `evidence_gap_processing_numbers`, `facility_infiltration_needed`, and `trust_theorist`."
     completion: '- $player has chosen proof or a route into the facility.'
     abort: '- The transfer window closes.'
@@ -387,7 +387,7 @@ reveals:
       earn_when: copies the prisoner numbers
     r2:
       realization_id: SL-1C-C-R2
-      intent: Ask $theorist about the transfer route or have him open the service entrance with the transit token.
+      intent: Ask $theorist about the transfer route or have him open the service entrance with the $route_clue.noun.
       commits:
         service_level_access_known: true
         evidence_gap_processing_numbers: true
@@ -404,7 +404,7 @@ reveals:
         costs:
         - evidence_gap_processing_numbers
       claim_id: k_sl_1c_c_secure_route
-      says: $theorist explains the transfer route and opens the service entrance with the transit token.
+      says: $theorist explains the transfer route and opens the service entrance with the $route_clue.noun.
       entities: []
       reach: []
       relevance:
@@ -421,8 +421,8 @@ reveals:
       when:
         facility_proof: true
         captives_confirmed_alive: true
-      text: $theorist explains the transfer route and opens the service entrance with the transit token. $player loses the chance to copy the full set of prisoner numbers. $theorist says, "We have an approach. Now we need to prepare."
-      earn_when: asks $theorist about the transfer route or opens the service entrance with the transit token
+      text: $theorist explains the transfer route and opens the service entrance with the $route_clue.noun. $player loses the chance to copy the full set of prisoner numbers. $theorist says, "We have an approach. Now we need to prepare."
+      earn_when: asks $theorist about the transfer route or opens the service entrance with the $route_clue.noun
 - id: sl_1c_d
   storylet_id: SL-1C-D
   title: The Sweep Closes In

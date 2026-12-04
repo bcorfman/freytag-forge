@@ -9,7 +9,8 @@ from typing import Any
 from storygame.story_source.yamlio import dumps_document, load_document
 
 _TITLE = re.compile(r"^[^\s]+\.$")
-_VARIABLE_TOKEN = re.compile(r"\$[A-Za-z][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)*")
+_VARIABLE_TOKEN = re.compile(r"\$[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)*")
+Candidate = tuple[str, str, bool]
 
 
 def add_parser(commands: Any, add_global_options: Any) -> None:
@@ -33,7 +34,7 @@ def _qualified(name: str) -> bool:
     return bool(words) and all(word[:1].isupper() and not word.isupper() for word in words)
 
 
-def _candidates(catalog: dict[str, Any]) -> list[tuple[str, str]]:
+def _candidates(catalog: dict[str, Any]) -> list[Candidate]:
     from worldkeeper import everyday_name
 
     characters = catalog.get("characters", {})
@@ -47,7 +48,7 @@ def _candidates(catalog: dict[str, Any]) -> list[tuple[str, str]]:
         _, words = _parts(record["name"])
         if words:
             last_counts[words[-1]] = last_counts.get(words[-1], 0) + 1
-    candidates: list[tuple[str, str]] = []
+    candidates: list[Candidate] = []
     for identifier, record in records:
         _, words = _parts(record["name"])
         first, last = words[0], words[-1]
@@ -60,52 +61,81 @@ def _candidates(catalog: dict[str, Any]) -> list[tuple[str, str]]:
         }
         if len(words) > 1:
             if first.casefold() in lowercase_alias_words:
-                candidates.append((" ".join(words), f"{first} ${identifier}.last"))
+                candidates.append((" ".join(words), f"{first} ${identifier}.last", False))
             else:
-                candidates.append((" ".join(words), f"${identifier}.first ${identifier}.last"))
+                candidates.append((" ".join(words), f"${identifier}.first ${identifier}.last", False))
         else:
-            candidates.append((words[0], f"${identifier}.full"))
-        for literal, replacement in (
-            (record.get("nickname"), f"${identifier}.nickname"),
-            (everyday_name(record["name"], record.get("aliases", ())), f"${identifier}"),
-            (first, f"${identifier}.first") if first.casefold() not in lowercase_alias_words else (None, ""),
+            candidates.append((words[0], f"${identifier}.full", False))
+        for literal, replacement, exact_spelling in (
+            (record.get("nickname"), f"${identifier}.nickname", False),
+            (everyday_name(record["name"], record.get("aliases", ())), f"${identifier}", False),
+            (first, f"${identifier}.first", False)
+            if first.casefold() not in lowercase_alias_words
+            else (None, "", False),
         ):
             if isinstance(literal, str) and literal:
-                candidates.append((literal, replacement))
+                candidates.append((literal, replacement, exact_spelling))
         if last_counts.get(last, 0) == 1:
-            candidates.append((last, f"${identifier}.last"))
+            candidates.append((last, f"${identifier}.last", False))
     unique = {item for item in candidates if item[0]}
+    items = catalog.get("items", {})
+    if isinstance(items, dict):
+        for identifier, record in items.items():
+            if not isinstance(record, dict) or not isinstance(record.get("noun"), str):
+                continue
+            noun = record["noun"]
+            plural = record.get("plural", f"{noun}s")
+            if not isinstance(plural, str):
+                continue
+            unique.add((noun, f"${identifier}.noun", True))
+            unique.add((plural, f"${identifier}.plural", True))
+            article = "an" if noun[:1].lower() in "aeiou" else "a"
+            unique.add((f"{article} {noun}", f"${identifier}.noun.a", True))
+    names = catalog.get("names", {})
+    if isinstance(names, dict):
+        for identifier, record in names.items():
+            if isinstance(record, dict) and isinstance(record.get("name"), str):
+                unique.add((record["name"], f"${identifier}", True))
     return sorted(unique, key=lambda item: (-len(item[0]), item[0], item[1]))
 
 
 def _replace_names(
     value: str,
-    candidates: list[tuple[str, str]],
+    candidates: list[Candidate],
     hits: list[str] | None = None,
     *,
     first_alias: bool = False,
 ) -> str:
     result = value
-    for literal, replacement in candidates:
-        pattern = re.compile(rf"(?<![\w-]){re.escape(literal)}(?![\w-])", re.IGNORECASE)
+    for literal, replacement, exact_spelling in candidates:
+        pattern = re.compile(rf"(?<![A-Za-z0-9_]){re.escape(literal)}(?![A-Za-z0-9_])", re.IGNORECASE)
 
-        def replace(match: re.Match[str], replacement_text: str = replacement) -> str:
+        def replace(
+            match: re.Match[str],
+            replacement_text: str = replacement,
+            literal_text: str = literal,
+            exact: bool = exact_spelling,
+        ) -> str:
             spelling = match.group(0)
             words = spelling.split()
-            if not (
-                spelling.islower()
-                or spelling.isupper()
-                or all(word[:1].isupper() and not word.isupper() for word in words)
-            ):
+            title = all(word[:1].isupper() and not word.isupper() for word in words)
+            first_cap = spelling[:1].isupper() and spelling[1:].islower()
+            if not (spelling.islower() or spelling.isupper() or title or first_cap):
                 return spelling
             if hits is not None:
                 hits.append(spelling)
             if first_alias and replacement_text.startswith("$") and replacement_text.count(".") == 0:
                 replacement_text += ".first"
+            if exact and spelling == literal_text:
+                return replacement_text
             if spelling.islower():
                 replacement_text = _VARIABLE_TOKEN.sub(lambda token: token.group(0) + ".lower", replacement_text)
             elif spelling.isupper():
                 replacement_text = _VARIABLE_TOKEN.sub(lambda token: token.group(0) + ".upper", replacement_text)
+            elif first_cap and not title:
+                replacement_text = _VARIABLE_TOKEN.sub(lambda token: token.group(0) + ".cap", replacement_text)
+            elif title and replacement_text.count("$") == 1:
+                replacement_text = _VARIABLE_TOKEN.sub(lambda token: token.group(0) + ".title", replacement_text)
             return replacement_text
 
         result = pattern.sub(replace, result)
@@ -123,6 +153,12 @@ def _convert_document(value: Any, candidates: list[tuple[str, str]], path: tuple
                 or len(child_path) >= 3
                 and child_path[0] == "characters"
                 and child_path[2] in {"name", "nickname"}
+                or len(child_path) == 3
+                and child_path[0] == "names"
+                and child_path[2] == "name"
+                or len(child_path) == 3
+                and child_path[0] == "items"
+                and child_path[2] in {"noun", "plural"}
             ):
                 result[key] = child
             else:
@@ -140,6 +176,15 @@ def _walk_strings(value: Any, path: tuple[Any, ...] = ()):
     if isinstance(value, dict):
         for key, child in value.items():
             if key == "from" and isinstance(child, list):
+                continue
+            if (
+                len(path) == 2
+                and path[0] == "names"
+                and key == "name"
+                or len(path) == 2
+                and path[0] == "items"
+                and key in {"noun", "plural"}
+            ):
                 continue
             yield from _walk_strings(child, path + (key,))
     elif isinstance(value, list):
@@ -166,7 +211,17 @@ def run(args: Any, root: Path) -> int:
         document = load_document(path)
         documents[path] = document
         for yaml_path, value in _walk_strings(document):
-            if len(yaml_path) >= 3 and yaml_path[0] == "characters" and yaml_path[2] in {"name", "nickname"}:
+            if (
+                len(yaml_path) >= 3
+                and yaml_path[0] == "characters"
+                and yaml_path[2] in {"name", "nickname"}
+                or len(yaml_path) == 3
+                and yaml_path[0] == "names"
+                and yaml_path[2] == "name"
+                or len(yaml_path) == 3
+                and yaml_path[0] == "items"
+                and yaml_path[2] in {"noun", "plural"}
+            ):
                 continue
             hits: list[str] = []
             _replace_names(value, candidates, hits)

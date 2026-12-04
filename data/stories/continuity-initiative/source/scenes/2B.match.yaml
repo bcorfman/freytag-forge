@@ -72,7 +72,7 @@ claims:
       - study
       - open
       - pull up
-    - - build record
+    - - $author_record.noun
       - access section
       - badge readers
       - readers
@@ -141,7 +141,7 @@ claims:
     aliases:
     - $theorist's name kept
     - $player was bait
-    - JANUS evidence
+    - $secret_system evidence
     action_evidence:
     - - keep
       - leave
@@ -151,46 +151,46 @@ claims:
     - - $theorist's name
       - $theorist.first $theorist.last
       - author's name
-      - name in the build record
+      - name in the $author_record.noun
       - his name
       - name in the record
       - the record
     must_convey:
-    - - JANUS
-      - JANUS build record
+    - - $secret_system
+      - $secret_system $author_record.noun
       - $theorist.first $theorist.last
-      - built JANUS
-      - helped write JANUS
+      - built $secret_system
+      - helped write $secret_system
     - - keeps his name
       - name stays
       - keep $theorist's name
-    - - JANUS files copied
+    - - $secret_system files copied
       - copied files
-      - JANUS evidence
+      - $secret_system evidence
     leak_terms:
     - $theorist's name kept
     - $player was bait
-    - JANUS evidence
+    - $secret_system evidence
     - $player's own file
     - $player's file
     - predicted to lead investigators to $theorist.last.upper
-    - JANUS build record
+    - $secret_system $author_record.noun
     - $theorist.first $theorist.last
-    - built JANUS
-    - helped write JANUS
+    - built $secret_system
+    - helped write $secret_system
     - was bait
     - left behind as bait
     - expected to lead investigators
     - keeps his name
     - name stays
     - keep $theorist's name
-    - JANUS files copied
+    - $secret_system files copied
     - copied files
   k_sl_2b_b_r5:
     aliases:
     - $theorist's name erased
     - $player was bait
-    - JANUS evidence
+    - $secret_system evidence
     action_evidence:
     - - let
       - allow
@@ -201,43 +201,43 @@ claims:
     - - $theorist's name
       - $theorist.first $theorist.last
       - author's name
-      - name in the build record
+      - name in the $author_record.noun
       - his name
       - name in the record
       - the record
     must_convey:
-    - - JANUS
-      - JANUS build record
+    - - $secret_system
+      - $secret_system $author_record.noun
       - $theorist.first $theorist.last
-      - built JANUS
-      - helped write JANUS
+      - built $secret_system
+      - helped write $secret_system
     - - erase his name
       - name is gone
       - delete his name
-    - - JANUS files copied
+    - - $secret_system files copied
       - copied files
-      - JANUS evidence
+      - $secret_system evidence
     - - record now has a gap
       - development record gap
       - missing name from the development record
     leak_terms:
     - $theorist's name erased
     - $player was bait
-    - JANUS evidence
+    - $secret_system evidence
     - $player's own file
     - $player's file
     - predicted to lead investigators to $theorist.last.upper
-    - JANUS build record
+    - $secret_system $author_record.noun
     - $theorist.first $theorist.last
-    - built JANUS
-    - helped write JANUS
+    - built $secret_system
+    - helped write $secret_system
     - was bait
     - left behind as bait
     - expected to lead investigators
     - erase his name
     - name is gone
     - delete his name
-    - JANUS files copied
+    - $secret_system files copied
     - copied files
     - record now has a gap
     - development record gap
@@ -263,8 +263,8 @@ deliveries:
     - - $player's own file
       - $player's file
       - RETAINED
-    - - JANUS
-      - JANUS build record
+    - - $secret_system
+      - $secret_system $author_record.noun
       - $theorist.first $theorist.last
     - - predicted to lead investigators to $theorist.last
       - left behind as bait
@@ -273,8 +273,8 @@ deliveries:
     - - $theorist admits
       - $theorist's confession
       - $theorist says
-    - - helped write JANUS
-      - helped build JANUS
+    - - helped write $secret_system
+      - helped build $secret_system
       - helped develop the AI
   theorist_claimed_reform_motive:
     must_convey:
@@ -283,7 +283,7 @@ deliveries:
       - $theorist claims
     - - tried to destroy the project
       - expose the program
-      - stop JANUS
+      - stop $secret_system
   player_was_bait:
     must_convey:
     - - $player was bait
@@ -299,7 +299,7 @@ deliveries:
       - name remains in the record
     - - evidence intact
       - record stays intact
-      - build record remains
+      - $author_record.noun remains
   theorist_name_erased:
     must_convey:
     - - erase $theorist's name

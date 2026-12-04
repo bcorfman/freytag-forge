@@ -169,7 +169,7 @@ def _find_record(
         for section in ("places", "characters", "groups", "items", "props", "kinds"):
             if identifier in (doc.get(section) or {}):
                 return path, doc, [(section, None), (identifier, None)]
-    if kind in {"beat", "outline", "bridge", "exit", "reveal", "variant", "part", "outcome"}:
+    if kind in {"beat", "outline", "bridge", "exit", "reveal", "storylet", "variant", "part", "outcome"}:
         for path in paths:
             doc = load_document(path)
             if kind in {"beat", "outline"}:
@@ -183,6 +183,8 @@ def _find_record(
                 if kind == "bridge" and item.get("id") == identifier:
                     return path, doc, [("bridge", index)]
             for reveal_index, reveal in enumerate(doc.get("reveals", []) or []):
+                if kind == "storylet" and reveal.get("storylet_id") == identifier:
+                    return path, doc, [("reveals", reveal_index)]
                 reveal_id = reveal.get("id", reveal.get("storylet_id"))
                 if kind == "reveal" and reveal_id == identifier:
                     return path, doc, [("reveals", reveal_index)]

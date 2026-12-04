@@ -55,6 +55,68 @@ def test_unknown_variable_reports_file_and_variable(tmp_path: Path):
     assert "$missing.first" in diagnostics[0].message
 
 
+def test_mistyped_capital_variables_are_build_errors(tmp_path: Path):
+    root = _tree(tmp_path)
+    scene = root / "scene.yaml"
+    scene.write_text("text: '$Player'\n", encoding="utf-8")
+
+    _, diagnostics = read_source_tree(root)
+
+    assert diagnostics
+    assert diagnostics[0].file == "scene.yaml"
+    assert "$Player" in diagnostics[0].message
+
+    scene.write_text("text: '$key_evidence.Noun'\n", encoding="utf-8")
+    _, diagnostics = read_source_tree(root)
+    assert "$key_evidence.Noun" in diagnostics[0].message
+
+
+def test_names_convert_exact_item_and_program_spelling_without_case_suffix(tmp_path: Path, monkeypatch):
+    root = _tree(tmp_path)
+    catalog = (
+        (root / "catalog.yaml")
+        .read_text(encoding="utf-8")
+        .replace(
+            "items: {}",
+            "items:\n  card:\n    name: $card.noun\n    noun: Memory Card\n    plural: Memory Cards\n"
+            "names:\n  secret_system:\n    name: Argus",
+        )
+    )
+    (root / "catalog.yaml").write_text(catalog, encoding="utf-8")
+    scene = root / "scene.yaml"
+    scene.write_text("text: |\n  Memory Card\n  Memory Cards\n  Argus\n", encoding="utf-8")
+    monkeypatch.chdir(root)
+
+    assert main(["names", "--convert"]) == 0
+
+    converted = scene.read_text(encoding="utf-8")
+    assert "$card.noun\\n" in converted
+    assert "$card.plural\\n" in converted
+    assert "$secret_system\\n" in converted
+
+
+def test_names_convert_case_variants_keep_case_suffixes(tmp_path: Path, monkeypatch):
+    root = _tree(tmp_path)
+    catalog = (
+        (root / "catalog.yaml")
+        .read_text(encoding="utf-8")
+        .replace(
+            "items: {}",
+            "items:\n  card:\n    name: $card.noun\n    noun: Memory Card\nnames:\n  secret_system:\n    name: Argus",
+        )
+    )
+    (root / "catalog.yaml").write_text(catalog, encoding="utf-8")
+    scene = root / "scene.yaml"
+    scene.write_text("text: |\n  memory card\n  ARGUS\n", encoding="utf-8")
+    monkeypatch.chdir(root)
+
+    assert main(["names", "--convert"]) == 0
+
+    converted = scene.read_text(encoding="utf-8")
+    assert "$card.noun.lower\\n" in converted
+    assert "$secret_system.upper\\n" in converted
+
+
 def test_names_check_fails_for_typed_name_and_real_story_passes(tmp_path: Path, monkeypatch):
     root = _tree(tmp_path)
     (root / "scene.yaml").write_text("text: Michelle\n", encoding="utf-8")
@@ -112,3 +174,116 @@ def test_rename_rewrites_all_entity_variables(tmp_path: Path, monkeypatch):
     assert main(["rename", "entity:neighbor", "neighbor_two"]) == 0
     text = "\n".join(path.read_text(encoding="utf-8") for path in (copy / "source").rglob("*.yaml"))
     assert not re.search(r"\$neighbor(?:\.|$|[^_a-z0-9])", text)
+
+
+def test_item_forms_and_own_name_resolve(tmp_path: Path):
+    root = _tree(tmp_path)
+    catalog = (
+        (root / "catalog.yaml")
+        .read_text(encoding="utf-8")
+        .replace(
+            "items: {}",
+            "items:\n  card:\n    name: $friend's $card.noun\n    noun: memory card\n    plural: memory cards",
+        )
+    )
+    (root / "catalog.yaml").write_text(catalog, encoding="utf-8")
+    (root / "scene.yaml").write_text(
+        "text: '$card|$card.noun|$card.plural|$card.noun.a|$card.noun.a.cap|"
+        "$card.plural.cap|$card.noun.title|$card.noun.upper'\n",
+        encoding="utf-8",
+    )
+    tree, diagnostics = read_source_tree(root)
+    assert not diagnostics
+    assert tree.files["scene.yaml"]["text"] == (
+        "Michelle's memory card|memory card|memory cards|a memory card|A memory card|"
+        "Memory cards|Memory Card|MEMORY CARD"
+    )
+
+
+def test_names_entry_forms_resolve(tmp_path: Path):
+    root = _tree(tmp_path)
+    catalog = (
+        (root / "catalog.yaml")
+        .read_text(encoding="utf-8")
+        .replace("items: {}", "items: {}\nnames:\n  secret_channel:\n    name: JANUS")
+    )
+    (root / "catalog.yaml").write_text(catalog, encoding="utf-8")
+    (root / "scene.yaml").write_text(
+        "text: '$secret_channel|$secret_channel.lower|$secret_channel.cap|$secret_channel.title'\n", encoding="utf-8"
+    )
+    tree, diagnostics = read_source_tree(root)
+    assert not diagnostics
+    assert tree.files["scene.yaml"]["text"] == "JANUS|janus|JANUS|Janus"
+
+
+def test_variable_cycle_and_unknown_form_are_build_errors(tmp_path: Path):
+    root = _tree(tmp_path)
+    catalog = (
+        (root / "catalog.yaml")
+        .read_text(encoding="utf-8")
+        .replace("items: {}", "items:\n  card:\n    name: $card.noun\n    noun: $card.plural\n    plural: $card.noun")
+    )
+    (root / "catalog.yaml").write_text(catalog, encoding="utf-8")
+    (root / "scene.yaml").write_text("text: '$card.noun'\n", encoding="utf-8")
+    _, diagnostics = read_source_tree(root)
+    assert diagnostics
+    assert diagnostics[0].file == "catalog.yaml"
+    assert any(item in diagnostics[0].message for item in ("recursion", "$card.noun", "$card.plural"))
+
+
+def test_unknown_item_form_is_a_build_error(tmp_path: Path):
+    root = _tree(tmp_path)
+    catalog = (
+        (root / "catalog.yaml")
+        .read_text(encoding="utf-8")
+        .replace("items: {}", "items:\n  card:\n    name: memory card\n    noun: memory card")
+    )
+    (root / "catalog.yaml").write_text(catalog, encoding="utf-8")
+    (root / "scene.yaml").write_text("text: '$card.unknown'\n", encoding="utf-8")
+    _, diagnostics = read_source_tree(root)
+    assert diagnostics and diagnostics[0].file == "scene.yaml"
+    assert "$card.unknown" in diagnostics[0].message
+
+
+def test_names_convert_items_articles_plural_and_hyphenated_prose(tmp_path: Path, monkeypatch):
+    root = _tree(tmp_path)
+    catalog = (
+        (root / "catalog.yaml")
+        .read_text(encoding="utf-8")
+        .replace(
+            "items: {}",
+            "items:\n  card:\n    name: memory card\n    noun: memory card\n    plural: memory cards\n"
+            "names:\n  secret_system:\n    name: JANUS",
+        )
+    )
+    (root / "catalog.yaml").write_text(catalog, encoding="utf-8")
+    scene = root / "scene.yaml"
+    scene.write_text("text: |\n  a memory card\n  memory cards\n  JANUS-developer\n  janus_known\n", encoding="utf-8")
+    monkeypatch.chdir(root)
+    assert main(["names", "--convert"]) == 0
+    converted = scene.read_text(encoding="utf-8")
+    assert "$card.noun.a" in converted
+    assert "$card.plural" in converted
+    assert "$secret_system-developer" in converted
+    assert "janus_known" in converted
+
+
+def test_rename_rewrites_item_variables_in_from_lists(tmp_path: Path, monkeypatch):
+    root = _tree(tmp_path)
+    catalog = (
+        (root / "catalog.yaml")
+        .read_text(encoding="utf-8")
+        .replace("items: {}", "items:\n  card:\n    name: $card.noun\n    noun: memory card")
+    )
+    (root / "catalog.yaml").write_text(catalog, encoding="utf-8")
+    (root / "scene.match.yaml").write_text(
+        "schema: 1\nscene: 1A\nclaims:\n  clue:\n    aliases:\n    - $card.noun\n"
+        "    action_evidence:\n    - from:\n      - $card.noun\n",
+        encoding="utf-8",
+    )
+    monkeypatch.chdir(root)
+    monkeypatch.setattr("storygame.story_cmds.cmd_rename._diagnostics", lambda _root: [])
+    assert main(["rename", "entity:card", "evidence_card"]) == 0
+    text = "\n".join(path.read_text(encoding="utf-8") for path in root.glob("*.yaml"))
+    assert "$card" not in text
+    assert "$evidence_card.noun" in text

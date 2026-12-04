@@ -129,8 +129,8 @@ claims:
     - - uplink
       - broadcast uplink
       - copied files
-      - JANUS files
-      - JANUS evidence
+      - $secret_system files
+      - $secret_system evidence
       - evidence
     must_convey:
     - - starts sending the evidence
@@ -207,9 +207,9 @@ deliveries:
       - guards
   evidence_ready_to_transmit:
     must_convey:
-    - - copied JANUS files
+    - - copied $secret_system files
       - copied files
-      - JANUS evidence
+      - $secret_system evidence
     - - evidence in hand
       - ready to transmit
       - transmit the evidence
