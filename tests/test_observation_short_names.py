@@ -8,6 +8,7 @@ from storygame.runtime.observation_verifier import _question_for, relations_from
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.models import Npc
+from tests.story_words import sw
 from tests.test_observation_mode import PACKAGE, _state_at
 from tests.test_observation_preview import _synthetic_package
 
@@ -75,7 +76,7 @@ def test_shipped_story_uses_short_protagonist_name_in_observation_path() -> None
         state,
         ObservationRequest("Examine my laptop.", "look", "player_laptop"),
     )
-    laptop = next(thing for thing in context.visible_things if thing.name == "Kristin's laptop")
+    laptop = next(thing for thing in context.visible_things if thing.name == sw("$player.first's laptop"))
     relation = relations_from_context(context)[0]
     question = " ".join(_strings(_question_for(relation)))
 

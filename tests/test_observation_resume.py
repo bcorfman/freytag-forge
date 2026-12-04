@@ -15,6 +15,7 @@ from storygame.runtime.observation_preview import CandidatePreview
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import world_for
+from tests.story_words import sw
 from tests.test_observation_enforcement import (
     PACKAGE,
     _capture,
@@ -44,7 +45,9 @@ def _serialized_preview_context(monkeypatch: pytest.MonkeyPatch, state: RuntimeS
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request_item_facts",
-        lambda _provider, payload: match_calls.append(payload) or {"same_as": {"notebook": "Kristin's laptop"}},
+        lambda _provider, payload: (
+            match_calls.append(payload) or {"same_as": {"notebook": sw("$player.first's laptop")}}
+        ),
     )
     command = "Inspect the truck."
     narration = "The laptop is visible."
@@ -101,12 +104,12 @@ def _break_with_preview(
 ) -> tuple[RuntimeState, _ScriptedProvider, WorldCapture, list[tuple[object, object]]]:
     if post_commit:
         state = _state_1b()
-        request = ObservationRequest("Inspect the transit token.", "look", "route_clue")
-        replies = [("The token is damaged.", {"Transit token": {"state": "destroyed"}})]
+        request = ObservationRequest(sw("Inspect the $route_clue.noun."), "look", "route_clue")
+        replies = [("The token is damaged.", {sw("$route_clue.noun.cap"): {"state": "destroyed"}})]
     else:
         state = _observing_state()
         request = ObservationRequest("Inspect the truck.", "enter", "player_truck")
-        replies = [("The laptop is visible.", {"Kristin's laptop": {"place": "driver's seat"}})]
+        replies = [("The laptop is visible.", {sw("$player.first's laptop"): {"place": "driver's seat"}})]
     provider = _provider(state, replies, request=request)
     capture, asks = _capture(provider, [1.0])
     engine = RuntimeEngine(state, provider, capture=capture)
@@ -208,7 +211,7 @@ def test_preview_faults_fail_closed_with_exact_rollback(
         narration = "The laptop is visible."
         request = ObservationRequest(command, "enter", "player_truck")
         raw = {"notebook": {"place": "driver's seat"}}
-        match = {"notebook": "Kristin's laptop"}
+        match = {"notebook": sw("$player.first's laptop")}
     provider = _provider(state, [(narration, raw)] * 2, request=request)
     capture, _asks = _capture(provider, [1.0, 1.0])
     before_state = state.snapshot()
@@ -367,7 +370,7 @@ def test_first_preview_fault_retries_and_commits_once(monkeypatch: pytest.Monkey
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request_item_facts",
-        lambda _provider, _payload: {"same_as": {"notebook": "Kristin's laptop"}},
+        lambda _provider, _payload: {"same_as": {"notebook": sw("$player.first's laptop")}},
     )
 
     RuntimeEngine(state, provider, capture=capture).turn("Inspect the truck.")
@@ -400,7 +403,7 @@ def test_rejected_attempt_preview_is_not_consumed_by_retry(monkeypatch: pytest.M
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request_item_facts",
-        lambda _provider, _payload: {"same_as": {"notebook": "Kristin's laptop"}},
+        lambda _provider, _payload: {"same_as": {"notebook": sw("$player.first's laptop")}},
     )
 
     RuntimeEngine(state, provider, capture=capture).turn("Inspect the truck.")
@@ -417,7 +420,7 @@ def test_after_commit_failure_keeps_existing_apply_behavior(monkeypatch: pytest.
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request_item_facts",
-        lambda _provider, _payload: {"same_as": {"notebook": "Kristin's laptop"}},
+        lambda _provider, _payload: {"same_as": {"notebook": sw("$player.first's laptop")}},
     )
     monkeypatch.setattr(capture, "after_commit", lambda *_args, **_kwargs: (_ for _ in ()).throw(RuntimeError()))
 

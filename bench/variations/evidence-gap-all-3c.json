@@ -26,16 +26,16 @@
         "inputs": [
           "Play the captives' video on the national broadcast.",
           "Walk out into the executive office.",
-          "Take the portable data case from Rebecca.",
+          "Take the portable $evidence_backup.noun from $executive.first.",
           "Copy the archive to the independent networks.",
-          "Radio Brandon at the relay.",
+          "Radio $theorist.first at the relay.",
           "Restore power to the drainage pumps.",
-          "Follow Michelle and the prisoners into the maintenance tunnel.",
-          "Give Michelle the emergency override codes.",
+          "Follow $friend.first and the prisoners into the maintenance tunnel.",
+          "Give $friend.first the emergency override codes.",
           "Climb out of the maintenance tunnel to the surface.",
           "Read the reports of facilities surrendering.",
-          "Open the recovered JANUS file.",
-          "Hand Michelle the data case."
+          "Open the recovered $secret_system file.",
+          "Hand $friend.first the $evidence_backup.noun."
         ]
       }
     ]

@@ -18,9 +18,9 @@
           "Search beneath the park bench.",
           "Look at the photograph.",
           "Watch the stranger.",
-          "Ask the man about Michelle.",
+          "Ask the man about $friend.first.",
           "Examine the thermos.",
-          "Follow Brandon through the service gate."
+          "Follow $theorist.first through the service gate."
         ]
       }
     ]

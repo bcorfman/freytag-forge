@@ -13,6 +13,7 @@ from storygame.runtime.observation import ObservationRequest
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.story_source.helpers import compiled_story_copy, patch_source
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 PACKAGE_ROOT = ROOT / "data/stories/continuity-initiative"
@@ -77,8 +78,8 @@ def test_manual_observation_request_off_keeps_legacy_prompt_shape() -> None:
     actual, _provider, _world = _capture("Go to the truck.", None)
 
     assert "- Just before this:" in actual
-    assert "THINGS:\n- Kristin. Place: driver's seat." in actual
-    assert "Kristin's laptop" not in actual.split("THINGS:", 1)[1].split("CONSTRAINTS:", 1)[0]
+    assert sw("THINGS:\n- $player.first. Place: driver's seat.") in actual
+    assert sw("$player.first's laptop") not in actual.split("THINGS:", 1)[1].split("CONSTRAINTS:", 1)[0]
 
 
 def test_observation_request_projects_entering_context_and_calls_narrator() -> None:
@@ -88,11 +89,11 @@ def test_observation_request_projects_entering_context_and_calls_narrator() -> N
     )
 
     assert provider.last_turn_engine_text is False
-    assert "- Kristin's laptop. Place: center console." in user
+    assert sw("- $player.first's laptop. Place: center console.") in user
     assert "- Enter the truck." not in user
     assert user.count("- Already done:") == 1
-    assert "Already done: Kristin sat down in the driver's seat." in user
-    assert "- Show these in your reply: Kristin's laptop, truck radio." in user
+    assert sw("Already done: $player.first sat down in the driver's seat.") in user
+    assert sw("- Show these in your reply: $player.first's laptop, truck radio.") in user
 
 
 def test_observation_request_uses_current_holder_not_stale_place() -> None:
@@ -102,8 +103,8 @@ def test_observation_request_uses_current_holder_not_stale_place() -> None:
         move_laptop_to_kristin=True,
     )
 
-    assert "- Kristin's laptop. Held by:" in user
-    assert "Kristin's laptop. Place: center console." not in user
+    assert sw("- $player.first's laptop. Held by:") in user
+    assert sw("$player.first's laptop. Place: center console.") not in user
 
 
 def test_observation_request_never_exposes_hidden_story_item() -> None:
@@ -112,7 +113,7 @@ def test_observation_request_never_exposes_hidden_story_item() -> None:
         ObservationRequest("Enter the truck.", "enter", "player_truck"),
     )
 
-    assert "Michelle's memory card" not in user
+    assert sw("$friend.first's $key_evidence.noun") not in user
     assert "key_evidence" not in user
 
 
@@ -122,7 +123,7 @@ def test_non_observation_action_adds_no_projection_lines() -> None:
         ObservationRequest("Approach the truck.", "none", "player_truck"),
     )
 
-    assert "Kristin's laptop" not in user
+    assert sw("$player.first's laptop") not in user
     assert "Show these in your reply:" not in user
 
 
@@ -141,7 +142,9 @@ def test_observation_added_lines_do_not_contain_entity_ids() -> None:
         ObservationRequest("Enter the truck.", "enter", "player_truck"),
     )
     added_lines = [
-        line for line in user.splitlines() if "Kristin's laptop" in line or "Show these in your reply:" in line
+        line
+        for line in user.splitlines()
+        if sw("$player.first's laptop") in line or "Show these in your reply:" in line
     ]
 
     for entity_id in world.entity_ids():
@@ -154,18 +157,26 @@ def test_observation_request_excludes_boarding_notice_from_completed_actions() -
         ObservationRequest("Enter the truck.", "enter", "player_truck"),
     )
 
-    assert "- Already done: Kristin sat down in the driver's seat." in user
+    assert sw("- Already done: $player.first sat down in the driver's seat.") in user
     assert (
-        "Already done: Kristin sat down in the driver's seat. Kristin's laptop sat on the center console." not in user
+        sw(
+            "Already done: $player.first sat down in the driver's seat. $player.first's laptop sat on "
+            "the center console."
+        )
+        not in user
     )
-    assert "- Kristin's laptop. Place: center console." in user
+    assert sw("- $player.first's laptop. Place: center console.") in user
 
 
 def test_default_prompt_keeps_boarding_notice_in_completed_actions() -> None:
     user, _provider, _world = _capture("Enter the truck.", None)
 
     assert (
-        "- Just before this: Kristin sat down in the driver's seat. Kristin's laptop sat on the center console." in user
+        sw(
+            "- Just before this: $player.first sat down in the driver's seat. $player.first's laptop sat on "
+            "the center console."
+        )
+        in user
     )
 
 
@@ -187,19 +198,23 @@ def test_observation_prompt_without_notice_steps_keeps_only_the_seat_step(
         ObservationRequest("Enter the truck.", "enter", "player_truck"),
     )
 
-    assert "- Already done: Kristin sat down in the driver's seat." in user
+    assert sw("- Already done: $player.first sat down in the driver's seat.") in user
     assert (
-        "- Already done: Kristin sat down in the driver's seat. Kristin's laptop sat on the center console." not in user
+        sw(
+            "- Already done: $player.first sat down in the driver's seat. $player.first's laptop sat on "
+            "the center console."
+        )
+        not in user
     )
 
 
 def test_seating_result_notice_steps_are_steps_and_default_to_empty() -> None:
     from storygame.runtime.seating import SeatingResult
 
-    notice = "Kristin's laptop sat on the center console."
+    notice = sw("$player.first's laptop sat on the center console.")
     result = SeatingResult(
-        "Kristin sat down in the driver's seat. " + notice,
-        ("Kristin sat down in the driver's seat.", notice),
+        sw("$player.first sat down in the driver's seat. ") + notice,
+        (sw("$player.first sat down in the driver's seat."), notice),
         True,
         (),
         notice_steps=(notice,),
@@ -267,8 +282,8 @@ def test_complete_empty_drawer_scope_gets_empty_constraint_after_card_is_taken(t
 
     assert "- Nothing is left in or under the drawer. Searching the drawer finds nothing." in user
     assert "holds nothing else the player can find" not in user
-    assert "- Michelle's memory card. Held by: Kristin." in user
-    assert "- Michelle's memory card. Place: drawer." not in user
+    assert sw("- $friend.first's $key_evidence.noun. Held by: $player.first.") in user
+    assert sw("- $friend.first's $key_evidence.noun. Place: drawer.") not in user
 
 
 def test_unmarked_empty_drawer_scope_gets_no_empty_constraint(tmp_path) -> None:
@@ -290,7 +305,7 @@ def test_complete_drawer_scope_with_known_item_gets_no_empty_constraint(tmp_path
         request=ObservationRequest("Search beneath the drawer.", "look", "friend_drawer"),
     )
 
-    assert "- Michelle's phone. Place: drawer." in user
+    assert sw("- $friend.first's phone. Place: drawer.") in user
     assert "- Nothing is left in or under the drawer. Searching the drawer finds nothing." not in user
 
 

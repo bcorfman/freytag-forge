@@ -6,7 +6,7 @@
       "replacements": [
         {
           "old": "cue_text: Selection files fill the archive terminals. Government and financial records sit open beside them.",
-          "new": "cue_text: Selection files fill the archive terminals. One file carries Michelle's name, and another carries Kristin's."
+          "new": "cue_text: Selection files fill the archive terminals. One file carries $friend.first's name, and another carries $player.first's."
         }
       ]
     }

@@ -15,10 +15,10 @@
         "name": "richer-1c-terminal-c",
         "inputs": [
           "Inspect the loading docks.",
-          "Watch Brandon.",
-          "Watch the processing line for Michelle.",
+          "Watch $theorist.first.",
+          "Watch the processing line for $friend.first.",
           "Inspect the water pallets.",
-          "Ask Brandon about the transfer route."
+          "Ask $theorist.first about the transfer route."
         ]
       }
     ]

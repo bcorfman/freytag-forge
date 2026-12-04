@@ -15,8 +15,8 @@
     "knowledge.yaml": {
       "replacements": [
         {
-          "old": "  statement: Kristin and Brandon have opened a restricted infrastructure corridor, gaining access to the facility and its limited inspection console.",
-          "new": "  statement: \"Kristin and Brandon have opened a restricted infrastructure corridor, gaining access to the facility and its limited inspection console. Kristin notes its limits before they move on: it can report faults and cycle noncritical systems, but it cannot open detention cells or alter the main flood controls.\""
+          "old": "  statement: $player.first and $theorist.first have opened a restricted infrastructure corridor, gaining access to the facility and its limited inspection console.",
+          "new": "  statement: \"$player.first and $theorist.first have opened a restricted infrastructure corridor, gaining access to the facility and its limited inspection console. $player.first notes its limits before they move on: it can report faults and cycle noncritical systems, but it cannot open detention cells or alter the main flood controls.\""
         }
       ]
     }

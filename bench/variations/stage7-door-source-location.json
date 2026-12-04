@@ -15,7 +15,7 @@
     "knowledge.yaml": {
       "replacements": [
         {
-          "old": "  statement: \"Kristin and Brandon are at the facility perimeter. Their false identities have passed the first security checks.\"",
+          "old": "  statement: \"$player.first and $theorist.first are at the facility perimeter. Their false identities have passed the first security checks.\"",
           "new": "  statement: \"Their false identities have passed the first security checks.\""
         }
       ]

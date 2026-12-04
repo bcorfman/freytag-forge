@@ -16,9 +16,9 @@
         "inputs": [
           "Search the kitchen and the back door for concrete signs of what happened here - the overturned chair, the forced lock, her phone left on the floor.",
           "Inspect the calendar.",
-          "Read Michelle's text message.",
+          "Read $friend.first's text message.",
           "Go out to the truck.",
-          "Ask Walt Pruitt about the commotion."
+          "Ask $neighbor.full about the commotion."
         ]
       }
     ]

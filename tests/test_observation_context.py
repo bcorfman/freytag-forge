@@ -10,6 +10,7 @@ from worldkeeper import MemoryBackend, World, WorldSchema
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 PACKAGE_ROOT = ROOT / "data/stories/continuity-initiative"
@@ -23,15 +24,15 @@ def _real_world():
 
 def _real_ids(world):
     return {
-        "observer": world.resolve("Kristin"),
-        "truck": world.resolve("Kristin's truck"),
+        "observer": world.resolve(sw("$player.first")),
+        "truck": world.resolve(sw("$player.first's truck")),
         "driver_seat": world.resolve("driver's seat"),
         "passenger_seat": world.resolve("passenger seat"),
-        "laptop": world.resolve("Kristin's laptop"),
+        "laptop": world.resolve(sw("$player.first's laptop")),
         "drawer": world.resolve("drawer"),
         "workstation": world.resolve("workstation"),
         "kitchen": world.resolve("kitchen"),
-        "key_evidence": world.resolve("Michelle's memory card"),
+        "key_evidence": world.resolve(sw("$friend.first's $key_evidence.noun")),
     }
 
 
@@ -102,7 +103,7 @@ def test_real_package_facts_cover_observation_cases():
     assert world.parent(ids["laptop"]) == "truck_center_console"
     assert world.relation(ids["laptop"]) == "on"
     assert world.holder(ids["laptop"]) is None
-    assert world.place_label(ids["laptop"]) == "on the center console of Kristin's truck"
+    assert world.place_label(ids["laptop"]) == sw("on the center console of $player.first's truck")
     assert world.axis_values(ids["drawer"])["open"] == "closed"
     assert world.parent(ids["key_evidence"]) == ids["drawer"]
     assert world.relation(ids["key_evidence"]) == "under"
@@ -170,16 +171,16 @@ def test_enter_truck_projects_laptop_and_separates_completed_step():
         world,
         ids["observer"],
         request,
-        completed_actions=("Kristin sat down in the driver's seat.",),
+        completed_actions=(sw("$player.first sat down in the driver's seat."),),
     )
 
-    laptop = [thing for thing in context.visible_things if thing.name == "Kristin's laptop"]
+    laptop = [thing for thing in context.visible_things if thing.name == sw("$player.first's laptop")]
     assert len(laptop) == 1
     assert laptop[0].place == "center console"
     assert laptop[0].holder is None
-    assert context.required == ("Kristin's laptop", "truck radio")
+    assert context.required == (sw("$player.first's laptop"), "truck radio")
     assert context.action == "Enter the truck."
-    assert context.completed_actions == ("Kristin sat down in the driver's seat.",)
+    assert context.completed_actions == (sw("$player.first sat down in the driver's seat."),)
     assert context.action not in context.completed_actions
     assert not any(entity_id in _prompt_strings(context.prompt_fields()) for entity_id in world.entity_ids())
 
@@ -198,8 +199,8 @@ def test_approach_truck_stays_outside_and_does_not_require_laptop():
         ObservationRequest("Approach the truck.", "none", ids["truck"]),
     )
 
-    assert "Kristin's laptop" not in context.required
-    assert "Kristin's laptop" not in _field_names(context, "visible_things")
+    assert sw("$player.first's laptop") not in context.required
+    assert sw("$player.first's laptop") not in _field_names(context, "visible_things")
 
 
 def test_inspect_passenger_seat_uses_laptop_current_location():
@@ -217,7 +218,7 @@ def test_inspect_passenger_seat_uses_laptop_current_location():
         ObservationRequest("Inspect the passenger seat.", "look", ids["passenger_seat"]),
     )
 
-    assert "Kristin's laptop" not in _field_names(context, "visible_things")
+    assert sw("$player.first's laptop") not in _field_names(context, "visible_things")
     assert all(thing.place != "passenger seat" for thing in context.visible_things)
 
 
@@ -236,15 +237,15 @@ def test_examine_my_laptop_reports_holder_and_current_place_once():
         ids["observer"],
         ObservationRequest("Examine my laptop.", "look", ids["laptop"]),
         label=lambda current_world, entity_id: (
-            "Kristin" if entity_id == ids["observer"] else current_world.name(entity_id)
+            sw("$player.first") if entity_id == ids["observer"] else current_world.name(entity_id)
         ),
     )
 
-    laptops = [thing for thing in context.visible_things if thing.name == "Kristin's laptop"]
+    laptops = [thing for thing in context.visible_things if thing.name == sw("$player.first's laptop")]
     assert len(laptops) == 1
-    assert laptops[0].holder == "Kristin"
+    assert laptops[0].holder == sw("$player.first")
     assert laptops[0].place != "passenger seat"
-    assert context.required == ("Kristin's laptop",)
+    assert context.required == (sw("$player.first's laptop"),)
 
 
 def test_open_drawer_exposes_public_contents_but_not_hidden_story_item():
@@ -305,7 +306,7 @@ def test_search_beneath_drawer_does_not_refind_recovered_item():
         ObservationRequest("Search beneath the drawer.", "none", ids["drawer"]),
     )
 
-    assert "Michelle's memory card" not in _context_strings(context)
+    assert sw("$friend.first's $key_evidence.noun") not in _context_strings(context)
     assert all(thing.place != "drawer" for thing in context.visible_things)
 
 
@@ -317,7 +318,7 @@ def test_compound_enter_and_inspect_preserves_original_action():
 
     _, ObservationRequest, _, _, build = _observation_api()
     action = "Enter the truck and inspect my laptop."
-    completed = ("Kristin sat down in the driver's seat.",)
+    completed = (sw("$player.first sat down in the driver's seat."),)
     context = build(
         world,
         ids["observer"],
@@ -328,7 +329,7 @@ def test_compound_enter_and_inspect_preserves_original_action():
     assert context.action == action
     assert context.completed_actions == completed
     assert context.completed_actions.count(completed[0]) == 1
-    assert context.required == ("Kristin's laptop",)
+    assert context.required == (sw("$player.first's laptop"),)
 
 
 def test_examine_kitchen_does_not_expand_to_other_area_or_text_only_things():
@@ -347,7 +348,7 @@ def test_examine_kitchen_does_not_expand_to_other_area_or_text_only_things():
         ObservationRequest("Examine the kitchen.", "look", ids["kitchen"]),
     )
 
-    assert "Kristin's laptop" not in _field_names(context, "visible_things")
+    assert sw("$player.first's laptop") not in _field_names(context, "visible_things")
     assert "kitchen" not in _field_names(context, "visible_things")
 
 
@@ -366,7 +367,7 @@ def test_synthetic_observatory_uses_public_lens_and_tray_names():
     assert world.place("lens", "telescope_tray").ok
     assert world.parent("lens") == "telescope_tray"
     assert world.relation("lens") == "on"
-    assert world.name("rhea") != "Kristin Schweitzer"
+    assert world.name("rhea") != sw("$player.full")
     assert world.place_label("lens") == "telescope tray"
 
     _, ObservationRequest, _, _, build = _observation_api()

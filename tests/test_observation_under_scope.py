@@ -14,6 +14,7 @@ from storygame.runtime.observation_verifier import ObservationVerifier, relation
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_observation_enforcement import _ScriptedProvider
 from tests.test_observation_mode import _state_at
 from tests.test_observation_preview import _set_raw, _synthetic_package, _synthetic_provider
@@ -167,7 +168,7 @@ def test_supporter_under_scope_is_optional_only_for_under_search(monkeypatch: py
     assert world.move("player_laptop", "truck_passenger_seat").ok
     context = build_observation_context(world, "player", provider.observation_request)
     assert context.required == ()
-    assert "Kristin's laptop" in {thing.name for thing in context.visible_things}
+    assert sw("$player.first's laptop") in {thing.name for thing in context.visible_things}
 
     provider.observation_request = None
     provider._referred_names = ["passenger seat"]
@@ -192,7 +193,7 @@ def test_visible_under_item_is_required_but_hidden_under_item_is_not() -> None:
         world, "player", ObservationRequest("Search beneath the drawer.", "under", "friend_drawer")
     )
     assert context.required == ("binder clips",)
-    assert "Michelle's memory card" not in {thing.name for thing in context.visible_things}
+    assert sw("$friend.first's $key_evidence.noun") not in {thing.name for thing in context.visible_things}
 
 
 def test_second_story_keeps_under_scope_independent() -> None:
@@ -267,6 +268,6 @@ def test_unrecovered_card_stays_hidden_on_an_under_search() -> None:
 
     assert context.required == ()
     assert relations_from_context(context) == ()
-    assert "memory card" not in " ".join(
+    assert sw("$key_evidence.noun") not in " ".join(
         thing.name.casefold() for thing in (*context.visible_things, *context.contingent_things)
     )

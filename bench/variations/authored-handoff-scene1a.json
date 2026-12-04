@@ -11,14 +11,14 @@
         "1A": [
             {"name": "handoff-officers", "inputs": [
                 "Search the kitchen.",
-                "Look under Michelle's workstation drawer.",
+                "Look under $friend.first's workstation drawer.",
                 "Recover the damaged recording and listen to it.",
                 "Listen to the officers ask about her research.",
                 "Read the rest of the files."
             ]},
             {"name": "handoff-gate", "inputs": [
                 "Search the kitchen.",
-                "Look under Michelle's workstation drawer.",
+                "Look under $friend.first's workstation drawer.",
                 "Recover the damaged recording and listen to it.",
                 "Check the front gate after the patrol leaves.",
                 "Read the rest of the files."

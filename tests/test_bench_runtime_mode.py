@@ -20,6 +20,7 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.contracts import NarrationSegment
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).resolve().parents[1]
 NORMAL = ROOT / "bench/variations/item-facts-world-two-scene.json"
@@ -35,7 +36,7 @@ def _variation(path: Path, turns: int = 3, inputs: list[str] | None = None) -> d
     variation["_continue_to"] = None
     variation["scripts"]["1A"][0]["inputs"] = inputs or [
         "Open the drawer with my initials carved into it.",
-        "Pick up Michelle's phone and put it in my pocket.",
+        sw("Pick up $friend.first's phone and put it in my pocket."),
         "Look beneath the KMS drawer.",
     ]
     return variation
@@ -43,8 +44,8 @@ def _variation(path: Path, turns: int = 3, inputs: list[str] | None = None) -> d
 
 def _narration_reply(_self, _payload):
     return {
-        "segments": [{"kind": "narration", "text": "Kristin searches the room."}],
-        "item_facts": {"Michelle's phone": {"held_by": "Kristin"}},
+        "segments": [{"kind": "narration", "text": sw("$player.first searches the room.")}],
+        "item_facts": {sw("$friend.first's phone"): {"held_by": sw("$player.first")}},
     }
 
 
@@ -78,15 +79,15 @@ def test_runtime_mode_exit_turn_records_facts_before_transition(
         world = world_for(engine.state.package, engine.state.facts)
         assert world.move("player", "los_angeles_park").ok
         engine.state.current_scene_id = "1B"
-        return (NarrationSegment(kind="narration", text="Kristin reaches the park."),)
+        return (NarrationSegment(kind="narration", text=sw("$player.first reaches the park.")),)
 
     monkeypatch.setattr(core.RuntimeEngine, "_apply_authored_transition", leave_scene)
     result = _run(monkeypatch, RUNTIME, turns=1)
     turn = result["turns"][0]
 
     assert turn["left_scene"] is True
-    assert turn["item_facts_after"]["Kristin"] == turn["item_facts_before"]["Kristin"]
-    assert turn["item_facts_after"]["Kristin"]["place"] != "Los Angeles park"
+    assert turn["item_facts_after"][sw("$player.first")] == turn["item_facts_before"][sw("$player.first")]
+    assert turn["item_facts_after"][sw("$player.first")]["place"] != "Los Angeles park"
 
 
 def test_runtime_mode_records_transition_cause_and_provider_features(
@@ -96,7 +97,7 @@ def test_runtime_mode_records_transition_cause_and_provider_features(
         world = world_for(engine.state.package, engine.state.facts)
         assert world.move("player", "los_angeles_park").ok
         engine.state.current_scene_id = "1B"
-        return (NarrationSegment(kind="narration", text="Kristin reaches the park."),)
+        return (NarrationSegment(kind="narration", text=sw("$player.first reaches the park.")),)
 
     original_turn = core.RuntimeEngine.turn
 
@@ -171,7 +172,7 @@ def test_runtime_mode_exit_turn_narration_leaves_out_bridge_and_entry(
     result = _run(monkeypatch, RUNTIME, turns=1, inputs=["Walk out to the truck."])
     turn = result["turns"][0]
 
-    assert turn["narration"] == "Kristin searches the room."
+    assert turn["narration"] == sw("$player.first searches the room.")
     assert authored_texts["bridge"] not in turn["narration"]
     assert authored_texts["entry"] not in turn["narration"]
 
@@ -191,8 +192,8 @@ def test_runtime_mode_records_narration_prompt(
             return {"item_facts": {}}
         if "Open the drawer" in payload["user"]:
             return {
-                "segments": [{"kind": "narration", "text": "Kristin finds the key."}],
-                "item_facts": {"Mysterious key": {"held_by": "Kristin"}},
+                "segments": [{"kind": "narration", "text": sw("$player.first finds the key.")}],
+                "item_facts": {"Mysterious key": {"held_by": sw("$player.first")}},
             }
         return {"segments": [{"kind": "narration", "text": "The room is quiet."}]}
 

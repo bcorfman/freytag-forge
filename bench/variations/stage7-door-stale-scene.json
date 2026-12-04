@@ -6,7 +6,7 @@
       {
         "name": "door-replay",
         "inputs": [
-          "Search Brandon's hideout for documents or equipment that could help us pose as outside inspectors and enter the main facility.",
+          "Search $theorist.first's hideout for documents or equipment that could help us pose as outside inspectors and enter the main facility.",
           "Examine the Continuity files for inspector credentials, facility access procedures, and cooling-water or ventilation records.",
           "Go to the facility checkpoint and show the inspector credentials.",
           "Tell the supervisor this is an unscheduled emergency inspection prompted by the facility's cooling-water and ventilation anomalies.",
@@ -21,12 +21,12 @@
     "knowledge.yaml": {
       "replacements": [
         {
-          "old": "  statement: Kristin must plan a way into the facility. False identities are a possible cover.",
+          "old": "  statement: $player.first must plan a way into the facility. False identities are a possible cover.",
           "new": "  statement: False identities are a possible cover."
         },
         {
-          "old": "  statement: 'Brandon prepares technical credentials while Kristin chooses how much of the real cooling-water and ventilation risk to put in their lie.'",
-          "new": "  statement: 'Brandon prepared their technical credentials for the facility inspection.'"
+          "old": "  statement: '$theorist.first prepares technical credentials while $player.first chooses how much of the real cooling-water and ventilation risk to put in their lie.'",
+          "new": "  statement: '$theorist.first prepared their technical credentials for the facility inspection.'"
         }
       ]
     }

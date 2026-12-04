@@ -21,16 +21,16 @@
         "inputs": [
           "Trigger false water-pressure alarms from the inspection console.",
           "Cycle the doors and lights in the empty corridors.",
-          "Lead Michelle into the executive office.",
-          "Show Rebecca the experiment approvals.",
-          "Copy Rebecca's list of detention sites.",
-          "Ask Rebecca whether Charles will come for her.",
-          "Read Charles's remote order.",
-          "Tell Brandon to cut the relay off from JANUS.",
-          "Start the broadcast with Michelle.",
-          "Warn Michelle about the rising water.",
-          "Radio Brandon at the relay.",
-          "Lock the office door behind Rebecca."
+          "Lead $friend.first into the executive office.",
+          "Show $executive.first the experiment approvals.",
+          "Copy $executive.first's list of detention sites.",
+          "Ask $executive.first whether $antagonist.first will come for her.",
+          "Read $antagonist.first's remote order.",
+          "Tell $theorist.first to cut the relay off from $secret_system.",
+          "Start the broadcast with $friend.first.",
+          "Warn $friend.first about the rising water.",
+          "Radio $theorist.first at the relay.",
+          "Lock the office door behind $executive.first."
         ]
       }
     ]

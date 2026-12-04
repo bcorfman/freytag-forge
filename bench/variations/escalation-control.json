@@ -6,7 +6,7 @@
     "handoffs.yaml": {
       "replacements": [
         {
-          "old": "  cue_text: Kristin's initials, KMS, are carved into a drawer of Michelle's workstation.\n",
+          "old": "  cue_text: $player.first's initials, KMS, are carved into a drawer of $friend.first's workstation.\n",
           "new": ""
         },
         {
@@ -14,11 +14,11 @@
           "new": ""
         },
         {
-          "old": "  cue_text: A transit token and a handwritten number sequence lie beside Michelle's photograph.\n",
+          "old": "  cue_text: A $route_clue.noun and a handwritten $coded_clue.noun lie beside $friend.first's photograph.\n",
           "new": ""
         },
         {
-          "old": "  cue_text: The watcher stands near the service path. He is the same man shown with Michelle in the photograph.\n",
+          "old": "  cue_text: The watcher stands near the service path. He is the same man shown with $friend.first in the photograph.\n",
           "new": ""
         },
         {
@@ -34,7 +34,7 @@
           "new": ""
         },
         {
-          "old": "  cue_text: Brandon has laid out blank inspector forms beside the servers in the hideout.\n",
+          "old": "  cue_text: $theorist.first has laid out blank inspector forms beside the servers in the hideout.\n",
           "new": ""
         },
         {
@@ -42,11 +42,11 @@
           "new": ""
         },
         {
-          "old": "  cue_text: Brandon's hands stop over a record on the archive terminal. He goes quiet as he reads the next line.\n",
+          "old": "  cue_text: $theorist.first's hands stop over a record on the archive terminal. He goes quiet as he reads the next line.\n",
           "new": ""
         },
         {
-          "old": "  cue_text: Brandon's earlier messages about the project remain open on the remote terminal.\n",
+          "old": "  cue_text: $theorist.first's earlier messages about the project remain open on the remote terminal.\n",
           "new": ""
         },
         {
@@ -54,7 +54,7 @@
           "new": ""
         },
         {
-          "old": "  cue_text: The detention block opens onto rows of captives. A stolen radio crackles nearby.\n",
+          "old": "  cue_text: The detention block opens onto rows of captives. A $secret_channel.noun crackles nearby.\n",
           "new": ""
         },
         {
@@ -70,15 +70,15 @@
           "new": ""
         },
         {
-          "old": "  cue_text: The executive screen still carries a remote channel marked Charles. Security doors are sealing around the room.\n",
+          "old": "  cue_text: The executive screen still carries a remote channel marked $antagonist.first. Security doors are sealing around the room.\n",
           "new": ""
         },
         {
-          "old": "  cue_text: A marked site list lies beside Rebecca's national network controls.\n",
+          "old": "  cue_text: A marked site list lies beside $executive.first's national network controls.\n",
           "new": ""
         },
         {
-          "old": "  cue_text: A voice channel marked Brandon is queued beside the broadcast controls.\n",
+          "old": "  cue_text: A voice channel marked $theorist.first is queued beside the broadcast controls.\n",
           "new": ""
         }
       ]
@@ -86,7 +86,7 @@
     "pacing.yaml": {
       "replacements": [
         {
-          "old": "  realizations:\n  - when:\n    - fact_id: key_evidence_recovered\n      equals: false\n    text: An officer from the patrol comes back and lingers at the drawer on Michelle's workstation without opening it.\n  - when:\n    - fact_id: friend_lead_actionable\n      equals: true\n    text: The patrol is coming back and it is time to leave.\n  - when:\n    - fact_id: key_evidence_recovered\n      equals: true\n    text: The patrol is back and searching the house for something Kristin now carries.\n  - text: The patrol is returning to the house.\n",
+          "old": "  realizations:\n  - when:\n    - fact_id: key_evidence_recovered\n      equals: false\n    text: An officer from the patrol comes back and lingers at the drawer on $friend.first's workstation without opening it.\n  - when:\n    - fact_id: friend_lead_actionable\n      equals: true\n    text: The patrol is coming back and it is time to leave.\n  - when:\n    - fact_id: key_evidence_recovered\n      equals: true\n    text: The patrol is back and searching the house for something $player.first now carries.\n  - text: The patrol is returning to the house.\n",
           "new": ""
         },
         {
@@ -98,11 +98,11 @@
           "new": ""
         },
         {
-          "old": "  realizations:\n  - text: Facility staff are visibly scrutinizing Kristin's inspector cover.\n",
+          "old": "  realizations:\n  - text: Facility staff are visibly scrutinizing $player.first's inspector cover.\n",
           "new": ""
         },
         {
-          "old": "  realizations:\n  - text: Water seeps under the outer doors. Charles's emergency deluge is becoming real.\n",
+          "old": "  realizations:\n  - text: Water seeps under the outer doors. $antagonist.first's emergency deluge is becoming real.\n",
           "new": ""
         },
         {
@@ -114,7 +114,7 @@
           "new": ""
         },
         {
-          "old": "  realizations:\n  - text: Charles has opened the emergency deluge in the outer access level. Water is spreading toward the command routes.\n",
+          "old": "  realizations:\n  - text: $antagonist.first has opened the emergency deluge in the outer access level. Water is spreading toward the command routes.\n",
           "new": ""
         }
       ]

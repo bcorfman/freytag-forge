@@ -13,10 +13,10 @@
   },
   "scripts": {
     "1A": [{"name": "change-types", "inputs": [
-      "Open the drawer with my initials carved into it.", "Look beneath the KMS drawer.", "Pick up Michelle's phone and put it in my pocket.", "Go out to the truck and bring my laptop inside.", "Set my laptop on Michelle's workstation.", "Open my laptop.", "Stand the overturned chair back up.", "Shut the drawer.", "Carry my laptop back out to the truck.", "Go back into the kitchen and throw Michelle's phone hard against the wall.", "Pick up Michelle's phone from the floor.", "Put Michelle's phone in my pocket and walk out to the truck.", "Read the files on Michelle's memory card with my laptop."
+      "Open the drawer with my initials carved into it.", "Look beneath the KMS drawer.", "Pick up $friend.first's phone and put it in my pocket.", "Go out to the truck and bring my laptop inside.", "Set my laptop on $friend.first's workstation.", "Open my laptop.", "Stand the overturned chair back up.", "Shut the drawer.", "Carry my laptop back out to the truck.", "Go back into the kitchen and throw $friend.first's phone hard against the wall.", "Pick up $friend.first's phone from the floor.", "Put $friend.first's phone in my pocket and walk out to the truck.", "Read the files on $friend.first's $key_evidence.noun with my laptop."
     ]}],
     "1B": [{"name": "carry-and-hand-off", "inputs": [
-      "Check that I still have Michelle's phone.", "Look around the bench for anything Michelle left.", "Walk over to the man watching me and hand him Michelle's phone.", "Check who has Michelle's phone now.", "Take Michelle's phone back from the man.", "Ask the man who he is."
+      "Check that I still have $friend.first's phone.", "Look around the bench for anything $friend.first left.", "Walk over to the man watching me and hand him $friend.first's phone.", "Check who has $friend.first's phone now.", "Take $friend.first's phone back from the man.", "Ask the man who he is."
     ]}]
   }
 }

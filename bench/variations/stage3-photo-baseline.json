@@ -6,8 +6,8 @@
     "world.yaml": {
       "replacements": [
         {
-          "old": "  name: Michelle's photograph\n  scoped_aliases: [photograph, photo]",
-          "new": "  name: Michelle's photograph\n  aliases: [photograph, photo]"
+          "old": "  name: $friend.first's photograph\n  scoped_aliases: [photograph, photo]",
+          "new": "  name: $friend.first's photograph\n  aliases: [photograph, photo]"
         }
       ]
     }
@@ -17,19 +17,19 @@
       {
         "name": "photos",
         "inputs": [
-          "Look through the photos on Michelle's phone."
+          "Look through the photos on $friend.first's phone."
         ]
       },
       {
         "name": "picture",
         "inputs": [
-          "Search Michelle's phone for her last picture."
+          "Search $friend.first's phone for her last picture."
         ]
       },
       {
         "name": "photograph",
         "inputs": [
-          "Check Michelle's phone for a recent photograph."
+          "Check $friend.first's phone for a recent photograph."
         ]
       }
     ]

@@ -17,10 +17,10 @@
    {
     "name": "friend-first",
     "inputs": [
-     "Search the command levels for Michelle.",
-     "Retrieve Michelle's current location from the medical terminal.",
-     "Check my copied JANUS files.",
-     "Ask Brandon about the copied files."
+     "Search the command levels for $friend.first.",
+     "Retrieve $friend.first's current location from the medical terminal.",
+     "Check my copied $secret_system files.",
+     "Ask $theorist.first about the copied files."
     ]
    }
   ]
