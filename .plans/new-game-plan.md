@@ -24,7 +24,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 1. Freeze the contract; 1b. First code | done |
 | 2. Mechanical bridge | built |
 | 3. Persistent creativity | built 2026-12-01, all with fake replies ([record](new-game-plan/step3-order-and-specs.md#build-record)); the new instruction lines are untested on a model |
-| 4. Connect a real model and bounded review | in progress: the scene test is stopped at continuity 1C ([resume here](#resume-here)); 877 requests and $0.824 of the owner's ceiling of 1,400 / $1.60 ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
+| 4. Connect a real model and bounded review | in progress: the scene test is stopped at continuity 2A ([resume here](#resume-here)); 891 requests and $0.839 of the owner's ceiling of 1,400 / $1.60 ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
 | 5. Evaluate once | not started. First: [open items before step 5](#before-step-5) |
 | Moving players over | not started; needs a separate approval. First: [open items before players move over](#before-players-move-over) |
 
@@ -73,14 +73,13 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: waiting for the owner on two things.** The scene test (gate S) passed through the park scene and stopped at continuity 1C, first visit: both replies moved "laptop", the test expects "Kristin's laptop", and the game knew they are the same ([result](new-game-plan/step4-prereg.md#resume-result-2026-12-04-stopped-at-continuity-1c-first-visit), [every reply](new-game-plan/step4-run/gate-s-door/replies-1c.md)).
+**2026-12-04, now: waiting for the owner.** The scene test (gate S) passed continuity 1C and stopped at 2A, first visit: on "Scan the alarm log." the model used a `status` change for "in use", the repair did not say what to do, and one sample ended in "That did not work." ([result](new-game-plan/step4-prereg.md#resume-result-2026-12-04-stopped-at-continuity-2a-first-visit), [every reply](new-game-plan/step4-run/gate-s-door/replies-2a.md)).
 
-1. **Compare every name in the scene test by what the game recognises (moves and the unsafe-move check too), rescore free and resume?** It changes a pass rule after seeing the result; across all 30 saved lines only these two change. The narrow form is moves only.
-2. **Merge [pull request 928](https://github.com/bcorfman/freytag-forge/pull/928)** (the park fix; tests pass). Claude's merge was blocked by a permission check.
+**Question:** change the alarm log's discovery condition to "reads or checks the alarm log" (recommended: the "supervisor's tablet" wording leads the model to add a tablet the game refuses), archive 2A's six lines and rerun from 2A first visit (60 lines, about 66 to 90 requests, $0.07 to $0.09)? The repair wording for `status` ("Use status only for destroyed or incapacitated. Otherwise remove that change and keep the rest of your reply.") stays as a second fix if the mistake comes back. **Merge:** [the name rule pull request](https://github.com/bcorfman/freytag-forge/pull/929) is open.
 
-**Then:** the rest of gate S (66 lines, about 66 to 99 requests, $0.07 to $0.10); M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
+**Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
-**Spent:** Step 4 877 requests, $0.824 of 1,400 / $1.60.
+**Spent:** Step 4 891 requests, $0.839 of 1,400 / $1.60.
 
 **Done 2026-12-04:** version C is in the draft prompt; the back door starts open and forced and the deadbolt has no state ([record](new-game-plan/step4-prereg.md#the-back-door-starts-open-owner-2026-12-04)); the model now writes a failed try at moving a fixed thing, and closing the broken door is not a move ([record](new-game-plan/step4-prereg.md#fixed-things-the-model-writes-the-failure-owner-yes-2026-12-04)); story names and items are defined once and used as variables. After a story rename the remaining hand edits are two lines in `deployment/knowledge-timeline-script.json`, the schema digest in `test_package_view_scope`, and bench judge prompts and one-off scripts.
 
