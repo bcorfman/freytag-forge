@@ -16,9 +16,11 @@ Part of [the world-model grounding guide](../world-model-grounding.md).
   does.
 - **Pick the kind that fits.** Use `container`, `supporter`, `vehicle`,
   `seat`, `opening` or a story sub-kind. The kind decides the relation (in or
-  on), so the reply never has to say it. Only `under` needs a flag. Use
-  `opening` for a fixed door, gate, hatch or drain with no declared open or
-  closed state and no contents. Narration may not invent one.
+  on), so the reply never has to say it. Only `under` needs a flag. A fixed
+  door that a player can open or close is kind `opening` with `openable: true`;
+  otherwise it has no open or closed state. An item may carry a short authored
+  `description` for lasting physical facts only, never an unearned clue; send
+  it when the command concerns the item.
 - **Mark `fixed: true` on anything that cannot move**, unless its kind already
   defaults to fixed, such as `opening`. The engine refuses a narrated move for
   a fixed thing.

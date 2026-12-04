@@ -54,7 +54,7 @@ Locations may declare a `parent` location ID. `world.yaml` may declare story
 sub-kinds with `kinds: [{id: desk, is: [furniture, supporter]}]`. A kind may
 set `fixed: true` or `fixed: false` to control whether its entities can move.
 It may also set `enterable: true` when it descends from `container` or `supporter`. Items
-may set `kind`, `openable`, `hidden`, `contents`, `owner`, and `enterable`.
+may set `kind`, `description`, `openable`, `hidden`, `contents`, `owner`, and `enterable`.
 An item may also set `enter_pole` to an axis pole that is selected when a
 character enters it, `seat_for` to the furniture it seats, and `axes` for a
 two-pole state axis. For example:

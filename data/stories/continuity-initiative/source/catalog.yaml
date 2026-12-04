@@ -228,6 +228,9 @@ items:
     name: back door
     fixed: true
     kind: opening
+    openable: true
+    open: true
+    description: It has been forced. The frame is splintered, so the door no longer latches.
   house_gate:
     name: house gate
     scoped_aliases:
@@ -306,11 +309,8 @@ items:
     - lock
     - door lock
     fixed: true
-    axes:
-    - locked:
-      - thrown
-      unlocked:
-      - drawn back
+    axes: []
+    description: It is still thrown, but with the frame broken it holds nothing.
   truck_radio:
     name: truck radio
     aliases:
