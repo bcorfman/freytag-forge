@@ -68,10 +68,10 @@ claims:
       - fake alerts
       - JANUS alert
       - JANUS alerts
-      - Kristin's alarm
-      - Kristin's alarms
-      - Kristin's decoy
-      - Kristin's decoys
+      - $player's alarm
+      - $player's alarms
+      - $player's decoy
+      - $player's decoys
       - empty service corridor
       - empty service corridors
       - false emergency
@@ -143,17 +143,17 @@ claims:
       - JANUS predictions
       - JANUS forecast
       - JANUS forecasts
-      - Kristin's route
-      - Kristin's routes
-      - Kristin's zigzag
-      - Kristin's zigzags
+      - $player's route
+      - $player's routes
+      - $player's zigzag
+      - $player's zigzags
       - on and off
       - random pattern
       - random patterns
     must_convey: []
   k_sl_3b_e_r1:
     aliases:
-    - rebecca office reached
+    - $executive.lower office reached
     action_evidence:
     - - go into
       - walk into
@@ -181,14 +181,14 @@ claims:
       - executive offices
       - executive suite
       - executive suites
-      - Rebecca's office
-      - Rebecca's offices
-      - Rebecca office
-      - Rebecca offices
-      - Rebecca's suite
-      - Rebecca's suites
-      - Rebecca suite
-      - Rebecca suites
+      - $executive's office
+      - $executive's offices
+      - $executive office
+      - $executive offices
+      - $executive's suite
+      - $executive's suites
+      - $executive suite
+      - $executive suites
       - her office
       - her offices
       - her suite
@@ -242,14 +242,14 @@ claims:
       - signed approvals
       - approval signature
       - approval signatures
-      - Rebecca's approval
-      - Rebecca's approvals
-      - Rebecca approval
-      - Rebecca approvals
+      - $executive's approval
+      - $executive's approvals
+      - $executive approval
+      - $executive approvals
       - her approval
       - her approvals
-      - Rebecca's signature
-      - Rebecca's signatures
+      - $executive's signature
+      - $executive's signatures
       - her signature
       - her signatures
       - experiment file
@@ -314,11 +314,11 @@ claims:
       - black-site locations
       - detention list
       - detention lists
-      - Rebecca's list
-      - Rebecca's lists
+      - $executive's list
+      - $executive's lists
       - her list
       - her lists
-      - Rebecca's locations
+      - $executive's locations
       - her locations
       - site directory
       - site directories
@@ -330,13 +330,13 @@ claims:
       - site maps
       - site list
       - marked site list
-      - Rebecca's marked site list
+      - $executive's marked site list
       - the site list
       - marked list
     must_convey: []
   k_sl_3b_d_r1:
     aliases:
-    - charles abandoned rebecca
+    - $antagonist.first.lower abandoned $executive.lower
     - real deluge
     action_evidence:
     - - answer
@@ -372,18 +372,18 @@ claims:
       - dial
     - - remote channel
       - remote channels
-      - Charles's channel
-      - Charles's channels
+      - $antagonist.first's channel
+      - $antagonist.first's channels
       - his channel
       - his channels
       - remote call
       - remote calls
-      - Charles's call
-      - Charles's calls
+      - $antagonist.first's call
+      - $antagonist.first's calls
       - his call
       - his calls
-      - channel marked Charles
-      - remote channel marked Charles
+      - channel marked $antagonist.first
+      - remote channel marked $antagonist.first
       - office lockdown
       - office lockdowns
       - office lock
@@ -392,33 +392,33 @@ claims:
       - executive-office locks
       - remote screen
       - remote screens
-      - Charles's screen
-      - Charles's screens
+      - $antagonist.first's screen
+      - $antagonist.first's screens
       - his screen
       - his screens
-      - Charles's voice
+      - $antagonist.first's voice
       - his voice
-      - Charles's message
-      - Charles's messages
+      - $antagonist.first's message
+      - $antagonist.first's messages
       - his message
       - his messages
-      - Rebecca's husband
+      - $executive's husband
       - her husband
       - come for her
-      - Charles's betrayal
+      - $antagonist.first's betrayal
       - his betrayal
-      - Rebecca's fate
+      - $executive's fate
       - her fate
       - executive screen
       - locked office door
-      - remote Charles channel
-      - Charles channel
-      - Charles channels
-      - channel to Charles
+      - remote $antagonist.first channel
+      - $antagonist.first channel
+      - $antagonist.first channels
+      - channel to $antagonist.first
     must_convey: []
   k_sl_3b_d_r2:
     aliases:
-    - charles abandoned rebecca
+    - $antagonist.first.lower abandoned $executive.lower
     - real deluge
     action_evidence:
     - - read
@@ -437,8 +437,8 @@ claims:
       - scan
       - look at
       - investigate
-    - - Charles's remote order
-      - Charles's remote orders
+    - - $antagonist.first's remote order
+      - $antagonist.first's remote orders
       - remote flood order
       - remote flood orders
       - flood order
@@ -456,12 +456,12 @@ claims:
       - floodgate releases
       - deluge order
       - deluge orders
-      - Charles's flood order
-      - Charles's flood orders
+      - $antagonist.first's flood order
+      - $antagonist.first's flood orders
       - his flood order
       - his flood orders
-      - Charles's command
-      - Charles's commands
+      - $antagonist.first's command
+      - $antagonist.first's commands
       - his command
       - his commands
       - remote directive
@@ -470,7 +470,7 @@ claims:
       - outer-level flood
       - flood notice
       - flood notices
-      - Rebecca's trap
+      - $executive's trap
       - her trap
       - deluge warning
       - deluge warnings
@@ -480,7 +480,7 @@ claims:
   k_sl_3b_c_r1:
     aliases:
     - relay open
-    - brandon confession available
+    - $theorist.lower confession available
     action_evidence:
     - - tell
       - ask
@@ -503,16 +503,16 @@ claims:
       - admit
       - state
       - send
-      - access the Brandon voice channel
-      - open the Brandon voice channel
+      - access the $theorist voice channel
+      - open the $theorist voice channel
       - open the voice channel
       - activate the voice channel
       - use the voice channel
       - voice channel
-      - Brandon voice channel
-      - Brandon channel
-      - voice channel marked Brandon
-      - channel marked Brandon
+      - $theorist voice channel
+      - $theorist channel
+      - voice channel marked $theorist
+      - channel marked $theorist
     - - the relay
       - external relay
       - Broadcast relay
@@ -526,9 +526,9 @@ claims:
       - JANUS connections
       - JANUS tether
       - JANUS tethers
-      - Brandon's relay
+      - $theorist's relay
       - his relay
-      - Brandon's confession
+      - $theorist's confession
       - his confession
       - confession
       - signed confession
@@ -545,8 +545,8 @@ claims:
       - JANUS confessions
       - creator confession
       - creator confessions
-      - Brandon's statement
-      - Brandon's statements
+      - $theorist's statement
+      - $theorist's statements
       - his statement
       - his statements
       - admission
@@ -559,7 +559,7 @@ claims:
   k_sl_3b_c_r2:
     aliases:
     - relay open
-    - brandon confession available
+    - $theorist.lower confession available
     action_evidence:
     - - start
       - begin
@@ -604,15 +604,15 @@ claims:
       - public transmission
       - public transmissions
       - to the world
-      - Michelle's broadcast
+      - $friend's broadcast
       - her broadcast
-      - Michelle's evidence
+      - $friend's evidence
       - her evidence
       - broadcast launch
       - broadcast start
       - open relay
       - held relay
-      - Michelle's transmission
+      - $friend's transmission
       - her transmission
     must_convey: []
   k_bridge_3b_broadcast:
@@ -625,12 +625,12 @@ claims:
 deliveries:
   relay_open:
     must_convey:
-    - - Brandon holds the relay open
-      - Brandon's relay
+    - - $theorist holds the relay open
+      - $theorist's relay
       - external communications relay
-      - Brandon kept the relay open
-      - Brandon held the relay open
-      - Brandon leaves the relay open
+      - $theorist kept the relay open
+      - $theorist held the relay open
+      - $theorist leaves the relay open
     - - relay is open
       - relay open
       - broadcast connection
@@ -639,7 +639,7 @@ deliveries:
       - relay remains open
   human_security_control:
     must_convey:
-    - - Kristin overloads JANUS
+    - - $player overloads JANUS
       - conflicting emergencies
       - human operators
       - JANUS is overloaded
@@ -653,26 +653,26 @@ deliveries:
       - manual security takes over
   antagonist_abandoned_executive:
     must_convey:
-    - - Charles locks down Rebecca's office
-      - Charles abandons Rebecca
-      - Rebecca understands
-      - Charles cuts Rebecca off
-      - Rebecca learns he abandoned her
-      - Charles seals her office
+    - - $antagonist.first locks down $executive's office
+      - $antagonist.first abandons $executive
+      - $executive understands
+      - $antagonist.first cuts $executive off
+      - $executive learns he abandoned her
+      - $antagonist.first seals her office
     - - was expendable
-      - Rebecca is expendable
-      - Charles left Rebecca
-      - Rebecca was abandoned
-      - Charles discarded Rebecca
+      - $executive is expendable
+      - $antagonist.first left $executive
+      - $executive was abandoned
+      - $antagonist.first discarded $executive
       - he left her to die
   detention_locations_secured:
     must_convey:
-    - - Rebecca offers
-      - Rebecca's location data
-      - Rebecca offers the locations
-      - Rebecca gives
-      - Rebecca's site list
-      - the locations Rebecca offers
+    - - $executive offers
+      - $executive's location data
+      - $executive offers the locations
+      - $executive gives
+      - $executive's site list
+      - the locations $executive offers
     - - detention locations
       - every detention site
       - locations of every detention site
@@ -681,15 +681,15 @@ deliveries:
       - all detention facilities
   theorist_confession_available:
     must_convey:
-    - - Brandon's confession
-      - Brandon admits
-      - Brandon transmits
-      - Brandon's admission
-      - Brandon confesses
-      - Brandon sends his confession
+    - - $theorist's confession
+      - $theorist admits
+      - $theorist transmits
+      - $theorist's admission
+      - $theorist confesses
+      - $theorist sends his confession
     - - helped create JANUS
       - role in creating JANUS
-      - authenticate Michelle's evidence
+      - authenticate $friend's evidence
       - helped build the AI
       - JANUS development role
       - his part in JANUS

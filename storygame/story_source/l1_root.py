@@ -59,6 +59,7 @@ _ENTITY_KEYS = {
 }
 _PLACE_KEYS = _ENTITY_KEYS | {"parent", "owner", "description"}
 _CHARACTER_KEYS = _ENTITY_KEYS | {"bio", "axes", "unavailable"}
+_CHARACTER_KEYS = _CHARACTER_KEYS | {"nickname"}
 _ITEM_KEYS = _ENTITY_KEYS | {
     "fixed",
     "kind",

@@ -20,8 +20,8 @@ claims:
     - handwritten number sequence
     - number sequence
     - handwritten sequence
-    - Michelle's photograph
-    - Michelle's photo
+    - $friend's photograph
+    - $friend's photo
     - bench clues recovered
   k_sl_1b_e_r1:
     aliases:
@@ -53,22 +53,22 @@ claims:
     must_convey: []
   k_sl_1b_a_r2:
     aliases:
-    - brandon face known
+    - $theorist.lower face known
     action_evidence:
     - - look at
       - inspect
       - examine
       - study
       - check
-    - - Michelle's photograph
-      - Michelle's photo
+    - - $friend's photograph
+      - $friend's photo
       - photograph
       - photo
       - picture
     must_convey: []
   k_sl_1b_b_r1:
     aliases:
-    - brandon identified
+    - $theorist.lower identified
     - missing may be alive
     - transport route identified
     action_evidence:
@@ -80,8 +80,8 @@ claims:
       - question
       - approach
       - confront
-    - - Michelle's photograph
-      - Michelle's photo
+    - - $friend's photograph
+      - $friend's photo
       - photograph
       - photo
       - picture
@@ -92,7 +92,7 @@ claims:
     must_convey: []
   k_sl_1b_b_r2:
     aliases:
-    - brandon identified
+    - $theorist.lower identified
     - missing may be alive
     action_evidence:
     - - ask
@@ -102,11 +102,11 @@ claims:
       - watcher
       - stranger
       - him
-    - - about Michelle
+    - - about $friend
     must_convey: []
   k_sl_1b_c_r1:
     aliases:
-    - brandon retains system access
+    - $theorist.lower retains system access
     - transport route identified
     - park pursuit resolved
     action_evidence:
@@ -138,19 +138,19 @@ claims:
       - storm drain
       - drain
       - tunnel
-      - Brandon
+      - $theorist
       - lock
     must_convey: []
   k_sl_1b_c_r2:
     aliases:
-    - brandon retains system access
+    - $theorist.lower retains system access
     - transport route identified
     - park pursuit resolved
     action_evidence:
     - - ask
       - tell
       - get
-    - - Brandon
+    - - $theorist
     - - gate code
       - access code
       - the code
@@ -254,20 +254,20 @@ deliveries:
       - old freight yard
   theorist_identified:
     must_convey:
-    - - Brandon Corfman
-      - Brandon
+    - - $theorist.first $theorist.last
+      - $theorist
     - - identified himself
       - introduced himself
       - says his name is
       - said his name was
   missing_may_be_alive:
     must_convey:
-    - - Brandon claims
-      - Brandon says
-      - Brandon's warning
-      - Brandon's claim
-      - Brandon maintains
-      - Brandon's account
+    - - $theorist claims
+      - $theorist says
+      - $theorist's warning
+      - $theorist's claim
+      - $theorist maintains
+      - $theorist's account
     - - missing are still alive
       - missing people are alive
       - captives are alive

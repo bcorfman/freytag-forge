@@ -1,9 +1,9 @@
 schema: 1
 places:
   friend_home:
-    name: Michelle's house
+    name: $friend's house
     aliases:
-    - Michelle's home
+    - $friend's home
     - the house
     - inside
     - indoors
@@ -11,7 +11,7 @@ places:
     - the front room
     - the hallway
   kitchen:
-    name: Michelle's kitchen
+    name: $friend's kitchen
     aliases:
     - kitchen
     - the kitchen
@@ -25,13 +25,13 @@ places:
     - the street
     - the curb
     - the front of the house
-    description: Michelle's house stands behind a low gate. Kristin's truck is parked at the curb, and sirens carry from the next street.
+    description: $friend's house stands behind a low gate. $player's truck is parked at the curb, and sirens carry from the next street.
   patrol_staging:
     name: patrol staging area
   los_angeles_park:
     name: Los Angeles park
   theorist_hideout:
-    name: Brandon's hideout
+    name: $theorist's hideout
     aliases:
     - hideout
     - communications center
@@ -111,25 +111,26 @@ characters:
   player:
     name: Kristin Schweitzer
     aliases:
-    - Kristin
-    - Kristin Schweitzer
+    - $player.first
+    - $player.first $player.last
     narrator_bio: A 47-year-old former assessment lead for the U.S. Army with a background in Army intelligence, infrastructure, and operations who is practical, persistent, and reluctant to trust conspiracy theories.
   friend:
     name: Dr. Michelle McGehee
     aliases:
-    - Michelle
-    - Dr. McGehee
-    - Michelle McGehee
-    - Shelly
-    narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is Kristin's closest friend; Kristin alone calls her "Shelly", while everyone else addresses her as Dr. McGehee.
+    - $friend.first
+    - Dr. $friend.last
+    - $friend.first $friend.last
+    - $friend.nickname
+    narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is $player's closest friend; $player alone calls her "$friend.nickname", while everyone else addresses her as Dr. $friend.last.
+    nickname: Shelly
   theorist:
     name: Brandon Corfman
     aliases:
-    - Brandon
-    - Brandon Corfman
-    unnamed_label: the man watching Kristin
+    - $theorist.first
+    - $theorist.first $theorist.last
+    unnamed_label: the man watching $player
     named_by: theorist_identified
-    narrator_bio: A 54-year-old former software developer who now lives as an isolated conspiracy researcher estranged from his family. His warnings about a shadow emergency program were widely dismissed before the disappearances. He helps Kristin, though he is guarded about his own past.
+    narrator_bio: A 54-year-old former software developer who now lives as an isolated conspiracy researcher estranged from his family. His warnings about a shadow emergency program were widely dismissed before the disappearances. He helps $player, though he is guarded about his own past.
     axes:
     - conscious:
       - awake
@@ -138,12 +139,12 @@ characters:
     unavailable: unconscious
   antagonist:
     name: Charles Jenkins
-    narrator_bio: A 58-year-old former senior government official with a forceful, disciplined manner and experience directing complex operations. He is Rebecca Jenkins's husband.
+    narrator_bio: A 58-year-old former senior government official with a forceful, disciplined manner and experience directing complex operations. He is $executive.first $executive.last's husband.
   executive:
     name: Rebecca Jenkins
     aliases:
-    - Rebecca
-    narrator_bio: Charles's 56-year-old wife and the chief executive of a biotechnology and defense contractor. She is exacting and technically capable.
+    - $executive.first
+    narrator_bio: $antagonist.first's 56-year-old wife and the chief executive of a biotechnology and defense contractor. She is exacting and technically capable.
   shift_supervisor:
     name: Shift supervisor
     aliases:
@@ -156,20 +157,20 @@ characters:
     - senior official
     - imprisoned official
     - government prisoner
-    narrator_bio: A senior government official whom Charles has publicly blamed for the catastrophe. He is exhausted and observant.
+    narrator_bio: A senior government official whom $antagonist.first has publicly blamed for the catastrophe. He is exhausted and observant.
   patrol_officer:
     name: Officer Reyes
     aliases:
     - federal patrol officer
     - patrol officer
     - the officer
-    - Reyes
+    - $patrol_officer.last
     narrator_bio: A young, polite federal patrol officer who works from a printed list and does not like what the list asks of him.
   neighbor:
     name: Walt Pruitt
     aliases:
-    - Walt
-    - Mr. Pruitt
+    - $neighbor.first
+    - Mr. $neighbor.last
     - the neighbor
     narrator_bio: A retired bus driver in his seventies whose wife is one of the missing. He is tired, careful with his words, and unsure what he saw.
 groups:
@@ -187,21 +188,21 @@ groups:
     - guard
 items:
   memory_card:
-    name: Michelle's memory card
+    name: $friend's memory card
     aliases:
     - memory card
     fallback_ids:
     - friend_phone
     hidden: true
   friend_phone:
-    name: Michelle's phone
+    name: $friend's phone
     scoped_aliases:
     - phone
   player_laptop:
-    name: Kristin's laptop
+    name: $player's laptop
     use_seated: true
-    take_text: Kristin picked up her laptop.
-    notice_text: Kristin's laptop sat on the center console.
+    take_text: $player picked up her laptop.
+    notice_text: $player's laptop sat on the center console.
     axes:
     - closed:
       - shut
@@ -233,7 +234,7 @@ items:
     fixed: true
     kind: opening
   player_truck:
-    name: Kristin's truck
+    name: $player's truck
     kind: vehicle
     owner: player
     scoped_aliases:
@@ -249,9 +250,9 @@ items:
     kind: seat
     enter_pole: upright
     seat_for: friend_workstation
-    right_text: Kristin set the wooden chair upright.
-    enter_text: Kristin sat down in the wooden chair.
-    leave_text: Kristin stood up from the wooden chair.
+    right_text: $player set the wooden chair upright.
+    enter_text: $player sat down in the wooden chair.
+    leave_text: $player stood up from the wooden chair.
     axes:
     - overturned: []
       upright:
@@ -395,8 +396,8 @@ items:
     fixed: true
     kind: seat
     seat_for: player_truck
-    enter_text: Kristin sat down in the driver's seat.
-    leave_text: Kristin got out of the truck.
+    enter_text: $player sat down in the driver's seat.
+    leave_text: $player got out of the truck.
   truck_passenger_seat:
     name: passenger seat
     fixed: true
@@ -419,8 +420,8 @@ items:
     scoped_aliases:
     - photograph
     - photo
-    - Michelle's photograph
-    - Michelle's photo
+    - $friend's photograph
+    - $friend's photo
     hidden: true
   number_sequence:
     name: handwritten number sequence
@@ -595,7 +596,7 @@ items:
   executive_desk:
     name: executive desk
     aliases:
-    - Rebecca's executive desk
+    - $executive's executive desk
     kind: desk
     owner: executive
   drainage_pump_controls:
@@ -639,11 +640,11 @@ connections:
   house_to_outside:
     from: friend_home
     to: outside_house
-    arrival: Kristin steps outside. Her truck is parked at the curb.
+    arrival: $player steps outside. Her truck is parked at the curb.
   outside_to_house:
     from: outside_house
     to: friend_home
-    arrival: Kristin goes back inside through the forced back door.
+    arrival: $player goes back inside through the forced back door.
 protected_knowledge:
 - janus_selection_system
 - theorist_history
@@ -655,32 +656,32 @@ disclosure_guards:
     unlock_fact: memory_card_recovered
 unplaced_facts:
   false_identities_ready:
-    purpose: Kristin and Brandon have credible technical-inspector identities and a cooling-water/ventilation cover story for entering the facility.
+    purpose: $player and $theorist have credible technical-inspector identities and a cooling-water/ventilation cover story for entering the facility.
   facility_perimeter_reached:
-    purpose: Kristin and Brandon have reached the facility perimeter and passed the initial identity checks.
+    purpose: $player and $theorist have reached the facility perimeter and passed the initial identity checks.
     on_assert:
     - move: player
       parent: facility_perimeter
   national_detention_network_known:
-    purpose: Kristin knows the Los Angeles site is part of a national detention network.
+    purpose: $player knows the Los Angeles site is part of a national detention network.
   architects_strategy_known:
-    purpose: Kristin knows Charles and Rebecca intend to leverage the manufactured catastrophe for political reconstruction/control.
+    purpose: $player knows $antagonist.first and $executive intend to leverage the manufactured catastrophe for political reconstruction/control.
   theorist_prepared_before_event:
-    purpose: Kristin knows Brandon prepared for the disappearance before it occurred.
+    purpose: $player knows $theorist prepared for the disappearance before it occurred.
   processing_numbers_used_in_confrontation:
-    purpose: Kristin used the copied prisoner numbers in the supervisor confrontation.
+    purpose: $player used the copied prisoner numbers in the supervisor confrontation.
   service_route_used_in_confrontation:
-    purpose: Kristin used the known service approach in the supervisor confrontation.
+    purpose: $player used the known service approach in the supervisor confrontation.
   player_deliberately_left_behind:
-    purpose: JANUS records show Kristin was deliberately left behind.
+    purpose: JANUS records show $player was deliberately left behind.
   identity_scrutiny_visible:
-    purpose: Facility staff are visibly scrutinizing Kristin’s inspector identity.
+    purpose: Facility staff are visibly scrutinizing $player’s inspector identity.
   prisoner_records_corrupted:
-    purpose: Michelle's resistance has corrupted prisoner records, triggering Charles's purge order.
+    purpose: $friend's resistance has corrupted prisoner records, triggering $antagonist.first's purge order.
   inspector_cover_under_review:
-    purpose: The facility is checking Kristin and Brandon's inspection cover closely enough that a second mistake will expose them.
+    purpose: The facility is checking $player and $theorist's inspection cover closely enough that a second mistake will expose them.
   archive_security_sweep:
-    purpose: Archive security is auditing access and narrowing the time Kristin and Brandon can remain among the records.
+    purpose: Archive security is auditing access and narrowing the time $player and $theorist can remain among the records.
   purge_transfers_underway:
     purpose: The purge has moved from an announced threat to visible prisoner transfers and killing preparations.
 protected_entities:

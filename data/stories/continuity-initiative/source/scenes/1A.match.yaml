@@ -3,7 +3,7 @@ scene: 1A
 claims:
   k_sl_1a_a_r1:
     aliases:
-    - michelle abduction suspicion
+    - $friend.lower abduction suspicion
     action_evidence:
     - - search
       - examine
@@ -22,7 +22,7 @@ claims:
     - - outward
       - from inside
     leak_terms:
-    - michelle abduction suspicion
+    - $friend.lower abduction suspicion
   k_sl_1a_g_r1:
     aliases:
     - kitchen last hour read
@@ -92,13 +92,13 @@ claims:
       - ask
       - speak
       - tell
-    - - Walt
+    - - $neighbor
       - neighbor
-      - Pruitt
+      - $neighbor.last
     must_convey:
-    - - Walt
+    - - $neighbor
       - neighbor
-      - Pruitt
+      - $neighbor.last
     - - vans
       - van
     - - clipboard
@@ -107,7 +107,7 @@ claims:
       - passed
   k_sl_1a_j_r1:
     aliases:
-    - Michelle's 4:07am text
+    - $friend's 4:07am text
     - phone text read
     action_evidence:
     - - unlock
@@ -133,12 +133,12 @@ claims:
     - - phone
     - - single text
       - text
-    - - Michelle
+    - - $friend
     - - 4:07am
     - - Come to the house. Don't call.
   k_sl_1a_j_r2:
     aliases:
-    - Michelle's 4:07am text with the patrol present
+    - $friend's 4:07am text with the patrol present
     - officer watches phone
     action_evidence:
     - - unlock
@@ -164,10 +164,10 @@ claims:
     - - phone
     - - single text
       - text
-    - - Michelle
+    - - $friend
     - - 4:07am
     - - Come to the house. Don't call.
-    - - Officer Reyes
+    - - $patrol_officer
       - officer
     - - printed list
     - - watching
@@ -175,8 +175,8 @@ claims:
     - - uneasy
   k_sl_1a_j_r3:
     aliases:
-    - Kristin's unanswered calls
-    - calls to Michelle read
+    - $player's unanswered calls
+    - calls to $friend read
     action_evidence:
     - - check
       - look at
@@ -193,9 +193,9 @@ claims:
       - recent calls
     must_convey:
     - - below the text
-    - - Kristin's own calls
+    - - $player's own calls
       - calls
-    - - Michelle
+    - - $friend
     - - fill the log
       - log
     - - one after another
@@ -222,7 +222,7 @@ claims:
     must_convey:
     - - memory card
       - card
-      - Michelle's card
+      - $friend's card
       - the card
       - hidden card
       - hidden memory card
@@ -230,16 +230,16 @@ claims:
     - - beneath the KMS drawer
       - under the KMS drawer
       - beneath the drawer
-    - - Michelle
-      - Michelle's
-      - Dr. McGehee
-      - Michelle McGehee
-      - Shelly
+    - - $friend
+      - $friend's
+      - Dr. $friend.last
+      - $friend.first $friend.last
+      - $friend.nickname
     leak_terms:
     - memory card
     - hidden memory card
     - hidden card
-    - Michelle's card
+    - $friend's card
     - the card
     - taped beneath the drawer
     - taped under the drawer
@@ -266,7 +266,7 @@ claims:
     must_convey:
     - - memory card
       - card
-      - Michelle's card
+      - $friend's card
       - the card
       - hidden card
       - hidden memory card
@@ -274,16 +274,16 @@ claims:
     - - beneath the KMS drawer
       - under the KMS drawer
       - beneath the drawer
-    - - Michelle
-      - Michelle's
-      - Dr. McGehee
-      - Michelle McGehee
-      - Shelly
+    - - $friend
+      - $friend's
+      - Dr. $friend.last
+      - $friend.first $friend.last
+      - $friend.nickname
     leak_terms:
     - memory card
     - hidden memory card
     - hidden card
-    - Michelle's card
+    - $friend's card
     - the card
     - taped beneath the drawer
     - taped under the drawer
@@ -297,15 +297,15 @@ claims:
       - pull out
       - pull the
       - pull my
-      - pull michelle
-      - pull michelle's
+      - pull $friend.lower
+      - pull $friend.lower's
       - slide open
       - slide out
       - tug
       - yank
       - open the
       - open my
-      - open michelle
+      - open $friend.lower
       - open her
     - - drawer
     must_convey: []
@@ -348,9 +348,9 @@ claims:
   k_sl_1a_b_r1:
     aliases:
     - continuity initiative known
-    - michelle warning known
-    - michelle abduction suspicion
-    - michelle lead actionable
+    - $friend.lower warning known
+    - $friend.lower abduction suspicion
+    - $friend.lower lead actionable
     action_evidence:
     - - read
       - inspect
@@ -372,11 +372,11 @@ claims:
     must_convey:
     - - memory card
       - card
-    - - Michelle
-      - Michelle's
-      - Dr. McGehee
-      - Michelle McGehee
-      - Shelly
+    - - $friend
+      - $friend's
+      - Dr. $friend.last
+      - $friend.first $friend.last
+      - $friend.nickname
     - - damaged recording
       - voice recording
       - recording
@@ -394,8 +394,8 @@ claims:
     - exchange point
   k_sl_1a_b_r2:
     aliases:
-    - michelle warning known
-    - michelle abduction suspicion
+    - $friend.lower warning known
+    - $friend.lower abduction suspicion
     action_evidence:
     - - listen
       - play
@@ -409,11 +409,11 @@ claims:
     must_convey:
     - - memory card
       - card
-    - - Michelle
-      - Michelle's
-      - Dr. McGehee
-      - Michelle McGehee
-      - Shelly
+    - - $friend
+      - $friend's
+      - Dr. $friend.last
+      - $friend.first $friend.last
+      - $friend.nickname
     - - damaged recording
       - voice recording
       - recording
@@ -438,20 +438,20 @@ claims:
       - recovered card
       - card
       - the memory card
-      - Michelle's card
+      - $friend's card
       - card she is carrying
     - - research
       - research files
       - files
       - research material
-      - Michelle's files
+      - $friend's files
       - work files
-    - - Michelle
-      - Michelle's
-      - Dr. McGehee
-      - Michelle McGehee
-      - Dr. Michelle
-      - Shelly
+    - - $friend
+      - $friend's
+      - Dr. $friend.last
+      - $friend.first $friend.last
+      - Dr. $friend
+      - $friend.nickname
     - - place she used to trade information
       - exchange point
       - place to trade
@@ -460,8 +460,8 @@ claims:
       - where she traded information
   k_sl_1a_c_r1:
     aliases:
-    - official interest in michelle known
-    - michelle abduction suspicion
+    - official interest in $friend.lower known
+    - $friend.lower abduction suspicion
     action_evidence:
     - - listen
       - watch
@@ -481,9 +481,9 @@ claims:
       - patrol
       - patrol's
     - - research
-    - - Michelle
-      - Michelle's
-      - Dr. McGehee
+    - - $friend
+      - $friend's
+      - Dr. $friend.last
   k_sl_1a_c_r2:
     aliases:
     - house marked for return
@@ -552,16 +552,16 @@ claims:
       - wait
   k_scene_1a_entry:
     aliases:
-    - Michelle's phone
+    - $friend's phone
     - kitchen floor
     - empty house
 deliveries:
   continuity_initiative_known:
     must_convey:
-    - - Michelle's memory card
-      - Michelle's files
-      - Michelle's notes
-      - Michelle's card
+    - - $friend's memory card
+      - $friend's files
+      - $friend's notes
+      - $friend's card
       - memory card
       - research files
     - - Continuity Initiative

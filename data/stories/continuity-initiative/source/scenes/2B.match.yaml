@@ -3,7 +3,7 @@ scene: 2B
 claims:
   k_sl_2b_a_r1:
     aliases:
-    - Kristin's file read
+    - $player's file read
     - own file read
     action_evidence:
     - - pull
@@ -17,7 +17,7 @@ claims:
       - search
       - find
       - look up
-    - - Kristin's file
+    - - $player's file
       - my file
       - own file
       - personnel file
@@ -26,13 +26,13 @@ claims:
       - my record
     must_convey:
     - - was bait
-      - Kristin was bait
-    - - Brandon Corfman
+      - $player was bait
+    - - $theorist.first $theorist.last
       - author
   k_sl_2b_c_r3:
     aliases:
-    - Michelle reply received
-    - Michelle resistance known
+    - $friend reply received
+    - $friend resistance known
     action_evidence:
     - - type
       - write
@@ -45,11 +45,11 @@ claims:
       - message
       - maintenance line
       - medical terminal
-      - Shelly
-      - Michelle
+      - $friend.nickname
+      - $friend
     must_convey:
-    - - Michelle
-      - Shelly
+    - - $friend
+      - $friend.nickname
       - private phrasing
     - - alive
       - alive inside the facility
@@ -80,7 +80,7 @@ claims:
     must_convey:
     - - badge readers
     - - three
-    - - Brandon
+    - - $theorist
     leak_terms: []
   k_sl_2b_f_r1:
     aliases:
@@ -139,8 +139,8 @@ claims:
       - route effects
   k_sl_2b_b_r4:
     aliases:
-    - Brandon's name kept
-    - Kristin was bait
+    - $theorist's name kept
+    - $player was bait
     - JANUS evidence
     action_evidence:
     - - keep
@@ -148,8 +148,8 @@ claims:
       - refuse
       - refuse to erase
       - preserve
-    - - Brandon's name
-      - Brandon Corfman
+    - - $theorist's name
+      - $theorist.first $theorist.last
       - author's name
       - name in the build record
       - his name
@@ -158,24 +158,24 @@ claims:
     must_convey:
     - - JANUS
       - JANUS build record
-      - Brandon Corfman
+      - $theorist.first $theorist.last
       - built JANUS
       - helped write JANUS
     - - keeps his name
       - name stays
-      - keep Brandon's name
+      - keep $theorist's name
     - - JANUS files copied
       - copied files
       - JANUS evidence
     leak_terms:
-    - Brandon's name kept
-    - Kristin was bait
+    - $theorist's name kept
+    - $player was bait
     - JANUS evidence
-    - Kristin's own file
-    - Kristin's file
-    - predicted to lead investigators to CORFMAN
+    - $player's own file
+    - $player's file
+    - predicted to lead investigators to $theorist.last.upper
     - JANUS build record
-    - Brandon Corfman
+    - $theorist.first $theorist.last
     - built JANUS
     - helped write JANUS
     - was bait
@@ -183,13 +183,13 @@ claims:
     - expected to lead investigators
     - keeps his name
     - name stays
-    - keep Brandon's name
+    - keep $theorist's name
     - JANUS files copied
     - copied files
   k_sl_2b_b_r5:
     aliases:
-    - Brandon's name erased
-    - Kristin was bait
+    - $theorist's name erased
+    - $player was bait
     - JANUS evidence
     action_evidence:
     - - let
@@ -198,8 +198,8 @@ claims:
       - agree
       - erase
       - delete
-    - - Brandon's name
-      - Brandon Corfman
+    - - $theorist's name
+      - $theorist.first $theorist.last
       - author's name
       - name in the build record
       - his name
@@ -208,7 +208,7 @@ claims:
     must_convey:
     - - JANUS
       - JANUS build record
-      - Brandon Corfman
+      - $theorist.first $theorist.last
       - built JANUS
       - helped write JANUS
     - - erase his name
@@ -221,14 +221,14 @@ claims:
       - development record gap
       - missing name from the development record
     leak_terms:
-    - Brandon's name erased
-    - Kristin was bait
+    - $theorist's name erased
+    - $player was bait
     - JANUS evidence
-    - Kristin's own file
-    - Kristin's file
-    - predicted to lead investigators to CORFMAN
+    - $player's own file
+    - $player's file
+    - predicted to lead investigators to $theorist.last.upper
     - JANUS build record
-    - Brandon Corfman
+    - $theorist.first $theorist.last
     - built JANUS
     - helped write JANUS
     - was bait
@@ -245,9 +245,9 @@ claims:
   k_bridge_2b_archive_crisis:
     aliases:
     - archive crisis
-    - Michelle's resistance
+    - $friend's resistance
     leak_terms:
-    - Michelle's resistance
+    - $friend's resistance
   k_scene_2b_entry:
     aliases:
     - archive
@@ -260,59 +260,59 @@ claims:
 deliveries:
   janus_evidence:
     must_convey:
-    - - Kristin's own file
-      - Kristin's file
+    - - $player's own file
+      - $player's file
       - RETAINED
     - - JANUS
       - JANUS build record
-      - Brandon Corfman
-    - - predicted to lead investigators to Corfman
+      - $theorist.first $theorist.last
+    - - predicted to lead investigators to $theorist.last
       - left behind as bait
   theorist_janus_role_known:
     must_convey:
-    - - Brandon admits
-      - Brandon's confession
-      - Brandon says
+    - - $theorist admits
+      - $theorist's confession
+      - $theorist says
     - - helped write JANUS
       - helped build JANUS
       - helped develop the AI
   theorist_claimed_reform_motive:
     must_convey:
-    - - Brandon says
-      - Brandon's explanation
-      - Brandon claims
+    - - $theorist says
+      - $theorist's explanation
+      - $theorist claims
     - - tried to destroy the project
       - expose the program
       - stop JANUS
   player_was_bait:
     must_convey:
-    - - Kristin was bait
-      - left Kristin behind
+    - - $player was bait
+      - left $player behind
       - retained
-    - - lead investigators to Brandon
-      - seek Brandon
-      - lead investigators to Corfman
+    - - lead investigators to $theorist
+      - seek $theorist
+      - lead investigators to $theorist.last
   theorist_name_kept:
     must_convey:
-    - - keep Brandon's name
-      - Brandon's name stays
+    - - keep $theorist's name
+      - $theorist's name stays
       - name remains in the record
     - - evidence intact
       - record stays intact
       - build record remains
   theorist_name_erased:
     must_convey:
-    - - erase Brandon's name
-      - Brandon's name erased
-      - delete Brandon's name
+    - - erase $theorist's name
+      - $theorist's name erased
+      - delete $theorist's name
     - - development record gap
       - name is gone from the record
       - record has a gap
   friend_resistance_known:
     must_convey:
-    - - Michelle's resistance
+    - - $friend's resistance
       - resistance inside the facility
-      - Michelle is active
+      - $friend is active
     - - coded maintenance messages
       - hidden resistance
       - sabotage
@@ -321,11 +321,11 @@ deliveries:
     - - medical terminal
       - maintenance line
       - terminal message
-    - - Shelly
-      - Michelle
+    - - $friend.nickname
+      - $friend
     - - answers once
       - replies once
-      - answers Kristin
+      - answers $player
     - - alive
       - working inside the facility
       - will send a route

@@ -14,6 +14,7 @@ import yaml
 from storygame import fast_yaml
 from storygame.story_source import check_source_tree
 from storygame.story_source.compiler import compile_source_tree
+from storygame.story_source.variables import resolve_text
 from storygame.story_source.yamlio import dumps_document, load_document
 
 
@@ -331,7 +332,14 @@ def run(args: Any, root: Path) -> int:
             item_text = args.add if args.add is not None else args.drop
             item = fast_yaml.load(item_text)
             if args.add is not None:
-                if item in value:
+                catalog = load_document(root / "catalog.yaml")
+                comparable = [
+                    resolve_text(existing, catalog)
+                    if isinstance(existing, str) and isinstance(catalog, dict)
+                    else existing
+                    for existing in value
+                ]
+                if item in comparable:
                     print(f"value already present at {args.address}", file=sys.stderr)
                     return 1
                 value.append(item)

@@ -3,7 +3,7 @@ scene: 3A
 claims:
   k_sl_3a_a_r1:
     aliases:
-    - michelle reached
+    - $friend.lower reached
     - uprising prepared
     action_evidence:
     - - look
@@ -24,8 +24,8 @@ claims:
       - organize
       - coordinate
       - rescue
-    - - Michelle
-      - Michelle's voice
+    - - $friend
+      - $friend's voice
       - radio voice
       - the radio voice
       - stolen radio
@@ -44,7 +44,7 @@ claims:
     must_convey: []
   k_sl_3a_a_r2:
     aliases:
-    - michelle reached
+    - $friend.lower reached
     - uprising prepared
     action_evidence:
     - - ask
@@ -59,7 +59,7 @@ claims:
       - consult
       - listen
       - hear
-    - - Michelle
+    - - $friend
       - other site
       - other sites
       - the other sites
@@ -127,7 +127,7 @@ claims:
       - the medical level
       - med level
       - the med level
-      - Michelle
+      - $friend
     must_convey: []
   k_sl_3a_e_r1:
     aliases:
@@ -331,7 +331,7 @@ claims:
       - gate authorization
       - emergency authorization
       - new authority
-      - Charles's authority
+      - $antagonist.first's authority
       - deadline
       - code deadline
       - override deadline
@@ -384,7 +384,7 @@ claims:
     leak_terms: []
   k_sl_3a_h_r1:
     aliases:
-    - Michelle private proof
+    - $friend private proof
     action_evidence:
     - - ask
       - test
@@ -427,20 +427,20 @@ claims:
     - broadcast levels
   k_scene_3a_entry:
     aliases:
-    - Michelle
+    - $friend
     - uprising
 deliveries:
   friend_reached:
     must_convey:
-    - - Kristin reaches Michelle
-      - reunion with Michelle
-      - Michelle is reached
-      - Kristin finds Michelle
+    - - $player reaches $friend
+      - reunion with $friend
+      - $friend is reached
+      - $player finds $friend
       - they are reunited
-      - Kristin reaches her
+      - $player reaches her
     - - detention sector
       - holding blocks
-      - Michelle's cell
+      - $friend's cell
       - prisoner block
       - detention holding block
       - the cell block
@@ -463,16 +463,16 @@ deliveries:
       - time limit
   detention_uprising_started:
     must_convey:
-    - - Michelle triggers
-      - Michelle organizes prisoners
+    - - $friend triggers
+      - $friend organizes prisoners
       - secret messages
-      - Michelle sets it off
-      - Michelle starts the disturbances
+      - $friend sets it off
+      - $friend starts the disturbances
       - her secret messages
-      - Kristin gives the signal
-      - Kristin signals the prisoners
-      - Michelle hands Kristin the stolen radio
-      - Kristin radios the prisoners
+      - $player gives the signal
+      - $player signals the prisoners
+      - $friend hands $player the stolen radio
+      - $player radios the prisoners
     - - uprising begins
       - prisoners rise
       - detention uprising

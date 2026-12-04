@@ -29,7 +29,7 @@ items:
 - truck_center_console
 setting: []
 prop_pool: []
-entry: Michelle's lead has brought Kristin and Brandon to the freight terminal. It is supposed to be abandoned. Fresh tire tracks cross the loading docks. The air vents hum. Brandon says, "Check the loading docks for signs of activity. The observation shaft gives us a view below. Let's find out what is happening before we try to get inside."
+entry: $friend's lead has brought $player and $theorist to the freight terminal. It is supposed to be abandoned. Fresh tire tracks cross the loading docks. The air vents hum. $theorist says, "Check the loading docks for signs of activity. The observation shaft gives us a view below. Let's find out what is happening before we try to get inside."
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_1c_entry
@@ -47,7 +47,7 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: "**Setting:** The freight terminal, its loading docks, and the observation shaft above the processing line\n\n**Characters:**\n\n* Kristin Schweitzer\n* Brandon Corfman\n**Plot:** Kristin and Brandon investigate an active freight terminal. Brandon points Kristin toward the observation shaft. Once she has studied the captives, he offers a choice: copy their numbers or ask him about the transfer route. If the transfer leaves first, he offers a riskier attempt through the service entrance."
+brief: "**Setting:** The freight terminal, its loading docks, and the observation shaft above the processing line\n\n**Characters:**\n\n* $player.first $player.last\n* $theorist.first $theorist.last\n**Plot:** $player and $theorist investigate an active freight terminal. $theorist points $player toward the observation shaft. Once she has studied the captives, he offers a choice: copy their numbers or ask him about the transfer route. If the transfer leaves first, he offers a riskier attempt through the service entrance."
 outline:
 - id: 1C.1
   anchor: scene-1c1--following-the-transport-route
@@ -60,7 +60,7 @@ outline:
   - heavy electrical service
   - water pallets by the loading doors
   - the park's emergency statement from below
-  prose: "Michelle’s lead brings Kristin and Brandon to a supposedly abandoned freight terminal. Kristin recognizes that recent structural modifications conceal something larger below.\n\nFresh tire tracks, air vents, and unusually heavy electrical service confirm that the site remains active.\n\nPallets of bottled emergency water stand shrink-wrapped by the loading doors. If Kristin read the thermos in the park, the lot numbers match: the water in the park came from here. Under the hum of the vents a speaker below plays the same emergency statement as the park loudspeaker, word for word. Nothing here is proof yet. It ties the park to the terminal.\n\nBrandon points Kristin toward the observation shaft. He asks her to study the people on the processing line before they try to enter."
+  prose: "$friend’s lead brings $player and $theorist to a supposedly abandoned freight terminal. $player recognizes that recent structural modifications conceal something larger below.\n\nFresh tire tracks, air vents, and unusually heavy electrical service confirm that the site remains active.\n\nPallets of bottled emergency water stand shrink-wrapped by the loading doors. If $player read the thermos in the park, the lot numbers match: the water in the park came from here. Under the hum of the vents a speaker below plays the same emergency statement as the park loudspeaker, word for word. Nothing here is proof yet. It ties the park to the terminal.\n\n$theorist points $player toward the observation shaft. He asks her to study the people on the processing line before they try to enter."
 - id: 1C.2
   anchor: scene-1c2--proof-of-the-captives
   title: Proof of the Captives
@@ -69,10 +69,10 @@ outline:
   - sedated prisoners
   - processing line
   - identification numbers
-  - woman resembling Michelle
+  - woman resembling $friend
   - service entrance
-  - Brandon at the top of the stairs with his back to the processing line, watching the door
-  prose: "Through the observation shaft, Kristin can study the sedated prisoners moving along the processing line. Studying them confirms that they are alive. If she looks for Michelle, she spots someone in the line who looks like Michelle, but she can't be sure. The woman goes around the corner out of sight before Kristin can be certain, and guards standing over the prisoners block her from investigating further. The transfer is still moving.\n\nWhile Kristin studies the line, Brandon stays at the top of the stairs with his back to it. He watches the door. If she looks at him, he says only, \"Somebody has to watch the door.\" He does not say what he knows about the line.\n\nBrandon offers two ways to use the remaining time. Kristin can copy the prisoner numbers for stronger proof. She can instead ask him about the transfer route. His help gives them a service approach, but costs Kristin the chance to copy the full number set. There is time for one choice.\n\nCopying the numbers produces the prisoner number record. Asking Brandon earns the service approach. Either choice gives them a reason to pull back and prepare their entry into the facility.\n\nIf the window closes first, the view down the observation shaft goes dark. Brandon offers to lead Kristin through the service entrance at greater risk. His offer does not open the entrance, establish the route, or move Kristin. Following him earns the service approach. Kristin loses the number set. The sweep closes in. They then withdraw to prepare their entry.\n\nIf Kristin still does not act, Brandon urges her to take the service entrance. If she waits three turns after the window closes, the sweep reaches the loading docks and Brandon pulls her out. They leave with no numbers and no route, and they must find another way in. The withdrawal grants no proof, copied numbers, route or trust.\n\nThe closure alone grants no proof, confirmed sighting, copied numbers, route, or decision to infiltrate. Michelle's identity remains uncertain. Brandon says nothing about his past work or the wider conspiracy."
+  - $theorist at the top of the stairs with his back to the processing line, watching the door
+  prose: "Through the observation shaft, $player can study the sedated prisoners moving along the processing line. Studying them confirms that they are alive. If she looks for $friend, she spots someone in the line who looks like $friend, but she can't be sure. The woman goes around the corner out of sight before $player can be certain, and guards standing over the prisoners block her from investigating further. The transfer is still moving.\n\nWhile $player studies the line, $theorist stays at the top of the stairs with his back to it. He watches the door. If she looks at him, he says only, \"Somebody has to watch the door.\" He does not say what he knows about the line.\n\n$theorist offers two ways to use the remaining time. $player can copy the prisoner numbers for stronger proof. She can instead ask him about the transfer route. His help gives them a service approach, but costs $player the chance to copy the full number set. There is time for one choice.\n\nCopying the numbers produces the prisoner number record. Asking $theorist earns the service approach. Either choice gives them a reason to pull back and prepare their entry into the facility.\n\nIf the window closes first, the view down the observation shaft goes dark. $theorist offers to lead $player through the service entrance at greater risk. His offer does not open the entrance, establish the route, or move $player. Following him earns the service approach. $player loses the number set. The sweep closes in. They then withdraw to prepare their entry.\n\nIf $player still does not act, $theorist urges her to take the service entrance. If she waits three turns after the window closes, the sweep reaches the loading docks and $theorist pulls her out. They leave with no numbers and no route, and they must find another way in. The withdrawal grants no proof, copied numbers, route or trust.\n\nThe closure alone grants no proof, confirmed sighting, copied numbers, route, or decision to infiltrate. $friend's identity remains uncertain. $theorist says nothing about his past work or the wider conspiracy."
 - id: 1C.3
   anchor: scene-1c3--relocated
   title: Relocated
@@ -80,59 +80,59 @@ outline:
   - transfer window
   - empty processing line
   - later-scene evidence
-  prose: "Scenes 1C.3 and 1C.4 await relocation to a later scene. Candidate homes are 2C.1 and 3B.2.\n\n# Scene 2 — The Infiltration\n\n**Freytag Function:** Rising action, progressive complications, midpoint revelation, and crisis\n\n**Central Plot:** Kristin and Brandon prepare to enter the facility, gather evidence, and locate Michelle. Their alliance is strained when Kristin discovers Brandon’s connection to the conspiracy.\n\n**Primary Characters:**\n\n* Kristin Schweitzer\n* Brandon Corfman\n* Charles Jenkins\n* Rebecca Jenkins\n* Dr. Michelle McGehee"
+  prose: "Scenes 1C.3 and 1C.4 await relocation to a later scene. Candidate homes are 2C.1 and 3B.2.\n\n# Scene 2 — The Infiltration\n\n**Freytag Function:** Rising action, progressive complications, midpoint revelation, and crisis\n\n**Central Plot:** $player and $theorist prepare to enter the facility, gather evidence, and locate $friend. Their alliance is strained when $player discovers $theorist’s connection to the conspiracy.\n\n**Primary Characters:**\n\n* $player.first $player.last\n* $theorist.first $theorist.last\n* $antagonist\n* $executive.first $executive.last\n* Dr. $friend.first $friend.last"
 facts:
   facility_proof:
-    purpose: Kristin has confirmed that the supposedly abandoned terminal conceals an active underground detention facility.
+    purpose: $player has confirmed that the supposedly abandoned terminal conceals an active underground detention facility.
     delivery:
       source_kind: observation
       source_entity: player
       fallback_text: Fresh tire tracks, humming air vents, and heavy electrical service prove that the supposedly abandoned terminal hides an active facility. The signs point to an underground complex beneath the loading docks.
-      cue_text: Brandon says, "Check the loading docks for signs of activity."
+      cue_text: $theorist says, "Check the loading docks for signs of activity."
   processing_numbers_copied:
-    purpose: Kristin copied the visible prisoner numbers from the processing line.
+    purpose: $player copied the visible prisoner numbers from the processing line.
     on_assert:
     - move: prisoner_number_record
       parent: player
-      text: with Kristin
+      text: with $player
     - reveal: prisoner_number_record
     delivery:
       scene: 2A
       source_kind: observation
       source_entity: player
-      fallback_text: Kristin copies the prisoner numbers and matches them to missing-person records.
+      fallback_text: $player copies the prisoner numbers and matches them to missing-person records.
   service_level_access_known:
-    purpose: Kristin and Brandon know a credible service-level route into the regional facility.
+    purpose: $player and $theorist know a credible service-level route into the regional facility.
     delivery:
       scene: 2A
       source_kind: npc
       source_entity: theorist
-      fallback_text: Brandon explains the transfer route and opens the service entrance.
+      fallback_text: $theorist explains the transfer route and opens the service entrance.
   captives_confirmed_alive:
-    purpose: Kristin has directly confirmed living captives inside the regional facility.
+    purpose: $player has directly confirmed living captives inside the regional facility.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: From the observation shaft, Kristin sees sedated prisoners moving through the processing area. The captives are alive, even if the view is too brief to confirm whether Michelle is among them.
-      cue_text: Brandon says, "Study the people through the observation shaft."
+      fallback_text: From the observation shaft, $player sees sedated prisoners moving through the processing area. The captives are alive, even if the view is too brief to confirm whether $friend is among them.
+      cue_text: $theorist says, "Study the people through the observation shaft."
   transfer_window_missed:
-    purpose: The transfer window closed before Kristin resolved the incident.
+    purpose: The transfer window closed before $player resolved the incident.
   theorist_urges_retreat:
-    purpose: Brandon urged Kristin to take the service entrance before the sweep closed in.
+    purpose: $theorist urged $player to take the service entrance before the sweep closed in.
   friend_possible_sighting:
-    purpose: Kristin has an obscured, unconfirmed possible sighting of Michelle inside the facility.
+    purpose: $player has an obscured, unconfirmed possible sighting of $friend inside the facility.
   evidence_gap_processing_numbers:
-    purpose: Kristin missed copying the full set of prisoner numbers from the processing line when time ran out.
+    purpose: $player missed copying the full set of prisoner numbers from the processing line when time ran out.
   facility_infiltration_needed:
-    purpose: Kristin and Brandon understand that direct rescue or observation is insufficient and that controlled deeper access to the facility is necessary.
+    purpose: $player and $theorist understand that direct rescue or observation is insufficient and that controlled deeper access to the facility is necessary.
   dock_water_matched:
-    purpose: Kristin has matched the dock's water pallets to the lot number on the thermos from the park.
+    purpose: $player has matched the dock's water pallets to the lot number on the thermos from the park.
     on_assert: []
   theorist_watches_door:
-    purpose: Kristin has noticed Brandon watching the door and not the processing line.
+    purpose: $player has noticed $theorist watching the door and not the processing line.
     on_assert: []
   line_broadcast_heard:
-    purpose: Kristin has heard the park's emergency statement played over the processing line.
+    purpose: $player has heard the park's emergency statement played over the processing line.
     on_assert: []
   terminal_sweep_closing:
     purpose: The terminal sweep is reaching the upper level.
@@ -169,14 +169,14 @@ beats:
   sets:
     transfer_window_missed: true
   say:
-  - text: The view down the observation shaft goes dark. Brandon says, "That chance is gone. We can still try the service entrance. Follow me through it if you want to try. We will have to risk the sweep."
+  - text: The view down the observation shaft goes dark. $theorist says, "That chance is gone. We can still try the service entrance. Follow me through it if you want to try. We will have to risk the sweep."
     verbatim: true
 - id: transfer_nudge_1c
   at_turn: 6
   sets:
     theorist_urges_retreat: true
   say:
-  - text: A siren sounds somewhere below. The sweep is coming closer. Brandon grabs Kristin's arm. "We are almost out of time," he says. "The service entrance is still open. Follow me through it, or we leave with nothing."
+  - text: A siren sounds somewhere below. The sweep is coming closer. $theorist grabs $player's arm. "We are almost out of time," he says. "The service entrance is still open. Follow me through it, or we leave with nothing."
     verbatim: true
   when:
     transfer_window_missed: true
@@ -186,7 +186,7 @@ beats:
   sets:
     facility_infiltration_needed: true
   say:
-  - text: The sweep reaches the loading docks. Brandon pulls Kristin away from the observation shaft. "We are leaving. Now," he says. They slip out the way they came, with no numbers and no route. Brandon says, "We will have to find another way in."
+  - text: The sweep reaches the loading docks. $theorist pulls $player away from the observation shaft. "We are leaving. Now," he says. They slip out the way they came, with no numbers and no route. $theorist says, "We will have to find another way in."
     verbatim: true
   when:
     transfer_window_missed: true
@@ -198,7 +198,7 @@ reveals:
   storylet_id: SL-1C-A
   title: The “Abandoned” Terminal Is Working Too Hard
   guidance:
-    pressure_role: Use Kristin’s Army infrastructure and operations background to reward free-form inspection and turn hesitation into accumulating physical proof of an active hidden installation.
+    pressure_role: Use $player’s Army infrastructure and operations background to reward free-form inspection and turn hesitation into accumulating physical proof of an active hidden installation.
     window:
       earliest_turn: 0
       target_turn: 2
@@ -212,12 +212,12 @@ reveals:
   from_outline:
   - 1C.1
   notes:
-    available_when: "- Kristin and Brandon are at the freight terminal/industrial site.\n- The underground complex has not yet been fully confirmed.\n- The transfer window remains open."
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Transit token\n- Freight-terminal infrastructure"
-    dramatic_purpose: "- Give Kristin’s Army infrastructure and operations background real investigative weight.\n- Make discovery of the facility emerge from physical contradictions in the site."
-    possible_realizations: "- Kristin compares declared abandonment with electrical load, ventilation, and recent infrastructure work.\n- Brandon supplies operational context while Kristin supplies infrastructure and operations analysis."
+    available_when: "- $player and $theorist are at the freight terminal/industrial site.\n- The underground complex has not yet been fully confirmed.\n- The transfer window remains open."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Transit token\n- Freight-terminal infrastructure"
+    dramatic_purpose: "- Give $player’s Army infrastructure and operations background real investigative weight.\n- Make discovery of the facility emerge from physical contradictions in the site."
+    possible_realizations: "- $player compares declared abandonment with electrical load, ventilation, and recent infrastructure work.\n- $theorist supplies operational context while $player supplies infrastructure and operations analysis."
     effects: "- May set `facility_proof`.\n- May reveal evidence of continuing facility activity."
-    completion: '- Kristin and Brandon have proof that the terminal is active.'
+    completion: '- $player and $theorist have proof that the terminal is active.'
     abort: '- The facility becomes openly alerted and the subtle-entry situation ends.'
     protected_boundary: '- Does not reveal the full national network before the logistics evidence is reached.'
   variants:
@@ -229,7 +229,7 @@ reveals:
       helps_exit:
       - t_1c_2a
       claim_id: k_sl_1c_a_r1
-      says: Kristin finds electrical load, fresh ventilation, and recent work that prove the abandoned terminal is still operating.
+      says: $player finds electrical load, fresh ventilation, and recent work that prove the abandoned terminal is still operating.
       entities: []
       reach: []
       relevance:
@@ -243,13 +243,13 @@ reveals:
       repeatable: false
       when:
         transfer_window_missed: false
-      text: Kristin finds electrical load, fresh air from the vents, and signs of recent work. The freight terminal is still running. Brandon says, "Study the people through the observation shaft. We need to know what is happening on the processing line."
+      text: $player finds electrical load, fresh air from the vents, and signs of recent work. The freight terminal is still running. $theorist says, "Study the people through the observation shaft. We need to know what is happening on the processing line."
       earn_when: inspects signs of activity at the loading docks
 - id: sl_1c_b
   storylet_id: SL-1C-B
   title: One Face in the Processing Line
   guidance:
-    pressure_role: Show living captives when Kristin studies the processing line. Brandon offers a choice between copying their numbers and asking him about the transfer route.
+    pressure_role: Show living captives when $player studies the processing line. $theorist offers a choice between copying their numbers and asking him about the transfer route.
     window:
       earliest_turn: 0
       target_turn: 2
@@ -264,14 +264,14 @@ reveals:
   from_outline:
   - 1C.2
   notes:
-    available_when: "- The active underground facility has been credibly confirmed.\n- Kristin can observe the captive-processing area.\n- Michelle’s status remains unconfirmed.\n- The transfer window remains open."
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Sedated prisoners\n- Dr. Michelle McGehee only as a possible, obscured sighting\n- Michelle’s missing-person evidence/identification records, if available"
-    dramatic_purpose: "- Convert abstract conspiracy evidence into immediate human stakes.\n- Intensify Kristin’s rescue impulse while preserving uncertainty about Michelle."
-    possible_realizations: "- Kristin studies the prisoners through the observation shaft.\n- She watches a woman who might be Michelle but cannot obtain certainty.\n- Brandon offers copying the prisoner numbers for stronger proof.\n- Brandon offers help with the transfer route at the cost of the full number set."
-    effects: "- May set `captives_confirmed_alive`.\n- May make rescue more urgent.\n- May set `friend_possible_sighting` without confirming Michelle's location."
-    completion: '- Kristin accepts that living captives are being held here.'
+    available_when: "- The active underground facility has been credibly confirmed.\n- $player can observe the captive-processing area.\n- $friend’s status remains unconfirmed.\n- The transfer window remains open."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Sedated prisoners\n- Dr. $friend.first $friend.last only as a possible, obscured sighting\n- $friend’s missing-person evidence/identification records, if available"
+    dramatic_purpose: "- Convert abstract conspiracy evidence into immediate human stakes.\n- Intensify $player’s rescue impulse while preserving uncertainty about $friend."
+    possible_realizations: "- $player studies the prisoners through the observation shaft.\n- She watches a woman who might be $friend but cannot obtain certainty.\n- $theorist offers copying the prisoner numbers for stronger proof.\n- $theorist offers help with the transfer route at the cost of the full number set."
+    effects: "- May set `captives_confirmed_alive`.\n- May make rescue more urgent.\n- May set `friend_possible_sighting` without confirming $friend's location."
+    completion: '- $player accepts that living captives are being held here.'
     abort: '- Observation becomes impossible because of security movement or scene progression.'
-    protected_boundary: '- Michelle’s exact position and resistance network remain protected.'
+    protected_boundary: '- $friend’s exact position and resistance network remain protected.'
   variants:
     r1:
       realization_id: SL-1C-B-R1
@@ -281,7 +281,7 @@ reveals:
       helps_exit:
       - t_1c_2a
       claim_id: k_sl_1c_b_r1
-      says: From the processing area, Kristin matches sedated prisoners to missing-person records and knows they are alive.
+      says: From the processing area, $player matches sedated prisoners to missing-person records and knows they are alive.
       entities: []
       reach: []
       relevance:
@@ -296,18 +296,18 @@ reveals:
       when:
         facility_proof: true
         transfer_window_missed: false
-      text: Kristin studies the sedated prisoners through the observation shaft. They are alive. Brandon says, "Copy the prisoner numbers if you want stronger proof. Or ask me about the transfer route. I can help with the service entrance. That will cost us the chance to copy the full set of numbers. There is time for one choice before the transfer leaves."
+      text: $player studies the sedated prisoners through the observation shaft. They are alive. $theorist says, "Copy the prisoner numbers if you want stronger proof. Or ask me about the transfer route. I can help with the service entrance. That will cost us the chance to copy the full set of numbers. There is time for one choice before the transfer leaves."
       earn_when: studies the prisoners and watches the shaft view
     r2:
       realization_id: SL-1C-B-R2
-      intent: Confirm the sedated captives are alive and catch an obscured possible glimpse of Michelle without converting uncertainty into confirmed location.
+      intent: Confirm the sedated captives are alive and catch an obscured possible glimpse of $friend without converting uncertainty into confirmed location.
       commits:
         captives_confirmed_alive: true
         friend_possible_sighting: true
       helps_exit:
       - t_1c_2a
       claim_id: k_sl_1c_b_r2
-      says: Kristin sees living captives in the processing line. She spots someone who looks like Michelle but cannot be sure.
+      says: $player sees living captives in the processing line. She spots someone who looks like $friend but cannot be sure.
       entities: []
       reach: []
       relevance:
@@ -322,8 +322,8 @@ reveals:
       when:
         facility_proof: true
         transfer_window_missed: false
-      text: Kristin watches the sedated captives in the processing line. They are alive. She spots someone in the line who looks like Michelle, but she can't be sure. The woman goes around the corner out of sight before Kristin can be certain, and guards standing over the prisoners block her from investigating further. The transfer is still moving. Brandon says, "Copy the prisoner numbers if you want stronger proof. Or ask me about the transfer route. I can help with the service entrance. That will cost us the chance to copy the full set of numbers. There is time for one choice before the transfer leaves."
-      earn_when: watches the processing line for Michelle
+      text: $player watches the sedated captives in the processing line. They are alive. She spots someone in the line who looks like $friend, but she can't be sure. The woman goes around the corner out of sight before $player can be certain, and guards standing over the prisoners block her from investigating further. The transfer is still moving. $theorist says, "Copy the prisoner numbers if you want stronger proof. Or ask me about the transfer route. I can help with the service entrance. That will cost us the chance to copy the full set of numbers. There is time for one choice before the transfer leaves."
+      earn_when: watches the processing line for $friend
 - id: sl_1c_c
   storylet_id: SL-1C-C
   title: The Transfer Window
@@ -343,12 +343,12 @@ reveals:
   from_outline:
   - 1C.2
   notes:
-    available_when: "- The active facility and living captives have been credibly confirmed.\n- Kristin knows captives are present.\n- The transfer window remains open."
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Prisoner number record\n- Service entrance"
+    available_when: "- The active facility and living captives have been credibly confirmed.\n- $player knows captives are present.\n- The transfer window remains open."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Prisoner number record\n- Service entrance"
     dramatic_purpose: '- Force a meaningful choice while the transfer window remains open.'
-    possible_realizations: "- Kristin copies the visible prisoner numbers and matches them to missing-person records.\n- Kristin asks Brandon about the transfer route or has him open the service entrance with the transit token."
+    possible_realizations: "- $player copies the visible prisoner numbers and matches them to missing-person records.\n- $player asks $theorist about the transfer route or has him open the service entrance with the transit token."
     effects: "- The copy outcome establishes `processing_numbers_copied` and `facility_infiltration_needed`.\n- The route outcome establishes `service_level_access_known`, `evidence_gap_processing_numbers`, `facility_infiltration_needed`, and `trust_theorist`."
-    completion: '- Kristin has chosen proof or a route into the facility.'
+    completion: '- $player has chosen proof or a route into the facility.'
     abort: '- The transfer window closes.'
     protected_boundary: '- The national network and the architects’ strategy remain for a later scene.'
   variants:
@@ -367,7 +367,7 @@ reveals:
         advantages:
         - processing_numbers_copied
       claim_id: k_sl_1c_c_copy_numbers
-      says: Kristin copies the visible prisoner numbers and matches them to missing-person records.
+      says: $player copies the visible prisoner numbers and matches them to missing-person records.
       entities:
       - prisoner_number_record
       reach: []
@@ -383,11 +383,11 @@ reveals:
       when:
         facility_proof: true
         captives_confirmed_alive: true
-      text: Kristin copies the visible prisoner numbers and matches them to missing-person records. Brandon says, "That gives us stronger proof. We still need a way inside."
+      text: $player copies the visible prisoner numbers and matches them to missing-person records. $theorist says, "That gives us stronger proof. We still need a way inside."
       earn_when: copies the prisoner numbers
     r2:
       realization_id: SL-1C-C-R2
-      intent: Ask Brandon about the transfer route or have him open the service entrance with the transit token.
+      intent: Ask $theorist about the transfer route or have him open the service entrance with the transit token.
       commits:
         service_level_access_known: true
         evidence_gap_processing_numbers: true
@@ -404,7 +404,7 @@ reveals:
         costs:
         - evidence_gap_processing_numbers
       claim_id: k_sl_1c_c_secure_route
-      says: Brandon explains the transfer route and opens the service entrance with the transit token.
+      says: $theorist explains the transfer route and opens the service entrance with the transit token.
       entities: []
       reach: []
       relevance:
@@ -421,13 +421,13 @@ reveals:
       when:
         facility_proof: true
         captives_confirmed_alive: true
-      text: Brandon explains the transfer route and opens the service entrance with the transit token. Kristin loses the chance to copy the full set of prisoner numbers. Brandon says, "We have an approach. Now we need to prepare."
-      earn_when: asks Brandon about the transfer route or opens the service entrance with the transit token
+      text: $theorist explains the transfer route and opens the service entrance with the transit token. $player loses the chance to copy the full set of prisoner numbers. $theorist says, "We have an approach. Now we need to prepare."
+      earn_when: asks $theorist about the transfer route or opens the service entrance with the transit token
 - id: sl_1c_d
   storylet_id: SL-1C-D
   title: The Sweep Closes In
   guidance:
-    pressure_role: Let a missed transfer window create one last dangerous chance to enter through Brandon's route.
+    pressure_role: Let a missed transfer window create one last dangerous chance to enter through $theorist's route.
     window:
       earliest_turn: 0
       target_turn: 6
@@ -442,17 +442,17 @@ reveals:
   - 1C.2
   notes:
     available_when: '- The transfer window has been missed.'
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Service entrance"
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Service entrance"
     dramatic_purpose: '- Turn the missed window into a costly final chance to enter.'
-    possible_realizations: "- Brandon invites Kristin to follow him through the service entrance. The offer alone grants nothing.\n- Brandon leads Kristin through the service entrance while the sweep closes in."
+    possible_realizations: "- $theorist invites $player to follow him through the service entrance. The offer alone grants nothing.\n- $theorist leads $player through the service entrance while the sweep closes in."
     effects: "- Reuses the secure-route outcome.\n- Establishes `terminal_sweep_closing` as the recovery cost."
-    completion: '- Kristin reaches the next scene.'
-    abort: '- Kristin leaves the scene.'
+    completion: '- $player reaches the next scene.'
+    abort: '- $player leaves the scene.'
     protected_boundary: '- The national network and the architects’ strategy remain undisclosed.'
   variants:
     r1:
       realization_id: SL-1C-D-R1
-      intent: Brandon leads Kristin through the service entrance while the sweep closes in.
+      intent: $theorist leads $player through the service entrance while the sweep closes in.
       commits:
         service_level_access_known: true
         evidence_gap_processing_numbers: true
@@ -464,7 +464,7 @@ reveals:
       from_outline:
       - 1C.2
       claim_id: k_sl_1c_d_r1
-      says: Brandon leads Kristin through the service entrance while the sweep closes in.
+      says: $theorist leads $player through the service entrance while the sweep closes in.
       entities: []
       reach: []
       relevance:
@@ -478,8 +478,8 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: Brandon leads Kristin through the service entrance. He shows her the service approach. The full set of prisoner numbers is lost. The sweep closes in. Brandon says, "We have to pull back. We can prepare now that we know the approach."
-      earn_when: follows Brandon through the service entrance as the sweep closes in
+      text: $theorist leads $player through the service entrance. He shows her the service approach. The full set of prisoner numbers is lost. The sweep closes in. $theorist says, "We have to pull back. We can prepare now that we know the approach."
+      earn_when: follows $theorist through the service entrance as the sweep closes in
 - id: sl_1c_e
   storylet_id: SL-1C-E
   title: Water at the Dock
@@ -499,14 +499,14 @@ reveals:
   from_outline:
   - 1C.1
   notes:
-    available_when: "- The transfer window remains open.\n- Kristin has read the emergency-water label."
-    participants: "- Kristin Schweitzer\n- Water pallets"
+    available_when: "- The transfer window remains open.\n- $player has read the emergency-water label."
+    participants: "- $player.first $player.last\n- Water pallets"
     dramatic_purpose: "- Tie the park's emergency water to the active terminal."
-    possible_realizations: '- Kristin inspects the water pallets, their bottles, or their label.'
+    possible_realizations: '- $player inspects the water pallets, their bottles, or their label.'
     effects: '- Sets `dock_water_matched`.'
-    completion: "- Kristin has matched the dock's water pallets to the thermos lot number."
-    abort: '- Kristin leaves scene 1C.'
-    protected_boundary: "- Does not reveal the protected system, Brandon's history, or the later phase."
+    completion: "- $player has matched the dock's water pallets to the thermos lot number."
+    abort: '- $player leaves scene 1C.'
+    protected_boundary: "- Does not reveal the protected system, $theorist's history, or the later phase."
   variants:
     r1:
       realization_id: SL-1C-E-R1
@@ -542,7 +542,7 @@ reveals:
   storylet_id: SL-1C-F
   title: He Watches the Door
   guidance:
-    pressure_role: Show Brandon keeping watch while Kristin studies the processing line.
+    pressure_role: Show $theorist keeping watch while $player studies the processing line.
     window:
       earliest_turn: 0
       target_turn: 2
@@ -558,24 +558,24 @@ reveals:
   - 1C.2
   notes:
     available_when: "- The facility has been credibly confirmed.\n- The transfer window remains open."
-    participants: "- Kristin Schweitzer\n- Brandon Corfman"
-    dramatic_purpose: '- Show Brandon keeping watch while Kristin studies the processing line.'
-    possible_realizations: '- Kristin watches Brandon while the shaft view is open.'
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last"
+    dramatic_purpose: '- Show $theorist keeping watch while $player studies the processing line.'
+    possible_realizations: '- $player watches $theorist while the shaft view is open.'
     effects: '- Sets `theorist_watches_door`.'
-    completion: '- Kristin has noticed Brandon watching the door.'
-    abort: '- Kristin leaves scene 1C.'
-    protected_boundary: "- Does not reveal the protected system, Brandon's history, or the later phase."
+    completion: '- $player has noticed $theorist watching the door.'
+    abort: '- $player leaves scene 1C.'
+    protected_boundary: "- Does not reveal the protected system, $theorist's history, or the later phase."
   variants:
     r1:
       realization_id: SL-1C-F-R1
-      intent: Notice Brandon watching the door instead of the processing line.
+      intent: Notice $theorist watching the door instead of the processing line.
       commits:
         theorist_watches_door: true
       helps_exit: []
       from_outline:
       - 1C.2
       claim_id: k_sl_1c_f_r1
-      says: Brandon keeps his back to the processing line and watches the door.
+      says: $theorist keeps his back to the processing line and watches the door.
       entities:
       - player
       - theorist
@@ -594,8 +594,8 @@ reveals:
       when:
         facility_proof: true
         transfer_window_missed: false
-      text: Brandon says only, "Somebody has to watch the door."
-      earn_when: watches Brandon while the shaft view is open
+      text: $theorist says only, "Somebody has to watch the door."
+      earn_when: watches $theorist while the shaft view is open
 - id: sl_1c_g
   storylet_id: SL-1C-G
   title: The Same Statement
@@ -615,13 +615,13 @@ reveals:
   - 1C.1
   notes:
     available_when: '- The transfer window remains open.'
-    participants: "- Kristin Schweitzer\n- Overhead speaker\n- Air vents"
+    participants: "- $player.first $player.last\n- Overhead speaker\n- Air vents"
     dramatic_purpose: "- Connect the terminal's broadcast to the park's emergency statement."
-    possible_realizations: '- Kristin listens to the air vents, the speaker, or the sound from below.'
+    possible_realizations: '- $player listens to the air vents, the speaker, or the sound from below.'
     effects: '- Sets `line_broadcast_heard`.'
-    completion: "- Kristin has heard the park's emergency statement over the processing line."
-    abort: '- Kristin leaves scene 1C.'
-    protected_boundary: "- Does not reveal the protected system, Brandon's history, or the later phase."
+    completion: "- $player has heard the park's emergency statement over the processing line."
+    abort: '- $player leaves scene 1C.'
+    protected_boundary: "- Does not reveal the protected system, $theorist's history, or the later phase."
     pacing_window: "- earliest: `turn 0`\n- target: `turn 2`\n- latest: `turn 4`\n\n# Scene 2 — The Infiltration\n\n## Storylets for [Scene 2A — False Identities](plot.md#scene-2a--false-identities)"
   variants:
     r1:
@@ -712,7 +712,7 @@ exit:
   when_all:
   - facility_infiltration_needed
   needs: []
-  bridge: Kristin and Brandon withdraw from the terminal to prepare a way inside.
+  bridge: $player and $theorist withdraw from the terminal to prepare a way inside.
 order:
   knowledge:
   - k_sl_1c_a_r1
