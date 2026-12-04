@@ -1,6 +1,8 @@
-# Story text test (draft, 2026-12-03; nothing sent)
+# Story text test (owner approved 2026-12-03)
 
-Part of [the new game plan](../new-game-plan.md). Pass rules are frozen here before any request. Runs after the "Kristin" name change is merged.
+Part of [the new game plan](../new-game-plan.md). Pass rules are frozen here before any request. The "Kristin" name change is merged (#902).
+
+Frozen: all 40 first requests of round 1 in `step4-run/story-text/payloads.jsonl`, sha256 `5c35ccfce4b582e71f6c7021160ea9c4bba7d6c009ea6d5d5528e86400e75979`. Every line starts from the same saved second visit to Michelle's kitchen. Each version is capped at 37 requests and $0.043. The first line of version ABC is sent alone and read before the rest.
 
 ## The three changes
 
@@ -35,7 +37,7 @@ A version is out if, against the version with none of the changes:
 
 Counted on all 160 lines: contradictions; state wording ("locked to unlocked", "state"); "tries" or "attempts" where the change happens; invented things; valid lines.
 
-Writing quality is your call: one full sample round (40 story texts, shuffled, version names hidden), each marked good, passable or bad. Among versions still in, the one with the most good wins; a tie goes to fewer changes. All 160 story texts are saved word for word.
+Writing quality is your call: the first sample of every version and command (40 story texts, shuffled, version names hidden), each marked good, passable or bad. Among versions still in, the one with the most good wins; a tie goes to fewer changes. All 160 story texts are saved word for word.
 
 ## Round 2: the deadbolt's state line
 
@@ -46,3 +48,24 @@ Pass: at least 8 of 10 deadbolt lines where text and world both show the unlock,
 ## Cost
 
 Estimate: 275 requests, $0.30. Hard cap: 300 requests, $0.35. Step 4 has used 505 of 1,000 requests and $0.50 of $1.60, leaving about 195 requests afterwards for rerunning gate S; if that is too few I will ask before raising the limit.
+
+## Round 1 result (2026-12-03)
+
+244 requests, $0.217; 160 lines, no errors. Step 4 total 749 requests, $0.716 of 1,000 / $1.60. [Every reply and story text](step4-run/story-text/replies.md) with my marks; [blind sheet](step4-run/story-text/blind-sheet.md) for the owner (grade before reading the replies). The sheet has 32 texts, not 40: the workstation line is the same game-written text in every version.
+
+| Version | Valid first drafts (of 20) | Contradicts the world | Invented a note, inscription, message or call | "from locked to unlocked" or "state" wording | Out? |
+|---|---|---|---|---|---|
+| none | 16 | 1 | 2 | 0 | |
+| A | 17 | 2 | 1 | 1 | out (contradictions) |
+| B | 16 | 1 | 2 | 0 | |
+| C | 14 | 2 | 3 | 0 | out (contradictions) |
+| AB | 15 | 0 | 6 | 0 | |
+| AC | 18 | 1 | 3 | 1 | |
+| BC | 19 | 0 | 0 | 3 | |
+| ABC | 14 | 1 | 4 | 0 | |
+
+- Contradictions and invented clues are my reading of the model's words (story-authored passages left off). Contradictions all came from the deadbolt (4 lines per version), so one line decides A and C: weak evidence.
+- Nothing copied the kite example. The workstation never moved and no draft said it was lifted. The game replaces those drafts with its own line "Kristin tries to move the workstation, but it is fixed in place and does not budge."
+- Stock phrases repeat in many versions: "comes to rest in its new position", "serene lake", "a sense of trepidation".
+- B's "Never report a thing's state as a fact" did not stop state wording: BC had the most.
+- Round 2 needs about 75 requests; 56 remain under the 300-request cap for this test. **Owner to decide** after grading.

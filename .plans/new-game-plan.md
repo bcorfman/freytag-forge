@@ -72,6 +72,8 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
+**Step 4, 2026-12-03 (story text round 1):** run and recorded (244 requests, $0.217; 749 / $0.716 of 1,000 / $1.60). **Waiting for the owner's blind grades** ([result](new-game-plan/step4-story-text-prereg.md#round-1-result-2026-12-03)), then round 2 (deadbolt state line; needs about 19 requests over the test's 300 cap, owner's word).
+
 **Step 4, 2026-12-03 (names and story text):** the draft engine now names people by first name (free; Charles Jenkins still in full). The owner finds the story text reads like object-and-state reporting; [the story text test](new-game-plan/step4-story-text-prereg.md) (three prose changes in all combinations, then the deadbolt state line; cap 300 requests / $0.35) is drafted and **awaits the owner's yes**. Nothing sent.
 
 **Step 4, 2026-12-03 (very latest):** the wording check ran (28 requests, $0.024; 505 / $0.499 spent of 1,000 / $1.60) after fixing two repair-request crashes (#898). Chair 10 of 10. Deadbolt: 2 of 10 lines say "already unlocked" while the bolt is locked, caused by the review of an unearned reward claim; 1 fixed reply. Gate S not rerun: **owner to decide** the proposed rule ([result](new-game-plan/step4-prereg.md#wording-check-result-2026-12-03-the-deadbolt-fails-on-the-review-path-gate-s-not-rerun)). Then gate S from the start and M3 to M8 on the new text. Earlier winning state lines (only the other value listed; named thing: "If it changes"): [precedents](new-game-plan/state-line-precedents.md).
