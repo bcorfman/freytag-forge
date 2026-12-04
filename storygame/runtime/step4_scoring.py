@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from typing import Any
 
 from storygame.runtime.draft_record import PieceRecord
@@ -130,7 +130,13 @@ def _call_kind(call: Any) -> str:
     return str(call.get("kind") if isinstance(call, Mapping) else getattr(call, "kind", ""))
 
 
-def score_gate_line(command: dict, records: Sequence[PieceRecord], first_payload: Mapping[str, Any]) -> dict:
+def score_gate_line(
+    command: dict,
+    records: Sequence[PieceRecord],
+    first_payload: Mapping[str, Any],
+    *,
+    recognised: Collection[str] = frozenset(),
+) -> dict:
     """Score the last piece returned for one command without doing any I/O."""
     record = records[-1] if records else None
     parsed = _attempt(record) if record is not None else None
@@ -139,6 +145,7 @@ def score_gate_line(command: dict, records: Sequence[PieceRecord], first_payload
     raw_count = _draft_count(record) if record is not None else 0
     stop = record.stop if record is not None else None
     view_names = _view_names(first_payload)
+    recognised_names = {_key(name) for name in recognised}
     command_about = {_key(name) for name in _items(command.get("about")) if _key(name)}
     about = parsed.get("about", ()) if parsed is not None else ()
     relocates = parsed.get("relocates", ()) if parsed is not None else ()
@@ -163,7 +170,8 @@ def score_gate_line(command: dict, records: Sequence[PieceRecord], first_payload
             record is not None and 1 <= raw_count <= 2 and parsed is not None and stop != "piece_failure"
         ),
         "names_thing_in_view": bool(
-            parsed is not None and (_has_name(about, view_names) or _has_name(about, command_about))
+            parsed is not None
+            and (_has_name(about, view_names) or _has_name(about, command_about) or _has_name(about, recognised_names))
         ),
         "relocates_named": (
             None

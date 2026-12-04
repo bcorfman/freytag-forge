@@ -72,3 +72,23 @@ def test_named_in_matches_whole_names():
     assert world.named_in("the token's edge", {"coin"}) == {"coin"}
     assert world.named_in("the hidden thing", {"missing", "coin"}) == frozenset()
     assert world.named_in("the brass token", {"coin"}, replaced_names={"coin": ("brass token",)}) == {"coin"}
+
+
+def test_named_in_ignores_shorter_names_inside_other_entity_names():
+    schema = WorldSchema.from_data(
+        {
+            "entities": [
+                {"id": "park", "name": "park", "kind": "area"},
+                {"id": "bench", "name": "park bench", "kind": "thing"},
+                {"id": "gate", "name": "gate", "kind": "thing"},
+                {"id": "keypad", "name": "gate keypad", "kind": "thing"},
+                {"id": "michelle", "name": "Michelle", "kind": "character"},
+                {"id": "tablet", "name": "Michelle's tablet", "kind": "thing"},
+            ]
+        }
+    )
+    world = World(schema, MemoryBackend())
+    assert world.seed().ok
+    assert world.named_in("park bench", {"park", "bench"}) == {"bench"}
+    assert world.named_in("gate keypad and gate", {"gate", "keypad"}) == {"gate", "keypad"}
+    assert world.named_in("Michelle's tablet", {"michelle", "tablet"}) == {"michelle", "tablet"}

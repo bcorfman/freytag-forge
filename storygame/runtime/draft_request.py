@@ -390,7 +390,7 @@ def _request_scope(state: RuntimeState, world, places: dict, place_ids: frozense
     scene_ids = frozenset(entry.entity_id for entry in world.scene_view(protagonist_id))
     shown = scene_ids | {here_id, *reachable_ids, *place_ids}
     scoped_aliases = {}
-    for entity in (*state.package.world.items, *state.package.world.groups):
+    for entity in (*state.package.world.locations, *state.package.world.items, *state.package.world.groups):
         if entity.id in shown and entity.scoped_aliases:
             scoped_aliases[entity.id] = entity.scoped_aliases
     protagonist_label = protagonist_name(state.package)

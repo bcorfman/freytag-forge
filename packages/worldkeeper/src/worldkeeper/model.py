@@ -657,7 +657,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         extra_names = {} if extra_names is None else extra_names
         replaced_names = {} if replaced_names is None else replaced_names
         normalized_text = re.sub(r"\s+", " ", str(text).replace("’", "'")).casefold()
-        result = set()
+        occurrences = []
         for entity_id in ids:
             if not self.exists(entity_id):
                 continue
@@ -668,10 +668,20 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
                 if not normalized_name:
                     continue
                 pattern = rf"(?<![\w]){re.escape(normalized_name)}(?:'s)?(?![\w'])"
-                if re.search(pattern, normalized_text):
-                    result.add(entity_id)
-                    break
-        return frozenset(result)
+                for match in re.finditer(pattern, normalized_text):
+                    occurrences.append((entity_id, match.start(), match.end(), match.start() + len(normalized_name)))
+        return frozenset(
+            entity_id
+            for entity_id, start, end, name_end in occurrences
+            if not any(
+                other_id != entity_id
+                and other_start <= start
+                and end <= other_end
+                and (other_start < start or end < other_end)
+                and not (other_start == start and normalized_text[name_end : name_end + 2] == "'s")
+                for other_id, other_start, other_end, _other_name_end in occurrences
+            )
+        )
 
     def with_contents(self, ids, among) -> frozenset[str]:
         """Return IDs and members of ``among`` nested inside any of them."""

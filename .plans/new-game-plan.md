@@ -24,7 +24,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 1. Freeze the contract; 1b. First code | done |
 | 2. Mechanical bridge | built |
 | 3. Persistent creativity | built 2026-12-01, all with fake replies ([record](new-game-plan/step3-order-and-specs.md#build-record)); the new instruction lines are untested on a model |
-| 4. Connect a real model and bounded review | in progress: the scene test is stopped at continuity 1B ([resume here](#resume-here)); 871 requests and $0.818 of the owner's ceiling of 1,400 / $1.60 ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
+| 4. Connect a real model and bounded review | in progress: the scene test is stopped at continuity 1C ([resume here](#resume-here)); 877 requests and $0.824 of the owner's ceiling of 1,400 / $1.60 ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
 | 5. Evaluate once | not started. First: [open items before step 5](#before-step-5) |
 | Moving players over | not started; needs a separate approval. First: [open items before players move over](#before-players-move-over) |
 
@@ -51,6 +51,8 @@ Each needs an approved paid run.
 
 Step 5's journeys include a deliberate detour, so settle these first.
 
+- **Fix how the written handoff reads.** It replaces the model's reply and reads badly as three separate sentences (owner, 2026-12-04; seen in all six lighthouse lines: "Ada finds the brass key and keeps it safe. Ada carries the lantern into the lamp room. Ada reaches the lamp room."). It is today's handoff rule, and the main story has such passages too.
+
 - **Bring back a past player choice**, such as harm the player chose to continue with, as the remembered detail ([fun.md §6](outcome-prototype/fun.md#6-remembering-made-visible)). Deferred by the owner 2026-12-02: it needs a history log that does not exist.
 
 ### Before players move over
@@ -71,14 +73,14 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: waiting for the owner on two questions.** The scene test (gate S) stopped at continuity 1B, first visit: 4 of 6 lines name a thing in view, 5 needed ([result](new-game-plan/step4-prereg.md#gate-s-from-the-start-after-the-fixed-thing-change-2026-12-04-stopped-at-continuity-1b), [every reply and story text](new-game-plan/step4-run/gate-s-door/replies.md)). Lighthouse 1A and both continuity 1A visits passed. Cause: the place is "Los Angeles park" and the game does not recognise "park".
+**2026-12-04, now: waiting for the owner on two things.** The scene test (gate S) passed through the park scene and stopped at continuity 1C, first visit: both replies moved "laptop", the test expects "Kristin's laptop", and the game knew they are the same ([result](new-game-plan/step4-prereg.md#resume-result-2026-12-04-stopped-at-continuity-1c-first-visit), [every reply](new-game-plan/step4-run/gate-s-door/replies-1c.md)).
 
-1. **Build the park fix and resume?** (a) "park" becomes another name for the park; (b) a name inside a longer name ("park bench") no longer counts as naming the park; (c) the scorer counts any recognised thing in view or the current place. (c) changes a pass rule after seeing the result. Tried free on a throwaway copy: (a) and (b) leave all four frozen first-request files unchanged; with (c) the park scene rescores 6 of 6 and no other saved line changes. Keep the old lines under a `-before-` name.
-2. **Look later at the written handoff replacing the model's words?** All 6 lighthouse lines showed only the written passage. It is today's handoff rule, and the main story has such passages too.
+1. **Compare every name in the scene test by what the game recognises (moves and the unsafe-move check too), rescore free and resume?** It changes a pass rule after seeing the result; across all 30 saved lines only these two change. The narrow form is moves only.
+2. **Merge [pull request 928](https://github.com/bcorfman/freytag-forge/pull/928)** (the park fix; tests pass). Claude's merge was blocked by a permission check.
 
-**Then:** gate S from continuity 1C (72 lines, about 72 to 108 requests, $0.07 to $0.10); M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
+**Then:** the rest of gate S (66 lines, about 66 to 99 requests, $0.07 to $0.10); M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
-**Spent:** Step 4 871 requests, $0.818 of 1,400 / $1.60.
+**Spent:** Step 4 877 requests, $0.824 of 1,400 / $1.60.
 
 **Done 2026-12-04:** version C is in the draft prompt; the back door starts open and forced and the deadbolt has no state ([record](new-game-plan/step4-prereg.md#the-back-door-starts-open-owner-2026-12-04)); the model now writes a failed try at moving a fixed thing, and closing the broken door is not a move ([record](new-game-plan/step4-prereg.md#fixed-things-the-model-writes-the-failure-owner-yes-2026-12-04)); story names and items are defined once and used as variables. After a story rename the remaining hand edits are two lines in `deployment/knowledge-timeline-script.json`, the schema digest in `test_package_view_scope`, and bench judge prompts and one-off scripts.
 
