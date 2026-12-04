@@ -9,6 +9,7 @@ from storygame.runtime.capture import WorldCapture, build_capture_provider
 from storygame.runtime.observation import ObservationRequest
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
@@ -71,7 +72,7 @@ def test_passenger_seat_with_laptop_has_required_mention_without_empty_constrain
     user = _capture_prompt(PASSENGER_SEAT, PASSENGER_SEAT)
 
     assert EMPTY_LINE not in user
-    assert "- Show these in your reply: Kristin's laptop." in user
+    assert sw("- Show these in your reply: $player.first's laptop.") in user
 
 
 @pytest.mark.parametrize("focus", ("truck_driver_seat", "player_truck"))

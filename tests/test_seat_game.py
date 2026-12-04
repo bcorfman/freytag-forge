@@ -7,6 +7,7 @@ from storygame.runtime.seating import board_vehicle
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(PACKAGE_ROOT)
@@ -67,7 +68,7 @@ def test_seat_game_narrated_move_onto_a_taken_seat_lands():
         held_by=True,
     )
 
-    _facts, issues = provider.apply_item_facts({"Kristin": {"place": "driver's seat"}})
+    _facts, issues = provider.apply_item_facts({sw("$player.first"): {"place": "driver's seat"}})
 
     assert world.parent("player") == "truck_passenger_seat"
     assert any("taken" in issue and "driver's seat" in issue for issue in issues)
@@ -83,7 +84,7 @@ def test_seat_game_draft_refuses_a_taken_seat():
 
     result = apply_changes(
         state,
-        (Change("move", "Michelle", "Michelle", "park bench", False, None, "right"),),
+        (Change("move", sw("$friend.first"), sw("$friend.first"), "park bench", False, None, "right"),),
     )
 
     assert result.refusals == ({"step": 7, "code": "seat_taken", "fields": ["changes.0"]},)

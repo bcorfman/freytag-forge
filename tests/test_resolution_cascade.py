@@ -11,6 +11,7 @@ from storygame.story_package import load_story_package
 from storygame.story_package.obligations import required_storylet_ids
 from storygame.story_source.diagnostics import SourceError
 from tests.story_source.helpers import DELETE, compiled_story_copy, patch_source
+from tests.story_words import sw
 
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(PACKAGE_ROOT)
@@ -90,7 +91,7 @@ def _reveal(engine: RuntimeEngine, knowledge_id: str, command: str) -> None:
 def _finish_a_through_c() -> RuntimeEngine:
     engine = RuntimeEngine(_state_3c(), _Provider("k_sl_3c_a_r1"))
     _reveal(engine, "k_sl_3c_a_r1", "Send the evidence package.")
-    _reveal(engine, "k_sl_3c_b_r1", "Take the Portable data case from Rebecca.")
+    _reveal(engine, "k_sl_3c_b_r1", sw("Take the Portable $evidence_backup.noun from $executive.first."))
     _reveal(engine, "k_sl_3c_c_r1", "Restore the drainage pumps.")
     _reveal(engine, "k_sl_3c_c_r2", "Open the surface gates.")
     return engine
@@ -128,7 +129,7 @@ def test_portable_archive_starts_with_rebecca() -> None:
     placement = scene.metadata.item_placements["evidence_backup"]
 
     assert placement.parent == "executive"
-    assert "Rebecca" in placement.text
+    assert sw("$executive.first") in placement.text
     assert "evidence_backup" in scene.metadata.item_ids
     assert "evidence_backup_secured" in PACKAGE.world.fact_effects
 

@@ -19,16 +19,17 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 LOCATIONS = {location.id: location for location in PACKAGE.world.locations}
 
 EXPECTED_PLACE_FORMS_BY_SCENE = {
     "1A": (
-        "Michelle's house",
-        "Michelle's home",
+        sw("$friend.first's house"),
+        sw("$friend.first's home"),
         "the house",
-        "Michelle's kitchen",
+        sw("$friend.first's kitchen"),
         "kitchen",
         "the kitchen",
         "outside the house",
@@ -48,7 +49,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
     "1C": ("freight terminal", "abandoned freight terminal", "loading docks", "processing line"),
     "2A": (
         "Facility perimeter",
-        "Brandon's hideout",
+        sw("$theorist.first's hideout"),
         "hideout",
         "communications center",
         "infrastructure corridors",
@@ -58,7 +59,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
     "2B": (
         "records archive",
         "restricted records archive",
-        "JANUS archive",
+        sw("$secret_system archive"),
         "infrastructure corridors",
         "restricted infrastructure corridors",
         "infrastructure corridor",
@@ -121,8 +122,8 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "photo": "friend_photograph",
         "truck": "player_truck",
         "token": "route_clue",
-        "Michelle's photograph": "friend_photograph",
-        "Michelle's photo": "friend_photograph",
+        sw("$friend.first's photograph"): "friend_photograph",
+        sw("$friend.first's photo"): "friend_photograph",
     },
     "1C": {
         "armrest": "truck_center_console",
@@ -175,8 +176,8 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "guards": "corridor_guards",
         "guard": "corridor_guards",
         "copied files": "copied_secret_system_files",
-        "JANUS files": "copied_secret_system_files",
-        "JANUS evidence": "copied_secret_system_files",
+        sw("$secret_system files"): "copied_secret_system_files",
+        sw("$secret_system evidence"): "copied_secret_system_files",
         "uplink": "broadcast_uplink",
         "camera": "corridor_camera",
         "status light": "monitor_light",
@@ -188,8 +189,8 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
     },
     "3A": {
         "copied files": "copied_secret_system_files",
-        "JANUS files": "copied_secret_system_files",
-        "JANUS evidence": "copied_secret_system_files",
+        sw("$secret_system files"): "copied_secret_system_files",
+        sw("$secret_system evidence"): "copied_secret_system_files",
         "tags": "wrist_tags",
         "tag": "wrist_tags",
         "wrist tag": "wrist_tags",
@@ -202,13 +203,13 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
     },
     "3B": {
         "copied files": "copied_secret_system_files",
-        "JANUS files": "copied_secret_system_files",
-        "JANUS evidence": "copied_secret_system_files",
+        sw("$secret_system files"): "copied_secret_system_files",
+        sw("$secret_system evidence"): "copied_secret_system_files",
     },
     "3C": {
         "copied files": "copied_secret_system_files",
-        "JANUS files": "copied_secret_system_files",
-        "JANUS evidence": "copied_secret_system_files",
+        sw("$secret_system files"): "copied_secret_system_files",
+        sw("$secret_system evidence"): "copied_secret_system_files",
         "prisoners": "captives",
         "prisoner": "captives",
         "captives": "captives",
@@ -327,7 +328,7 @@ def test_declared_place_forms_are_nameable_in_their_scene(scene_id: str) -> None
         "infrastructure corridors",
         "restricted infrastructure corridors",
         "infrastructure corridor",
-        "JANUS archive",
+        sw("$secret_system archive"),
         "maintenance route",
         "maintenance routes",
         "maintenance tunnel",
@@ -346,7 +347,9 @@ def test_declared_place_forms_are_nameable_in_their_scene(scene_id: str) -> None
 
 
 def test_3c_captives_are_out_of_scope_where_the_story_places_them() -> None:
-    """The captives wait in maintenance_network (under the command levels), not in the 3C scene or with Kristin."""
+    sw(
+        """The captives wait in maintenance_network (under the command levels), not in the 3C scene or with $player.first."""  # noqa: E501
+    )
 
     result = resolve_references(_scene_state("3C"), "Inspect the captives.")
     assert result.question is None
@@ -413,7 +416,7 @@ def test_3a_medical_record_reveal_places_the_entity_and_accepts_its_name(
     result = _engine(
         monkeypatch,
         state,
-        text="Michelle shows Kristin experiment records.",
+        text=sw("$friend.first shows $player.first experiment records."),
         selected=("k_sl_3a_b_r1",),
         grounding=("k_sl_3a_b_r1",),
     ).turn("Read the medical records.")

@@ -6,13 +6,14 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import authored_handoff, scene_engine
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 
 
 PACKAGE = load_story_package(ROOT)
 NEW_THINGS = {
-    "author_record": "build record",
+    "author_record": sw("$author_record.noun"),
     "transfer_queue": "transfer queue",
 }
 
@@ -94,11 +95,11 @@ def test_the_new_reveals_are_quiet_short_and_exact():
             {("audit_window_missed", False), ("player_file_read", True)},
             (
                 ["read", "look at", "check", "examine", "inspect", "study", "open", "pull up"],
-                ["build record", "access section", "badge readers", "readers", "badge checks"],
+                [sw("$author_record.noun"), "access section", "badge readers", "readers", "badge checks"],
             ),
             ["author_record"],
             ("player", "theorist", "author_record", "archive_terminals"),
-            ("badge readers", "three", "brandon"),
+            ("badge readers", "three", sw("$theorist.first").casefold()),
         ),
         "k_sl_2b_f_r1": (
             "SL-2B-F",
@@ -151,10 +152,10 @@ def test_the_transfer_queue_and_the_build_record_are_reachable_when_earned():
     handoff = _handoff(engine, state, "Read the transfer queue.")
     assert handoff is None or handoff.candidate.id != "k_sl_2b_f_r1"
     state, engine = _engine(true_facts=("player_file_read",))
-    handoff = _handoff(engine, state, "Read the access section of the build record.")
+    handoff = _handoff(engine, state, sw("Read the access section of the $author_record.noun."))
     assert handoff is not None and handoff.candidate.id == "k_sl_2b_e_r1"
     state, engine = _engine()
-    handoff = _handoff(engine, state, "Read the access section of the build record.")
+    handoff = _handoff(engine, state, sw("Read the access section of the $author_record.noun."))
     assert handoff is None or handoff.candidate.id != "k_sl_2b_e_r1"
 
 

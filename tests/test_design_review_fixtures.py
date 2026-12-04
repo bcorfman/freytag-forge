@@ -19,6 +19,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -81,14 +82,14 @@ def test_ordinary_name_accepted() -> None:
     """Finding 1: name guards must allow ordinary public scene names."""
 
     state = _scene_state("1A")
-    ordinary = "The drawer remains in Michelle's workstation."
+    ordinary = sw("The drawer remains in $friend.first's workstation.")
 
     # The drawer is a public item declared in scene 1A's item placements.
     result = RuntimeEngine(state, _narration(ordinary)).turn("Search the drawer.")
     assert ordinary in result.narration
 
     # Rebecca is not yet nameable in 1A, so the paired protected case is rejected.
-    assert _rejected_code(state, "Rebecca is in the room.") == "narration_known_term_leak"
+    assert _rejected_code(state, sw("$executive.first is in the room.")) == "narration_known_term_leak"
 
     other_state = _scene_state("1B")
     # The park is the public location declared by scene 1B's metadata.
@@ -117,7 +118,7 @@ def test_ordinary_name_accepted() -> None:
         pytest.param(
             "1A",
             "k_sl_2c_d_r3",
-            "Rebecca is in the room.",
+            sw("$executive.first is in the room."),
             "narration_known_term_leak",
             id="unnameable-entity",
         ),
@@ -128,7 +129,7 @@ def test_premature_secret_rejected(scene_id: str, knowledge_id: str, text: str, 
 
     state = _scene_state(scene_id)
     _assert_not_earned(state, knowledge_id)
-    if "Rebecca" in text:
+    if sw("$executive.first") in text:
         scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == scene_id)
         assert "executive" not in {
             scene.metadata.location_id,
@@ -183,7 +184,7 @@ def test_missed_pointer() -> None:
         }
     )
     state.package = package
-    engine = RuntimeEngine(state, _narration("The drawer remains in Michelle's workstation."))
+    engine = RuntimeEngine(state, _narration(sw("The drawer remains in $friend.first's workstation.")))
     engine.turn("Search the drawer.")
     for _ in range(13):
         engine.turn("Inspect the workstation.")

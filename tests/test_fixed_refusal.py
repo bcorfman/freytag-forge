@@ -15,6 +15,7 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -64,8 +65,8 @@ def _real_scene_1a(monkeypatch: pytest.MonkeyPatch):
         ("driver's seat", "the driver's seat"),
         ("workstation", "the workstation"),
         ("back door", "the back door"),
-        ("Michelle's phone", "Michelle's phone"),
-        ("Kristin's truck", "Kristin's truck"),
+        (sw("$friend.first's phone"), sw("$friend.first's phone")),
+        (sw("$player.first's truck"), sw("$player.first's truck")),
     ],
 )
 def test_fixed_article_name(name, expected):
@@ -74,7 +75,7 @@ def test_fixed_article_name(name, expected):
 
 def test_fixed_move_is_refused_without_changing_world():
     state, world, result = _refusal(True)
-    assert result.steps == ("Kristin tried to move the workstation. It is fixed in place and did not move.",)
+    assert result.steps == (sw("$player.first tried to move the workstation. It is fixed in place and did not move."),)
     assert result.refused == ("workstation",)
     assert world.parent("friend_workstation") == "kitchen"
 
@@ -128,7 +129,7 @@ def test_capture_fixed_refusal_skips_other_prerequisites():
         return {key: {"noul": 0.8}}
 
     record = WorldCapture(provider, ask, fixed_refusal=True).before_turn("Carry the workstation to the truck.")
-    step = "Kristin tried to move the workstation. It is fixed in place and did not move."
+    step = sw("$player.first tried to move the workstation. It is fixed in place and did not move.")
     assert record["steps"][0] == step
     assert provider.prior_steps[0] == step
     assert requested == ["relocates_thing"]
@@ -163,19 +164,19 @@ def test_real_scene_1a_same_area_is_the_legacy_fixed_scope(monkeypatch: pytest.M
         (
             "Carry the workstation to the truck.",
             "workstation",
-            ("Kristin tried to move the workstation. It is fixed in place and did not move.",),
+            (sw("$player.first tried to move the workstation. It is fixed in place and did not move."),),
         ),
         (
             "Detach the driver's seat from the truck.",
             "driver's seat",
-            ("Kristin tried to move the driver's seat. It is fixed in place and did not move.",),
+            (sw("$player.first tried to move the driver's seat. It is fixed in place and did not move."),),
         ),
         (
             "Extract the drawer from the workstation.",
             "drawer",
             (
-                "Kristin tried to move the drawer. It is fixed in place and did not move.",
-                "Kristin tried to move the workstation. It is fixed in place and did not move.",
+                sw("$player.first tried to move the drawer. It is fixed in place and did not move."),
+                sw("$player.first tried to move the workstation. It is fixed in place and did not move."),
             ),
         ),
     ],
@@ -206,13 +207,13 @@ def test_capture_real_scene_1a_fixed_refusal_precedes_other_questions(monkeypatc
         capture = WorldCapture(provider, ask, fixed_refusal=True)
         record = capture.before_turn("Carry the workstation to the truck.")
 
-    step = "Kristin tried to move the workstation. It is fixed in place and did not move."
+    step = sw("$player.first tried to move the workstation. It is fixed in place and did not move.")
     assert record["steps"][0] == step
     assert provider.prior_steps[:1] == (step,)
     assert provider.observation_request is None
     prompt = provider.assemble_turn_prompt("Carry the workstation to the truck.")
     rendered = prompt.get("user") or provider._section_user_prompt(prompt["context"])
-    assert "Just before this: Kristin tried to move the workstation." in rendered
+    assert sw("Just before this: $player.first tried to move the workstation.") in rendered
     assert any(key.split(":", 1)[0] == "relocates_thing" for key in requested)
     assert record["fixed_refusal_steps"] == [step]
     assert record["taking_steps"] == []
@@ -261,7 +262,9 @@ def test_engine_refusal_makes_no_provider_call(monkeypatch: pytest.MonkeyPatch):
     result = engine.turn("Carry the workstation to the truck.")
 
     assert calls == []
-    assert result.narration == "Kristin tries to move the workstation, but it is fixed in place and does not budge."
+    assert result.narration == sw(
+        "$player.first tries to move the workstation, but it is fixed in place and does not budge."
+    )
     assert result.game_break is None
     assert result.story_complete is False
 
@@ -309,7 +312,7 @@ def test_engine_refusal_off_by_default(monkeypatch: pytest.MonkeyPatch):
     engine.turn("Carry the workstation to the truck.")
 
     assert calls == ["Carry the workstation to the truck."]
-    assert engine.capture.last_before["steps"][0].startswith("Kristin tried to move the workstation.")
+    assert engine.capture.last_before["steps"][0].startswith(sw("$player.first tried to move the workstation."))
 
 
 def test_mixed_refusal_appends_clarification(monkeypatch: pytest.MonkeyPatch):
@@ -335,7 +338,9 @@ def test_simple_refusal_has_no_clarification(monkeypatch: pytest.MonkeyPatch):
     result = engine.turn("Carry the workstation to the truck.")
 
     assert calls == []
-    assert result.narration == "Kristin tries to move the workstation, but it is fixed in place and does not budge."
+    assert result.narration == sw(
+        "$player.first tries to move the workstation, but it is fixed in place and does not budge."
+    )
 
 
 def test_unanswered_other_action_appends_clarification(monkeypatch: pytest.MonkeyPatch):

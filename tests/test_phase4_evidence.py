@@ -12,6 +12,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import create_demo_app
 from tests._rejection_codes import KNOWN_REJECTION_CODES
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 ARTIFACT = Path("artifacts/phase4-knowledge-evidence.json")
@@ -108,7 +109,9 @@ def test_phase4_knowledge_evidence(tmp_path, monkeypatch) -> None:
             tmp_path,
             "invented_future_dependency_clue",
             "Inspect the evidence shelf.",
-            _EvidenceProvider([], [], "The hidden memory card proves the Regional facility is already open."),
+            _EvidenceProvider(
+                [], [], sw("The hidden $key_evidence.noun proves the Regional facility is already open.")
+            ),
         ),
         _run_case(
             tmp_path,
@@ -130,8 +133,9 @@ def test_phase4_knowledge_evidence(tmp_path, monkeypatch) -> None:
                 ["k_sl_1a_b_r2"],
                 ["k_sl_1a_b_r2"],
                 (
-                    "Kristin secures Michelle's memory card under the KMS drawer and plays its damaged recording: "
-                    "do not trust emergency broadcasts."
+                    sw(
+                        "$player.first secures $friend.first's $key_evidence.noun under the KMS drawer and plays its damaged recording: do not trust emergency broadcasts."  # noqa: E501
+                    )
                 ),
             ),
         ),

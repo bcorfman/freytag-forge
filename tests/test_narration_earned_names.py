@@ -14,6 +14,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -64,7 +65,10 @@ def _narrate(state: RuntimeState, text: str, grounding: tuple[str, ...] = ()) ->
 
 def test_bare_later_scene_rejects_unearned_names() -> None:
     with pytest.raises(ProposalValidationError):
-        _narrate(_bare_3b(), "Michelle and Brandon watch the JANUS selection records as alarms sound.")
+        _narrate(
+            _bare_3b(),
+            sw("$friend.first and $theorist.first watch the $secret_system selection records as alarms sound."),
+        )
 
 
 def test_earned_phase_two_statement_lets_narration_say_phase_two() -> None:

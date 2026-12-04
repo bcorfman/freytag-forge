@@ -8,11 +8,12 @@ import bench.core as core
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 COMMAND = "Search the kitchen for signs of a struggle."
-ABSENT_SENTENCE = (
-    "If the player asks for something the SCENE does not give, Kristin looks around and finds nothing like it."
+ABSENT_SENTENCE = sw(
+    "If the player asks for something the SCENE does not give, $player.first looks around and finds nothing like it."
 )
 NAME_SENTENCE = "Do not use the player's name for that thing in your reply."
 ANCHOR = "Use only what the SCENE section tells you."

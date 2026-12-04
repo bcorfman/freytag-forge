@@ -6,6 +6,7 @@ from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
@@ -54,8 +55,8 @@ def test_flag_on_marks_openings_but_not_drawer_or_plain_thing() -> None:
     house = _provider("1A", opening_things_fact=True)
     house_things = _narrator_things(house, ["back door", "drawer"])
 
-    assert "- back door. Place: Michelle's kitchen. " + OPENING_FACT in house_things
-    assert "- drawer. Place: in Michelle's workstation. " + OPENING_FACT not in house_things
+    assert sw("- back door. Place: $friend.first's kitchen. ") + OPENING_FACT in house_things
+    assert sw("- drawer. Place: in $friend.first's workstation. ") + OPENING_FACT not in house_things
 
 
 def test_flag_on_does_not_change_matcher_or_item_facts_things() -> None:

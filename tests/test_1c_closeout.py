@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.knowledge import RevealCandidate
+from tests.story_words import sw
 from tests.test_richer_1c import PACKAGE, _engine, _entries, _handoff, _routes
 
 
@@ -39,14 +40,14 @@ def test_the_optional_1c_reveals_last_until_the_transfer_window_closes():
 
 
 def test_a_more_specific_match_wins_and_equal_matches_still_tie():
-    command = "Watch the processing line for Michelle."
+    command = sw("Watch the processing line for $friend.first.")
     less_specific = _candidate(
         "X",
         (("watch",), ("processing line",)),
     )
     more_specific = _candidate(
         "Y",
-        (("watch",), ("processing line",), ("Michelle",)),
+        (("watch",), ("processing line",), (sw("$friend.first"),)),
     )
     assert uniquely_matched_authored_handoff(command, (less_specific, more_specific)).candidate.id == "Y"
 
@@ -56,7 +57,7 @@ def test_a_more_specific_match_wins_and_equal_matches_still_tie():
 
     repeatable = _candidate(
         "repeatable",
-        (("watch",), ("processing line",), ("Michelle",)),
+        (("watch",), ("processing line",), (sw("$friend.first"),)),
         repeatable=True,
     )
     non_repeatable = _candidate("non-repeatable", (("watch",), ("processing line",)))
@@ -77,7 +78,7 @@ def test_the_michelle_command_reaches_the_michelle_glimpse():
 
     state, engine = _engine(true_facts=("facility_proof",))
     assert "transfer_window_missed" not in {fact.predicate for fact in state.facts.asserted}
-    handoff = _handoff(engine, state, "Watch the processing line for Michelle.")
+    handoff = _handoff(engine, state, sw("Watch the processing line for $friend.first."))
     assert handoff is not None and handoff.candidate.id == "k_sl_1c_b_r2"
 
     state, engine = _engine(true_facts=("facility_proof",))

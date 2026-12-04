@@ -10,6 +10,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import unconveyed_terms
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw, sw_frozen_data
 
 LIVE_PACKAGE = Path("data/stories/continuity-initiative")
 FROZEN_PACKAGE = Path("bench/frozen/continuity-pre-richer-2c")
@@ -40,13 +41,13 @@ def test_what_the_new_things_show_lives_in_their_placement_text() -> None:
     placements = _scene(PACKAGE).metadata.item_placements
     light = placements["monitor_light"].text.casefold()
     assert "amber" in light and "one outbound channel" in light
-    assert "brandon" in placements["corridor_camera"].text.casefold()
+    assert sw("$theorist.first").casefold() in placements["corridor_camera"].text.casefold()
     assert placements["cart_tags"].text
 
 
 def test_the_new_things_add_nothing_to_the_scene_details() -> None:
-    live = [list(beat.details) for beat in _scene(PACKAGE).beats.values()]
-    frozen = [list(beat.details) for beat in _scene(FROZEN).beats.values()]
+    live = sw_frozen_data([list(beat.details) for beat in _scene(PACKAGE).beats.values()])
+    frozen = sw_frozen_data([list(beat.details) for beat in _scene(FROZEN).beats.values()])
     assert live == frozen
 
 
@@ -87,7 +88,7 @@ def test_the_matching_prompt_lists_the_corridor_guards() -> None:
         seed_from_package=True,
         held_by=True,
     )
-    provider.prepare_turn("Tell Rebecca nothing.")
-    provider.assemble_turn_prompt("Tell Rebecca nothing.")
+    provider.prepare_turn(sw("Tell $executive.first nothing."))
+    provider.assemble_turn_prompt(sw("Tell $executive.first nothing."))
     things = provider.last_prompt["user"].split("THINGS:")[1].split("NEW NAMES:")[0]
     assert "corridor guards" in things

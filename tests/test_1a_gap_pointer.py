@@ -16,6 +16,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 CARD_REVEAL = "k_sl_1a_b_r0"
@@ -81,7 +82,7 @@ def _has_fact(state: RuntimeState, fact_id: str) -> bool:
     [
         ("Pull open the drawer.", F_R1),
         ("Pull the workstation drawer.", F_R1),
-        ("Pull Michelle's workstation drawer.", F_R1),
+        (sw("Pull $friend.first's workstation drawer."), F_R1),
         ("Open my drawer.", F_R1),
         ("Pull open the carved drawer with my fingers.", F_R1),
         ("Pull open the high-riding drawer.", F_R1),
@@ -106,7 +107,7 @@ def test_drawer_gap_reveals_match_only_their_authored_actions(command: str, expe
     "command",
     [
         "Search the kitchen.",
-        "Inspect Michelle's workstation.",
+        sw("Inspect $friend.first's workstation."),
         "Read the receipt.",
     ],
 )
@@ -173,7 +174,7 @@ def test_drawer_gap_realizations_have_exact_deliveries_and_fact_metadata() -> No
 
     assert r1.delivery_text == R1_DELIVERY
     assert r1.repeatable is False
-    assert r2.statement == "Kristin looks over the drawer."
+    assert r2.statement == sw("$player.first looks over the drawer.")
     assert r2.delivery_text == R2_DELIVERY
     assert r2.repeatable is True
     assert r1.entity_ids == r2.entity_ids == ("player", "friend_drawer")

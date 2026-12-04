@@ -6,6 +6,7 @@ from storygame.runtime.item_facts import _FIXED_MARKERS, ItemFactsProvider, fixe
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 MARKER = _FIXED_MARKERS["carry_away"]
@@ -56,13 +57,13 @@ def test_fixed_marker_variants_are_distinct():
 
 
 def test_fixed_thing_not_in_rendered_things_gets_no_marker():
-    provider = _provider(mark_fixed=True, selected_name="Kristin's laptop")
+    provider = _provider(mark_fixed=True, selected_name=sw("$player.first's laptop"))
     block = provider._things_block(narration=True)
     assert "- workstation." not in block
     assert MARKER not in block
 
 
-@pytest.mark.parametrize("name", ["Kristin's laptop"])
+@pytest.mark.parametrize("name", [sw("$player.first's laptop")])
 def test_non_fixed_referred_thing_gets_no_marker(name):
     assert MARKER not in _provider(mark_fixed=True, selected_name=name)._things_block(narration=True)
 

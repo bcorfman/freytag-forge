@@ -11,6 +11,7 @@ import pytest
 from storygame.story_cli import main
 from storygame.story_cmds.cmd_set import _find_record
 from storygame.story_source.yamlio import dumps_document, load_document
+from tests.story_words import sw
 
 SOURCE = Path(__file__).resolve().parents[2] / "data/stories/continuity-initiative/source"
 
@@ -28,7 +29,7 @@ def copy_source(tmp_path: Path) -> Path:
         ("fact:friend_abduction_suspicion.purpose", "Edited purpose", "scenes/1A.yaml"),
         (
             "delivery:federal_program_known.must_convey[0]",
-            "[Michelle's memory card]",
+            sw("[$friend.first's $key_evidence.noun]"),
             "scenes/1A.match.yaml",
         ),
         ("claim:k_sl_1a_a_r1.aliases[0]", "edited alias", "scenes/1A.match.yaml"),
@@ -60,10 +61,14 @@ def test_set_resolves_match_delivery_special_case_and_inherited_claim_field(tmp_
     match_path.write_text(dumps_document(match), encoding="utf-8")
     monkeypatch.chdir(root)
 
-    assert main(["set", "delivery:federal_program_known.must_convey[0]", "[Michelle's memory card]"]) == 0
+    assert (
+        main(["set", "delivery:federal_program_known.must_convey[0]", sw("[$friend.first's $key_evidence.noun]")]) == 0
+    )
     assert main(["set", "claim:k_sl_1a_a_r1.aliases[0]", "edited shared alias"]) == 0
     updated = load_document(match_path)
-    assert updated["deliveries"]["federal_program_known"]["must_convey"][0] == ["Michelle's memory card"]
+    assert updated["deliveries"]["federal_program_known"]["must_convey"][0] == [
+        sw("$friend.first's $key_evidence.noun")
+    ]
     assert updated["shared"]["common"]["aliases"] == ["edited shared alias"]
 
 
@@ -95,7 +100,11 @@ def test_set_reports_argument_and_lookup_refusals(tmp_path, monkeypatch, capsys,
 @pytest.mark.parametrize(
     ("option", "item", "message"),
     [
-        ("--add", "michelle abduction suspicion", "value already present at claim:k_sl_1a_a_r1.aliases"),
+        (
+            "--add",
+            sw("$friend.first abduction suspicion").casefold(),
+            "value already present at claim:k_sl_1a_a_r1.aliases",
+        ),
         ("--drop", "does-not-exist", "value not present at claim:k_sl_1a_a_r1.aliases"),
         ("--add", "x", "--add and --drop require a list field"),
     ],

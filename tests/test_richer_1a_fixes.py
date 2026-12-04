@@ -10,6 +10,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.dependencies import producers
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
@@ -60,7 +61,7 @@ def _walk_to_the_neighbor() -> tuple[RuntimeState, RuntimeEngine]:
 def test_the_photograph_text_says_what_it_shows():
     scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "1A")
     placement = scene.metadata.item_placements["lake_photograph"]
-    assert "showing Kristin and Michelle at a lake" in placement.text
+    assert sw("showing $player.first and $friend.first at a lake") in placement.text
     assert "pear-shaped magnet" in placement.text
 
 
@@ -88,7 +89,9 @@ def test_the_kitchen_storylet_has_two_separate_reveals():
 
 def test_a_calendar_command_offers_only_the_walls_reveal():
     state = RuntimeState.bootstrap(PACKAGE)
-    engine = RuntimeEngine(state, lambda _command: {"segments": [{"kind": "narration", "text": "Kristin looks."}]})
+    engine = RuntimeEngine(
+        state, lambda _command: {"segments": [{"kind": "narration", "text": sw("$player.first looks.")}]}
+    )
     engine._activate_pacing()
     ranked = [
         candidate.id
@@ -210,7 +213,7 @@ def test_talking_to_the_neighbor_earns_his_account_exactly():
     state, engine = _walk_to_the_neighbor()
     engine._activate_pacing()
     candidates = engine.projector.project(state, PLAYER_AUDIENCE, "Talk to the neighbor.").candidates
-    for command in ("Talk to the neighbor.", "Talk to Walt.", "Ask the neighbor what he saw."):
+    for command in ("Talk to the neighbor.", sw("Talk to $neighbor.first."), "Ask the neighbor what he saw."):
         handoff = uniquely_matched_authored_handoff(command, candidates)
         assert handoff is not None and handoff.candidate.id == "k_sl_1a_i_r1", command
 

@@ -6,6 +6,7 @@ from pathlib import Path
 from scripts.ringer.phase1 import act2_probe
 from storygame.runtime.validation import unconveyed_terms
 from storygame.story_package.loader import load_legacy_story_package, load_story_package
+from tests.story_words import sw, sw_frozen, sw_frozen_data
 
 LIVE_PACKAGE = Path("data/stories/continuity-initiative")
 FROZEN_PACKAGE = Path("bench/frozen/continuity-pre-richer-2b")
@@ -54,7 +55,7 @@ def _rename_legacy_ids(value):
 
 def _probe_copy(selected: str) -> str:
     payload = act2_probe._provider_payload(selected)
-    return payload["segments"][0]["text"]
+    return sw_frozen(payload["segments"][0]["text"])
 
 
 def test_the_two_deliveries_say_only_what_is_new() -> None:
@@ -62,14 +63,26 @@ def test_the_two_deliveries_say_only_what_is_new() -> None:
     expected_delivery_sentence_count = {"k_sl_2b_b_r4": 9, "k_sl_2b_b_r5": 10}
     expected_must_convey = {
         "k_sl_2b_b_r4": [
-            ["JANUS", "JANUS build record", "Brandon Corfman", "built JANUS", "helped write JANUS"],
-            ["keeps his name", "name stays", "keep Brandon's name"],
-            ["JANUS files copied", "copied files", "JANUS evidence"],
+            [
+                sw("$secret_system"),
+                sw("$secret_system $author_record.noun"),
+                sw("$theorist.full"),
+                sw("built $secret_system"),
+                sw("helped write $secret_system"),
+            ],
+            ["keeps his name", "name stays", sw("keep $theorist.first's name")],
+            [sw("$secret_system files copied"), "copied files", sw("$secret_system evidence")],
         ],
         "k_sl_2b_b_r5": [
-            ["JANUS", "JANUS build record", "Brandon Corfman", "built JANUS", "helped write JANUS"],
+            [
+                sw("$secret_system"),
+                sw("$secret_system $author_record.noun"),
+                sw("$theorist.full"),
+                sw("built $secret_system"),
+                sw("helped write $secret_system"),
+            ],
             ["erase his name", "name is gone", "delete his name"],
-            ["JANUS files copied", "copied files", "JANUS evidence"],
+            [sw("$secret_system files copied"), "copied files", sw("$secret_system evidence")],
             ["record now has a gap", "development record gap", "missing name from the development record"],
         ],
     }
@@ -80,7 +93,7 @@ def test_the_two_deliveries_say_only_what_is_new() -> None:
             len(re.split(r"(?<=[.!?])\s+", _collapse_whitespace(entry.delivery_text)))
             == expected_delivery_sentence_count[entry_id]
         )
-        assert [list(group) for group in entry.must_convey] == expected_must_convey[entry_id]
+        assert sw_frozen_data([list(group) for group in entry.must_convey]) == expected_must_convey[entry_id]
         assert entry.leak_terms is not None
 
 
@@ -113,8 +126,11 @@ def test_the_entries_still_guard_every_leak_term_they_guarded_before() -> None:
             term for term, owners in frozen.knowledge_indexes.leak_term_to_knowledge.items() if entry_id in owners
         }
         live_terms = {
-            term for term, owners in live.knowledge_indexes.leak_term_to_knowledge.items() if entry_id in owners
+            sw_frozen(term)
+            for term, owners in live.knowledge_indexes.leak_term_to_knowledge.items()
+            if entry_id in owners
         }
+        frozen_terms = {sw_frozen(term) for term in frozen_terms}
         assert live_terms >= frozen_terms
 
 
@@ -124,8 +140,8 @@ def test_the_gating_of_the_two_entries_is_unchanged() -> None:
     excluded = {"delivery_text", "must_convey", "leak_terms"}
 
     for entry_id in ENTRY_IDS:
-        live = live_entries[entry_id].model_dump(mode="json")
-        frozen = _rename_legacy_ids(frozen_entries[entry_id].model_dump(mode="json"))
+        live = sw_frozen_data(live_entries[entry_id].model_dump(mode="json"))
+        frozen = sw_frozen_data(_rename_legacy_ids(frozen_entries[entry_id].model_dump(mode="json")))
         for field in excluded:
             live.pop(field, None)
             frozen.pop(field, None)
@@ -139,7 +155,7 @@ def test_the_probe_script_copies_drop_the_repeat() -> None:
     for entry_id in ENTRY_IDS:
         copy = _probe_copy(entry_id).casefold()
         assert all(term not in copy for term in REPEAT_TERMS)
-        assert "the file names the system janus." in copy
-        assert "brandon admits that he helped write janus." in copy
+        assert sw("the file names the system $secret_system.").casefold() in copy.casefold()
+        assert sw("$theorist.first admits that he helped write $secret_system.").casefold() in copy.casefold()
 
-    assert "Kristin was bait." in _probe_copy("k_sl_2b_a_r1")
+    assert sw("$player.first was bait.") in _probe_copy("k_sl_2b_a_r1")

@@ -9,6 +9,7 @@ from storygame.runtime.knowledge import KnowledgeProjector, explain_reveal
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
@@ -54,7 +55,7 @@ def test_officers_research_is_available_through_the_engine() -> None:
         },
     )
 
-    proposal = engine.turn("Listen to the officers ask about Michelle's research.")
+    proposal = engine.turn(sw("Listen to the officers ask about $friend.first's research."))
 
     assert proposal.selected_knowledge_ids == ("k_sl_1a_c_r1",)
 
@@ -66,8 +67,8 @@ def test_new_draft_opportunities_follow_their_conditions() -> None:
     opportunities = {row["earn_when"] for row in payload["opportunities"]}
     assert {
         "listens to the emergency broadcast on the truck radio long enough to catch it repeating",
-        "watches or listens while the officers ask about Michelle's research",
-        "reads the rest of the files on the memory card",
+        sw("watches or listens while the officers ask about $friend.first's research"),
+        sw("reads the rest of the files on the $key_evidence.noun"),
     } <= opportunities
 
     not_ready = _state()

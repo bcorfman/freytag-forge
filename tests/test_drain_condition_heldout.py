@@ -2,13 +2,50 @@ import json
 from pathlib import Path
 
 from scripts.ringer.environment_narration import drain_condition_heldout as module
+from tests.story_words import sw, sw_frozen_data
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_FIXTURE = ROOT / "tests/fixtures/t9h_ci/drain_condition/heldout/source.json"
 
 
 def _build(output: Path) -> int:
-    return module.main(["--build", "--source-file", str(SOURCE_FIXTURE), "--out", str(output)])
+    renamed = sw("$player.first") != "Kristin"
+    original_command_things = module.COMMAND_THINGS
+    original_authored_rows = module._authored_rows
+    if renamed:
+        old_truck = next(thing for thing in original_command_things.values() if thing.endswith("'s truck"))
+        old_laptop = next(thing for thing in original_command_things.values() if thing.endswith("'s laptop"))
+        module.COMMAND_THINGS = {
+            command: (
+                sw("$player.first's truck")
+                if thing == old_truck
+                else sw("$player.first's laptop")
+                if thing == old_laptop
+                else thing
+            )
+            for command, thing in module.COMMAND_THINGS.items()
+        }
+
+        def authored_rows(real_rows):
+            old_thing = sw("$player.first's truck")
+            converted = [
+                {**row, "thing": old_truck if row["thing"] == old_thing else row["thing"]} for row in real_rows
+            ]
+            result = original_authored_rows(converted)
+            return [{**row, "thing": old_thing if row["thing"] == old_truck else row["thing"]} for row in result]
+
+        module._authored_rows = authored_rows
+    source = SOURCE_FIXTURE
+    generated_source = ROOT / ".drain-source.json"
+    if sw("$player.first") != "Kristin":
+        source = generated_source
+        source.write_text(json.dumps(sw_frozen_data(json.loads(SOURCE_FIXTURE.read_text(encoding="utf-8")))))
+    try:
+        return module.main(["--build", "--source-file", str(source), "--out", str(output)])
+    finally:
+        module.COMMAND_THINGS = original_command_things
+        module._authored_rows = original_authored_rows
+        generated_source.unlink(missing_ok=True)
 
 
 def test_build_is_deterministic_and_balanced(tmp_path: Path) -> None:
@@ -39,7 +76,7 @@ def test_declared_state_is_well_formed_and_missing_state_has_a_reason(tmp_path: 
         for row in rows
         if row["thing"] == "drawer"
         and row["declared_state"] is not None
-        and "Michelle's memory card" in row["declared_state"]["declared_contents"]
+        and sw("$friend.first's $key_evidence.noun") in row["declared_state"]["declared_contents"]
     )
     state = drawer["declared_state"]
     assert set(state) == {

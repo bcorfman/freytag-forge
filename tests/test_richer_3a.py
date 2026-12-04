@@ -12,6 +12,7 @@ from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
 from tests.scene_harness import authored_handoff, scene_engine
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 
@@ -29,13 +30,11 @@ NEW_FACTS = {
     "lemon_cake_calendar_read",
 }
 ARRIVED = ("friend_reached", "uprising_prepared")
-OLD_A_R1_STATEMENT = (
-    "Kristin reaches Michelle alive, and the two share one unhurried moment before Michelle returns to directing "
-    "prisoners through stolen radios and secret messages."
+OLD_A_R1_STATEMENT = sw(
+    "$player.first reaches $friend.first alive, and the two share one unhurried moment before $friend.first returns to directing prisoners through $secret_channel.plural and secret messages."  # noqa: E501
 )
-OLD_A_R2_STATEMENT = (
-    "Michelle shares one unhurried moment with Kristin, then explains that freeing this block means little without "
-    "exposing the other sites."
+OLD_A_R2_STATEMENT = sw(
+    "$friend.first shares one unhurried moment with $player.first, then explains that freeing this block means little without exposing the other sites."  # noqa: E501
 )
 OLD_A_R1_LENGTH = 169
 OLD_A_R2_LENGTH = 135
@@ -123,7 +122,7 @@ def _turn_text(result) -> str:
 def test_3a_a_r1_delivery_uses_the_join_wording_exactly() -> None:
     delivery = _entries()["k_sl_3a_a_r1"].delivery_text
     assert delivery == A_R1_DELIVERY
-    assert "finds Michelle alive" not in delivery
+    assert sw("finds $friend.first alive") not in delivery
     assert _sentence("claim:k_sl_3a_a_r1.text", 1) in delivery
     assert _sentence("claim:k_sl_3a_a_r1.text", 5) in delivery
 
@@ -147,11 +146,11 @@ def test_3a_reunion_deliveries_preserve_the_opening_and_canonical_statements() -
     entries = _entries()
     assert all("embrace" in entries[entry_id].delivery_text for entry_id in ("k_sl_3a_a_r1", "k_sl_3a_a_r2"))
     assert all(
-        not any(word in entries[entry_id].delivery_text for word in ("Shelly", "Shelly,"))
+        not any(word in entries[entry_id].delivery_text for word in (sw("$friend.nickname"), sw("$friend.nickname,")))
         for entry_id in ("k_sl_3a_a_r1", "k_sl_3a_a_r2")
     )
     delivery = next(item for item in PACKAGE.deliveries if item.fact_id == "friend_reached")
-    assert delivery.cue_text == "Michelle speaks into a stolen radio beside the captives."
+    assert delivery.cue_text == sw("$friend.first speaks into a $secret_channel.noun beside the captives.")
     assert entries["k_sl_3a_a_r1"].statement == NEW_A_R1_STATEMENT
     assert entries["k_sl_3a_a_r2"].statement == NEW_A_R2_STATEMENT
 
@@ -186,12 +185,12 @@ def test_3a_a_statements_change_together_without_changing_their_contracts() -> N
                     "rescue",
                 ),
                 (
-                    "Michelle",
-                    "Michelle's voice",
+                    sw("$friend.first"),
+                    sw("$friend.first's voice"),
                     "radio voice",
                     "the radio voice",
-                    "stolen radio",
-                    "stolen radios",
+                    sw("$secret_channel.noun"),
+                    sw("$secret_channel.plural"),
                     "secret message",
                     "secret messages",
                     "holding block",
@@ -205,7 +204,7 @@ def test_3a_a_statements_change_together_without_changing_their_contracts() -> N
                     "detention block",
                 ),
             ),
-            "earn_when": "finds Michelle in detention, frees the captives, or helps Michelle",
+            "earn_when": sw("finds $friend.first in detention, frees the captives, or helps $friend.first"),
         },
         "k_sl_3a_a_r2": {
             "delivery_text": A_R2_DELIVERY,
@@ -228,7 +227,7 @@ def test_3a_a_statements_change_together_without_changing_their_contracts() -> N
                     "hear",
                 ),
                 (
-                    "Michelle",
+                    sw("$friend.first"),
                     "other site",
                     "other sites",
                     "the other sites",
@@ -238,14 +237,16 @@ def test_3a_a_statements_change_together_without_changing_their_contracts() -> N
                     "the sites",
                 ),
             ),
-            "earn_when": "asks Michelle about other sites",
+            "earn_when": sw("asks $friend.first about other sites"),
         },
     }
     for entry_id, expected in expected_contracts.items():
         entry = entries[entry_id]
         assert entry.statement == {"k_sl_3a_a_r1": NEW_A_R1_STATEMENT, "k_sl_3a_a_r2": NEW_A_R2_STATEMENT}[entry_id]
         assert len(entry.statement) < {"k_sl_3a_a_r1": OLD_A_R1_LENGTH, "k_sl_3a_a_r2": OLD_A_R2_LENGTH}[entry_id]
-        assert not any(term in entry.statement for term in ("unhurried", "share", "shares", "reaches Michelle alive"))
+        assert not any(
+            term in entry.statement for term in ("unhurried", "share", "shares", sw("reaches $friend.first alive"))
+        )
         assert entry.delivery_text == expected["delivery_text"]
         assert entry.must_convey == expected["must_convey"]
         assert _requirement_pairs(entry.requires) == expected["requires"]
@@ -266,7 +267,7 @@ def test_3a_opening_does_not_earn_arrival_but_freeing_captives_does() -> None:
 def test_3a_authored_a_turn_does_not_repeat_the_quiet_moment() -> None:
     for command, entry_id in (
         ("Free the captives.", "k_sl_3a_a_r1"),
-        ("Ask Michelle about other sites.", "k_sl_3a_a_r2"),
+        (sw("Ask $friend.first about other sites."), "k_sl_3a_a_r2"),
     ):
         state, engine = _engine()
         engine.provider = _authored_provider(entry_id)
@@ -275,7 +276,7 @@ def test_3a_authored_a_turn_does_not_repeat_the_quiet_moment() -> None:
 
     state, engine = _engine(turn_index=12)
     text = _turn_text(engine.turn("Wait and watch the block.")).casefold()
-    assert "kristin reaches michelle among the holding blocks" in text
+    assert sw("$player.first reaches $friend.first among the holding blocks").casefold() in text.casefold()
     assert text.count("unhurried moment") <= 1
 
 
@@ -293,7 +294,7 @@ def test_3a_michelle_cue_is_not_reoffered_after_save_load_and_revisit() -> None:
     )
     restored_engine._activate_pacing()
     assert restored.staged_cue_fact_id != "friend_reached"
-    assert "Michelle speaks into a stolen radio beside the captives." not in {
+    assert sw("$friend.first speaks into a $secret_channel.noun beside the captives.") not in {
         segment.text for segment in restored_engine.turn("Look around.").segments
     }
 
@@ -301,31 +302,32 @@ def test_3a_michelle_cue_is_not_reoffered_after_save_load_and_revisit() -> None:
 def test_3a_wording_and_runtime_contracts_are_unchanged_except_for_the_requested_objective() -> None:
     frame = next(item for item in PACKAGE.knowledge.scene_frames if item.scene_id == "3A")
     assert frame.pressure == "Join the uprising"
-    assert frame.situation.endswith("Michelle is beside the captives.")
+    assert frame.situation.endswith(sw("$friend.first is beside the captives."))
     assert _entries()["k_scene_3a_entry"].statement == story_text("claim:k_scene_3a_entry.says")
     assert _scene().objective == "Join the uprising"
 
 
 def test_3a_michelle_handoff_delivery_is_unchanged() -> None:
     delivery = next(item for item in PACKAGE.deliveries if item.fact_id == "friend_reached")
-    assert delivery.cue_text == "Michelle speaks into a stolen radio beside the captives."
+    assert delivery.cue_text == sw("$friend.first speaks into a $secret_channel.noun beside the captives.")
     assert delivery.fallback_text == (
-        "Kristin reaches Michelle among the holding blocks in the detention sector. They embrace and share one "
-        "unhurried moment before Michelle turns back to the radio and the rescue."
+        sw(
+            "$player.first reaches $friend.first among the holding blocks in the detention sector. They embrace and share one unhurried moment before $friend.first turns back to the radio and the rescue."  # noqa: E501
+        )
     )
     assert delivery.must_convey == (
         (
-            "Kristin reaches Michelle",
-            "reunion with Michelle",
-            "Michelle is reached",
-            "Kristin finds Michelle",
+            sw("$player.first reaches $friend.first"),
+            sw("reunion with $friend.first"),
+            sw("$friend.first is reached"),
+            sw("$player.first finds $friend.first"),
             "they are reunited",
-            "Kristin reaches her",
+            sw("$player.first reaches her"),
         ),
         (
             "detention sector",
             "holding blocks",
-            "Michelle's cell",
+            sw("$friend.first's cell"),
             "prisoner block",
             "detention holding block",
             "the cell block",
@@ -385,7 +387,7 @@ def test_3a_opening_keeps_the_recorded_character_names(monkeypatch) -> None:
     prompt = _opening_prompt(monkeypatch)
     characters = prompt.split("CHARACTERS:\n", 1)[1].split("\n\n", 1)[0]
     names = {line[2:].split(" is ", 1)[0] for line in characters.splitlines()}
-    assert names == {"Kristin Schweitzer", "Dr. Michelle McGehee", "Brandon Corfman", "Imprisoned senior official"}
+    assert names == {sw("$player.full"), sw("$friend.full"), sw("$theorist.full"), "Imprisoned senior official"}
 
 
 def test_the_wrist_tags_and_the_checkpoint_reader_are_declared_plainly_and_placed_in_3a():
@@ -454,7 +456,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
             ),
             ["wrist_tags"],
             ("player", "wrist_tags", "captives", "friend"),
-            ("michelle", "held", "tag"),
+            (sw("$friend.first").casefold(), "held", "tag"),
         ),
         "k_sl_3a_g_r1": (
             "radio_loop_known",
@@ -462,8 +464,8 @@ def test_the_new_reveals_are_quiet_short_and_exact():
             (
                 ["listen to", "listen", "hear", "tune", "study", "check", "examine", "trace"],
                 [
-                    "stolen radio",
-                    "the stolen radio",
+                    sw("$secret_channel.noun"),
+                    sw("the $secret_channel.noun"),
                     "radio",
                     "radios",
                     "announcement",
@@ -501,7 +503,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
             ),
             ["checkpoint_reader"],
             ("player", "theorist", "checkpoint_reader"),
-            ("first pass", "brandon", "watch"),
+            ("first pass", sw("$theorist.first").casefold(), "watch"),
         ),
     }
     forbidden = ("phase two", "uprising", "broadcast", "sensor fault", "ticket header", "ninety seconds")
@@ -582,7 +584,7 @@ def test_the_wrist_tags_are_read_after_arriving_and_not_before():
 
 
 def test_the_radios_give_up_their_loop_after_arriving():
-    command = "Listen to the stolen radio."
+    command = sw("Listen to the $secret_channel.noun.")
     state, engine = _engine(true_facts=ARRIVED)
     handoff = _handoff(engine, state, command)
     assert handoff is not None and handoff.candidate.id == "k_sl_3a_g_r1"
@@ -602,7 +604,7 @@ def test_the_uprising_signal_puts_the_stolen_radio_in_kristins_hands():
 
 
 def test_michelles_proof_needs_the_medical_level_and_the_kitchen_calendar():
-    command = "Ask Michelle about the lemon cake."
+    command = sw("Ask $friend.first about the lemon cake.")
     facts = (*ARRIVED, "behavioral_experiments_known", "lemon_cake_calendar_read")
     state, engine = _engine(true_facts=facts)
     handoff = _handoff(engine, state, command)

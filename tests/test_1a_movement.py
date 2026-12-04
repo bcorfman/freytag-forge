@@ -9,10 +9,11 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.traversal import match_traversal_command
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-HOUSE_ARRIVAL = "Kristin steps outside. Her truck is parked at the curb."
-OUTSIDE_ARRIVAL = "Kristin goes back inside through the forced back door."
+HOUSE_ARRIVAL = sw("$player.first steps outside. Her truck is parked at the curb.")
+OUTSIDE_ARRIVAL = sw("$player.first goes back inside through the forced back door.")
 
 
 def provider_must_not_be_called(_command: str) -> dict[str, object]:

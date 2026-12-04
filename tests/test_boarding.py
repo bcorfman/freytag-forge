@@ -12,6 +12,7 @@ from storygame.runtime.seating import board_vehicle, stand_before_leave
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -37,14 +38,14 @@ def test_going_to_vehicle_boards():
         asked.append((command, vehicle))
         return True
 
-    result = board_vehicle(world, PACKAGE, "Go out to Kristin's truck.", answer)
+    result = board_vehicle(world, PACKAGE, sw("Go out to $player.first's truck."), answer)
 
     assert result.steps == (
-        "Kristin sat down in the driver's seat.",
-        "Kristin's laptop sat on the center console.",
+        sw("$player.first sat down in the driver's seat."),
+        sw("$player.first's laptop sat on the center console."),
     )
     assert result.asked is True
-    assert asked == [("Go out to Kristin's truck.", "Kristin's truck")]
+    assert asked == [(sw("Go out to $player.first's truck."), sw("$player.first's truck"))]
     assert world.parent("player") == "truck_driver_seat"
 
 
@@ -54,12 +55,14 @@ def test_only_boarding_command_is_consumed_after_seating():
     result = board_vehicle(
         world,
         PACKAGE,
-        "Go out to Kristin's truck.",
+        sw("Go out to $player.first's truck."),
         lambda *_: True,
         lambda *_: True,
     )
 
-    assert result.command == "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console."
+    assert result.command == sw(
+        "$player.first sat down in the driver's seat. $player.first's laptop sat on the center console."
+    )
     assert result.command_consumed is True
     assert world.parent("player") == "truck_driver_seat"
 
@@ -70,13 +73,15 @@ def test_boarding_command_with_another_action_is_not_consumed():
     result = board_vehicle(
         world,
         PACKAGE,
-        "Drive Kristin's truck.",
+        sw("Drive $player.first's truck."),
         lambda *_: True,
         lambda *_: False,
     )
 
     assert result.command == (
-        "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console. Drive Kristin's truck."
+        sw(
+            "$player.first sat down in the driver's seat. $player.first's laptop sat on the center console. Drive $player.first's truck."  # noqa: E501
+        )
     )
     assert result.command_consumed is False
 
@@ -84,14 +89,16 @@ def test_boarding_command_with_another_action_is_not_consumed():
 def test_boards_vehicle_and_notices_visible_laptop():
     _, world = _at_truck()
 
-    result = board_vehicle(world, PACKAGE, "Get in Kristin's truck.", lambda *_: True)
+    result = board_vehicle(world, PACKAGE, sw("Get in $player.first's truck."), lambda *_: True)
 
     assert result.steps == (
-        "Kristin sat down in the driver's seat.",
-        "Kristin's laptop sat on the center console.",
+        sw("$player.first sat down in the driver's seat."),
+        sw("$player.first's laptop sat on the center console."),
     )
     assert result.command == (
-        "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console. Get in Kristin's truck."
+        sw(
+            "$player.first sat down in the driver's seat. $player.first's laptop sat on the center console. Get in $player.first's truck."  # noqa: E501
+        )
     )
     assert world.parent("player") == "truck_driver_seat"
 
@@ -99,7 +106,7 @@ def test_boards_vehicle_and_notices_visible_laptop():
 def test_boarding_false_does_not_move():
     _, world = _at_truck()
 
-    result = board_vehicle(world, PACKAGE, "Look at Kristin's truck.", lambda *_: False)
+    result = board_vehicle(world, PACKAGE, sw("Look at $player.first's truck."), lambda *_: False)
 
     assert result.steps == ()
     assert result.asked is True
@@ -109,10 +116,10 @@ def test_boarding_false_does_not_move():
 def test_boarding_unanswered_records_issue_without_moving():
     _, world = _at_truck()
 
-    result = board_vehicle(world, PACKAGE, "Go out to Kristin's truck.", lambda *_: None)
+    result = board_vehicle(world, PACKAGE, sw("Go out to $player.first's truck."), lambda *_: None)
 
     assert result.steps == ()
-    assert result.issues == ("boarding question unanswered for 'Kristin's truck'",)
+    assert result.issues == (sw("boarding question unanswered for '$player.first's truck'"),)
     assert world.parent("player") == "outside_house"
 
 
@@ -123,10 +130,10 @@ def test_contextual_boarding_uses_the_only_vehicle_in_the_area():
     result = board_vehicle(world, PACKAGE, "Get in.", lambda *args: asked.append(args) or True)
 
     assert result.steps == (
-        "Kristin sat down in the driver's seat.",
-        "Kristin's laptop sat on the center console.",
+        sw("$player.first sat down in the driver's seat."),
+        sw("$player.first's laptop sat on the center console."),
     )
-    assert asked == [("Get in.", "Kristin's truck")]
+    assert asked == [("Get in.", sw("$player.first's truck"))]
     assert world.parent("player") == "truck_driver_seat"
 
 
@@ -149,7 +156,7 @@ def test_boarding_omits_a_carried_laptop_notice():
 
     result = board_vehicle(world, PACKAGE, "Get in.", lambda *_: True)
 
-    assert result.steps == ("Kristin sat down in the driver's seat.",)
+    assert result.steps == (sw("$player.first sat down in the driver's seat."),)
 
 
 def test_boarding_omits_a_laptop_left_in_the_house():
@@ -159,7 +166,7 @@ def test_boarding_omits_a_laptop_left_in_the_house():
 
     result = board_vehicle(world, PACKAGE, "Get in.", lambda *_: True)
 
-    assert result.steps == ("Kristin sat down in the driver's seat.",)
+    assert result.steps == (sw("$player.first sat down in the driver's seat."),)
 
 
 def test_already_aboard_is_asked_but_not_consumed():
@@ -167,11 +174,11 @@ def test_already_aboard_is_asked_but_not_consumed():
     assert world.move("player", "truck_driver_seat").ok
     asked = []
 
-    result = board_vehicle(world, PACKAGE, "Drive Kristin's truck.", lambda *args: asked.append(args) or True)
+    result = board_vehicle(world, PACKAGE, sw("Drive $player.first's truck."), lambda *args: asked.append(args) or True)
 
     assert result.steps == ()
     assert result.asked is True
-    assert asked == [("Drive Kristin's truck.", "Kristin's truck")]
+    assert asked == [(sw("Drive $player.first's truck."), sw("$player.first's truck"))]
 
 
 def test_repeated_contextual_boarding_while_seated_is_asked_but_not_consumed():
@@ -184,7 +191,7 @@ def test_repeated_contextual_boarding_while_seated_is_asked_but_not_consumed():
     assert result.steps == ()
     assert result.command_consumed is False
     assert result.asked is True
-    assert asked == [("Get in.", "Kristin's truck")]
+    assert asked == [("Get in.", sw("$player.first's truck"))]
 
 
 def _synthetic_vehicle_world(vehicle_count=1):
@@ -299,15 +306,15 @@ def test_capture_records_boarding_steps_and_prefix():
         seen_questions.append(key)
         return {key: {"noul": 1.0 if key == "boards_vehicle" else 0.0}}
 
-    record = WorldCapture(provider, ask).before_turn("Get in Kristin's truck.")
+    record = WorldCapture(provider, ask).before_turn(sw("Get in $player.first's truck."))
 
     assert record["boarding_steps"] == [
-        "Kristin sat down in the driver's seat.",
-        "Kristin's laptop sat on the center console.",
+        sw("$player.first sat down in the driver's seat."),
+        sw("$player.first's laptop sat on the center console."),
     ]
     assert record["boarding_asked"] is True
     assert record["boarding_command_consumed"] is False
-    assert record["command"].startswith("Kristin sat down in the driver's seat.")
+    assert record["command"].startswith(sw("$player.first sat down in the driver's seat."))
     assert "boards_vehicle" in seen_questions
     assert "only_boards_vehicle" in seen_questions
     assert world.parent("player") == "truck_driver_seat"
@@ -329,9 +336,11 @@ def test_capture_consumes_a_command_that_only_boards():
         key = next(iter(questions))
         return {key: {"noul": 1.0}}
 
-    record = WorldCapture(provider, ask).before_turn("Go out to Kristin's truck.")
+    record = WorldCapture(provider, ask).before_turn(sw("Go out to $player.first's truck."))
 
-    expected_steps = "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console."
+    expected_steps = sw(
+        "$player.first sat down in the driver's seat. $player.first's laptop sat on the center console."
+    )
     assert record["command"] == expected_steps
     assert record["boarding_command_consumed"] is True
     assert provider.prior_steps == tuple(record["boarding_steps"])
@@ -359,12 +368,12 @@ def test_product_provider_omits_only_consumed_boarding_command_from_prompt(
     if only_boards:
         assert captured
         user = provider._section_user_prompt(captured["user"])
-        assert "Already done: Kristin sat down in the driver's seat." in user
-        assert "Kristin's laptop sat on the center console." not in user
+        assert sw("Already done: $player.first sat down in the driver's seat.") in user
+        assert sw("$player.first's laptop sat on the center console.") not in user
         assert provider.last_turn_engine_text is False
     else:
         user = provider._section_user_prompt(captured["user"])
-        before = "Already done: Kristin sat down in the driver's seat."
+        before = sw("Already done: $player.first sat down in the driver's seat.")
 
         assert before in user
         assert "- Go out to the truck." not in user
@@ -377,6 +386,6 @@ def test_getting_out_of_a_vehicle_moves_to_the_seat_area():
 
     result = stand_before_leave(world, PACKAGE, "Get out of the truck.", lambda *_: True)
 
-    assert result.command == "Kristin got out of the truck. Get out of the truck."
-    assert result.steps == ("Kristin got out of the truck.",)
+    assert result.command == sw("$player.first got out of the truck. Get out of the truck.")
+    assert result.steps == (sw("$player.first got out of the truck."),)
     assert world.parent("player") == "outside_house"

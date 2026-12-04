@@ -8,6 +8,7 @@ from storygame.runtime.seating import board_vehicle
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -55,14 +56,14 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
 
     assert len(captured) == 2
     required_sentences = (
-        "Michelle's home is otherwise untouched, but the back door has been forced.",
+        sw("$friend.first's home is otherwise untouched, but the back door has been forced."),
         "The deadbolt is still thrown.",
-        "Michelle is missing, and her tablet and work bag are gone.",
-        "Kristin knows Michelle would not leave her kitchen like this.",
+        sw("$friend.first is missing, and her tablet and work bag are gone."),
+        sw("$player.first knows $friend.first would not leave her kitchen like this."),
     )
     removed_ambient_sentences = (
-        "A drawer on Michelle's workstation has Kristin's initials, KMS, newly carved into it.",
-        "Kristin did not carve them.",
+        sw("A drawer on $friend.first's workstation has $player.first's initials, KMS, newly carved into it."),
+        sw("$player.first did not carve them."),
     )
     for payload in captured:
         user_prompt = payload["user"]
@@ -73,27 +74,29 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
         assert "phone" not in scene_prompt.casefold()
         phone_lines = {line.strip() for line in user_prompt.splitlines() if "phone" in line.casefold()}
         assert phone_lines <= {
-            "- Say who owns a thing the first time you name it: Michelle's phone, Kristin's laptop.",
-            "- Michelle's phone stores only Michelle's things. Kristin's laptop stores only Kristin's things.",
-            "- Michelle's phone is on the kitchen floor.",
+            sw("- Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop."),
+            sw(
+                "- $friend.first's phone stores only $friend.first's things. $player.first's laptop stores only $player.first's things."  # noqa: E501
+            ),
+            sw("- $friend.first's phone is on the kitchen floor."),
         }
-        assert "- Michelle's phone is on the kitchen floor." in phone_lines
-        assert "memory card" not in user_prompt.casefold()
+        assert sw("- $friend.first's phone is on the kitchen floor.") in phone_lines
+        assert sw("$key_evidence.noun") not in user_prompt.casefold()
         assert "taped" not in user_prompt.casefold()
 
 
 def test_1a_entry_text_ends_with_kitchen_entry() -> None:
     entry_text = PACKAGE.scenes[0].metadata.entry_text.rstrip()
     assert "let herself into the kitchen." in entry_text
-    assert entry_text.endswith("She calls for Shelly.")
+    assert entry_text.endswith(sw("She calls for $friend.nickname."))
 
 
 def test_1a_boarding_from_the_kitchen_seats_kristin_and_leaves_truck_outside() -> None:
     _, world = _opening_state()
 
-    result = board_vehicle(world, PACKAGE, "Get in Kristin's truck.", lambda *_args: True)
+    result = board_vehicle(world, PACKAGE, sw("Get in $player.first's truck."), lambda *_args: True)
 
-    assert result.steps[0] == "Kristin sat down in the driver's seat."
+    assert result.steps[0] == sw("$player.first sat down in the driver's seat.")
     assert world.parent("player") == "truck_driver_seat"
     assert world.parent("player_truck") == "outside_house"
 
@@ -114,5 +117,5 @@ def test_1a_prompts_do_not_expose_the_hidden_card_placement(monkeypatch) -> None
 
     for payload in captured:
         prompt = payload["user"].casefold()
-        assert "memory card" not in prompt
+        assert sw("$key_evidence.noun") not in prompt
         assert "taped" not in prompt
