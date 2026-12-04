@@ -529,3 +529,14 @@ Owner approved all four: the plain format for draft and repair requests, deadbol
 |---|---|
 | step4-run/check-wording/cases.json | `3e9d3568c32c91e7372cba5fb42c0bdf6d2cd71c86d1807cd81b15060ff0facc` |
 | step4-run/check-wording/payloads.jsonl | `73842b8d7dd9993245f5747d425be8ed8dbe780a74a45b6a38f46240f9db2233` |
+
+## Wording check: crash, fix and the last four deadbolt lines (frozen before sending, 2026-12-03)
+
+**What happened.** The run stopped with `ValueError: cannot render value None` on deadbolt sample 7, after its draft and review: the first plain-text repair request ever built live (the probe sent none) carried a conflict that names no fact. 16 of 20 lines finished; 20 requests, $0.017; Step 4 total 497 requests, $0.491. A free replay of every saved live line also found a second crash, older than the plain format: a refused reply whose changes were not a list. Both are fixed.
+
+**Departure from "once".** The saved deadbolt lines cannot be resumed (a sample was not valid after repair, so the gate driver stops the scene). Samples 7 to 10 are sent once more as a separate four-line run of the same driver in [step4-run/check-wording/rest/](step4-run/check-wording/rest/); its first requests are byte-equal to the frozen deadbolt row. The crashed sample 7 replies stay on record and are not counted as a line. Earlier ledgers, including `live/ledger-wording.jsonl`, count against the ceiling. A "scene failed" stop at the end is expected: four lines are fewer than a scene's six. 4 to 16 requests, about $0.01.
+
+| Item | SHA-256 |
+|---|---|
+| step4-run/check-wording/rest/cases.json | `bdaebe8d376c27b26289659a019c413a7e3da17cffeb59ae435e8f3467216008` |
+| step4-run/check-wording/rest/payloads.jsonl | `bef33985485299d373ce0a5fb7457008733637af791441ff874dad121839f7fa` |

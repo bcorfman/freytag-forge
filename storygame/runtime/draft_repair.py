@@ -126,6 +126,8 @@ def travel_repair_lines(
     thing_line = None if thing_id is None else TRAVEL_THING.format(thing=bearing_name(state, thing_id))
     lines = []
     changes = first_reply.get("changes", ())
+    if not isinstance(changes, list):
+        return lines
     for refusal in refusals:
         code = refusal.get("code")
         for field in refusal.get("fields", ()) or ():
@@ -136,6 +138,8 @@ def travel_repair_lines(
             if index >= len(changes):
                 continue
             change = changes[index]
+            if not isinstance(change, Mapping):
+                continue
             if code in {"place_unreachable", "way_shut"}:
                 place = str(change.get("to", "")).strip()
                 if code == "place_unreachable":
