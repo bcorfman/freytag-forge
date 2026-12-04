@@ -15,6 +15,7 @@ from .model import (
     World,
     WorldSchema,
 )
+from .names import everyday_name
 from .state_export import diff_states
 
 __all__ = [
@@ -38,4 +39,5 @@ __all__ = [
     "World",
     "WorldSchema",
     "diff_states",
+    "everyday_name",
 ]

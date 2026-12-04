@@ -3,9 +3,9 @@ scene: 2C
 claims:
   k_sl_2c_c_r1:
     aliases:
-    - Diana's offer heard
+    - $executive's offer heard
     - purge order
-    - Daniel says yes
+    - $theorist says yes
     action_evidence:
     - - say
       - tell
@@ -28,8 +28,8 @@ claims:
       - wait
       - stand
       - watch
-    - - Diana
-      - Diana Whitlock
+    - - $executive
+      - $executive.first $executive.last
       - her
       - the guards
       - her offer
@@ -37,8 +37,8 @@ claims:
     must_convey:
     - - purge order
       - purge begins within hours
-    - - Daniel says yes
-      - Daniel's yes
+    - - $theorist says yes
+      - $theorist's yes
       - says
       - Yes.
     - - broadcast uplink
@@ -60,7 +60,7 @@ claims:
     must_convey:
     - - camera
       - corridor camera
-    - - Daniel
+    - - $theorist
     - - sweep
   k_sl_2c_g_r1:
     aliases:
@@ -138,11 +138,11 @@ claims:
       - uplink
     - - detention sectors seal
       - detention sectors sealed
-    - - Josephine's route
+    - - $friend's route
       - maintenance route
-      - route to Josephine
-    - - Diana's secured office
-      - Diana's office
+      - route to $friend
+    - - $executive's secured office
+      - $executive's office
     - - broadcast the evidence
       - open the detention cells
       - combined plan
@@ -171,12 +171,12 @@ claims:
       - frees a cart of captives
       - rescue
     - - evidence is not transmitted
-      - evidence remains in Claire's hands
-    - - Josephine's route
+      - evidence remains in $player's hands
+    - - $friend's route
       - maintenance route
-      - route to Josephine
-    - - Diana's secured office
-      - Diana's office
+      - route to $friend
+    - - $executive's secured office
+      - $executive's office
     - - broadcast the evidence
       - open the detention cells
       - combined plan
@@ -191,7 +191,7 @@ claims:
 deliveries:
   purge_clock_started:
     must_convey:
-    - - Preston's purge order
+    - - $antagonist.first's purge order
       - purge order
       - command order
     - - purge begins within hours
@@ -215,11 +215,11 @@ deliveries:
       - transmit the evidence
   executive_office_required_for_broadcast:
     must_convey:
-    - - Josephine's route
+    - - $friend's route
       - maintenance route
-      - route to Josephine
-    - - Diana's secured office
-      - Diana's office
+      - route to $friend
+    - - $executive's secured office
+      - $executive's office
     - - manual broadcast controls
       - command controls
   combined_broadcast_rescue_plan_known:
@@ -228,8 +228,8 @@ deliveries:
       - transmit the evidence
     - - open the detention cells
       - rescue the captives
-    - - Diana's office
-      - Diana's secured office
+    - - $executive's office
+      - $executive's secured office
   committed_to_transmit:
     must_convey:
     - - heads to the uplink
@@ -258,5 +258,5 @@ deliveries:
     - - evidence not transmitted
       - nothing has been sent
       - no evidence sent
-    - - evidence in Claire's hands
-      - copied files remain with Claire
+    - - evidence in $player's hands
+      - copied files remain with $player

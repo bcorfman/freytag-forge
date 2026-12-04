@@ -279,7 +279,11 @@ def test_continuity_hidden_ids_are_derived_and_audit_is_read_only() -> None:
 
 def test_json_output_parses_and_matches_markdown_row_count(tmp_path: Path) -> None:
     package = _write_package(tmp_path / "synthetic")
-    environment = dict(os.environ, PYTHONPATH=str(Path.cwd()), TMPDIR="/tmp")
+    environment = dict(
+        os.environ,
+        PYTHONPATH=f"{Path.cwd()}:{Path.cwd() / 'packages' / 'worldkeeper' / 'src'}",
+        TMPDIR="/tmp",
+    )
     json_result = subprocess.run(
         [sys.executable, str(SCRIPT), str(package), "--json"],
         check=True,

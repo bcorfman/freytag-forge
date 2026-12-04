@@ -164,6 +164,9 @@ def _replace(value: Any, old: str, new: str) -> Any:
         for index, child in enumerate(value):
             value[index] = _replace(child, old, new)
         return value
+    if isinstance(value, str) and old:
+        replaced = re.sub(rf"\${re.escape(old)}(?=\.|\b)", f"${new}", value)
+        return new if replaced == value and value == old else replaced
     return new if value == old else value
 
 
@@ -182,6 +185,8 @@ def _replace_many(value: Any, mapping: dict[str, str]) -> Any:
         return value
     if value in mapping:
         return mapping[value]
+    for old, new in mapping.items():
+        value = re.sub(rf"\${re.escape(old)}(?=\.|\b)", f"${new}", value)
     if " " not in value:
         return value
     return re.sub(

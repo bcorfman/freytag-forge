@@ -68,10 +68,10 @@ claims:
       - fake alerts
       - JANUS alert
       - JANUS alerts
-      - Claire's alarm
-      - Claire's alarms
-      - Claire's decoy
-      - Claire's decoys
+      - $player's alarm
+      - $player's alarms
+      - $player's decoy
+      - $player's decoys
       - empty service corridor
       - empty service corridors
       - false emergency
@@ -143,17 +143,17 @@ claims:
       - JANUS predictions
       - JANUS forecast
       - JANUS forecasts
-      - Claire's route
-      - Claire's routes
-      - Claire's zigzag
-      - Claire's zigzags
+      - $player's route
+      - $player's routes
+      - $player's zigzag
+      - $player's zigzags
       - on and off
       - random pattern
       - random patterns
     must_convey: []
   k_sl_3b_e_r1:
     aliases:
-    - diana office reached
+    - $executive.lower office reached
     action_evidence:
     - - go into
       - walk into
@@ -181,14 +181,14 @@ claims:
       - executive offices
       - executive suite
       - executive suites
-      - Diana's office
-      - Diana's offices
-      - Diana office
-      - Diana offices
-      - Diana's suite
-      - Diana's suites
-      - Diana suite
-      - Diana suites
+      - $executive's office
+      - $executive's offices
+      - $executive office
+      - $executive offices
+      - $executive's suite
+      - $executive's suites
+      - $executive suite
+      - $executive suites
       - her office
       - her offices
       - her suite
@@ -242,14 +242,14 @@ claims:
       - signed approvals
       - approval signature
       - approval signatures
-      - Diana's approval
-      - Diana's approvals
-      - Diana approval
-      - Diana approvals
+      - $executive's approval
+      - $executive's approvals
+      - $executive approval
+      - $executive approvals
       - her approval
       - her approvals
-      - Diana's signature
-      - Diana's signatures
+      - $executive's signature
+      - $executive's signatures
       - her signature
       - her signatures
       - experiment file
@@ -314,11 +314,11 @@ claims:
       - black-site locations
       - detention list
       - detention lists
-      - Diana's list
-      - Diana's lists
+      - $executive's list
+      - $executive's lists
       - her list
       - her lists
-      - Diana's locations
+      - $executive's locations
       - her locations
       - site directory
       - site directories
@@ -330,13 +330,13 @@ claims:
       - site maps
       - site list
       - marked site list
-      - Diana's marked site list
+      - $executive's marked site list
       - the site list
       - marked list
     must_convey: []
   k_sl_3b_d_r1:
     aliases:
-    - preston abandoned diana
+    - $antagonist.first.lower abandoned $executive.lower
     - real deluge
     action_evidence:
     - - answer
@@ -372,18 +372,18 @@ claims:
       - dial
     - - remote channel
       - remote channels
-      - Preston's channel
-      - Preston's channels
+      - $antagonist.first's channel
+      - $antagonist.first's channels
       - his channel
       - his channels
       - remote call
       - remote calls
-      - Preston's call
-      - Preston's calls
+      - $antagonist.first's call
+      - $antagonist.first's calls
       - his call
       - his calls
-      - channel marked Preston
-      - remote channel marked Preston
+      - channel marked $antagonist.first
+      - remote channel marked $antagonist.first
       - office lockdown
       - office lockdowns
       - office lock
@@ -392,33 +392,33 @@ claims:
       - executive-office locks
       - remote screen
       - remote screens
-      - Preston's screen
-      - Preston's screens
+      - $antagonist.first's screen
+      - $antagonist.first's screens
       - his screen
       - his screens
-      - Preston's voice
+      - $antagonist.first's voice
       - his voice
-      - Preston's message
-      - Preston's messages
+      - $antagonist.first's message
+      - $antagonist.first's messages
       - his message
       - his messages
-      - Diana's husband
+      - $executive's husband
       - her husband
       - come for her
-      - Preston's betrayal
+      - $antagonist.first's betrayal
       - his betrayal
-      - Diana's fate
+      - $executive's fate
       - her fate
       - executive screen
       - locked office door
-      - remote Preston channel
-      - Preston channel
-      - Preston channels
-      - channel to Preston
+      - remote $antagonist.first channel
+      - $antagonist.first channel
+      - $antagonist.first channels
+      - channel to $antagonist.first
     must_convey: []
   k_sl_3b_d_r2:
     aliases:
-    - preston abandoned diana
+    - $antagonist.first.lower abandoned $executive.lower
     - real deluge
     action_evidence:
     - - read
@@ -437,8 +437,8 @@ claims:
       - scan
       - look at
       - investigate
-    - - Preston's remote order
-      - Preston's remote orders
+    - - $antagonist.first's remote order
+      - $antagonist.first's remote orders
       - remote flood order
       - remote flood orders
       - flood order
@@ -456,12 +456,12 @@ claims:
       - floodgate releases
       - deluge order
       - deluge orders
-      - Preston's flood order
-      - Preston's flood orders
+      - $antagonist.first's flood order
+      - $antagonist.first's flood orders
       - his flood order
       - his flood orders
-      - Preston's command
-      - Preston's commands
+      - $antagonist.first's command
+      - $antagonist.first's commands
       - his command
       - his commands
       - remote directive
@@ -470,7 +470,7 @@ claims:
       - outer-level flood
       - flood notice
       - flood notices
-      - Diana's trap
+      - $executive's trap
       - her trap
       - deluge warning
       - deluge warnings
@@ -480,7 +480,7 @@ claims:
   k_sl_3b_c_r1:
     aliases:
     - relay open
-    - daniel confession available
+    - $theorist.lower confession available
     action_evidence:
     - - tell
       - ask
@@ -503,16 +503,16 @@ claims:
       - admit
       - state
       - send
-      - access the Daniel voice channel
-      - open the Daniel voice channel
+      - access the $theorist voice channel
+      - open the $theorist voice channel
       - open the voice channel
       - activate the voice channel
       - use the voice channel
       - voice channel
-      - Daniel voice channel
-      - Daniel channel
-      - voice channel marked Daniel
-      - channel marked Daniel
+      - $theorist voice channel
+      - $theorist channel
+      - voice channel marked $theorist
+      - channel marked $theorist
     - - the relay
       - external relay
       - Broadcast relay
@@ -526,9 +526,9 @@ claims:
       - JANUS connections
       - JANUS tether
       - JANUS tethers
-      - Daniel's relay
+      - $theorist's relay
       - his relay
-      - Daniel's confession
+      - $theorist's confession
       - his confession
       - confession
       - signed confession
@@ -545,8 +545,8 @@ claims:
       - JANUS confessions
       - creator confession
       - creator confessions
-      - Daniel's statement
-      - Daniel's statements
+      - $theorist's statement
+      - $theorist's statements
       - his statement
       - his statements
       - admission
@@ -559,7 +559,7 @@ claims:
   k_sl_3b_c_r2:
     aliases:
     - relay open
-    - daniel confession available
+    - $theorist.lower confession available
     action_evidence:
     - - start
       - begin
@@ -604,15 +604,15 @@ claims:
       - public transmission
       - public transmissions
       - to the world
-      - Josephine's broadcast
+      - $friend's broadcast
       - her broadcast
-      - Josephine's evidence
+      - $friend's evidence
       - her evidence
       - broadcast launch
       - broadcast start
       - open relay
       - held relay
-      - Josephine's transmission
+      - $friend's transmission
       - her transmission
     must_convey: []
   k_bridge_3b_broadcast:
@@ -625,12 +625,12 @@ claims:
 deliveries:
   relay_open:
     must_convey:
-    - - Daniel holds the relay open
-      - Daniel's relay
+    - - $theorist holds the relay open
+      - $theorist's relay
       - external communications relay
-      - Daniel kept the relay open
-      - Daniel held the relay open
-      - Daniel leaves the relay open
+      - $theorist kept the relay open
+      - $theorist held the relay open
+      - $theorist leaves the relay open
     - - relay is open
       - relay open
       - broadcast connection
@@ -639,7 +639,7 @@ deliveries:
       - relay remains open
   human_security_control:
     must_convey:
-    - - Claire overloads JANUS
+    - - $player overloads JANUS
       - conflicting emergencies
       - human operators
       - JANUS is overloaded
@@ -653,26 +653,26 @@ deliveries:
       - manual security takes over
   antagonist_abandoned_executive:
     must_convey:
-    - - Preston locks down Diana's office
-      - Preston abandons Diana
-      - Diana understands
-      - Preston cuts Diana off
-      - Diana learns he abandoned her
-      - Preston seals her office
+    - - $antagonist.first locks down $executive's office
+      - $antagonist.first abandons $executive
+      - $executive understands
+      - $antagonist.first cuts $executive off
+      - $executive learns he abandoned her
+      - $antagonist.first seals her office
     - - was expendable
-      - Diana is expendable
-      - Preston left Diana
-      - Diana was abandoned
-      - Preston discarded Diana
+      - $executive is expendable
+      - $antagonist.first left $executive
+      - $executive was abandoned
+      - $antagonist.first discarded $executive
       - he left her to die
   detention_locations_secured:
     must_convey:
-    - - Diana offers
-      - Diana's location data
-      - Diana offers the locations
-      - Diana gives
-      - Diana's site list
-      - the locations Diana offers
+    - - $executive offers
+      - $executive's location data
+      - $executive offers the locations
+      - $executive gives
+      - $executive's site list
+      - the locations $executive offers
     - - detention locations
       - every detention site
       - locations of every detention site
@@ -681,15 +681,15 @@ deliveries:
       - all detention facilities
   theorist_confession_available:
     must_convey:
-    - - Daniel's confession
-      - Daniel admits
-      - Daniel transmits
-      - Daniel's admission
-      - Daniel confesses
-      - Daniel sends his confession
+    - - $theorist's confession
+      - $theorist admits
+      - $theorist transmits
+      - $theorist's admission
+      - $theorist confesses
+      - $theorist sends his confession
     - - helped create JANUS
       - role in creating JANUS
-      - authenticate Josephine's evidence
+      - authenticate $friend's evidence
       - helped build the AI
       - JANUS development role
       - his part in JANUS
