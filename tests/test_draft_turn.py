@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
 
 from storygame.runtime import draft_turn
 from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_records import fixed_told_ids
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
@@ -1468,3 +1470,68 @@ def test_fixed_move_by_unreachable_actor_with_attempt_relocate_repairs():
         changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
     )
     _assert_fixed(state, result, before)
+
+
+def test_fixed_dynamic_thing_is_told_about_during_repair():
+    state = state_for()
+
+    def setup(current):
+        world = world_for(current.package, current.facts)
+        area = world.parent(current.package.world.protagonist_id)
+        created = world.create("invented fixed thing", area, fixed=True)
+        assert created.ok
+
+    fake = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    sw("$player.first tries to move the invented fixed thing."),
+                    attempt={"about": [], "relocates": ["invented fixed thing"]},
+                    changes=[
+                        {
+                            "op": "move",
+                            "thing": "invented fixed thing",
+                            "to": sw("$player.first"),
+                            "by": sw("$player.first"),
+                        }
+                    ],
+                ),
+            },
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    sw("$player.first leaves the invented fixed thing alone."),
+                    attempt={"about": [], "relocates": ["invented fixed thing"]},
+                ),
+            },
+        ]
+    )
+
+    setup(state)
+    result = run_draft_line(state, "Move the invented fixed thing.", fake)
+
+    assert result.published == sw("$player.first leaves the invented fixed thing alone.")
+    assert result.published.count(sw("$player.first leaves the invented fixed thing alone.")) == 1
+    assert result.records[0].stop is None
+
+
+def test_fixed_told_ids_does_not_change_first_reply():
+    state = state_for()
+    parsed = reply(
+        attempt={"about": [], "relocates": []},
+        changes=[
+            {
+                "op": "move",
+                "thing": "drawer",
+                "to": sw("$player.first"),
+                "by": sw("$player.first"),
+            }
+        ],
+    )
+    original = deepcopy(parsed)
+
+    fixed_told_ids(state, parsed, [{"code": "fixed_in_place", "fields": ["changes.0"]}])
+    assert parsed == original
