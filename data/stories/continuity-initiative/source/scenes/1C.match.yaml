@@ -38,7 +38,7 @@ claims:
   k_sl_1c_b_r2:
     aliases:
     - captives confirmed alive
-    - michelle possible sighting
+    - $friend.lower possible sighting
     action_evidence:
     - - watch
       - observe
@@ -46,28 +46,28 @@ claims:
       - study
       - inspect
       - examine
-    - - Michelle
-      - woman who looks like Michelle
+    - - $friend
+      - woman who looks like $friend
     - - processing line
       - processing area
       - observation shaft
     must_convey: []
   k_sl_1c_d_r1:
     aliases:
-    - follow Brandon through the service entrance
+    - follow $theorist through the service entrance
     action_evidence:
     - - follow
       - enter
       - use
       - open
       - move through
-    - - Brandon
+    - - $theorist
       - service entrance
       - service level
       - sweep
     must_convey:
-    - - Brandon leads
-      - follow Brandon
+    - - $theorist leads
+      - follow $theorist
     - - service entrance
       - service level
     leak_terms: []
@@ -93,16 +93,16 @@ claims:
     - - thermos
   k_sl_1c_f_r1:
     aliases:
-    - Brandon watches door
+    - $theorist watches door
     action_evidence:
     - - watch
       - study
       - look at
       - glance at
       - notice
-    - - Brandon
+    - - $theorist
     must_convey:
-    - - Brandon
+    - - $theorist
     - - door
   k_sl_1c_g_r1:
     aliases:
@@ -141,7 +141,7 @@ claims:
     leak_terms: []
   k_sl_1c_c_secure_route:
     aliases:
-    - ask Brandon about the transfer route
+    - ask $theorist about the transfer route
     action_evidence:
     - - ask
       - talk to
@@ -149,13 +149,13 @@ claims:
       - open
       - unlock
       - use
-    - - Brandon
+    - - $theorist
       - transfer route
       - service entrance
       - transit token
     must_convey:
-    - - Brandon
-      - Brandon's help
+    - - $theorist
+      - $theorist's help
     - - transfer route
       - service entrance
     leak_terms: []
@@ -187,7 +187,7 @@ deliveries:
   captives_confirmed_alive:
     must_convey:
     - - observation shaft
-      - Kristin sees
+      - $player sees
       - processing area
       - the observation shaft
       - saw the processing line
@@ -206,7 +206,7 @@ deliveries:
       - missing records
   service_level_access_known:
     must_convey:
-    - - Brandon
-      - Brandon's help
+    - - $theorist
+      - $theorist's help
     - - transfer route
       - service entrance

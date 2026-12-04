@@ -36,17 +36,17 @@ setting:
 - The cooling-service archive panel has no screen.
 - Using the cooling-service archive panel requires no further credentials.
 prop_pool: []
-entry: "One night in Brandon's hideout has turned years of leaked Continuity Initiative documents into two inspector badges and a work order for a cooling-water fault. Now the badges have to work. Kristin and Brandon stand at the facility gate while a shift supervisor walks out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he says. \"If there is a fault, show me. The cooling manifold is just inside the gate. Put your hands on the lines, read the gauge, trace the vent, and tell me exactly what is failing.\" Brandon murmurs, \"This is your field, Kristin. Be precise.\"\n\n"
+entry: "One night in $theorist's hideout has turned years of leaked Continuity Initiative documents into two inspector badges and a work order for a cooling-water fault. Now the badges have to work. $player and $theorist stand at the facility gate while a shift supervisor walks out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he says. \"If there is a fault, show me. The cooling manifold is just inside the gate. Put your hands on the lines, read the gauge, trace the vent, and tell me exactly what is failing.\" $theorist murmurs, \"This is your field, $player. Be precise.\"\n\n"
 entry_additions:
 - when:
   - processing_numbers_copied
-  text: Kristin still has the copied prisoner numbers. The codes on the supervisor's work orders look like the same system.
+  text: $player still has the copied prisoner numbers. The codes on the supervisor's work orders look like the same system.
 - when:
   - service_level_access_known
-  text: Brandon knows the service approach. If they get past this man, he can take them around the second checkpoint.
+  text: $theorist knows the service approach. If they get past this man, he can take them around the second checkpoint.
 entry_claims:
 - claim_id: k_scene_2a_entry
-  says: Kristin and Brandon are at the facility gate and must prove the cooling system is failing to get inside.
+  says: $player and $theorist are at the facility gate and must prove the cooling system is failing to get inside.
   entities:
   - player
   - regional_facility
@@ -60,18 +60,18 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: "**Setting:** The facility gate, its cooling manifold, and the infrastructure corridors beyond\n\n**Characters:**\n\n* Kristin Schweitzer\n* Brandon Corfman\n* The shift supervisor\n\n**Plot:** Kristin and Brandon arrive at the facility as outside cooling-water inspectors. A doubtful shift supervisor will not accept their paperwork and makes Kristin prove the fault. The fault is real. Kristin's Army infrastructure experience, not the forged credentials, gets them inside. Unknown to them, a camera has already marked Brandon."
+brief: "**Setting:** The facility gate, its cooling manifold, and the infrastructure corridors beyond\n\n**Characters:**\n\n* $player.first $player.last\n* $theorist.first $theorist.last\n* The shift supervisor\n\n**Plot:** $player and $theorist arrive at the facility as outside cooling-water inspectors. A doubtful shift supervisor will not accept their paperwork and makes $player prove the fault. The fault is real. $player's Army infrastructure experience, not the forged credentials, gets them inside. Unknown to them, a camera has already marked $theorist."
 outline:
 - id: 2A.1
   anchor: scene-2a1--theorists-hideout
-  title: Brandon’s Hideout
+  title: $theorist’s Hideout
   details:
   - abandoned communications center
   - leaked documents
   - inspector badges
   - forged work order
   - one night
-  prose: "The scene does not play in the hideout. Brandon's hideout sits inside an abandoned communications center, full of servers, salvaged hardware and years of leaked Continuity Initiative documents. He was preparing for this long before the disappearances, after he tried to expose the program and was dismissed as unstable. In one night there, he and Kristin built two inspector badges and a work order for a cooling-water fault.\n\nThe hideout is backstory Kristin can ask Brandon about. It is not a place the player must work through."
+  prose: "The scene does not play in the hideout. $theorist's hideout sits inside an abandoned communications center, full of servers, salvaged hardware and years of leaked Continuity Initiative documents. He was preparing for this long before the disappearances, after he tried to expose the program and was dismissed as unstable. In one night there, he and $player built two inspector badges and a work order for a cooling-water fault.\n\nThe hideout is backstory $player can ask $theorist about. It is not a place the player must work through."
 - id: 2A.2
   anchor: scene-2a2--the-infiltration-plan
   title: The Infiltration Plan
@@ -83,19 +83,19 @@ outline:
   - ventilation readings
   - inspector badges
   - alarm log
-  prose: "The scene opens at the facility gate. The facility's cooling-water and ventilation readings have been unstable for weeks, which is why an outside inspection is believable. The plan is simple: get past the gate, reach the infrastructure corridors, and find the records.\n\nA shift supervisor comes out to meet them. He has no record of the inspection and does not trust paperwork he did not ask for. He is the person in the way.\n\nThe badges are good work. If Kristin asks how they got them right in one night, Brandon says, \"The readers only check three things. I know which three.\" He says it too easily, and he does not say how he knows.\n\nThe supervisor carries a tablet with the alarm log. If Kristin reads it, the cooling alarm has fired forty times in three weeks, and every one was closed from upstairs as a sensor fault. None carries his name. He reset the gauge himself each time, and each time the pressure came back down. That is why he is angry, and why he wants proof and not paperwork."
+  prose: "The scene opens at the facility gate. The facility's cooling-water and ventilation readings have been unstable for weeks, which is why an outside inspection is believable. The plan is simple: get past the gate, reach the infrastructure corridors, and find the records.\n\nA shift supervisor comes out to meet them. He has no record of the inspection and does not trust paperwork he did not ask for. He is the person in the way.\n\nThe badges are good work. If $player asks how they got them right in one night, $theorist says, \"The readers only check three things. I know which three.\" He says it too easily, and he does not say how he knows.\n\nThe supervisor carries a tablet with the alarm log. If $player reads it, the cooling alarm has fired forty times in three weeks, and every one was closed from upstairs as a sensor fault. None carries his name. He reset the gauge himself each time, and each time the pressure came back down. That is why he is angry, and why he wants proof and not paperwork."
 - id: 2A.3
   anchor: scene-2a3--entering-the-facility
   title: Entering the Facility
   details:
   - cooling manifold
   - real fault
-  - Kristin's expertise
+  - $player's expertise
   - supervisor's test
   - pumps and the heavy door
   - infrastructure corridors
   - inspection console
-  prose: "The supervisor will not argue at the gate. He walks them to the cooling manifold and says, \"Show me.\"\n\nThe fault is real. A pressure problem in the cooling water is getting worse, and the ventilation is masking it. Kristin finds it the way she would have in the Army, by feel, by gauge and by tracing the lines, and she explains in her own words what will fail if nobody fixes it. The supervisor has been blamed for alarms he could not explain. Hearing the real cause changes his manner.\n\nThe return line carries water back from the corridors into the manifold. Tracing it upstream shows where it comes from. It shares its feed with the pumps that keep the lower levels dry, and a heavy door across the corridor beyond holds water back. If the pressure fails, the pumps lose power first. This is a fact about the building and not a plan. Nothing here lets her touch either one.\n\nIf Kristin has the copied prisoner numbers, she recognizes the processing-line codes on his work orders. If she knows the service approach, Brandon steers them around the second checkpoint, and the supervisor notices the shortcut.\n\nA convincing explanation earns them restricted access to the infrastructure corridors. A vague or overlong one still gets them in, but the supervisor logs them for a follow-up audit and keeps an eye on them. If Kristin stalls, his patience runs out and he escorts them in himself, to watch. Every path reaches the corridors.\n\nThe corridor inspection console accepts their temporary credentials long enough to show water-pressure, ventilation, door and lighting diagnostics. Kristin notes its limits before they move on: it can report faults and cycle noncritical systems, but it cannot open detention cells or change the main flood controls."
+  prose: "The supervisor will not argue at the gate. He walks them to the cooling manifold and says, \"Show me.\"\n\nThe fault is real. A pressure problem in the cooling water is getting worse, and the ventilation is masking it. $player finds it the way she would have in the Army, by feel, by gauge and by tracing the lines, and she explains in her own words what will fail if nobody fixes it. The supervisor has been blamed for alarms he could not explain. Hearing the real cause changes his manner.\n\nThe return line carries water back from the corridors into the manifold. Tracing it upstream shows where it comes from. It shares its feed with the pumps that keep the lower levels dry, and a heavy door across the corridor beyond holds water back. If the pressure fails, the pumps lose power first. This is a fact about the building and not a plan. Nothing here lets her touch either one.\n\nIf $player has the copied prisoner numbers, she recognizes the processing-line codes on his work orders. If she knows the service approach, $theorist steers them around the second checkpoint, and the supervisor notices the shortcut.\n\nA convincing explanation earns them restricted access to the infrastructure corridors. A vague or overlong one still gets them in, but the supervisor logs them for a follow-up audit and keeps an eye on them. If $player stalls, his patience runs out and he escorts them in himself, to watch. Every path reaches the corridors.\n\nThe corridor inspection console accepts their temporary credentials long enough to show water-pressure, ventilation, door and lighting diagnostics. $player notes its limits before they move on: it can report faults and cycle noncritical systems, but it cannot open detention cells or change the main flood controls."
 - id: 2A.4
   anchor: scene-2a4--the-first-complication
   title: The First Complication
@@ -104,62 +104,62 @@ outline:
   - facial recognition
   - former developer
   - quiet alert
-  - Rebecca Jenkins
-  prose: "While Kristin works the manifold, a security camera turns toward Brandon and stays on him. The narration may show the camera. Neither Kristin nor Brandon remarks on it.\n\nIf Kristin looks at the camera, she sees only that it has turned and stays on Brandon. Brandon does not look up. She learns nothing she can use from it.\n\nFacial recognition has identified Brandon as a former Continuity Initiative developer and contractor. Instead of raising a general alarm, the system quietly alerts Rebecca Jenkins. Rebecca orders security to watch Brandon rather than arrest him. She wants to know why he has returned and whom he has brought.\n\nKristin and Brandon do not know their infiltration has been compromised."
+  - $executive.first $executive.last
+  prose: "While $player works the manifold, a security camera turns toward $theorist and stays on him. The narration may show the camera. Neither $player nor $theorist remarks on it.\n\nIf $player looks at the camera, she sees only that it has turned and stays on $theorist. $theorist does not look up. She learns nothing she can use from it.\n\nFacial recognition has identified $theorist as a former Continuity Initiative developer and contractor. Instead of raising a general alarm, the system quietly alerts $executive.first $executive.last. $executive orders security to watch $theorist rather than arrest him. She wants to know why he has returned and whom he has brought.\n\n$player and $theorist do not know their infiltration has been compromised."
 facts:
   supervisor_impatient:
     purpose: The shift supervisor has shown at the gate that his patience is running out.
   manifold_fault_found:
-    purpose: Kristin has found the cooling-water pressure fault at the manifold.
+    purpose: $player has found the cooling-water pressure fault at the manifold.
   badge_craft_noted:
-    purpose: Kristin has noticed how easily Brandon knows what the badge readers check.
+    purpose: $player has noticed how easily $theorist knows what the badge readers check.
     on_assert: []
   alarm_log_read:
-    purpose: Kristin has read the cooling alarm log on the supervisor's tablet.
+    purpose: $player has read the cooling alarm log on the supervisor's tablet.
     on_assert: []
   return_line_traced:
-    purpose: Kristin has traced the return line to the pumps and the heavy door.
+    purpose: $player has traced the return line to the pumps and the heavy door.
     on_assert: []
   camera_on_theorist_seen:
-    purpose: Kristin has seen the security camera turn and stay on Brandon.
+    purpose: $player has seen the security camera turn and stay on $theorist.
     on_assert: []
   restricted_corridor_access:
-    purpose: Kristin and Brandon have access to restricted infrastructure corridors and the limited diagnostic console assigned to the inspection cover.
+    purpose: $player and $theorist have access to restricted infrastructure corridors and the limited diagnostic console assigned to the inspection cover.
     delivery:
       source_kind: npc
       source_entity: shift_supervisor
-      fallback_text: The shift supervisor walks Kristin and Brandon to the cooling manifold. The real cooling-water pressure fault is present. The cooling-water pressure fault is real. A ventilation fault is present. He grants them access to the restricted infrastructure corridors.
+      fallback_text: The shift supervisor walks $player and $theorist to the cooling manifold. The real cooling-water pressure fault is present. The cooling-water pressure fault is real. A ventilation fault is present. He grants them access to the restricted infrastructure corridors.
   executive_observing_infiltrators:
-    purpose: Rebecca has quietly ordered the infiltrators observed; this fact is not automatically known to Kristin.
+    purpose: $executive has quietly ordered the infiltrators observed; this fact is not automatically known to $player.
     delivery:
       source_kind: inference
-      fallback_text: A camera keeps watching Brandon while the shift supervisor keeps the inspection team under scrutiny.
+      fallback_text: A camera keeps watching $theorist while the shift supervisor keeps the inspection team under scrutiny.
   cover_suspected:
-    purpose: The doubtful inspection has put Kristin and Brandon under closer watch for the archive audit.
+    purpose: The doubtful inspection has put $player and $theorist under closer watch for the archive audit.
     delivery:
       source_kind: npc
       source_entity: shift_supervisor
       fallback_text: The shift supervisor logs them for a follow-up audit. He lets them enter under closer watch.
   supervisor_convinced:
-    purpose: The shift supervisor accepts Kristin's diagnosis of the real cooling fault.
+    purpose: The shift supervisor accepts $player's diagnosis of the real cooling fault.
     delivery:
       source_kind: npc
       source_entity: shift_supervisor
-      fallback_text: The shift supervisor is convinced that Kristin's cooling diagnosis is genuine. He grants them clean access to the restricted infrastructure corridors.
+      fallback_text: The shift supervisor is convinced that $player's cooling diagnosis is genuine. He grants them clean access to the restricted infrastructure corridors.
   inspection_console_used:
-    purpose: Kristin has used the limited inspection console during the real fault diagnosis.
+    purpose: $player has used the limited inspection console during the real fault diagnosis.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Kristin uses the limited inspection console. It can report faults and cycle noncritical systems. It cannot open detention cells or change the main flood controls.
+      fallback_text: $player uses the limited inspection console. It can report faults and cycle noncritical systems. It cannot open detention cells or change the main flood controls.
   inspection_window_missed:
-    purpose: The supervisor's inspection window closed before Kristin resolved the incident.
+    purpose: The supervisor's inspection window closed before $player resolved the incident.
     delivery:
       source_kind: observation
       source_entity: shift_supervisor
       fallback_text: The shift supervisor's patience ends, and the inspection window closes.
   supervisor_escorting:
-    purpose: The shift supervisor is escorting Kristin and Brandon into the inspection under watch.
+    purpose: The shift supervisor is escorting $player and $theorist into the inspection under watch.
     delivery:
       source_kind: observation
       source_entity: shift_supervisor
@@ -215,7 +215,7 @@ beats:
   sets:
     inspection_window_missed: true
   say:
-  - text: The shift supervisor's patience ends. He escorts Kristin and Brandon in to watch the inspection.
+  - text: The shift supervisor's patience ends. He escorts $player and $theorist in to watch the inspection.
     verbatim: false
   delivers:
   - k_inspection_window_missed
@@ -224,7 +224,7 @@ beats:
   sets:
     supervisor_escorting: true
   say:
-  - text: The shift supervisor stays close. He tells Kristin to prove what is wrong with the cooling water.
+  - text: The shift supervisor stays close. He tells $player to prove what is wrong with the cooling water.
     verbatim: false
   when:
     inspection_window_missed: true
@@ -262,17 +262,17 @@ reveals:
   - 2A.4
   notes:
     available_when: '- `inspection_window_missed` is false.'
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- The shift supervisor\n- Cooling manifold and pressure gauge"
-    dramatic_purpose: '- Let Kristin inspect the manifold and find the fault before the supervisor asks for her diagnosis.'
-    possible_realizations: "- Kristin feels the cooling lines, reads the gauge, or traces the vent.\n- The supervisor asks what is failing and what happens if nobody fixes it."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The shift supervisor\n- Cooling manifold and pressure gauge"
+    dramatic_purpose: '- Let $player inspect the manifold and find the fault before the supervisor asks for her diagnosis.'
+    possible_realizations: "- $player feels the cooling lines, reads the gauge, or traces the vent.\n- The supervisor asks what is failing and what happens if nobody fixes it."
     effects: '- May set `manifold_fault_found`.'
-    completion: '- Kristin has found the cooling-water pressure fault.'
+    completion: '- $player has found the cooling-water pressure fault.'
     abort: '- The scene is no longer `2A`.'
-    protected_boundary: "- The full diagnosis and restricted access remain unresolved until the supervisor hears Kristin's explanation."
+    protected_boundary: "- The full diagnosis and restricted access remain unresolved until the supervisor hears $player's explanation."
   variants:
     r1:
       realization_id: SL-2A-B-R1
-      intent: Kristin finds the cooling-water pressure fault at the manifold.
+      intent: $player finds the cooling-water pressure fault at the manifold.
       commits:
         manifold_fault_found: true
       helps_exit: []
@@ -280,7 +280,7 @@ reveals:
       - 2A.3
       - 2A.4
       claim_id: k_sl_2a_b_r1
-      says: Kristin finds the cooling-water pressure fault at the manifold.
+      says: $player finds the cooling-water pressure fault at the manifold.
       entities:
       - player
       - shift_supervisor
@@ -300,7 +300,7 @@ reveals:
       repeatable: false
       when:
         inspection_window_missed: false
-      text: Kristin feels the cooling lines, reads the gauge and traces the vent. The water pressure is falling on the return line, and the ventilation is hiding the drop. The shift supervisor says, "Well? What is failing, and what happens if nobody fixes it?"
+      text: $player feels the cooling lines, reads the gauge and traces the vent. The water pressure is falling on the return line, and the ventilation is hiding the drop. The shift supervisor says, "Well? What is failing, and what happens if nobody fixes it?"
       earn_when: feels the cooling lines, reads the gauge or traces the vent at the cooling manifold
 - id: sl_2a_c
   storylet_id: SL-2A-C
@@ -321,18 +321,18 @@ reveals:
   - 2A.3
   - 2A.4
   notes:
-    available_when: "- Kristin and Brandon are at the facility gate.\n- The shift supervisor is questioning their unscheduled inspection.\n- `manifold_fault_found` is true."
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- The shift supervisor\n- Inspection console\n- False credentials"
-    dramatic_purpose: "- Make Kristin’s infrastructure experience the reason the cover works.\n- Let entry succeed while Rebecca quietly watches Brandon."
-    possible_realizations: "- The supervisor takes them to the cooling manifold and says, “Show me.”\n- Kristin feels the pipe, reads the gauge, and traces the vent.\n- She explains the real pressure fault in her own words.\n- A camera turns toward Brandon and stays on him.\n- The inspection console reports faults and cycles noncritical systems.\n- The console cannot open detention cells or change the main flood controls."
+    available_when: "- $player and $theorist are at the facility gate.\n- The shift supervisor is questioning their unscheduled inspection.\n- `manifold_fault_found` is true."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The shift supervisor\n- Inspection console\n- False credentials"
+    dramatic_purpose: "- Make $player’s infrastructure experience the reason the cover works.\n- Let entry succeed while $executive quietly watches $theorist."
+    possible_realizations: "- The supervisor takes them to the cooling manifold and says, “Show me.”\n- $player feels the pipe, reads the gauge, and traces the vent.\n- She explains the real pressure fault in her own words.\n- A camera turns toward $theorist and stays on him.\n- The inspection console reports faults and cycles noncritical systems.\n- The console cannot open detention cells or change the main flood controls."
     effects: "- May set `restricted_corridor_access`.\n- May set `executive_observing_infiltrators`.\n- May set `inspection_console_used`.\n- A doubtful explanation may set `cover_suspected`."
-    completion: '- Kristin and Brandon have reached the infrastructure corridors.'
+    completion: '- $player and $theorist have reached the infrastructure corridors.'
     abort: '- The scene is no longer `2A`.'
-    protected_boundary: '- Kristin and Brandon do not learn that Rebecca is watching them.'
+    protected_boundary: '- $player and $theorist do not learn that $executive is watching them.'
   variants:
     r5:
       realization_id: SL-2A-C-R5
-      intent: Kristin gives a convincing diagnosis of the real cooling fault and earns clean restricted corridor access.
+      intent: $player gives a convincing diagnosis of the real cooling fault and earns clean restricted corridor access.
       commits:
         supervisor_convinced: true
         restricted_corridor_access: true
@@ -348,7 +348,7 @@ reveals:
         advantages:
         - supervisor_convinced
       claim_id: k_sl_2a_c_r5
-      says: Kristin proves that the cooling fault is real and gains access to the restricted infrastructure corridors.
+      says: $player proves that the cooling fault is real and gains access to the restricted infrastructure corridors.
       entities:
       - player
       - theorist
@@ -372,11 +372,11 @@ reveals:
       repeatable: false
       when:
         manifold_fault_found: true
-      text: Kristin proves that the genuine cooling-water pressure fault is real. She finds a ventilation fault. The shift supervisor grants access to the restricted infrastructure corridors. The limited console can report faults and cycle noncritical systems. It cannot open detention cells or change the main flood controls.
+      text: $player proves that the genuine cooling-water pressure fault is real. She finds a ventilation fault. The shift supervisor grants access to the restricted infrastructure corridors. The limited console can report faults and cycle noncritical systems. It cannot open detention cells or change the main flood controls.
       earn_when: diagnoses the cooling fault at the manifold and explains the pressure and ventilation problem to the shift supervisor
     r6:
       realization_id: SL-2A-C-R6
-      intent: Kristin gives a vague or overlong diagnosis and reaches the corridors under a follow-up watch.
+      intent: $player gives a vague or overlong diagnosis and reaches the corridors under a follow-up watch.
       commits:
         restricted_corridor_access: true
         executive_observing_infiltrators: true
@@ -394,7 +394,7 @@ reveals:
         costs:
         - cover_suspected
       claim_id: k_sl_2a_c_r6
-      says: Kristin gives a vague or overlong diagnosis, and the shift supervisor lets them in under closer watch.
+      says: $player gives a vague or overlong diagnosis, and the shift supervisor lets them in under closer watch.
       entities:
       - player
       - theorist
@@ -418,13 +418,13 @@ reveals:
       repeatable: false
       when:
         manifold_fault_found: true
-      text: Kristin gives a vague account of the cooling-water pressure fault and the ventilation fault. The shift supervisor logs them for a follow-up audit. He lets them enter the restricted infrastructure corridors under closer watch. The limited console can report faults and cycle noncritical systems. It cannot open detention cells or change the main flood controls.
+      text: $player gives a vague account of the cooling-water pressure fault and the ventilation fault. The shift supervisor logs them for a follow-up audit. He lets them enter the restricted infrastructure corridors under closer watch. The limited console can report faults and cycle noncritical systems. It cannot open detention cells or change the main flood controls.
       earn_when: gives a vague or overlong explanation of the cooling and ventilation faults to the shift supervisor
 - id: sl_2a_e
   storylet_id: SL-2A-E
   title: The Badge Readers
   guidance:
-    pressure_role: Let Kristin notice Brandon's precise knowledge of the inspector badges.
+    pressure_role: Let $player notice $theorist's precise knowledge of the inspector badges.
     window:
       earliest_turn: 0
       target_turn: 2
@@ -439,24 +439,24 @@ reveals:
   - 2A.2
   notes:
     available_when: '- `inspection_window_missed` is false.'
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Inspector badges"
-    dramatic_purpose: '- Let Kristin notice how easily Brandon understands the forged badges.'
-    possible_realizations: '- Kristin asks Brandon about the badges or checks them.'
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Inspector badges"
+    dramatic_purpose: '- Let $player notice how easily $theorist understands the forged badges.'
+    possible_realizations: '- $player asks $theorist about the badges or checks them.'
     effects: '- Sets `badge_craft_noted`.'
-    completion: "- Kristin has noticed Brandon's precise knowledge of the badge readers."
+    completion: "- $player has noticed $theorist's precise knowledge of the badge readers."
     abort: '- The scene is no longer `2A`.'
-    protected_boundary: "- The protected system, Brandon's past, and Rebecca's interest remain undisclosed."
+    protected_boundary: "- The protected system, $theorist's past, and $executive's interest remain undisclosed."
   variants:
     r1:
       realization_id: SL-2A-E-R1
-      intent: Brandon knows exactly what the badge readers check.
+      intent: $theorist knows exactly what the badge readers check.
       commits:
         badge_craft_noted: true
       helps_exit: []
       from_outline:
       - 2A.2
       claim_id: k_sl_2a_e_r1
-      says: Brandon knows exactly what the badge readers check.
+      says: $theorist knows exactly what the badge readers check.
       entities:
       - player
       - theorist
@@ -477,13 +477,13 @@ reveals:
       repeatable: false
       when:
         inspection_window_missed: false
-      text: The badges are good work. Brandon says, "The readers only check three things. I know which three." He says it easily, and he does not say how he knows.
-      earn_when: asks Brandon how the badges were made or checks the badges
+      text: The badges are good work. $theorist says, "The readers only check three things. I know which three." He says it easily, and he does not say how he knows.
+      earn_when: asks $theorist how the badges were made or checks the badges
 - id: sl_2a_f
   storylet_id: SL-2A-F
   title: The Alarm Log
   guidance:
-    pressure_role: Let Kristin read the alarm history on the supervisor's tablet.
+    pressure_role: Let $player read the alarm history on the supervisor's tablet.
     window:
       earliest_turn: 0
       target_turn: 2
@@ -498,17 +498,17 @@ reveals:
   - 2A.2
   notes:
     available_when: '- `inspection_window_missed` is false.'
-    participants: "- Kristin Schweitzer\n- The shift supervisor\n- Alarm log"
-    dramatic_purpose: "- Let Kristin read the history behind the supervisor's anger."
-    possible_realizations: "- Kristin reads or checks the alarm log on the supervisor's tablet."
+    participants: "- $player.first $player.last\n- The shift supervisor\n- Alarm log"
+    dramatic_purpose: "- Let $player read the history behind the supervisor's anger."
+    possible_realizations: "- $player reads or checks the alarm log on the supervisor's tablet."
     effects: '- Sets `alarm_log_read`.'
-    completion: '- Kristin has read the cooling alarm history.'
+    completion: '- $player has read the cooling alarm history.'
     abort: '- The scene is no longer `2A`.'
-    protected_boundary: "- The protected system, Brandon's past, and Rebecca's interest remain undisclosed."
+    protected_boundary: "- The protected system, $theorist's past, and $executive's interest remain undisclosed."
   variants:
     r1:
       realization_id: SL-2A-F-R1
-      intent: Kristin reads the cooling alarm log on the supervisor's tablet.
+      intent: $player reads the cooling alarm log on the supervisor's tablet.
       commits:
         alarm_log_read: true
       helps_exit: []
@@ -542,7 +542,7 @@ reveals:
   storylet_id: SL-2A-G
   title: The Return Line
   guidance:
-    pressure_role: Let Kristin trace the building consequence of the manifold fault.
+    pressure_role: Let $player trace the building consequence of the manifold fault.
     window:
       earliest_turn: 0
       target_turn: 2
@@ -558,17 +558,17 @@ reveals:
   - 2A.3
   notes:
     available_when: "- `inspection_window_missed` is false.\n- `manifold_fault_found` is true."
-    participants: "- Kristin Schweitzer\n- Return line"
-    dramatic_purpose: '- Let Kristin trace the building consequence of the manifold fault.'
-    possible_realizations: '- Kristin traces or follows the return line from the manifold.'
+    participants: "- $player.first $player.last\n- Return line"
+    dramatic_purpose: '- Let $player trace the building consequence of the manifold fault.'
+    possible_realizations: '- $player traces or follows the return line from the manifold.'
     effects: '- Sets `return_line_traced`.'
-    completion: '- Kristin has traced the return line to the pumps and the heavy door.'
+    completion: '- $player has traced the return line to the pumps and the heavy door.'
     abort: '- The scene is no longer `2A`.'
-    protected_boundary: "- The protected system, Brandon's past, and Rebecca's interest remain undisclosed."
+    protected_boundary: "- The protected system, $theorist's past, and $executive's interest remain undisclosed."
   variants:
     r1:
       realization_id: SL-2A-G-R1
-      intent: Kristin traces the return line from the manifold.
+      intent: $player traces the return line from the manifold.
       commits:
         return_line_traced: true
       helps_exit: []
@@ -594,13 +594,13 @@ reveals:
       when:
         inspection_window_missed: false
         manifold_fault_found: true
-      text: Kristin follows the return line upstream, away from the manifold. It shares its feed with the pumps that keep the lower levels dry, and a heavy door across the corridor beyond holds water back. If the pressure fails, the pumps lose power first. She touches neither.
+      text: $player follows the return line upstream, away from the manifold. It shares its feed with the pumps that keep the lower levels dry, and a heavy door across the corridor beyond holds water back. If the pressure fails, the pumps lose power first. She touches neither.
       earn_when: traces or follows the return line from the manifold
 - id: sl_2a_h
   storylet_id: SL-2A-H
   title: The Camera
   guidance:
-    pressure_role: Let Kristin observe the camera's attention without explaining it.
+    pressure_role: Let $player observe the camera's attention without explaining it.
     window:
       earliest_turn: 0
       target_turn: 2
@@ -616,24 +616,24 @@ reveals:
   - 2A.4
   notes:
     available_when: "- `inspection_window_missed` is false.\n- `manifold_fault_found` is true."
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Security camera"
-    dramatic_purpose: "- Let Kristin observe the camera's attention without explaining it."
-    possible_realizations: '- Kristin looks at or watches the security camera.'
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Security camera"
+    dramatic_purpose: "- Let $player observe the camera's attention without explaining it."
+    possible_realizations: '- $player looks at or watches the security camera.'
     effects: '- Sets `camera_on_theorist_seen`.'
-    completion: '- Kristin has seen the camera turn toward Brandon.'
+    completion: '- $player has seen the camera turn toward $theorist.'
     abort: '- The scene is no longer `2A`.'
     protected_boundary: "- The reason for the camera's attention remains undisclosed."
   variants:
     r1:
       realization_id: SL-2A-H-R1
-      intent: The security camera has turned toward Brandon.
+      intent: The security camera has turned toward $theorist.
       commits:
         camera_on_theorist_seen: true
       helps_exit: []
       from_outline:
       - 2A.4
       claim_id: k_sl_2a_h_r1
-      says: The security camera has turned toward Brandon.
+      says: The security camera has turned toward $theorist.
       entities:
       - player
       - theorist
@@ -655,13 +655,13 @@ reveals:
       when:
         inspection_window_missed: false
         manifold_fault_found: true
-      text: The camera holds Brandon in its view. Brandon does not look up.
+      text: The camera holds $theorist in its view. $theorist does not look up.
       earn_when: looks at or watches the security camera
 - id: sl_2a_d
   storylet_id: SL-2A-D
   title: The Supervisor Takes Them In
   guidance:
-    pressure_role: Let the missed inspection window carry Kristin and Brandon into the corridors under watch.
+    pressure_role: Let the missed inspection window carry $player and $theorist into the corridors under watch.
     window:
       earliest_turn: 5
       target_turn: 6
@@ -677,17 +677,17 @@ reveals:
   - 2A.4
   notes:
     available_when: '- `inspection_window_missed` is true.'
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- The shift supervisor\n- Inspection console"
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The shift supervisor\n- Inspection console"
     dramatic_purpose: '- Turn a missed inspection window into entry under watch.'
-    possible_realizations: "- The supervisor’s patience ends.\n- He escorts Kristin and Brandon to the manifold and watches the test.\n- Kristin proves the fault well enough to reach the infrastructure corridors.\n- The supervisor logs the inspection for follow-up."
+    possible_realizations: "- The supervisor’s patience ends.\n- He escorts $player and $theorist to the manifold and watches the test.\n- $player proves the fault well enough to reach the infrastructure corridors.\n- The supervisor logs the inspection for follow-up."
     effects: "- Sets `restricted_corridor_access`.\n- Sets `executive_observing_infiltrators`.\n- Sets `inspection_console_used`.\n- Sets `cover_suspected`.\n- Sets `supervisor_escorting`."
-    completion: '- Kristin and Brandon have reached the infrastructure corridors under watch.'
+    completion: '- $player and $theorist have reached the infrastructure corridors under watch.'
     abort: '- The scene is no longer `2A`.'
-    protected_boundary: '- Kristin and Brandon do not learn that Rebecca is watching them.'
+    protected_boundary: '- $player and $theorist do not learn that $executive is watching them.'
   variants:
     r1:
       realization_id: SL-2A-D-R1
-      intent: The supervisor escorts Kristin and Brandon to the manifold, watches the test, and logs the inspection.
+      intent: The supervisor escorts $player and $theorist to the manifold, watches the test, and logs the inspection.
       commits:
         restricted_corridor_access: true
         executive_observing_infiltrators: true
@@ -701,7 +701,7 @@ reveals:
       - 2A.3
       - 2A.4
       claim_id: k_supervisor_escorting
-      says: The shift supervisor escorts Kristin and Brandon into the inspection under watch.
+      says: The shift supervisor escorts $player and $theorist into the inspection under watch.
       entities: []
       reach: []
       relevance:
@@ -717,7 +717,7 @@ reveals:
         supervisor_escorting: true
       extra_claims:
       - claim_id: k_inspection_recovery_ready
-        says: The escorted inspection is ready to carry Kristin and Brandon into the corridors.
+        says: The escorted inspection is ready to carry $player and $theorist into the corridors.
         entities:
         - shift_supervisor
         - regional_facility
@@ -780,7 +780,7 @@ bridge:
   - sl_2a_d
   claim:
     claim_id: k_inspection_window_missed
-    says: The supervisor's inspection window closed before Kristin resolved the facility-gate incident.
+    says: The supervisor's inspection window closed before $player resolved the facility-gate incident.
     entities: []
     reach: []
     relevance:

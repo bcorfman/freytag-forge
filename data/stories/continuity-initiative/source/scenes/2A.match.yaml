@@ -40,7 +40,7 @@ claims:
     must_convey:
     - - badges
     - - three things
-    - - Brandon
+    - - $theorist
   k_sl_2a_f_r1:
     aliases:
     - alarm log read
@@ -78,7 +78,7 @@ claims:
     - - heavy door
   k_sl_2a_h_r1:
     aliases:
-    - camera on Brandon seen
+    - camera on $theorist seen
     action_evidence:
     - - look at
       - watch
@@ -90,7 +90,7 @@ claims:
       - security camera
     must_convey:
     - - camera
-    - - Brandon
+    - - $theorist
   k_supervisor_escorting:
     aliases:
     - supervisor escorting
@@ -221,8 +221,8 @@ deliveries:
       - missing records
   service_level_access_known:
     must_convey:
-    - - Brandon
-      - Brandon's help
+    - - $theorist
+      - $theorist's help
     - - transfer route
       - service entrance
   restricted_corridor_access:
@@ -261,7 +261,7 @@ deliveries:
       - under watch
       - scrutiny
     - - camera
-      - Brandon
+      - $theorist
       - marked
       - stays on him
   cover_suspected:

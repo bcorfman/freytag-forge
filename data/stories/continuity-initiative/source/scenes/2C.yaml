@@ -1,9 +1,9 @@
 schema: 1
 scene: 2C
 location: purge_chamber
-objective: Get free of Rebecca and commit to a move before the purge
+objective: Get free of $executive and commit to a move before the purge
 freytag_phase: crisis
-situation: A command corridor on the command levels, closed at both ends by guards. Transfer orders for the captives are moving, and a maintenance network runs through the walls. Security activity is rising faster than Kristin can explain.
+situation: A command corridor on the command levels, closed at both ends by guards. Transfer orders for the captives are moving, and a maintenance network runs through the walls. Security activity is rising faster than $player can explain.
 pressure: Decide what to do before the purge begins
 turns:
   min: 8
@@ -26,11 +26,11 @@ items:
 - cart_tags
 setting: []
 prop_pool: []
-entry: "Guards close the command corridor at both ends. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. She looks at Brandon first. \"I wondered when you'd come back,\" says Rebecca Jenkins. \"Charles means to kill everyone below us, my people too. Help me remove him, Brandon, and I will give you Michelle.\" Kristin still carries the copied JANUS files.\n\n"
+entry: "Guards close the command corridor at both ends. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. She looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first $executive.last. \"$antagonist.first means to kill everyone below us, my people too. Help me remove him, $theorist, and I will give you $friend.\" $player still carries the copied JANUS files.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_2c_entry
-  says: Kristin fears a possible purge. She must choose her next move.
+  says: $player fears a possible purge. She must choose her next move.
   entities:
   - player
   - purge_chamber
@@ -44,29 +44,29 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: "**Setting:** A command corridor on the facility’s command levels, above the detention sectors\n\n**Characters:**\n\n* Kristin Schweitzer\n* Brandon Corfman\n* Rebecca Jenkins\n* Dr. Michelle McGehee, through the maintenance network\n* Charles Jenkins, through his orders\n\n**Plot:** Rebecca corners Kristin and Brandon in person and makes her offer face to face. Charles's purge order arrives in the middle of it. Brandon's apparent acceptance gets them free. Kristin commits to sending the evidence or rescuing captives by acting on it, and Michelle then shows her a way to do both."
+brief: "**Setting:** A command corridor on the facility’s command levels, above the detention sectors\n\n**Characters:**\n\n* $player.first $player.last\n* $theorist.first $theorist.last\n* $executive.first $executive.last\n* Dr. $friend.first $friend.last, through the maintenance network\n* $antagonist, through his orders\n\n**Plot:** $executive corners $player and $theorist in person and makes her offer face to face. $antagonist.first's purge order arrives in the middle of it. $theorist's apparent acceptance gets them free. $player commits to sending the evidence or rescuing captives by acting on it, and $friend then shows her a way to do both."
 outline:
 - id: 2C.1
   anchor: scene-2c1--executives-offer
-  title: Rebecca’s Offer
+  title: $executive’s Offer
   details:
   - command corridor
-  - Rebecca in person
+  - $executive in person
   - guards at both ends
-  - offer to Brandon
-  - Michelle's release
-  prose: "Rebecca has watched them since the camera turned toward Brandon in 2A. She comes herself. Guards hold both ends of the corridor. A camera over the guards has the same slow turn as the one at the manifold, and it stays on Brandon the whole time she talks.\n\nShe makes her offer to Brandon in front of Kristin. Charles has become unstable, she says. He means to kill the prisoners and the lower-level conspirators once the new government is in place. If Brandon helps her remove Charles and take control of the Continuity Initiative, she will release Michelle.\n\nKristin can speak, bluff, threaten or stay silent. Rebecca answers her, but she is negotiating with Brandon."
+  - offer to $theorist
+  - $friend's release
+  prose: "$executive has watched them since the camera turned toward $theorist in 2A. She comes herself. Guards hold both ends of the corridor. A camera over the guards has the same slow turn as the one at the manifold, and it stays on $theorist the whole time she talks.\n\nShe makes her offer to $theorist in front of $player. $antagonist.first has become unstable, she says. He means to kill the prisoners and the lower-level conspirators once the new government is in place. If $theorist helps her remove $antagonist.first and take control of the Continuity Initiative, she will release $friend.\n\n$player can speak, bluff, threaten or stay silent. $executive answers her, but she is negotiating with $theorist."
 - id: 2C.2
   anchor: scene-2c2--the-purge-order
   title: The Purge Order
   details:
-  - Rebecca's tablet
+  - $executive's tablet
   - purge order
   - corrupted JANUS records
   - her own people
-  - Charles's broadcast
-  - Brandon's yes
-  prose: "Mid-conversation, Rebecca's tablet chimes. Charles has learned that Michelle's network corrupted the JANUS records. He has ordered a full transfer of the most valuable captives and the destruction of everyone else. The purge begins within hours. The order includes Rebecca's own staff. Her face changes.\n\nAt the same time, Charles is preparing a national broadcast claiming he has found survivors of the catastrophe. He will release a few selected captives to give his new emergency government legitimacy.\n\nBrandon says yes to Rebecca. The guards stand down, and the corridor camera, which has held on him through the whole offer, swings back to its slow sweep. Rebecca has called off the watch. If Kristin looks up, she sees it let go; Brandon does not. Rebecca leaves for her office to move against Charles. Kristin cannot tell whether Brandon means it. If she refused to let him erase his name in 2B, he says yes coldly and avoids her eyes. If she let him, he glances at her as he says it."
+  - $antagonist.first's broadcast
+  - $theorist's yes
+  prose: "Mid-conversation, $executive's tablet chimes. $antagonist.first has learned that $friend's network corrupted the JANUS records. He has ordered a full transfer of the most valuable captives and the destruction of everyone else. The purge begins within hours. The order includes $executive's own staff. Her face changes.\n\nAt the same time, $antagonist.first is preparing a national broadcast claiming he has found survivors of the catastrophe. He will release a few selected captives to give his new emergency government legitimacy.\n\n$theorist says yes to $executive. The guards stand down, and the corridor camera, which has held on him through the whole offer, swings back to its slow sweep. $executive has called off the watch. If $player looks up, she sees it let go; $theorist does not. $executive leaves for her office to move against $antagonist.first. $player cannot tell whether $theorist means it. If she refused to let him erase his name in 2B, he says yes coldly and avoids her eyes. If she let him, he glances at her as he says it."
 - id: 2C.3
   anchor: scene-2c3--evidence-or-rescue
   title: Evidence or Rescue
@@ -75,103 +75,103 @@ outline:
   - uplink
   - transfer carts
   - detention sectors
-  - Kristin's commitment
-  prose: "Free in the corridor, with the purge running, Kristin has to act. There is no time to argue it out.\n\nA player who looks first learns what each choice will cost. The uplink has one outbound channel, and a monitor light beside it burns steady amber: the facility's eye on its own traffic. Whatever goes out will be seen. Along the other wall the carts stand loaded and strapped, each with a tag on the rail. The tags carry a transfer date a week old and the closing code, sensor fault. If Kristin has seen the held transfers, she knows the code: these are the transfers that were held, and Charles's order moves them first. If she also matched the ticket header in the archive, she knows who held them. Brandon says they must send the evidence now, even if that makes a rescue impossible. Kristin will not abandon Michelle and thousands of captives.\n\nKristin commits by doing one of these:\n\n* **Transmit.** She heads for the uplink and starts sending the evidence. The outside world gets proof. The facility detects the transmission and seals the detention sectors.\n* **Rescue.** She heads for the transfer carts and frees one cart of captives before the guards react. Those prisoners are free, but nothing has been sent; the outside world still knows nothing.\n\nIf she does neither before the purge alarm sounds, the alarm drives them from the corridor and nothing is gained or lost."
+  - $player's commitment
+  prose: "Free in the corridor, with the purge running, $player has to act. There is no time to argue it out.\n\nA player who looks first learns what each choice will cost. The uplink has one outbound channel, and a monitor light beside it burns steady amber: the facility's eye on its own traffic. Whatever goes out will be seen. Along the other wall the carts stand loaded and strapped, each with a tag on the rail. The tags carry a transfer date a week old and the closing code, sensor fault. If $player has seen the held transfers, she knows the code: these are the transfers that were held, and $antagonist.first's order moves them first. If she also matched the ticket header in the archive, she knows who held them. $theorist says they must send the evidence now, even if that makes a rescue impossible. $player will not abandon $friend and thousands of captives.\n\n$player commits by doing one of these:\n\n* **Transmit.** She heads for the uplink and starts sending the evidence. The outside world gets proof. The facility detects the transmission and seals the detention sectors.\n* **Rescue.** She heads for the transfer carts and frees one cart of captives before the guards react. Those prisoners are free, but nothing has been sent; the outside world still knows nothing.\n\nIf she does neither before the purge alarm sounds, the alarm drives them from the corridor and nothing is gained or lost."
 - id: 2C.4
   anchor: scene-2c4--living-with-the-choice
   title: Living With the Choice
   details:
   - sealed detention sectors
   - freed captives
-  - Brandon's guilt
-  - Rebecca's offer
+  - $theorist's guilt
+  - $executive's offer
   - distrust
-  prose: "Whatever Kristin chose stays chosen. If she transmitted, the sectors are sealed and the evidence is out. If she rescued, the freed captives are with them and the evidence is still only in Kristin's hands.\n\nBrandon's yes to Rebecca still hangs between them. He may be buying time for the captives, or protecting himself. Kristin cannot know yet."
+  prose: "Whatever $player chose stays chosen. If she transmitted, the sectors are sealed and the evidence is out. If she rescued, the freed captives are with them and the evidence is still only in $player's hands.\n\n$theorist's yes to $executive still hangs between them. He may be buying time for the captives, or protecting himself. $player cannot know yet."
 - id: 2C.5
   anchor: scene-2c5--friend-changes-the-choice
-  title: Michelle Changes the Choice
+  title: $friend Changes the Choice
   details:
   - coded message
   - maintenance network
   - holding block route
   - emergency broadcast system
-  - Rebecca’s secured office
+  - $executive’s secured office
   - combined mission
-  prose: "Michelle's second message arrives through the maintenance network, as she promised in the archive. It comes as a maintenance ticket on the nearest panel: the uplink's status panel if Kristin went to the uplink, the cart's latch display if she went to the carts, a wall panel if the alarm drove them out first. It carries the same ticket header and the same closing code, sensor fault, as the held transfers. Kristin, if she matched the header in the archive, knows whose it is. It marks a route into her partly unsecured holding block. It explains that the facility's emergency broadcast system can transmit the evidence and open the sealed detention sectors at the same time.\n\nThe broadcast system can only be activated by hand from Rebecca's secured office.\n\nMichelle does not undo Kristin's choice. Its cost and its gain carry forward. She widens the options into one far more dangerous combined mission.\n\n# Scene 3 — The Captives\n\n**Freytag Function:** Final rise, climax, falling action, and resolution\n\n**Central Plot:** Kristin, Brandon, and Michelle coordinate an uprising, expose the Continuity Initiative, and confront Charles and Rebecca as Charles turns a false emergency into a real flood.\n\n**Primary Characters:**\n\n* Kristin Schweitzer\n* Dr. Michelle McGehee\n* Brandon Corfman\n* Charles Jenkins\n* Rebecca Jenkins"
+  prose: "$friend's second message arrives through the maintenance network, as she promised in the archive. It comes as a maintenance ticket on the nearest panel: the uplink's status panel if $player went to the uplink, the cart's latch display if she went to the carts, a wall panel if the alarm drove them out first. It carries the same ticket header and the same closing code, sensor fault, as the held transfers. $player, if she matched the header in the archive, knows whose it is. It marks a route into her partly unsecured holding block. It explains that the facility's emergency broadcast system can transmit the evidence and open the sealed detention sectors at the same time.\n\nThe broadcast system can only be activated by hand from $executive's secured office.\n\n$friend does not undo $player's choice. Its cost and its gain carry forward. She widens the options into one far more dangerous combined mission.\n\n# Scene 3 — The Captives\n\n**Freytag Function:** Final rise, climax, falling action, and resolution\n\n**Central Plot:** $player, $theorist, and $friend coordinate an uprising, expose the Continuity Initiative, and confront $antagonist.first and $executive as $antagonist.first turns a false emergency into a real flood.\n\n**Primary Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n* $theorist.first $theorist.last\n* $antagonist\n* $executive.first $executive.last"
 facts:
   purge_clock_started:
-    purpose: Charles has ordered valuable captives transferred and the rest destroyed within hours after Michelle corrupts the records.
+    purpose: $antagonist.first has ordered valuable captives transferred and the rest destroyed within hours after $friend corrupts the records.
     delivery:
       source_kind: message
       source_entity: executive
-      fallback_text: Rebecca's tablet shows Charles's purge order. The purge begins within hours.
+      fallback_text: $executive's tablet shows $antagonist.first's purge order. The purge begins within hours.
   corridor_watch_lifted:
-    purpose: The corridor camera has returned from watching Brandon to its normal sweep.
+    purpose: The corridor camera has returned from watching $theorist to its normal sweep.
     on_assert: []
   uplink_eye_seen:
-    purpose: Kristin has seen the uplink's monitor light over its one outbound channel.
+    purpose: $player has seen the uplink's monitor light over its one outbound channel.
     on_assert: []
   held_carts_known:
-    purpose: Kristin knows the transfer carts carry the held transfers.
+    purpose: $player knows the transfer carts carry the held transfers.
     on_assert: []
   executive_offer_active:
-    purpose: Rebecca has offered Brandon safety/Michelle’s release in exchange for helping her displace Charles.
+    purpose: $executive has offered $theorist safety/$friend’s release in exchange for helping her displace $antagonist.first.
   executive_offer_heard:
-    purpose: Kristin has answered Rebecca's offer and learned the purge order and Brandon's answer.
+    purpose: $player has answered $executive's offer and learned the purge order and $theorist's answer.
   antagonist_split_known:
-    purpose: Kristin has legitimate evidence that Rebecca and Charles are in conflict.
+    purpose: $player has legitimate evidence that $executive and $antagonist.first are in conflict.
   combined_broadcast_rescue_plan_known:
-    purpose: Kristin and Brandon know Michelle’s plan to enter her detention sector through local maintenance access, then combine evidence transmission with opening sealed detention sectors via Rebecca’s office.
+    purpose: $player and $theorist know $friend’s plan to enter her detention sector through local maintenance access, then combine evidence transmission with opening sealed detention sectors via $executive’s office.
     delivery:
       source_kind: message
       source_entity: friend
-      fallback_text: Michelle says that Rebecca's office can broadcast the evidence. It can also open the detention cells.
+      fallback_text: $friend says that $executive's office can broadcast the evidence. It can also open the detention cells.
   committed_to_transmit:
-    purpose: Kristin physically committed to sending the JANUS evidence through the uplink.
+    purpose: $player physically committed to sending the JANUS evidence through the uplink.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Kristin heads to the uplink and starts sending the copied files.
+      fallback_text: $player heads to the uplink and starts sending the copied files.
   committed_to_rescue:
-    purpose: Kristin physically committed to freeing captives from the transfer carts.
+    purpose: $player physically committed to freeing captives from the transfer carts.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Kristin heads to the transfer carts and frees a cart of captives.
+      fallback_text: $player heads to the transfer carts and frees a cart of captives.
   detention_sectors_sealed:
-    purpose: The detention sectors sealed when Kristin began transmitting the evidence.
+    purpose: The detention sectors sealed when $player began transmitting the evidence.
     delivery:
       source_kind: observation
       source_entity: player
       fallback_text: The detention sectors seal as transmission starts from the uplink.
   evidence_not_transmitted:
-    purpose: Kristin rescued captives before sending the copied evidence.
+    purpose: $player rescued captives before sending the copied evidence.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Evidence not transmitted. The evidence in Kristin's hands remains with her. Kristin keeps the copied files with her.
+      fallback_text: Evidence not transmitted. The evidence in $player's hands remains with her. $player keeps the copied files with her.
   purge_window_missed:
-    purpose: The purge alarm forced the group out before Kristin made a commitment.
+    purpose: The purge alarm forced the group out before $player made a commitment.
     delivery:
       source_kind: observation
       source_entity: executive
-      fallback_text: The purge alarm forces Kristin and Brandon out of the command corridor.
+      fallback_text: The purge alarm forces $player and $theorist out of the command corridor.
   purge_recovery_ready:
     purpose: The purge alarm has lasted long enough for the neutral route recovery to move the group onward.
   purge_alarm_active:
-    purpose: The purge alarm is active while Michelle's neutral route remains open.
+    purpose: The purge alarm is active while $friend's neutral route remains open.
   evidence_ready_to_transmit:
     purpose: The protagonists have enough authenticated evidence to attempt the combined exposure-and-rescue mission.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Kristin carries the copied JANUS files. The evidence is ready to transmit.
+      fallback_text: $player carries the copied JANUS files. The evidence is ready to transmit.
   executive_office_required_for_broadcast:
-    purpose: Rebecca's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
+    purpose: $executive's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
     delivery:
       source_kind: message
       source_entity: friend
-      fallback_text: Michelle's route leads to Rebecca's secured office. The office contains the manual command controls.
+      fallback_text: $friend's route leads to $executive's secured office. The office contains the manual command controls.
 placements:
   copied_janus_files:
     parent: player
@@ -183,7 +183,7 @@ placements:
     text: at the other end of the command corridor
   corridor_camera:
     parent: purge_chamber
-    text: over the guards at the near end of the command corridor, its lens held on Brandon
+    text: over the guards at the near end of the command corridor, its lens held on $theorist
   monitor_light:
     parent: purge_chamber
     text: burning steady amber beside the one outbound channel on the broadcast uplink
@@ -202,7 +202,7 @@ beats:
   sets:
     purge_window_missed: true
   say:
-  - text: The purge alarm forces Kristin and Brandon out. A maintenance ticket scrolls across the nearest wall panel and opens a way forward.
+  - text: The purge alarm forces $player and $theorist out. A maintenance ticket scrolls across the nearest wall panel and opens a way forward.
     verbatim: false
   delivers:
   - k_purge_window_missed
@@ -211,7 +211,7 @@ beats:
   sets:
     purge_alarm_active: true
   say:
-  - text: The purge alarm is active. A maintenance channel is open. Kristin must follow it without making a commitment here.
+  - text: The purge alarm is active. A maintenance channel is open. $player must follow it without making a commitment here.
     verbatim: false
   when:
     purge_window_missed: true
@@ -231,9 +231,9 @@ beats:
 reveals:
 - id: sl_2c_c
   storylet_id: SL-2C-C
-  title: Rebecca Hears Her Answer
+  title: $executive Hears Her Answer
   guidance:
-    pressure_role: Let Rebecca's offer become a live negotiation after Kristin answers in her own way.
+    pressure_role: Let $executive's offer become a live negotiation after $player answers in her own way.
     window:
       earliest_turn: 0
       target_turn: 1
@@ -248,17 +248,17 @@ reveals:
   - 2C.3
   notes:
     available_when: '- `purge_window_missed` is false.'
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Rebecca Jenkins\n- Rebecca’s tablet\n- Broadcast uplink\n- Transfer carts"
-    dramatic_purpose: '- Let Kristin answer Rebecca’s offer before the purge order and Brandon’s yes become known.'
-    possible_realizations: "- Kristin answers Rebecca by speaking, bluffing, threatening, refusing, or staying silent.\n- Rebecca’s tablet reveals the purge order and that her people are on the list.\n- Brandon says yes.\n- The guards stand down and Brandon identifies the broadcast uplink and transfer carts."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- $executive’s tablet\n- Broadcast uplink\n- Transfer carts"
+    dramatic_purpose: '- Let $player answer $executive’s offer before the purge order and $theorist’s yes become known.'
+    possible_realizations: "- $player answers $executive by speaking, bluffing, threatening, refusing, or staying silent.\n- $executive’s tablet reveals the purge order and that her people are on the list.\n- $theorist says yes.\n- The guards stand down and $theorist identifies the broadcast uplink and transfer carts."
     effects: '- Sets `executive_offer_heard`.'
-    completion: '- Kristin has answered Rebecca and learned the purge order and Brandon’s answer.'
+    completion: '- $player has answered $executive and learned the purge order and $theorist’s answer.'
     abort: '- The scene is no longer `2C`.'
-    protected_boundary: '- The uprising, Brandon’s sacrifice, and Charles’s deluge remain undisclosed.'
+    protected_boundary: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
   variants:
     r1:
       realization_id: SL-2C-C-R1
-      intent: Rebecca reveals the purge order and Brandon says yes after Kristin answers her offer.
+      intent: $executive reveals the purge order and $theorist says yes after $player answers her offer.
       commits:
         executive_offer_heard: true
       helps_exit: []
@@ -266,7 +266,7 @@ reveals:
       - 2C.1
       - 2C.2
       claim_id: k_sl_2c_c_r1
-      says: Rebecca reveals the purge order, Brandon says yes, and the corridor opens onto two urgent moves.
+      says: $executive reveals the purge order, $theorist says yes, and the corridor opens onto two urgent moves.
       entities:
       - player
       - theorist
@@ -290,20 +290,20 @@ reveals:
       repeatable: false
       when:
         purge_window_missed: false
-      text: Rebecca answers Kristin without taking her eyes off Brandon. "Trust is a luxury. Decide quickly." Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the list." Brandon looks at Kristin, then says, "Yes." The guards stand down, and Rebecca goes to move against Charles. Brandon says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, Kristin."
+      text: $executive answers $player without taking her eyes off $theorist. "Trust is a luxury. Decide quickly." Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the list." $theorist looks at $player, then says, "Yes." The guards stand down, and $executive goes to move against $antagonist.first. $theorist says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, $player."
       text_when:
       - when:
         - theorist_name_kept
-        text: Rebecca answers Kristin without taking her eyes off Brandon. "Trust is a luxury. Decide quickly." Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the list." Brandon says, "Yes." He says it coldly and avoids Kristin's eyes. The guards stand down, and Rebecca goes to move against Charles. Brandon says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, Kristin."
+        text: $executive answers $player without taking her eyes off $theorist. "Trust is a luxury. Decide quickly." Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the list." $theorist says, "Yes." He says it coldly and avoids $player's eyes. The guards stand down, and $executive goes to move against $antagonist.first. $theorist says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, $player."
       - when:
         - theorist_name_erased
-        text: Rebecca answers Kristin without taking her eyes off Brandon. "Trust is a luxury. Decide quickly." Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the list." Brandon says, "Yes." He glances at Kristin as he says it. The guards stand down, and Rebecca goes to move against Charles. Brandon says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, Kristin."
-      earn_when: answers Rebecca's offer by speaking, bluffing, threatening, refusing, or staying silent
+        text: $executive answers $player without taking her eyes off $theorist. "Trust is a luxury. Decide quickly." Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the list." $theorist says, "Yes." He glances at $player as he says it. The guards stand down, and $executive goes to move against $antagonist.first. $theorist says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, $player."
+      earn_when: answers $executive's offer by speaking, bluffing, threatening, refusing, or staying silent
 - id: sl_2c_d
   storylet_id: SL-2C-D
-  title: Michelle Changes the Choice
+  title: $friend Changes the Choice
   guidance:
-    pressure_role: Let Rebecca’s offer, the purge, the physical commitment, and Michelle’s route unfold as one live crisis.
+    pressure_role: Let $executive’s offer, the purge, the physical commitment, and $friend’s route unfold as one live crisis.
     window:
       earliest_turn: 0
       target_turn: 13
@@ -319,18 +319,18 @@ reveals:
   - 2C.4
   - 2C.5
   notes:
-    available_when: "- Kristin and Brandon are in the command corridor.\n- Rebecca has come to meet them.\n- `executive_offer_heard` is true."
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Rebecca Jenkins\n- Dr. Michelle McGehee through the maintenance network\n- Copied JANUS files\n- Rebecca’s tablet\n- Rebecca’s secured office"
-    dramatic_purpose: "- Make Rebecca’s offer, the purge, and the physical commitment one live confrontation.\n- Let Michelle widen the choice without erasing its cost."
-    possible_realizations: "- Rebecca offers Brandon Michelle’s release if he helps remove Charles.\n- Her tablet shows the purge order during the negotiation.\n- The order includes Rebecca’s people.\n- Brandon says yes and the guards stand down.\n- Kristin commits by heading for the uplink or the transfer carts.\n- Michelle sends a route through the maintenance network.\n- The route reaches Michelle’s holding block and Rebecca’s secured office.\n- The office can broadcast the evidence and open the sealed detention sectors."
+    available_when: "- $player and $theorist are in the command corridor.\n- $executive has come to meet them.\n- `executive_offer_heard` is true."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance network\n- Copied JANUS files\n- $executive’s tablet\n- $executive’s secured office"
+    dramatic_purpose: "- Make $executive’s offer, the purge, and the physical commitment one live confrontation.\n- Let $friend widen the choice without erasing its cost."
+    possible_realizations: "- $executive offers $theorist $friend’s release if he helps remove $antagonist.first.\n- Her tablet shows the purge order during the negotiation.\n- The order includes $executive’s people.\n- $theorist says yes and the guards stand down.\n- $player commits by heading for the uplink or the transfer carts.\n- $friend sends a route through the maintenance network.\n- The route reaches $friend’s holding block and $executive’s secured office.\n- The office can broadcast the evidence and open the sealed detention sectors."
     effects: "- May set `executive_offer_active`.\n- May set `antagonist_split_known`.\n- May set `purge_clock_started`.\n- May set `evidence_ready_to_transmit`.\n- May set `executive_office_required_for_broadcast`.\n- May set `combined_broadcast_rescue_plan_known`."
-    completion: '- Michelle’s route makes the combined broadcast and rescue plan known.'
+    completion: '- $friend’s route makes the combined broadcast and rescue plan known.'
     abort: '- The scene is no longer `2C`.'
-    protected_boundary: '- The uprising, Brandon’s sacrifice, and Charles’s deluge remain undisclosed.'
+    protected_boundary: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
   variants:
     r3:
       realization_id: SL-2C-D-R3
-      intent: Kristin commits to the uplink after Rebecca’s offer and Michelle’s route reveal. The detention sectors seal.
+      intent: $player commits to the uplink after $executive’s offer and $friend’s route reveal. The detention sectors seal.
       commits:
         executive_offer_active: true
         antagonist_split_known: true
@@ -354,7 +354,7 @@ reveals:
         costs:
         - detention_sectors_sealed
       claim_id: k_sl_2c_d_r3
-      says: Kristin starts the uplink as the detention sectors seal and receives Michelle’s route to the combined plan.
+      says: $player starts the uplink as the detention sectors seal and receives $friend’s route to the combined plan.
       entities:
       - player
       - theorist
@@ -380,15 +380,15 @@ reveals:
       repeatable: false
       when:
         executive_offer_heard: true
-      text: Kristin heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel. Michelle's route leads to Rebecca's secured office. The office can broadcast the evidence and open the detention cells.
+      text: $player heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel. $friend's route leads to $executive's secured office. The office can broadcast the evidence and open the detention cells.
       text_when:
       - when:
         - ticket_header_matched
-        text: Kristin heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel with the archive header and the code sensor fault. Michelle's route leads to Rebecca's secured office. The office can broadcast the evidence and open the detention cells.
+        text: $player heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel with the archive header and the code sensor fault. $friend's route leads to $executive's secured office. The office can broadcast the evidence and open the detention cells.
       earn_when: heads to the uplink and starts sending the copied JANUS files
     r4:
       realization_id: SL-2C-D-R4
-      intent: Kristin commits to the transfer carts after Rebecca’s offer and Michelle’s route reveal. The evidence stays unsent.
+      intent: $player commits to the transfer carts after $executive’s offer and $friend’s route reveal. The evidence stays unsent.
       commits:
         executive_offer_active: true
         antagonist_split_known: true
@@ -412,7 +412,7 @@ reveals:
         costs:
         - evidence_not_transmitted
       claim_id: k_sl_2c_d_r4
-      says: Kristin commits to rescue, accepts that the evidence is not transmitted, and receives Michelle’s route to the combined plan.
+      says: $player commits to rescue, accepts that the evidence is not transmitted, and receives $friend’s route to the combined plan.
       entities:
       - player
       - theorist
@@ -438,17 +438,17 @@ reveals:
       repeatable: false
       when:
         executive_offer_heard: true
-      text: Kristin heads to the transfer carts and frees a cart of captives. The evidence is not transmitted. A maintenance ticket scrolls across the cart's latch display. Michelle's route leads to Rebecca's secured office. The office can broadcast the evidence and open the detention cells.
+      text: $player heads to the transfer carts and frees a cart of captives. The evidence is not transmitted. A maintenance ticket scrolls across the cart's latch display. $friend's route leads to $executive's secured office. The office can broadcast the evidence and open the detention cells.
       text_when:
       - when:
         - ticket_header_matched
-        text: Kristin heads to the transfer carts and frees a cart of captives. The evidence is not transmitted. A maintenance ticket scrolls across the cart's latch display with the archive header and the code sensor fault. Michelle's route leads to Rebecca's secured office. The office can broadcast the evidence and open the detention cells.
+        text: $player heads to the transfer carts and frees a cart of captives. The evidence is not transmitted. A maintenance ticket scrolls across the cart's latch display with the archive header and the code sensor fault. $friend's route leads to $executive's secured office. The office can broadcast the evidence and open the detention cells.
       earn_when: heads to the transfer carts and frees a cart of captives
 - id: sl_2c_e
   storylet_id: SL-2C-E
-  title: Michelle’s Route Arrives
+  title: $friend’s Route Arrives
   guidance:
-    pressure_role: Let the missed purge window force the group onto Michelle’s route without deciding Kristin’s commitment.
+    pressure_role: Let the missed purge window force the group onto $friend’s route without deciding $player’s commitment.
     window:
       earliest_turn: 5
       target_turn: 6
@@ -463,17 +463,17 @@ reveals:
   - 2C.5
   notes:
     available_when: '- `purge_window_missed` is true.'
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Rebecca Jenkins\n- Dr. Michelle McGehee through the maintenance network\n- Copied JANUS files\n- Rebecca’s tablet"
-    dramatic_purpose: '- Let the purge force the group onto Michelle’s route without deciding Kristin’s commitment.'
-    possible_realizations: "- The purge alarm forces Kristin and Brandon out of the command corridor before Kristin has chosen between sending and rescuing.\n- Rebecca’s offer and the purge order remain unresolved behind them.\n- Michelle’s route arrives through the maintenance network.\n- It leads toward her holding block and Rebecca’s secured office.\n- The group learns that the office can broadcast the evidence and open the detention sectors."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance network\n- Copied JANUS files\n- $executive’s tablet"
+    dramatic_purpose: '- Let the purge force the group onto $friend’s route without deciding $player’s commitment.'
+    possible_realizations: "- The purge alarm forces $player and $theorist out of the command corridor before $player has chosen between sending and rescuing.\n- $executive’s offer and the purge order remain unresolved behind them.\n- $friend’s route arrives through the maintenance network.\n- It leads toward her holding block and $executive’s secured office.\n- The group learns that the office can broadcast the evidence and open the detention sectors."
     effects: "- Sets `executive_offer_active`.\n- Sets `antagonist_split_known`.\n- Sets `purge_clock_started`.\n- Sets `evidence_ready_to_transmit`.\n- Sets `executive_office_required_for_broadcast`.\n- Sets `combined_broadcast_rescue_plan_known`.\n- Sets `purge_alarm_active`.\n- Does not set `committed_to_transmit`.\n- Does not set `committed_to_rescue`."
-    completion: '- Michelle’s route is known and neither commitment has been asserted.'
+    completion: '- $friend’s route is known and neither commitment has been asserted.'
     abort: '- The scene is no longer `2C`.'
-    protected_boundary: '- The uprising, Brandon’s sacrifice, and Charles’s deluge remain undisclosed.'
+    protected_boundary: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
   variants:
     r1:
       realization_id: SL-2C-E-R1
-      intent: The purge alarm forces the group out of the corridor before Kristin commits. Michelle’s route identifies Rebecca’s office and widens the options without crediting a commitment.
+      intent: The purge alarm forces the group out of the corridor before $player commits. $friend’s route identifies $executive’s office and widens the options without crediting a commitment.
       commits:
         executive_offer_active: true
         antagonist_split_known: true
@@ -531,7 +531,7 @@ reveals:
   storylet_id: SL-2C-F
   title: The Camera Lets Go
   guidance:
-    pressure_role: Let Kristin notice when the corridor camera stops watching Brandon.
+    pressure_role: Let $player notice when the corridor camera stops watching $theorist.
     window:
       earliest_turn: 0
       target_turn: 6
@@ -545,24 +545,24 @@ reveals:
   - 2C.2
   notes:
     available_when: "- `purge_window_missed` is false.\n- `executive_offer_heard` is true."
-    participants: "- Kristin Schweitzer\n- Brandon Corfman\n- Corridor camera"
-    dramatic_purpose: '- Let Kristin notice when the corridor camera stops watching Brandon.'
-    possible_realizations: '- Kristin looks up at or watches the corridor camera.'
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Corridor camera"
+    dramatic_purpose: '- Let $player notice when the corridor camera stops watching $theorist.'
+    possible_realizations: '- $player looks up at or watches the corridor camera.'
     effects: '- Sets `corridor_watch_lifted`.'
     completion: '- The corridor camera has returned to its sweep.'
     abort: '- The scene is no longer `2C`.'
-    protected_boundary: '- The uprising, Brandon’s sacrifice, and Charles’s deluge remain undisclosed.'
+    protected_boundary: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
   variants:
     r1:
       realization_id: SL-2C-F-R1
-      intent: Kristin notices the corridor camera return to its sweep.
+      intent: $player notices the corridor camera return to its sweep.
       commits:
         corridor_watch_lifted: true
       helps_exit: []
       from_outline:
       - 2C.2
       claim_id: k_sl_2c_f_r1
-      says: The corridor camera lets go of Brandon and returns to its sweep.
+      says: The corridor camera lets go of $theorist and returns to its sweep.
       entities:
       - player
       - theorist
@@ -583,13 +583,13 @@ reveals:
       when:
         purge_window_missed: false
         executive_offer_heard: true
-      text: The corridor camera over the guards swings off Brandon and goes back to its slow sweep. Brandon does not look up.
+      text: The corridor camera over the guards swings off $theorist and goes back to its slow sweep. $theorist does not look up.
       earn_when: looks up at or watches the corridor camera
 - id: sl_2c_g
   storylet_id: SL-2C-G
   title: The Cart Tags
   guidance:
-    pressure_role: Let Kristin connect the held transfer records to the carts in the chamber.
+    pressure_role: Let $player connect the held transfer records to the carts in the chamber.
     window:
       earliest_turn: 0
       target_turn: 6
@@ -603,17 +603,17 @@ reveals:
   - 2C.3
   notes:
     available_when: "- `purge_window_missed` is false.\n- `held_transfers_seen` is true."
-    participants: "- Kristin Schweitzer\n- Cart tags\n- Transfer carts"
-    dramatic_purpose: '- Let Kristin connect the held transfer records to the carts in the chamber.'
-    possible_realizations: '- Kristin reads the tags on the transfer carts.'
+    participants: "- $player.first $player.last\n- Cart tags\n- Transfer carts"
+    dramatic_purpose: '- Let $player connect the held transfer records to the carts in the chamber.'
+    possible_realizations: '- $player reads the tags on the transfer carts.'
     effects: '- Sets `held_carts_known`.'
-    completion: '- Kristin knows the carts carry held transfers.'
+    completion: '- $player knows the carts carry held transfers.'
     abort: '- The scene is no longer `2C`.'
-    protected_boundary: '- The uprising, Brandon’s sacrifice, and Charles’s deluge remain undisclosed.'
+    protected_boundary: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
   variants:
     r1:
       realization_id: SL-2C-G-R1
-      intent: Kristin reads the tags on the transfer carts.
+      intent: $player reads the tags on the transfer carts.
       commits:
         held_carts_known: true
       helps_exit: []
@@ -646,7 +646,7 @@ reveals:
   storylet_id: SL-2C-H
   title: The Monitor Light
   guidance:
-    pressure_role: Let Kristin read the uplink’s visible warning about its outbound channel.
+    pressure_role: Let $player read the uplink’s visible warning about its outbound channel.
     window:
       earliest_turn: 0
       target_turn: 6
@@ -659,17 +659,17 @@ reveals:
   - 2C.3
   notes:
     available_when: '- `purge_window_missed` is false.'
-    participants: "- Kristin Schweitzer\n- Monitor light\n- Broadcast uplink"
-    dramatic_purpose: '- Let Kristin read the uplink’s visible warning about its outbound channel.'
-    possible_realizations: '- Kristin checks the monitor light on the uplink.'
+    participants: "- $player.first $player.last\n- Monitor light\n- Broadcast uplink"
+    dramatic_purpose: '- Let $player read the uplink’s visible warning about its outbound channel.'
+    possible_realizations: '- $player checks the monitor light on the uplink.'
     effects: '- Sets `uplink_eye_seen`.'
-    completion: '- Kristin has seen the uplink’s monitor light.'
+    completion: '- $player has seen the uplink’s monitor light.'
     abort: '- The scene is no longer `2C`.'
-    protected_boundary: '- The uprising, Brandon’s sacrifice, and Charles’s deluge remain undisclosed.'
+    protected_boundary: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
   variants:
     r1:
       realization_id: SL-2C-H-R1
-      intent: Kristin checks the monitor light on the uplink.
+      intent: $player checks the monitor light on the uplink.
       commits:
         uplink_eye_seen: true
       helps_exit: []
@@ -727,7 +727,7 @@ bridge:
   - sl_2c_e
   claim:
     claim_id: k_purge_window_missed
-    says: The purge window closed before Kristin resolved the command-corridor incident.
+    says: The purge window closed before $player resolved the command-corridor incident.
     entities: []
     reach: []
     relevance:
@@ -763,7 +763,7 @@ exit:
   needs:
   - item: theorist
     relation: exists
-  bridge: "The purge clock is running. Michelle's route leads down into the detention levels, and the plan is now one combined mission: broadcast the truth and free the captives."
+  bridge: "The purge clock is running. $friend's route leads down into the detention levels, and the plan is now one combined mission: broadcast the truth and free the captives."
 order:
   storylets:
   - SL-2C-F
@@ -794,5 +794,5 @@ order:
   - k_sl_2c_e_route_effects
   - k_purge_window_missed
 wants:
-  theorist: To hear exactly what is being offered while keeping the guards off Kristin.
+  theorist: To hear exactly what is being offered while keeping the guards off $player.
   executive: To win help against the man in charge before he turns on her own people, while giving up little.

@@ -19,6 +19,8 @@ from pathlib import Path
 from statistics import mean, stdev
 from typing import Any
 
+import yaml
+
 from bench.jev_use import _ask as ask_jev
 from bench.jev_use import ask_moves_thing, ask_needs_to_stand, ask_same_or_part, ask_thing_command_kind, ask_uses_thing
 from bench.judge_input import judge_turns
@@ -418,6 +420,16 @@ def materialize_package(package_path: Path, overrides: object) -> Path:
         if not isinstance(replacements, list) or not replacements:
             raise ValueError(f"override for {filename} must contain replacements")
         content = target.read_text(encoding="utf-8")
+        if target.is_relative_to(effective / "source"):
+            from storygame.story_source.reader import read_source_tree
+
+            resolved_tree, diagnostics = read_source_tree(effective / "source")
+            if diagnostics:
+                raise ValueError(str(diagnostics[0]))
+            relative = target.relative_to(effective / "source").as_posix()
+            resolved_document = resolved_tree.files.get(relative)
+            if resolved_document is not None:
+                content = yaml.safe_dump(resolved_document, sort_keys=False, width=10_000, allow_unicode=True)
         for replacement in replacements:
             if not isinstance(replacement, dict):
                 raise ValueError(f"replacement for {filename} must be an object")

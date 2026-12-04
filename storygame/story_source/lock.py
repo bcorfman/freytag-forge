@@ -236,10 +236,15 @@ def _load(path: Path) -> object:
 def _source(root: Path, scene: str) -> tuple[dict[str, Any], object, object]:
     """Load the match file and only load lexicon data for lexicon-on scenes."""
 
-    match = _mapping(_load(root / f"scenes/{scene}.match.yaml"))
+    from .reader import read_source_tree
+
+    tree, diagnostics = read_source_tree(root)
+    if diagnostics:
+        raise ValueError(str(diagnostics[0]))
+    match = _mapping(tree.files.get(f"scenes/{scene}.match.yaml"))
     if match is None:
         raise FileNotFoundError(f"scenes/{scene}.match.yaml")
-    lexicon = _load(root / "lexicon.yaml") if match.get("lexicon") is True else None
+    lexicon = tree.files.get("lexicon.yaml") if match.get("lexicon") is True else None
     lock = _load(root / f"scenes/{scene}.match.lock.yaml")
     return dict(match), lexicon, lock
 

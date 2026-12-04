@@ -3,7 +3,7 @@ scene: 3B
 location: broadcast_relay
 objective: Reach the broadcast controls
 freytag_phase: climax
-situation: JANUS is tracking Kristin's moves.
+situation: JANUS is tracking $player's moves.
 pressure: Reach the broadcast controls
 turns:
   min: 9
@@ -30,13 +30,13 @@ entry: "Alarms layer over alarms as the facility fights to predict its attackers
 entry_additions:
 - when:
   - theorist_name_erased
-  text: Brandon deleted his name from the build record in the archive. Now only his own word can show what he built, and he knows it.
+  text: $theorist deleted his name from the build record in the archive. Now only his own word can show what he built, and he knows it.
 - when:
   - evidence_not_transmitted
-  text: The evidence was never sent. It is still with Kristin, and the broadcast is the first chance to get it out.
+  text: The evidence was never sent. It is still with $player, and the broadcast is the first chance to get it out.
 entry_claims:
 - claim_id: k_scene_3b_entry
-  says: JANUS is tracking Kristin's group through the security corridors.
+  says: JANUS is tracking $player's group through the security corridors.
   entities:
   - player
   - security_corridors
@@ -50,7 +50,7 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: "**Setting:** Security corridors, command center, and Rebecca Jenkins’s executive office\n\n**Characters:**\n\n* Kristin Schweitzer\n* Dr. Michelle McGehee\n* Brandon Corfman\n* Rebecca Jenkins\n* Charles Jenkins\n\n**Plot:** The protagonists attempt to transmit the evidence while Charles and Rebecca turn against one another."
+brief: "**Setting:** Security corridors, command center, and $executive.first $executive.last’s executive office\n\n**Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n* $theorist.first $theorist.last\n* $executive.first $executive.last\n* $antagonist\n\n**Plot:** The protagonists attempt to transmit the evidence while $antagonist.first and $executive turn against one another."
 outline:
 - id: 3B.1
   anchor: scene-3b1--the-facility-fights-back
@@ -61,31 +61,31 @@ outline:
   - cameras
   - doors
   - limited inspection console
-  prose: "JANUS begins predicting the resistance group’s movements by analyzing doors opened, cameras disabled, and power systems disrupted.\n\nKristin realizes the only way to defeat the system is to feed it a convincing lie. Using the inspection console she accessed under the false cover, she creates false water-pressure and ventilation alarms in empty outer service corridors, then cycles unused doors and lights to support the deception. She does not damage the detention levels or the escape path.\n\nThese actions overload JANUS with conflicting emergencies and force human operators to take control. Rebecca’s executive office waits beyond the security corridors."
+  prose: "JANUS begins predicting the resistance group’s movements by analyzing doors opened, cameras disabled, and power systems disrupted.\n\n$player realizes the only way to defeat the system is to feed it a convincing lie. Using the inspection console she accessed under the false cover, she creates false water-pressure and ventilation alarms in empty outer service corridors, then cycles unused doors and lights to support the deception. She does not damage the detention levels or the escape path.\n\nThese actions overload JANUS with conflicting emergencies and force human operators to take control. $executive’s executive office waits beyond the security corridors."
 - id: 3B.2
   anchor: scene-3b2--executives-office
-  title: Rebecca’s Office
+  title: $executive’s Office
   details:
-  - Rebecca’s office
+  - $executive’s office
   - security forces
   - false emergency reports
   - approved experiments
   - detention site locations
-  prose: "Kristin and Michelle enter Rebecca’s office while Brandon holds off security forces.\n\nRebecca claims that she never supported Charles’s plan to kill the captives. She argues that surrendering to her is the only way to regain control before the false emergency exposes the breach.\n\nMichelle reveals that Rebecca personally approved the experiments and selected which prisoners would be used.\n\nRebecca attempts to bargain by offering the locations of every detention site. Rebecca’s experiment approvals lie near the marked site list. The executive screen carries a remote channel marked Charles."
+  prose: "$player and $friend enter $executive’s office while $theorist holds off security forces.\n\n$executive claims that she never supported $antagonist.first’s plan to kill the captives. She argues that surrendering to her is the only way to regain control before the false emergency exposes the breach.\n\n$friend reveals that $executive personally approved the experiments and selected which prisoners would be used.\n\n$executive attempts to bargain by offering the locations of every detention site. $executive’s experiment approvals lie near the marked site list. The executive screen carries a remote channel marked $antagonist.first."
 - id: 3B.3
   anchor: scene-3b3--antagonists-betrayal
-  title: Charles’s Betrayal
+  title: $antagonist.first’s Betrayal
   details:
-  - Charles appears
+  - $antagonist.first appears
   - locked office
   - national network
   - emergency deluge
   - anti-government terrorists
   - remote command site
-  prose: "Charles appears remotely and locks down Rebecca’s office. He reveals that he has already transferred control of the national network away from her.\n\nHe has already transferred national control away from Los Angeles. He intends to drown the local witnesses, captives, Rebecca, and infiltrators, then blame the catastrophe on anti-government terrorists who sabotaged the water system.\n\nHe turns Kristin's false emergency into a real one, opening the emergency deluge into the outer access level and sealing the public exits. Water begins to force its way toward the command and detention routes.\n\nRebecca finally understands that Charles always considered her expendable."
+  prose: "$antagonist.first appears remotely and locks down $executive’s office. He reveals that he has already transferred control of the national network away from her.\n\nHe has already transferred national control away from Los Angeles. He intends to drown the local witnesses, captives, $executive, and infiltrators, then blame the catastrophe on anti-government terrorists who sabotaged the water system.\n\nHe turns $player's false emergency into a real one, opening the emergency deluge into the outer access level and sealing the public exits. Water begins to force its way toward the command and detention routes.\n\n$executive finally understands that $antagonist.first always considered her expendable."
 - id: 3B.4
   anchor: scene-3b4--theorists-sacrifice
-  title: Brandon’s Sacrifice
+  title: $theorist’s Sacrifice
   details:
   - broadcast system
   - communications relay
@@ -93,67 +93,67 @@ outline:
   - security lockdown
   - JANUS confession
   - manual bypass
-  prose: "The broadcast system cannot operate while Charles controls the external communications relay. Brandon reaches the relay chamber and manually disconnects it from JANUS.\n\nDoing so leaves him isolated in a relay chamber that security can lock down and flood once Charles understands what he has done.\n\nBefore completing the override, Brandon transmits a confession describing his role in creating JANUS. His statement authenticates Michelle’s evidence and prevents Charles from dismissing it as fabricated.\n\nKristin's choice in 2B shapes this moment. If she refused to let him erase his name, the build record already proves his role, and his confession confirms it; he tells her she was right not to let him hide. If she let him erase it, his confession is the only proof of his role, and he tells her he is giving back what she let him take.\n\nBrandon remains behind to keep the relay open while Kristin and Michelle begin the broadcast. Brandon waits beside the broadcast controls."
+  prose: "The broadcast system cannot operate while $antagonist.first controls the external communications relay. $theorist reaches the relay chamber and manually disconnects it from JANUS.\n\nDoing so leaves him isolated in a relay chamber that security can lock down and flood once $antagonist.first understands what he has done.\n\nBefore completing the override, $theorist transmits a confession describing his role in creating JANUS. His statement authenticates $friend’s evidence and prevents $antagonist.first from dismissing it as fabricated.\n\n$player's choice in 2B shapes this moment. If she refused to let him erase his name, the build record already proves his role, and his confession confirms it; he tells her she was right not to let him hide. If she let him erase it, his confession is the only proof of his role, and he tells her he is giving back what she let him take.\n\n$theorist remains behind to keep the relay open while $player and $friend begin the broadcast. $theorist waits beside the broadcast controls."
 facts:
   relay_open:
-    purpose: Brandon has manually disconnected the external communications relay from JANUS so the emergency broadcast can proceed.
+    purpose: $theorist has manually disconnected the external communications relay from JANUS so the emergency broadcast can proceed.
     on_assert:
     - move: theorist
       parent: broadcast_relay
     delivery:
       source_kind: observation
       source_entity: theorist
-      fallback_text: Brandon reaches the external communications relay and disconnects it from JANUS. Brandon holds the relay open so the broadcast connection can carry Michelle's evidence.
+      fallback_text: $theorist reaches the external communications relay and disconnects it from JANUS. $theorist holds the relay open so the broadcast connection can carry $friend's evidence.
       cue_text: The relay chamber lies beyond the broadcast controls. Its access panel shows fresh tool marks.
   broadcast_started:
-    purpose: Kristin and Michelle have begun transmitting evidence of the detention network through the opened emergency broadcast system.
+    purpose: $player and $friend have begun transmitting evidence of the detention network through the opened emergency broadcast system.
   human_security_control:
     purpose: JANUS can no longer reliably predict the group’s route and human operators have taken direct control.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Kristin overloads JANUS with conflicting emergencies until human operators take control. Human security control replaces the system's predictions in the corridors.
-      cue_text: The cameras track Kristin move by move. The inspection console can send false water-pressure alarms into empty service corridors.
+      fallback_text: $player overloads JANUS with conflicting emergencies until human operators take control. Human security control replaces the system's predictions in the corridors.
+      cue_text: The cameras track $player move by move. The inspection console can send false water-pressure alarms into empty service corridors.
   executive_office_reached:
-    purpose: Kristin and Michelle have reached Rebecca’s office.
+    purpose: $player and $friend have reached $executive’s office.
     on_assert:
     - move: player
       parent: executive_office
     - move: theorist
       parent: security_corridors
   detention_locations_offer_known:
-    purpose: Rebecca has offered detention-site location information as leverage.
+    purpose: $executive has offered detention-site location information as leverage.
   antagonist_abandoned_executive:
-    purpose: Charles has stripped Rebecca of local control and treated her as expendable.
+    purpose: $antagonist.first has stripped $executive of local control and treated her as expendable.
     delivery:
       source_kind: message
       source_entity: executive
-      fallback_text: Charles locks down Rebecca's office and abandons Rebecca while he transfers control of the national network. Rebecca finally understands that she was expendable to him.
-      cue_text: The executive screen still carries a remote channel marked Charles. Security doors are sealing around the room.
+      fallback_text: $antagonist.first locks down $executive's office and abandons $executive while he transfers control of the national network. $executive finally understands that she was expendable to him.
+      cue_text: The executive screen still carries a remote channel marked $antagonist.first. Security doors are sealing around the room.
   theorist_confession_available:
-    purpose: Brandon’s confession authenticating his JANUS role is available for the broadcast.
+    purpose: $theorist’s confession authenticating his JANUS role is available for the broadcast.
     delivery:
       source_kind: message
       source_entity: theorist
-      fallback_text: Brandon transmits a confession before security can lock down the relay chamber. He admits his role in creating JANUS, and the statement helps authenticate Michelle's evidence.
-      cue_text: A voice channel marked Brandon is queued beside the broadcast controls.
+      fallback_text: $theorist transmits a confession before security can lock down the relay chamber. He admits his role in creating JANUS, and the statement helps authenticate $friend's evidence.
+      cue_text: A voice channel marked $theorist is queued beside the broadcast controls.
   evidence_gap_marked_site_list:
-    purpose: Kristin missed copying Rebecca's marked site list when time ran out.
+    purpose: $player missed copying $executive's marked site list when time ran out.
   detention_locations_secured:
-    purpose: The protagonists have secured exact detention-site location information for the national broadcast without treating Rebecca’s claims as trusted merely because she offered them.
+    purpose: The protagonists have secured exact detention-site location information for the national broadcast without treating $executive’s claims as trusted merely because she offered them.
     delivery:
       source_kind: message
       source_entity: executive
-      fallback_text: Rebecca offers the locations of every detention site in exchange for a chance to save herself. Her location data gives Kristin and Michelle the detention locations they need for the broadcast. Time runs out before Kristin can copy Rebecca's marked site list.
-      cue_text: A marked site list lies beside Rebecca's national network controls.
+      fallback_text: $executive offers the locations of every detention site in exchange for a chance to save herself. Her location data gives $player and $friend the detention locations they need for the broadcast. Time runs out before $player can copy $executive's marked site list.
+      cue_text: A marked site list lies beside $executive's national network controls.
       costs:
         evidence_gap_marked_site_list: true
   facility_destruction_threat:
-    purpose: Charles has turned Kristin's false water emergency into a real deluge, making escape urgent.
+    purpose: $antagonist.first has turned $player's false water emergency into a real deluge, making escape urgent.
   executive_experiment_approval_confronted:
-    purpose: Rebecca's personal approval of the experiments has been confronted before her capture.
+    purpose: $executive's personal approval of the experiments has been confronted before her capture.
   relay_power_failing:
-    purpose: The relay's power path is failing under Charles's countermeasures, shortening the time available to begin the broadcast.
+    purpose: The relay's power path is failing under $antagonist.first's countermeasures, shortening the time available to begin the broadcast.
 placements:
   copied_janus_files:
     parent: player
@@ -173,7 +173,7 @@ beats:
   sets:
     facility_destruction_threat: true
   say:
-  - text: Charles has opened the emergency deluge in the outer access level. Water is spreading toward the command routes.
+  - text: $antagonist.first has opened the emergency deluge in the outer access level. Water is spreading toward the command routes.
     verbatim: false
   when:
     antagonist_abandoned_executive: true
@@ -182,14 +182,14 @@ beats:
   sets:
     relay_power_failing: true
   say:
-  - text: Charles's countermeasures make the relay lights flicker. The open connection will not hold much longer.
+  - text: $antagonist.first's countermeasures make the relay lights flicker. The open connection will not hold much longer.
     verbatim: false
 reveals:
 - id: sl_3b_a
   storylet_id: SL-3B-A
   title: Give JANUS Too Many Emergencies
   guidance:
-    pressure_role: When predictive security blocks obvious routes, reward Kristin for feeding it harmless but convincing utility alarms; failed attempts can worsen local pressure without prescribing a single puzzle answer.
+    pressure_role: When predictive security blocks obvious routes, reward $player for feeding it harmless but convincing utility alarms; failed attempts can worsen local pressure without prescribing a single puzzle answer.
     window:
       earliest_turn: 0
       target_turn: 3
@@ -200,14 +200,14 @@ reveals:
   from_outline:
   - 3B.1
   notes:
-    available_when: "- JANUS is predicting resistance movement.\n- Kristin can affect facility infrastructure.\n- The group is trying to reach Rebecca’s office/broadcast controls."
-    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee\n- Brandon Corfman\n- JANUS as system\n- Facility doors, cameras, diagnostic readings, and empty service corridors"
-    dramatic_purpose: "- Make Kristin’s Army operations mindset the counter to predictive security.\n- Encourage creative free-form disruption rather than one prescribed puzzle solution."
-    possible_realizations: "- Kristin creates false water-pressure and ventilation alarms from the inspection console.\n- Harmless door and light cycles make the group’s true route less legible.\n- The group intentionally chooses tactically irrational movement.\n- A failed disruption can still raise pressure while teaching what JANUS is using."
+    available_when: "- JANUS is predicting resistance movement.\n- $player can affect facility infrastructure.\n- The group is trying to reach $executive’s office/broadcast controls."
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $theorist.first $theorist.last\n- JANUS as system\n- Facility doors, cameras, diagnostic readings, and empty service corridors"
+    dramatic_purpose: "- Make $player’s Army operations mindset the counter to predictive security.\n- Encourage creative free-form disruption rather than one prescribed puzzle solution."
+    possible_realizations: "- $player creates false water-pressure and ventilation alarms from the inspection console.\n- Harmless door and light cycles make the group’s true route less legible.\n- The group intentionally chooses tactically irrational movement.\n- A failed disruption can still raise pressure while teaching what JANUS is using."
     effects: "- May force `human_security_control` when enough conflicting emergencies overload JANUS.\n- May increase local infrastructure pressure as a cost."
     completion: '- JANUS can no longer reliably predict the group’s route and human operators take over.'
-    abort: '- JANUS is already disconnected or the group has reached Rebecca’s office.'
-    protected_boundary: '- The disruption does not itself disconnect the external relay; that remains Brandon’s later task.'
+    abort: '- JANUS is already disconnected or the group has reached $executive’s office.'
+    protected_boundary: '- The disruption does not itself disconnect the external relay; that remains $theorist’s later task.'
   variants:
     r1:
       realization_id: SL-3B-A-R1
@@ -216,7 +216,7 @@ reveals:
         human_security_control: true
       helps_exit: []
       claim_id: k_sl_3b_a_r1
-      says: Kristin feeds JANUS false water-pressure and ventilation alarms in empty service corridors until human operators must take control.
+      says: $player feeds JANUS false water-pressure and ventilation alarms in empty service corridors until human operators must take control.
       entities: []
       reach: []
       relevance:
@@ -228,7 +228,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: Kristin feeds JANUS false alarms. Human operators take control. Rebecca's executive office waits beyond the security corridors.
+      text: $player feeds JANUS false alarms. Human operators take control. $executive's executive office waits beyond the security corridors.
       earn_when: feeds JANUS false alarms, uses the inspection console, or traces, follows, or inspects water-pressure warnings
     r2:
       realization_id: SL-3B-A-R2
@@ -237,7 +237,7 @@ reveals:
         human_security_control: true
       helps_exit: []
       claim_id: k_sl_3b_a_r2
-      says: By making the facility’s emergencies impossible to predict, Kristin forces security to abandon JANUS’s guidance.
+      says: By making the facility’s emergencies impossible to predict, $player forces security to abandon JANUS’s guidance.
       entities: []
       reach: []
       relevance:
@@ -249,13 +249,13 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: Kristin makes the emergencies impossible to predict. Security leaves JANUS's guidance. Rebecca's executive office waits beyond the security corridors.
+      text: $player makes the emergencies impossible to predict. Security leaves JANUS's guidance. $executive's executive office waits beyond the security corridors.
       earn_when: makes JANUS guidance useless
 - id: sl_3b_e
   storylet_id: SL-3B-E
-  title: Reach Rebecca’s Office
+  title: Reach $executive’s Office
   guidance:
-    pressure_role: If the player stalls in the corridors, bring Kristin and Michelle into Rebecca’s office while Brandon holds off security forces.
+    pressure_role: If the player stalls in the corridors, bring $player and $friend into $executive’s office while $theorist holds off security forces.
     window:
       earliest_turn: 0
       target_turn: 5
@@ -268,22 +268,22 @@ reveals:
   - 3B.2
   notes:
     available_when: '- JANUS has been overloaded enough that human security has taken direct control.'
-    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee\n- Brandon Corfman"
-    dramatic_purpose: '- Bring Kristin and Michelle into Rebecca’s office while Brandon holds off security forces.'
-    possible_realizations: '- Kristin and Michelle enter Rebecca’s office while Brandon holds off security forces.'
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $theorist.first $theorist.last"
+    dramatic_purpose: '- Bring $player and $friend into $executive’s office while $theorist holds off security forces.'
+    possible_realizations: '- $player and $friend enter $executive’s office while $theorist holds off security forces.'
     effects: '- May set `executive_office_reached`.'
-    completion: '- Kristin and Michelle have reached Rebecca’s office.'
-    abort: '- The group leaves the scene before reaching Rebecca’s office.'
-    protected_boundary: '- Reaching the office does not confront Rebecca; that remains `SL-3B-B`.'
+    completion: '- $player and $friend have reached $executive’s office.'
+    abort: '- The group leaves the scene before reaching $executive’s office.'
+    protected_boundary: '- Reaching the office does not confront $executive; that remains `SL-3B-B`.'
   variants:
     r1:
       realization_id: SL-3B-E-R1
-      intent: Kristin and Michelle enter Rebecca’s office while Brandon holds off security forces.
+      intent: $player and $friend enter $executive’s office while $theorist holds off security forces.
       commits:
         executive_office_reached: true
       helps_exit: []
       claim_id: k_sl_3b_e_r1
-      says: Kristin and Michelle are in the executive office. Brandon stays in the security corridors and holds off the security forces.
+      says: $player and $friend are in the executive office. $theorist stays in the security corridors and holds off the security forces.
       entities: []
       reach: []
       relevance:
@@ -297,13 +297,13 @@ reveals:
       repeatable: false
       when:
         human_security_control: true
-      text: Kristin and Michelle enter the executive office. Brandon stays behind in the corridors and holds off the security forces. Rebecca's experiment approvals lie near the marked site list.
+      text: $player and $friend enter the executive office. $theorist stays behind in the corridors and holds off the security forces. $executive's experiment approvals lie near the marked site list.
       earn_when: enters, reaches, goes or proceeds to, or makes their way to the executive office
 - id: sl_3b_b
   storylet_id: SL-3B-B
-  title: Rebecca Bargains With the Only Thing She Still Has
+  title: $executive Bargains With the Only Thing She Still Has
   guidance:
-    pressure_role: If the player stalls in Rebecca’s office, force the confrontation and her bargain into the open before Charles makes the facility emergency real.
+    pressure_role: If the player stalls in $executive’s office, force the confrontation and her bargain into the open before $antagonist.first makes the facility emergency real.
     window:
       earliest_turn: 0
       target_turn: 7
@@ -316,25 +316,25 @@ reveals:
   from_outline:
   - 3B.2
   notes:
-    available_when: "- JANUS has been overloaded enough that human security has taken direct control.\n- Kristin and Michelle have reached Rebecca’s office.\n- Rebecca is present and has not yet escaped.\n- Charles has not fully destroyed the local situation."
-    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee\n- Rebecca Jenkins\n- Charles Jenkins through remote communication\n- Detention-site location information available to Rebecca"
-    dramatic_purpose: "- Put Rebecca’s self-preservation against Michelle’s evidence of her direct responsibility.\n- Let the player evaluate Rebecca’s bargain before Charles collapses her position."
-    possible_realizations: "- Rebecca claims surrender is the only way to save the failing facility.\n- Michelle confronts her with approvals for experiments.\n- Rebecca offers all detention-site locations."
+    available_when: "- JANUS has been overloaded enough that human security has taken direct control.\n- $player and $friend have reached $executive’s office.\n- $executive is present and has not yet escaped.\n- $antagonist.first has not fully destroyed the local situation."
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $executive.first $executive.last\n- $antagonist through remote communication\n- Detention-site location information available to $executive"
+    dramatic_purpose: "- Put $executive’s self-preservation against $friend’s evidence of her direct responsibility.\n- Let the player evaluate $executive’s bargain before $antagonist.first collapses her position."
+    possible_realizations: "- $executive claims surrender is the only way to save the failing facility.\n- $friend confronts her with approvals for experiments.\n- $executive offers all detention-site locations."
     effects: "- May set `executive_experiment_approval_confronted`.\n- May set `detention_locations_offer_known`."
-    completion: '- The group has secured Rebecca’s detention-site information while deciding how much of her word to trust.'
-    abort: '- Rebecca escapes before the confrontation or a non-canonical branch supersedes it.'
-    protected_boundary: '- Rebecca’s offer is not automatically trusted; later archive evidence remains independently valuable.'
+    completion: '- The group has secured $executive’s detention-site information while deciding how much of her word to trust.'
+    abort: '- $executive escapes before the confrontation or a non-canonical branch supersedes it.'
+    protected_boundary: '- $executive’s offer is not automatically trusted; later archive evidence remains independently valuable.'
   variants:
     r1:
       realization_id: SL-3B-B-R1
-      intent: Michelle confronts Rebecca with experiment approvals; Rebecca yields exact detention-site locations as leverage, leaving the group to decide whether her information is usable.
+      intent: $friend confronts $executive with experiment approvals; $executive yields exact detention-site locations as leverage, leaving the group to decide whether her information is usable.
       commits:
         executive_experiment_approval_confronted: true
         detention_locations_offer_known: true
         detention_locations_secured: true
       helps_exit: []
       claim_id: k_sl_3b_b_r1
-      says: Michelle confronts Rebecca with the experiment approvals, and Rebecca offers every detention-site location as leverage.
+      says: $friend confronts $executive with the experiment approvals, and $executive offers every detention-site location as leverage.
       entities: []
       reach: []
       relevance:
@@ -349,17 +349,17 @@ reveals:
       when:
         human_security_control: true
         executive_office_reached: true
-      text: Michelle confronts Rebecca with the experiment approvals. Rebecca offers the detention-site locations as leverage. The executive screen carries a remote channel marked Charles.
-      earn_when: confronts Rebecca with approvals
+      text: $friend confronts $executive with the experiment approvals. $executive offers the detention-site locations as leverage. The executive screen carries a remote channel marked $antagonist.first.
+      earn_when: confronts $executive with approvals
     r2:
       realization_id: SL-3B-B-R2
-      intent: Rebecca tries to bargain before the confrontation is complete, offering the national detention-site locations; Michelle secures them without treating Rebecca as trustworthy.
+      intent: $executive tries to bargain before the confrontation is complete, offering the national detention-site locations; $friend secures them without treating $executive as trustworthy.
       commits:
         detention_locations_offer_known: true
         detention_locations_secured: true
       helps_exit: []
       claim_id: k_sl_3b_b_r2
-      says: Rebecca offers the detention-site locations before the confrontation is complete, and Michelle secures them without treating Rebecca as trustworthy.
+      says: $executive offers the detention-site locations before the confrontation is complete, and $friend secures them without treating $executive as trustworthy.
       entities: []
       reach: []
       relevance:
@@ -374,13 +374,13 @@ reveals:
       when:
         human_security_control: true
         executive_office_reached: true
-      text: Rebecca offers the detention-site locations. Michelle secures them without trusting Rebecca. The executive screen carries a remote channel marked Charles.
+      text: $executive offers the detention-site locations. $friend secures them without trusting $executive. The executive screen carries a remote channel marked $antagonist.first.
       earn_when: examines, inspects, reads, checks, studies, or secures the marked site list
 - id: sl_3b_d
   storylet_id: SL-3B-D
-  title: Charles Makes the Deluge Real
+  title: $antagonist.first Makes the Deluge Real
   guidance:
-    pressure_role: Give the group a beat to absorb Rebecca's exposure before Charles answers it by sacrificing the local facility and her with it.
+    pressure_role: Give the group a beat to absorb $executive's exposure before $antagonist.first answers it by sacrificing the local facility and her with it.
     window:
       earliest_turn: 0
       target_turn: 9
@@ -393,24 +393,24 @@ reveals:
   from_outline:
   - 3B.3
   notes:
-    available_when: "- Human security control has replaced JANUS’s predictions.\n- The group has secured the detention-site locations.\n- Rebecca remains in the office under pressure."
-    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee\n- Rebecca Jenkins\n- Charles Jenkins through remote communication\n- The office security system and outer access-level water controls"
-    dramatic_purpose: "- Give Rebecca’s exposure room to land before Charles demonstrates that she is expendable.\n- Turn Charles’s strategic retreat into a real, contained physical danger rather than an arbitrary disaster."
-    possible_realizations: "- Charles locks down the office and abandons Rebecca while transferring national control.\n- He turns the harmless diagnostic false alarm into a real deluge in the outer access level.\n- Rising water cuts off routes and makes the already-earned drainage and surface-gate resources urgent."
-    effects: "- May set `antagonist_abandoned_executive`.\n- May set `facility_destruction_threat`.\n- May change Rebecca from an antagonist in control to a trapped, self-preserving antagonist."
-    completion: '- Charles has committed to flooding the outer access level, and the group has time to react before the relay climax.'
+    available_when: "- Human security control has replaced JANUS’s predictions.\n- The group has secured the detention-site locations.\n- $executive remains in the office under pressure."
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $executive.first $executive.last\n- $antagonist through remote communication\n- The office security system and outer access-level water controls"
+    dramatic_purpose: "- Give $executive’s exposure room to land before $antagonist.first demonstrates that she is expendable.\n- Turn $antagonist.first’s strategic retreat into a real, contained physical danger rather than an arbitrary disaster."
+    possible_realizations: "- $antagonist.first locks down the office and abandons $executive while transferring national control.\n- He turns the harmless diagnostic false alarm into a real deluge in the outer access level.\n- Rising water cuts off routes and makes the already-earned drainage and surface-gate resources urgent."
+    effects: "- May set `antagonist_abandoned_executive`.\n- May set `facility_destruction_threat`.\n- May change $executive from an antagonist in control to a trapped, self-preserving antagonist."
+    completion: '- $antagonist.first has committed to flooding the outer access level, and the group has time to react before the relay climax.'
     abort: '- The deluge has already begun through a validated alternate event, and the relay crisis takes priority.'
-    protected_boundary: '- The deluge does not destroy the facility, cause explosions, or decide Brandon’s fate.'
+    protected_boundary: '- The deluge does not destroy the facility, cause explosions, or decide $theorist’s fate.'
   variants:
     r1:
       realization_id: SL-3B-D-R1
-      intent: Charles locks down Rebecca's office, abandons her, and turns the harmless water emergency into a real deluge through the outer access level.
+      intent: $antagonist.first locks down $executive's office, abandons her, and turns the harmless water emergency into a real deluge through the outer access level.
       commits:
         antagonist_abandoned_executive: true
         facility_destruction_threat: true
       helps_exit: []
       claim_id: k_sl_3b_d_r1
-      says: Charles locks down Rebecca's office, abandons her, and turns the harmless water emergency into a real deluge through the outer access level.
+      says: $antagonist.first locks down $executive's office, abandons her, and turns the harmless water emergency into a real deluge through the outer access level.
       entities: []
       reach: []
       relevance:
@@ -425,17 +425,17 @@ reveals:
       when:
         human_security_control: true
         detention_locations_secured: true
-      text: Charles locks down Rebecca's office. He turns the harmless water emergency into a real deluge through the outer access level.
-      earn_when: accesses, examines, inspects, reads, or checks Charles's remote channel or executive screen and learns he abandons Rebecca
+      text: $antagonist.first locks down $executive's office. He turns the harmless water emergency into a real deluge through the outer access level.
+      earn_when: accesses, examines, inspects, reads, or checks $antagonist.first's remote channel or executive screen and learns he abandons $executive
     r2:
       realization_id: SL-3B-D-R2
-      intent: A remote order proves Charles has chosen to flood the access level rather than lose control of the evidence, leaving Rebecca trapped with the people she endangered.
+      intent: A remote order proves $antagonist.first has chosen to flood the access level rather than lose control of the evidence, leaving $executive trapped with the people she endangered.
       commits:
         antagonist_abandoned_executive: true
         facility_destruction_threat: true
       helps_exit: []
       claim_id: k_sl_3b_d_r2
-      says: A remote order shows Charles has chosen to flood the outer access level rather than lose control of the evidence, trapping Rebecca with the people she endangered.
+      says: A remote order shows $antagonist.first has chosen to flood the outer access level rather than lose control of the evidence, trapping $executive with the people she endangered.
       entities: []
       reach: []
       relevance:
@@ -450,13 +450,13 @@ reveals:
       when:
         human_security_control: true
         detention_locations_secured: true
-      text: Charles orders the outer access level flooded rather than lose control of the evidence. This traps Rebecca with the people she endangered.
-      earn_when: finds Charles's flood order
+      text: $antagonist.first orders the outer access level flooded rather than lose control of the evidence. This traps $executive with the people she endangered.
+      earn_when: finds $antagonist.first's flood order
 - id: sl_3b_c
   storylet_id: SL-3B-C
-  title: Brandon Holds the Relay Open
+  title: $theorist Holds the Relay Open
   guidance:
-    pressure_role: When the broadcast is otherwise ready, make the relay the concrete final bottleneck; Brandon’s accountability and danger create climax pressure without scripting Kristin’s response.
+    pressure_role: When the broadcast is otherwise ready, make the relay the concrete final bottleneck; $theorist’s accountability and danger create climax pressure without scripting $player’s response.
     window:
       earliest_turn: 0
       target_turn: 11
@@ -470,25 +470,25 @@ reveals:
   from_outline:
   - 3B.4
   notes:
-    available_when: "- JANUS predictive control has been defeated.\n- Charles has stripped Rebecca of control and the protagonists have secured exact detention-site locations.\n- The broadcast is ready except for Charles’s control of the external communications relay.\n- Brandon is still capable of reaching/operating the relay chamber."
-    participants: "- Brandon Corfman\n- Kristin Schweitzer and Dr. Michelle McGehee through communication where justified\n- External communications relay\n- Brandon’s confession recording/transmission"
-    dramatic_purpose: "- Resolve Brandon’s guilt arc through an action that is both operationally necessary and personally accountable.\n- Create the final condition for the national transmission without scripting Kristin’s emotional response."
-    possible_realizations: "- Brandon chooses the relay because his old access makes him the viable operator.\n- He transmits a confession that authenticates Michelle’s evidence.\n- Security lockdown and rising water make continued relay control costly.\n- Kristin or Michelle may argue against him, but the authored situation keeps the relay problem concrete."
-    effects: "- May set `relay_open`.\n- May set `theorist_confession_available`.\n- May set `relay_open`.\n- May set `broadcast_started` once Michelle/Kristin activate the transmission through the opened relay.\n- May critically worsen `theorist_health/status` only through validated effects consistent with the authored sacrifice.\n- `broadcast_started` is the Scene 3B → 3C bridge."
-    completion: '- The relay remains open long enough for Michelle and Kristin to begin the broadcast.'
-    abort: '- A declared fallback solves the relay dependency instead; otherwise incapacitating Brandon beforehand may be game-breaking and must be handled explicitly.'
-    protected_boundary: '- Brandon’s final survival/fate remains unresolved until the authored flood-and-escape outcome permits it.'
+    available_when: "- JANUS predictive control has been defeated.\n- $antagonist.first has stripped $executive of control and the protagonists have secured exact detention-site locations.\n- The broadcast is ready except for $antagonist.first’s control of the external communications relay.\n- $theorist is still capable of reaching/operating the relay chamber."
+    participants: "- $theorist.first $theorist.last\n- $player.first $player.last and Dr. $friend.first $friend.last through communication where justified\n- External communications relay\n- $theorist’s confession recording/transmission"
+    dramatic_purpose: "- Resolve $theorist’s guilt arc through an action that is both operationally necessary and personally accountable.\n- Create the final condition for the national transmission without scripting $player’s emotional response."
+    possible_realizations: "- $theorist chooses the relay because his old access makes him the viable operator.\n- He transmits a confession that authenticates $friend’s evidence.\n- Security lockdown and rising water make continued relay control costly.\n- $player or $friend may argue against him, but the authored situation keeps the relay problem concrete."
+    effects: "- May set `relay_open`.\n- May set `theorist_confession_available`.\n- May set `relay_open`.\n- May set `broadcast_started` once $friend/$player activate the transmission through the opened relay.\n- May critically worsen `theorist_health/status` only through validated effects consistent with the authored sacrifice.\n- `broadcast_started` is the Scene 3B → 3C bridge."
+    completion: '- The relay remains open long enough for $friend and $player to begin the broadcast.'
+    abort: '- A declared fallback solves the relay dependency instead; otherwise incapacitating $theorist beforehand may be game-breaking and must be handled explicitly.'
+    protected_boundary: '- $theorist’s final survival/fate remains unresolved until the authored flood-and-escape outcome permits it.'
   variants:
     r1:
       realization_id: SL-3B-C-R1
-      intent: Brandon disconnects the external relay from JANUS and holds it open; Michelle and Kristin use the opening to activate the national transmission.
+      intent: $theorist disconnects the external relay from JANUS and holds it open; $friend and $player use the opening to activate the national transmission.
       commits:
         relay_open: true
         theorist_confession_available: true
       helps_exit:
       - t_3b_3c
       claim_id: k_sl_3b_c_r1
-      says: Brandon disconnects the external relay from JANUS and sends a confession that authenticates Michelle’s evidence.
+      says: $theorist disconnects the external relay from JANUS and sends a confession that authenticates $friend’s evidence.
       entities: []
       reach: []
       relevance:
@@ -504,18 +504,18 @@ reveals:
         human_security_control: true
         antagonist_abandoned_executive: true
         detention_locations_secured: true
-      text: Brandon disconnects the external relay from JANUS. He sends a confession that authenticates Michelle's evidence.
-      earn_when: accesses, opens, activates, or uses Brandon's voice channel to have Brandon send a confession
+      text: $theorist disconnects the external relay from JANUS. He sends a confession that authenticates $friend's evidence.
+      earn_when: accesses, opens, activates, or uses $theorist's voice channel to have $theorist send a confession
     r2:
       realization_id: SL-3B-C-R2
-      intent: Brandon opens the relay and transmits his confession as authentication; Michelle and Kristin immediately begin the broadcast while he keeps the path open.
+      intent: $theorist opens the relay and transmits his confession as authentication; $friend and $player immediately begin the broadcast while he keeps the path open.
       commits:
         relay_open: true
         theorist_confession_available: true
       helps_exit:
       - t_3b_3c
       claim_id: k_sl_3b_c_r2
-      says: Brandon holds the relay open against the security lockdown so Kristin and Michelle can begin the broadcast.
+      says: $theorist holds the relay open against the security lockdown so $player and $friend can begin the broadcast.
       entities: []
       reach: []
       relevance:
@@ -531,7 +531,7 @@ reveals:
         human_security_control: true
         antagonist_abandoned_executive: true
         detention_locations_secured: true
-      text: Brandon holds the relay open against the security lockdown. Kristin and Michelle can begin the broadcast.
+      text: $theorist holds the relay open against the security lockdown. $player and $friend can begin the broadcast.
       earn_when: begins the public broadcast
 bridge:
 - id: bridge_3b_broadcast
@@ -578,7 +578,7 @@ exit:
   when_all:
   - broadcast_started
   needs: []
-  bridge: Brandon disconnects the relay from JANUS and holds it open while Kristin and Michelle begin the broadcast. The evidence is moving beyond Charles's control as water rises through the outer access level.
+  bridge: $theorist disconnects the relay from JANUS and holds it open while $player and $friend begin the broadcast. The evidence is moving beyond $antagonist.first's control as water rises through the outer access level.
 order:
   deliveries:
   - relay_open

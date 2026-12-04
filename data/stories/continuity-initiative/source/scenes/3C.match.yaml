@@ -40,9 +40,9 @@ claims:
       - selection records
       - planning sessions
       - planning session
-      - Charles and Rebecca
-      - Charles's planning
-      - Rebecca's planning
+      - $antagonist.first and $executive
+      - $antagonist.first's planning
+      - $executive's planning
       - broadcast evidence
       - national broadcast
       - national broadcasts
@@ -97,15 +97,15 @@ claims:
       - put
       - cut to
       - switch to
-    - - Charles's terrorist claim
+    - - $antagonist.first's terrorist claim
       - terrorist claim
       - terrorist claims
       - terrorist charge
       - terrorist charges
       - terrorist label
       - terrorist labels
-      - Charles's accusation
-      - Charles's accusations
+      - $antagonist.first's accusation
+      - $antagonist.first's accusations
       - his accusation
       - his accusations
       - his terrorist claim
@@ -138,8 +138,8 @@ claims:
       - a liar
       - is lying
       - his lies
-      - Charles's lies
-      - Charles's claim
+      - $antagonist.first's lies
+      - $antagonist.first's claim
       - his claim
     must_convey: []
   k_sl_3c_b_r1:
@@ -147,7 +147,7 @@ claims:
     - portable archive secured
     - archive contains prisoner locations
     - archive copies distributed
-    - rebecca captured
+    - $executive.lower captured
     action_evidence:
     - - ask
       - talk to
@@ -176,25 +176,25 @@ claims:
       - data cases
       - portable data case
       - portable data cases
-      - Rebecca's data case
-      - Rebecca's data cases
-      - Rebecca data case
-      - Rebecca data cases
+      - $executive's data case
+      - $executive's data cases
+      - $executive data case
+      - $executive data cases
       - her data case
       - her data cases
-      - Rebecca's escape
-      - Rebecca escapes
-      - Rebecca fleeing
-      - Rebecca's flight
-      - Rebecca's exit
-      - Rebecca exits
+      - $executive's escape
+      - $executive escapes
+      - $executive fleeing
+      - $executive's flight
+      - $executive's exit
+      - $executive exits
       - her escape
       - her flight
       - her exit
-      - Rebecca's hands
+      - $executive's hands
       - her hands
-      - Rebecca's bag
-      - Rebecca's bags
+      - $executive's bag
+      - $executive's bags
       - her bag
       - her bags
       - archive case
@@ -203,17 +203,17 @@ claims:
       - portable cases
       - data briefcase
       - data briefcases
-      - Rebecca's arm
+      - $executive's arm
       - her arm
-      - follow Rebecca
-      - Rebecca's escape route
+      - follow $executive
+      - $executive's escape route
     must_convey: []
   k_sl_3c_b_r2:
     aliases:
     - portable archive secured
     - archive copies distributed
     - archive contains prisoner locations
-    - rebecca captured
+    - $executive.lower captured
     action_evidence:
     - - ask
       - talk to
@@ -238,7 +238,7 @@ claims:
       - push
       - turn
       - leave
-    - - Rebecca's archive
+    - - $executive's archive
       - her archive
       - portable archive
       - portable archives
@@ -256,14 +256,14 @@ claims:
       - those prisoners
       - prisoner group
       - prisoner groups
-      - Rebecca's capture
-      - Rebecca captures
+      - $executive's capture
+      - $executive captures
       - her capture
       - remote command site
       - remote command sites
-      - Charles's command site
+      - $antagonist.first's command site
       - his command site
-      - Charles's escape
+      - $antagonist.first's escape
       - his escape
       - archive upload
       - archive uploads
@@ -417,7 +417,7 @@ claims:
     aliases:
     - phase one label known
     - phase two conflict plan known
-    - charles at large
+    - $antagonist.first.lower at large
     action_evidence:
     - - ask
       - talk to
@@ -475,7 +475,7 @@ claims:
   k_sl_3c_e_r2:
     aliases:
     - phase two conflict plan known
-    - charles at large
+    - $antagonist.first.lower at large
     action_evidence:
     - - ask
       - talk to
@@ -497,8 +497,8 @@ claims:
       - probe
       - map
       - pinpoint
-    - - Charles's location
-      - Charles's locations
+    - - $antagonist.first's location
+      - $antagonist.first's locations
       - his location
       - his locations
       - the feeds
@@ -506,20 +506,20 @@ claims:
       - video feed
       - remote feeds
       - remote feed
-      - Charles's feed
-      - Charles's feeds
+      - $antagonist.first's feed
+      - $antagonist.first's feeds
       - his feed
       - his feeds
       - unknown location
       - unknown locations
       - hiding place
       - hiding places
-      - Charles's hiding place
+      - $antagonist.first's hiding place
       - his hiding place
       - last known location
       - last known locations
-      - Charles's signal
-      - Charles's signals
+      - $antagonist.first's signal
+      - $antagonist.first's signals
       - his signal
       - his signals
       - remote signal
@@ -529,11 +529,11 @@ claims:
       - public unrest
       - restore order
       - restored order
-      - Charles at large
-      - where Charles
-      - Charles went
-      - Charles is hiding
-      - Charles's last remote channel
+      - $antagonist.first at large
+      - where $antagonist.first
+      - $antagonist.first went
+      - $antagonist.first is hiding
+      - $antagonist.first's last remote channel
       - his last remote channel
     must_convey: []
   k_sl_3c_c_r1:
@@ -584,11 +584,11 @@ claims:
     - surviving captives
   k_resolution_friend_publishing:
     aliases:
-    - Michelle publishing
+    - $friend publishing
     - archive publication
   k_resolution_antagonist_at_large:
     aliases:
-    - charles at large
+    - $antagonist.first.lower at large
   k_resolution_player_rescue:
     aliases:
     - rescue efforts
@@ -605,12 +605,12 @@ deliveries:
     must_convey:
     - - national broadcast
       - evidence package
-    - - Charles speaks over Michelle
-      - Charles's voice over Michelle
+    - - $antagonist.first speaks over $friend
+      - $antagonist.first's voice over $friend
   executive_captured:
     must_convey:
-    - - Rebecca leaves the executive office
-      - Rebecca is leaving the executive office
+    - - $executive leaves the executive office
+      - $executive is leaving the executive office
     - - Portable data case
       - data case
   evacuation_route_open:
@@ -624,7 +624,7 @@ deliveries:
     - - reports from other detention sites
       - detention site reports
     - - broadcast chamber
-      - Michelle's broadcast
+      - $friend's broadcast
   community_rescue_efforts_begun:
     must_convey:
     - - families of the missing
@@ -635,5 +635,5 @@ deliveries:
     must_convey:
     - - recovered document
       - recovered file
-    - - Charles's signal
-      - Charles's last remote channel
+    - - $antagonist.first's signal
+      - $antagonist.first's last remote channel

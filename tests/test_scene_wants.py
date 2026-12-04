@@ -57,7 +57,10 @@ def test_wants_load_and_default(tmp_path):
             "{theorist: 'Keep Kristin moving.'}",
         ],
         cwd=source,
-        env={"PATH": "/usr/bin:/bin", "PYTHONPATH": str(ROOT)},
+        env={
+            "PATH": "/usr/bin:/bin",
+            "PYTHONPATH": f"{ROOT}:{ROOT / 'packages' / 'worldkeeper' / 'src'}",
+        },
         capture_output=True,
         text=True,
         check=False,

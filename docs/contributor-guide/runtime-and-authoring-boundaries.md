@@ -16,6 +16,7 @@ Part of [the contributor guide](../contributor-guide.md).
   CLI (`python -m storygame.story_cli new|set|rename|fmt`). Committed source
   must be exactly what the CLI writes: CI runs `story_cli fmt --check`. When the CLI
   cannot make an edit, add the missing command rather than editing by hand.
+- Write character names through catalog-backed `$id` variables (for example `$friend.first`); keep literals only in `characters.<id>.name` and `nickname`.
 - After a source change, regenerate the scene-entry snapshots with
   `python -m storygame.runtime.entry_snapshots write`; they record a
   fingerprint of the source.

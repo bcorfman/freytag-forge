@@ -159,4 +159,11 @@ def read_source_tree(root: Path) -> tuple[SourceTree, list[Diagnostic]]:
         finally:
             if loader is not None:
                 loader.dispose()
+    try:
+        from .variables import resolve_source_files
+
+        files = resolve_source_files(files)
+    except Exception as error:
+        file = getattr(error, "file", "catalog.yaml")
+        diagnostics.append(_syntax_diagnostic(file, error))
     return SourceTree(root=root, files=files, _lines=lines), diagnostics

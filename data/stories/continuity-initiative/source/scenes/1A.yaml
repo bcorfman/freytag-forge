@@ -1,10 +1,10 @@
 schema: 1
 scene: 1A
 location: friend_home
-objective: Find evidence of Michelle's disappearance
+objective: Find evidence of $friend's disappearance
 freytag_phase: exposition
-situation: Michelle's home is otherwise untouched, but the back door has been forced. The deadbolt is still thrown. Michelle is missing, and her tablet and work bag are gone. Kristin knows Michelle would not leave her kitchen like this.
-pressure: Find evidence of Michelle's disappearance
+situation: $friend's home is otherwise untouched, but the back door has been forced. The deadbolt is still thrown. $friend is missing, and her tablet and work bag are gone. $player knows $friend would not leave her kitchen like this.
+pressure: Find evidence of $friend's disappearance
 turns:
   min: 13
   nudge: 14
@@ -40,13 +40,13 @@ items:
 setting:
 - Sirens carry from the next street.
 - A dog barks behind the empty house next door.
-- The rest of the house is quiet. Michelle is not in it.
+- The rest of the house is quiet. $friend is not in it.
 prop_pool: []
-entry: "Michelle's text came in a little after 4:00am, lost among the emergency alerts while Kristin finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed. Kristin ran for her truck and drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain. Was she hurt? Taken? Gone? Not knowing was the worst of it. She found the back door forced and let herself into the kitchen.\n\nThe kitchen is wrong at a glance. Michelle's chair lies tipped over at her workstation across the room, and her tablet and work bag are nowhere in sight. A mug sits on the workstation beside a stack of manuscript pages. The calendar and the lake photograph hang by the refrigerator, where they always have. Kristin is too frantic to read any of it yet. She calls for Shelly.\n\n"
+entry: "$friend's text came in a little after 4:00am, lost among the emergency alerts while $player finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed. $player ran for her truck and drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain. Was she hurt? Taken? Gone? Not knowing was the worst of it. She found the back door forced and let herself into the kitchen.\n\nThe kitchen is wrong at a glance. $friend's chair lies tipped over at her workstation across the room, and her tablet and work bag are nowhere in sight. A mug sits on the workstation beside a stack of manuscript pages. The calendar and the lake photograph hang by the refrigerator, where they always have. $player is too frantic to read any of it yet. She calls for $friend.nickname.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_1a_entry
-  says: Michelle is missing.
+  says: $friend is missing.
   entities:
   - player
   - friend
@@ -61,28 +61,28 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: "**Setting:** Michelle’s house\n\n**Characters:**\n\n* Kristin Schweitzer\n* Dr. Michelle McGehee\n\n**Plot:** Kristin arrives at Michelle's house shortly after the mass disappearance and discovers that Michelle is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.\n\n**Hidden canon:** Michelle hid a memory card for Kristin, taped beneath the drawer in Michelle's workstation. It stays hidden until Kristin finds it.\n\n**Established timeline:** Around midnight, once she knew she was being watched, Michelle carved Kristin's initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted Kristin (\"Come to the house. Don't call.\") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as \"removable media, not recovered.\""
+brief: "**Setting:** $friend’s house\n\n**Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n\n**Plot:** $player arrives at $friend's house shortly after the mass disappearance and discovers that $friend is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.\n\n**Hidden canon:** $friend hid a memory card for $player, taped beneath the drawer in $friend's workstation. It stays hidden until $player finds it.\n\n**Established timeline:** Around midnight, once she knew she was being watched, $friend carved $player's initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted $player (\"Come to the house. Don't call.\") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as \"removable media, not recovered.\""
 outline:
 - id: 1A.1
   anchor: scene-1a1--friend-is-gone
-  title: Michelle Is Gone
+  title: $friend Is Gone
   details:
   - missing tablet and work bag
   - splintered back door frame and thrown deadbolt
   - lukewarm mug of tea
   - folded reading glasses on manuscript pages
   - wall calendar and lake photograph
-  prose: "Kristin reaches Michelle's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. Kristin takes in the room at a glance on arrival but is too frantic to read it yet. A few turns in, once she steadies herself, she reads the back door properly. Michelle is missing, but the house does not read as a burglary. It reads as a person's last hour:\n\n* Michelle's tablet and work bag are missing and not in their normal spots.\n* The chair at Shelly's workstation has been overturned.\n* A mug of tea sits on the workstation with the bag still in it, faintly warm. Michelle made it near the end.\n* Her reading glasses lie folded on a stack of manuscript pages marked in red pen. She never goes anywhere without them.\n* The wall calendar has Saturday circled in her handwriting: *K — lemon cake.* It is Kristin's birthday.\n* On the refrigerator, held by a pear-shaped magnet, a photograph of the two of them at a lake.\n* The back door shows signs of forced entry, but the splinters around the frame point outward, away from the house. It was broken from inside. The deadbolt is still thrown. The house is otherwise undisturbed, not burglarized.\n\nThe rest of the house is quiet and empty; Michelle is not in it.\n\nKristin knows Michelle would not leave her kitchen like this.\n\nKristin notices the drawer on Michelle's workstation has Kristin's initials 'KMS' newly carved into it, making it worth looking at more closely. Kristin did not carve them. In college they hid notes beneath desk drawers, and Michelle has always known where Kristin would look.\n\nWhen Kristin opens the drawer, it slides out to reveal a stapler, spare batteries, pens, and binder clips. When she closes it again, it rides high in its frame, leaving a thin gap beneath its lower edge wide enough for Kristin's fingers."
+  prose: "$player reaches $friend's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. $player takes in the room at a glance on arrival but is too frantic to read it yet. A few turns in, once she steadies herself, she reads the back door properly. $friend is missing, but the house does not read as a burglary. It reads as a person's last hour:\n\n* $friend's tablet and work bag are missing and not in their normal spots.\n* The chair at $friend.nickname's workstation has been overturned.\n* A mug of tea sits on the workstation with the bag still in it, faintly warm. $friend made it near the end.\n* Her reading glasses lie folded on a stack of manuscript pages marked in red pen. She never goes anywhere without them.\n* The wall calendar has Saturday circled in her handwriting: *K — lemon cake.* It is $player's birthday.\n* On the refrigerator, held by a pear-shaped magnet, a photograph of the two of them at a lake.\n* The back door shows signs of forced entry, but the splinters around the frame point outward, away from the house. It was broken from inside. The deadbolt is still thrown. The house is otherwise undisturbed, not burglarized.\n\nThe rest of the house is quiet and empty; $friend is not in it.\n\n$player knows $friend would not leave her kitchen like this.\n\n$player notices the drawer on $friend's workstation has $player's initials 'KMS' newly carved into it, making it worth looking at more closely. $player did not carve them. In college they hid notes beneath desk drawers, and $friend has always known where $player would look.\n\nWhen $player opens the drawer, it slides out to reveal a stapler, spare batteries, pens, and binder clips. When she closes it again, it rides high in its frame, leaving a thin gap beneath its lower edge wide enough for $player's fingers."
 - id: 1A.2
   anchor: scene-1a2--friends-last-investigation
-  title: Michelle’s Last Investigation
+  title: $friend’s Last Investigation
   details:
-  - Michelle's memory card
-  - Kristin's laptop in her truck
+  - $friend's memory card
+  - $player's laptop in her truck
   - Continuity Initiative files
   - population stabilization centers
-  - Michelle’s research notes
-  prose: "Michelle's phone uses a passcode. Kristin knows it because Michelle is her best friend. Kristin's own phone unlocks when it recognizes her face. It has no passcode. Kristin's laptop needs no password.\n\nOn Michelle's phone, Kristin finds the 4:07am text and then her own unanswered calls. If Officer Reyes is in the kitchen, his watching makes her uneasy.\n\nKristin searches beneath the drawer and finds Michelle's memory card taped there. She takes the card out to her truck and opens it on her laptop.\n\nThe card contains fragments of Michelle’s research into a federal emergency program called the **Continuity Initiative**. Michelle titled the folders after their old dorm, so only Kristin would read them as a message.\n\nThe files show that private contractors constructed dozens of enormous “population stabilization centers” before the disappearances. Officially, the centers were designed as shelters for natural disasters and biological attacks.\n\nMichelle’s notes contain one alarming sentence:\n\n> They are not preparing to protect people. They are preparing to choose who remains."
+  - $friend’s research notes
+  prose: "$friend's phone uses a passcode. $player knows it because $friend is her best friend. $player's own phone unlocks when it recognizes her face. It has no passcode. $player's laptop needs no password.\n\nOn $friend's phone, $player finds the 4:07am text and then her own unanswered calls. If $patrol_officer is in the kitchen, his watching makes her uneasy.\n\n$player searches beneath the drawer and finds $friend's memory card taped there. She takes the card out to her truck and opens it on her laptop.\n\nThe card contains fragments of $friend’s research into a federal emergency program called the **Continuity Initiative**. $friend titled the folders after their old dorm, so only $player would read them as a message.\n\nThe files show that private contractors constructed dozens of enormous “population stabilization centers” before the disappearances. Officially, the centers were designed as shelters for natural disasters and biological attacks.\n\n$friend’s notes contain one alarming sentence:\n\n> They are not preparing to protect people. They are preparing to choose who remains."
 - id: 1A.3
   anchor: scene-1a3--the-interrupted-message
   title: The Interrupted Message
@@ -91,101 +91,101 @@ outline:
   - government tracking
   - imminent activation event
   - someone entering house
-  - Michelle whispers
+  - $friend whispers
   - national catastrophe
   - radio and looping emergency broadcast
-  prose: "On the card, Kristin finds a damaged voice recording Michelle attempted to send shortly before she disappeared. In it, Michelle says government officials have been tracking her and that a planned “activation event” is imminent.\n\nBefore naming her source, Michelle hears someone enter the house. The recording ends after she whispers:\n\n> Kristin, do not trust the emergency broadcasts.\n\nThis becomes the story’s **inciting incident**. Kristin realizes Michelle’s disappearance may be connected to the national catastrophe.\n\nKristin can test the warning with her own skills. The truck radio carries the same emergency statement every few minutes. If she listens and times two passes, it is the same ninety seconds, word for word. It is a loop, not a live voice. This is optional and costs two turns."
+  prose: "On the card, $player finds a damaged voice recording $friend attempted to send shortly before she disappeared. In it, $friend says government officials have been tracking her and that a planned “activation event” is imminent.\n\nBefore naming her source, $friend hears someone enter the house. The recording ends after she whispers:\n\n> $player, do not trust the emergency broadcasts.\n\nThis becomes the story’s **inciting incident**. $player realizes $friend’s disappearance may be connected to the national catastrophe.\n\n$player can test the warning with her own skills. The truck radio carries the same emergency statement every few minutes. If she listens and times two passes, it is the same ninety seconds, word for word. It is a loop, not a live voice. This is optional and costs two turns."
 - id: 1A.4
   anchor: scene-1a4--the-first-threat
   title: The First Threat
   details:
-  - federal emergency patrol led by Officer Reyes
-  - Michelle’s office search
-  - Michelle's memory card
-  - Walt Pruitt at the fence
+  - federal emergency patrol led by $patrol_officer
+  - $friend’s office search
+  - $friend's memory card
+  - $neighbor.first $neighbor.last at the fence
   - marked front gate
   - reflective tape
-  prose: "Walt Pruitt, a retired bus driver in his seventies, stands at the fence between the yards. His wife is one of the missing. He saw county vans near 3:40 with no markings Kristin can read, and two men with a clipboard checking the addresses on the street. They skipped the house next door. He is not sure what he saw, and he says so. He will not repeat it to the patrol.\n\nAn emergency patrol arrives at Michelle's home unusually quickly. Officer Reyes, young and polite, works from a printed list. He conducts a quick welfare check and a targeted look at Michelle's work area, asking specifically about her research and findings. He studies the lake photograph on the refrigerator a beat too long. He does not open the drawer. If Kristin has not taken the card, or takes it out of his sight, he finds nothing. If she takes it while he is watching, he challenges her, and the patrol's suspicion follows her out of the house.\n\nAfter the patrol leaves, Kristin notices that one officer has quietly marked the front gate with a strip of reflective tape.\n\nShe understands that the authorities intend to return."
+  prose: "$neighbor.first $neighbor.last, a retired bus driver in his seventies, stands at the fence between the yards. His wife is one of the missing. He saw county vans near 3:40 with no markings $player can read, and two men with a clipboard checking the addresses on the street. They skipped the house next door. He is not sure what he saw, and he says so. He will not repeat it to the patrol.\n\nAn emergency patrol arrives at $friend's home unusually quickly. $patrol_officer, young and polite, works from a printed list. He conducts a quick welfare check and a targeted look at $friend's work area, asking specifically about her research and findings. He studies the lake photograph on the refrigerator a beat too long. He does not open the drawer. If $player has not taken the card, or takes it out of his sight, he finds nothing. If she takes it while he is watching, he challenges her, and the patrol's suspicion follows her out of the house.\n\nAfter the patrol leaves, $player notices that one officer has quietly marked the front gate with a strip of reflective tape.\n\nShe understands that the authorities intend to return."
 facts:
   friend_abduction_suspicion:
-    purpose: Kristin has enough signs of forced entry and missing work materials to reasonably suspect Michelle might have been abducted.
+    purpose: $player has enough signs of forced entry and missing work materials to reasonably suspect $friend might have been abducted.
   kitchen_last_hour_read:
-    purpose: Kristin has read the kitchen as Michelle's last hour.
+    purpose: $player has read the kitchen as $friend's last hour.
   broadcast_loop_confirmed:
-    purpose: Kristin has timed the emergency broadcast and knows it repeats word for word.
+    purpose: $player has timed the emergency broadcast and knows it repeats word for word.
   neighbor_account_heard:
-    purpose: Kristin has heard what Walt Pruitt saw before dawn.
+    purpose: $player has heard what $neighbor.first $neighbor.last saw before dawn.
   friend_text_read:
-    purpose: Kristin has read Michelle's 4:07am text on her phone.
+    purpose: $player has read $friend's 4:07am text on her phone.
   player_calls_read:
-    purpose: Kristin has seen her own unanswered calls to Michelle on the phone.
+    purpose: $player has seen her own unanswered calls to $friend on the phone.
   drawer_opened:
-    purpose: Kristin has opened Michelle's workstation drawer.
+    purpose: $player has opened $friend's workstation drawer.
   officer_watched_text:
-    purpose: Kristin has read the text with the officer near.
+    purpose: $player has read the text with the officer near.
   continuity_initiative_known:
-    purpose: Kristin knows Michelle’s research into genetics led her to investigate suspicious secret contracts tied to the Continuity Initiative.
+    purpose: $player knows $friend’s research into genetics led her to investigate suspicious secret contracts tied to the Continuity Initiative.
     delivery:
       source_kind: message
       source_entity: friend
-      fallback_text: Kristin recovers Michelle's memory card from beneath the drawer and reads the files on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
-      cue_text: Kristin's initials, KMS, are newly carved into a drawer of Michelle's workstation. Kristin did not carve them. In college they left notes for each other under desk drawers.
+      fallback_text: $player recovers $friend's memory card from beneath the drawer and reads the files on it. The card identifies the federal emergency program as the Continuity Initiative, which was preparing to choose who remains.
+      cue_text: $player's initials, KMS, are newly carved into a drawer of $friend's workstation. $player did not carve them. In college they left notes for each other under desk drawers.
       costs:
         memory_card_recovered: true
   friend_warning_known:
-    purpose: Kristin has recovered Michelle’s warning not to trust emergency broadcasts.
+    purpose: $player has recovered $friend’s warning not to trust emergency broadcasts.
   memory_card_recovered:
-    purpose: Kristin has recovered Michelle’s memory card.
+    purpose: $player has recovered $friend’s memory card.
     on_assert:
     - move: memory_card
       parent: player
-      text: with Kristin
+      text: with $player
     - reveal: memory_card
   drawer_gap_pointed_out:
-    purpose: Kristin has been pointed toward the thin gap beneath Michelle’s workstation drawer.
+    purpose: $player has been pointed toward the thin gap beneath $friend’s workstation drawer.
     on_assert:
     - set_axis: friend_drawer
       value: gapped
   drawer_gap_rechecked:
-    purpose: Kristin has looked the drawer over again after finding the gap.
+    purpose: $player has looked the drawer over again after finding the gap.
   official_interest_in_friend_known:
-    purpose: Kristin knows the welfare patrol was specifically interested in Michelle’s research and findings.
+    purpose: $player knows the welfare patrol was specifically interested in $friend’s research and findings.
   house_marked_for_return:
-    purpose: Michelle's house has been marked by the patrol for a likely return.
+    purpose: $friend's house has been marked by the patrol for a likely return.
   departure_held:
-    purpose: Kristin tried to drive to the park before the street was clear and held back.
+    purpose: $player tried to drive to the park before the street was clear and held back.
   lemon_cake_calendar_read:
-    purpose: Kristin has read the lemon cake note on the kitchen calendar.
+    purpose: $player has read the lemon cake note on the kitchen calendar.
     on_assert: []
   friend_lead_actionable:
-    purpose: Kristin has a concrete, credible lead from Michelle’s research that can be followed away from the house.
+    purpose: $player has a concrete, credible lead from $friend’s research that can be followed away from the house.
   patrol_return_pressure:
-    purpose: Observable signs indicate the federal patrol is likely to return or intensify scrutiny at Michelle's house.
+    purpose: Observable signs indicate the federal patrol is likely to return or intensify scrutiny at $friend's house.
   patrol_on_scene:
-    purpose: A federal emergency patrol has arrived at Michelle's house.
+    purpose: A federal emergency patrol has arrived at $friend's house.
     on_assert:
     - move: patrol_officer
       parent: outside_house
       text: by the front door
   patrol_in_house:
-    purpose: A patrol officer is inside Michelle's house.
+    purpose: A patrol officer is inside $friend's house.
     on_assert:
     - move: patrol_officer
       parent: kitchen
-      text: at Michelle's workstation
+      text: at $friend's workstation
   patrol_departed:
-    purpose: The federal emergency patrol has left Michelle's house.
+    purpose: The federal emergency patrol has left $friend's house.
     on_assert:
     - move: patrol_officer
       parent: patrol_staging
   card_challenged:
-    purpose: A patrol officer saw Kristin take Michelle's memory card and challenged her.
+    purpose: A patrol officer saw $player take $friend's memory card and challenged her.
   officer_demanded_card:
-    purpose: The officer has demanded the card from Kristin.
+    purpose: The officer has demanded the card from $player.
   player_marked_by_patrol:
-    purpose: The patrol has Kristin marked as someone to watch.
+    purpose: The patrol has $player marked as someone to watch.
   home_search_window_narrowing:
-    purpose: The returning patrol is widening its search around Michelle's house, making a careful exit urgent.
+    purpose: The returning patrol is widening its search around $friend's house, making a careful exit urgent.
 placements:
   memory_card:
     parent: friend_drawer
@@ -195,7 +195,7 @@ placements:
     text: on the kitchen floor
   player_laptop:
     parent: truck_center_console
-    text: on the center console of Kristin's truck
+    text: on the center console of $player's truck
   truck_driver_seat:
     parent: player_truck
   truck_passenger_seat:
@@ -212,14 +212,14 @@ placements:
     text: at the front of the house
   friend_drawer:
     parent: friend_workstation
-    text: in Michelle's workstation
+    text: in $friend's workstation
     part_of: true
   workstation_chair:
     parent: kitchen
-    text: at Michelle's workstation
+    text: at $friend's workstation
   friend_tea_mug:
     parent: friend_workstation
-    text: on Michelle's workstation
+    text: on $friend's workstation
   friend_reading_glasses:
     parent: friend_workstation
     text: folded on her manuscript pages
@@ -231,7 +231,7 @@ placements:
     text: a paper calendar hanging on the wall by the refrigerator
   lake_photograph:
     parent: kitchen
-    text: held to the refrigerator by a pear-shaped magnet, showing Kristin and Michelle at a lake
+    text: held to the refrigerator by a pear-shaped magnet, showing $player and $friend at a lake
   back_door_splinters:
     parent: kitchen
     text: around the back door frame
@@ -253,7 +253,7 @@ beats:
   sets:
     friend_abduction_suspicion: true
   say:
-  - text: Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
+  - text: $player makes herself stop and look properly. $friend's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
     verbatim: true
   when:
     friend_abduction_suspicion: false
@@ -264,7 +264,7 @@ beats:
   sets:
     patrol_on_scene: true
   say:
-  - text: A federal emergency patrol pulls up outside Michelle's house. Two officers get out. One walks to the front door. The other looks over the street.
+  - text: A federal emergency patrol pulls up outside $friend's house. Two officers get out. One walks to the front door. The other looks over the street.
     verbatim: true
   trailing: true
 - id: patrol_enters_1a
@@ -272,9 +272,9 @@ beats:
   sets:
     patrol_in_house: true
   say:
-  - text: The front door opens. An officer walks in and heads straight for Michelle's workstation.
+  - text: The front door opens. An officer walks in and heads straight for $friend's workstation.
     verbatim: true
-    elsewhere: An officer opens Michelle's front door and walks inside, toward the kitchen.
+    elsewhere: An officer opens $friend's front door and walks inside, toward the kitchen.
   when:
     patrol_on_scene: true
   trailing: true
@@ -286,7 +286,7 @@ beats:
   say:
   - text: The officer plants himself between her and the front door and holds out a gloved hand. "Whatever you just took from that desk. Let's see it, ma'am. Right now."
     verbatim: true
-    elsewhere: The officer's voice carries out from inside Michelle's house. "Whatever you just took from that desk. I want to see it, ma'am. Get back in here. Right now."
+    elsewhere: The officer's voice carries out from inside $friend's house. "Whatever you just took from that desk. I want to see it, ma'am. Get back in here. Right now."
   when:
     card_challenged: true
     patrol_in_house: true
@@ -296,7 +296,7 @@ beats:
   sets:
     drawer_gap_pointed_out: true
   say:
-  - text: Reyes tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for Kristin's fingers. Reyes never looks down. Only Kristin sees it.
+  - text: $patrol_officer.last tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for $player's fingers. $patrol_officer.last never looks down. Only $player sees it.
     verbatim: true
   when:
     patrol_in_house: true
@@ -332,7 +332,7 @@ beats:
       patrol_departed: true
     text: The patrol is coming back to the house.
     verbatim: true
-  - text: A federal emergency patrol turns onto Michelle's street.
+  - text: A federal emergency patrol turns onto $friend's street.
     verbatim: true
 - id: home_search_narrows_1a
   at_turn: 11
@@ -350,7 +350,7 @@ beats:
   sets:
     drawer_opened: true
   say:
-  - text: With the patrol gone, the kitchen goes quiet. The workstation drawer has crept open an inch, and the dark space beneath it is wide enough for Kristin's fingers.
+  - text: With the patrol gone, the kitchen goes quiet. The workstation drawer has crept open an inch, and the dark space beneath it is wide enough for $player's fingers.
     verbatim: true
   trailing: true
   where: kitchen
@@ -359,7 +359,7 @@ reveals:
   storylet_id: SL-1A-A
   title: The House Does Not Look Abandoned
   guidance:
-    pressure_role: If Kristin searches slowly or treats the disappearance as generic chaos, foreground contradictory physical evidence so curiosity naturally tightens into abduction suspicion.
+    pressure_role: If $player searches slowly or treats the disappearance as generic chaos, foreground contradictory physical evidence so curiosity naturally tightens into abduction suspicion.
     window:
       earliest_turn: 0
       target_turn: 2
@@ -374,14 +374,14 @@ reveals:
   - 1A.1
   - 1A.2
   notes:
-    available_when: "- Kristin is at the house.\n- The forced entry, missing work materials, or overturned chair have not yet been meaningfully reconciled.\n- The federal patrol has not made the house unsafe."
-    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee, only through her possessions and prior presence\n- Michelle’s phone\n- Hidden memory card\n- Michelle’s missing tablet/work bag as absence evidence"
-    dramatic_purpose: "- Turn the house from a generic post-disappearance loss into a physical crime scene.\n- Let player curiosity accumulate toward the authored conclusion that Michelle was probably taken."
-    possible_realizations: "- Kristin notices that the disorder is too localized to fit ordinary looting.\n- Handling Michelle’s phone makes the missing tablet and work bag stand out.\n- Inspecting the back door changes Kristin’s working theory.\n- A failed or hurried search can leave uncertainty while still increasing suspicion."
+    available_when: "- $player is at the house.\n- The forced entry, missing work materials, or overturned chair have not yet been meaningfully reconciled.\n- The federal patrol has not made the house unsafe."
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last, only through her possessions and prior presence\n- $friend’s phone\n- Hidden memory card\n- $friend’s missing tablet/work bag as absence evidence"
+    dramatic_purpose: "- Turn the house from a generic post-disappearance loss into a physical crime scene.\n- Let player curiosity accumulate toward the authored conclusion that $friend was probably taken."
+    possible_realizations: "- $player notices that the disorder is too localized to fit ordinary looting.\n- Handling $friend’s phone makes the missing tablet and work bag stand out.\n- Inspecting the back door changes $player’s working theory.\n- A failed or hurried search can leave uncertainty while still increasing suspicion."
     effects: "- May increase `friend_abduction_suspicion`.\n- May establish one or more already-authored evidence facts as noticed.\n- May make the memory card easier to discover without making this storylet the only route to it."
-    completion: '- Kristin has enough physical evidence to treat forced removal as a serious possibility.'
-    abort: "- Kristin leaves the house after the scene transition becomes valid.\n- The federal patrol forces the immediate threat situation to dominate."
-    protected_boundary: '- Does not reveal who took Michelle, JANUS, Brandon’s role, the detention network, or the true mechanics of the disappearances.'
+    completion: '- $player has enough physical evidence to treat forced removal as a serious possibility.'
+    abort: "- $player leaves the house after the scene transition becomes valid.\n- The federal patrol forces the immediate threat situation to dominate."
+    protected_boundary: '- Does not reveal who took $friend, JANUS, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-A-R1
@@ -392,7 +392,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_a_r1
-      says: Kristin traces the forced entry, overturned chair, missing tablet and work bag, and Michelle’s undamaged phone to a removal too deliberate to be looting. The splinters point outward, so it looks staged.
+      says: $player traces the forced entry, overturned chair, missing tablet and work bag, and $friend’s undamaged phone to a removal too deliberate to be looting. The splinters point outward, so it looks staged.
       entities: []
       reach:
       - back_door
@@ -405,13 +405,13 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: Kristin makes herself breathe and look. Michelle's phone is still here - damaged a bit but still working. Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
+      text: $player makes herself breathe and look. $friend's phone is still here - damaged a bit but still working. Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
       earn_when: searches the kitchen or back door for signs of what happened
 - id: sl_1a_g
   storylet_id: SL-1A-G
   title: What the Kitchen Kept
   guidance:
-    pressure_role: Let the kitchen read as a person's last hour so Michelle's disappearance feels like a loss.
+    pressure_role: Let the kitchen read as a person's last hour so $friend's disappearance feels like a loss.
     window:
       earliest_turn: 0
       target_turn: 4
@@ -425,18 +425,18 @@ reveals:
   from_outline:
   - 1A.1
   notes:
-    available_when: "- Kristin is at the house.\n- The patrol is not in the house."
-    participants: "- Kristin Schweitzer\n- Michelle's workstation\n- Mug of tea, reading glasses, and manuscript pages"
-    dramatic_purpose: "- Let the kitchen read as a person's last hour so Michelle's disappearance feels like a loss."
-    possible_realizations: "- Kristin reads the workstation as Michelle's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages."
+    available_when: "- $player is at the house.\n- The patrol is not in the house."
+    participants: "- $player.first $player.last\n- $friend's workstation\n- Mug of tea, reading glasses, and manuscript pages"
+    dramatic_purpose: "- Let the kitchen read as a person's last hour so $friend's disappearance feels like a loss."
+    possible_realizations: "- $player reads the workstation as $friend's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages."
     effects: '- Sets `kitchen_last_hour_read` and preserves the existing abduction suspicion.'
-    completion: "- Kristin has read the kitchen as Michelle's last hour."
-    abort: '- Kristin leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took Michelle, JANUS, Brandon’s role, the detention network, or the true mechanics of the disappearances.'
+    completion: "- $player has read the kitchen as $friend's last hour."
+    abort: '- $player leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took $friend, JANUS, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-G-R1
-      intent: Kristin reads the workstation as Michelle's last hour through the warm tea, glasses, and marked pages.
+      intent: $player reads the workstation as $friend's last hour through the warm tea, glasses, and marked pages.
       commits:
         kitchen_last_hour_read: true
         friend_abduction_suspicion: true
@@ -444,7 +444,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_g_r1
-      says: "Kristin reads the workstation as Michelle's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages."
+      says: "$player reads the workstation as $friend's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages."
       entities:
       - player
       - friend_workstation
@@ -462,13 +462,13 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: A mug of tea sits on Michelle's workstation, the bag still in it, faintly warm. Her reading glasses lie folded on her manuscript pages, which are marked in red pen. She never goes anywhere without them. Michelle did not plan to be gone.
+      text: A mug of tea sits on $friend's workstation, the bag still in it, faintly warm. Her reading glasses lie folded on her manuscript pages, which are marked in red pen. She never goes anywhere without them. $friend did not plan to be gone.
       earn_when: looks closely at the workstation, the mug, the reading glasses or the manuscript pages
 - id: sl_1a_l
   storylet_id: SL-1A-L
   title: The Walls of the Kitchen
   guidance:
-    pressure_role: Let the kitchen walls read as a life interrupted so Michelle's disappearance feels personal.
+    pressure_role: Let the kitchen walls read as a life interrupted so $friend's disappearance feels personal.
     window:
       earliest_turn: 0
       target_turn: 4
@@ -482,25 +482,25 @@ reveals:
   from_outline:
   - 1A.1
   notes:
-    available_when: "- Kristin is at the house.\n- The patrol is not in the house."
-    participants: "- Kristin Schweitzer\n- Wall calendar, lake photograph, and refrigerator"
-    dramatic_purpose: "- Let the kitchen walls read as a life interrupted so Michelle's disappearance feels personal."
-    possible_realizations: '- Kristin reads the kitchen walls as a life interrupted: the calendar with Saturday circled and the photograph of the two of them at a lake.'
+    available_when: "- $player is at the house.\n- The patrol is not in the house."
+    participants: "- $player.first $player.last\n- Wall calendar, lake photograph, and refrigerator"
+    dramatic_purpose: "- Let the kitchen walls read as a life interrupted so $friend's disappearance feels personal."
+    possible_realizations: '- $player reads the kitchen walls as a life interrupted: the calendar with Saturday circled and the photograph of the two of them at a lake.'
     effects: '- Sets `lemon_cake_calendar_read`.'
-    completion: '- Kristin has read the kitchen walls as a life interrupted.'
-    abort: '- Kristin leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took Michelle, JANUS, Brandon’s role, the detention network, or the true mechanics of the disappearances.'
+    completion: '- $player has read the kitchen walls as a life interrupted.'
+    abort: '- $player leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took $friend, JANUS, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-L-R1
-      intent: Kristin reads the kitchen walls as a life interrupted through the calendar and lake photograph.
+      intent: $player reads the kitchen walls as a life interrupted through the calendar and lake photograph.
       commits:
         lemon_cake_calendar_read: true
       helps_exit: []
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_g_r2
-      says: 'Kristin reads the kitchen walls as a life interrupted: the calendar with Saturday circled and the photograph of the two of them at a lake.'
+      says: '$player reads the kitchen walls as a life interrupted: the calendar with Saturday circled and the photograph of the two of them at a lake.'
       entities:
       - player
       - friend_workstation
@@ -523,13 +523,13 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: "On the wall calendar Saturday is circled in her handwriting: K, lemon cake. It is Kristin's birthday. The photograph beside it shows the two of them laughing at a lake."
+      text: "On the wall calendar Saturday is circled in her handwriting: K, lemon cake. It is $player's birthday. The photograph beside it shows the two of them laughing at a lake."
       earn_when: looks closely at the wall calendar, the photograph or the refrigerator
 - id: sl_1a_h
   storylet_id: SL-1A-H
   title: The Same Ninety Seconds
   guidance:
-    pressure_role: Let Kristin test Michelle's warning with her own skills.
+    pressure_role: Let $player test $friend's warning with her own skills.
     window:
       earliest_turn: 2
       target_turn: 6
@@ -543,18 +543,18 @@ reveals:
   from_outline:
   - 1A.3
   notes:
-    available_when: "- `friend_warning_known` is true.\n- Kristin is at or near her truck."
-    participants: "- Kristin Schweitzer\n- Truck radio"
-    dramatic_purpose: "- Let Kristin test Michelle's warning with her own skills."
-    possible_realizations: '- Kristin turns up the truck radio, times two passes, and confirms the same ninety seconds repeat word for word.'
+    available_when: "- `friend_warning_known` is true.\n- $player is at or near her truck."
+    participants: "- $player.first $player.last\n- Truck radio"
+    dramatic_purpose: "- Let $player test $friend's warning with her own skills."
+    possible_realizations: '- $player turns up the truck radio, times two passes, and confirms the same ninety seconds repeat word for word.'
     effects: '- Sets `broadcast_loop_confirmed`.'
-    completion: '- Kristin has timed the repeating broadcast.'
-    abort: '- Kristin leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took Michelle, JANUS, Brandon’s role, the detention network, or the true mechanics of the disappearances.'
+    completion: '- $player has timed the repeating broadcast.'
+    abort: '- $player leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took $friend, JANUS, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-H-R1
-      intent: Kristin times two passes of the emergency broadcast on the truck radio and confirms it is a loop.
+      intent: $player times two passes of the emergency broadcast on the truck radio and confirms it is a loop.
       commits:
         broadcast_loop_confirmed: true
       helps_exit: []
@@ -578,7 +578,7 @@ reveals:
       repeatable: false
       when:
         friend_warning_known: true
-      text: Kristin turns up the truck radio. The emergency statement ends, and a few minutes later it begins again. She times two passes on her watch. It is the same ninety seconds, word for word, down to the same breath before the last line. This is a recording on a loop, not a live voice. Michelle was right not to trust it.
+      text: $player turns up the truck radio. The emergency statement ends, and a few minutes later it begins again. She times two passes on her watch. It is the same ninety seconds, word for word, down to the same breath before the last line. This is a recording on a loop, not a live voice. $friend was right not to trust it.
       earn_when: listens to the emergency broadcast on the truck radio long enough to catch it repeating
 - id: sl_1a_i
   storylet_id: SL-1A-I
@@ -597,25 +597,25 @@ reveals:
   from_outline:
   - 1A.4
   notes:
-    available_when: "- Kristin is outside the house.\n- Kristin has not yet heard the neighbor."
-    participants: "- Kristin Schweitzer\n- Walt Pruitt"
+    available_when: "- $player is outside the house.\n- $player has not yet heard the neighbor."
+    participants: "- $player.first $player.last\n- $neighbor.first $neighbor.last"
     dramatic_purpose: '- Give the player a human witness who is unsure and frightened, and plant the sense that something went door to door.'
-    possible_realizations: '- Walt Pruitt recounts what he saw when Kristin talks to Walt Pruitt or asks the neighbor, while admitting he is not sure what he saw.'
+    possible_realizations: '- $neighbor.first $neighbor.last recounts what he saw when $player talks to $neighbor.first $neighbor.last or asks the neighbor, while admitting he is not sure what he saw.'
     effects: '- Sets `neighbor_account_heard`.'
-    completion: "- Kristin has heard Walt Pruitt's account."
-    abort: '- Kristin leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took Michelle, JANUS, Brandon’s role, the detention network, or the true mechanics of the disappearances.'
+    completion: "- $player has heard $neighbor.first $neighbor.last's account."
+    abort: '- $player leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took $friend, JANUS, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-I-R1
-      intent: Walt Pruitt recounts what he saw when Kristin talks to Walt Pruitt or asks the neighbor, without claiming certainty.
+      intent: $neighbor.first $neighbor.last recounts what he saw when $player talks to $neighbor.first $neighbor.last or asks the neighbor, without claiming certainty.
       commits:
         neighbor_account_heard: true
       helps_exit: []
       from_outline:
       - 1A.4
       claim_id: k_sl_1a_i_r1
-      says: Walt Pruitt saw unmarked vans near 3:40 and two men with a clipboard checking the addresses on the street; they skipped the house next door, and he is not sure what he saw.
+      says: $neighbor.first $neighbor.last saw unmarked vans near 3:40 and two men with a clipboard checking the addresses on the street; they skipped the house next door, and he is not sure what he saw.
       entities:
       - player
       - neighbor
@@ -630,13 +630,13 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: Walt Pruitt stands at the fence with his hands in his jacket. His wife is one of the missing, and he has not slept. Near 3:40 he saw two vans with no markings he could read, and two men with a clipboard checking the addresses up and down the street. They skipped the house next door. He says he is not sure what he saw, and he asks Kristin not to tell the patrol he talked.
-      earn_when: talks to Walt Pruitt or asks the neighbor
+      text: $neighbor.first $neighbor.last stands at the fence with his hands in his jacket. His wife is one of the missing, and he has not slept. Near 3:40 he saw two vans with no markings he could read, and two men with a clipboard checking the addresses up and down the street. They skipped the house next door. He says he is not sure what he saw, and he asks $player not to tell the patrol he talked.
+      earn_when: talks to $neighbor.first $neighbor.last or asks the neighbor
 - id: sl_1a_j
   storylet_id: SL-1A-J
-  title: What Michelle's Phone Kept
+  title: What $friend's Phone Kept
   guidance:
-    pressure_role: Let Michelle's phone preserve a private warning and Kristin's unanswered attempts to reach her, while an officer's watching makes the discovery uneasy.
+    pressure_role: Let $friend's phone preserve a private warning and $player's unanswered attempts to reach her, while an officer's watching makes the discovery uneasy.
     window:
       earliest_turn: 0
       target_turn: 5
@@ -650,24 +650,24 @@ reveals:
   - 1A.2
   notes:
     available_when: '- No additional condition beyond being in scene 1A.'
-    participants: "- Kristin Schweitzer\n- Michelle's phone\n- Officer Reyes, if the patrol is in the house"
-    dramatic_purpose: "- Let Michelle's phone preserve a private warning and Kristin's unanswered attempts to reach her, while an officer's watching makes the discovery uneasy."
-    possible_realizations: "- Kristin enters Michelle's passcode and reads the 4:07am text while the patrol is not in the house.\n- Kristin enters Michelle's passcode and reads the 4:07am text while Officer Reyes watches from the kitchen.\n- Kristin scrolls below the text and sees her own unanswered calls to Michelle."
-    effects: "- Sets `friend_text_read` when Kristin reads the text.\n- Sets `player_calls_read` when Kristin sees her unanswered calls.\n- Preserves the existing abduction suspicion without revealing what happened to Michelle."
-    completion: '- Kristin has seen her own unanswered calls to Michelle on the phone.'
-    abort: '- Kristin leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took Michelle, JANUS, Brandon’s role, the detention network, or the true mechanics of the disappearances.'
+    participants: "- $player.first $player.last\n- $friend's phone\n- $patrol_officer, if the patrol is in the house"
+    dramatic_purpose: "- Let $friend's phone preserve a private warning and $player's unanswered attempts to reach her, while an officer's watching makes the discovery uneasy."
+    possible_realizations: "- $player enters $friend's passcode and reads the 4:07am text while the patrol is not in the house.\n- $player enters $friend's passcode and reads the 4:07am text while $patrol_officer watches from the kitchen.\n- $player scrolls below the text and sees her own unanswered calls to $friend."
+    effects: "- Sets `friend_text_read` when $player reads the text.\n- Sets `player_calls_read` when $player sees her unanswered calls.\n- Preserves the existing abduction suspicion without revealing what happened to $friend."
+    completion: '- $player has seen her own unanswered calls to $friend on the phone.'
+    abort: '- $player leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took $friend, JANUS, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-J-R1
-      intent: Kristin enters Michelle's passcode and reads the 4:07am text while the patrol is not in the house.
+      intent: $player enters $friend's passcode and reads the 4:07am text while the patrol is not in the house.
       commits:
         friend_text_read: true
       helps_exit: []
       from_outline:
       - 1A.2
       claim_id: k_sl_1a_j_r1
-      says: Kristin read Michelle's 4:07am text.
+      says: $player read $friend's 4:07am text.
       entities:
       - player
       - friend_phone
@@ -685,11 +685,11 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: "Kristin enters Michelle's passcode, the one she has known for years, and the phone opens on a single text from Michelle, sent at 4:07am: \"Come to the house. Don't call.\""
-      earn_when: reads Michelle's text on her phone
+      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"Come to the house. Don't call.\""
+      earn_when: reads $friend's text on her phone
     r2:
       realization_id: SL-1A-J-R2
-      intent: Kristin enters Michelle's passcode and reads the 4:07am text while Officer Reyes watches from the kitchen.
+      intent: $player enters $friend's passcode and reads the 4:07am text while $patrol_officer watches from the kitchen.
       commits:
         friend_text_read: true
         officer_watched_text: true
@@ -697,7 +697,7 @@ reveals:
       from_outline:
       - 1A.2
       claim_id: k_sl_1a_j_r2
-      says: Kristin read the text while watched.
+      says: $player read the text while watched.
       entities:
       - player
       - friend_phone
@@ -715,18 +715,18 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: true
-      text: "Kristin enters Michelle's passcode, the one she has known for years, and the phone opens on a single text from Michelle, sent at 4:07am: \"Come to the house. Don't call.\" Officer Reyes lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. Kristin turns the screen toward herself, uneasy."
-      earn_when: reads Michelle's text on her phone while the patrol is present
+      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"Come to the house. Don't call.\" $patrol_officer lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. $player turns the screen toward herself, uneasy."
+      earn_when: reads $friend's text on her phone while the patrol is present
     r3:
       realization_id: SL-1A-J-R3
-      intent: Kristin scrolls below the text and sees her own unanswered calls to Michelle.
+      intent: $player scrolls below the text and sees her own unanswered calls to $friend.
       commits:
         player_calls_read: true
       helps_exit: []
       from_outline:
       - 1A.2
       claim_id: k_sl_1a_j_r3
-      says: Kristin saw her unanswered calls.
+      says: $player saw her unanswered calls.
       entities:
       - player
       - friend_phone
@@ -744,13 +744,13 @@ reveals:
       repeatable: false
       when:
         friend_text_read: true
-      text: Below the text, Kristin's own calls to Michelle fill the log, one after another, and none of them were answered.
-      earn_when: checks the call log on Michelle's phone
+      text: Below the text, $player's own calls to $friend fill the log, one after another, and none of them were answered.
+      earn_when: checks the call log on $friend's phone
 - id: sl_1a_e
   storylet_id: SL-1A-E
   title: The KMS Mark
   guidance:
-    pressure_role: Let the KMS mark reward a careful search of Michelle's workstation before the patrol closes in.
+    pressure_role: Let the KMS mark reward a careful search of $friend's workstation before the patrol closes in.
     window:
       earliest_turn: 1
       target_turn: 3
@@ -764,18 +764,18 @@ reveals:
   from_outline:
   - 1A.1
   notes:
-    available_when: "- Kristin does not yet have Michelle's memory card."
-    participants: "- Kristin Schweitzer\n- Michelle's workstation drawer carved KMS\n- Hidden memory card"
-    dramatic_purpose: "- Let the KMS mark reward a careful search of Michelle's workstation before the patrol closes in."
-    possible_realizations: "- Kristin searches beneath the KMS drawer, finds Michelle's hidden memory card, and keeps it with her.\n- While a patrol officer is in the house, Kristin finds the card in plain sight of the officer, who challenges her."
-    effects: "- May set `memory_card_recovered` when Kristin finds the card.\n- May set `card_challenged` and `player_marked_by_patrol` when an officer sees Kristin take the card.\n- The officer then demands the card (`officer_demanded_card`), and the departure line acknowledges the demand; custody remains the player's choice."
-    completion: "- Kristin has Michelle's memory card."
-    abort: '- Kristin leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took Michelle, JANUS, Brandon’s role, the detention network, or the true mechanics of the disappearances.'
+    available_when: "- $player does not yet have $friend's memory card."
+    participants: "- $player.first $player.last\n- $friend's workstation drawer carved KMS\n- Hidden memory card"
+    dramatic_purpose: "- Let the KMS mark reward a careful search of $friend's workstation before the patrol closes in."
+    possible_realizations: "- $player searches beneath the KMS drawer, finds $friend's hidden memory card, and keeps it with her.\n- While a patrol officer is in the house, $player finds the card in plain sight of the officer, who challenges her."
+    effects: "- May set `memory_card_recovered` when $player finds the card.\n- May set `card_challenged` and `player_marked_by_patrol` when an officer sees $player take the card.\n- The officer then demands the card (`officer_demanded_card`), and the departure line acknowledges the demand; custody remains the player's choice."
+    completion: "- $player has $friend's memory card."
+    abort: '- $player leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took $friend, JANUS, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-E-R1
-      intent: Kristin searches beneath the KMS drawer, finds Michelle's hidden memory card, and keeps it with her.
+      intent: $player searches beneath the KMS drawer, finds $friend's hidden memory card, and keeps it with her.
       commits:
         memory_card_recovered: true
       helps_exit:
@@ -783,7 +783,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_b_r0
-      says: Kristin finds Michelle's memory card taped beneath the drawer and pockets it.
+      says: $player finds $friend's memory card taped beneath the drawer and pockets it.
       entities:
       - player
       - friend
@@ -804,11 +804,11 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: Kristin's fingers find something taped beneath the drawer. She peels it loose. It is Michelle's memory card, and she pockets it. Michelle always knew where Kristin would look. Her laptop is still out in her truck.
+      text: $player's fingers find something taped beneath the drawer. She peels it loose. It is $friend's memory card, and she pockets it. $friend always knew where $player would look. Her laptop is still out in her truck.
       earn_when: searches the drawer, the gap in the drawer, or the space beneath it
     r2:
       realization_id: SL-1A-E-R2
-      intent: Kristin finds the hidden card while a patrol officer is in the house, and the officer challenges her.
+      intent: $player finds the hidden card while a patrol officer is in the house, and the officer challenges her.
       commits:
         memory_card_recovered: true
         card_challenged: true
@@ -818,7 +818,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_b_r0w
-      says: An officer saw Kristin take Michelle's memory card and asked what it is.
+      says: An officer saw $player take $friend's memory card and asked what it is.
       entities:
       - player
       - friend
@@ -839,13 +839,13 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: true
-      text: Kristin's fingers find something taped beneath the drawer. She peels it loose, and the tape rasps. It is Michelle's memory card, and she pockets it. Michelle always knew where Kristin would look. Her laptop is still out in her truck. The officer turns at the sound. "What have you got there?" His hand is already out.
+      text: $player's fingers find something taped beneath the drawer. She peels it loose, and the tape rasps. It is $friend's memory card, and she pockets it. $friend always knew where $player would look. Her laptop is still out in her truck. The officer turns at the sound. "What have you got there?" His hand is already out.
       earn_when: searches the drawer, the gap in the drawer, or the space beneath it
 - id: sl_1a_f
   storylet_id: SL-1A-F
   title: The Drawer Points to the Gap
   guidance:
-    pressure_role: Let opening the drawer or examining its carved initials point Kristin back to the thin gap without recovering the memory card.
+    pressure_role: Let opening the drawer or examining its carved initials point $player back to the thin gap without recovering the memory card.
     window:
       earliest_turn: 0
       target_turn: 3
@@ -859,27 +859,27 @@ reveals:
   from_outline:
   - 1A.1
   notes:
-    available_when: "- Kristin does not yet have Michelle's memory card."
-    participants: "- Kristin Schweitzer\n- Michelle's workstation drawer carved KMS\n- Hidden memory card"
-    dramatic_purpose: "- Let opening the drawer show its contents without revealing the gap.\n- Let closing the opened drawer point Kristin toward the thin gap without recovering the memory card."
-    possible_realizations: "- Kristin pulls or opens the drawer and sees a stapler, spare batteries, pens, and binder clips.\n- Kristin examines the carved initials after the gap has been found and repeats what she sees beneath the drawer.\n- Kristin closes the opened drawer and finds the thin gap beneath its lower edge."
+    available_when: "- $player does not yet have $friend's memory card."
+    participants: "- $player.first $player.last\n- $friend's workstation drawer carved KMS\n- Hidden memory card"
+    dramatic_purpose: "- Let opening the drawer show its contents without revealing the gap.\n- Let closing the opened drawer point $player toward the thin gap without recovering the memory card."
+    possible_realizations: "- $player pulls or opens the drawer and sees a stapler, spare batteries, pens, and binder clips.\n- $player examines the carved initials after the gap has been found and repeats what she sees beneath the drawer.\n- $player closes the opened drawer and finds the thin gap beneath its lower edge."
     effects: "- Opening the drawer sets `drawer_opened`.\n- Closing the opened drawer sets `drawer_gap_pointed_out`.\n- Does not recover the memory card."
-    completion: '- Kristin has been pointed toward the thin gap beneath the drawer.'
-    abort: '- Kristin leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took Michelle, JANUS, Brandon’s role, the detention network, or the true mechanics of the disappearances.'
+    completion: '- $player has been pointed toward the thin gap beneath the drawer.'
+    abort: '- $player leaves scene 1A.'
+    protected_boundary: '- Does not reveal who took $friend, JANUS, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
     non_coercion_note: Offer as a consequence of free-text investigation. Do not present it as a choice or required command; equivalent drawer searches may validate the same operation.
     storylet_title: Opening and Closing the Drawer
   variants:
     r1:
       realization_id: SL-1A-F-R1
-      intent: Kristin pulls or opens the drawer and notices the thin gap beneath its lower edge without finding the memory card.
+      intent: $player pulls or opens the drawer and notices the thin gap beneath its lower edge without finding the memory card.
       commits:
         drawer_opened: true
       helps_exit: []
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_f_r1
-      says: Kristin opens the drawer.
+      says: $player opens the drawer.
       entities:
       - player
       - friend_drawer
@@ -902,14 +902,14 @@ reveals:
       earn_when: pulls or opens the drawer
     r2:
       realization_id: SL-1A-F-R2
-      intent: Kristin examines the carved initials and notices the thin gap beneath the drawer without finding the memory card.
+      intent: $player examines the carved initials and notices the thin gap beneath the drawer without finding the memory card.
       commits:
         drawer_gap_rechecked: true
       helps_exit: []
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_f_r2
-      says: Kristin looks over the drawer.
+      says: $player looks over the drawer.
       entities:
       - player
       - friend_drawer
@@ -929,18 +929,18 @@ reveals:
       when:
         drawer_gap_pointed_out: true
         memory_card_recovered: false
-      text: The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for Kristin's fingers.
+      text: The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for $player's fingers.
       earn_when: examines, inspects, searches or checks the drawer without going underneath it
     r3:
       realization_id: SL-1A-F-R3
-      intent: Kristin closes the drawer after opening it and finds the thin gap beneath its lower edge.
+      intent: $player closes the drawer after opening it and finds the thin gap beneath its lower edge.
       commits:
         drawer_gap_pointed_out: true
       helps_exit: []
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_f_r3
-      says: Kristin closes the drawer and finds a gap.
+      says: $player closes the drawer and finds a gap.
       entities:
       - player
       - friend_drawer
@@ -960,13 +960,13 @@ reveals:
       when:
         drawer_opened: true
         memory_card_recovered: false
-      text: Kristin slides the drawer shut. It rides high in its frame. A thin gap beneath its lower edge is wide enough for Kristin's fingers.
+      text: $player slides the drawer shut. It rides high in its frame. A thin gap beneath its lower edge is wide enough for $player's fingers.
       earn_when: closes or shuts the drawer
 - id: sl_1a_b
   storylet_id: SL-1A-B
-  title: Michelle Hid Something for Kristin
+  title: $friend Hid Something for $player
   guidance:
-    pressure_role: Once Kristin has the card, let its files or recording reveal Michelle's lead without requiring one fixed command.
+    pressure_role: Once $player has the card, let its files or recording reveal $friend's lead without requiring one fixed command.
     window:
       earliest_turn: 2
       target_turn: 5
@@ -982,18 +982,18 @@ reveals:
   - 1A.2
   - 1A.3
   notes:
-    available_when: "- Kristin remains able to search Michelle’s work area.\n- The memory card has not been destroyed or permanently lost.\n- Michelle’s investigation is not yet understood."
-    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee through research notes, author drafts, and recordings\n- Hidden memory card\n- Damaged voice recording"
-    dramatic_purpose: "- Provide a compact investigative situation in which Michelle’s own preparation gives her best friend Kristin direction.\n- Reinforce Michelle as an active researcher rather than merely a missing objective."
-    possible_realizations: "- Kristin discovers and secures the memory card through careful searching before reading its files.\n- Kristin then reads the damaged recording and card files in either authored order, but the recording is never heard before the card is secured.\n- Kristin may initially mistrust the material and only later connect it to the forced entry.\n- The recording can emotionally sharpen the danger without adding facts beyond Michelle’s authored warning."
-    effects: "- May set `memory_card_recovered` when Kristin secures the card.\n- May set `continuity_initiative_known`.\n- May establish Kristin's distrust of the emergency broadcasts as part of the warning's emotional force.\n- May deepen the context for Michelle's investigation.\n- May set `friend_lead_actionable` once Kristin has a concrete lead she can follow away from the house."
-    completion: '- Kristin possesses or has securely copied the relevant evidence and understands that Michelle expected danger.'
+    available_when: "- $player remains able to search $friend’s work area.\n- The memory card has not been destroyed or permanently lost.\n- $friend’s investigation is not yet understood."
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last through research notes, author drafts, and recordings\n- Hidden memory card\n- Damaged voice recording"
+    dramatic_purpose: "- Provide a compact investigative situation in which $friend’s own preparation gives her best friend $player direction.\n- Reinforce $friend as an active researcher rather than merely a missing objective."
+    possible_realizations: "- $player discovers and secures the memory card through careful searching before reading its files.\n- $player then reads the damaged recording and card files in either authored order, but the recording is never heard before the card is secured.\n- $player may initially mistrust the material and only later connect it to the forced entry.\n- The recording can emotionally sharpen the danger without adding facts beyond $friend’s authored warning."
+    effects: "- May set `memory_card_recovered` when $player secures the card.\n- May set `continuity_initiative_known`.\n- May establish $player's distrust of the emergency broadcasts as part of the warning's emotional force.\n- May deepen the context for $friend's investigation.\n- May set `friend_lead_actionable` once $player has a concrete lead she can follow away from the house."
+    completion: '- $player possesses or has securely copied the relevant evidence and understands that $friend expected danger.'
     abort: '- The evidence becomes inaccessible through a player-caused destructive proposal; if it is a required future dependency with no fallback, normal game-break handling applies.'
-    protected_boundary: '- “Continuity Initiative” may be known as Michelle’s suspicious emergency program, but its actual national purpose remains protected.'
+    protected_boundary: '- “Continuity Initiative” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
   variants:
     r1:
       realization_id: SL-1A-B-R1
-      intent: Kristin reads the recovered card's files and damaged recording. They point to a dead drop at a bench in the park.
+      intent: $player reads the recovered card's files and damaged recording. They point to a dead drop at a bench in the park.
       commits:
         continuity_initiative_known: true
         friend_abduction_suspicion: true
@@ -1005,7 +1005,7 @@ reveals:
       - 1A.2
       - 1A.3
       claim_id: k_sl_1a_b_r1
-      says: Kristin reads Michelle's memory card. Its damaged recording warns her not to trust emergency broadcasts, and the Continuity Initiative files point to a dead drop at a bench in the park.
+      says: $player reads $friend's memory card. Its damaged recording warns her not to trust emergency broadcasts, and the Continuity Initiative files point to a dead drop at a bench in the park.
       entities:
       - player
       - friend
@@ -1027,11 +1027,11 @@ reveals:
       repeatable: false
       when:
         memory_card_recovered: true
-      text: The card holds Michelle's saved files and a damaged recording. Michelle titled the folders after their old dorm, so only Kristin would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the Continuity Initiative and point to a dead drop at a bench in the park.
-      earn_when: reads the files on Michelle's recovered memory card
+      text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the Continuity Initiative and point to a dead drop at a bench in the park.
+      earn_when: reads the files on $friend's recovered memory card
     r2:
       realization_id: SL-1A-B-R2
-      intent: Kristin plays the recovered card's damaged warning before reading the remaining files.
+      intent: $player plays the recovered card's damaged warning before reading the remaining files.
       commits:
         friend_warning_known: true
         friend_abduction_suspicion: true
@@ -1039,7 +1039,7 @@ reveals:
       from_outline:
       - 1A.3
       claim_id: k_sl_1a_b_r2
-      says: Kristin plays the damaged recording on Michelle's memory card. It warns her not to trust emergency broadcasts.
+      says: $player plays the damaged recording on $friend's memory card. It warns her not to trust emergency broadcasts.
       entities:
       - player
       - friend
@@ -1059,13 +1059,13 @@ reveals:
       repeatable: false
       when:
         memory_card_recovered: true
-      text: The card holds a damaged recording. Michelle's voice warns, "Do not trust the emergency broadcasts."
-      earn_when: plays Michelle's damaged recording
+      text: The card holds a damaged recording. $friend's voice warns, "Do not trust the emergency broadcasts."
+      earn_when: plays $friend's damaged recording
 - id: sl_1a_c
   storylet_id: SL-1A-C
   title: The Welfare Check Feels Like a Search
   guidance:
-    pressure_role: If Kristin stalls after finding evidence, official scrutiny raises urgency and makes staying costly without dictating whether she hides, lies, argues, or leaves.
+    pressure_role: If $player stalls after finding evidence, official scrutiny raises urgency and makes staying costly without dictating whether she hides, lies, argues, or leaves.
     window:
       earliest_turn: 6
       target_turn: 8
@@ -1079,24 +1079,24 @@ reveals:
   from_outline:
   - 1A.4
   notes:
-    available_when: "- Kristin is still at or immediately around the house.\n- The federal emergency patrol has arrived.\n- Michelle's recovered warning has established the immediate danger.\n- Kristin has not openly surrendered Michelle’s investigation materials."
-    participants: "- Kristin Schweitzer\n- Federal emergency patrol officers\n- Michelle’s office/work materials\n- Hidden memory card, if currently carried or concealed\n- Reflective gate tape"
-    dramatic_purpose: "- Add pressure and force Kristin to interpret official behavior without requiring a scripted confrontation.\n- Establish that the search is dangerous before the park sequence."
-    possible_realizations: "- Kristin deflects questions while observing what the officers care about.\n- An officer’s attention to Michelle’s research becomes more revealing than the stated welfare-check purpose.\n- Kristin notices the reflective marker only after the patrol leaves.\n- Open defiance may raise pressure without automatically forcing combat."
+    available_when: "- $player is still at or immediately around the house.\n- The federal emergency patrol has arrived.\n- $friend's recovered warning has established the immediate danger.\n- $player has not openly surrendered $friend’s investigation materials."
+    participants: "- $player.first $player.last\n- Federal emergency patrol officers\n- $friend’s office/work materials\n- Hidden memory card, if currently carried or concealed\n- Reflective gate tape"
+    dramatic_purpose: "- Add pressure and force $player to interpret official behavior without requiring a scripted confrontation.\n- Establish that the search is dangerous before the park sequence."
+    possible_realizations: "- $player deflects questions while observing what the officers care about.\n- An officer’s attention to $friend’s research becomes more revealing than the stated welfare-check purpose.\n- $player notices the reflective marker only after the patrol leaves.\n- Open defiance may raise pressure without automatically forcing combat."
     effects: "- May establish `house_marked_for_return` through the marked gate.\n- May set `house_marked_for_return`.\n- May make the official story less credible.\n- May create immediate pressure to leave the house."
     completion: '- The patrol departs or the interaction otherwise resolves without ending the authored story.'
-    abort: "- Kristin is no longer at the house.\n- A larger validated game-break consequence supersedes the storylet."
+    abort: "- $player is no longer at the house.\n- A larger validated game-break consequence supersedes the storylet."
     protected_boundary: '- Patrol officers do not know or disclose the later JANUS bait revelation.'
   variants:
     r1:
       realization_id: SL-1A-C-R1
-      intent: Observe that the patrol is specifically interested in Dr. McGehee’s research; this corroborates targeted removal without revealing who ordered it.
+      intent: Observe that the patrol is specifically interested in Dr. $friend.last’s research; this corroborates targeted removal without revealing who ordered it.
       commits:
         official_interest_in_friend_known: true
         friend_abduction_suspicion: true
       helps_exit: []
       claim_id: k_sl_1a_c_r1
-      says: The patrol’s interest in her research makes Kristin doubt their "welfare check".
+      says: The patrol’s interest in her research makes $player doubt their "welfare check".
       entities: []
       reach: []
       relevance:
@@ -1111,8 +1111,8 @@ reveals:
       when:
         friend_warning_known: true
         patrol_in_house: true
-      text: The officers ask about Michelle's research and what she found. Officer Reyes studies the lake photograph on the refrigerator a moment too long before he asks about her research. This is not a normal welfare check.
-      earn_when: watches or listens while the officers ask about Michelle's research
+      text: The officers ask about $friend's research and what she found. $patrol_officer studies the lake photograph on the refrigerator a moment too long before he asks about her research. This is not a normal welfare check.
+      earn_when: watches or listens while the officers ask about $friend's research
     r2:
       realization_id: SL-1A-C-R2
       intent: Notice the gate marker after the patrol leaves, establishing a concrete return threat and a reason to move on.
@@ -1121,7 +1121,7 @@ reveals:
         patrol_return_pressure: true
       helps_exit: []
       claim_id: k_sl_1a_c_r2
-      says: After the patrol leaves, Kristin finds reflective tape on the gate, a warning that the house will be watched.
+      says: After the patrol leaves, $player finds reflective tape on the gate, a warning that the house will be watched.
       entities: []
       reach: []
       relevance:
@@ -1135,12 +1135,12 @@ reveals:
       repeatable: false
       when:
         friend_warning_known: true
-      text: After the patrol leaves, Kristin finds a strip of reflective tape on the front gate. The officers marked the house. They plan to come back.
+      text: After the patrol leaves, $player finds a strip of reflective tape on the front gate. The officers marked the house. They plan to come back.
 - id: sl_1a_k
   storylet_id: SL-1A-K
   title: The Street Is Not Clear
   guidance:
-    pressure_role: If Kristin tries to leave for the park before the street is clear, the story holds her for a moment without ending the scene.
+    pressure_role: If $player tries to leave for the park before the street is clear, the story holds her for a moment without ending the scene.
     window:
       earliest_turn: 4
       target_turn: 10
@@ -1154,24 +1154,24 @@ reveals:
   from_outline:
   - 1A.4
   notes:
-    available_when: "- Michelle's lead is actionable."
-    participants: "- Kristin Schweitzer\n- Kristin's truck\n- Park bench"
-    dramatic_purpose: '- When Kristin tries to drive to the park before the street is clear, answer in the fiction and hold her for a moment instead of ignoring the command.'
-    possible_realizations: '- Kristin tries to leave for the park, but holds back when the street is not clear.'
+    available_when: "- $friend's lead is actionable."
+    participants: "- $player.first $player.last\n- $player's truck\n- Park bench"
+    dramatic_purpose: '- When $player tries to drive to the park before the street is clear, answer in the fiction and hold her for a moment instead of ignoring the command.'
+    possible_realizations: '- $player tries to leave for the park, but holds back when the street is not clear.'
     effects: "- Sets `departure_held`.\n- Does not change pacing, transition, or the scene floor."
-    completion: '- Kristin has held back from driving to the park while the street is not clear.'
-    abort: '- Kristin leaves scene 1A.'
-    protected_boundary: "- Does not reveal JANUS, Brandon, detention, or dead-drop contents.\n- Does not set `memory_card_recovered`, `friend_lead_actionable`, `patrol_return_pressure`, `patrol_departed`, or any transition trigger."
+    completion: '- $player has held back from driving to the park while the street is not clear.'
+    abort: '- $player leaves scene 1A.'
+    protected_boundary: "- Does not reveal JANUS, $theorist, detention, or dead-drop contents.\n- Does not set `memory_card_recovered`, `friend_lead_actionable`, `patrol_return_pressure`, `patrol_departed`, or any transition trigger."
     pacing_window: "- earliest: `turn 4`\n- target: `turn 10`\n- latest: `turn 12`\n\n## Storylets for [Scene 1B — The Lead in the Park](plot.md#scene-1b--the-lead-in-the-park)"
   variants:
     r1:
       realization_id: SL-1A-K-R1
-      intent: Kristin tries to drive to the park before the street is clear and holds back.
+      intent: $player tries to drive to the park before the street is clear and holds back.
       commits:
         departure_held: true
       helps_exit: []
       claim_id: k_sl_1a_k_r1
-      says: Kristin tries to drive to the park before the street is clear and holds back.
+      says: $player tries to drive to the park before the street is clear and holds back.
       entities:
       - player
       - player_truck
@@ -1192,20 +1192,20 @@ reveals:
       repeatable: true
       when:
         friend_lead_actionable: true
-      text: Kristin does not pull away yet. If anyone is watching the street, driving to the park now would lead them straight to the bench. She waits to see what the street does.
+      text: $player does not pull away yet. If anyone is watching the street, driving to the park now would lead them straight to the bench. She waits to see what the street does.
       text_when:
       - when:
         - patrol_on_scene
-        text: Kristin does not pull away yet. The patrol is still at the house, and the truck would be the first thing they follow. If she drives to the park now, she leads them straight to the bench. She waits to see what the patrol does.
+        text: $player does not pull away yet. The patrol is still at the house, and the truck would be the first thing they follow. If she drives to the park now, she leads them straight to the bench. She waits to see what the patrol does.
       - when:
         - patrol_departed
-        text: Kristin does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she drives to the park now, she may lead it straight to the bench. She waits to see what the street does.
+        text: $player does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she drives to the park now, she may lead it straight to the bench. She waits to see what the street does.
       earn_when: tries to drive or head to the park before the street is clear
 - id: sl_1a_d
   storylet_id: SL-1A-D
-  title: The Rest of Michelle's Files
+  title: The Rest of $friend's Files
   guidance:
-    pressure_role: When Kristin reaches the damaged recording before the files, let her read the remaining files on the memory card she is already carrying; the warning tells her Michelle hid something deliberately, so the files can reveal what it points to without repeating the recovery.
+    pressure_role: When $player reaches the damaged recording before the files, let her read the remaining files on the memory card she is already carrying; the warning tells her $friend hid something deliberately, so the files can reveal what it points to without repeating the recovery.
     window:
       earliest_turn: 0
       target_turn: 8
@@ -1221,18 +1221,18 @@ reveals:
   from_outline:
   - 1A.2
   notes:
-    available_when: "- Kristin has recovered Michelle’s damaged warning but not yet read all of her research files.\n- Kristin is already carrying the recovered memory card.\n- Kristin remains able to search Michelle’s work area.\n- The memory card has not been destroyed or permanently lost."
-    participants: "- Kristin Schweitzer\n- Dr. Michelle McGehee through her research notes\n- Recovered memory card in Kristin's custody"
-    dramatic_purpose: "- Guarantee that the concrete lead away from the house stays earnable when Kristin reads the damaged recording before the remaining research files.\n- Keep the already-recovered memory card's remaining files, not the damaged recording alone, as the thing that names where Michelle was working."
-    possible_realizations: "- Kristin reads enough of the remaining files on the card she is carrying to know where Michelle was pointing.\n- Kristin reads only fragments of the research on the card she is carrying, but they still name the exchange point Michelle used."
-    effects: "- Sets `continuity_initiative_known`.\n- Sets `friend_lead_actionable` once Kristin has a concrete lead she can follow away from the house.\n- May set `friend_abduction_suspicion`."
-    completion: '- Kristin holds or has copied Michelle’s research and knows where to go next.'
+    available_when: "- $player has recovered $friend’s damaged warning but not yet read all of her research files.\n- $player is already carrying the recovered memory card.\n- $player remains able to search $friend’s work area.\n- The memory card has not been destroyed or permanently lost."
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last through her research notes\n- Recovered memory card in $player's custody"
+    dramatic_purpose: "- Guarantee that the concrete lead away from the house stays earnable when $player reads the damaged recording before the remaining research files.\n- Keep the already-recovered memory card's remaining files, not the damaged recording alone, as the thing that names where $friend was working."
+    possible_realizations: "- $player reads enough of the remaining files on the card she is carrying to know where $friend was pointing.\n- $player reads only fragments of the research on the card she is carrying, but they still name the exchange point $friend used."
+    effects: "- Sets `continuity_initiative_known`.\n- Sets `friend_lead_actionable` once $player has a concrete lead she can follow away from the house.\n- May set `friend_abduction_suspicion`."
+    completion: '- $player holds or has copied $friend’s research and knows where to go next.'
     abort: '- The card becomes inaccessible through a player-caused destructive proposal; if it is a required future dependency with no fallback, normal game-break handling applies.'
-    protected_boundary: '- “Continuity Initiative” may be known as Michelle’s suspicious emergency program, but its actual national purpose remains protected.'
+    protected_boundary: '- “Continuity Initiative” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
   variants:
     r1:
       realization_id: SL-1A-D-R1
-      intent: Kristin reads the remaining files on the memory card she is already carrying and learns where Michelle was pointing her.
+      intent: $player reads the remaining files on the memory card she is already carrying and learns where $friend was pointing her.
       commits:
         continuity_initiative_known: true
         friend_abduction_suspicion: true
@@ -1240,7 +1240,7 @@ reveals:
       helps_exit:
       - t_1a_1b
       claim_id: k_sl_1a_d_r1
-      says: Kristin reads the remaining files on Michelle's recovered memory card and learns the place she used to trade information.
+      says: $player reads the remaining files on $friend's recovered memory card and learns the place she used to trade information.
       entities:
       - player
       - friend
@@ -1259,7 +1259,7 @@ reveals:
       when:
         memory_card_recovered: true
         friend_warning_known: true
-      text: The rest of the files on Michelle's memory card hold her research. They name the exchange point where she traded information.
+      text: The rest of the files on $friend's memory card hold her research. They name the exchange point where she traded information.
       earn_when: reads the rest of the files on the memory card
 bridge:
 - id: bridge_1a_actionable_lead
@@ -1283,7 +1283,7 @@ exit:
   needs:
   - item: memory_card
     relation: exists
-  bridge: Kristin starts the truck and heads for the park, avoiding checkpoints and emergency patrols.
+  bridge: $player starts the truck and heads for the park, avoiding checkpoints and emergency patrols.
 order:
   storylets:
   - SL-1A-A
