@@ -598,3 +598,14 @@ Proposed: describe the back door as forced (1); track it as open or closed, star
 | step4-run/dry/payloads.jsonl | `84abd6ea108452c38222d374b04534249eee10a31824e529eaeebb9900d4d6ee` |
 | step4-run/dry/m6/payloads.jsonl | `207b546a74f2e6565d53fcb274b56da8b779792e20795de1a9efd238e3bfd8d9` |
 | step4-run/dry/m7/payloads.jsonl | `a8c9a8f8fa46df8ca12a712e6dffc0507bd353f3b75d9d1b9319b3f77451b24e` |
+
+## Gate S rerun from the start, with the open back door (owner "yes", 2026-12-04)
+
+Every request has changed since the earlier gate S lines (version C example reply; the back door), so all 96 lines run again; the earlier gate S files are kept under new names and their spend stays counted. First one door line alone (S-1A-first-2, sample 1), read before the rest. **Estimate:** 1 to 4 requests for that line; 96 to 144 requests, $0.10 to $0.20, for gate S. Spent before: 843 requests, $0.793 of 1,400 / $1.60. Frozen rules are unchanged: the run stops at the first scene that fails.
+
+### Door line result (2026-12-04): gate S not run
+
+1 request, $0.0009; Step 4 total 844 requests, $0.794. Whole request and reply: [ledger](step4-run/gate-s-door/line/ledger-gate_s.jsonl), [reply](step4-run/gate-s-door/line/reply.md). The model wrote "Kristin tries to push the back door closed, but it doesn't latch due to the splintered frame. She struggles with it for a moment, but it won't stay shut.", changed the door to closed, and also listed the door as something she tries to move. The door is fixed, so the player read only "Kristin tries to move the back door, but it is fixed in place and does not budge. Nothing else in that command was done. Say what you want to do next." A fixed reply fails the scene, so the other 96 lines were not sent.
+
+Free replay of the same reply with the door not counted as moved: the player reads the model's words and the door is closed, but the words say it "won't stay shut". Two faults: the engine treats closing a fixed door as moving it; the description reads as "cannot stay shut". Waiting for the owner on both fixes.
+
