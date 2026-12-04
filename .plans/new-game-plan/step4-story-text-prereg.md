@@ -48,3 +48,24 @@ Pass: at least 8 of 10 deadbolt lines where text and world both show the unlock,
 ## Cost
 
 Estimate: 275 requests, $0.30. Hard cap: 300 requests, $0.35. Step 4 has used 505 of 1,000 requests and $0.50 of $1.60, leaving about 195 requests afterwards for rerunning gate S; if that is too few I will ask before raising the limit.
+
+## Round 1 result (2026-12-03)
+
+244 requests, $0.217; 160 lines, no errors. Step 4 total 749 requests, $0.716 of 1,000 / $1.60. [Every reply and story text](step4-run/story-text/replies.md) with my marks; [blind sheet](step4-run/story-text/blind-sheet.md) for the owner (grade before reading the replies). The sheet has 32 texts, not 40: the workstation line is the same game-written text in every version.
+
+| Version | Valid first drafts (of 20) | Contradicts the world | Invented a note, inscription, message or call | "from locked to unlocked" or "state" wording | Out? |
+|---|---|---|---|---|---|
+| none | 16 | 1 | 2 | 0 | |
+| A | 17 | 2 | 1 | 1 | out (contradictions) |
+| B | 16 | 1 | 2 | 0 | |
+| C | 14 | 2 | 3 | 0 | out (contradictions) |
+| AB | 15 | 0 | 6 | 0 | |
+| AC | 18 | 1 | 3 | 1 | |
+| BC | 19 | 0 | 0 | 3 | |
+| ABC | 14 | 1 | 4 | 0 | |
+
+- Contradictions and invented clues are my reading of the model's words (story-authored passages left off). Contradictions all came from the deadbolt (4 lines per version), so one line decides A and C: weak evidence.
+- Nothing copied the kite example. The workstation never moved and no draft said it was lifted. The game replaces those drafts with its own line "Kristin tries to move the workstation, but it is fixed in place and does not budge."
+- Stock phrases repeat in many versions: "comes to rest in its new position", "serene lake", "a sense of trepidation".
+- B's "Never report a thing's state as a fact" did not stop state wording: BC had the most.
+- Round 2 needs about 75 requests; 56 remain under the 300-request cap for this test. **Owner to decide** after grading.
