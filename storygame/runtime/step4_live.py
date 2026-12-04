@@ -9,7 +9,7 @@ import math
 import os
 import re
 import time
-from collections.abc import Callable, Collection
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -35,7 +35,7 @@ from storygame.runtime.step4_runner import (
     draft_model,
     live_transport,
 )
-from storygame.runtime.step4_scoring import score_gate_line
+from storygame.runtime.step4_scoring import Recognised, score_gate_line
 from storygame.runtime.world_model import world_for
 
 TOTAL_REQUESTS = 1400
@@ -44,19 +44,58 @@ GATE_S_REQUEST_LIMIT = 144
 GATE_S_REQUESTS_PER_LINE = 1.5
 
 
-def recognised_names(state: RuntimeState, names: Collection[str]) -> frozenset[str]:
-    """Return supplied names that bind to the protagonist's current scene."""
+def score_gate_command(
+    state: RuntimeState, command: dict, records: Sequence[Any], first_payload: Mapping[str, Any]
+) -> dict:
+    """Score one gate command using the names the game recognises in its starting state."""
+    names: list[str] = []
+
+    def add_values(value: object) -> None:
+        if isinstance(value, list):
+            names.extend(item for item in value if isinstance(item, str))
+
+    add_values(command.get("about"))
+    add_values(command.get("relocates"))
+    record = records[-1] if records else None
+    parsed = getattr(record, "parsed_reply", None)
+    if isinstance(record, Mapping):
+        parsed = record.get("parsed_reply")
+    attempt = parsed.get("attempt") if isinstance(parsed, Mapping) else None
+    if isinstance(attempt, Mapping):
+        add_values(attempt.get("about"))
+        add_values(attempt.get("relocates"))
+    changes = parsed.get("changes") if isinstance(parsed, Mapping) else None
+    if isinstance(changes, list):
+        for change in changes:
+            if isinstance(change, Mapping):
+                add_values([change.get("thing"), change.get("by")])
+    scene = first_payload.get("scene") if isinstance(first_payload, Mapping) else None
+    if isinstance(scene, Mapping):
+        for group in ("things", "people"):
+            rows = scene.get(group)
+            if isinstance(rows, list):
+                for row in rows:
+                    if isinstance(row, Mapping):
+                        add_values([row.get("name"), row.get("held_by")])
+        add_values([scene.get("place")])
+    places = first_payload.get("PLACES") if isinstance(first_payload, Mapping) else None
+    here = places.get("here") if isinstance(places, Mapping) else None
+    if isinstance(here, Mapping):
+        add_values([here.get("name")])
+
+    ids: dict[str, str] = {}
+    for name in names:
+        binding = bind_name(state, name)
+        if binding.status == "bound" and binding.entity_id is not None:
+            ids[name.strip().casefold()] = binding.entity_id
     world = world_for(state.package, state.facts)
     protagonist_id = state.package.world.protagonist_id
-    visible_ids = {world.area(protagonist_id)} | {entry.entity_id for entry in world.scene_view(protagonist_id)}
-    return frozenset(
-        name
-        for name in names
-        if isinstance(name, str)
-        and name.strip()
-        and (binding := bind_name(state, name)).status == "bound"
-        and binding.entity_id in visible_ids
+    visible_ids = frozenset(
+        entity_id
+        for entity_id in (world.area(protagonist_id), *(entry.entity_id for entry in world.scene_view(protagonist_id)))
+        if entity_id is not None
     )
+    return score_gate_line(command, records, first_payload, recognised=Recognised(ids=ids, in_view=visible_ids))
 
 
 class RefusedToStart(RuntimeError):
@@ -425,21 +464,7 @@ def run_proof(
                     "stop": measurement.records[-1].stop if measurement.records else None,
                     "records": [_record_json(item) for item in measurement.records],
                     "scores": (
-                        score_gate_line(
-                            command,
-                            measurement.records,
-                            measurement.request["payload"],
-                            recognised=recognised_names(
-                                command_state,
-                                (
-                                    measurement.records[-1].parsed_reply.get("attempt", {}).get("about", ())
-                                    if measurement.records
-                                    and isinstance(measurement.records[-1].parsed_reply, dict)
-                                    and isinstance(measurement.records[-1].parsed_reply.get("attempt"), dict)
-                                    else ()
-                                ),
-                            ),
-                        )
+                        score_gate_command(command_state, command, measurement.records, measurement.request["payload"])
                         if proof == "gate_s"
                         else None
                     ),
