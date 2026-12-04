@@ -15,9 +15,10 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw_data
 
 ROOT = Path(__file__).parents[1]
-CASES = {row["id"]: row for row in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())}
+CASES = {row["id"]: row for row in sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))}
 
 
 def _state(case: dict) -> RuntimeState:

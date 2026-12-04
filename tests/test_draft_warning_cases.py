@@ -12,10 +12,12 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw_data
 
 ROOT = Path(__file__).parents[1]
 CASES = {
-    case["id"]: case for case in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text(encoding="utf-8"))
+    case["id"]: case
+    for case in sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text(encoding="utf-8")))
 }
 
 
@@ -120,7 +122,7 @@ def test_a_warning_term_that_does_not_hold_fails() -> None:
     )
     assert spoiled_pending.failed == (("pending", "pending_missing"),)
 
-    resolved_pending = json.loads(_payload(state))
+    resolved_pending = sw_data(json.loads(_payload(state)))
     resolved_pending["pending_draft"]["record"]["warning"]["choice"] = "continue"
     resolved = score_line(
         {**case, "expect": {**case["expect"], "terms": ["pending"]}},
