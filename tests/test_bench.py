@@ -18,6 +18,7 @@ from bench.core import (
     ledger_rows,
     load_variation,
     prompt_for,
+    read_json,
     score_judgments,
     welch_t_test,
 )
@@ -45,6 +46,12 @@ PLAYER_INPUT = (FIXTURE_DIR / "fixture_player_input.txt").read_text(encoding="ut
 def no_implicit_taking_network(monkeypatch):
     monkeypatch.setattr(core, "ask_moves_thing", lambda *_args: False)
     monkeypatch.setattr(core, "ask_thing_command_kind", lambda *_args: (False, False))
+
+
+def test_read_json_does_not_resolve_model_text(tmp_path):
+    path = tmp_path / "result.json"
+    path.write_text('{"text": "$word"}', encoding="utf-8")
+    assert read_json(path) == {"text": "$word"}
 
 
 def test_bench_put_uses_recovered_photograph_without_retaking(monkeypatch):

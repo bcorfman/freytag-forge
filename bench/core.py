@@ -172,8 +172,16 @@ def read_json(path: Path) -> dict[str, Any]:
         raise ValueError(f"cannot read JSON file {path}: {error}") from error
     if not isinstance(value, dict):
         raise ValueError(f"JSON file {path} must contain an object")
-    catalog_path = Path(DEFAULT_PACKAGE) / "source" / "catalog.yaml"
-    if catalog_path.is_file():
+
+    return value
+
+
+def read_variation_json(path: Path) -> dict[str, Any]:
+    value = read_json(path)
+    package_value = value.get("story_package", value.get("package", DEFAULT_PACKAGE))
+    package_path = resolve_package(path, package_value) if isinstance(package_value, str) else None
+    catalog_path = package_path / "source" / "catalog.yaml" if package_path is not None else None
+    if catalog_path is not None and catalog_path.is_file():
         catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8"))
 
         def resolve(value: Any) -> Any:
@@ -193,7 +201,7 @@ def read_json(path: Path) -> dict[str, Any]:
 
 
 def load_variation(path: Path) -> dict[str, Any]:
-    return resolve_variation(read_json(path), path)
+    return resolve_variation(read_variation_json(path), path)
 
 
 def default_variation(package: str = DEFAULT_PACKAGE) -> dict[str, Any]:

@@ -36,7 +36,9 @@ def main() -> int:
     if not Path(package_path).exists():
         package_path = "data/stories/continuity-initiative"
     package = load_story_package(Path(package_path))
-    variation = json.loads(args.variation.read_text())
+    from bench.core import read_variation_json
+
+    variation = read_variation_json(args.variation)
     state_axes = variation.get("item_facts", {}).get("state_axes", {})
     records["runs"] = [
         {
