@@ -5,20 +5,20 @@ from pathlib import Path
 
 from storygame.story_package.loader import load_story_package
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 SHIPPED_ROOT = ROOT / "data/stories/continuity-initiative"
 
-SHIPPED_ENTRY_TEXT = (
-    "The broadcast chamber lights are steady. Brandon's relay is open. "
-    "Michelle's evidence package is ready to send. Water is entering the outer access level.\n\n"
+SHIPPED_ENTRY_TEXT = sw("The broadcast chamber lights are steady. $theorist.first's relay is open. ") + sw(
+    "$friend.first's evidence package is ready to send. Water is entering the outer access level.\n\n"
 )
 
 
 def test_frozen_pump_application_reproduces_the_shipped_package(tmp_path: Path) -> None:
     old_entry = (
-        "The broadcast chamber lights steadied as Brandon's relay held open. Outside, Charles's "
-        "emergency deluge was filling the outer access level and forcing water toward the maintenance routes; "
+        sw("The broadcast chamber lights steadied as $theorist.first's relay held open. Outside, $antagonist.first's ")
+        + "emergency deluge was filling the outer access level and forcing water toward the maintenance routes; "
         "inside, the evidence was ready to leave for good.\n\n"
     )
     old_delivery = "The payload is intentionally different."

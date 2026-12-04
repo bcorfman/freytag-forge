@@ -10,6 +10,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -23,9 +24,9 @@ def _narrate(text: str) -> None:
 @pytest.mark.parametrize(
     "text",
     [
-        "The officer says Dr. McGehee is missing.",
-        "The officer asks about Michelle McGehee.",
-        "Dr. Michelle McGehee is missing.",
+        sw("The officer says $friend.full is missing."),
+        sw("The officer asks about $friend.full."),
+        sw("$friend.full is missing."),
     ],
 )
 def test_scene_participant_names_are_available(text: str) -> None:
@@ -34,7 +35,7 @@ def test_scene_participant_names_are_available(text: str) -> None:
 
 def test_non_nameable_character_name_is_rejected() -> None:
     with pytest.raises(ProposalValidationError) as exc_info:
-        _narrate("Brandon Corfman is missing.")
+        _narrate(sw("$theorist.full is missing."))
 
     assert exc_info.value.code == "narration_known_term_leak"
 

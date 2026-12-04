@@ -13,6 +13,7 @@ from storygame.runtime.state import RuntimeStateError
 from storygame.runtime.validation import NARRATION_RETRY_MESSAGE, REJECTED_TURN_MESSAGE
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import create_demo_app
+from tests.story_words import sw_frozen
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -47,10 +48,10 @@ def _session_id(client: TestClient) -> str:
     ("payload", "code", "raw_detail", "protected_term", "expected_detail"),
     [
         pytest.param(
-            _payload("Rebecca is in the room."),
+            _payload(sw_frozen("$executive.first is in the room.")),
             "narration_known_term_leak",
-            "narration mentions an unavailable entity 'rebecca'",
-            "rebecca",
+            f"narration mentions an unavailable entity '{sw_frozen('$executive.first').casefold()}'",
+            sw_frozen("$executive.first").casefold(),
             NARRATION_RETRY_MESSAGE,
             id="narration-known-term",
         ),
@@ -100,7 +101,7 @@ def test_rejected_turn_restores_state_before_clean_line_commits(tmp_path: Path) 
     providers = iter(
         [
             _Provider(_payload("The house settles.")),
-            _Provider(_payload("Rebecca is in the room.")),
+            _Provider(_payload(sw_frozen("$executive.first is in the room."))),
             _Provider(_payload("The latch catches.")),
         ]
     )
@@ -131,11 +132,11 @@ def test_rejected_turn_restores_state_before_clean_line_commits(tmp_path: Path) 
 
 
 def test_rejected_debug_line_exposes_raw_detail_and_attempt_bundle(monkeypatch, tmp_path: Path) -> None:
-    raw_detail = "narration mentions an unavailable entity 'rebecca'"
+    raw_detail = f"narration mentions an unavailable entity '{sw_frozen('$executive.first').casefold()}'"
     monkeypatch.setenv("FREYTAG_EXPOSE_PROMPT", "1")
     app = create_demo_app(
         store_path=tmp_path / "debug.sqlite",
-        provider_factory=lambda _state: _Provider(_payload("Rebecca is in the room.")),
+        provider_factory=lambda _state: _Provider(_payload(sw_frozen("$executive.first is in the room."))),
     )
 
     with TestClient(app) as client:
@@ -154,7 +155,12 @@ def test_rejected_opening_keeps_session_creation_error_line_unchanged(tmp_path: 
     class _LeakingOpeningProvider(_Provider):
         def opening(self) -> dict[str, object]:
             return {
-                "segments": [{"kind": "narration", "text": "JANUS watches from the shadows, already aware of Kristin."}]
+                "segments": [
+                    {
+                        "kind": "narration",
+                        "text": sw_frozen("$secret_system watches from the shadows, already aware of $player.first."),
+                    }
+                ]
             }
 
     app = create_demo_app(

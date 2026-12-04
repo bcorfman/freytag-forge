@@ -60,7 +60,7 @@ def _catalog() -> Mapping[str, Any]:
 
 def _translate_frozen(value: str) -> str:
     for literal, variable in sorted(FROZEN_WORDS.items(), key=lambda item: -len(item[0])):
-        value = re.sub(rf"(?<!\w){re.escape(literal)}(?!\w)", variable, value)
+        value = re.sub(rf"(?<!\w){re.escape(literal)}(?!\w)", variable, value, flags=re.IGNORECASE)
     return value
 
 

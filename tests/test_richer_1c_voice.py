@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.facts import Fact
+from tests.story_words import sw
 from tests.test_richer_1c import _engine, _entries
 from tests.test_speaker_lines import speaker_may_say
 
@@ -67,7 +68,7 @@ def test_the_narrator_prompt_does_not_script_brandon_with_1c_observations():
     entries = _entries()
     for entry_id in OBSERVATION_IDS:
         statement = entries[entry_id].statement
-        assert not speaker_may_say(constraints, "Brandon Corfman", statement)
+        assert not speaker_may_say(constraints, sw("$theorist.full"), statement)
 
     statement = entries["k_sl_1c_c_secure_route"].statement
-    assert speaker_may_say(constraints, "Brandon Corfman", statement)
+    assert speaker_may_say(constraints, sw("$theorist.full"), statement)

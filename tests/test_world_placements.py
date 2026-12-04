@@ -13,6 +13,7 @@ from storygame.story_package.models import ItemPlacement, placement_text
 from storygame.story_package.world_schema import world_source_schema_data
 from storygame.story_source.diagnostics import SourceError
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 
@@ -32,8 +33,8 @@ def placement_package(tmp_path: Path, *, phone_parent: str = "kitchen"):
     catalog["places"].setdefault("outside_house", {"name": "outside the house"})
     catalog["items"].update(
         {
-            "player_truck": {"name": "Kristin's truck", "kind": "vehicle", "owner": "player"},
-            "friend_workstation": {"name": "Michelle's workstation", "kind": "desk"},
+            "player_truck": {"name": sw("$player.first's truck"), "kind": "vehicle", "owner": "player"},
+            "friend_workstation": {"name": sw("$friend.first's workstation"), "kind": "desk"},
         }
     )
     catalog["items"]["friend_drawer"].update(kind="container", openable=True, contents=["pens"])
@@ -96,7 +97,7 @@ def test_bootstrap_applies_structural_scene_placements(tmp_path):
     world = world_for(package, state.facts)
 
     assert world.parent("friend_phone") == "kitchen"
-    assert world.place_label("friend_phone") == "Michelle's kitchen"
+    assert world.place_label("friend_phone") == sw("$friend.first's kitchen")
     assert world.parent("key_evidence") == "friend_drawer"
     assert world.relation("key_evidence") == "under"
     assert world.parent("friend_drawer") == "friend_workstation"
@@ -111,7 +112,7 @@ def test_scene_change_applies_new_scene_placements(tmp_path):
 
     state.apply_proposal(
         ResolvedTurnProposal(
-            segments=({"kind": "narration", "text": "Kristin heads for the park."},),
+            segments=({"kind": "narration", "text": sw("$player.first heads for the park.")},),
             transition=SceneTransitionProposal(transition_id="t_1a_1b"),
         )
     )
@@ -163,7 +164,7 @@ def test_bench_seed_uses_npc_parent_name(tmp_path):
 
     things, _ = package_seed(package, state, "1A")
 
-    assert things["Michelle's phone"]["place"] == "Kristin"
+    assert things[sw("$friend.first's phone")]["place"] == sw("$player.first")
 
 
 def test_world_kinds_are_typed_and_schema_defaults_fixed_flags(tmp_path):

@@ -13,13 +13,14 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 SENTENCES = (
-    "Kristin opens the JANUS files in the records archive.",
-    "Kristin studies the JANUS evidence on the terminal.",
-    "Kristin copies the files onto her drive and tucks the copied files away.",
-    "Kristin checks the copied JANUS files.",
+    sw("$player.first opens the $secret_system files in the records archive."),
+    sw("$player.first studies the $secret_system evidence on the terminal."),
+    sw("$player.first copies the files onto her drive and tucks the copied files away."),
+    sw("$player.first checks the copied $secret_system files."),
 )
 BASE_VERDICTS = {
     "1A": (
@@ -124,9 +125,9 @@ def test_scoped_aliases_resolve_only_in_2c() -> None:
     placed = _resolver("2C")
     absent = _resolver("1A")
     assert placed._resolve_name(placed._world(), "copied files") == "copied_secret_system_files"
-    assert placed._resolve_name(placed._world(), "JANUS evidence") == "copied_secret_system_files"
+    assert placed._resolve_name(placed._world(), sw("$secret_system evidence")) == "copied_secret_system_files"
     assert absent._resolve_name(absent._world(), "copied files") is None
-    assert absent._resolve_name(absent._world(), "JANUS evidence") is None
+    assert absent._resolve_name(absent._world(), sw("$secret_system evidence")) is None
 
 
 def test_recall_references_copied_files_only_when_placed() -> None:
@@ -150,8 +151,8 @@ def test_recall_references_copied_files_only_when_placed() -> None:
 @pytest.mark.parametrize(
     ("scene_id", "text", "expected"),
     [
-        ("1A", "The JANUS system is active.", "protected_narration_leak"),
-        ("1A", "Rebecca is in the room.", "narration_known_term_leak"),
+        ("1A", sw("The $secret_system system is active."), "protected_narration_leak"),
+        ("1A", sw("$executive.first is in the room."), "narration_known_term_leak"),
     ],
 )
 def test_early_secret_terms_remain_rejected(scene_id: str, text: str, expected: str) -> None:
@@ -167,11 +168,11 @@ def test_early_secret_terms_remain_rejected(scene_id: str, text: str, expected: 
 @pytest.mark.parametrize(
     "player_input",
     [
-        "Head to the uplink and transmit the copied JANUS files.",
-        "Go to the broadcast uplink and send the JANUS evidence.",
+        sw("Head to the uplink and transmit the copied $secret_system files."),
+        sw("Go to the broadcast uplink and send the $secret_system evidence."),
         "Start sending the copied files from the uplink.",
-        "Move to the uplink and upload the JANUS files.",
-        "Transmit the copied JANUS evidence from the broadcast uplink.",
+        sw("Move to the uplink and upload the $secret_system files."),
+        sw("Transmit the copied $secret_system evidence from the broadcast uplink."),
     ],
 )
 def test_2c_copied_file_commands_match_only_the_transmit_commitment(player_input: str) -> None:

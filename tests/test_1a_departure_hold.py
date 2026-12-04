@@ -14,6 +14,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
@@ -21,13 +22,17 @@ KNOWLEDGE_ID = "k_sl_1a_k_r1"
 STORYLET_ID = "SL-1A-K"
 BASE_TEXT = story_text("claim:k_sl_1a_k_r1.text", package=PACKAGE)
 ON_SCENE_TEXT = (
-    "Kristin does not pull away yet. The patrol is still at the house, and the truck would be the first thing they "
-    "follow. If she drives to the park now, she leads them straight to the bench. She waits to see what the patrol "
+    sw(
+        "$player.first does not pull away yet. The patrol is still at the house, and the truck would be the first thing they "  # noqa: E501
+    )
+    + "follow. If she drives to the park now, she leads them straight to the bench. She waits to see what the patrol "
     "does."
 )
 DEPARTED_TEXT = (
-    "Kristin does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she "
-    "drives to the park now, she may lead it straight to the bench. She waits to see what the street does."
+    sw(
+        "$player.first does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she "  # noqa: E501
+    )
+    + "drives to the park now, she may lead it straight to the bench. She waits to see what the street does."
 )
 
 
@@ -131,7 +136,7 @@ def test_the_hold_sets_only_its_own_fact() -> None:
 
 def test_the_hold_text_conveys_every_required_group_and_leaks_nothing() -> None:
     entry = _knowledge()[KNOWLEDGE_ID]
-    protected = ("janus", "theorist", "memory card", "recording", "dead drop", "continuity initiative")
+    protected = ("janus", "theorist", sw("$key_evidence.noun"), "recording", "dead drop", "continuity initiative")
     for facts, expected in (
         ({}, BASE_TEXT),
         ({"patrol_on_scene": True}, ON_SCENE_TEXT),

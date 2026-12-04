@@ -12,6 +12,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, load_tree, patch_source
+from tests.story_words import sw
 
 VARIATION_PATH = Path("bench/variations/stage7-3c-families-offer.json")
 PRE_ADOPTION_PACKAGE = Path("tests/fixtures/continuity_initiative_pre_3c_adoption")
@@ -69,7 +70,7 @@ def _finish_c(order: tuple[str, ...] = C_FACTS, variation_path: str = VARIATION_
     package, state = _families_package_and_state(variation_path)
     commands = {
         "k_sl_3c_a_r1": "Send the evidence package.",
-        "k_sl_3c_b_r1": "Take the Portable data case from Rebecca.",
+        "k_sl_3c_b_r1": sw("Take the Portable $evidence_backup.noun from $executive.first."),
         "k_sl_3c_c_r1": "Restore the drainage pumps.",
         "k_sl_3c_c_r2": "Give up the lower levels.",
     }
@@ -132,7 +133,7 @@ def test_variation_loader_and_source_diff_are_exact(tmp_path: Path) -> None:
     )
     shipped_delivery = next(item for item in shipped.deliveries if item.fact_id == "community_rescue_efforts_begun")
     changed_delivery = next(item for item in changed.deliveries if item.fact_id == "community_rescue_efforts_begun")
-    assert shipped_delivery.cue_text.endswith("Kristin can answer the families with news of the captives.")
+    assert shipped_delivery.cue_text.endswith(sw("$player.first can answer the families with news of the captives."))
     assert changed_delivery.cue_text == "Families of the missing call the broadcast chamber for word."
 
 
@@ -172,7 +173,7 @@ def test_composed_reply_diff_is_only_the_appended_sentence() -> None:
     shipped_text, shipped_eligible, shipped_committed = _composed_reply("stage7-3c-item-facts.json")
     variation_text, variation_eligible, variation_committed = _composed_reply(VARIATION_PATH.name)
     old = "Families of the missing call the broadcast chamber for word."
-    appended = " Kristin can answer the families with news of the captives."
+    appended = sw(" $player.first can answer the families with news of the captives.")
     assert variation_text == shipped_text.replace(old + appended, old, 1)
     assert shipped_text.endswith(old + appended)
     assert "organize independent rescue efforts" not in variation_text.casefold()

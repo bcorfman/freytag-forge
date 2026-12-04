@@ -7,7 +7,9 @@ import shutil
 from pathlib import Path
 
 import pytest
+import yaml
 
+from bench.core import resolve_variation
 from scripts.ringer.stage7 import three_c_recall_replay as replay
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.engine import RuntimeEngine
@@ -18,9 +20,21 @@ from storygame.runtime.world_model import apply_scene_placements, apply_world_ef
 from storygame.story_package.loader import load_legacy_story_package
 from storygame.story_source.lookup import story_text
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw, sw_frozen, sw_frozen_data
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "data/stories/continuity-initiative"
+
+replay.load_variation = lambda path: resolve_variation(
+    sw_frozen_data(json.loads(Path(path).read_text(encoding="utf-8"))), Path(path)
+)
+_recorded_request = replay.recorded_request
+replay.recorded_request = lambda: sw_frozen_data(_recorded_request())
+_broadcast_strings = replay._broadcast_strings
+replay._broadcast_strings = lambda: tuple(sw_frozen(value) for value in _broadcast_strings())
+replay.OLD_C1 = sw_frozen(replay.OLD_C1)
+replay.OLD_C1_TRACE = sw_frozen(replay.OLD_C1_TRACE)
+replay.C2_TEXT = sw_frozen(replay.C2_TEXT)
 LEGACY_PACKAGE = ROOT / "tests/fixtures/continuity_initiative_pre_3c_adoption"
 
 
@@ -41,13 +55,8 @@ def _patched_variation(tmp_path: Path, claim_id: str, statement: str) -> dict[st
         shutil.copytree(LEGACY_PACKAGE, root)
     path = root / "knowledge.yaml"
     text = path.read_text(encoding="utf-8")
-    old = (
-        "Michelle broadcasts captives, JANUS records, planning sessions, and detention locations to independent "
-        "networks."
-        if claim_id == "k_sl_3c_a_r1"
-        else "Kristin restores power to drainage pumps and holds one watertight barrier while Michelle leads captives "
-        "through the maintenance tunnel."
-    )
+    records = yaml.safe_load(text)
+    old = next(item["statement"] for item in records["knowledge"] if item["id"] == claim_id)
     encoded_statement = statement.replace("'", "''")
     if text.count(old) == 1:
         path.write_text(text.replace(old, encoded_statement, 1), encoding="utf-8")
@@ -86,7 +95,9 @@ def _legacy_finish_a_and_b() -> tuple[object, RuntimeEngine]:
     package = load_legacy_story_package(LEGACY_PACKAGE)
     engine = RuntimeEngine(_legacy_state_3c(), _legacy_provider(package, "k_sl_3c_a_r1"))
     _legacy_reveal(engine, package, "k_sl_3c_a_r1", "Send the evidence package.")
-    _legacy_reveal(engine, package, "k_sl_3c_b_r1", "Take the Portable data case from Rebecca.")
+    _legacy_reveal(
+        engine, package, "k_sl_3c_b_r1", sw("Take the Portable $evidence_backup.noun from $executive.first.")
+    )
     return package, engine
 
 
@@ -248,11 +259,15 @@ def test_replay_checker_accepts_dry_and_rejects_bad_artifacts(monkeypatch: pytes
 def test_broadcast_variation_replaces_a_r1_only_and_preserves_b_r1_delivery(tmp_path: Path) -> None:
     original_root = compiled_story_copy(tmp_path / "original")
     original, _ = _compiled_package_and_state(original_root, "3C")
-    assert sum(item.statement.count(replay.BROADCAST_OLD_LITERAL) for item in original.knowledge.knowledge) == 1
+    assert (
+        sum(item.statement.count(sw_frozen(replay.BROADCAST_OLD_LITERAL)) for item in original.knowledge.knowledge) == 1
+    )
     root = compiled_story_copy(tmp_path)
-    patch_source(root / "source", "scenes/3C.yaml", "reveals[sl_3c_a].variants.r1.says", replay.BROADCAST_NEW_LITERAL)
+    patch_source(
+        root / "source", "scenes/3C.yaml", "reveals[sl_3c_a].variants.r1.says", sw_frozen(replay.BROADCAST_NEW_LITERAL)
+    )
     package, _ = _compiled_package_and_state(root, "3C")
-    assert package.knowledge_indexes.by_id["k_sl_3c_a_r1"].statement == replay.BROADCAST_NEW_LITERAL
+    assert package.knowledge_indexes.by_id["k_sl_3c_a_r1"].statement == sw_frozen(replay.BROADCAST_NEW_LITERAL)
     assert {key: value for key, value in _hashes(root / "source").items() if key != "scenes/3C.yaml"} == {
         key: value for key, value in _hashes(PACKAGE / "source").items() if key != "scenes/3C.yaml"
     }
@@ -264,18 +279,22 @@ def test_broadcast_arms_isolate_three_replacements_and_b_r1_delivery(
     monkeypatch.setattr(
         replay,
         "load_variation",
-        lambda _path: _patched_variation(tmp_path, "k_sl_3c_a_r1", replay.BROADCAST_NEW_LITERAL),
+        lambda _path: _patched_variation(tmp_path, "k_sl_3c_a_r1", sw_frozen(replay.BROADCAST_NEW_LITERAL)),
     )
     monkeypatch.setattr(
-        replay, "_broadcast_strings", lambda: (replay.BROADCAST_OLD_LITERAL, replay.BROADCAST_NEW_LITERAL)
+        replay,
+        "_broadcast_strings",
+        lambda: tuple(sw_frozen(value) for value in (replay.BROADCAST_OLD_LITERAL, replay.BROADCAST_NEW_LITERAL)),
     )
     pump, broadcast, count = replay.build_requests("broadcast")
     assert count == 3
     assert pump == replay.recorded_request()
-    assert pump["user"].count(replay.BROADCAST_OLD_LITERAL) == 3
-    assert broadcast["user"].count(replay.BROADCAST_OLD_LITERAL) == 0
-    assert broadcast["user"].count(replay.BROADCAST_NEW_LITERAL) == 3
-    assert "Michelle broadcasts captives" not in broadcast["user"]
+    old_literal = sw_frozen(replay.BROADCAST_OLD_LITERAL)
+    new_literal = sw_frozen(replay.BROADCAST_NEW_LITERAL)
+    assert pump["user"].count(old_literal) == 3
+    assert broadcast["user"].count(old_literal) == 0
+    assert broadcast["user"].count(new_literal) == 3
+    assert sw("$friend.first broadcasts captives") not in broadcast["user"]
     delivery = next(
         sentence.rstrip(".")
         for sentence in re.split(r"(?<=[.!?])\s+", story_text("claim:k_sl_3c_b_r1.text"))
@@ -305,7 +324,9 @@ def test_broadcast_cli_guard_and_request_cap_with_stubbed_network(
     monkeypatch.setattr(replay, "_send", fake_send)
     monkeypatch.setenv("CLOUDFLARE_WORKER_URL", "https://offline.invalid")
     monkeypatch.setattr(
-        replay, "_broadcast_strings", lambda: (replay.BROADCAST_OLD_LITERAL, replay.BROADCAST_NEW_LITERAL)
+        replay,
+        "_broadcast_strings",
+        lambda: tuple(sw_frozen(value) for value in (replay.BROADCAST_OLD_LITERAL, replay.BROADCAST_NEW_LITERAL)),
     )
     monkeypatch.setattr(replay, "_package_occurrences", lambda: [])
     pump, broadcast, _ = replay.build_requests("broadcast")

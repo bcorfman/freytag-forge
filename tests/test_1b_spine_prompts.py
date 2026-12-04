@@ -9,6 +9,7 @@ import pytest
 from storygame.runtime.candidate_matcher import _matches_all
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw, sw_frozen
 from tests.test_hidden_bench_discovery import _engine, _fresh_1b_state
 
 FRONTEND_ROOT = Path("frontend/e2e")
@@ -25,7 +26,7 @@ def _scene_prompts() -> list[str]:
     assert len(strings) == 4, f'Expected exactly four strings in "1B", found {len(strings)}.'
     remainder = re.sub(r'"(?:\\.|[^"\\])*"', "", body)
     assert not remainder.strip(" \t\r\n,"), 'The "1B" array contains non-string content.'
-    return [json.loads(string.group(0)) for string in strings]
+    return [sw_frozen(json.loads(string.group(0))) for string in strings]
 
 
 def _knowledge() -> dict[str, object]:
@@ -66,14 +67,14 @@ def test_1b_spine_prompts_match_their_authored_reveals_in_order() -> None:
     (
         ("Examine the photograph beneath the bench.", "k_sl_1b_d_r1", False, (), ("SL-1B-D",)),
         (
-            "Show Michelle's photograph to the man and ask who he is.",
+            sw("Show $friend.first's photograph to the man and ask who he is."),
             "k_sl_1b_b_r1",
             True,
             (),
             ("SL-1B-B",),
         ),
         (
-            "Match the transit token to the handwritten number sequence.",
+            sw("Match the $route_clue.noun to the handwritten $coded_clue.noun."),
             "k_sl_1b_a_r1",
             True,
             (),

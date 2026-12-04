@@ -33,6 +33,7 @@ from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import ItemPlacement
 from storygame.story_source.lookup import story_text
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw_frozen
 from tests.test_narration_json import FIXTURE_1, FIXTURE_2, FIXTURE_3
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -96,10 +97,9 @@ def _activate_card_reading_at_laptop(state: RuntimeState, package=PACKAGE) -> No
     assert world_for(package, state.facts).move("player", "truck_driver_seat").ok
 
 
-AUTHORED_DELIVERY = (
-    "Michelle's memory card from under the drawer carved with her initials, KMS, holds a damaged recording that "
-    "warns Kristin not to trust emergency broadcasts."
-)
+AUTHORED_DELIVERY = sw_frozen(
+    "$friend.first's $key_evidence.noun from under the drawer carved with her initials, KMS, holds a damaged recording that "  # noqa: E501
+) + sw_frozen("warns $player.first not to trust emergency broadcasts.")
 
 
 def _staged_scene_1a_state(package=PACKAGE) -> RuntimeState:
@@ -259,7 +259,7 @@ def test_recalled_earlier_knowledge_has_its_own_prompt_section(monkeypatch) -> N
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
 
-    provider("Ask Brandon about the infrastructure corridors.")
+    provider(sw_frozen("Ask $theorist.first about the infrastructure corridors."))
 
     user = captured["payload"]["user"]
     statement = PACKAGE.knowledge_indexes.by_id["k_sl_2a_c_r6"].statement
@@ -295,8 +295,8 @@ def test_moving_knowledge_stays_in_constraints_but_not_scene(monkeypatch) -> Non
     constraints = user_prompt.split("\n\nCONSTRAINTS:\n", 1)[1]
     assert statement not in scene
     assert situation not in scene
-    assert f"- Dr. Michelle McGehee may say this aloud: {statement}" in constraints
-    assert f"- Brandon Corfman may say this aloud: {statement}" in constraints
+    assert sw_frozen(f"- $friend.full may say this aloud: {statement}") in constraints
+    assert sw_frozen(f"- $theorist.full may say this aloud: {statement}") in constraints
 
 
 def test_transport_caps_long_reply_and_records_telemetry(monkeypatch) -> None:
@@ -600,13 +600,15 @@ def test_turn_scene_details_omit_unrevealed_items_but_keep_other_details() -> No
 
     details = provider._scene_setting()["beats"][0]["details"]
 
-    assert "Michelle's memory card" not in details
-    assert any(detail in details for detail in beat.details if "memory card" not in detail.casefold())
+    assert sw_frozen("$friend.first's $key_evidence.noun") not in details
+    assert any(detail in details for detail in beat.details if sw_frozen("$key_evidence.noun") not in detail.casefold())
 
 
 def test_opening_scene_details_omit_unrevealed_items(monkeypatch) -> None:
     scene = PACKAGE.scenes[0]
-    opening_beat = scene.opening_beat.model_copy(update={"details": ("Michelle's memory card", "Michelle's phone")})
+    opening_beat = scene.opening_beat.model_copy(
+        update={"details": (sw_frozen("$friend.first's $key_evidence.noun"), sw_frozen("$friend.first's phone"))}
+    )
     package = PACKAGE.model_copy(
         update={"scenes": (scene.model_copy(update={"opening_beat": opening_beat}), *PACKAGE.scenes[1:])}
     )
@@ -622,15 +624,17 @@ def test_opening_scene_details_omit_unrevealed_items(monkeypatch) -> None:
     ).opening()
 
     opening_beat_prompt = captured["payload"]["user"]
-    assert "Michelle's memory card" not in opening_beat_prompt
-    assert "Michelle's phone" in opening_beat_prompt
+    assert sw_frozen("$friend.first's $key_evidence.noun") not in opening_beat_prompt
+    assert sw_frozen("$friend.first's phone") in opening_beat_prompt
 
 
 def test_established_item_details_are_kept() -> None:
     provider = CloudflareTurnProvider(worker_url="", token="", state=RuntimeState.bootstrap(PACKAGE))
     provider.last_projection = SimpleNamespace(established_entity_ids=("key_evidence",))
 
-    assert provider._revealed_details(("Michelle's memory card",)) == ["Michelle's memory card"]
+    assert provider._revealed_details((sw_frozen("$friend.first's $key_evidence.noun"),)) == [
+        sw_frozen("$friend.first's $key_evidence.noun")
+    ]
 
 
 def test_migrated_recording_candidates_remain_absent_after_route_is_eligible(monkeypatch) -> None:
@@ -644,11 +648,11 @@ def test_migrated_recording_candidates_remain_absent_after_route_is_eligible(mon
     state = RuntimeState.bootstrap(PACKAGE)
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
     provider("Inspect the back door.")
-    provider("Examine Michelle's phone.")
+    provider(sw_frozen("Examine $friend.first's phone."))
     _assert_memory_card_in_custody(state)
     state.active_event_ids.clear()
     _activate_card_reading_at_laptop(state)
-    provider("Recover Michelle's memory card and read the saved files.")
+    provider(sw_frozen("Recover $friend.first's $key_evidence.noun and read the saved files."))
 
     contexts = [payload["user"] for payload in captured]
     migrated = {"k_sl_1a_b_r1", "k_sl_1a_b_r2"}
@@ -835,11 +839,15 @@ def test_transport_recovers_once_from_a_malformed_provider_envelope(monkeypatch)
         payloads.append(json.loads(request.data))
         if len(payloads) == 1:
             return _Response({"narration": '{"segments":[]}'})
-        return _Response({"narration": '{"segments":[{"kind":"action","text":"Kristin checks the door."}]}'})
+        return _Response(
+            {"narration": sw_frozen('{"segments":[{"kind":"action","text":"$player.first checks the door."}]}')}
+        )
 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
 
-    assert provider("Listen.") == {"segments": [{"kind": "action", "text": "Kristin checks the door."}]}
+    assert provider("Listen.") == {
+        "segments": [{"kind": "action", "text": sw_frozen("$player.first checks the door.")}]
+    }
     assert len(payloads) == 2
 
 
@@ -874,8 +882,8 @@ def test_transport_completes_a_reply_missing_its_final_brace(monkeypatch) -> Non
     reply = (
         '{"segments":[{"kind":"narration","text":"She lifts the phone."},'
         '{"kind":"narration","text":"The screen catches the light."}],'
-        '"item_facts":{"Michelle\'s phone":{"place":"in the man\'s hand",'
-        '"condition":["cracked screen"]}}'
+        + sw_frozen('"item_facts":{"$friend.first\'s phone":{"place":"in the man\'s hand",')
+        + '"condition":["cracked screen"]}}'
     )
     monkeypatch.setattr(
         "storygame.runtime.cloudflare.urlopen", lambda *_args, **_kwargs: _Response({"narration": reply})
@@ -884,7 +892,7 @@ def test_transport_completes_a_reply_missing_its_final_brace(monkeypatch) -> Non
     result = provider._request({"system": "", "user": ""})
 
     assert len(result["segments"]) == 2
-    assert result["item_facts"]["Michelle's phone"]["condition"] == ["cracked screen"]
+    assert result["item_facts"][sw_frozen("$friend.first's phone")]["condition"] == ["cracked screen"]
     assert state.last_turn_delivery.segments_truncated is False
     assert state.last_turn_delivery.recovery_used is False
 
@@ -895,17 +903,21 @@ def test_transport_completes_a_reply_missing_its_final_brace(monkeypatch) -> Non
         (
             FIXTURE_1,
             (
-                'She says to herself, "I need to find some clues about Shelly\'s disappearance."',
+                sw_frozen('She says to herself, "I need to find some clues about $friend.nickname\'s disappearance."'),
                 'She reaches for her laptop, saying, "Maybe I can find something on here."',
             ),
         ),
         (
             FIXTURE_2,
-            ('She says to herself, "I should check if I have any messages from Shelly," and reaches for the laptop.',),
+            (
+                sw_frozen(
+                    'She says to herself, "I should check if I have any messages from $friend.nickname," and reaches for the laptop.'  # noqa: E501
+                ),
+            ),
         ),
         (
             FIXTURE_3,
-            ('She says to herself, "I should check if I have any messages from Shelly."',),
+            (sw_frozen('She says to herself, "I should check if I have any messages from $friend.nickname."'),),
         ),
     ],
 )
@@ -916,7 +928,7 @@ def test_transport_repairs_unescaped_speech_quotes_without_reasking(monkeypatch,
 
     def open_request(request, timeout):
         payloads.append(json.loads(request.data))
-        return _Response({"narration": fixture})
+        return _Response({"narration": sw_frozen(fixture)})
 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
 
@@ -924,8 +936,8 @@ def test_transport_repairs_unescaped_speech_quotes_without_reasking(monkeypatch,
 
     assert [segment["text"] for segment in result["segments"] if segment["text"] in speech_texts] == list(speech_texts)
     assert result["item_facts"] == {
-        "Kristin": {"place": "driver's seat"},
-        "Kristin's laptop": {"place": "passenger seat"},
+        sw_frozen("$player.first"): {"place": "driver's seat"},
+        sw_frozen("$player.first's laptop"): {"place": "passenger seat"},
     }
     assert len(payloads) == 1
     assert provider.request_count == 1
@@ -1155,7 +1167,7 @@ def test_authored_handoff_composes_delivery_and_ignores_model_selection(monkeypa
         "segments": [
             {
                 "kind": "narration",
-                "text": "Kristin turns toward the desk.",
+                "text": sw_frozen("$player.first turns toward the desk."),
                 "grounding_ids": ["k_future_unavailable"],
             }
         ],
@@ -1167,7 +1179,12 @@ def test_authored_handoff_composes_delivery_and_ignores_model_selection(monkeypa
 
     assert result["selected_knowledge_ids"] == ["k_sl_1a_b_r2"]
     assert result["segments"] == [
-        {"kind": "narration", "text": "Kristin turns toward the desk.", "speaker_id": None, "grounding_ids": []},
+        {
+            "kind": "narration",
+            "text": sw_frozen("$player.first turns toward the desk."),
+            "speaker_id": None,
+            "grounding_ids": [],
+        },
         {
             "kind": "narration",
             "text": AUTHORED_DELIVERY,
@@ -1205,7 +1222,7 @@ def test_authored_handoff_uses_normal_validation_and_commits_atomically(monkeypa
         "storygame.runtime.cloudflare.urlopen",
         lambda *_args, **_kwargs: _Response(
             {
-                "segments": [{"kind": "narration", "text": "Brandon reveals the protected future."}],
+                "segments": [{"kind": "narration", "text": sw_frozen("$theorist.first reveals the protected future.")}],
                 "selected_knowledge_ids": [],
             }
         ),
@@ -1251,7 +1268,7 @@ def test_authored_handoff_prompt_hides_candidate_contract(monkeypatch) -> None:
     assert "selected_knowledge_ids" not in captured[0]["user"]
     assert "grounding_ids" not in captured[0]["user"]
     assert f"Right after your story, the game will add this: {AUTHORED_DELIVERY}" in prompt
-    assert "Write only what leads up to it. Do not have Kristin find anything else." in prompt
+    assert sw_frozen("Write only what leads up to it. Do not have $player.first find anything else.") in prompt
 
 
 def test_authored_handoff_recovery_keeps_candidate_contract_hidden(monkeypatch) -> None:
@@ -1285,7 +1302,7 @@ def test_authored_handoff_recovery_keeps_candidate_contract_hidden(monkeypatch) 
     assert "grounding_ids" not in recovery_system
     assert "Do not select a fact." in recovery_system
     assert f"Right after your story, the game will add this: {AUTHORED_DELIVERY}" in recovery_system
-    assert "Write only what leads up to it. Do not have Kristin find anything else." in recovery_system
+    assert sw_frozen("Write only what leads up to it. Do not have $player.first find anything else.") in recovery_system
 
 
 def test_normal_turn_prompt_omits_authored_handoff_rules(monkeypatch) -> None:
@@ -1304,7 +1321,7 @@ def test_normal_turn_prompt_omits_authored_handoff_rules(monkeypatch) -> None:
     prompt = f"{captured['payload']['system']}\n{captured['payload']['user']}"
     assert AUTHORED_DELIVERY not in prompt
     assert "Right after your story, the game will add this: " not in prompt
-    assert "Write only what leads up to it. Do not have Kristin find anything else." not in prompt
+    assert sw_frozen("Write only what leads up to it. Do not have $player.first find anything else.") not in prompt
 
 
 def test_authored_handoff_with_positive_selection_example_uses_the_default_example() -> None:
@@ -1353,7 +1370,7 @@ def test_transport_leaves_ambiguous_or_incomplete_candidates_unselected(monkeypa
     _activate_card_reading(state)
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
     reply = {
-        "segments": [{"kind": "narration", "text": "Kristin searches the desk and finds a card."}],
+        "segments": [{"kind": "narration", "text": sw_frozen("$player.first searches the desk and finds a card.")}],
         "selected_knowledge_ids": [],
     }
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", lambda *_args, **_kwargs: _Response(reply))
@@ -1377,7 +1394,9 @@ def test_transport_harness_selection_can_be_disabled_for_comparison(monkeypatch)
         "segments": [
             {
                 "kind": "narration",
-                "text": "Kristin finds Michelle's hidden memory card and plays the damaged recording.",
+                "text": sw_frozen(
+                    "$player.first finds $friend.first's hidden $key_evidence.noun and plays the damaged recording."
+                ),
             }
         ],
         "selected_knowledge_ids": [],
@@ -1400,7 +1419,9 @@ def test_transport_attributes_a_groupless_statement_and_records_telemetry(monkey
             {"kind": "narration", "text": "The chamber fills with static."},
             {
                 "kind": "narration",
-                "text": "Michelle broadcasts the captives and JANUS records to independent networks.",
+                "text": sw_frozen(
+                    "$friend.first broadcasts the captives and $secret_system records to independent networks."
+                ),
             },
         ],
         "selected_knowledge_ids": ["k_sl_3c_a_r1"],
@@ -1437,12 +1458,17 @@ def test_transport_auto_attributes_a_committed_known_term(monkeypatch) -> None:
     RuntimeEngine(state, lambda *args, **kwargs: {"segments": []})._activate_pacing()
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
     reply = {
-        "segments": [{"kind": "narration", "text": "Kristin examines Michelle's phone on the kitchen floor."}],
+        "segments": [
+            {
+                "kind": "narration",
+                "text": sw_frozen("$player.first examines $friend.first's phone on the kitchen floor."),
+            }
+        ],
         "selected_knowledge_ids": [],
     }
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", lambda *_args, **_kwargs: _Response(reply))
 
-    result = provider("Look carefully at Michelle's phone.")
+    result = provider(sw_frozen("Look carefully at $friend.first's phone."))
 
     assert "k_scene_1a_entry" in result["segments"][0]["grounding_ids"]
     assert provider.model_grounding_ids == ()
@@ -1455,7 +1481,7 @@ def test_authored_handoff_auto_attributes_a_committed_known_term() -> None:
     provider.assemble_turn_prompt("Look at the kitchen floor.")
     provider.authored_handoff = SimpleNamespace(candidate=SimpleNamespace(id="k_scene_1a_entry"))
     response = {
-        "segments": [{"kind": "narration", "text": "Kristin kneels by the kitchen floor."}],
+        "segments": [{"kind": "narration", "text": sw_frozen("$player.first kneels by the kitchen floor.")}],
         "selected_knowledge_ids": [],
     }
 
@@ -1473,7 +1499,7 @@ def test_authored_handoff_does_not_attribute_an_uncommitted_future_term() -> Non
     future_term = "facility entrance"
     future_owner_ids = PACKAGE.knowledge_indexes.term_to_knowledge[future_term]
     response = {
-        "segments": [{"kind": "narration", "text": f"Kristin approaches the {future_term}."}],
+        "segments": [{"kind": "narration", "text": sw_frozen(f"$player.first approaches the {future_term}.")}],
         "selected_knowledge_ids": [],
     }
 
@@ -1489,7 +1515,7 @@ def test_authored_handoff_clears_model_proposed_selection() -> None:
     provider.assemble_turn_prompt("Look at the kitchen floor.")
     provider.authored_handoff = SimpleNamespace(candidate=SimpleNamespace(id="k_scene_1a_entry"))
     response = {
-        "segments": [{"kind": "narration", "text": "Kristin kneels by the kitchen floor."}],
+        "segments": [{"kind": "narration", "text": sw_frozen("$player.first kneels by the kitchen floor.")}],
         "selected_knowledge_ids": ["k_scene_1a_entry"],
     }
 
@@ -1526,7 +1552,7 @@ def test_transport_does_not_duplicate_existing_committed_grounding(monkeypatch) 
         "segments": [
             {
                 "kind": "narration",
-                "text": "Michelle's phone remains on the kitchen floor.",
+                "text": sw_frozen("$friend.first's phone remains on the kitchen floor."),
                 "grounding_ids": ["k_scene_1a_entry"],
             }
         ],
@@ -1534,7 +1560,7 @@ def test_transport_does_not_duplicate_existing_committed_grounding(monkeypatch) 
     }
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", lambda *_args, **_kwargs: _Response(reply))
 
-    result = provider("Check Michelle's phone.")
+    result = provider(sw_frozen("Check $friend.first's phone."))
 
     assert result["segments"][0]["grounding_ids"].count("k_scene_1a_entry") == 1
 
@@ -1603,8 +1629,10 @@ def test_transport_retries_a_partially_conveyed_reveal(monkeypatch, compiled_pac
             return _Response(
                 {
                     "narration": (
-                        '{"segments":[{"kind":"narration","text":"Michelle fears the emergency broadcasts.",'
-                        '"grounding_ids":["k_sl_1a_d_r1"]}],"selected_knowledge_ids":["k_sl_1a_d_r1"]}'
+                        sw_frozen(
+                            '{"segments":[{"kind":"narration","text":"$friend.first fears the emergency broadcasts.",'
+                        )
+                        + '"grounding_ids":["k_sl_1a_d_r1"]}],"selected_knowledge_ids":["k_sl_1a_d_r1"]}'
                     )
                 }
             )
@@ -1627,11 +1655,11 @@ def test_transport_retries_a_partially_conveyed_reveal(monkeypatch, compiled_pac
 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
 
-    proposal = provider("Read Michelle's research files.")
+    proposal = provider(sw_frozen("Read $friend.first's research files."))
 
     assert proposal["selected_knowledge_ids"] == ["k_sl_1a_d_r1"]
     assert len(payloads) == 2
-    assert "memory card" in payloads[1]["system"]
+    assert sw_frozen("$key_evidence.noun") in payloads[1]["system"]
     assert "must_convey" in payloads[1]["system"]
     assert state.last_turn_delivery.must_convey_misses == ("k_sl_1a_d_r1",)
     assert state.last_turn_delivery.recovery_used is True
@@ -2008,12 +2036,12 @@ def test_opening_prompt_carries_the_authored_scene_frame_without_player_input(mo
     assert "Do not make up new objects, clues, or things inside containers." in captured["payload"]["user"]
     assert "When the player gives a thing to someone, that person takes it." not in captured["payload"]["user"]
     assert "Keep each object where the scene puts it." in captured["payload"]["user"]
-    assert "Michelle's phone is on the kitchen floor." in captured["payload"]["user"]
+    assert sw_frozen("$friend.first's phone is on the kitchen floor.") in captured["payload"]["user"]
     user = captured["payload"]["user"]
     assert "<player_input>" not in user
     beat = PACKAGE.scenes[0].opening_beat
     assert _rendered_character_line("player") in user
-    assert "The scene takes place at Michelle's kitchen." in user
+    assert sw_frozen("The scene takes place at $friend.first's kitchen.") in user
     objective = PACKAGE.scenes[0].metadata.objective
     assert f"objective is to {objective[0].lower()}{objective[1:]}." in user
 
@@ -2209,8 +2237,16 @@ def test_turn_rules_name_possessive_items_in_the_current_scene() -> None:
 
     rules = provider._turn_rules()
 
-    assert "Say who owns a thing the first time you name it: Michelle's phone, Kristin's laptop." in rules
-    assert "Michelle's phone stores only Michelle's things. Kristin's laptop stores only Kristin's things." in rules
+    assert (
+        sw_frozen("Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop.")
+        in rules
+    )
+    assert (
+        sw_frozen(
+            "$friend.first's phone stores only $friend.first's things. $player.first's laptop stores only $player.first's things."  # noqa: E501
+        )
+        in rules
+    )
 
 
 def test_turn_rules_omit_unplaced_possessive_scene_item() -> None:
@@ -2226,12 +2262,15 @@ def test_turn_rules_omit_unplaced_possessive_scene_item() -> None:
     rules = provider._turn_rules()
 
     assert "Avery's hidden card" not in " ".join(rules)
-    assert "Say who owns a thing the first time you name it: Michelle's phone, Kristin's laptop." in rules
+    assert (
+        sw_frozen("Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop.")
+        in rules
+    )
 
 
 def test_turn_rules_omit_guarded_placement_after_fact_is_asserted() -> None:
     archive = next(item for item in PACKAGE.world.items if item.id == "evidence_backup")
-    custom_archive = archive.model_copy(update={"name": "Rebecca's data case"})
+    custom_archive = archive.model_copy(update={"name": sw_frozen("$executive.first's $evidence_backup.noun")})
     custom_world = PACKAGE.world.model_copy(
         update={"items": tuple(custom_archive if item.id == archive.id else item for item in PACKAGE.world.items)}
     )
@@ -2241,12 +2280,15 @@ def test_turn_rules_omit_guarded_placement_after_fact_is_asserted() -> None:
     assert apply_scene_placements(package, state.facts, "3C") == ()
     provider = CloudflareTurnProvider(worker_url="", token="", state=state)
 
-    assert "Rebecca's data case is with Rebecca in her hands." in provider._turn_rules()
+    assert (
+        sw_frozen("$executive.first's $evidence_backup.noun is with $executive.first in her hands.")
+        in provider._turn_rules()
+    )
 
     state.facts.assert_fact(Fact(predicate="evidence_backup_secured", subject="story", value="true"))
     apply_world_effects(package, state.facts)
 
-    assert not any("Rebecca's data case" in rule for rule in provider._turn_rules())
+    assert not any(sw_frozen("$executive.first's $evidence_backup.noun") in rule for rule in provider._turn_rules())
 
 
 def test_opening_rules_omit_unplaced_memory_card(monkeypatch) -> None:
@@ -2263,13 +2305,15 @@ def test_opening_rules_omit_unplaced_memory_card(monkeypatch) -> None:
 
     provider.opening()
 
-    assert "Michelle's memory card" not in captured["payload"]["user"]
+    assert sw_frozen("$friend.first's $key_evidence.noun") not in captured["payload"]["user"]
     assert (
-        "Say who owns a thing the first time you name it: Michelle's phone, Kristin's laptop."
+        sw_frozen("Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop.")
         in captured["payload"]["user"]
     )
     assert (
-        "Michelle's phone stores only Michelle's things. Kristin's laptop stores only Kristin's things."
+        sw_frozen(
+            "$friend.first's phone stores only $friend.first's things. $player.first's laptop stores only $player.first's things."  # noqa: E501
+        )
         in captured["payload"]["user"]
     )
 
@@ -2332,11 +2376,11 @@ def test_turn_rules_derive_owner_name_from_the_package() -> None:
     "expected_rule",
     [
         pytest.param(
-            "Michelle's phone is on the kitchen floor.",
+            sw_frozen("$friend.first's phone is on the kitchen floor."),
             id="turn_rules_include_authored_item_placement",
         ),
         pytest.param(
-            "Kristin's laptop is on the center console of Kristin's truck.",
+            sw_frozen("$player.first's laptop is on the center console of $player.first's truck."),
             id="turn_rules_include_players_laptop_placement",
         ),
     ],
@@ -2402,7 +2446,9 @@ def test_true_guarded_item_placement_rule_appears_after_fact() -> None:
         update={
             "item_ids": (*scene.metadata.item_ids, "synthetic_item"),
             "item_placements": {
-                "synthetic_item": ItemPlacement(placement="with Kristin", while_fact_true="key_evidence_recovered")
+                "synthetic_item": ItemPlacement(
+                    placement=sw_frozen("with $player.first"), while_fact_true="key_evidence_recovered"
+                )
             },
         }
     )
@@ -2412,9 +2458,9 @@ def test_true_guarded_item_placement_rule_appears_after_fact() -> None:
     state = RuntimeState.bootstrap(custom_package)
     provider = CloudflareTurnProvider(worker_url="", token="", state=state)
 
-    assert "Test item is with Kristin." not in provider._turn_rules()
+    assert sw_frozen("Test item is with $player.first.") not in provider._turn_rules()
     _assert_memory_card_in_custody(state)
-    assert "Test item is with Kristin." in provider._turn_rules()
+    assert sw_frozen("Test item is with $player.first.") in provider._turn_rules()
 
 
 def test_setting_facts_follow_placements_in_opening_and_turn_rules(monkeypatch) -> None:
@@ -2432,7 +2478,9 @@ def test_setting_facts_follow_placements_in_opening_and_turn_rules(monkeypatch) 
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
     rules = provider._turn_rules()
 
-    assert rules.index("Michelle's phone is beneath the test window.") < rules.index("The test shutters are closed.")
+    assert rules.index(sw_frozen("$friend.first's phone is beneath the test window.")) < rules.index(
+        "The test shutters are closed."
+    )
 
     captured: dict[str, object] = {}
 
@@ -2443,7 +2491,9 @@ def test_setting_facts_follow_placements_in_opening_and_turn_rules(monkeypatch) 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
     provider.opening()
     user = captured["payload"]["user"]
-    assert user.index("Michelle's phone is beneath the test window.") < user.index("The test shutters are closed.")
+    assert user.index(sw_frozen("$friend.first's phone is beneath the test window.")) < user.index(
+        "The test shutters are closed."
+    )
 
     unset_metadata = metadata.model_copy(update={"item_placements": {}, "setting_facts": ()})
     unset_package = PACKAGE.model_copy(
@@ -2477,7 +2527,7 @@ def test_real_scene_1a_pre_reveal_prompts_keep_the_card_location_out(monkeypatch
     for payload in payloads:
         body = json.dumps(payload, ensure_ascii=False).casefold()
         assert "taped" not in body
-        assert "hidden memory card" not in body
+        assert sw_frozen("hidden $key_evidence.noun") not in body
         assert "hidden card" not in body
         assert "under a drawer" not in body
         assert "beneath a drawer" not in body
@@ -2488,8 +2538,8 @@ def test_real_scene_1a_pre_reveal_prompts_keep_the_card_location_out(monkeypatch
 
 
 def test_real_scene_1a_accepts_visible_carving_on_turns_one_through_four(monkeypatch) -> None:
-    visible_carving = (
-        "Kristin's initials, KMS, are newly carved into a drawer of Michelle's workstation. Kristin did not carve them."
+    visible_carving = sw_frozen(
+        "$player.first's initials, KMS, are newly carved into a drawer of $friend.first's workstation. $player.first did not carve them."  # noqa: E501
     )
 
     def open_request(_request, **_kwargs: object) -> _Response:
@@ -2541,12 +2591,15 @@ def test_reveal_delivery_locates_card_and_clears_card_placement_rules(monkeypatc
 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
-    proposal = provider("Play the damaged recording on Michelle's memory card.")
+    proposal = provider(sw_frozen("Play the damaged recording on $friend.first's $key_evidence.noun."))
 
     assert proposal["selected_knowledge_ids"] == ["k_sl_1a_b_r2"]
     assert "emergency broadcasts" in proposal["segments"][-1]["text"]
     assert "KMS" not in proposal["segments"][-1]["text"]
-    assert any("Michelle's memory card is with Kristin." in rule for rule in provider._turn_rules())
+    assert any(
+        sw_frozen("$friend.first's $key_evidence.noun is with $player.first.") in rule
+        for rule in provider._turn_rules()
+    )
 
 
 def test_turn_rules_sharpen_the_authored_place_rule() -> None:
@@ -2561,9 +2614,11 @@ def test_turn_rules_sharpen_the_authored_place_rule() -> None:
         rules[rules.index("When the player gives a thing to someone, that person takes it.") + 1]
         == "When the player talks to someone, that person answers."
     )
-    assert "Only show Kristin doing what the player said." in rules
-    assert ("Finish each action the player gives." + " " + "Only show Kristin doing what the player said.") not in rules
-    assert "Answer what the player did. Only show Kristin doing what the player said." not in rules
+    assert sw_frozen("Only show $player.first doing what the player said.") in rules
+    assert (
+        "Finish each action the player gives." + " " + sw_frozen("Only show $player.first doing what the player said.")
+    ) not in rules
+    assert sw_frozen("Answer what the player did. Only show $player.first doing what the player said.") not in rules
 
 
 def test_turn_rules_keep_held_thing_in_hand() -> None:
@@ -2634,7 +2689,7 @@ def test_model_selection_of_migrated_candidate_on_nonmatching_turn_does_not_comm
         "segments": [
             {
                 "kind": "narration",
-                "text": "Kristin searches the room and finds nothing useful.",
+                "text": sw_frozen("$player.first searches the room and finds nothing useful."),
                 "grounding_ids": ["k_sl_1a_b_r1"],
             }
         ],
@@ -2666,7 +2721,7 @@ def test_matcher_composes_migrated_reveal_on_the_action_that_earns_it(monkeypatc
         lambda *_args, **_kwargs: _Response({"segments": [{"kind": "narration", "text": "The drawer opens."}]}),
     )
 
-    proposal = provider("Recover Michelle's memory card and read the saved files.")
+    proposal = provider(sw_frozen("Recover $friend.first's $key_evidence.noun and read the saved files."))
 
     assert proposal["selected_knowledge_ids"] == ["k_sl_1a_b_r1"]
     assert proposal["segments"][-1]["text"] == PACKAGE.knowledge_indexes.by_id["k_sl_1a_b_r1"].delivery_text
@@ -2732,15 +2787,15 @@ def test_scene_1a_migrated_reveal_composes_through_engine(
             "SL-1A-C",
             ("friend_warning_known",),
             "Check the front gate after the patrol leaves.",
-            "Kristin walks out to the front gate after the patrol leaves.",
+            sw_frozen("$player.first walks out to the front gate after the patrol leaves."),
             id="front-gate",
         ),
         pytest.param(
             "k_sl_1a_b_r2",
             None,
             (),
-            "Play the damaged recording on Michelle's memory card.",
-            "Kristin finds the damaged recording and listens.",
+            sw_frozen("Play the damaged recording on $friend.first's $key_evidence.noun."),
+            sw_frozen("$player.first finds the damaged recording and listens."),
             id="damaged-recording",
         ),
     ],
@@ -2784,14 +2839,14 @@ def test_authored_handoff_grounds_echoed_prose_on_the_matched_candidate(
             "k_sl_1a_c_r1",
             "SL-1A-C",
             "Listen to the officers ask about her research.",
-            "The officers ask about Dr. McGehee's research.",
+            sw_frozen("The officers ask about $friend.full's research."),
             id="officers",
         ),
         pytest.param(
             "k_sl_1a_d_r1",
             "SL-1A-D",
             "Read the rest of the files.",
-            "Kristin reads the rest of Dr. McGehee's files.",
+            sw_frozen("$player.first reads the rest of $friend.full's files."),
             id="files",
         ),
     ],
@@ -2812,14 +2867,14 @@ def test_authored_handoff_prefers_the_committed_owner_of_a_shared_term(
 
     def open_request(*_args, **_kwargs):
         nonlocal request_count
-        text = "Kristin finds the damaged recording and listens." if request_count == 0 else model_text
+        text = sw_frozen("$player.first finds the damaged recording and listens.") if request_count == 0 else model_text
         request_count += 1
         return _Response({"segments": [{"kind": "narration", "text": text}]})
 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
     engine = RuntimeEngine(state, provider)
 
-    first = engine.turn("Play the damaged recording on Michelle's memory card.")
+    first = engine.turn(sw_frozen("Play the damaged recording on $friend.first's $key_evidence.noun."))
     assert first.selected_knowledge_ids == ("k_sl_1a_b_r2",)
     state.scene_entered_at_turn = state.turn_index + 1
     if storylet_id not in state.active_event_ids:
@@ -2854,7 +2909,9 @@ def test_shadow_matcher_records_a_unique_candidate_without_changing_the_prompt()
     _activate_card_reading(state)
     provider = CloudflareTurnProvider(worker_url="", token="", state=state)
 
-    prompt = provider.assemble_turn_prompt("Play the damaged recording on Michelle's memory card.")
+    prompt = provider.assemble_turn_prompt(
+        sw_frozen("Play the damaged recording on $friend.first's $key_evidence.noun.")
+    )
 
     assert provider.shadow_matched_candidate_id == "k_sl_1a_b_r2"
     assert "action_evidence" not in prompt["system"]
@@ -2869,7 +2926,9 @@ def test_shadow_narrowing_hides_other_candidates_from_the_prompt_not_the_resolve
         worker_url="", token="", state=state, prompt_variant={"narrow_to_shadow_match": True}
     )
 
-    prompt = provider.assemble_turn_prompt("Play the damaged recording on Michelle's memory card.")
+    prompt = provider.assemble_turn_prompt(
+        sw_frozen("Play the damaged recording on $friend.first's $key_evidence.noun.")
+    )
     user = provider._section_user_prompt(prompt["context"])
 
     assert provider.shadow_matched_candidate_id == "k_sl_1a_b_r2"
@@ -2951,7 +3010,7 @@ def test_sections_prompt_introduces_only_the_characters_this_scene_involves() ->
 
     assert _rendered_character_line("player") in characters
     assert _rendered_character_line("friend") in characters
-    for absent in ("Charles Jenkins", "Rebecca Jenkins", "Brandon Corfman"):
+    for absent in (sw_frozen("$antagonist.full"), sw_frozen("$executive.full"), sw_frozen("$theorist.full")):
         assert absent not in characters, f"{absent} does not appear in Scene 1A"
 
 
@@ -2965,13 +3024,13 @@ def test_shipped_provider_player_block_contains_only_the_command() -> None:
 
 
 def test_a_characters_concealed_history_never_reaches_the_narrator() -> None:
-    """Authored character history may state what a character hides; the narrator may not be told it.
+    sw_frozen("""Authored character history may state what a character hides; the narrator may not be told it.
 
-    Brandon Corfman's authored biography names the involvement he conceals, and
+    $theorist.full's authored biography names the involvement he conceals, and
     that is theorist_history, which the source catalog declares protected. Protected
     knowledge is otherwise enforced only against fact mutation, so nothing but
     this substitution keeps it out of the prompt.
-    """
+    """)
 
     brandon = next(item for item in PACKAGE.characters if item.id == "theorist")
     catalog_source = yaml.safe_load(

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from storygame.story_cli import main
 from storygame.story_source.yamlio import load_document
+from tests.story_words import sw
 
 SOURCE = Path(__file__).resolve().parents[2] / "data/stories/continuity-initiative/source"
 
@@ -47,9 +48,8 @@ def test_set_claim_text_and_refuse_frozen_id(tmp_path: Path, monkeypatch, capsys
     root = _copy_source(tmp_path)
     monkeypatch.chdir(root)
 
-    value = (
-        "Kristin finds Michelle's memory card taped beneath the drawer. "
-        "The memory card is taped beneath the KMS drawer, Michelle."
+    value = sw("$player.first finds $friend.first's $key_evidence.noun taped beneath the drawer. ") + sw(
+        "The $key_evidence.noun is taped beneath the KMS drawer, $friend.first."
     )
     assert main(["set", "claim:k_sl_1a_b_r0.text", repr(value)]) == 0
     assert main(["set", "claim:k_sl_1a_b_r0.claim_id", "other"]) == 1

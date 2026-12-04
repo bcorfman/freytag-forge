@@ -9,6 +9,7 @@ from storygame.runtime.engine import EngineRefusalTurn, RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_place_scoped_feed import _synthetic_package
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -64,7 +65,7 @@ def test_already_aboard_reply_precedes_standing_and_narration() -> None:
 
     record = capture.before_turn("Get in the truck.")
 
-    assert record["engine_refusal"] == "You're already in Kristin's truck."
+    assert record["engine_refusal"] == sw("You're already in $player.first's truck.")
     assert record["boarding_asked"] is True
     assert record["boarding_command_consumed"] is False
     assert record["steps"] == []
@@ -95,7 +96,7 @@ def test_already_aboard_real_engine_path_is_a_no_turn_refusal() -> None:
     result = engine.turn("Get in the truck.")
 
     assert isinstance(result, EngineRefusalTurn)
-    assert result.narration == "You're already in Kristin's truck."
+    assert result.narration == sw("You're already in $player.first's truck.")
     assert state.turn_index == before.turn_index
     assert state.facts == before.facts
     assert narrator_calls == []

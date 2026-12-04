@@ -8,6 +8,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(PACKAGE_ROOT)
@@ -41,11 +42,11 @@ def test_1c_reading_pointer_matches_real_matcher() -> None:
             "Study the prisoners through the observation shaft.",
             "Inspect the observation shaft and look for a way down into the processing area.",
         ),
-        "k_sl_1c_b_r1,k_sl_1c_b_r2": ("Watch Michelle in the processing line.",),
+        "k_sl_1c_b_r1,k_sl_1c_b_r2": (sw("Watch $friend.first in the processing line."),),
         "k_sl_1c_c_copy_numbers": ("Copy the prisoner numbers.",),
         "k_sl_1c_c_secure_route": (
-            "Ask Brandon about the transfer route.",
-            "Use the transit token on the access panel.",
+            sw("Ask $theorist.first about the transfer route."),
+            sw("Use the $route_clue.noun on the access panel."),
         ),
         "": (
             "Examine the locked stairs and the surrounding service level for a way to unlock or bypass them.",

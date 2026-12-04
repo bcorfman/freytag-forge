@@ -15,6 +15,7 @@ from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 POLICY_INPUTS = (
@@ -80,8 +81,10 @@ def test_storylet_event_cannot_be_reused_after_acceptance() -> None:
             {
                 "kind": "narration",
                 "text": (
-                    "Kristin finds and secures Michelle's memory card under the KMS drawer, then plays its damaged "
-                    "recording: do not trust emergency broadcasts."
+                    sw(
+                        "$player.first finds and secures $friend.first's $key_evidence.noun under the KMS drawer, then plays its damaged "  # noqa: E501
+                    )
+                    + "recording: do not trust emergency broadcasts."
                 ),
                 "grounding_ids": [knowledge_id],
             }
@@ -89,7 +92,7 @@ def test_storylet_event_cannot_be_reused_after_acceptance() -> None:
         "selected_knowledge_ids": [knowledge_id],
     }
 
-    RuntimeEngine(state, lambda _: event_payload).turn("Recover Michelle's damaged recording.")
+    RuntimeEngine(state, lambda _: event_payload).turn(sw("Recover $friend.first's damaged recording."))
 
     assert "SL-1A-B" in state.fired_event_ids
     with pytest.raises(ProposalValidationError, match="not eligible"):
@@ -126,7 +129,9 @@ def test_scene_opening_starts_with_authored_entry_text_and_commits_no_canon(prov
 
     def provider(player_input: str) -> object:
         requests.append(player_input)
-        return {"segments": [{"kind": "narration", "text": "Kristin steps into a house that answers nothing."}]}
+        return {
+            "segments": [{"kind": "narration", "text": sw("$player.first steps into a house that answers nothing.")}]
+        }
 
     opening = RuntimeEngine(state, provider).opening()
 
@@ -134,8 +139,10 @@ def test_scene_opening_starts_with_authored_entry_text_and_commits_no_canon(prov
     assert opening.segments[0].text == entry_text
     # The authored entry text already ends its paragraph, so the continuation follows the
     # break it wrote rather than being pushed one space to the right of the margin.
-    assert opening.narration == f"{entry_text.rstrip()}\n\nKristin steps into a house that answers nothing."
-    assert " Kristin steps into" not in opening.narration
+    assert (
+        opening.narration == f"{entry_text.rstrip()}\n\n{sw('$player.first steps into a house that answers nothing.')}"
+    )
+    assert sw(" $player.first steps into") not in opening.narration
     assert state.snapshot() == before
 
 
@@ -163,7 +170,12 @@ def test_scene_opening_rejects_protected_future_term_without_mutating_state(prov
     class _LeakingOpeningProvider:
         def opening(self) -> object:
             return {
-                "segments": [{"kind": "narration", "text": "JANUS watches from the shadows, already aware of Kristin."}]
+                "segments": [
+                    {
+                        "kind": "narration",
+                        "text": sw("$secret_system watches from the shadows, already aware of $player.first."),
+                    }
+                ]
             }
 
     with pytest.raises(ProposalValidationError) as error_info:

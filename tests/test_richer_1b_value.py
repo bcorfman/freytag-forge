@@ -3,6 +3,7 @@ from __future__ import annotations
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.facts import Fact
 from storygame.runtime.item_facts import ItemFactsProvider
+from tests.story_words import sw
 from tests.test_richer_1b import PACKAGE, _engine, _entries
 from tests.test_speaker_lines import speaker_may_say
 
@@ -49,10 +50,10 @@ def test_brandon_is_not_offered_the_observations_as_speech():
     constraints = provider._section_user_prompt(prompt)
     for entry_id in OBSERVATION_IDS:
         statement = _entries()[entry_id].statement
-        assert not speaker_may_say(constraints, "Brandon Corfman", statement)
+        assert not speaker_may_say(constraints, sw("$theorist.full"), statement)
 
     statement = _entries()["k_sl_1b_b_r2"].statement
-    assert speaker_may_say(constraints, "Brandon Corfman", statement)
+    assert speaker_may_say(constraints, sw("$theorist.full"), statement)
 
 
 def test_scene_images_live_in_the_delivery_text_not_the_statement():
@@ -106,7 +107,7 @@ def test_the_held_photograph_has_an_unknown_person_name():
         seed_from_package=True,
     )
     world = provider._world()
-    for name in ("photograph", "photo", "Michelle's photograph", "Michelle's photo"):
+    for name in ("photograph", "photo", sw("$friend.first's photograph"), sw("$friend.first's photo")):
         assert provider._resolve_name(world, name) == "friend_photograph"
 
     entry = _entries()["k_sl_1b_a_r2"]

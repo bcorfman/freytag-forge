@@ -10,6 +10,7 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import create_demo_app
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -60,7 +61,7 @@ def _reference_from_prompt(user: str, command: str) -> dict[str, object]:
 
     if "examine the thing" in command.casefold():
         drawer = target_handle("drawer")
-        card = target_handle("memory card")
+        card = target_handle(sw("$key_evidence.noun"))
         return {
             "status": "ambiguous",
             "words": "thing",
@@ -203,7 +204,7 @@ def test_cloudflare_clarification_is_returned_and_loaded_before_answer(monkeypat
         assert question.status_code == 200
         assert {option["name"] for option in question.json()["clarification"]["options"]} == {
             "drawer",
-            "Michelle's memory card",
+            sw("$friend.first's $key_evidence.noun"),
         }
         saved = RuntimeStateSqliteStore(db_path).load(session_id, PACKAGE)
         assert saved.pending_reference_question is not None

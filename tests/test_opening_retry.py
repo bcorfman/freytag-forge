@@ -13,10 +13,11 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import create_demo_app
+from tests.story_words import sw
 
 STORY_ROOT = Path("data/stories/continuity-initiative")
-LEAKING_TEXT = "JANUS watches from the shadows, already aware of Kristin."
-CLEAN_TEXT = "Kristin stands in the quiet hallway."
+LEAKING_TEXT = sw("$secret_system watches from the shadows, already aware of $player.first.")
+CLEAN_TEXT = sw("$player.first stands in the quiet hallway.")
 
 
 class _QueuedOpeningProvider:
@@ -105,4 +106,4 @@ def test_scripted_opening_scene_never_calls_the_provider() -> None:
     opening = RuntimeEngine(RuntimeState.bootstrap(package), provider).opening()  # type: ignore[arg-type]
 
     assert provider.calls == 0
-    assert opening.segments[-1].text.rstrip().endswith("She calls for Shelly.")
+    assert opening.segments[-1].text.rstrip().endswith(sw("She calls for $friend.nickname."))

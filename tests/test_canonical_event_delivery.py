@@ -10,15 +10,20 @@ from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.diagnostics import SourceError
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_ROOT = ROOT / "data/stories/continuity-initiative"
 DELIVERY_TEXT = (
     "The captives have emerged into Los Angeles. News drones, civilians, and local responders begin arriving. "
-    "Brandon’s voice comes through the emergency speakers. “Reports from other detention sites are reaching the "
-    "broadcast chamber. Families of the missing are calling there for news.” Then his voice falls silent. Your "
-    "barrier holds the way from the maintenance network to Rebecca's executive office open for now. The broadcast "
-    "chamber remains reachable while the barrier holds."
+    + sw(
+        "$theorist.first’s voice comes through the emergency speakers. “Reports from other detention sites are reaching the "  # noqa: E501
+    )
+    + "broadcast chamber. Families of the missing are calling there for news.” Then his voice falls silent. Your "
+    + sw(
+        "barrier holds the way from the maintenance network to $executive.first's executive office open for now. The broadcast "  # noqa: E501
+    )
+    + "chamber remains reachable while the barrier holds."
 )
 ENTRY_FACTS = ("broadcast_started", "theorist_confession_available", "detention_locations_secured")
 
@@ -75,10 +80,9 @@ def test_canonical_event_without_delivery_text_returns_no_delivery_segment() -> 
     )
 
     result = engine.turn("Inspect the broadcast chamber.")
-    expected = (
-        "Michelle's broadcast carries the evidence, detention locations, and Brandon's confession across the "
-        "country. Charles can no longer contain the truth through one channel."
-    )
+    expected = sw(
+        "$friend.first's broadcast carries the evidence, detention locations, and $theorist.first's confession across the "  # noqa: E501
+    ) + sw("country. $antagonist.first can no longer contain the truth through one channel.")
 
     assert all(segment.text != expected for segment in result.segments)
 

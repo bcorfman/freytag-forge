@@ -21,6 +21,7 @@ from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import Entity, WorldEffect, WorldSource
 from storygame.story_source.diagnostics import SourceError
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw
 
 
 def test_unnamed_label_needs_named_by() -> None:
@@ -33,7 +34,7 @@ def test_character_named_by_must_be_a_declared_fact() -> None:
     raw["npcs"][0]["unnamed_label"] = "the unnamed person"
     raw["npcs"][0]["named_by"] = "missing_fact"
 
-    with pytest.raises(ValueError, match="character 'Kristin.*undeclared story fact 'missing_fact'"):
+    with pytest.raises(ValueError, match=sw("character '$player.first.*undeclared story fact 'missing_fact'")):
         WorldSource.model_validate(raw)
 
 

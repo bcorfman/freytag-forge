@@ -13,6 +13,7 @@ from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import scene_entry_texts
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 from tests.test_continuity_1c_incident import _facts
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -30,19 +31,19 @@ WITHDRAWAL = (
     f"{_story_sentence('beat:transfer_withdrawal_1c.say[0].text', 5)}"
 )
 NUDGE = (
-    "A siren sounds somewhere below. The sweep is coming closer. Brandon grabs Kristin's arm. "
-    '"We are almost out of time," he says. "The service entrance is still open. '
+    sw("A siren sounds somewhere below. The sweep is coming closer. $theorist.first grabs $player.first's arm. ")
+    + '"We are almost out of time," he says. "The service entrance is still open. '
     f"{_story_sentence('beat:transfer_nudge_1c.say[0].text', 5)}"
 )
 MISS = (
-    f'{_story_sentence("beat:transfer_window_1c.say[0].text", 0)} Brandon says, "That chance is gone. '
-    'We can still try the service entrance. Follow me through it if you want to try. We will have to risk the sweep."'
+    sw(f'{_story_sentence("beat:transfer_window_1c.say[0].text", 0)} $theorist.first says, "That chance is gone. ')
+    + 'We can still try the service entrance. Follow me through it if you want to try. We will have to risk the sweep."'
 )
 ADVANTAGE_FALLBACKS = (
-    "Kristin copies the prisoner numbers and matches them to missing-person records.",
-    "Brandon explains the transfer route and opens the service entrance.",
+    sw("$player.first copies the prisoner numbers and matches them to missing-person records."),
+    sw("$theorist.first explains the transfer route and opens the service entrance."),
 )
-ACTION = "Kristin checks the loading docks."
+ACTION = sw("$player.first checks the loading docks.")
 
 
 def _state() -> RuntimeState:
@@ -140,7 +141,7 @@ def test_recovery_on_deadline_turn_prevents_nudge_or_withdrawal(recovery_turn: i
         responses.append(engine.turn("Inspect the loading docks for a safe route."))
     for _ in range(5, recovery_turn - 1):
         responses.append(engine.turn("Inspect the loading docks for a safe route."))
-    recovery = RuntimeEngine(state, _recovery_provider).turn("Follow Brandon through the service entrance.")
+    recovery = RuntimeEngine(state, _recovery_provider).turn(sw("Follow $theorist.first through the service entrance."))
     responses.append(recovery)
 
     texts = [segment.text for response in responses for segment in response.segments]
@@ -169,12 +170,12 @@ def test_rejected_turn_does_not_advance_stall_exit_clock() -> None:
 
     def rejected(_command: str) -> dict[str, object]:
         return {
-            "segments": [{"kind": "narration", "text": "Kristin waits."}],
+            "segments": [{"kind": "narration", "text": sw("$player.first waits.")}],
             "selected_knowledge_ids": ["k_sl_1c_d_r1"],
         }
 
     with pytest.raises(ProposalValidationError):
-        RuntimeEngine(state, rejected).turn("Follow Brandon through the service entrance.")
+        RuntimeEngine(state, rejected).turn(sw("Follow $theorist.first through the service entrance."))
     assert state.snapshot() == before
 
 

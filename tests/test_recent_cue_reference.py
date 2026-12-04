@@ -19,6 +19,7 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw_frozen
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 CARD_REVEAL = "k_sl_1a_b_r0"
@@ -55,7 +56,7 @@ def _normal_response(_request: object, **_kwargs: object) -> _Response:
         {
             "narration": json.dumps(
                 {
-                    "segments": [{"kind": "narration", "text": "Kristin looks at the gap."}],
+                    "segments": [{"kind": "narration", "text": sw_frozen("$player.first looks at the gap.")}],
                     "selected_knowledge_ids": [],
                 }
             )
@@ -131,10 +132,12 @@ def _engine(
                 reference = {"status": "resolved", "words": "not in command"}
             elif reference_mode == "ambiguous" and "examine the thing" in command.casefold():
                 reference = _reference_for_names(
-                    payload["user"], ("drawer", "memory card"), status="ambiguous", words="thing"
+                    payload["user"], ("drawer", sw_frozen("$key_evidence.noun")), status="ambiguous", words="thing"
                 )
-            elif reference_mode == "hostile" and "read michelle's phone" in command.casefold():
-                reference = _reference_for_names(payload["user"], ("back door",), words="Michelle's phone")
+            elif reference_mode == "hostile" and "phone" in command.casefold():
+                reference = _reference_for_names(
+                    payload["user"], ("back door",), words=sw_frozen("$friend.first's phone")
+                )
             elif reference_mode == "hostile":
                 reference = _reference_for_names(payload["user"], ("drawer",), words="truck")
             elif "gap" in command.casefold() or "initials" in command.casefold() or "kms" in command.casefold():
@@ -145,7 +148,7 @@ def _engine(
                 )
                 reference = _reference_for_names(payload["user"], ("drawer",), words=words)
             elif "text again" in command.casefold():
-                reference = _reference_for_names(payload["user"], ("Michelle's phone",), words="text")
+                reference = _reference_for_names(payload["user"], (sw_frozen("$friend.first's phone"),), words="text")
             else:
                 reference = {"status": "none"}
             if payload.get("system", "").startswith("You match names"):
@@ -255,7 +258,10 @@ def test_ambiguous_recent_cue_question_is_non_mutating_and_narrator_free(
     result = engine.turn("Examine the thing.")
     assert isinstance(result, ClarificationTurn)
     assert result.clarification.original_command == "Examine the thing."
-    assert {name for _entity_id, name in result.clarification.options} == {"drawer", "Michelle's memory card"}
+    assert {name for _entity_id, name in result.clarification.options} == {
+        "drawer",
+        sw_frozen("$friend.first's $key_evidence.noun"),
+    }
     assert (
         state.turn_index,
         tuple(state.turn_records),
@@ -269,7 +275,7 @@ def test_ambiguous_recent_cue_question_is_non_mutating_and_narrator_free(
 
 
 @pytest.mark.parametrize("with_capture", (False, True))
-@pytest.mark.parametrize("choice", ("drawer", "Michelle's memory card"))
+@pytest.mark.parametrize("choice", ("drawer", sw_frozen("$friend.first's $key_evidence.noun")))
 def test_ambiguous_answer_runs_original_command_for_chosen_target(
     monkeypatch: pytest.MonkeyPatch, with_capture: bool, choice: str
 ) -> None:
@@ -420,7 +426,7 @@ def test_reference_budget_is_one_match_per_capture_turn_and_one_plain_reference_
         engine.turn("Close the drawer.")
         command = "Search the gap."
     else:
-        command = "Read the messages on Michelle's phone."
+        command = sw_frozen("Read the messages on $friend.first's phone.")
     request_count = len(request_log)
     narration_script.extend((OSError("offline"), "valid"))
 
@@ -475,7 +481,7 @@ def test_unusable_recent_reference_stays_plain_and_earns_no_reference_only_revea
     elif seed == "initials":
         engine.turn("Go in the house.")
     else:
-        engine.turn("Read the messages on Michelle's phone.")
+        engine.turn(sw_frozen("Read the messages on $friend.first's phone."))
 
     result = engine.turn(command)
 
@@ -495,7 +501,7 @@ def test_unusable_recent_reference_stays_plain_and_earns_no_reference_only_revea
 
 
 @pytest.mark.parametrize("semantic", ("0", "1"))
-@pytest.mark.parametrize("match_reply", ([], ["not tracked"], ["Michelle's phone"]))
+@pytest.mark.parametrize("match_reply", ([], ["not tracked"], [sw_frozen("$friend.first's phone")]))
 @pytest.mark.parametrize("reference_mode", ("none", "hostile"))
 def test_character_name_does_not_bridge_recent_phone_reveal_to_work_bag(
     monkeypatch: pytest.MonkeyPatch, semantic: str, match_reply: list[str], reference_mode: str
@@ -512,11 +518,11 @@ def test_character_name_does_not_bridge_recent_phone_reveal_to_work_bag(
         reference_mode=reference_mode,
     )
 
-    first = engine.turn("Read the messages on Michelle's phone.")
+    first = engine.turn(sw_frozen("Read the messages on $friend.first's phone."))
     assert first.selected_knowledge_ids == ("k_sl_1a_j_r1",)
     entity_ids_before = set(world_for(state.package, state.facts).entity_ids())
 
-    command = "Search for Michelle's work bag and any clue to where she went."
+    command = sw_frozen("Search for $friend.first's work bag and any clue to where she went.")
     engine.turn(command)
 
     entity_ids_after = set(world_for(state.package, state.facts).entity_ids())
@@ -526,7 +532,9 @@ def test_character_name_does_not_bridge_recent_phone_reveal_to_work_bag(
     assert captured[-1]["user"].endswith(f"- {command}")
 
 
-@pytest.mark.parametrize("command", ("Search the kitchen.", "Look around.", "Search the house.", "Call Michelle."))
+@pytest.mark.parametrize(
+    "command", ("Search the kitchen.", "Look around.", "Search the house.", sw_frozen("Call $friend.first."))
+)
 def test_unresolved_recent_cue_keeps_the_plain_narrator_player_line(
     monkeypatch: pytest.MonkeyPatch, command: str
 ) -> None:
@@ -584,14 +592,16 @@ def test_hostile_reference_proposals_stay_plain_for_both_consumers(
         request_log=request_log,
     )
     engine.turn("Search the kitchen.")
-    phone = engine.turn("Read Michelle's phone.")
+    phone = engine.turn(sw_frozen("Read $friend.first's phone."))
 
     assert phone.selected_knowledge_ids == ("k_sl_1a_j_r1",)
-    phone_requests = [payload for payload in request_log if "Read Michelle's phone." in str(payload.get("user", ""))]
+    phone_requests = [
+        payload for payload in request_log if sw_frozen("Read $friend.first's phone.") in str(payload.get("user", ""))
+    ]
     assert any("\nTARGETS:\n" in str(payload.get("user", "")) for payload in phone_requests)
     assert engine.provider.turn_reference.rejection == "explicit_target"
     if with_capture:
-        assert captured[-1]["user"].endswith("- Read Michelle's phone.")
+        assert captured[-1]["user"].endswith(sw_frozen("- Read $friend.first's phone."))
     else:
         assert engine.provider.last_reveal_selection["recent_cue_owner"] is None
 
@@ -601,7 +611,7 @@ def test_hostile_reference_proposals_stay_plain_for_both_consumers(
     (
         ("drawer", "Search the gap.", "drawer"),
         ("initials", "Search the initials beneath.", "drawer"),
-        ("phone", "Read the text again.", "Michelle's phone"),
+        ("phone", "Read the text again.", sw_frozen("$friend.first's phone")),
     ),
 )
 def test_capture_reference_owner_and_narrator_line_agree(
@@ -616,7 +626,7 @@ def test_capture_reference_owner_and_narrator_line_agree(
     elif seed == "initials":
         engine.turn("Go in the house.")
     else:
-        engine.turn("Read the messages on Michelle's phone.")
+        engine.turn(sw_frozen("Read the messages on $friend.first's phone."))
 
     engine.turn(command)
 

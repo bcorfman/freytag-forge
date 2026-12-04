@@ -9,6 +9,7 @@ from storygame.runtime.world_model import (
     world_for,
 )
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -75,7 +76,7 @@ def test_identified_brandon_is_alongside_kristin_at_the_park_bench() -> None:
         seed_from_package=True,
     )
     assert world.move("player", "park_bench").ok
-    provider._selected_names = ["Kristin"]
-    assert "With Kristin: Brandon." in provider._things_block(narration=True)
+    provider._selected_names = [sw("$player.first")]
+    assert sw("With $player.first: $theorist.first.") in provider._things_block(narration=True)
     assert world.move("player", "player_truck").ok
     assert world.parent("theorist") == "truck_passenger_seat"

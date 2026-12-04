@@ -16,6 +16,7 @@ from storygame.runtime.world_model import apply_scene_placements
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import FactPredicate, PacingEvent, PacingRealization
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -267,6 +268,6 @@ def test_3c_no_gaps_keep_original_default_texts() -> None:
     )
 
     assert collapse.realizations[-1].text == (
-        "Water seeps under the outer doors. Charles's emergency deluge is becoming real."
+        sw("Water seeps under the outer doors. $antagonist.first's emergency deluge is becoming real.")
     )
     assert routes_text == expected_routes

@@ -18,6 +18,7 @@ from storygame.runtime.scripted_provider import ScriptedTurnProvider
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw, sw_frozen_data
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_PATH = ROOT / "deployment/knowledge-timeline-script.json"
@@ -25,8 +26,8 @@ PACKAGE_ROOT = ROOT / "data/stories/continuity-initiative"
 
 # Keep these in sync with the @knowledge-timeline test in scene-runtime.spec.js.
 PLAYER_INPUTS = (
-    "Search the back door and room for signs of Michelle's disappearance.",
-    "Examine Michelle's phone for useful evidence.",
+    sw("Search the back door and room for signs of $friend.first's disappearance."),
+    sw("Examine $friend.first's phone for useful evidence."),
     "Search under the drawer in her workstation.",
     "Check the front gate for an arriving patrol.",
     "Reassess the house evidence for a concrete local consequence.",
@@ -34,13 +35,15 @@ PLAYER_INPUTS = (
 )
 
 
-def test_knowledge_timeline_script_replays_eligible_prefix_and_rejects_future_selection() -> None:
+def test_knowledge_timeline_script_replays_eligible_prefix_and_rejects_future_selection(tmp_path: Path) -> None:
     """Replay the reachable prefix, then prove the rejected script contract."""
 
-    script = json.loads(SCRIPT_PATH.read_text())
+    script = sw_frozen_data(json.loads(SCRIPT_PATH.read_text()))
+    script_path = tmp_path / "knowledge-timeline-script.json"
+    script_path.write_text(json.dumps(script), encoding="utf-8")
     package = load_story_package(PACKAGE_ROOT)
     state = RuntimeState.bootstrap(package)
-    provider = ScriptedTurnProvider(state, str(SCRIPT_PATH))
+    provider = ScriptedTurnProvider(state, str(script_path))
     engine = RuntimeEngine(state, provider)
     engine.opening()
 

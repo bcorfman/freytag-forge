@@ -16,6 +16,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import _state_summary, create_demo_app
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -63,7 +64,7 @@ def test_hosted_adapter_reports_identity_and_serves_a_story_session(monkeypatch,
         channel="staging",
         store_path=tmp_path / "sessions.sqlite",
         provider_factory=lambda _state: _StubProvider(
-            "The lead sharpens.", "Kristin steps into a house that has already been searched."
+            "The lead sharpens.", sw("$player.first steps into a house that has already been searched.")
         ),
     )
 
@@ -97,25 +98,25 @@ def test_hosted_adapter_reports_identity_and_serves_a_story_session(monkeypatch,
         "turn_index": 0,
         "turns_since_scene_entry": 0,
         "things": {
-            "Kristin's laptop": {"place": "center console", "held_by": None},
-            "Kristin's truck": {"place": "outside the house", "held_by": None},
-            "center console": {"place": "Kristin's truck", "held_by": None},
-            "Michelle's phone": {"place": "Michelle's kitchen", "held_by": None},
-            "back door": {"place": "Michelle's kitchen", "held_by": None},
-            "back door deadbolt": {"place": "Michelle's kitchen", "held_by": None},
+            sw("$player.first's laptop"): {"place": "center console", "held_by": None},
+            sw("$player.first's truck"): {"place": "outside the house", "held_by": None},
+            "center console": {"place": sw("$player.first's truck"), "held_by": None},
+            sw("$friend.first's phone"): {"place": sw("$friend.first's kitchen"), "held_by": None},
+            "back door": {"place": sw("$friend.first's kitchen"), "held_by": None},
+            "back door deadbolt": {"place": sw("$friend.first's kitchen"), "held_by": None},
             "drawer": {"place": "workstation", "held_by": None},
-            "driver's seat": {"place": "Kristin's truck", "held_by": None},
-            "passenger seat": {"place": "Kristin's truck", "held_by": None},
+            "driver's seat": {"place": sw("$player.first's truck"), "held_by": None},
+            "passenger seat": {"place": sw("$player.first's truck"), "held_by": None},
             "house gate": {"place": "outside the house", "held_by": None},
-            "lake photograph": {"place": "Michelle's kitchen", "held_by": None},
+            "lake photograph": {"place": sw("$friend.first's kitchen"), "held_by": None},
             "manuscript pages": {"place": "workstation", "held_by": None},
             "mug of tea": {"place": "workstation", "held_by": None},
             "reading glasses": {"place": "workstation", "held_by": None},
-            "splinters around the back door frame": {"place": "Michelle's kitchen", "held_by": None},
-            "truck radio": {"place": "Kristin's truck", "held_by": None},
-            "wall calendar": {"place": "Michelle's kitchen", "held_by": None},
-            "workstation": {"place": "Michelle's kitchen", "held_by": None},
-            "wooden chair": {"place": "Michelle's kitchen", "held_by": None},
+            "splinters around the back door frame": {"place": sw("$friend.first's kitchen"), "held_by": None},
+            "truck radio": {"place": sw("$player.first's truck"), "held_by": None},
+            "wall calendar": {"place": sw("$friend.first's kitchen"), "held_by": None},
+            "workstation": {"place": sw("$friend.first's kitchen"), "held_by": None},
+            "wooden chair": {"place": sw("$friend.first's kitchen"), "held_by": None},
         },
     }
     opening = session.json()["opening"]
@@ -147,14 +148,14 @@ def test_state_summary_lists_scene_things() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     summary = _state_summary(state)
 
-    assert summary["things"]["Michelle's phone"]["place"] is not None
+    assert summary["things"][sw("$friend.first's phone")]["place"] is not None
 
 
 def test_state_summary_hides_hidden_things() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     summary = _state_summary(state)
 
-    assert all("memory card" not in name.casefold() for name in summary["things"])
+    assert all(sw("$key_evidence.noun") not in name.casefold() for name in summary["things"])
 
 
 def test_state_summary_shows_held_thing_holder() -> None:
@@ -273,14 +274,16 @@ def test_provider_authored_operations_are_rejected_before_session_mutation(tmp_p
         store_path=tmp_path / "sessions.sqlite",
         provider_factory=lambda _state: _TurnFailureProvider(
             lambda _input: {
-                "segments": [{"kind": "narration", "text": "Incapacitate Brandon."}],
+                "segments": [{"kind": "narration", "text": sw("Incapacitate $theorist.first.")}],
                 "operations": [{"operation": "assert", "fact": {"predicate": "incapacitated", "subject": "theorist"}}],
             }
         ),
     )
     with TestClient(app) as client:
         session_id = client.post("/api/v1/session", json={"story_id": "continuity_initiative"}).json()["session_id"]
-        warning = client.post("/api/v1/turn", json={"session_id": session_id, "player_input": "Attack Brandon."})
+        warning = client.post(
+            "/api/v1/turn", json={"session_id": session_id, "player_input": sw("Attack $theorist.first.")}
+        )
     assert warning.status_code == 422
     assert warning.json()["detail"] == "I don't understand. Can you try something else?"
 
@@ -300,7 +303,12 @@ def test_session_opening_rejection_returns_409_and_does_not_save_session(
     class _LeakingOpeningProvider:
         def opening(self) -> object:
             return {
-                "segments": [{"kind": "narration", "text": "JANUS watches from the shadows, already aware of Kristin."}]
+                "segments": [
+                    {
+                        "kind": "narration",
+                        "text": sw("$secret_system watches from the shadows, already aware of $player.first."),
+                    }
+                ]
             }
 
     app = create_demo_app(
@@ -575,8 +583,10 @@ def test_turn_request_accepts_the_pre_scene_command_field(tmp_path) -> None:
 
 def test_api_returns_authored_handoff_as_ordinary_narration(tmp_path) -> None:
     authored_text = (
-        "Michelle's memory card from under the KMS drawer holds a damaged recording that warns Kristin not to trust "
-        "emergency broadcasts."
+        sw(
+            "$friend.first's $key_evidence.noun from under the KMS drawer holds a damaged recording that warns $player.first not to trust "  # noqa: E501
+        )
+        + "emergency broadcasts."
     )
 
     class _AuthoredProvider(_StubProvider):
@@ -658,8 +668,10 @@ def test_phase3_api_timeline_resolves_only_an_eligible_recording_selection(tmp_p
                     {
                         "kind": "narration",
                         "text": (
-                            "Kristin finds and secures Michelle's memory card from under the KMS drawer, then "
-                            "plays its "
+                            sw(
+                                "$player.first finds and secures $friend.first's $key_evidence.noun from under the KMS drawer, then "  # noqa: E501
+                            )
+                            + "plays its "
                             "damaged recording: do not trust emergency broadcasts."
                         ),
                         "grounding_ids": ["k_sl_1a_b_r2"],

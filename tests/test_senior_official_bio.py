@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from storygame.story_package.loader import load_story_package
 from tests import test_prompt_presence, test_richer_2c, test_richer_3a
+from tests.story_words import sw
 
 ROOT = test_richer_3a.ROOT
 PACKAGE = load_story_package(ROOT)
@@ -18,8 +19,8 @@ def test_package_character_uses_the_official_narrator_bio() -> None:
 
 def test_senior_official_narrator_bio_is_lasting_only() -> None:
     assert OFFICIAL_NPC.narrator_bio == (
-        "A senior government official whom Charles has publicly blamed for the catastrophe. "
-        "He is exhausted and observant."
+        sw("A senior government official whom $antagonist.first has publicly blamed for the catastrophe. ")
+        + "He is exhausted and observant."
     )
     assert "authority" not in OFFICIAL_NPC.narrator_bio
 
