@@ -17,18 +17,19 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw, sw_data
 from tests.test_draft_saved_log import _warning_state_and_result
 from tests.test_draft_warning_cases import _state as warning_state
 
 ROOT = Path(__file__).parents[1]
-CASES = {case["id"]: case for case in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())}
+CASES = {case["id"]: case for case in sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))}
 
 
 def _state() -> RuntimeState:
     return RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
 
 
-def _reply(prose: str = "Claire studies the back door.", **overrides) -> dict:
+def _reply(prose: str = sw("Claire studies the back door."), **overrides) -> dict:
     value = {
         "prose": prose,
         "attempt": {"about": ["back door"], "relocates": []},
@@ -56,7 +57,12 @@ def test_a_go_back_record_carries_nothing_counted() -> None:
                 "reply": {
                     **_reply(),
                     "changes": [
-                        {"op": "status", "thing": "Josephine's memory card", "value": "destroyed", "by": "Claire"}
+                        {
+                            "op": "status",
+                            "thing": sw("Josephine's memory card"),
+                            "value": "destroyed",
+                            "by": sw("Claire"),
+                        }
                     ],
                 },
             },
@@ -67,7 +73,7 @@ def test_a_go_back_record_carries_nothing_counted() -> None:
             },
         ]
     )
-    run_draft_line(state, "Destroy Josephine's memory card.", model, repair_used=True)
+    run_draft_line(state, sw("Destroy Josephine's memory card."), model, repair_used=True)
     result = resolve_draft_warning(state, "go_back")
     record = result.records[0]
     assert record.progress is False
@@ -97,7 +103,7 @@ def test_go_back_returns_the_fun_state(tmp_path, monkeypatch, reload: bool) -> N
         "ref": "new_lead",
         "name": "a brass key",
         "kind": "thing",
-        "parent": "Claire",
+        "parent": sw("Claire"),
         "description": "A small brass key.",
         "role": "lead",
         "points_to": "back door",
@@ -105,18 +111,18 @@ def test_go_back_returns_the_fun_state(tmp_path, monkeypatch, reload: bool) -> N
         "fixed": False,
     }
     turns = (
-        ("Notice a brass key.", _reply("Claire notices a brass key.", additions=[lead])),
+        ("Notice a brass key.", _reply(sw("Claire notices a brass key."), additions=[lead])),
         (
             "Examine the brass key.",
-            _reply("Claire examines the brass key.", attempt={"about": ["brass key"], "relocates": []}),
+            _reply(sw("Claire examines the brass key."), attempt={"about": ["brass key"], "relocates": []}),
         ),
         (
             "Turn the brass key over.",
-            _reply("Claire turns the brass key over.", attempt={"about": ["brass key"], "relocates": []}),
+            _reply(sw("Claire turns the brass key over."), attempt={"about": ["brass key"], "relocates": []}),
         ),
-        ("Wait.", _reply("Claire waits.", attempt={"about": [], "relocates": []})),
-        ("Wait again.", _reply("Claire waits again.", attempt={"about": [], "relocates": []})),
-        ("Wait once more.", _reply("Claire waits once more.", attempt={"about": [], "relocates": []})),
+        ("Wait.", _reply(sw("Claire waits."), attempt={"about": [], "relocates": []})),
+        ("Wait again.", _reply(sw("Claire waits again."), attempt={"about": [], "relocates": []})),
+        ("Wait once more.", _reply(sw("Claire waits once more."), attempt={"about": [], "relocates": []})),
     )
     for line, reply in turns:
         run_draft_line(state, line, FakeModel([{"kind": "draft", "piece": 1, "reply": reply}]), repair_used=True)
@@ -128,10 +134,15 @@ def test_go_back_returns_the_fun_state(tmp_path, monkeypatch, reload: bool) -> N
                 "kind": "draft",
                 "piece": 1,
                 "reply": _reply(
-                    "Claire snaps the memory card in half.",
+                    sw("Claire snaps the memory card in half."),
                     attempt={"about": [], "relocates": []},
                     changes=[
-                        {"op": "status", "thing": "Josephine's memory card", "value": "destroyed", "by": "Claire"}
+                        {
+                            "op": "status",
+                            "thing": sw("Josephine's memory card"),
+                            "value": "destroyed",
+                            "by": sw("Claire"),
+                        }
                     ],
                 ),
             },
@@ -142,7 +153,7 @@ def test_go_back_returns_the_fun_state(tmp_path, monkeypatch, reload: bool) -> N
             },
         ]
     )
-    warning_result = run_draft_line(state, "Snap the memory card in half.", warning_model, repair_used=True)
+    warning_result = run_draft_line(state, sw("Snap the memory card in half."), warning_model, repair_used=True)
     assert warning_result.records[-1].stop == "warning"
 
     store = RuntimeStateSqliteStore(tmp_path / f"restore-{reload}.sqlite")
@@ -155,7 +166,7 @@ def test_go_back_returns_the_fun_state(tmp_path, monkeypatch, reload: bool) -> N
         state = store.load("session", state.package)
 
     def comparable_payload(value: RuntimeState) -> dict:
-        payload = json.loads(RuntimeStateSqliteStore._payload(value))
+        payload = sw_data(json.loads(RuntimeStateSqliteStore._payload(value)))
         payload.pop("draft_log", None)
         for key in ("facts", "active_event_ids", "fired_event_ids"):
             if key == "facts":
@@ -199,7 +210,7 @@ def test_a_lost_line_returns_the_fun_state() -> None:
             {"kind": "error", "piece": 2, "error": "offline"},
         ]
     )
-    result = run_draft_line(state, "Pick up Josephine's phone and open the drawer.", model)
+    result = run_draft_line(state, sw("Pick up Josephine's phone and open the drawer."), model)
     assert result.records[-1].line_restored is True
     assert state.model_dump(mode="json", exclude={"package"}) == before
 
