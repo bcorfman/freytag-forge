@@ -9,7 +9,7 @@ from typing import Any
 from storygame.story_source.yamlio import dumps_document, load_document
 
 _TITLE = re.compile(r"^[^\s]+\.$")
-_VARIABLE_TOKEN = re.compile(r"\$[A-Za-z][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)*")
+_VARIABLE_TOKEN = re.compile(r"\$[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)*")
 
 
 def add_parser(commands: Any, add_global_options: Any) -> None:
@@ -75,6 +75,24 @@ def _candidates(catalog: dict[str, Any]) -> list[tuple[str, str]]:
         if last_counts.get(last, 0) == 1:
             candidates.append((last, f"${identifier}.last"))
     unique = {item for item in candidates if item[0]}
+    items = catalog.get("items", {})
+    if isinstance(items, dict):
+        for identifier, record in items.items():
+            if not isinstance(record, dict) or not isinstance(record.get("noun"), str):
+                continue
+            noun = record["noun"]
+            plural = record.get("plural", f"{noun}s")
+            if not isinstance(plural, str):
+                continue
+            unique.add((noun, f"${identifier}.noun"))
+            unique.add((plural, f"${identifier}.plural"))
+            article = "an" if noun[:1].lower() in "aeiou" else "a"
+            unique.add((f"{article} {noun}", f"${identifier}.noun.a"))
+    names = catalog.get("names", {})
+    if isinstance(names, dict):
+        for identifier, record in names.items():
+            if isinstance(record, dict) and isinstance(record.get("name"), str):
+                unique.add((record["name"], f"${identifier}"))
     return sorted(unique, key=lambda item: (-len(item[0]), item[0], item[1]))
 
 
@@ -87,16 +105,14 @@ def _replace_names(
 ) -> str:
     result = value
     for literal, replacement in candidates:
-        pattern = re.compile(rf"(?<![\w-]){re.escape(literal)}(?![\w-])", re.IGNORECASE)
+        pattern = re.compile(rf"(?<![A-Za-z0-9_]){re.escape(literal)}(?![A-Za-z0-9_])", re.IGNORECASE)
 
         def replace(match: re.Match[str], replacement_text: str = replacement) -> str:
             spelling = match.group(0)
             words = spelling.split()
-            if not (
-                spelling.islower()
-                or spelling.isupper()
-                or all(word[:1].isupper() and not word.isupper() for word in words)
-            ):
+            title = all(word[:1].isupper() and not word.isupper() for word in words)
+            first_cap = spelling[:1].isupper() and spelling[1:].islower()
+            if not (spelling.islower() or spelling.isupper() or title or first_cap):
                 return spelling
             if hits is not None:
                 hits.append(spelling)
@@ -106,6 +122,10 @@ def _replace_names(
                 replacement_text = _VARIABLE_TOKEN.sub(lambda token: token.group(0) + ".lower", replacement_text)
             elif spelling.isupper():
                 replacement_text = _VARIABLE_TOKEN.sub(lambda token: token.group(0) + ".upper", replacement_text)
+            elif first_cap and not title:
+                replacement_text = _VARIABLE_TOKEN.sub(lambda token: token.group(0) + ".cap", replacement_text)
+            elif title and replacement_text.count("$") == 1:
+                replacement_text = _VARIABLE_TOKEN.sub(lambda token: token.group(0) + ".title", replacement_text)
             return replacement_text
 
         result = pattern.sub(replace, result)
@@ -123,6 +143,12 @@ def _convert_document(value: Any, candidates: list[tuple[str, str]], path: tuple
                 or len(child_path) >= 3
                 and child_path[0] == "characters"
                 and child_path[2] in {"name", "nickname"}
+                or len(child_path) == 3
+                and child_path[0] == "names"
+                and child_path[2] == "name"
+                or len(child_path) == 3
+                and child_path[0] == "items"
+                and child_path[2] in {"noun", "plural"}
             ):
                 result[key] = child
             else:
@@ -140,6 +166,15 @@ def _walk_strings(value: Any, path: tuple[Any, ...] = ()):
     if isinstance(value, dict):
         for key, child in value.items():
             if key == "from" and isinstance(child, list):
+                continue
+            if (
+                len(path) == 2
+                and path[0] == "names"
+                and key == "name"
+                or len(path) == 2
+                and path[0] == "items"
+                and key in {"noun", "plural"}
+            ):
                 continue
             yield from _walk_strings(child, path + (key,))
     elif isinstance(value, list):
@@ -166,7 +201,17 @@ def run(args: Any, root: Path) -> int:
         document = load_document(path)
         documents[path] = document
         for yaml_path, value in _walk_strings(document):
-            if len(yaml_path) >= 3 and yaml_path[0] == "characters" and yaml_path[2] in {"name", "nickname"}:
+            if (
+                len(yaml_path) >= 3
+                and yaml_path[0] == "characters"
+                and yaml_path[2] in {"name", "nickname"}
+                or len(yaml_path) == 3
+                and yaml_path[0] == "names"
+                and yaml_path[2] == "name"
+                or len(yaml_path) == 3
+                and yaml_path[0] == "items"
+                and yaml_path[2] in {"noun", "plural"}
+            ):
                 continue
             hits: list[str] = []
             _replace_names(value, candidates, hits)

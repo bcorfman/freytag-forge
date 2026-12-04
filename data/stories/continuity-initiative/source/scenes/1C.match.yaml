@@ -152,7 +152,7 @@ claims:
     - - $theorist
       - transfer route
       - service entrance
-      - transit token
+      - $route_clue.noun.lower
     must_convey:
     - - $theorist
       - $theorist's help

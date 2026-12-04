@@ -36,7 +36,7 @@ setting:
 - The cooling-service archive panel has no screen.
 - Using the cooling-service archive panel requires no further credentials.
 prop_pool: []
-entry: "One night in $theorist's hideout has turned years of leaked Continuity Initiative documents into two inspector badges and a work order for a cooling-water fault. Now the badges have to work. $player and $theorist stand at the facility gate while a shift supervisor walks out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he says. \"If there is a fault, show me. The cooling manifold is just inside the gate. Put your hands on the lines, read the gauge, trace the vent, and tell me exactly what is failing.\" $theorist murmurs, \"This is your field, $player. Be precise.\"\n\n"
+entry: "One night in $theorist's hideout has turned years of leaked $federal_program documents into two inspector badges and a work order for a cooling-water fault. Now the badges have to work. $player and $theorist stand at the facility gate while a shift supervisor walks out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he says. \"If there is a fault, show me. The cooling manifold is just inside the gate. Put your hands on the lines, read the gauge, trace the vent, and tell me exactly what is failing.\" $theorist murmurs, \"This is your field, $player. Be precise.\"\n\n"
 entry_additions:
 - when:
   - processing_numbers_copied
@@ -71,7 +71,7 @@ outline:
   - inspector badges
   - forged work order
   - one night
-  prose: "The scene does not play in the hideout. $theorist's hideout sits inside an abandoned communications center, full of servers, salvaged hardware and years of leaked Continuity Initiative documents. He was preparing for this long before the disappearances, after he tried to expose the program and was dismissed as unstable. In one night there, he and $player built two inspector badges and a work order for a cooling-water fault.\n\nThe hideout is backstory $player can ask $theorist about. It is not a place the player must work through."
+  prose: "The scene does not play in the hideout. $theorist's hideout sits inside an abandoned communications center, full of servers, salvaged hardware and years of leaked $federal_program documents. He was preparing for this long before the disappearances, after he tried to expose the program and was dismissed as unstable. In one night there, he and $player built two inspector badges and a work order for a cooling-water fault.\n\nThe hideout is backstory $player can ask $theorist about. It is not a place the player must work through."
 - id: 2A.2
   anchor: scene-2a2--the-infiltration-plan
   title: The Infiltration Plan
@@ -105,7 +105,7 @@ outline:
   - former developer
   - quiet alert
   - $executive.first $executive.last
-  prose: "While $player works the manifold, a security camera turns toward $theorist and stays on him. The narration may show the camera. Neither $player nor $theorist remarks on it.\n\nIf $player looks at the camera, she sees only that it has turned and stays on $theorist. $theorist does not look up. She learns nothing she can use from it.\n\nFacial recognition has identified $theorist as a former Continuity Initiative developer and contractor. Instead of raising a general alarm, the system quietly alerts $executive.first $executive.last. $executive orders security to watch $theorist rather than arrest him. She wants to know why he has returned and whom he has brought.\n\n$player and $theorist do not know their infiltration has been compromised."
+  prose: "While $player works the manifold, a security camera turns toward $theorist and stays on him. The narration may show the camera. Neither $player nor $theorist remarks on it.\n\nIf $player looks at the camera, she sees only that it has turned and stays on $theorist. $theorist does not look up. She learns nothing she can use from it.\n\nFacial recognition has identified $theorist as a former $federal_program developer and contractor. Instead of raising a general alarm, the system quietly alerts $executive.first $executive.last. $executive orders security to watch $theorist rather than arrest him. She wants to know why he has returned and whom he has brought.\n\n$player and $theorist do not know their infiltration has been compromised."
 facts:
   supervisor_impatient:
     purpose: The shift supervisor has shown at the gate that his patience is running out.

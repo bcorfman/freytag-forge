@@ -35,8 +35,8 @@ claims:
       - captives' footage
       - captive footage
       - prisoner footage
-      - JANUS records
-      - JANUS selection records
+      - $secret_system.upper records
+      - $secret_system.upper selection records
       - selection records
       - planning sessions
       - planning session
@@ -172,16 +172,16 @@ claims:
       - wrestle
       - wrestle away
       - follow
-    - - data case
-      - data cases
-      - portable data case
-      - portable data cases
-      - $executive's data case
-      - $executive's data cases
-      - $executive data case
-      - $executive data cases
-      - her data case
-      - her data cases
+    - - $evidence_backup.noun.lower
+      - $evidence_backup.plural.lower
+      - portable $evidence_backup.noun.lower
+      - portable $evidence_backup.plural.lower
+      - $executive's $evidence_backup.noun.lower
+      - $executive's $evidence_backup.plural.lower
+      - $executive $evidence_backup.noun.lower
+      - $executive $evidence_backup.plural.lower
+      - her $evidence_backup.noun.lower
+      - her $evidence_backup.plural.lower
       - $executive's escape
       - $executive escapes
       - $executive fleeing
@@ -439,12 +439,12 @@ claims:
       - restore
       - repair
       - piece together
-    - - recovered JANUS file
-      - recovered JANUS files
-      - JANUS file
-      - JANUS files
-      - JANUS document
-      - JANUS documents
+    - - recovered $secret_system.upper file
+      - recovered $secret_system.upper files
+      - $secret_system.upper file
+      - $secret_system.upper files
+      - $secret_system.upper document
+      - $secret_system.upper documents
       - recovered document
       - recovered documents
       - Phase One
@@ -463,8 +463,8 @@ claims:
       - Phase One plans
       - Phase Two plan
       - Phase Two plans
-      - JANUS phase
-      - JANUS phases
+      - $secret_system.upper phase
+      - $secret_system.upper phases
       - conflict plan
       - conflict plans
       - hidden plan
@@ -611,8 +611,8 @@ deliveries:
     must_convey:
     - - $executive leaves the executive office
       - $executive is leaving the executive office
-    - - Portable data case
-      - data case
+    - - Portable $evidence_backup.noun.lower
+      - $evidence_backup.noun.lower
   evacuation_route_open:
     must_convey:
     - - water rises
