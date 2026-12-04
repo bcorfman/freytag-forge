@@ -74,7 +74,7 @@ def _run_commands(monkeypatch, package: object, turns: int = 10) -> tuple[Runtim
         payload = json.loads(request.data)
         if "\nTARGETS:\n" in payload.get("user", ""):
             return _Response({"narration": '{"reference": {"status": "none"}}'})
-        observations.append(world_for(package, state.facts).parent("patrol_officer"))
+        observations.append(world_for(package, state.facts).parent("officer"))
         return _Response({"narration": '{"segments":[{"kind":"narration","text":"The house remains quiet."}]}'})
 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
@@ -123,7 +123,7 @@ def test_trailing_departure_request_sees_pre_event_world(tmp_path: Path, monkeyp
 def test_trailing_departure_commits_and_appends_text_once(tmp_path: Path, monkeypatch) -> None:
     package = _variant_package(tmp_path, "patrol_leaves_1a", "true")
     state, _observations, proposals = _run_commands(monkeypatch, package)
-    assert world_for(package, state.facts).parent("patrol_officer") == "patrol_staging"
+    assert world_for(package, state.facts).parent("officer") == "patrol_staging"
     texts = _texts(proposals[9])
     assert texts.count(LEAVING_TEXT) == 1
     assert texts[-1] == LEAVING_TEXT
@@ -152,7 +152,7 @@ def test_trailing_arrival_request_sees_pre_event_world(tmp_path: Path, monkeypat
     package = _variant_package(tmp_path, "patrol_enters_1a", "true")
     state, observations, proposals = _run_commands(monkeypatch, package, turns=7)
     assert observations[7] == "outside_house"
-    assert world_for(package, state.facts).parent("patrol_officer") == "kitchen"
+    assert world_for(package, state.facts).parent("officer") == "kitchen"
     assert _texts(proposals[5]).count(_arrival_text(package)) == 1
     assert _texts(proposals[6]).count(_entering_text(package)) == 1
 
@@ -168,7 +168,7 @@ def test_trailing_event_rolled_back_with_snapshot(tmp_path: Path, monkeypatch) -
     engine.turn(COMMANDS[9], clock_seconds=1)
     state.restore_snapshot(snapshot)
     assert "patrol_leaves_1a" not in state.fired_event_ids
-    assert world_for(package, state.facts).parent("patrol_officer") == "kitchen"
+    assert world_for(package, state.facts).parent("officer") == "kitchen"
     engine.turn(COMMANDS[9], clock_seconds=1)
     assert list(state.fired_event_ids).count("patrol_leaves_1a") == 1
 
@@ -179,7 +179,7 @@ def test_trailing_event_survives_snapshot_round_trip(tmp_path: Path, monkeypatch
     snapshot = state.snapshot()
     state.restore_snapshot(snapshot)
     assert "patrol_leaves_1a" in state.fired_event_ids
-    assert world_for(package, state.facts).parent("patrol_officer") == "patrol_staging"
+    assert world_for(package, state.facts).parent("officer") == "patrol_staging"
     engine = RuntimeEngine(
         state,
         CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state),

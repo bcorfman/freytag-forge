@@ -167,7 +167,7 @@ claims:
     - - $friend
     - - 4:07am
     - - Come to the house. Don't call.
-    - - $patrol_officer
+    - - $officer
       - officer
     - - printed list
     - - watching
