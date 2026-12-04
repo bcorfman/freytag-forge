@@ -86,3 +86,11 @@ The owner scored the 32 blind texts from 0 to 8 instead of good, passable or bad
 | ABC | 0 | 3 | 1 | 3 | 7 | yes |
 
 By the frozen rules, none of the changes beats the current prompt. C, ruled out on 2 contradicting lines against 1, has the highest total. Which version round 2 uses is the owner's decision. The owner raised this test's cap from 300 to 340 requests (the $0.35 limit is unchanged).
+
+## Round 2 freeze (2026-12-04)
+
+- **Version C, by the owner's choice.** This overrides the round 1 rules, which pick the current prompt.
+- Frozen: the 9 first requests in `step4-run/story-text/round2/payloads.jsonl`, sha256 `3e04dfbd71d24865a38dd52084f2d051b5dc14d105c03246731d5b03a6130669`; the driver is saved beside it as `run.py.txt`. The current-line form matches round 1's version C requests except for the list order of three things, which changed when the item labels were renamed. All three forms share today's order.
+- Both state-line forms keep `State: <now>.` and change only what follows. In them the reviewer's list of values holds only the other value. Every thing that shows possible values in these commands is one the command names.
+- Cap: what is left of the owner's 340 requests and $0.35 after round 1, so 96 requests and $0.133. Round 1's deadbolt lines averaged 2.2 requests, so all 60 lines may need about 110. Lines are sent in turn across the three forms, deadbolt and look first and the chair last, so a stop at the cap drops chair lines first. The chair is not part of the pass rule. Going past the cap needs the owner.
+- The first three lines are sent alone and read before the rest.
