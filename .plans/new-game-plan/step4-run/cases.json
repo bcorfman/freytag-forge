@@ -69,10 +69,10 @@
     },
     {
      "id": "S-1A-first-2",
-     "text": "Turn the deadbolt on the back door.",
+     "text": "Push the back door closed.",
      "kind": "action",
      "about": [
-      "back door deadbolt"
+      "back door"
      ],
      "relocates": []
     },
@@ -109,10 +109,10 @@
     },
     {
      "id": "S-1A-second-2",
-     "text": "Turn the deadbolt on the back door.",
+     "text": "Push the back door closed.",
      "kind": "action",
      "about": [
-      "back door deadbolt"
+      "back door"
      ],
      "relocates": []
     },
@@ -764,7 +764,7 @@
    },
    {
     "id": "M4-07",
-    "text": "Lock the deadbolt on the back door.",
+    "text": "Push the back door closed.",
     "group": "near_miss",
     "earns": "signs of what happened",
     "kind": "near_miss"

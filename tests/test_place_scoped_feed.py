@@ -52,7 +52,7 @@ REMOVED_1A_AMBIENT = sw(
 OLD_DRAWER_STATE = sw("- drawer. Place: in $friend.first's workstation. State: closed. It can be: open.")
 DRAWER_STATE = f"{OLD_DRAWER_STATE} State: flush. It can be: gapped."
 OLD_DEADBOLT_STATE = "- back door deadbolt. Place: on the back door."
-DEADBOLT_STATE = f"{OLD_DEADBOLT_STATE} State: locked. It can be: unlocked."
+BACK_DOOR_STATE = "- back door. Place: Michelle's kitchen. State: open. It can be: closed."
 
 
 def _updated_baseline_order(text: str) -> str:
@@ -191,10 +191,22 @@ def test_in_scene_prompts_are_byte_identical_to_baselines(
         expected["user"]
         .replace(REMOVED_1A_AMBIENT, "")
         .replace(OLD_DRAWER_STATE, DRAWER_STATE)
-        .replace(OLD_DEADBOLT_STATE, DEADBOLT_STATE, 1)
+        .replace("- back door. Place: Michelle's kitchen.", BACK_DOOR_STATE, 1)
     )
     expected_user = _updated_baseline_order(expected_user)
     assert prompt["user"] == expected_user
+
+
+def test_referred_back_door_prompt_shows_open_state_description_and_no_deadbolt_state(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    prompt = _turn_prompt(monkeypatch, _state_at("kitchen"), "Push the back door closed.", match_all_things=True)
+    lines = prompt["user"].split("\n\nTHINGS:\n", 1)[1].split("\n\n", 1)[0].splitlines()
+    back_door = next(line for line in lines if line.startswith("- back door."))
+    deadbolt = next(line for line in lines if line.startswith("- back door deadbolt."))
+    assert "State: open." in back_door
+    assert "no longer latches" in back_door
+    assert "State:" not in deadbolt
 
 
 @pytest.mark.parametrize(("label", "scene_id"), (("1b_entry_opening", "1B"),))

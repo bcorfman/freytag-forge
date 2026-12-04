@@ -60,7 +60,7 @@
   },
   "scene_id": "2B",
   "schema": 1,
-  "source_fingerprint": "54ab7889850e66383103db3c7b47cb9bd2c970a560b53bd99fffec52d6aef6f7",
+  "source_fingerprint": "a4e72edd2ecf93bac000e57daee113d7e2c3b759449c7fd057e79910a12996c3",
   "story_facts": [
     {
       "object": null,
@@ -403,10 +403,10 @@
         "value": "free"
       },
       {
-        "object": "locked",
+        "object": "open",
         "predicate": "wk_axis",
-        "subject": "back_door_deadbolt",
-        "value": "locked"
+        "subject": "back_door",
+        "value": "open"
       },
       {
         "object": "open",

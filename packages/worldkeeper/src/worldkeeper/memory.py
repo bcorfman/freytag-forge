@@ -35,7 +35,10 @@ class MemoryWorldMixin:
         return self._success(entity_id)
 
     def description(self: "World", entity_id) -> str | None:
-        return self._value("wk_description", entity_id)
+        if not self.exists(entity_id):
+            return None
+        authored = self.schema.entities.get(entity_id)
+        return self._value("wk_description", entity_id) or (authored.description if authored else None)
 
     def descriptions_at(self: "World", area_id) -> tuple[tuple[str, str], ...]:
         if not self.is_a(area_id, "area"):

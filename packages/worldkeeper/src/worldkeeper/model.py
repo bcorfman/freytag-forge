@@ -149,6 +149,7 @@ class _Entity:
     positions: tuple[str, ...] = ()
     view: tuple[dict[str, Any], ...] = ()
     contents_complete: bool = False
+    description: str | None = None
 
 
 def _slug(text):
@@ -336,6 +337,11 @@ class WorldSchema:
             contents_complete = entity_data.get("contents_complete", False)
             if not isinstance(contents_complete, bool):
                 raise SchemaError("contents_complete must be boolean")
+            description = entity_data.get("description")
+            if description is not None and (
+                not isinstance(description, str) or not description.strip() or not 1 <= len(description) <= 300
+            ):
+                raise SchemaError("description must be 1 to 300 non-blank characters")
             axes = []
             for axis_data in entity_data.get("axes", []):
                 poles = axis_data.get("poles", [])
@@ -385,6 +391,7 @@ class WorldSchema:
                 (),
                 tuple(view),
                 contents_complete,
+                description,
             )
         for entity in list(entities.values()):
             if entity.parent and (
