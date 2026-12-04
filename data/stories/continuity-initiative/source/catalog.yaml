@@ -158,13 +158,13 @@ characters:
     - imprisoned official
     - government prisoner
     narrator_bio: A senior government official whom $antagonist.first has publicly blamed for the catastrophe. He is exhausted and observant.
-  patrol_officer:
+  officer:
     name: Officer Reyes
     aliases:
     - federal patrol officer
     - patrol officer
     - the officer
-    - $patrol_officer.last
+    - $officer.last
     narrator_bio: A young, polite federal patrol officer who works from a printed list and does not like what the list asks of him.
   neighbor:
     name: Walt Pruitt

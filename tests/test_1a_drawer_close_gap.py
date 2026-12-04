@@ -192,7 +192,7 @@ def _run_scene_1a(monkeypatch: pytest.MonkeyPatch, *, turns: int, gap_found: boo
     observations: list[str] = []
 
     def open_request(_request, **_kwargs: object) -> _Response:
-        observations.append(world_for(PACKAGE, state.facts).parent("patrol_officer"))
+        observations.append(world_for(PACKAGE, state.facts).parent("officer"))
         return _Response({"narration": '{"segments":[{"kind":"narration","text":"The house remains quiet."}]}'})
 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)

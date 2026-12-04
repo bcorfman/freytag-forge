@@ -5,8 +5,8 @@
     "source/scenes/3C.yaml": {
       "replacements": [
         {
-          "old": "- claim_id: k_scene_3c_entry\n  says: Exposure and escape are both immediate under the collapsing operation.\n  entities:\n  - kristin\n  - facility_escape\n  reach: []\n  relevance:\n    entity_ids: []\n    priority: 0\n  audience:\n    kind: public\n    character_ids: []\n    player_visible: true",
-          "new": "- claim_id: k_scene_3c_entry\n  says: Exposure and escape are both immediate under the collapsing operation.\n  entities:\n  - kristin\n  - facility_escape\n  reach: []\n  relevance:\n    entity_ids: []\n    priority: 0\n  audience:\n    kind: world_only\n    character_ids: []\n    player_visible: false"
+          "old": "- claim_id: k_scene_3c_entry\n  says: Exposure and escape are both immediate under the collapsing operation.\n  entities:\n  - player\n  - facility_escape\n  reach: []\n  relevance:\n    entity_ids: []\n    priority: 0\n  audience:\n    kind: public\n    character_ids: []\n    player_visible: true",
+          "new": "- claim_id: k_scene_3c_entry\n  says: Exposure and escape are both immediate under the collapsing operation.\n  entities:\n  - player\n  - facility_escape\n  reach: []\n  relevance:\n    entity_ids: []\n    priority: 0\n  audience:\n    kind: world_only\n    character_ids: []\n    player_visible: false"
         }
       ]
     }

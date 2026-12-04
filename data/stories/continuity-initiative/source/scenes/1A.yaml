@@ -14,7 +14,7 @@ companions: []
 participants:
 - player
 - friend
-- patrol_officer
+- officer
 - neighbor
 items:
 - memory_card
@@ -82,7 +82,7 @@ outline:
   - Continuity Initiative files
   - population stabilization centers
   - $friend’s research notes
-  prose: "$friend's phone uses a passcode. $player knows it because $friend is her best friend. $player's own phone unlocks when it recognizes her face. It has no passcode. $player's laptop needs no password.\n\nOn $friend's phone, $player finds the 4:07am text and then her own unanswered calls. If $patrol_officer is in the kitchen, his watching makes her uneasy.\n\n$player searches beneath the drawer and finds $friend's memory card taped there. She takes the card out to her truck and opens it on her laptop.\n\nThe card contains fragments of $friend’s research into a federal emergency program called the **Continuity Initiative**. $friend titled the folders after their old dorm, so only $player would read them as a message.\n\nThe files show that private contractors constructed dozens of enormous “population stabilization centers” before the disappearances. Officially, the centers were designed as shelters for natural disasters and biological attacks.\n\n$friend’s notes contain one alarming sentence:\n\n> They are not preparing to protect people. They are preparing to choose who remains."
+  prose: "$friend's phone uses a passcode. $player knows it because $friend is her best friend. $player's own phone unlocks when it recognizes her face. It has no passcode. $player's laptop needs no password.\n\nOn $friend's phone, $player finds the 4:07am text and then her own unanswered calls. If $officer is in the kitchen, his watching makes her uneasy.\n\n$player searches beneath the drawer and finds $friend's memory card taped there. She takes the card out to her truck and opens it on her laptop.\n\nThe card contains fragments of $friend’s research into a federal emergency program called the **Continuity Initiative**. $friend titled the folders after their old dorm, so only $player would read them as a message.\n\nThe files show that private contractors constructed dozens of enormous “population stabilization centers” before the disappearances. Officially, the centers were designed as shelters for natural disasters and biological attacks.\n\n$friend’s notes contain one alarming sentence:\n\n> They are not preparing to protect people. They are preparing to choose who remains."
 - id: 1A.3
   anchor: scene-1a3--the-interrupted-message
   title: The Interrupted Message
@@ -99,13 +99,13 @@ outline:
   anchor: scene-1a4--the-first-threat
   title: The First Threat
   details:
-  - federal emergency patrol led by $patrol_officer
+  - federal emergency patrol led by $officer
   - $friend’s office search
   - $friend's memory card
   - $neighbor.first $neighbor.last at the fence
   - marked front gate
   - reflective tape
-  prose: "$neighbor.first $neighbor.last, a retired bus driver in his seventies, stands at the fence between the yards. His wife is one of the missing. He saw county vans near 3:40 with no markings $player can read, and two men with a clipboard checking the addresses on the street. They skipped the house next door. He is not sure what he saw, and he says so. He will not repeat it to the patrol.\n\nAn emergency patrol arrives at $friend's home unusually quickly. $patrol_officer, young and polite, works from a printed list. He conducts a quick welfare check and a targeted look at $friend's work area, asking specifically about her research and findings. He studies the lake photograph on the refrigerator a beat too long. He does not open the drawer. If $player has not taken the card, or takes it out of his sight, he finds nothing. If she takes it while he is watching, he challenges her, and the patrol's suspicion follows her out of the house.\n\nAfter the patrol leaves, $player notices that one officer has quietly marked the front gate with a strip of reflective tape.\n\nShe understands that the authorities intend to return."
+  prose: "$neighbor.first $neighbor.last, a retired bus driver in his seventies, stands at the fence between the yards. His wife is one of the missing. He saw county vans near 3:40 with no markings $player can read, and two men with a clipboard checking the addresses on the street. They skipped the house next door. He is not sure what he saw, and he says so. He will not repeat it to the patrol.\n\nAn emergency patrol arrives at $friend's home unusually quickly. $officer, young and polite, works from a printed list. He conducts a quick welfare check and a targeted look at $friend's work area, asking specifically about her research and findings. He studies the lake photograph on the refrigerator a beat too long. He does not open the drawer. If $player has not taken the card, or takes it out of his sight, he finds nothing. If she takes it while he is watching, he challenges her, and the patrol's suspicion follows her out of the house.\n\nAfter the patrol leaves, $player notices that one officer has quietly marked the front gate with a strip of reflective tape.\n\nShe understands that the authorities intend to return."
 facts:
   friend_abduction_suspicion:
     purpose: $player has enough signs of forced entry and missing work materials to reasonably suspect $friend might have been abducted.
@@ -164,19 +164,19 @@ facts:
   patrol_on_scene:
     purpose: A federal emergency patrol has arrived at $friend's house.
     on_assert:
-    - move: patrol_officer
+    - move: officer
       parent: outside_house
       text: by the front door
   patrol_in_house:
     purpose: A patrol officer is inside $friend's house.
     on_assert:
-    - move: patrol_officer
+    - move: officer
       parent: kitchen
       text: at $friend's workstation
   patrol_departed:
     purpose: The federal emergency patrol has left $friend's house.
     on_assert:
-    - move: patrol_officer
+    - move: officer
       parent: patrol_staging
   card_challenged:
     purpose: A patrol officer saw $player take $friend's memory card and challenged her.
@@ -296,7 +296,7 @@ beats:
   sets:
     drawer_gap_pointed_out: true
   say:
-  - text: $patrol_officer.last tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for $player's fingers. $patrol_officer.last never looks down. Only $player sees it.
+  - text: $officer.last tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for $player's fingers. $officer.last never looks down. Only $player sees it.
     verbatim: true
   when:
     patrol_in_house: true
@@ -650,9 +650,9 @@ reveals:
   - 1A.2
   notes:
     available_when: '- No additional condition beyond being in scene 1A.'
-    participants: "- $player.first $player.last\n- $friend's phone\n- $patrol_officer, if the patrol is in the house"
+    participants: "- $player.first $player.last\n- $friend's phone\n- $officer, if the patrol is in the house"
     dramatic_purpose: "- Let $friend's phone preserve a private warning and $player's unanswered attempts to reach her, while an officer's watching makes the discovery uneasy."
-    possible_realizations: "- $player enters $friend's passcode and reads the 4:07am text while the patrol is not in the house.\n- $player enters $friend's passcode and reads the 4:07am text while $patrol_officer watches from the kitchen.\n- $player scrolls below the text and sees her own unanswered calls to $friend."
+    possible_realizations: "- $player enters $friend's passcode and reads the 4:07am text while the patrol is not in the house.\n- $player enters $friend's passcode and reads the 4:07am text while $officer watches from the kitchen.\n- $player scrolls below the text and sees her own unanswered calls to $friend."
     effects: "- Sets `friend_text_read` when $player reads the text.\n- Sets `player_calls_read` when $player sees her unanswered calls.\n- Preserves the existing abduction suspicion without revealing what happened to $friend."
     completion: '- $player has seen her own unanswered calls to $friend on the phone.'
     abort: '- $player leaves scene 1A.'
@@ -689,7 +689,7 @@ reveals:
       earn_when: reads $friend's text on her phone
     r2:
       realization_id: SL-1A-J-R2
-      intent: $player enters $friend's passcode and reads the 4:07am text while $patrol_officer watches from the kitchen.
+      intent: $player enters $friend's passcode and reads the 4:07am text while $officer watches from the kitchen.
       commits:
         friend_text_read: true
         officer_watched_text: true
@@ -715,7 +715,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: true
-      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"Come to the house. Don't call.\" $patrol_officer lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. $player turns the screen toward herself, uneasy."
+      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"Come to the house. Don't call.\" $officer lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. $player turns the screen toward herself, uneasy."
       earn_when: reads $friend's text on her phone while the patrol is present
     r3:
       realization_id: SL-1A-J-R3
@@ -1111,7 +1111,7 @@ reveals:
       when:
         friend_warning_known: true
         patrol_in_house: true
-      text: The officers ask about $friend's research and what she found. $patrol_officer studies the lake photograph on the refrigerator a moment too long before he asks about her research. This is not a normal welfare check.
+      text: The officers ask about $friend's research and what she found. $officer studies the lake photograph on the refrigerator a moment too long before he asks about her research. This is not a normal welfare check.
       earn_when: watches or listens while the officers ask about $friend's research
     r2:
       realization_id: SL-1A-C-R2
@@ -1299,5 +1299,5 @@ order:
   - SL-1A-C
   - SL-1A-K
 wants:
-  patrol_officer: To finish the check on the printed list, including its questions about research, and leave without trouble.
+  officer: To finish the check on the printed list, including its questions about research, and leave without trouble.
   neighbor: To learn what happened to his wife, and to keep the patrol from knowing that he talked.

@@ -15,14 +15,14 @@ OFFICER_LINE = f"- Officer Reyes is {OFFICER_BIO[0].lower()}{OFFICER_BIO[1:]}"
 
 
 def test_package_character_uses_the_officer_narrator_bio() -> None:
-    character = next(item for item in PACKAGE.characters if item.id == "patrol_officer")
-    officer = next(item for item in PACKAGE.world.npcs if item.id == "patrol_officer")
+    character = next(item for item in PACKAGE.characters if item.id == "officer")
+    officer = next(item for item in PACKAGE.world.npcs if item.id == "officer")
 
     assert character.bio == officer.narrator_bio
 
 
 def test_officer_narrator_bio_is_exact_and_does_not_hide_a_purpose() -> None:
-    officer = next(item for item in PACKAGE.world.npcs if item.id == "patrol_officer")
+    officer = next(item for item in PACKAGE.world.npcs if item.id == "officer")
 
     assert officer.narrator_bio == OFFICER_BIO
     assert "covert" not in officer.narrator_bio
@@ -30,7 +30,7 @@ def test_officer_narrator_bio_is_exact_and_does_not_hide_a_purpose() -> None:
 
 
 def test_officer_is_a_participant_only_in_1a() -> None:
-    scenes = [scene.metadata.scene_id for scene in PACKAGE.scenes if "patrol_officer" in scene.metadata.participant_ids]
+    scenes = [scene.metadata.scene_id for scene in PACKAGE.scenes if "officer" in scene.metadata.participant_ids]
 
     assert scenes == ["1A"]
 

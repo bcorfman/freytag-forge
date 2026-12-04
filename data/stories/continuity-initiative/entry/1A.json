@@ -20,7 +20,7 @@
   },
   "scene_id": "1A",
   "schema": 1,
-  "source_fingerprint": "c74af647a9526349740cc1bdf73e3598996e510592322e70b4e3229f1e6b84b6",
+  "source_fingerprint": "6783a19e4fd8d1a386f7c06e43eef3b6cd354361625ee929fc3a25ec9b6abd05",
   "story_facts": [
     {
       "object": null,
@@ -83,7 +83,7 @@
       {
         "object": "captive",
         "predicate": "wk_axis",
-        "subject": "patrol_officer",
+        "subject": "officer",
         "value": "free"
       },
       {

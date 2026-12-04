@@ -42,7 +42,7 @@ def test_scene_1a_clock_delivers_trailing_patrol_timeline(monkeypatch) -> None:
         payload = json.loads(request.data)
         if "\nTARGETS:\n" in payload.get("user", ""):
             return _Response({"narration": '{"reference": {"status": "none"}}'})
-        parents_at_narrator_request.append(world_for(PACKAGE, state.facts).parent("patrol_officer"))
+        parents_at_narrator_request.append(world_for(PACKAGE, state.facts).parent("officer"))
         return _Response({"narration": '{"segments":[{"kind":"narration","text":"The house remains quiet."}]}'})
 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)

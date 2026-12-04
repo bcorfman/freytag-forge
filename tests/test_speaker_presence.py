@@ -60,7 +60,7 @@ def test_inherited_skip_is_not_transitive() -> None:
 
 
 EXPECTED_PRESENCE = {
-    "1A": {"player": True, "friend": False, "patrol_officer": False, "neighbor": False},
+    "1A": {"player": True, "friend": False, "officer": False, "neighbor": False},
     "1B": {"player": True, "theorist": True, "friend": False},
     "1C": {"player": True, "theorist": True, "friend": False},
     "2A": {"player": True, "theorist": True, "shift_supervisor": True},
@@ -113,15 +113,15 @@ def _patrol_in_house_state() -> RuntimeState:
     return state
 
 
-def test_1a_placed_patrol_officer_is_present_in_speaker_context(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_1a_placed_officer_is_present_in_speaker_context(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CLOUDFLARE_WORKER_URL", "https://w.example")
     monkeypatch.delenv("CLOUDFLARE_WORKER_TOKEN", raising=False)
     state = _patrol_in_house_state()
     provider = build_capture_provider(state)
 
-    assert world_for(PACKAGE, state.facts).parent("patrol_officer") == "kitchen"
-    assert provider._is_present("patrol_officer") is True
-    assert "patrol_officer" in provider._speaker_contexts("Search the kitchen for signs of a struggle.")
+    assert world_for(PACKAGE, state.facts).parent("officer") == "kitchen"
+    assert provider._is_present("officer") is True
+    assert "officer" in provider._speaker_contexts("Search the kitchen for signs of a struggle.")
 
 
 def test_1a_officer_placed_elsewhere_is_not_present(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -130,11 +130,11 @@ def test_1a_officer_placed_elsewhere_is_not_present(monkeypatch: pytest.MonkeyPa
     state = _patrol_in_house_state()
     world = world_for(PACKAGE, state.facts)
     assert world.area("player") == "kitchen"
-    assert world.move("patrol_officer", "outside_house").ok
+    assert world.move("officer", "outside_house").ok
     provider = build_capture_provider(state)
 
-    assert world_for(PACKAGE, state.facts).together("player", "patrol_officer") is False
-    assert provider._is_present("patrol_officer") is False
+    assert world_for(PACKAGE, state.facts).together("player", "officer") is False
+    assert provider._is_present("officer") is False
 
 
 def test_1a_unplaced_michelle_is_absent(monkeypatch: pytest.MonkeyPatch) -> None:
