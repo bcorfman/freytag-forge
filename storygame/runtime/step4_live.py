@@ -9,10 +9,12 @@ import math
 import os
 import re
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from pathlib import Path
 from typing import Any
 
+from storygame.runtime.draft_names import bind_name
+from storygame.runtime.state import RuntimeState
 from storygame.runtime.step4_jev import JEV_MODEL
 from storygame.runtime.step4_jev import jev_transport as make_jev_transport
 from storygame.runtime.step4_proofs import (
@@ -34,11 +36,27 @@ from storygame.runtime.step4_runner import (
     live_transport,
 )
 from storygame.runtime.step4_scoring import score_gate_line
+from storygame.runtime.world_model import world_for
 
 TOTAL_REQUESTS = 1400
 TOTAL_USD = 1.60
 GATE_S_REQUEST_LIMIT = 144
 GATE_S_REQUESTS_PER_LINE = 1.5
+
+
+def recognised_names(state: RuntimeState, names: Collection[str]) -> frozenset[str]:
+    """Return supplied names that bind to the protagonist's current scene."""
+    world = world_for(state.package, state.facts)
+    protagonist_id = state.package.world.protagonist_id
+    visible_ids = {world.area(protagonist_id)} | {entry.entity_id for entry in world.scene_view(protagonist_id)}
+    return frozenset(
+        name
+        for name in names
+        if isinstance(name, str)
+        and name.strip()
+        and (binding := bind_name(state, name)).status == "bound"
+        and binding.entity_id in visible_ids
+    )
 
 
 class RefusedToStart(RuntimeError):
@@ -406,9 +424,25 @@ def run_proof(
                     "transport_s": sum(float(row.get("elapsed_s", 0.0)) for row in line_rows),
                     "stop": measurement.records[-1].stop if measurement.records else None,
                     "records": [_record_json(item) for item in measurement.records],
-                    "scores": score_gate_line(command, measurement.records, measurement.request["payload"])
-                    if proof == "gate_s"
-                    else None,
+                    "scores": (
+                        score_gate_line(
+                            command,
+                            measurement.records,
+                            measurement.request["payload"],
+                            recognised=recognised_names(
+                                command_state,
+                                (
+                                    measurement.records[-1].parsed_reply.get("attempt", {}).get("about", ())
+                                    if measurement.records
+                                    and isinstance(measurement.records[-1].parsed_reply, dict)
+                                    and isinstance(measurement.records[-1].parsed_reply.get("attempt"), dict)
+                                    else ()
+                                ),
+                            ),
+                        )
+                        if proof == "gate_s"
+                        else None
+                    ),
                 }
                 with line_path.open("a", encoding="utf-8") as handle:
                     handle.write(json.dumps(record, ensure_ascii=False, default=repr) + "\n")

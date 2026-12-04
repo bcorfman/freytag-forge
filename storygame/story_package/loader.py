@@ -1663,7 +1663,11 @@ def _load_legacy_story_package_uncached(root: Path) -> StoryPackage:
             for entity in (*world.locations, *world.npcs, *world.groups, *world.items)
             for form in (entity.name, *entity.aliases)
         }
-        for entity, kind in (*((group, "group") for group in world.groups), *((item, "item") for item in world.items)):
+        for entity, kind in (
+            *((location, "place") for location in world.locations),
+            *((group, "group") for group in world.groups),
+            *((item, "item") for item in world.items),
+        ):
             for scoped_alias in entity.scoped_aliases:
                 if not scoped_alias.strip():
                     raise StoryPackageError(f"{kind} '{entity.id}' scoped alias must be a non-blank string")

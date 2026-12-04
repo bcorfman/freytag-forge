@@ -51,6 +51,8 @@ Each needs an approved paid run.
 
 Step 5's journeys include a deliberate detour, so settle these first.
 
+- **Fix how the written handoff reads.** It replaces the model's reply and reads badly as three separate sentences (owner, 2026-12-04; seen in all six lighthouse lines: "Ada finds the brass key and keeps it safe. Ada carries the lantern into the lamp room. Ada reaches the lamp room."). It is today's handoff rule, and the main story has such passages too.
+
 - **Bring back a past player choice**, such as harm the player chose to continue with, as the remembered detail ([fun.md §6](outcome-prototype/fun.md#6-remembering-made-visible)). Deferred by the owner 2026-12-02: it needs a history log that does not exist.
 
 ### Before players move over
@@ -71,12 +73,9 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: waiting for the owner on two questions.** The scene test (gate S) stopped at continuity 1B, first visit: 4 of 6 lines name a thing in view, 5 needed ([result](new-game-plan/step4-prereg.md#gate-s-from-the-start-after-the-fixed-thing-change-2026-12-04-stopped-at-continuity-1b), [every reply and story text](new-game-plan/step4-run/gate-s-door/replies.md)). Lighthouse 1A and both continuity 1A visits passed. Cause: the place is "Los Angeles park" and the game does not recognise "park".
+**2026-12-04, now: park fix built; resuming the scene test (gate S) from continuity 1C.** The owner approved the fix and a free rescore; all four scenes run so far pass ([record](new-game-plan/step4-prereg.md#park-fix-and-free-rescore-owner-i-approve-question-1-2026-12-04)).
 
-1. **Build the park fix and resume?** (a) "park" becomes another name for the park; (b) a name inside a longer name ("park bench") no longer counts as naming the park; (c) the scorer counts any recognised thing in view or the current place. (c) changes a pass rule after seeing the result. Tried free on a throwaway copy: (a) and (b) leave all four frozen first-request files unchanged; with (c) the park scene rescores 6 of 6 and no other saved line changes. Keep the old lines under a `-before-` name.
-2. **Look later at the written handoff replacing the model's words?** All 6 lighthouse lines showed only the written passage. It is today's handoff rule, and the main story has such passages too.
-
-**Then:** gate S from continuity 1C (72 lines, about 72 to 108 requests, $0.07 to $0.10); M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
+**Then:** the rest of gate S (72 lines, about 72 to 108 requests, $0.07 to $0.10); M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
 **Spent:** Step 4 871 requests, $0.818 of 1,400 / $1.60.
 
