@@ -3,7 +3,7 @@ scene: 3B
 location: broadcast_relay
 objective: Reach the broadcast controls
 freytag_phase: climax
-situation: $secret_system.upper is tracking $player's moves.
+situation: $secret_system is tracking $player's moves.
 pressure: Reach the broadcast controls
 turns:
   min: 9
@@ -26,17 +26,17 @@ items:
 - emergency_surface_gates
 setting: []
 prop_pool: []
-entry: "Alarms layer over alarms as the facility fights to predict its attackers. Water-pressure warnings flash on the inspection console while doors open and close in empty service corridors that $secret_system.upper watches move by move.\n\n"
+entry: "Alarms layer over alarms as the facility fights to predict its attackers. Water-pressure warnings flash on the inspection console while doors open and close in empty service corridors that $secret_system watches move by move.\n\n"
 entry_additions:
 - when:
   - theorist_name_erased
-  text: $theorist deleted his name from the $author_record.noun.lower in the archive. Now only his own word can show what he built, and he knows it.
+  text: $theorist deleted his name from the $author_record.noun in the archive. Now only his own word can show what he built, and he knows it.
 - when:
   - evidence_not_transmitted
   text: The evidence was never sent. It is still with $player, and the broadcast is the first chance to get it out.
 entry_claims:
 - claim_id: k_scene_3b_entry
-  says: $secret_system.upper is tracking $player's group through the security corridors.
+  says: $secret_system is tracking $player's group through the security corridors.
   entities:
   - player
   - security_corridors
@@ -56,12 +56,12 @@ outline:
   anchor: scene-3b1--the-facility-fights-back
   title: The Facility Fights Back
   details:
-  - $secret_system.upper movement predictions
+  - $secret_system movement predictions
   - security corridors
   - cameras
   - doors
   - limited inspection console
-  prose: "$secret_system.upper begins predicting the resistance group’s movements by analyzing doors opened, cameras disabled, and power systems disrupted.\n\n$player realizes the only way to defeat the system is to feed it a convincing lie. Using the inspection console she accessed under the false cover, she creates false water-pressure and ventilation alarms in empty outer service corridors, then cycles unused doors and lights to support the deception. She does not damage the detention levels or the escape path.\n\nThese actions overload $secret_system.upper with conflicting emergencies and force human operators to take control. $executive’s executive office waits beyond the security corridors."
+  prose: "$secret_system begins predicting the resistance group’s movements by analyzing doors opened, cameras disabled, and power systems disrupted.\n\n$player realizes the only way to defeat the system is to feed it a convincing lie. Using the inspection console she accessed under the false cover, she creates false water-pressure and ventilation alarms in empty outer service corridors, then cycles unused doors and lights to support the deception. She does not damage the detention levels or the escape path.\n\nThese actions overload $secret_system with conflicting emergencies and force human operators to take control. $executive’s executive office waits beyond the security corridors."
 - id: 3B.2
   anchor: scene-3b2--executives-office
   title: $executive’s Office
@@ -91,28 +91,28 @@ outline:
   - communications relay
   - relay chamber
   - security lockdown
-  - $secret_system.upper confession
+  - $secret_system confession
   - manual bypass
-  prose: "The broadcast system cannot operate while $antagonist.first controls the external communications relay. $theorist reaches the relay chamber and manually disconnects it from $secret_system.upper.\n\nDoing so leaves him isolated in a relay chamber that security can lock down and flood once $antagonist.first understands what he has done.\n\nBefore completing the override, $theorist transmits a confession describing his role in creating $secret_system.upper. His statement authenticates $friend’s evidence and prevents $antagonist.first from dismissing it as fabricated.\n\n$player's choice in 2B shapes this moment. If she refused to let him erase his name, the $author_record.noun.lower already proves his role, and his confession confirms it; he tells her she was right not to let him hide. If she let him erase it, his confession is the only proof of his role, and he tells her he is giving back what she let him take.\n\n$theorist remains behind to keep the relay open while $player and $friend begin the broadcast. $theorist waits beside the broadcast controls."
+  prose: "The broadcast system cannot operate while $antagonist.first controls the external communications relay. $theorist reaches the relay chamber and manually disconnects it from $secret_system.\n\nDoing so leaves him isolated in a relay chamber that security can lock down and flood once $antagonist.first understands what he has done.\n\nBefore completing the override, $theorist transmits a confession describing his role in creating $secret_system. His statement authenticates $friend’s evidence and prevents $antagonist.first from dismissing it as fabricated.\n\n$player's choice in 2B shapes this moment. If she refused to let him erase his name, the $author_record.noun already proves his role, and his confession confirms it; he tells her she was right not to let him hide. If she let him erase it, his confession is the only proof of his role, and he tells her he is giving back what she let him take.\n\n$theorist remains behind to keep the relay open while $player and $friend begin the broadcast. $theorist waits beside the broadcast controls."
 facts:
   relay_open:
-    purpose: $theorist has manually disconnected the external communications relay from $secret_system.upper so the emergency broadcast can proceed.
+    purpose: $theorist has manually disconnected the external communications relay from $secret_system so the emergency broadcast can proceed.
     on_assert:
     - move: theorist
       parent: broadcast_relay
     delivery:
       source_kind: observation
       source_entity: theorist
-      fallback_text: $theorist reaches the external communications relay and disconnects it from $secret_system.upper. $theorist holds the relay open so the broadcast connection can carry $friend's evidence.
+      fallback_text: $theorist reaches the external communications relay and disconnects it from $secret_system. $theorist holds the relay open so the broadcast connection can carry $friend's evidence.
       cue_text: The relay chamber lies beyond the broadcast controls. Its access panel shows fresh tool marks.
   broadcast_started:
     purpose: $player and $friend have begun transmitting evidence of the detention network through the opened emergency broadcast system.
   human_security_control:
-    purpose: $secret_system.upper can no longer reliably predict the group’s route and human operators have taken direct control.
+    purpose: $secret_system can no longer reliably predict the group’s route and human operators have taken direct control.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: $player overloads $secret_system.upper with conflicting emergencies until human operators take control. Human security control replaces the system's predictions in the corridors.
+      fallback_text: $player overloads $secret_system with conflicting emergencies until human operators take control. Human security control replaces the system's predictions in the corridors.
       cue_text: The cameras track $player move by move. The inspection console can send false water-pressure alarms into empty service corridors.
   executive_office_reached:
     purpose: $player and $friend have reached $executive’s office.
@@ -131,11 +131,11 @@ facts:
       fallback_text: $antagonist.first locks down $executive's office and abandons $executive while he transfers control of the national network. $executive finally understands that she was expendable to him.
       cue_text: The executive screen still carries a remote channel marked $antagonist.first. Security doors are sealing around the room.
   theorist_confession_available:
-    purpose: $theorist’s confession authenticating his $secret_system.upper role is available for the broadcast.
+    purpose: $theorist’s confession authenticating his $secret_system role is available for the broadcast.
     delivery:
       source_kind: message
       source_entity: theorist
-      fallback_text: $theorist transmits a confession before security can lock down the relay chamber. He admits his role in creating $secret_system.upper, and the statement helps authenticate $friend's evidence.
+      fallback_text: $theorist transmits a confession before security can lock down the relay chamber. He admits his role in creating $secret_system, and the statement helps authenticate $friend's evidence.
       cue_text: A voice channel marked $theorist is queued beside the broadcast controls.
   evidence_gap_marked_site_list:
     purpose: $player missed copying $executive's marked site list when time ran out.
@@ -187,7 +187,7 @@ beats:
 reveals:
 - id: sl_3b_a
   storylet_id: SL-3B-A
-  title: Give $secret_system.upper Too Many Emergencies
+  title: Give $secret_system Too Many Emergencies
   guidance:
     pressure_role: When predictive security blocks obvious routes, reward $player for feeding it harmless but convincing utility alarms; failed attempts can worsen local pressure without prescribing a single puzzle answer.
     window:
@@ -200,23 +200,23 @@ reveals:
   from_outline:
   - 3B.1
   notes:
-    available_when: "- $secret_system.upper is predicting resistance movement.\n- $player can affect facility infrastructure.\n- The group is trying to reach $executive’s office/broadcast controls."
-    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $theorist.first $theorist.last\n- $secret_system.upper as system\n- Facility doors, cameras, diagnostic readings, and empty service corridors"
+    available_when: "- $secret_system is predicting resistance movement.\n- $player can affect facility infrastructure.\n- The group is trying to reach $executive’s office/broadcast controls."
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $theorist.first $theorist.last\n- $secret_system as system\n- Facility doors, cameras, diagnostic readings, and empty service corridors"
     dramatic_purpose: "- Make $player’s Army operations mindset the counter to predictive security.\n- Encourage creative free-form disruption rather than one prescribed puzzle solution."
-    possible_realizations: "- $player creates false water-pressure and ventilation alarms from the inspection console.\n- Harmless door and light cycles make the group’s true route less legible.\n- The group intentionally chooses tactically irrational movement.\n- A failed disruption can still raise pressure while teaching what $secret_system.upper is using."
-    effects: "- May force `human_security_control` when enough conflicting emergencies overload $secret_system.upper.\n- May increase local infrastructure pressure as a cost."
-    completion: '- $secret_system.upper can no longer reliably predict the group’s route and human operators take over.'
-    abort: '- $secret_system.upper is already disconnected or the group has reached $executive’s office.'
+    possible_realizations: "- $player creates false water-pressure and ventilation alarms from the inspection console.\n- Harmless door and light cycles make the group’s true route less legible.\n- The group intentionally chooses tactically irrational movement.\n- A failed disruption can still raise pressure while teaching what $secret_system is using."
+    effects: "- May force `human_security_control` when enough conflicting emergencies overload $secret_system.\n- May increase local infrastructure pressure as a cost."
+    completion: '- $secret_system can no longer reliably predict the group’s route and human operators take over.'
+    abort: '- $secret_system is already disconnected or the group has reached $executive’s office.'
     protected_boundary: '- The disruption does not itself disconnect the external relay; that remains $theorist’s later task.'
   variants:
     r1:
       realization_id: SL-3B-A-R1
-      intent: Feed $secret_system.upper false water-pressure and ventilation readings in empty service corridors until humans must take control.
+      intent: Feed $secret_system false water-pressure and ventilation readings in empty service corridors until humans must take control.
       commits:
         human_security_control: true
       helps_exit: []
       claim_id: k_sl_3b_a_r1
-      says: $player feeds $secret_system.upper false water-pressure and ventilation alarms in empty service corridors until human operators must take control.
+      says: $player feeds $secret_system false water-pressure and ventilation alarms in empty service corridors until human operators must take control.
       entities: []
       reach: []
       relevance:
@@ -228,8 +228,8 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player feeds $secret_system.upper false alarms. Human operators take control. $executive's executive office waits beyond the security corridors.
-      earn_when: feeds $secret_system.upper false alarms, uses the inspection console, or traces, follows, or inspects water-pressure warnings
+      text: $player feeds $secret_system false alarms. Human operators take control. $executive's executive office waits beyond the security corridors.
+      earn_when: feeds $secret_system false alarms, uses the inspection console, or traces, follows, or inspects water-pressure warnings
     r2:
       realization_id: SL-3B-A-R2
       intent: Pair deliberately irrational movement with harmless door and light cycles to reach the same human-control threshold.
@@ -237,7 +237,7 @@ reveals:
         human_security_control: true
       helps_exit: []
       claim_id: k_sl_3b_a_r2
-      says: By making the facility’s emergencies impossible to predict, $player forces security to abandon $secret_system.upper’s guidance.
+      says: By making the facility’s emergencies impossible to predict, $player forces security to abandon $secret_system’s guidance.
       entities: []
       reach: []
       relevance:
@@ -249,8 +249,8 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player makes the emergencies impossible to predict. Security leaves $secret_system.upper's guidance. $executive's executive office waits beyond the security corridors.
-      earn_when: makes $secret_system.upper guidance useless
+      text: $player makes the emergencies impossible to predict. Security leaves $secret_system's guidance. $executive's executive office waits beyond the security corridors.
+      earn_when: makes $secret_system guidance useless
 - id: sl_3b_e
   storylet_id: SL-3B-E
   title: Reach $executive’s Office
@@ -267,7 +267,7 @@ reveals:
   from_outline:
   - 3B.2
   notes:
-    available_when: '- $secret_system.upper has been overloaded enough that human security has taken direct control.'
+    available_when: '- $secret_system has been overloaded enough that human security has taken direct control.'
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $theorist.first $theorist.last"
     dramatic_purpose: '- Bring $player and $friend into $executive’s office while $theorist holds off security forces.'
     possible_realizations: '- $player and $friend enter $executive’s office while $theorist holds off security forces.'
@@ -316,7 +316,7 @@ reveals:
   from_outline:
   - 3B.2
   notes:
-    available_when: "- $secret_system.upper has been overloaded enough that human security has taken direct control.\n- $player and $friend have reached $executive’s office.\n- $executive is present and has not yet escaped.\n- $antagonist.first has not fully destroyed the local situation."
+    available_when: "- $secret_system has been overloaded enough that human security has taken direct control.\n- $player and $friend have reached $executive’s office.\n- $executive is present and has not yet escaped.\n- $antagonist.first has not fully destroyed the local situation."
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $executive.first $executive.last\n- $antagonist through remote communication\n- Detention-site location information available to $executive"
     dramatic_purpose: "- Put $executive’s self-preservation against $friend’s evidence of her direct responsibility.\n- Let the player evaluate $executive’s bargain before $antagonist.first collapses her position."
     possible_realizations: "- $executive claims surrender is the only way to save the failing facility.\n- $friend confronts her with approvals for experiments.\n- $executive offers all detention-site locations."
@@ -393,7 +393,7 @@ reveals:
   from_outline:
   - 3B.3
   notes:
-    available_when: "- Human security control has replaced $secret_system.upper’s predictions.\n- The group has secured the detention-site locations.\n- $executive remains in the office under pressure."
+    available_when: "- Human security control has replaced $secret_system’s predictions.\n- The group has secured the detention-site locations.\n- $executive remains in the office under pressure."
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $executive.first $executive.last\n- $antagonist through remote communication\n- The office security system and outer access-level water controls"
     dramatic_purpose: "- Give $executive’s exposure room to land before $antagonist.first demonstrates that she is expendable.\n- Turn $antagonist.first’s strategic retreat into a real, contained physical danger rather than an arbitrary disaster."
     possible_realizations: "- $antagonist.first locks down the office and abandons $executive while transferring national control.\n- He turns the harmless diagnostic false alarm into a real deluge in the outer access level.\n- Rising water cuts off routes and makes the already-earned drainage and surface-gate resources urgent."
@@ -470,7 +470,7 @@ reveals:
   from_outline:
   - 3B.4
   notes:
-    available_when: "- $secret_system.upper predictive control has been defeated.\n- $antagonist.first has stripped $executive of control and the protagonists have secured exact detention-site locations.\n- The broadcast is ready except for $antagonist.first’s control of the external communications relay.\n- $theorist is still capable of reaching/operating the relay chamber."
+    available_when: "- $secret_system predictive control has been defeated.\n- $antagonist.first has stripped $executive of control and the protagonists have secured exact detention-site locations.\n- The broadcast is ready except for $antagonist.first’s control of the external communications relay.\n- $theorist is still capable of reaching/operating the relay chamber."
     participants: "- $theorist.first $theorist.last\n- $player.first $player.last and Dr. $friend.first $friend.last through communication where justified\n- External communications relay\n- $theorist’s confession recording/transmission"
     dramatic_purpose: "- Resolve $theorist’s guilt arc through an action that is both operationally necessary and personally accountable.\n- Create the final condition for the national transmission without scripting $player’s emotional response."
     possible_realizations: "- $theorist chooses the relay because his old access makes him the viable operator.\n- He transmits a confession that authenticates $friend’s evidence.\n- Security lockdown and rising water make continued relay control costly.\n- $player or $friend may argue against him, but the authored situation keeps the relay problem concrete."
@@ -481,14 +481,14 @@ reveals:
   variants:
     r1:
       realization_id: SL-3B-C-R1
-      intent: $theorist disconnects the external relay from $secret_system.upper and holds it open; $friend and $player use the opening to activate the national transmission.
+      intent: $theorist disconnects the external relay from $secret_system and holds it open; $friend and $player use the opening to activate the national transmission.
       commits:
         relay_open: true
         theorist_confession_available: true
       helps_exit:
       - t_3b_3c
       claim_id: k_sl_3b_c_r1
-      says: $theorist disconnects the external relay from $secret_system.upper and sends a confession that authenticates $friend’s evidence.
+      says: $theorist disconnects the external relay from $secret_system and sends a confession that authenticates $friend’s evidence.
       entities: []
       reach: []
       relevance:
@@ -504,7 +504,7 @@ reveals:
         human_security_control: true
         antagonist_abandoned_executive: true
         detention_locations_secured: true
-      text: $theorist disconnects the external relay from $secret_system.upper. He sends a confession that authenticates $friend's evidence.
+      text: $theorist disconnects the external relay from $secret_system. He sends a confession that authenticates $friend's evidence.
       earn_when: accesses, opens, activates, or uses $theorist's voice channel to have $theorist send a confession
     r2:
       realization_id: SL-3B-C-R2
@@ -578,7 +578,7 @@ exit:
   when_all:
   - broadcast_started
   needs: []
-  bridge: $theorist disconnects the relay from $secret_system.upper and holds it open while $player and $friend begin the broadcast. The evidence is moving beyond $antagonist.first's control as water rises through the outer access level.
+  bridge: $theorist disconnects the relay from $secret_system and holds it open while $player and $friend begin the broadcast. The evidence is moving beyond $antagonist.first's control as water rises through the outer access level.
 order:
   deliveries:
   - relay_open

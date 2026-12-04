@@ -26,7 +26,7 @@ items:
 - cart_tags
 setting: []
 prop_pool: []
-entry: "Guards close the command corridor at both ends. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. She looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first $executive.last. \"$antagonist.first means to kill everyone below us, my people too. Help me remove him, $theorist, and I will give you $friend.\" $player still carries the copied $secret_system.upper files.\n\n"
+entry: "Guards close the command corridor at both ends. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. She looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first $executive.last. \"$antagonist.first means to kill everyone below us, my people too. Help me remove him, $theorist, and I will give you $friend.\" $player still carries the copied $secret_system files.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_2c_entry
@@ -62,11 +62,11 @@ outline:
   details:
   - $executive's tablet
   - purge order
-  - corrupted $secret_system.upper records
+  - corrupted $secret_system records
   - her own people
   - $antagonist.first's broadcast
   - $theorist's yes
-  prose: "Mid-conversation, $executive's tablet chimes. $antagonist.first has learned that $friend's network corrupted the $secret_system.upper records. He has ordered a full transfer of the most valuable captives and the destruction of everyone else. The purge begins within hours. The order includes $executive's own staff. Her face changes.\n\nAt the same time, $antagonist.first is preparing a national broadcast claiming he has found survivors of the catastrophe. He will release a few selected captives to give his new emergency government legitimacy.\n\n$theorist says yes to $executive. The guards stand down, and the corridor camera, which has held on him through the whole offer, swings back to its slow sweep. $executive has called off the watch. If $player looks up, she sees it let go; $theorist does not. $executive leaves for her office to move against $antagonist.first. $player cannot tell whether $theorist means it. If she refused to let him erase his name in 2B, he says yes coldly and avoids her eyes. If she let him, he glances at her as he says it."
+  prose: "Mid-conversation, $executive's tablet chimes. $antagonist.first has learned that $friend's network corrupted the $secret_system records. He has ordered a full transfer of the most valuable captives and the destruction of everyone else. The purge begins within hours. The order includes $executive's own staff. Her face changes.\n\nAt the same time, $antagonist.first is preparing a national broadcast claiming he has found survivors of the catastrophe. He will release a few selected captives to give his new emergency government legitimacy.\n\n$theorist says yes to $executive. The guards stand down, and the corridor camera, which has held on him through the whole offer, swings back to its slow sweep. $executive has called off the watch. If $player looks up, she sees it let go; $theorist does not. $executive leaves for her office to move against $antagonist.first. $player cannot tell whether $theorist means it. If she refused to let him erase his name in 2B, he says yes coldly and avoids her eyes. If she let him, he glances at her as he says it."
 - id: 2C.3
   anchor: scene-2c3--evidence-or-rescue
   title: Evidence or Rescue
@@ -127,7 +127,7 @@ facts:
       source_entity: friend
       fallback_text: $friend says that $executive's office can broadcast the evidence. It can also open the detention cells.
   committed_to_transmit:
-    purpose: $player physically committed to sending the $secret_system.upper evidence through the uplink.
+    purpose: $player physically committed to sending the $secret_system evidence through the uplink.
     delivery:
       source_kind: observation
       source_entity: player
@@ -165,7 +165,7 @@ facts:
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: $player carries the copied $secret_system.upper files. The evidence is ready to transmit.
+      fallback_text: $player carries the copied $secret_system files. The evidence is ready to transmit.
   executive_office_required_for_broadcast:
     purpose: $executive's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
     delivery:
@@ -320,7 +320,7 @@ reveals:
   - 2C.5
   notes:
     available_when: "- $player and $theorist are in the command corridor.\n- $executive has come to meet them.\n- `executive_offer_heard` is true."
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance network\n- Copied $secret_system.upper files\n- $executive’s tablet\n- $executive’s secured office"
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance network\n- Copied $secret_system files\n- $executive’s tablet\n- $executive’s secured office"
     dramatic_purpose: "- Make $executive’s offer, the purge, and the physical commitment one live confrontation.\n- Let $friend widen the choice without erasing its cost."
     possible_realizations: "- $executive offers $theorist $friend’s release if he helps remove $antagonist.first.\n- Her tablet shows the purge order during the negotiation.\n- The order includes $executive’s people.\n- $theorist says yes and the guards stand down.\n- $player commits by heading for the uplink or the transfer carts.\n- $friend sends a route through the maintenance network.\n- The route reaches $friend’s holding block and $executive’s secured office.\n- The office can broadcast the evidence and open the sealed detention sectors."
     effects: "- May set `executive_offer_active`.\n- May set `antagonist_split_known`.\n- May set `purge_clock_started`.\n- May set `evidence_ready_to_transmit`.\n- May set `executive_office_required_for_broadcast`.\n- May set `combined_broadcast_rescue_plan_known`."
@@ -385,7 +385,7 @@ reveals:
       - when:
         - ticket_header_matched
         text: $player heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel with the archive header and the code sensor fault. $friend's route leads to $executive's secured office. The office can broadcast the evidence and open the detention cells.
-      earn_when: heads to the uplink and starts sending the copied $secret_system.upper files
+      earn_when: heads to the uplink and starts sending the copied $secret_system files
     r4:
       realization_id: SL-2C-D-R4
       intent: $player commits to the transfer carts after $executive’s offer and $friend’s route reveal. The evidence stays unsent.
@@ -463,7 +463,7 @@ reveals:
   - 2C.5
   notes:
     available_when: '- `purge_window_missed` is true.'
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance network\n- Copied $secret_system.upper files\n- $executive’s tablet"
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance network\n- Copied $secret_system files\n- $executive’s tablet"
     dramatic_purpose: '- Let the purge force the group onto $friend’s route without deciding $player’s commitment.'
     possible_realizations: "- The purge alarm forces $player and $theorist out of the command corridor before $player has chosen between sending and rescuing.\n- $executive’s offer and the purge order remain unresolved behind them.\n- $friend’s route arrives through the maintenance network.\n- It leads toward her holding block and $executive’s secured office.\n- The group learns that the office can broadcast the evidence and open the detention sectors."
     effects: "- Sets `executive_offer_active`.\n- Sets `antagonist_split_known`.\n- Sets `purge_clock_started`.\n- Sets `evidence_ready_to_transmit`.\n- Sets `executive_office_required_for_broadcast`.\n- Sets `combined_broadcast_rescue_plan_known`.\n- Sets `purge_alarm_active`.\n- Does not set `committed_to_transmit`.\n- Does not set `committed_to_rescue`."

@@ -188,9 +188,9 @@ groups:
     - guard
 items:
   key_evidence:
-    name: $friend's $key_evidence.noun.lower
+    name: $friend's $key_evidence.noun
     aliases:
-    - $key_evidence.noun.lower
+    - $key_evidence.noun
     fallback_ids:
     - friend_phone
     hidden: true
@@ -426,9 +426,9 @@ items:
     - $friend's photo
     hidden: true
   coded_clue:
-    name: handwritten $coded_clue.noun.lower
+    name: handwritten $coded_clue.noun
     aliases:
-    - $coded_clue.noun.lower
+    - $coded_clue.noun
     - handwritten sequence
     hidden: true
     noun: number sequence
@@ -436,15 +436,15 @@ items:
     name: emergency override codes
     hidden: true
   secret_channel:
-    name: $secret_channel.noun.lower
+    name: $secret_channel.noun
     noun: stolen radio
   gate_status_panel:
     name: gate-status panel
     fixed: true
   evidence_backup:
-    name: Portable $evidence_backup.noun.lower
+    name: Portable $evidence_backup.noun
     aliases:
-    - $evidence_backup.noun.lower
+    - $evidence_backup.noun
     noun: data case
   prisoner_number_record:
     name: prisoner number record
@@ -565,11 +565,11 @@ items:
     fixed: true
     openable: true
   copied_janus_files:
-    name: copied $secret_system.upper files
+    name: copied $secret_system files
     scoped_aliases:
     - copied files
-    - $secret_system.upper files
-    - $secret_system.upper evidence
+    - $secret_system files
+    - $secret_system evidence
     disclosure: public
     owner: player
   archive_terminals:
@@ -578,7 +578,7 @@ items:
     - archive terminal
     fixed: true
   author_record:
-    name: $author_record.noun.lower
+    name: $author_record.noun
     scoped_aliases:
     - access section
     - build files
@@ -679,7 +679,7 @@ unplaced_facts:
   service_route_used_in_confrontation:
     purpose: $player used the known service approach in the supervisor confrontation.
   player_deliberately_left_behind:
-    purpose: $secret_system.upper records show $player was deliberately left behind.
+    purpose: $secret_system records show $player was deliberately left behind.
   identity_scrutiny_visible:
     purpose: Facility staff are visibly scrutinizing $player’s inspector identity.
   prisoner_records_corrupted:

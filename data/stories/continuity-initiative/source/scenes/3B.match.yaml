@@ -66,8 +66,8 @@ claims:
       - false alerts
       - fake alert
       - fake alerts
-      - $secret_system.upper alert
-      - $secret_system.upper alerts
+      - $secret_system alert
+      - $secret_system alerts
       - $player's alarm
       - $player's alarms
       - $player's decoy
@@ -138,11 +138,11 @@ claims:
       - unpredictable routes
       - random route
       - random routes
-      - $secret_system.upper guidance
-      - $secret_system.upper prediction
-      - $secret_system.upper predictions
-      - $secret_system.upper forecast
-      - $secret_system.upper forecasts
+      - $secret_system guidance
+      - $secret_system prediction
+      - $secret_system predictions
+      - $secret_system forecast
+      - $secret_system forecasts
       - $player's route
       - $player's routes
       - $player's zigzag
@@ -520,12 +520,12 @@ claims:
       - relay links
       - relay connection
       - relay connections
-      - $secret_system.upper link
-      - $secret_system.upper links
-      - $secret_system.upper connection
-      - $secret_system.upper connections
-      - $secret_system.upper tether
-      - $secret_system.upper tethers
+      - $secret_system link
+      - $secret_system links
+      - $secret_system connection
+      - $secret_system connections
+      - $secret_system tether
+      - $secret_system tethers
       - $theorist's relay
       - his relay
       - $theorist's confession
@@ -541,8 +541,8 @@ claims:
       - audio confessions
       - builder confession
       - builder confessions
-      - $secret_system.upper confession
-      - $secret_system.upper confessions
+      - $secret_system confession
+      - $secret_system confessions
       - creator confession
       - creator confessions
       - $theorist's statement
@@ -552,8 +552,8 @@ claims:
       - admission
       - admissions
       - relay chamber
-      - part in $secret_system.upper
-      - role in $secret_system.upper
+      - part in $secret_system
+      - role in $secret_system
       - voice
     must_convey: []
   k_sl_3b_c_r2:
@@ -621,7 +621,7 @@ claims:
     - nationwide broadcast
   k_scene_3b_entry:
     aliases:
-    - $secret_system.upper
+    - $secret_system
 deliveries:
   relay_open:
     must_convey:
@@ -639,10 +639,10 @@ deliveries:
       - relay remains open
   human_security_control:
     must_convey:
-    - - $player overloads $secret_system.upper
+    - - $player overloads $secret_system
       - conflicting emergencies
       - human operators
-      - $secret_system.upper is overloaded
+      - $secret_system is overloaded
       - too many emergencies
       - security emergencies conflict
     - - human operators take control
@@ -687,9 +687,9 @@ deliveries:
       - $theorist's admission
       - $theorist confesses
       - $theorist sends his confession
-    - - helped create $secret_system.upper
-      - role in creating $secret_system.upper
+    - - helped create $secret_system
+      - role in creating $secret_system
       - authenticate $friend's evidence
       - helped build the AI
-      - $secret_system.upper development role
-      - his part in $secret_system.upper
+      - $secret_system development role
+      - his part in $secret_system

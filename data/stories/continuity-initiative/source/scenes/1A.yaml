@@ -61,7 +61,7 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: "**Setting:** $friend’s house\n\n**Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n\n**Plot:** $player arrives at $friend's house shortly after the mass disappearance and discovers that $friend is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.\n\n**Hidden canon:** $friend hid $key_evidence.noun.a.lower for $player, taped beneath the drawer in $friend's workstation. It stays hidden until $player finds it.\n\n**Established timeline:** Around midnight, once she knew she was being watched, $friend carved $player's initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted $player (\"Come to the house. Don't call.\") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as \"removable media, not recovered.\""
+brief: "**Setting:** $friend’s house\n\n**Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n\n**Plot:** $player arrives at $friend's house shortly after the mass disappearance and discovers that $friend is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.\n\n**Hidden canon:** $friend hid $key_evidence.noun.a for $player, taped beneath the drawer in $friend's workstation. It stays hidden until $player finds it.\n\n**Established timeline:** Around midnight, once she knew she was being watched, $friend carved $player's initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted $player (\"Come to the house. Don't call.\") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as \"removable media, not recovered.\""
 outline:
 - id: 1A.1
   anchor: scene-1a1--friend-is-gone
@@ -77,12 +77,12 @@ outline:
   anchor: scene-1a2--friends-last-investigation
   title: $friend’s Last Investigation
   details:
-  - $friend's $key_evidence.noun.lower
+  - $friend's $key_evidence.noun
   - $player's laptop in her truck
   - $federal_program files
   - population stabilization centers
   - $friend’s research notes
-  prose: "$friend's phone uses a passcode. $player knows it because $friend is her best friend. $player's own phone unlocks when it recognizes her face. It has no passcode. $player's laptop needs no password.\n\nOn $friend's phone, $player finds the 4:07am text and then her own unanswered calls. If $officer is in the kitchen, his watching makes her uneasy.\n\n$player searches beneath the drawer and finds $friend's $key_evidence.noun.lower taped there. She takes the card out to her truck and opens it on her laptop.\n\nThe card contains fragments of $friend’s research into a federal emergency program called the **$federal_program**. $friend titled the folders after their old dorm, so only $player would read them as a message.\n\nThe files show that private contractors constructed dozens of enormous “population stabilization centers” before the disappearances. Officially, the centers were designed as shelters for natural disasters and biological attacks.\n\n$friend’s notes contain one alarming sentence:\n\n> They are not preparing to protect people. They are preparing to choose who remains."
+  prose: "$friend's phone uses a passcode. $player knows it because $friend is her best friend. $player's own phone unlocks when it recognizes her face. It has no passcode. $player's laptop needs no password.\n\nOn $friend's phone, $player finds the 4:07am text and then her own unanswered calls. If $officer is in the kitchen, his watching makes her uneasy.\n\n$player searches beneath the drawer and finds $friend's $key_evidence.noun taped there. She takes the card out to her truck and opens it on her laptop.\n\nThe card contains fragments of $friend’s research into a federal emergency program called the **$federal_program**. $friend titled the folders after their old dorm, so only $player would read them as a message.\n\nThe files show that private contractors constructed dozens of enormous “population stabilization centers” before the disappearances. Officially, the centers were designed as shelters for natural disasters and biological attacks.\n\n$friend’s notes contain one alarming sentence:\n\n> They are not preparing to protect people. They are preparing to choose who remains."
 - id: 1A.3
   anchor: scene-1a3--the-interrupted-message
   title: The Interrupted Message
@@ -101,7 +101,7 @@ outline:
   details:
   - federal emergency patrol led by $officer
   - $friend’s office search
-  - $friend's $key_evidence.noun.lower
+  - $friend's $key_evidence.noun
   - $neighbor.first $neighbor.last at the fence
   - marked front gate
   - reflective tape
@@ -128,14 +128,14 @@ facts:
     delivery:
       source_kind: message
       source_entity: friend
-      fallback_text: $player recovers $friend's $key_evidence.noun.lower from beneath the drawer and reads the files on it. The card identifies the federal emergency program as the $federal_program, which was preparing to choose who remains.
+      fallback_text: $player recovers $friend's $key_evidence.noun from beneath the drawer and reads the files on it. The card identifies the federal emergency program as the $federal_program, which was preparing to choose who remains.
       cue_text: $player's initials, KMS, are newly carved into a drawer of $friend's workstation. $player did not carve them. In college they left notes for each other under desk drawers.
       costs:
         key_evidence_recovered: true
   friend_warning_known:
     purpose: $player has recovered $friend’s warning not to trust emergency broadcasts.
   key_evidence_recovered:
-    purpose: $player has recovered $friend’s $key_evidence.noun.lower.
+    purpose: $player has recovered $friend’s $key_evidence.noun.
     on_assert:
     - move: key_evidence
       parent: player
@@ -179,7 +179,7 @@ facts:
     - move: officer
       parent: patrol_staging
   card_challenged:
-    purpose: A patrol officer saw $player take $friend's $key_evidence.noun.lower and challenged her.
+    purpose: A patrol officer saw $player take $friend's $key_evidence.noun and challenged her.
   officer_demanded_card:
     purpose: The officer has demanded the card from $player.
   player_marked_by_patrol:
@@ -375,13 +375,13 @@ reveals:
   - 1A.2
   notes:
     available_when: "- $player is at the house.\n- The forced entry, missing work materials, or overturned chair have not yet been meaningfully reconciled.\n- The federal patrol has not made the house unsafe."
-    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last, only through her possessions and prior presence\n- $friend’s phone\n- Hidden $key_evidence.noun.lower\n- $friend’s missing tablet/work bag as absence evidence"
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last, only through her possessions and prior presence\n- $friend’s phone\n- Hidden $key_evidence.noun\n- $friend’s missing tablet/work bag as absence evidence"
     dramatic_purpose: "- Turn the house from a generic post-disappearance loss into a physical crime scene.\n- Let player curiosity accumulate toward the authored conclusion that $friend was probably taken."
     possible_realizations: "- $player notices that the disorder is too localized to fit ordinary looting.\n- Handling $friend’s phone makes the missing tablet and work bag stand out.\n- Inspecting the back door changes $player’s working theory.\n- A failed or hurried search can leave uncertainty while still increasing suspicion."
-    effects: "- May increase `friend_abduction_suspicion`.\n- May establish one or more already-authored evidence facts as noticed.\n- May make the $key_evidence.noun.lower easier to discover without making this storylet the only route to it."
+    effects: "- May increase `friend_abduction_suspicion`.\n- May establish one or more already-authored evidence facts as noticed.\n- May make the $key_evidence.noun easier to discover without making this storylet the only route to it."
     completion: '- $player has enough physical evidence to treat forced removal as a serious possibility.'
     abort: "- $player leaves the house after the scene transition becomes valid.\n- The federal patrol forces the immediate threat situation to dominate."
-    protected_boundary: '- Does not reveal who took $friend, $secret_system.upper, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-A-R1
@@ -432,7 +432,7 @@ reveals:
     effects: '- Sets `kitchen_last_hour_read` and preserves the existing abduction suspicion.'
     completion: "- $player has read the kitchen as $friend's last hour."
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system.upper, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-G-R1
@@ -489,7 +489,7 @@ reveals:
     effects: '- Sets `lemon_cake_calendar_read`.'
     completion: '- $player has read the kitchen walls as a life interrupted.'
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system.upper, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-L-R1
@@ -550,7 +550,7 @@ reveals:
     effects: '- Sets `broadcast_loop_confirmed`.'
     completion: '- $player has timed the repeating broadcast.'
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system.upper, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-H-R1
@@ -604,7 +604,7 @@ reveals:
     effects: '- Sets `neighbor_account_heard`.'
     completion: "- $player has heard $neighbor.first $neighbor.last's account."
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system.upper, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-I-R1
@@ -656,7 +656,7 @@ reveals:
     effects: "- Sets `friend_text_read` when $player reads the text.\n- Sets `player_calls_read` when $player sees her unanswered calls.\n- Preserves the existing abduction suspicion without revealing what happened to $friend."
     completion: '- $player has seen her own unanswered calls to $friend on the phone.'
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system.upper, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-J-R1
@@ -764,18 +764,18 @@ reveals:
   from_outline:
   - 1A.1
   notes:
-    available_when: "- $player does not yet have $friend's $key_evidence.noun.lower."
-    participants: "- $player.first $player.last\n- $friend's workstation drawer carved KMS\n- Hidden $key_evidence.noun.lower"
+    available_when: "- $player does not yet have $friend's $key_evidence.noun."
+    participants: "- $player.first $player.last\n- $friend's workstation drawer carved KMS\n- Hidden $key_evidence.noun"
     dramatic_purpose: "- Let the KMS mark reward a careful search of $friend's workstation before the patrol closes in."
-    possible_realizations: "- $player searches beneath the KMS drawer, finds $friend's hidden $key_evidence.noun.lower, and keeps it with her.\n- While a patrol officer is in the house, $player finds the card in plain sight of the officer, who challenges her."
+    possible_realizations: "- $player searches beneath the KMS drawer, finds $friend's hidden $key_evidence.noun, and keeps it with her.\n- While a patrol officer is in the house, $player finds the card in plain sight of the officer, who challenges her."
     effects: "- May set `key_evidence_recovered` when $player finds the card.\n- May set `card_challenged` and `player_marked_by_patrol` when an officer sees $player take the card.\n- The officer then demands the card (`officer_demanded_card`), and the departure line acknowledges the demand; custody remains the player's choice."
-    completion: "- $player has $friend's $key_evidence.noun.lower."
+    completion: "- $player has $friend's $key_evidence.noun."
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system.upper, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
   variants:
     r1:
       realization_id: SL-1A-E-R1
-      intent: $player searches beneath the KMS drawer, finds $friend's hidden $key_evidence.noun.lower, and keeps it with her.
+      intent: $player searches beneath the KMS drawer, finds $friend's hidden $key_evidence.noun, and keeps it with her.
       commits:
         key_evidence_recovered: true
       helps_exit:
@@ -783,7 +783,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_b_r0
-      says: $player finds $friend's $key_evidence.noun.lower taped beneath the drawer and pockets it.
+      says: $player finds $friend's $key_evidence.noun taped beneath the drawer and pockets it.
       entities:
       - player
       - friend
@@ -804,7 +804,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: $player's fingers find something taped beneath the drawer. She peels it loose. It is $friend's $key_evidence.noun.lower, and she pockets it. $friend always knew where $player would look. Her laptop is still out in her truck.
+      text: $player's fingers find something taped beneath the drawer. She peels it loose. It is $friend's $key_evidence.noun, and she pockets it. $friend always knew where $player would look. Her laptop is still out in her truck.
       earn_when: searches the drawer, the gap in the drawer, or the space beneath it
     r2:
       realization_id: SL-1A-E-R2
@@ -818,7 +818,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_b_r0w
-      says: An officer saw $player take $friend's $key_evidence.noun.lower and asked what it is.
+      says: An officer saw $player take $friend's $key_evidence.noun and asked what it is.
       entities:
       - player
       - friend
@@ -839,13 +839,13 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: true
-      text: $player's fingers find something taped beneath the drawer. She peels it loose, and the tape rasps. It is $friend's $key_evidence.noun.lower, and she pockets it. $friend always knew where $player would look. Her laptop is still out in her truck. The officer turns at the sound. "What have you got there?" His hand is already out.
+      text: $player's fingers find something taped beneath the drawer. She peels it loose, and the tape rasps. It is $friend's $key_evidence.noun, and she pockets it. $friend always knew where $player would look. Her laptop is still out in her truck. The officer turns at the sound. "What have you got there?" His hand is already out.
       earn_when: searches the drawer, the gap in the drawer, or the space beneath it
 - id: sl_1a_f
   storylet_id: SL-1A-F
   title: The Drawer Points to the Gap
   guidance:
-    pressure_role: Let opening the drawer or examining its carved initials point $player back to the thin gap without recovering the $key_evidence.noun.lower.
+    pressure_role: Let opening the drawer or examining its carved initials point $player back to the thin gap without recovering the $key_evidence.noun.
     window:
       earliest_turn: 0
       target_turn: 3
@@ -859,20 +859,20 @@ reveals:
   from_outline:
   - 1A.1
   notes:
-    available_when: "- $player does not yet have $friend's $key_evidence.noun.lower."
-    participants: "- $player.first $player.last\n- $friend's workstation drawer carved KMS\n- Hidden $key_evidence.noun.lower"
-    dramatic_purpose: "- Let opening the drawer show its contents without revealing the gap.\n- Let closing the opened drawer point $player toward the thin gap without recovering the $key_evidence.noun.lower."
+    available_when: "- $player does not yet have $friend's $key_evidence.noun."
+    participants: "- $player.first $player.last\n- $friend's workstation drawer carved KMS\n- Hidden $key_evidence.noun"
+    dramatic_purpose: "- Let opening the drawer show its contents without revealing the gap.\n- Let closing the opened drawer point $player toward the thin gap without recovering the $key_evidence.noun."
     possible_realizations: "- $player pulls or opens the drawer and sees a stapler, spare batteries, pens, and binder clips.\n- $player examines the carved initials after the gap has been found and repeats what she sees beneath the drawer.\n- $player closes the opened drawer and finds the thin gap beneath its lower edge."
-    effects: "- Opening the drawer sets `drawer_opened`.\n- Closing the opened drawer sets `drawer_gap_pointed_out`.\n- Does not recover the $key_evidence.noun.lower."
+    effects: "- Opening the drawer sets `drawer_opened`.\n- Closing the opened drawer sets `drawer_gap_pointed_out`.\n- Does not recover the $key_evidence.noun."
     completion: '- $player has been pointed toward the thin gap beneath the drawer.'
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system.upper, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
     non_coercion_note: Offer as a consequence of free-text investigation. Do not present it as a choice or required command; equivalent drawer searches may validate the same operation.
     storylet_title: Opening and Closing the Drawer
   variants:
     r1:
       realization_id: SL-1A-F-R1
-      intent: $player pulls or opens the drawer and notices the thin gap beneath its lower edge without finding the $key_evidence.noun.lower.
+      intent: $player pulls or opens the drawer and notices the thin gap beneath its lower edge without finding the $key_evidence.noun.
       commits:
         drawer_opened: true
       helps_exit: []
@@ -902,7 +902,7 @@ reveals:
       earn_when: pulls or opens the drawer
     r2:
       realization_id: SL-1A-F-R2
-      intent: $player examines the carved initials and notices the thin gap beneath the drawer without finding the $key_evidence.noun.lower.
+      intent: $player examines the carved initials and notices the thin gap beneath the drawer without finding the $key_evidence.noun.
       commits:
         drawer_gap_rechecked: true
       helps_exit: []
@@ -982,10 +982,10 @@ reveals:
   - 1A.2
   - 1A.3
   notes:
-    available_when: "- $player remains able to search $friend’s work area.\n- The $key_evidence.noun.lower has not been destroyed or permanently lost.\n- $friend’s investigation is not yet understood."
-    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last through research notes, author drafts, and recordings\n- Hidden $key_evidence.noun.lower\n- Damaged voice recording"
+    available_when: "- $player remains able to search $friend’s work area.\n- The $key_evidence.noun has not been destroyed or permanently lost.\n- $friend’s investigation is not yet understood."
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last through research notes, author drafts, and recordings\n- Hidden $key_evidence.noun\n- Damaged voice recording"
     dramatic_purpose: "- Provide a compact investigative situation in which $friend’s own preparation gives her best friend $player direction.\n- Reinforce $friend as an active researcher rather than merely a missing objective."
-    possible_realizations: "- $player discovers and secures the $key_evidence.noun.lower through careful searching before reading its files.\n- $player then reads the damaged recording and card files in either authored order, but the recording is never heard before the card is secured.\n- $player may initially mistrust the material and only later connect it to the forced entry.\n- The recording can emotionally sharpen the danger without adding facts beyond $friend’s authored warning."
+    possible_realizations: "- $player discovers and secures the $key_evidence.noun through careful searching before reading its files.\n- $player then reads the damaged recording and card files in either authored order, but the recording is never heard before the card is secured.\n- $player may initially mistrust the material and only later connect it to the forced entry.\n- The recording can emotionally sharpen the danger without adding facts beyond $friend’s authored warning."
     effects: "- May set `key_evidence_recovered` when $player secures the card.\n- May set `continuity_initiative_known`.\n- May establish $player's distrust of the emergency broadcasts as part of the warning's emotional force.\n- May deepen the context for $friend's investigation.\n- May set `friend_lead_actionable` once $player has a concrete lead she can follow away from the house."
     completion: '- $player possesses or has securely copied the relevant evidence and understands that $friend expected danger.'
     abort: '- The evidence becomes inaccessible through a player-caused destructive proposal; if it is a required future dependency with no fallback, normal game-break handling applies.'
@@ -1005,7 +1005,7 @@ reveals:
       - 1A.2
       - 1A.3
       claim_id: k_sl_1a_b_r1
-      says: $player reads $friend's $key_evidence.noun.lower. Its damaged recording warns her not to trust emergency broadcasts, and the $federal_program files point to a dead drop at a bench in the park.
+      says: $player reads $friend's $key_evidence.noun. Its damaged recording warns her not to trust emergency broadcasts, and the $federal_program files point to a dead drop at a bench in the park.
       entities:
       - player
       - friend
@@ -1028,7 +1028,7 @@ reveals:
       when:
         key_evidence_recovered: true
       text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the $federal_program and point to a dead drop at a bench in the park.
-      earn_when: reads the files on $friend's recovered $key_evidence.noun.lower
+      earn_when: reads the files on $friend's recovered $key_evidence.noun
     r2:
       realization_id: SL-1A-B-R2
       intent: $player plays the recovered card's damaged warning before reading the remaining files.
@@ -1039,7 +1039,7 @@ reveals:
       from_outline:
       - 1A.3
       claim_id: k_sl_1a_b_r2
-      says: $player plays the damaged recording on $friend's $key_evidence.noun.lower. It warns her not to trust emergency broadcasts.
+      says: $player plays the damaged recording on $friend's $key_evidence.noun. It warns her not to trust emergency broadcasts.
       entities:
       - player
       - friend
@@ -1080,13 +1080,13 @@ reveals:
   - 1A.4
   notes:
     available_when: "- $player is still at or immediately around the house.\n- The federal emergency patrol has arrived.\n- $friend's recovered warning has established the immediate danger.\n- $player has not openly surrendered $friend’s investigation materials."
-    participants: "- $player.first $player.last\n- Federal emergency patrol officers\n- $friend’s office/work materials\n- Hidden $key_evidence.noun.lower, if currently carried or concealed\n- Reflective gate tape"
+    participants: "- $player.first $player.last\n- Federal emergency patrol officers\n- $friend’s office/work materials\n- Hidden $key_evidence.noun, if currently carried or concealed\n- Reflective gate tape"
     dramatic_purpose: "- Add pressure and force $player to interpret official behavior without requiring a scripted confrontation.\n- Establish that the search is dangerous before the park sequence."
     possible_realizations: "- $player deflects questions while observing what the officers care about.\n- An officer’s attention to $friend’s research becomes more revealing than the stated welfare-check purpose.\n- $player notices the reflective marker only after the patrol leaves.\n- Open defiance may raise pressure without automatically forcing combat."
     effects: "- May establish `house_marked_for_return` through the marked gate.\n- May set `house_marked_for_return`.\n- May make the official story less credible.\n- May create immediate pressure to leave the house."
     completion: '- The patrol departs or the interaction otherwise resolves without ending the authored story.'
     abort: "- $player is no longer at the house.\n- A larger validated game-break consequence supersedes the storylet."
-    protected_boundary: '- Patrol officers do not know or disclose the later $secret_system.upper bait revelation.'
+    protected_boundary: '- Patrol officers do not know or disclose the later $secret_system bait revelation.'
   variants:
     r1:
       realization_id: SL-1A-C-R1
@@ -1161,7 +1161,7 @@ reveals:
     effects: "- Sets `departure_held`.\n- Does not change pacing, transition, or the scene floor."
     completion: '- $player has held back from driving to the park while the street is not clear.'
     abort: '- $player leaves scene 1A.'
-    protected_boundary: "- Does not reveal $secret_system.upper, $theorist, detention, or dead-drop contents.\n- Does not set `key_evidence_recovered`, `friend_lead_actionable`, `patrol_return_pressure`, `patrol_departed`, or any transition trigger."
+    protected_boundary: "- Does not reveal $secret_system, $theorist, detention, or dead-drop contents.\n- Does not set `key_evidence_recovered`, `friend_lead_actionable`, `patrol_return_pressure`, `patrol_departed`, or any transition trigger."
     pacing_window: "- earliest: `turn 4`\n- target: `turn 10`\n- latest: `turn 12`\n\n## Storylets for [Scene 1B — The Lead in the Park](plot.md#scene-1b--the-lead-in-the-park)"
   variants:
     r1:
@@ -1205,7 +1205,7 @@ reveals:
   storylet_id: SL-1A-D
   title: The Rest of $friend's Files
   guidance:
-    pressure_role: When $player reaches the damaged recording before the files, let her read the remaining files on the $key_evidence.noun.lower she is already carrying; the warning tells her $friend hid something deliberately, so the files can reveal what it points to without repeating the recovery.
+    pressure_role: When $player reaches the damaged recording before the files, let her read the remaining files on the $key_evidence.noun she is already carrying; the warning tells her $friend hid something deliberately, so the files can reveal what it points to without repeating the recovery.
     window:
       earliest_turn: 0
       target_turn: 8
@@ -1221,9 +1221,9 @@ reveals:
   from_outline:
   - 1A.2
   notes:
-    available_when: "- $player has recovered $friend’s damaged warning but not yet read all of her research files.\n- $player is already carrying the recovered $key_evidence.noun.lower.\n- $player remains able to search $friend’s work area.\n- The $key_evidence.noun.lower has not been destroyed or permanently lost."
-    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last through her research notes\n- Recovered $key_evidence.noun.lower in $player's custody"
-    dramatic_purpose: "- Guarantee that the concrete lead away from the house stays earnable when $player reads the damaged recording before the remaining research files.\n- Keep the already-recovered $key_evidence.noun.lower's remaining files, not the damaged recording alone, as the thing that names where $friend was working."
+    available_when: "- $player has recovered $friend’s damaged warning but not yet read all of her research files.\n- $player is already carrying the recovered $key_evidence.noun.\n- $player remains able to search $friend’s work area.\n- The $key_evidence.noun has not been destroyed or permanently lost."
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last through her research notes\n- Recovered $key_evidence.noun in $player's custody"
+    dramatic_purpose: "- Guarantee that the concrete lead away from the house stays earnable when $player reads the damaged recording before the remaining research files.\n- Keep the already-recovered $key_evidence.noun's remaining files, not the damaged recording alone, as the thing that names where $friend was working."
     possible_realizations: "- $player reads enough of the remaining files on the card she is carrying to know where $friend was pointing.\n- $player reads only fragments of the research on the card she is carrying, but they still name the exchange point $friend used."
     effects: "- Sets `continuity_initiative_known`.\n- Sets `friend_lead_actionable` once $player has a concrete lead she can follow away from the house.\n- May set `friend_abduction_suspicion`."
     completion: '- $player holds or has copied $friend’s research and knows where to go next.'
@@ -1232,7 +1232,7 @@ reveals:
   variants:
     r1:
       realization_id: SL-1A-D-R1
-      intent: $player reads the remaining files on the $key_evidence.noun.lower she is already carrying and learns where $friend was pointing her.
+      intent: $player reads the remaining files on the $key_evidence.noun she is already carrying and learns where $friend was pointing her.
       commits:
         continuity_initiative_known: true
         friend_abduction_suspicion: true
@@ -1240,7 +1240,7 @@ reveals:
       helps_exit:
       - t_1a_1b
       claim_id: k_sl_1a_d_r1
-      says: $player reads the remaining files on $friend's recovered $key_evidence.noun.lower and learns the place she used to trade information.
+      says: $player reads the remaining files on $friend's recovered $key_evidence.noun and learns the place she used to trade information.
       entities:
       - player
       - friend
@@ -1259,8 +1259,8 @@ reveals:
       when:
         key_evidence_recovered: true
         friend_warning_known: true
-      text: The rest of the files on $friend's $key_evidence.noun.lower hold her research. They name the exchange point where she traded information.
-      earn_when: reads the rest of the files on the $key_evidence.noun.lower
+      text: The rest of the files on $friend's $key_evidence.noun hold her research. They name the exchange point where she traded information.
+      earn_when: reads the rest of the files on the $key_evidence.noun
 bridge:
 - id: bridge_1a_actionable_lead
   kind: bridge

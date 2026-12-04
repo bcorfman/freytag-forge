@@ -203,7 +203,7 @@ claims:
       - unanswered
   k_sl_1a_b_r0:
     aliases:
-    - $key_evidence.noun.lower recovered
+    - $key_evidence.noun recovered
     action_evidence:
     - - look
       - search
@@ -220,12 +220,12 @@ claims:
       - workstation
       - drawer's
     must_convey:
-    - - $key_evidence.noun.lower
+    - - $key_evidence.noun
       - card
       - $friend's card
       - the card
       - hidden card
-      - hidden $key_evidence.noun.lower
+      - hidden $key_evidence.noun
     - - taped
     - - beneath the KMS drawer
       - under the KMS drawer
@@ -236,18 +236,18 @@ claims:
       - $friend.first $friend.last
       - $friend.nickname
     leak_terms:
-    - $key_evidence.noun.lower
-    - hidden $key_evidence.noun.lower
+    - $key_evidence.noun
+    - hidden $key_evidence.noun
     - hidden card
     - $friend's card
     - the card
     - taped beneath the drawer
     - taped under the drawer
     - taped to the drawer
-    - $key_evidence.noun.lower recovered
+    - $key_evidence.noun recovered
   k_sl_1a_b_r0w:
     aliases:
-    - $key_evidence.noun.lower recovered in sight of the patrol
+    - $key_evidence.noun recovered in sight of the patrol
     action_evidence:
     - - look
       - search
@@ -264,12 +264,12 @@ claims:
       - workstation
       - drawer's
     must_convey:
-    - - $key_evidence.noun.lower
+    - - $key_evidence.noun
       - card
       - $friend's card
       - the card
       - hidden card
-      - hidden $key_evidence.noun.lower
+      - hidden $key_evidence.noun
     - - taped
     - - beneath the KMS drawer
       - under the KMS drawer
@@ -280,15 +280,15 @@ claims:
       - $friend.first $friend.last
       - $friend.nickname
     leak_terms:
-    - $key_evidence.noun.lower
-    - hidden $key_evidence.noun.lower
+    - $key_evidence.noun
+    - hidden $key_evidence.noun
     - hidden card
     - $friend's card
     - the card
     - taped beneath the drawer
     - taped under the drawer
     - taped to the drawer
-    - $key_evidence.noun.lower recovered
+    - $key_evidence.noun recovered
   k_sl_1a_f_r1:
     aliases:
     - drawer gap pointed out
@@ -360,7 +360,7 @@ claims:
       - plug
       - insert
       - connect
-    - - $key_evidence.noun.lower
+    - - $key_evidence.noun
       - card
     - - file
       - files
@@ -370,7 +370,7 @@ claims:
       - card files
       - laptop
     must_convey:
-    - - $key_evidence.noun.lower
+    - - $key_evidence.noun
       - card
     - - $friend
       - $friend's
@@ -404,10 +404,10 @@ claims:
       - interrupted message
       - recording
       - message
-    - - $key_evidence.noun.lower
+    - - $key_evidence.noun
       - card
     must_convey:
-    - - $key_evidence.noun.lower
+    - - $key_evidence.noun
       - card
     - - $friend
       - $friend's
@@ -434,10 +434,10 @@ claims:
       - research files
       - fragments
     must_convey:
-    - - $key_evidence.noun.lower
+    - - $key_evidence.noun
       - recovered card
       - card
-      - the $key_evidence.noun.lower
+      - the $key_evidence.noun
       - $friend's card
       - card she is carrying
     - - research
@@ -558,11 +558,11 @@ claims:
 deliveries:
   continuity_initiative_known:
     must_convey:
-    - - $friend's $key_evidence.noun.lower
+    - - $friend's $key_evidence.noun
       - $friend's files
       - $friend's notes
       - $friend's card
-      - $key_evidence.noun.lower
+      - $key_evidence.noun
       - research files
     - - $federal_program
       - federal emergency program

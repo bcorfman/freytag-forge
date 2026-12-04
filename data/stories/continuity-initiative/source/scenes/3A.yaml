@@ -3,7 +3,7 @@ scene: 3A
 location: detention_level
 objective: Join the uprising
 freytag_phase: crisis
-situation: 'The detention sector: rows of holding blocks, scattered $secret_channel.plural.lower, and captives who are alert rather than passive. Security is tightening around the lower levels. $friend is beside the captives.'
+situation: 'The detention sector: rows of holding blocks, scattered $secret_channel.plural, and captives who are alert rather than passive. Security is tightening around the lower levels. $friend is beside the captives.'
 pressure: Join the uprising
 turns:
   min: 9
@@ -28,7 +28,7 @@ items:
 - checkpoint_reader
 setting: []
 prop_pool: []
-entry: "A partly unsecured detention sector opens onto rows of captives. Secret messages crackle through $secret_channel.plural.lower, and the prisoners move with a discipline no captor has taught them - someone inside has been organizing this long before rescue arrived.\n\n"
+entry: "A partly unsecured detention sector opens onto rows of captives. Secret messages crackle through $secret_channel.plural, and the prisoners move with a discipline no captor has taught them - someone inside has been organizing this long before rescue arrived.\n\n"
 entry_additions:
 - when:
   - committed_to_rescue
@@ -64,7 +64,7 @@ outline:
   - scattered radios
   - secret messages
   - tightening security
-  prose: "$player follows $friend's maintenance route into one partly unsecured detention sector, not a mass release. She expects rows of helpless captives. Instead, $friend speaks into $secret_channel.noun.a.lower, coordinating prisoners through secret messages and sympathetic facility workers.\n\n$friend is beside the captives.\n\nThey are awake. The dose they were given is for the trip, and it wears off in the detention block. $friend says waking them was the easy part. Getting them to trust the announcements took longer.\n\nEach captive wears a plastic tag on the wrist, and every tag carries the same transfer date, a week old. They were all due out a week ago. They are alive because $friend held them, one ticket at a time, from the medical terminal in the archive; she could reach nothing else. If $player has seen the held transfers, she knows the closing code on the tags, and she knows who wrote the tickets she could not place in 2B. If she freed a cart in 2C, the tags on the cart's captives are the same.\n\nThe $secret_channel.plural.lower are tuned to the facility's own loop, the same ninety seconds that played in the park and at the freight terminal. $friend's secret messages ride inside it and change one word. The captives know the loop by heart, and the guards have stopped hearing it, so it is the one voice upstairs does not listen to. That is how she taught them to trust a voice they could not see. When the loop stops, $friend says, everyone will know.\n\nThe reunion gets one unhurried moment before the purge countdown takes over again. $player and $friend can speak to each other before anyone asks either of them for anything.\n\n$player's choice in 2C shows here. If she freed a cart of captives, they came down with her, and they join $friend's people. If she transmitted the evidence, the upload is still running, the other sectors are sealed, and $friend's route was the only way in.\n\n$friend explains that the facility contains only a fraction of the missing millions. Freeing them will matter only if the broadcast reveals the locations of the remaining sites. $friend points toward the medical level, where the experiment records wait."
+  prose: "$player follows $friend's maintenance route into one partly unsecured detention sector, not a mass release. She expects rows of helpless captives. Instead, $friend speaks into $secret_channel.noun.a, coordinating prisoners through secret messages and sympathetic facility workers.\n\n$friend is beside the captives.\n\nThey are awake. The dose they were given is for the trip, and it wears off in the detention block. $friend says waking them was the easy part. Getting them to trust the announcements took longer.\n\nEach captive wears a plastic tag on the wrist, and every tag carries the same transfer date, a week old. They were all due out a week ago. They are alive because $friend held them, one ticket at a time, from the medical terminal in the archive; she could reach nothing else. If $player has seen the held transfers, she knows the closing code on the tags, and she knows who wrote the tickets she could not place in 2B. If she freed a cart in 2C, the tags on the cart's captives are the same.\n\nThe $secret_channel.plural are tuned to the facility's own loop, the same ninety seconds that played in the park and at the freight terminal. $friend's secret messages ride inside it and change one word. The captives know the loop by heart, and the guards have stopped hearing it, so it is the one voice upstairs does not listen to. That is how she taught them to trust a voice they could not see. When the loop stops, $friend says, everyone will know.\n\nThe reunion gets one unhurried moment before the purge countdown takes over again. $player and $friend can speak to each other before anyone asks either of them for anything.\n\n$player's choice in 2C shows here. If she freed a cart of captives, they came down with her, and they join $friend's people. If she transmitted the evidence, the upload is still running, the other sectors are sealed, and $friend's route was the only way in.\n\n$friend explains that the facility contains only a fraction of the missing millions. Freeing them will matter only if the broadcast reveals the locations of the remaining sites. $friend points toward the medical level, where the experiment records wait."
 - id: 3A.2
   anchor: scene-3a2--the-experiments
   title: The Experiments
@@ -97,7 +97,7 @@ outline:
   - internal checkpoints
   - sealed primary exits
   - armed response teams
-  prose: "$friend hands $player the $secret_channel.noun.lower. $player gives the signal. Coordinated disturbances break out across the detention sectors. Prisoners disable cameras, overwhelm isolated guards, and seize control of several internal checkpoints.\n\nThe uprising succeeds initially, but $antagonist.first seals the primary exits and redirects armed response teams toward the detention levels.\n\nAt the first checkpoint the door still answers to a guard's badge. $theorist does not wait for one. He runs a card through the reader, and the door opens on the first pass. $friend's people watch him instead of the door. It is the same ease he showed at the facility gate, when he said the readers check only three things.\n\n$player, $friend, and $theorist must fight upward toward $executive’s office while the prisoners hold the lower levels."
+  prose: "$friend hands $player the $secret_channel.noun. $player gives the signal. Coordinated disturbances break out across the detention sectors. Prisoners disable cameras, overwhelm isolated guards, and seize control of several internal checkpoints.\n\nThe uprising succeeds initially, but $antagonist.first seals the primary exits and redirects armed response teams toward the detention levels.\n\nAt the first checkpoint the door still answers to a guard's badge. $theorist does not wait for one. He runs a card through the reader, and the door opens on the first pass. $friend's people watch him instead of the door. It is the same ease he showed at the facility gate, when he said the readers check only three things.\n\n$player, $friend, and $theorist must fight upward toward $executive’s office while the prisoners hold the lower levels."
 facts:
   friend_reached:
     purpose: $player has reached $friend alive in the detention sector and joined her active prisoner resistance.
@@ -105,7 +105,7 @@ facts:
       source_kind: observation
       source_entity: player
       fallback_text: $player reaches $friend among the holding blocks in the detention sector. They embrace and share one unhurried moment before $friend turns back to the radio and the rescue.
-      cue_text: $friend speaks into $secret_channel.noun.a.lower beside the captives.
+      cue_text: $friend speaks into $secret_channel.noun.a beside the captives.
   wrist_tags_read:
     purpose: $player has read the wrist tags showing the captives were due out a week ago.
     on_assert: []
@@ -148,7 +148,7 @@ facts:
     delivery:
       source_kind: message
       source_entity: friend
-      fallback_text: $friend hands $player the $secret_channel.noun.lower and $player gives the signal. The uprising begins as prisoners rise, disable cameras, and seize internal checkpoints.
+      fallback_text: $friend hands $player the $secret_channel.noun and $player gives the signal. The uprising begins as prisoners rise, disable cameras, and seize internal checkpoints.
       cue_text: $friend turns toward prisoners gathering at the checkpoints. Several cameras show no picture.
   override_codes_deadline_known:
     purpose: $player and $friend understand that the senior official’s authorization to release the emergency surface gates will expire when $antagonist.first activates his new authority, whether or not the codes are secured.
@@ -231,7 +231,7 @@ reveals:
         uprising_prepared: true
       helps_exit: []
       claim_id: k_sl_3a_a_r1
-      says: $player and $friend have reunited. $friend coordinates the prisoners through $secret_channel.plural.lower and secret messages.
+      says: $player and $friend have reunited. $friend coordinates the prisoners through $secret_channel.plural and secret messages.
       entities: []
       reach: []
       relevance:
@@ -245,9 +245,9 @@ reveals:
       repeatable: false
       text: "$player joins $friend beside the captives. They are awake: the dose they were given is for the trip, and it wears off in the detention block. $friend looks up, goes completely still, and then pulls $player into a tight embrace. \"You're here,\" she says, her voice breaking. \"You're really here.\" $player holds on just as hard, and for one unhurried moment nobody asks anything of either of them. Then $friend wipes her eyes, turns back to her secret messages, and points toward the medical level, where the experiment records wait."
       speaker_text:
-        friend: I've been organizing everyone with secret announcements over our $secret_channel.plural.lower.
-        theorist: Dr. $friend.last's been organizing everyone with secret announcements over the $secret_channel.plural.lower.
-        senior_official: Dr. $friend.last's been organizing everyone with secret announcements over the $secret_channel.plural.lower.
+        friend: I've been organizing everyone with secret announcements over our $secret_channel.plural.
+        theorist: Dr. $friend.last's been organizing everyone with secret announcements over the $secret_channel.plural.
+        senior_official: Dr. $friend.last's been organizing everyone with secret announcements over the $secret_channel.plural.
       earn_when: finds $friend in detention, frees the captives, or helps $friend
     r2:
       realization_id: SL-3A-A-R2
@@ -524,21 +524,21 @@ reveals:
     available_when: "- $player has reached $friend.\n- $friend’s uprising preparation is in place.\n- The one-use emergency surface-gate authorization is secured.\n- $antagonist.first’s planned authority activation remains pending."
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $theorist.first $theorist.last\n- Organized prisoners across the detention sectors"
     dramatic_purpose: "- Convert the expiring authorization deadline into forward motion toward the command levels.\n- Commit the resistance to the coordinated assault that carries the story into Scene 3B."
-    possible_realizations: "- $friend hands $player the $secret_channel.noun.lower, $player gives the signal, and the freed checkpoints become a route upward.\n- The expiring authorization window itself forces the resistance to launch while the codes retain value."
+    possible_realizations: "- $friend hands $player the $secret_channel.noun, $player gives the signal, and the freed checkpoints become a route upward.\n- The expiring authorization window itself forces the resistance to launch while the codes retain value."
     effects: "- Sets `detention_uprising_started`.\n- May advance `override_codes_deadline_known` when the deadline forces the launch.\n- Helps the Scene 3A → 3B transition under declared package rules."
     completion: '- The uprising is underway and the group is committed to fighting toward the command and broadcast levels.'
     abort: '- Immediate security lockdown pins the resistance before the disturbances can begin.'
-    protected_boundary: '- The uprising does not by itself defeat $secret_system.upper, seize the broadcast, or resolve the national conspiracy.'
+    protected_boundary: '- The uprising does not by itself defeat $secret_system, seize the broadcast, or resolve the national conspiracy.'
   variants:
     r1:
       realization_id: SL-3A-C-R1
-      intent: $friend hands $player the $secret_channel.noun.lower, and $player gives the signal. The prisoners seize checkpoints and open a fighting route toward the command and broadcast levels.
+      intent: $friend hands $player the $secret_channel.noun, and $player gives the signal. The prisoners seize checkpoints and open a fighting route toward the command and broadcast levels.
       commits:
         detention_uprising_started: true
       helps_exit:
       - t_3a_3b
       claim_id: k_sl_3a_c_r1
-      says: $friend hands $player the $secret_channel.noun.lower and $player gives the signal; prisoners seize checkpoints and open a fighting route toward the command and broadcast levels.
+      says: $friend hands $player the $secret_channel.noun and $player gives the signal; prisoners seize checkpoints and open a fighting route toward the command and broadcast levels.
       entities: []
       reach: []
       relevance:
@@ -554,7 +554,7 @@ reveals:
         friend_reached: true
         uprising_prepared: true
         military_override_codes_available: true
-      text: $friend hands $player the $secret_channel.noun.lower and $player gives the signal. Prisoners seize checkpoints and open a fighting route toward the command and broadcast levels.
+      text: $friend hands $player the $secret_channel.noun and $player gives the signal. Prisoners seize checkpoints and open a fighting route toward the command and broadcast levels.
       speaker_text:
         friend: Your signal worked. The prisoners have the checkpoints, and they're fighting their way up toward the command and broadcast levels.
         theorist: The signal worked. The prisoners have the checkpoints, and they're fighting their way up toward the command and broadcast levels.
@@ -562,13 +562,13 @@ reveals:
       earn_when: Players may lead the prisoners to the checkpoints or surface gates.
     r2:
       realization_id: SL-3A-C-R2
-      intent: $friend hands $player the $secret_channel.noun.lower, and $player gives the signal because the gate authorization is about to expire.
+      intent: $friend hands $player the $secret_channel.noun, and $player gives the signal because the gate authorization is about to expire.
       commits:
         detention_uprising_started: true
       helps_exit:
       - t_3a_3b
       claim_id: k_sl_3a_c_r2
-      says: With the emergency-gate authorization about to expire under $antagonist.first's new authority, $friend hands $player the $secret_channel.noun.lower and $player gives the signal rather than wait.
+      says: With the emergency-gate authorization about to expire under $antagonist.first's new authority, $friend hands $player the $secret_channel.noun and $player gives the signal rather than wait.
       entities: []
       reach: []
       relevance:
@@ -585,7 +585,7 @@ reveals:
         uprising_prepared: true
         military_override_codes_available: true
         override_codes_deadline_known: true
-      text: $player warns $friend that the emergency-gate authorization is about to expire. $friend hands $player the $secret_channel.noun.lower, and $player gives the signal because the authorization is about to expire.
+      text: $player warns $friend that the emergency-gate authorization is about to expire. $friend hands $player the $secret_channel.noun, and $player gives the signal because the authorization is about to expire.
       speaker_text:
         friend: Good thing we didn't wait. That authorization was about to run out.
         theorist: Dr. $friend.last didn't wait. The authorization was about to expire.
@@ -614,7 +614,7 @@ reveals:
     effects: '- Sets `wrist_tags_read`.'
     completion: "- $player knows the wrist tags' transfer date."
     abort: '- The scene is no longer `3A`.'
-    protected_boundary: "- $secret_system.upper's later phase remains undisclosed."
+    protected_boundary: "- $secret_system's later phase remains undisclosed."
   variants:
     r1:
       realization_id: SL-3A-F-R1
@@ -655,7 +655,7 @@ reveals:
   storylet_id: SL-3A-G
   title: The Loop in the Radios
   guidance:
-    pressure_role: Let $player listen to the $secret_channel.noun.lower and learn what the captives hear.
+    pressure_role: Let $player listen to the $secret_channel.noun and learn what the captives hear.
     window:
       earliest_turn: 0
       target_turn: 8
@@ -669,16 +669,16 @@ reveals:
   notes:
     available_when: '- $friend has been reached.'
     participants: "- $player.first $player.last\n- $secret_channel.noun.cap\n- Dr. $friend.first $friend.last"
-    dramatic_purpose: '- Let $player listen to the $secret_channel.noun.lower and learn what the captives hear.'
-    possible_realizations: '- $player listens to the $secret_channel.noun.lower.'
+    dramatic_purpose: '- Let $player listen to the $secret_channel.noun and learn what the captives hear.'
+    possible_realizations: '- $player listens to the $secret_channel.noun.'
     effects: '- Sets `radio_loop_known`.'
     completion: '- $player knows what the captives hear on repeat.'
     abort: '- The scene is no longer `3A`.'
-    protected_boundary: "- $secret_system.upper's later phase remains undisclosed."
+    protected_boundary: "- $secret_system's later phase remains undisclosed."
   variants:
     r1:
       realization_id: SL-3A-G-R1
-      intent: $player listens to the $secret_channel.noun.lower.
+      intent: $player listens to the $secret_channel.noun.
       commits:
         radio_loop_known: true
       helps_exit: []
@@ -709,7 +709,7 @@ reveals:
       - when:
         - broadcast_loop_confirmed
         text: It is the same ninety seconds $player timed on the truck radio. $friend's code words ride inside it and change one word. The captives know it by heart, and the guards no longer hear it. $friend says that when it stops, everyone will know.
-      earn_when: listens to the $secret_channel.noun.lower
+      earn_when: listens to the $secret_channel.noun
 - id: sl_3a_h
   storylet_id: SL-3A-H
   title: $friend's Proof
@@ -735,7 +735,7 @@ reveals:
     effects: '- Sets `friend_private_proof`.'
     completion: "- $player has $friend's private answer."
     abort: '- The scene is no longer `3A`.'
-    protected_boundary: "- $secret_system.upper's later phase remains undisclosed."
+    protected_boundary: "- $secret_system's later phase remains undisclosed."
   variants:
     r1:
       realization_id: SL-3A-H-R1
@@ -790,7 +790,7 @@ reveals:
     effects: '- Sets `checkpoint_opened`.'
     completion: '- $player knows the checkpoint reader opened on the first pass.'
     abort: '- The scene is no longer `3A`.'
-    protected_boundary: "- $secret_system.upper's later phase remains undisclosed."
+    protected_boundary: "- $secret_system's later phase remains undisclosed."
     pacing_window: "- earliest: `turn 0`\n- target: `turn 8`\n- latest: `turn 9`\n\n## Storylets for [Scene 3B — The Battle for the Broadcast](plot.md#scene-3b--the-battle-for-the-broadcast)"
   variants:
     r1:
