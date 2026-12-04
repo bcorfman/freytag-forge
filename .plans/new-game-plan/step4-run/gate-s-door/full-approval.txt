@@ -1,0 +1,1 @@
+gate_s: owner approved 2026-12-04 (build both fixes, one door line, then the whole scene test)
