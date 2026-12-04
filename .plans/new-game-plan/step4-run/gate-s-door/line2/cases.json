@@ -1,0 +1,24 @@
+{
+ "gate_s": [
+  {
+   "id": "S-1A-first",
+   "scene": "1A",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [],
+   "samples": 1,
+   "commands": [
+    {
+     "id": "S-1A-first-2",
+     "text": "Push the back door closed.",
+     "kind": "action",
+     "about": [
+      "back door"
+     ],
+     "relocates": []
+    }
+   ]
+  }
+ ]
+}
