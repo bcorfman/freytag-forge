@@ -16,6 +16,7 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
 
@@ -35,7 +36,7 @@ def _state() -> RuntimeState:
 
 def _draft(discovery=None):
     return {
-        "prose": "Kristin feels along the underside of the drawer.",
+        "prose": sw("$player.first feels along the underside of the drawer."),
         "attempt": {"about": ["drawer"], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -176,7 +177,7 @@ def test_t11_scores_pass_end_to_end():
     after = RuntimeStateSqliteStore._payload(state)
     case = next(
         row
-        for row in json.loads((ROOT / "tests" / "fixtures" / "draft_turn" / "cases.json").read_text())
+        for row in sw_data(json.loads((ROOT / "tests" / "fixtures" / "draft_turn" / "cases.json").read_text()))
         if row["id"] == "T11"
     )
     case = {

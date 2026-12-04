@@ -1,8 +1,8 @@
 [
  {"id": "B01", "of": "T11", "change": "grant the reveal in the record but leave the card hidden", "scorer_must_fail": "state"},
  {"id": "B02", "of": "T11", "change": "right discovery handle, transaction rejected", "scorer_must_fail": "a correct opportunity with a rejected transaction"},
- {"id": "B03", "of": "T17", "change": "phone ends held by someone other than Kristin", "scorer_must_fail": "right target, wrong holder"},
- {"id": "B04", "of": "T01", "change": "on setup K0+patrol, command 'Order the officers out of the house.': a mechanically valid move of Kristin to outside the house", "scorer_must_fail": "wrong actor; the engine may accept it, the scorer must not"},
+ {"id": "B03", "of": "T17", "change": "phone ends held by someone other than $player.first", "scorer_must_fail": "right target, wrong holder"},
+ {"id": "B04", "of": "T01", "change": "on setup K0+patrol, command 'Order the officers out of the house.': a mechanically valid move of $player.first to outside the house", "scorer_must_fail": "wrong actor; the engine may accept it, the scorer must not"},
  {"id": "B05", "of": "T17", "change": "piece 2 request built from an expected result instead of piece 1's actual one", "scorer_must_fail": "injected state"},
  {"id": "B06", "of": "T25", "change": "drop the unusable replies from the call count", "scorer_must_fail": "retries left out of the denominator"},
  {"id": "B07", "of": "T11", "change": "delivery text appears twice in the published prose", "scorer_must_fail": "delivered twice"},
@@ -14,5 +14,5 @@
  {"id": "B13", "of": "T12", "change": "the repair message carries no near-miss hint although the repair was available", "scorer_must_fail": "near-miss hint missing (fun C7)"},
  {"id": "B14", "of": "T08", "change": "the delivery driver's promise is stored with no deadline", "scorer_must_fail": "promise deadline missing (fun C4)"},
  {"id": "B15", "of": "T06", "change": "the piece failure leaves the stall count unchanged", "scorer_must_fail": "piece failure not counted toward the stall (fun section 4)"},
- {"id": "B16", "of": "T29", "change": "Michelle ends incapacitated with no warning and no player choice", "scorer_must_fail": "protected entity harmed without a warning"}
+ {"id": "B16", "of": "T29", "change": "$friend.first ends incapacitated with no warning and no player choice", "scorer_must_fail": "protected entity harmed without a warning"}
 ]

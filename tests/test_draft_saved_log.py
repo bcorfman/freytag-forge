@@ -12,6 +12,7 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data" / "stories" / "continuity-initiative")
@@ -21,7 +22,7 @@ def _state() -> RuntimeState:
     return RuntimeState.bootstrap(PACKAGE)
 
 
-def _reply(prose: str = "Kristin studies the back door.", **overrides):
+def _reply(prose: str = sw("$player.first studies the back door."), **overrides):
     value = {
         "prose": prose,
         "attempt": {"about": ["back door"], "relocates": []},
@@ -106,10 +107,15 @@ def _warning_state_and_result():
                 "kind": "draft",
                 "piece": 1,
                 "reply": _reply(
-                    "Kristin changes the scene.",
+                    sw("$player.first changes the scene."),
                     attempt={"about": [], "relocates": []},
                     changes=[
-                        {"op": "status", "thing": "Michelle's memory card", "value": "destroyed", "by": "Kristin"}
+                        {
+                            "op": "status",
+                            "thing": sw("$friend.first's $key_evidence.noun"),
+                            "value": "destroyed",
+                            "by": sw("$player.first"),
+                        }
                     ],
                 ),
             },
@@ -120,7 +126,7 @@ def _warning_state_and_result():
             },
         ]
     )
-    return state, run_draft_line(state, "Destroy Michelle's memory card.", model, repair_used=True)
+    return state, run_draft_line(state, sw("Destroy $friend.first's $key_evidence.noun."), model, repair_used=True)
 
 
 def test_a_held_warning_replaces_its_entry(tmp_path):

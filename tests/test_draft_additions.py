@@ -15,8 +15,11 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
+PLAYER = sw("$player.first")
+FRIEND_HOUSE = sw("$friend.first's house")
 
 
 def state_for() -> RuntimeState:
@@ -24,14 +27,14 @@ def state_for() -> RuntimeState:
 
 
 def payload(state: RuntimeState) -> str:
-    value = json.loads(RuntimeStateSqliteStore._payload(state))
+    value = sw_data(json.loads(RuntimeStateSqliteStore._payload(state)))
     value.pop("draft_log", None)
     return json.dumps(value, sort_keys=True)
 
 
 def reply(**overrides):
     value = {
-        "prose": "Kristin notices something new.",
+        "prose": sw("$player.first notices something new."),
         "attempt": {"about": ["back door"], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -46,7 +49,7 @@ def reply(**overrides):
 def addition(
     name="paper boat",
     *,
-    parent="Kristin",
+    parent=PLAYER,
     role="scenery",
     points_to=None,
     kind="thing",
@@ -72,7 +75,7 @@ def addition(
     return item
 
 
-def place_addition(name="new room", *, ref="new1", parent="Michelle's house", connects_to=()):
+def place_addition(name="new room", *, ref="new1", parent=FRIEND_HOUSE, connects_to=()):
     item = addition(name=name, ref=ref, parent=parent, kind="area")
     item["connects_to"] = list(connects_to)
     return item
@@ -231,7 +234,9 @@ def test_people_review_call_limit_has_no_discovery():
 
 def test_t08_without_commitments_creates_and_reviews_new_person():
     case = next(
-        row for row in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()) if row["id"] == "T08"
+        row
+        for row in sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))
+        if row["id"] == "T08"
     )
     draft = dict(case["calls"][0]["reply"], commitments=[])
     state = state_for()
@@ -294,8 +299,10 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
                     "kind": "draft",
                     "piece": 1,
                     "reply": reply(
-                        prose="Kristin walks into the new room.",
-                        changes=[{"op": "move", "thing": "Kristin", "to": "new room", "by": "Kristin"}],
+                        prose=sw("$player.first walks into the new room."),
+                        changes=[
+                            {"op": "move", "thing": sw("$player.first"), "to": "new room", "by": sw("$player.first")}
+                        ],
                     ),
                 }
             ]
@@ -312,8 +319,15 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
                     "kind": "draft",
                     "piece": 1,
                     "reply": reply(
-                        prose="Kristin walks back.",
-                        changes=[{"op": "move", "thing": "Kristin", "to": "Michelle's house", "by": "Kristin"}],
+                        prose=sw("$player.first walks back."),
+                        changes=[
+                            {
+                                "op": "move",
+                                "thing": sw("$player.first"),
+                                "to": sw("$friend.first's house"),
+                                "by": sw("$player.first"),
+                            }
+                        ],
                     ),
                 }
             ]
@@ -335,8 +349,10 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
                     "kind": "draft",
                     "piece": 1,
                     "reply": reply(
-                        prose="Kristin walks into the new room again.",
-                        changes=[{"op": "move", "thing": "Kristin", "to": "new room", "by": "Kristin"}],
+                        prose=sw("$player.first walks into the new room again."),
+                        changes=[
+                            {"op": "move", "thing": sw("$player.first"), "to": "new room", "by": sw("$player.first")}
+                        ],
                     ),
                 }
             ]
@@ -431,7 +447,7 @@ def test_scenery_never_carries_a_target():
 
 def test_changes_can_name_a_new_thing_by_ref():
     state = state_for()
-    changes = [{"op": "move", "thing": "new1", "to": "workstation", "by": "Kristin"}]
+    changes = [{"op": "move", "thing": "new1", "to": "workstation", "by": sw("$player.first")}]
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(additions=[addition()], changes=changes)}])
     result = run_draft_line(state, "Notice something.", fake)
     assert result.records[0].stop is None
@@ -460,7 +476,7 @@ def test_putting_a_thing_in_an_open_container_and_shutting_it_is_allowed():
                 "piece": 1,
                 "reply": reply(
                     additions=[addition(parent="drawer")],
-                    changes=[{"op": "state", "thing": "drawer", "value": "closed", "by": "Kristin"}],
+                    changes=[{"op": "state", "thing": "drawer", "value": "closed", "by": sw("$player.first")}],
                 ),
             }
         ]
@@ -508,7 +524,7 @@ def test_inventions_are_not_progress_and_add_no_requirement():
 
 @pytest.mark.parametrize("case_id", ["T02", "T07", "T09", "T24"])
 def test_required_fixture_cases(case_id):
-    cases = json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())
+    cases = sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))
     case = next(case for case in cases if case["id"] == case_id)
     state = state_for()
     fake = FakeModel(case["calls"])
@@ -519,7 +535,7 @@ def test_required_fixture_cases(case_id):
 
 
 def test_required_fixture_t03_survives_save_load(tmp_path):
-    cases = json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())
+    cases = sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))
     t02 = next(case for case in cases if case["id"] == "T02")
     t03 = next(case for case in cases if case["id"] == "T03")
     state = state_for()

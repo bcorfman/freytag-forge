@@ -9,6 +9,7 @@ from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_sn
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 
@@ -22,7 +23,7 @@ def state_for(name="continuity-initiative"):
 
 def travel_reply(change):
     return {
-        "prose": "Kristin tries to go there.",
+        "prose": sw("$player.first tries to go there."),
         "attempt": {"about": [], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -50,10 +51,10 @@ def test_unreachable_place_lines():
 
     payload = repair_request(
         state,
-        {"op": "move", "thing": "Kristin", "to": "far cellar", "by": "Kristin"},
+        {"op": "move", "thing": sw("$player.first"), "to": "far cellar", "by": sw("$player.first")},
     )
 
-    assert payload["instructions"][-2] == "Kristin cannot get to far cellar from here now. Show the attempt."
+    assert payload["instructions"][-2] == sw("$player.first cannot get to far cellar from here now. Show the attempt.")
     assert payload["instructions"][-1].startswith("Show one thing the player notices about ")
 
 
@@ -68,7 +69,7 @@ def test_travel_mover_preserves_case_in_label():
             "changes": [
                 {
                     "op": "move",
-                    "thing": "the man watching Kristin",
+                    "thing": sw("the man watching $player.first"),
                     "to": "far cellar",
                 }
             ]
@@ -77,7 +78,7 @@ def test_travel_mover_preserves_case_in_label():
         offered_ids=(),
     )
 
-    assert lines[0] == "The man watching Kristin cannot get to far cellar from here now. Show the attempt."
+    assert lines[0] == sw("The man watching $player.first cannot get to far cellar from here now. Show the attempt.")
 
 
 def test_shut_way_line():
@@ -89,7 +90,7 @@ def test_shut_way_line():
 
     payload = repair_request(
         state,
-        {"op": "move", "thing": "Kristin", "to": "outside the house", "by": "Kristin"},
+        {"op": "move", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")},
     )
 
     assert payload["instructions"][-2] == "The way to outside the house is shut."
@@ -101,7 +102,7 @@ def test_unknown_destination_gets_only_a_lead():
 
     payload = repair_request(
         state,
-        {"op": "move", "thing": "Kristin", "to": "the hidden cove", "by": "Kristin"},
+        {"op": "move", "thing": sw("$player.first"), "to": "the hidden cove", "by": sw("$player.first")},
     )
 
     added = payload["instructions"][len(payload["instructions"]) - 1 :]
@@ -146,7 +147,12 @@ def test_thing_skips_used_goal_things():
                     "kind": "draft",
                     "piece": 1,
                     "reply": travel_reply(
-                        {"op": "move", "thing": "Kristin", "to": "outside the house", "by": "Kristin"}
+                        {
+                            "op": "move",
+                            "thing": sw("$player.first"),
+                            "to": "outside the house",
+                            "by": sw("$player.first"),
+                        }
                     ),
                 }
             ]
@@ -161,7 +167,7 @@ def test_thing_skips_used_goal_things():
         previous_reply="{}",
         refusals=[{"step": 7, "code": "way_shut", "fields": ["changes.0"]}],
         state=state,
-        first_reply={"changes": [{"op": "move", "thing": "Kristin", "to": "outside the house"}]},
+        first_reply={"changes": [{"op": "move", "thing": sw("$player.first"), "to": "outside the house"}]},
         offered_ids=offered,
         earlier=(),
         record=record,

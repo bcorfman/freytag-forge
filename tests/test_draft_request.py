@@ -18,6 +18,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 
@@ -62,9 +63,9 @@ def test_request_has_the_approved_sections():
 def test_request_uses_everyday_protagonist_name_and_binds_both_forms():
     state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
 
-    assert payload["scene"]["protagonist"] == "Kristin"
-    assert bind_name(state, "Kristin").entity_id == "player"
-    assert bind_name(state, "Kristin Schweitzer").entity_id == "player"
+    assert payload["scene"]["protagonist"] == sw("$player.first")
+    assert bind_name(state, sw("$player.first")).entity_id == "player"
+    assert bind_name(state, sw("$player.full")).entity_id == "player"
 
 
 def test_request_sends_only_lines_the_scene_needs():
@@ -206,10 +207,12 @@ def test_request_lists_seats_and_places():
 def test_request_describes_carrying_and_nested_things_without_relations():
     _, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative", "1B")
 
-    memory_card = next(row for row in payload["scene"]["things"] if row["name"] == "Michelle's memory card")
-    laptop = next(row for row in payload["scene"]["things"] if row["name"] == "Kristin's laptop")
+    memory_card = next(
+        row for row in payload["scene"]["things"] if row["name"] == sw("$friend.first's $key_evidence.noun")
+    )
+    laptop = next(row for row in payload["scene"]["things"] if row["name"] == sw("$player.first's laptop"))
 
-    assert memory_card == {"name": "Michelle's memory card", "held_by": "Kristin"}
+    assert memory_card == {"name": sw("$friend.first's $key_evidence.noun"), "held_by": sw("$player.first")}
     assert laptop["place"] == "center console"
     assert "held_by" not in laptop
     assert all("relation" not in row for group in payload["scene"].values() if isinstance(group, list) for row in group)
@@ -219,7 +222,7 @@ def test_request_omits_pressure_when_only_punctuation_and_spacing_differ():
     root = ROOT / "data" / "stories" / "continuity-initiative"
     state, payload = _payload(root)
     projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
-    projection = projection.model_copy(update={"pressure": "  FIND evidence of Michelle's disappearance!!!  "})
+    projection = projection.model_copy(update={"pressure": sw("  FIND evidence of $friend.first's disappearance!!!  ")})
 
     rebuilt = build_draft_payload(state, command="Inspect the room.", projection=projection)
 

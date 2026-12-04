@@ -13,9 +13,10 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
-CASES = {row["id"]: row for row in json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text())}
+CASES = {row["id"]: row for row in sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))}
 
 
 def state_for() -> RuntimeState:
@@ -39,7 +40,7 @@ def test_a_plain_new_thing_starts_a_thread_only_when_pursued() -> None:
     first = run_draft_line(state, case["line"], FakeModel(case["calls"]), line_index=1)
     assert not first.records[0].thread_events
     reply = {
-        "prose": "Kristin looks at the paper boat.",
+        "prose": sw("$player.first looks at the paper boat."),
         "attempt": {"about": ["paper boat"], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -167,7 +168,7 @@ def test_a_plain_thing_is_known_from_facts(tmp_path) -> None:
     store.save("thread-test", state)
     loaded = store.load("thread-test", state.package)
     reply = {
-        "prose": "Kristin looks at the paper boat.",
+        "prose": sw("$player.first looks at the paper boat."),
         "attempt": {"about": ["paper boat"], "relocates": []},
         "clarify": [],
         "additions": [],
