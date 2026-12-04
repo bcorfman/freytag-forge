@@ -79,6 +79,18 @@ def test_render_draft_never_prints_python_null_or_bool():
     assert "Null." in system
 
 
+def test_render_draft_omits_null_repair_fact_but_keeps_draft_words():
+    value = payload()
+    value["repair"]["problems"] = [
+        {"field": "prose", "problem": "Keep the fact grounded.", "fact": None, "draft_words": "a bright kite"}
+    ]
+
+    _system, user = render_draft(value)
+
+    assert "Fact:" not in user
+    assert "Draft words: a bright kite." in user
+
+
 def test_render_draft_renders_remembered_shapes_strictly():
     thing = payload()
     thing["remembered"] = {"thing": "kite", "description": "Its tail is torn."}

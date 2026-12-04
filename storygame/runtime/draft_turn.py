@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from copy import deepcopy
 
 from storygame.runtime import draft_line
@@ -696,10 +696,14 @@ def _repair_diff(record, repaired):
     rejected = {field for item in record.refusals for field in item.fields}
 
     def rows(reply):
+        additions = reply.get("additions", [])
+        changes = reply.get("changes", [])
+        commitments = reply.get("commitments", [])
         return (
             [
                 ("additions", i, str(item.get("name", "")).casefold(), str(item.get("name", "")))
-                for i, item in enumerate(reply.get("additions", []))
+                for i, item in enumerate(additions if isinstance(additions, list) else [])
+                if isinstance(item, Mapping)
             ]
             + [
                 (
@@ -708,9 +712,13 @@ def _repair_diff(record, repaired):
                     f"{item.get('op', '')}:{str(item.get('thing', '')).casefold()}",
                     str(item.get("thing", "")),
                 )
-                for i, item in enumerate(reply.get("changes", []))
+                for i, item in enumerate(changes if isinstance(changes, list) else [])
+                if isinstance(item, Mapping)
             ]
-            + [("commitments", i, "commitment", "commitment") for i, _item in enumerate(reply.get("commitments", []))]
+            + [
+                ("commitments", i, "commitment", "commitment")
+                for i, _item in enumerate(commitments if isinstance(commitments, list) else [])
+            ]
             + ([("discovery", 0, "discovery", "discovery")] if reply.get("discovery") is not None else [])
         )
 
