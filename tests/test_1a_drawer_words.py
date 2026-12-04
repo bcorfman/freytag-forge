@@ -37,9 +37,7 @@ def test_1a_josephine_codes_reach_the_player(address: str) -> None:
 
 
 def test_1a_handoff_does_not_repeat_the_card_find() -> None:
-    assert JOSEPHINE_KNEW_SENTENCE not in story_text(
-        "delivery:continuity_initiative_known.fallback_text", package=PACKAGE
-    )
+    assert JOSEPHINE_KNEW_SENTENCE not in story_text("delivery:federal_program_known.fallback_text", package=PACKAGE)
 
 
 def _projected_handoff(player_input: str):

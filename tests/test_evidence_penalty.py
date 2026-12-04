@@ -26,8 +26,8 @@ GAPS = (
 )
 FORCED_DELIVERIES = (("3B", "detention_locations_secured", "evidence_gap_marked_site_list"),)
 EARNED_DELIVERIES = (
-    ("2B", "theorist_janus_role_known", "janus_evidence", "k_sl_2b_b_r4"),
-    ("2C", "evidence_ready_to_transmit", "janus_evidence", "k_sl_2c_d_r3"),
+    ("2B", "theorist_secret_system_role_known", "secret_system_evidence", "k_sl_2b_b_r4"),
+    ("2C", "evidence_ready_to_transmit", "secret_system_evidence", "k_sl_2c_d_r3"),
     ("3B", "detention_locations_secured", "human_security_control", "k_sl_3b_b_r1"),
 )
 

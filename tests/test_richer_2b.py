@@ -51,7 +51,7 @@ def test_the_build_record_and_transfer_queue_things_are_declared_plainly_and_pla
     assert items["transfer_queue"].scoped_aliases == ("queue", "transfers", "held transfers")
     placements = _scene().item_placements
     assert all(placements[item_id].text for item_id in NEW_THINGS)
-    assert all(placements[item_id].parent == "janus_archive" for item_id in NEW_THINGS)
+    assert all(placements[item_id].parent == "secret_system_archive" for item_id in NEW_THINGS)
     assert {"badge_checks_read", "held_transfers_seen", "ticket_header_matched"} <= set(PACKAGE.world.facts)
 
 
@@ -140,7 +140,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         assert all(phrase in entry.delivery_text.casefold() for phrase in phrases)
         assert {(operation.fact_id, operation.value) for operation in entry.establishes} == {(fact_id, True)}
         realization = routes[storylet_id].realizations[0]
-        assert realization.protected_knowledge_boundaries == ("janus_phase_two",)
+        assert realization.protected_knowledge_boundaries == ("secret_system_phase_two",)
 
 
 def test_the_transfer_queue_and_the_build_record_are_reachable_when_earned():

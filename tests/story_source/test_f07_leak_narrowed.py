@@ -38,7 +38,7 @@ def test_leak_narrowed_has_exactly_the_two_contract_mutations(tmp_path: Path) ->
     root = copy_fixture("mini_ok", tmp_path)
     before = load_tree(root)
     patch_source(root, "scenes/1A.match.yaml", "claims.k_sl_1a_b_r0.leak_terms", ["memory card"])
-    patch_source(root, "scenes/1A.yaml", "reveals[find_card].variants.quiet.boundaries", ["janus_phase_two"])
+    patch_source(root, "scenes/1A.yaml", "reveals[find_card].variants.quiet.boundaries", ["secret_system_phase_two"])
 
     assert _changed_paths(before, load_tree(root)) == {
         "scenes/1A.match.yaml.claims.k_sl_1a_b_r0.leak_terms",
@@ -50,7 +50,7 @@ def test_leak_narrowed_diagnostics(tmp_path: Path) -> None:
     story_source = require_story_source()
     root = copy_fixture("mini_ok", tmp_path)
     patch_source(root, "scenes/1A.match.yaml", "claims.k_sl_1a_b_r0.leak_terms", ["memory card"])
-    patch_source(root, "scenes/1A.yaml", "reveals[find_card].variants.quiet.boundaries", ["janus_phase_two"])
+    patch_source(root, "scenes/1A.yaml", "reveals[find_card].variants.quiet.boundaries", ["secret_system_phase_two"])
 
     diagnostics = story_source.check_source_tree(root)
     assert sorted(diagnostic.name for diagnostic in diagnostics) == [

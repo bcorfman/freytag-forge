@@ -318,7 +318,7 @@ def test_boarded_snapshot_round_trip_preserves_following_turn(monkeypatch: pytes
 
 def test_staged_cue_is_withheld_from_engine_text_out_of_reach(monkeypatch: pytest.MonkeyPatch) -> None:
     state, provider, engine = _real_boarding_engine()
-    delivery = next(item for item in PACKAGE.deliveries if item.fact_id == "continuity_initiative_known")
+    delivery = next(item for item in PACKAGE.deliveries if item.fact_id == "federal_program_known")
     state.staged_cue_fact_id = delivery.fact_id
     state.staged_cue_stage = 1
     monkeypatch.setattr(

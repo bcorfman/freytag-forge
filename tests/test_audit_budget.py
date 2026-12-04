@@ -28,10 +28,10 @@ def _package(tmp_path: Path, *, alternate: bool = False, with_knowledge: bool = 
     scene_path = source / "scenes" / "1A.yaml"
     match_path = source / "scenes" / "1A.match.yaml"
     scene = yaml.safe_load(scene_path.read_text(encoding="utf-8"))
-    scene["facts"]["deep_statement_known"]["delivery"] = scene["facts"]["continuity_initiative_known"].pop("delivery")
+    scene["facts"]["deep_statement_known"]["delivery"] = scene["facts"]["federal_program_known"].pop("delivery")
     scene_path.write_text(yaml.safe_dump(scene, sort_keys=False, width=10_000), encoding="utf-8")
     match = yaml.safe_load(match_path.read_text(encoding="utf-8"))
-    match["deliveries"]["deep_statement_known"] = match["deliveries"].pop("continuity_initiative_known")
+    match["deliveries"]["deep_statement_known"] = match["deliveries"].pop("federal_program_known")
     match_path.write_text(yaml.safe_dump(match, sort_keys=False, width=10_000), encoding="utf-8")
     patch_source(
         source,
@@ -43,16 +43,12 @@ def _package(tmp_path: Path, *, alternate: bool = False, with_knowledge: bool = 
     patch_source(source, "scenes/1A.yaml", "beats[player_steadies_1a].sets", {"deep_statement_known": True})
 
     if not with_knowledge:
-        scene["facts"]["continuity_initiative_known"]["delivery"] = scene["facts"]["deep_statement_known"].pop(
-            "delivery"
-        )
+        scene["facts"]["federal_program_known"]["delivery"] = scene["facts"]["deep_statement_known"].pop("delivery")
         scene_path.write_text(yaml.safe_dump(scene, sort_keys=False, width=10_000), encoding="utf-8")
-        match["deliveries"]["continuity_initiative_known"] = match["deliveries"].pop("deep_statement_known")
+        match["deliveries"]["federal_program_known"] = match["deliveries"].pop("deep_statement_known")
         match_path.write_text(yaml.safe_dump(match, sort_keys=False, width=10_000), encoding="utf-8")
         patch_source(source, "scenes/1A.yaml", "reveals[sl_1a_a].variants.r1.audience.player_visible", False)
-        patch_source(
-            source, "scenes/1A.yaml", "bridge[bridge_1a_actionable_lead].when", ["continuity_initiative_known"]
-        )
+        patch_source(source, "scenes/1A.yaml", "bridge[bridge_1a_actionable_lead].when", ["federal_program_known"])
     if alternate:
         patch_source(
             source,

@@ -194,7 +194,7 @@ def test_real_staged_handoff_is_recorded_as_forced() -> None:
     state = _state()
     for predicate in ("friend_lead_actionable", "patrol_return_pressure", "key_evidence_recovered"):
         state.facts.assert_fact(Fact(predicate=predicate, subject="story", value="true"))
-    state.staged_handoff_fact_ids = ("continuity_initiative_known",)
+    state.staged_handoff_fact_ids = ("federal_program_known",)
     state.turn_index = 13
     engine = RuntimeEngine(state, _provider("The room stays quiet."))
 
@@ -243,7 +243,7 @@ def test_late_earned_exit_is_recorded_as_earned() -> None:
         forced_state.facts.assert_fact(Fact(predicate=predicate, subject="story", value="true"))
     forced_state.turn_index = window.handoff_after_turns + 1
     forced_state.scene_entered_at_turn = 0
-    forced_state.staged_handoff_fact_ids = ("continuity_initiative_known",)
+    forced_state.staged_handoff_fact_ids = ("federal_program_known",)
     forced_engine = RuntimeEngine(forced_state, _provider("The patrol closes in."))
 
     forced_engine.turn("Search the kitchen.")
@@ -255,7 +255,7 @@ def test_late_earned_exit_is_recorded_as_earned() -> None:
 def test_authored_exit_at_deadline_is_recorded_as_earned() -> None:
     state = _state()
     for predicate in (
-        "continuity_initiative_known",
+        "federal_program_known",
         "friend_lead_actionable",
         "patrol_return_pressure",
         "key_evidence_recovered",
@@ -281,7 +281,7 @@ def test_authored_transition_on_a_no_reveal_turn_is_earned() -> None:
     for predicate in (
         "drawer_gap_pointed_out",
         "key_evidence_recovered",
-        "continuity_initiative_known",
+        "federal_program_known",
         "friend_lead_actionable",
         "friend_warning_known",
         "patrol_return_pressure",

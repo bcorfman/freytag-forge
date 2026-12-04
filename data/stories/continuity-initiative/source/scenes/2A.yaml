@@ -254,9 +254,9 @@ reveals:
     available_while:
       inspection_window_missed: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2A.3
   - 2A.4
@@ -314,9 +314,9 @@ reveals:
     available_while:
       manifold_fault_found: true
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2A.3
   - 2A.4
@@ -432,9 +432,9 @@ reveals:
     available_while:
       inspection_window_missed: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2A.2
   notes:
@@ -491,9 +491,9 @@ reveals:
     available_while:
       inspection_window_missed: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2A.2
   notes:
@@ -551,9 +551,9 @@ reveals:
       inspection_window_missed: false
       manifold_fault_found: true
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2A.3
   notes:
@@ -609,9 +609,9 @@ reveals:
       inspection_window_missed: false
       manifold_fault_found: true
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2A.4
   notes:
@@ -669,9 +669,9 @@ reveals:
     available_while:
       inspection_window_missed: true
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2A.3
   - 2A.4

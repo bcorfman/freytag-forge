@@ -112,11 +112,11 @@ test("forced 1A handoff fallback is eligible from a committed fact predicate", (
     transition_cause: "forced",
     selected_reveal: { knowledge_ids: [], delivery_fact_ids: [] },
     pre_state: { staged_handoff_fact_ids: [] },
-    committed_delta: { fact_predicates: ["continuity_initiative_known"], scene_from: null, scene_to: null },
+    committed_delta: { fact_predicates: ["federal_program_known"], scene_from: null, scene_to: null },
   });
   const eligible = eligibleAuthoredTexts(forced, real);
-  assert.deepEqual(eligible.filter((item) => item.source.kind === "handoff_fallback").map((item) => item.source.id), ["continuity_initiative_known"]);
-  assert.match(eligible.find((item) => item.source.id === "continuity_initiative_known").text, /Continuity Initiative/);
+  assert.deepEqual(eligible.filter((item) => item.source.kind === "handoff_fallback").map((item) => item.source.id), ["federal_program_known"]);
+  assert.match(eligible.find((item) => item.source.id === "federal_program_known").text, /Continuity Initiative/);
   assert.deepEqual(eligibleAuthoredTexts({ ...forced, committed_delta: { fact_predicates: [] } }, real), []);
   assert.deepEqual(eligibleAuthoredTexts({ ...forced, outcome: "rejected" }, real), []);
 });

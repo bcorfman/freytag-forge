@@ -439,7 +439,7 @@ def test_four_new_optional_storylets_share_their_beats_windows_and_conditions():
         assert actual == conditions
         assert realization.id == f"{storylet_id}-R1"
         assert realization.source_beats == (source_beat,)
-        assert realization.protected_knowledge_boundaries == ("janus_phase_two",)
+        assert realization.protected_knowledge_boundaries == ("secret_system_phase_two",)
 
 
 def test_the_new_reveals_are_quiet_short_and_exact():

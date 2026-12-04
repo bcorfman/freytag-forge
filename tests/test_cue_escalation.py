@@ -15,7 +15,7 @@ from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-FACT_ID = "continuity_initiative_known"
+FACT_ID = "federal_program_known"
 
 
 def _state() -> RuntimeState:

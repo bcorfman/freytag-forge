@@ -1,6 +1,6 @@
 schema: 1
 scene: 2B
-location: janus_archive
+location: secret_system_archive
 objective: Find the truth in the archive before the audit finds them
 freytag_phase: rising_action
 situation: The facility's restricted records archive, with rows of terminals and a medical terminal tied to the detention levels. An audit sweep is working down the aisles toward $player and $theorist.
@@ -39,7 +39,7 @@ entry_claims:
   says: The archive crisis is immediate and evidence must be secured.
   entities:
   - player
-  - janus_archive
+  - secret_system_archive
   reach: []
   relevance:
     entity_ids: []
@@ -96,7 +96,7 @@ outline:
   - the ticket header
   prose: "As they move to leave, the medical terminal in the archive prints a maintenance line. It is in $friend's private phrasing, and it ends with \"$friend.nickname,\" the name only $player uses for her. $friend has been using her access to the medical terminal to alter prisoner classifications, delay transfers and send coded messages through maintenance reports.\n\n$player can type one reply. $friend answers once. She is alive. She is working against the facility from inside. She will send a route when she can. She says nothing about an uprising or the broadcast system.\n\n$friend is not waiting to be rescued. That changes how $player leaves the archive.\n\n$player has reason to doubt a message that finds her. She was left behind as bait. If she has seen the held transfers, she can check the maintenance line against them: it carries the same ticket header and the same closing code, sensor fault. Whoever held the transfers wrote it. This is also how $friend's later messages travel, hidden among the maintenance reports nobody reads.\n\nIf the audit reaches them first, the shift supervisor sees them and does not raise the alarm. He lets them go. He is one of the workers $friend has quietly recruited, though $player does not learn that here."
 facts:
-  janus_evidence:
+  secret_system_evidence:
     purpose: $player has secured archive material showing $secret_system classified Americans for detention, leverage, and political control.
     delivery:
       source_kind: observation
@@ -119,7 +119,7 @@ facts:
       source_kind: observation
       source_entity: player
       fallback_text: $player was bait. $player's file says she was left behind as bait. $antagonist.first expected her to lead investigators to $theorist.
-  theorist_janus_role_known:
+  theorist_secret_system_role_known:
     purpose: $player knows $theorist wrote $secret_system AI software to identify threats.
     delivery:
       source_kind: message
@@ -142,10 +142,10 @@ facts:
   theorist_name_kept:
     purpose: $player kept $theorist's name in the $secret_system $author_record.noun.
     on_assert:
-    - move: copied_janus_files
+    - move: copied_secret_system_files
       parent: player
       text: with $player
-    - reveal: copied_janus_files
+    - reveal: copied_secret_system_files
     delivery:
       source_kind: message
       source_entity: theorist
@@ -153,10 +153,10 @@ facts:
   theorist_name_erased:
     purpose: $player allowed $theorist's name to be erased from the $secret_system $author_record.noun.
     on_assert:
-    - move: copied_janus_files
+    - move: copied_secret_system_files
       parent: player
       text: with $player
-    - reveal: copied_janus_files
+    - reveal: copied_secret_system_files
     delivery:
       source_kind: message
       source_entity: theorist
@@ -179,25 +179,25 @@ facts:
     purpose: The live audit has reached $player and $theorist in the archive stacks.
   archive_crisis_understood:
     purpose: $player has secured $secret_system evidence, learned the bait/$theorist revelations, and recognized $friend’s active resistance, completing the archive crisis.
-  janus_known:
+  secret_system_known:
     purpose: $player has identified $secret_system as the selection system before its records expose $theorist's role.
   friend_selected_for_resistance_influence:
     purpose: $player knows $secret_system selected $friend for her predicted ability to unite resistance.
 placements:
   archive_terminals:
-    parent: janus_archive
+    parent: secret_system_archive
   medical_terminal:
-    parent: janus_archive
+    parent: secret_system_archive
   author_record:
-    parent: janus_archive
+    parent: secret_system_archive
     text: below the personnel records on the archive terminals
   transfer_queue:
-    parent: janus_archive
+    parent: secret_system_archive
     text: in the transfer listing on the archive terminals
   cooling_service_archive_panel:
     parent: infrastructure_corridors
   shift_supervisor:
-    parent: janus_archive
+    parent: secret_system_archive
     text: leading the audit sweep between the archive stacks
 beats:
 - id: audit_window_2b
@@ -244,7 +244,7 @@ reveals:
     available_while:
       audit_window_missed: false
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2B.1
   - 2B.2
@@ -272,14 +272,14 @@ reveals:
       entities:
       - player
       - theorist
-      - janus_archive
+      - secret_system_archive
       - archive_terminals
       reach: []
       relevance:
         entity_ids:
         - player
         - theorist
-        - janus_archive
+        - secret_system_archive
         - archive_terminals
         priority: 10
       audience:
@@ -304,7 +304,7 @@ reveals:
     available_while:
       player_file_read: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2B.1
   - 2B.2
@@ -314,7 +314,7 @@ reveals:
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The shift supervisor\n- Archive terminals\n- Copied $secret_system files"
     dramatic_purpose: "- Make one file pull reveal $player’s bait status, $secret_system, and $theorist’s role.\n- Turn the audit into a whispered confrontation."
     possible_realizations: "- $player pulls her own file first.\n- The record reads, “RETAINED — predicted to lead investigators to $theorist.last.upper.”\n- The $author_record.noun below it names $theorist as $secret_system’s author.\n- $player confronts $theorist between the shelves while the audit passes.\n- $theorist admits that he wrote the software and claims he broke with $antagonist.first.\n- $theorist asks $player to remove his name before they copy the files.\n- $player keeps his name or lets him erase it."
-    effects: "- May set `janus_known`.\n- May set `janus_evidence`.\n- May set `player_was_bait`.\n- May set `friend_selected_for_resistance_influence`.\n- May set `theorist_janus_role_known`.\n- May set `theorist_claimed_reform_motive`.\n- May set `archive_crisis_understood`."
+    effects: "- May set `secret_system_known`.\n- May set `secret_system_evidence`.\n- May set `player_was_bait`.\n- May set `friend_selected_for_resistance_influence`.\n- May set `theorist_secret_system_role_known`.\n- May set `theorist_claimed_reform_motive`.\n- May set `archive_crisis_understood`."
     completion: '- $player has confronted $theorist and resolved whether his name stays in the $author_record.noun.'
     abort: '- The scene is no longer `2B`.'
     protected_boundary: '- $friend’s uprising and the broadcast solution remain undisclosed.'
@@ -324,12 +324,12 @@ reveals:
       intent: $player keeps $theorist’s name while the single file pull reveals $secret_system, her bait status, and his role.
       commits:
         theorist_name_kept: true
-        theorist_janus_role_known: true
+        theorist_secret_system_role_known: true
         theorist_claimed_reform_motive: true
-        janus_known: true
+        secret_system_known: true
         player_was_bait: true
         friend_selected_for_resistance_influence: true
-        janus_evidence: true
+        secret_system_evidence: true
         archive_crisis_understood: true
       helps_exit:
       - t_2b_2c
@@ -346,17 +346,17 @@ reveals:
       entities:
       - player
       - theorist
-      - janus_archive
+      - secret_system_archive
       - archive_terminals
-      - copied_janus_files
+      - copied_secret_system_files
       reach: []
       relevance:
         entity_ids:
         - player
         - theorist
-        - janus_archive
+        - secret_system_archive
         - archive_terminals
-        - copied_janus_files
+        - copied_secret_system_files
         priority: 10
       audience:
         kind: public
@@ -373,12 +373,12 @@ reveals:
       intent: $player lets $theorist erase his name while the archive preserves the $secret_system evidence and the confrontation.
       commits:
         theorist_name_erased: true
-        theorist_janus_role_known: true
+        theorist_secret_system_role_known: true
         theorist_claimed_reform_motive: true
-        janus_known: true
+        secret_system_known: true
         player_was_bait: true
         friend_selected_for_resistance_influence: true
-        janus_evidence: true
+        secret_system_evidence: true
         archive_crisis_understood: true
         evidence_gap_development_record: true
       helps_exit:
@@ -398,17 +398,17 @@ reveals:
       entities:
       - player
       - theorist
-      - janus_archive
+      - secret_system_archive
       - archive_terminals
-      - copied_janus_files
+      - copied_secret_system_files
       reach: []
       relevance:
         entity_ids:
         - player
         - theorist
-        - janus_archive
+        - secret_system_archive
         - archive_terminals
-        - copied_janus_files
+        - copied_secret_system_files
         priority: 10
       audience:
         kind: public
@@ -432,7 +432,7 @@ reveals:
     available_while:
       archive_crisis_understood: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2B.4
   notes:
@@ -461,13 +461,13 @@ reveals:
       entities:
       - player
       - friend
-      - janus_archive
+      - secret_system_archive
       - medical_terminal
       reach: []
       relevance:
         entity_ids:
         - friend
-        - janus_archive
+        - secret_system_archive
         - medical_terminal
         priority: 10
       audience:
@@ -477,7 +477,7 @@ reveals:
       voiceable: true
       repeatable: false
       when:
-        janus_evidence: true
+        secret_system_evidence: true
       text: $player types one reply to the maintenance line. $friend answers once. She is alive. She is working inside the facility. She will send a route.
       earn_when: types one reply to the maintenance line on the medical terminal
 - id: sl_2b_d
@@ -492,7 +492,7 @@ reveals:
     available_while:
       audit_window_missed: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2B.1
   - 2B.2
@@ -503,7 +503,7 @@ reveals:
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The shift supervisor\n- Archive terminals\n- Medical terminal\n- Copied $secret_system files"
     dramatic_purpose: '- Complete the archive crisis when the audit closes the normal choice.'
     possible_realizations: "- The audit reaches the stacks.\n- The shift supervisor sees $player and $theorist but does not raise the alarm.\n- $player keeps $theorist’s name in the $author_record.noun.\n- They leave with the copied $secret_system files.\n- $friend’s maintenance line prints as they leave.\n- $player receives $friend’s one reply."
-    effects: "- Sets `theorist_name_kept`.\n- Sets `janus_known`.\n- Sets `janus_evidence`.\n- Sets `player_was_bait`.\n- Sets `friend_selected_for_resistance_influence`.\n- Sets `theorist_janus_role_known`.\n- Sets `theorist_claimed_reform_motive`.\n- Sets `friend_resistance_known`.\n- Sets `friend_reply_received`.\n- Sets `archive_crisis_understood`."
+    effects: "- Sets `theorist_name_kept`.\n- Sets `secret_system_known`.\n- Sets `secret_system_evidence`.\n- Sets `player_was_bait`.\n- Sets `friend_selected_for_resistance_influence`.\n- Sets `theorist_secret_system_role_known`.\n- Sets `theorist_claimed_reform_motive`.\n- Sets `friend_resistance_known`.\n- Sets `friend_reply_received`.\n- Sets `archive_crisis_understood`."
     completion: '- $player and $theorist leave the archive with the files and the audit has passed.'
     abort: '- The scene is no longer `2B`.'
     protected_boundary: '- The uprising and broadcast solution remain undisclosed.'
@@ -513,12 +513,12 @@ reveals:
       intent: The audit reaches the stacks. $player keeps $theorist’s name, copies the $secret_system files, and receives $friend’s one reply.
       commits:
         theorist_name_kept: true
-        janus_known: true
+        secret_system_known: true
         player_was_bait: true
         friend_selected_for_resistance_influence: true
-        theorist_janus_role_known: true
+        theorist_secret_system_role_known: true
         theorist_claimed_reform_motive: true
-        janus_evidence: true
+        secret_system_evidence: true
         friend_resistance_known: true
         friend_reply_received: true
         archive_crisis_understood: true
@@ -562,12 +562,12 @@ reveals:
         repeatable: false
         commits_subset:
           theorist_name_kept: true
-          janus_known: true
+          secret_system_known: true
           player_was_bait: true
           friend_selected_for_resistance_influence: true
-          theorist_janus_role_known: true
+          theorist_secret_system_role_known: true
           theorist_claimed_reform_motive: true
-          janus_evidence: true
+          secret_system_evidence: true
           friend_resistance_known: true
           friend_reply_received: true
           archive_crisis_understood: true
@@ -584,7 +584,7 @@ reveals:
       audit_window_missed: false
       player_file_read: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2B.3
   notes:
@@ -642,7 +642,7 @@ reveals:
     available_while:
       audit_window_missed: false
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2B.2
   notes:
@@ -698,7 +698,7 @@ reveals:
       archive_crisis_understood: true
       held_transfers_seen: true
     boundaries:
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 2B.4
   notes:
@@ -746,8 +746,8 @@ bridge:
 - id: bridge_2b_archive_crisis
   kind: bridge
   when:
-  - janus_evidence
-  - theorist_janus_role_known
+  - secret_system_evidence
+  - theorist_secret_system_role_known
   - theorist_claimed_reform_motive
   - friend_resistance_known
   commits:
@@ -764,7 +764,7 @@ bridge:
     - player
     - friend
     - theorist
-    - janus_archive
+    - secret_system_archive
     reach: []
     relevance:
       entity_ids: []
@@ -785,12 +785,12 @@ bridge:
   commits:
     audit_window_missed: true
     theorist_name_kept: true
-    janus_known: true
+    secret_system_known: true
     player_was_bait: true
     friend_selected_for_resistance_influence: true
-    theorist_janus_role_known: true
+    theorist_secret_system_role_known: true
     theorist_claimed_reform_motive: true
-    janus_evidence: true
+    secret_system_evidence: true
     friend_resistance_known: true
     friend_reply_received: true
     archive_crisis_understood: true
@@ -838,8 +838,8 @@ exit:
   bridge: $player and $theorist slip out of the archive with the copied files. In the command corridor beyond, doors are already closing at both ends.
 order:
   deliveries:
-  - janus_evidence
-  - theorist_janus_role_known
+  - secret_system_evidence
+  - theorist_secret_system_role_known
   - theorist_claimed_reform_motive
   - player_was_bait
   - theorist_name_kept

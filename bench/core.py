@@ -608,7 +608,7 @@ def establish_prior_beats(package: Any, state: RuntimeState, scene_id: str, beat
     into the requested beat stays live and keeps offering its reveal.
 
     Storylets are OPTIONAL, and some exclude each other: SL-1A-B and SL-1A-D are
-    both gated on continuity_initiative_known being false, so whichever fires
+    both gated on federal_program_known being false, so whichever fires
     first blocks the other for good. Assuming every earlier storylet fired would
     therefore assert a history no player could have had, and would pad the scene
     with knowledge from paths not taken. Each candidate's activation conditions

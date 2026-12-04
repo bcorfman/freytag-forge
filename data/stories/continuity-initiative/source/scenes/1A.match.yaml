@@ -556,7 +556,7 @@ claims:
     - kitchen floor
     - empty house
 deliveries:
-  continuity_initiative_known:
+  federal_program_known:
     must_convey:
     - - $friend's $key_evidence.noun
       - $friend's files

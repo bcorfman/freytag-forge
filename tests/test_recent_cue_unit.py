@@ -92,7 +92,7 @@ def test_staged_cue_referent_is_used_by_engine(monkeypatch: pytest.MonkeyPatch, 
     engine, _provider = _engine(monkeypatch, state)
 
     first = engine.turn("Go in the house.")
-    cue_text = next(item.cue_text for item in PACKAGE.deliveries if item.fact_id == "continuity_initiative_known")
+    cue_text = next(item.cue_text for item in PACKAGE.deliveries if item.fact_id == "federal_program_known")
     result = engine.turn(command)
 
     assert first.selected_knowledge_ids == ()

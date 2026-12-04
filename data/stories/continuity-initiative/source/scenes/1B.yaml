@@ -269,8 +269,8 @@ reveals:
       bench_clues_recovered: false
     boundaries:
     - theorist_history
-    - janus_selection_system
-    - janus_phase_two
+    - secret_system_selection_system
+    - secret_system_phase_two
   from_outline:
   - 1B.1
   notes:
@@ -326,8 +326,8 @@ reveals:
       bench_clues_recovered: true
     boundaries:
     - theorist_history
-    - janus_selection_system
-    - janus_phase_two
+    - secret_system_selection_system
+    - secret_system_phase_two
   from_outline:
   - 1B.1
   notes:
@@ -403,8 +403,8 @@ reveals:
       bench_clues_recovered: false
     boundaries:
     - theorist_history
-    - janus_selection_system
-    - janus_phase_two
+    - secret_system_selection_system
+    - secret_system_phase_two
   from_outline:
   - 1B.1
   notes:
@@ -460,8 +460,8 @@ reveals:
     available_while: {}
     boundaries:
     - theorist_history
-    - janus_selection_system
-    - janus_phase_two
+    - secret_system_selection_system
+    - secret_system_phase_two
   from_outline:
   - 1B.2
   - 1B.3
@@ -544,8 +544,8 @@ reveals:
       missing_may_be_alive: true
     boundaries:
     - theorist_history
-    - janus_selection_system
-    - janus_phase_two
+    - secret_system_selection_system
+    - secret_system_phase_two
   from_outline:
   - 1B.4
   notes:
@@ -622,9 +622,9 @@ reveals:
       latest_turn: 12
     available_while: {}
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1B.1
   notes:
@@ -682,9 +682,9 @@ reveals:
     available_while:
       theorist_identified: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1B.2
   notes:
@@ -741,9 +741,9 @@ reveals:
     available_while:
       missing_may_be_alive: true
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1B.3
   notes:

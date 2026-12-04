@@ -15,7 +15,7 @@ PACKAGE = Path("data/stories/continuity-initiative")
 
 def test_delivery_fact_id_is_rejected_as_an_implementation_only_token(tmp_path: Path) -> None:
     package_root = compiled_story_copy(tmp_path)
-    fact_id = "continuity_initiative_known"
+    fact_id = "federal_program_known"
     source_path = package_root / "source" / "scenes" / "1A.yaml"
     data = yaml.safe_load(source_path.read_text(encoding="utf-8"))
     reveal = next(
@@ -38,7 +38,7 @@ def test_unmodified_package_loads() -> None:
 
 def test_delivery_token_matcher_respects_token_boundaries() -> None:
     package = load_story_package(PACKAGE)
-    fact_id = "continuity_initiative_known"
+    fact_id = "federal_program_known"
     matcher = _delivery_token_matcher(package)
 
     assert matcher.search(f"x{fact_id}".casefold()) is None
