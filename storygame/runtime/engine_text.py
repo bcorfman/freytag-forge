@@ -13,6 +13,16 @@ def protagonist_name(package) -> str:
     return short_name(protagonist)
 
 
+def draft_name(state, entity_id: str, world=None) -> str:
+    """Return a draft-facing name while preserving undisclosed labels."""
+    if world is None:
+        world = world_for(state.package, state.facts)
+    shown = display_name(state.package, state.facts, world, entity_id)
+    if world.is_a(entity_id, "character") and shown == world.name(entity_id):
+        return world.everyday_name(entity_id)
+    return shown
+
+
 def with_article(name: str) -> str:
     if "'s " in name:
         return name

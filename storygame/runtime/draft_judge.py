@@ -41,10 +41,10 @@ from storygame.runtime.draft_types import (
     PreparedPiece,
 )
 from storygame.runtime.engine import NarrationSegment, RuntimeEngine
-from storygame.runtime.engine_text import fixed_article_name, protagonist_name
+from storygame.runtime.engine_text import draft_name, fixed_article_name, protagonist_name
 from storygame.runtime.reveal_eligibility import explain_reveal
 from storygame.runtime.validation import ProposalValidationError
-from storygame.runtime.world_model import display_name, world_for
+from storygame.runtime.world_model import world_for
 
 
 def judge_draft(
@@ -196,9 +196,7 @@ def _early_stop(prepared, starting, base, raw, parsed, reply, other_dropped=Fals
                 unavailable.append(f"clarify.{index}")
             else:
                 world = world_for(starting.package, starting.facts)
-                options.append(
-                    (binding.entity_id, display_name(starting.package, starting.facts, world, binding.entity_id))
-                )
+                options.append((binding.entity_id, draft_name(starting, binding.entity_id, world)))
         if unavailable:
             return DraftLineResult(
                 "", (clarify_failure(base, raw, parsed, reply.prose, "name_not_available", unavailable),)

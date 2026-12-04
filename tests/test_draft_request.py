@@ -58,6 +58,14 @@ def test_request_has_the_approved_sections():
     assert state.current_scene_id == "1A"
 
 
+def test_request_uses_everyday_protagonist_name_and_binds_both_forms():
+    state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
+
+    assert payload["scene"]["protagonist"] == "Claire"
+    assert bind_name(state, "Claire").entity_id == "claire"
+    assert bind_name(state, "Claire Donovan").entity_id == "claire"
+
+
 def test_request_sends_only_lines_the_scene_needs():
     root = ROOT / "data" / "stories" / "continuity-initiative"
     state, payload = _payload(root, command="Inspect the room.")
@@ -200,7 +208,7 @@ def test_request_describes_carrying_and_nested_things_without_relations():
     memory_card = next(row for row in payload["scene"]["things"] if row["name"] == "Josephine's memory card")
     laptop = next(row for row in payload["scene"]["things"] if row["name"] == "Claire's laptop")
 
-    assert memory_card == {"name": "Josephine's memory card", "held_by": "Claire Donovan"}
+    assert memory_card == {"name": "Josephine's memory card", "held_by": "Claire"}
     assert laptop["place"] == "center console"
     assert "held_by" not in laptop
     assert all("relation" not in row for group in payload["scene"].values() if isinstance(group, list) for row in group)

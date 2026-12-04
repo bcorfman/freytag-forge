@@ -19,6 +19,7 @@ from storygame.runtime.draft_additions import invented_people_count
 from storygame.runtime.draft_repair import MAX_LINE_CALLS
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.draft_types import DraftRequest
+from storygame.runtime.engine_text import draft_name
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.step4_runner import PINNED_MODEL, Step4Runner, TransportReply, draft_model
@@ -98,7 +99,7 @@ def _review_reply(*, discovery: bool = False) -> str:
 
 def _protagonist(state: RuntimeState) -> str:
     runtime_world = world_for(state.package, state.facts)
-    return runtime_world.name(state.package.world.protagonist_id)
+    return draft_name(state, state.package.world.protagonist_id, runtime_world)
 
 
 def _move_model(state: RuntimeState, target: str):
