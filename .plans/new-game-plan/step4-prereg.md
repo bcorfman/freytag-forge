@@ -576,3 +576,12 @@ The owner: story text must say "Kristin", not first and last name. The draft eng
 Asked: keep the first draft when a review that ran only for a reward claim refuses it (1); add version C of the story text test to the game (2); raise the Step 4 ceiling from 1,000 to 1,400 requests with the $1.60 limit unchanged (3). **Owner's word:** "Explain more about what you're asking with item 1. I agree to the other 2." So 2 and 3 are approved; 1 is open. Spent before: 843 requests, $0.79.
 
 **Owner, 2026-12-04, on item 1's example:** "The back door has been forced open already, so whether the deadbolt is locked or unlocked makes no difference to the door's state; the door could be opened or closed, but the deadbolt won't keep anyone from getting inside now." Checked: the request says `back door deadbolt ... State: locked` and says nothing about the door being forced. Claude withdrew item 1 (its evidence is the deadbolt line) and proposed moving the tracked state from the deadbolt to the broken door; waiting for the owner.
+
+**Done (free, 2026-12-04).** Version C is the game's example reply; its system text equals the three version C requests of the story text test's round 2. `TOTAL_REQUESTS` is 1,400. Round 2's ledger had not been copied into `live/`, so the driver counted 749 requests instead of 843; it is now `live/ledger-story-round2.jsonl` and the driver counts 843, $0.79. Only the example sentence changed in the saved dry requests; `dry/c` is unchanged. Nothing paid is run before the door question is settled. These replace the hashes above:
+
+| Item | SHA-256 |
+|---|---|
+| step4-run/dry/payloads.jsonl | `18dfc44431aceed4a4117844e686faf3a4b723dc4b117917cbf428316db00356` |
+| step4-run/dry/m6/payloads.jsonl | `29fa036c42b643964a1560f12c8a8a4056bd0b65952935e4d0f17161bd772ba7` |
+| step4-run/dry/m7/payloads.jsonl | `2d6b2f778fb57a25d4b4f90ea36446e61da6bcb25a1c2d3eb92e93a306211419` |
+| storygame/runtime/draft_wire.py | `e0a68ad7b3a917271e3efac7cd5be41237c1971f117893aa5a6ca1d4ca91ccb3` |
