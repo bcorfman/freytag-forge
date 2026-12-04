@@ -211,7 +211,24 @@ def fixed_actor(state: RuntimeState, reply: DraftReply, thing_id: str) -> str | 
 
 def fixed_candidates(state: RuntimeState, reply: DraftReply, fixed: set[str]) -> tuple[tuple[str, str], ...]:
     world = world_for(state.package, state.facts)
-    candidates = (*reply.attempt.relocates, *(change.thing for change in reply.changes if change.op == "move"))
+    state_changes = set()
+    move_changes = set()
+    for change in reply.changes:
+        binding = bind_name(state, change.thing)
+        if binding.status != "bound":
+            continue
+        if change.op == "state":
+            state_changes.add(binding.entity_id)
+        elif change.op == "move":
+            move_changes.add(binding.entity_id)
+
+    candidates = []
+    for name in reply.attempt.relocates:
+        binding = bind_name(state, name)
+        if binding.status == "bound" and binding.entity_id in state_changes and binding.entity_id not in move_changes:
+            continue
+        candidates.append(name)
+    candidates.extend(change.thing for change in reply.changes if change.op == "move")
     found = []
     for name in candidates:
         binding = bind_name(state, name)

@@ -1228,7 +1228,9 @@ def test_fixed_attempt_with_no_change_stops_free():
 def test_fixed_stop_says_nothing_else_done_when_a_change_is_dropped():
     state = state_for()
     result, before, _ = _fixed_turn(
-        state, changes=({"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},)
+        state,
+        attempt={"about": [], "relocates": ["drawer"]},
+        changes=({"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")},),
     )
     _assert_fixed(
         state,
@@ -1238,6 +1240,29 @@ def test_fixed_stop_says_nothing_else_done_when_a_change_is_dropped():
             "$player.first tries to move the drawer, but it is fixed in place and does not budge. "
             "Nothing else in that command was done. Say what you want to do next."
         ),
+    )
+
+
+def test_fixed_thing_listed_as_moved_with_state_change_publishes_model_prose():
+    state = state_for()
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": ["back door"]},
+        changes=({"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")},),
+    )
+    assert result.records[0].stop is None
+    assert result.published == sw("$player.first tries to move the fixed thing.")
+    assert payload(state) != before
+
+
+def test_fixed_thing_listed_as_moved_with_no_change_stops_free():
+    state = state_for()
+    result, before, _ = _fixed_turn(state, attempt={"about": [], "relocates": ["back door"]})
+    _assert_fixed(
+        state,
+        result,
+        before,
+        sw("$player.first tries to move the back door, but it is fixed in place and does not budge."),
     )
 
 
