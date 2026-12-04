@@ -16,12 +16,12 @@ from storygame.runtime.draft_records import (
 from storygame.runtime.draft_threads import apply_thread_effects, sent_closing_thread_ids
 from storygame.runtime.draft_types import DraftLineResult
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.engine_text import fixed_article_name, protagonist_name
+from storygame.runtime.engine_text import draft_name, fixed_article_name, protagonist_name
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import TurnKnowledgeContext
 from storygame.runtime.state import RuntimeSnapshot, RuntimeState, RuntimeStateError
 from storygame.runtime.validation import ProgressionValidator, unavailable_entity_ids
-from storygame.runtime.world_model import display_name, world_for
+from storygame.runtime.world_model import world_for
 
 
 def _scene(package, scene_id):
@@ -57,7 +57,7 @@ def _warning_text(candidate, threatened, by_entity, route_remained, dependency_l
     for entity_id in threatened:
         status = world.status(entity_id)
         outcome = "badly hurt" if status == "incapacitated" else "gone for good" if status == "destroyed" else "lost"
-        name = display_name(candidate.package, candidate.facts, world, entity_id)
+        name = draft_name(candidate, entity_id, world)
         subject = (
             name if world.is_a(entity_id, "character") or world.is_a(entity_id, "group") else fixed_article_name(name)
         )

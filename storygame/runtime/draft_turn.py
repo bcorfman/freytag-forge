@@ -41,10 +41,10 @@ from storygame.runtime.draft_types import (
     PreparedPiece,
 )
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.engine_text import fixed_actor_name, fixed_article_name
+from storygame.runtime.engine_text import draft_name, fixed_actor_name, fixed_article_name
 from storygame.runtime.reference_resolution import Clarification, answer_option
 from storygame.runtime.state import PendingReferenceQuestion, RuntimeState, RuntimeStateError, TurnDelivery
-from storygame.runtime.world_model import display_name, world_for, world_schema_for
+from storygame.runtime.world_model import world_for, world_schema_for
 
 
 def _published_record(record: PieceRecord, attempt: str) -> str:
@@ -571,7 +571,7 @@ def _near_miss(prepared, record, earlier, line_index):
     shown = (
         fixed_actor_name(prepared.state, entity_id, capitalize=False)
         if world.is_a(entity_id, "character") or world.is_a(entity_id, "group")
-        else fixed_article_name(display_name(prepared.state.package, prepared.state.facts, world, entity_id))
+        else fixed_article_name(draft_name(prepared.state, entity_id, world))
     )
     return [*lines, near_miss_lines(shown)[2]], {
         "kind": "near_miss",

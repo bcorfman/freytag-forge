@@ -10,9 +10,9 @@ from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progress_kind
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_reply import DraftReply
-from storygame.runtime.engine_text import clarification_text, fixed_actor_name, fixed_refusal_text
+from storygame.runtime.engine_text import clarification_text, draft_name, fixed_actor_name, fixed_refusal_text
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.world_model import display_name, world_for
+from storygame.runtime.world_model import world_for
 
 
 def model_call(usable: bool, kind: str = "draft") -> dict[str, object]:
@@ -244,7 +244,7 @@ def fixed_stop(base, state, actors_and_names, other_dropped, raw, parsed, prose)
     world = world_for(state.package, state.facts)
     sentences = []
     for index, (actor_id, names) in enumerate(actors_and_names):
-        rendered = tuple(display_name(state.package, state.facts, world, entity_id) for entity_id in names)
+        rendered = tuple(draft_name(state, entity_id, world) for entity_id in names)
         sentences.append(
             fixed_refusal_text(
                 state.package,

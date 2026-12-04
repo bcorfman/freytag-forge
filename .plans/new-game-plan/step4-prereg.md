@@ -566,3 +566,7 @@ Owner approved all four: the plain format for draft and repair requests, deadbol
 ### The proposed drop-the-claim rule, tabulated on the 10 refused claim-only reviews (free, 2026-12-03)
 
 Under the rule the player would get the first draft, with no reward and no second draft, in all 10. Today 8 get the fixed reply and 2 the wrong "already unlocked" text; none gets the reward either way. 4 of the 10 had earned it (M4-01 samples 1 to 3 and M4-02 sample 2, searching the back door or kitchen); those reviews refused for quoting the game's own story text, which [#894](https://github.com/bcorfman/freytag-forge/pull/894) addressed. The other 6 claims were unearned. Not built; not to be tested in the same run as a state-line change.
+
+### First names in the request (free, 2026-12-03)
+
+The owner: story text must say "Kristin", not first and last name. The draft engine now sends and writes people's everyday names (`World.everyday_name`); the three dry payload sets are re-frozen. 166 saved live lines replay the same with names normalized. Charles Jenkins keeps the full name: a "Charles" alias changed the 2C entry-snapshot walkthrough (the purge branch fell into its missed-window recovery), so that edit was dropped. Next: [the story text test](step4-story-text-prereg.md), awaiting the owner's yes.
