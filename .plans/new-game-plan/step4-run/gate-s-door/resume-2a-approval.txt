@@ -1,0 +1,1 @@
+gate_s: owner approved 2026-12-04 ("yes to 1 and 2": shorten the alarm log clue condition and rerun the scene test from continuity 2A)
