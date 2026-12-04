@@ -28,7 +28,7 @@ def payload(state: RuntimeState) -> str:
 
 def _reply(**changes):
     value = {
-        "prose": sw("Claire studies the back door."),
+        "prose": sw("$player.first studies the back door."),
         "attempt": {"about": ["back door"], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -51,8 +51,8 @@ def test_a_promise_is_reviewed_and_stored(tmp_path: Path):
                     commitments=[
                         {
                             "kind": "promise",
-                            "by": sw("Claire"),
-                            "to": sw("Claire"),
+                            "by": sw("$player.first"),
+                            "to": sw("$player.first"),
                             "about": ["back door"],
                             "text": "I will check the door.",
                         }
@@ -96,12 +96,12 @@ def test_one_bad_commitment_refuses_everything():
                             "ref": "new1",
                             "name": "paper boat",
                             "kind": "thing",
-                            "parent": sw("Claire"),
+                            "parent": sw("$player.first"),
                             "description": "A boat.",
                         }
                     ],
                     commitments=[
-                        {"kind": "relationship", "by": sw("Claire"), "about": ["missing thing"], "text": "No."}
+                        {"kind": "relationship", "by": sw("$player.first"), "about": ["missing thing"], "text": "No."}
                     ],
                 ),
             }
@@ -136,7 +136,7 @@ def test_a_new_person_may_promise_by_ref():
                         {
                             "kind": "promise",
                             "by": "new1",
-                            "to": sw("Claire"),
+                            "to": sw("$player.first"),
                             "about": ["back door"],
                             "text": "The courier will watch the door.",
                         }
