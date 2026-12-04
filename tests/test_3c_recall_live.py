@@ -25,17 +25,31 @@ from tests.story_words import sw, sw_frozen, sw_frozen_data
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "data/stories/continuity-initiative"
 
-replay.load_variation = lambda path: resolve_variation(
-    sw_frozen_data(json.loads(Path(path).read_text(encoding="utf-8"))), Path(path)
-)
-_recorded_request = replay.recorded_request
-replay.recorded_request = lambda: sw_frozen_data(_recorded_request())
-_broadcast_strings = replay._broadcast_strings
-replay._broadcast_strings = lambda: tuple(sw_frozen(value) for value in _broadcast_strings())
-replay.OLD_C1 = sw_frozen(replay.OLD_C1)
-replay.OLD_C1_TRACE = sw_frozen(replay.OLD_C1_TRACE)
-replay.C2_TEXT = sw_frozen(replay.C2_TEXT)
 LEGACY_PACKAGE = ROOT / "tests/fixtures/continuity_initiative_pre_3c_adoption"
+
+
+@pytest.fixture(autouse=True)
+def _frozen_replay(monkeypatch: pytest.MonkeyPatch) -> None:
+    original_recorded_request = replay.recorded_request
+    original_broadcast_strings = replay._broadcast_strings
+    original_old_c1 = replay.OLD_C1
+    original_old_c1_trace = replay.OLD_C1_TRACE
+    original_c2_text = replay.C2_TEXT
+
+    monkeypatch.setattr(
+        replay,
+        "load_variation",
+        lambda path: resolve_variation(sw_frozen_data(json.loads(Path(path).read_text(encoding="utf-8"))), Path(path)),
+    )
+    monkeypatch.setattr(replay, "recorded_request", lambda: sw_frozen_data(original_recorded_request()))
+    monkeypatch.setattr(
+        replay,
+        "_broadcast_strings",
+        lambda: tuple(sw_frozen(value) for value in original_broadcast_strings()),
+    )
+    monkeypatch.setattr(replay, "OLD_C1", sw_frozen(original_old_c1))
+    monkeypatch.setattr(replay, "OLD_C1_TRACE", sw_frozen(original_old_c1_trace))
+    monkeypatch.setattr(replay, "C2_TEXT", sw_frozen(original_c2_text))
 
 
 def _compiled_package_and_state(root: Path, scene_id: str) -> tuple[object, RuntimeState]:
