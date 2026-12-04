@@ -13,6 +13,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import FactPredicate, PacingEvent, PacingRealization
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 EFFECT = Fact(predicate="where_pressure", subject="story", value="true")
@@ -33,7 +34,7 @@ def _package(*, realizations=None, where="kitchen"):
     return PACKAGE.model_copy(update={"pacing": pacing})
 
 
-def _reply(*, changes=(), prose="Kristin studies the kitchen.") -> str:
+def _reply(*, changes=(), prose=sw("$player.first studies the kitchen.")) -> str:  # noqa: B008
     return json.dumps(
         {
             "prose": prose,
@@ -55,7 +56,7 @@ def test_where_beat_waits_and_fires_once() -> None:
     state = RuntimeState.bootstrap(_package())
     first = _draft(
         state,
-        changes=({"op": "move", "thing": "Kristin", "to": "outside the house", "by": "Kristin"},),
+        changes=({"op": "move", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")},),
     )
 
     assert first.records[0].stop is None
@@ -64,7 +65,7 @@ def test_where_beat_waits_and_fires_once() -> None:
     assert EFFECT not in state.facts.asserted
     assert state.last_turn_delivery.complication_text is None
 
-    _draft(state, changes=({"op": "move", "thing": "Kristin", "to": "kitchen", "by": "Kristin"},))
+    _draft(state, changes=({"op": "move", "thing": sw("$player.first"), "to": "kitchen", "by": sw("$player.first")},))
     assert "where_pressure" in state.fired_event_ids
     assert EFFECT in state.facts.asserted
     assert state.last_turn_delivery.complication_text == "The kitchen pressure arrives."
@@ -78,7 +79,7 @@ def test_where_beat_is_judged_after_the_move() -> None:
     state = RuntimeState.bootstrap(_package())
     result = _draft(
         state,
-        changes=({"op": "move", "thing": "Kristin", "to": "outside the house", "by": "Kristin"},),
+        changes=({"op": "move", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")},),
     )
 
     assert result.records[0].changes[0].thing == "player"
@@ -185,11 +186,11 @@ def test_narrated_move_out_of_where_makes_a_beat_wait(monkeypatch) -> None:
             reply = {"refers": [], "same_as": {}}
         elif "You keep track of things in a story." in system:
             reply = {
-                "segments": [{"kind": "narration", "text": "Kristin walks outside."}],
-                "item_facts": {"Kristin": {"place": "outside the house"}},
+                "segments": [{"kind": "narration", "text": sw("$player.first walks outside.")}],
+                "item_facts": {sw("$player.first"): {"place": "outside the house"}},
             }
         else:
-            reply = {"segments": [{"kind": "narration", "text": "Kristin walks outside."}]}
+            reply = {"segments": [{"kind": "narration", "text": sw("$player.first walks outside.")}]}
         return _Response(reply)
 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)

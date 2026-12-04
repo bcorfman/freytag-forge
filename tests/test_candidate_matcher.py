@@ -12,10 +12,11 @@ from storygame.runtime.knowledge import KnowledgeProjector, RevealCandidate
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
-CARD_REFERENCES = ("recover", "retrieve", "memory card", "the card")
+CARD_REFERENCES = ("recover", "retrieve", sw("$key_evidence.noun"), "the card")
 
 WARNING = ActionEvidenceCandidate(
     id="warning",
@@ -35,14 +36,14 @@ WARNING_HANDOFF = RevealCandidate(
     statement="The recording warns against trusting emergency broadcasts.",
     action_evidence=WARNING.required_groups,
     must_convey=(),
-    delivery_text="Michelle's damaged recording warns Kristin not to trust emergency broadcasts.",
+    delivery_text=sw("$friend.first's damaged recording warns $player.first not to trust emergency broadcasts."),
 )
 FILES_HANDOFF = RevealCandidate(
     id="files",
     statement="The card contains saved files.",
     action_evidence=FILES.required_groups,
     must_convey=(),
-    delivery_text="The memory card contains Michelle's saved files.",
+    delivery_text=sw("The $key_evidence.noun contains $friend.first's saved files."),
 )
 
 
@@ -109,8 +110,8 @@ def test_nonmatching_evidence_does_not_match(player_input: str) -> None:
 
 def test_card_reference_aliases_match_only_the_intended_reveal() -> None:
     cases = (
-        ("Read the saved files on Michelle's memory card.", "files"),
-        ("Play the damaged recording from Michelle's memory card.", "warning"),
+        (sw("Read the saved files on $friend.first's $key_evidence.noun."), "files"),
+        (sw("Play the damaged recording from $friend.first's $key_evidence.noun."), "warning"),
         ("Listen to the interrupted message on the card.", "warning"),
     )
 
@@ -125,7 +126,7 @@ def test_card_reference_aliases_match_only_the_intended_reveal() -> None:
     ("player_input",),
     [
         pytest.param(
-            "Ask Brandon about the memory card.",
+            sw("Ask $theorist.first about the $key_evidence.noun."),
             id="card_reference_without_the_reveal_action_does_not_match",
         ),
         pytest.param(
@@ -275,8 +276,8 @@ def test_scene_1a_card_reveal_accepts_natural_synonyms(player_input: str) -> Non
 @pytest.mark.parametrize(
     ("player_input",),
     [
-        ("Go to the uplink and start sending the copied JANUS evidence.",),
-        ("Transmit the JANUS files from the broadcast uplink.",),
+        (sw("Go to the uplink and start sending the copied $secret_system evidence."),),
+        (sw("Transmit the $secret_system files from the broadcast uplink."),),
     ],
 )
 def test_scene_2c_transmit_matches_natural_player_actions(player_input: str) -> None:
@@ -303,7 +304,7 @@ def test_scene_2c_rescue_matches_natural_player_actions(player_input: str) -> No
 def test_scene_2c_entry_text_hands_off_the_copied_files() -> None:
     scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "2C")
 
-    assert "Kristin still carries the copied JANUS files." in scene.metadata.entry_text
+    assert sw("$player.first still carries the copied $secret_system files.") in scene.metadata.entry_text
 
 
 def test_scene_2c_d_r3_matches_sending_the_copied_files() -> None:
@@ -319,7 +320,7 @@ def test_scene_2c_d_r3_matches_sending_the_copied_files() -> None:
     ("player_input",),
     [
         ("Open the purge-control console.",),
-        ("Check Michelle's transfer order.",),
+        (sw("Check $friend.first's transfer order."),),
     ],
 )
 def test_scene_2c_unrelated_actions_match_neither_evidence_candidate(player_input: str) -> None:
@@ -332,7 +333,9 @@ def test_scene_2c_unrelated_actions_match_neither_evidence_candidate(player_inpu
 
 
 def test_scene_2c_asking_brandon_to_retrieve_files_stays_tied() -> None:
-    handoff = uniquely_matched_authored_handoff("Ask Brandon to retrieve the copied files.", SCENE_2C_CANDIDATES)
+    handoff = uniquely_matched_authored_handoff(
+        sw("Ask $theorist.first to retrieve the copied files."), SCENE_2C_CANDIDATES
+    )
 
     assert handoff is None
 
@@ -539,7 +542,7 @@ def test_look_synonym_class_matches_outside_drawer_commands_only() -> None:
 def test_scene_1a_b_migrated_candidates_stay_disjoint() -> None:
     files_candidate = RevealCandidate(
         id="k_sl_1a_b_r1",
-        statement="Kristin reads the saved files on Michelle's memory card.",
+        statement=sw("$player.first reads the saved files on $friend.first's $key_evidence.noun."),
         must_convey=(),
         action_evidence=(
             CARD_REFERENCES,
@@ -547,13 +550,14 @@ def test_scene_1a_b_migrated_candidates_stay_disjoint() -> None:
             ("read", "inspect"),
         ),
         delivery_text=(
-            "Michelle's memory card contains a damaged recording and saved files. "
-            "The card points to a dead drop at a bench in the park."
+            sw(
+                "$friend.first's $key_evidence.noun contains a damaged recording and saved files. The card points to a dead drop at a bench in the park."  # noqa: E501
+            )
         ),
     )
     recording_candidate = RevealCandidate(
         id="k_sl_1a_b_r2",
-        statement="Kristin listens to Michelle's damaged recording.",
+        statement=sw("$player.first listens to $friend.first's damaged recording."),
         must_convey=(),
         action_evidence=(
             CARD_REFERENCES,
@@ -561,7 +565,9 @@ def test_scene_1a_b_migrated_candidates_stay_disjoint() -> None:
             ("listen", "play"),
         ),
         delivery_text=(
-            "Michelle's memory card contains a damaged recording. It warns Kristin not to trust emergency broadcasts."
+            sw(
+                "$friend.first's $key_evidence.noun contains a damaged recording. It warns $player.first not to trust emergency broadcasts."  # noqa: E501
+            )
         ),
     )
     candidates = (files_candidate, recording_candidate)

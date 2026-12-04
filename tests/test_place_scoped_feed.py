@@ -41,14 +41,15 @@ from storygame.story_package.models import (
 )
 from storygame.story_source.diagnostics import SourceError
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy
+from tests.story_words import sw, sw_frozen_data
 
 ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
-GOLDENS = json.loads((ROOT / "tests/fixtures/place_feed/baseline_prompts.json").read_text())
-REMOVED_1A_AMBIENT = (
-    " A drawer on Michelle's workstation has Kristin's initials, KMS, newly carved into it. Kristin did not carve them."
+GOLDENS = sw_frozen_data(json.loads((ROOT / "tests/fixtures/place_feed/baseline_prompts.json").read_text()))
+REMOVED_1A_AMBIENT = sw(
+    " A drawer on $friend.first's workstation has $player.first's initials, KMS, newly carved into it. $player.first did not carve them."  # noqa: E501
 )
-OLD_DRAWER_STATE = "- drawer. Place: in Michelle's workstation. State: closed. It can be: open."
+OLD_DRAWER_STATE = sw("- drawer. Place: in $friend.first's workstation. State: closed. It can be: open.")
 DRAWER_STATE = f"{OLD_DRAWER_STATE} State: flush. It can be: gapped."
 OLD_DEADBOLT_STATE = "- back door deadbolt. Place: on the back door."
 DEADBOLT_STATE = f"{OLD_DEADBOLT_STATE} State: locked. It can be: unlocked."
@@ -60,9 +61,9 @@ def _updated_baseline_order(text: str) -> str:
         "- wall calendar.",
         "- lake photograph.",
         "- manuscript pages.",
-        "- Kristin.",
-        "- Kristin's laptop.",
-        "- Kristin's truck.",
+        sw("- $player.first."),
+        sw("- $player.first's laptop."),
+        sw("- $player.first's truck."),
     )
 
     def reorder_home_chunk(chunk: str) -> str:
@@ -83,7 +84,7 @@ def _updated_baseline_order(text: str) -> str:
         return "".join(remaining)
 
     text = "\n\n".join(reorder_home_chunk(chunk) for chunk in text.split("\n\n"))
-    park_truck = "- Kristin's truck. Place: Los Angeles park.\n"
+    park_truck = sw("- $player.first's truck. Place: Los Angeles park.\n")
     text = text.replace(park_truck, "")
     park_anchor = "- picnic blanket. Place: spread on the grass.\n"
     return text.replace(park_anchor, park_anchor + park_truck)
@@ -217,18 +218,18 @@ def test_2a_entry_prompt_uses_the_facility_gate_contract(monkeypatch: pytest.Mon
 def test_outside_feed_uses_the_visible_place_and_local_things(monkeypatch: pytest.MonkeyPatch, place: str) -> None:
     prompt = _turn_prompt(monkeypatch, _state_at(place))
     user = prompt["user"]
-    assert "Michelle's house stands behind a low gate." in user
-    assert "Kristin's truck" in user
-    assert "Kristin's laptop" in user
+    assert sw("$friend.first's house stands behind a low gate.") in user
+    assert sw("$player.first's truck") in user
+    assert sw("$player.first's laptop") in user
     assert "house gate" in user
     if place == "outside_house":
-        assert "SCENE:\n- Kristin is outside the house." in user
+        assert sw("SCENE:\n- $player.first is outside the house.") in user
     for hidden in (
         "drawer",
         "pens",
         "stapler",
         "spare batteries",
-        "Michelle's phone",
+        sw("$friend.first's phone"),
         "workstation",
         "wooden chair",
         "back door has been forced",
@@ -246,7 +247,7 @@ def test_matcher_refers_do_not_defeat_place_scope(monkeypatch: pytest.MonkeyPatc
         "pens",
         "stapler",
         "spare batteries",
-        "Michelle's phone",
+        sw("$friend.first's phone"),
         "workstation",
         "wooden chair",
         "kitchen floor",
@@ -267,8 +268,8 @@ def test_literal_command_keeps_a_distant_thing_despite_matcher_refers(monkeypatc
 
 def test_seated_outside_feed_has_exact_where_bullet(monkeypatch: pytest.MonkeyPatch) -> None:
     user = _turn_prompt(monkeypatch, _state_at("truck_driver_seat"))["user"]
-    assert "SCENE:\n- Kristin is in the driver's seat of Kristin's truck, outside the house." in user
-    assert "Kristin. Place: driver's seat." in user
+    assert sw("SCENE:\n- $player.first is in the driver's seat of $player.first's truck, outside the house.") in user
+    assert sw("$player.first. Place: driver's seat.") in user
 
 
 def test_unplaced_protagonist_gets_the_in_house_feed(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -280,10 +281,10 @@ def test_unplaced_protagonist_gets_the_in_house_feed(monkeypatch: pytest.MonkeyP
 
     assert unplaced_prompt["system"] == in_house_prompt["system"]
     assert "\n".join(
-        line for line in unplaced_prompt["user"].splitlines() if not line.startswith("- Kristin.")
-    ) == "\n".join(line for line in in_house_prompt["user"].splitlines() if not line.startswith("- Kristin."))
-    assert "Michelle's home is otherwise untouched" in unplaced_prompt["user"]
-    assert "- drawer. Place: in Michelle's workstation." in unplaced_prompt["user"]
+        line for line in unplaced_prompt["user"].splitlines() if not line.startswith(sw("- $player.first."))
+    ) == "\n".join(line for line in in_house_prompt["user"].splitlines() if not line.startswith(sw("- $player.first.")))
+    assert sw("$friend.first's home is otherwise untouched") in unplaced_prompt["user"]
+    assert sw("- drawer. Place: in $friend.first's workstation.") in unplaced_prompt["user"]
     assert "WHERE:" not in unplaced_prompt["user"]
 
 
@@ -296,8 +297,8 @@ def test_protagonist_in_narrator_named_house_room_gets_the_in_house_feed(monkeyp
 
     prompt = _turn_prompt(monkeypatch, state)
 
-    assert "- drawer. Place: in Michelle's workstation." in prompt["user"]
-    assert "Michelle's house stands behind a low gate." not in prompt["user"]
+    assert sw("- drawer. Place: in $friend.first's workstation.") in prompt["user"]
+    assert sw("$friend.first's house stands behind a low gate.") not in prompt["user"]
 
 
 def test_command_referred_distant_thing_remains_in_things(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -316,7 +317,7 @@ def test_name_matching_prompt_keeps_the_full_scene_list(monkeypatch: pytest.Monk
     provider = build_capture_provider(state)
     matching = provider._match_payload("Look around.", [])
     assert matching["system"].startswith("You match names in a story game")
-    for name in ("drawer", "pens", "stapler", "Michelle's phone", "workstation", "back door"):
+    for name in ("drawer", "pens", "stapler", sw("$friend.first's phone"), "workstation", "back door"):
         assert f"- {name}." in matching["user"]
 
 
@@ -341,8 +342,8 @@ def test_reach_scoped_committed_statements_follow_the_protagonist(monkeypatch: p
         apply_world_effects(PACKAGE, state.facts)
     inside_user = _turn_prompt(monkeypatch, inside)["user"]
     outside_user = _turn_prompt(monkeypatch, outside)["user"]
-    assert "Kristin looks over the drawer." in inside_user
-    assert "Kristin opens the drawer." in inside_user
+    assert sw("$player.first looks over the drawer.") in inside_user
+    assert sw("$player.first opens the drawer.") in inside_user
     assert "thin gap" not in outside_user
 
 

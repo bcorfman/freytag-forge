@@ -10,6 +10,7 @@ from scripts.ringer.stage7.door_transport import SpendBudget
 from storygame.runtime.capture import WorldCapture
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.story_source.variables import resolve_source_text
+from tests.story_words import sw, sw_frozen
 
 ROOT = Path(__file__).resolve().parents[1]
 SHIPPED_VARIATION = ROOT / "bench/variations/stage7-3c-item-facts.json"
@@ -28,15 +29,15 @@ def test_variation_loads_and_reverses_only_the_adopted_handoff_sentence() -> Non
     assert _files(shipped_root).keys() == _files(families_offer_root).keys()
 
     handoff = "source/scenes/3C.yaml"
-    old = (
-        b"      cue_text: Families of the missing call the broadcast chamber for word. "
-        b"Kristin can answer the families with news of the captives."
-    )
+    old = sw(
+        "      cue_text: Families of the missing call the broadcast chamber for word. $player.first can answer the families with news of the captives."  # noqa: E501
+    ).encode()
     new = b"      cue_text: Families of the missing call the broadcast chamber for word."
     shipped_files = _files(shipped_root)
     families_offer_files = _files(families_offer_root)
     catalog = yaml.safe_load((shipped_root / "source/catalog.yaml").read_text(encoding="utf-8"))
-    shipped_files[handoff] = resolve_source_text(shipped_files[handoff].decode(), catalog).encode()
+    shipped_files[handoff] = sw_frozen(resolve_source_text(shipped_files[handoff].decode(), catalog)).encode()
+    families_offer_files[handoff] = sw_frozen(families_offer_files[handoff].decode()).encode()
     assert shipped_files[handoff].count(old) == 1
     assert families_offer_files[handoff] == shipped_files[handoff].replace(old, new, 1)
     assert families_offer_files[handoff].count(new) == 1
@@ -54,18 +55,21 @@ def test_literal_replacement_applies_to_raw_source_with_variables(tmp_path: Path
     source = package / "source"
     source.mkdir(parents=True)
     (source / "catalog.yaml").write_text(
-        "characters:\n  player:\n    name: Kristin Morgan\n    aliases:\n    - $player.first\n", encoding="utf-8"
+        sw("characters:\n  player:\n    name: $player.first Morgan\n    aliases:\n    - $player.first\n"),
+        encoding="utf-8",
     )
     (source / "scene.yaml").write_text("cue: $player searches the room.\n", encoding="utf-8")
     effective = materialize_package(
         package,
         {
             "source/scene.yaml": {
-                "replacements": [{"old": "Kristin searches the room.", "new": "Kristin checks the room."}]
+                "replacements": [
+                    {"old": sw("$player.first searches the room."), "new": sw("$player.first checks the room.")}
+                ]
             }
         },
     )
-    assert (effective / "source/scene.yaml").read_text(encoding="utf-8") == "cue: Kristin checks the room.\n"
+    assert (effective / "source/scene.yaml").read_text(encoding="utf-8") == sw("cue: $player.first checks the room.\n")
 
 
 def test_families_offer_uses_item_facts_provider_and_world_capture(monkeypatch) -> None:

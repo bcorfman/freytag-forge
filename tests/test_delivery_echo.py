@@ -6,6 +6,7 @@ from pathlib import Path
 from storygame.runtime.validation import unconveyed_terms
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw, sw_frozen_data
 
 LIVE_PACKAGE = Path("data/stories/continuity-initiative")
 FROZEN_PACKAGE = Path("bench/frozen/continuity-pre-richer-2b")
@@ -46,7 +47,7 @@ def test_the_door_delivery_is_only_the_quote() -> None:
     assert _collapse_whitespace(entry.delivery_text) == _collapse_whitespace(
         story_text("claim:k_sl_1c_f_r1.text", source=True)
     )
-    assert [list(group) for group in entry.must_convey] == [["Brandon"], ["door"]]
+    assert [list(group) for group in entry.must_convey] == [[sw("$theorist.first")], ["door"]]
 
 
 def test_the_door_stance_lives_in_the_scene_details() -> None:
@@ -57,14 +58,14 @@ def test_the_door_stance_lives_in_the_scene_details() -> None:
         "sedated prisoners",
         "processing line",
         "identification numbers",
-        "woman resembling Michelle",
+        sw("woman resembling $friend.first"),
         "service entrance",
-        "Brandon at the top of the stairs with his back to the processing line, watching the door",
+        sw("$theorist.first at the top of the stairs with his back to the processing line, watching the door"),
     ]
     details = [list(beat.details) for beat in scene.beats.values()]
 
     assert expected_details in details
-    assert "Brandon watching the door" not in {detail for beat in details for detail in beat}
+    assert sw("$theorist.first watching the door") not in {detail for beat in details for detail in beat}
 
 
 def test_gating_and_conveyance_are_unchanged() -> None:
@@ -72,7 +73,7 @@ def test_gating_and_conveyance_are_unchanged() -> None:
     frozen_entries = _entries(FROZEN_PACKAGE)
 
     live = live_entries["k_sl_1c_f_r1"].model_dump(mode="json")
-    frozen = _rename_legacy_ids(frozen_entries["k_sl_1c_f_r1"].model_dump(mode="json"))
+    frozen = sw_frozen_data(_rename_legacy_ids(frozen_entries["k_sl_1c_f_r1"].model_dump(mode="json")))
     live.pop("delivery_text")
     frozen.pop("delivery_text")
     assert live == frozen
@@ -84,5 +85,5 @@ def test_gating_and_conveyance_are_unchanged() -> None:
     assert [list(group) for group in live_entries["k_sl_2b_e_r1"].must_convey] == [
         ["badge readers"],
         ["three"],
-        ["Brandon"],
+        [sw("$theorist.first")],
     ]

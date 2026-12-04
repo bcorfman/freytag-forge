@@ -11,6 +11,7 @@ from storygame.runtime.seating import board_vehicle
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_boarding import _synthetic_vehicle_world
 from tests.test_place_scoped_feed import _synthetic_package
 
@@ -57,11 +58,11 @@ def test_repeated_boarding_is_consumed_without_repeating_entry(command: str) -> 
 
     result = board_vehicle(world, PACKAGE, command, boards, lambda *_: True)
 
-    assert result.command == "Kristin is already in the driver's seat."
-    assert result.steps == ("Kristin is already in the driver's seat.",)
+    assert result.command == sw("$player.first is already in the driver's seat.")
+    assert result.steps == (sw("$player.first is already in the driver's seat."),)
     assert result.command_consumed is True
     assert result.issues == ()
-    assert asked == [(command, "Kristin's truck")]
+    assert asked == [(command, sw("$player.first's truck"))]
     assert world.parent("player") == "truck_driver_seat"
     assert world.parent("player_laptop") == "truck_passenger_seat"
 
@@ -81,7 +82,7 @@ def test_repeated_boarding_with_another_action_is_not_consumed() -> None:
     assert result.steps == ()
     assert result.command_consumed is False
     assert result.issues == ()
-    assert asked == ["Kristin's truck"]
+    assert asked == [sw("$player.first's truck")]
     assert world.parent("player") == "truck_driver_seat"
 
 
@@ -100,7 +101,7 @@ def test_repeated_boarding_false_does_not_change_world() -> None:
     assert result.steps == ()
     assert result.command_consumed is False
     assert result.issues == ()
-    assert asked == ["Kristin's truck"]
+    assert asked == [sw("$player.first's truck")]
     assert world.parent("player") == "truck_driver_seat"
 
 
@@ -204,9 +205,9 @@ def test_boarding_sequence_uses_engine_text_for_both_turns(monkeypatch: pytest.M
 
     assert first.narration != second.narration
     assert first.narration.startswith(
-        "Kristin sat down in the driver's seat. Kristin's laptop sat on the center console."
+        sw("$player.first sat down in the driver's seat. $player.first's laptop sat on the center console.")
     )
-    assert second.narration == "You're already in Kristin's truck."
+    assert second.narration == sw("You're already in $player.first's truck.")
     assert world.parent("player") == "truck_driver_seat"
     assert world.parent("player_laptop") == "truck_passenger_seat"
     assert calls == []

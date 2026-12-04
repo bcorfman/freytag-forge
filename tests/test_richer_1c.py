@@ -6,6 +6,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import authored_handoff, scene_engine
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
@@ -83,7 +84,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
             ["look", "examine", "inspect", "read", "check", "search"],
             ["pallets", "pallet", "bottles", "water", "label"],
         ),
-        "k_sl_1c_f_r1": (["watch", "study", "look at", "glance at", "notice"], ["Brandon"]),
+        "k_sl_1c_f_r1": (["watch", "study", "look at", "glance at", "notice"], [sw("$theorist.first")]),
         "k_sl_1c_g_r1": (
             ["listen", "hear"],
             ["vents", "speaker", "sound", "statement", "announcement", "broadcast", "hum"],
@@ -136,14 +137,14 @@ def test_michelle_glimpse_contract_is_uncertain_and_preserves_its_metadata():
     entries = _entries()
     entry = entries["k_sl_1c_b_r2"]
     assert entry.voiceable is False
-    assert entry.earn_when == "watches the processing line for Michelle"
+    assert entry.earn_when == sw("watches the processing line for $friend.first")
     assert entry.action_evidence == (
         ("watch", "observe", "look at", "study", "inspect", "examine"),
-        ("Michelle", "woman who looks like Michelle"),
+        (sw("$friend.first"), sw("woman who looks like $friend.first")),
         ("processing line", "processing area", "observation shaft"),
     )
     assert entry.entity_ids == ()
-    assert entry.aliases == ("captives confirmed alive", "michelle possible sighting")
+    assert entry.aliases == ("captives confirmed alive", sw("$friend.first possible sighting").casefold())
     assert (entry.audience.kind, entry.audience.character_ids, entry.audience.player_visible) == ("public", (), True)
     assert entry.available_in_scenes == ("1C",)
     assert {(item.fact_id, item.equals) for item in entry.requires} == {
@@ -185,10 +186,10 @@ def test_the_water_pallets_are_earned_only_after_the_thermos_label():
 
 def test_watching_brandon_and_listening_to_the_vents_reach_their_reveals():
     state, engine = _engine(true_facts=("facility_proof",))
-    handoff = _handoff(engine, state, "Watch Brandon.")
+    handoff = _handoff(engine, state, sw("Watch $theorist.first."))
     assert handoff is not None and handoff.candidate.id == "k_sl_1c_f_r1"
     state, engine = _engine()
-    handoff = _handoff(engine, state, "Watch Brandon.")
+    handoff = _handoff(engine, state, sw("Watch $theorist.first."))
     assert handoff is None or handoff.candidate.id != "k_sl_1c_f_r1"
     state, engine = _engine()
     handoff = _handoff(engine, state, "Listen to the air vents.")

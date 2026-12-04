@@ -7,9 +7,10 @@ import pytest
 
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw_frozen_data
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-CORPUS = json.loads(Path("tests/fixtures/raw_language_corpus.json").read_text())
+CORPUS = sw_frozen_data(json.loads(Path("tests/fixtures/raw_language_corpus.json").read_text()))
 
 
 def _observed(entry: dict[str, object]) -> str | None:

@@ -16,6 +16,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 ENTRY_FACTS = ("broadcast_started", "theorist_confession_available", "detention_locations_secured")
@@ -41,13 +42,13 @@ REVEAL_IDS = (
 )
 COMMAND_EXPECTATIONS = (
     ("Send the evidence package.", "k_sl_3c_a_r1"),
-    ("Answer Charles's terrorist claim.", "k_sl_3c_a_r2"),
+    (sw("Answer $antagonist.first's terrorist claim."), "k_sl_3c_a_r2"),
     ("Inspect the broadcast controls.", None),
     ("Evacuate the facility.", None),
-    ("Call Rebecca.", None),
-    ("Take the Portable data case from Rebecca.", "k_sl_3c_b_r1"),
-    ("Copy Rebecca's archive.", "k_sl_3c_b_r2"),
-    ("Follow Rebecca out of the executive office.", "k_sl_3c_b_r1"),
+    (sw("Call $executive.first."), None),
+    (sw("Take the Portable $evidence_backup.noun from $executive.first."), "k_sl_3c_b_r1"),
+    (sw("Copy $executive.first's archive."), "k_sl_3c_b_r2"),
+    (sw("Follow $executive.first out of the executive office."), "k_sl_3c_b_r1"),
     ("Inspect the executive office.", None),
     ("Open the drainage pump controls.", None),
     ("Restore the drainage pumps.", "k_sl_3c_c_r1"),
@@ -65,14 +66,14 @@ COMMAND_EXPECTATIONS = (
     ("Open the reports.", None),
     ("Watch the families of the missing.", None),
     ("Open the recovered document.", "k_sl_3c_e_r1"),
-    ("Trace Charles's signal.", "k_sl_3c_e_r2"),
-    ("Read Charles's last signal.", None),
+    (sw("Trace $antagonist.first's signal."), "k_sl_3c_e_r2"),
+    (sw("Read $antagonist.first's last signal."), None),
     ("Inspect the broadcast chamber.", None),
     ("Send the evidence package to independent networks.", None),
-    ("Follow Rebecca.", "k_sl_3c_b_r1"),
-    ("Follow Rebecca with Michelle.", "k_sl_3c_b_r1"),
-    ("Follow Rebecca's escape route.", "k_sl_3c_b_r1"),
-    ("Take Rebecca's escape route.", "k_sl_3c_b_r1"),
+    (sw("Follow $executive.first."), "k_sl_3c_b_r1"),
+    (sw("Follow $executive.first with $friend.first."), "k_sl_3c_b_r1"),
+    (sw("Follow $executive.first's escape route."), "k_sl_3c_b_r1"),
+    (sw("Take $executive.first's escape route."), "k_sl_3c_b_r1"),
     ("Extend the emergency gate authorization.", None),
     ("Guide the captives through the emergency gate.", None),
     ("Lead the captives to safety.", None),
@@ -82,15 +83,15 @@ COMMAND_EXPECTATIONS = (
     ("Broadcast the reports from other detention sites.", "k_sl_3c_d_r1"),
     ("Broadcast reports from other detention sites.", "k_sl_3c_d_r1"),
     ("Answer the families with the broadcast's truth.", "k_sl_3c_d_r2"),
-    ("Carry Michelle to safety.", None),
+    (sw("Carry $friend.first to safety."), None),
     ("Open the access panel.", None),
     ("Broadcast the detention site list.", None),
-    ("Take Rebecca's portable data case.", "k_sl_3c_b_r1"),
-    ("Ask Rebecca about Charles.", None),
-    ("Talk to Rebecca.", None),
-    ("Ask Rebecca about her archive.", "k_sl_3c_b_r2"),
-    ("Answer the families about Charles's terrorist claim.", None),
-    ("Guide Michelle through the maintenance routes and the captives through the emergency gate.", None),
+    (sw("Take $executive.first's portable $evidence_backup.noun."), "k_sl_3c_b_r1"),
+    (sw("Ask $executive.first about $antagonist.first."), None),
+    (sw("Talk to $executive.first."), None),
+    (sw("Ask $executive.first about her archive."), "k_sl_3c_b_r2"),
+    (sw("Answer the families about $antagonist.first's terrorist claim."), None),
+    (sw("Guide $friend.first through the maintenance routes and the captives through the emergency gate."), None),
     ("Answer the families.", "k_sl_3c_d_r2"),
     ("Reassure the families.", "k_sl_3c_d_r2"),
     ("Answer the families' requests for information.", "k_sl_3c_d_r2"),
@@ -99,17 +100,17 @@ COMMAND_EXPECTATIONS = (
     ("Reassure the families of the missing.", "k_sl_3c_d_r2"),
     ("Answer them.", None),
     ("Answer the people waiting.", None),
-    ("Trace Charles's last remote channel.", "k_sl_3c_e_r2"),
-    ("Examine Charles's last remote channel.", "k_sl_3c_e_r2"),
-    ("Read Charles's last remote channel.", None),
-    ("Decode Charles's last remote message.", None),
-    ("Follow Charles's last remote channel.", "k_sl_3c_e_r2"),
+    (sw("Trace $antagonist.first's last remote channel."), "k_sl_3c_e_r2"),
+    (sw("Examine $antagonist.first's last remote channel."), "k_sl_3c_e_r2"),
+    (sw("Read $antagonist.first's last remote channel."), None),
+    (sw("Decode $antagonist.first's last remote message."), None),
+    (sw("Follow $antagonist.first's last remote channel."), "k_sl_3c_e_r2"),
     ("Enter my one-use authority code into the gate-status panel.", None),
-    ("Respond to Charles's terrorist claim.", "k_sl_3c_a_r2"),
-    ("Answer Michelle.", None),
+    (sw("Respond to $antagonist.first's terrorist claim."), "k_sl_3c_a_r2"),
+    (sw("Answer $friend.first."), None),
     ("Reassure the captives.", None),
     ("Answer the reports from other detention sites.", None),
-    ("Read Charles's signal.", None),
+    (sw("Read $antagonist.first's signal."), None),
     ("Extend the gate authorization.", None),
     ("Guide the captives to the surface gates.", None),
     ("Lead the captives to the surface gates.", None),
@@ -117,13 +118,13 @@ COMMAND_EXPECTATIONS = (
     ("Answer the families with the reports.", "k_sl_3c_d_r2"),
     ("Decode the recovered document.", "k_sl_3c_e_r1"),
     ("Examine the recovered document.", "k_sl_3c_e_r1"),
-    ("Decode Charles's signal.", None),
-    ("Examine Charles's signal.", "k_sl_3c_e_r2"),
-    ("Read Charles's last remote channel and the recovered document.", "k_sl_3c_e_r1"),
+    (sw("Decode $antagonist.first's signal."), None),
+    (sw("Examine $antagonist.first's signal."), "k_sl_3c_e_r2"),
+    (sw("Read $antagonist.first's last remote channel and the recovered document."), "k_sl_3c_e_r1"),
     ("Broadcast the reports to the families.", "k_sl_3c_d_r1"),
-    ("Answer the families with Charles's terrorist claim.", None),
+    (sw("Answer the families with $antagonist.first's terrorist claim."), None),
     ("Reassure the families about the revolt.", "k_sl_3c_d_r2"),
-    ("Respond to the families about Charles's terrorist claim.", None),
+    (sw("Respond to the families about $antagonist.first's terrorist claim."), None),
     ("Tell the families that the missing are alive.", "k_sl_3c_d_r2"),
     ("Contact the families.", "k_sl_3c_d_r2"),
     ("Enter the gate code.", None),
@@ -131,8 +132,8 @@ COMMAND_EXPECTATIONS = (
     ("Enter the gate-status panel.", None),
     ("Inspect the gate-status panel.", None),
     ("Read the recovered document.", "k_sl_3c_e_r1"),
-    ("Read the recovered document about Charles's signal.", "k_sl_3c_e_r1"),
-    ("Read the recovered document and trace Charles's last remote channel.", None),
+    (sw("Read the recovered document about $antagonist.first's signal."), "k_sl_3c_e_r1"),
+    (sw("Read the recovered document and trace $antagonist.first's last remote channel."), None),
     ("Follow the last remote channel.", None),
     ("Trace his last remote channel.", "k_sl_3c_e_r2"),
     ("Trace the last remote message.", None),
@@ -155,7 +156,7 @@ COMMAND_EXPECTATIONS = (
         "coordinate rescue efforts for the remaining missing.",
         None,
     ),
-    ("Continue broadcasting the truth about JANUS.", None),
+    (sw("Continue broadcasting the truth about $secret_system."), None),
     ("Keep broadcasting the evidence to independent networks.", None),
     ("Relay the evidence to independent networks.", "k_sl_3c_a_r1"),
     ("Relay the broadcast.", None),
@@ -190,7 +191,7 @@ def _reveal(engine: RuntimeEngine, knowledge_id: str, command: str) -> None:
 def _finish_a_and_b() -> RuntimeEngine:
     engine = RuntimeEngine(_state_3c(), _provider("k_sl_3c_a_r1"))
     _reveal(engine, "k_sl_3c_a_r1", "Send the evidence package.")
-    _reveal(engine, "k_sl_3c_b_r1", "Take the Portable data case from Rebecca.")
+    _reveal(engine, "k_sl_3c_b_r1", sw("Take the Portable $evidence_backup.noun from $executive.first."))
     return engine
 
 
@@ -208,7 +209,7 @@ def test_3c_cue_chain_stages_each_next_fact() -> None:
 
     _reveal(engine, "k_sl_3c_a_r1", "Send the evidence package.")
     assert engine.state.staged_cue_fact_id == "executive_captured"
-    _reveal(engine, "k_sl_3c_b_r1", "Take the Portable data case from Rebecca.")
+    _reveal(engine, "k_sl_3c_b_r1", sw("Take the Portable $evidence_backup.noun from $executive.first."))
     assert engine.state.staged_cue_fact_id == "evacuation_route_open"
     _reveal(engine, "k_sl_3c_c_r1", "Restore the drainage pumps.")
     assert engine.state.story_complete is True
@@ -309,7 +310,7 @@ def _families_finish_a_through_c(
     package, state = _families_package_and_state(variation_path)
     commands = {
         "k_sl_3c_a_r1": "Send the evidence package.",
-        "k_sl_3c_b_r1": "Take the Portable data case from Rebecca.",
+        "k_sl_3c_b_r1": sw("Take the Portable $evidence_backup.noun from $executive.first."),
         "k_sl_3c_c_r1": "Restore the drainage pumps.",
         "k_sl_3c_c_r2": "Open the surface gates.",
     }
@@ -377,7 +378,7 @@ def test_families_unrelated_recipients_never_match() -> None:
     commands = (
         "Broadcast a message to the journalists.",
         "Broadcast an update to the guards.",
-        "Broadcast a message to Brandon.",
+        sw("Broadcast a message to $theorist.first."),
     )
 
     package, engine = _families_finish_a_through_c()

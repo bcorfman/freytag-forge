@@ -7,6 +7,7 @@ import pytest
 from storygame.story_source import check_source_tree
 from storygame.story_source.diagnostics import SourceError
 from tests.story_source.helpers import DELETE, compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw
 
 
 def _diagnostics(root: Path, code: str):
@@ -47,12 +48,12 @@ def test_blank_description_check_rejects_whitespace(tmp_path: Path) -> None:
 
 def test_scoped_alias_check_rejects_declared_name_collision(tmp_path: Path) -> None:
     root = compiled_story_copy(tmp_path)
-    patch_source(root, "source/catalog.yaml", "groups.corridor_guards.scoped_aliases", ["Kristin"])
+    patch_source(root, "source/catalog.yaml", "groups.corridor_guards.scoped_aliases", [sw("$player.first")])
 
     diagnostics = _diagnostics(root, "L2.scoped_alias_collision")
-    assert any("scoped alias 'Kristin'" in item.message for item in diagnostics)
+    assert any(sw("scoped alias '$player.first'") in item.message for item in diagnostics)
     assert any("declared entity name or alias" in item.message for item in diagnostics)
-    with pytest.raises(SourceError, match="scoped alias 'Kristin'.*declared entity name or alias"):
+    with pytest.raises(SourceError, match=sw("scoped alias '$player.first'.*declared entity name or alias")):
         load_compiled_copy(root)
 
 

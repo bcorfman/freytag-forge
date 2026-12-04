@@ -11,13 +11,14 @@ from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_place_scoped_feed import _synthetic_package
 
 ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
 BOARDING_STEPS = (
-    "Kristin sat down in the driver's seat.",
-    "Kristin's laptop sat on the center console.",
+    sw("$player.first sat down in the driver's seat."),
+    sw("$player.first's laptop sat on the center console."),
 )
 
 
@@ -141,7 +142,7 @@ def test_consumed_boarding_discards_previous_narrator_item_facts(monkeypatch: py
         return _Response(
             {
                 "segments": [{"kind": "narration", "text": "Quiet."}],
-                "item_facts": {"Kristin": {"place": "outside the house"}},
+                "item_facts": {sw("$player.first"): {"place": "outside the house"}},
             }
         )
 

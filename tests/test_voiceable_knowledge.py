@@ -16,6 +16,7 @@ from storygame.story_package.loader import load_legacy_story_package, load_story
 from storygame.story_package.models import KnowledgeDefinition
 from storygame.story_source.compiler import SourceError
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, patch_source
+from tests.story_words import sw
 
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(PACKAGE_ROOT)
@@ -108,8 +109,8 @@ def test_real_recovery_prompt_omits_non_voiceable_player_action_but_keeps_office
     prompt = provider.assemble_turn_prompt("Search the kitchen for signs of a struggle.")["context"]
     user_prompt = provider._section_user_prompt(prompt)
 
-    assert "may say this aloud: Kristin finds Michelle" not in user_prompt
-    assert "may say this aloud: An officer saw Kristin take Michelle's memory card" in user_prompt
+    assert sw("may say this aloud: $player.first finds $friend.first") not in user_prompt
+    assert sw("may say this aloud: An officer saw $player.first take $friend.first's $key_evidence.noun") in user_prompt
 
 
 def test_real_gap_prompt_omits_non_voiceable_player_actions_but_keeps_committed_knowledge() -> None:
@@ -123,8 +124,8 @@ def test_real_gap_prompt_omits_non_voiceable_player_actions_but_keeps_committed_
         item.id for item in KnowledgeProjector().project(state, PLAYER_AUDIENCE, command).committed_knowledge
     }
 
-    assert "may say this aloud: Kristin looks over the drawer" not in user_prompt
-    assert "may say this aloud: Kristin opens the drawer" not in user_prompt
+    assert sw("may say this aloud: $player.first looks over the drawer") not in user_prompt
+    assert sw("may say this aloud: $player.first opens the drawer") not in user_prompt
     assert {"k_sl_1a_f_r1", "k_sl_1a_f_r2"} <= committed_ids
 
 
@@ -152,11 +153,13 @@ def test_dialogue_grounding_uses_voiceable_projection(knowledge_id: str, witness
 
     if expected_error:
         with pytest.raises(ProposalValidationError) as caught:
-            RuntimeEngine(state, lambda _: payload).turn("Ask the patrol officer about the memory card.")
+            RuntimeEngine(state, lambda _: payload).turn(sw("Ask the patrol officer about the $key_evidence.noun."))
         assert caught.value.code == "dialogue_grounding_not_sayable"
     else:
         state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject=knowledge_id, value="true"))
-        result = RuntimeEngine(state, lambda _: payload).turn("Ask the patrol officer about the memory card.")
+        result = RuntimeEngine(state, lambda _: payload).turn(
+            sw("Ask the patrol officer about the $key_evidence.noun.")
+        )
         assert result.segments[0].text == statement
 
 

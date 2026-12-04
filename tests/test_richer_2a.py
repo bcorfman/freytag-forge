@@ -6,6 +6,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import authored_handoff, scene_engine
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
@@ -103,7 +104,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         "k_sl_2a_e_r1": ("three things",),
         "k_sl_2a_f_r1": ("forty", "sensor fault", "upstairs"),
         "k_sl_2a_g_r1": ("pumps", "heavy door"),
-        "k_sl_2a_h_r1": ("camera", "brandon"),
+        "k_sl_2a_h_r1": ("camera", sw("$theorist.first").casefold()),
     }
     forbidden = ("executive", "janus", "recogni", "alert", "selection", "barrier", "drainage")
     for entry_id, groups in expected_evidence.items():
@@ -127,7 +128,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
 
 def test_the_badges_and_the_alarm_log_are_reachable_from_the_start():
     for command, entry_id in (
-        ("Ask Brandon about the badges.", "k_sl_2a_e_r1"),
+        (sw("Ask $theorist.first about the badges."), "k_sl_2a_e_r1"),
         ("Read the alarm log.", "k_sl_2a_f_r1"),
     ):
         state, engine = _engine()

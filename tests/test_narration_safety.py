@@ -11,6 +11,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import Audience
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -65,22 +66,27 @@ def _run_accepted(text: str, *, beats: tuple[str, ...] = (), package=PACKAGE):
     ("command", "text", "expected_code", "expected_term"),
     [
         (
-            "Look for Brandon.",
-            "Brandon waits beside the door.",
+            sw("Look for $theorist.first."),
+            sw("$theorist.first waits beside the door."),
             "narration_known_term_leak",
-            "brandon",
+            sw("$theorist.first").casefold(),
         ),
-        ("Listen to the damaged recording.", "Kristin hears the damaged recording.", None, None),
+        ("Listen to the damaged recording.", sw("$player.first hears the damaged recording."), None, None),
         (
-            "Look for Brandon's office.",
-            "Brandon waits beside the door.",
+            sw("Look for $theorist.first's office."),
+            sw("$theorist.first waits beside the door."),
             "narration_known_term_leak",
-            "brandon",
+            sw("$theorist.first").casefold(),
         ),
-        ("Search the desk drawer.", "Brandon waits beside the door.", "narration_known_term_leak", "brandon"),
+        (
+            "Search the desk drawer.",
+            sw("$theorist.first waits beside the door."),
+            "narration_known_term_leak",
+            sw("$theorist.first").casefold(),
+        ),
         (
             "Listen to the damaged recording.",
-            "Kristin hears the damaged recording beside the emergency broadcasts.",
+            sw("$player.first hears the damaged recording beside the emergency broadcasts."),
             "narration_known_term_leak",
             "emergency broadcasts",
         ),
@@ -90,7 +96,12 @@ def _run_accepted(text: str, *, beats: tuple[str, ...] = (), package=PACKAGE):
             "protected_narration_leak",
             None,
         ),
-        ("  ", "Brandon waits beside the door.", "narration_known_term_leak", "brandon"),
+        (
+            "  ",
+            sw("$theorist.first waits beside the door."),
+            "narration_known_term_leak",
+            sw("$theorist.first").casefold(),
+        ),
     ],
 )
 def test_player_input_does_not_justify_other_narration_guards(
@@ -115,7 +126,7 @@ def test_player_input_does_not_justify_other_narration_guards(
     ("text", "expected_code"),
     [
         pytest.param(
-            "Brandon waits beside the door.",
+            sw("$theorist.first waits beside the door."),
             "narration_known_term_leak",
             id="future_entity_name_or_alias_is_rejected_without_grounding",
         ),
@@ -125,7 +136,7 @@ def test_player_input_does_not_justify_other_narration_guards(
             id="target_scene_detail_is_rejected_before_transition",
         ),
         pytest.param(
-            "Brandon's hidden archive proves the future route is safe.",
+            sw("$theorist.first's hidden archive proves the future route is safe."),
             "narration_known_term_leak",
             id="invented_game_breaking_evidence_cannot_satisfy_a_future_dependency",
         ),
@@ -140,7 +151,9 @@ def test_rejected_narration_cannot_leak_future_details(text: str, expected_code:
 def test_determiner_variant_shares_knowledge_owners_with_bare_term() -> None:
     indexes = PACKAGE.knowledge_indexes
 
-    assert indexes.term_to_knowledge["the memory card"] == indexes.term_to_knowledge["memory card"]
+    assert (
+        indexes.term_to_knowledge[sw("the $key_evidence.noun")] == indexes.term_to_knowledge[sw("$key_evidence.noun")]
+    )
 
 
 def test_earned_memory_card_accepts_determiner_but_unearned_term_is_rejected() -> None:
@@ -157,16 +170,16 @@ def test_earned_memory_card_accepts_determiner_but_unearned_term_is_rejected() -
             "segments": [
                 {
                     "kind": "narration",
-                    "text": "The memory card is safe in Michelle's hands.",
+                    "text": sw("The $key_evidence.noun is safe in $friend.first's hands."),
                     "grounding_ids": [knowledge_id],
                 }
             ]
         },
-    ).turn("Inspect the memory card.")
+    ).turn(sw("Inspect the $key_evidence.noun."))
 
-    assert proposal.segments[0].text == "The memory card is safe in Michelle's hands."
+    assert proposal.segments[0].text == sw("The $key_evidence.noun is safe in $friend.first's hands.")
 
-    error = _run_rejected("The memory card waits beneath the drawer.")
+    error = _run_rejected(sw("The $key_evidence.noun waits beneath the drawer."))
     assert error.code in {"uncited_knowledge", "narration_known_term_leak"}
 
 
@@ -175,21 +188,21 @@ def test_scene_2c_accepts_neutral_negotiation_wording_before_commitment() -> Non
     state.current_scene_id = "2C"
     state.phase = next(scene.metadata.freytag_phase for scene in PACKAGE.scenes if scene.metadata.scene_id == "2C")
     state._assert_scene_entry_fact("2C")
-    text = "Kristin listens to Rebecca's offer and weighs the route ahead."
+    text = sw("$player.first listens to $executive.first's offer and weighs the route ahead.")
 
     proposal = RuntimeEngine(
         state,
         lambda _: {"segments": [{"kind": "narration", "text": text}], "selected_knowledge_ids": []},
-    ).turn("Discuss Rebecca's offer.")
+    ).turn(sw("Discuss $executive.first's offer."))
     assert proposal.segments[0].text == text
 
 
 @pytest.mark.parametrize(
     "text",
     [
-        "Kristin follows the maintenance access route into the holding block.",
-        "Kristin sees that Rebecca's secured office can broadcast the evidence.",
-        "Kristin hears the cells can be opened. Open the detention cells.",
+        sw("$player.first follows the maintenance access route into the holding block."),
+        sw("$player.first sees that $executive.first's secured office can broadcast the evidence."),
+        sw("$player.first hears the cells can be opened. Open the detention cells."),
     ],
 )
 def test_scene_2c_still_rejects_reviewed_knowledge_terms_before_reveal(text: str) -> None:
@@ -204,7 +217,7 @@ def test_scene_2c_still_rejects_reviewed_knowledge_terms_before_reveal(text: str
         RuntimeEngine(
             state,
             lambda _: {"segments": [{"kind": "narration", "text": text}], "selected_knowledge_ids": []},
-        ).turn("Discuss Rebecca's offer.")
+        ).turn(sw("Discuss $executive.first's offer."))
     assert caught.value.code == "narration_known_term_leak"
 
 
@@ -214,19 +227,19 @@ def test_scene_2c_still_rejects_reviewed_knowledge_terms_before_reveal(text: str
         (
             "2B",
             "Read the maintenance reports.",
-            "Kristin opens a coded message on the terminal, but the screen shows only static.",
+            sw("$player.first opens a coded message on the terminal, but the screen shows only static."),
         ),
-        ("2B", "Search the archive.", "The archive crisis presses on Kristin as the lights flicker."),
-        ("1B", "Search the park.", "Kristin looks for an escape route past the checkpoint."),
+        ("2B", "Search the archive.", sw("The archive crisis presses on $player.first as the lights flicker.")),
+        ("1B", "Search the park.", sw("$player.first looks for an escape route past the checkpoint.")),
         (
             "2C",
-            "Confront Rebecca about the broadcast controls.",
-            "Rebecca stands behind Rebecca's desk and does not answer.",
+            sw("Confront $executive.first about the broadcast controls."),
+            sw("$executive.first stands behind $executive.first's desk and does not answer."),
         ),
         (
             "3C",
             "Support the independent rescue efforts.",
-            "Kristin joins the people organizing rescue efforts outside the gates.",
+            sw("$player.first joins the people organizing rescue efforts outside the gates."),
         ),
         (
             "2A",
@@ -258,7 +271,7 @@ def test_scene_2c_accepts_copied_secret_system_files_when_known() -> None:
     )
     state._assert_scene_entry_fact("2C")
     state.facts.assert_fact(Fact(predicate="secret_system_evidence", subject="story", value="true"))
-    text = "Kristin carried the copied JANUS files. She could check them now."
+    text = sw("$player.first carried the copied $secret_system files. She could check them now.")
 
     proposal = RuntimeEngine(
         state,
@@ -281,7 +294,7 @@ def test_scene_2a_still_rejects_guard_leak_terms() -> None:
                 "segments": [
                     {
                         "kind": "narration",
-                        "text": "Rebecca is watching the camera from the security office.",
+                        "text": sw("$executive.first is watching the camera from the security office."),
                     }
                 ],
                 "selected_knowledge_ids": [],
@@ -299,7 +312,7 @@ def test_scene_1b_rejects_unearned_person_name() -> None:
 
     def provider(_player_input: str) -> dict[str, object]:
         return {
-            "segments": [{"kind": "narration", "text": "Rebecca waits beside the door."}],
+            "segments": [{"kind": "narration", "text": sw("$executive.first waits beside the door.")}],
             "selected_knowledge_ids": [],
         }
 
@@ -309,7 +322,7 @@ def test_scene_1b_rejects_unearned_person_name() -> None:
 
 @pytest.mark.parametrize(
     "text",
-    ["Kristin follows the maintenance access route into the holding block."],
+    [sw("$player.first follows the maintenance access route into the holding block.")],
 )
 def test_scene_2c_rejects_unearned_reveal_content(text: str) -> None:
     state = RuntimeState.bootstrap(PACKAGE)
@@ -324,7 +337,7 @@ def test_scene_2c_rejects_unearned_reveal_content(text: str) -> None:
         return {"segments": [{"kind": "narration", "text": text}], "selected_knowledge_ids": []}
 
     with pytest.raises(ProposalValidationError):
-        RuntimeEngine(state, provider).turn("Discuss Rebecca's offer.")
+        RuntimeEngine(state, provider).turn(sw("Discuss $executive.first's offer."))
 
 
 @pytest.mark.parametrize(
@@ -336,7 +349,7 @@ def test_scene_2c_rejects_unearned_reveal_content(text: str) -> None:
             id="protected_concept_alias_is_rejected",
         ),
         pytest.param(
-            "The hidden memory card waits beneath the drawer.",
+            sw("The hidden $key_evidence.noun waits beneath the drawer."),
             {"uncited_knowledge", "narration_known_term_leak"},
             id="uncited_knowledge_is_rejected_even_when_the_candidate_is_eligible",
         ),
@@ -376,7 +389,9 @@ def test_wrong_speaker_dialogue_cannot_use_a_private_projection() -> None:
     state = RuntimeState.bootstrap(package)
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
-    text = "Michelle's memory card was under the KMS drawer and plays the damaged recording about emergency broadcasts."
+    text = sw(
+        "$friend.first's $key_evidence.noun was under the KMS drawer and plays the damaged recording about emergency broadcasts."  # noqa: E501
+    )
     payload = {
         "segments": [
             {
@@ -390,13 +405,13 @@ def test_wrong_speaker_dialogue_cannot_use_a_private_projection() -> None:
     }
 
     with pytest.raises(ProposalValidationError) as caught:
-        RuntimeEngine(state, lambda _: payload).turn("Ask Michelle about the recording.")
+        RuntimeEngine(state, lambda _: payload).turn(sw("Ask $friend.first about the recording."))
 
     assert caught.value.code == "dialogue_grounding_not_sayable"
 
 
 def test_named_durable_incidental_claim_is_rejected_but_local_color_is_allowed() -> None:
-    error = _run_rejected("Kristin finds the hidden memory card in the drawer.")
+    error = _run_rejected(sw("$player.first finds the hidden $key_evidence.noun in the drawer."))
     assert error.code in {"uncited_knowledge", "narration_known_term_leak"}
 
     state = RuntimeState.bootstrap(PACKAGE)
@@ -410,10 +425,12 @@ def test_named_durable_incidental_claim_is_rejected_but_local_color_is_allowed()
 def test_projected_beat_licenses_only_its_own_uncommitted_vocabulary() -> None:
     beat = "scene-1a2--friends-last-investigation"
 
-    proposal = _run_accepted("Kristin turns over the memory card she has just worked loose.", beats=(beat,))
-    assert proposal.segments[0].text == "Kristin turns over the memory card she has just worked loose."
+    proposal = _run_accepted(
+        sw("$player.first turns over the $key_evidence.noun she has just worked loose."), beats=(beat,)
+    )
+    assert proposal.segments[0].text == sw("$player.first turns over the $key_evidence.noun she has just worked loose.")
 
-    no_beat = _run_rejected("Kristin turns over the memory card she has just worked loose.")
+    no_beat = _run_rejected(sw("$player.first turns over the $key_evidence.noun she has just worked loose."))
     assert no_beat.code == "narration_known_term_leak"
 
     unrelated = _run_rejected("The facility entrance waits somewhere beyond the trees.", beats=(beat,))

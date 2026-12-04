@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -11,8 +12,9 @@ pytestmark = pytest.mark.authoring_quality
 EXPECTED_CUES = {
     "national_network_fragmenting": "Reports from other detention sites reach the broadcast chamber.",
     "community_rescue_efforts_begun": (
-        "Families of the missing call the broadcast chamber for word. "
-        "Kristin can answer the families with news of the captives."
+        sw(
+            "Families of the missing call the broadcast chamber for word. $player.first can answer the families with news of the captives."  # noqa: E501
+        )
     ),
 }
 

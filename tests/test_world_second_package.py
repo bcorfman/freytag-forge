@@ -22,6 +22,7 @@ from storygame.runtime.world_model import (
 from storygame.story_package.loader import load_story_package
 from storygame.story_source import SourceError
 from tests.story_source.helpers import compiled_story_copy, patch_source
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 STORIES = (ROOT / "data/stories/continuity-initiative", ROOT / "tests/fixtures/stories/lighthouse-keeper")
@@ -182,7 +183,9 @@ def test_worldkeeper_memory_backend_matches_fact_store(package):
 def test_narrator_bench_and_audit_boundaries(package):
     state = RuntimeState.bootstrap(package)
     provider = CloudflareTurnProvider(worker_url="offline", token="", state=state)
-    hidden_name = "Michelle's memory card" if package.story_id == "continuity_initiative" else "brass key"
+    hidden_name = (
+        sw("$friend.first's $key_evidence.noun") if package.story_id == "continuity_initiative" else "brass key"
+    )
     assert hidden_name not in " ".join(provider._placement_rules())
     found = "key_evidence_recovered" if package.story_id == "continuity_initiative" else "brass_key_found"
     state.facts.assert_fact(_fact(found))

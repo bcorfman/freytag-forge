@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from scripts.ringer.environment_narration import baseline
+from tests.story_words import sw, sw_frozen_data
 
 
 @pytest.fixture(autouse=True)
@@ -23,11 +24,16 @@ def forbid_network(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def _run(out: Path) -> None:
-    baseline.main(["--out", str(out)])
+    old_laptop = baseline.LAPTOP
+    baseline.LAPTOP = sw("$player.first's laptop")
+    try:
+        baseline.main(["--out", str(out)])
+    finally:
+        baseline.LAPTOP = old_laptop
 
 
 def _load(out: Path) -> dict[str, object]:
-    return json.loads(out.read_text())
+    return sw_frozen_data(json.loads(out.read_text()))
 
 
 @pytest.mark.nightly
@@ -73,9 +79,9 @@ def test_consumed_boarding_cases_capture_the_current_omission(tmp_path: Path) ->
         case = cases[case_id]
         assert case["engine_text_turn"] is True
         assert case["command_consumed"] is True
-        assert case["things_names"] == ["Kristin"]
+        assert case["things_names"] == [sw("$player.first")]
         assert case["laptop_only_in_background_line"] is True
-        assert case["omissions"] == ["Kristin's laptop"]
+        assert case["omissions"] == [sw("$player.first's laptop")]
 
 
 def test_non_consumed_cases_and_already_seated_are_recorded(tmp_path: Path) -> None:

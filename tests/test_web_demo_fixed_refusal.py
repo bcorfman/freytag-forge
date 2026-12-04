@@ -8,9 +8,10 @@ from storygame.runtime.jev import JevClient
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import create_demo_app
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-REFUSAL = "Kristin tries to move the workstation, but it is fixed in place and does not budge."
+REFUSAL = sw("$player.first tries to move the workstation, but it is fixed in place and does not budge.")
 
 
 class _Narrator:

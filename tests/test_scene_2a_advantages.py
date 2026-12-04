@@ -7,6 +7,7 @@ from storygame.runtime.knowledge import RevealCandidate
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import scene_entry_texts
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 BASE_2A_FACTS: tuple[str, ...] = ()
@@ -84,9 +85,12 @@ def test_2a_entry_includes_both_variants_in_declaration_order() -> None:
     metadata = next(scene.metadata for scene in PACKAGE.scenes if scene.metadata.scene_id == "2A")
     texts = scene_entry_texts(metadata, {fact.predicate for fact in state.facts.asserted})
     assert texts[1:] == (
-        "Kristin still has the copied prisoner numbers. The codes on the supervisor's work orders look like the same "
-        "system.",
-        "Brandon knows the service approach. If they get past this man, he can take them around the second checkpoint.",
+        sw(
+            "$player.first still has the copied prisoner numbers. The codes on the supervisor's work orders look like the same system."  # noqa: E501
+        ),
+        sw(
+            "$theorist.first knows the service approach. If they get past this man, he can take them around the second checkpoint."  # noqa: E501
+        ),
     )
 
 

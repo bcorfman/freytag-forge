@@ -6,6 +6,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 ENTRY_FACTS = (
@@ -30,7 +31,7 @@ def _provider(knowledge_id: str | None = None):
 
     def provide(_player_input: str):
         if knowledge is None:
-            return {"segments": [{"kind": "narration", "text": "Kristin checks the rising water."}]}
+            return {"segments": [{"kind": "narration", "text": sw("$player.first checks the rising water.")}]}
         return {
             "segments": [
                 {
@@ -54,7 +55,7 @@ def _start_at_evacuation(state: RuntimeState) -> RuntimeEngine:
     engine._activate_pacing()  # noqa: SLF001 - stage the first real 3C cue.
     engine.turn("Send the evidence package.")
     engine.provider = _provider("k_sl_3c_b_r1")
-    engine.turn("Take the Portable data case from Rebecca.")
+    engine.turn(sw("Take the Portable $evidence_backup.noun from $executive.first."))
     engine._activate_pacing()  # noqa: SLF001 - expose the incident's evacuation handoff.
     return engine
 
@@ -94,7 +95,7 @@ def test_3c_finale_journey_completes_clean_costly_and_missed_recovery() -> None:
     assert not OUTCOME_FACTS & facts
     assert result is not None
     assert any(
-        "Dawn finds Michelle alive and Kristin reunited with her. The captives are out." in text
+        sw("Dawn finds $friend.first alive and $player.first reunited with her. The captives are out.") in text
         for text in _texts(result)
     )
     assert "The surge, not a plan, carried the captives out. No one yet knows how many." in _texts(result)

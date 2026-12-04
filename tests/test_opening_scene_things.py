@@ -2,6 +2,7 @@ import pytest
 
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
+from tests.story_words import sw
 from tests.test_place_scoped_feed import (
     PACKAGE,
     _opening_prompt,
@@ -18,12 +19,12 @@ def _things_lines(prompt: dict) -> list[str]:
 def test_continuity_opening_lists_visible_start_area_layout(monkeypatch: pytest.MonkeyPatch) -> None:
     lines = _things_lines(_opening_prompt(monkeypatch, _state_at(None)))
 
-    assert lines[0].startswith("- Kristin.")
+    assert lines[0].startswith(sw("- $player.first."))
     assert "- workstation. Place: across the kitchen from the back door." in lines
     assert any(line.startswith("- back door.") for line in lines)
     assert not any(
         forbidden.casefold() in "\n".join(lines).casefold()
-        for forbidden in ("memory card", "drawer", "binder clips", "pens", "stapler")
+        for forbidden in (sw("$key_evidence.noun"), "drawer", "binder clips", "pens", "stapler")
     )
 
 
@@ -35,7 +36,7 @@ def test_synthetic_story_opening_lists_its_own_start_area_things(monkeypatch: py
     assert any(line.startswith("- Ari.") for line in lines)
     assert any(line.startswith("- lamp.") for line in lines)
     assert any(line.startswith("- stone statue.") for line in lines)
-    assert "Kristin" not in "\n".join(lines)
+    assert sw("$player.first") not in "\n".join(lines)
 
 
 def test_opening_with_unplaced_protagonist_adds_no_area_contents(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -46,7 +47,7 @@ def test_opening_with_unplaced_protagonist_adds_no_area_contents(monkeypatch: py
     lines = _things_lines(_opening_prompt(monkeypatch, state))
 
     assert len(lines) == 1
-    assert lines[0].startswith("- Kristin.")
+    assert lines[0].startswith(sw("- $player.first."))
 
 
 def test_opening_lists_closed_container_but_not_contents(monkeypatch: pytest.MonkeyPatch) -> None:

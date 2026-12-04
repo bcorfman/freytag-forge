@@ -8,6 +8,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import guarded_narration_terms, load_story_package
+from tests.story_words import sw
 from tests.test_leak_terms import PACKAGE, _package_for
 
 
@@ -17,7 +18,7 @@ def test_leak_term_alone_rejects_narration_before_the_item_is_earned() -> None:
     with pytest.raises(ProposalValidationError) as caught:
         RuntimeEngine(
             RuntimeState.bootstrap(package),
-            lambda _: {"segments": [{"kind": "narration", "text": "Kristin finds the silver ember phrase."}]},
+            lambda _: {"segments": [{"kind": "narration", "text": sw("$player.first finds the silver ember phrase.")}]},
         ).turn("Search the desk.")
 
     assert caught.value.code == "narration_known_term_leak"
@@ -29,14 +30,14 @@ def test_single_word_leak_term_is_not_enforced() -> None:
 
     result = RuntimeEngine(
         RuntimeState.bootstrap(package),
-        lambda _: {"segments": [{"kind": "narration", "text": "Kristin notices the password."}]},
+        lambda _: {"segments": [{"kind": "narration", "text": sw("$player.first notices the password.")}]},
     ).turn("Search the desk.")
 
-    assert result.segments[0].text == "Kristin notices the password."
+    assert result.segments[0].text == sw("$player.first notices the password.")
 
 
 def test_card_phrase_is_rejected_before_the_search_and_allowed_on_the_earning_turn() -> None:
-    text = "Kristin finds Michelle's memory card taped beneath the drawer."
+    text = sw("$player.first finds $friend.first's $key_evidence.noun taped beneath the drawer.")
 
     def scripted(player_input: str) -> dict[str, object]:
         earning = player_input == "Search under the drawer in her workstation."

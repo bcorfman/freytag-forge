@@ -12,6 +12,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import create_demo_app
 from tests._rejection_codes import KNOWN_REJECTION_CODES
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 ARTIFACT = Path("artifacts/phase3-knowledge-evidence.json")
@@ -115,7 +116,7 @@ def test_phase3_knowledge_evidence(tmp_path, monkeypatch) -> None:
         _run_case(
             tmp_path,
             "phone",
-            "Examine Michelle's phone.",
+            sw("Examine $friend.first's phone."),
             _EvidenceProvider([], [], ordinary_text),
         ),
         _run_case(
@@ -125,8 +126,9 @@ def test_phase3_knowledge_evidence(tmp_path, monkeypatch) -> None:
             _EvidenceProvider(
                 ["k_sl_1a_b_r2"],
                 ["k_sl_1a_b_r2"],
-                "Michelle's damaged memory card recording was under the KMS drawer and warns Kristin not to trust "
-                "emergency broadcasts.",
+                sw(
+                    "$friend.first's damaged $key_evidence.noun recording was under the KMS drawer and warns $player.first not to trust emergency broadcasts."  # noqa: E501
+                ),
             ),
         ),
         _run_case(

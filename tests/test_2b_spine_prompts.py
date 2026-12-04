@@ -6,6 +6,7 @@ from pathlib import Path
 
 from storygame.runtime.candidate_matcher import _matches_all
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 FRONTEND_ROOT = Path("frontend/e2e")
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
@@ -43,9 +44,9 @@ def _matches(knowledge: dict[str, object], command: str, established: set[str]) 
 def test_2b_spine_prompts_match_their_authored_reveals_in_order() -> None:
     prompts = [
         "Pull my own file at the archive terminals.",
-        "Tell Brandon to erase Brandon's name from the build record.",
-        "Type one reply to Michelle on the medical terminal.",
-        "Read the archive situation and wait for Michelle's route.",
+        sw("Tell $theorist.first to erase $theorist.first's name from the $author_record.noun."),
+        sw("Type one reply to $friend.first on the medical terminal."),
+        sw("Read the archive situation and wait for $friend.first's route."),
         "Study the medical terminal's maintenance line again.",
     ]
     expected = [

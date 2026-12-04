@@ -17,6 +17,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests._legacy_package import legacy_package
+from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -122,7 +123,7 @@ class _ScriptedProvider:
             knowledge = self.package.knowledge_indexes.by_id[self.selected[0]]
             text = knowledge.delivery_text or knowledge.statement
             if self.selected[0] == "k_sl_1a_b_r0":
-                text = "A memory card is taped beneath the KMS drawer. Michelle left it there."
+                text = sw("A $key_evidence.noun is taped beneath the KMS drawer. $friend.first left it there.")
         return {
             "segments": [
                 {
@@ -143,7 +144,7 @@ def _drive(engine: RuntimeEngine, provider: _ScriptedProvider, selection: str | 
     provider.selected = [selection] if selection else []
     command = {
         "k_sl_1b_d_r1": "Look under the park bench.",
-        "k_sl_1b_b_r2": "Ask the man about Michelle.",
+        "k_sl_1b_b_r2": sw("Ask the man about $friend.first."),
         "k_sl_1b_c_r1": "Open the service gate.",
     }.get(selection, "Act on the strongest available lead.")
     engine.turn(command, **kwargs)
