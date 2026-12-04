@@ -7,6 +7,7 @@ import yaml
 
 from storygame.story_package.authoring_view import authoring_view
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
 STORY_ROOT = ROOT / "data/stories/continuity-initiative"
@@ -84,7 +85,9 @@ def test_cli_prints_json_and_rejects_missing_root():
     command = [sys.executable, "-m", "storygame.story_package.authoring_view", str(STORY_ROOT)]
     result = subprocess.run(command, cwd=ROOT, env=environment, capture_output=True, text=True, check=False)
     assert result.returncode == 0
-    assert set(json.loads(result.stdout)) == {"knowledge", "pacing", "handoffs", "routes", "frames"}
+    table = json.loads(result.stdout)
+    assert set(table) == {"knowledge", "pacing", "handoffs", "routes", "frames", "variables"}
+    assert table["variables"]["player"]["first"] == sw("$player.first")
 
     missing = subprocess.run(
         command[:-1] + [str(ROOT / "does-not-exist")],
