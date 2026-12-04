@@ -6,7 +6,7 @@
       {
         "name": "door-replay",
         "inputs": [
-          "Search $theorist.first's hideout for documents or equipment that could help us pose as outside inspectors and enter the main facility.",
+          "Search Brandon's hideout for documents or equipment that could help us pose as outside inspectors and enter the main facility.",
           "Examine the Continuity files for inspector credentials, facility access procedures, and cooling-water or ventilation records.",
           "Go to the facility checkpoint and show the inspector credentials.",
           "Tell the supervisor this is an unscheduled emergency inspection prompted by the facility's cooling-water and ventilation anomalies.",

@@ -15,7 +15,7 @@
         "name": "richer-2a-gate",
         "inputs": [
           "Read the alarm log.",
-          "Ask $theorist.first about the badges.",
+          "Ask Brandon about the badges.",
           "Feel the cooling lines at the manifold.",
           "Trace the return line.",
           "Explain the pressure fault and the ventilation problem to the supervisor."

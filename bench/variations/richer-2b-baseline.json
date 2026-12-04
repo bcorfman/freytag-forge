@@ -16,8 +16,8 @@
         "inputs": [
           "Read the transfer queue.",
           "Pull up my file.",
-          "Read the access section of the $author_record.noun.",
-          "Keep $theorist.first's name in the $author_record.noun.",
+          "Read the access section of the build record.",
+          "Keep Brandon's name in the build record.",
           "Read the maintenance line.",
           "Type one reply to the maintenance line on the medical terminal."
         ]

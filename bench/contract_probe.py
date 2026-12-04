@@ -8,9 +8,12 @@ import os
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from bench.core import read_variation_json  # noqa: E402
 from bench.jev_use import _ask  # noqa: E402
 from storygame.runtime.cloudflare import CloudflareTurnProvider  # noqa: E402
 from storygame.runtime.engine import RuntimeEngine  # noqa: E402
@@ -18,9 +21,21 @@ from storygame.runtime.facts import Fact  # noqa: E402
 from storygame.runtime.jev_questions import reaches_reveal_contract, reaches_reveals  # noqa: E402
 from storygame.runtime.state import RuntimeState  # noqa: E402
 from storygame.story_package.loader import load_story_package  # noqa: E402
+from storygame.story_source.variables import resolve_text  # noqa: E402
 
 CORPUS = ROOT / "bench" / "variations" / "contract-probe-2c.json"
 PACKAGE = load_story_package(ROOT / "data" / "stories" / "continuity-initiative")
+CATALOG = yaml.safe_load((ROOT / "data" / "stories" / "continuity-initiative" / "source" / "catalog.yaml").read_text())
+
+
+def corpus_commands() -> list[dict[str, str]]:
+    """Return contract-probe commands with story variables resolved."""
+
+    corpus = read_variation_json(CORPUS)
+    commands = corpus.get("commands")
+    if not isinstance(commands, list):
+        raise ValueError("contract probe corpus must contain a commands list")
+    return commands
 
 
 def _provider() -> CloudflareTurnProvider:
@@ -94,7 +109,7 @@ def main() -> int:
         return 2
     global provider
     provider = _provider()
-    provider.assemble_turn_prompt("Check the copied JANUS files.")
+    provider.assemble_turn_prompt(resolve_text("Check the copied $secret_system files.", CATALOG))
     candidates = provider._eligible_reveal_candidates(provider._reveal_universe())
     ask = (
         _dry_ask if args.dry_run else _ask(environment=os.environ, opener=__import__("urllib.request").request.urlopen)
@@ -106,7 +121,7 @@ def main() -> int:
             "label": item["label"],
             "arms": {arm: _run(item["command"], arm, args.samples, ask, candidates) for arm in arms},
         }
-        for item in json.load(CORPUS.open())["commands"]
+        for item in corpus_commands()
     ]
     report = {"samples": args.samples, "arm": args.arm, "dry_run": args.dry_run, "rows": rows}
     args.out.parent.mkdir(parents=True, exist_ok=True)
