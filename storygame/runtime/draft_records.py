@@ -10,7 +10,7 @@ from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progress_kind
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_reply import DraftReply
-from storygame.runtime.engine_text import clarification_text, draft_name, fixed_actor_name, fixed_refusal_text
+from storygame.runtime.engine_text import clarification_text
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 
@@ -185,73 +185,88 @@ def fixed_ids(state: RuntimeState) -> set[str]:
     return {item.id for item in state.package.world.items if item.fixed}
 
 
-def fixed_actor(state: RuntimeState, reply: DraftReply, thing_id: str) -> str | None:
+def fixed_candidates(
+    state: RuntimeState, reply: DraftReply, fixed: set[str], told: frozenset[str] = frozenset()
+) -> tuple[str, ...]:
     world = world_for(state.package, state.facts)
-    moves = []
+    state_changes = set()
+    move_changes = set()
     for change in reply.changes:
-        if change.op == "move" and bind_name(state, change.thing).entity_id == thing_id:
-            moves.append(change)
-    if moves:
-        binding = bind_name(state, moves[0].by)
-        if binding.status == "bound":
-            actor_id = binding.entity_id
-            if actor_id == state.package.world.protagonist_id:
-                return actor_id
-            if (world.is_a(actor_id, "character") or world.is_a(actor_id, "group")) and world.can_reach(
-                actor_id, thing_id
-            ).ok:
-                return actor_id
-        if not any(
-            bind_name(state, name).status == "bound" and bind_name(state, name).entity_id == thing_id
-            for name in reply.attempt.relocates
-        ):
-            return None
-    return state.package.world.protagonist_id
+        binding = bind_name(state, change.thing)
+        if binding.status != "bound":
+            continue
+        if change.op == "state":
+            state_changes.add(binding.entity_id)
+        elif change.op == "move":
+            move_changes.add(binding.entity_id)
 
-
-def fixed_candidates(state: RuntimeState, reply: DraftReply, fixed: set[str]) -> tuple[tuple[str, str], ...]:
-    world = world_for(state.package, state.facts)
-    candidates = (*reply.attempt.relocates, *(change.thing for change in reply.changes if change.op == "move"))
+    candidates = []
+    for name in reply.attempt.relocates:
+        binding = bind_name(state, name)
+        if binding.status == "bound" and binding.entity_id in state_changes and binding.entity_id not in move_changes:
+            continue
+        if binding.status == "bound" and binding.entity_id in told and binding.entity_id not in move_changes:
+            continue
+        candidates.append(name)
+    candidates.extend(change.thing for change in reply.changes if change.op == "move")
     found = []
     for name in candidates:
         binding = bind_name(state, name)
         if (
             binding.status == "bound"
-            and binding.entity_id not in {thing_id for thing_id, _actor_id in found}
+            and binding.entity_id not in found
             and world.fixed_in_view(binding.entity_id, state.package.world.protagonist_id, fixed)
         ):
-            actor_id = fixed_actor(state, reply, binding.entity_id)
-            if actor_id is not None:
-                found.append((binding.entity_id, actor_id))
+            found.append(binding.entity_id)
     return tuple(found)
 
 
-def fixed_other_dropped(state: RuntimeState, reply: DraftReply, refused: set[str]) -> bool:
-    if reply.additions or reply.commitments or reply.discovery is not None:
-        return True
-    for name in reply.attempt.relocates:
+def fixed_refusal_fields(state: RuntimeState, reply: DraftReply, candidates: set[str]) -> list[str]:
+    fields = []
+    for index, name in enumerate(reply.attempt.relocates):
         binding = bind_name(state, name)
-        if binding.status != "bound" or binding.entity_id not in refused:
-            return True
-    for change in reply.changes:
+        if binding.status == "bound" and binding.entity_id in candidates:
+            fields.append(f"attempt.relocates.{index}")
+    for index, change in enumerate(reply.changes):
         binding = bind_name(state, change.thing)
-        if change.op != "move" or binding.status != "bound" or binding.entity_id not in refused:
-            return True
-    return False
+        if change.op == "move" and binding.status == "bound" and binding.entity_id in candidates:
+            fields.append(f"changes.{index}")
+    return fields
 
 
-def fixed_stop(base, state, actors_and_names, other_dropped, raw, parsed, prose):
-    world = world_for(state.package, state.facts)
-    sentences = []
-    for index, (actor_id, names) in enumerate(actors_and_names):
-        rendered = tuple(draft_name(state, entity_id, world) for entity_id in names)
-        sentences.append(
-            fixed_refusal_text(
-                state.package,
-                rendered,
-                other_dropped and index == len(actors_and_names) - 1,
-                actor_name=fixed_actor_name(state, actor_id),
-                group_verb=world.is_a(actor_id, "group"),
-            )
-        )
-    return free_stop(base, stop="fixed", text=" ".join(sentences), raw=raw, parsed=parsed, prose=prose)
+def fixed_told_ids(state: RuntimeState, parsed: dict, refusals) -> frozenset[str]:
+    attempt = parsed.get("attempt", {})
+    relocates = attempt.get("relocates", []) if isinstance(attempt, dict) else []
+    changes = parsed.get("changes", [])
+    ids = set()
+    for refusal_item in refusals:
+        refusal_code = refusal_item.get("code") if isinstance(refusal_item, dict) else refusal_item.code
+        if refusal_code != "fixed_in_place":
+            continue
+        fields = refusal_item.get("fields", []) if isinstance(refusal_item, dict) else refusal_item.fields
+        for field in fields:
+            parts = field.split(".")
+            if parts[:2] == ["attempt", "relocates"] and len(parts) == 3:
+                collection, index_text = "relocates", parts[2]
+            elif parts[:1] == ["changes"] and len(parts) == 2:
+                collection, index_text = "changes", parts[1]
+            else:
+                continue
+            try:
+                index = int(index_text)
+            except ValueError:
+                continue
+            if index < 0:
+                continue
+            if collection == "relocates" and index < len(relocates):
+                name = relocates[index]
+            elif collection == "changes" and index < len(changes):
+                change = changes[index]
+                name = change.get("thing") if isinstance(change, dict) else None
+            else:
+                continue
+            if isinstance(name, str):
+                binding = bind_name(state, name)
+                if binding.status == "bound":
+                    ids.add(binding.entity_id)
+    return frozenset(ids)
