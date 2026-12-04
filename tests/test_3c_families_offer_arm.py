@@ -8,6 +8,7 @@ from bench.core import load_variation, package_and_state, provider_for
 from scripts.ringer.stage7.door_transport import SpendBudget
 from storygame.runtime.capture import WorldCapture
 from storygame.runtime.item_facts import ItemFactsProvider
+from storygame.story_source.reader import read_source_tree
 
 ROOT = Path(__file__).resolve().parents[1]
 SHIPPED_VARIATION = ROOT / "bench/variations/stage7-3c-item-facts.json"
@@ -15,7 +16,20 @@ FAMILIES_OFFER_VARIATION = ROOT / "bench/variations/stage7-3c-families-offer-arm
 
 
 def _files(root: Path) -> dict[str, bytes]:
-    return {str(path.relative_to(root)): path.read_bytes() for path in sorted(root.rglob("*")) if path.is_file()}
+    files = {str(path.relative_to(root)): path.read_bytes() for path in sorted(root.rglob("*")) if path.is_file()}
+    source = root / "source"
+    if source.is_dir():
+        tree, diagnostics = read_source_tree(source)
+        assert not diagnostics
+        for relative, document in tree.files.items():
+            path = source / relative
+            if path.is_file():
+                import yaml
+
+                files[f"source/{relative}"] = yaml.safe_dump(
+                    document, sort_keys=False, width=10_000, allow_unicode=True
+                ).encode()
+    return files
 
 
 def test_variation_loads_and_reverses_only_the_adopted_handoff_sentence() -> None:
