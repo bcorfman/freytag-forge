@@ -422,15 +422,13 @@ def materialize_package(package_path: Path, overrides: object) -> Path:
             raise ValueError(f"override for {filename} must contain replacements")
         content = target.read_text(encoding="utf-8")
         if target.is_relative_to(effective / "source"):
-            from storygame.story_source.reader import read_source_tree
+            from storygame.story_source.variables import resolve_source_text
 
-            resolved_tree, diagnostics = read_source_tree(effective / "source")
-            if diagnostics:
-                raise ValueError(str(diagnostics[0]))
-            relative = target.relative_to(effective / "source").as_posix()
-            resolved_document = resolved_tree.files.get(relative)
-            if resolved_document is not None:
-                content = yaml.safe_dump(resolved_document, sort_keys=False, width=10_000, allow_unicode=True)
+            catalog = effective / "source" / "catalog.yaml"
+            catalog_document = yaml.safe_load(catalog.read_text(encoding="utf-8"))
+            if not isinstance(catalog_document, dict):
+                raise ValueError("source catalog must be a mapping")
+            content = resolve_source_text(content, catalog_document)
         for replacement in replacements:
             if not isinstance(replacement, dict):
                 raise ValueError(f"replacement for {filename} must be an object")

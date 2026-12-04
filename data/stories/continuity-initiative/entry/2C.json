@@ -67,7 +67,7 @@
   },
   "scene_id": "2C",
   "schema": 1,
-  "source_fingerprint": "c74af647a9526349740cc1bdf73e3598996e510592322e70b4e3229f1e6b84b6",
+  "source_fingerprint": "6783a19e4fd8d1a386f7c06e43eef3b6cd354361625ee929fc3a25ec9b6abd05",
   "story_facts": [
     {
       "object": null,
@@ -556,7 +556,7 @@
       {
         "object": "captive",
         "predicate": "wk_axis",
-        "subject": "patrol_officer",
+        "subject": "officer",
         "value": "free"
       },
       {
@@ -622,7 +622,7 @@
       {
         "object": "true",
         "predicate": "wk_moved",
-        "subject": "patrol_officer",
+        "subject": "officer",
         "value": null
       },
       {
@@ -976,6 +976,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "officer",
+        "value": "patrol_staging"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "overhead_speaker",
         "value": "processing_line"
       },
@@ -1002,12 +1008,6 @@
         "predicate": "wk_parent",
         "subject": "park_loudspeaker",
         "value": "los_angeles_park"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "patrol_officer",
-        "value": "patrol_staging"
       },
       {
         "object": null,
@@ -1372,6 +1372,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "officer",
+        "value": "at Michelle's workstation"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "overhead_speaker",
         "value": "on a bracket above the line"
       },
@@ -1392,12 +1398,6 @@
         "predicate": "wk_place_text",
         "subject": "park_loudspeaker",
         "value": "on a pole near the service path"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "patrol_officer",
-        "value": "at Michelle's workstation"
       },
       {
         "object": null,
@@ -1834,6 +1834,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "officer",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "overhead_speaker",
         "value": "in"
       },
@@ -1859,12 +1865,6 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "park_loudspeaker",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "patrol_officer",
         "value": "in"
       },
       {

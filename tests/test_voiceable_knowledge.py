@@ -142,7 +142,7 @@ def test_dialogue_grounding_uses_voiceable_projection(knowledge_id: str, witness
         "segments": [
             {
                 "kind": "dialogue",
-                "speaker_id": "patrol_officer",
+                "speaker_id": "officer",
                 "text": statement,
                 "grounding_ids": [knowledge_id],
             }
@@ -168,7 +168,7 @@ def test_dialogue_grounding_rejects_quoted_gap_statement(knowledge_id: str) -> N
         "segments": [
             {
                 "kind": "dialogue",
-                "speaker_id": "patrol_officer",
+                "speaker_id": "officer",
                 "text": statement,
                 "grounding_ids": [knowledge_id],
             }

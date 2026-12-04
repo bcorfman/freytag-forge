@@ -103,7 +103,7 @@ def test_player_harm_and_lost_needs_wait_for_the_warning() -> None:
     )
 
     assert result.records[0].stop is None
-    assert world_for(state.package, state.facts).status("patrol_officer") == "incapacitated"
+    assert world_for(state.package, state.facts).status("officer") == "incapacitated"
 
 
 def test_changes_that_touch_a_need_or_a_listed_one_are_reviewed() -> None:
