@@ -162,7 +162,7 @@ def _scoped_alias_diagnostics(catalog: Mapping[object, object]) -> list[Diagnost
             if isinstance(aliases, list):
                 declared_names.update(alias.casefold() for alias in aliases if isinstance(alias, str))
     diagnostics: list[Diagnostic] = []
-    for section, kind in (("groups", "group"), ("items", "item")):
+    for section, kind in (("places", "place"), ("groups", "group"), ("items", "item")):
         for identifier, record in _records(catalog, section):
             aliases = record.get("scoped_aliases")
             if not isinstance(aliases, list):

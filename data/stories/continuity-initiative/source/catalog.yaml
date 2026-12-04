@@ -30,6 +30,8 @@ places:
     name: patrol staging area
   los_angeles_park:
     name: Los Angeles park
+    scoped_aliases:
+    - park
   theorist_hideout:
     name: $theorist's hideout
     aliases:
