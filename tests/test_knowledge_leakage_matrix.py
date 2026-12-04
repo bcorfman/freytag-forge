@@ -13,7 +13,7 @@ import pytest
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector, TurnKnowledgeContext
 from storygame.runtime.narration_safety import NarrationSafetyValidator
-from storygame.runtime.reveal_eligibility import together_or_unplaced
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, together_or_unplaced
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
@@ -196,7 +196,7 @@ def _build_leakage_matrix() -> tuple[_MatrixObservation, ...]:
             if scene_id in item.available_in_scenes and item.source.kind == "storylet_realization"
         )
         npc_ids = {npc.id for npc in PACKAGE.world.npcs}
-        audience_ids = ("player", *(npc_id for npc_id in scene.metadata.participant_ids if npc_id in npc_ids))
+        audience_ids = (PLAYER_AUDIENCE, *(npc_id for npc_id in scene.metadata.participant_ids if npc_id in npc_ids))
         for audience_id in dict.fromkeys(audience_ids):
             state = _positioned_state(scene, local_storylets)
             for item in local_storylets:
@@ -373,7 +373,7 @@ def test_leakage_matrix_rejects_player_input_naming_every_future_entity() -> Non
         state = RuntimeState.bootstrap(PACKAGE)
         state.current_scene_id = first_scene_id
         state.phase = first_scene.metadata.freytag_phase
-        projection = projector.project(state, "player", player_input)
+        projection = projector.project(state, PLAYER_AUDIENCE, player_input)
 
         assert set(projection.referenced_entity_ids) <= first_scene_entities
         payload = projection.model_dump_json()

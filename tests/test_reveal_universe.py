@@ -8,6 +8,7 @@ import pytest
 
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from tests.test_design_review_fixtures import _assert_story_facts, _scene_state
 
 
@@ -65,7 +66,7 @@ def test_semantic_telemetry_outcomes(ask, calls, expected):
 def test_exact_tie_telemetry():
     state = _state()
     provider = _provider(state)
-    original = provider.projector.project(state, "player", "Inspect the reflective tape.")
+    original = provider.projector.project(state, PLAYER_AUDIENCE, "Inspect the reflective tape.")
     matched = next(candidate for candidate in original.reveal_universe if candidate.id == "k_sl_1a_c_r2")
     tied = original.reveal_universe + (matched.model_copy(update={"id": "tied"}),)
     provider.projector = SimpleNamespace(
@@ -78,7 +79,7 @@ def test_exact_tie_telemetry():
 def test_no_eligible_action_and_budget_exhausted_telemetry(monkeypatch):
     monkeypatch.setenv("FREYTAG_SEMANTIC_REVEAL", "0")
     provider = _provider(_state())
-    projection = provider.projector.project(provider.state, "player", "Search the workstation.")
+    projection = provider.projector.project(provider.state, PLAYER_AUDIENCE, "Search the workstation.")
     empty = projection.model_copy(update={"candidates": (), "reveal_universe": ()})
     provider.projector = SimpleNamespace(project=lambda *_args: empty)
     provider.assemble_turn_prompt("Tell me what is important.")

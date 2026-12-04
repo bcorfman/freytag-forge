@@ -775,6 +775,7 @@ def _validate_narration_term_traps(package: StoryPackage) -> None:
 
     from storygame.runtime.facts import Fact
     from storygame.runtime.knowledge import KnowledgeProjector
+    from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
     from storygame.runtime.state import RuntimeState
 
     indexes = package.knowledge_indexes
@@ -787,7 +788,7 @@ def _validate_narration_term_traps(package: StoryPackage) -> None:
             phase=scene.metadata.freytag_phase,
         )
         state._assert_scene_entry_fact(scene.metadata.scene_id)
-        committed = {item.id for item in projector.project(state, "player", "").committed_knowledge}
+        committed = {item.id for item in projector.project(state, PLAYER_AUDIENCE, "").committed_knowledge}
         authored_parts = [scene.metadata.entry_text]
         frame = next(frame for frame in package.knowledge.scene_frames if frame.scene_id == scene.metadata.scene_id)
         authored_parts.append(frame.situation)
@@ -806,7 +807,9 @@ def _validate_narration_term_traps(package: StoryPackage) -> None:
             variant_state._assert_scene_entry_fact(scene.metadata.scene_id)
             for fact_id in variant.requires:
                 variant_state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
-            variant_committed = {item.id for item in projector.project(variant_state, "player", "").committed_knowledge}
+            variant_committed = {
+                item.id for item in projector.project(variant_state, PLAYER_AUDIENCE, "").committed_knowledge
+            }
             variant_committed.update(
                 item.id
                 for item in package.knowledge.knowledge

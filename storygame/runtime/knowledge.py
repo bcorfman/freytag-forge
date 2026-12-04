@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from storygame.runtime.candidate_matcher import _matches_all
 from storygame.runtime.delivery_text import AMBIGUOUS, resolve_delivery_text, true_fact_ids
 from storygame.runtime.facts import FactStore
-from storygame.runtime.reveal_eligibility import explain_reveal, together_or_unplaced
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal, together_or_unplaced
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.models import ActionContract, FactDelivery, KnowledgeDefinition, entity_surface_forms
@@ -48,7 +48,7 @@ def player_known_entity_ids(state: RuntimeState) -> frozenset[str]:
         for item in state.package.knowledge.knowledge
         if any(operation.op == "assert" for operation in item.establishes)
         and KnowledgeProjector._established(item, state)
-        and KnowledgeProjector._visible_to(item, "player")
+        and KnowledgeProjector._visible_to(item, PLAYER_AUDIENCE)
         and (item.source.kind != "storylet_realization" or is_narrated(item, state.facts))
         for entity_id in item.entity_ids
     )
@@ -157,7 +157,7 @@ class KnowledgeGuards:
         self.earned_ids = {
             item.id
             for item in state.package.knowledge.knowledge
-            if KnowledgeProjector._established(item, state) and KnowledgeProjector._visible_to(item, "player")
+            if KnowledgeProjector._established(item, state) and KnowledgeProjector._visible_to(item, PLAYER_AUDIENCE)
         }
         self.true_fact_ids = {
             fact.predicate
@@ -472,7 +472,7 @@ class KnowledgeProjector:
     def _visible_to(item: KnowledgeDefinition, audience_id: str) -> bool:
         if item.audience.kind == "world_only":
             return False
-        if audience_id == "player":
+        if audience_id == PLAYER_AUDIENCE:
             return item.audience.player_visible
         return item.audience.kind == "public" or audience_id in item.audience.character_ids
 

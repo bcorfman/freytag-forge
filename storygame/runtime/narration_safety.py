@@ -9,6 +9,7 @@ from worldkeeper import WorldSchema
 
 from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal
 from storygame.runtime.knowledge import KnowledgeProjector, TurnKnowledgeContext, knowledge_guards_for
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import world_schema_for
@@ -43,7 +44,7 @@ class NarrationSafetyValidator:
         projector: KnowledgeProjector,
         player_input: str,
     ) -> TurnKnowledgeContext:
-        post_projection = projector.project(candidate_state, "player", player_input)
+        post_projection = projector.project(candidate_state, PLAYER_AUDIENCE, player_input)
         self._validate_selection_backing(state, proposal)
         schema = world_schema_for(state.package)
         self._validate_segments(

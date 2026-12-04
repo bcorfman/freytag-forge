@@ -32,15 +32,8 @@ def _catalog_values(catalog: Mapping[str, Any]) -> dict[str, dict[str, str]]:
 
     characters = catalog.get("characters", {})
     if not isinstance(characters, Mapping):
-        return {"__known_noncharacters__": {}}
-    values: dict[str, dict[str, str]] = {"__known_noncharacters__": {}}
-    values["__known_noncharacters__"].update(
-        {
-            str(identifier): ""
-            for section in ("places", "groups", "items", "kinds", "props")
-            for identifier in (catalog.get(section, {}) or {})
-        }
-    )
+        return {}
+    values: dict[str, dict[str, str]] = {}
     for identifier, record in characters.items():
         if not isinstance(record, Mapping) or not isinstance(record.get("name"), str):
             continue
@@ -72,8 +65,6 @@ def _resolve_string(value: str, values: Mapping[str, Mapping[str, str]], *, firs
         if case:
             parts.pop()
         if identifier not in values:
-            if identifier in values["__known_noncharacters__"]:
-                return variable
             raise VariableError(variable)
         if first_alias and (not parts or parts[0] not in {"full", "first", "last"} or len(parts) > 1):
             raise VariableError(variable)
@@ -93,15 +84,13 @@ def resolve_source_files(files: dict[str, object]) -> dict[str, object]:
 
     catalog = files.get("catalog.yaml")
     values = _catalog_values(catalog if isinstance(catalog, Mapping) else {})
-    lexicon = files.get("lexicon.yaml")
-    if isinstance(lexicon, Mapping) and isinstance(lexicon.get("entities"), Mapping):
-        values["__known_noncharacters__"].update({str(identifier): "" for identifier in lexicon["entities"]})
-    if isinstance(lexicon, Mapping) and isinstance(lexicon.get("concepts"), Mapping):
-        values["__known_noncharacters__"].update({str(identifier): "" for identifier in lexicon["concepts"]})
 
     def walk(value: object, path: tuple[object, ...] = ()) -> object:
         if isinstance(value, dict):
-            return {key: walk(child, path + (key,)) for key, child in value.items()}
+            return {
+                key: child if key == "from" and isinstance(child, list) else walk(child, path + (key,))
+                for key, child in value.items()
+            }
         if isinstance(value, list):
             return [walk(child, path + (index,)) for index, child in enumerate(value)]
         if isinstance(value, str):

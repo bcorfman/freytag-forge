@@ -13,6 +13,7 @@ from storygame.runtime.candidate_matcher import (
 )
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 
@@ -321,7 +322,7 @@ def _families_finish_a_through_c(
 
 
 def _families_match(package, engine, command: str):
-    projection = engine.projector.project(engine.state, "player", command)
+    projection = engine.projector.project(engine.state, PLAYER_AUDIENCE, command)
     return uniquely_matched_authored_handoff(command, projection.reveal_universe)
 
 
@@ -362,7 +363,7 @@ def test_families_c2_only_does_not_make_d_eligible() -> None:
 
 def test_families_neither_d_part_is_eligible_before_c_is_complete() -> None:
     package, engine = _families_finish_a_through_c(())
-    projection = engine.projector.project(engine.state, "player", "Broadcast the reports to the families.")
+    projection = engine.projector.project(engine.state, PLAYER_AUDIENCE, "Broadcast the reports to the families.")
     assert not {"k_sl_3c_d_r1", "k_sl_3c_d_r2"} & {candidate.id for candidate in projection.reveal_universe}
     for alias in (
         "Broadcast a message to the families.",
@@ -398,7 +399,7 @@ def test_current_package_does_not_match_family_aliases_through_projection() -> N
         "Broadcast an update to the families.",
     )
     for alias in aliases:
-        projection = engine.projector.project(engine.state, "player", alias)
+        projection = engine.projector.project(engine.state, PLAYER_AUDIENCE, alias)
         assert uniquely_matched_authored_handoff(alias, projection.reveal_universe) is None
 
 

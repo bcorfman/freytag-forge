@@ -26,6 +26,7 @@ from storygame.personas import (
 from storygame.runtime.contracts import RuntimeContractError
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeSnapshot, RuntimeState
 from storygame.runtime.validation import ProposalValidationError, predicate_matches
 from storygame.story_package.dependencies import producers
@@ -424,7 +425,7 @@ class _SearchWorker:
         self._restore(point)
         assert self._engine is not None and self._state is not None
         self._engine._activate_pacing()
-        offered = tuple(self._engine.projector.project(self._state, "player", "").candidates)
+        offered = tuple(self._engine.projector.project(self._state, PLAYER_AUDIENCE, "").candidates)
         selected = _select_thorough(self.package, self._state, offered)
         ids = [candidate.id for candidate in offered]
         ordered: list[str | None] = []
@@ -447,7 +448,9 @@ class _SearchWorker:
         assert self._engine is not None and self._provider is not None and self._state is not None
         before_turn = point.snapshot.turn_index
         self._engine._activate_pacing()
-        offered = {candidate.id for candidate in self._engine.projector.project(self._state, "player", "").candidates}
+        offered = {
+            candidate.id for candidate in self._engine.projector.project(self._state, PLAYER_AUDIENCE, "").candidates
+        }
         if step.candidate_id is not None and step.candidate_id not in offered:
             result = _Applied("rejected", None, self._scene_turns(point))
             self._step_cache[cache_key] = result

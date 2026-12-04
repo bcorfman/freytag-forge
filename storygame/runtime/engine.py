@@ -57,6 +57,7 @@ from storygame.runtime.reference_resolution import (
 )
 from storygame.runtime.reveal_eligibility import (
     ALREADY_ESTABLISHED,
+    PLAYER_AUDIENCE,
     STORYLET_SPENT,
     explain_reveal,
     is_follow_up_realization,
@@ -271,7 +272,7 @@ class RuntimeEngine(CanonicalEventMixin):
         the scene's first authored beat, and no scene text is written in the runtime.
         """
 
-        self.last_projection = self.projector.project(self.state, "player", "")
+        self.last_projection = self.projector.project(self.state, PLAYER_AUDIENCE, "")
         scene = next(
             item for item in self.state.package.scenes if item.metadata.scene_id == self.state.current_scene_id
         )
@@ -643,7 +644,7 @@ class RuntimeEngine(CanonicalEventMixin):
                     "handoff_staged": bool(self.state.staged_handoff_fact_ids),
                 }
             )
-            self.last_projection = self.projector.project(self.state, "player", command_text)
+            self.last_projection = self.projector.project(self.state, PLAYER_AUDIENCE, command_text)
             for attempt in range(TURN_NARRATION_ATTEMPTS):
                 provider_reply = self.provider(command_text)
                 provider_proposal = parse_turn_proposal(provider_reply)
@@ -1644,7 +1645,8 @@ class RuntimeEngine(CanonicalEventMixin):
         )
         return not reveals or any(
             all(predicate_matches(predicate, self.state.facts) for predicate in knowledge.requires)
-            and explain_reveal(self.state, "player", knowledge).reason not in {STORYLET_SPENT, ALREADY_ESTABLISHED}
+            and explain_reveal(self.state, PLAYER_AUDIENCE, knowledge).reason
+            not in {STORYLET_SPENT, ALREADY_ESTABLISHED}
             for knowledge in reveals
         )
 

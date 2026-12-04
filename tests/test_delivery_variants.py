@@ -10,6 +10,7 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.persistence import RuntimeStateSqliteStore
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import StoryPackageError, _story_package_fingerprint, load_story_package
 
@@ -41,7 +42,7 @@ def _state(package) -> RuntimeState:
 
 
 def _copy_candidate(package, state: RuntimeState, player_input: str = "Inspect the chart."):
-    projection = KnowledgeProjector().project(state, "player", player_input)
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, player_input)
     return next(candidate for candidate in projection.candidates if candidate.id == "k_copy_chart")
 
 
@@ -100,7 +101,7 @@ def test_two_matching_variants_omit_the_candidate(tmp_path: Path) -> None:
     state = _state(package)
     state.facts.assert_fact(Fact(predicate="brass_key_found", subject="story", value="true"))
 
-    projection = KnowledgeProjector().project(state, "player", "Inspect the chart.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the chart.")
 
     assert "k_copy_chart" not in {candidate.id for candidate in projection.candidates}
 
@@ -162,7 +163,7 @@ def test_variants_do_not_change_eligibility_effects_or_action_evidence(tmp_path:
     variant_state.active_event_ids.clear()
     assert "k_copy_chart" not in {
         candidate.id
-        for candidate in KnowledgeProjector().project(variant_state, "player", "Inspect the chart.").candidates
+        for candidate in KnowledgeProjector().project(variant_state, PLAYER_AUDIENCE, "Inspect the chart.").candidates
     }
 
 
@@ -182,7 +183,7 @@ def test_semantic_matcher_consumes_selected_variant_text(monkeypatch: pytest.Mon
     _root, package = _package_with_variants(tmp_path)
     state = _state(package)
     state.facts.assert_fact(Fact(predicate="brass_key_found", subject="story", value="true"))
-    projection = KnowledgeProjector().project(state, "player", "Inspect the chart.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the chart.")
     target = next(candidate for candidate in projection.candidates if candidate.id == "k_copy_chart")
     provider = CloudflareTurnProvider(
         worker_url="",
@@ -218,6 +219,6 @@ def test_variant_text_is_not_serialized_in_narrator_context_before_delivery(tmp_
     state = _state(package)
     variant_text = "Ada copies the chart carefully."
 
-    projection = KnowledgeProjector().project(state, "player", "Inspect the chart.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the chart.")
 
     assert variant_text not in projection.model_dump_json()

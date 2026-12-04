@@ -42,7 +42,7 @@ from storygame.runtime.draft_types import (
 )
 from storygame.runtime.engine import NarrationSegment, RuntimeEngine
 from storygame.runtime.engine_text import draft_name, fixed_article_name, protagonist_name
-from storygame.runtime.reveal_eligibility import explain_reveal
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import world_for
 
@@ -287,7 +287,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
     if reply.discovery is not None:
         reveal_id = prepared.request.handles[reply.discovery]
         item = starting.package.knowledge_indexes.by_id[reveal_id]
-        eligible = explain_reveal(starting, "player", item).eligible
+        eligible = explain_reveal(starting, PLAYER_AUDIENCE, item).eligible
         if eligible:
             delivery_text = resolve_delivery_text(item, true_fact_ids(starting.facts))
         if not eligible or not isinstance(delivery_text, str):

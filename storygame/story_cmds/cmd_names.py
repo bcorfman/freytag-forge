@@ -117,7 +117,13 @@ def _convert_document(value: Any, candidates: list[tuple[str, str]], path: tuple
         result = {}
         for key, child in value.items():
             child_path = path + (key,)
-            if len(child_path) >= 3 and child_path[0] == "characters" and child_path[2] in {"name", "nickname"}:
+            if (
+                key == "from"
+                and isinstance(child, list)
+                or len(child_path) >= 3
+                and child_path[0] == "characters"
+                and child_path[2] in {"name", "nickname"}
+            ):
                 result[key] = child
             else:
                 result[key] = _convert_document(child, candidates, child_path)
@@ -133,6 +139,8 @@ def _convert_document(value: Any, candidates: list[tuple[str, str]], path: tuple
 def _walk_strings(value: Any, path: tuple[Any, ...] = ()):
     if isinstance(value, dict):
         for key, child in value.items():
+            if key == "from" and isinstance(child, list):
+                continue
             yield from _walk_strings(child, path + (key,))
     elif isinstance(value, list):
         for index, child in enumerate(value):

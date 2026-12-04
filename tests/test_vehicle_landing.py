@@ -6,6 +6,7 @@ from types import SimpleNamespace
 from storygame.runtime.facts import Fact
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
@@ -74,9 +75,9 @@ def test_reachable_kitchen_reveal_is_not_offered_outside():
     world = world_for(PACKAGE, state.facts)
     assert world.move("player", "outside_house").ok
 
-    candidates = KnowledgeProjector().project(state, "player", "Search the kitchen.").candidates
+    candidates = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Search the kitchen.").candidates
     assert "k_sl_1a_a_r1" not in {candidate.id for candidate in candidates}
 
     assert world.move("player", "kitchen").ok
-    candidates = KnowledgeProjector().project(state, "player", "Search the kitchen.").candidates
+    candidates = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Search the kitchen.").candidates
     assert "k_sl_1a_a_r1" in {candidate.id for candidate in candidates}

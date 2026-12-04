@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.persistence import RuntimeStateSqliteStore
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import create_demo_app
 from tests._rejection_codes import KNOWN_REJECTION_CODES
@@ -28,7 +29,7 @@ class _EvidenceProvider:
 
     def __call__(self, player_input: str) -> dict[str, object]:
         state = self.state
-        projection = KnowledgeProjector().project(state, "player", player_input)
+        projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, player_input)
         self.context_candidate_ids = sorted(item.id for item in projection.candidates)
         return {
             "segments": [{"kind": "narration", "text": self.text, "grounding_ids": self.grounding_ids}],

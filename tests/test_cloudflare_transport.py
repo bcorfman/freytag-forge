@@ -25,6 +25,7 @@ from storygame.runtime.contracts import RuntimeContractError, parse_turn_proposa
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError, SelectedRevealResolver
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
@@ -516,7 +517,7 @@ def test_beat_covered_candidate_without_must_convey_keeps_its_statement(compiled
     state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-C")
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
-    provider.last_projection = provider.projector.project(state, "player", "Search the desk drawer.")
+    provider.last_projection = provider.projector.project(state, PLAYER_AUDIENCE, "Search the desk drawer.")
 
     scene_setting = provider._scene_setting()
     context = provider._serialized_player_context(scene_setting)
@@ -1503,7 +1504,7 @@ def test_transport_does_not_attribute_an_unavailable_future_term(monkeypatch) ->
     provider = CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
     future_term = "facility entrance"
     future_owner_ids = PACKAGE.knowledge_indexes.term_to_knowledge[future_term]
-    committed_ids = {item.id for item in KnowledgeProjector().project(state, "player", "").committed_knowledge}
+    committed_ids = {item.id for item in KnowledgeProjector().project(state, PLAYER_AUDIENCE, "").committed_knowledge}
     assert len(future_owner_ids) == 1
     assert future_owner_ids[0] not in committed_ids
     reply = {
@@ -1730,7 +1731,7 @@ def test_transport_precheck_mirrors_the_resolver_rules(segments, selected) -> No
     state = RuntimeState.bootstrap(PACKAGE)
     _activate_card_reading(state)
     projector = KnowledgeProjector()
-    projection = projector.project(state, "player", "Search the drawer.")
+    projection = projector.project(state, PLAYER_AUDIENCE, "Search the drawer.")
     provider_proposal = parse_turn_proposal({"segments": segments, "selected_knowledge_ids": selected})
 
     with pytest.raises(ProposalValidationError):
@@ -1852,7 +1853,7 @@ def test_persistently_ineligible_selection_keeps_the_narration_and_commits_nothi
 
     # The sanitized shape must satisfy the runtime rule that rejected it.
     projector = KnowledgeProjector()
-    projection = projector.project(state, "player", "Open the drawer under the workstation.")
+    projection = projector.project(state, PLAYER_AUDIENCE, "Open the drawer under the workstation.")
     resolved, _ = SelectedRevealResolver(PACKAGE).resolve(
         state, projection, parse_turn_proposal(proposal), projector, "Open the drawer under the workstation."
     )

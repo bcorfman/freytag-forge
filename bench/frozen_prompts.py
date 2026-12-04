@@ -14,6 +14,7 @@ from bench.core import load_dotenv, load_variation, seeded_state_for_scene
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.capture import WorldCapture, build_capture_provider
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENE = "3A"
@@ -55,7 +56,7 @@ def _true_fact_ids(state) -> list[str]:
 
 def _handoff_id(engine: RuntimeEngine, state, command: str) -> str | None:
     engine._activate_pacing()
-    candidates = engine.projector.project(state, "player", command).candidates
+    candidates = engine.projector.project(state, PLAYER_AUDIENCE, command).candidates
     handoff = uniquely_matched_authored_handoff(command, candidates)
     return handoff.candidate.id if handoff is not None else None
 

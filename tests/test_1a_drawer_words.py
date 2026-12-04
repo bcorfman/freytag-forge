@@ -8,6 +8,7 @@ from storygame.runtime.capture import build_capture_provider, capture_prompt_var
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
@@ -44,7 +45,7 @@ def test_1a_handoff_does_not_repeat_the_card_find() -> None:
 def _projected_handoff(player_input: str):
     state = RuntimeState.bootstrap(PACKAGE)
     state.active_event_ids.add("SL-1A-E")
-    projection = KnowledgeProjector().project(state, "player", "")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     return uniquely_matched_authored_handoff(player_input, projection.candidates)
 
 

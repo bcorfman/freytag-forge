@@ -7,6 +7,7 @@ import pytest
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
 from tests.test_observation_mode import _state_at
@@ -42,7 +43,7 @@ UNDER_COMMANDS = tuple(
 
 
 def _handoff(state, command: str):
-    projection = KnowledgeProjector().project(state, "player", command)
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, command)
     return uniquely_matched_authored_handoff(command, projection.reveal_universe)
 
 

@@ -44,6 +44,7 @@ from storygame.runtime.item_facts import (
 )
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.persistence import RuntimeStateSqliteStore
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.seating import seat_before_use, stand_before_leave
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.taking import take_before_put
@@ -495,9 +496,9 @@ def entry_state(state: RuntimeState, *, seeded_by: str = "bare") -> dict[str, An
     projector = KnowledgeProjector()
     return {
         "scene_id": state.current_scene_id,
-        "committed_knowledge_count": len(projector.project(state, "player", "").committed_knowledge),
+        "committed_knowledge_count": len(projector.project(state, PLAYER_AUDIENCE, "").committed_knowledge),
         "earned_knowledge_count": sum(
-            KnowledgeProjector._established(item, state) and KnowledgeProjector._visible_to(item, "player")
+            KnowledgeProjector._established(item, state) and KnowledgeProjector._visible_to(item, PLAYER_AUDIENCE)
             for item in state.package.knowledge.knowledge
         ),
         "seeded_by": seeded_by,

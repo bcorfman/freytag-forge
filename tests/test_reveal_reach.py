@@ -8,7 +8,7 @@ import pytest
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.facts import FactStore
 from storygame.runtime.knowledge import KnowledgeProjector
-from storygame.runtime.reveal_eligibility import NOT_REACHABLE, explain_reveal
+from storygame.runtime.reveal_eligibility import NOT_REACHABLE, PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package import StoryPackageError
@@ -43,10 +43,10 @@ def test_scene_reveals_require_the_protagonist_to_reach_the_drawer() -> None:
     assert world.move("player", "outside_house").ok
 
     for knowledge_id in REVEALS:
-        result = explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[knowledge_id])
+        result = explain_reveal(state, PLAYER_AUDIENCE, PACKAGE.knowledge_indexes.by_id[knowledge_id])
         assert (result.eligible, result.reason) == (False, NOT_REACHABLE)
 
-    projection = KnowledgeProjector().project(state, "player", "Feel under the drawer.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Feel under the drawer.")
     assert not {candidate.id for candidate in projection.candidates} & set(REVEALS)
     assert uniquely_matched_authored_handoff("Feel under the drawer.", projection.candidates) is None
     assert uniquely_matched_authored_handoff("Feel in the gap.", projection.candidates) is None
@@ -55,16 +55,16 @@ def test_scene_reveals_require_the_protagonist_to_reach_the_drawer() -> None:
 def test_scene_reveals_are_reachable_at_home_but_not_from_the_truck() -> None:
     state = _scene_state()
     world = world_for(PACKAGE, state.facts)
-    result = explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[REVEALS[0]])
+    result = explain_reveal(state, PLAYER_AUDIENCE, PACKAGE.knowledge_indexes.by_id[REVEALS[0]])
     assert result.eligible
-    projection = KnowledgeProjector().project(state, "player", "Feel under the drawer.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Feel under the drawer.")
     handoff = uniquely_matched_authored_handoff("Feel under the drawer.", projection.candidates)
     assert handoff is not None
     assert handoff.candidate.id == REVEALS[0]
 
     assert world.move("player", "outside_house").ok
     assert world.move("player", "truck_driver_seat").ok
-    result = explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[REVEALS[0]])
+    result = explain_reveal(state, PLAYER_AUDIENCE, PACKAGE.knowledge_indexes.by_id[REVEALS[0]])
     assert (result.eligible, result.reason) == (False, NOT_REACHABLE)
 
 
@@ -76,10 +76,10 @@ def test_scene_reveals_are_reachable_from_a_narrator_named_room_in_the_house() -
     assert world.move("player", created.id).ok
 
     for knowledge_id in REVEALS:
-        assert explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[knowledge_id]).eligible
+        assert explain_reveal(state, PLAYER_AUDIENCE, PACKAGE.knowledge_indexes.by_id[knowledge_id]).eligible
 
     assert world.move("player", "outside_house").ok
-    result = explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[REVEALS[0]])
+    result = explain_reveal(state, PLAYER_AUDIENCE, PACKAGE.knowledge_indexes.by_id[REVEALS[0]])
     assert (result.eligible, result.reason) == (False, NOT_REACHABLE)
 
 
@@ -89,7 +89,7 @@ def test_scene_reveals_fail_open_when_the_protagonist_is_unplaced() -> None:
     assert world.set_unplaced("player", "unknown").ok
 
     for knowledge_id in REVEALS:
-        assert explain_reveal(state, "player", PACKAGE.knowledge_indexes.by_id[knowledge_id]).eligible
+        assert explain_reveal(state, PLAYER_AUDIENCE, PACKAGE.knowledge_indexes.by_id[knowledge_id]).eligible
 
 
 def _synthetic_state() -> tuple[RuntimeState, KnowledgeDefinition]:
@@ -131,10 +131,10 @@ def _synthetic_state() -> tuple[RuntimeState, KnowledgeDefinition]:
 
 def test_synthetic_reveal_reach_is_story_neutral() -> None:
     state, item = _synthetic_state()
-    assert explain_reveal(state, "player", item).eligible
+    assert explain_reveal(state, PLAYER_AUDIENCE, item).eligible
     world = world_for(state.package, state.facts)
     assert world.move("hero", "room_b").ok
-    result = explain_reveal(state, "player", item)
+    result = explain_reveal(state, PLAYER_AUDIENCE, item)
     assert (result.eligible, result.reason, result.detail) == (False, NOT_REACHABLE, "target")
 
 
@@ -143,7 +143,7 @@ def test_synthetic_reveal_reach_allows_siblings_under_the_same_root() -> None:
     world = world_for(state.package, state.facts)
     assert world.move("hero", "room_a_child").ok
 
-    assert explain_reveal(state, "player", item).eligible
+    assert explain_reveal(state, PLAYER_AUDIENCE, item).eligible
 
 
 def test_synthetic_reveal_reach_fails_open_when_the_protagonist_is_unplaced() -> None:
@@ -151,7 +151,7 @@ def test_synthetic_reveal_reach_fails_open_when_the_protagonist_is_unplaced() ->
     world = world_for(state.package, state.facts)
     assert world.set_unplaced("hero", "unknown").ok
 
-    assert explain_reveal(state, "player", item).eligible
+    assert explain_reveal(state, PLAYER_AUDIENCE, item).eligible
 
 
 def test_loader_rejects_an_unknown_reach_entity(tmp_path: Path) -> None:

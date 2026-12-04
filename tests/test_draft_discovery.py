@@ -8,6 +8,7 @@ from storygame.runtime.draft_request import build_draft_payload, offered_opportu
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 
@@ -28,7 +29,7 @@ def _state_with_offer() -> RuntimeState:
 
 
 def _projection(state: RuntimeState):
-    return KnowledgeProjector().project(state, "player", "")
+    return KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
 
 
 def _reply(**overrides):
