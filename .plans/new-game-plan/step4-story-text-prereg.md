@@ -1,6 +1,8 @@
-# Story text test (draft, 2026-12-03; nothing sent)
+# Story text test (owner approved 2026-12-03)
 
-Part of [the new game plan](../new-game-plan.md). Pass rules are frozen here before any request. Runs after the "Kristin" name change is merged.
+Part of [the new game plan](../new-game-plan.md). Pass rules are frozen here before any request. The "Kristin" name change is merged (#902).
+
+Frozen: all 40 first requests of round 1 in `step4-run/story-text/payloads.jsonl`, sha256 `5c35ccfce4b582e71f6c7021160ea9c4bba7d6c009ea6d5d5528e86400e75979`. Every line starts from the same saved second visit to Michelle's kitchen. Each version is capped at 37 requests and $0.043. The first line of version ABC is sent alone and read before the rest.
 
 ## The three changes
 
@@ -35,7 +37,7 @@ A version is out if, against the version with none of the changes:
 
 Counted on all 160 lines: contradictions; state wording ("locked to unlocked", "state"); "tries" or "attempts" where the change happens; invented things; valid lines.
 
-Writing quality is your call: one full sample round (40 story texts, shuffled, version names hidden), each marked good, passable or bad. Among versions still in, the one with the most good wins; a tie goes to fewer changes. All 160 story texts are saved word for word.
+Writing quality is your call: the first sample of every version and command (40 story texts, shuffled, version names hidden), each marked good, passable or bad. Among versions still in, the one with the most good wins; a tie goes to fewer changes. All 160 story texts are saved word for word.
 
 ## Round 2: the deadbolt's state line
 
