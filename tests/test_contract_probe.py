@@ -1,9 +1,10 @@
-import json
 from pathlib import Path
+
+from bench.contract_probe import corpus_commands
 
 
 def test_contract_probe_corpus_has_three_commands_per_label():
-    corpus = json.loads(Path("bench/variations/contract-probe-2c.json").read_text())["commands"]
+    corpus = corpus_commands()
     assert [item["label"] for item in corpus].count("positive") == 4
     assert [item["label"] for item in corpus].count("near-miss") == 4
     assert [item["label"] for item in corpus].count("state-claim") == 6
@@ -20,5 +21,9 @@ def test_probe_commands_are_not_contract_examples():
         if item.action_contract is not None
         for example in (*item.action_contract.positive, *item.action_contract.near_miss)
     }
-    corpus = json.loads(Path("bench/variations/contract-probe-2c.json").read_text())["commands"]
+    corpus = corpus_commands()
     assert not {item["command"].casefold() for item in corpus} & examples
+
+
+def test_contract_probe_commands_have_no_unresolved_variables():
+    assert all("$" not in value for item in corpus_commands() for value in item.values())

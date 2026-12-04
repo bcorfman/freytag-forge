@@ -13,6 +13,7 @@ from storygame.runtime.observation_verifier import (
 )
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
+from tests.story_words import sw
 from tests.test_observation_mode import PACKAGE, _state_at
 from tests.test_observation_preview import _set_raw, _synthetic_package
 
@@ -52,11 +53,11 @@ def test_shipped_context_mentions_held_item_without_holder_and_keeps_seat_place(
         ObservationRequest("Inspect the truck.", "look", "player_truck"),
     )
 
-    held = _relation_by_name(context, "Kristin's laptop")
-    seated = _relation_by_name(context, "Michelle's phone")
+    held = _relation_by_name(context, sw("$player.first's laptop"))
+    seated = _relation_by_name(context, sw("$friend.first's phone"))
 
-    assert held == Relation(thing="Kristin's laptop")
-    assert seated == Relation(thing="Michelle's phone", place="passenger seat")
+    assert held == Relation(thing=sw("$player.first's laptop"))
+    assert seated == Relation(thing=sw("$friend.first's phone"), place="passenger seat")
 
 
 def test_synthetic_context_uses_mention_only_for_held_item() -> None:

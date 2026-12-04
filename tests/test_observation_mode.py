@@ -11,6 +11,7 @@ from storygame.runtime.observation import ObservationRequest, build_observation_
 from storygame.runtime.seating import board_vehicle
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_boarding import _synthetic_vehicle_world
 
 ROOT = Path(__file__).parents[1]
@@ -86,9 +87,9 @@ def test_boarding_turn_sets_enter_request_and_calls_narrator(monkeypatch: pytest
     assert record["boarding_command_consumed"] is True
     assert provider.observation_request == ObservationRequest("Enter the truck.", "enter", "player_truck")
     assert provider.last_turn_engine_text is False
-    assert "- Kristin's laptop. Place: center console." in user
-    assert "- Already done: Kristin sat down in the driver's seat." in user
-    assert "Kristin's laptop sat on the center console." not in user.split("Already done:", 1)[1]
+    assert sw("- $player.first's laptop. Place: center console.") in user
+    assert sw("- Already done: $player.first sat down in the driver's seat.") in user
+    assert sw("$player.first's laptop sat on the center console.") not in user.split("Already done:", 1)[1]
 
 
 def test_already_aboard_turn_is_engine_refused_without_observation(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -100,7 +101,7 @@ def test_already_aboard_turn_is_engine_refused_without_observation(monkeypatch: 
         engine_refusal=True,
     )
 
-    assert record["engine_refusal"] == "You're already in Kristin's truck."
+    assert record["engine_refusal"] == sw("You're already in $player.first's truck.")
     assert record["boarding_command_consumed"] is False
     assert provider.observation_request is None
     assert user == ""
@@ -127,13 +128,13 @@ def test_container_observation_kind_uses_open_question(
 def test_character_only_match_keeps_default_prompt(monkeypatch: pytest.MonkeyPatch) -> None:
     _record, automatic_user, automatic_provider = _run(
         monkeypatch,
-        "Talk to Kristin.",
-        match_refers=("Kristin",),
+        sw("Talk to $player.first."),
+        match_refers=(sw("$player.first"),),
     )
     _record, legacy_user, legacy_provider = _run(
         monkeypatch,
-        "Talk to Kristin.",
-        match_refers=("Kristin",),
+        sw("Talk to $player.first."),
+        match_refers=(sw("$player.first"),),
         observe_automatically=False,
     )
 
@@ -146,7 +147,9 @@ def test_observation_request_is_cleared_before_each_turn(monkeypatch: pytest.Mon
     state = _state_at("outside_house")
     provider = build_capture_provider(state)
     provider.observe_automatically = True
-    replies = iter(({"refers": ["Kristin's laptop"], "same_as": {}}, {"refers": ["Kristin"], "same_as": {}}))
+    replies = iter(
+        ({"refers": [sw("$player.first's laptop")], "same_as": {}}, {"refers": [sw("$player.first")], "same_as": {}})
+    )
     monkeypatch.setattr(CloudflareTurnProvider, "_request_item_facts", lambda _self, _payload: next(replies))
 
     def ask(_state, questions):
@@ -156,7 +159,7 @@ def test_observation_request_is_cleared_before_each_turn(monkeypatch: pytest.Mon
     capture.before_turn("Examine my laptop.")
     assert provider.observation_request == ObservationRequest("Examine my laptop.", "look", "player_laptop")
 
-    capture.before_turn("Talk to Kristin.")
+    capture.before_turn(sw("Talk to $player.first."))
     assert provider.observation_request is None
 
 
@@ -164,8 +167,8 @@ def test_manual_request_survives_when_automatic_observation_is_off(monkeypatch: 
     request = ObservationRequest("Examine my laptop.", "look", "player_laptop")
     _record, _user, provider = _run(
         monkeypatch,
-        "Talk to Kristin.",
-        match_refers=("Kristin",),
+        sw("Talk to $player.first."),
+        match_refers=(sw("$player.first"),),
         observe_automatically=False,
         hand_set_request=request,
     )

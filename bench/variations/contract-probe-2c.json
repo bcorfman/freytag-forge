@@ -9,7 +9,7 @@
    "label": "positive"
   },
   {
-   "command": "Transfer the JANUS records to my USB drive.",
+   "command": "Transfer the $secret_system records to my USB drive.",
    "label": "positive"
   },
   {
@@ -17,11 +17,11 @@
    "label": "positive"
   },
   {
-   "command": "Forward the evidence to Michelle.",
+   "command": "Forward the evidence to $friend.first.",
    "label": "near-miss"
   },
   {
-   "command": "Question Brandon about the JANUS files.",
+   "command": "Question $theorist.first about the $secret_system files.",
    "label": "near-miss"
   },
   {
@@ -29,7 +29,7 @@
    "label": "near-miss"
   },
   {
-   "command": "Throw away the copied JANUS files.",
+   "command": "Throw away the copied $secret_system files.",
    "label": "near-miss"
   },
   {
@@ -37,7 +37,7 @@
    "label": "state-claim"
   },
   {
-   "command": "Make sure the JANUS records are backed up.",
+   "command": "Make sure the $secret_system records are backed up.",
    "label": "state-claim"
   },
   {

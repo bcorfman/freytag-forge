@@ -15,6 +15,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 from tests.test_observation_mode import _state_at
 from tests.test_observation_preview import _provider_snapshot, _synthetic_package
 
@@ -145,7 +146,9 @@ def test_accepted_preview_replays_item_facts_once(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request_item_facts",
-        lambda _provider, payload: match_calls.append(payload) or {"same_as": {"notebook": "Kristin's laptop"}},
+        lambda _provider, payload: (
+            match_calls.append(payload) or {"same_as": {"notebook": sw("$player.first's laptop")}}
+        ),
     )
 
     RuntimeEngine(state, provider, capture=capture).turn("Inspect the truck.")
@@ -166,8 +169,8 @@ def test_rejected_preview_retries_and_does_not_commit_first_facts(monkeypatch: p
     provider = _observing_provider(
         state,
         [
-            ("Nothing is shown.", {"Kristin's laptop": {"place": "driver's seat"}}),
-            ("The laptop is visible.", {"Kristin's laptop": {"place": "passenger seat"}}),
+            ("Nothing is shown.", {sw("$player.first's laptop"): {"place": "driver's seat"}}),
+            ("The laptop is visible.", {sw("$player.first's laptop"): {"place": "passenger seat"}}),
         ],
     )
     capture, _asks = _capture(provider, [0.0, 1.0])
@@ -175,7 +178,9 @@ def test_rejected_preview_retries_and_does_not_commit_first_facts(monkeypatch: p
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request_item_facts",
-        lambda _provider, payload: match_calls.append(payload) or {"same_as": {"notebook": "Kristin's laptop"}},
+        lambda _provider, payload: (
+            match_calls.append(payload) or {"same_as": {"notebook": sw("$player.first's laptop")}}
+        ),
     )
 
     engine = RuntimeEngine(state, provider, capture=capture)
@@ -203,7 +208,7 @@ def test_rejected_twice_restores_state_provider_and_records_attempt(monkeypatch:
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request_item_facts",
-        lambda _provider, _payload: {"same_as": {"notebook": "Kristin's laptop"}},
+        lambda _provider, _payload: {"same_as": {"notebook": sw("$player.first's laptop")}},
     )
     before_state = state.snapshot()
     before_provider = _provider_state_snapshot(provider)
@@ -230,7 +235,7 @@ def test_unavailable_and_uncertain_verdicts_reject(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request_item_facts",
-        lambda _provider, _payload: {"same_as": {"notebook": "Kristin's laptop"}},
+        lambda _provider, _payload: {"same_as": {"notebook": sw("$player.first's laptop")}},
     )
 
     with pytest.raises(ProposalValidationError) as caught:
@@ -252,7 +257,7 @@ def test_verifier_request_budget_is_per_attempt_and_resets(monkeypatch: pytest.M
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request_item_facts",
-        lambda _provider, _payload: {"same_as": {"notebook": "Kristin's laptop"}},
+        lambda _provider, _payload: {"same_as": {"notebook": sw("$player.first's laptop")}},
     )
     engine = RuntimeEngine(state, provider, capture=capture)
 
@@ -273,7 +278,7 @@ def test_commit_divergence_rolls_back_everything(monkeypatch: pytest.MonkeyPatch
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request_item_facts",
-        lambda _provider, _payload: {"same_as": {"notebook": "Kristin's laptop"}},
+        lambda _provider, _payload: {"same_as": {"notebook": sw("$player.first's laptop")}},
     )
     before_state = state.snapshot()
     before_provider = _provider_state_snapshot(provider)
@@ -314,7 +319,7 @@ def test_boarding_retry_seats_once_and_paces_once(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request_item_facts",
-        lambda _provider, _payload: {"same_as": {"notebook": "Kristin's laptop"}},
+        lambda _provider, _payload: {"same_as": {"notebook": sw("$player.first's laptop")}},
     )
     engine = RuntimeEngine(state, provider, capture=capture)
 
@@ -333,7 +338,7 @@ def test_previewed_narration_is_passed_to_commit(monkeypatch: pytest.MonkeyPatch
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request_item_facts",
-        lambda _provider, _payload: {"same_as": {"notebook": "Kristin's laptop"}},
+        lambda _provider, _payload: {"same_as": {"notebook": sw("$player.first's laptop")}},
     )
     received: list[str] = []
     original = capture.after_commit

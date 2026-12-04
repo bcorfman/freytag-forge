@@ -24,8 +24,8 @@
       {
         "name": "phone-bag-door",
         "inputs": [
-          "Look carefully at Michelle's phone.",
-          "Search for Michelle's work bag and any clue to where she went.",
+          "Look carefully at $friend.first's phone.",
+          "Search for $friend.first's work bag and any clue to where she went.",
           "Look at the back door."
         ]
       }

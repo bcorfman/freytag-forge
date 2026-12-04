@@ -19,16 +19,16 @@
       {
         "name": "hideout-to-corridors",
         "inputs": [
-          "Search Brandon's servers for leaked Continuity Initiative files.",
+          "Search $theorist.first's servers for leaked $federal_program files.",
           "Pull the facility's cooling-water readings off the servers.",
-          "Ask Brandon to build inspector credentials around the cooling-water fault.",
+          "Ask $theorist.first to build inspector credentials around the cooling-water fault.",
           "Show the checkpoint guard my inspector credentials.",
           "Warn the supervisor about the cooling-water fault.",
           "Walk into the infrastructure corridors.",
           "Log in to the inspection console.",
           "Check the water-pressure readings on the inspection console.",
           "Cycle the corridor lights from the inspection console.",
-          "Lead Brandon deeper down the infrastructure corridors."
+          "Lead $theorist.first deeper down the infrastructure corridors."
         ]
       }
     ]

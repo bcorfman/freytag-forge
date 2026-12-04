@@ -4,10 +4,10 @@
   "fixed_turns": 4,
   "continuity_judge": false,
   "fact_tracking_judge": false,
-  "item_facts": {"mode": "single_call", "seed_from_package": true, "state_axes": {"drawer": {"closed": ["shut"], "open": []}, "Kristin's laptop": {"closed": ["shut"], "open": []}, "wooden chair": {"overturned": [], "upright": ["standing"]}}},
+  "item_facts": {"mode": "single_call", "seed_from_package": true, "state_axes": {"drawer": {"closed": ["shut"], "open": []}, "$player.first's laptop": {"closed": ["shut"], "open": []}, "wooden chair": {"overturned": [], "upright": ["standing"]}}},
   "system_prompt": {
     "constant_rules_in_system": true,
     "output_example": "{\"segments\":[{\"kind\":\"narration\",\"text\":\"She picks up the lantern. She carries it out to the porch.\"},{\"kind\":\"narration\",\"text\":\"She lights it with a match, and it glows with a warm light.\"}],\"selected_knowledge_ids\":[],\"item_facts\":{\"lantern\":{\"held_by\":\"{protagonist}\",\"condition\":[\"lit\"]},\"{protagonist}\":{\"place\":\"porch\"}}}"
   },
-  "scripts": {"1A": [{"name": "sit-at-workstation", "inputs": ["Sit down at Michelle's workstation.", "Stand up from the chair.", "Knock the wooden chair over.", "Sit in the wooden chair."]}]}
+  "scripts": {"1A": [{"name": "sit-at-workstation", "inputs": ["Sit down at $friend.first's workstation.", "Stand up from the chair.", "Knock the wooden chair over.", "Sit in the wooden chair."]}]}
 }

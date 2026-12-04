@@ -13,7 +13,7 @@
         "name": "e2e",
         "inputs": [
           "Search the kitchen and the back door for concrete signs of what happened here.",
-          "Look for anything Michelle hid deliberately, checking under the drawers and behind her work area.",
+          "Look for anything $friend.first hid deliberately, checking under the drawers and behind her work area.",
           "Try to recover the interrupted message she was recording, and listen to whatever survives of it.",
           "Hide what was found, then answer the official at the door."
         ]

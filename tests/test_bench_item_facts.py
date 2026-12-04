@@ -23,6 +23,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import ItemPlacement
+from tests.story_words import sw
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = load_story_package(ROOT / "data" / "stories" / "continuity-initiative")
@@ -151,11 +152,11 @@ def test_item_inside_closed_drawer_can_move_and_opens_drawer():
     provider = _seeded_provider(state_axes={"drawer": {"closed": ["shut"], "open": []}})
 
     facts, issues = provider.apply_item_facts(
-        {"stapler": {"place": "Kristin"}}, player_input="Take the stapler out of the drawer."
+        {"stapler": {"place": sw("$player.first")}}, player_input="Take the stapler out of the drawer."
     )
 
     assert not issues
-    assert facts["stapler"]["place"] == "Kristin"
+    assert facts["stapler"]["place"] == sw("$player.first")
     world = world_for(PACKAGE, provider.state.facts)
     assert world.parent("friend_drawer_stapler") == "player"
     assert world.axis_values("friend_drawer")["open"] == "open"
@@ -173,22 +174,24 @@ def test_item_facts_view_and_things_block_do_not_write_facts():
 
 
 def test_things_block_hides_axis_for_kristin_but_shows_laptop_state():
-    provider = _seeded_provider(state_axes={"Kristin's laptop": {"closed": ["shut"], "open": []}})
-    provider._selected_names = ["Kristin", "Kristin's laptop"]
+    provider = _seeded_provider(state_axes={sw("$player.first's laptop"): {"closed": ["shut"], "open": []}})
+    provider._selected_names = [sw("$player.first"), sw("$player.first's laptop")]
     block = provider._things_block()
-    kristin_line = next(line for line in block.splitlines() if line.startswith("- Kristin."))
-    laptop_line = next(line for line in block.splitlines() if line.startswith("- Kristin's laptop."))
+    kristin_line = next(line for line in block.splitlines() if line.startswith(sw("- $player.first.")))
+    laptop_line = next(line for line in block.splitlines() if line.startswith(sw("- $player.first's laptop.")))
 
     assert "State:" not in kristin_line
     assert "State: closed. It can be: open." in laptop_line
 
 
 def test_things_names_state_field_for_referred_thing():
-    provider = _seeded_provider(state_axes={"Kristin's laptop": {"closed": ["shut"], "open": []}})
-    provider._selected_names = ["Kristin", "Kristin's laptop"]
-    provider._referred_names = ["Kristin's laptop"]
+    provider = _seeded_provider(state_axes={sw("$player.first's laptop"): {"closed": ["shut"], "open": []}})
+    provider._selected_names = [sw("$player.first"), sw("$player.first's laptop")]
+    provider._referred_names = [sw("$player.first's laptop")]
     laptop_line = next(
-        line for line in provider._things_block(narration=True).splitlines() if line.startswith("- Kristin's laptop.")
+        line
+        for line in provider._things_block(narration=True).splitlines()
+        if line.startswith(sw("- $player.first's laptop."))
     )
 
     assert 'State: closed. If it changes, give "state": "open".' in laptop_line
@@ -196,21 +199,25 @@ def test_things_names_state_field_for_referred_thing():
 
 
 def test_things_keeps_axis_line_for_unreferred_thing():
-    provider = _seeded_provider(state_axes={"Kristin's laptop": {"closed": ["shut"], "open": []}})
-    provider._selected_names = ["Kristin", "Kristin's laptop"]
+    provider = _seeded_provider(state_axes={sw("$player.first's laptop"): {"closed": ["shut"], "open": []}})
+    provider._selected_names = [sw("$player.first"), sw("$player.first's laptop")]
     provider._referred_names = []
     laptop_line = next(
-        line for line in provider._things_block(narration=True).splitlines() if line.startswith("- Kristin's laptop.")
+        line
+        for line in provider._things_block(narration=True).splitlines()
+        if line.startswith(sw("- $player.first's laptop."))
     )
 
     assert "State: closed. It can be: open." in laptop_line
 
 
 def test_match_things_keep_axis_line_for_referred_thing():
-    provider = _seeded_provider(state_axes={"Kristin's laptop": {"closed": ["shut"], "open": []}})
-    provider._selected_names = ["Kristin", "Kristin's laptop"]
-    provider._referred_names = ["Kristin's laptop"]
-    laptop_line = next(line for line in provider._things_block().splitlines() if line.startswith("- Kristin's laptop."))
+    provider = _seeded_provider(state_axes={sw("$player.first's laptop"): {"closed": ["shut"], "open": []}})
+    provider._selected_names = [sw("$player.first"), sw("$player.first's laptop")]
+    provider._referred_names = [sw("$player.first's laptop")]
+    laptop_line = next(
+        line for line in provider._things_block().splitlines() if line.startswith(sw("- $player.first's laptop."))
+    )
 
     assert "State: closed. It can be: open." in laptop_line
 
@@ -221,35 +228,36 @@ def test_item_facts_view_uses_michelle_for_a_thing_she_holds():
     assert world.reveal("key_evidence").ok
     assert world.move("key_evidence", "friend").ok
 
-    assert provider.facts_for_names(["Michelle's memory card"])["Michelle's memory card"]["place"] == "Michelle"
+    assert provider.facts_for_names([sw("$friend.first's $key_evidence.noun")])[
+        sw("$friend.first's $key_evidence.noun")
+    ]["place"] == sw("$friend.first")
 
 
 def test_structural_place_stays_with_carried_thing_when_holder_moves():
     provider = _seeded_provider()
     facts, issues = provider.apply_item_facts(
-        {"Kristin's laptop": {"place": "Kristin"}}, player_input="Pick up my laptop."
+        {sw("$player.first's laptop"): {"place": sw("$player.first")}}, player_input="Pick up my laptop."
     )
     assert not issues
-    assert facts["Kristin's laptop"]["place"] == "Kristin"
+    assert facts[sw("$player.first's laptop")]["place"] == sw("$player.first")
 
-    before = provider.facts_for_names(["Kristin's laptop"], structural=True)
-    assert before["Kristin's laptop"]["place"] == "Kristin"
+    before = provider.facts_for_names([sw("$player.first's laptop")], structural=True)
+    assert before[sw("$player.first's laptop")]["place"] == sw("$player.first")
 
     world = world_for(PACKAGE, provider.state.facts)
     assert world.move("player", "kitchen").ok
 
-    after = provider.facts_for_names(["Kristin's laptop"], structural=True)
-    assert after["Kristin's laptop"] == before["Kristin's laptop"]
+    after = provider.facts_for_names([sw("$player.first's laptop")], structural=True)
+    assert after[sw("$player.first's laptop")] == before[sw("$player.first's laptop")]
 
 
 def test_structural_facts_do_not_change_narrator_view():
     provider = _seeded_provider()
-    structural = provider.facts_for_names(["Kristin's laptop"], structural=True)
+    structural = provider.facts_for_names([sw("$player.first's laptop")], structural=True)
 
-    assert structural["Kristin's laptop"]["place"] == "center console"
-    assert (
-        provider.facts_for_names(["Kristin's laptop"])["Kristin's laptop"]["place"]
-        == "on the center console of Kristin's truck"
+    assert structural[sw("$player.first's laptop")]["place"] == "center console"
+    assert provider.facts_for_names([sw("$player.first's laptop")])[sw("$player.first's laptop")]["place"] == sw(
+        "on the center console of $player.first's truck"
     )
 
 
@@ -266,7 +274,9 @@ def test_authored_text_remains_for_thing_not_held_by_person():
         seed_from_package=True,
     )
 
-    assert provider.item_facts["Kristin's laptop"]["place"] == "on the center console of Kristin's truck"
+    assert provider.item_facts[sw("$player.first's laptop")]["place"] == sw(
+        "on the center console of $player.first's truck"
+    )
 
 
 def test_revealed_hidden_thing_can_move_without_being_hidden_again():
@@ -275,11 +285,12 @@ def test_revealed_hidden_thing_can_move_without_being_hidden_again():
     assert world.reveal("key_evidence").ok
 
     facts, issues = provider.apply_item_facts(
-        {"memory card": {"place": "workstation"}}, player_input="Put the memory card on the workstation."
+        {sw("$key_evidence.noun"): {"place": "workstation"}},
+        player_input=sw("Put the $key_evidence.noun on the workstation."),
     )
 
     assert not issues
-    assert facts["Michelle's memory card"]["place"] == "workstation"
+    assert facts[sw("$friend.first's $key_evidence.noun")]["place"] == "workstation"
     assert not world_for(PACKAGE, provider.state.facts).is_hidden("key_evidence")
 
 
@@ -304,7 +315,7 @@ def test_unknown_item_names_share_one_match_call(monkeypatch):
 
 def test_parent_display_name_hook_remains_compatible_with_speaker_rendering():
     provider = _seeded_provider()
-    assert provider._display_name("player") == "Kristin Schweitzer"
+    assert provider._display_name("player") == sw("$player.full")
 
 
 def _apply(provider, name, *, place=None, condition=None):
@@ -413,7 +424,7 @@ def test_scene_with_every_setting_fact_tracked_sends_no_setting_fact_rules():
 
 def test_player_block_places_come_before_the_command():
     provider = _provider()
-    _apply(provider, "the notebook", place="in Michelle's hand", condition=[])
+    _apply(provider, "the notebook", place=sw("in $friend.first's hand"), condition=[])
     _apply(provider, "the gate", place="at the garden path", condition=[])
     provider._selected_names = ["the notebook", "the lantern", "the gate"]
 
@@ -421,7 +432,7 @@ def test_player_block_places_come_before_the_command():
     user = provider._section_user_prompt(prompt["context"])
 
     assert user.split("PLAYER:\n", 1)[1].startswith(
-        "- the notebook. Place: in Michelle's hand.\n- the lantern. Place: on the table.\n"
+        sw("- the notebook. Place: in $friend.first's hand.\n- the lantern. Place: on the table.\n")
     )
     assert user.split("PLAYER:\n", 1)[1].endswith("- Pick up the notebook.")
 
@@ -431,7 +442,10 @@ def test_single_call_rules_require_facts_for_every_change():
     system = provider._system_prompt()
 
     assert 'Give only what changed. For "place", give the name' in system
-    assert 'Example: if Kristin picks up a lantern and lights it, the lantern is {"held_by": "Kristin"' in system
+    assert (
+        sw('Example: if $player.first picks up a lantern and lights it, the lantern is {"held_by": "$player.first"')
+        in system
+    )
     assert 'If a thing is under something, add "under": true' in system
     assert "Also return item_facts" not in system
 
@@ -483,13 +497,15 @@ def test_drop_rules_removes_exact_rule_lines():
         seed_from_package=True,
         drop_rules=tuple(dropped),
     )
-    rendered_dropped = [rule.format(protagonist="Kristin") for rule in dropped]
+    rendered_dropped = [rule.format(protagonist=sw("$player.first")) for rule in dropped]
 
     for opening in (False, True):
         system = provider._system_prompt(opening=opening)
         assert all(rule not in system for rule in rendered_dropped)
         assert all(
-            rule in system for rule in _single_call_rules("Kristin", held_by=True) if rule not in rendered_dropped
+            rule in system
+            for rule in _single_call_rules(sw("$player.first"), held_by=True)
+            if rule not in rendered_dropped
         )
 
 
@@ -497,7 +513,7 @@ def test_drop_rules_removes_start_place_rule_only_from_turn_prompt():
     provider = _provider()
     dropped_provider = _provider()
     dropped_provider.drop_rules = frozenset({START_PLACE_RULE_TEMPLATE})
-    start_rule = START_PLACE_RULE_TEMPLATE.format(protagonist="Kristin")
+    start_rule = START_PLACE_RULE_TEMPLATE.format(protagonist=sw("$player.first"))
 
     assert start_rule in provider._system_prompt(opening=False)
     assert start_rule not in dropped_provider._system_prompt(opening=False)
@@ -528,17 +544,20 @@ def test_single_call_prompt_has_each_rule_once():
     for opening in (False, True):
         system = provider._system_prompt(opening=opening)
         dropped_system = dropped_provider._system_prompt(opening=opening)
-        rule_lines = list(_single_call_rules("Kristin", held_by=True))
+        rule_lines = list(_single_call_rules(sw("$player.first"), held_by=True))
         if not opening:
             rule_lines.insert(
                 2,
-                "Kristin starts this turn at the place PLAYER gives. Do not have Kristin walk there again.",
+                sw(
+                    "$player.first starts this turn at the place PLAYER gives. Do not have $player.first "
+                    "walk there again."
+                ),
             )
 
         assert all(system.splitlines().count(rule) == 1 for rule in rule_lines)
         expected = system
         for rule in dropped:
-            expected = expected.replace(f"\n{rule.format(protagonist='Kristin')}", "", 1)
+            expected = expected.replace(f"\n{rule.format(protagonist=sw('$player.first'))}", "", 1)
         assert dropped_system == expected
 
 
@@ -556,13 +575,13 @@ def test_drop_rules_rejects_unknown_text():
 def test_owner_possessive_name_resolves(monkeypatch):
     provider = _seeded_provider()
     world = world_for(PACKAGE, provider.state.facts)
-    assert world.resolve("Michelle's workstation") == "friend_workstation"
+    assert world.resolve(sw("$friend.first's workstation")) == "friend_workstation"
     monkeypatch.setattr(CloudflareTurnProvider, "_request", lambda *_args: pytest.fail("unexpected match"))
 
-    facts, issues = provider.apply_item_facts({"Kristin": {"place": "Michelle's workstation"}})
+    facts, issues = provider.apply_item_facts({sw("$player.first"): {"place": sw("$friend.first's workstation")}})
 
     assert issues == []
-    assert facts["Kristin"]["place"] == "Michelle's kitchen"
+    assert facts[sw("$player.first")]["place"] == sw("$friend.first's kitchen")
     assert world_for(PACKAGE, provider.state.facts).parent("player") == "kitchen"
     assert provider.item_facts_match_calls == 0
 
@@ -574,11 +593,11 @@ def test_reply_moving_a_seated_kristin_is_kept():
     assert world.move("player", "truck_driver_seat").ok
 
     facts, issues = provider.apply_item_facts(
-        {"Kristin": {"place": "Kristin's truck"}}, player_input="Go out to the truck."
+        {sw("$player.first"): {"place": sw("$player.first's truck")}}, player_input="Go out to the truck."
     )
 
     assert issues == []
-    assert facts["Kristin"]["place"] == "driver's seat"
+    assert facts[sw("$player.first")]["place"] == "driver's seat"
     assert world_for(PACKAGE, provider.state.facts).parent("player") == "truck_driver_seat"
 
 
@@ -596,14 +615,14 @@ def test_self_named_place_is_a_no_op():
 def test_prior_steps_are_a_separate_player_line():
     provider = _seeded_provider()
     provider.prior_steps = (
-        "Kristin set the wooden chair upright.",
-        "Kristin sat down in the wooden chair.",
+        sw("$player.first set the wooden chair upright."),
+        sw("$player.first sat down in the wooden chair."),
     )
 
     lines = provider._player_lines({"player_input": "Read the files on my laptop."})
 
     assert lines == [
-        "Just before this: Kristin set the wooden chair upright. Kristin sat down in the wooden chair.",
+        sw("Just before this: $player.first set the wooden chair upright. $player.first sat down in the wooden chair."),
         "Read the files on my laptop.",
     ]
 
@@ -612,7 +631,7 @@ def test_seated_protagonist_gets_the_stay_seated_rule():
     provider = _seeded_provider()
     world = provider._world()
     assert world.move("player", "workstation_chair").ok
-    rule = "Kristin stays sitting in the wooden chair."
+    rule = sw("$player.first stays sitting in the wooden chair.")
 
     assert rule in provider._system_prompt(opening=False)
     assert rule not in provider._system_prompt(opening=True)
@@ -628,8 +647,8 @@ def test_dropped_start_place_rule_keeps_seat_rule_in_place():
     provider.drop_rules = frozenset({START_PLACE_RULE_TEMPLATE})
 
     system = provider._system_prompt(opening=False)
-    assert START_PLACE_RULE_TEMPLATE.format(protagonist="Kristin") not in system
-    assert "Kristin stays sitting in the wooden chair." in system
+    assert START_PLACE_RULE_TEMPLATE.format(protagonist=sw("$player.first")) not in system
+    assert sw("$player.first stays sitting in the wooden chair.") in system
 
 
 def test_seat_place_named_as_its_furniture_is_a_quiet_no_op():
@@ -638,29 +657,34 @@ def test_seat_place_named_as_its_furniture_is_a_quiet_no_op():
     before = world.parent("workstation_chair")
 
     facts, issues = provider.apply_item_facts(
-        {"wooden chair": {"place": "Michelle's workstation", "condition": ["upright"]}}
+        {"wooden chair": {"place": sw("$friend.first's workstation"), "condition": ["upright"]}}
     )
 
     assert issues == []
     assert world.parent("workstation_chair") == before
     assert facts["wooden chair"]["condition"] == ["upright"]
 
-    facts, issues = provider.apply_item_facts({"wooden chair": {"place": "Kristin's truck"}})
+    facts, issues = provider.apply_item_facts({"wooden chair": {"place": sw("$player.first's truck")}})
 
     assert issues == []
-    assert facts["wooden chair"]["place"] == "Kristin's truck"
+    assert facts["wooden chair"]["place"] == sw("$player.first's truck")
     assert world.parent("workstation_chair") == "player_truck"
 
 
 def test_single_call_start_place_rule_is_turn_only_and_neutral(monkeypatch):
     provider = _provider()
-    start_rule = "Kristin starts this turn at the place PLAYER gives. Do not have Kristin walk there again."
+    start_rule = sw(
+        "$player.first starts this turn at the place PLAYER gives. Do not have $player.first walk there again."
+    )
 
     turn_system = provider._system_prompt(opening=False)
     assert start_rule in turn_system
     assert turn_system.index(start_rule) > turn_system.index(
-        "When Kristin goes to a new place, add Kristin to item_facts with the place where Kristin is "
-        "when the story ends."
+        sw(
+            "When $player.first goes to a new place, add $player.first to item_facts with the place where "
+            "$player.first is "
+        )
+        + "when the story ends."
     )
     assert "the place she is" not in turn_system
 
@@ -680,9 +704,9 @@ def test_protagonist_is_always_selected_and_given(monkeypatch):
 
     provider.prepare_turn("Search the drawer.")
 
-    assert provider._selected_names == ["Kristin"]
-    assert "- Kristin. Place: Michelle's kitchen." in provider._things_block()
-    assert "Kristin. Place: Michelle's kitchen." in provider._player_lines(
+    assert provider._selected_names == [sw("$player.first")]
+    assert sw("- $player.first. Place: $friend.first's kitchen.") in provider._things_block()
+    assert sw("$player.first. Place: $friend.first's kitchen.") in provider._player_lines(
         {"scene_setting": "The house is quiet.", "player_input": "Search the drawer."}
     )
 
@@ -701,24 +725,27 @@ def test_match_payload_gives_placed_character_place_from_real_package():
     )
 
     payload = provider._match_payload(
-        "Walk over to the man watching me and hand him Michelle's phone.",
+        sw("Walk over to the man watching me and hand him $friend.first's phone."),
         ["stranger"],
         include_places=True,
     )
 
-    assert "- the man watching Kristin. Place: watching Kristin in the park." in payload["user"].splitlines()
+    assert (
+        sw("- the man watching $player.first. Place: watching $player.first in the park.")
+        in payload["user"].splitlines()
+    )
 
 
 def test_referred_npc_line_shows_declared_state():
     provider = _scene_1b_provider()
-    # An earlier turn's match call learns "man" as Brandon's name.
+    # An earlier turn's match call learns "man" as the theorist's name.
     provider._world().add_alias("theorist", "man")
 
     lines = provider._referred_lines_for_command("Ask the man who he is.")
 
     assert (
-        "- the man watching Kristin. Place: watching Kristin in the park. State: conscious. "
-        'If it changes, give "state": "unconscious".'
+        sw("- the man watching $player.first. Place: watching $player.first in the park. State: conscious. ")
+        + 'If it changes, give "state": "unconscious".'
     ) in lines
     assert all("captive" not in line and "free" not in line for line in lines)
 
@@ -754,7 +781,7 @@ def test_person_kind_place_mapping_asks_same_person_question(monkeypatch):
         lambda *_args: {
             "kind": {"man": "person"},
             "refers": [],
-            "same_as": {"man": "Brandon"},
+            "same_as": {"man": sw("$theorist.first")},
         },
     )
 
@@ -764,19 +791,19 @@ def test_person_kind_place_mapping_asks_same_person_question(monkeypatch):
 
     provider.apply_item_facts(
         {
-            "Kristin": {"place": "man"},
-            "Michelle's phone": {"place": "man"},
+            sw("$player.first"): {"place": "man"},
+            sw("$friend.first's phone"): {"place": "man"},
         },
-        player_input="Walk over to the man watching me and hand him Michelle's phone.",
+        player_input=sw("Walk over to the man watching me and hand him $friend.first's phone."),
         confirm=confirm,
     )
 
     world = provider._world()
-    brandon = world.resolve("Brandon")
-    assert questions == ['Are "man" and "Brandon Corfman" the same person?']
-    assert world.parent(world.resolve("Michelle's phone")) == brandon
+    brandon = world.resolve(sw("$theorist.first"))
+    assert questions == [sw('Are "man" and "$theorist.full" the same person?')]
+    assert world.parent(world.resolve(sw("$friend.first's phone"))) == brandon
     assert world.resolve("man") in (None, brandon)
-    assert world.area(world.resolve("Kristin")) == world.area(brandon)
+    assert world.area(world.resolve(sw("$player.first"))) == world.area(brandon)
 
 
 def test_place_kind_mapping_to_character_keeps_on_question(monkeypatch):
@@ -788,7 +815,7 @@ def test_place_kind_mapping_to_character_keeps_on_question(monkeypatch):
         lambda *_args: {
             "kind": {"man": "place"},
             "refers": [],
-            "same_as": {"man": "Brandon"},
+            "same_as": {"man": sw("$theorist.first")},
         },
     )
 
@@ -797,7 +824,7 @@ def test_place_kind_mapping_to_character_keeps_on_question(monkeypatch):
         return True
 
     provider.apply_item_facts(
-        {"Kristin": {"place": "man"}},
+        {sw("$player.first"): {"place": "man"}},
         player_input="Walk over to the man watching me.",
         confirm=confirm,
     )
@@ -810,11 +837,11 @@ def test_match_answer_resolving_to_offered_thing_is_kept(monkeypatch):
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request",
-        lambda *_args: {"kind": {"man": "person"}, "refers": [], "same_as": {"man": "Brandon"}},
+        lambda *_args: {"kind": {"man": "person"}, "refers": [], "same_as": {"man": sw("$theorist.first")}},
     )
 
     _, issues = provider.apply_item_facts(
-        {"Kristin": {"place": "man"}},
+        {sw("$player.first"): {"place": "man"}},
         player_input="Walk over to the man watching me.",
     )
 
@@ -830,7 +857,7 @@ def test_match_answer_with_unnamed_label_maps_to_character(monkeypatch):
         lambda *_args: {
             "kind": {"man": "person"},
             "refers": [],
-            "same_as": {"man": "the man watching Kristin"},
+            "same_as": {"man": sw("the man watching $player.first")},
         },
     )
 
@@ -840,17 +867,17 @@ def test_match_answer_with_unnamed_label_maps_to_character(monkeypatch):
 
     provider.apply_item_facts(
         {
-            "Kristin": {"place": "man"},
-            "Michelle's phone": {"place": "man"},
+            sw("$player.first"): {"place": "man"},
+            sw("$friend.first's phone"): {"place": "man"},
         },
-        player_input="Walk over to the man watching me and hand him Michelle's phone.",
+        player_input=sw("Walk over to the man watching me and hand him $friend.first's phone."),
         confirm=confirm,
     )
 
     world = provider._world()
-    brandon = world.resolve("Brandon")
+    brandon = world.resolve(sw("$theorist.first"))
     assert len(questions) == 1
-    assert world.parent(world.resolve("Michelle's phone")) == brandon
+    assert world.parent(world.resolve(sw("$friend.first's phone"))) == brandon
 
 
 def test_character_at_character_lands_in_its_area(monkeypatch):
@@ -861,58 +888,58 @@ def test_character_at_character_lands_in_its_area(monkeypatch):
         lambda *_args: {
             "kind": {"man": "person"},
             "refers": [],
-            "same_as": {"man": "Brandon"},
+            "same_as": {"man": sw("$theorist.first")},
         },
     )
 
     _facts, issues = provider.apply_item_facts(
-        {"Kristin": {"place": "man"}},
+        {sw("$player.first"): {"place": "man"}},
         player_input="Walk over to the man watching me.",
         confirm=lambda *_args: True,
     )
 
     world = provider._world()
-    assert world.area(world.resolve("Kristin")) == world.area(world.resolve("Brandon"))
+    assert world.area(world.resolve(sw("$player.first"))) == world.area(world.resolve(sw("$theorist.first")))
     assert provider.last_item_facts_unplaced() == []
     assert any("placed in" in issue for issue in issues)
 
 
 def test_unnamed_label_shown_until_named():
     provider = _scene_1b_provider()
-    provider.apply_item_facts({"Michelle's phone": {"held_by": "Brandon"}})
-    provider._selected_names = ["Michelle's phone", "Kristin"]
+    provider.apply_item_facts({sw("$friend.first's phone"): {"held_by": sw("$theorist.first")}})
+    provider._selected_names = [sw("$friend.first's phone"), sw("$player.first")]
 
     before = provider._things_block()
-    assert "the man watching Kristin" in before
-    assert "Brandon" not in before
+    assert sw("the man watching $player.first") in before
+    assert sw("$theorist.first") not in before
 
     provider.state.facts.assert_fact(Fact(predicate="theorist_identified", subject="story", value="true"))
     after = provider._things_block()
-    assert "Brandon" in after
-    assert "the man watching Kristin" not in after
+    assert sw("$theorist.first") in after
+    assert sw("the man watching $player.first") not in after
 
 
 def test_unnamed_label_resolves_to_character():
     provider = _scene_1b_provider()
-    provider.apply_item_facts({"Michelle's phone": {"held_by": "the man watching Kristin"}})
+    provider.apply_item_facts({sw("$friend.first's phone"): {"held_by": sw("the man watching $player.first")}})
 
     world = provider._world()
-    assert world.resolve("the man watching Kristin") == "theorist"
+    assert world.resolve(sw("the man watching $player.first")) == "theorist"
     assert world.parent("friend_phone") == "theorist"
-    assert not world.resolve("the man watching Kristin").startswith("item_")
+    assert not world.resolve(sw("the man watching $player.first")).startswith("item_")
 
 
 def test_seat_given_when_its_furniture_holds_a_given_thing():
     provider = _scene_provider("1A")
-    provider.apply_item_facts({"Kristin's laptop": {"place": "workstation"}})
-    provider._selected_names = ["Kristin", "Kristin's laptop"]
+    provider.apply_item_facts({sw("$player.first's laptop"): {"place": "workstation"}})
+    provider._selected_names = [sw("$player.first"), sw("$player.first's laptop")]
 
     assert "wooden chair" in provider._thing_names()
 
 
 def test_seat_not_given_for_a_part_of_its_furniture():
     provider = _scene_provider("1A")
-    provider._selected_names = ["Kristin", "drawer"]
+    provider._selected_names = [sw("$player.first"), "drawer"]
 
     assert "wooden chair" not in provider._thing_names()
     drawer_id = provider._world().resolve("drawer")
@@ -944,13 +971,11 @@ def test_held_by_is_the_default():
         'If a person holds it, give "held_by" with that person\'s name. '
         'Use "condition" for up to two short phrases.'
     )
-    old_example = (
-        "Example: if Kristin picks up a lantern and lights it, the lantern is "
-        '{"place": "Kristin", "condition": ["lit"]}.'
+    old_example = sw("Example: if $player.first picks up a lantern and lights it, the lantern is ") + sw(
+        '{"place": "$player.first", "condition": ["lit"]}.'
     )
-    new_example = (
-        "Example: if Kristin picks up a lantern and lights it, the lantern is "
-        '{"held_by": "Kristin", "condition": ["lit"]}.'
+    new_example = sw("Example: if $player.first picks up a lantern and lights it, the lantern is ") + sw(
+        '{"held_by": "$player.first", "condition": ["lit"]}.'
     )
 
     system = provider._system_prompt()
@@ -962,20 +987,20 @@ def test_held_by_is_the_default():
     old_system = provider._system_prompt()
     assert old_place in old_system
     assert old_example in old_system
-    assert new_place not in _single_call_rules("Kristin", held_by=True, drop_rules={old_place})
+    assert new_place not in _single_call_rules(sw("$player.first"), held_by=True, drop_rules={old_place})
 
 
 def test_held_by_flag_shows_held_by_in_things():
     provider = _scene_provider("1A")
-    provider.apply_item_facts({"Michelle's phone": {"place": "Kristin"}})
+    provider.apply_item_facts({sw("$friend.first's phone"): {"place": sw("$player.first")}})
     provider.held_by = True
-    provider._selected_names = ["Michelle's phone", "Kristin"]
+    provider._selected_names = [sw("$friend.first's phone"), sw("$player.first")]
 
     block = provider._things_block()
-    phone = next(line for line in block.splitlines() if line.startswith("- Michelle's phone."))
-    kristin = next(line for line in block.splitlines() if line.startswith("- Kristin."))
-    assert "Held by: Kristin." in phone
-    assert "Place: Kristin." not in phone
+    phone = next(line for line in block.splitlines() if line.startswith(sw("- $friend.first's phone.")))
+    kristin = next(line for line in block.splitlines() if line.startswith(sw("- $player.first.")))
+    assert sw("Held by: $player.first.") in phone
+    assert sw("Place: $player.first.") not in phone
     assert "Place:" in kristin
 
 
@@ -983,22 +1008,22 @@ def test_held_by_flag_shows_held_by_in_things():
     ("item_name", "facts", "entity_id", "expected_parent"),
     [
         pytest.param(
-            "Michelle's phone",
-            {"held_by": "Kristin", "place": "Kristin's pocket"},
+            sw("$friend.first's phone"),
+            {"held_by": sw("$player.first"), "place": sw("$player.first's pocket")},
             "friend_phone",
             "player",
             id="held_by_pocket_place_keeps_holder",
         ),
         pytest.param(
             "stapler",
-            {"held_by": "Kristin", "place": "in drawer"},
+            {"held_by": sw("$player.first"), "place": "in drawer"},
             "friend_drawer_stapler",
             "friend_drawer",
             id="held_by_place_with_prefix_resolves",
         ),
         pytest.param(
-            "Kristin's laptop",
-            {"held_by": "Kristin", "place": "kitchen"},
+            sw("$player.first's laptop"),
+            {"held_by": sw("$player.first"), "place": "kitchen"},
             "player_laptop",
             "player",
             id="held_by_holders_area_keeps_holder",
@@ -1015,7 +1040,7 @@ def test_held_by_place_resolution_keeps_expected_parent(item_name, facts, entity
 def test_held_by_naming_itself_keeps_place():
     provider = _scene_provider("1A")
     provider.held_by = True
-    provider.apply_item_facts({"Kristin": {"held_by": "Kristin", "place": "kitchen"}})
+    provider.apply_item_facts({sw("$player.first"): {"held_by": sw("$player.first"), "place": "kitchen"}})
     assert provider._world().parent("player") == provider._world().resolve("kitchen")
 
 
@@ -1023,7 +1048,7 @@ def test_held_by_naming_itself_alone_is_ignored():
     provider = _scene_provider("1A")
     provider.held_by = True
     old_parent = provider._world().parent("player")
-    _facts, issues = provider.apply_item_facts({"Kristin": {"held_by": "Kristin"}})
+    _facts, issues = provider.apply_item_facts({sw("$player.first"): {"held_by": sw("$player.first")}})
     assert provider._world().parent("player") == old_parent
     assert not any("to a character" in issue for issue in issues)
 
@@ -1033,8 +1058,8 @@ def test_held_by_place_is_holders_own_place_keeps_holder():
     provider.held_by = True
     provider.apply_item_facts(
         {
-            "Kristin": {"place": "workstation"},
-            "Kristin's laptop": {"held_by": "Kristin", "place": "workstation"},
+            sw("$player.first"): {"place": "workstation"},
+            sw("$player.first's laptop"): {"held_by": sw("$player.first"), "place": "workstation"},
         }
     )
     assert provider._world().parent("player_laptop") == "player"
@@ -1045,8 +1070,8 @@ def test_held_by_place_elsewhere_with_holder_elsewhere_wins():
     provider.held_by = True
     provider.apply_item_facts(
         {
-            "Kristin": {"place": "outside the house"},
-            "Kristin's laptop": {"held_by": "Kristin", "place": "driver's seat"},
+            sw("$player.first"): {"place": "outside the house"},
+            sw("$player.first's laptop"): {"held_by": sw("$player.first"), "place": "driver's seat"},
         }
     )
     assert provider._world().parent("player_laptop") == "truck_driver_seat"
@@ -1055,15 +1080,15 @@ def test_held_by_place_elsewhere_with_holder_elsewhere_wins():
 def test_held_by_place_elsewhere_wins():
     provider = _scene_provider("1A")
     provider.held_by = True
-    provider.apply_item_facts({"Kristin's laptop": {"place": "Kristin"}})
-    provider.apply_item_facts({"Kristin's laptop": {"held_by": "Kristin", "place": "workstation"}})
+    provider.apply_item_facts({sw("$player.first's laptop"): {"place": sw("$player.first")}})
+    provider.apply_item_facts({sw("$player.first's laptop"): {"held_by": sw("$player.first"), "place": "workstation"}})
     assert provider._world().parent("player_laptop") == "friend_workstation"
 
 
 def test_held_by_alone_places_with_holder():
     provider = _scene_provider("1A")
     provider.held_by = True
-    _facts, issues = provider.apply_item_facts({"Michelle's phone": {"held_by": "Kristin"}})
+    _facts, issues = provider.apply_item_facts({sw("$friend.first's phone"): {"held_by": sw("$player.first")}})
     assert not any("empty" in issue or "invalid" in issue for issue in issues)
     assert provider._world().parent("friend_phone") == "player"
 
@@ -1075,15 +1100,15 @@ def test_held_by_flag_off_keeps_today():
     assert (
         'Give only what changed. For "place", give the name of the person, thing, or place that has it now.' in system
     )
-    provider.apply_item_facts({"Michelle's phone": {"place": "Kristin"}})
-    provider._selected_names = ["Michelle's phone"]
-    assert "Place: Kristin." in provider._things_block()
+    provider.apply_item_facts({sw("$friend.first's phone"): {"place": sw("$player.first")}})
+    provider._selected_names = [sw("$friend.first's phone")]
+    assert sw("Place: $player.first.") in provider._things_block()
 
 
 def _office_reveal_provider():
     provider = _scene_provider("3B")
     provider.state.facts.assert_fact(Fact(predicate="human_security_control", subject="story", value="true"))
-    provider.prepare_turn("Lead Michelle into the executive office.")
+    provider.prepare_turn(sw("Lead $friend.first into the executive office."))
     provider.state.facts.assert_fact(Fact(predicate="executive_office_reached", subject="story", value="true"))
     apply_world_effects(PACKAGE, provider.state.facts)
     return provider
@@ -1093,7 +1118,7 @@ def test_new_authored_move_overrides_conflicting_reply_places_and_companion():
     provider = _office_reveal_provider()
 
     _facts, issues = provider.apply_item_facts(
-        {"Kristin": {"place": "security corridors"}, "Michelle": {"place": "security corridors"}}
+        {sw("$player.first"): {"place": "security corridors"}, sw("$friend.first"): {"place": "security corridors"}}
     )
     world = provider._world()
 
@@ -1101,14 +1126,14 @@ def test_new_authored_move_overrides_conflicting_reply_places_and_companion():
     assert world.parent("friend") == "executive_office"
     assert world.parent("theorist") == "security_corridors"
     overridden = [issue for issue in issues if "overridden" in issue]
-    assert any("executive_office_reached" in issue and "Kristin" in issue for issue in overridden)
+    assert any("executive_office_reached" in issue and sw("$player.first") in issue for issue in overridden)
 
 
 def test_reply_place_lands_when_no_fact_is_newly_set():
     provider = _scene_provider("3B")
-    provider.prepare_turn("Lead Michelle into the executive office.")
+    provider.prepare_turn(sw("Lead $friend.first into the executive office."))
 
-    _facts, issues = provider.apply_item_facts({"Kristin": {"place": "security corridors"}})
+    _facts, issues = provider.apply_item_facts({sw("$player.first"): {"place": "security corridors"}})
 
     assert provider._world().parent("player") == "security_corridors"
     assert not any("overridden" in issue for issue in issues)
@@ -1118,9 +1143,9 @@ def test_fact_true_before_prepare_turn_does_not_pin_a_later_reply():
     provider = _scene_provider("3B")
     provider.state.facts.assert_fact(Fact(predicate="executive_office_reached", subject="story", value="true"))
     apply_world_effects(PACKAGE, provider.state.facts)
-    provider.prepare_turn("Lead Michelle into the executive office.")
+    provider.prepare_turn(sw("Lead $friend.first into the executive office."))
 
-    _facts, issues = provider.apply_item_facts({"Kristin": {"place": "security corridors"}})
+    _facts, issues = provider.apply_item_facts({sw("$player.first"): {"place": "security corridors"}})
 
     assert provider._world().parent("player") == "security_corridors"
     assert not any("overridden" in issue for issue in issues)
@@ -1131,8 +1156,8 @@ def test_override_keeps_other_fields_and_other_entity_places():
 
     _facts, _issues = provider.apply_item_facts(
         {
-            "Brandon": {"place": "executive office", "condition": ["tired"]},
-            "Kristin's laptop": {"place": "workstation"},
+            sw("$theorist.first"): {"place": "executive office", "condition": ["tired"]},
+            sw("$player.first's laptop"): {"place": "workstation"},
         }
     )
     world = provider._world()
@@ -1160,9 +1185,9 @@ def test_prepare_turn_gives_visible_contents_under_referred_park_bench(monkeypat
     names = provider._thing_names()
     assert all(
         name not in names
-        for name in ("handwritten number sequence", "photograph of an unknown person", "Transit token")
+        for name in (sw("handwritten $coded_clue.noun"), "photograph of an unknown person", sw("$route_clue.noun.cap"))
     )
-    assert "handwritten number sequence" not in provider._things_block()
+    assert sw("handwritten $coded_clue.noun") not in provider._things_block()
 
     provider.state.facts.assert_fact(Fact(predicate="bench_clues_recovered", subject="story", value="true"))
     assert apply_world_effects(PACKAGE, provider.state.facts) == ()
@@ -1171,7 +1196,7 @@ def test_prepare_turn_gives_visible_contents_under_referred_park_bench(monkeypat
     world = provider._world()
     assert all(not world.is_hidden(clue_id) for clue_id in clue_ids)
     assert all(world.parent(clue_id) == "player" for clue_id in clue_ids)
-    assert all(world.place_label(clue_id) == "with Kristin" for clue_id in clue_ids)
+    assert all(world.place_label(clue_id) == sw("with $player.first") for clue_id in clue_ids)
 
 
 def test_prepare_turn_without_referred_park_bench_omits_its_contents(monkeypatch):
@@ -1181,7 +1206,7 @@ def test_prepare_turn_without_referred_park_bench_omits_its_contents(monkeypatch
     provider.prepare_turn("Walk across the park to the man watching me.")
 
     names = provider._thing_names()
-    assert "handwritten number sequence" not in names
+    assert sw("handwritten $coded_clue.noun") not in names
     assert "photograph of an unknown person" not in names
 
 
@@ -1198,10 +1223,10 @@ def test_match_payload_only_lists_things_in_play_for_each_scene():
             mode="single_call",
             seed_from_package=True,
         )
-        provider.apply_item_facts({"Michelle's phone": {"place": "Kristin", "condition": []}})
+        provider.apply_item_facts({sw("$friend.first's phone"): {"place": sw("$player.first"), "condition": []}})
         return provider
 
-    command = "Look around the bench for anything Michelle left."
+    command = sw("Look around the bench for anything $friend.first left.")
     provider = provider_for("1B")
     for payload in (
         provider._match_payload(command, []),
@@ -1210,8 +1235,8 @@ def test_match_payload_only_lists_things_in_play_for_each_scene():
         things = payload["user"].split("THINGS:\n", 1)[1].split("\n\nNEW NAMES:", 1)[0]
         assert "- wooden chair." not in things
         assert "- park bench." in things
-        assert "- Kristin." in things
-        assert "- Michelle's phone." in things
+        assert sw("- $player.first.") in things
+        assert sw("- $friend.first's phone.") in things
 
     provider = provider_for("1A")
     things = (
@@ -1219,10 +1244,10 @@ def test_match_payload_only_lists_things_in_play_for_each_scene():
         .split("THINGS:\n", 1)[1]
         .split("\n\nNEW NAMES:", 1)[0]
     )
-    assert "- Kristin's truck." in things
-    assert "- Kristin's laptop." in things
+    assert sw("- $player.first's truck.") in things
+    assert sw("- $player.first's laptop.") in things
     assert "- wooden chair." in things
-    assert "- Michelle's phone." in things
+    assert sw("- $friend.first's phone.") in things
 
 
 def test_match_payload_new_name_without_naming_sentence_stays_plain():
@@ -1231,7 +1256,7 @@ def test_match_payload_new_name_without_naming_sentence_stays_plain():
     other = provider._match_payload(
         "Check the copied files for proof of the purge order.",
         ["console"],
-        story="Kristin checks the copied files.",
+        story=sw("$player.first checks the copied files."),
     )
 
     assert "NEW NAMES:\n- console" in plain["user"]
@@ -1259,13 +1284,13 @@ def test_protagonist_reply_moves_place_and_ignores_condition(monkeypatch):
     provider = _seeded_provider()
     monkeypatch.setattr(CloudflareTurnProvider, "_request", lambda *_args: {"same_as": {}})
 
-    facts, issues = provider.apply_item_facts({"Kristin": {"place": "in the park", "condition": ["tired"]}})
+    facts, issues = provider.apply_item_facts({sw("$player.first"): {"place": "in the park", "condition": ["tired"]}})
 
-    assert facts["Kristin"] == {"place": "in the park", "condition": []}
-    assert issues == ["item_facts condition for Kristin ignored"]
+    assert facts[sw("$player.first")] == {"place": "in the park", "condition": []}
+    assert issues == [sw("item_facts condition for $player.first ignored")]
 
 
-@pytest.mark.parametrize("name", ["the lantern", "Kristin", "new thing"])
+@pytest.mark.parametrize("name", ["the lantern", sw("$player.first"), "new thing"])
 def test_apply_item_facts_accepts_bare_string_places(name, monkeypatch):
     provider = _seeded_provider()
     monkeypatch.setattr(CloudflareTurnProvider, "_request", lambda *_args: {"oops": 1})
@@ -1294,7 +1319,7 @@ def test_item_facts_output_example_substitutes_protagonist_on_turn_and_opening()
 
     for opening in (False, True):
         prompt = provider._system_prompt(opening=opening)
-        assert '"Kristin":{"place":"on the porch"}' in prompt
+        assert sw('"$player.first":{"place":"on the porch"}') in prompt
         assert "{protagonist}" not in prompt
 
 
@@ -1306,7 +1331,7 @@ def test_two_scene_variation_output_example_shows_two_step_action():
     assert "She hands it to her neighbor, who takes it with a nod." in prompt["system"]
     assert '"place":"in the neighbor\'s hand"' in prompt["system"]
     assert '"condition":["lit"]' in prompt["system"]
-    assert '"Kristin":{"place":"on the porch"}' in prompt["system"]
+    assert sw('"$player.first":{"place":"on the porch"}') in prompt["system"]
     assert "{protagonist}" not in prompt["system"]
     assert "She sets it on the rail" not in prompt["system"]
     assert "Its light has gone out." not in prompt["system"]
@@ -1331,8 +1356,8 @@ def test_rules_ask_for_parent_names_on_turn_and_opening():
         'Give only what changed. For "place", give the name of the thing or place where it is now. '
         'If a person holds it, give "held_by" with that person\'s name. '
         'Use "condition" for up to two short phrases.',
-        "Example: if Kristin picks up a lantern and lights it, the lantern is "
-        '{"held_by": "Kristin", "condition": ["lit"]}.',
+        sw("Example: if $player.first picks up a lantern and lights it, the lantern is ")
+        + sw('{"held_by": "$player.first", "condition": ["lit"]}.'),
         'If a thing is under something, add "under": true, like {"place": "table", "under": true}.',
     )
     for opening in (False, True):
@@ -1351,15 +1376,15 @@ def test_bigger_place_rule_is_gone():
 def test_player_lines_use_place_labels():
     provider = _seeded_provider()
     facts, issues = provider.apply_item_facts(
-        {"Michelle's phone": {"place": "Kristin"}}, player_input="Pick up Michelle's phone."
+        {sw("$friend.first's phone"): {"place": sw("$player.first")}}, player_input=sw("Pick up $friend.first's phone.")
     )
     assert not issues
-    assert facts["Michelle's phone"]["place"] == "Kristin"
-    provider._selected_names = ["Michelle's phone"]
-    user = provider._section_user_prompt(provider.assemble_turn_prompt("Look at Michelle's phone.")["context"])
+    assert facts[sw("$friend.first's phone")]["place"] == sw("$player.first")
+    provider._selected_names = [sw("$friend.first's phone")]
+    user = provider._section_user_prompt(provider.assemble_turn_prompt(sw("Look at $friend.first's phone."))["context"])
     player = user.split("PLAYER:\n", 1)[1]
-    assert "- Michelle's phone. Held by: Kristin." in player
-    assert " is Kristin." not in player
+    assert sw("- $friend.first's phone. Held by: $player.first.") in player
+    assert sw(" is $player.first.") not in player
 
 
 def test_echo_keeps_authored_place_text(monkeypatch):
@@ -1367,10 +1392,10 @@ def test_echo_keeps_authored_place_text(monkeypatch):
     monkeypatch.setattr(CloudflareTurnProvider, "_request", lambda _provider, payload: calls.append(payload))
     provider = _seeded_provider()
     facts, issues = provider.apply_item_facts(
-        {"Kristin's laptop": {"place": "center console"}}, player_input="Look at my laptop."
+        {sw("$player.first's laptop"): {"place": "center console"}}, player_input="Look at my laptop."
     )
     assert not issues
-    assert facts["Kristin's laptop"]["place"] == "on the center console of Kristin's truck"
+    assert facts[sw("$player.first's laptop")]["place"] == sw("on the center console of $player.first's truck")
     assert calls == []
 
 
@@ -1378,15 +1403,15 @@ def test_echo_of_fixed_part_is_not_a_refusal():
     provider = _seeded_provider(state_axes={"drawer": {"closed": ["shut"], "open": []}})
     facts, issues = provider.apply_item_facts({"drawer": {"place": "workstation"}}, player_input="Look at the drawer.")
     assert issues == []
-    assert facts["drawer"]["place"] == "in Michelle's workstation"
+    assert facts["drawer"]["place"] == sw("in $friend.first's workstation")
     assert world_for(PACKAGE, provider.state.facts).relation("friend_drawer") == "part_of"
 
 
 def test_under_flag_moves_under():
     provider = _seeded_provider()
     _, issues = provider.apply_item_facts(
-        {"Michelle's phone": {"place": "workstation", "under": True}},
-        player_input="Slide Michelle's phone under the workstation.",
+        {sw("$friend.first's phone"): {"place": "workstation", "under": True}},
+        player_input=sw("Slide $friend.first's phone under the workstation."),
     )
     assert not issues
     world = world_for(PACKAGE, provider.state.facts)
@@ -1410,11 +1435,11 @@ def test_under_an_area_keeps_the_move():
 def test_protagonist_at_furniture_lands_in_its_area():
     provider = _seeded_provider()
     facts, issues = provider.apply_item_facts(
-        {"Kristin": {"place": "workstation"}}, player_input="Walk over to Michelle's workstation."
+        {sw("$player.first"): {"place": "workstation"}}, player_input=sw("Walk over to $friend.first's workstation.")
     )
     assert not any("refused" in issue for issue in issues)
     assert world_for(PACKAGE, provider.state.facts).parent("player") == "kitchen"
-    assert facts["Kristin"]["place"] == "Michelle's kitchen"
+    assert facts[sw("$player.first")]["place"] == sw("$friend.first's kitchen")
 
 
 def test_unresolved_place_joins_the_single_match_call(monkeypatch):
@@ -1428,7 +1453,7 @@ def test_unresolved_place_joins_the_single_match_call(monkeypatch):
     provider = _seeded_provider()
     facts, issues = provider.apply_item_facts(
         {
-            "Michelle's phone": {"place": "the counter by the sink"},
+            sw("$friend.first's phone"): {"place": "the counter by the sink"},
             "strange coin": {"place": "workstation"},
         },
         player_input="Look around the kitchen.",
@@ -1445,10 +1470,10 @@ def test_unresolved_place_is_created_as_fallback_container(monkeypatch):
     monkeypatch.setattr(CloudflareTurnProvider, "_request", lambda *_args: {"same_as": {"old porch": "new"}})
     provider = _seeded_provider()
     facts, issues = provider.apply_item_facts(
-        {"Michelle's phone": {"place": "old porch"}}, player_input="Carry Michelle's phone outside."
+        {sw("$friend.first's phone"): {"place": "old porch"}}, player_input=sw("Carry $friend.first's phone outside.")
     )
     assert any("old porch" in issue and "kind" in issue for issue in issues)
-    assert facts["Michelle's phone"]["place"] == "old porch"
+    assert facts[sw("$friend.first's phone")]["place"] == "old porch"
     world = world_for(PACKAGE, provider.state.facts)
     assert provider.last_item_facts_unplaced() == []
     assert world.is_a(world.resolve("old porch"), "container")
@@ -1458,21 +1483,24 @@ def test_unresolved_place_is_created_as_fallback_container(monkeypatch):
 def test_contents_reply_moves_each_thing():
     provider = _seeded_provider()
     facts, issues = provider.apply_item_facts(
-        {"workstation": {"contents": ["Michelle's phone", "Kristin's laptop"]}},
+        {"workstation": {"contents": [sw("$friend.first's phone"), sw("$player.first's laptop")]}},
         player_input="Look at the workstation.",
     )
     assert not issues
     world = world_for(PACKAGE, provider.state.facts)
     assert world.parent("friend_phone") == "friend_workstation"
     assert world.parent("player_laptop") == "friend_workstation"
-    assert facts["Michelle's phone"]["place"] == "workstation"
+    assert facts[sw("$friend.first's phone")]["place"] == "workstation"
 
 
 def test_explicit_entry_beats_contents():
     provider = _seeded_provider()
     _, issues = provider.apply_item_facts(
-        {"workstation": {"contents": ["Michelle's phone"]}, "Michelle's phone": {"place": "Kristin"}},
-        player_input="Pick up Michelle's phone.",
+        {
+            "workstation": {"contents": [sw("$friend.first's phone")]},
+            sw("$friend.first's phone"): {"place": sw("$player.first")},
+        },
+        player_input=sw("Pick up $friend.first's phone."),
     )
     assert not issues
     assert world_for(PACKAGE, provider.state.facts).parent("friend_phone") == "player"
@@ -1498,27 +1526,29 @@ def test_contents_entry_is_lifted(monkeypatch):
         "_request",
         lambda _provider, _payload: {
             "segments": [{"kind": "narration", "text": "She sets the phone down."}],
-            "workstation": {"contents": ["Michelle's phone"]},
+            "workstation": {"contents": [sw("$friend.first's phone")]},
         },
     )
     cleaned = provider._request({"system": "", "user": ""})
     assert "workstation" not in cleaned
-    assert provider.pending_item_facts() == {"workstation": {"contents": ["Michelle's phone"]}}
+    assert provider.pending_item_facts() == {"workstation": {"contents": [sw("$friend.first's phone")]}}
 
 
 def test_moves_apply_before_states():
     provider = _seeded_provider(state_axes={"drawer": {"closed": ["shut"], "open": []}})
     facts, issues = provider.apply_item_facts(
-        {"drawer": {"condition": ["closed"]}, "stapler": {"place": "Kristin"}},
+        {"drawer": {"condition": ["closed"]}, "stapler": {"place": sw("$player.first")}},
         player_input="Take the stapler out of the drawer and shut it.",
     )
     world = world_for(PACKAGE, provider.state.facts)
     assert not issues and world.parent("friend_drawer_stapler") == "player"
     assert world.axis_values("friend_drawer")["open"] == "closed"
     other = _seeded_provider(state_axes={"drawer": {"closed": ["shut"], "open": []}})
-    other.apply_item_facts({"stapler": {"place": "Kristin"}}, player_input="Take the stapler out of the drawer.")
+    other.apply_item_facts(
+        {"stapler": {"place": sw("$player.first")}}, player_input="Take the stapler out of the drawer."
+    )
     assert world_for(PACKAGE, other.state.facts).axis_values("friend_drawer")["open"] == "open"
-    assert facts["stapler"]["place"] == "Kristin"
+    assert facts["stapler"]["place"] == sw("$player.first")
 
 
 def test_open_drawer_gives_its_contents():
@@ -1528,17 +1558,17 @@ def test_open_drawer_gives_its_contents():
     things = provider._things_block()
     assert things.index("- pens. Place: drawer.") > things.index("- drawer.")
     assert all(f"- {name}. Place: drawer." in things for name in ("pens", "binder clips", "stapler", "spare batteries"))
-    assert "memory card" not in things
+    assert sw("$key_evidence.noun") not in things
 
 
 def test_closed_container_contents_given_with_it():
     provider = _scene_provider("1A")
-    provider._selected_names = ["Kristin", "drawer"]
+    provider._selected_names = [sw("$player.first"), "drawer"]
     world = provider._world()
 
     assert world.axis_values(world.resolve("drawer")).get("open") == "closed"
     assert all(name in provider._thing_names() for name in ("stapler", "spare batteries", "pens", "binder clips"))
-    assert "Michelle's memory card" not in provider._thing_names()
+    assert sw("$friend.first's $key_evidence.noun") not in provider._thing_names()
     assert "- stapler. Place: drawer." in provider._things_block()
 
 
@@ -1584,7 +1614,9 @@ def test_constant_rules_can_move_to_system_prompt(monkeypatch):
     user = provider._section_user_prompt(turn["context"])
     constant_rules = provider._constant_turn_rules()
 
-    system_rules = system.split("The player is Kristin.\n", 1)[1].split("Describe each scene", 1)[0].splitlines()
+    system_rules = (
+        system.split(sw("The player is $player.first.\n"), 1)[1].split("Describe each scene", 1)[0].splitlines()
+    )
     assert system_rules == constant_rules
     for rule in constant_rules:
         assert rule not in user
@@ -1597,9 +1629,9 @@ def test_constant_rules_can_move_to_system_prompt(monkeypatch):
     )
     provider.opening()
     opening_system = provider.last_prompt["system"]
-    assert opening_system.split("The player is Kristin.\n", 1)[1].split("Describe each scene", 1)[0].splitlines() == (
-        provider._constant_opening_rules()
-    )
+    assert opening_system.split(sw("The player is $player.first.\n"), 1)[1].split("Describe each scene", 1)[
+        0
+    ].splitlines() == (provider._constant_opening_rules())
 
 
 def test_match_system_describes_references_and_new_names():
@@ -1683,7 +1715,7 @@ def test_state_reply_with_place_sets_both():
     facts, issues = provider.apply_item_facts({"drawer": {"place": "workstation", "state": "open"}})
 
     assert not issues
-    assert facts["drawer"]["place"] == "in Michelle's workstation"
+    assert facts["drawer"]["place"] == sw("in $friend.first's workstation")
     assert facts["drawer"]["condition"] == ["flush", "open"]
 
 
@@ -1900,7 +1932,7 @@ def test_fixed_item_refuses_place_but_accepts_condition_change():
     facts, issues = provider.apply_item_facts({"drawer": {"place": "in front of her", "condition": ["open"]}})
 
     assert facts["drawer"] == {
-        "place": "in Michelle's workstation",
+        "place": sw("in $friend.first's workstation"),
         "condition": ["flush", "open"],
     }
     assert any("drawer" in issue and "in front of her" in issue for issue in issues)
@@ -1911,10 +1943,10 @@ def test_fixed_item_repeated_place_is_not_a_refusal():
     _apply(provider, "drawer", condition=["shut"])
 
     facts, issues = provider.apply_item_facts(
-        {"drawer": {"place": " IN MICHELLE'S WORKSTATION ", "condition": ["open"]}}
+        {"drawer": {"place": " IN " + sw("$friend.first").upper() + "'S WORKSTATION ", "condition": ["open"]}}
     )
 
-    assert facts["drawer"] == {"place": "in Michelle's workstation", "condition": ["flush", "open"]}
+    assert facts["drawer"] == {"place": sw("in $friend.first's workstation"), "condition": ["flush", "open"]}
     assert issues == []
 
 
@@ -1926,7 +1958,7 @@ def test_fixed_item_axis_place_still_sets_pole_without_moving():
     facts, issues = provider.apply_item_facts({"drawer": {"place": "open"}})
 
     assert facts["drawer"] == {
-        "place": "in Michelle's workstation",
+        "place": sw("in $friend.first's workstation"),
         "condition": ["flush", "open"],
     }
     assert issues == []
@@ -2053,11 +2085,13 @@ def test_empty_condition_reply_keeps_axis_and_other_conditions():
 
 def test_empty_condition_reply_keeps_laptop_state_and_other_conditions():
     provider = _provider()
-    provider.state_axes = {"Kristin's laptop": {"closed": [], "open": []}}
-    _apply(provider, "Kristin's laptop", place="in the truck", condition=["closed", "dusty"])
-    provider.apply_item_facts({"Kristin's laptop": {"place": "in Kristin's hands", "condition": []}})
-    assert provider.item_facts["Kristin's laptop"] == {
-        "place": "in Kristin's hands",
+    provider.state_axes = {sw("$player.first's laptop"): {"closed": [], "open": []}}
+    _apply(provider, sw("$player.first's laptop"), place="in the truck", condition=["closed", "dusty"])
+    provider.apply_item_facts(
+        {sw("$player.first's laptop"): {"place": sw("in $player.first's hands"), "condition": []}}
+    )
+    assert provider.item_facts[sw("$player.first's laptop")] == {
+        "place": sw("in $player.first's hands"),
         "condition": ["closed", "dusty"],
     }
 
@@ -2068,16 +2102,18 @@ def test_empty_condition_reply_keeps_laptop_state_and_other_conditions():
 
 def test_empty_condition_reply_keeps_the_phone_crack():
     provider = _provider()
-    _apply(provider, "Michelle's phone", place="in Kristin's hand", condition=["cracked screen"])
+    _apply(provider, sw("$friend.first's phone"), place=sw("in $player.first's hand"), condition=["cracked screen"])
 
-    provider.apply_item_facts({"Michelle's phone": {"place": "in Kristin's pocket", "condition": []}})
-    assert provider.item_facts["Michelle's phone"] == {
-        "place": "in Kristin's pocket",
+    provider.apply_item_facts(
+        {sw("$friend.first's phone"): {"place": sw("in $player.first's pocket"), "condition": []}}
+    )
+    assert provider.item_facts[sw("$friend.first's phone")] == {
+        "place": sw("in $player.first's pocket"),
         "condition": ["cracked screen"],
     }
 
-    provider.apply_item_facts({"Michelle's phone": {"condition": ["cracked in two"]}})
-    assert provider.item_facts["Michelle's phone"]["condition"] == ["cracked in two"]
+    provider.apply_item_facts({sw("$friend.first's phone"): {"condition": ["cracked in two"]}})
+    assert provider.item_facts[sw("$friend.first's phone")]["condition"] == ["cracked in two"]
 
 
 def test_non_axis_place_still_updates_location():
@@ -2352,12 +2388,15 @@ def test_package_seed_scene_1a_matches_authored_things():
     state._assert_scene_entry_fact("1A")
     things, issues = package_seed(PACKAGE, state, "1A")
     assert things == {
-        "Kristin": {"place": "Michelle's kitchen", "condition": []},
-        "Michelle's phone": {"place": "on the kitchen floor", "condition": []},
-        "Kristin's laptop": {"place": "on the center console of Kristin's truck", "condition": ["closed"]},
-        "center console": {"place": "Kristin's truck", "condition": []},
+        sw("$player.first"): {"place": sw("$friend.first's kitchen"), "condition": []},
+        sw("$friend.first's phone"): {"place": "on the kitchen floor", "condition": []},
+        sw("$player.first's laptop"): {
+            "place": sw("on the center console of $player.first's truck"),
+            "condition": ["closed"],
+        },
+        "center console": {"place": sw("$player.first's truck"), "condition": []},
         "drawer": {
-            "place": "in Michelle's workstation",
+            "place": sw("in $friend.first's workstation"),
             "condition": ["flush", "closed"],
         },
         "pens": {"place": "drawer", "condition": []},
@@ -2365,26 +2404,28 @@ def test_package_seed_scene_1a_matches_authored_things():
         "stapler": {"place": "drawer", "condition": []},
         "spare batteries": {"place": "drawer", "condition": []},
         "wooden chair": {
-            "place": "at Michelle's workstation",
+            "place": sw("at $friend.first's workstation"),
             "condition": ["overturned"],
         },
-        "driver's seat": {"place": "Kristin's truck", "condition": []},
-        "passenger seat": {"place": "Kristin's truck", "condition": []},
-        "Kristin's truck": {"place": "outside the house", "condition": []},
+        "driver's seat": {"place": sw("$player.first's truck"), "condition": []},
+        "passenger seat": {"place": sw("$player.first's truck"), "condition": []},
+        sw("$player.first's truck"): {"place": "outside the house", "condition": []},
         "workstation": {"place": "across the kitchen from the back door", "condition": []},
-        "back door": {"place": "Michelle's kitchen", "condition": []},
+        "back door": {"place": sw("$friend.first's kitchen"), "condition": []},
         "house gate": {"place": "at the front of the house", "condition": []},
-        "mug of tea": {"place": "on Michelle's workstation", "condition": []},
+        "mug of tea": {"place": sw("on $friend.first's workstation"), "condition": []},
         "reading glasses": {"place": "folded on her manuscript pages", "condition": []},
         "manuscript pages": {"place": "marked in red pen", "condition": []},
         "wall calendar": {"place": "a paper calendar hanging on the wall by the refrigerator", "condition": []},
         "lake photograph": {
-            "place": "held to the refrigerator by a pear-shaped magnet, showing Kristin and Michelle at a lake",
+            "place": sw(
+                "held to the refrigerator by a pear-shaped magnet, showing $player.first and $friend.first at a lake"
+            ),
             "condition": [],
         },
         "splinters around the back door frame": {"place": "around the back door frame", "condition": []},
         "back door deadbolt": {"place": "on the back door", "condition": ["locked"]},
-        "truck radio": {"place": "Kristin's truck", "condition": []},
+        "truck radio": {"place": sw("$player.first's truck"), "condition": []},
     }
     assert issues == []
 
@@ -2395,8 +2436,8 @@ def test_package_seed_tracks_protagonist_at_each_scene_location():
     things_1a, _ = package_seed(PACKAGE, state, "1A")
     things_1b, _ = package_seed(PACKAGE, state, "1B")
 
-    assert things_1a["Kristin"] == {"place": "Michelle's kitchen", "condition": []}
-    assert things_1b["Kristin"] == {"place": "Los Angeles park", "condition": []}
+    assert things_1a[sw("$player.first")] == {"place": sw("$friend.first's kitchen"), "condition": []}
+    assert things_1b[sw("$player.first")] == {"place": "Los Angeles park", "condition": []}
 
 
 def test_two_scene_variation_package_seed_includes_laptop_and_chair_state():
@@ -2407,9 +2448,9 @@ def test_two_scene_variation_package_seed_includes_laptop_and_chair_state():
 
     things, issues = package_seed(package, state, "1A")
 
-    assert things["Kristin's laptop"]["condition"] == ["closed"]
+    assert things[sw("$player.first's laptop")]["condition"] == ["closed"]
     assert things["wooden chair"] == {
-        "place": "at Michelle's workstation",
+        "place": sw("at $friend.first's workstation"),
         "condition": ["overturned"],
     }
     assert issues == []
@@ -2430,13 +2471,13 @@ def test_prompt_preview_places_the_protagonist():
     variation = load_variation(WORLD_TWO_SCENE)
     prompt = core.prompt_for(variation, "1A", "Look around the kitchen.")
 
-    assert "- Kristin. Place: Michelle's kitchen." in prompt["user"]
+    assert sw("- $player.first. Place: $friend.first's kitchen.") in prompt["user"]
 
 
 def test_sitting_in_the_chair_rights_it():
     provider = _seeded_provider()
     facts, issues = provider.apply_item_facts(
-        {"Kristin": {"place": "wooden chair"}}, player_input="Sit in the wooden chair."
+        {sw("$player.first"): {"place": "wooden chair"}}, player_input="Sit in the wooden chair."
     )
     assert not issues
     world = world_for(PACKAGE, provider.state.facts)
@@ -2456,7 +2497,7 @@ def test_workstation_brings_its_chair_into_things():
 def test_kristin_at_the_workstation_is_not_seated():
     provider = _seeded_provider()
     facts, issues = provider.apply_item_facts(
-        {"Kristin": {"place": "workstation"}}, player_input="Go to the workstation."
+        {sw("$player.first"): {"place": "workstation"}}, player_input="Go to the workstation."
     )
     assert not issues
     assert world_for(PACKAGE, provider.state.facts).parent("player") == "kitchen"
@@ -2496,15 +2537,17 @@ def test_package_seed_moves_3c_archive_to_kristin():
     state = RuntimeState(package=PACKAGE, current_scene_id="3C", phase="resolution")
     state._assert_scene_entry_fact("3C")
     things, _ = package_seed(PACKAGE, state, "3C")
-    assert things["Portable data case"] == {"place": "Rebecca", "condition": []}
+    assert things[sw("Portable $evidence_backup.noun")] == {"place": sw("$executive.first"), "condition": []}
     state.facts.assert_fact(core.Fact(predicate="evidence_backup_secured", subject="story", value="true"))
     things, _ = package_seed(PACKAGE, state, "3C")
-    assert things["Portable data case"] == {"place": "Kristin", "condition": []}
+    assert things[sw("Portable $evidence_backup.noun")] == {"place": sw("$player.first"), "condition": []}
 
 
 def test_package_seed_honors_true_guarded_placement():
     scene = next(item for item in PACKAGE.scenes if item.metadata.scene_id == "3C")
-    guarded = ItemPlacement(placement="with Rebecca in her hands", while_fact_true="evidence_backup_secured")
+    guarded = ItemPlacement(
+        placement=sw("with $executive.first in her hands"), while_fact_true="evidence_backup_secured"
+    )
     metadata = scene.metadata.model_copy(update={"item_placements": {"evidence_backup": guarded}})
     package = PACKAGE.model_copy(
         update={
@@ -2517,10 +2560,13 @@ def test_package_seed_honors_true_guarded_placement():
     state._assert_scene_entry_fact("3C")
 
     things, _ = package_seed(package, state, "3C")
-    assert "Portable data case" not in things
+    assert sw("Portable $evidence_backup.noun") not in things
     state.facts.assert_fact(core.Fact(predicate="evidence_backup_secured", subject="story", value="true"))
     things, _ = package_seed(package, state, "3C")
-    assert things["Portable data case"] == {"place": "with Rebecca in her hands", "condition": []}
+    assert things[sw("Portable $evidence_backup.noun")] == {
+        "place": sw("with $executive.first in her hands"),
+        "condition": [],
+    }
 
 
 @pytest.mark.parametrize("change", [{"fixed_turns": 1}, {"scene": "9Z", "fixed_turns": 1, "script": "x"}])
@@ -2541,7 +2587,7 @@ def test_package_seed_clashing_hand_seed_is_rejected(tmp_path):
     source["item_facts"] = {
         "mode": "single_call",
         "seed_from_package": True,
-        "seed": {"Michelle's phone": {"place": "x", "condition": []}},
+        "seed": {sw("$friend.first's phone"): {"place": "x", "condition": []}},
     }
     path = tmp_path / "clash.json"
     path.write_text(json.dumps(source))
@@ -2552,7 +2598,7 @@ def test_package_seed_clashing_hand_seed_is_rejected(tmp_path):
             worker_url="",
             token="",
             state=state,
-            item_facts={"Michelle's phone": {"place": "x", "condition": []}},
+            item_facts={sw("$friend.first's phone"): {"place": "x", "condition": []}},
             mode="single_call",
             seed_from_package=True,
         )
@@ -2684,13 +2730,13 @@ def test_valid_untracked_name_is_resolved_same_turn(monkeypatch):
 
 def test_owner_resolves_untracked_name_without_match_call(monkeypatch):
     provider = _provider()
-    _apply(provider, "Kristin's laptop", place="workstation", condition=[])
+    _apply(provider, sw("$player.first's laptop"), place="workstation", condition=[])
     monkeypatch.setattr(CloudflareTurnProvider, "_request", lambda *_args: pytest.fail("unexpected match"))
 
-    provider.apply_item_facts({"laptop": {"owner": "Kristin", "place": "workstation"}})
+    provider.apply_item_facts({"laptop": {"owner": sw("$player.first"), "place": "workstation"}})
 
     result = provider.last_item_facts_match()
-    assert provider.item_facts["Kristin's laptop"]["place"] == "workstation"
+    assert provider.item_facts[sw("$player.first's laptop")]["place"] == "workstation"
     assert provider.item_facts_match_calls == 0
     assert result["match_call"] is False
     assert result["match_raw"] is None
@@ -2701,7 +2747,7 @@ def test_owner_resolves_untracked_name_without_match_call(monkeypatch):
 
 def test_bare_name_still_reaches_match_call(monkeypatch):
     provider = _provider()
-    _apply(provider, "Kristin's laptop", place="workstation", condition=[])
+    _apply(provider, sw("$player.first's laptop"), place="workstation", condition=[])
     payloads = []
     monkeypatch.setattr(
         CloudflareTurnProvider,
@@ -2755,14 +2801,14 @@ def test_resolve_refer_exact_or_short_name(name, tracked, expected):
 
 
 def test_resolve_refer_laptop_short_names():
-    tracked = ["Kristin's laptop"]
-    assert _resolve_refer("laptop", tracked) == "Kristin's laptop"
-    assert _resolve_refer("my laptop", tracked) == "Kristin's laptop"
+    tracked = [sw("$player.first's laptop")]
+    assert _resolve_refer("laptop", tracked) == sw("$player.first's laptop")
+    assert _resolve_refer("my laptop", tracked) == sw("$player.first's laptop")
 
 
 def test_resolve_refer_ambiguous_or_unmatched_names():
-    assert _resolve_refer("Michelle", ["Michelle's phone"]) is None
-    assert _resolve_refer("phone", ["Kristin's phone", "Michelle's phone"]) is None
+    assert _resolve_refer(sw("$friend.first"), [sw("$friend.first's phone")]) is None
+    assert _resolve_refer("phone", [sw("$player.first's phone"), sw("$friend.first's phone")]) is None
     assert _resolve_refer("truck", ["wooden chair"]) is None
     assert _resolve_refer("man", ["workman"]) is None
 
@@ -2788,14 +2834,14 @@ def test_bare_name_shortcut_keeps_a_tracked_thing_in_the_scene_area():
     world = provider._world()
 
     assert world.resolve("laptop") is None
-    assert _resolve_refer("laptop", provider.item_facts) == "Kristin's laptop"
-    assert provider._name_in_scene_scope(world, "Kristin's laptop")
+    assert _resolve_refer("laptop", provider.item_facts) == sw("$player.first's laptop")
+    assert provider._name_in_scene_scope(world, sw("$player.first's laptop"))
     assert provider._resolve_name(world, "laptop") == "player_laptop"
 
 
 def test_prepare_turn_resolves_short_names(monkeypatch):
     provider = _provider()
-    _apply(provider, "Kristin's laptop", place="in the truck", condition=[])
+    _apply(provider, sw("$player.first's laptop"), place="in the truck", condition=[])
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request",
@@ -2804,8 +2850,8 @@ def test_prepare_turn_resolves_short_names(monkeypatch):
 
     result = provider.prepare_turn("Open my laptop.")
 
-    assert "Kristin's laptop" in provider._selected_names
-    assert result["engine_resolutions"] == {"laptop": "Kristin's laptop"}
+    assert sw("$player.first's laptop") in provider._selected_names
+    assert result["engine_resolutions"] == {"laptop": sw("$player.first's laptop")}
 
 
 def test_prepare_turn_match_payload_has_prompt_sections_and_no_facts(monkeypatch):
@@ -2822,7 +2868,7 @@ def test_prepare_turn_match_payload_has_prompt_sections_and_no_facts(monkeypatch
     assert provider.item_facts_match_calls == 2
     assert payloads[0]["system"] == _MATCH_SYSTEM
     assert all(marker in payloads[0]["user"] for marker in ("COMMAND:", "PLAYER CHARACTER:", "THINGS:", "NEW NAMES:"))
-    assert "PLAYER CHARACTER:\n- Kristin" in payloads[0]["user"]
+    assert sw("PLAYER CHARACTER:\n- $player.first") in payloads[0]["user"]
     assert "- the lantern. Place:" in payloads[0]["user"]
     assert "- the gate. Place:" in payloads[0]["user"]
     assert "- the notebook. Place: on the desk." in payloads[0]["user"]
@@ -2857,7 +2903,7 @@ def test_same_as_learns_item_and_place_names_but_not_area_names(monkeypatch):
         "_request",
         lambda *_args: {
             "refers": [],
-            "same_as": {"the stranger": "Kristin", "the corner": area_name},
+            "same_as": {"the stranger": sw("$player.first"), "the corner": area_name},
         },
     )
     _offer_match_target(provider, area_name)
@@ -2868,7 +2914,7 @@ def test_same_as_learns_item_and_place_names_but_not_area_names(monkeypatch):
         player_input="Move the stranger to the corner.",
     )
 
-    assert world.resolve("stranger") != world.resolve("Kristin")
+    assert world.resolve("stranger") != world.resolve(sw("$player.first"))
     assert provider.last_item_facts_match()["resolutions"]["the stranger"] == "new"
     assert world.resolve("corner") is None
     assert provider.last_item_facts_match()["place_resolutions"] == {"the corner": area_name}
@@ -2981,15 +3027,18 @@ def test_group_talk_empty_group_says_nothing(monkeypatch):
 def test_prepare_turn_adds_referred_people_and_places_only_to_narration_things():
     provider = _scene_provider("3B")
 
-    provider.prepare_turn("Lead Michelle into the executive office.")
+    provider.prepare_turn(sw("Lead $friend.first into the executive office."))
 
     assert provider._things_block(narration=True).splitlines() == [
         "THINGS:",
-        "- Kristin. Place: security corridors. With Kristin: Michelle, the man watching Kristin.",
-        "- Michelle. Place: security corridors.",
+        sw(
+            "- $player.first. Place: security corridors. With $player.first: $friend.first, the man "
+            "watching $player.first."
+        ),
+        sw("- $friend.first. Place: security corridors."),
         "- executive office. This is a place.",
     ]
-    assert "Michelle" not in provider._things_block()
+    assert sw("$friend.first") not in provider._things_block()
     assert "executive office" not in provider._things_block()
 
 
@@ -2998,8 +3047,10 @@ def test_with_line_drops_a_companion_in_another_place():
     provider.state.facts.assert_fact(Fact(predicate="relay_open", subject="story", value="true"))
     assert apply_world_effects(PACKAGE, provider.state.facts) == ()
 
-    line = next(line for line in provider._things_block(narration=True).splitlines() if line.startswith("- Kristin."))
-    assert line == "- Kristin. Place: security corridors. With Kristin: Michelle."
+    line = next(
+        line for line in provider._things_block(narration=True).splitlines() if line.startswith(sw("- $player.first."))
+    )
+    assert line == sw("- $player.first. Place: security corridors. With $player.first: $friend.first.")
 
 
 def test_with_line_is_absent_when_no_companion_is_present():
@@ -3008,14 +3059,16 @@ def test_with_line_is_absent_when_no_companion_is_present():
     assert apply_world_effects(PACKAGE, provider.state.facts) == ()
     assert provider._world().move("friend", "broadcast_relay").ok
 
-    line = next(line for line in provider._things_block(narration=True).splitlines() if line.startswith("- Kristin."))
-    assert line == "- Kristin. Place: security corridors."
+    line = next(
+        line for line in provider._things_block(narration=True).splitlines() if line.startswith(sw("- $player.first."))
+    )
+    assert line == sw("- $player.first. Place: security corridors.")
 
 
 def test_prepare_turn_does_not_refer_to_a_distant_person():
     provider = _scene_provider("2B")
 
-    provider.prepare_turn("Search the archive terminals for Michelle's record.")
+    provider.prepare_turn(sw("Search the archive terminals for $friend.first's record."))
 
     assert provider._referred_lines == []
 
@@ -3023,30 +3076,30 @@ def test_prepare_turn_does_not_refer_to_a_distant_person():
 def test_prepare_turn_refers_to_nested_place_but_not_current_place():
     provider = _scene_provider("3A")
 
-    provider.prepare_turn("Follow Michelle into the medical level.")
+    provider.prepare_turn(sw("Follow $friend.first into the medical level."))
     assert provider._referred_lines == [
-        "- Michelle. Place: beside the captives.",
+        sw("- $friend.first. Place: beside the captives."),
         "- medical level. This is a place.",
     ]
 
-    provider.prepare_turn("Lead Michelle into the detention level.")
-    assert provider._referred_lines == ["- Michelle. Place: beside the captives."]
+    provider.prepare_turn(sw("Lead $friend.first into the detention level."))
+    assert provider._referred_lines == [sw("- $friend.first. Place: beside the captives.")]
     assert "- detention level. This is a place." not in provider._things_block(narration=True)
 
 
 def test_prepare_turn_records_referred_lines_on_match_call(monkeypatch):
-    provider = _scene_provider("3B", item_facts={"mystery": {"place": "Kristin", "condition": []}})
+    provider = _scene_provider("3B", item_facts={"mystery": {"place": sw("$player.first"), "condition": []}})
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request",
         lambda *_args: {"refers": [], "same_as": {}},
     )
 
-    result = provider.prepare_turn("Lead Michelle into the executive office.")
+    result = provider.prepare_turn(sw("Lead $friend.first into the executive office."))
 
     assert result["match_call"]
     assert provider._referred_lines == [
-        "- Michelle. Place: security corridors.",
+        sw("- $friend.first. Place: security corridors."),
         "- executive office. This is a place.",
     ]
 
@@ -3054,7 +3107,7 @@ def test_prepare_turn_records_referred_lines_on_match_call(monkeypatch):
 def test_prepare_turn_replaces_referred_lines_on_next_turn():
     provider = _scene_provider("3B")
 
-    provider.prepare_turn("Lead Michelle into the executive office.")
+    provider.prepare_turn(sw("Lead $friend.first into the executive office."))
     provider.prepare_turn("Trigger false water-pressure alarms in the empty service corridors.")
 
     assert provider._referred_lines == []
@@ -3065,7 +3118,7 @@ def test_prepare_turn_orders_possessive_place_without_error():
 
     provider.prepare_turn("Drive home.")
 
-    assert "- Michelle's house. This is a place." in provider._referred_lines
+    assert sw("- $friend.first's house. This is a place.") in provider._referred_lines
 
 
 def test_entity_label_uses_first_declared_alias():
@@ -3073,7 +3126,9 @@ def test_entity_label_uses_first_declared_alias():
 
     npc = next(npc for npc in PACKAGE.world.npcs if npc.id == "friend")
     assert provider._entity_label(provider._world(), npc.id) == npc.aliases[0]
-    assert "With Kristin: Michelle, the man watching Kristin." in provider._things_block(narration=True)
+    assert sw("With $player.first: $friend.first, the man watching $player.first.") in provider._things_block(
+        narration=True
+    )
 
 
 @pytest.mark.nightly
@@ -3086,12 +3141,12 @@ def test_new_place_kind_person_creates_carrier_for_card(monkeypatch):
     kristin_place = world.parent(provider.state.package.world.protagonist_id)
 
     provider.apply_item_facts(
-        {"Michelle's memory card": {"place": "courier"}},
-        player_input="Give the courier Michelle's memory card.",
+        {sw("$friend.first's $key_evidence.noun"): {"place": "courier"}},
+        player_input=sw("Give the courier $friend.first's $key_evidence.noun."),
     )
     world = provider._world()
     courier = world.resolve("courier")
-    card = world.resolve("Michelle's memory card")
+    card = world.resolve(sw("$friend.first's $key_evidence.noun"))
     assert courier is not None and world.is_a(courier, "character")
     assert world.parent(courier) == kristin_place
     assert card is not None and world.parent(card) == courier
@@ -3131,12 +3186,12 @@ def test_new_place_echo_group_creates_group_and_places_mover(monkeypatch):
         },
     )
     provider.apply_item_facts(
-        {"Michelle's memory card": {"place": "prisoners"}},
-        player_input="Show the prisoners Michelle's memory card.",
+        {sw("$friend.first's $key_evidence.noun"): {"place": "prisoners"}},
+        player_input=sw("Show the prisoners $friend.first's $key_evidence.noun."),
     )
     world = provider._world()
     prisoners = world.resolve("prisoners")
-    card = world.resolve("Michelle's memory card")
+    card = world.resolve(sw("$friend.first's $key_evidence.noun"))
     assert prisoners is not None and world.kind(prisoners) == "group"
     assert card is not None and world.parent(card) == world.parent(prisoners)
     assert provider.last_item_facts_unplaced() == []
@@ -3154,7 +3209,7 @@ def test_new_place_echo_place_creates_area_and_places_mover(monkeypatch):
     )
     old_area = provider._world().area(provider.state.package.world.protagonist_id)
     provider.apply_item_facts(
-        {"Kristin": {"place": "checkpoint"}},
+        {sw("$player.first"): {"place": "checkpoint"}},
         player_input="Walk to the checkpoint.",
     )
     world = provider._world()
@@ -3173,23 +3228,23 @@ def test_new_name_mapped_to_player_character_stays_new(monkeypatch):
         "_request",
         lambda *_args: {
             "refers": [],
-            "same_as": {"stranger in the park": "Kristin", "service path": "new"},
+            "same_as": {"stranger in the park": sw("$player.first"), "service path": "new"},
         },
     )
 
     _facts, issues = provider.apply_item_facts(
         {
-            "Michelle's phone": {"place": "stranger in the park"},
+            sw("$friend.first's phone"): {"place": "stranger in the park"},
             "stranger in the park": {"place": "service path"},
         },
-        player_input="Inspect Michelle's phone and the stranger in the park.",
+        player_input=sw("Inspect $friend.first's phone and the stranger in the park."),
     )
 
     world = provider._world()
     stranger_id = world.resolve("stranger in the park")
     assert stranger_id is not None
-    assert stranger_id != world.resolve("Kristin")
-    assert world.parent(world.resolve("Michelle's phone")) == stranger_id
+    assert stranger_id != world.resolve(sw("$player.first"))
+    assert world.parent(world.resolve(sw("$friend.first's phone"))) == stranger_id
     assert provider.last_item_facts_match()["resolutions"]["stranger in the park"] == "new"
     assert "item_facts match mapped 'stranger in the park' to the player character; kept as new" in issues
 
@@ -3199,15 +3254,17 @@ def test_new_name_mapped_to_other_character_still_resolves_player_character_guar
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request",
-        lambda *_args: {"refers": [], "same_as": {"the stranger": "Michelle"}},
+        lambda *_args: {"refers": [], "same_as": {"the stranger": sw("$friend.first")}},
     )
-    _offer_match_target(provider, "Michelle")
+    _offer_match_target(provider, sw("$friend.first"))
 
     provider.apply_item_facts({"the stranger": {"place": "kitchen"}}, player_input="Search for the stranger.")
 
     world = provider._world()
-    assert world.resolve("the stranger") == world.resolve("Michelle")
-    assert provider.last_item_facts_match()["resolutions"] == {"the stranger": world.name(world.resolve("Michelle"))}
+    assert world.resolve("the stranger") == world.resolve(sw("$friend.first"))
+    assert provider.last_item_facts_match()["resolutions"] == {
+        "the stranger": world.name(world.resolve(sw("$friend.first")))
+    }
 
 
 def test_character_inside_character_place_is_not_moved(monkeypatch):
@@ -3215,15 +3272,15 @@ def test_character_inside_character_place_is_not_moved(monkeypatch):
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request",
-        lambda *_args: {"refers": [], "same_as": {"service path": "Kristin"}},
+        lambda *_args: {"refers": [], "same_as": {"service path": sw("$player.first")}},
     )
 
     _facts, issues = provider.apply_item_facts(
-        {"Kristin": {"place": "service path"}}, player_input="Go to the service path."
+        {sw("$player.first"): {"place": "service path"}}, player_input="Go to the service path."
     )
 
     assert provider.last_item_facts_unplaced() == []
-    assert "item_facts match mapped place 'service path' to a character; Kristin not moved" in issues
+    assert sw("item_facts match mapped place 'service path' to a character; $player.first not moved") in issues
 
 
 def test_thing_at_place_mapped_to_character_is_allowed_character_inside(monkeypatch):
@@ -3231,16 +3288,16 @@ def test_thing_at_place_mapped_to_character_is_allowed_character_inside(monkeypa
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request",
-        lambda *_args: {"refers": [], "same_as": {"Kristin's pocket": "Kristin"}},
+        lambda *_args: {"refers": [], "same_as": {sw("$player.first's pocket"): sw("$player.first")}},
     )
 
     provider.apply_item_facts(
-        {"the lantern": {"place": "Kristin's pocket"}},
-        player_input="Put the lantern in Kristin's pocket.",
+        {"the lantern": {"place": sw("$player.first's pocket")}},
+        player_input=sw("Put the lantern in $player.first's pocket."),
     )
 
     world = provider._world()
-    assert world.parent(world.resolve("the lantern")) == world.resolve("Kristin")
+    assert world.parent(world.resolve("the lantern")) == world.resolve(sw("$player.first"))
     assert provider.last_item_facts_unplaced() == []
 
 
@@ -3293,7 +3350,7 @@ def test_command_reference_adds_non_always_name_and_omits_unreferred_name(monkey
     monkeypatch.setattr(CloudflareTurnProvider, "_request", lambda *_args: {"refers": ["the gate"], "same_as": {}})
     result = provider.prepare_turn("Open the gate.")
     assert result["match_call"] is True
-    assert set(provider._selected_names) == {"Kristin", "the gate"}
+    assert set(provider._selected_names) == {sw("$player.first"), "the gate"}
     assert "the box" not in provider._selected_names
     assert "the gate" in provider._things_block()
     assert "the box" not in provider._things_block()
@@ -3301,16 +3358,16 @@ def test_command_reference_adds_non_always_name_and_omits_unreferred_name(monkey
 
 def test_dependency_names_only_cover_reachable_dependencies():
     provider = _provider()
-    _apply(provider, "Michelle's memory card", place="under the drawer", condition=[])
-    _apply(provider, "Kristin's notebook", place="in Kristin's jacket pocket", condition=[])
-    _apply(provider, "toolbox", place="in Kristin's truck", condition=[])
+    _apply(provider, sw("$friend.first's $key_evidence.noun"), place="under the drawer", condition=[])
+    _apply(provider, sw("$player.first's notebook"), place=sw("in $player.first's jacket pocket"), condition=[])
+    _apply(provider, "toolbox", place=sw("in $player.first's truck"), condition=[])
     _apply(provider, "changed thing", place="in the yard", condition=[])
     _apply(provider, "unrelated thing", place="in a shed", condition=[])
     provider._changed_last_turn = {"changed thing"}
     names = provider.dependency_names()
     assert "drawer" not in names
-    assert "Michelle's memory card" not in names
-    assert "Kristin's notebook" not in names
+    assert sw("$friend.first's $key_evidence.noun") not in names
+    assert sw("$player.first's notebook") not in names
     assert "toolbox" not in names
     assert "changed thing" not in names
     assert "unrelated thing" not in names
@@ -3318,8 +3375,8 @@ def test_dependency_names_only_cover_reachable_dependencies():
 
 def test_match_carried_name_is_ignored(monkeypatch):
     provider = _provider()
-    _apply(provider, "the notebook", place="in Kristin's jacket pocket", condition=[])
-    _apply(provider, "the toolbox", place="in Kristin's truck", condition=[])
+    _apply(provider, "the notebook", place=sw("in $player.first's jacket pocket"), condition=[])
+    _apply(provider, "the toolbox", place=sw("in $player.first's truck"), condition=[])
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request",
@@ -3329,7 +3386,7 @@ def test_match_carried_name_is_ignored(monkeypatch):
     result = provider.prepare_turn("Search the desk.")
 
     assert result["match_call"] is True
-    assert provider._selected_names == ["Kristin"]
+    assert provider._selected_names == [sw("$player.first")]
     assert "the notebook" not in provider._things_block()
     assert "the toolbox" not in provider._things_block()
 
@@ -3344,14 +3401,14 @@ def test_apply_skips_match_when_all_reply_names_are_tracked(monkeypatch):
 @pytest.mark.parametrize(
     ("kind", "expected_question"),
     [
-        ("thing_character", 'Are "guard" and "Brandon Corfman" the same person?'),
+        ("thing_character", sw('Are "guard" and "$theorist.full" the same person?')),
         ("thing_other", 'Are "Artifact" and "back door" the same thing?'),
         (
             "place_area",
-            'Kristin Schweitzer is in "Michelle\'s kitchen". Is the place called "checkpoint" really '
-            '"Brandon\'s hideout", rather than a spot in "Michelle\'s kitchen"?',
+            sw('$player.full is in "$friend.first\'s kitchen". Is the place called "checkpoint" really ')
+            + sw('"$theorist.first\'s hideout", rather than a spot in "$friend.first\'s kitchen"?'),
         ),
-        ("place_character", 'Is the place called "checkpoint" on "Brandon Corfman"?'),
+        ("place_character", sw('Is the place called "checkpoint" on "$theorist.full"?')),
         ("place_other", 'Is the place called "in front of metal door" at "back door"?'),
     ],
 )
@@ -3361,10 +3418,10 @@ def test_mapping_check_templates_and_facts(monkeypatch, kind, expected_question)
     protagonist_id = provider.state.package.world.protagonist_id
     protagonist = world.name(protagonist_id)
     target_id = {
-        "thing_character": world.resolve("Brandon Corfman"),
+        "thing_character": world.resolve(sw("$theorist.full")),
         "thing_other": world.resolve("back door"),
-        "place_area": world.resolve("Brandon's hideout"),
-        "place_character": world.resolve("Brandon Corfman"),
+        "place_area": world.resolve(sw("$theorist.first's hideout")),
+        "place_character": world.resolve(sw("$theorist.full")),
         "place_other": world.resolve("back door"),
     }[kind]
     target = world.name(target_id)
@@ -3442,9 +3499,9 @@ def test_mapping_check_unrelated_area_false_lands_in_player_area(monkeypatch):
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request",
-        lambda *_args: {"refers": [], "same_as": {"checkpoint": "Brandon's hideout"}},
+        lambda *_args: {"refers": [], "same_as": {"checkpoint": sw("$theorist.first's hideout")}},
     )
-    _offer_match_target(provider, "Brandon's hideout")
+    _offer_match_target(provider, sw("$theorist.first's hideout"))
 
     provider.apply_item_facts({"the lantern": {"place": "checkpoint"}}, confirm=confirm)
 
@@ -3453,10 +3510,14 @@ def test_mapping_check_unrelated_area_false_lands_in_player_area(monkeypatch):
     assert result["mapping_checks"][0]["contrastive"] is True
     player_place = world.name(player_area)
     assert calls[0][2] == (
-        f'Kristin Schweitzer is in "{player_place}". Is the place called "checkpoint" really '
-        f'"Brandon\'s hideout", rather than a spot in "{player_place}"?'
+        sw(
+            f'$player.full is in "{player_place}". Is the place called "checkpoint" really '
+            f'"$theorist.first\'s hideout", rather than a spot in "{player_place}"?'
+        )
     )
-    assert calls[0][3] == (f'the place called "checkpoint" is "Brandon\'s hideout", not a spot in "{player_place}"')
+    assert calls[0][3] == sw(
+        f'the place called "checkpoint" is "$theorist.first\'s hideout", not a spot in "{player_place}"'
+    )
     assert world.parent(world.resolve("the lantern")) == player_area
     assert provider.last_item_facts_unplaced() == []
 
@@ -3464,13 +3525,13 @@ def test_mapping_check_unrelated_area_false_lands_in_player_area(monkeypatch):
 def test_mapping_check_unrelated_area_true_lands_in_target_area(monkeypatch):
     provider = _provider()
     world = provider._world()
-    target_id = world.resolve("Brandon's hideout")
+    target_id = world.resolve(sw("$theorist.first's hideout"))
     monkeypatch.setattr(
         CloudflareTurnProvider,
         "_request",
-        lambda *_args: {"refers": [], "same_as": {"checkpoint": "Brandon's hideout"}},
+        lambda *_args: {"refers": [], "same_as": {"checkpoint": sw("$theorist.first's hideout")}},
     )
-    _offer_match_target(provider, "Brandon's hideout")
+    _offer_match_target(provider, sw("$theorist.first's hideout"))
 
     provider.apply_item_facts({"the lantern": {"place": "checkpoint"}}, confirm=lambda *_args: True)
 
@@ -3583,10 +3644,10 @@ def test_also_called_record_carries_learned_name() -> None:
     learned = {"phone": ["the handset", "the stranger's phone"]}
     turn = {
         "turn_number": 1,
-        "narration": "Kristin picks up the phone.",
+        "narration": sw("$player.first picks up the phone."),
         "player_input": "Pick up the phone.",
-        "item_facts_before": {"phone": {"place": "Brandon", "condition": []}},
-        "item_facts_after": {"phone": {"place": "Kristin", "condition": []}},
+        "item_facts_before": {"phone": {"place": sw("$theorist.first"), "condition": []}},
+        "item_facts_after": {"phone": {"place": sw("$player.first"), "condition": []}},
         "item_facts_names": learned,
     }
 
@@ -3601,11 +3662,11 @@ def test_scene_exit_reply_does_not_override_next_scene_placements(monkeypatch):
         if payload["system"] == _MATCH_SYSTEM:
             return {"refers": [], "same_as": {}}
         return {
-            "segments": [{"kind": "narration", "text": "Kristin looks around the room."}],
+            "segments": [{"kind": "narration", "text": sw("$player.first looks around the room.")}],
             "selected_knowledge_ids": [],
             "item_facts": {
-                "Michelle's phone": {"place": "Kristin"},
-                "Kristin": {"place": "beside the sink"},
+                sw("$friend.first's phone"): {"place": sw("$player.first")},
+                sw("$player.first"): {"place": "beside the sink"},
             },
         }
 
@@ -3617,12 +3678,12 @@ def test_scene_exit_reply_does_not_override_next_scene_placements(monkeypatch):
     result = core.run_scene(variation, "1A", core.scripts_for(variation, "1A")[0])
 
     first_1b_turn = result["turns"][13]
-    assert first_1b_turn["item_facts_before"]["Kristin"] == {
+    assert first_1b_turn["item_facts_before"][sw("$player.first")] == {
         "place": "Los Angeles park",
         "condition": [],
     }
-    assert first_1b_turn["item_facts_raw"]["Michelle's phone"]["place"] == "Kristin"
-    assert result["item_facts_final"]["Michelle's phone"]["place"] == "Kristin"
+    assert first_1b_turn["item_facts_raw"][sw("$friend.first's phone")]["place"] == sw("$player.first")
+    assert result["item_facts_final"][sw("$friend.first's phone")]["place"] == sw("$player.first")
 
 
 @pytest.mark.nightly
@@ -3632,7 +3693,7 @@ def test_invalid_proposal_after_recovery_is_a_rejected_turn(monkeypatch, provide
     def request(_provider, payload):
         calls.append(payload)
         response = {
-            "segments": [{"kind": "narration", "text": "Kristin looks around the room."}],
+            "segments": [{"kind": "narration", "text": sw("$player.first looks around the room.")}],
             "selected_knowledge_ids": [],
             "item_facts": {},
         }
@@ -3659,7 +3720,7 @@ def test_other_narration_provider_error_still_fails_fixed_turn_run(monkeypatch):
         if payload["system"] != _MATCH_SYSTEM:
             raise NarrationProviderError("service unavailable", 503, "UNAVAILABLE")
         return {
-            "segments": [{"kind": "narration", "text": "Kristin looks around the room."}],
+            "segments": [{"kind": "narration", "text": sw("$player.first looks around the room.")}],
             "selected_knowledge_ids": [],
             "item_facts": {},
         }
@@ -3760,5 +3821,5 @@ def test_mapping_state_includes_owned_entity_owner_only():
     _, owned = provider._mapping_state(world, "executive_office")
     _, unowned = provider._mapping_state(world, "regional_facility")
 
-    assert owned["owner"] == "Rebecca Jenkins"
+    assert owned["owner"] == sw("$executive.full")
     assert "owner" not in unowned

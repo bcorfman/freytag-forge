@@ -7,7 +7,7 @@
       {
         "name": "phone",
         "inputs": [
-          "Examine Michelle's phone."
+          "Examine $friend.first's phone."
         ]
       }
     ]

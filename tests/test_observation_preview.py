@@ -36,6 +36,7 @@ from storygame.story_package.models import (
     StoryPackage,
     WorldSource,
 )
+from tests.story_words import sw
 from tests.test_observation_mode import _state_at
 
 
@@ -118,7 +119,7 @@ def test_preview_is_off_by_default_and_does_not_touch_provider():
 def test_preview_restores_every_provider_field_after_accept_and_reject():
     for score in (1.0, 0.0):
         state, provider = _provider()
-        _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
+        _set_raw(provider, {sw("$player.first's laptop"): {"place": "driver's seat"}})
         before_facts = state.facts.clone()
         before = _provider_snapshot(provider)
         capture, _calls = _capture(provider, None, score)
@@ -135,7 +136,7 @@ def test_preview_restores_every_provider_field_after_accept_and_reject():
 
 def test_preview_restores_every_provider_field_when_item_facts_raises(monkeypatch: pytest.MonkeyPatch):
     state, provider = _provider()
-    _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
+    _set_raw(provider, {sw("$player.first's laptop"): {"place": "driver's seat"}})
     before_facts = state.facts.clone()
     before = _provider_snapshot(provider)
     capture, _calls = _capture(provider, None, 1.0)
@@ -154,13 +155,13 @@ def test_preview_restores_every_provider_field_when_item_facts_raises(monkeypatc
 
 def test_preview_applies_facts_to_candidate_only():
     state, provider = _provider()
-    _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
+    _set_raw(provider, {sw("$player.first's laptop"): {"place": "driver's seat"}})
     candidate = copy.deepcopy(state)
     capture, _calls = _capture(provider, None, 1.0)
 
     result = capture.preview_commit("Inspect the truck.", "The laptop is visible.", candidate, entered_scene=False)
 
-    assert "Kristin's laptop" in result.changed
+    assert sw("$player.first's laptop") in result.changed
     assert result.facts_after
     assert state.facts == _state_at("outside_house", already_aboard=True).facts
     assert world_for(candidate.package, candidate.facts).parent("player_laptop") == "truck_driver_seat"
@@ -172,7 +173,7 @@ def test_preview_applies_facts_to_candidate_only():
 )
 def test_preview_verdict_is_fail_closed_and_generic(score, expected_accepted, expected_outcome):
     state, provider = _provider()
-    _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
+    _set_raw(provider, {sw("$player.first's laptop"): {"place": "driver's seat"}})
     calls = []
     capture = WorldCapture(provider, _ask(score, calls))
     capture.enforcing_verifier = ObservationVerifier(capture.ask)
@@ -188,7 +189,7 @@ def test_preview_verdict_is_fail_closed_and_generic(score, expected_accepted, ex
 
 def test_unrelated_move_rejects_but_focus_move_is_allowed():
     state, provider = _provider()
-    _set_raw(provider, {"Michelle's phone": {"place": "Michelle's house"}})
+    _set_raw(provider, {sw("$friend.first's phone"): {"place": sw("$friend.first's house")}})
     capture, _calls = _capture(provider, None, 1.0)
 
     result = capture.preview_commit(
@@ -197,10 +198,10 @@ def test_unrelated_move_rejects_but_focus_move_is_allowed():
 
     assert result.accepted is False
     assert result.outcome == "unrelated_move"
-    assert result.moved_unrelated == ("Michelle's phone",)
+    assert result.moved_unrelated == (sw("$friend.first's phone"),)
 
     provider.observation_request = ObservationRequest("Inspect the laptop.", "look", "player_laptop")
-    _set_raw(provider, {"Kristin's laptop": {"place": "kitchen"}, "Kristin": {"place": "kitchen"}})
+    _set_raw(provider, {sw("$player.first's laptop"): {"place": "kitchen"}, sw("$player.first"): {"place": "kitchen"}})
     result = capture.preview_commit(
         "Inspect the truck.", "The truck is quiet.", copy.deepcopy(state), entered_scene=False
     )
@@ -209,7 +210,7 @@ def test_unrelated_move_rejects_but_focus_move_is_allowed():
 
 def test_preview_baseline_includes_proposal_move_before_item_facts():
     state, provider = _provider()
-    _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
+    _set_raw(provider, {sw("$player.first's laptop"): {"place": "driver's seat"}})
     candidate = copy.deepcopy(state)
     assert world_for(candidate.package, candidate.facts).move("friend_phone", "friend_home").ok
     capture, _calls = _capture(provider, None, 1.0)
@@ -222,7 +223,7 @@ def test_preview_baseline_includes_proposal_move_before_item_facts():
 
 def test_preview_flags_only_item_facts_move_after_proposal_move():
     state, provider = _provider()
-    _set_raw(provider, {"wooden chair": {"place": "Michelle's house"}})
+    _set_raw(provider, {"wooden chair": {"place": sw("$friend.first's house")}})
     candidate = copy.deepcopy(state)
     assert world_for(candidate.package, candidate.facts).move("friend_phone", "friend_home").ok
     capture, _calls = _capture(provider, None, 1.0)
@@ -237,7 +238,7 @@ def test_preview_flags_only_item_facts_move_after_proposal_move():
 def test_preview_no_relations_rejects_unrelated_move_without_asking():
     state, provider = _provider()
     provider.observation_request = ObservationRequest("Look at the house.", "look", "friend_home")
-    _set_raw(provider, {"wooden chair": {"place": "Michelle's house"}})
+    _set_raw(provider, {"wooden chair": {"place": sw("$friend.first's house")}})
     capture, calls = _capture(provider, None, 1.0)
 
     result = capture.preview_commit(
@@ -413,7 +414,7 @@ def test_preview_replays_match_and_confirm_without_second_billed_call(monkeypatc
 
     def match(_provider, _payload):
         match_calls.append(True)
-        return {"same_as": {"new pebble": "Kristin's laptop"}}
+        return {"same_as": {"new pebble": sw("$player.first's laptop")}}
 
     monkeypatch.setattr(CloudflareTurnProvider, "_request_item_facts", match)
     confirm_calls = []
@@ -437,7 +438,7 @@ def test_preview_replays_match_and_confirm_without_second_billed_call(monkeypatc
 
 def test_different_take_preview_arguments_drop_memo(monkeypatch: pytest.MonkeyPatch):
     state, provider = _provider()
-    _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
+    _set_raw(provider, {sw("$player.first's laptop"): {"place": "driver's seat"}})
     match_calls = []
     monkeypatch.setattr(
         CloudflareTurnProvider,
@@ -454,7 +455,7 @@ def test_different_take_preview_arguments_drop_memo(monkeypatch: pytest.MonkeyPa
 
 def test_preview_diverges_when_real_state_changes_before_commit():
     state, provider = _provider()
-    _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
+    _set_raw(provider, {sw("$player.first's laptop"): {"place": "driver's seat"}})
     capture, _calls = _capture(provider, None, 1.0)
     narration = "The laptop is visible."
     capture.preview_commit("Inspect the truck.", narration, copy.deepcopy(state), entered_scene=False)
@@ -467,15 +468,15 @@ def test_preview_diverges_when_real_state_changes_before_commit():
 
 def test_preview_verifier_budget_resets_at_before_turn(monkeypatch: pytest.MonkeyPatch):
     state, provider = _provider()
-    _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
+    _set_raw(provider, {sw("$player.first's laptop"): {"place": "driver's seat"}})
     calls = []
     capture = WorldCapture(provider, _ask(1.0, calls))
     capture.enforcing_verifier = ObservationVerifier(capture.ask, max_requests_per_turn=2)
 
     first = capture.preview_commit("Inspect the truck.", "One.", copy.deepcopy(state), entered_scene=False)
-    _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
+    _set_raw(provider, {sw("$player.first's laptop"): {"place": "driver's seat"}})
     second = capture.preview_commit("Inspect the truck.", "Two.", copy.deepcopy(state), entered_scene=False)
-    _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
+    _set_raw(provider, {sw("$player.first's laptop"): {"place": "driver's seat"}})
     third = capture.preview_commit("Inspect the truck.", "Three.", copy.deepcopy(state), entered_scene=False)
 
     assert first.outcome == "ok"
@@ -485,7 +486,7 @@ def test_preview_verifier_budget_resets_at_before_turn(monkeypatch: pytest.Monke
     provider.observe_automatically = False
     capture.before_turn("Inspect the truck.")
     provider.observation_request = ObservationRequest("Inspect the truck.", "enter", "player_truck")
-    _set_raw(provider, {"Kristin's laptop": {"place": "driver's seat"}})
+    _set_raw(provider, {sw("$player.first's laptop"): {"place": "driver's seat"}})
     reset = capture.preview_commit("Inspect the truck.", "Reset.", copy.deepcopy(state), entered_scene=False)
     assert reset.outcome == "ok"
 

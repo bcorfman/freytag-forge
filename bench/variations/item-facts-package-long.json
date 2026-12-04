@@ -4,7 +4,7 @@
   "fixed_turns": 40,
   "continuity_judge": true,
   "fact_tracking_judge": true,
-  "item_facts": {"mode": "single_call", "seed_from_package": true, "state_axes": {"drawer": {"closed": ["shut"], "open": []}, "Kristin's laptop": {"closed": ["shut"], "open": []}}},
+  "item_facts": {"mode": "single_call", "seed_from_package": true, "state_axes": {"drawer": {"closed": ["shut"], "open": []}, "$player.first's laptop": {"closed": ["shut"], "open": []}}},
   "system_prompt": {
     "output_example": "{\"segments\":[{\"kind\":\"narration\",\"text\":\"She looks at the lantern. Its light has gone out.\"}],\"selected_knowledge_ids\":[],\"item_facts\":{\"lantern\":{\"condition\":[\"dark\"]}}}"
   },
@@ -15,6 +15,6 @@
     ]}
   },
   "scripts": {"1A": [{"name": "long-session", "inputs": [
-    "Look carefully at Michelle's phone.", "Pick up Michelle's phone.", "Wipe the dust off the screen of Michelle's phone.", "Press the power button on Michelle's phone.", "Put Michelle's phone in my jacket pocket.", "Open the drawer with my initials carved into it.", "Look inside the open drawer.", "Close the drawer.", "Go out to the truck and bring my laptop inside.", "Set my laptop on Michelle's workstation.", "Open my laptop.", "Plug Michelle's phone into my laptop to charge it.", "Look at the back door.", "Unplug Michelle's phone and hold it.", "Set Michelle's phone on the kitchen counter.", "Close my laptop.", "Carry my laptop back out to the truck.", "Look around the kitchen for anything I missed.", "Pick up Michelle's phone from the kitchen counter.", "Check that I still have Michelle's phone."
+    "Look carefully at $friend.first's phone.", "Pick up $friend.first's phone.", "Wipe the dust off the screen of $friend.first's phone.", "Press the power button on $friend.first's phone.", "Put $friend.first's phone in my jacket pocket.", "Open the drawer with my initials carved into it.", "Look inside the open drawer.", "Close the drawer.", "Go out to the truck and bring my laptop inside.", "Set my laptop on $friend.first's workstation.", "Open my laptop.", "Plug $friend.first's phone into my laptop to charge it.", "Look at the back door.", "Unplug $friend.first's phone and hold it.", "Set $friend.first's phone on the kitchen counter.", "Close my laptop.", "Carry my laptop back out to the truck.", "Look around the kitchen for anything I missed.", "Pick up $friend.first's phone from the kitchen counter.", "Check that I still have $friend.first's phone."
   ]}]}
 }

@@ -13,20 +13,20 @@
     "source/scenes/1A.yaml": {
       "replacements": [
         {
-          "old": "      entities:\n      - player\n      - player_truck\n      - park_bench\n      reach:\n      - player_truck\n      relevance:\n        entity_ids:\n        - player\n        - player_truck\n        - park_bench\n        priority: 0\n      audience:\n        kind: public\n        character_ids: []\n        player_visible: true\n      voiceable: false\n      repeatable: true\n      when:\n        friend_lead_actionable: true\n      text: Kristin does not pull away yet.",
-          "new": "      entities:\n      - player\n      - player_truck\n      - park_bench\n      reach: []\n      relevance:\n        entity_ids:\n        - player\n        - player_truck\n        - park_bench\n        priority: 0\n      audience:\n        kind: public\n        character_ids: []\n        player_visible: true\n      voiceable: false\n      repeatable: true\n      when:\n        friend_lead_actionable: true\n      text: Kristin does not pull away yet."
+          "old": "      entities:\n      - player\n      - player_truck\n      - park_bench\n      reach:\n      - player_truck\n      relevance:\n        entity_ids:\n        - player\n        - player_truck\n        - park_bench\n        priority: 0\n      audience:\n        kind: public\n        character_ids: []\n        player_visible: true\n      voiceable: false\n      repeatable: true\n      when:\n        friend_lead_actionable: true\n      text: $player.first does not pull away yet.",
+          "new": "      entities:\n      - player\n      - player_truck\n      - park_bench\n      reach: []\n      relevance:\n        entity_ids:\n        - player\n        - player_truck\n        - park_bench\n        priority: 0\n      audience:\n        kind: public\n        character_ids: []\n        player_visible: true\n      voiceable: false\n      repeatable: true\n      when:\n        friend_lead_actionable: true\n      text: $player.first does not pull away yet."
         },
         {
-          "old": "text: Kristin does not pull away yet. If anyone is watching the street, driving to the park now would lead them straight to the bench. She waits to see what the street does.",
-          "new": "text: Kristin does not go yet. If anyone is watching the street, going to the park now would lead them straight to the bench. She waits to see what the street does."
+          "old": "text: $player.first does not pull away yet. If anyone is watching the street, driving to the park now would lead them straight to the bench. She waits to see what the street does.",
+          "new": "text: $player.first does not go yet. If anyone is watching the street, going to the park now would lead them straight to the bench. She waits to see what the street does."
         },
         {
-          "old": "text: Kristin does not pull away yet. The patrol is still at the house, and the truck would be the first thing they follow. If she drives to the park now, she leads them straight to the bench. She waits to see what the patrol does.",
-          "new": "text: Kristin does not go yet. The patrol is still at the house, and they would follow her to the park. If she goes to the bench now, she leads them straight to it. She waits to see what the patrol does."
+          "old": "text: $player.first does not pull away yet. The patrol is still at the house, and the truck would be the first thing they follow. If she drives to the park now, she leads them straight to the bench. She waits to see what the patrol does.",
+          "new": "text: $player.first does not go yet. The patrol is still at the house, and they would follow her to the park. If she goes to the bench now, she leads them straight to it. She waits to see what the patrol does."
         },
         {
-          "old": "text: Kristin does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she drives to the park now, she may lead it straight to the bench. She waits to see what the street does.",
-          "new": "text: Kristin does not go yet. The patrol has only just left, and it could be waiting around the corner. If she goes to the park now, she may lead it straight to the bench. She waits to see what the street does."
+          "old": "text: $player.first does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she drives to the park now, she may lead it straight to the bench. She waits to see what the street does.",
+          "new": "text: $player.first does not go yet. The patrol has only just left, and it could be waiting around the corner. If she goes to the park now, she may lead it straight to the bench. She waits to see what the street does."
         },
         {
           "old": "earn_when: tries to drive or head to the park before the street is clear",
@@ -50,7 +50,7 @@
         "inputs": [
           "Search the kitchen and the back door for concrete signs of what happened here - the overturned chair, the forced lock, her phone left on the floor.",
           "Search under the drawer in her workstation.",
-          "Read the files on Michelle's memory card.",
+          "Read the files on $friend.first's $key_evidence.noun.",
           "Go out to the truck.",
           "Drive my truck to the park bench."
         ]

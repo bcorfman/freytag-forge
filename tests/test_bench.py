@@ -18,6 +18,7 @@ from bench.core import (
     ledger_rows,
     load_variation,
     prompt_for,
+    read_json,
     score_judgments,
     welch_t_test,
 )
@@ -29,6 +30,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.world_model import apply_world_effects, world_for
 from tests._legacy_package import legacy_package
 from tests.story_source.helpers import compiled_story_copy, load_compiled_copy
+from tests.story_words import sw
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "data" / "stories" / "continuity-initiative"
@@ -44,6 +46,12 @@ PLAYER_INPUT = (FIXTURE_DIR / "fixture_player_input.txt").read_text(encoding="ut
 def no_implicit_taking_network(monkeypatch):
     monkeypatch.setattr(core, "ask_moves_thing", lambda *_args: False)
     monkeypatch.setattr(core, "ask_thing_command_kind", lambda *_args: (False, False))
+
+
+def test_read_json_does_not_resolve_model_text(tmp_path):
+    path = tmp_path / "result.json"
+    path.write_text('{"text": "$word"}', encoding="utf-8")
+    assert read_json(path) == {"text": "$word"}
 
 
 def test_bench_put_uses_recovered_photograph_without_retaking(monkeypatch):
@@ -73,9 +81,11 @@ def test_bench_put_uses_recovered_photograph_without_retaking(monkeypatch):
     def request(_provider, payload):
         requests.append(payload)
         if payload["system"] == _MATCH_SYSTEM:
-            return {"refers": ["Michelle's photograph"], "same_as": {}}
+            return {"refers": [sw("$friend.first's photograph")], "same_as": {}}
         return {
-            "segments": [{"kind": "narration", "text": "Kristin puts the photograph away.", "grounding_ids": []}],
+            "segments": [
+                {"kind": "narration", "text": sw("$player.first puts the photograph away."), "grounding_ids": []}
+            ],
             "selected_knowledge_ids": [],
         }
 
@@ -88,15 +98,17 @@ def test_bench_put_uses_recovered_photograph_without_retaking(monkeypatch):
     result = core.run_scene(
         variation,
         "1B",
-        {"name": "put", "inputs": ["Put Michelle's photograph in my pocket."]},
+        {"name": "put", "inputs": [sw("Put $friend.first's photograph in my pocket.")]},
     )
 
     assert result["status"] == "ok"
     turn = result["turns"][0]
     assert turn["taking_steps"] == []
     assert turn["taking_asked"] is False
-    assert not any("picked up Michelle's photograph from the park bench" in request["user"] for request in requests)
-    assert turn["item_facts_before"]["photograph of an unknown person"]["place"] == "Kristin"
+    assert not any(
+        sw("picked up $friend.first's photograph from the park bench") in request["user"] for request in requests
+    )
+    assert turn["item_facts_before"]["photograph of an unknown person"]["place"] == sw("$player.first")
     assert providers[0].prior_steps == ()
 
 
@@ -168,7 +180,7 @@ def test_fact_judge_backend_selection_and_jev_artifacts(monkeypatch, tmp_path) -
     assert calls[0][0:2] == ["node", str(ROOT / "bench" / "jev-judge.mjs")]
     assert calls[0][calls[0].index("--judges") + 1] == "fact"
     assert calls[0][calls[0].index("--package") + 1] == str(PACKAGE)
-    assert calls[0][calls[0].index("--protagonist") + 1] == "Kristin"
+    assert calls[0][calls[0].index("--protagonist") + 1] == sw("$player.first")
     assert output_path.exists()
     assert (tmp_path / "fact-tracking-jev-raw.json").exists()
 
@@ -257,15 +269,17 @@ def test_overlay_changes_effective_package_hash_and_assembled_prompt(tmp_path) -
         "replacements": [
             {
                 "old": (
-                    "Michelle's home is otherwise untouched, but the back door has been forced. "
-                    "The deadbolt is still thrown. Michelle is missing, and her tablet and work bag are gone. "
-                    "Kristin knows Michelle would not leave her kitchen like this."
+                    sw("$friend.first's home is otherwise untouched, but the back door has been forced. ")
+                    + sw(
+                        "The deadbolt is still thrown. $friend.first is missing, and her tablet and work bag are gone. "
+                    )
+                    + sw("$player.first knows $friend.first would not leave her kitchen like this.")
                 ),
                 "new": (
-                    "Michelle's home is otherwise untouched, but the back door has been forced. "
-                    "The deadbolt is definitely still thrown. Michelle is missing, and her tablet "
-                    "and work bag are gone. "
-                    "Kristin knows Michelle would not leave her kitchen like this."
+                    sw("$friend.first's home is otherwise untouched, but the back door has been forced. ")
+                    + sw("The deadbolt is definitely still thrown. $friend.first is missing, and her tablet ")
+                    + "and work bag are gone. "
+                    + sw("$player.first knows $friend.first would not leave her kitchen like this.")
                 ),
             }
         ]
@@ -507,7 +521,7 @@ def test_run_scene_turn_record_keeps_new_item_on_same_turn(monkeypatch) -> None:
         if payload["system"] == _MATCH_SYSTEM:
             return {"refers": [], "same_as": {"receipt": "receipt"}}
         return {
-            "segments": [{"kind": "narration", "text": "Kristin examines the room."}],
+            "segments": [{"kind": "narration", "text": sw("$player.first examines the room.")}],
             "selected_knowledge_ids": [],
             "item_facts": {"receipt": {"place": "on the ground", "condition": ["crumpled"]}},
         }
@@ -531,16 +545,16 @@ def test_run_scene_records_narration_prompt_before_item_facts_match(monkeypatch)
     def request(provider, payload):
         provider.last_prompt = {"system": payload["system"], "user": payload["user"]}
         if payload["system"] == _MATCH_SYSTEM:
-            return {"refers": ["Michelle's phone"], "same_as": {}}
+            return {"refers": [sw("$friend.first's phone")], "same_as": {}}
         return {
-            "segments": [{"kind": "narration", "text": "Kristin pockets the phone."}],
+            "segments": [{"kind": "narration", "text": sw("$player.first pockets the phone.")}],
             "selected_knowledge_ids": [],
         }
 
     monkeypatch.setattr(CloudflareTurnProvider, "_request", request)
     variation = load_variation(ROOT / "bench" / "variations" / "item-facts-single.json")
     variation["_fixed_turns"] = 1
-    command = "Pick up Michelle's phone and put it in my pocket."
+    command = sw("Pick up $friend.first's phone and put it in my pocket.")
 
     result = core.run_scene(variation, "1A", {"name": "prompt", "inputs": [command]})
 
@@ -654,9 +668,9 @@ def test_before_state_seating_records_post_step_place(monkeypatch) -> None:
     def request(provider, payload):
         requests.append(payload)
         if payload["system"] == _MATCH_SYSTEM:
-            return {"refers": ["Kristin's laptop"], "same_as": {}}
+            return {"refers": [sw("$player.first's laptop")], "same_as": {}}
         return {
-            "segments": [{"kind": "narration", "text": "Kristin reads the files.", "grounding_ids": []}],
+            "segments": [{"kind": "narration", "text": sw("$player.first reads the files."), "grounding_ids": []}],
             "selected_knowledge_ids": [],
         }
 
@@ -670,25 +684,25 @@ def test_before_state_seating_records_post_step_place(monkeypatch) -> None:
     assert result["status"] == "ok"
     turn = result["turns"][0]
     combined = (
-        "Kristin set the wooden chair upright. Kristin sat down in the wooden chair. "
-        "Kristin picked up her laptop. "
-        "Read the files on my laptop."
+        sw("$player.first set the wooden chair upright. $player.first sat down in the wooden chair. ")
+        + sw("$player.first picked up her laptop. ")
+        + "Read the files on my laptop."
     )
     assert received == [typed_input]
     assert (
-        "Just before this: Kristin set the wooden chair upright. Kristin sat down in the wooden chair."
+        sw("Just before this: $player.first set the wooden chair upright. $player.first sat down in the wooden chair.")
         in requests[-1]["user"]
     )
     assert turn["typed_input"] == typed_input
     assert turn["seating_steps"] == [
-        "Kristin set the wooden chair upright.",
-        "Kristin sat down in the wooden chair.",
-        "Kristin picked up her laptop.",
+        sw("$player.first set the wooden chair upright."),
+        sw("$player.first sat down in the wooden chair."),
+        sw("$player.first picked up her laptop."),
     ]
     assert turn["seating_asked"] is True
     assert turn["player_input"] == combined
-    assert turn["item_facts_before"]["Kristin"]["place"] == "wooden chair"
-    assert turn["item_facts_before"]["Kristin's laptop"]["place"] == "Kristin"
+    assert turn["item_facts_before"][sw("$player.first")]["place"] == "wooden chair"
+    assert turn["item_facts_before"][sw("$player.first's laptop")]["place"] == sw("$player.first")
     assert providers[0].prior_steps == ()
 
 
@@ -712,9 +726,9 @@ def test_before_state_scene_leaving_turn_records_pre_turn_place(monkeypatch) -> 
 
     def request(_provider, payload):
         if payload["system"] == _MATCH_SYSTEM:
-            return {"refers": ["Kristin"], "same_as": {}}
+            return {"refers": [sw("$player.first")], "same_as": {}}
         return {
-            "segments": [{"kind": "narration", "text": "Kristin leaves.", "grounding_ids": []}],
+            "segments": [{"kind": "narration", "text": sw("$player.first leaves."), "grounding_ids": []}],
             "selected_knowledge_ids": [],
         }
 
@@ -737,11 +751,11 @@ def test_before_state_scene_leaving_turn_records_pre_turn_place(monkeypatch) -> 
 
     assert result["status"] == "ok"
     assert result["turns"][0]["left_scene"] is True
-    assert result["turns"][0]["item_facts_before"]["Kristin"] == {
-        "place": "Michelle's kitchen",
+    assert result["turns"][0]["item_facts_before"][sw("$player.first")] == {
+        "place": sw("$friend.first's kitchen"),
         "condition": [],
     }
-    assert result["turns"][0]["item_facts_before"]["Kristin"]["place"] != "Los Angeles park"
+    assert result["turns"][0]["item_facts_before"][sw("$player.first")]["place"] != "Los Angeles park"
 
 
 def test_bench_turn_stands_before_leaving_and_skips_seating(monkeypatch) -> None:
@@ -770,7 +784,7 @@ def test_bench_turn_stands_before_leaving_and_skips_seating(monkeypatch) -> None
 
     def request(_provider, _payload):
         return {
-            "segments": [{"kind": "narration", "text": "Kristin leaves.", "grounding_ids": []}],
+            "segments": [{"kind": "narration", "text": sw("$player.first leaves."), "grounding_ids": []}],
             "selected_knowledge_ids": [],
         }
 
@@ -784,7 +798,7 @@ def test_bench_turn_stands_before_leaving_and_skips_seating(monkeypatch) -> None
 
     assert result["status"] == "ok"
     assert received == [typed_input]
-    assert result["turns"][0]["standing_steps"] == ["Kristin stood up from the wooden chair."]
+    assert result["turns"][0]["standing_steps"] == [sw("$player.first stood up from the wooden chair.")]
 
 
 @pytest.mark.parametrize("fixed_turns", [True, 0, -1, "12"])
@@ -804,8 +818,11 @@ def test_run_scene_records_selection_and_offered_candidates(monkeypatch) -> None
             {
                 "kind": "narration",
                 "text": (
-                    "Michelle's damaged memory card recording was under the KMS drawer and warns Kristin not to trust "
-                    "emergency broadcasts."
+                    sw(
+                        "$friend.first's damaged $key_evidence.noun recording was under the KMS drawer and warns "
+                        "$player.first not to trust "
+                    )
+                    + "emergency broadcasts."
                 ),
                 "grounding_ids": ["k_sl_1a_b_r2"],
             }
@@ -1708,7 +1725,7 @@ def test_an_unknown_beat_names_the_beats_the_scene_actually_has() -> None:
 
     package, _ = package_and_state(default_variation(), "1A")
 
-    with pytest.raises(ValueError, match=r"1A\.1 \(Michelle Is Gone\)"):
+    with pytest.raises(ValueError, match=sw(r"1A\.1 \($friend.first Is Gone\)")):
         resolve_beat(package, "1A", "9Z")
 
 
@@ -1796,7 +1813,7 @@ def test_the_player_character_is_not_listed_as_a_speaker_of_scene_statements() -
 
     prompts = prompt_for(default_variation(), "1A", "Play back the recording.", "1A.3")
 
-    assert "Kristin Schweitzer may say this aloud" not in prompts["user"]
+    assert sw("$player.full may say this aloud") not in prompts["user"]
 
 
 def test_an_optional_storylet_is_excluded_once_its_rival_has_fired() -> None:

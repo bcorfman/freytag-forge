@@ -17,10 +17,10 @@
    {
     "name": "hideout-opening",
     "inputs": [
-     "Search Brandon's servers for leaked Continuity Initiative files.",
+     "Search $theorist.first's servers for leaked $federal_program files.",
      "Pull the facility's cooling-water readings off the servers.",
-     "Study the facility entrance on Brandon's maps.",
-     "Ask Brandon what the plan is."
+     "Study the facility entrance on $theorist.first's maps.",
+     "Ask $theorist.first what the plan is."
     ]
    }
   ],
@@ -29,9 +29,9 @@
     "name": "command-levels-opening",
     "inputs": [
      "Study the security activity on the command levels.",
-     "Ask Brandon what Rebecca wants.",
+     "Ask $theorist.first what $executive.first wants.",
      "Examine the upper command corridors.",
-     "Ask Brandon about Michelle's message."
+     "Ask $theorist.first about $friend.first's message."
     ]
    }
   ]

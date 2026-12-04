@@ -19,14 +19,14 @@
       {
         "name": "archive-evidence",
         "inputs": [
-          "Search the archive terminals for Michelle's record.",
+          "Search the archive terminals for $friend.first's record.",
           "Pull up my own record on the archive terminals.",
-          "Search the development records for Brandon's name.",
-          "Show Brandon his name in the development records.",
+          "Search the development records for $theorist.first's name.",
+          "Show $theorist.first his name in the development records.",
           "Open the corrupted prisoner files on the medical terminal.",
-          "Compare the corrupted files with Michelle's private notes.",
+          "Compare the corrupted files with $friend.first's private notes.",
           "Walk back into the infrastructure corridors.",
-          "Lead Brandon back into the records archive.",
+          "Lead $theorist.first back into the records archive.",
           "Read the maintenance reports on the medical terminal.",
           "Copy the selection files from the archive terminals."
         ]

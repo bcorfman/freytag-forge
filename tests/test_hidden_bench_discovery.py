@@ -9,6 +9,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_world_effects, world_for
+from tests.story_words import sw
 from tests.test_scene_1b_grounding import PACKAGE, _scene_1b_state
 
 DISCOVERY = "k_sl_1b_d_r1"
@@ -174,9 +175,9 @@ def test_unrelated_actions_do_not_compose_evidence_groups(monkeypatch: pytest.Mo
 @pytest.mark.parametrize(
     "player_input",
     (
-        "Examine Michelle's photograph.",
-        "Compare the transit token with the number sequence.",
-        "Show Michelle's photograph to the man.",
+        sw("Examine $friend.first's photograph."),
+        sw("Compare the $route_clue.noun with the $coded_clue.noun."),
+        sw("Show $friend.first's photograph to the man."),
     ),
 )
 def test_interpretation_commands_are_gated_until_recovery(monkeypatch: pytest.MonkeyPatch, player_input: str) -> None:
@@ -192,7 +193,7 @@ def test_interpretation_commands_are_gated_until_recovery(monkeypatch: pytest.Mo
 def test_questioning_the_man_remains_ungated_before_recovery(monkeypatch: pytest.MonkeyPatch) -> None:
     # The authored question route remains available without the recovered clues.
     state = _fresh_1b_state()
-    result = _engine(monkeypatch, state).turn("Ask the man about Michelle.")
+    result = _engine(monkeypatch, state).turn(sw("Ask the man about $friend.first."))
 
     assert result.selected_knowledge_ids == ("k_sl_1b_b_r2",)
     assert _has_fact(state, "theorist_identified")
@@ -202,9 +203,9 @@ def test_questioning_the_man_remains_ungated_before_recovery(monkeypatch: pytest
 @pytest.mark.parametrize(
     ("player_input", "knowledge_id", "fact_id"),
     (
-        ("Examine Michelle's photograph.", "k_sl_1b_a_r2", "theorist_face_known"),
-        ("Compare the transit token with the number sequence.", "k_sl_1b_a_r1", "transport_route_identified"),
-        ("Show Michelle's photograph to the man.", "k_sl_1b_b_r1", "theorist_identified"),
+        (sw("Examine $friend.first's photograph."), "k_sl_1b_a_r2", "theorist_face_known"),
+        (sw("Compare the $route_clue.noun with the $coded_clue.noun."), "k_sl_1b_a_r1", "transport_route_identified"),
+        (sw("Show $friend.first's photograph to the man."), "k_sl_1b_b_r1", "theorist_identified"),
     ),
 )
 def test_recovered_clues_enable_each_interpretation_from_fresh_state(
@@ -302,11 +303,11 @@ def test_hidden_bench_package_shape_and_handoff_contract() -> None:
         for item_id in CLUES
     )
 
-    banned = ("transit token", "number sequence", "photograph", "photo")
+    banned = (sw("$route_clue.noun"), sw("$coded_clue.noun"), "photograph", "photo")
     for fact_id in ("transport_route_identified", "theorist_identified"):
         handoff = next(item for item in PACKAGE.deliveries if item.fact_id == fact_id)
         assert all(term not in text.lower() for text in (handoff.cue_text, handoff.fallback_text) for term in banned)
         if fact_id == "transport_route_identified":
             assert "freight terminal" in handoff.must_convey[1]
         else:
-            assert "Brandon" in handoff.must_convey[0]
+            assert sw("$theorist.first") in handoff.must_convey[0]

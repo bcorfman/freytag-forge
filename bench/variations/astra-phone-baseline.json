@@ -6,13 +6,13 @@
     "world.yaml": {
       "replacements": [
         {
-          "old": "  name: Michelle's photograph\n  scoped_aliases: [photograph, photo]",
-          "new": "  name: Michelle's photograph\n  aliases: [photograph, photo]"
+          "old": "  name: $friend.first's photograph\n  scoped_aliases: [photograph, photo]",
+          "new": "  name: $friend.first's photograph\n  aliases: [photograph, photo]"
         }
       ]
     }
   },
   "scripts": {
-    "1A": [{"name": "phone", "inputs": ["Examine Michelle's phone."]}]
+    "1A": [{"name": "phone", "inputs": ["Examine $friend.first's phone."]}]
   }
 }

@@ -16,12 +16,12 @@
         "inputs": [
           "Search the kitchen and the back door for concrete signs of what happened here - the overturned chair, the forced lock, her phone left on the floor.",
           "Search under the drawer in her workstation.",
-          "Read the files on Michelle's memory card.",
+          "Read the files on $friend.first's $key_evidence.noun.",
           "Look around.",
           "Look around.",
           "Look around.",
           "Look around.",
-          "Question Officer Reyes about Michelle."
+          "Question $officer.full about $friend.first."
         ]
       }
     ]
