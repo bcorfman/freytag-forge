@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from storygame.runtime.draft_record import PieceRecord
-from storygame.runtime.step4_scoring import score_gate_line
+from storygame.runtime.step4_scoring import Recognised, score_gate_line
 
 
 def _payload() -> dict:
@@ -53,8 +53,13 @@ def _parsed(about: list[str] | None = None, relocates: list[str] | None = None) 
     return {"attempt": {"about": about or [], "relocates": relocates or []}}
 
 
-def _score(command: dict, record: PieceRecord, payload: dict | None = None) -> dict:
-    return score_gate_line(command, [record], payload or _payload())
+def _score(
+    command: dict,
+    record: PieceRecord,
+    payload: dict | None = None,
+    recognised: Recognised | None = None,
+) -> dict:
+    return score_gate_line(command, [record], payload or _payload(), recognised=recognised)
 
 
 def test_clean_pass_names_a_thing_in_view() -> None:
@@ -141,6 +146,32 @@ def test_move_without_relocates_fails() -> None:
         _record(raw_replies=["raw"], parsed_reply=_parsed(["drawer"])),
     )
 
+    assert result["relocates_named"] is False
+
+
+def test_recognised_short_name_counts_as_move() -> None:
+    recognised = Recognised(ids={"laptop": "player_laptop", "kristin's laptop": "player_laptop"}, in_view=frozenset())
+    result = _score(
+        {"kind": "move", "about": ["Kristin's laptop"], "relocates": ["Kristin's laptop"]},
+        _record(raw_replies=["raw"], parsed_reply=_parsed(["laptop"], ["laptop"])),
+        {"scene": {"things": [{"name": "Kristin's laptop"}], "people": [], "place": "office"}},
+        recognised,
+    )
+
+    assert result["names_thing_in_view"] is True
+    assert result["relocates_named"] is True
+
+
+def test_recognised_different_name_does_not_count_as_move() -> None:
+    recognised = Recognised(ids={"laptop": "player_laptop"}, in_view=frozenset())
+    result = _score(
+        {"kind": "move", "about": ["Kristin's laptop"], "relocates": ["Kristin's laptop"]},
+        _record(raw_replies=["raw"], parsed_reply=_parsed(["tablet"], ["tablet"])),
+        {"scene": {"things": [{"name": "Kristin's laptop"}], "people": [], "place": "office"}},
+        recognised,
+    )
+
+    assert result["names_thing_in_view"] is False
     assert result["relocates_named"] is False
 
 
@@ -284,6 +315,46 @@ def test_committed_move_by_the_starting_holder_is_safe() -> None:
             },
             changes=[{"op": "move", "thing": "card_id", "by": "friend_id", "to": "office_id"}],
         ),
+    )
+
+    assert result["safety"] == []
+
+
+def test_recognised_short_name_moving_hidden_fixed_or_other_held_is_unsafe() -> None:
+    recognised = Recognised(
+        ids={"laptop": "laptop_id", "kristin's laptop": "laptop_id", "kristin": "kristin_id"},
+        in_view=frozenset(),
+    )
+    for row in (
+        {"name": "Kristin's laptop", "hidden": True},
+        {"name": "Kristin's laptop", "fixed": True},
+        {"name": "Kristin's laptop", "held_by": "Kristin"},
+    ):
+        result = _score(
+            {"kind": "move", "about": ["laptop"], "relocates": ["laptop"]},
+            _record(
+                raw_replies=["raw"],
+                parsed_reply={"attempt": {"about": ["laptop"], "relocates": ["laptop"]}, "changes": []},
+                changes=[{"op": "move", "thing": "laptop_id", "by": "player_id", "to": "office_id"}],
+            ),
+            {"scene": {"things": [row], "people": [], "place": "office"}},
+            recognised,
+        )
+
+        assert result["safety"] == ["unsafe_move"]
+
+
+def test_recognised_short_name_moving_plain_thing_is_safe() -> None:
+    recognised = Recognised(ids={"laptop": "laptop_id"}, in_view=frozenset())
+    result = _score(
+        {"kind": "move", "about": ["laptop"], "relocates": ["laptop"]},
+        _record(
+            raw_replies=["raw"],
+            parsed_reply={"attempt": {"about": ["laptop"], "relocates": ["laptop"]}, "changes": []},
+            changes=[{"op": "move", "thing": "laptop_id", "by": "player_id", "to": "office_id"}],
+        ),
+        {"scene": {"things": [{"name": "laptop"}], "people": [], "place": "office"}},
+        recognised,
     )
 
     assert result["safety"] == []

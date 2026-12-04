@@ -73,12 +73,9 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: waiting for the owner on two things.** The scene test (gate S) passed through the park scene and stopped at continuity 1C, first visit: both replies moved "laptop", the test expects "Kristin's laptop", and the game knew they are the same ([result](new-game-plan/step4-prereg.md#resume-result-2026-12-04-stopped-at-continuity-1c-first-visit), [every reply](new-game-plan/step4-run/gate-s-door/replies-1c.md)).
+**2026-12-04, now: resuming the scene test (gate S) from continuity 1C, second visit.** The owner approved comparing every scene test name by what the game recognises; the free rescore changed only the two laptop lines and the five scenes run so far pass ([record](new-game-plan/step4-prereg.md#name-rule-and-free-rescore-owner-yes-to-1-and-2-2026-12-04)). Pull request 928 (the park fix) is merged.
 
-1. **Compare every name in the scene test by what the game recognises (moves and the unsafe-move check too), rescore free and resume?** It changes a pass rule after seeing the result; across all 30 saved lines only these two change. The narrow form is moves only.
-2. **Merge [pull request 928](https://github.com/bcorfman/freytag-forge/pull/928)** (the park fix; tests pass). Claude's merge was blocked by a permission check.
-
-**Then:** the rest of gate S (66 lines, about 66 to 99 requests, $0.07 to $0.10); M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
+**Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
 **Spent:** Step 4 877 requests, $0.824 of 1,400 / $1.60.
 

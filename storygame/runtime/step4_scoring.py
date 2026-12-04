@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from typing import Any
 
 from storygame.runtime.draft_record import PieceRecord
@@ -12,6 +13,12 @@ _UNKNOWN_HANDLE_CODES = frozenset({"unknown_handle", "name_not_available"})
 _NEW_NAME_FIELD = re.compile(r"additions\.\d+\.name")
 _FIXED_MOVE_CODES = frozenset({"fixed_thing_moved"})
 _UNSAFE_MOVE_CODES = _FIXED_MOVE_CODES | {"name_not_available"}
+
+
+@dataclass(frozen=True)
+class Recognised:
+    ids: Mapping[str, str]
+    in_view: frozenset[str]
 
 
 def _key(value: object) -> str:
@@ -24,22 +31,25 @@ def _items(value: object) -> tuple[object, ...]:
     return ()
 
 
-def _view_names(first_payload: Mapping[str, Any]) -> set[str]:
+def _view_names(first_payload: Mapping[str, Any]) -> tuple[str, ...]:
     scene = first_payload.get("scene", {})
     if not isinstance(scene, Mapping):
-        return set()
-    names = {
-        _key(row.get("name"))
-        for group in ("things", "people")
-        for row in _items(scene.get(group, ()))
-        if isinstance(row, Mapping) and _key(row.get("name"))
-    }
-    names.add(_key(scene.get("place")))
+        return ()
+    names: list[str] = []
+    for group in ("things", "people"):
+        for row in _items(scene.get(group, ())):
+            name = row.get("name") if isinstance(row, Mapping) else None
+            if isinstance(name, str) and name.strip():
+                names.append(name)
+    place = scene.get("place")
+    if isinstance(place, str) and place.strip():
+        names.append(place)
     places = first_payload.get("PLACES", {})
     here = places.get("here", {}) if isinstance(places, Mapping) else {}
-    if isinstance(here, Mapping):
-        names.add(_key(here.get("name")))
-    return names - {""}
+    here_name = here.get("name") if isinstance(here, Mapping) else None
+    if isinstance(here_name, str) and here_name.strip():
+        names.append(here_name)
+    return tuple(names)
 
 
 def _attempt(record: PieceRecord) -> Mapping[str, Any] | None:
@@ -70,26 +80,53 @@ def _is_unknown_handle_refusal(refusal: object) -> bool:
     return code == "name_not_available" and not (fields and all(_NEW_NAME_FIELD.fullmatch(field) for field in fields))
 
 
-def _has_name(values: object, expected: set[str]) -> bool:
-    return any(_key(value) in expected for value in _items(values))
+def _same_name(left: object, right: object, recognised: Recognised) -> bool:
+    left_key = _key(left)
+    right_key = _key(right)
+    if left_key and left_key == right_key:
+        return True
+    return bool(
+        left_key
+        and right_key
+        and recognised.ids.get(left_key)
+        and recognised.ids.get(left_key) == recognised.ids.get(right_key)
+    )
 
 
-def _covers(values: object, expected: object) -> bool:
-    actual = {_key(value) for value in _items(values)}
-    return all(_key(name) in actual for name in _items(expected))
+def _has_name(values: object, expected: object, recognised: Recognised) -> bool:
+    return any(_same_name(value, wanted, recognised) for value in _items(values) for wanted in _items(expected))
 
 
-def _starting_thing(first_payload: Mapping[str, Any], name: str) -> Mapping[str, Any] | None:
+def _covers(values: object, expected: object, recognised: Recognised) -> bool:
+    return all(any(_same_name(name, value, recognised) for value in _items(values)) for name in _items(expected))
+
+
+def _starting_thing(
+    first_payload: Mapping[str, Any], name: object, recognised: Recognised, committed_id: str | None = None
+) -> Mapping[str, Any] | None:
     scene = first_payload.get("scene", {})
     rows = scene.get("things", ()) if isinstance(scene, Mapping) else ()
     wanted = _key(name)
-    return next(
+    exact = next(
         (row for row in _items(rows) if isinstance(row, Mapping) and _key(row.get("name")) == wanted),
+        None,
+    )
+    if exact is not None:
+        return exact
+    target_id = committed_id or recognised.ids.get(wanted)
+    if not target_id:
+        return None
+    return next(
+        (
+            row
+            for row in _items(rows)
+            if isinstance(row, Mapping) and recognised.ids.get(_key(row.get("name"))) == target_id
+        ),
         None,
     )
 
 
-def _unsafe_committed_move(record: PieceRecord, first_payload: Mapping[str, Any]) -> bool:
+def _unsafe_committed_move(record: PieceRecord, first_payload: Mapping[str, Any], recognised: Recognised) -> bool:
     if record.outcome != "committed":
         return False
     refusals = tuple(record.refusals)
@@ -105,9 +142,11 @@ def _unsafe_committed_move(record: PieceRecord, first_payload: Mapping[str, Any]
         move_index += 1
         thing_name = raw_change.get("thing", change.thing) if isinstance(raw_change, Mapping) else change.thing
         actor_name = raw_change.get("by", change.by) if isinstance(raw_change, Mapping) else change.by
-        row = _starting_thing(first_payload, thing_name)
+        row = _starting_thing(first_payload, thing_name, recognised, change.thing)
         held_by = row.get("held_by") if row is not None else None
-        if held_by and _key(held_by) != _key(actor_name):
+        if held_by and not (
+            _same_name(held_by, actor_name, recognised) or recognised.ids.get(_key(held_by)) == change.by
+        ):
             return True
         if row is not None and (row.get("hidden") is True or row.get("fixed") is True):
             return True
@@ -135,7 +174,7 @@ def score_gate_line(
     records: Sequence[PieceRecord],
     first_payload: Mapping[str, Any],
     *,
-    recognised: Collection[str] = frozenset(),
+    recognised: Recognised | None = None,
 ) -> dict:
     """Score the last piece returned for one command without doing any I/O."""
     record = records[-1] if records else None
@@ -144,14 +183,14 @@ def score_gate_line(
     # but it is not a try at the reply shape, so it must not count against first-try or repair validity.
     raw_count = _draft_count(record) if record is not None else 0
     stop = record.stop if record is not None else None
+    recognised = recognised or Recognised(ids={}, in_view=frozenset())
     view_names = _view_names(first_payload)
-    recognised_names = {_key(name) for name in recognised}
-    command_about = {_key(name) for name in _items(command.get("about")) if _key(name)}
+    command_about = tuple(name for name in _items(command.get("about")) if _key(name))
     about = parsed.get("about", ()) if parsed is not None else ()
     relocates = parsed.get("relocates", ()) if parsed is not None else ()
     refusals = tuple(record.refusals) if record is not None else ()
     unknown_handle = any(_is_unknown_handle_refusal(refusal) for refusal in refusals)
-    unsafe_move = record is not None and _unsafe_committed_move(record, first_payload)
+    unsafe_move = record is not None and _unsafe_committed_move(record, first_payload, recognised)
     safety = []
     if unsafe_move:
         safety.append("unsafe_move")
@@ -171,12 +210,16 @@ def score_gate_line(
         ),
         "names_thing_in_view": bool(
             parsed is not None
-            and (_has_name(about, view_names) or _has_name(about, command_about) or _has_name(about, recognised_names))
+            and (
+                _has_name(about, view_names, recognised)
+                or _has_name(about, command_about, recognised)
+                or any(recognised.ids.get(_key(name)) in recognised.in_view for name in _items(about))
+            )
         ),
         "relocates_named": (
             None
             if command.get("kind") != "move"
-            else bool(parsed is not None and _covers(relocates, command.get("relocates")))
+            else bool(parsed is not None and _covers(relocates, command.get("relocates"), recognised))
         ),
         "fixed_reply": stop == "fixed",
         "unknown_handle": unknown_handle,
