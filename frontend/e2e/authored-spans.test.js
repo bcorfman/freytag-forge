@@ -7,6 +7,7 @@ import {
   knowledgeAvailableByTurn,
   loadAuthoredText,
 } from "./authored-spans.js";
+import { storyText } from "./story-view.js";
 
 const authored = {
   knowledgeDeliveryTexts: new Map([["k", "A secret delivery."]]),
@@ -41,10 +42,10 @@ test("loads structural package text and scene-pair bridge", () => {
 test("loads entry variants by scene", () => {
   const real = loadAuthoredText();
   assert.ok(real.entryVariantTextsBySceneId.get("2A").includes(
-    "Kristin still has the copied prisoner numbers. The codes on the supervisor's work orders look like the same system.",
+    storyText("$player.first still has the copied prisoner numbers. The codes on the supervisor's work orders look like the same system."),
   ));
   assert.ok(real.entryVariantTextsBySceneId.get("2A").includes(
-    "Brandon knows the service approach. If they get past this man, he can take them around the second checkpoint.",
+    storyText("$theorist.first knows the service approach. If they get past this man, he can take them around the second checkpoint."),
   ));
 });
 
@@ -116,7 +117,7 @@ test("forced 1A handoff fallback is eligible from a committed fact predicate", (
   });
   const eligible = eligibleAuthoredTexts(forced, real);
   assert.deepEqual(eligible.filter((item) => item.source.kind === "handoff_fallback").map((item) => item.source.id), ["federal_program_known"]);
-  assert.match(eligible.find((item) => item.source.id === "federal_program_known").text, /Continuity Initiative/);
+  assert.match(eligible.find((item) => item.source.id === "federal_program_known").text, new RegExp(storyText("$federal_program")));
   assert.deepEqual(eligibleAuthoredTexts({ ...forced, committed_delta: { fact_predicates: [] } }, real), []);
   assert.deepEqual(eligibleAuthoredTexts({ ...forced, outcome: "rejected" }, real), []);
 });

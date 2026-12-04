@@ -71,7 +71,7 @@ class _StaticResponse:
 
 def _stub_urlopen(_request: object, **_kwargs: object) -> _StaticResponse:
     return _StaticResponse(
-        {"narration": json.dumps({"segments": [{"kind": "narration", "text": "Kristin waits and watches."}]})}
+        {"narration": json.dumps({"segments": [{"kind": "narration", "text": "The protagonist waits and watches."}]})}
     )
 
 

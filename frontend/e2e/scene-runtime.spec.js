@@ -18,6 +18,7 @@ import { attributeNarration, eligibleAuthoredTexts, loadAuthoredText } from "./a
 import { partitionTransitionSegments } from "./scene-partition.js";
 import { classifyFailure, evaluateSpine, loadExpectedReveals } from "./spine-record.js";
 import { summarizeAliasSmoke } from "./alias-smoke-record.js";
+import { storyText } from "./story-view.js";
 
 const SPINE_MAX_TURNS = 120;
 
@@ -55,8 +56,8 @@ function bundleSummary(bundle, pacingEventIds = []) {
 async function exerciseDistinctFreeTextActions(page) {
   await startSceneSession(page);
   const opening = (await page.locator(".entry-output").first().textContent())?.trim() || "";
-  const phoneAction = "Look carefully at Michelle's phone.";
-  const bagAction = "Search for Michelle's work bag and any clue to where she went.";
+  const phoneAction = storyText("Look carefully at $friend.first's phone.");
+  const bagAction = storyText("Search for $friend.first's work bag and any clue to where she went.");
   const phoneTurn = await submitTurn(page, phoneAction);
   const phoneNarration = narrationText(phoneTurn);
   const bagTurn = await submitTurn(page, bagAction);
@@ -449,7 +450,7 @@ test("preserves the Scene 1A knowledge timeline @knowledge-timeline", async ({ p
   const version = await (await versionResponse).json();
   const records = [];
   let committedState = null;
-  const forbiddenBeforeRecording = /michelle(?:'s)? warning|do not trust.*broadcast|janus/i;
+  const forbiddenBeforeRecording = new RegExp(`${storyText("$friend.first")}('s)? warning|do not trust.*broadcast|${storyText("$secret_system")}`, "i");
   const record = async (input) => {
     const outcome = await submitTurnObserved(page, input);
     expect(outcome.ok, `expected committed turn for ${input}`).toBe(true);
@@ -460,9 +461,9 @@ test("preserves the Scene 1A knowledge timeline @knowledge-timeline", async ({ p
     return narration;
   };
 
-  const physicalSearch = await record("Search the back door and room for signs of Michelle's disappearance.");
+  const physicalSearch = await record(storyText("Search the back door and room for signs of $friend.first's disappearance."));
   expect(physicalSearch).not.toMatch(forbiddenBeforeRecording);
-  const phone = await record("Examine Michelle's phone for useful evidence.");
+  const phone = await record(storyText("Examine $friend.first's phone for useful evidence."));
   expect(phone).not.toMatch(forbiddenBeforeRecording);
   const investigation = await record("Search under the drawer in her workstation.");
   expect(investigation).toMatch(/warning|broadcast|recording|research|evidence|continuity|lead/i);
@@ -485,7 +486,7 @@ test("preserves the Scene 1A knowledge timeline @knowledge-timeline", async ({ p
     Object.prototype.hasOwnProperty.call(invalid.body || {}, "attempt_bundle") ||
     !isFixedRefusalLine(visibleLine);
   expect(visibleLine).not.toBe("");
-  expect(visibleLine).not.toMatch(/k_future_invalid|\bk_[a-z0-9_]+\b|janus|protected/i);
+  expect(visibleLine).not.toMatch(new RegExp(`k_future_invalid|\\bk_[a-z0-9_]+\\b|${storyText("$secret_system")}|protected`, "i"));
   expect(invalid.headers["x-freytag-rejection-code"]).toBe("ineligible_selection");
   expect(invalidRecord.rejection_code).toBe("ineligible_selection");
   await writeCategoryReport(
@@ -537,8 +538,8 @@ test("keeps the display budget clock independent from turn-based pressure @timed
 test("keeps NPC interaction and reveals bounded to the current scene @npc", async ({ page }) => {
   await startSceneSession(page);
   const prompts = [
-    "Call Michelle again and listen for anything her phone still tells you about where she went.",
-    "Review Michelle's message and ask what the current evidence supports.",
+    storyText("Call $friend.first again and listen for anything her phone still tells you about where she went."),
+    storyText("Review $friend.first's message and ask what the current evidence supports."),
   ];
   const narrations = [];
   for (const prompt of prompts) {
@@ -552,20 +553,20 @@ test("keeps NPC interaction and reveals bounded to the current scene @npc", asyn
 
 test("preserves legal world-state changes across follow-up turns @world-state", async ({ page }) => {
   await startSceneSession(page);
-  const pickup = await submitTurn(page, "Pick up Michelle's phone and put it in my pocket.");
+  const pickup = await submitTurn(page, storyText("Pick up $friend.first's phone and put it in my pocket."));
   await resolveWarningIfPresent(page);
   const followUp = await submitTurn(page, "Go out to the truck.");
   await resolveWarningIfPresent(page);
   await writeCategoryReport("world-state", {
     pickup_state: pickup.state,
     follow_up_state: followUp.state,
-    pickup_phone: pickup.state?.things?.["Michelle's phone"],
-    follow_up_phone: followUp.state?.things?.["Michelle's phone"],
+    pickup_phone: pickup.state?.things?.[storyText("$friend.first's phone")],
+    follow_up_phone: followUp.state?.things?.[storyText("$friend.first's phone")],
     narration: followUp.segments,
   });
   expect(followUp.state?.scene_id).toBeTruthy();
-  expect(pickup.state?.things?.["Michelle's phone"]?.held_by).toBe("Kristin Schweitzer");
-  expect(followUp.state?.things?.["Michelle's phone"]?.held_by).toBe("Kristin Schweitzer");
+  expect(pickup.state?.things?.[storyText("$friend.first's phone")]?.held_by).toBe(storyText("$player.full"));
+  expect(followUp.state?.things?.[storyText("$friend.first's phone")]?.held_by).toBe(storyText("$player.full"));
 });
 
 test("handles aggressive and chaotic-but-legal policies without an accidental dead end @safety", async ({ page }) => {
@@ -615,8 +616,8 @@ test("keeps ordinary photo words safe in 1A and resolving in 1B @alias-smoke", a
   const rejectionCodeFor = (outcome) => outcome.headers["x-freytag-rejection-code"] ?? null;
 
   for (const input of [
-    "Look through the photos on Michelle's phone.",
-    "Check Michelle's phone for a recent photograph.",
+    storyText("Look through the photos on $friend.first's phone."),
+    storyText("Check $friend.first's phone for a recent photograph."),
   ]) {
     const outcome = await submitTurnObserved(page, input);
     turnsTotal += 1;

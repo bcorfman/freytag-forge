@@ -10,6 +10,7 @@ import {
   measureScene,
   mentions,
 } from "./affordances.js";
+import { storyText } from "./story-view.js";
 
 const scene = {
   scene_id: "S1",
@@ -21,13 +22,13 @@ const scene = {
     ] },
     { transition_id: "go", fact_id: "other", affordances: [
       { entity_id: "drawer", name: "KMS drawer", aliases: ["evidence drawer"], kind: "item", visible_at_entry: true },
-      { entity_id: "card", name: "Memory card", aliases: [], kind: "item", revealed_by: "drawer", visible_at_entry: false },
+      { entity_id: "card", name: storyText("$key_evidence.noun"), aliases: [], kind: "item", revealed_by: "drawer", visible_at_entry: false },
     ] },
   ],
 };
 
 test("mentions matches names and aliases, but only whole words", () => {
-  assert.equal(mentions("Michelle's workstation has a drawer.", ["workstation"]), true);
+  assert.equal(mentions(storyText("$friend.first's workstation has a drawer."), ["workstation"]), true);
   assert.equal(mentions("The WORK BENCH is dusty.", ["work bench"]), true);
   assert.equal(mentions("A benched player waits.", ["bench"]), false);
   assert.equal(mentions("The drawer is here.", ["DRAWER"]), true);
@@ -46,14 +47,14 @@ test("measureScene records opening, turn, late, and missing matches", () => {
     shownLog: [
       { turn: 0, text: "The workbench waits beside the KMS drawer." },
       { turn: 1, text: "You search the room." },
-      { turn: 3, text: "The memory card is under the bench." },
+      { turn: 3, text: storyText("The $key_evidence.noun is under the bench.") },
     ],
   });
   assert.equal(measured.first_step[0].first_shown_turn, 0);
   assert.equal(measured.first_step[0].deadline_met, true);
   assert.equal(measured.first_step[1].first_shown_turn, 0);
   assert.equal(measured.later[0].first_shown_turn, 3);
-  assert.equal(measured.later[0].snippet.includes("memory card"), true);
+  assert.equal(measured.later[0].snippet.includes(storyText("$key_evidence.noun")), true);
   assert.equal(measured.summary.never_shown, 0);
   const missing = measureScene({ sceneEntry: scene, shownLog: [{ turn: 0, text: "Nothing is named." }] });
   assert.equal(missing.first_step[0].first_shown_turn, null);
@@ -70,10 +71,10 @@ test("exploreInput is imperative and strips a leading article", () => {
 });
 
 test("exploreInput uses natural articles for location names", () => {
-  assert.equal(exploreInput({ location: { name: "Michelle's house" } }), "Search Michelle's house.");
+  assert.equal(exploreInput({ location: { name: storyText("$friend.first's house") } }), storyText("Search $friend.first's house."));
   assert.equal(exploreInput({ location: { name: "the kitchen" } }), "Search the kitchen.");
   assert.equal(exploreInput({ location: { name: "freight terminal" } }), "Search the freight terminal.");
-  assert.equal(exploreInput({ location: { name: "Michelle’s house" } }), "Search Michelle’s house.");
+  assert.equal(exploreInput({ location: { name: storyText("$friend.first’s house") } }), storyText("Search $friend.first’s house."));
 });
 
 test("formatMarkdown renders a compact scene table", () => {

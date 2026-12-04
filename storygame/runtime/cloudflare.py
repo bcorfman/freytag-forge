@@ -1257,7 +1257,7 @@ class CloudflareTurnProvider:
         Beat prose is added only for storylets whose reveals are candidates on
         this turn. Beats of a runtime-owned reveal are sent only on the turn
         that reveal is reached. The scene's beats describe what later reveals
-        contain - Scene 2B's first beat names JANUS outright - so sending all
+        contain - Scene 2B's first beat names the protected system outright - so sending all
         of them would hand the narrator knowledge the player has not earned.
         The projection already supplies place and objective; this adds only the
         authored material the player can earn now.

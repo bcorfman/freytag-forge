@@ -3,6 +3,7 @@ import test from "node:test";
 
 import { buildKnowledgeTimeline, loadCanonSources } from "./knowledge-available.js";
 import { judgeSceneNarration, sceneCanon } from "./roleplay-judge.js";
+import { storyText } from "./story-view.js";
 
 const { knowledgePackage, routePackage } = loadCanonSources();
 
@@ -25,15 +26,15 @@ function miniPlaythrough() {
       turns: [{
         prompt: "Search the private message.",
         player_input: "Search the private message.",
-        narration: "The message is not for Kristin.",
+        narration: storyText("The message is not for $player.first."),
         bundle: committedBundle(["k_purge_recovery_ready"], ["executive_offer_active"]),
         segments: [],
       }],
     }],
     ["3B", {
       turns: [{
-        prompt: "Read Charles's remote channel.",
-        player_input: "Read Charles's remote channel.",
+        prompt: storyText("Read $antagonist.first's remote channel."),
+        player_input: storyText("Read $antagonist.first's remote channel."),
         narration: deluge.delivery_text,
         authored_spans: [{ text: deluge.delivery_text, source_kind: "delivery", source_id: deluge.id }],
         bundle: committedBundle([deluge.id], ["antagonist_abandoned_executive"]),

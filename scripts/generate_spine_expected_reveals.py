@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+import yaml
+
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
@@ -11,10 +13,18 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.reveal_eligibility import explain_reveal
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from storygame.story_source.variables import resolve_text
 
 FRONTEND_ROOT = Path("frontend/e2e")
 PACKAGE_ROOT = Path("data/stories/continuity-initiative")
 SCENE_IDS = ("1A", "1B", "1C", "2A", "2B", "2C", "3A", "3B", "3C")
+
+
+def _catalog() -> dict:
+    catalog = yaml.safe_load((PACKAGE_ROOT / "source/catalog.yaml").read_text(encoding="utf-8"))
+    if not isinstance(catalog, dict):
+        raise TypeError("story catalog must be a mapping")
+    return catalog
 
 
 def scene_prompts() -> dict[str, list[str]]:
@@ -29,9 +39,11 @@ def scene_prompts() -> dict[str, list[str]]:
         body = match.group("body")
         strings = list(re.finditer(r'"(?:\\.|[^"\\])*"', body))
         remainder = re.sub(r'"(?:\\.|[^"\\])*"', "", body)
+        remainder = re.sub(r"storyText\(", "", remainder).replace(")", "")
         assert not remainder.strip(" \t\r\n,"), f'The "{scene}" array contains non-string content.'
         scenes[scene] = [json.loads(string.group(0)) for string in strings]
-    return scenes
+    catalog = _catalog()
+    return {scene: [resolve_text(prompt, catalog) for prompt in prompts] for scene, prompts in scenes.items()}
 
 
 def knowledge_items(root: Path = PACKAGE_ROOT) -> dict[str, dict]:

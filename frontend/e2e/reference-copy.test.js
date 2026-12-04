@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { summarizeReferenceCopy } from "./reference-copy.js";
+import { storyText } from "./story-view.js";
 
 const identity = { sha: "abc123", runtime: "scene-v1", channel: "staging" };
 const input = "Copy the encrypted Project Echelon file to my laptop.";
@@ -20,7 +21,7 @@ function payload(overrides = {}) {
     segments: [
       { kind: "narration", text: "The encrypted file copies across." },
       { kind: "action", text: "Your laptop receives it." },
-      { kind: "dialogue", text: "Michelle says, \"It is done.\"" },
+      { kind: "dialogue", text: storyText('$friend.first says, "It is done."') },
       { kind: "system", text: "not narration" },
     ],
     ...overrides,
@@ -39,7 +40,7 @@ test("summarizes the exact-match path", () => {
   assert.equal(summary.earned_c_r1, true);
   assert.equal(summary.reached_2c, true);
   assert.deepEqual(summary.committed_reveal_ids, ["k_sl_2c_c_r1"]);
-  assert.equal(summary.narration, 'The encrypted file copies across. Your laptop receives it. Michelle says, "It is done."');
+  assert.equal(summary.narration, storyText('The encrypted file copies across. Your laptop receives it. $friend.first says, "It is done."'));
 });
 
 test("summarizes the semantic-match path", () => {

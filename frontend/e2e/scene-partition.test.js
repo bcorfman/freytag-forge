@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import { loadAuthoredText } from "./authored-spans.js";
 import { partitionTransitionSegments } from "./scene-partition.js";
+import { storyText } from "./story-view.js";
 
 const authored = loadAuthoredText();
 // The saved staging transition 1C -> 2A: four action segments, the authored bridge,
@@ -12,10 +13,10 @@ const fixture = {
   source_scene: "1C",
   target_scene: "2A",
   payload_segments: [
-    { kind: "narration", text: "Kristin looks down at the processing line." },
-    { kind: "narration", text: "She spots a woman who resembles Michelle." },
+    { kind: "narration", text: storyText("$player.first looks down at the processing line.") },
+    { kind: "narration", text: storyText("She spots a woman who resembles $friend.first.") },
     { kind: "narration", text: "Her grip on the railing tightens." },
-    { kind: "narration", text: "Kristin copies the visible prisoner numbers." },
+    { kind: "narration", text: storyText("$player.first copies the visible prisoner numbers.") },
     { kind: "narration", text: authored.bridgeTextsByScenePair.get("1C>2A") },
     { kind: "narration", text: authored.entryTexts.get("2A") },
     { kind: "narration", text: authored.entryVariantTextsBySceneId.get("2A")[0] },

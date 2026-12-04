@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { summarizeAliasSmoke, usesPhotoWord } from "./alias-smoke-record.js";
+import { storyText } from "./story-view.js";
 
 test("detects when text has no photo words", () => {
-  assert.equal(usesPhotoWord("Inspect Michelle's phone."), false);
+  assert.equal(usesPhotoWord(storyText("Inspect $friend.first's phone.")), false);
   assert.equal(usesPhotoWord("Search the kitchen for evidence."), false);
 });
 
