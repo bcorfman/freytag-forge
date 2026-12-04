@@ -67,7 +67,7 @@
   },
   "scene_id": "2C",
   "schema": 1,
-  "source_fingerprint": "67b482233cf6d08b6ded2717f094bdf530c03920907e0bd7016169b608b5050c",
+  "source_fingerprint": "54ab7889850e66383103db3c7b47cb9bd2c970a560b53bd99fffec52d6aef6f7",
   "story_facts": [
     {
       "object": null,
@@ -84,12 +84,6 @@
     {
       "object": null,
       "predicate": "captives_confirmed_alive",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "continuity_initiative_known",
       "subject": "story",
       "value": "true"
     },
@@ -120,6 +114,12 @@
     {
       "object": null,
       "predicate": "facility_proof",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "federal_program_known",
       "subject": "story",
       "value": "true"
     },
@@ -174,18 +174,6 @@
     {
       "object": null,
       "predicate": "inspection_console_used",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "janus_evidence",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "janus_known",
       "subject": "story",
       "value": "true"
     },
@@ -401,6 +389,18 @@
     },
     {
       "object": null,
+      "predicate": "secret_system_evidence",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "secret_system_known",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
       "value": "1740"
@@ -425,12 +425,6 @@
     },
     {
       "object": null,
-      "predicate": "theorist_janus_role_known",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "theorist_name_erased",
       "subject": "story",
       "value": "true"
@@ -438,6 +432,12 @@
     {
       "object": null,
       "predicate": "theorist_retains_system_access",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "theorist_secret_system_role_known",
       "subject": "story",
       "value": "true"
     },
@@ -641,13 +641,13 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "archive_terminals",
-        "value": "janus_archive"
+        "value": "secret_system_archive"
       },
       {
         "object": null,
         "predicate": "wk_parent",
         "subject": "author_record",
-        "value": "janus_archive"
+        "value": "secret_system_archive"
       },
       {
         "object": null,
@@ -724,7 +724,7 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "copied_janus_files",
+        "subject": "copied_secret_system_files",
         "value": "player"
       },
       {
@@ -898,12 +898,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "janus_archive",
-        "value": "regional_facility"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "key_evidence",
         "value": "player"
       },
@@ -953,7 +947,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "medical_terminal",
-        "value": "janus_archive"
+        "value": "secret_system_archive"
       },
       {
         "object": null,
@@ -1078,6 +1072,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "secret_system_archive",
+        "value": "regional_facility"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "security_camera",
         "value": "facility_perimeter"
       },
@@ -1109,7 +1109,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "shift_supervisor",
-        "value": "janus_archive"
+        "value": "secret_system_archive"
       },
       {
         "object": null,
@@ -1139,7 +1139,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "transfer_queue",
-        "value": "janus_archive"
+        "value": "secret_system_archive"
       },
       {
         "object": null,
@@ -1582,7 +1582,7 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "copied_janus_files",
+        "subject": "copied_secret_system_files",
         "value": "carried_by"
       },
       {
@@ -1752,12 +1752,6 @@
         "predicate": "wk_relation",
         "subject": "inspector_badges",
         "value": "carried_by"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "janus_archive",
-        "value": "in"
       },
       {
         "object": null,
@@ -1932,6 +1926,12 @@
         "predicate": "wk_relation",
         "subject": "route_clue",
         "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "secret_system_archive",
+        "value": "in"
       },
       {
         "object": null,

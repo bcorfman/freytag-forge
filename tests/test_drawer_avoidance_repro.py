@@ -21,7 +21,7 @@ NON_DRAWER_COMMANDS = (
     "Walk around the building.",
 )
 EXPECTED_HANDOFFS = {
-    "1A": ("continuity_initiative_known",),
+    "1A": ("federal_program_known",),
     "1B": ("park_pursuit_resolved", "transport_route_identified", "theorist_identified", "missing_may_be_alive"),
     "1C": ("facility_proof", "captives_confirmed_alive", "national_detention_network_known"),
 }
@@ -89,7 +89,7 @@ def test_static_drawer_dependencies_have_no_later_scene_dependents() -> None:
         "k_sl_1a_k_r1",
     }
     assert drawer_only_facts == {
-        "continuity_initiative_known",
+        "federal_program_known",
         "drawer_gap_pointed_out",
         "house_marked_for_return",
         "friend_lead_actionable",

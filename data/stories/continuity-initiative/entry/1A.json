@@ -20,7 +20,7 @@
   },
   "scene_id": "1A",
   "schema": 1,
-  "source_fingerprint": "67b482233cf6d08b6ded2717f094bdf530c03920907e0bd7016169b608b5050c",
+  "source_fingerprint": "54ab7889850e66383103db3c7b47cb9bd2c970a560b53bd99fffec52d6aef6f7",
   "story_facts": [
     {
       "object": null,
@@ -305,12 +305,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "janus_archive",
-        "value": "regional_facility"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "key_evidence",
         "value": "friend_drawer"
       },
@@ -396,6 +390,12 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "purge_chamber",
+        "value": "regional_facility"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "secret_system_archive",
         "value": "regional_facility"
       },
       {
@@ -659,12 +659,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "janus_archive",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "key_evidence",
         "value": "under"
       },
@@ -750,6 +744,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "purge_chamber",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "secret_system_archive",
         "value": "in"
       },
       {

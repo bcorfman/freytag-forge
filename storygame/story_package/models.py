@@ -570,6 +570,7 @@ class WorldSource(_Model):
     kinds: tuple[KindDeclaration, ...] = ()
     facts: tuple[str, ...] = ()
     fact_effects: Mapping[str, tuple[WorldEffect, ...]] = {}
+    names: Mapping[str, str] = {}
     protected_knowledge: tuple[str, ...] = ()
     protected_entities: tuple[str, ...] = ()
     disclosure_guards: tuple[DisclosureGuard, ...] = ()

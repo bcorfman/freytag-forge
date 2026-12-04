@@ -35,7 +35,7 @@ def test_scene_1c_places_the_facility_arrival() -> None:
     locations = {location.id: location for location in PACKAGE.world.locations}
     for location_id in (
         "facility_perimeter",
-        "janus_archive",
+        "secret_system_archive",
         "purge_chamber",
         "detention_level",
         "broadcast_relay",

@@ -75,7 +75,7 @@ def test_warning_first_path_secures_card_then_reads_remaining_files() -> None:
     state.active_event_ids.add("SL-1A-D")
     engine.turn("Read the remaining files on Michelle's recovered memory card.")
 
-    assert Fact(predicate="continuity_initiative_known", subject="story", value="true") in state.facts.asserted
+    assert Fact(predicate="federal_program_known", subject="story", value="true") in state.facts.asserted
     assert Fact(predicate="friend_lead_actionable", subject="story", value="true") in state.facts.asserted
 
 
@@ -104,7 +104,7 @@ def test_complete_path_secures_card_with_files_and_park_lead() -> None:
     engine.turn("Read the files on Michelle's recovered memory card.")
 
     assert Fact(predicate="key_evidence_recovered", subject="story", value="true") in state.facts.asserted
-    assert Fact(predicate="continuity_initiative_known", subject="story", value="true") in state.facts.asserted
+    assert Fact(predicate="federal_program_known", subject="story", value="true") in state.facts.asserted
     assert Fact(predicate="friend_lead_actionable", subject="story", value="true") in state.facts.asserted
 
 
@@ -143,7 +143,7 @@ def test_a_reveal_the_narration_never_delivers_cannot_commit_or_move_the_scene()
     """A silent commit strands the player in the next scene with no reason to be there.
 
     Selecting Scene 1A's memory-card reveal while narrating only a scratch and a
-    few loose screws used to commit `continuity_initiative_known`, fire the
+    few loose screws used to commit `federal_program_known`, fire the
     canonical bridge, and carry Kristin to the park bench the player had never
     been told about. Nothing the player read explained the move.
     """
@@ -169,7 +169,7 @@ def test_a_reveal_the_narration_never_delivers_cannot_commit_or_move_the_scene()
     with pytest.raises(ProposalValidationError, match="memory card"):
         engine.turn("Look under the workstation.", clock_seconds=120)
 
-    assert Fact(predicate="continuity_initiative_known", subject="story", value="true") not in state.facts.asserted
+    assert Fact(predicate="federal_program_known", subject="story", value="true") not in state.facts.asserted
     assert Fact(predicate="friend_lead_actionable", subject="story", value="true") not in state.facts.asserted
     assert "SL-1A-B" not in state.fired_event_ids
     assert state.current_scene_id == "1A", "the story may not leave the house on a reveal the player never read"
@@ -200,7 +200,7 @@ def test_a_fully_conveyed_reveal_commits_and_opens_the_scene_exit() -> None:
 
     engine.turn("Look under the workstation.", clock_seconds=120)
 
-    assert Fact(predicate="continuity_initiative_known", subject="story", value="true") in state.facts.asserted
+    assert Fact(predicate="federal_program_known", subject="story", value="true") in state.facts.asserted
     assert Fact(predicate="friend_lead_actionable", subject="story", value="true") in state.facts.asserted
     assert Fact(predicate="key_evidence_recovered", subject="story", value="true") in state.facts.asserted
     assert "SL-1A-B" in state.fired_event_ids
@@ -235,7 +235,7 @@ def test_an_ungrounded_fully_conveyed_reveal_derives_its_grounding_and_commits()
 
     assert proposal.selected_knowledge_ids == ("k_sl_1a_b_r1",)
     assert proposal.segments[0].grounding_ids == ("k_sl_1a_b_r1",)
-    assert Fact(predicate="continuity_initiative_known", subject="story", value="true") in state.facts.asserted
+    assert Fact(predicate="federal_program_known", subject="story", value="true") in state.facts.asserted
 
 
 def test_an_ungrounded_partially_told_reveal_is_still_rejected() -> None:
@@ -254,7 +254,7 @@ def test_an_ungrounded_partially_told_reveal_is_still_rejected() -> None:
     with pytest.raises(ProposalValidationError, match="grounded"):
         engine.turn("Look under the workstation.", clock_seconds=120)
 
-    assert Fact(predicate="continuity_initiative_known", subject="story", value="true") not in state.facts.asserted
+    assert Fact(predicate="federal_program_known", subject="story", value="true") not in state.facts.asserted
 
 
 def test_declared_pressure_event_advances_without_provider_timing_or_prose_parsing() -> None:

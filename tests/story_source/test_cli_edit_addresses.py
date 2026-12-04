@@ -27,14 +27,14 @@ def copy_source(tmp_path: Path) -> Path:
         ("scene:1A.title", "Edited scene", "scenes/1A.yaml"),
         ("fact:friend_abduction_suspicion.purpose", "Edited purpose", "scenes/1A.yaml"),
         (
-            "delivery:continuity_initiative_known.must_convey[0]",
+            "delivery:federal_program_known.must_convey[0]",
             "[Michelle's memory card]",
             "scenes/1A.match.yaml",
         ),
         ("claim:k_sl_1a_a_r1.aliases[0]", "edited alias", "scenes/1A.match.yaml"),
         ("entity:key_evidence.name", "Edited card", "catalog.yaml"),
         ("beat:player_steadies_1a.say[0].text", "Edited beat", "scenes/1A.yaml"),
-        ("bridge:bridge_1a_actionable_lead.when[0]", "continuity_initiative_known", "scenes/1A.yaml"),
+        ("bridge:bridge_1a_actionable_lead.when[0]", "federal_program_known", "scenes/1A.yaml"),
         ("exit:t_1a_1b.bridge", "Edited exit", "scenes/1A.yaml"),
         ("reveal:sl_1a_a.title", "Edited reveal", "scenes/1A.yaml"),
         ("variant:sl_1a_a/r1.intent", "Edited variant", "scenes/1A.yaml"),
@@ -60,10 +60,10 @@ def test_set_resolves_match_delivery_special_case_and_inherited_claim_field(tmp_
     match_path.write_text(dumps_document(match), encoding="utf-8")
     monkeypatch.chdir(root)
 
-    assert main(["set", "delivery:continuity_initiative_known.must_convey[0]", "[Michelle's memory card]"]) == 0
+    assert main(["set", "delivery:federal_program_known.must_convey[0]", "[Michelle's memory card]"]) == 0
     assert main(["set", "claim:k_sl_1a_a_r1.aliases[0]", "edited shared alias"]) == 0
     updated = load_document(match_path)
-    assert updated["deliveries"]["continuity_initiative_known"]["must_convey"][0] == ["Michelle's memory card"]
+    assert updated["deliveries"]["federal_program_known"]["must_convey"][0] == ["Michelle's memory card"]
     assert updated["shared"]["common"]["aliases"] == ["edited shared alias"]
 
 

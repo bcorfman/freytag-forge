@@ -1800,7 +1800,7 @@ def test_the_player_character_is_not_listed_as_a_speaker_of_scene_statements() -
 
 
 def test_an_optional_storylet_is_excluded_once_its_rival_has_fired() -> None:
-    """SL-1A-B and SL-1A-D are both gated on continuity_initiative_known being unset.
+    """SL-1A-B and SL-1A-D are both gated on federal_program_known being unset.
 
     Only one of them can ever fire in a real playthrough, so a reconstructed
     history that contains both is a history no player could have had.
@@ -1828,14 +1828,14 @@ def test_a_fact_set_true_does_not_satisfy_a_gate_requiring_it_false() -> None:
     from storygame.runtime.validation import predicate_matches
     from storygame.story_package.models import FactPredicate
 
-    wants_unset = FactPredicate(fact_id="continuity_initiative_known", equals=False)
-    wants_set = FactPredicate(fact_id="continuity_initiative_known", equals=True)
+    wants_unset = FactPredicate(fact_id="federal_program_known", equals=False)
+    wants_set = FactPredicate(fact_id="federal_program_known", equals=True)
     facts = FactStore()
 
     assert predicate_matches(wants_unset, facts) is True
     assert predicate_matches(wants_set, facts) is False
 
-    facts.assert_fact(Fact(predicate="continuity_initiative_known", subject="story", value="true"))
+    facts.assert_fact(Fact(predicate="federal_program_known", subject="story", value="true"))
 
     assert predicate_matches(wants_unset, facts) is False
     assert predicate_matches(wants_set, facts) is True

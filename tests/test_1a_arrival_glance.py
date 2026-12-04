@@ -161,7 +161,7 @@ def test_orienting_commands_do_not_earn_the_deduction_on_turn_one_control(monkey
 
 def test_the_drawer_hint_names_only_the_carving(monkeypatch) -> None:
     delivery = next(
-        item for item in PACKAGE.deliveries if item.scene_id == "1A" and item.fact_id == "continuity_initiative_known"
+        item for item in PACKAGE.deliveries if item.scene_id == "1A" and item.fact_id == "federal_program_known"
     )
     assert delivery.cue_text == (
         "Kristin's initials, KMS, are newly carved into a drawer of "
@@ -180,7 +180,7 @@ def test_the_workstation_is_named_in_the_opening_before_the_hint(monkeypatch) ->
     entry = PACKAGE.scenes[0].metadata.entry_text
     assert "workstation" in entry
     delivery = next(
-        item for item in PACKAGE.deliveries if item.scene_id == "1A" and item.fact_id == "continuity_initiative_known"
+        item for item in PACKAGE.deliveries if item.scene_id == "1A" and item.fact_id == "federal_program_known"
     )
     _, engine = _engine(monkeypatch)
     assert _texts(engine.turn("Look around."))[-1] == delivery.cue_text

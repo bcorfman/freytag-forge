@@ -64,7 +64,7 @@ def test_required_storylet_stays_active_past_latest_turn() -> None:
         engine._activate_pacing()  # noqa: SLF001 - exercise the pacing boundary directly.
 
         assert "SL-1A-B" in state.active_event_ids
-        assert Fact(predicate="continuity_initiative_known", subject="story", value="true") not in state.facts.asserted
+        assert Fact(predicate="federal_program_known", subject="story", value="true") not in state.facts.asserted
 
 
 def test_real_package_requires_every_incident_route_storylet() -> None:

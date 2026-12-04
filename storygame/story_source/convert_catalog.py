@@ -82,4 +82,6 @@ def convert_catalog(package: StoryPackage, unplaced_facts: dict[str, Any]) -> di
     }
     if world.protected_entities:
         converted["protected_entities"] = list(world.protected_entities)
+    if world.names:
+        converted["names"] = {identifier: {"name": name} for identifier, name in world.names.items()}
     return converted

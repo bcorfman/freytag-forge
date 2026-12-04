@@ -141,7 +141,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         assert all(phrase in entry.delivery_text.casefold() for phrase in phrases)
         assert {(operation.fact_id, operation.value) for operation in entry.establishes} == {(fact_id, True)}
         realization = routes[storylet_id].realizations[0]
-        assert realization.protected_knowledge_boundaries == ("janus_phase_two",)
+        assert realization.protected_knowledge_boundaries == ("secret_system_phase_two",)
 
 
 def test_the_cart_tags_wait_for_the_held_transfers():

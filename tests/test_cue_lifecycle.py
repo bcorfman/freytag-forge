@@ -21,7 +21,7 @@ def test_same_turn_discovery_does_not_show_the_staged_cue() -> None:
 
     result = engine.turn("Search beneath the drawer.")
 
-    cue = next(item.cue_text for item in PACKAGE.deliveries if item.fact_id == "continuity_initiative_known")
+    cue = next(item.cue_text for item in PACKAGE.deliveries if item.fact_id == "federal_program_known")
     assert "key_evidence_recovered" in _true_facts(state)
     assert all(segment.text != cue for segment in result.segments)
     assert state.staged_cue_fact_id is None
@@ -30,8 +30,8 @@ def test_same_turn_discovery_does_not_show_the_staged_cue() -> None:
 
 def test_cloudflare_drops_a_cue_when_the_current_state_already_has_the_target() -> None:
     state = _state_1a(card_recovered=True)
-    state.facts.assert_fact(Fact(predicate="continuity_initiative_known", subject="story", value="true"))
-    state.staged_cue_fact_id = "continuity_initiative_known"
+    state.facts.assert_fact(Fact(predicate="federal_program_known", subject="story", value="true"))
+    state.staged_cue_fact_id = "federal_program_known"
     provider = CloudflareTurnProvider(worker_url="https://worker.invalid", token="test", state=state)
     proposal = TurnProposal(segments=(NarrationSegment(kind="narration", text="ordinary"),))
 

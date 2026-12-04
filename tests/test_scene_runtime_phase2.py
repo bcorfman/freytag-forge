@@ -235,7 +235,9 @@ def test_internal_validator_rejects_protected_and_unrouted_canonical_operations(
     state = RuntimeState.bootstrap(PACKAGE)
     for operation in (
         FactOperation(operation="assert", fact=Fact(predicate="facility_proof", subject="story", value="true")),
-        FactOperation(operation="assert", fact=Fact(predicate="janus_selection_system", subject="story", value="true")),
+        FactOperation(
+            operation="assert", fact=Fact(predicate="secret_system_selection_system", subject="story", value="true")
+        ),
     ):
         proposal = ResolvedTurnProposal(
             segments=(NarrationSegment(kind="narration", text="Internal validation fixture."),), operations=(operation,)

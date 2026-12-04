@@ -272,7 +272,7 @@ def test_engine_refusal_consumes_no_turn(monkeypatch: pytest.MonkeyPatch):
         lambda _state, questions: {next(iter(questions)): {"noul": 0.0 if "names_other_action" in questions else 1.0}},
         engine_refusal=True,
     )
-    engine.state.staged_cue_fact_id = "continuity_initiative_known"
+    engine.state.staged_cue_fact_id = "federal_program_known"
     before = engine.state.snapshot()
 
     engine.turn("Carry the workstation to the truck.")
@@ -281,8 +281,8 @@ def test_engine_refusal_consumes_no_turn(monkeypatch: pytest.MonkeyPatch):
     assert engine.state.facts == before.facts
     engine.turn("Search the kitchen.")
     assert calls == ["Search the kitchen."]
-    assert engine.state.last_turn_delivery.cue_fact_id == "continuity_initiative_known"
-    assert engine.state.delivered_cue_ids.count("continuity_initiative_known") == 1
+    assert engine.state.last_turn_delivery.cue_fact_id == "federal_program_known"
+    assert engine.state.delivered_cue_ids.count("federal_program_known") == 1
 
 
 def test_engine_refusal_unanswered_classifier_narrates_normally(monkeypatch: pytest.MonkeyPatch):

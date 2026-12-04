@@ -10,7 +10,7 @@
   {"scene": "2B", "true_facts": [], "command": "Pull up my file.", "expected": "k_sl_2b_a_r1", "turn_index": 0},
   {"scene": "2B", "true_facts": ["player_file_read"], "command": "Keep Brandon's name in the build record.", "expected": "k_sl_2b_b_r4", "turn_index": 5},
   {"scene": "2B", "true_facts": ["player_file_read"], "command": "Let Brandon erase his name from the build record.", "expected": "k_sl_2b_b_r5", "turn_index": 5},
-  {"scene": "2B", "true_facts": ["janus_evidence", "archive_crisis_understood"], "command": "Type one reply to the maintenance line on the medical terminal.", "expected": "k_sl_2b_c_r3", "turn_index": 5},
+  {"scene": "2B", "true_facts": ["secret_system_evidence", "archive_crisis_understood"], "command": "Type one reply to the maintenance line on the medical terminal.", "expected": "k_sl_2b_c_r3", "turn_index": 5},
   {"scene": "2C", "true_facts": [], "command": "Tell Rebecca nothing.", "expected": "k_sl_2c_c_r1", "turn_index": 0},
   {"scene": "2C", "true_facts": ["executive_offer_heard"], "command": "Head to the uplink and start sending the copied files.", "expected": "k_sl_2c_d_r3", "turn_index": 1},
   {"scene": "2C", "true_facts": ["executive_offer_heard"], "command": "Head to the transfer carts and free a cart of captives.", "expected": "k_sl_2c_d_r4", "turn_index": 1},

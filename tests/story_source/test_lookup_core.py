@@ -30,8 +30,8 @@ def test_unset_field_names_the_address(tmp_path: Path) -> None:
 
     package = _package(tmp_path)
 
-    with pytest.raises(KeyError, match="delivery:continuity_initiative_known.cue_text"):
-        story_text("delivery:continuity_initiative_known.cue_text", package=package)
+    with pytest.raises(KeyError, match="delivery:federal_program_known.cue_text"):
+        story_text("delivery:federal_program_known.cue_text", package=package)
 
 
 def test_negative_one_selects_the_unguarded_pacing_realization(tmp_path: Path) -> None:

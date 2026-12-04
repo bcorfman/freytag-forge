@@ -48,7 +48,7 @@ def test_gap_cue_is_staged_before_the_card_is_found() -> None:
 
     RuntimeEngine(state, lambda _input: {"segments": []})._activate_pacing()
 
-    assert state.staged_cue_fact_id == "continuity_initiative_known"
+    assert state.staged_cue_fact_id == "federal_program_known"
 
 
 def test_gap_cue_is_not_staged_once_the_card_is_recovered() -> None:
@@ -173,7 +173,7 @@ def test_recovery_and_custody_survive_a_snapshot_round_trip() -> None:
     engine.turn("Read Michelle's memory card.")
 
     assert "key_evidence_recovered" in _true_facts(restored)
-    assert "continuity_initiative_known" in _true_facts(restored)
+    assert "federal_program_known" in _true_facts(restored)
     assert _card_parent(restored) == "player"
 
 
