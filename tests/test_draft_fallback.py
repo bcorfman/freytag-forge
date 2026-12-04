@@ -74,7 +74,10 @@ def test_fallback_scorer_terms_are_two_sided():
         outcome="rejected",
         stop="piece_failure",
         rejected=True,
-        text=sw("That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the back door."),
+        text=sw(
+            "That did not work. Goal: Find evidence of $friend.first's disappearance. "
+            "$player.first can see the back door."
+        ),
         fallback=True,
     )
     case = {"expect": {"stops": ["piece_failure"], "turns_counted": 0, "model_calls": 0, "terms": []}}

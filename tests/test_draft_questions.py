@@ -30,7 +30,7 @@ def test_a_question_is_stored_with_its_command() -> None:
     result = run_draft_line(state, case["line"], FakeModel(case["calls"]))
 
     question = state.pending_reference_question
-    assert result.published == sw("Kristin picks up the phone.\n\nDo you mean the drawer or the back door?")
+    assert result.published == sw("$player.first picks up the phone.\n\nDo you mean the drawer or the back door?")
     assert question is not None
     assert question.original_command == "Open the drawer."
     assert question.noun == ""
@@ -53,13 +53,13 @@ def test_the_stored_choices_are_the_published_ones(tmp_path: Path) -> None:
                 "kind": "draft",
                 "piece": 1,
                 "reply": {
-                    "prose": sw("Kristin opens the drawer and moves the phone."),
+                    "prose": sw("$player.first opens the drawer and moves the phone."),
                     "attempt": {"about": ["phone"], "relocates": []},
                     "clarify": [],
                     "additions": [],
                     "changes": [
-                        {"op": "state", "thing": "drawer", "value": "open", "by": sw("Kristin")},
-                        {"op": "move", "thing": "phone", "to": sw("Kristin"), "by": sw("Kristin")},
+                        {"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},
+                        {"op": "move", "thing": "phone", "to": sw("$player.first"), "by": sw("$player.first")},
                     ],
                     "commitments": [],
                     "discovery": None,
@@ -72,7 +72,7 @@ def test_the_stored_choices_are_the_published_ones(tmp_path: Path) -> None:
 
     question = state.pending_reference_question
     assert question is not None
-    assert question.options == (("friend_phone", sw("Michelle's phone")), ("workstation_chair", "wooden chair"))
+    assert question.options == (("friend_phone", sw("$friend.first's phone")), ("workstation_chair", "wooden chair"))
     assert all(shown_name in result.published for _entity_id, shown_name in question.options)
 
 
@@ -86,11 +86,11 @@ def test_the_answer_reruns_only_that_command() -> None:
                 "kind": "draft",
                 "piece": 1,
                 "reply": {
-                    "prose": sw("Kristin opens the drawer."),
+                    "prose": sw("$player.first opens the drawer."),
                     "attempt": {"about": ["drawer"], "relocates": []},
                     "clarify": [],
                     "additions": [],
-                    "changes": [{"op": "state", "thing": "drawer", "value": "open", "by": sw("Kristin")}],
+                    "changes": [{"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")}],
                     "commitments": [],
                     "discovery": None,
                 },
@@ -117,7 +117,7 @@ def test_a_line_that_is_not_an_answer_is_a_new_line() -> None:
                 "kind": "draft",
                 "piece": 1,
                 "reply": {
-                    "prose": sw("Kristin studies the back door."),
+                    "prose": sw("$player.first studies the back door."),
                     "attempt": {"about": ["back door"], "relocates": []},
                     "clarify": [],
                     "additions": [],

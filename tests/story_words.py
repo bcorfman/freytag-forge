@@ -63,18 +63,38 @@ def _translate_frozen(value: str) -> str:
 def sw(text: str) -> str:
     """Resolve catalog variables in one test string."""
 
-    return resolve_text(_translate_frozen(text), _catalog())
+    return resolve_text(text, _catalog())
 
 
 def sw_data(obj: Any) -> Any:
-    """Resolve variables and frozen story words throughout loaded test data."""
+    """Resolve variables throughout loaded test data."""
 
     if isinstance(obj, str):
-        return sw(_translate_frozen(obj))
+        return sw(obj)
     if isinstance(obj, Mapping):
         return {key: sw_data(value) for key, value in obj.items()}
     if isinstance(obj, list):
         return [sw_data(value) for value in obj]
     if isinstance(obj, tuple):
         return tuple(sw_data(value) for value in obj)
+    return obj
+
+
+def sw_frozen(text: str) -> str:
+    """Translate a frozen record's prose to current catalog-backed words."""
+
+    return sw(_translate_frozen(text))
+
+
+def sw_frozen_data(obj: Any) -> Any:
+    """Translate frozen story words, then resolve variables in loaded data."""
+
+    if isinstance(obj, str):
+        return sw_frozen(obj)
+    if isinstance(obj, Mapping):
+        return {key: sw_frozen_data(value) for key, value in obj.items()}
+    if isinstance(obj, list):
+        return [sw_frozen_data(value) for value in obj]
+    if isinstance(obj, tuple):
+        return tuple(sw_frozen_data(value) for value in obj)
     return obj

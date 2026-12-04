@@ -58,11 +58,11 @@ def _score(case_id: str, monkeypatch: pytest.MonkeyPatch):
                     "kind": "draft",
                     "piece": 1,
                     "reply": {
-                        "prose": sw("Kristin pulls the drawer open."),
+                        "prose": sw("$player.first pulls the drawer open."),
                         "attempt": {"about": ["drawer"], "relocates": []},
                         "clarify": [],
                         "additions": [],
-                        "changes": [{"op": "state", "thing": "drawer", "value": "open", "by": sw("Kristin")}],
+                        "changes": [{"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")}],
                         "commitments": [],
                         "discovery": None,
                     },

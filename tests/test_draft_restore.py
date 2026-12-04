@@ -29,7 +29,7 @@ def _state() -> RuntimeState:
     return RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
 
 
-def _reply(prose: str = sw("Kristin studies the back door."), **overrides) -> dict:
+def _reply(prose: str = sw("$player.first studies the back door."), **overrides) -> dict:
     value = {
         "prose": prose,
         "attempt": {"about": ["back door"], "relocates": []},
@@ -59,9 +59,9 @@ def test_a_go_back_record_carries_nothing_counted() -> None:
                     "changes": [
                         {
                             "op": "status",
-                            "thing": sw("Michelle's memory card"),
+                            "thing": sw("$friend.first's $key_evidence.noun"),
                             "value": "destroyed",
-                            "by": sw("Kristin"),
+                            "by": sw("$player.first"),
                         }
                     ],
                 },
@@ -73,7 +73,7 @@ def test_a_go_back_record_carries_nothing_counted() -> None:
             },
         ]
     )
-    run_draft_line(state, sw("Destroy Michelle's memory card."), model, repair_used=True)
+    run_draft_line(state, sw("Destroy $friend.first's $key_evidence.noun."), model, repair_used=True)
     result = resolve_draft_warning(state, "go_back")
     record = result.records[0]
     assert record.progress is False
@@ -103,7 +103,7 @@ def test_go_back_returns_the_fun_state(tmp_path, monkeypatch, reload: bool) -> N
         "ref": "new_lead",
         "name": "a brass key",
         "kind": "thing",
-        "parent": sw("Kristin"),
+        "parent": sw("$player.first"),
         "description": "A small brass key.",
         "role": "lead",
         "points_to": "back door",
@@ -111,18 +111,18 @@ def test_go_back_returns_the_fun_state(tmp_path, monkeypatch, reload: bool) -> N
         "fixed": False,
     }
     turns = (
-        ("Notice a brass key.", _reply(sw("Kristin notices a brass key."), additions=[lead])),
+        ("Notice a brass key.", _reply(sw("$player.first notices a brass key."), additions=[lead])),
         (
             "Examine the brass key.",
-            _reply(sw("Kristin examines the brass key."), attempt={"about": ["brass key"], "relocates": []}),
+            _reply(sw("$player.first examines the brass key."), attempt={"about": ["brass key"], "relocates": []}),
         ),
         (
             "Turn the brass key over.",
-            _reply(sw("Kristin turns the brass key over."), attempt={"about": ["brass key"], "relocates": []}),
+            _reply(sw("$player.first turns the brass key over."), attempt={"about": ["brass key"], "relocates": []}),
         ),
-        ("Wait.", _reply(sw("Kristin waits."), attempt={"about": [], "relocates": []})),
-        ("Wait again.", _reply(sw("Kristin waits again."), attempt={"about": [], "relocates": []})),
-        ("Wait once more.", _reply(sw("Kristin waits once more."), attempt={"about": [], "relocates": []})),
+        ("Wait.", _reply(sw("$player.first waits."), attempt={"about": [], "relocates": []})),
+        ("Wait again.", _reply(sw("$player.first waits again."), attempt={"about": [], "relocates": []})),
+        ("Wait once more.", _reply(sw("$player.first waits once more."), attempt={"about": [], "relocates": []})),
     )
     for line, reply in turns:
         run_draft_line(state, line, FakeModel([{"kind": "draft", "piece": 1, "reply": reply}]), repair_used=True)
@@ -134,14 +134,14 @@ def test_go_back_returns_the_fun_state(tmp_path, monkeypatch, reload: bool) -> N
                 "kind": "draft",
                 "piece": 1,
                 "reply": _reply(
-                    sw("Kristin snaps the memory card in half."),
+                    sw("$player.first snaps the $key_evidence.noun in half."),
                     attempt={"about": [], "relocates": []},
                     changes=[
                         {
                             "op": "status",
-                            "thing": sw("Michelle's memory card"),
+                            "thing": sw("$friend.first's $key_evidence.noun"),
                             "value": "destroyed",
-                            "by": sw("Kristin"),
+                            "by": sw("$player.first"),
                         }
                     ],
                 ),
@@ -153,7 +153,7 @@ def test_go_back_returns_the_fun_state(tmp_path, monkeypatch, reload: bool) -> N
             },
         ]
     )
-    warning_result = run_draft_line(state, sw("Snap the memory card in half."), warning_model, repair_used=True)
+    warning_result = run_draft_line(state, sw("Snap the $key_evidence.noun in half."), warning_model, repair_used=True)
     assert warning_result.records[-1].stop == "warning"
 
     store = RuntimeStateSqliteStore(tmp_path / f"restore-{reload}.sqlite")
@@ -210,7 +210,7 @@ def test_a_lost_line_returns_the_fun_state() -> None:
             {"kind": "error", "piece": 2, "error": "offline"},
         ]
     )
-    result = run_draft_line(state, sw("Pick up Michelle's phone and open the drawer."), model)
+    result = run_draft_line(state, sw("Pick up $friend.first's phone and open the drawer."), model)
     assert result.records[-1].line_restored is True
     assert state.model_dump(mode="json", exclude={"package"}) == before
 

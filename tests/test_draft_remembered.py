@@ -57,7 +57,7 @@ def test_open_threads_are_sent_in_view_up_to_three():
             "handle": "t3",
             "kind": "promise",
             "thing": "the manuscript pages",
-            "points_to": sw("what Kristin promised"),
+            "points_to": sw("what $player.first promised"),
             "promise": "Keep the pages safe.",
         },
     ]
@@ -83,7 +83,7 @@ def test_a_new_scene_brings_back_one_detail_once():
                 "kind": "draft",
                 "piece": 1,
                 "reply": {
-                    "prose": sw("Kristin waits."),
+                    "prose": sw("$player.first waits."),
                     "attempt": {"about": [], "relocates": []},
                     "clarify": [],
                     "additions": [],
@@ -96,7 +96,7 @@ def test_a_new_scene_brings_back_one_detail_once():
                 "kind": "draft",
                 "piece": 1,
                 "reply": {
-                    "prose": sw("Kristin waits again."),
+                    "prose": sw("$player.first waits again."),
                     "attempt": {"about": [], "relocates": []},
                     "clarify": [],
                     "additions": [],
@@ -129,11 +129,11 @@ def test_a_new_scene_brings_back_one_detail_once():
 def test_the_review_gets_neither_part():
     payload = review_payload(
         command="Wait.",
-        draft=sw("Kristin waits."),
+        draft=sw("$player.first waits."),
         changes=[],
         discovery=None,
         facts=[],
-        scene={"protagonist": sw("Kristin"), "place": "the kitchen", "things": [], "people": [], "custody": []},
+        scene={"protagonist": sw("$player.first"), "place": "the kitchen", "things": [], "people": [], "custody": []},
     )
     assert "open_threads" not in payload
     assert "remembered" not in payload

@@ -127,7 +127,7 @@ def test_a_rejected_finished_line_is_never_published(monkeypatch: pytest.MonkeyP
     original = NarrationSafetyValidator.validate
     monkeypatch.setattr(NarrationSafetyValidator, "validate", reject_composed_call)
 
-    result = run_draft_line(state, sw("Pick up Michelle's phone."), FakeModel(case["calls"]))
+    result = run_draft_line(state, sw("Pick up $friend.first's phone."), FakeModel(case["calls"]))
 
     assert result.published == ""
     assert state.model_dump(mode="json") == before

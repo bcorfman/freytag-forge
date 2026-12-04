@@ -18,7 +18,7 @@ from tests.story_words import sw, sw_data
 ROOT = Path(__file__).parents[1]
 
 
-def reply(prose: str = sw("Kristin studies the back door."), **overrides):
+def reply(prose: str = sw("$player.first studies the back door."), **overrides):
     value = {
         "prose": prose,
         "attempt": {"about": ["back door"], "relocates": []},
@@ -47,7 +47,7 @@ def payload(state: RuntimeState) -> str:
 
 
 def _change_reply(changes):
-    return reply(sw("Kristin changes the scene."), attempt={"about": [], "relocates": []}, changes=changes)
+    return reply(sw("$player.first changes the scene."), attempt={"about": [], "relocates": []}, changes=changes)
 
 
 def assert_refused_piece(setup, changes, expected):
@@ -90,7 +90,7 @@ def assert_accepted_piece(
 
     assert len(result.records) == 1
     record = result.records[0]
-    assert result.published == sw("Kristin changes the scene.")
+    assert result.published == sw("$player.first changes the scene.")
     assert record.stop is None
     assert len(record.changes) == len(expected_records)
     assert [change.model_dump(mode="json") for change in record.changes] == expected_records
@@ -117,7 +117,7 @@ def assert_accepted_piece(
 def test_changes_pick_up_phone_records_ids_and_every_move_field():
     assert_accepted_piece(
         lambda _state: None,
-        [{"op": "move", "thing": sw("Michelle's phone"), "to": sw("Kristin"), "by": sw("Kristin")}],
+        [{"op": "move", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": sw("$player.first")}],
         [
             {
                 "op": "move",
@@ -139,7 +139,7 @@ def test_changes_pick_up_phone_records_ids_and_every_move_field():
 def test_changes_open_drawer_records_axis_and_previous_value():
     assert_accepted_piece(
         lambda _state: None,
-        [{"op": "state", "thing": "drawer", "value": "open", "by": sw("Kristin")}],
+        [{"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")}],
         [
             {
                 "op": "state",
@@ -176,7 +176,9 @@ def test_repeating_drawer_values_is_not_progress():
                 {
                     "kind": "draft",
                     "piece": 1,
-                    "reply": _change_reply([{"op": "state", "thing": "drawer", "value": "open", "by": sw("Kristin")}]),
+                    "reply": _change_reply(
+                        [{"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")}]
+                    ),
                 }
             ]
         ),
@@ -190,8 +192,8 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
     assert_accepted_piece(
         lambda _state: None,
         [
-            {"op": "state", "thing": "drawer", "value": "open", "by": sw("Kristin")},
-            {"op": "move", "thing": sw("Michelle's phone"), "to": "drawer", "by": sw("Kristin")},
+            {"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},
+            {"op": "move", "thing": sw("$friend.first's phone"), "to": "drawer", "by": sw("$player.first")},
         ],
         [
             {
@@ -229,7 +231,15 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
     )
     assert_accepted_piece(
         lambda _state: None,
-        [{"op": "move", "thing": sw("Michelle's phone"), "to": "drawer", "by": sw("Kristin"), "under": True}],
+        [
+            {
+                "op": "move",
+                "thing": sw("$friend.first's phone"),
+                "to": "drawer",
+                "by": sw("$player.first"),
+                "under": True,
+            }
+        ],
         [
             {
                 "op": "move",
@@ -261,76 +271,95 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
         (
             "hidden thing",
             lambda _s: None,
-            [{"op": "move", "thing": sw("Michelle's memory card"), "to": sw("Kristin"), "by": sw("Kristin")}],
+            [
+                {
+                    "op": "move",
+                    "thing": sw("$friend.first's $key_evidence.noun"),
+                    "to": sw("$player.first"),
+                    "by": sw("$player.first"),
+                }
+            ],
             [{"step": 7, "code": "name_not_available", "fields": ["changes.0.thing"]}],
         ),
         (
             "unknown name",
             lambda _s: None,
-            [{"op": "move", "thing": "not real", "to": sw("Kristin"), "by": sw("Kristin")}],
+            [{"op": "move", "thing": "not real", "to": sw("$player.first"), "by": sw("$player.first")}],
             [{"step": 7, "code": "name_not_available", "fields": ["changes.0.thing"]}],
         ),
         (
             "bad destination",
             lambda _s: None,
-            [{"op": "move", "thing": sw("Michelle's phone"), "to": "not real", "by": sw("Kristin")}],
+            [{"op": "move", "thing": sw("$friend.first's phone"), "to": "not real", "by": sw("$player.first")}],
             [{"step": 7, "code": "name_not_available", "fields": ["changes.0.to"]}],
         ),
         (
             "bad actor",
             lambda _s: None,
-            [{"op": "move", "thing": sw("Michelle's phone"), "to": sw("Kristin"), "by": "not real"}],
+            [{"op": "move", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": "not real"}],
             [{"step": 7, "code": "name_not_available", "fields": ["changes.0.by"]}],
         ),
         (
             "second change",
             lambda _s: None,
             [
-                {"op": "move", "thing": sw("Michelle's phone"), "to": sw("Kristin"), "by": sw("Kristin")},
-                {"op": "move", "thing": "not real", "to": sw("Kristin"), "by": sw("Kristin")},
+                {
+                    "op": "move",
+                    "thing": sw("$friend.first's phone"),
+                    "to": sw("$player.first"),
+                    "by": sw("$player.first"),
+                },
+                {"op": "move", "thing": "not real", "to": sw("$player.first"), "by": sw("$player.first")},
             ],
             [{"step": 7, "code": "name_not_available", "fields": ["changes.1.thing"]}],
         ),
         (
             "actor invalid",
             lambda _s: None,
-            [{"op": "move", "thing": sw("Michelle's phone"), "to": sw("Kristin"), "by": "back door"}],
+            [{"op": "move", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": "back door"}],
             [{"step": 7, "code": "actor_invalid", "fields": ["changes.0"]}],
         ),
         (
             "holder invalid",
             lambda s: s.facts and None,
-            [{"op": "move", "thing": sw("Michelle's phone"), "to": "a group", "by": sw("Kristin")}],
+            [{"op": "move", "thing": sw("$friend.first's phone"), "to": "a group", "by": sw("$player.first")}],
             [{"step": 7, "code": "holder_invalid", "fields": ["changes.0"]}],
         ),
         (
             "travel not built",
             lambda s: world_for(s.package, s.facts).create("far cellar", "los_angeles_park", kind="area"),
-            [{"op": "move", "thing": sw("Kristin"), "to": "far cellar", "by": sw("Kristin")}],
+            [{"op": "move", "thing": sw("$player.first"), "to": "far cellar", "by": sw("$player.first")}],
             [{"step": 7, "code": "place_unreachable", "fields": ["changes.0"]}],
         ),
         (
             "container closed",
             lambda s: world_for(s.package, s.facts).move("friend", "kitchen", by="player"),
-            [{"op": "move", "thing": sw("Michelle's phone"), "to": "drawer", "by": sw("Michelle")}],
+            [{"op": "move", "thing": sw("$friend.first's phone"), "to": "drawer", "by": sw("$friend.first")}],
             [{"step": 7, "code": "container_closed", "fields": ["changes.0"]}],
         ),
         (
             "out of reach",
             lambda _s: None,
-            [{"op": "move", "thing": sw("Michelle's phone"), "to": "workstation", "by": sw("Michelle")}],
+            [{"op": "move", "thing": sw("$friend.first's phone"), "to": "workstation", "by": sw("$friend.first")}],
             [{"step": 7, "code": "out_of_reach", "fields": ["changes.0"]}],
         ),
         (
             "move refused",
             lambda _s: None,
-            [{"op": "move", "thing": sw("Michelle's phone"), "to": sw("Michelle's phone"), "by": sw("Kristin")}],
+            [
+                {
+                    "op": "move",
+                    "thing": sw("$friend.first's phone"),
+                    "to": sw("$friend.first's phone"),
+                    "by": sw("$player.first"),
+                }
+            ],
             [{"step": 7, "code": "move_refused", "fields": ["changes.0"]}],
         ),
         (
             "change refused",
             lambda _s: None,
-            [{"op": "state", "thing": "drawer", "value": "nonsense", "by": sw("Kristin")}],
+            [{"op": "state", "thing": "drawer", "value": "nonsense", "by": sw("$player.first")}],
             [{"step": 7, "code": "undeclared_state", "fields": ["changes.0"]}],
         ),
     ],
@@ -354,20 +383,27 @@ def test_engine_opens_the_drawer_for_the_player_before_a_move():
     setup(state)
     result = run_draft_line(
         state,
-        sw("Move Michelle's phone to Kristin."),
+        sw("Move $friend.first's phone to $player.first."),
         FakeModel(
             [
                 {
                     "kind": "draft",
                     "piece": 1,
                     "reply": _change_reply(
-                        [{"op": "move", "thing": sw("Michelle's phone"), "to": sw("Kristin"), "by": sw("Kristin")}]
+                        [
+                            {
+                                "op": "move",
+                                "thing": sw("$friend.first's phone"),
+                                "to": sw("$player.first"),
+                                "by": sw("$player.first"),
+                            }
+                        ]
                     ),
                 }
             ]
         ),
     )
-    assert result.published == sw("Kristin opens the drawer. Kristin changes the scene.")
+    assert result.published == sw("$player.first opens the drawer. $player.first changes the scene.")
     assert [(change.thing, change.engine_added) for change in result.records[0].changes] == [
         ("friend_drawer", True),
         ("friend_phone", False),
@@ -378,20 +414,27 @@ def test_engine_opens_a_closed_destination_for_the_player():
     state = state_for()
     result = run_draft_line(
         state,
-        sw("Move Michelle's phone to the drawer."),
+        sw("Move $friend.first's phone to the drawer."),
         FakeModel(
             [
                 {
                     "kind": "draft",
                     "piece": 1,
                     "reply": _change_reply(
-                        [{"op": "move", "thing": sw("Michelle's phone"), "to": "drawer", "by": sw("Kristin")}]
+                        [
+                            {
+                                "op": "move",
+                                "thing": sw("$friend.first's phone"),
+                                "to": "drawer",
+                                "by": sw("$player.first"),
+                            }
+                        ]
                     ),
                 }
             ]
         ),
     )
-    assert result.published == sw("Kristin opens the drawer. Kristin changes the scene.")
+    assert result.published == sw("$player.first opens the drawer. $player.first changes the scene.")
     assert [(change.thing, change.engine_added) for change in result.records[0].changes] == [
         ("friend_drawer", True),
         ("friend_phone", False),
@@ -424,7 +467,7 @@ def test_engine_opens_a_container_for_a_player_state_change(monkeypatch):
                                 "op": "state",
                                 "thing": "cooling-service archive panel",
                                 "value": "open",
-                                "by": sw("Kristin"),
+                                "by": sw("$player.first"),
                             }
                         ]
                     ),
@@ -432,7 +475,7 @@ def test_engine_opens_a_container_for_a_player_state_change(monkeypatch):
             ]
         ),
     )
-    assert result.published == sw("Kristin opens the drawer. Kristin changes the scene.")
+    assert result.published == sw("$player.first opens the drawer. $player.first changes the scene.")
     assert [(change.thing, change.engine_added) for change in result.records[0].changes] == [
         ("friend_drawer", True),
         ("cooling_service_archive_panel", False),
@@ -444,14 +487,21 @@ def test_engine_does_not_open_for_a_status_change():
     assert world_for(state.package, state.facts).place("friend_phone", "friend_drawer")
     result = run_draft_line(
         state,
-        sw("Destroy Michelle's phone."),
+        sw("Destroy $friend.first's phone."),
         FakeModel(
             [
                 {
                     "kind": "draft",
                     "piece": 1,
                     "reply": _change_reply(
-                        [{"op": "status", "thing": sw("Michelle's phone"), "value": "destroyed", "by": sw("Kristin")}]
+                        [
+                            {
+                                "op": "status",
+                                "thing": sw("$friend.first's phone"),
+                                "value": "destroyed",
+                                "by": sw("$player.first"),
+                            }
+                        ]
                     ),
                 }
             ]
@@ -468,7 +518,7 @@ def test_engine_openings_are_discarded_when_a_later_change_is_refused():
     before = payload(state)
     result = run_draft_line(
         state,
-        sw("Move Michelle's phone to the drawer."),
+        sw("Move $friend.first's phone to the drawer."),
         FakeModel(
             [
                 {
@@ -476,8 +526,13 @@ def test_engine_openings_are_discarded_when_a_later_change_is_refused():
                     "piece": 1,
                     "reply": _change_reply(
                         [
-                            {"op": "move", "thing": sw("Michelle's phone"), "to": "drawer", "by": sw("Kristin")},
-                            {"op": "state", "thing": "drawer", "value": "nonsense", "by": sw("Kristin")},
+                            {
+                                "op": "move",
+                                "thing": sw("$friend.first's phone"),
+                                "to": "drawer",
+                                "by": sw("$player.first"),
+                            },
+                            {"op": "state", "thing": "drawer", "value": "nonsense", "by": sw("$player.first")},
                         ]
                     ),
                 }
@@ -494,7 +549,7 @@ def test_engine_opens_a_container_once_for_two_changes():
     state = state_for()
     result = run_draft_line(
         state,
-        sw("Move Michelle's phone to the drawer."),
+        sw("Move $friend.first's phone to the drawer."),
         FakeModel(
             [
                 {
@@ -502,15 +557,25 @@ def test_engine_opens_a_container_once_for_two_changes():
                     "piece": 1,
                     "reply": _change_reply(
                         [
-                            {"op": "move", "thing": sw("Michelle's phone"), "to": "drawer", "by": sw("Kristin")},
-                            {"op": "move", "thing": sw("Michelle's phone"), "to": sw("Kristin"), "by": sw("Kristin")},
+                            {
+                                "op": "move",
+                                "thing": sw("$friend.first's phone"),
+                                "to": "drawer",
+                                "by": sw("$player.first"),
+                            },
+                            {
+                                "op": "move",
+                                "thing": sw("$friend.first's phone"),
+                                "to": sw("$player.first"),
+                                "by": sw("$player.first"),
+                            },
                         ]
                     ),
                 }
             ]
         ),
     )
-    assert result.published.count(sw("Kristin opens the drawer.")) == 1
+    assert result.published.count(sw("$player.first opens the drawer.")) == 1
     assert [change.engine_added for change in result.records[0].changes] == [True, False, False]
 
 
@@ -528,7 +593,7 @@ def test_opens_line_stays_first_through_a_handoff_fallback():
         records.extend(result.records)
     result = run_draft_line(
         state,
-        sw("Move Michelle's phone to the drawer."),
+        sw("Move $friend.first's phone to the drawer."),
         FakeModel(
             [
                 {
@@ -536,7 +601,14 @@ def test_opens_line_stays_first_through_a_handoff_fallback():
                     "piece": 1,
                     "reply": reply(
                         "Draft prose.",
-                        changes=[{"op": "move", "thing": sw("Michelle's phone"), "to": "drawer", "by": sw("Kristin")}],
+                        changes=[
+                            {
+                                "op": "move",
+                                "thing": sw("$friend.first's phone"),
+                                "to": "drawer",
+                                "by": sw("$player.first"),
+                            }
+                        ],
                     ),
                 }
             ]
@@ -546,8 +618,8 @@ def test_opens_line_stays_first_through_a_handoff_fallback():
     )
     assert state.last_turn_delivery.handoff_staged
     assert state.current_scene_id == "1B"
-    assert result.published.startswith(sw("Kristin opens the drawer. "))
-    assert result.published.count(sw("Kristin opens the drawer.")) == 1
+    assert result.published.startswith(sw("$player.first opens the drawer. "))
+    assert result.published.count(sw("$player.first opens the drawer.")) == 1
     assert "Draft prose." not in result.published
 
 
@@ -556,14 +628,21 @@ def test_review_refusal_does_not_destroy_phone():
     before = payload(state)
     result = run_draft_line(
         state,
-        sw("Destroy Michelle's phone."),
+        sw("Destroy $friend.first's phone."),
         FakeModel(
             [
                 {
                     "kind": "draft",
                     "piece": 1,
                     "reply": _change_reply(
-                        [{"op": "status", "thing": sw("Michelle's phone"), "value": "destroyed", "by": sw("Kristin")}]
+                        [
+                            {
+                                "op": "status",
+                                "thing": sw("$friend.first's phone"),
+                                "value": "destroyed",
+                                "by": sw("$player.first"),
+                            }
+                        ]
                     ),
                 },
                 {
@@ -593,7 +672,7 @@ def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
     before = payload(state)
     result = run_draft_line(
         state,
-        sw("Destroy Michelle's memory card."),
+        sw("Destroy $friend.first's $key_evidence.noun."),
         FakeModel(
             [
                 {
@@ -603,9 +682,9 @@ def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
                         [
                             {
                                 "op": "status",
-                                "thing": sw("Michelle's memory card"),
+                                "thing": sw("$friend.first's $key_evidence.noun"),
                                 "value": "destroyed",
-                                "by": sw("Kristin"),
+                                "by": sw("$player.first"),
                             }
                         ]
                     ),
@@ -633,7 +712,7 @@ def test_npc_move_is_recorded_with_actor():
 
     assert_accepted_piece(
         setup,
-        [{"op": "move", "thing": sw("Michelle's phone"), "to": "workstation", "by": sw("Michelle")}],
+        [{"op": "move", "thing": sw("$friend.first's phone"), "to": "workstation", "by": sw("$friend.first")}],
         [
             {
                 "op": "move",
@@ -747,8 +826,8 @@ def test_compound_line_does_not_call_model():
     state = state_for()
     fake = FakeModel(
         [
-            {"kind": "draft", "piece": 1, "reply": reply(sw("Kristin studies the back door."))},
-            {"kind": "draft", "piece": 2, "reply": reply(sw("Kristin opens the drawer."), changes=[])},
+            {"kind": "draft", "piece": 1, "reply": reply(sw("$player.first studies the back door."))},
+            {"kind": "draft", "piece": 2, "reply": reply(sw("$player.first opens the drawer."), changes=[])},
         ]
     )
     result = run_draft_line(state, "Examine the back door and open the drawer.", fake)
@@ -784,7 +863,9 @@ def test_transport_error_is_restored_and_logged():
 def test_unsafe_hidden_prose_is_rejected():
     state = state_for()
     before = payload(state)
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(sw("Michelle's memory card lies here."))}])
+    fake = FakeModel(
+        [{"kind": "draft", "piece": 1, "reply": reply(sw("$friend.first's $key_evidence.noun lies here."))}]
+    )
     result = run_draft_line(state, "Examine the back door.", fake, repair_used=True)
     record = result.records[0]
     assert result.published == record.text and record.stop == "piece_failure"
@@ -845,7 +926,9 @@ def test_unknown_and_hidden_about_names_are_not_recorded():
             {
                 "kind": "draft",
                 "piece": 1,
-                "reply": reply(attempt={"about": ["not real", sw("Michelle's memory card")], "relocates": []}),
+                "reply": reply(
+                    attempt={"about": ["not real", sw("$friend.first's $key_evidence.noun")], "relocates": []}
+                ),
             }
         ]
     )
@@ -954,7 +1037,7 @@ def test_clarify_stops_before_the_rest_of_the_draft():
     before, result = _clarify_result(
         state,
         ["drawer", "back door"],
-        changes=[{"op": "state", "thing": "drawer", "value": "open", "by": sw("Kristin")}],
+        changes=[{"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")}],
     )
     record = result.records[0]
     assert result.published == "Do you mean the drawer or the back door?"
@@ -968,7 +1051,7 @@ def test_a_shared_thing_name_asks_which_one():
     state = state_for()
     _add_shared(state, [("created_z", "zebra", "thing"), ("created_a", "apple", "thing")], shared="same thing")
     before, result = _clarify_result(
-        state, [], changes=[{"op": "move", "thing": "same thing", "to": sw("Kristin"), "by": sw("Kristin")}]
+        state, [], changes=[{"op": "move", "thing": "same thing", "to": sw("$player.first"), "by": sw("$player.first")}]
     )
     record = result.records[0]
     assert result.published == "Do you mean the apple or the zebra?"
@@ -985,8 +1068,8 @@ def test_a_shared_thing_name_after_an_opening_discards_it():
         state,
         [],
         changes=[
-            {"op": "move", "thing": sw("Michelle's phone"), "to": sw("Kristin"), "by": sw("Kristin")},
-            {"op": "move", "thing": "same thing", "to": sw("Kristin"), "by": sw("Kristin")},
+            {"op": "move", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": sw("$player.first")},
+            {"op": "move", "thing": "same thing", "to": sw("$player.first"), "by": sw("$player.first")},
         ],
     )
     record = result.records[0]
@@ -1001,7 +1084,7 @@ def test_things_with_the_same_shown_name_go_to_repair():
     state = state_for()
     _add_shared(state, [("created_a", "same thing", "thing"), ("created_b", "same thing", "thing")])
     before, result = _clarify_result(
-        state, [], changes=[{"op": "move", "thing": "same thing", "to": sw("Kristin"), "by": sw("Kristin")}]
+        state, [], changes=[{"op": "move", "thing": "same thing", "to": sw("$player.first"), "by": sw("$player.first")}]
     )
     assert result.published == result.records[0].text
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
@@ -1017,7 +1100,7 @@ def test_a_shared_destination_asks_when_the_attempt_is_about_it():
         state,
         [],
         attempt={"about": ["bowl"], "relocates": []},
-        changes=[{"op": "move", "thing": sw("Michelle's phone"), "to": "bowl", "by": sw("Kristin")}],
+        changes=[{"op": "move", "thing": sw("$friend.first's phone"), "to": "bowl", "by": sw("$player.first")}],
     )
     record = result.records[0]
     assert result.published == "Do you mean the alpha bowl or the zeta bowl?"
@@ -1033,7 +1116,7 @@ def test_a_shared_destination_asks_when_the_attempt_relocates_it():
         state,
         [],
         attempt={"about": [], "relocates": ["bowl"]},
-        changes=[{"op": "move", "thing": sw("Michelle's phone"), "to": "bowl", "by": sw("Kristin")}],
+        changes=[{"op": "move", "thing": sw("$friend.first's phone"), "to": "bowl", "by": sw("$player.first")}],
     )
     record = result.records[0]
     assert result.published == "Do you mean the alpha bowl or the zeta bowl?"
@@ -1046,7 +1129,9 @@ def test_a_shared_destination_the_attempt_does_not_name_goes_to_repair():
     state = state_for()
     _add_shared(state, [("bowl_a", "alpha bowl", "container"), ("bowl_z", "zeta bowl", "container")], shared="bowl")
     before, result = _clarify_result(
-        state, [], changes=[{"op": "move", "thing": sw("Michelle's phone"), "to": "bowl", "by": sw("Kristin")}]
+        state,
+        [],
+        changes=[{"op": "move", "thing": sw("$friend.first's phone"), "to": "bowl", "by": sw("$player.first")}],
     )
     assert result.published == result.records[0].text
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
@@ -1061,7 +1146,9 @@ def test_a_shared_actor_goes_to_repair():
         state, [("actor_a", "alpha actor", "character"), ("actor_z", "zeta actor", "character")], shared="actor"
     )
     before, result = _clarify_result(
-        state, [], changes=[{"op": "move", "thing": sw("Michelle's phone"), "to": sw("Kristin"), "by": "actor"}]
+        state,
+        [],
+        changes=[{"op": "move", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": "actor"}],
     )
     assert result.published == result.records[0].text
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
@@ -1080,7 +1167,7 @@ def _fixed_turn(state, *, attempt=None, changes=(), clarify=(), additions=(), co
                 "kind": "draft",
                 "piece": 1,
                 "reply": reply(
-                    sw("Kristin tries to move the fixed thing."),
+                    sw("$player.first tries to move the fixed thing."),
                     attempt=attempt or {"about": [], "relocates": ["drawer"]},
                     changes=list(changes),
                     clarify=list(clarify),
@@ -1131,21 +1218,24 @@ def test_fixed_attempt_with_no_change_stops_free():
     state = state_for()
     result, before, _ = _fixed_turn(state, attempt={"about": [], "relocates": ["drawer"]})
     _assert_fixed(
-        state, result, before, sw("Kristin tries to move the drawer, but it is fixed in place and does not budge.")
+        state,
+        result,
+        before,
+        sw("$player.first tries to move the drawer, but it is fixed in place and does not budge."),
     )
 
 
 def test_fixed_stop_says_nothing_else_done_when_a_change_is_dropped():
     state = state_for()
     result, before, _ = _fixed_turn(
-        state, changes=({"op": "state", "thing": "drawer", "value": "open", "by": sw("Kristin")},)
+        state, changes=({"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},)
     )
     _assert_fixed(
         state,
         result,
         before,
         sw(
-            "Kristin tries to move the drawer, but it is fixed in place and does not budge. "
+            "$player.first tries to move the drawer, but it is fixed in place and does not budge. "
             "Nothing else in that command was done. Say what you want to do next."
         ),
     )
@@ -1153,13 +1243,13 @@ def test_fixed_stop_says_nothing_else_done_when_a_change_is_dropped():
 
 def test_fixed_stop_says_nothing_else_done_when_another_relocation_is_dropped():
     state = state_for()
-    result, before, _ = _fixed_turn(state, attempt={"about": [], "relocates": ["drawer", sw("Michelle's phone")]})
+    result, before, _ = _fixed_turn(state, attempt={"about": [], "relocates": ["drawer", sw("$friend.first's phone")]})
     _assert_fixed(
         state,
         result,
         before,
         sw(
-            "Kristin tries to move the drawer, but it is fixed in place and does not budge. "
+            "$player.first tries to move the drawer, but it is fixed in place and does not budge. "
             "Nothing else in that command was done. Say what you want to do next."
         ),
     )
@@ -1175,7 +1265,7 @@ def test_fixed_stop_comes_before_unbuilt_reply_fields():
         result,
         before,
         sw(
-            "Kristin tries to move the drawer, but it is fixed in place and does not budge. "
+            "$player.first tries to move the drawer, but it is fixed in place and does not budge. "
             "Nothing else in that command was done. Say what you want to do next."
         ),
     )
@@ -1188,7 +1278,7 @@ def test_fixed_stop_names_every_fixed_thing_in_reply_order():
         state,
         result,
         before,
-        sw("Kristin tries to move the drawer and the back door, but they are fixed in place and do not budge."),
+        sw("$player.first tries to move the drawer and the back door, but they are fixed in place and do not budge."),
     )
 
 
@@ -1205,7 +1295,7 @@ def test_fixed_thing_in_a_shut_container_stops_free_when_the_move_is_refused():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": []},
-        changes=({"op": "move", "thing": "brass weight", "to": sw("Kristin"), "by": sw("Kristin")},),
+        changes=({"op": "move", "thing": "brass weight", "to": sw("$player.first"), "by": sw("$player.first")},),
         setup=lambda current: world_for(current.package, current.facts).create(
             "brass weight", "friend_drawer", fixed=True
         ),
@@ -1214,7 +1304,7 @@ def test_fixed_thing_in_a_shut_container_stops_free_when_the_move_is_refused():
         state,
         result,
         before,
-        sw("Kristin tries to move the brass weight, but it is fixed in place and does not budge."),
+        sw("$player.first tries to move the brass weight, but it is fixed in place and does not budge."),
     )
     assert world_for(state.package, state.facts).open_state("friend_drawer") == "closed"
 
@@ -1225,8 +1315,8 @@ def test_fixed_refused_move_after_an_earlier_change_says_nothing_else_done():
         state,
         attempt={"about": [], "relocates": []},
         changes=(
-            {"op": "move", "thing": sw("Michelle's phone"), "to": sw("Kristin"), "by": sw("Kristin")},
-            {"op": "move", "thing": "brass weight", "to": sw("Kristin"), "by": sw("Kristin")},
+            {"op": "move", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": sw("$player.first")},
+            {"op": "move", "thing": "brass weight", "to": sw("$player.first"), "by": sw("$player.first")},
         ),
         setup=lambda current: world_for(current.package, current.facts).create(
             "brass weight", "friend_drawer", fixed=True
@@ -1237,7 +1327,7 @@ def test_fixed_refused_move_after_an_earlier_change_says_nothing_else_done():
         result,
         before,
         sw(
-            "Kristin tries to move the brass weight, but it is fixed in place and does not budge. "
+            "$player.first tries to move the brass weight, but it is fixed in place and does not budge. "
             "Nothing else in that command was done. Say what you want to do next."
         ),
     )
@@ -1248,7 +1338,7 @@ def test_fixed_thing_that_only_changes_state_is_not_stopped():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": []},
-        changes=({"op": "state", "thing": "drawer", "value": "open", "by": sw("Kristin")},),
+        changes=({"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},),
     )
     assert result.records[0].stop is None
     assert payload(state) != before
@@ -1280,7 +1370,14 @@ def test_fixed_stop_is_not_used_for_a_refused_move_of_a_movable_thing():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": []},
-        changes=({"op": "move", "thing": sw("Michelle's phone"), "to": sw("Michelle's phone"), "by": sw("Kristin")},),
+        changes=(
+            {
+                "op": "move",
+                "thing": sw("$friend.first's phone"),
+                "to": sw("$friend.first's phone"),
+                "by": sw("$player.first"),
+            },
+        ),
     )
     assert result.records[0].stop == "piece_failure"
     assert payload(state) == before
@@ -1291,11 +1388,14 @@ def test_fixed_actor_is_the_character_who_moves_it():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": []},
-        changes=({"op": "move", "thing": "drawer", "to": sw("Kristin"), "by": sw("Michelle")},),
+        changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
         setup=lambda current: world_for(current.package, current.facts).place("friend", "kitchen"),
     )
     _assert_fixed(
-        state, result, before, sw("Michelle tries to move the drawer, but it is fixed in place and does not budge.")
+        state,
+        result,
+        before,
+        sw("$friend.first tries to move the drawer, but it is fixed in place and does not budge."),
     )
 
 
@@ -1304,14 +1404,16 @@ def test_fixed_actor_uses_the_label_before_the_name_is_known():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": []},
-        changes=({"op": "move", "thing": "drawer", "to": sw("Kristin"), "by": sw("the man watching Kristin")},),
+        changes=(
+            {"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("the man watching $player.first")},
+        ),
         setup=lambda current: world_for(current.package, current.facts).place("theorist", "kitchen"),
     )
     _assert_fixed(
         state,
         result,
         before,
-        sw("The man watching Kristin tries to move the drawer, but it is fixed in place and does not budge."),
+        sw("The man watching $player.first tries to move the drawer, but it is fixed in place and does not budge."),
     )
 
 
@@ -1325,7 +1427,7 @@ def test_fixed_actor_group_takes_a_plural_verb():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": []},
-        changes=({"op": "move", "thing": "drawer", "to": sw("Kristin"), "by": "guard detail"},),
+        changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": "guard detail"},),
         setup=setup,
     )
     _assert_fixed(
@@ -1339,8 +1441,8 @@ def test_fixed_actor_each_gets_a_sentence():
         state,
         attempt={"about": [], "relocates": []},
         changes=(
-            {"op": "move", "thing": "drawer", "to": sw("Kristin"), "by": sw("Michelle")},
-            {"op": "move", "thing": "back door", "to": sw("Kristin"), "by": sw("Kristin")},
+            {"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},
+            {"op": "move", "thing": "back door", "to": sw("$player.first"), "by": sw("$player.first")},
         ),
         setup=lambda current: world_for(current.package, current.facts).place("friend", "kitchen"),
     )
@@ -1349,8 +1451,8 @@ def test_fixed_actor_each_gets_a_sentence():
         result,
         before,
         sw(
-            "Michelle tries to move the drawer, but it is fixed in place and does not budge. "
-            "Kristin tries to move the back door, but it is fixed in place and does not budge."
+            "$friend.first tries to move the drawer, but it is fixed in place and does not budge. "
+            "$player.first tries to move the back door, but it is fixed in place and does not budge."
         ),
     )
 
@@ -1360,7 +1462,7 @@ def test_fixed_actor_who_cannot_reach_goes_to_repair():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": []},
-        changes=({"op": "move", "thing": "drawer", "to": sw("Kristin"), "by": sw("Michelle")},),
+        changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
     )
     assert result.records[0].stop == "piece_failure"
     assert payload(state) == before
@@ -1371,8 +1473,11 @@ def test_fixed_actor_who_cannot_reach_leaves_the_attempt_with_the_player():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": ["drawer"]},
-        changes=({"op": "move", "thing": "drawer", "to": sw("Kristin"), "by": sw("Michelle")},),
+        changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
     )
     _assert_fixed(
-        state, result, before, sw("Kristin tries to move the drawer, but it is fixed in place and does not budge.")
+        state,
+        result,
+        before,
+        sw("$player.first tries to move the drawer, but it is fixed in place and does not budge."),
     )

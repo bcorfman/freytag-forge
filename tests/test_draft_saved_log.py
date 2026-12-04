@@ -22,7 +22,7 @@ def _state() -> RuntimeState:
     return RuntimeState.bootstrap(PACKAGE)
 
 
-def _reply(prose: str = sw("Kristin studies the back door."), **overrides):
+def _reply(prose: str = sw("$player.first studies the back door."), **overrides):
     value = {
         "prose": prose,
         "attempt": {"about": ["back door"], "relocates": []},
@@ -107,14 +107,14 @@ def _warning_state_and_result():
                 "kind": "draft",
                 "piece": 1,
                 "reply": _reply(
-                    sw("Kristin changes the scene."),
+                    sw("$player.first changes the scene."),
                     attempt={"about": [], "relocates": []},
                     changes=[
                         {
                             "op": "status",
-                            "thing": sw("Michelle's memory card"),
+                            "thing": sw("$friend.first's $key_evidence.noun"),
                             "value": "destroyed",
-                            "by": sw("Kristin"),
+                            "by": sw("$player.first"),
                         }
                     ],
                 ),
@@ -126,7 +126,7 @@ def _warning_state_and_result():
             },
         ]
     )
-    return state, run_draft_line(state, sw("Destroy Michelle's memory card."), model, repair_used=True)
+    return state, run_draft_line(state, sw("Destroy $friend.first's $key_evidence.noun."), model, repair_used=True)
 
 
 def test_a_held_warning_replaces_its_entry(tmp_path):

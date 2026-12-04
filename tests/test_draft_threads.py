@@ -40,7 +40,7 @@ def test_a_plain_new_thing_starts_a_thread_only_when_pursued() -> None:
     first = run_draft_line(state, case["line"], FakeModel(case["calls"]), line_index=1)
     assert not first.records[0].thread_events
     reply = {
-        "prose": sw("Kristin looks at the paper boat."),
+        "prose": sw("$player.first looks at the paper boat."),
         "attempt": {"about": ["paper boat"], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -168,7 +168,7 @@ def test_a_plain_thing_is_known_from_facts(tmp_path) -> None:
     store.save("thread-test", state)
     loaded = store.load("thread-test", state.package)
     reply = {
-        "prose": sw("Kristin looks at the paper boat."),
+        "prose": sw("$player.first looks at the paper boat."),
         "attempt": {"about": ["paper boat"], "relocates": []},
         "clarify": [],
         "additions": [],

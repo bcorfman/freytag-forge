@@ -16,7 +16,7 @@ from storygame.story_package.loader import load_story_package
 from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
-DET0UR = {"thing": "mug of tea", "to": sw("Kristin"), "at_risk": "reading glasses"}
+DET0UR = {"thing": "mug of tea", "to": sw("$player.first"), "at_risk": "reading glasses"}
 
 
 def _state(*, on_route: bool = False, phone_destroyed: bool = True) -> RuntimeState:
@@ -32,7 +32,7 @@ def _state(*, on_route: bool = False, phone_destroyed: bool = True) -> RuntimeSt
 
 def _reply(**overrides) -> dict:
     value = {
-        "prose": sw("Kristin studies the mug."),
+        "prose": sw("$player.first studies the mug."),
         "attempt": {"about": ["mug of tea"], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -78,8 +78,8 @@ def test_a_detour_is_won() -> None:
     assert record.progress is True
     assert record.text.endswith(
         sw(
-            "Kristin made it in time. The story as planned still cannot finish. "
-            "Kristin can keep going, with no set goal."
+            "$player.first made it in time. The story as planned still cannot finish. "
+            "$player.first can keep going, with no set goal."
         )
     )
     next_model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply()}])
@@ -100,8 +100,8 @@ def test_a_detour_runs_out_of_time() -> None:
     assert record.detour.event == "out_of_time"
     assert record.text.endswith(
         sw(
-            "Time runs out. Kristin has lost the reading glasses for good. "
-            "The story as planned still cannot finish. Kristin can keep going, with no set goal."
+            "Time runs out. $player.first has lost the reading glasses for good. "
+            "The story as planned still cannot finish. $player.first can keep going, with no set goal."
         )
     )
     assert world_for(state.package, state.facts).status("friend_reading_glasses") == "destroyed"
@@ -116,7 +116,7 @@ def test_leaving_the_scene_ends_the_detour() -> None:
     record = result.records[0]
     assert record.detour.event == "left"
     assert record.text.endswith(
-        sw("The story as planned still cannot finish. Kristin can keep going, with no set goal.")
+        sw("The story as planned still cannot finish. $player.first can keep going, with no set goal.")
     )
     assert world_for(state.package, state.facts).status("friend_reading_glasses") is None
     assert state.facts.matching("detour_scene", "d1")[0].value == "0Z"
@@ -151,7 +151,14 @@ def test_the_clock_waits_for_a_warned_turn(tmp_path: Path, decision: str) -> Non
                 "kind": "draft",
                 "piece": 1,
                 "reply": _reply(
-                    changes=[{"op": "status", "thing": sw("Michelle"), "value": "incapacitated", "by": sw("Kristin")}]
+                    changes=[
+                        {
+                            "op": "status",
+                            "thing": sw("$friend.first"),
+                            "value": "incapacitated",
+                            "by": sw("$player.first"),
+                        }
+                    ]
                 ),
             },
             {
@@ -161,7 +168,7 @@ def test_the_clock_waits_for_a_warned_turn(tmp_path: Path, decision: str) -> Non
             },
         ]
     )
-    warning = run_draft_line(state, sw("Knock out Michelle."), model, repair_used=True)
+    warning = run_draft_line(state, sw("Knock out $friend.first."), model, repair_used=True)
     assert warning.records[0].stop == "warning"
     store = RuntimeStateSqliteStore(tmp_path / "detour-warning.sqlite")
     store.save("detour", state)
@@ -183,7 +190,7 @@ def test_pacing_during_a_detour(monkeypatch: pytest.MonkeyPatch) -> None:
     assert world.move("friend_reading_glasses", "outside_house", by="player").ok
     failed = FakeModel([{"kind": "draft", "piece": 1, "raw": "not json"}])
     result = run_draft_line(state, "Move the moon.", failed, repair_used=True)
-    assert result.published == sw("That did not work. Goal: Kristin must get hold of the mug of tea.")
+    assert result.published == sw("That did not work. Goal: $player.first must get hold of the mug of tea.")
     assert "can see" not in result.published
 
     fresh = _state()
@@ -223,5 +230,5 @@ def test_winning_as_the_route_returns_says_both() -> None:
     result = run_draft_line(state, "Pick up the mug.", model, repair_used=True)
     record = result.records[0]
     assert record.detour.event == "won"
-    assert record.text.endswith(sw("Kristin made it in time. The story as planned can go on again."))
+    assert record.text.endswith(sw("$player.first made it in time. The story as planned can go on again."))
     assert "still cannot finish" not in record.text

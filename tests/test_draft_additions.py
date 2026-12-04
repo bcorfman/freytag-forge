@@ -18,8 +18,8 @@ from storygame.story_package.loader import load_story_package
 from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
-PLAYER = sw("Kristin")
-FRIEND_HOUSE = sw("Michelle's house")
+PLAYER = sw("$player.first")
+FRIEND_HOUSE = sw("$friend.first's house")
 
 
 def state_for() -> RuntimeState:
@@ -34,7 +34,7 @@ def payload(state: RuntimeState) -> str:
 
 def reply(**overrides):
     value = {
-        "prose": sw("Kristin notices something new."),
+        "prose": sw("$player.first notices something new."),
         "attempt": {"about": ["back door"], "relocates": []},
         "clarify": [],
         "additions": [],
@@ -299,8 +299,10 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
                     "kind": "draft",
                     "piece": 1,
                     "reply": reply(
-                        prose=sw("Kristin walks into the new room."),
-                        changes=[{"op": "move", "thing": sw("Kristin"), "to": "new room", "by": sw("Kristin")}],
+                        prose=sw("$player.first walks into the new room."),
+                        changes=[
+                            {"op": "move", "thing": sw("$player.first"), "to": "new room", "by": sw("$player.first")}
+                        ],
                     ),
                 }
             ]
@@ -317,9 +319,14 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
                     "kind": "draft",
                     "piece": 1,
                     "reply": reply(
-                        prose=sw("Kristin walks back."),
+                        prose=sw("$player.first walks back."),
                         changes=[
-                            {"op": "move", "thing": sw("Kristin"), "to": sw("Michelle's house"), "by": sw("Kristin")}
+                            {
+                                "op": "move",
+                                "thing": sw("$player.first"),
+                                "to": sw("$friend.first's house"),
+                                "by": sw("$player.first"),
+                            }
                         ],
                     ),
                 }
@@ -342,8 +349,10 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
                     "kind": "draft",
                     "piece": 1,
                     "reply": reply(
-                        prose=sw("Kristin walks into the new room again."),
-                        changes=[{"op": "move", "thing": sw("Kristin"), "to": "new room", "by": sw("Kristin")}],
+                        prose=sw("$player.first walks into the new room again."),
+                        changes=[
+                            {"op": "move", "thing": sw("$player.first"), "to": "new room", "by": sw("$player.first")}
+                        ],
                     ),
                 }
             ]
@@ -438,7 +447,7 @@ def test_scenery_never_carries_a_target():
 
 def test_changes_can_name_a_new_thing_by_ref():
     state = state_for()
-    changes = [{"op": "move", "thing": "new1", "to": "workstation", "by": sw("Kristin")}]
+    changes = [{"op": "move", "thing": "new1", "to": "workstation", "by": sw("$player.first")}]
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(additions=[addition()], changes=changes)}])
     result = run_draft_line(state, "Notice something.", fake)
     assert result.records[0].stop is None
@@ -467,7 +476,7 @@ def test_putting_a_thing_in_an_open_container_and_shutting_it_is_allowed():
                 "piece": 1,
                 "reply": reply(
                     additions=[addition(parent="drawer")],
-                    changes=[{"op": "state", "thing": "drawer", "value": "closed", "by": sw("Kristin")}],
+                    changes=[{"op": "state", "thing": "drawer", "value": "closed", "by": sw("$player.first")}],
                 ),
             }
         ]

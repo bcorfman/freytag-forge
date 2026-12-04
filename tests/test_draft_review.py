@@ -36,7 +36,7 @@ def _state() -> RuntimeState:
 
 def _draft(discovery=None):
     return {
-        "prose": sw("Kristin feels along the underside of the drawer."),
+        "prose": sw("$player.first feels along the underside of the drawer."),
         "attempt": {"about": ["drawer"], "relocates": []},
         "clarify": [],
         "additions": [],
