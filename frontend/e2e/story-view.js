@@ -41,3 +41,14 @@ export function loadAuthoringView(root = resolve(import.meta.dirname, "../..")) 
   views.set(resolvedRoot, view);
   return view;
 }
+
+export function storyText(value, root = resolve(import.meta.dirname, "../..")) {
+  if (typeof value !== "string") throw new TypeError("storyText expects a string");
+  const variables = loadAuthoringView(root).variables;
+  return value.replace(/\$([A-Za-z][A-Za-z0-9_]*)(?:\.([A-Za-z][A-Za-z0-9_]*))?/g, (match, id, form) => {
+    const record = variables?.[id];
+    const resolved = record?.[form || "default"];
+    if (typeof resolved !== "string" || !resolved) throw new Error(`Unknown story variable ${match}`);
+    return resolved;
+  });
+}

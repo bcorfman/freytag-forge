@@ -9,7 +9,7 @@ import pytest
 from storygame.runtime.candidate_matcher import _matches_all
 from storygame.runtime.facts import Fact
 from storygame.story_package.loader import load_story_package
-from tests.story_words import sw, sw_frozen
+from tests.story_words import sw
 from tests.test_hidden_bench_discovery import _engine, _fresh_1b_state
 
 FRONTEND_ROOT = Path("frontend/e2e")
@@ -25,8 +25,9 @@ def _scene_prompts() -> list[str]:
     strings = list(re.finditer(r'"(?:\\.|[^"\\])*"', body))
     assert len(strings) == 4, f'Expected exactly four strings in "1B", found {len(strings)}.'
     remainder = re.sub(r'"(?:\\.|[^"\\])*"', "", body)
+    remainder = re.sub(r"storyText\(", "", remainder).replace(")", "")
     assert not remainder.strip(" \t\r\n,"), 'The "1B" array contains non-string content.'
-    return [sw_frozen(json.loads(string.group(0))) for string in strings]
+    return [sw(json.loads(string.group(0))) for string in strings]
 
 
 def _knowledge() -> dict[str, object]:
