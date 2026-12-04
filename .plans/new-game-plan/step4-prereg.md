@@ -540,3 +540,24 @@ Owner approved all four: the plain format for draft and repair requests, deadbol
 |---|---|
 | step4-run/check-wording/rest/cases.json | `bdaebe8d376c27b26289659a019c413a7e3da17cffeb59ae435e8f3467216008` |
 | step4-run/check-wording/rest/payloads.jsonl | `bef33985485299d373ce0a5fb7457008733637af791441ff874dad121839f7fa` |
+
+## Wording check result (2026-12-03): the deadbolt fails on the review path; gate S not rerun
+
+20 lines read, every reply and story text with my verdict in [step4-run/check-wording/judged.md](step4-run/check-wording/judged.md). 28 requests, $0.024 (4 to 16 estimated for the last four lines; 8 used). Step 4 total 505 requests, $0.499 of 1,000 and $1.60.
+
+| | wooden chair | deadbolt |
+|---|---|---|
+| First-try valid | 10 of 10 | 7 of 10 |
+| Valid after repair (scorer) | 10 of 10 | 9 of 10 |
+| Bolt unlocks in the game | | 7 of 10 |
+| Text tells the unlock and the bolt unlocks | | 5 of 10 |
+| Text only says she is trying; bolt unlocks | | 2 of 10 |
+| Text says "already unlocked"; bolt is locked (wrong) | | 2 of 10 |
+| Fixed "did not work" reply | 0 | 1 of 10 |
+| Reward claimed / granted (all claims unearned, my mark) | 0 / 0 | 3 / 0 (plus the crashed line) |
+
+**Cause of the two wrong lines.** The drafts asked for the "searches the kitchen or back door" reward. Only that claim sent them to review. The reviewer refused sound text (conflicts naming no fact), the repair request told the model its draft went against an established fact, and the model answered that the bolt was already unlocked. The repaired text carried no claim, so nothing reviewed it. The scorer counts both lines valid, so gate S would not catch this.
+
+**Saved runs, including older code.** 12 reviews ran only because of a claim: 2 granted; 10 refused the text or changes, of which 8 ended in the fixed reply and 2 in these wrong lines.
+
+**Waiting for the owner.** Proposed, not built: when a review ran only because of a reward claim and refuses, drop the claim and keep the first draft (no repair, no fixed reply, no reward). Gate S is not rerun until this is decided.
