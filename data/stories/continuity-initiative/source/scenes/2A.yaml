@@ -537,7 +537,7 @@ reveals:
       when:
         inspection_window_missed: false
       text: On the tablet, the alarm log shows the cooling alarm firing forty times in three weeks. Every one was closed from upstairs as a sensor fault. None carries the supervisor's name, and he holds the tablet a little tighter while she reads.
-      earn_when: reads or checks the alarm log on the supervisor's tablet
+      earn_when: reads or checks the alarm log
 - id: sl_2a_g
   storylet_id: SL-2A-G
   title: The Return Line
