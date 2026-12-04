@@ -69,3 +69,20 @@ Estimate: 275 requests, $0.30. Hard cap: 300 requests, $0.35. Step 4 has used 50
 - Stock phrases repeat in many versions: "comes to rest in its new position", "serene lake", "a sense of trepidation".
 - B's "Never report a thing's state as a fact" did not stop state wording: BC had the most.
 - Round 2 needs about 75 requests; 56 remain under the 300-request cap for this test. **Owner to decide** after grading.
+
+## Round 1 grades (owner, 2026-12-04)
+
+The owner scored the 32 blind texts from 0 to 8 instead of good, passable or bad; read here as higher is better. The [sheet](step4-run/story-text/blind-sheet.md) is kept exactly as returned and the [key](step4-run/story-text/blind-key.json) maps its numbers to versions.
+
+| Version | Deadbolt | Chair | Photograph | Phone | Total | Still in? |
+|---|---|---|---|---|---|---|
+| none | 0 | 4 | 3 | 4 | 11 | yes |
+| A | 0 | 3 | 7 | 1 | 11 | out |
+| B | 0 | 2 | 4 | 2 | 8 | yes |
+| C | 8 | 6 | 0 | 6 | 20 | out |
+| AB | 1 | 0 | 6 | 1 | 8 | yes |
+| AC | 0 | 1 | 2 | 4 | 7 | yes |
+| BC | 1 | 4 | 0 | 2 | 7 | yes |
+| ABC | 0 | 3 | 1 | 3 | 7 | yes |
+
+By the frozen rules, none of the changes beats the current prompt. C, ruled out on 2 contradicting lines against 1, has the highest total. Which version round 2 uses is the owner's decision. The owner raised this test's cap from 300 to 340 requests (the $0.35 limit is unchanged).
