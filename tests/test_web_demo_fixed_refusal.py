@@ -112,7 +112,7 @@ def test_multi_turn_refusal_sequence_through_the_api(monkeypatch, tmp_path) -> N
     with TestClient(app) as client:
         session_id = _session(client)
         state = store.load(session_id, PACKAGE)
-        state.staged_cue_fact_id = "continuity_initiative_known"
+        state.staged_cue_fact_id = "federal_program_known"
         store.save(session_id, state)
         commands = [
             "Inspect the kitchen.",
@@ -131,7 +131,7 @@ def test_multi_turn_refusal_sequence_through_the_api(monkeypatch, tmp_path) -> N
     assert [response.json()["state"]["turn_index"] for response in responses] == [1, 1, 2, 2, 3]
     assert states[1].facts == states[2].facts
     assert states[3].facts == states[4].facts
-    assert states[-1].delivered_cue_ids.count("continuity_initiative_known") == 1
+    assert states[-1].delivered_cue_ids.count("federal_program_known") == 1
 
 
 def test_refused_mixed_turn_then_normal_turn_through_the_api(monkeypatch, tmp_path) -> None:

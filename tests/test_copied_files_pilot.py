@@ -79,14 +79,14 @@ BASE_VERDICTS = {
 }
 
 
-def _state(scene_id: str, *, janus_evidence: bool = True) -> RuntimeState:
+def _state(scene_id: str, *, secret_system_evidence: bool = True) -> RuntimeState:
     scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == scene_id)
     state = RuntimeState.bootstrap(PACKAGE)
     state.current_scene_id = scene_id
     state.phase = scene.metadata.freytag_phase
     state._assert_scene_entry_fact(scene_id)
-    if janus_evidence:
-        state.facts.assert_fact(Fact(predicate="janus_evidence", subject="story", value="true"))
+    if secret_system_evidence:
+        state.facts.assert_fact(Fact(predicate="secret_system_evidence", subject="story", value="true"))
     apply_scene_placements(PACKAGE, state.facts, scene_id)
     return state
 
@@ -117,14 +117,14 @@ def _resolver(scene_id: str) -> ItemFactsProvider:
 
 
 def test_copied_files_are_placed_under_kristin_in_2c() -> None:
-    assert world_for(PACKAGE, _state("2C").facts).parent("copied_janus_files") == "player"
+    assert world_for(PACKAGE, _state("2C").facts).parent("copied_secret_system_files") == "player"
 
 
 def test_scoped_aliases_resolve_only_in_2c() -> None:
     placed = _resolver("2C")
     absent = _resolver("1A")
-    assert placed._resolve_name(placed._world(), "copied files") == "copied_janus_files"
-    assert placed._resolve_name(placed._world(), "JANUS evidence") == "copied_janus_files"
+    assert placed._resolve_name(placed._world(), "copied files") == "copied_secret_system_files"
+    assert placed._resolve_name(placed._world(), "JANUS evidence") == "copied_secret_system_files"
     assert absent._resolve_name(absent._world(), "copied files") is None
     assert absent._resolve_name(absent._world(), "JANUS evidence") is None
 
@@ -143,8 +143,8 @@ def test_recall_references_copied_files_only_when_placed() -> None:
             protagonist_id=PACKAGE.world.protagonist_id,
         )
 
-    assert "copied_janus_files" in referenced("2C")
-    assert "copied_janus_files" not in referenced("1A")
+    assert "copied_secret_system_files" in referenced("2C")
+    assert "copied_secret_system_files" not in referenced("1A")
 
 
 @pytest.mark.parametrize(
@@ -155,7 +155,7 @@ def test_recall_references_copied_files_only_when_placed() -> None:
     ],
 )
 def test_early_secret_terms_remain_rejected(scene_id: str, text: str, expected: str) -> None:
-    state = _state(scene_id, janus_evidence=False)
+    state = _state(scene_id, secret_system_evidence=False)
     with pytest.raises(ProposalValidationError) as caught:
         RuntimeEngine(
             state,

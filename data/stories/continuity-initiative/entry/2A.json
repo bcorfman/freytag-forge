@@ -56,7 +56,7 @@
   },
   "scene_id": "2A",
   "schema": 1,
-  "source_fingerprint": "67b482233cf6d08b6ded2717f094bdf530c03920907e0bd7016169b608b5050c",
+  "source_fingerprint": "54ab7889850e66383103db3c7b47cb9bd2c970a560b53bd99fffec52d6aef6f7",
   "story_facts": [
     {
       "object": null,
@@ -72,12 +72,6 @@
     },
     {
       "object": null,
-      "predicate": "continuity_initiative_known",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "facility_infiltration_needed",
       "subject": "story",
       "value": "true"
@@ -85,6 +79,12 @@
     {
       "object": null,
       "predicate": "facility_proof",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "federal_program_known",
       "subject": "story",
       "value": "true"
     },
@@ -689,12 +689,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "janus_archive",
-        "value": "regional_facility"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "key_evidence",
         "value": "player"
       },
@@ -853,6 +847,12 @@
         "predicate": "wk_parent",
         "subject": "route_clue",
         "value": "player"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "secret_system_archive",
+        "value": "regional_facility"
       },
       {
         "object": null,
@@ -1427,12 +1427,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "janus_archive",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "key_evidence",
         "value": "carried_by"
       },
@@ -1591,6 +1585,12 @@
         "predicate": "wk_relation",
         "subject": "route_clue",
         "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "secret_system_archive",
+        "value": "in"
       },
       {
         "object": null,

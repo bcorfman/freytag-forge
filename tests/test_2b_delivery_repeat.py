@@ -31,8 +31,16 @@ def _rename_legacy_ids(value):
             ("mcgehee", "friend"),
             ("michelle", "friend"),
             ("rebecca", "executive"),
+            ("brandon_janus_role_known", "theorist_secret_system_role_known"),
             ("brandon", "theorist"),
             ("kristin", "player"),
+            ("janus_archive", "secret_system_archive"),
+            ("copied_janus_files", "copied_secret_system_files"),
+            ("janus_evidence", "secret_system_evidence"),
+            ("janus_known", "secret_system_known"),
+            ("janus_phase_two", "secret_system_phase_two"),
+            ("janus_selection_system", "secret_system_selection_system"),
+            ("continuity_initiative_known", "federal_program_known"),
         ):
             if value == old or value.startswith(old + "_"):
                 return new + value[len(old) :]

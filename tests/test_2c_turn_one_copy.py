@@ -18,7 +18,7 @@ def _scene_2c_first_turn() -> tuple[RuntimeState, RuntimeEngine]:
     state.current_scene_id = "2C"
     state.phase = next(scene.metadata.freytag_phase for scene in package.scenes if scene.metadata.scene_id == "2C")
     state._assert_scene_entry_fact("2C")
-    state.facts.assert_fact(Fact(predicate="janus_evidence", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="secret_system_evidence", subject="story", value="true"))
     assert state.turn_index == state.scene_entered_at_turn == 0
     assert not state.facts.matching("purge_clock_started")
     engine = RuntimeEngine(state, _ScriptedProvider(package))
@@ -26,7 +26,7 @@ def _scene_2c_first_turn() -> tuple[RuntimeState, RuntimeEngine]:
     return state, engine
 
 
-def test_transmitting_janus_evidence_does_not_offer_2c_d_r3_before_rebecca_hears_an_answer() -> None:
+def test_transmitting_secret_system_evidence_does_not_offer_2c_d_r3_before_rebecca_hears_an_answer() -> None:
     state, engine = _scene_2c_first_turn()
 
     candidates = engine.projector.project(

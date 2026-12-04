@@ -62,10 +62,10 @@ def test_scene_2b_applies_archive_and_companion_placements() -> None:
     assert apply_scene_placements(package, state.facts, "2B") == ()
 
     world = world_for(package, state.facts)
-    assert world.parent("player") == "janus_archive"
-    assert world.parent("theorist") == "janus_archive"
-    assert world.parent("archive_terminals") == "janus_archive"
-    assert world.parent("medical_terminal") == "janus_archive"
+    assert world.parent("player") == "secret_system_archive"
+    assert world.parent("theorist") == "secret_system_archive"
+    assert world.parent("archive_terminals") == "secret_system_archive"
+    assert world.parent("medical_terminal") == "secret_system_archive"
     assert "theorist" in world.companions("player")
 
 
@@ -242,7 +242,7 @@ def test_group_member_package_declares_group_and_places_member(tmp_path: Path) -
     world = world_for(package, state.facts)
     assert world.members("prisoners") == ("friend",)
     assert world.parent("executive") == "purge_chamber"
-    assert world.parent("copied_janus_files") == "player"
+    assert world.parent("copied_secret_system_files") == "player"
 
 
 def test_group_scoped_alias_loader_rejects_declared_name(tmp_path: Path) -> None:
@@ -819,9 +819,7 @@ def test_scene_1a_recording_warning_handoff_matches_one_exact_action() -> None:
 
 
 def test_1a_deadline_fallback_names_the_drawer() -> None:
-    delivery = next(
-        item for item in load_story_package(PACKAGE).deliveries if item.fact_id == "continuity_initiative_known"
-    )
+    delivery = next(item for item in load_story_package(PACKAGE).deliveries if item.fact_id == "federal_program_known")
 
     assert delivery.scene_id == "1A"
     assert "KMS" not in delivery.fallback_text
@@ -1195,10 +1193,10 @@ def test_bridge_required_player_safe_facts_have_one_self_conveying_delivery() ->
 def test_loader_rejects_missing_bridge_delivery(tmp_path: Path) -> None:
     root = copied_package(tmp_path)
     source, scene = _source_document(root, "scenes/1A.yaml")
-    scene["facts"]["continuity_initiative_known"].pop("delivery")  # type: ignore[index]
+    scene["facts"]["federal_program_known"].pop("delivery")  # type: ignore[index]
     _write_source(source, scene)
 
-    with pytest.raises(StoryPackageError, match="continuity_initiative_known.*no FactDelivery"):
+    with pytest.raises(StoryPackageError, match="federal_program_known.*no FactDelivery"):
         load_story_package(root)
 
 
@@ -1206,9 +1204,9 @@ def test_loader_rejects_duplicate_fact_delivery(tmp_path: Path) -> None:
     root = copied_package(tmp_path)
     source, scene = _source_document(root, "scenes/1A.yaml")
     scene["facts"]["friend_warning_known"]["delivery"] = dict(  # type: ignore[index]
-        scene["facts"]["continuity_initiative_known"]["delivery"]  # type: ignore[index]
+        scene["facts"]["federal_program_known"]["delivery"]  # type: ignore[index]
     )
-    scene["facts"]["friend_warning_known"]["delivery"]["fact_id"] = "continuity_initiative_known"  # type: ignore[index]
+    scene["facts"]["friend_warning_known"]["delivery"]["fact_id"] = "federal_program_known"  # type: ignore[index]
     _write_source(source, scene)
 
     with pytest.raises(SourceError, match=r"L1\.unknown_key.*unknown key 'fact_id'"):

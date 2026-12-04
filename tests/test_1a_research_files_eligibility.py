@@ -58,7 +58,7 @@ def test_b_r1_establishes_research_files_and_closes_d_r1() -> None:
 
     for fact_id in (
         "friend_warning_known",
-        "continuity_initiative_known",
+        "federal_program_known",
         "friend_abduction_suspicion",
         "friend_lead_actionable",
     ):
@@ -87,7 +87,7 @@ def test_b_r2_leaves_d_r1_as_the_research_files_fallback() -> None:
 
     assert _has_fact(engine.state, "friend_warning_known"), "b_r2 should establish the warning fact"
     assert _has_fact(engine.state, "key_evidence_recovered"), "b_r0 should recover the memory card"
-    assert not _has_fact(engine.state, "continuity_initiative_known"), "b_r2 must not establish continuity"
+    assert not _has_fact(engine.state, "federal_program_known"), "b_r2 must not establish continuity"
     assert not _has_fact(engine.state, "friend_lead_actionable"), "b_r2 must not establish an actionable lead"
 
     if RESEARCH_FILES_STORYLET not in engine.state.active_event_ids:

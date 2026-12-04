@@ -123,7 +123,7 @@ facts:
     purpose: $player has opened $friend's workstation drawer.
   officer_watched_text:
     purpose: $player has read the text with the officer near.
-  continuity_initiative_known:
+  federal_program_known:
     purpose: $player knows $friend’s research into genetics led her to investigate suspicious secret contracts tied to the $federal_program.
     delivery:
       source_kind: message
@@ -367,9 +367,9 @@ reveals:
     available_while:
       friend_abduction_suspicion: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1A.1
   - 1A.2
@@ -419,9 +419,9 @@ reveals:
     available_while:
       patrol_in_house: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1A.1
   notes:
@@ -476,9 +476,9 @@ reveals:
     available_while:
       patrol_in_house: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1A.1
   notes:
@@ -537,9 +537,9 @@ reveals:
     available_while:
       friend_warning_known: true
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1A.3
   notes:
@@ -591,9 +591,9 @@ reveals:
       latest_turn: 10
     available_while: {}
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1A.4
   notes:
@@ -643,9 +643,9 @@ reveals:
       latest_turn: 11
     available_while: {}
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1A.2
   notes:
@@ -758,9 +758,9 @@ reveals:
     available_while:
       key_evidence_recovered: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1A.1
   notes:
@@ -853,9 +853,9 @@ reveals:
     available_while:
       key_evidence_recovered: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1A.1
   notes:
@@ -973,11 +973,11 @@ reveals:
       latest_turn: 6
     available_while:
       key_evidence_recovered: true
-      continuity_initiative_known: false
+      federal_program_known: false
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1A.2
   - 1A.3
@@ -986,7 +986,7 @@ reveals:
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last through research notes, author drafts, and recordings\n- Hidden $key_evidence.noun\n- Damaged voice recording"
     dramatic_purpose: "- Provide a compact investigative situation in which $friend’s own preparation gives her best friend $player direction.\n- Reinforce $friend as an active researcher rather than merely a missing objective."
     possible_realizations: "- $player discovers and secures the $key_evidence.noun through careful searching before reading its files.\n- $player then reads the damaged recording and card files in either authored order, but the recording is never heard before the card is secured.\n- $player may initially mistrust the material and only later connect it to the forced entry.\n- The recording can emotionally sharpen the danger without adding facts beyond $friend’s authored warning."
-    effects: "- May set `key_evidence_recovered` when $player secures the card.\n- May set `continuity_initiative_known`.\n- May establish $player's distrust of the emergency broadcasts as part of the warning's emotional force.\n- May deepen the context for $friend's investigation.\n- May set `friend_lead_actionable` once $player has a concrete lead she can follow away from the house."
+    effects: "- May set `key_evidence_recovered` when $player secures the card.\n- May set `federal_program_known`.\n- May establish $player's distrust of the emergency broadcasts as part of the warning's emotional force.\n- May deepen the context for $friend's investigation.\n- May set `friend_lead_actionable` once $player has a concrete lead she can follow away from the house."
     completion: '- $player possesses or has securely copied the relevant evidence and understands that $friend expected danger.'
     abort: '- The evidence becomes inaccessible through a player-caused destructive proposal; if it is a required future dependency with no fallback, normal game-break handling applies.'
     protected_boundary: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
@@ -995,7 +995,7 @@ reveals:
       realization_id: SL-1A-B-R1
       intent: $player reads the recovered card's files and damaged recording. They point to a dead drop at a bench in the park.
       commits:
-        continuity_initiative_known: true
+        federal_program_known: true
         friend_abduction_suspicion: true
         friend_warning_known: true
         friend_lead_actionable: true
@@ -1073,9 +1073,9 @@ reveals:
     available_while:
       friend_warning_known: true
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1A.4
   notes:
@@ -1148,9 +1148,9 @@ reveals:
     available_while:
       friend_lead_actionable: true
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1A.4
   notes:
@@ -1211,13 +1211,13 @@ reveals:
       target_turn: 8
       latest_turn: 9
     available_while:
-      continuity_initiative_known: false
+      federal_program_known: false
       friend_warning_known: true
       key_evidence_recovered: true
     boundaries:
-    - janus_selection_system
+    - secret_system_selection_system
     - theorist_history
-    - janus_phase_two
+    - secret_system_phase_two
   from_outline:
   - 1A.2
   notes:
@@ -1225,7 +1225,7 @@ reveals:
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last through her research notes\n- Recovered $key_evidence.noun in $player's custody"
     dramatic_purpose: "- Guarantee that the concrete lead away from the house stays earnable when $player reads the damaged recording before the remaining research files.\n- Keep the already-recovered $key_evidence.noun's remaining files, not the damaged recording alone, as the thing that names where $friend was working."
     possible_realizations: "- $player reads enough of the remaining files on the card she is carrying to know where $friend was pointing.\n- $player reads only fragments of the research on the card she is carrying, but they still name the exchange point $friend used."
-    effects: "- Sets `continuity_initiative_known`.\n- Sets `friend_lead_actionable` once $player has a concrete lead she can follow away from the house.\n- May set `friend_abduction_suspicion`."
+    effects: "- Sets `federal_program_known`.\n- Sets `friend_lead_actionable` once $player has a concrete lead she can follow away from the house.\n- May set `friend_abduction_suspicion`."
     completion: '- $player holds or has copied $friend’s research and knows where to go next.'
     abort: '- The card becomes inaccessible through a player-caused destructive proposal; if it is a required future dependency with no fallback, normal game-break handling applies.'
     protected_boundary: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
@@ -1234,7 +1234,7 @@ reveals:
       realization_id: SL-1A-D-R1
       intent: $player reads the remaining files on the $key_evidence.noun she is already carrying and learns where $friend was pointing her.
       commits:
-        continuity_initiative_known: true
+        federal_program_known: true
         friend_abduction_suspicion: true
         friend_lead_actionable: true
       helps_exit:
@@ -1265,7 +1265,7 @@ bridge:
 - id: bridge_1a_actionable_lead
   kind: bridge
   when:
-  - continuity_initiative_known
+  - federal_program_known
   commits:
     friend_lead_actionable: true
   realized_by:

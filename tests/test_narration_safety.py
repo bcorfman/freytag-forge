@@ -197,7 +197,7 @@ def test_scene_2c_still_rejects_reviewed_knowledge_terms_before_reveal(text: str
     state.current_scene_id = "2C"
     state.phase = next(scene.metadata.freytag_phase for scene in PACKAGE.scenes if scene.metadata.scene_id == "2C")
     state._assert_scene_entry_fact("2C")
-    for predicate in ("janus_evidence", "evidence_ready_to_transmit"):
+    for predicate in ("secret_system_evidence", "evidence_ready_to_transmit"):
         state.facts.assert_fact(Fact(predicate=predicate, subject="story", value="true"))
 
     with pytest.raises(ProposalValidationError) as caught:
@@ -250,14 +250,14 @@ def test_ordinary_scene_wording_is_not_a_leak(scene: str, command: str, text: st
     assert proposal.segments[0].text == text
 
 
-def test_scene_2c_accepts_copied_janus_files_when_known() -> None:
+def test_scene_2c_accepts_copied_secret_system_files_when_known() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     state.current_scene_id = "2C"
     state.phase = next(
         scene_data.metadata.freytag_phase for scene_data in PACKAGE.scenes if scene_data.metadata.scene_id == "2C"
     )
     state._assert_scene_entry_fact("2C")
-    state.facts.assert_fact(Fact(predicate="janus_evidence", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="secret_system_evidence", subject="story", value="true"))
     text = "Kristin carried the copied JANUS files. She could check them now."
 
     proposal = RuntimeEngine(
@@ -316,7 +316,7 @@ def test_scene_2c_rejects_unearned_reveal_content(text: str) -> None:
     state.current_scene_id = "2C"
     state.phase = next(scene.metadata.freytag_phase for scene in PACKAGE.scenes if scene.metadata.scene_id == "2C")
     state._assert_scene_entry_fact("2C")
-    for predicate in ("janus_evidence", "evidence_ready_to_transmit"):
+    for predicate in ("secret_system_evidence", "evidence_ready_to_transmit"):
         state.facts.assert_fact(Fact(predicate=predicate, subject="story", value="true"))
     assert Fact(predicate="purge_clock_started", subject="story", value="true") not in state.facts.asserted
 

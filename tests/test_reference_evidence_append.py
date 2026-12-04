@@ -76,7 +76,7 @@ def test_ambiguous_reference_still_asks_without_provider_call() -> None:
 
 @pytest.mark.nightly
 def test_negated_copy_does_not_earn_reveal(monkeypatch: pytest.MonkeyPatch) -> None:
-    state = _state("2C", "janus_evidence")
+    state = _state("2C", "secret_system_evidence")
     provider = _provider(state, monkeypatch)
 
     result = RuntimeEngine(state, provider).turn("Do not copy the file.")

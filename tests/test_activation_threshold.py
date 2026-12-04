@@ -99,7 +99,7 @@ def _change_event_activation(root: Path, event_id: str, activation: dict[str, ob
         ),
         (
             "bridge_2b_archive_crisis",
-            {"all_facts_true": ["janus_evidence"], "at_least": 1},
+            {"all_facts_true": ["secret_system_evidence"], "at_least": 1},
             "without a fact pool",
         ),
         ("bridge_1c_infiltration_needed", {"at_least": 0}, "vacuous"),

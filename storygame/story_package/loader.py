@@ -441,10 +441,15 @@ def _compile_knowledge_indexes(catalog: KnowledgeCatalog, world: WorldSource) ->
     }
     entity_by_id = {entity.id: entity for entity in (*world.locations, *world.npcs, *world.items)}
     for protected in world.protected_knowledge:
-        prefix, separator, suffix = protected.partition("_")
-        owner = entity_by_id.get(prefix) if separator else None
-        if owner is not None and owner.aliases:
-            spaced = f"{owner.aliases[0]} {suffix.replace('_', ' ').replace('-', ' ')}".casefold()
+        candidates = [
+            identifier for identifier in (*entity_by_id, *world.names) if protected.startswith(identifier + "_")
+        ]
+        prefix = max(candidates, key=len, default=None)
+        suffix = protected[len(prefix) + 1 :] if prefix is not None else ""
+        if prefix in world.names:
+            spaced = f"{world.names[prefix]} {suffix.replace('_', ' ').replace('-', ' ')}".strip().casefold()
+        elif prefix is not None and entity_by_id[prefix].aliases:
+            spaced = f"{entity_by_id[prefix].aliases[0]} {suffix.replace('_', ' ').replace('-', ' ')}".casefold()
         else:
             spaced = protected.replace("_", " ").replace("-", " ").casefold()
         for protected_form in term_lookup_forms(spaced):
