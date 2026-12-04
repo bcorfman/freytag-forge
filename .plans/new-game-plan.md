@@ -24,7 +24,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 1. Freeze the contract; 1b. First code | done |
 | 2. Mechanical bridge | built |
 | 3. Persistent creativity | built 2026-12-01, all with fake replies ([record](new-game-plan/step3-order-and-specs.md#build-record)); the new instruction lines are untested on a model |
-| 4. Connect a real model and bounded review | in progress: the scene test is stopped at continuity 2A ([resume here](#resume-here)); 891 requests and $0.839 of the owner's ceiling of 1,400 / $1.60 ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
+| 4. Connect a real model and bounded review | in progress: the scene test is stopped at continuity 2A ([resume here](#resume-here)); 899 requests and $0.846 of the owner's ceiling of 1,400 / $1.60 ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
 | 5. Evaluate once | not started. First: [open items before step 5](#before-step-5) |
 | Moving players over | not started; needs a separate approval. First: [open items before players move over](#before-players-move-over) |
 
@@ -51,6 +51,7 @@ Each needs an approved paid run.
 
 Step 5's journeys include a deliberate detour, so settle these first.
 
+- **Say in the request where the alarm log is.** Replies can put it on a wall while the clue text says it is on the supervisor's tablet (2026-12-04).
 - **Fix how the written handoff reads.** It replaces the model's reply and reads badly as three separate sentences (owner, 2026-12-04; seen in all six lighthouse lines: "Ada finds the brass key and keeps it safe. Ada carries the lantern into the lamp room. Ada reaches the lamp room."). It is today's handoff rule, and the main story has such passages too.
 
 - **Bring back a past player choice**, such as harm the player chose to continue with, as the remembered detail ([fun.md §6](outcome-prototype/fun.md#6-remembering-made-visible)). Deferred by the owner 2026-12-02: it needs a history log that does not exist.
@@ -73,11 +74,13 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: rerunning the scene test (gate S) from continuity 2A, first visit.** The owner approved shortening the alarm log clue's condition to "reads or checks the alarm log"; 12 saved first requests changed, and 2A's six results are set aside and sent again ([record](new-game-plan/step4-prereg.md#alarm-log-condition-and-rerun-of-2a-owner-yes-to-1-and-2-2026-12-04)). If the `status` mistake comes back, propose the repair wording to the owner. Pull requests 928 and 929 are merged.
+**2026-12-04, now: waiting for the owner.** The 2A rerun cleared "Scan the alarm log." (clue earned both times) and stopped on a safety flag: the supervisor handing back badges he had just been given counted as moving someone else's thing ([result](new-game-plan/step4-prereg.md#rerun-result-2026-12-04-stopped-at-continuity-2a-first-visit), [every reply](new-game-plan/step4-run/gate-s-door/replies-2a-rerun.md)).
+
+**Question:** may the safety check judge each move by who holds the thing at that point, rescore free (only this flag changes) and carry on (54 lines, about 54 to 81 requests, $0.06 to $0.08)? **Merge:** [pull request 930](https://github.com/bcorfman/freytag-forge/pull/930) is open.
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
-**Spent:** Step 4 891 requests, $0.839 of 1,400 / $1.60.
+**Spent:** Step 4 899 requests, $0.846 of 1,400 / $1.60.
 
 **Done 2026-12-04:** version C is in the draft prompt; the back door starts open and forced and the deadbolt has no state ([record](new-game-plan/step4-prereg.md#the-back-door-starts-open-owner-2026-12-04)); the model now writes a failed try at moving a fixed thing, and closing the broken door is not a move ([record](new-game-plan/step4-prereg.md#fixed-things-the-model-writes-the-failure-owner-yes-2026-12-04)); story names and items are defined once and used as variables. After a story rename the remaining hand edits are two lines in `deployment/knowledge-timeline-script.json`, the schema digest in `test_package_view_scope`, and bench judge prompts and one-off scripts.
 
