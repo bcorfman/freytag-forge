@@ -35,8 +35,8 @@ claims:
       - captives' footage
       - captive footage
       - prisoner footage
-      - JANUS records
-      - JANUS selection records
+      - $secret_system records
+      - $secret_system selection records
       - selection records
       - planning sessions
       - planning session
@@ -172,16 +172,16 @@ claims:
       - wrestle
       - wrestle away
       - follow
-    - - data case
-      - data cases
-      - portable data case
-      - portable data cases
-      - $executive's data case
-      - $executive's data cases
-      - $executive data case
-      - $executive data cases
-      - her data case
-      - her data cases
+    - - $evidence_backup.noun
+      - $evidence_backup.plural
+      - portable $evidence_backup.noun
+      - portable $evidence_backup.plural
+      - $executive's $evidence_backup.noun
+      - $executive's $evidence_backup.plural
+      - $executive $evidence_backup.noun
+      - $executive $evidence_backup.plural
+      - her $evidence_backup.noun
+      - her $evidence_backup.plural
       - $executive's escape
       - $executive escapes
       - $executive fleeing
@@ -439,12 +439,12 @@ claims:
       - restore
       - repair
       - piece together
-    - - recovered JANUS file
-      - recovered JANUS files
-      - JANUS file
-      - JANUS files
-      - JANUS document
-      - JANUS documents
+    - - recovered $secret_system file
+      - recovered $secret_system files
+      - $secret_system file
+      - $secret_system files
+      - $secret_system document
+      - $secret_system documents
       - recovered document
       - recovered documents
       - Phase One
@@ -463,8 +463,8 @@ claims:
       - Phase One plans
       - Phase Two plan
       - Phase Two plans
-      - JANUS phase
-      - JANUS phases
+      - $secret_system phase
+      - $secret_system phases
       - conflict plan
       - conflict plans
       - hidden plan
@@ -611,8 +611,8 @@ deliveries:
     must_convey:
     - - $executive leaves the executive office
       - $executive is leaving the executive office
-    - - Portable data case
-      - data case
+    - - Portable $evidence_backup.noun
+      - $evidence_backup.noun
   evacuation_route_open:
     must_convey:
     - - water rises

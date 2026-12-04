@@ -53,7 +53,11 @@ def build_world(
     locations = tuple(Location.model_validate(record) for _, record in _records(catalog.get("places")))
     npcs = tuple(Npc.model_validate(record) for _, record in _records_without_bio(catalog.get("characters"), fact_ids))
     groups = tuple(Group.model_validate(record) for _, record in _records(catalog.get("groups")))
-    items = tuple(Item.model_validate(record) for _, record in _records(catalog.get("items")))
+    item_records = _records(catalog.get("items"))
+    for _, record in item_records:
+        record.pop("noun", None)
+        record.pop("plural", None)
+    items = tuple(Item.model_validate(record) for _, record in item_records)
     kinds = tuple(KindDeclaration.model_validate(record) for _, record in _records(catalog.get("kinds")))
     props = tuple(PropDeclaration.model_validate(record) for _, record in _records(catalog.get("props")))
     ordered_fact_ids = tuple(fact_id for fact_id, _ in facts)

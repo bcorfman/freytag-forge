@@ -33,6 +33,7 @@ _CATALOG_KEYS = {
     "schema",
     "places",
     "characters",
+    "names",
     "groups",
     "items",
     "kinds",
@@ -61,6 +62,8 @@ _PLACE_KEYS = _ENTITY_KEYS | {"parent", "owner", "description"}
 _CHARACTER_KEYS = _ENTITY_KEYS | {"bio", "axes", "unavailable"}
 _CHARACTER_KEYS = _CHARACTER_KEYS | {"nickname"}
 _ITEM_KEYS = _ENTITY_KEYS | {
+    "noun",
+    "plural",
     "fixed",
     "kind",
     "openable",
@@ -340,7 +343,7 @@ def _validate_catalog(file: str, value: dict[object, object], diagnostics: list[
     """Validate catalog sections and the shape of their world records."""
 
     _unknown_keys(diagnostics, file, "root", value, _CATALOG_KEYS)
-    _required(diagnostics, file, "root", value, _CATALOG_KEYS - {"schema", "protected_entities"})
+    _required(diagnostics, file, "root", value, _CATALOG_KEYS - {"schema", "protected_entities", "names"})
     for section in ("places", "characters", "groups", "items"):
         records = _id_map(diagnostics, file, section, value.get(section)) if section in value else None
         if records is not None:
@@ -352,6 +355,34 @@ def _validate_catalog(file: str, value: dict[object, object], diagnostics: list[
             }[section]
             for identifier, record in records.items():
                 _validate_entity(file, section, identifier, record, fields, diagnostics)
+    names = value.get("names")
+    if names is not None:
+        records = _id_map(diagnostics, file, "names", names)
+        if records is not None:
+            for identifier, record in records.items():
+                _validate_entity(file, "names", identifier, record, {"name"}, diagnostics)
+    seen_variable_ids: dict[str, str] = {}
+    for section in ("characters", "items", "names"):
+        records = value.get(section)
+        if not isinstance(records, dict):
+            continue
+        for identifier, record in records.items():
+            if section == "items" and not isinstance(record, dict):
+                continue
+            if section == "items" and "noun" not in record:
+                continue
+            if isinstance(identifier, str) and identifier in seen_variable_ids:
+                diagnostics.append(
+                    _diagnostic(
+                        "L1.variable_id",
+                        file,
+                        section,
+                        str(identifier),
+                        f"variable id {identifier!r} is already defined in {seen_variable_ids[identifier]}",
+                    )
+                )
+            elif isinstance(identifier, str):
+                seen_variable_ids[identifier] = section
     _validate_simple_maps(file, value, diagnostics)
 
 
@@ -426,6 +457,9 @@ def _validate_entity(
     _unknown_keys(diagnostics, file, address, record, fields)
     _required(diagnostics, file, address, record, ("name",))
     _field(diagnostics, file, address, record, "name", str)
+    if section == "items":
+        _field(diagnostics, file, address, record, "noun", str)
+        _field(diagnostics, file, address, record, "plural", str)
     for name in ("aliases", "scoped_aliases", "fallback_ids", "contents", "positions"):
         if name in record:
             _string_list(diagnostics, file, address, name, record[name])

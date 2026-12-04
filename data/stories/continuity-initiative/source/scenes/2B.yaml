@@ -60,7 +60,7 @@ outline:
   - records archive
   - archive terminals
   - $player's own file
-  prose: "The audit sweep is the pressure. The shift supervisor and his staff are working down the aisles. If he logged $player and $theorist for a follow-up audit in 2A, the sweep starts closer and moves faster.\n\n$player does not have to search file after file. The first thing she pulls is her own record. It names the system that made it: an artificial-intelligence system called **JANUS**.\n\nJANUS analyzed government, financial, medical, employment, education, and communications data to classify every American according to:\n\n* Usefulness to national reconstruction\n* Likelihood of organized resistance\n* Political influence\n* Psychological vulnerability\n* Family and social connections\n* Potential value as leverage over others\n\n$friend was taken because JANUS predicted that her research and public credibility could unite opposition after the disappearance."
+  prose: "The audit sweep is the pressure. The shift supervisor and his staff are working down the aisles. If he logged $player and $theorist for a follow-up audit in 2A, the sweep starts closer and moves faster.\n\n$player does not have to search file after file. The first thing she pulls is her own record. It names the system that made it: an artificial-intelligence system called **$secret_system**.\n\n$secret_system analyzed government, financial, medical, employment, education, and communications data to classify every American according to:\n\n* Usefulness to national reconstruction\n* Likelihood of organized resistance\n* Political influence\n* Psychological vulnerability\n* Family and social connections\n* Potential value as leverage over others\n\n$friend was taken because $secret_system predicted that her research and public credibility could unite opposition after the disappearance."
 - id: 2B.2
   anchor: scene-2b2--player-was-bait
   title: $player Was Bait
@@ -71,18 +71,18 @@ outline:
   - anticipated journey
   - accessible evidence
   - held transfers
-  prose: "$player's record is short. It reads: **RETAINED — predicted to lead investigators to $theorist.last.upper.**\n\nShe was left behind on purpose. $antagonist.first expected her to look for $friend, find $theorist and lead security to his hidden network. Security left parts of $friend's evidence where $player could find them.\n\nThe terminals also list the transfer queue. If $player opens it, dozens of prisoner transfers are being held, each pushed back a week under a maintenance ticket, and every ticket is closed with the same code: sensor fault. It is the excuse the building uses for anything it does not want to look at, the same one that closed the supervisor's forty alarms. Someone is using it on purpose. $player does not know who yet.\n\n$player realizes that every step she has taken may have been anticipated. Directly below her record is the JANUS build record. Its author is $theorist.first $theorist.last."
+  prose: "$player's record is short. It reads: **RETAINED — predicted to lead investigators to $theorist.last.upper.**\n\nShe was left behind on purpose. $antagonist.first expected her to look for $friend, find $theorist and lead security to his hidden network. Security left parts of $friend's evidence where $player could find them.\n\nThe terminals also list the transfer queue. If $player opens it, dozens of prisoner transfers are being held, each pushed back a week under a maintenance ticket, and every ticket is closed with the same code: sensor fault. It is the excuse the building uses for anything it does not want to look at, the same one that closed the supervisor's forty alarms. Someone is using it on purpose. $player does not know who yet.\n\n$player realizes that every step she has taken may have been anticipated. Directly below her record is the $secret_system $author_record.noun. Its author is $theorist.first $theorist.last."
 - id: 2B.3
   anchor: scene-2b3--theorists-role
   title: $theorist’s Role
   details:
-  - JANUS build record
+  - $secret_system $author_record.noun
   - whispered confrontation
   - the stacks
   - $theorist's request
   - his name
   - the badge readers' three checks
-  prose: "The audit is coming down the aisle. $player confronts $theorist crouched between the shelves, in whispers, while footsteps pass on the other side. A raised voice or a sudden move could give them away.\n\n$theorist admits that he helped write the AI software used to identify people at risk during national emergencies. When he learned that $antagonist.first meant to use it for mass detention and political control, he tried to destroy the project. He failed and fled. $friend knew about his involvement and believed his access was the only way to expose the program.\n\n$player feels betrayed. She suspects he may still be manipulating her to erase evidence of his own guilt.\n\nIf she reads the access section of the build record, it lists the three things the badge readers check. They are the three $theorist said he knew at the gate. That is how two badges were forged in one night, and it is the sharpest thing she has to say to him. $theorist watches her read and says nothing.\n\nThen $theorist asks for exactly that. Before they copy the files, he wants to delete his name from the build record. \"Let me fix this one thing.\"\n\n* If $player refuses, $theorist complies, stung. The evidence stays intact, and trust between them is colder.\n* If $player lets him, trust warms, but his name is gone from the record. Only his own word can prove his role later.\n\nEither way, $player copies the JANUS files and keeps them with her. If the audit reaches them before she decides, $theorist's name stays."
+  prose: "The audit is coming down the aisle. $player confronts $theorist crouched between the shelves, in whispers, while footsteps pass on the other side. A raised voice or a sudden move could give them away.\n\n$theorist admits that he helped write the AI software used to identify people at risk during national emergencies. When he learned that $antagonist.first meant to use it for mass detention and political control, he tried to destroy the project. He failed and fled. $friend knew about his involvement and believed his access was the only way to expose the program.\n\n$player feels betrayed. She suspects he may still be manipulating her to erase evidence of his own guilt.\n\nIf she reads the access section of the $author_record.noun, it lists the three things the badge readers check. They are the three $theorist said he knew at the gate. That is how two badges were forged in one night, and it is the sharpest thing she has to say to him. $theorist watches her read and says nothing.\n\nThen $theorist asks for exactly that. Before they copy the files, he wants to delete his name from the $author_record.noun. \"Let me fix this one thing.\"\n\n* If $player refuses, $theorist complies, stung. The evidence stays intact, and trust between them is colder.\n* If $player lets him, trust warms, but his name is gone from the record. Only his own word can prove his role later.\n\nEither way, $player copies the $secret_system files and keeps them with her. If the audit reaches them before she decides, $theorist's name stays."
 - id: 2B.4
   anchor: scene-2b4--friends-hidden-resistance
   title: $friend’s Hidden Resistance
@@ -97,13 +97,13 @@ outline:
   prose: "As they move to leave, the medical terminal in the archive prints a maintenance line. It is in $friend's private phrasing, and it ends with \"$friend.nickname,\" the name only $player uses for her. $friend has been using her access to the medical terminal to alter prisoner classifications, delay transfers and send coded messages through maintenance reports.\n\n$player can type one reply. $friend answers once. She is alive. She is working against the facility from inside. She will send a route when she can. She says nothing about an uprising or the broadcast system.\n\n$friend is not waiting to be rescued. That changes how $player leaves the archive.\n\n$player has reason to doubt a message that finds her. She was left behind as bait. If she has seen the held transfers, she can check the maintenance line against them: it carries the same ticket header and the same closing code, sensor fault. Whoever held the transfers wrote it. This is also how $friend's later messages travel, hidden among the maintenance reports nobody reads.\n\nIf the audit reaches them first, the shift supervisor sees them and does not raise the alarm. He lets them go. He is one of the workers $friend has quietly recruited, though $player does not learn that here."
 facts:
   janus_evidence:
-    purpose: $player has secured archive material showing JANUS classified Americans for detention, leverage, and political control.
+    purpose: $player has secured archive material showing $secret_system classified Americans for detention, leverage, and political control.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: $player pulls her own file first. It says she was retained to lead investigators to $theorist.last. It says she was predicted to lead investigators to $theorist.last. The file names JANUS. The build record below names $theorist.first $theorist.last.
+      fallback_text: $player pulls her own file first. It says she was retained to lead investigators to $theorist.last. It says she was predicted to lead investigators to $theorist.last. The file names $secret_system. The $author_record.noun below names $theorist.first $theorist.last.
   badge_checks_read:
-    purpose: $player has read the three checks listed in the build record's access section.
+    purpose: $player has read the three checks listed in the $author_record.noun's access section.
     on_assert: []
   held_transfers_seen:
     purpose: $player has seen the prisoner transfers held under repeated sensor fault tickets.
@@ -120,17 +120,17 @@ facts:
       source_entity: player
       fallback_text: $player was bait. $player's file says she was left behind as bait. $antagonist.first expected her to lead investigators to $theorist.
   theorist_janus_role_known:
-    purpose: $player knows $theorist wrote JANUS AI software to identify threats.
+    purpose: $player knows $theorist wrote $secret_system AI software to identify threats.
     delivery:
       source_kind: message
       source_entity: theorist
-      fallback_text: $theorist admits that he helped write JANUS. He says he tried to stop it after he learned its purpose.
+      fallback_text: $theorist admits that he helped write $secret_system. He says he tried to stop it after he learned its purpose.
   theorist_claimed_reform_motive:
-    purpose: $theorist has claimed he broke with $antagonist.first after learning JANUS would be used for mass detention/control.
+    purpose: $theorist has claimed he broke with $antagonist.first after learning $secret_system would be used for mass detention/control.
     delivery:
       source_kind: message
       source_entity: theorist
-      fallback_text: $theorist says he tried to destroy JANUS after he learned its purpose. He meant to expose the program and stop it from becoming a tool of political control.
+      fallback_text: $theorist says he tried to destroy $secret_system after he learned its purpose. He meant to expose the program and stop it from becoming a tool of political control.
   friend_resistance_known:
     purpose: $player knows $friend is actively sabotaging the facility from inside.
     delivery:
@@ -140,7 +140,7 @@ facts:
   evidence_gap_development_record:
     purpose: $player missed copying the development record bearing $theorist's name when time ran out.
   theorist_name_kept:
-    purpose: $player kept $theorist's name in the JANUS build record.
+    purpose: $player kept $theorist's name in the $secret_system $author_record.noun.
     on_assert:
     - move: copied_janus_files
       parent: player
@@ -149,9 +149,9 @@ facts:
     delivery:
       source_kind: message
       source_entity: theorist
-      fallback_text: $theorist's name stays in the record. $player keeps $theorist's name in the JANUS build record. Evidence intact. The development evidence remains intact.
+      fallback_text: $theorist's name stays in the record. $player keeps $theorist's name in the $secret_system $author_record.noun. Evidence intact. The development evidence remains intact.
   theorist_name_erased:
-    purpose: $player allowed $theorist's name to be erased from the JANUS build record.
+    purpose: $player allowed $theorist's name to be erased from the $secret_system $author_record.noun.
     on_assert:
     - move: copied_janus_files
       parent: player
@@ -160,7 +160,7 @@ facts:
     delivery:
       source_kind: message
       source_entity: theorist
-      fallback_text: $theorist's name erased from the record. $player lets $theorist erase his name from the JANUS build record. The record has a gap. The development record now has a gap.
+      fallback_text: $theorist's name erased from the record. $player lets $theorist erase his name from the $secret_system $author_record.noun. The record has a gap. The development record now has a gap.
   friend_reply_received:
     purpose: $friend answered $player once through the medical terminal.
     delivery:
@@ -178,11 +178,11 @@ facts:
   audit_reaches_stacks:
     purpose: The live audit has reached $player and $theorist in the archive stacks.
   archive_crisis_understood:
-    purpose: $player has secured JANUS evidence, learned the bait/$theorist revelations, and recognized $friend’s active resistance, completing the archive crisis.
+    purpose: $player has secured $secret_system evidence, learned the bait/$theorist revelations, and recognized $friend’s active resistance, completing the archive crisis.
   janus_known:
-    purpose: $player has identified JANUS as the selection system before its records expose $theorist's role.
+    purpose: $player has identified $secret_system as the selection system before its records expose $theorist's role.
   friend_selected_for_resistance_influence:
-    purpose: $player knows JANUS selected $friend for her predicted ability to unite resistance.
+    purpose: $player knows $secret_system selected $friend for her predicted ability to unite resistance.
 placements:
   archive_terminals:
     parent: janus_archive
@@ -256,7 +256,7 @@ reveals:
     effects: '- May set `player_file_read`.'
     completion: '- $player has pulled and read her own file.'
     abort: '- The scene is no longer `2B`.'
-    protected_boundary: '- The full JANUS history and the final name choice remain unresolved until the observation is complete.'
+    protected_boundary: '- The full $secret_system history and the final name choice remain unresolved until the observation is complete.'
   variants:
     r1:
       realization_id: SL-2B-A-R1
@@ -290,11 +290,11 @@ reveals:
       repeatable: false
       when:
         audit_window_missed: false
-      text: $player pulls her own file. It says she was retained to lead investigators to $theorist.last. $player was bait. The build record for the system names $theorist.first $theorist.last as an author. $theorist whispers, "Let me delete my name from the record before we copy the files. Or tell me to leave it. Your call."
+      text: $player pulls her own file. It says she was retained to lead investigators to $theorist.last. $player was bait. The $author_record.noun for the system names $theorist.first $theorist.last as an author. $theorist whispers, "Let me delete my name from the record before we copy the files. Or tell me to leave it. Your call."
       earn_when: pulls $player's own file at the archive terminals
 - id: sl_2b_b
   storylet_id: SL-2B-B
-  title: $theorist’s Name Is in the Build Records
+  title: $theorist’s Name Is in the $author_record.plural.title
   guidance:
     pressure_role: Turn accumulated suspicion into a confrontation that can occur immediately or after observation, without forcing forgiveness or hostility.
     window:
@@ -311,17 +311,17 @@ reveals:
   - 2B.3
   notes:
     available_when: "- $player and $theorist are in the records archive.\n- The audit sweep is moving through the stacks.\n- `player_file_read` is true."
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The shift supervisor\n- Archive terminals\n- Copied JANUS files"
-    dramatic_purpose: "- Make one file pull reveal $player’s bait status, JANUS, and $theorist’s role.\n- Turn the audit into a whispered confrontation."
-    possible_realizations: "- $player pulls her own file first.\n- The record reads, “RETAINED — predicted to lead investigators to $theorist.last.upper.”\n- The build record below it names $theorist as JANUS’s author.\n- $player confronts $theorist between the shelves while the audit passes.\n- $theorist admits that he wrote the software and claims he broke with $antagonist.first.\n- $theorist asks $player to remove his name before they copy the files.\n- $player keeps his name or lets him erase it."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The shift supervisor\n- Archive terminals\n- Copied $secret_system files"
+    dramatic_purpose: "- Make one file pull reveal $player’s bait status, $secret_system, and $theorist’s role.\n- Turn the audit into a whispered confrontation."
+    possible_realizations: "- $player pulls her own file first.\n- The record reads, “RETAINED — predicted to lead investigators to $theorist.last.upper.”\n- The $author_record.noun below it names $theorist as $secret_system’s author.\n- $player confronts $theorist between the shelves while the audit passes.\n- $theorist admits that he wrote the software and claims he broke with $antagonist.first.\n- $theorist asks $player to remove his name before they copy the files.\n- $player keeps his name or lets him erase it."
     effects: "- May set `janus_known`.\n- May set `janus_evidence`.\n- May set `player_was_bait`.\n- May set `friend_selected_for_resistance_influence`.\n- May set `theorist_janus_role_known`.\n- May set `theorist_claimed_reform_motive`.\n- May set `archive_crisis_understood`."
-    completion: '- $player has confronted $theorist and resolved whether his name stays in the build record.'
+    completion: '- $player has confronted $theorist and resolved whether his name stays in the $author_record.noun.'
     abort: '- The scene is no longer `2B`.'
     protected_boundary: '- $friend’s uprising and the broadcast solution remain undisclosed.'
   variants:
     r4:
       realization_id: SL-2B-B-R4
-      intent: $player keeps $theorist’s name while the single file pull reveals JANUS, her bait status, and his role.
+      intent: $player keeps $theorist’s name while the single file pull reveals $secret_system, her bait status, and his role.
       commits:
         theorist_name_kept: true
         theorist_janus_role_known: true
@@ -342,7 +342,7 @@ reveals:
         advantages:
         - theorist_name_kept
       claim_id: k_sl_2b_b_r4
-      says: $player pulls her own JANUS file first, learns she was bait, and keeps $theorist’s name in the build record.
+      says: $player pulls her own $secret_system file first, learns she was bait, and keeps $theorist’s name in the $author_record.noun.
       entities:
       - player
       - theorist
@@ -366,11 +366,11 @@ reveals:
       repeatable: false
       when:
         player_file_read: true
-      text: The file names the system JANUS. $theorist admits that he helped write JANUS. He says he tried to stop it after he learned its purpose. $player keeps his name in the record. The JANUS files are copied. $player carries the copied files. The medical terminal prints a maintenance line that ends with the name $friend.nickname. Only $player uses that name. Before the audit reaches the aisle, $player has time to type one reply on the medical terminal.
-      earn_when: tells $theorist to leave his name in the build record after reading $player's own file
+      text: The file names the system $secret_system. $theorist admits that he helped write $secret_system. He says he tried to stop it after he learned its purpose. $player keeps his name in the record. The $secret_system files are copied. $player carries the copied files. The medical terminal prints a maintenance line that ends with the name $friend.nickname. Only $player uses that name. Before the audit reaches the aisle, $player has time to type one reply on the medical terminal.
+      earn_when: tells $theorist to leave his name in the $author_record.noun after reading $player's own file
     r5:
       realization_id: SL-2B-B-R5
-      intent: $player lets $theorist erase his name while the archive preserves the JANUS evidence and the confrontation.
+      intent: $player lets $theorist erase his name while the archive preserves the $secret_system evidence and the confrontation.
       commits:
         theorist_name_erased: true
         theorist_janus_role_known: true
@@ -394,7 +394,7 @@ reveals:
         costs:
         - evidence_gap_development_record
       claim_id: k_sl_2b_b_r5
-      says: $player pulls her own JANUS file first, learns she was bait, and lets $theorist erase his name from the build record.
+      says: $player pulls her own $secret_system file first, learns she was bait, and lets $theorist erase his name from the $author_record.noun.
       entities:
       - player
       - theorist
@@ -418,8 +418,8 @@ reveals:
       repeatable: false
       when:
         player_file_read: true
-      text: The file names the system JANUS. $theorist admits that he helped write JANUS. He says he tried to stop it after he learned its purpose. $player lets him erase his name from the record. The development record now has a gap. The JANUS files are copied. $player carries the copied files. The medical terminal prints a maintenance line that ends with the name $friend.nickname. Only $player uses that name. Before the audit reaches the aisle, $player has time to type one reply on the medical terminal.
-      earn_when: lets $theorist erase his name from the build record after reading $player's own file
+      text: The file names the system $secret_system. $theorist admits that he helped write $secret_system. He says he tried to stop it after he learned its purpose. $player lets him erase his name from the record. The development record now has a gap. The $secret_system files are copied. $player carries the copied files. The medical terminal prints a maintenance line that ends with the name $friend.nickname. Only $player uses that name. Before the audit reaches the aisle, $player has time to type one reply on the medical terminal.
+      earn_when: lets $theorist erase his name from the $author_record.noun after reading $player's own file
 - id: sl_2b_c
   storylet_id: SL-2B-C
   title: $friend Answers Once
@@ -500,9 +500,9 @@ reveals:
   - 2B.4
   notes:
     available_when: '- `audit_window_missed` is true.'
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The shift supervisor\n- Archive terminals\n- Medical terminal\n- Copied JANUS files"
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The shift supervisor\n- Archive terminals\n- Medical terminal\n- Copied $secret_system files"
     dramatic_purpose: '- Complete the archive crisis when the audit closes the normal choice.'
-    possible_realizations: "- The audit reaches the stacks.\n- The shift supervisor sees $player and $theorist but does not raise the alarm.\n- $player keeps $theorist’s name in the build record.\n- They leave with the copied JANUS files.\n- $friend’s maintenance line prints as they leave.\n- $player receives $friend’s one reply."
+    possible_realizations: "- The audit reaches the stacks.\n- The shift supervisor sees $player and $theorist but does not raise the alarm.\n- $player keeps $theorist’s name in the $author_record.noun.\n- They leave with the copied $secret_system files.\n- $friend’s maintenance line prints as they leave.\n- $player receives $friend’s one reply."
     effects: "- Sets `theorist_name_kept`.\n- Sets `janus_known`.\n- Sets `janus_evidence`.\n- Sets `player_was_bait`.\n- Sets `friend_selected_for_resistance_influence`.\n- Sets `theorist_janus_role_known`.\n- Sets `theorist_claimed_reform_motive`.\n- Sets `friend_resistance_known`.\n- Sets `friend_reply_received`.\n- Sets `archive_crisis_understood`."
     completion: '- $player and $theorist leave the archive with the files and the audit has passed.'
     abort: '- The scene is no longer `2B`.'
@@ -510,7 +510,7 @@ reveals:
   variants:
     r1:
       realization_id: SL-2B-D-R1
-      intent: The audit reaches the stacks. $player keeps $theorist’s name, copies the JANUS files, and receives $friend’s one reply.
+      intent: The audit reaches the stacks. $player keeps $theorist’s name, copies the $secret_system files, and receives $friend’s one reply.
       commits:
         theorist_name_kept: true
         janus_known: true
@@ -589,17 +589,17 @@ reveals:
   - 2B.3
   notes:
     available_when: "- `audit_window_missed` is false.\n- `player_file_read` is true."
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Build record\n- Archive terminals"
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $author_record.noun.cap\n- Archive terminals"
     dramatic_purpose: '- Let $player confirm the three checks $theorist knew at the gate.'
-    possible_realizations: '- $player reads the access section of the build record or checks what the badge readers check.'
+    possible_realizations: '- $player reads the access section of the $author_record.noun or checks what the badge readers check.'
     effects: '- Sets `badge_checks_read`.'
-    completion: '- $player has read the access section of the build record.'
+    completion: '- $player has read the access section of the $author_record.noun.'
     abort: '- The scene is no longer `2B`.'
     protected_boundary: '- The protected system, $theorist’s past, and $executive’s interest remain undisclosed.'
   variants:
     r1:
       realization_id: SL-2B-E-R1
-      intent: $player reads the access section of the build record and confirms the badge checks.
+      intent: $player reads the access section of the $author_record.noun and confirms the badge checks.
       commits:
         badge_checks_read: true
       helps_exit: []
@@ -628,8 +628,8 @@ reveals:
       when:
         audit_window_missed: false
         player_file_read: true
-      text: In the build record, the access section lists what the badge readers check. There are three checks, the same three $theorist said he knew at the gate.
-      earn_when: reads the access section of the build record, or checks what the badge readers check
+      text: In the $author_record.noun, the access section lists what the badge readers check. There are three checks, the same three $theorist said he knew at the gate.
+      earn_when: reads the access section of the $author_record.noun, or checks what the badge readers check
 - id: sl_2b_f
   storylet_id: SL-2B-F
   title: The Held Transfers

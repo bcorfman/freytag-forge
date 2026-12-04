@@ -28,8 +28,8 @@ claims:
       - $friend's voice
       - radio voice
       - the radio voice
-      - stolen radio
-      - stolen radios
+      - $secret_channel.noun
+      - $secret_channel.plural
       - secret message
       - secret messages
       - holding block
@@ -294,8 +294,8 @@ claims:
       - surface gates
       - the surface gates
       - emergency surface gates
-      - stolen radio
-      - the stolen radio
+      - $secret_channel.noun
+      - the $secret_channel.noun
       - the radio
       - radio signal
       - the signal
@@ -368,8 +368,8 @@ claims:
       - check
       - examine
       - trace
-    - - stolen radio
-      - the stolen radio
+    - - $secret_channel.noun
+      - the $secret_channel.noun
       - radio
       - radios
       - announcement
@@ -471,7 +471,7 @@ deliveries:
       - her secret messages
       - $player gives the signal
       - $player signals the prisoners
-      - $friend hands $player the stolen radio
+      - $friend hands $player the $secret_channel.noun
       - $player radios the prisoners
     - - uprising begins
       - prisoners rise

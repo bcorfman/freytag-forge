@@ -188,12 +188,13 @@ groups:
     - guard
 items:
   key_evidence:
-    name: $friend's memory card
+    name: $friend's $key_evidence.noun
     aliases:
-    - memory card
+    - $key_evidence.noun
     fallback_ids:
     - friend_phone
     hidden: true
+    noun: memory card
   friend_phone:
     name: $friend's phone
     scoped_aliases:
@@ -404,7 +405,7 @@ items:
     kind: seat
     contents_complete: true
   route_clue:
-    name: Transit token
+    name: $route_clue.noun.cap
     hidden: true
     unavailable: destroyed
     axes:
@@ -415,6 +416,7 @@ items:
       - crushed
     scoped_aliases:
     - token
+    noun: transit token
   friend_photograph:
     name: photograph of an unknown person
     scoped_aliases:
@@ -424,23 +426,26 @@ items:
     - $friend's photo
     hidden: true
   coded_clue:
-    name: handwritten number sequence
+    name: handwritten $coded_clue.noun
     aliases:
-    - number sequence
+    - $coded_clue.noun
     - handwritten sequence
     hidden: true
+    noun: number sequence
   override_codes:
     name: emergency override codes
     hidden: true
   secret_channel:
-    name: stolen radio
+    name: $secret_channel.noun
+    noun: stolen radio
   gate_status_panel:
     name: gate-status panel
     fixed: true
   evidence_backup:
-    name: Portable data case
+    name: Portable $evidence_backup.noun
     aliases:
-    - data case
+    - $evidence_backup.noun
+    noun: data case
   prisoner_number_record:
     name: prisoner number record
     hidden: true
@@ -560,11 +565,11 @@ items:
     fixed: true
     openable: true
   copied_janus_files:
-    name: copied JANUS files
+    name: copied $secret_system files
     scoped_aliases:
     - copied files
-    - JANUS files
-    - JANUS evidence
+    - $secret_system files
+    - $secret_system evidence
     disclosure: public
     owner: player
   archive_terminals:
@@ -573,11 +578,12 @@ items:
     - archive terminal
     fixed: true
   author_record:
-    name: build record
+    name: $author_record.noun
     scoped_aliases:
     - access section
     - build files
     fixed: true
+    noun: build record
   transfer_queue:
     name: transfer queue
     scoped_aliases:
@@ -673,7 +679,7 @@ unplaced_facts:
   service_route_used_in_confrontation:
     purpose: $player used the known service approach in the supervisor confrontation.
   player_deliberately_left_behind:
-    purpose: JANUS records show $player was deliberately left behind.
+    purpose: $secret_system records show $player was deliberately left behind.
   identity_scrutiny_visible:
     purpose: Facility staff are visibly scrutinizing $player’s inspector identity.
   prisoner_records_corrupted:
@@ -686,3 +692,8 @@ unplaced_facts:
     purpose: The purge has moved from an announced threat to visible prisoner transfers and killing preparations.
 protected_entities:
 - friend
+names:
+  secret_system:
+    name: JANUS
+  federal_program:
+    name: Continuity Initiative
