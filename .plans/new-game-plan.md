@@ -75,7 +75,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: resuming the scene test (gate S) from continuity 2C, second visit.** The owner approved letting a reply name what its request lists; the free rescore changed only the three refused lines and 2C, first visit, passes ([record](new-game-plan/step4-prereg.md#listed-names-rule-and-free-rescore-owner-yes-to-both-2026-12-04)). Pull requests 928 to 931 are merged.
+**2026-12-04, now: waiting for the owner.** The scene test stopped at 2C, second visit, 5 of 6: a reply used a status change for the monitor light being "on", and the retry did not fix it (7 of 9 such retries have failed in Step 4; [record](new-game-plan/step4-prereg.md#resume-result-2026-12-04-stopped-at-continuity-2c-second-visit)). Question: may the retry for that one fault say what to do ("Use status only for destroyed or incapacitated. Otherwise remove that change and keep the rest of your reply."), be tried first on the saved failed retries (about 7 requests), and the scene test then rerun from 2C, second visit (42 lines)? **Merge:** [pull request 932](https://github.com/bcorfman/freytag-forge/pull/932) is open.
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
