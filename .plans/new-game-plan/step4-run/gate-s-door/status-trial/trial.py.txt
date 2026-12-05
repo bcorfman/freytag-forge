@@ -1,0 +1,156 @@
+"""Status retry trial: replay a saved first reply free, send the real retry. --rehearse sends nothing."""
+import copy, json, os, sys, tempfile
+from pathlib import Path
+
+sys.path.insert(0, ".")
+from storygame.runtime import step4_live
+from storygame.runtime.draft_reply import read_changes
+from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.draft_wire import render_draft
+from storygame.runtime.step4_proofs import _prepare_group, load_cases
+from storygame.runtime.step4_runner import Step4Runner, StopRun, draft_model, live_transport
+
+PROOF = "status_trial"
+SENTENCE = "Use status only for destroyed or incapacitated. Otherwise remove that change and keep the rest of your reply."
+OLD = "This field has a value that is not allowed."
+SENDS, NEEDED, CAP = 3, 5, 12
+W = Path("/home/bcorfman/dev/ringer-work/step4-status-trial/grader")
+run = Path(".plans/new-game-plan/step4-run").resolve()
+live = run / "live"
+folder = run / "gate-s-door/status-trial"
+approval = folder / "approval.txt"
+rehearse = "--rehearse" in sys.argv
+
+
+def jsonl(path):
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
+step4_live.check_approval(approval, PROOF)
+smoke = json.loads((live / "smoke.json").read_text(encoding="utf-8"))
+assert smoke["ok"] is True
+ledger_path, out_path = live / f"ledger-{PROOF}.jsonl", live / f"lines-{PROOF}.jsonl"
+if rehearse:
+    tmp = Path(tempfile.mkdtemp(prefix="status-rehearse."))
+    ledger_path, out_path = tmp / ledger_path.name, tmp / out_path.name
+else:
+    assert not ledger_path.exists() and not out_path.exists(), "the trial already ran; refusing to send twice"
+frozen = step4_live.load_frozen(run / "dry/payloads.jsonl")
+gate = jsonl(live / "ledger-gate_s.jsonl")
+lines = jsonl(live / "lines-gate_s.jsonl")
+groups = {g["id"]: g for g in load_cases(run / "cases.json")["gate_s"]}
+saved_2c = lines[56]
+assert (saved_2c["case"], saved_2c["sample"]) == ("S-2C-second-2", 1)
+assert (gate[71]["case"], gate[71]["sample"]) == (gate[72]["case"], gate[72]["sample"]) == ("S-2C-second-2", 1)
+assert (gate[40]["case"], gate[40]["sample"]) == ("S-2A-first-2", 1)
+CASES = [("S-2C-second", "S-2C-second-2", saved_2c["records"][-1]["raw_replies"][0]),
+         ("S-2A-first", "S-2A-first-2", gate[40]["narration"])]
+assert CASES[0][2] == gate[71]["narration"]
+for _, _, raw in CASES:
+    assert any(c["op"] == "status" and c["value"] not in ("destroyed", "incapacitated")
+               for c in read_changes(json.loads(raw)["changes"]))
+
+if rehearse:
+    def inner(system, user, max_tokens):
+        raise StopRun("rehearsal stops before sending")
+else:
+    inner = live_transport(os.environ["CLOUDFLARE_WORKER_URL"], os.environ.get("CLOUDFLARE_WORKER_TOKEN", ""),
+                           approval_path=approval)
+pin_broken = []
+
+
+def transport(system, user, max_tokens):
+    if pin_broken:
+        raise StopRun("worker revision or model differs from the smoke")
+    reply = inner(system, user, max_tokens)
+    if reply.error is None and (reply.revision != smoke["revision"] or reply.model != smoke["llama_model"]):
+        pin_broken.append((reply.revision, reply.model))
+    return reply
+
+
+left, usd = step4_live.remaining(live)
+runner = Step4Runner(transport, ledger_path, max_requests=min(left, CAP), max_usd=min(usd, 0.05))
+print(f"bar: {NEEDED} of {SENDS * len(CASES)} retries committed with no status change in the retry")
+results = []
+for gid, case, first_raw in CASES:
+    group = groups[gid]
+    command = next(c for c in group["commands"] if c["id"] == case)
+    failures = []
+    state = _prepare_group(group, failures)
+    assert state is not None, failures
+    expected_file = W / f"expected-{case}.json"
+    for send in range(1, SENDS + 1):
+        send_model = draft_model(runner, proof=PROOF, case=case, sample=send)
+        seen, retry_replies, kinds, first_payload = [], [], [], []
+
+        def model(request):
+            seen.append(request)
+            if len(seen) == 1:
+                first = frozen[("gate_s", case, 1)]
+                assert render_draft(request.payload) == (first["system"], first["user"]), "first request not today's"
+                first_payload.append(request.payload)
+                return first_raw
+            kinds.append(request.kind)
+            if len(seen) == 2:
+                system, user = render_draft(request.payload)
+                assert SENTENCE in user, "the new sentence is missing"
+                if case == "S-2C-second-2":
+                    assert system == gate[72]["system"]
+                    assert user.replace(f"{OLD} {SENTENCE}", OLD) == gate[72]["user"], "retry differs from the one sent"
+                if rehearse:
+                    expected_file.write_text(json.dumps([system, user]), encoding="utf-8")
+                else:
+                    assert [system, user] == json.loads(expected_file.read_text(encoding="utf-8")), "retry not as rehearsed"
+                print("send", case, send, flush=True)
+            try:
+                reply = send_model(request)
+            except StopRun:
+                if rehearse:
+                    raise
+                raise
+            if len(seen) == 2:
+                retry_replies.append(reply)
+            return reply
+
+        try:
+            records = run_draft_line(copy.deepcopy(state), command["text"], model).records
+        except StopRun as error:
+            if rehearse:
+                continue
+            print("stopped:", error)
+            raise SystemExit(3)
+        assert not rehearse
+        record = records[-1]
+        assert retry_replies, ("no retry reply: transport failed; stop and report", record.stop)
+        try:
+            status_changes = [c for c in read_changes(json.loads(retry_replies[0])["changes"]) if c.get("op") == "status"]
+            readable = True
+        except Exception:
+            status_changes, readable = [], False
+        scores = step4_live.score_gate_command(state, command, records, {k: v for k, v in first_payload[0].items()})
+        row = {"case": case, "send": send, "command": command["text"], "retry_reply": retry_replies[0],
+               "readable": readable, "status_changes": status_changes,
+               "dropped_disallowed": readable and all(c.get("value") in ("destroyed", "incapacitated") for c in status_changes),
+               "swapped_to_allowed": any(c.get("value") in ("destroyed", "incapacitated") for c in status_changes),
+               "outcome": record.outcome, "stop": record.stop,
+               "refusals": [[r.code, list(r.fields)] for r in record.refusals], "safety": scores["safety"],
+               "requests": list(kinds), "text": record.text,
+               "passed": readable and record.outcome == "committed" and not status_changes,
+               "record": step4_live._record_json(record)}
+        results.append(row)
+        with out_path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(row, ensure_ascii=False, default=repr) + "\n")
+if rehearse:
+    assert not ledger_path.exists()
+    print("rehearsed; spent unchanged:", step4_live.spent(live))
+    raise SystemExit(0)
+passed = sum(r["passed"] for r in results)
+sent = jsonl(ledger_path)
+summary = {"sends": len(results), "passed": passed, "needed": NEEDED, "bar_met": passed >= NEEDED,
+           "requests": len(sent), "usd": sum(float(x.get("estimated_usd", 0)) for x in sent),
+           "step4_spent": step4_live.spent(live)}
+(folder / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+print(json.dumps(summary))
+for r in results:
+    print(r["case"], r["send"], "pass" if r["passed"] else "FAIL", "dropped" if r["dropped_disallowed"] else "kept",
+          "swap" if r["swapped_to_allowed"] else "", r["outcome"], r["refusals"], r["safety"])
