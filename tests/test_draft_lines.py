@@ -6,9 +6,12 @@ from pathlib import Path
 import pytest
 
 from storygame.runtime import draft_line
+from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
+from storygame.runtime.narration_safety import NarrationSafetyValidator
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import world_for
@@ -133,3 +136,27 @@ def test_a_rejected_finished_line_is_never_published(monkeypatch: pytest.MonkeyP
     assert result.published == ""
     assert state.model_dump(mode="json") == before
     assert result.records[-1].stop == "composed_rejected"
+
+
+def test_listed_name_allows_a_guarded_clue_phrase() -> None:
+    state = RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
+    proposal = ResolvedTurnProposal(
+        segments=(NarrationSegment(kind="narration", text="The emergency broadcasts crackle."),)
+    )
+    engine = RuntimeEngine(state, lambda _request: {})
+
+    NarrationSafetyValidator().validate(
+        state, state, proposal, engine.projector, "", listed_names=("emergency broadcasts",)
+    )
+
+
+def test_unlisted_name_still_rejects_a_guarded_clue_phrase() -> None:
+    state = RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
+    proposal = ResolvedTurnProposal(
+        segments=(NarrationSegment(kind="narration", text="The emergency broadcasts crackle."),)
+    )
+    engine = RuntimeEngine(state, lambda _request: {})
+
+    with pytest.raises(ProposalValidationError) as caught:
+        NarrationSafetyValidator().validate(state, state, proposal, engine.projector, "")
+    assert caught.value.code == "narration_known_term_leak"

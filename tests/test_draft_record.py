@@ -43,6 +43,7 @@ def test_all_record_fields_exist_and_round_trip_strictly():
         "turn_after",
         "outcome",
         "request_trimmed",
+        "listed_names",
         "branch_id",
         "stop",
         "line_restored",
