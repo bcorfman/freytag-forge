@@ -75,7 +75,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-05, now: waiting for the owner.** The scene test rerun stopped again at 2C, second visit: 5 of 6 lines passed. The status sentence worked, but the retry added a thing on the broadcast uplink, which cannot hold one (`bad_parent`); the first reply had the same fault, hidden behind the status. 4 of 5 saved lines with that refusal ended refused. No further rerun without a yes. ([record](new-game-plan/step4-prereg.md#rerun-result-2026-12-05-stopped-again-at-continuity-2c-second-visit))
+**2026-12-05, now: waiting for the owner.** The scene test rerun stopped again at 2C, second visit: 5 of 6 lines passed. The status sentence worked, but the retry added a thing on the broadcast uplink, which cannot hold one (`bad_parent`); the first reply had the same fault, hidden behind the status. 4 of 5 saved lines with that refusal ended refused; free replays commit all 5 if the new thing is put in the room or removed. Question: (a) the engine puts such a thing where its named parent is, then rerun (recommended); (b) rerun unchanged; or (c) stop. A rerun has 59 gate requests for 42 lines. ([record](new-game-plan/step4-prereg.md#rerun-result-2026-12-05-stopped-again-at-continuity-2c-second-visit))
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 

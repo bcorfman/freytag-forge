@@ -722,3 +722,7 @@ The owner chose (a) and approved merging [pull request 934](https://github.com/b
 **Free replays of the failed line:** with the first reply's status removed and nothing else, its addition is refused the same way; the retry commits with a clean score if the added panel is placed in the command levels, or removed.
 
 **All saved Step 4 `bad_parent` refusals:** 5 lines, each with an addition whose parent is a plain thing (the broadcast uplink once, a wall calendar once, a mug of tea three times); 4 of the 5 lines ended refused.
+
+**Free replays of all five** (each first reproduced its saved outcome; no model call; M scoring not recomputed): with the new thing put in the room, all 5 lines commit; with it removed, all 5 commit. In room mode the first 1A mug-of-tea line still needs its retry (the name "tea" is refused). No other saved scene test line has this refusal. A better retry sentence for it would not have saved the rerun line: its first reply was refused for the status only, and the parent fault came in the one retry.
+
+**Question for the owner:** (a) change the engine so that a new thing hung on a thing that cannot hold it goes where that thing is, then rerun from 2C, second visit (Claude recommends); (b) rerun unchanged (this line has failed twice; 2 of its 4 first replies to today's request had both faults); or (c) stop, with the scene test not passed. Either rerun must finish its 42 lines in 59 requests (1.40 a line; kept lines ran at 1.13, this rerun at 1.33) or the stop rule rules out M3.
