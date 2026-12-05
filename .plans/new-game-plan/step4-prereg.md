@@ -679,3 +679,11 @@ The clue's condition is now "reads or checks the alarm log" (it no longer says "
 
 **Resume:** from continuity 2C, second visit: 42 lines, about 42 to 63 requests, $0.04 to $0.06. Spent before: 914 requests, $0.861. The gate S ledger holds 69 of its 144 requests (stop rule). A free rehearsal showed the first request would be the first line of 2C's second visit. Frozen rules unchanged.
 
+### Resume result (2026-12-04): stopped at continuity 2C, second visit
+
+6 lines, 8 requests, $0.008. Step 4 total 922 requests, $0.869. Gate S ledger: 77 of 144 requests for 60 lines. Pooled first-try 0.95, after repair 0.983. 5 of 6 lines passed; "Study the broadcast uplink.", first sample, was refused twice as `bad_value`: the reply used a status change to say the monitor light was "on", and the retry said "active". A status may only be destroyed or incapacitated. The scene needs every line valid after retry, so it failed. [All replies](step4-run/gate-s-door/replies-2c-second.md).
+
+**History, free count over saved Step 4 lines:** 9 distinct first replies used a disallowed status word; the retry fixed 2 and failed 7. The retry now says only "This field has a value that is not allowed."
+
+**Waiting for the owner.** Nothing is changed.
+
