@@ -68,7 +68,7 @@ def score_gate_command(
     if isinstance(changes, list):
         for change in changes:
             if isinstance(change, Mapping):
-                add_values([change.get("thing"), change.get("by")])
+                add_values([change.get("thing"), change.get("by"), change.get("to")])
     scene = first_payload.get("scene") if isinstance(first_payload, Mapping) else None
     if isinstance(scene, Mapping):
         for group in ("things", "people"):
@@ -89,13 +89,26 @@ def score_gate_command(
         if binding.status == "bound" and binding.entity_id is not None:
             ids[name.strip().casefold()] = binding.entity_id
     world = world_for(state.package, state.facts)
+    people = {
+        entity_id
+        for entity_id in (*ids.values(), *(change.by for change in getattr(record, "changes", ()) if change.by))
+        if world.is_a(entity_id, "character")
+    }
+    people.update(
+        change.to
+        for change in getattr(record, "changes", ())
+        if change.to is not None and world.is_a(change.to, "character")
+    )
+    people.update(addition.id for addition in getattr(record, "additions", ()) if addition.kind == "character")
     protagonist_id = state.package.world.protagonist_id
     visible_ids = frozenset(
         entity_id
         for entity_id in (world.area(protagonist_id), *(entry.entity_id for entry in world.scene_view(protagonist_id)))
         if entity_id is not None
     )
-    return score_gate_line(command, records, first_payload, recognised=Recognised(ids=ids, in_view=visible_ids))
+    return score_gate_line(
+        command, records, first_payload, recognised=Recognised(ids=ids, in_view=visible_ids, people=frozenset(people))
+    )
 
 
 class RefusedToStart(RuntimeError):
