@@ -307,7 +307,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             engine,
             reveal_id,
             delivery_text,
-            listed_names=_listed_names(prepared.request.payload),
+            listed_names=listed_names_in(prepared.request.payload),
         )
     except ProposalValidationError as error:
         record = finish_refusal(
@@ -343,26 +343,18 @@ def _validated_proposal(starting, reply, engine, reveal_id, delivery_text, *, li
     engine.validator.validate_effects(starting, proposal)
     candidate = deepcopy(starting)
     candidate.apply_proposal(proposal, apply_world=False)
-    if listed_names:
-        try:
-            engine.narration_validator.validate(
-                starting,
-                candidate,
-                proposal,
-                engine.projector,
-                "",
-                listed_names=listed_names,
-            )
-        except TypeError as error:
-            if "unexpected keyword argument 'listed_names'" not in str(error):
-                raise
-            engine.narration_validator.validate(starting, candidate, proposal, engine.projector, "")
-    else:
-        engine.narration_validator.validate(starting, candidate, proposal, engine.projector, "")
+    engine.narration_validator.validate(
+        starting,
+        candidate,
+        proposal,
+        engine.projector,
+        "",
+        listed_names=listed_names,
+    )
     return proposal, projection
 
 
-def _listed_names(payload):
+def listed_names_in(payload):
     scene = payload.get("scene", {})
     return tuple(
         row["name"]

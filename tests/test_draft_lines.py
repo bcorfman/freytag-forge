@@ -8,6 +8,7 @@ import pytest
 from storygame.runtime import draft_line
 from storygame.runtime.contracts import NarrationSegment, ResolvedTurnProposal
 from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
@@ -121,7 +122,7 @@ def test_a_rejected_finished_line_is_never_published(monkeypatch: pytest.MonkeyP
     state = _state(case)
     before = state.model_dump(mode="json")
 
-    def reject_composed_call(validator, state_before, state_after, proposal, projector, player_input):
+    def reject_composed_call(validator, state_before, state_after, proposal, projector, player_input, **kwargs):
         if state_before is state_after:
             raise ProposalValidationError("composed check rejected")
         return original(validator, state_before, state_after, proposal, projector, player_input)
@@ -136,6 +137,39 @@ def test_a_rejected_finished_line_is_never_published(monkeypatch: pytest.MonkeyP
     assert result.published == ""
     assert state.model_dump(mode="json") == before
     assert result.records[-1].stop == "composed_rejected"
+
+
+def test_listed_name_on_uncommitted_piece_does_not_allow_committed_prose() -> None:
+    state = RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
+    committed = {
+        "line_index": 1,
+        "piece_index": 1,
+        "command": "wait",
+        "scene": state.current_scene_id,
+        "freytag_phase": "rising_action",
+        "objective_id": state.current_scene_id,
+        "turn_before": 0,
+        "turn_after": 1,
+        "outcome": "committed",
+        "draft_prose": "The emergency broadcasts crackle.",
+    }
+    uncommitted = {
+        **committed,
+        "piece_index": 2,
+        "turn_before": 1,
+        "turn_after": 1,
+        "outcome": "rejected",
+        "stop": "piece_failure",
+        "line_restored": True,
+        "rejected": True,
+        "draft_prose": None,
+        "listed_names": ["emergency broadcasts"],
+    }
+
+    assert draft_line.composed_line_rejected(
+        state,
+        (PieceRecord.model_validate(committed), PieceRecord.model_validate(uncommitted)),
+    )
 
 
 def test_listed_name_allows_a_guarded_clue_phrase() -> None:
