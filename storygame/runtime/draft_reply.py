@@ -34,6 +34,7 @@ ECHOED_REQUEST_KEYS = {
 }
 
 REPLY_FIELDS = ("prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery", "detour")
+ALLOWED_STATUS_VALUES = frozenset(("destroyed", "incapacitated"))
 
 
 @dataclass(frozen=True)
@@ -359,7 +360,7 @@ def _change(value: Any, index: int) -> Change:
     if "value" not in obj:
         _refuse("missing_field", f"{field}.value")
     value_text = _string(obj["value"], f"{field}.value", nonempty=True)
-    if op == "status" and value_text not in {"destroyed", "incapacitated"}:
+    if op == "status" and value_text not in ALLOWED_STATUS_VALUES:
         _refuse("bad_value", f"{field}.value")
     return Change(op, thing, by, None, None, value_text)
 
