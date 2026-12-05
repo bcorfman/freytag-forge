@@ -683,7 +683,7 @@ The clue's condition is now "reads or checks the alarm log" (it no longer says "
 
 6 lines, 8 requests, $0.008. Step 4 total 922 requests, $0.869. Gate S ledger: 77 of 144 requests for 60 lines. Pooled first-try 0.95, after repair 0.983. 5 of 6 lines passed; "Study the broadcast uplink.", first sample, was refused twice as `bad_value`: the reply used a status change to say the monitor light was "on", and the retry said "active". A status may only be destroyed or incapacitated. The scene needs every line valid after retry, so it failed. [All replies](step4-run/gate-s-door/replies-2c-second.md).
 
-**History, free count over saved Step 4 lines:** 9 distinct first replies used a disallowed status word; the retry fixed 2 and failed 7. The retry now says only "This field has a value that is not allowed."
+**History, free count over saved Step 4 lines:** 9 distinct first replies used a disallowed status word; the retry fixed 2 and failed 7; in 5 of those 7 the retry gave a disallowed word again. The retry now says only "This field has a value that is not allowed."
 
 **Waiting for the owner.** Nothing is changed.
 
