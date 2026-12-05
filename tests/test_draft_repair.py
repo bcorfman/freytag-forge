@@ -1,10 +1,46 @@
 from __future__ import annotations
 
+import json
+
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_repair import REPAIR_LINES, TRAVEL_LINES
+from storygame.runtime.draft_repair import REPAIR_LINES, TRAVEL_LINES, repair_payload
 from storygame.runtime.draft_request import ALWAYS_LINES, CONDITIONAL_LINES, TRIGGERS
 from storygame.runtime.draft_turn import run_draft_line
 from tests.test_draft_turn import payload, reply, state_for
+
+
+def _status_reply(value):
+    return json.dumps(reply(changes=[{"op": "status", "thing": "t", "by": "b", "value": value}]))
+
+
+def test_status_retry_uses_specific_problem_for_disallowed_status():
+    result = repair_payload(
+        {"instructions": ["base instruction"]},
+        previous_reply=_status_reply("gone"),
+        refusals=[{"step": 1, "code": "bad_value", "fields": ["changes.0.value"]}],
+    )
+
+    assert result["repair"]["problems"] == [
+        {
+            "field": "changes.0.value",
+            "problem": (
+                "This field has a value that is not allowed. Use status only for destroyed or incapacitated. "
+                "Otherwise remove that change and keep the rest of your reply."
+            ),
+        }
+    ]
+
+
+def test_status_retry_keeps_other_bad_value_problem():
+    result = repair_payload(
+        {"instructions": ["base instruction"]},
+        previous_reply=_status_reply("gone"),
+        refusals=[{"step": 1, "code": "bad_value", "fields": ["changes.0.thing"]}],
+    )
+
+    assert result["repair"]["problems"] == [
+        {"field": "changes.0.thing", "problem": "This field has a value that is not allowed."}
+    ]
 
 
 def test_repair_request_adds_only_problems():
