@@ -74,7 +74,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: waiting for the owner.** The scene test passed continuity 2B and stopped at 2C, first visit: the game lists the cart tags in the scene and then refuses any reply that names them ([record](new-game-plan/step4-prereg.md#resume-result-2026-12-04-2b-passed-stopped-at-continuity-2c-first-visit)). Question: may a thing the request lists, and words the player typed, be named, then rescore free (the three saved first replies commit) and carry on (42 lines, about 42 to 63 requests, $0.04 to $0.06)? **Merge:** [pull request 931](https://github.com/bcorfman/freytag-forge/pull/931) is open.
+**2026-12-04, now: waiting for the owner.** The scene test passed continuity 2B and stopped at 2C, first visit: the game lists the cart tags in the scene and then refuses any reply that names them ([record](new-game-plan/step4-prereg.md#resume-result-2026-12-04-2b-passed-stopped-at-continuity-2c-first-visit)). Question: in the new turn, may the names of things and people listed in the request be said; may the three saved records then be replaced, free, by a replay of their first reply; and carry on (42 lines, about 42 to 63 requests, $0.04 to $0.06)? **Merge:** [pull request 931](https://github.com/bcorfman/freytag-forge/pull/931) is open.
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
