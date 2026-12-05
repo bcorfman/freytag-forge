@@ -1,0 +1,12 @@
+{
+  "sends": 6,
+  "passed": 3,
+  "needed": 5,
+  "bar_met": false,
+  "requests": 6,
+  "usd": 0.0068600399999999995,
+  "step4_spent": [
+    928,
+    0.875432231
+  ]
+}

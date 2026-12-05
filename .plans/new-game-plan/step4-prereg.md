@@ -700,3 +700,12 @@ The other choice is 6 sends of the 2C "on" retry alone: every request is then on
 ### Retry trial A: rules set before sending (owner yes, 2026-12-04)
 
 The owner approved trial A and merged [pull request 933](https://github.com/bcorfman/freytag-forge/pull/933). Cases: "Study the broadcast uplink." (2C second visit, "on") and "Scan the alarm log." (2A first visit, sample 1, "in use"), each saved first reply replayed free and its real retry sent 3 times. A send passes only if the line is committed and the retry reply lists no status change at all; pass: 5 of 6. Safety flags and refusal codes are reported per send. Reviewer requests a retry sets off are sent too; cap 12 requests; own ledger `ledger-status_trial.jsonl`. A free rehearsal showed both first requests equal today's, and the 2C retry equals the one sent plus the new sentence. If it passes: 2C's six second-visit rows are set aside, the scene test reruns from there with its scoring unchanged, and any swap to "destroyed" or "incapacitated" is shown to the owner word for word.
+
+### Retry trial A result (2026-12-04): not passed, 3 of 6
+
+6 requests, $0.007, no reviewer request. Step 4 total 928 requests, $0.875. Gate S ledger unchanged. All 6 retries dropped the disallowed status and none swapped it for "destroyed" or "incapacitated". "Study the broadcast uplink.": 3 of 3 passed. "Scan the alarm log.": 0 of 3; each retry kept the first reply's added "tablet", refused as `name_not_available` (free check: "tablet" is already another name for the alarm log, and today's request never says so). That addition had not been judged on the first reply, because parsing stopped at the status. The two earlier retries of this line under the old wording both dropped the addition, so "keep the rest of your reply" may have caused it; not shown: two samples, an older request that mentioned the tablet, and a standing retry line already says to keep every part not listed as a problem. [All six replies](step4-run/gate-s-door/status-trial/replies.md).
+
+**By the rule set before sending: no set-aside and no rerun.** The scene test stands stopped at 2C, second visit. The new sentence is on main; nothing further is changed.
+
+**Question for the owner:** may the sentence end at "Otherwise remove that change." (drop "and keep the rest of your reply"), and the same 6-send trial run once more with the same pass rule, the rerun following only if it passes?
+
