@@ -707,5 +707,6 @@ The owner approved trial A and merged [pull request 933](https://github.com/bcor
 
 **By the rule set before sending: no set-aside and no rerun.** The scene test stands stopped at 2C, second visit. The new sentence is on main; nothing further is changed.
 
-**Question for the owner:** may the sentence end at "Otherwise remove that change." (drop "and keep the rest of your reply"), and the same 6-send trial run once more with the same pass rule, the rerun following only if it passes?
+**Free checks afterwards.** The three 2C retries used the same sentence and all dropped their first reply's addition, so the clause "keep the rest of your reply" is not shown to be the cause; the earlier suspicion is withdrawn. The failing 2A case replayed a reply written when the request still said "on the supervisor's tablet"; the four saved 2A "Scan the alarm log." replies to today's request never mention a tablet or add one. An added "tablet" is refused only in 2A's first visit; all seven remaining groups of the scene test (42 lines) would accept it. So that fault does not lie on the rerun path. Choosing the 2A case was Claude's recommendation and a poor one.
 
+**Question for the owner:** (a) rerun the scene test from 2C, second visit, anyway, setting aside the trial's pass rule after seeing its result (Claude recommends); (b) change the tablet naming first as its own measured change and trial again; or (c) stop, with the scene test not passed.
