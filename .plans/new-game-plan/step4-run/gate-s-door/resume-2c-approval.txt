@@ -1,0 +1,1 @@
+gate_s: owner approved 2026-12-04 ("yes to both": let a new turn reply say the names listed in its request, rescore free and resume)
