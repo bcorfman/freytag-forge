@@ -9,7 +9,7 @@ from copy import deepcopy
 from storygame.runtime.draft_cues import cue_sent
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import bind_name
-from storygame.runtime.draft_reply import ALLOWED_STATUS_VALUES
+from storygame.runtime.draft_reply import ALLOWED_STATUS_VALUES, ReplyRefused, read_changes
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.world_model import world_for
 
@@ -102,23 +102,10 @@ def _invalid_status_change(previous_reply: str, field: str) -> bool:
         return False
     try:
         reply = json.loads(previous_reply)
-    except (TypeError, ValueError, json.JSONDecodeError):
-        return False
-    if not isinstance(reply, Mapping):
-        return False
-    changes = reply.get("changes")
-    if isinstance(changes, list):
-        normalized = changes
-    elif isinstance(changes, Mapping):
-        normalized = []
-        for op, items in changes.items():
-            if not isinstance(items, list):
-                return False
-            for item in items:
-                if not isinstance(item, Mapping):
-                    return False
-                normalized.append(item if "op" in item else {**item, "op": op})
-    else:
+        if not isinstance(reply, Mapping):
+            return False
+        normalized = read_changes(reply.get("changes"))
+    except (ReplyRefused, TypeError, ValueError, json.JSONDecodeError):
         return False
     index = int(parts[1])
     if index >= len(normalized) or not isinstance(normalized[index], Mapping):
