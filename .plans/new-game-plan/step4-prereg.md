@@ -714,3 +714,11 @@ The owner approved trial A and merged [pull request 933](https://github.com/bcor
 ### Rerun after trial A: recorded before sending (owner "A", 2026-12-05)
 
 The owner chose (a) and approved merging [pull request 934](https://github.com/bcorfman/freytag-forge/pull/934). This sets aside trial A's pass rule after its result was seen. Reasons given with the recommendation: the 2C case that stopped the test passed 3 of 3, and the tablet fault does not lie on the rerun path. Unchanged: the scene test's pass and stop rules and its scoring; any committed swap to "destroyed" or "incapacitated" is shown to the owner word for word. 2C's six second-visit rows are set aside (originals `lines-gate_s-60-before-status-retry.jsonl` and `report-gate_s-60-before-status-retry.json`); the ledger keeps their requests. Estimate: 42 lines, 42 to 63 requests, $0.04 to $0.06; gate S ledger 77 of 144. A failed scene stops the test; no further rerun without a new yes.
+
+### Rerun result (2026-12-05): stopped again at continuity 2C, second visit
+
+6 lines, 8 requests, $0.008. Step 4 total 936 requests, $0.883. Gate S ledger: 85 of 144 requests for 60 lines. Pooled first-try 0.95, after repair 0.983. 5 of 6 lines passed; "Study the broadcast uplink.", second sample, was refused. First reply: monitor light status "on" and an added "status display" on the uplink. The retry carried the new sentence and dropped the status, but added a "console panel" on the uplink, refused as `bad_parent`: a plain thing cannot hold a new thing, and the request does not say so. The first reply's addition had not been judged, because parsing stopped at the status. No committed status change in the six new lines. [All replies](step4-run/gate-s-door/replies-2c-second-rerun.md).
+
+**Free replays of the failed line:** with the first reply's status removed and nothing else, its addition is refused the same way; the retry commits with a clean score if the added panel is placed in the command levels, or removed.
+
+**All saved Step 4 `bad_parent` refusals:** 5 lines, each with an addition whose parent is a plain thing (the broadcast uplink once, a wall calendar once, a mug of tea three times); 4 of the 5 lines ended refused.

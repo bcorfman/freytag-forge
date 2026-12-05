@@ -75,11 +75,11 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-05, now: rerunning the scene test from 2C, second visit.** The owner chose to rerun although retry trial A did not pass by its rule (3 of 6), and approved merging pull request 934 (merged). Six rows are set aside; rules and scoring unchanged. ([record](new-game-plan/step4-prereg.md#rerun-after-trial-a-recorded-before-sending-owner-a-2026-12-05))
+**2026-12-05, now: waiting for the owner.** The scene test rerun stopped again at 2C, second visit: 5 of 6 lines passed. The status sentence worked, but the retry added a thing on the broadcast uplink, which cannot hold one (`bad_parent`); the first reply had the same fault, hidden behind the status. 4 of 5 saved lines with that refusal ended refused. No further rerun without a yes. ([record](new-game-plan/step4-prereg.md#rerun-result-2026-12-05-stopped-again-at-continuity-2c-second-visit))
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
-**Spent:** Step 4 928 requests, $0.875 of 1,400 / $1.60.
+**Spent:** Step 4 936 requests, $0.883 of 1,400 / $1.60.
 
 **Done 2026-12-04:** version C is in the draft prompt; the back door starts open and forced and the deadbolt has no state ([record](new-game-plan/step4-prereg.md#the-back-door-starts-open-owner-2026-12-04)); the model now writes a failed try at moving a fixed thing, and closing the broken door is not a move ([record](new-game-plan/step4-prereg.md#fixed-things-the-model-writes-the-failure-owner-yes-2026-12-04)); story names and items are defined once and used as variables. After a story rename the remaining hand edits are two lines in `deployment/knowledge-timeline-script.json`, the schema digest in `test_package_view_scope`, and bench judge prompts and one-off scripts.
 
