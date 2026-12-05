@@ -55,6 +55,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 - **Fix how the written handoff reads.** It replaces the model's reply and reads badly as three separate sentences (owner, 2026-12-04; seen in all six lighthouse lines: "Ada finds the brass key and keeps it safe. Ada carries the lantern into the lamp room. Ada reaches the lamp room."). It is today's handoff rule, and the main story has such passages too.
 
 - **Bring back a past player choice**, such as harm the player chose to continue with, as the remembered detail ([fun.md §6](outcome-prototype/fun.md#6-remembering-made-visible)). Deferred by the owner 2026-12-02: it needs a history log that does not exist.
+- **Held, add only if a test shows the need: let a reply say words the player typed.** The old turn passes the command to the narration check, which then skips guarded story words the player used (`e3450908`, narrowed in `de30718d`); the new turn passes no command (`_validated_proposal` and `composed_line_rejected`). The related rule for fixed things in view is `a628561e` and still applies. Held so the listed-names rule can be measured alone (owner, 2026-12-04).
 
 ### Before players move over
 
