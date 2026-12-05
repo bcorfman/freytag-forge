@@ -1,0 +1,1 @@
+status_trial: owner approved 2026-12-04 ("yes to both": trial A, two saved cases, 3 sends of the real retry each, pass 5 of 6, a swap to destroyed or incapacitated fails; then, if it passes, the scene test rerun from 2C second visit)

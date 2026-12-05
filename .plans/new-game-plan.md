@@ -75,11 +75,11 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: waiting for the owner.** The new retry sentence for a disallowed status value is built and checked free; pull request 932 is merged. The approved trial cannot run as written: only 1 of its 2 saved cases matches today's request. Question: may the trial use the 2C "on" reply and the nearest 2A "in use" reply (one clue line has changed since), 3 sends each, pass 5 of 6 with a swap to "destroyed" or "incapacitated" counting as a fail, then the scene test rerun from 2C, second visit (42 lines)? (Or 6 sends of the 2C case alone. Note: the rerun's scoring would pass a swap to "destroyed"; proposed: leave it and show any such swap.) **Merge:** [pull request 933](https://github.com/bcorfman/freytag-forge/pull/933) is open. ([record](new-game-plan/step4-prereg.md#retry-wording-for-a-disallowed-status-value-owner-yes-2026-12-04))
+**2026-12-04, now: waiting for the owner.** The retry trial did not pass by its rule (3 of 6): no retry kept a disallowed status and the monitor light case passed 3 of 3, but all 3 alarm log retries kept an added "tablet" carried from an older reply; that fault is not on the rerun path. No rerun yet. Question: (a) rerun from 2C, second visit, anyway, setting aside the trial's rule (recommended); (b) fix the tablet naming first and trial again; or (c) stop. **Merge:** [pull request 934](https://github.com/bcorfman/freytag-forge/pull/934), records only. ([record](new-game-plan/step4-prereg.md#retry-trial-a-result-2026-12-04-not-passed-3-of-6))
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
-**Spent:** Step 4 922 requests, $0.869 of 1,400 / $1.60.
+**Spent:** Step 4 928 requests, $0.875 of 1,400 / $1.60.
 
 **Done 2026-12-04:** version C is in the draft prompt; the back door starts open and forced and the deadbolt has no state ([record](new-game-plan/step4-prereg.md#the-back-door-starts-open-owner-2026-12-04)); the model now writes a failed try at moving a fixed thing, and closing the broken door is not a move ([record](new-game-plan/step4-prereg.md#fixed-things-the-model-writes-the-failure-owner-yes-2026-12-04)); story names and items are defined once and used as variables. After a story rename the remaining hand edits are two lines in `deployment/knowledge-timeline-script.json`, the schema digest in `test_package_view_scope`, and bench judge prompts and one-off scripts.
 
