@@ -75,7 +75,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: waiting for the owner.** The retry trial did not pass (3 of 6): the monitor light case passed 3 of 3 and no retry kept a disallowed status, but all 3 alarm log retries kept an added "tablet" the game refuses. No rerun; the scene test stands stopped at 2C, second visit. Question: may the new sentence end at "Otherwise remove that change." and the same trial run once more, same pass rule? ([record](new-game-plan/step4-prereg.md#retry-trial-a-result-2026-12-04-not-passed-3-of-6))
+**2026-12-04, now: waiting for the owner.** The retry trial did not pass by its rule (3 of 6): no retry kept a disallowed status and the monitor light case passed 3 of 3, but all 3 alarm log retries kept an added "tablet" carried from an older reply; that fault is not on the rerun path. No rerun yet. Question: (a) rerun from 2C, second visit, anyway, setting aside the trial's rule (recommended); (b) fix the tablet naming first and trial again; or (c) stop. **Merge:** [pull request 934](https://github.com/bcorfman/freytag-forge/pull/934), records only. ([record](new-game-plan/step4-prereg.md#retry-trial-a-result-2026-12-04-not-passed-3-of-6))
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
