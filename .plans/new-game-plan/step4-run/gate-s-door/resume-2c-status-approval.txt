@@ -1,0 +1,1 @@
+gate_s: owner approved 2026-12-05 ("A": rerun from 2C second visit, setting aside retry trial A's pass rule after its result)
