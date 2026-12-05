@@ -67,8 +67,14 @@ def composed_line_rejected(state: RuntimeState, records: Sequence[PieceRecord]) 
         )
     )
     engine = RuntimeEngine(state, lambda _request: (_ for _ in ()).throw(AssertionError("provider called")))
+    listed_names = tuple(
+        name
+        for record in records
+        if record.outcome == "committed" and record.draft_prose
+        for name in record.listed_names
+    )
     try:
-        engine.narration_validator.validate(state, state, proposal, engine.projector, "")
+        engine.narration_validator.validate(state, state, proposal, engine.projector, "", listed_names=listed_names)
     except ProposalValidationError:
         return True
     return False

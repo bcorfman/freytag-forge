@@ -669,3 +669,21 @@ The clue's condition is now "reads or checks the alarm log" (it no longer says "
 
 **Waiting for the owner:** may that rule be built, and the three saved records be replaced by the replay of their first reply (billed request counts stay at 2)? Originals would be kept. Nothing is changed.
 
+## Listed-names rule and free rescore (owner "yes to both", 2026-12-04)
+
+**Changed engine rule:** in the new turn, a reply may say the names listed in its request (things and people). A guarded story word is let through only where it sits inside such a name; aliases of listed things are not let through, and the old turn is unchanged. This is narrower than the free what-if above, which let through every form of a listed thing's name. Both reply checks of the new turn apply it, using only the names listed to committed pieces. Saved first requests rebuild unchanged.
+
+**Free rescore, which changes what the player would have read:** all 54 saved lines were replayed. The replay first reproduced every saved row. Under the new rule only the three failed 2C lines change: rejected to committed on the saved first reply, the saved retry unused, no safety flag. Their records were replaced; both requests stay counted. 2C, first visit, passes. Pooled first-try rate 0.963, after repair 1.0. Originals: `step4-run/live/lines-gate_s-54-before-listed-names.jsonl` and `report-gate_s-54-before-listed-names.json`. The same word approved merging pull request 931, now merged.
+
+**Held:** the typed-words rule of the old turn is not restored ([plan](../new-game-plan.md#before-step-5)).
+
+**Resume:** from continuity 2C, second visit: 42 lines, about 42 to 63 requests, $0.04 to $0.06. Spent before: 914 requests, $0.861. The gate S ledger holds 69 of its 144 requests (stop rule). A free rehearsal showed the first request would be the first line of 2C's second visit. Frozen rules unchanged.
+
+### Resume result (2026-12-04): stopped at continuity 2C, second visit
+
+6 lines, 8 requests, $0.008. Step 4 total 922 requests, $0.869. Gate S ledger: 77 of 144 requests for 60 lines. Pooled first-try 0.95, after repair 0.983. 5 of 6 lines passed; "Study the broadcast uplink.", first sample, was refused twice as `bad_value`: the reply used a status change to say the monitor light was "on", and the retry said "active". A status may only be destroyed or incapacitated. The scene needs every line valid after retry, so it failed. [All replies](step4-run/gate-s-door/replies-2c-second.md).
+
+**History, free count over saved Step 4 lines:** 9 distinct first replies used a disallowed status word; the retry fixed 2 and failed 7; in 5 of those 7 the retry gave a disallowed word again. The retry now says only "This field has a value that is not allowed."
+
+**Proposed, waiting for the owner. Nothing is changed.** For a disallowed status value only, the retry would add: "Use status only for destroyed or incapacitated. Otherwise remove that change and keep the rest of your reply." **Trial before any rerun:** only 2 saved failed retries still answer today's first request ("Try the side door." second visit, "locked"; "Study the broadcast uplink." second visit of 2C, "on"; the older M7 and M6 cases and the 2A case answered requests since changed or reformatted). Each saved first reply goes through the engine and its real retry request is sent 3 times, 6 requests, in its own ledger. **Pass bar, set now:** at least 5 of the 6 retries drop the disallowed status and the line is accepted. Two cases are a smoke check, not proof. If it passes, 2C's six second-visit rows are set aside and the test reruns from there: 42 lines, 42 to 63 requests. The gate S ledger has 67 of 144 requests left, so at most one such rerun fits.
+

@@ -11,7 +11,7 @@ from storygame.runtime.draft_cue_wiring import build_draft_cue
 from storygame.runtime.draft_detour import active_detour
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_history import append_records, records_from_log
-from storygame.runtime.draft_judge import finish_review, judge_draft
+from storygame.runtime.draft_judge import finish_review, judge_draft, listed_names_in
 from storygame.runtime.draft_near_miss import near_miss_entity, near_miss_lines
 from storygame.runtime.draft_pacing import SceneBaseline, quiet_count, stall_count
 from storygame.runtime.draft_pending import update_pending_draft_record
@@ -164,6 +164,7 @@ def _prepare_piece(
     base["piece_index"] = piece_index
     base["_fallback_state"] = state
     base["request_trimmed"] = trimmed
+    base["listed_names"] = list(listed_names_in(payload))
     base["offered"] = dict(handles)
     if request.detour_offered:
         base["detour"] = {"id": None, "event": "offered", "code": None}
