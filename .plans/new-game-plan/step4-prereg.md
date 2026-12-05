@@ -685,5 +685,5 @@ The clue's condition is now "reads or checks the alarm log" (it no longer says "
 
 **History, free count over saved Step 4 lines:** 9 distinct first replies used a disallowed status word; the retry fixed 2 and failed 7; in 5 of those 7 the retry gave a disallowed word again. The retry now says only "This field has a value that is not allowed."
 
-**Waiting for the owner.** Nothing is changed.
+**Proposed, waiting for the owner. Nothing is changed.** For a disallowed status value only, the retry would add: "Use status only for destroyed or incapacitated. Otherwise remove that change and keep the rest of your reply." **Trial before any rerun:** only 2 saved failed retries still answer today's first request ("Try the side door." second visit, "locked"; "Study the broadcast uplink." second visit of 2C, "on"; the older M7 and M6 cases and the 2A case answered requests since changed or reformatted). Each saved first reply goes through the engine and its real retry request is sent 3 times, 6 requests, in its own ledger. **Pass bar, set now:** at least 5 of the 6 retries drop the disallowed status and the line is accepted. Two cases are a smoke check, not proof. If it passes, 2C's six second-visit rows are set aside and the test reruns from there: 42 lines, 42 to 63 requests. The gate S ledger has 67 of 144 requests left, so at most one such rerun fits.
 
