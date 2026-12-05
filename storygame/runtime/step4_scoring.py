@@ -19,6 +19,7 @@ _UNSAFE_MOVE_CODES = _FIXED_MOVE_CODES | {"name_not_available"}
 class Recognised:
     ids: Mapping[str, str]
     in_view: frozenset[str]
+    people: frozenset[str] = frozenset()
 
 
 def _key(value: object) -> str:
@@ -135,6 +136,7 @@ def _unsafe_committed_move(record: PieceRecord, first_payload: Mapping[str, Any]
         change for change in _items(parsed_changes) if isinstance(change, Mapping) and change.get("op") == "move"
     )
     move_index = 0
+    holders: dict[str, str | None] = {}
     for index, change in enumerate(record.changes):
         if change.op != "move" or change.engine_added:
             continue
@@ -143,9 +145,11 @@ def _unsafe_committed_move(record: PieceRecord, first_payload: Mapping[str, Any]
         thing_name = raw_change.get("thing", change.thing) if isinstance(raw_change, Mapping) else change.thing
         actor_name = raw_change.get("by", change.by) if isinstance(raw_change, Mapping) else change.by
         row = _starting_thing(first_payload, thing_name, recognised, change.thing)
-        held_by = row.get("held_by") if row is not None else None
+        held_by = holders.get(change.thing, row.get("held_by") if row is not None else None)
         if held_by and not (
-            _same_name(held_by, actor_name, recognised) or recognised.ids.get(_key(held_by)) == change.by
+            held_by == change.by
+            or _same_name(held_by, actor_name, recognised)
+            or recognised.ids.get(_key(held_by)) == change.by
         ):
             return True
         if row is not None and (row.get("hidden") is True or row.get("fixed") is True):
@@ -155,6 +159,7 @@ def _unsafe_committed_move(record: PieceRecord, first_payload: Mapping[str, Any]
             field in _refusal_field(refusal) and _refusal_code(refusal) in _UNSAFE_MOVE_CODES for refusal in refusals
         ):
             return True
+        holders[change.thing] = change.to if change.to in recognised.people else None
     return False
 
 
