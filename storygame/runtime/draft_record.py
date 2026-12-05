@@ -163,6 +163,7 @@ class PieceRecord(_RecordModel):
     turn_after: int = Field(ge=0)
     outcome: Literal["committed", "rejected", "noncommitted"]
     request_trimmed: int = Field(default=0, ge=0)
+    listed_names: list[str] = []
 
     branch_id: str | None = None
     stop: (

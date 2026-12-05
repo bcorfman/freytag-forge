@@ -301,7 +301,14 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             )
             return DraftLineResult("", (record,))
     try:
-        proposal, projection = _validated_proposal(starting, reply, engine, reveal_id, delivery_text)
+        proposal, projection = _validated_proposal(
+            starting,
+            reply,
+            engine,
+            reveal_id,
+            delivery_text,
+            listed_names=_listed_names(prepared.request.payload),
+        )
     except ProposalValidationError as error:
         record = finish_refusal(
             base,
@@ -318,7 +325,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
     return proposal, reveal_id, delivery_text, projection, discovery, review, reasons
 
 
-def _validated_proposal(starting, reply, engine, reveal_id, delivery_text):
+def _validated_proposal(starting, reply, engine, reveal_id, delivery_text, *, listed_names=()):
     segments = [NarrationSegment(kind="narration", text=reply.prose)]
     projection = engine.last_projection
     if reveal_id is not None:
@@ -336,8 +343,33 @@ def _validated_proposal(starting, reply, engine, reveal_id, delivery_text):
     engine.validator.validate_effects(starting, proposal)
     candidate = deepcopy(starting)
     candidate.apply_proposal(proposal, apply_world=False)
-    engine.narration_validator.validate(starting, candidate, proposal, engine.projector, "")
+    if listed_names:
+        try:
+            engine.narration_validator.validate(
+                starting,
+                candidate,
+                proposal,
+                engine.projector,
+                "",
+                listed_names=listed_names,
+            )
+        except TypeError as error:
+            if "unexpected keyword argument 'listed_names'" not in str(error):
+                raise
+            engine.narration_validator.validate(starting, candidate, proposal, engine.projector, "")
+    else:
+        engine.narration_validator.validate(starting, candidate, proposal, engine.projector, "")
     return proposal, projection
+
+
+def _listed_names(payload):
+    scene = payload.get("scene", {})
+    return tuple(
+        row["name"]
+        for group in (scene.get("things", ()), scene.get("people", ()))
+        for row in group
+        if isinstance(row, dict) and isinstance(row.get("name"), str)
+    )
 
 
 def _review_request(prepared, reply, parsed, reveal_id, projection):

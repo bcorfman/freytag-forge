@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from functools import lru_cache
 
 from worldkeeper import WorldSchema
@@ -43,12 +44,21 @@ class NarrationSafetyValidator:
         proposal: ResolvedTurnProposal,
         projector: KnowledgeProjector,
         player_input: str,
+        *,
+        listed_names: Sequence[str] = (),
     ) -> TurnKnowledgeContext:
         post_projection = projector.project(candidate_state, PLAYER_AUDIENCE, player_input)
         self._validate_selection_backing(state, proposal)
         schema = world_schema_for(state.package)
         self._validate_segments(
-            state, candidate_state, proposal.segments, post_projection, projector, player_input, schema
+            state,
+            candidate_state,
+            proposal.segments,
+            post_projection,
+            projector,
+            player_input,
+            schema,
+            listed_names=listed_names,
         )
         return post_projection
 
@@ -102,6 +112,8 @@ class NarrationSafetyValidator:
         projector: KnowledgeProjector,
         player_input: str,
         schema: WorldSchema,
+        *,
+        listed_names: Sequence[str] = (),
     ) -> None:
         indexes = state.package.knowledge_indexes
         allowed_knowledge = {item.id for item in post_projection.committed_knowledge}
@@ -227,6 +239,8 @@ class NarrationSafetyValidator:
             for form in known_terms:
                 if not self._contains(text, form):
                     continue
+                if self._all_occurrences_within_listed_names(text, form, listed_names):
+                    continue
                 if available_entity_ids & set(indexes.entity_alias_to_entities.get(self._normalize(form), ())):
                     continue
                 if nameable_npc_ids & set(indexes.entity_alias_to_entities.get(self._normalize(form), ())):
@@ -301,6 +315,24 @@ class NarrationSafetyValidator:
         normalized_text = NarrationSafetyValidator._normalize(text)
         normalized_form = NarrationSafetyValidator._normalize(form)
         return bool(_word_boundary_pattern(normalized_form).search(normalized_text))
+
+    @classmethod
+    def _all_occurrences_within_listed_names(cls, text: str, form: str, listed_names: Sequence[str]) -> bool:
+        normalized_text = cls._normalize(text)
+        normalized_form = cls._normalize(form)
+        term_occurrences = tuple(_word_boundary_pattern(normalized_form).finditer(normalized_text))
+        if not term_occurrences:
+            return False
+        name_occurrences = tuple(
+            match
+            for name in listed_names
+            if isinstance(name, str) and (normalized_name := cls._normalize(name))
+            for match in _word_boundary_pattern(normalized_name).finditer(normalized_text)
+        )
+        return bool(name_occurrences) and all(
+            any(name.start() <= term.start() and term.end() <= name.end() for name in name_occurrences)
+            for term in term_occurrences
+        )
 
     @staticmethod
     def _contains_optional_plural(text: str, form: str) -> bool:
