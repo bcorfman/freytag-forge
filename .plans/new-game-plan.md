@@ -55,13 +55,14 @@ Step 5's journeys include a deliberate detour, so settle these first.
 - **Fix how the written handoff reads.** It replaces the model's reply and reads badly as three separate sentences (owner, 2026-12-04; seen in all six lighthouse lines: "Ada finds the brass key and keeps it safe. Ada carries the lantern into the lamp room. Ada reaches the lamp room."). It is today's handoff rule, and the main story has such passages too.
 
 - **Bring back a past player choice**, such as harm the player chose to continue with, as the remembered detail ([fun.md §6](outcome-prototype/fun.md#6-remembering-made-visible)). Deferred by the owner 2026-12-02: it needs a history log that does not exist.
+- **Held, add only if a test shows the need: let a reply say words the player typed.** The old turn passes the command to the narration check, which then skips guarded story words the player used (`e3450908`, narrowed in `de30718d`); the new turn passes no command (`_validated_proposal` and `composed_line_rejected`). The related rule for fixed things in view is `a628561e` and still applies. Held so the listed-names rule can be measured alone (owner, 2026-12-04).
 
 ### Before players move over
 
 - **Lock the 3B and 3C facility exits** ([TS](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over)). Until then the player can walk out through them in the new turn.
 - **Connect the new turn's answers to the game:** continue or go back, the "which one?" answer, and the detour's sentences and endings. Only tests call them now.
 - **One stored question field, two engines:** both today's game and the new turn write `pending_reference_question`. That is safe only while one engine runs a session.
-- **Limit save size.** The new turn's log (`draft_log`) grows about 1.7 KB a turn with no limit.
+- **Limit save size.** The new turn's log (`draft_log`) grows about 1.7 KB a turn with no limit. Since 2026-12-04 each record also keeps the names listed to it, about 300 bytes more.
 
 ## Rules for every session
 
@@ -74,7 +75,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: waiting for the owner.** The scene test passed continuity 2B and stopped at 2C, first visit: the game lists the cart tags in the scene and then refuses any reply that names them ([record](new-game-plan/step4-prereg.md#resume-result-2026-12-04-2b-passed-stopped-at-continuity-2c-first-visit)). Question: in the new turn, may the names of things and people listed in the request be said; may the three saved records then be replaced, free, by a replay of their first reply; and carry on (42 lines, about 42 to 63 requests, $0.04 to $0.06)? **Merge:** [pull request 931](https://github.com/bcorfman/freytag-forge/pull/931) is open.
+**2026-12-04, now: waiting for the owner.** The scene test stopped at 2C, second visit, 5 of 6: a reply used a status change for the monitor light being "on", and the retry did not fix it (5 of 9 such retries in Step 4 repeated a disallowed word; [record](new-game-plan/step4-prereg.md#resume-result-2026-12-04-stopped-at-continuity-2c-second-visit)). Question: may the retry for that one fault say what to do ("Use status only for destroyed or incapacitated. Otherwise remove that change and keep the rest of your reply."), be tried first on the 2 saved failed retries that still match today's requests (3 sends each; pass: 5 of 6), and the scene test then rerun from 2C, second visit (42 lines)? **Merge:** [pull request 932](https://github.com/bcorfman/freytag-forge/pull/932) is open.
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
