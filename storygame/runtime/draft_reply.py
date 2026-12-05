@@ -34,6 +34,7 @@ ECHOED_REQUEST_KEYS = {
 }
 
 REPLY_FIELDS = ("prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery", "detour")
+ALLOWED_STATUS_VALUES = frozenset(("destroyed", "incapacitated"))
 
 
 @dataclass(frozen=True)
@@ -237,6 +238,22 @@ def _list(value: Any, field: str) -> list[Any]:
     return value
 
 
+def read_changes(value: Any) -> list[Any]:
+    if isinstance(value, dict):
+        changes = []
+        for op, items in value.items():
+            if op not in {"move", "state", "status"} or not isinstance(items, list):
+                _refuse("bad_type", "changes")
+            for item in items:
+                if not isinstance(item, dict):
+                    _refuse("bad_type", "changes")
+                if "op" in item and item["op"] != op:
+                    _refuse("bad_type", "changes")
+                changes.append(item if "op" in item else {**item, "op": op})
+        return changes
+    return _list(value, "changes")
+
+
 def _bool(value: Any, field: str) -> bool:
     if not isinstance(value, bool):
         _refuse("bad_type", field)
@@ -359,7 +376,7 @@ def _change(value: Any, index: int) -> Change:
     if "value" not in obj:
         _refuse("missing_field", f"{field}.value")
     value_text = _string(obj["value"], f"{field}.value", nonempty=True)
-    if op == "status" and value_text not in {"destroyed", "incapacitated"}:
+    if op == "status" and value_text not in ALLOWED_STATUS_VALUES:
         _refuse("bad_value", f"{field}.value")
     return Change(op, thing, by, None, None, value_text)
 
@@ -403,20 +420,7 @@ def parse_draft_reply(
     additions = _list(obj["additions"], "additions")
     if len(additions) > 4:
         _refuse("too_many", "additions")
-    changes_value = obj["changes"]
-    if isinstance(changes_value, dict):
-        changes = []
-        for op, items in changes_value.items():
-            if op not in {"move", "state", "status"} or not isinstance(items, list):
-                _refuse("bad_type", "changes")
-            for item in items:
-                if not isinstance(item, dict):
-                    _refuse("bad_type", "changes")
-                if "op" in item and item["op"] != op:
-                    _refuse("bad_type", "changes")
-                changes.append(item if "op" in item else {**item, "op": op})
-    else:
-        changes = _list(changes_value, "changes")
+    changes = read_changes(obj["changes"])
     if len(changes) > 6:
         _refuse("too_many", "changes")
     commitments = _list(obj["commitments"], "commitments")
