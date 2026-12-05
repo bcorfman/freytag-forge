@@ -62,7 +62,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 - **Lock the 3B and 3C facility exits** ([TS](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over)). Until then the player can walk out through them in the new turn.
 - **Connect the new turn's answers to the game:** continue or go back, the "which one?" answer, and the detour's sentences and endings. Only tests call them now.
 - **One stored question field, two engines:** both today's game and the new turn write `pending_reference_question`. That is safe only while one engine runs a session.
-- **Limit save size.** The new turn's log (`draft_log`) grows about 1.7 KB a turn with no limit.
+- **Limit save size.** The new turn's log (`draft_log`) grows about 1.7 KB a turn with no limit. Since 2026-12-04 each record also keeps the names listed to it, about 300 bytes more.
 
 ## Rules for every session
 
@@ -75,7 +75,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-04, now: waiting for the owner.** The scene test passed continuity 2B and stopped at 2C, first visit: the game lists the cart tags in the scene and then refuses any reply that names them ([record](new-game-plan/step4-prereg.md#resume-result-2026-12-04-2b-passed-stopped-at-continuity-2c-first-visit)). Question: in the new turn, may the names of things and people listed in the request be said; may the three saved records then be replaced, free, by a replay of their first reply; and carry on (42 lines, about 42 to 63 requests, $0.04 to $0.06)? **Merge:** [pull request 931](https://github.com/bcorfman/freytag-forge/pull/931) is open.
+**2026-12-04, now: resuming the scene test (gate S) from continuity 2C, second visit.** The owner approved letting a reply name what its request lists; the free rescore changed only the three refused lines and 2C, first visit, passes ([record](new-game-plan/step4-prereg.md#listed-names-rule-and-free-rescore-owner-yes-to-both-2026-12-04)). Pull requests 928 to 931 are merged.
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 

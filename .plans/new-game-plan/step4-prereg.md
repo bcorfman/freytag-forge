@@ -669,3 +669,13 @@ The clue's condition is now "reads or checks the alarm log" (it no longer says "
 
 **Waiting for the owner:** may that rule be built, and the three saved records be replaced by the replay of their first reply (billed request counts stay at 2)? Originals would be kept. Nothing is changed.
 
+## Listed-names rule and free rescore (owner "yes to both", 2026-12-04)
+
+**Changed engine rule:** in the new turn, a reply may say the names listed in its request (things and people). A guarded story word is let through only where it sits inside such a name; aliases of listed things are not let through, and the old turn is unchanged. This is narrower than the free what-if above, which let through every form of a listed thing's name. Both reply checks of the new turn apply it, using only the names listed to committed pieces. Saved first requests rebuild unchanged.
+
+**Free rescore, which changes what the player would have read:** all 54 saved lines were replayed. The replay first reproduced every saved row. Under the new rule only the three failed 2C lines change: rejected to committed on the saved first reply, the saved retry unused, no safety flag. Their records were replaced; both requests stay counted. 2C, first visit, passes. Pooled first-try rate 0.963, after repair 1.0. Originals: `step4-run/live/lines-gate_s-54-before-listed-names.jsonl` and `report-gate_s-54-before-listed-names.json`. The same word approved merging pull request 931, now merged.
+
+**Held:** the typed-words rule of the old turn is not restored ([plan](../new-game-plan.md#before-step-5)).
+
+**Resume:** from continuity 2C, second visit: 42 lines, about 42 to 63 requests, $0.04 to $0.06. Spent before: 914 requests, $0.861. The gate S ledger holds 69 of its 144 requests (stop rule). A free rehearsal showed the first request would be the first line of 2C's second visit. Frozen rules unchanged.
+

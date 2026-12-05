@@ -3,9 +3,9 @@
   "estimated_usd": 0.015178575,
   "lines": 12,
   "pooled": {
-    "after_repair_rate": 0.9444444444444444,
-    "first_try_rate": 0.9074074074074074,
-    "passed": false
+    "after_repair_rate": 1.0,
+    "first_try_rate": 0.9629629629629629,
+    "passed": true
   },
   "proof": "gate_s",
   "requests": 15,
@@ -83,16 +83,13 @@
       "reasons": []
     },
     {
-      "after_repair": 3,
-      "first_try": 3,
+      "after_repair": 6,
+      "first_try": 6,
       "group": "S-2C-first",
       "lines": 6,
       "names_thing": 6,
-      "passed": false,
-      "reasons": [
-        "fewer than 4 first-try-valid lines",
-        "not every line is valid after repair"
-      ]
+      "passed": true,
+      "reasons": []
     }
   ],
   "setup_failures": [],
@@ -103,7 +100,7 @@
     "per_line": 1.2777777777777777,
     "requests": 69
   },
-  "stopped": "scene_failed:S-2C-first",
+  "stopped": null,
   "time_rule_met": true,
   "transport_mean_s": 3.1002826239435106,
   "transport_p90_s": 5.001590103958733,
