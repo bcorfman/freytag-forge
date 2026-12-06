@@ -75,11 +75,11 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-06, now: the M-series ran on the new text and is scored: all five fail (M3 19 to 24 of 30, M4 11 of 18, M6 fails 3 of 5 parts, M7 9 to 15 of 18, M8 9 of 18).** 255 requests, $0.247; step 5 stays blocked and nothing is reworded without the owner's word. Only 98 requests and about $0.36 of the ceiling remain. The singular-name fix is built on branch `plural-name-binding` (free; below). Waiting for the owner on the paid test of the cue move ([record](new-game-plan/step4-prereg.md#m-series-scored-2026-12-06)).
+**2026-12-06, now: the M-series ran on the new text and is scored: all five fail (M3 19 to 24 of 30, M4 11 of 18, M6 fails 3 of 5 parts, M7 9 to 15 of 18, M8 9 of 18).** 255 requests, $0.247; step 5 stays blocked and nothing is reworded without the owner's word. Only 98 requests and about $0.36 of the ceiling remain. The singular-name fix is built on branch `plural-name-binding` (free; below). The 18-line cue-move test ran (2026-12-06) and is not adopted: pressure fixes who acts but only 2 of 9 do something concrete, closing no better and one rejected line (details in step4-prereg.md). Waiting for the owner on rewording the cue lines, M7 which-one driver check, M5 labels; the earlier plan was the paid test of the cue move ([record](new-game-plan/step4-prereg.md#m-series-scored-2026-12-06)).
 
 **Then:** decide on the M-series failures with the owner; (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
-**Spent:** Step 4 1,302 requests, $1.236 of 1,400 / $1.60.
+**Spent:** Step 4 1,331 requests, $1.262 of 1,400 / $1.60.
 
 **Done 2026-12-04:** version C is in the draft prompt; the back door starts open and forced and the deadbolt has no state ([record](new-game-plan/step4-prereg.md#the-back-door-starts-open-owner-2026-12-04)); the model now writes a failed try at moving a fixed thing, and closing the broken door is not a move ([record](new-game-plan/step4-prereg.md#fixed-things-the-model-writes-the-failure-owner-yes-2026-12-04)); story names and items are defined once and used as variables. After a story rename the remaining hand edits are two lines in `deployment/knowledge-timeline-script.json`, the schema digest in `test_package_view_scope`, and bench judge prompts and one-off scripts.
 
