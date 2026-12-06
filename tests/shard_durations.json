@@ -461,6 +461,7 @@
     "tests/test_stall_exit_audit.py": 6.35,
     "tests/test_start_scene_session.py": 3.29,
     "tests/test_step4_cues.py": 6.0,
+    "tests/test_step4_cue_move.py": 0.5,
     "tests/test_step4_jev.py": 0.5,
     "tests/test_step4_live.py": 2.0,
     "tests/test_step4_live_cues.py": 2.0,
