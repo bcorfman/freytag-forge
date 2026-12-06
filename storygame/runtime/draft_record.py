@@ -43,6 +43,7 @@ class _Change(_RecordModel):
     axis: str | None = None
     previous: str | None = None
     previous_under: bool = False
+    redirected_from: str | None = Field(default=None, exclude_if=lambda value: value is None)
     engine_added: bool = Field(default=False, exclude_if=lambda value: value is False)
 
     @model_validator(mode="after")

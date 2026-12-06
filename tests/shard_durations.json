@@ -188,6 +188,8 @@
     "tests/test_door_ask_player_cap.py": 0.42,
     "tests/test_door_request.py": 0.75,
     "tests/test_draft_additions.py": 3.67,
+    "tests/test_draft_guard_new.py": 1.82,
+    "tests/test_draft_guard_pins.py": 2.55,
     "tests/test_draft_case_scores.py": 3.6,
     "tests/test_draft_checks.py": 0.0,
     "tests/test_draft_closing_cue.py": 4.49,
