@@ -502,7 +502,6 @@
     "tests/test_web_demo_server_error.py": 0.03,
     "tests/test_web_demo_turn_telemetry.py": 0.74,
     "tests/test_world_companions.py": 0.15,
-    "packages/worldkeeper/tests/test_destination_redirect.py": 0.05,
     "tests/test_world_model.py": 2.93,
     "tests/test_world_placements.py": 5.29,
     "tests/test_world_seats.py": 2.06,
