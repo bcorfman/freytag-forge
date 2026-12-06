@@ -12,7 +12,6 @@ from storygame.runtime.step4_live import RefusedToStart, check_approval
 from storygame.runtime.step4_live_cues import run_cue_proof
 from storygame.runtime.step4_runner import live_transport
 
-
 GROUPS = {
     "M6-pressure-ci-1C",
     "M6-pressure-ci-2B",
