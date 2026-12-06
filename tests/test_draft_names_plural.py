@@ -63,8 +63,21 @@ def test_new_singular_name_binds_to_the_plural_thing():
 def test_new_plural_name_binds_to_the_singular_thing():
     """Pins plural binding to a singular-named scene thing."""
     state = _state()
+    world = world_for(state.package, state.facts)
+    lake_photograph_ids = world.matching_ids("lake photograph")
+    assert len(lake_photograph_ids) == 1
+    lake_photograph_id = next(iter(lake_photograph_ids))
 
-    assert bind_name(state, "staplers").entity_id == "friend_drawer_stapler"
+    assert bind_name(state, "lake photographs").entity_id == lake_photograph_id
+    assert bind_name(state, "lake photograph").entity_id == lake_photograph_id
+
+
+def test_still_variant_of_an_unknown_thing_stays_unavailable():
+    """Pins singular and plural variants of an unknown thing as unavailable."""
+    state = _state()
+
+    assert bind_name(state, "stapler").status == "unavailable"
+    assert bind_name(state, "staplers").status == "unavailable"
 
 
 def test_new_new_name_available_refuses_the_singular_of_a_listed_thing():

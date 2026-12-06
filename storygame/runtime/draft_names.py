@@ -51,10 +51,7 @@ def bind_name(state: RuntimeState, name: str, *, refs: Collection[str] = ()) -> 
         return NameBinding("new_ref", ref=name)
     world = world_for(state.package, state.facts)
     known = known_ids(state)
-    exact_matches = world.matching_ids(name)
     matches = set(world.matching_ids_loose(name)) & known
-    if not exact_matches and not matches:
-        matches = set(world.matching_ids_loose(name))
     normalized = _label_key(name)
     for entity_id in known:
         if not world.is_a(entity_id, "character"):
