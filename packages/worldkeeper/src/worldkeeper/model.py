@@ -572,7 +572,22 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
 
     def matching_ids_loose(self, name):
         """Exact name matches; when there are none, the matches for the name with a final plural s added or removed on its last word."""
-        return self.matching_ids(name)
+        matches = self.matching_ids(name)
+        if matches or not isinstance(name, str) or not name.strip():
+            return matches
+
+        words = name.split()
+        last_word = words[-1]
+        variants = []
+        if len(last_word) > 2 and last_word.endswith("s"):
+            variants.append(last_word[:-1])
+        if not last_word.endswith("s") or variants:
+            variants.append(last_word + "s")
+        for variant in variants:
+            matches = self.matching_ids(" ".join((*words[:-1], variant)))
+            if matches:
+                return matches
+        return ()
 
     def perceivable_ids(self, observer_id) -> frozenset[str]:
         """Return the entities available to a character observer."""
