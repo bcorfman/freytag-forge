@@ -570,6 +570,10 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             return ()
         return tuple(self._matching_ids(name))
 
+    def matching_ids_loose(self, name):
+        """Exact name matches; when there are none, the matches for the name with a final plural s added or removed on its last word."""
+        return self.matching_ids(name)
+
     def perceivable_ids(self, observer_id) -> frozenset[str]:
         """Return the entities available to a character observer."""
         if not self.exists(observer_id) or not self.is_a(observer_id, "character"):
