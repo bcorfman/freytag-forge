@@ -13,7 +13,7 @@ EXAMPLE = {
     "attempt": {"about": ["kite", "sled"], "relocates": ["kite"]},
     "clarify": [],
     "additions": [],
-    "changes": [{"op": "move", "thing": "kite", "to": "Priya", "by": "Priya"}],
+    "changes": [{"op": "place", "thing": "kite", "to": "Priya", "by": "Priya"}],
     "commitments": [],
     "discovery": None,
 }
@@ -46,7 +46,7 @@ def _check(mapping: Mapping[str, Any], allowed: set[str], where: str) -> None:
 def _row(row: Mapping[str, Any]) -> str:
     _check(
         row,
-        {"name", "held_by", "place", "under", "conditions", "status", "notes", "seats", "description", "bio"},
+        {"name", "held_by", "place", "under", "conditions", "damage", "notes", "seats", "description", "bio"},
         "row",
     )
     line = f"- {_value(row['name'])}."
@@ -61,8 +61,8 @@ def _row(row: Mapping[str, Any]) -> str:
         line += f" State: {_value(condition['now'])}."
         if "can_be" in condition:
             line += f" It can be: {_value(condition['can_be'])}."
-    if "status" in row:
-        line += f" Status: {_value(row['status'])}."
+    if "damage" in row:
+        line += f" Damage: {_value(row['damage'])}."
     for note in row.get("notes", []):
         line += f" Note: {_value(note)}."
     seats = row.get("seats", [])
@@ -145,9 +145,9 @@ def _reply_format(fmt: Mapping[str, Any]) -> list[str]:
         lines.append(f"attempt.{key}: {_value(fmt['attempt'][key])}")
     lines.append(f"clarify: {_value(fmt['clarify'])}")
     changes = fmt["changes"]
-    _check(changes, {"max", "op", "move", "state", "status"}, "changes")
+    _check(changes, {"max", "op", "place", "state", "damage"}, "changes")
     lines.append(f"changes: at most {_value(changes['max'])}. {_value(changes['op'])}")
-    for op in ("move", "state", "status"):
+    for op in ("place", "state", "damage"):
         if op not in changes:
             continue
         rule = changes[op]

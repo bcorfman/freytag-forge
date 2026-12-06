@@ -9,14 +9,14 @@ from storygame.runtime.draft_turn import run_draft_line
 from tests.test_draft_turn import payload, reply, state_for
 
 
-def _status_reply(value):
-    return json.dumps(reply(changes=[{"op": "status", "thing": "t", "by": "b", "value": value}]))
+def _damage_reply(value):
+    return json.dumps(reply(changes=[{"op": "damage", "thing": "t", "by": "b", "value": value}]))
 
 
-def test_status_retry_uses_specific_problem_for_disallowed_status():
+def test_damage_retry_uses_specific_problem_for_disallowed_damage():
     result = repair_payload(
         {"instructions": ["base instruction"]},
-        previous_reply=_status_reply("gone"),
+        previous_reply=_damage_reply("gone"),
         refusals=[{"step": 1, "code": "bad_value", "fields": ["changes.0.value"]}],
     )
 
@@ -24,22 +24,34 @@ def test_status_retry_uses_specific_problem_for_disallowed_status():
         {
             "field": "changes.0.value",
             "problem": (
-                "This field has a value that is not allowed. Use status only for destroyed or incapacitated. "
+                "This field has a value that is not allowed. Use damage only for destroyed or incapacitated. "
                 "Otherwise remove that change and keep the rest of your reply."
             ),
         }
     ]
 
 
-def test_status_retry_keeps_other_bad_value_problem():
+def test_damage_retry_keeps_other_bad_value_problem():
     result = repair_payload(
         {"instructions": ["base instruction"]},
-        previous_reply=_status_reply("gone"),
+        previous_reply=_damage_reply("gone"),
         refusals=[{"step": 1, "code": "bad_value", "fields": ["changes.0.thing"]}],
     )
 
     assert result["repair"]["problems"] == [
         {"field": "changes.0.thing", "problem": "This field has a value that is not allowed."}
+    ]
+
+
+def test_damage_retry_allowed_value_does_not_use_specific_problem():
+    result = repair_payload(
+        {"instructions": ["base instruction"]},
+        previous_reply=_damage_reply("destroyed"),
+        refusals=[{"step": 1, "code": "bad_value", "fields": ["changes.0.value"]}],
+    )
+
+    assert result["repair"]["problems"] == [
+        {"field": "changes.0.value", "problem": "This field has a value that is not allowed."}
     ]
 
 

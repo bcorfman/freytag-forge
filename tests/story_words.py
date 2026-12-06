@@ -48,6 +48,31 @@ FROZEN_WORDS = {
     "Walt": "$neighbor.first",
 }
 
+FROZEN_CHANGE_WORDS = (
+    (
+        "Each change has an op that is exactly one of: move, state, status.",
+        "Each change has an op that is exactly one of: place, state, damage.",
+    ),
+    (
+        "Each change has an op that is exactly one of: move, status.",
+        "Each change has an op that is exactly one of: place, damage.",
+    ),
+    ('{"op": "move"', '{"op": "place"'),
+    ('{"op": "status"', '{"op": "damage"'),
+    ('"move": {', '"place": {'),
+    ("- move needs: ", "- place needs: "),
+    ("- status needs: ", "- damage needs: "),
+    ("report a move of the thing to that person.", "report a place change of the thing to that person."),
+    ("report a move to it.", "report a place change to it."),
+    ("report a move for that person to where they stay.", "report a place change for that person to where they stay."),
+    ("Going through an opening here is not a move.", "Going through an opening here is not a place change."),
+    (" Status: ", " Damage: "),
+    (
+        "This field has a value that is not allowed. Use status only for destroyed or incapacitated.",
+        "This field has a value that is not allowed. Use damage only for destroyed or incapacitated.",
+    ),
+)
+
 
 @cache
 def _catalog() -> Mapping[str, Any]:
@@ -59,6 +84,8 @@ def _catalog() -> Mapping[str, Any]:
 
 
 def _translate_frozen(value: str) -> str:
+    for old, new in FROZEN_CHANGE_WORDS:
+        value = value.replace(old, new)
     literals = sorted(FROZEN_WORDS, key=len, reverse=True)
     pattern = re.compile(
         rf"(?<!\w)(?:{'|'.join(re.escape(literal) for literal in literals)})(?!\w)",

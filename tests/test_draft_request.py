@@ -144,8 +144,10 @@ def test_every_line_is_always_on_or_has_a_trigger():
 def test_hold_instructions_include_the_two_adjacent_hold_lines():
     _, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative", command="Take the wooden chair.")
     lines = payload["instructions"]
-    first = "When a person ends up holding a thing, report a move of the thing to that person."
-    assert lines[lines.index(first) + 1] == "When a person ends up on a seat or in a vehicle, report a move to it."
+    first = "When a person ends up holding a thing, report a place change of the thing to that person."
+    assert (
+        lines[lines.index(first) + 1] == "When a person ends up on a seat or in a vehicle, report a place change to it."
+    )
 
 
 def test_request_does_not_depend_on_the_command():

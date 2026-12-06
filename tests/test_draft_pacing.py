@@ -110,9 +110,9 @@ def test_reveal_requires_granted_and_exploration_is_new_old_world_id():
 @pytest.mark.parametrize(
     ("change", "expected"),
     [
-        ({"op": "move", "thing": "invented", "by": "hero", "to": "place"}, None),
-        ({"op": "move", "thing": "old", "by": "hero", "to": "invented"}, None),
-        ({"op": "move", "thing": "old", "by": "invented", "to": "place"}, None),
+        ({"op": "place", "thing": "invented", "by": "hero", "to": "place"}, None),
+        ({"op": "place", "thing": "old", "by": "hero", "to": "invented"}, None),
+        ({"op": "place", "thing": "old", "by": "invented", "to": "place"}, None),
         ({"op": "state", "thing": "old", "by": "hero", "axis": "mood", "value": "happy"}, "change"),
     ],
 )
@@ -122,7 +122,7 @@ def test_change_requires_old_world_entities(change, expected):
 
 def test_change_never_counts_a_reached_value_and_fields_include_under_and_axis():
     def move(**kw):
-        return {"op": "move", "thing": "old", "by": "hero", "to": "place", **kw}
+        return {"op": "place", "thing": "old", "by": "hero", "to": "place", **kw}
 
     assert progress_kind(rec(changes=[move()]), [rec(changes=[move(previous="elsewhere")])], BASELINE) is None
     assert (
@@ -142,6 +142,16 @@ def test_change_never_counts_a_reached_value_and_fields_include_under_and_axis()
     other_axis = {**state, "axis": "status"}
     assert progress_kind(rec(changes=[state]), [rec(changes=[other_axis])], BASELINE) == "change"
     assert progress_kind(rec(changes=[move(previous="third")]), [], BASELINE) == "change"
+
+
+def test_damage_start_value_is_not_new_change():
+    damage = {"op": "damage", "thing": "old", "by": "hero", "value": "destroyed"}
+    assert progress_kind(rec(changes=[damage]), [], baseline(start_values={("old", "damage"): "destroyed"})) is None
+
+
+def test_damage_start_different_value_is_new_change():
+    damage = {"op": "damage", "thing": "old", "by": "hero", "value": "incapacitated"}
+    assert progress_kind(rec(changes=[damage]), [], baseline(start_values={("old", "damage"): "destroyed"})) == "change"
 
 
 def test_change_history_is_scene_local_and_prior_same_piece_changes_block_values():
@@ -304,8 +314,8 @@ def test_must_not_let_restored_progress_change_stall_count():
 
 
 def test_must_not_ignore_previous_values_when_deciding_reached_change_values():
-    back_to_yard = {"op": "move", "thing": "old", "by": "hero", "to": "yard", "previous": "box"}
-    away = {"op": "move", "thing": "old", "by": "hero", "to": "box", "previous": "yard"}
+    back_to_yard = {"op": "place", "thing": "old", "by": "hero", "to": "yard", "previous": "box"}
+    away = {"op": "place", "thing": "old", "by": "hero", "to": "box", "previous": "yard"}
     locations = baseline(preplay_ids=BASELINE.preplay_ids | {"yard", "box"})
     assert progress_kind(rec(changes=[back_to_yard]), [rec(changes=[away])], locations) is None
     assert progress_kind(rec(changes=[back_to_yard]), [], locations) == "change"
