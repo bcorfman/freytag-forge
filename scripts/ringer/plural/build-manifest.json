@@ -1,0 +1,29 @@
+{
+  "run_name": "plural-name-binding",
+  "workdir": "/home/bcorfman/dev/ringer-work/plural",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-forge",
+  "tasks": [
+    {
+      "key": "plural-build",
+      "task_type": "code-feature",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=medium"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 3600,
+      "check_timeout_s": 1800,
+      "ownership": [
+        "packages/worldkeeper/src/worldkeeper/model.py",
+        "storygame/runtime/draft_names.py"
+      ],
+      "spec": "Your current working directory IS a git worktree of /home/bcorfman/dev/freytag-forge (detached at HEAD; the failing tests are already committed). Edit files here directly. NEVER git commit, never touch /home/bcorfman/dev/freytag-forge itself, never run `uv`, never call a billed model, MCP indexing or the network (do not call any codebase-memory MCP tool; use grep/rg and file reads). Leave changes uncommitted. FIRST run: [ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv ; tests: `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp .venv/bin/python -m pytest -n 0 -q -p no:cacheprovider <tests>`; ruff: `.venv/bin/python -m ruff format <files>` and `-m ruff check <files>`. Never pass --cov. Do not run the whole suite.\n\nROLE: engineer. You OWN ONLY packages/worldkeeper/src/worldkeeper/model.py and storygame/runtime/draft_names.py. The tests are FROZEN: do not edit any file under tests/ or packages/worldkeeper/tests/ (the check fails if you do).\n\nTASK. Make these frozen tests pass without breaking any other test: packages/worldkeeper/tests/test_name_plural.py and tests/test_draft_names_plural.py (read both first).\n1. In model.py, replace the stub World.matching_ids_loose with the real method. Contract: return exactly self.matching_ids(name) when that is non-empty. When it is empty and the name is a non-empty string: take the name's last whitespace-separated word; if it is longer than 2 letters and ends in \"s\", try the name with that one trailing \"s\" removed, and if that finds nothing try the name with \"s\" appended to the last word (also try appending when the word does not end in \"s\"); return the first non-empty result of self.matching_ids; else (). Matching is on the whole name only, never a part. Do NOT change matching_ids or _matching_ids or the name index.\n2. In draft_names.py, make bind_name use world.matching_ids_loose(name) where it now uses world.matching_ids(name) for the first candidate set (still intersected with the known ids, still falling through to the later listed and short-name steps exactly as today), and make new_name_available use matching_ids_loose too, so a variant that differs only by a final plural s is not a new name. Change nothing else in draft_names.py.\nKeep the diff small. The player-facing request text must not change at all (the check rebuilds every first request and compares a hash).\n\nOUTPUT: the code only. Format with ruff. Run the two frozen test files and tests/test_draft_names.py, tests/test_draft_names_short.py, tests/test_draft_additions.py yourself before finishing; all must pass. State plainly in ./notes.md (untracked is fine) anything you could not do.\n",
+      "check": "sh /home/bcorfman/dev/freytag-forge/scripts/ringer/plural/check_build.sh",
+      "verified": "frozen tests pass, worldkeeper and draft suites pass, request text unchanged (dry-run hash equals frozen), only owned files changed, patch exported"
+    }
+  ]
+}

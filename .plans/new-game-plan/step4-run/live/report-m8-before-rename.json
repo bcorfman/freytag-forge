@@ -1,0 +1,17 @@
+{
+  "calls_per_line": 1.6666666666666667,
+  "estimated_usd": 0.040436271,
+  "lines": 18,
+  "pooled": null,
+  "proof": "m8",
+  "requests": 30,
+  "scenes": [],
+  "setup_failures": [],
+  "stop_rule": null,
+  "stopped": null,
+  "time_rule_met": true,
+  "transport_mean_s": 8.366656997554754,
+  "transport_p90_s": 11.41735752101522,
+  "wall_mean_s": 8.477987440212424,
+  "wall_p90_s": 11.545847432978917
+}
