@@ -1,0 +1,1 @@
+gate_s: owner approved 2026-12-06 ("Merge 937 and restart the scene test": restart from line 1 on the renamed change names; M-series reruns also approved when their time comes)
