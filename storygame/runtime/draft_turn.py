@@ -71,7 +71,7 @@ def _base_record(
             start_values[(entity_id, axis)] = value
         status = baseline_world.status(entity_id)
         if status is not None:
-            start_values[(entity_id, "status")] = status
+            start_values[(entity_id, "damage")] = status
     baseline = SceneBaseline(
         frozenset(schema.entities), character_ids, state.package.world.protagonist_id, start_values=start_values
     )

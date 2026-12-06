@@ -144,6 +144,16 @@ def test_change_never_counts_a_reached_value_and_fields_include_under_and_axis()
     assert progress_kind(rec(changes=[move(previous="third")]), [], BASELINE) == "change"
 
 
+def test_damage_start_value_is_not_new_change():
+    damage = {"op": "damage", "thing": "old", "by": "hero", "value": "destroyed"}
+    assert progress_kind(rec(changes=[damage]), [], baseline(start_values={("old", "damage"): "destroyed"})) is None
+
+
+def test_damage_start_different_value_is_new_change():
+    damage = {"op": "damage", "thing": "old", "by": "hero", "value": "incapacitated"}
+    assert progress_kind(rec(changes=[damage]), [], baseline(start_values={("old", "damage"): "destroyed"})) == "change"
+
+
 def test_change_history_is_scene_local_and_prior_same_piece_changes_block_values():
     change = {"op": "state", "thing": "old", "by": "hero", "axis": "mood", "value": "calm", "previous": "tense"}
     assert progress_kind(rec(changes=[change]), [rec(scene="other", changes=[change])], BASELINE) == "change"
