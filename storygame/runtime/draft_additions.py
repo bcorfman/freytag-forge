@@ -184,6 +184,10 @@ def _validate_parent_bindings(state: RuntimeState, additions: tuple[Addition, ..
         binding = bind_name(state, addition.parent)
         if binding.status != "bound":
             return _refusal("name_not_available", field)
+        world = world_for(state.package, state.facts)
+        parent_place = world.area(binding.entity_id)
+        if addition.kind != "area" and parent_place is not None and parent_place not in reachable_places(state)[0]:
+            return _refusal("parent_unreachable", field)
     return None
 
 
