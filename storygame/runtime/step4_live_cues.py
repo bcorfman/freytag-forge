@@ -113,7 +113,7 @@ def run_cue_proof(
     resume: bool = False,
     expected_sha256: str | None = None,
 ) -> dict:
-    if proof not in {"m6", "m7"}:
+    if proof.split("-")[0] not in {"m6", "m7"}:
         raise ValueError("cue proof must be m6 or m7")
     check_approval(approval_path, proof)
     if expected_sha256 is not None:
