@@ -66,7 +66,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Rules for every session
 
-- Keep this file short. Update [Progress](#progress) and [Resume here](#resume-here) after each completed and tested feature; put build records and decisions in the matching detail file, or add one with an index line.
+- Keep this file short. Update [Progress](#progress), [Resume here](#resume-here) and the Spent line after every change (a merge, a paid run or its stop, a decision, a fix, a record), not only finished features, unless the owner says otherwise (owner, 2026-12-06); put build records and decisions in the matching detail file, or add one with an index line.
 - Test first: nothing is built on a piece until it passes ([ladder](outcome-prototype/tdd.md#the-rule-for-every-rung)).
 - Every model instruction line states when it is sent, from the scene, its current state and where safe the command ([rules](new-game-plan/instruction-trimming.md#rules-for-every-line-added-later)).
 - Replaced work is deleted and bookmarked in [retired code](../docs/retired-code.md).
@@ -75,7 +75,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-06, now: the move redirect and the unreachable-parent guard are built and tested free; the scene test is stopped at 2B, first visit; waiting for the owner on the merge.** The owner approved applying option A to moves (a thing put "on" an item that cannot hold it goes where that item is) and asked for tests first and the same safeguards for the other relationships ([record](new-game-plan/step4-prereg.md#move-redirect-and-guards-owner-yes-2026-12-06)). Nothing has been sent to the model since. **Waiting for the owner on:** merging pull request 938 (the 2B record) and the redirect pull request, then resuming the scene test from 2B, first visit. Option A for additions (a new thing on an item that cannot hold it) is still not built; `bad_parent` still refuses it and a test pins that.
+**2026-12-06, now: pull requests 938 and 939 are merged (the 2B record, the move redirect and the unreachable-parent guard); the scene test is stopped at 2B, first visit; waiting for the owner on resuming it.** Nothing has been sent to the model since the stop. Resume from 2B, first visit, under the restart approval (`step4-run/gate-s-door/restart-rename-approval.txt`) unless the owner wants a new one; the M-series reruns are approved for when their time comes. Option A for additions (a new thing on an item that cannot hold it) is not built; `bad_parent` still refuses it and a test pins that. ([record](new-game-plan/step4-prereg.md#move-redirect-and-guards-owner-yes-2026-12-06))
 
 **Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
