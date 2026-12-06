@@ -1,0 +1,29 @@
+{
+  "run_name": "plural-name-binding",
+  "workdir": "/home/bcorfman/dev/ringer-work/plural",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-forge",
+  "tasks": [
+    {
+      "key": "plural-leak-fix",
+      "task_type": "code-feature",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=medium"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 3600,
+      "check_timeout_s": 1800,
+      "ownership": [
+        "storygame/runtime/draft_names.py",
+        "tests/test_draft_names_plural.py"
+      ],
+      "spec": "Your current working directory IS a git worktree of /home/bcorfman/dev/freytag-forge (detached at HEAD). Edit files here directly. NEVER git commit, never touch /home/bcorfman/dev/freytag-forge itself, never run `uv`, never call a billed model, MCP indexing or the network (no codebase-memory MCP tool; use grep/rg and file reads). Leave changes uncommitted. FIRST run: [ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv ; tests: `PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp .venv/bin/python -m pytest -n 0 -q -p no:cacheprovider <tests>`; ruff: `.venv/bin/python -m ruff format <files>` and `-m ruff check <files>`. Never pass --cov. Do not run the whole suite.\n\nROLE: engineer fixing a leak found in review. You OWN ONLY storygame/runtime/draft_names.py and tests/test_draft_names_plural.py.\n\nTHE LEAK. bind_name in storygame/runtime/draft_names.py now reads:\n    exact_matches = world.matching_ids(name)\n    matches = set(world.matching_ids_loose(name)) & known\n    if not exact_matches and not matches:\n        matches = set(world.matching_ids_loose(name))\nThe last two lines let a plural-variant name bind to a thing that is NOT in `known` (the player cannot perceive or know it). Measured in the M8 scene (state from storygame.runtime.step4_proofs._prepare_group on the 'm8' group of .plans/new-game-plan/step4-run/cases.json): \"stapler\" is `unavailable` (the stapler is inside a closed drawer, not known), but \"staplers\" now binds to friend_drawer_stapler. A variant must never bind to anything the exact name could not bind to.\n\nTASK.\n1. In draft_names.py delete the `exact_matches` variable and the two-line `if not exact_matches and not matches:` fallback so the candidate set is exactly `set(world.matching_ids_loose(name)) & known` (this is the only change to bind_name). Leave new_name_available as it is.\n2. In tests/test_draft_names_plural.py: the test test_new_plural_name_binds_to_the_singular_thing wrongly uses \"staplers\"/the stapler in the closed drawer. Change it to bind the plural form of a KNOWN singular-named thing in that scene: use \"lake photographs\", expecting the entity id of the thing named \"lake photograph\" (find its id with world_for(state.package, state.facts).matching_ids(\"lake photograph\"); assert bind_name(state, \"lake photographs\").entity_id equals that single id, and that bind_name(state, \"lake photograph\").entity_id is the same id). Add ONE new test named test_still_variant_of_an_unknown_thing_stays_unavailable asserting bind_name(state, \"stapler\").status == \"unavailable\" and bind_name(state, \"staplers\").status == \"unavailable\". Keep every other test exactly as it is.\n3. Run tests/test_draft_names_plural.py, packages/worldkeeper/tests/test_name_plural.py, tests/test_draft_names.py, tests/test_draft_names_short.py, tests/test_draft_additions.py yourself; all must pass. Ruff format and check both files.\n\nOUTPUT: the two edited files only.\n",
+      "check": "sh /home/bcorfman/dev/freytag-forge/scripts/ringer/plural/check_fix.sh",
+      "verified": "leak closed (unknown variant stays unavailable), fixed tests pass, worldkeeper and draft suites pass, request text unchanged, only owned files changed, patch exported"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "calls_per_line": 1.1041666666666667,
+  "estimated_usd": 0.049370947,
+  "lines": 48,
+  "pooled": {
+    "after_repair_rate": 0.9791666666666666,
+    "first_try_rate": 0.9583333333333334,
+    "passed": true
+  },
+  "proof": "gate_s",
+  "requests": 53,
+  "scenes": [
+    {
+      "after_repair": 6,
+      "first_try": 6,
+      "group": "S-LH1A-first",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 6,
+      "first_try": 6,
+      "group": "S-1A-first",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 6,
+      "first_try": 6,
+      "group": "S-1A-second",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 6,
+      "first_try": 6,
+      "group": "S-1B-first",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 6,
+      "first_try": 6,
+      "group": "S-1C-first",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 6,
+      "first_try": 5,
+      "group": "S-1C-second",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 6,
+      "first_try": 6,
+      "group": "S-2A-first",
+      "lines": 6,
+      "names_thing": 6,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "after_repair": 5,
+      "first_try": 5,
+      "group": "S-2B-first",
+      "lines": 6,
+      "names_thing": 5,
+      "passed": false,
+      "reasons": [
+        "not every line is valid after repair",
+        "a relocation was not named"
+      ]
+    }
+  ],
+  "setup_failures": [],
+  "stop_rule": {
+    "limit_per_line": 1.5,
+    "lines": 48,
+    "m3_allowed": true,
+    "per_line": 1.1041666666666667,
+    "requests": 53
+  },
+  "stopped": "scene_failed:S-2B-first",
+  "time_rule_met": true,
+  "transport_mean_s": 2.8056608751576277,
+  "transport_p90_s": 3.912359056994319,
+  "wall_mean_s": 2.900959905865117,
+  "wall_p90_s": 4.064778586034663
+}
