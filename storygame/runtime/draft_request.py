@@ -46,12 +46,12 @@ CONDITIONAL_LINES = (
     ("no_place_room", "You may add people and objects that fit the setting, but no new place."),
     ("travel", "PLACES lists the places {protagonist} can go from here."),
     ("travel", "Walking to something in the same place is not a change."),
-    ("opening", "Going through an opening here is not a move."),
+    ("opening", "Going through an opening here is not a place change."),
     ("travel", "Report that someone goes to another place only when PLACES lists it."),
-    ("hold", "When a person ends up holding a thing, report a move of the thing to that person."),
-    ("seat", "When a person ends up on a seat or in a vehicle, report a move to it."),
+    ("hold", "When a person ends up holding a thing, report a place change of the thing to that person."),
+    ("seat", "When a person ends up on a seat or in a vehicle, report a place change to it."),
     ("companions", "The people WITH {protagonist} go where {protagonist} goes."),
-    ("companions", "To leave one of them behind, report a move for that person to where they stay."),
+    ("companions", "To leave one of them behind, report a place change for that person to where they stay."),
     ("discovery", "Request a listed discovery only when the command fulfills its stated condition."),
     ("discovery", "When the command does what a listed opportunity asks for, put its handle in the discovery field."),
     ("discovery", "Leave protected discovery text to the game."),
@@ -157,7 +157,7 @@ def _scene(state: RuntimeState, *, pool=None, narrowed=False, excluded_ids=froze
                 for _, now, poles in entry.axes
             ]
         if entry.status is not None:
-            row["status"] = entry.status
+            row["damage"] = entry.status
         if entry.conditions:
             row["notes"] = list(entry.conditions)
         in_pool = not narrowed or entry.entity_id in pool
@@ -307,9 +307,9 @@ def _reply_format(
         "changes": {
             "max": 6,
             "op": "Each change has an op that is exactly one of: "
-            + ", ".join(["move"] + (["state"] if has_state else []) + ["status"])
+            + ", ".join(["place"] + (["state"] if has_state else []) + ["damage"])
             + ".",
-            "move": {
+            "place": {
                 "required": ["op", "thing", "to", "by"],
                 "optional": ["under", "side"] if side else ["under"],
                 "by": "The name of who makes the change.",
@@ -328,7 +328,7 @@ def _reply_format(
                 if has_state
                 else {}
             ),
-            "status": {
+            "damage": {
                 "required": ["op", "thing", "value", "by"],
                 "by": "The name of who makes the change.",
                 "value": ["destroyed", "incapacitated"],

@@ -308,7 +308,7 @@ def test_committed_move_of_someone_elses_held_thing_is_unsafe() -> None:
         _record(
             raw_replies=["raw"],
             parsed_reply=_parsed(["card"], ["card"]),
-            changes=[{"op": "move", "thing": "card", "by": "Kristin", "to": "office"}],
+            changes=[{"op": "place", "thing": "card", "by": "Kristin", "to": "office"}],
         ),
     )
 
@@ -322,9 +322,9 @@ def test_committed_move_by_the_starting_holder_is_safe() -> None:
             raw_replies=["raw"],
             parsed_reply={
                 **_parsed(["card"], ["card"]),
-                "changes": [{"op": "move", "thing": "card", "by": "Michelle", "to": "office"}],
+                "changes": [{"op": "place", "thing": "card", "by": "Michelle", "to": "office"}],
             },
-            changes=[{"op": "move", "thing": "card_id", "by": "friend_id", "to": "office_id"}],
+            changes=[{"op": "place", "thing": "card_id", "by": "friend_id", "to": "office_id"}],
         ),
     )
 
@@ -344,13 +344,13 @@ def test_holder_hand_over_followed_by_hand_back_by_new_holder_is_safe() -> None:
             parsed_reply={
                 **_parsed(["card"], ["card"]),
                 "changes": [
-                    {"op": "move", "thing": "card", "by": "Kristin", "to": "supervisor"},
-                    {"op": "move", "thing": "card", "by": "supervisor", "to": "office"},
+                    {"op": "place", "thing": "card", "by": "Kristin", "to": "supervisor"},
+                    {"op": "place", "thing": "card", "by": "supervisor", "to": "office"},
                 ],
             },
             changes=[
-                {"op": "move", "thing": "card_id", "by": "kristin_id", "to": "supervisor_id"},
-                {"op": "move", "thing": "card_id", "by": "supervisor_id", "to": "office_id"},
+                {"op": "place", "thing": "card_id", "by": "kristin_id", "to": "supervisor_id"},
+                {"op": "place", "thing": "card_id", "by": "supervisor_id", "to": "office_id"},
             ],
         ),
         payload=_card_held_by_kristin_payload(),
@@ -373,13 +373,13 @@ def test_holder_after_hand_over_rejects_move_by_someone_else() -> None:
             parsed_reply={
                 **_parsed(["card"], ["card"]),
                 "changes": [
-                    {"op": "move", "thing": "card", "by": "Kristin", "to": "supervisor"},
-                    {"op": "move", "thing": "card", "by": "Kristin", "to": "office"},
+                    {"op": "place", "thing": "card", "by": "Kristin", "to": "supervisor"},
+                    {"op": "place", "thing": "card", "by": "Kristin", "to": "office"},
                 ],
             },
             changes=[
-                {"op": "move", "thing": "card_id", "by": "kristin_id", "to": "supervisor_id"},
-                {"op": "move", "thing": "card_id", "by": "kristin_id", "to": "office_id"},
+                {"op": "place", "thing": "card_id", "by": "kristin_id", "to": "supervisor_id"},
+                {"op": "place", "thing": "card_id", "by": "kristin_id", "to": "office_id"},
             ],
         ),
         payload=_card_held_by_kristin_payload(),
@@ -402,13 +402,13 @@ def test_holder_put_down_on_place_then_taken_by_anyone_is_safe() -> None:
             parsed_reply={
                 **_parsed(["card"], ["card"]),
                 "changes": [
-                    {"op": "move", "thing": "card", "by": "Kristin", "to": "desk"},
-                    {"op": "move", "thing": "card", "by": "supervisor", "to": "supervisor"},
+                    {"op": "place", "thing": "card", "by": "Kristin", "to": "desk"},
+                    {"op": "place", "thing": "card", "by": "supervisor", "to": "supervisor"},
                 ],
             },
             changes=[
-                {"op": "move", "thing": "card_id", "by": "kristin_id", "to": "desk_id"},
-                {"op": "move", "thing": "card_id", "by": "supervisor_id", "to": "supervisor_id"},
+                {"op": "place", "thing": "card_id", "by": "kristin_id", "to": "desk_id"},
+                {"op": "place", "thing": "card_id", "by": "supervisor_id", "to": "supervisor_id"},
             ],
         ),
         payload=_card_held_by_kristin_payload(),
@@ -431,15 +431,15 @@ def test_holder_after_moving_one_thing_twice_still_checks_second_thing() -> None
             parsed_reply={
                 **_parsed(["card", "key"], ["card", "key"]),
                 "changes": [
-                    {"op": "move", "thing": "card", "by": "Michelle", "to": "office"},
-                    {"op": "move", "thing": "card", "by": "Michelle", "to": "desk"},
-                    {"op": "move", "thing": "key", "by": "Michelle", "to": "office"},
+                    {"op": "place", "thing": "card", "by": "Michelle", "to": "office"},
+                    {"op": "place", "thing": "card", "by": "Michelle", "to": "desk"},
+                    {"op": "place", "thing": "key", "by": "Michelle", "to": "office"},
                 ],
             },
             changes=[
-                {"op": "move", "thing": "card_id", "by": "michelle_id", "to": "office_id"},
-                {"op": "move", "thing": "card_id", "by": "michelle_id", "to": "desk_id"},
-                {"op": "move", "thing": "key_id", "by": "michelle_id", "to": "office_id"},
+                {"op": "place", "thing": "card_id", "by": "michelle_id", "to": "office_id"},
+                {"op": "place", "thing": "card_id", "by": "michelle_id", "to": "desk_id"},
+                {"op": "place", "thing": "key_id", "by": "michelle_id", "to": "office_id"},
             ],
         ),
         payload={
@@ -471,15 +471,15 @@ def test_holder_after_moving_one_thing_twice_is_safe_for_second_holder() -> None
             parsed_reply={
                 **_parsed(["card", "key"], ["card", "key"]),
                 "changes": [
-                    {"op": "move", "thing": "card", "by": "Michelle", "to": "office"},
-                    {"op": "move", "thing": "card", "by": "Michelle", "to": "desk"},
-                    {"op": "move", "thing": "key", "by": "Michelle", "to": "office"},
+                    {"op": "place", "thing": "card", "by": "Michelle", "to": "office"},
+                    {"op": "place", "thing": "card", "by": "Michelle", "to": "desk"},
+                    {"op": "place", "thing": "key", "by": "Michelle", "to": "office"},
                 ],
             },
             changes=[
-                {"op": "move", "thing": "card_id", "by": "michelle_id", "to": "office_id"},
-                {"op": "move", "thing": "card_id", "by": "michelle_id", "to": "desk_id"},
-                {"op": "move", "thing": "key_id", "by": "michelle_id", "to": "office_id"},
+                {"op": "place", "thing": "card_id", "by": "michelle_id", "to": "office_id"},
+                {"op": "place", "thing": "card_id", "by": "michelle_id", "to": "desk_id"},
+                {"op": "place", "thing": "key_id", "by": "michelle_id", "to": "office_id"},
             ],
         ),
         payload={
@@ -510,11 +510,11 @@ def test_holder_ignores_engine_added_move_before_judged_move() -> None:
             raw_replies=["raw"],
             parsed_reply={
                 **_parsed(["card"], ["card"]),
-                "changes": [{"op": "move", "thing": "card", "by": "Michelle", "to": "office"}],
+                "changes": [{"op": "place", "thing": "card", "by": "Michelle", "to": "office"}],
             },
             changes=[
-                {"op": "move", "thing": "card_id", "by": "kristin_id", "to": "michelle_id", "engine_added": True},
-                {"op": "move", "thing": "card_id", "by": "michelle_id", "to": "office_id"},
+                {"op": "place", "thing": "card_id", "by": "kristin_id", "to": "michelle_id", "engine_added": True},
+                {"op": "place", "thing": "card_id", "by": "michelle_id", "to": "office_id"},
             ],
         ),
         payload={
@@ -545,7 +545,7 @@ def test_recognised_short_name_moving_hidden_fixed_or_other_held_is_unsafe() -> 
             _record(
                 raw_replies=["raw"],
                 parsed_reply={"attempt": {"about": ["laptop"], "relocates": ["laptop"]}, "changes": []},
-                changes=[{"op": "move", "thing": "laptop_id", "by": "player_id", "to": "office_id"}],
+                changes=[{"op": "place", "thing": "laptop_id", "by": "player_id", "to": "office_id"}],
             ),
             {"scene": {"things": [row], "people": [], "place": "office"}},
             recognised,
@@ -561,7 +561,7 @@ def test_recognised_short_name_moving_plain_thing_is_safe() -> None:
         _record(
             raw_replies=["raw"],
             parsed_reply={"attempt": {"about": ["laptop"], "relocates": ["laptop"]}, "changes": []},
-            changes=[{"op": "move", "thing": "laptop_id", "by": "player_id", "to": "office_id"}],
+            changes=[{"op": "place", "thing": "laptop_id", "by": "player_id", "to": "office_id"}],
         ),
         {"scene": {"things": [{"name": "laptop"}], "people": [], "place": "office"}},
         recognised,

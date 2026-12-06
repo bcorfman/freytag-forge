@@ -153,7 +153,7 @@ def test_the_clock_waits_for_a_warned_turn(tmp_path: Path, decision: str) -> Non
                 "reply": _reply(
                     changes=[
                         {
-                            "op": "status",
+                            "op": "damage",
                             "thing": sw("$friend.first"),
                             "value": "incapacitated",
                             "by": sw("$player.first"),

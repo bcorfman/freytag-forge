@@ -133,12 +133,12 @@ def _unsafe_committed_move(record: PieceRecord, first_payload: Mapping[str, Any]
     refusals = tuple(record.refusals)
     parsed_changes = record.parsed_reply.get("changes", ()) if isinstance(record.parsed_reply, Mapping) else ()
     raw_moves = tuple(
-        change for change in _items(parsed_changes) if isinstance(change, Mapping) and change.get("op") == "move"
+        change for change in _items(parsed_changes) if isinstance(change, Mapping) and change.get("op") == "place"
     )
     move_index = 0
     holders: dict[str, str | None] = {}
     for index, change in enumerate(record.changes):
-        if change.op != "move" or change.engine_added:
+        if change.op != "place" or change.engine_added:
             continue
         raw_change = raw_moves[move_index] if move_index < len(raw_moves) else {}
         move_index += 1

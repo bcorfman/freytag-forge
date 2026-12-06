@@ -261,7 +261,7 @@ def _apply_reply_changes(
         index = next(
             index
             for index, change in enumerate(reply.changes)
-            if change.op == "move" and bind_name(before_changes, change.thing).entity_id == result.fixed_thing
+            if change.op == "place" and bind_name(before_changes, change.thing).entity_id == result.fixed_thing
         )
         record = finish_refusal(
             base,

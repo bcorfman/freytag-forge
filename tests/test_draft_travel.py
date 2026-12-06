@@ -78,7 +78,7 @@ def test_travel_shut_way_is_reported_apart():
 def test_travel_player_goes_along_a_route():
     state = state_for()
     result = _travel_result(
-        state, {"op": "move", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")}
+        state, {"op": "place", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")}
     )
 
     assert result.records[0].refusals == []
@@ -91,7 +91,7 @@ def test_travel_companion_follows_as_an_engine_move():
     assert world.place("theorist", "kitchen")
     assert world.set_companion("theorist", "player").ok
     result = _travel_result(
-        state, {"op": "move", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")}
+        state, {"op": "place", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")}
     )
 
     assert [change.thing for change in result.records[0].changes] == ["player", "theorist"]
@@ -103,7 +103,7 @@ def test_travel_unreachable_place_is_refused():
     state = state_for()
     _far_cellar(state)
     result = _travel_result(
-        state, {"op": "move", "thing": sw("$player.first"), "to": "far cellar", "by": sw("$player.first")}
+        state, {"op": "place", "thing": sw("$player.first"), "to": "far cellar", "by": sw("$player.first")}
     )
 
     assert [refusal.code for refusal in result.records[0].refusals] == ["place_unreachable"]
@@ -117,7 +117,7 @@ def test_travel_shut_way_is_refused_with_its_own_code():
     state = RuntimeState.bootstrap(package)
     _far_cellar(state)
     result = _travel_result(
-        state, {"op": "move", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")}
+        state, {"op": "place", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")}
     )
 
     assert [refusal.code for refusal in result.records[0].refusals] == ["way_shut"]
@@ -131,7 +131,7 @@ def test_travel_loaded_vehicle_follows_the_rule():
     assert world.place("player", "player_truck")
     _far_cellar(state)
     result = _travel_result(
-        state, {"op": "move", "thing": sw("$player.first's truck"), "to": "far cellar", "by": sw("$player.first")}
+        state, {"op": "place", "thing": sw("$player.first's truck"), "to": "far cellar", "by": sw("$player.first")}
     )
 
     assert [refusal.code for refusal in result.records[0].refusals] == ["place_unreachable"]
@@ -146,7 +146,7 @@ def test_travel_other_character_may_walk_off():
     assert world.place("friend", "kitchen")
     far_cellar = _far_cellar(state)
     result = _travel_result(
-        state, {"op": "move", "thing": sw("$friend.first"), "to": "far cellar", "by": sw("$friend.first")}
+        state, {"op": "place", "thing": sw("$friend.first"), "to": "far cellar", "by": sw("$friend.first")}
     )
 
     assert result.records[0].refusals == []
@@ -156,11 +156,11 @@ def test_travel_other_character_may_walk_off():
 def test_travel_walking_back_is_not_progress():
     state = state_for()
     first = _travel_result(
-        state, {"op": "move", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")}
+        state, {"op": "place", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")}
     )
     assert first.records[0].progress_kind == "change"
     second = _travel_result(
-        state, {"op": "move", "thing": sw("$player.first"), "to": "mcgehee home", "by": sw("$player.first")}
+        state, {"op": "place", "thing": sw("$player.first"), "to": "mcgehee home", "by": sw("$player.first")}
     )
 
     assert second.records[0].progress is False

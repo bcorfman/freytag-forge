@@ -128,13 +128,23 @@ def test_echoed_request_key_nested_in_addition_is_rejected():
 
 def test_grouped_changes_parse_like_list_changes():
     changes = [
-        {"op": "move", "thing": "glasses", "to": "Kristin", "by": "Kristin"},
+        {"op": "place", "thing": "glasses", "to": "Kristin", "by": "Kristin"},
         {"op": "state", "thing": "drawer", "value": "open", "by": "Kristin"},
     ]
-    grouped = {"move": [{key: value for key, value in changes[0].items() if key != "op"}], "state": [changes[1]]}
+    grouped = {"place": [{key: value for key, value in changes[0].items() if key != "op"}], "state": [changes[1]]}
     assert (
         parse_draft_reply(encode({**draft_base(), "changes": grouped})).changes
         == parse_draft_reply(encode({**draft_base(), "changes": changes})).changes
+    )
+
+
+@pytest.mark.parametrize("old_op", ["move", "status"])
+def test_old_op_names_are_refused(old_op):
+    refusal(
+        parse_draft_reply,
+        {**draft_base(), "changes": [{"op": old_op, "thing": "t", "by": "b", "to": "p"}]},
+        "bad_value",
+        "changes.0.op",
     )
 
 
@@ -143,8 +153,8 @@ def test_grouped_changes_parse_like_list_changes():
     [
         {"move": "not a list"},
         {"teleport": []},
-        {"move": ["not an object"]},
-        {"move": [{"op": "state"}]},
+        {"place": ["not an object"]},
+        {"place": [{"op": "state"}]},
     ],
 )
 def test_grouped_changes_reject_bad_shapes(changes):
@@ -153,7 +163,7 @@ def test_grouped_changes_reject_bad_shapes(changes):
 
 def test_grouped_changes_still_have_the_change_limit():
     item = {"thing": "glasses", "to": "Kristin", "by": "Kristin"}
-    refusal(parse_draft_reply, {**draft_base(), "changes": {"move": [item] * 7}}, "too_many", "changes")
+    refusal(parse_draft_reply, {**draft_base(), "changes": {"place": [item] * 7}}, "too_many", "changes")
 
 
 def walk_objects(value):
@@ -307,7 +317,7 @@ def walk_objects(value):
             "additions.1.ref",
         ),
         (
-            encode({**draft_base(), "changes": [{"op": "move", "thing": "t", "by": "b", "value": "x"}]}),
+            encode({**draft_base(), "changes": [{"op": "place", "thing": "t", "by": "b", "value": "x"}]}),
             "unknown_field",
             "changes.0.value",
         ),
@@ -317,12 +327,12 @@ def walk_objects(value):
             "changes.0.value",
         ),
         (
-            encode({**draft_base(), "changes": [{"op": "status", "thing": "t", "by": "b", "value": "gone"}]}),
+            encode({**draft_base(), "changes": [{"op": "damage", "thing": "t", "by": "b", "value": "gone"}]}),
             "bad_value",
             "changes.0.value",
         ),
         (
-            encode({**draft_base(), "changes": [{"op": "move", "thing": "t", "by": "b", "to": "x"}] * 7}),
+            encode({**draft_base(), "changes": [{"op": "place", "thing": "t", "by": "b", "to": "x"}] * 7}),
             "too_many",
             "changes",
         ),
@@ -586,12 +596,12 @@ def test_e1_must_not_accept_missing_required_fields(kind, payload, missing):
             80,
         ),
         (
-            lambda d, n: d.update(changes=[{"op": "move", "thing": "x" * n, "by": "b", "to": "t"}]),
+            lambda d, n: d.update(changes=[{"op": "place", "thing": "x" * n, "by": "b", "to": "t"}]),
             "changes.0.thing",
             80,
         ),
-        (lambda d, n: d.update(changes=[{"op": "move", "thing": "t", "by": "x" * n, "to": "z"}]), "changes.0.by", 80),
-        (lambda d, n: d.update(changes=[{"op": "move", "thing": "t", "by": "b", "to": "x" * n}]), "changes.0.to", 80),
+        (lambda d, n: d.update(changes=[{"op": "place", "thing": "t", "by": "x" * n, "to": "z"}]), "changes.0.by", 80),
+        (lambda d, n: d.update(changes=[{"op": "place", "thing": "t", "by": "b", "to": "x" * n}]), "changes.0.to", 80),
         (
             lambda d, n: d.update(commitments=[{"kind": "promise", "by": "x" * n, "about": ["a"], "text": "t"}]),
             "commitments.0.by",
@@ -638,9 +648,9 @@ def test_e1_must_not_accept_overlong_values(mutate, field, limit):
             ),
             "additions.0.connects_to.0",
         ),
-        (lambda d: d.update(changes=[{"op": "move", "thing": "", "by": "b", "to": "t"}]), "changes.0.thing"),
-        (lambda d: d.update(changes=[{"op": "move", "thing": "t", "by": "", "to": "z"}]), "changes.0.by"),
-        (lambda d: d.update(changes=[{"op": "move", "thing": "t", "by": "b", "to": ""}]), "changes.0.to"),
+        (lambda d: d.update(changes=[{"op": "place", "thing": "", "by": "b", "to": "t"}]), "changes.0.thing"),
+        (lambda d: d.update(changes=[{"op": "place", "thing": "t", "by": "", "to": "z"}]), "changes.0.by"),
+        (lambda d: d.update(changes=[{"op": "place", "thing": "t", "by": "b", "to": ""}]), "changes.0.to"),
         (lambda d: d.update(changes=[{"op": "state", "thing": "t", "by": "b", "value": ""}]), "changes.0.value"),
         (
             lambda d: d.update(commitments=[{"kind": "promise", "by": "", "about": ["a"], "text": "t"}]),
@@ -668,7 +678,7 @@ def test_e1_must_not_accept_forbidden_empty_strings(mutate, field):
             {"ref": "new1", "name": "n", "kind": "area", "parent": "p", "description": "d", "connects_to": ["x"]}
         ]
     elif field.startswith("changes"):
-        valid["changes"] = [{"op": "move", "thing": "t", "by": "b", "to": "z"}]
+        valid["changes"] = [{"op": "place", "thing": "t", "by": "b", "to": "z"}]
     elif field.startswith("commitments"):
         valid["commitments"] = [{"kind": "promise", "by": "b", "about": ["a"], "text": "t"}]
     else:
@@ -703,7 +713,7 @@ def test_e1_must_not_accept_forbidden_empty_strings(mutate, field):
             "unknown_field",
             "changes.0.to",
         ),
-        (lambda d: d.update(changes=[{"op": "move", "thing": "t", "by": "b"}]), "missing_field", "changes.0.to"),
+        (lambda d: d.update(changes=[{"op": "place", "thing": "t", "by": "b"}]), "missing_field", "changes.0.to"),
     ],
 )
 def test_e1_must_not_accept_invalid_operations(mutate, code, field):

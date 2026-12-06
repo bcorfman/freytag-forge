@@ -58,7 +58,7 @@ def test_a_go_back_record_carries_nothing_counted() -> None:
                     **_reply(),
                     "changes": [
                         {
-                            "op": "status",
+                            "op": "damage",
                             "thing": sw("$friend.first's $key_evidence.noun"),
                             "value": "destroyed",
                             "by": sw("$player.first"),
@@ -138,7 +138,7 @@ def test_go_back_returns_the_fun_state(tmp_path, monkeypatch, reload: bool) -> N
                     attempt={"about": [], "relocates": []},
                     changes=[
                         {
-                            "op": "status",
+                            "op": "damage",
                             "thing": sw("$friend.first's $key_evidence.noun"),
                             "value": "destroyed",
                             "by": sw("$player.first"),

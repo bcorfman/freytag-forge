@@ -197,7 +197,7 @@ def fixed_candidates(
             continue
         if change.op == "state":
             state_changes.add(binding.entity_id)
-        elif change.op == "move":
+        elif change.op == "place":
             move_changes.add(binding.entity_id)
 
     candidates = []
@@ -208,7 +208,7 @@ def fixed_candidates(
         if binding.status == "bound" and binding.entity_id in told and binding.entity_id not in move_changes:
             continue
         candidates.append(name)
-    candidates.extend(change.thing for change in reply.changes if change.op == "move")
+    candidates.extend(change.thing for change in reply.changes if change.op == "place")
     found = []
     for name in candidates:
         binding = bind_name(state, name)
@@ -229,7 +229,7 @@ def fixed_refusal_fields(state: RuntimeState, reply: DraftReply, candidates: set
             fields.append(f"attempt.relocates.{index}")
     for index, change in enumerate(reply.changes):
         binding = bind_name(state, change.thing)
-        if change.op == "move" and binding.status == "bound" and binding.entity_id in candidates:
+        if change.op == "place" and binding.status == "bound" and binding.entity_id in candidates:
             fields.append(f"changes.{index}")
     return fields
 

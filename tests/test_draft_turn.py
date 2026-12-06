@@ -119,10 +119,10 @@ def assert_accepted_piece(
 def test_changes_pick_up_phone_records_ids_and_every_move_field():
     assert_accepted_piece(
         lambda _state: None,
-        [{"op": "move", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": sw("$player.first")}],
+        [{"op": "place", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": sw("$player.first")}],
         [
             {
-                "op": "move",
+                "op": "place",
                 "thing": "friend_phone",
                 "by": "player",
                 "to": "player",
@@ -195,7 +195,7 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
         lambda _state: None,
         [
             {"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},
-            {"op": "move", "thing": sw("$friend.first's phone"), "to": "drawer", "by": sw("$player.first")},
+            {"op": "place", "thing": sw("$friend.first's phone"), "to": "drawer", "by": sw("$player.first")},
         ],
         [
             {
@@ -210,7 +210,7 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
                 "previous_under": False,
             },
             {
-                "op": "move",
+                "op": "place",
                 "thing": "friend_phone",
                 "by": "player",
                 "to": "friend_drawer",
@@ -235,7 +235,7 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
         lambda _state: None,
         [
             {
-                "op": "move",
+                "op": "place",
                 "thing": sw("$friend.first's phone"),
                 "to": "drawer",
                 "by": sw("$player.first"),
@@ -244,7 +244,7 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
         ],
         [
             {
-                "op": "move",
+                "op": "place",
                 "thing": "friend_phone",
                 "by": "player",
                 "to": "friend_drawer",
@@ -275,7 +275,7 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
             lambda _s: None,
             [
                 {
-                    "op": "move",
+                    "op": "place",
                     "thing": sw("$friend.first's $key_evidence.noun"),
                     "to": sw("$player.first"),
                     "by": sw("$player.first"),
@@ -286,19 +286,19 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
         (
             "unknown name",
             lambda _s: None,
-            [{"op": "move", "thing": "not real", "to": sw("$player.first"), "by": sw("$player.first")}],
+            [{"op": "place", "thing": "not real", "to": sw("$player.first"), "by": sw("$player.first")}],
             [{"step": 7, "code": "name_not_available", "fields": ["changes.0.thing"]}],
         ),
         (
             "bad destination",
             lambda _s: None,
-            [{"op": "move", "thing": sw("$friend.first's phone"), "to": "not real", "by": sw("$player.first")}],
+            [{"op": "place", "thing": sw("$friend.first's phone"), "to": "not real", "by": sw("$player.first")}],
             [{"step": 7, "code": "name_not_available", "fields": ["changes.0.to"]}],
         ),
         (
             "bad actor",
             lambda _s: None,
-            [{"op": "move", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": "not real"}],
+            [{"op": "place", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": "not real"}],
             [{"step": 7, "code": "name_not_available", "fields": ["changes.0.by"]}],
         ),
         (
@@ -306,43 +306,43 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
             lambda _s: None,
             [
                 {
-                    "op": "move",
+                    "op": "place",
                     "thing": sw("$friend.first's phone"),
                     "to": sw("$player.first"),
                     "by": sw("$player.first"),
                 },
-                {"op": "move", "thing": "not real", "to": sw("$player.first"), "by": sw("$player.first")},
+                {"op": "place", "thing": "not real", "to": sw("$player.first"), "by": sw("$player.first")},
             ],
             [{"step": 7, "code": "name_not_available", "fields": ["changes.1.thing"]}],
         ),
         (
             "actor invalid",
             lambda _s: None,
-            [{"op": "move", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": "back door"}],
+            [{"op": "place", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": "back door"}],
             [{"step": 7, "code": "actor_invalid", "fields": ["changes.0"]}],
         ),
         (
             "holder invalid",
             lambda s: s.facts and None,
-            [{"op": "move", "thing": sw("$friend.first's phone"), "to": "a group", "by": sw("$player.first")}],
+            [{"op": "place", "thing": sw("$friend.first's phone"), "to": "a group", "by": sw("$player.first")}],
             [{"step": 7, "code": "holder_invalid", "fields": ["changes.0"]}],
         ),
         (
             "travel not built",
             lambda s: world_for(s.package, s.facts).create("far cellar", "los_angeles_park", kind="area"),
-            [{"op": "move", "thing": sw("$player.first"), "to": "far cellar", "by": sw("$player.first")}],
+            [{"op": "place", "thing": sw("$player.first"), "to": "far cellar", "by": sw("$player.first")}],
             [{"step": 7, "code": "place_unreachable", "fields": ["changes.0"]}],
         ),
         (
             "container closed",
             lambda s: world_for(s.package, s.facts).move("friend", "kitchen", by="player"),
-            [{"op": "move", "thing": sw("$friend.first's phone"), "to": "drawer", "by": sw("$friend.first")}],
+            [{"op": "place", "thing": sw("$friend.first's phone"), "to": "drawer", "by": sw("$friend.first")}],
             [{"step": 7, "code": "container_closed", "fields": ["changes.0"]}],
         ),
         (
             "out of reach",
             lambda _s: None,
-            [{"op": "move", "thing": sw("$friend.first's phone"), "to": "workstation", "by": sw("$friend.first")}],
+            [{"op": "place", "thing": sw("$friend.first's phone"), "to": "workstation", "by": sw("$friend.first")}],
             [{"step": 7, "code": "out_of_reach", "fields": ["changes.0"]}],
         ),
         (
@@ -350,7 +350,7 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
             lambda _s: None,
             [
                 {
-                    "op": "move",
+                    "op": "place",
                     "thing": sw("$friend.first's phone"),
                     "to": sw("$friend.first's phone"),
                     "by": sw("$player.first"),
@@ -394,7 +394,7 @@ def test_engine_opens_the_drawer_for_the_player_before_a_move():
                     "reply": _change_reply(
                         [
                             {
-                                "op": "move",
+                                "op": "place",
                                 "thing": sw("$friend.first's phone"),
                                 "to": sw("$player.first"),
                                 "by": sw("$player.first"),
@@ -425,7 +425,7 @@ def test_engine_opens_a_closed_destination_for_the_player():
                     "reply": _change_reply(
                         [
                             {
-                                "op": "move",
+                                "op": "place",
                                 "thing": sw("$friend.first's phone"),
                                 "to": "drawer",
                                 "by": sw("$player.first"),
@@ -498,7 +498,7 @@ def test_engine_does_not_open_for_a_status_change():
                     "reply": _change_reply(
                         [
                             {
-                                "op": "status",
+                                "op": "damage",
                                 "thing": sw("$friend.first's phone"),
                                 "value": "destroyed",
                                 "by": sw("$player.first"),
@@ -529,7 +529,7 @@ def test_engine_openings_are_discarded_when_a_later_change_is_refused():
                     "reply": _change_reply(
                         [
                             {
-                                "op": "move",
+                                "op": "place",
                                 "thing": sw("$friend.first's phone"),
                                 "to": "drawer",
                                 "by": sw("$player.first"),
@@ -560,13 +560,13 @@ def test_engine_opens_a_container_once_for_two_changes():
                     "reply": _change_reply(
                         [
                             {
-                                "op": "move",
+                                "op": "place",
                                 "thing": sw("$friend.first's phone"),
                                 "to": "drawer",
                                 "by": sw("$player.first"),
                             },
                             {
-                                "op": "move",
+                                "op": "place",
                                 "thing": sw("$friend.first's phone"),
                                 "to": sw("$player.first"),
                                 "by": sw("$player.first"),
@@ -605,7 +605,7 @@ def test_opens_line_stays_first_through_a_handoff_fallback():
                         "Draft prose.",
                         changes=[
                             {
-                                "op": "move",
+                                "op": "place",
                                 "thing": sw("$friend.first's phone"),
                                 "to": "drawer",
                                 "by": sw("$player.first"),
@@ -639,7 +639,7 @@ def test_review_refusal_does_not_destroy_phone():
                     "reply": _change_reply(
                         [
                             {
-                                "op": "status",
+                                "op": "damage",
                                 "thing": sw("$friend.first's phone"),
                                 "value": "destroyed",
                                 "by": sw("$player.first"),
@@ -683,7 +683,7 @@ def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
                     "reply": _change_reply(
                         [
                             {
-                                "op": "status",
+                                "op": "damage",
                                 "thing": sw("$friend.first's $key_evidence.noun"),
                                 "value": "destroyed",
                                 "by": sw("$player.first"),
@@ -714,10 +714,10 @@ def test_npc_move_is_recorded_with_actor():
 
     assert_accepted_piece(
         setup,
-        [{"op": "move", "thing": sw("$friend.first's phone"), "to": "workstation", "by": sw("$friend.first")}],
+        [{"op": "place", "thing": sw("$friend.first's phone"), "to": "workstation", "by": sw("$friend.first")}],
         [
             {
-                "op": "move",
+                "op": "place",
                 "thing": "friend_phone",
                 "by": "friend",
                 "to": "friend_workstation",
@@ -1053,7 +1053,9 @@ def test_a_shared_thing_name_asks_which_one():
     state = state_for()
     _add_shared(state, [("created_z", "zebra", "thing"), ("created_a", "apple", "thing")], shared="same thing")
     before, result = _clarify_result(
-        state, [], changes=[{"op": "move", "thing": "same thing", "to": sw("$player.first"), "by": sw("$player.first")}]
+        state,
+        [],
+        changes=[{"op": "place", "thing": "same thing", "to": sw("$player.first"), "by": sw("$player.first")}],
     )
     record = result.records[0]
     assert result.published == "Do you mean the apple or the zebra?"
@@ -1070,8 +1072,8 @@ def test_a_shared_thing_name_after_an_opening_discards_it():
         state,
         [],
         changes=[
-            {"op": "move", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": sw("$player.first")},
-            {"op": "move", "thing": "same thing", "to": sw("$player.first"), "by": sw("$player.first")},
+            {"op": "place", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": sw("$player.first")},
+            {"op": "place", "thing": "same thing", "to": sw("$player.first"), "by": sw("$player.first")},
         ],
     )
     record = result.records[0]
@@ -1086,7 +1088,9 @@ def test_things_with_the_same_shown_name_go_to_repair():
     state = state_for()
     _add_shared(state, [("created_a", "same thing", "thing"), ("created_b", "same thing", "thing")])
     before, result = _clarify_result(
-        state, [], changes=[{"op": "move", "thing": "same thing", "to": sw("$player.first"), "by": sw("$player.first")}]
+        state,
+        [],
+        changes=[{"op": "place", "thing": "same thing", "to": sw("$player.first"), "by": sw("$player.first")}],
     )
     assert result.published == result.records[0].text
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
@@ -1102,7 +1106,7 @@ def test_a_shared_destination_asks_when_the_attempt_is_about_it():
         state,
         [],
         attempt={"about": ["bowl"], "relocates": []},
-        changes=[{"op": "move", "thing": sw("$friend.first's phone"), "to": "bowl", "by": sw("$player.first")}],
+        changes=[{"op": "place", "thing": sw("$friend.first's phone"), "to": "bowl", "by": sw("$player.first")}],
     )
     record = result.records[0]
     assert result.published == "Do you mean the alpha bowl or the zeta bowl?"
@@ -1118,7 +1122,7 @@ def test_a_shared_destination_asks_when_the_attempt_relocates_it():
         state,
         [],
         attempt={"about": [], "relocates": ["bowl"]},
-        changes=[{"op": "move", "thing": sw("$friend.first's phone"), "to": "bowl", "by": sw("$player.first")}],
+        changes=[{"op": "place", "thing": sw("$friend.first's phone"), "to": "bowl", "by": sw("$player.first")}],
     )
     record = result.records[0]
     assert result.published == "Do you mean the alpha bowl or the zeta bowl?"
@@ -1133,7 +1137,7 @@ def test_a_shared_destination_the_attempt_does_not_name_goes_to_repair():
     before, result = _clarify_result(
         state,
         [],
-        changes=[{"op": "move", "thing": sw("$friend.first's phone"), "to": "bowl", "by": sw("$player.first")}],
+        changes=[{"op": "place", "thing": sw("$friend.first's phone"), "to": "bowl", "by": sw("$player.first")}],
     )
     assert result.published == result.records[0].text
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
@@ -1150,7 +1154,7 @@ def test_a_shared_actor_goes_to_repair():
     before, result = _clarify_result(
         state,
         [],
-        changes=[{"op": "move", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": "actor"}],
+        changes=[{"op": "place", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": "actor"}],
     )
     assert result.published == result.records[0].text
     assert [item.model_dump(mode="json") for item in result.records[0].refusals] == [
@@ -1260,7 +1264,7 @@ def test_fixed_repair_that_keeps_the_move_uses_the_fallback():
         state,
         attempt={"about": [], "relocates": ["drawer"]},
         repair_attempt={"about": [], "relocates": []},
-        repair_changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$player.first")},),
+        repair_changes=({"op": "place", "thing": "drawer", "to": sw("$player.first"), "by": sw("$player.first")},),
     )
 
     record = result.records[0]
@@ -1280,7 +1284,7 @@ def test_fixed_move_change_is_told_about_during_repair():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": []},
-        changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$player.first")},),
+        changes=({"op": "place", "thing": "drawer", "to": sw("$player.first"), "by": sw("$player.first")},),
         repair_attempt={"about": [], "relocates": ["drawer"]},
     )
 
@@ -1349,7 +1353,7 @@ def test_fixed_move_refusal_in_a_shut_container_repairs():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": ["brass weight"]},
-        changes=({"op": "move", "thing": "brass weight", "to": sw("$player.first"), "by": sw("$player.first")},),
+        changes=({"op": "place", "thing": "brass weight", "to": sw("$player.first"), "by": sw("$player.first")},),
         setup=lambda current: world_for(current.package, current.facts).create(
             "brass weight", "friend_drawer", fixed=True
         ),
@@ -1364,8 +1368,8 @@ def test_fixed_refused_move_after_an_earlier_change_repairs():
         state,
         attempt={"about": [], "relocates": []},
         changes=(
-            {"op": "move", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": sw("$player.first")},
-            {"op": "move", "thing": "brass weight", "to": sw("$player.first"), "by": sw("$player.first")},
+            {"op": "place", "thing": sw("$friend.first's phone"), "to": sw("$player.first"), "by": sw("$player.first")},
+            {"op": "place", "thing": "brass weight", "to": sw("$player.first"), "by": sw("$player.first")},
         ),
         setup=lambda current: world_for(current.package, current.facts).create(
             "brass weight", "friend_drawer", fixed=True
@@ -1413,7 +1417,7 @@ def test_fixed_stop_is_not_used_for_a_refused_move_of_a_movable_thing():
         attempt={"about": [], "relocates": []},
         changes=(
             {
-                "op": "move",
+                "op": "place",
                 "thing": sw("$friend.first's phone"),
                 "to": sw("$friend.first's phone"),
                 "by": sw("$player.first"),
@@ -1430,7 +1434,7 @@ def test_fixed_move_change_by_another_character_repairs():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": []},
-        changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
+        changes=({"op": "place", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
         setup=lambda current: world_for(current.package, current.facts).place("friend", "kitchen"),
     )
     _assert_fixed(state, result, before)
@@ -1442,8 +1446,8 @@ def test_fixed_move_changes_for_multiple_things_repair():
         state,
         attempt={"about": [], "relocates": []},
         changes=(
-            {"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},
-            {"op": "move", "thing": "back door", "to": sw("$player.first"), "by": sw("$player.first")},
+            {"op": "place", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},
+            {"op": "place", "thing": "back door", "to": sw("$player.first"), "by": sw("$player.first")},
         ),
         setup=lambda current: world_for(current.package, current.facts).place("friend", "kitchen"),
     )
@@ -1455,7 +1459,7 @@ def test_fixed_move_by_unreachable_actor_is_refused():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": []},
-        changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
+        changes=({"op": "place", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
         repair_used=True,
     )
     assert result.records[0].stop == "piece_failure"
@@ -1467,7 +1471,7 @@ def test_fixed_move_by_unreachable_actor_with_attempt_relocate_repairs():
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": ["drawer"]},
-        changes=({"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
+        changes=({"op": "place", "thing": "drawer", "to": sw("$player.first"), "by": sw("$friend.first")},),
     )
     _assert_fixed(state, result, before)
 
@@ -1491,7 +1495,7 @@ def test_fixed_dynamic_thing_is_told_about_during_repair():
                     attempt={"about": [], "relocates": ["invented fixed thing"]},
                     changes=[
                         {
-                            "op": "move",
+                            "op": "place",
                             "thing": "invented fixed thing",
                             "to": sw("$player.first"),
                             "by": sw("$player.first"),
@@ -1524,7 +1528,7 @@ def test_fixed_told_ids_does_not_change_first_reply():
         attempt={"about": [], "relocates": []},
         changes=[
             {
-                "op": "move",
+                "op": "place",
                 "thing": "drawer",
                 "to": sw("$player.first"),
                 "by": sw("$player.first"),

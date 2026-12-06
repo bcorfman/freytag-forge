@@ -50,7 +50,7 @@ def progress_kind(record: PieceRecord, earlier: Sequence[PieceRecord], baseline:
             change.thing in baseline.preplay_ids
             and change.by in baseline.preplay_ids
             and not change.engine_added
-            and (change.op != "move" or change.to in baseline.preplay_ids)
+            and (change.op != "place" or change.to in baseline.preplay_ids)
             and value not in values
         )
         values.add(value)
@@ -132,10 +132,10 @@ def quiet_count(records: Sequence[PieceRecord], scene: str) -> int:
 
 def _change_values(change: object) -> tuple[str, object, object]:
     op = change.op
-    if op == "move":
+    if op == "place":
         previous = (change.previous, change.previous_under) if change.previous is not None else None
         return "place", previous, (change.to, change.under)
-    field = change.axis if op == "state" else "status"
+    field = change.axis if op == "state" else "damage"
     return field, change.previous, change.value
 
 
