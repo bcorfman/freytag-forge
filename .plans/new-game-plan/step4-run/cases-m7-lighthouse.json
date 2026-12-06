@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "proof": "m7-lighthouse",
+  "groups": [
+    {
+      "id": "M7-which-one-lh-1A",
+      "cue": "which_one",
+      "story": "lighthouse-keeper-discovery",
+      "scene": "1A",
+      "prelude": [
+        {
+          "text": "Go into the parlour.",
+          "target": "parlour"
+        },
+        {
+          "text": "Take the item from the parlour.",
+          "reply": {
+            "clarify": [
+              "sea chest",
+              "Ada's lantern"
+            ]
+          }
+        }
+      ],
+      "answer_about": "sea chest",
+      "expect_lines": [
+        "The player was asked which one they meant and answered:"
+      ],
+      "samples": 3,
+      "commands": [
+        {
+          "id": "M7-which-one-lh-1A-command",
+          "text": "Take the sea chest."
+        }
+      ]
+    }
+  ]
+}
