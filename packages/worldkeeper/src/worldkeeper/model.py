@@ -972,6 +972,10 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         """Return an entity parent, or no parent."""
         return self._entity(entity_id).parent if self._is_a(entity_id, "area") else self._value("wk_parent", entity_id)
 
+    def holding_destination(self, entity_id, parent_id, *, under=False):
+        """Where entity_id may actually be placed when asked to go to parent_id."""
+        return parent_id
+
     def relation(self, entity_id):
         """Return an entity's relation to its parent."""
         return (
