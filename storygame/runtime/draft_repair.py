@@ -70,6 +70,7 @@ _REASONS = {
     "batch_cycle": "New things cannot be placed inside each other.",
     "bad_reference": "A parent ref must be the ref of another addition in this reply.",
     "bad_parent": "That cannot hold the new thing.",
+    "parent_unreachable": "That place cannot be reached from here.",
     "bad_description": "Give each new thing a short description.",
     "place_shut": "The place for the new thing stays shut.",
     "fixed_thing_moved": "A new thing marked fixed cannot be moved.",

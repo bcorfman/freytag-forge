@@ -105,6 +105,14 @@ def _apply_one(
         return _ApplyOneResult(refusal=_refusal(7, "actor_invalid", [f"changes.{index}"]))
     if change.op == "place" and world.is_a(to, "group"):
         return _ApplyOneResult(refusal=_refusal(7, "holder_invalid", [f"changes.{index}"]))
+    original_to = to
+    if (
+        change.op == "place"
+        and not world.is_a(thing, "character")
+        and not world.is_a(thing, "group")
+        and not world.carried_characters(thing)
+    ):
+        to = world.holding_destination(thing, to, under=bool(change.under))
     travel = (
         change.op == "place"
         and world.is_a(to, "area")
@@ -199,6 +207,8 @@ def _apply_one(
             "previous": previous,
             "previous_under": previous_relation == "under",
         }
+        if to != original_to:
+            mover_record["redirected_from"] = original_to
         companion_records = [
             {
                 "op": "place",
