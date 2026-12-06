@@ -974,7 +974,30 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
 
     def holding_destination(self, entity_id, parent_id, *, under=False):
         """Where entity_id may actually be placed when asked to go to parent_id."""
-        return parent_id
+        if (
+            under
+            or self._is_a(entity_id, "character")
+            or self._is_a(entity_id, "group")
+            or not self._is_a(parent_id, "thing")
+            or entity_id == parent_id
+            or entity_id in self.chain(parent_id)
+            or self.is_hidden(parent_id)
+            or any(self._is_a(parent_id, kind) for kind in ("area", "container", "supporter", "character"))
+        ):
+            return parent_id
+        holding_parents = tuple(fact.value for fact in self._facts("wk_parent", parent_id)) or (self.parent(parent_id),)
+        if any(
+            holding_parent is None
+            or self.is_shut_away(holding_parent)
+            or not (
+                self._is_a(holding_parent, "area")
+                or self._is_a(holding_parent, "supporter")
+                or (self._is_a(holding_parent, "container") and self.open_state(holding_parent) == "open")
+            )
+            for holding_parent in holding_parents
+        ):
+            return parent_id
+        return holding_parents[0]
 
     def relation(self, entity_id):
         """Return an entity's relation to its parent."""

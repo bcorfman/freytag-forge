@@ -29,7 +29,10 @@ def _run(state, draft, line="Put the photograph of an unknown person on the buil
     )
 
 
-def _move(thing, to, by="player", under=False):
+PLAYER = sw("$player.first")
+
+
+def _move(thing, to, by=PLAYER, under=False):
     return {"op": "place", "thing": thing, "to": to, "by": by, "under": under}
 
 
@@ -45,8 +48,9 @@ def test_new_redirect_is_recorded():
     """A redirected placement records the original destination."""
     state = _state()
     result = _run(state, {"changes": [_move("photograph of an unknown person", sw("$author_record.noun"))]})
-    place = next((change for change in result.records[0].changes if change["op"] == "place"), {})
-    assert place.get("redirected_from") == "author_record"
+    place = next((change for change in result.records[0].changes if change.op == "place"), None)
+    assert place is not None
+    assert place.redirected_from == "author_record"
 
 
 def test_new_placing_on_a_plain_thing_inside_an_open_container_lands_in_that_container():
