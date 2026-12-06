@@ -109,7 +109,7 @@ def _move_model(state: RuntimeState, target: str):
         return _reply(
             about=[target],
             relocates=[protagonist],
-            changes=[{"op": "move", "thing": protagonist, "to": target, "by": protagonist}],
+            changes=[{"op": "place", "thing": protagonist, "to": target, "by": protagonist}],
             prose=f"{protagonist} goes to {target}.",
         )
 

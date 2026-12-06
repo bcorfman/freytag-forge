@@ -9,7 +9,7 @@ from copy import deepcopy
 from storygame.runtime.draft_cues import cue_sent
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import bind_name
-from storygame.runtime.draft_reply import ALLOWED_STATUS_VALUES, ReplyRefused, read_changes
+from storygame.runtime.draft_reply import ALLOWED_DAMAGE_VALUES, ReplyRefused, read_changes
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.world_model import world_for
 
@@ -26,8 +26,8 @@ TRAVEL_LINES = (
     ("travel_shut", TRAVEL_SHUT),
     ("travel_thing", TRAVEL_THING),
 )
-STATUS_REPAIR_PROBLEM = (
-    "This field has a value that is not allowed. Use status only for destroyed or incapacitated. "
+DAMAGE_REPAIR_PROBLEM = (
+    "This field has a value that is not allowed. Use damage only for destroyed or incapacitated. "
     "Otherwise remove that change and keep the rest of your reply."
 )
 
@@ -112,9 +112,9 @@ def _invalid_status_change(previous_reply: str, field: str) -> bool:
         return False
     change = normalized[index]
     return (
-        change.get("op") == "status"
+        change.get("op") == "damage"
         and isinstance(change.get("value"), str)
-        and change["value"] not in ALLOWED_STATUS_VALUES
+        and change["value"] not in ALLOWED_DAMAGE_VALUES
     )
 
 
@@ -179,7 +179,7 @@ def travel_repair_lines(
                     lines.append(TRAVEL_SHUT.format(place=place))
                 if thing_line is not None:
                     lines.append(thing_line)
-            elif code == "name_not_available" and change.get("op") == "move" and field == f"changes.{index}.to":
+            elif code == "name_not_available" and change.get("op") == "place" and field == f"changes.{index}.to":
                 if thing_line is not None:
                     lines.append(thing_line)
     return lines
@@ -219,7 +219,7 @@ def repair_payload(
         for field in refusal.get("fields", ("",)) or ("",):
             problem = reason_for(refusal["step"], code)
             if code == "bad_value" and _invalid_status_change(previous_reply, field):
-                problem = STATUS_REPAIR_PROBLEM
+                problem = DAMAGE_REPAIR_PROBLEM
             row = {"field": field, "problem": problem}
             problems.append(row)
     payload["repair"] = {"previous_reply": previous_reply, "problems": problems}

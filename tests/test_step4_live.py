@@ -18,9 +18,19 @@ from storygame.runtime.step4_live import (
     score_gate_scene,
     spent,
 )
+from tests.story_words import sw_frozen_data
 
 ROOT = Path(__file__).parents[1]
 RUN_ROOT = ROOT / ".plans/new-game-plan/step4-run"
+
+
+def _frozen_payloads(tmp_path: Path) -> Path:
+    path = tmp_path / "payloads.jsonl"
+    rows = [
+        sw_frozen_data(json.loads(line)) for line in (RUN_ROOT / "dry/payloads.jsonl").read_text().splitlines() if line
+    ]
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    return path
 
 
 def test_approval_requires_a_whole_word(tmp_path: Path) -> None:
@@ -124,7 +134,7 @@ def test_one_failed_request_does_not_count_as_worker_drift(tmp_path: Path) -> No
     report = run_proof(
         "gate_s",
         cases_path=cases_path,
-        payloads_path=RUN_ROOT / "dry/payloads.jsonl",
+        payloads_path=_frozen_payloads(tmp_path),
         live_dir=live,
         transport_factory=factory,
         approval_path=approval,
@@ -167,7 +177,7 @@ def test_line_records_are_saved_as_plain_dicts(tmp_path: Path) -> None:
     run_proof(
         "gate_s",
         cases_path=cases_path,
-        payloads_path=RUN_ROOT / "dry/payloads.jsonl",
+        payloads_path=_frozen_payloads(tmp_path),
         live_dir=live,
         transport_factory=factory,
         approval_path=approval,

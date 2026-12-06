@@ -254,5 +254,5 @@ def test_reply_format_says_clarify_is_always_present_and_names_the_exact_change_
     with_state = _reply_format(has_state=True, **common)
     without_state = _reply_format(has_state=False, **common)
     assert with_state["clarify"].startswith("Always include this field. Use [] unless")
-    assert with_state["changes"]["op"] == "Each change has an op that is exactly one of: move, state, status."
-    assert without_state["changes"]["op"] == "Each change has an op that is exactly one of: move, status."
+    assert with_state["changes"]["op"] == "Each change has an op that is exactly one of: place, state, damage."
+    assert without_state["changes"]["op"] == "Each change has an op that is exactly one of: place, damage."

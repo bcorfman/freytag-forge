@@ -34,7 +34,7 @@ ECHOED_REQUEST_KEYS = {
 }
 
 REPLY_FIELDS = ("prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery", "detour")
-ALLOWED_STATUS_VALUES = frozenset(("destroyed", "incapacitated"))
+ALLOWED_DAMAGE_VALUES = frozenset(("destroyed", "incapacitated"))
 
 
 @dataclass(frozen=True)
@@ -242,7 +242,7 @@ def read_changes(value: Any) -> list[Any]:
     if isinstance(value, dict):
         changes = []
         for op, items in value.items():
-            if op not in {"move", "state", "status"} or not isinstance(items, list):
+            if op not in {"place", "state", "damage"} or not isinstance(items, list):
                 _refuse("bad_type", "changes")
             for item in items:
                 if not isinstance(item, dict):
@@ -356,12 +356,12 @@ def _change(value: Any, index: int) -> Change:
     field = f"changes.{index}"
     obj = _object(value, field)
     _required(obj, {"op", "thing", "by"}, field)
-    op = _enum(obj["op"], f"{field}.op", {"move", "state", "status"})
-    allowed = {"op", "thing", "by"} | ({"to", "under", "side"} if op == "move" else {"value"})
+    op = _enum(obj["op"], f"{field}.op", {"place", "state", "damage"})
+    allowed = {"op", "thing", "by"} | ({"to", "under", "side"} if op == "place" else {"value"})
     _keys(obj, allowed, field)
     thing = _string(obj["thing"], f"{field}.thing", nonempty=True, limit=80)
     by = _string(obj["by"], f"{field}.by", nonempty=True, limit=80)
-    if op == "move":
+    if op == "place":
         if "to" not in obj:
             _refuse("missing_field", f"{field}.to")
         return Change(
@@ -376,7 +376,7 @@ def _change(value: Any, index: int) -> Change:
     if "value" not in obj:
         _refuse("missing_field", f"{field}.value")
     value_text = _string(obj["value"], f"{field}.value", nonempty=True)
-    if op == "status" and value_text not in ALLOWED_STATUS_VALUES:
+    if op == "damage" and value_text not in ALLOWED_DAMAGE_VALUES:
         _refuse("bad_value", f"{field}.value")
     return Change(op, thing, by, None, None, value_text)
 

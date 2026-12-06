@@ -87,7 +87,7 @@ def _apply_one(
         return _ApplyOneResult(question=_ChangeQuestion(options, option_refusal, "thing"))
     thing = thing_binding.entity_id
     to = None
-    if change.op == "move":
+    if change.op == "place":
         to_binding, refusal = _bound(state, change.to or "", "to", index, refs, answered_entity_id)
         if refusal:
             return _ApplyOneResult(refusal=refusal)
@@ -103,10 +103,10 @@ def _apply_one(
     by = by_binding.entity_id
     if not (world.is_a(by, "character") or world.is_a(by, "group")):
         return _ApplyOneResult(refusal=_refusal(7, "actor_invalid", [f"changes.{index}"]))
-    if change.op == "move" and world.is_a(to, "group"):
+    if change.op == "place" and world.is_a(to, "group"):
         return _ApplyOneResult(refusal=_refusal(7, "holder_invalid", [f"changes.{index}"]))
     travel = (
-        change.op == "move"
+        change.op == "place"
         and world.is_a(to, "area")
         and world.area(thing) != to
         and (world.is_a(thing, "character") or world.is_a(thing, "group") or bool(world.carried_characters(thing)))
@@ -126,7 +126,7 @@ def _apply_one(
                 code = "way_shut" if to in shut else "place_unreachable"
                 return _ApplyOneResult(refusal=_refusal(7, code, [f"changes.{index}"]))
 
-    if change.op == "move" and not change.under:
+    if change.op == "place" and not change.under:
         positions = world.seat_positions(to)
         if not world.has_room(to, thing):
             return _ApplyOneResult(refusal=_refusal(7, "seat_taken", [f"changes.{index}"]))
@@ -143,7 +143,7 @@ def _apply_one(
                 return _ApplyOneResult(refusal=_refusal(7, "seat_taken", [f"changes.{index}"]))
 
     targets = (thing,) if travel else ((thing, to) if to is not None else (thing,))
-    if change.op == "move":
+    if change.op == "place":
         openings = (
             world.containers_to_open(by, thing)
             if travel
@@ -155,7 +155,7 @@ def _apply_one(
         return _ApplyOneResult(refusal=_refusal(7, "out_of_reach", [f"changes.{index}"]))
     added: list[dict] = []
     if openings:
-        if by != state.package.world.protagonist_id or change.op == "status":
+        if by != state.package.world.protagonist_id or change.op == "damage":
             return _ApplyOneResult(refusal=_refusal(7, "container_closed", [f"changes.{index}"]))
         for container in openings:
             if not world.can_reach(by, container).ok:
@@ -178,7 +178,7 @@ def _apply_one(
     if any(not world.can_reach(by, target).ok for target in targets):
         return _ApplyOneResult(refusal=_refusal(7, "out_of_reach", [f"changes.{index}"]))
 
-    if change.op == "move":
+    if change.op == "place":
         previous, previous_relation = world.parent(thing), world.relation(thing)
         companions = world.companions(thing) if world.is_a(thing, "character") else ()
         companion_placements = {
@@ -191,7 +191,7 @@ def _apply_one(
                 return _ApplyOneResult(fixed_thing=thing)
             return _ApplyOneResult(refusal=_refusal(7, "move_refused", [f"changes.{index}"]))
         mover_record = {
-            "op": "move",
+            "op": "place",
             "thing": thing,
             "by": by,
             "to": world.parent(thing),
@@ -201,7 +201,7 @@ def _apply_one(
         }
         companion_records = [
             {
-                "op": "move",
+                "op": "place",
                 "thing": companion,
                 "by": state.package.world.protagonist_id,
                 "to": world.parent(companion),
@@ -263,7 +263,7 @@ def _apply_one(
     if not result.ok:
         return _ApplyOneResult(refusal=_refusal(7, "change_refused", [f"changes.{index}"]))
     return _ApplyOneResult(
-        added + [{"op": "status", "thing": thing, "by": by, "value": change.value, "previous": previous}],
+        added + [{"op": "damage", "thing": thing, "by": by, "value": change.value, "previous": previous}],
     )
 
 

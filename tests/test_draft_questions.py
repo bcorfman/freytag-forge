@@ -59,7 +59,7 @@ def test_the_stored_choices_are_the_published_ones(tmp_path: Path) -> None:
                     "additions": [],
                     "changes": [
                         {"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},
-                        {"op": "move", "thing": "phone", "to": sw("$player.first"), "by": sw("$player.first")},
+                        {"op": "place", "thing": "phone", "to": sw("$player.first"), "by": sw("$player.first")},
                     ],
                     "commitments": [],
                     "discovery": None,

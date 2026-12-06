@@ -301,7 +301,7 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
                     "reply": reply(
                         prose=sw("$player.first walks into the new room."),
                         changes=[
-                            {"op": "move", "thing": sw("$player.first"), "to": "new room", "by": sw("$player.first")}
+                            {"op": "place", "thing": sw("$player.first"), "to": "new room", "by": sw("$player.first")}
                         ],
                     ),
                 }
@@ -322,7 +322,7 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
                         prose=sw("$player.first walks back."),
                         changes=[
                             {
-                                "op": "move",
+                                "op": "place",
                                 "thing": sw("$player.first"),
                                 "to": sw("$friend.first's house"),
                                 "by": sw("$player.first"),
@@ -351,7 +351,7 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
                     "reply": reply(
                         prose=sw("$player.first walks into the new room again."),
                         changes=[
-                            {"op": "move", "thing": sw("$player.first"), "to": "new room", "by": sw("$player.first")}
+                            {"op": "place", "thing": sw("$player.first"), "to": "new room", "by": sw("$player.first")}
                         ],
                     ),
                 }
@@ -447,7 +447,7 @@ def test_scenery_never_carries_a_target():
 
 def test_changes_can_name_a_new_thing_by_ref():
     state = state_for()
-    changes = [{"op": "move", "thing": "new1", "to": "workstation", "by": sw("$player.first")}]
+    changes = [{"op": "place", "thing": "new1", "to": "workstation", "by": sw("$player.first")}]
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply(additions=[addition()], changes=changes)}])
     result = run_draft_line(state, "Notice something.", fake)
     assert result.records[0].stop is None

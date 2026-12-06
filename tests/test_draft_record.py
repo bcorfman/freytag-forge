@@ -127,7 +127,7 @@ def test_unknown_keys_are_forbidden():
     "change",
     [
         {"op": "state", "thing": "t", "by": "b", "value": "closed", "engine_added": True},
-        {"op": "status", "thing": "t", "by": "b", "value": "destroyed", "engine_added": True},
+        {"op": "damage", "thing": "t", "by": "b", "value": "destroyed", "engine_added": True},
         {"op": "state", "thing": "t", "by": "b", "value": "open", "engine_added": "true"},
     ],
 )
@@ -136,7 +136,7 @@ def test_engine_added_is_strict_and_only_open_state(change):
 
 
 def test_engine_added_move_is_valid():
-    change = _Change(op="move", thing="t", by="b", to="p", engine_added=True)
+    change = _Change(op="place", thing="t", by="b", to="p", engine_added=True)
 
     assert change.engine_added is True
 

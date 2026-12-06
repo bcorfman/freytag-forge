@@ -17,7 +17,7 @@ def payload():
             "changes": {
                 "max": 1,
                 "op": "Each change has an op.",
-                "move": {"required": ["op", "thing"], "optional": ["under"], "thing": "The thing."},
+                "place": {"required": ["op", "thing"], "optional": ["under"], "thing": "The thing."},
             },
             "commitments": "No commitments.",
             "discovery": None,
