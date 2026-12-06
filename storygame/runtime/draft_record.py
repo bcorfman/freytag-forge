@@ -47,7 +47,7 @@ class _Change(_RecordModel):
 
     @model_validator(mode="after")
     def _check_engine_added(self) -> _Change:
-        if self.engine_added and not (self.op == "move" or (self.op == "state" and self.value == "open")):
+        if self.engine_added and not (self.op == "place" or (self.op == "state" and self.value == "open")):
             raise ValueError("engine_added is only valid for a move or an open state change")
         return self
 

@@ -111,7 +111,7 @@ def _warning_state_and_result():
                     attempt={"about": [], "relocates": []},
                     changes=[
                         {
-                            "op": "status",
+                            "op": "damage",
                             "thing": sw("$friend.first's $key_evidence.noun"),
                             "value": "destroyed",
                             "by": sw("$player.first"),

@@ -119,7 +119,7 @@ def _warning_run(tmp_path, monkeypatch):
                     attempt={"about": [], "relocates": []},
                     changes=[
                         {
-                            "op": "status",
+                            "op": "damage",
                             "thing": sw("$friend.first's $key_evidence.noun"),
                             "value": "destroyed",
                             "by": sw("$player.first"),

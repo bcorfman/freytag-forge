@@ -215,7 +215,7 @@ def _fixed_move_refusal(
     fixed_refs = {addition.ref for addition in additions if addition.fixed}
     fixed_ids = {ref: ref_ids[ref] for ref in fixed_refs}
     for index, change in enumerate(changes):
-        if change.op != "move":
+        if change.op != "place":
             continue
         target = change.thing if change.thing in fixed_refs else None
         if target is None:

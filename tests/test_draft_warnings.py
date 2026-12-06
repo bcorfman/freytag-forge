@@ -54,7 +54,7 @@ def _model() -> FakeModel:
                     "additions": [],
                     "changes": [
                         {
-                            "op": "status",
+                            "op": "damage",
                             "thing": sw("$friend.first"),
                             "value": "incapacitated",
                             "by": sw("$player.first"),
@@ -86,7 +86,7 @@ def _about_back_door_model() -> FakeModel:
                     "additions": [],
                     "changes": [
                         {
-                            "op": "status",
+                            "op": "damage",
                             "thing": sw("$friend.first"),
                             "value": "incapacitated",
                             "by": sw("$player.first"),

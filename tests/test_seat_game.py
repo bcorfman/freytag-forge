@@ -84,7 +84,7 @@ def test_seat_game_draft_refuses_a_taken_seat():
 
     result = apply_changes(
         state,
-        (Change("move", sw("$friend.first"), sw("$friend.first"), "park bench", False, None, "right"),),
+        (Change("place", sw("$friend.first"), sw("$friend.first"), "park bench", False, None, "right"),),
     )
 
     assert result.refusals == ({"step": 7, "code": "seat_taken", "fields": ["changes.0"]},)

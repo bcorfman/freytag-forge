@@ -33,13 +33,13 @@ def review_reasons(
     dependency_touched = False
     protected_touched = False
     for record in records:
-        if record.get("engine_added") and record.get("op") == "move":
+        if record.get("engine_added") and record.get("op") == "place":
             continue
         thing = record.get("thing")
         if thing in protected:
             protected_touched = True
         fallback = any(thing in validator._fallbacks(dependency) for dependency in required)
-        if thing in required or (fallback and (record.get("op") == "status" or thing in unavailable)):
+        if thing in required or (fallback and (record.get("op") == "damage" or thing in unavailable)):
             dependency_touched = True
     if dependency_touched:
         reasons.append("dependency_touched")
@@ -62,7 +62,7 @@ def protected_harm_refusals(
     protagonist = after.package.world.protagonist_id
     refusals = []
     for index, change in enumerate(changes):
-        if change.op not in {"status", "state"}:
+        if change.op not in {"damage", "state"}:
             continue
         binding = bind_name(after, change.thing, refs=refs)
         actor = bind_name(after, change.by, refs=refs)
@@ -90,7 +90,7 @@ def warning_needed(before, after, records: Sequence[Mapping[str, object]]) -> bo
     protected_by_player = any(
         record.get("thing") in protected & newly_unavailable
         and record.get("by") == protagonist
-        and record.get("op") in {"status", "state"}
+        and record.get("op") in {"damage", "state"}
         and not record.get("engine_added")
         for record in records
     )

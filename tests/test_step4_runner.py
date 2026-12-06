@@ -26,7 +26,7 @@ def wire_payload():
             "attempt": {"about": "names", "relocates": "moves"},
             "clarify": "empty",
             "additions": "none",
-            "changes": {"max": 1, "op": "move"},
+            "changes": {"max": 1, "op": "place"},
             "commitments": "none",
             "discovery": None,
         },

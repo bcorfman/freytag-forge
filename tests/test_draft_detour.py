@@ -127,7 +127,7 @@ def test_a_warned_offer_is_dropped():
                     detour=valid_detour(),
                     changes=[
                         {
-                            "op": "status",
+                            "op": "damage",
                             "thing": sw("$friend.first"),
                             "value": "incapacitated",
                             "by": sw("$player.first"),
@@ -160,7 +160,7 @@ def test_badly_formed_warned_offer_is_held_as_refused():
                     detour=[],
                     changes=[
                         {
-                            "op": "status",
+                            "op": "damage",
                             "thing": sw("$friend.first"),
                             "value": "incapacitated",
                             "by": sw("$player.first"),
@@ -190,7 +190,7 @@ def test_leaving_the_route_is_said_once():
                 "reply": reply(
                     changes=[
                         {
-                            "op": "status",
+                            "op": "damage",
                             "thing": sw("$friend.first"),
                             "value": "incapacitated",
                             "by": sw("$player.first"),

@@ -58,7 +58,7 @@ def test_harm_by_a_new_person_is_someone_else() -> None:
                 "person": {"part": "A stranger.", "motivation": "Wants to help."},
             }
         ],
-        "changes": [{"op": "status", "thing": sw("$friend.first"), "value": "incapacitated", "by": "new1"}],
+        "changes": [{"op": "damage", "thing": sw("$friend.first"), "value": "incapacitated", "by": "new1"}],
         "commitments": [],
         "discovery": None,
     }
@@ -117,8 +117,8 @@ def test_changes_that_touch_a_need_or_a_listed_one_are_reviewed() -> None:
         "clarify": [],
         "additions": [],
         "changes": [
-            {"op": "status", "thing": sw("$friend.first's phone"), "value": "destroyed", "by": sw("$player.first")},
-            {"op": "status", "thing": sw("$friend.first"), "value": "incapacitated", "by": sw("$player.first")},
+            {"op": "damage", "thing": sw("$friend.first's phone"), "value": "destroyed", "by": sw("$player.first")},
+            {"op": "damage", "thing": sw("$friend.first"), "value": "incapacitated", "by": sw("$player.first")},
         ],
         "commitments": [],
         "discovery": None,

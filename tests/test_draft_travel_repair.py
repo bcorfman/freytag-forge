@@ -51,7 +51,7 @@ def test_unreachable_place_lines():
 
     payload = repair_request(
         state,
-        {"op": "move", "thing": sw("$player.first"), "to": "far cellar", "by": sw("$player.first")},
+        {"op": "place", "thing": sw("$player.first"), "to": "far cellar", "by": sw("$player.first")},
     )
 
     assert payload["instructions"][-2] == sw("$player.first cannot get to far cellar from here now. Show the attempt.")
@@ -68,7 +68,7 @@ def test_travel_mover_preserves_case_in_label():
         {
             "changes": [
                 {
-                    "op": "move",
+                    "op": "place",
                     "thing": sw("the man watching $player.first"),
                     "to": "far cellar",
                 }
@@ -90,7 +90,7 @@ def test_shut_way_line():
 
     payload = repair_request(
         state,
-        {"op": "move", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")},
+        {"op": "place", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")},
     )
 
     assert payload["instructions"][-2] == "The way to outside the house is shut."
@@ -102,7 +102,7 @@ def test_unknown_destination_gets_only_a_lead():
 
     payload = repair_request(
         state,
-        {"op": "move", "thing": sw("$player.first"), "to": "the hidden cove", "by": sw("$player.first")},
+        {"op": "place", "thing": sw("$player.first"), "to": "the hidden cove", "by": sw("$player.first")},
     )
 
     added = payload["instructions"][len(payload["instructions"]) - 1 :]
@@ -122,7 +122,7 @@ def test_repair_payload_ignores_non_list_travel_changes():
             {"step": 1, "code": "bad_json", "fields": ["prose"]},
         ],
         state=state,
-        first_reply={"changes": {"move": [{"to": "far cellar"}]}},
+        first_reply={"changes": {"place": [{"to": "far cellar"}]}},
         offered_ids=(),
     )
 
@@ -148,7 +148,7 @@ def test_thing_skips_used_goal_things():
                     "piece": 1,
                     "reply": travel_reply(
                         {
-                            "op": "move",
+                            "op": "place",
                             "thing": sw("$player.first"),
                             "to": "outside the house",
                             "by": sw("$player.first"),
@@ -167,7 +167,7 @@ def test_thing_skips_used_goal_things():
         previous_reply="{}",
         refusals=[{"step": 7, "code": "way_shut", "fields": ["changes.0"]}],
         state=state,
-        first_reply={"changes": [{"op": "move", "thing": sw("$player.first"), "to": "outside the house"}]},
+        first_reply={"changes": [{"op": "place", "thing": sw("$player.first"), "to": "outside the house"}]},
         offered_ids=offered,
         earlier=(),
         record=record,

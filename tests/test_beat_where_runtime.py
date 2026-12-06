@@ -56,7 +56,7 @@ def test_where_beat_waits_and_fires_once() -> None:
     state = RuntimeState.bootstrap(_package())
     first = _draft(
         state,
-        changes=({"op": "move", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")},),
+        changes=({"op": "place", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")},),
     )
 
     assert first.records[0].stop is None
@@ -65,7 +65,7 @@ def test_where_beat_waits_and_fires_once() -> None:
     assert EFFECT not in state.facts.asserted
     assert state.last_turn_delivery.complication_text is None
 
-    _draft(state, changes=({"op": "move", "thing": sw("$player.first"), "to": "kitchen", "by": sw("$player.first")},))
+    _draft(state, changes=({"op": "place", "thing": sw("$player.first"), "to": "kitchen", "by": sw("$player.first")},))
     assert "where_pressure" in state.fired_event_ids
     assert EFFECT in state.facts.asserted
     assert state.last_turn_delivery.complication_text == "The kitchen pressure arrives."
@@ -79,7 +79,7 @@ def test_where_beat_is_judged_after_the_move() -> None:
     state = RuntimeState.bootstrap(_package())
     result = _draft(
         state,
-        changes=({"op": "move", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")},),
+        changes=({"op": "place", "thing": sw("$player.first"), "to": "outside the house", "by": sw("$player.first")},),
     )
 
     assert result.records[0].changes[0].thing == "player"
