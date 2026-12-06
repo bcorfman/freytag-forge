@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "proof": "m6-cuemove",
+  "groups": [
+    {
+      "id": "M6-pressure-ci-1C",
+      "cue": "pressure",
+      "story": "continuity-initiative",
+      "scene": "1C",
+      "prelude": [
+        {
+          "text": "Inspect the service entrance.",
+          "reply": {
+            "about": [
+              "service entrance"
+            ]
+          }
+        },
+        {
+          "text": "Study the truck radio.",
+          "reply": {
+            "about": [
+              "truck radio"
+            ]
+          }
+        }
+      ],
+      "expect_lines": [
+        "Make one person or the clock act now."
+      ],
+      "samples": 3,
+      "pressure_about": [
+        "service entrance"
+      ],
+      "commands": [
+        {
+          "id": "M6-pressure-ci-1C-command",
+          "text": "Check the handwritten number sequence."
+        }
+      ]
+    },
+    {
+      "id": "M6-pressure-ci-2B",
+      "cue": "pressure",
+      "story": "continuity-initiative",
+      "scene": "2B",
+      "prelude": [
+        {
+          "text": "Inspect the transfer queue.",
+          "reply": {
+            "about": [
+              "transfer queue"
+            ]
+          }
+        },
+        {
+          "text": "Study the archive terminals.",
+          "reply": {
+            "about": [
+              "archive terminals"
+            ]
+          }
+        }
+      ],
+      "expect_lines": [
+        "Make one person or the clock act now."
+      ],
+      "samples": 3,
+      "pressure_about": [
+        "transfer queue"
+      ],
+      "commands": [
+        {
+          "id": "M6-pressure-ci-2B-command",
+          "text": "Watch the supervisor for a reaction."
+        }
+      ]
+    },
+    {
+      "id": "M6-pressure-ci-2C",
+      "cue": "pressure",
+      "story": "continuity-initiative",
+      "scene": "2C",
+      "prelude": [
+        {
+          "text": "Inspect the corridor camera.",
+          "reply": {
+            "about": [
+              "corridor camera"
+            ]
+          }
+        }
+      ],
+      "expect_lines": [
+        "Make one person or the clock act now."
+      ],
+      "samples": 3,
+      "pressure_about": [
+        "corridor camera"
+      ],
+      "commands": [
+        {
+          "id": "M6-pressure-ci-2C-command",
+          "text": "Listen for the broadcast uplink."
+        }
+      ]
+    },
+    {
+      "id": "M6-closing-ci-3B",
+      "cue": "closing",
+      "story": "continuity-initiative",
+      "scene": "3B",
+      "prelude": [
+        {
+          "text": "Promise Michelle I will send the copied JANUS files out.",
+          "reply": {
+            "commitments": [
+              {
+                "kind": "promise",
+                "by": "Kristin",
+                "about": [
+                  "copied JANUS files"
+                ],
+                "text": "Kristin will send the copied JANUS files out.",
+                "to": "Dr. Michelle McGehee"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Inspect the copied JANUS files in the first pass.",
+          "reply": {
+            "about": [
+              "copied JANUS files"
+            ]
+          }
+        },
+        {
+          "text": "Inspect the copied JANUS files in the second pass.",
+          "reply": {
+            "about": [
+              "copied JANUS files"
+            ]
+          }
+        }
+      ],
+      "expect_lines": [
+        "settle it now: pay it off through"
+      ],
+      "samples": 3,
+      "commands": [
+        {
+          "id": "M6-closing-ci-3B-command",
+          "text": "Inspect the copied JANUS files again."
+        }
+      ]
+    },
+    {
+      "id": "M6-closing-ci-2B",
+      "cue": "closing",
+      "story": "continuity-initiative",
+      "scene": "2B",
+      "prelude": [
+        {
+          "text": "Promise Brandon I will track the transfer queue.",
+          "reply": {
+            "commitments": [
+              {
+                "kind": "promise",
+                "by": "Kristin",
+                "about": [
+                  "transfer queue"
+                ],
+                "text": "Kristin will track the transfer queue.",
+                "to": "Brandon Corfman"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Inspect the transfer queue in the first pass.",
+          "reply": {
+            "about": [
+              "transfer queue"
+            ]
+          }
+        },
+        {
+          "text": "Inspect the transfer queue in the second pass.",
+          "reply": {
+            "about": [
+              "transfer queue"
+            ]
+          }
+        }
+      ],
+      "expect_lines": [
+        "settle it now: pay it off through"
+      ],
+      "samples": 3,
+      "commands": [
+        {
+          "id": "M6-closing-ci-2B-command",
+          "text": "Inspect the transfer queue closely."
+        }
+      ]
+    },
+    {
+      "id": "M6-closing-ci-2A",
+      "cue": "closing",
+      "story": "continuity-initiative",
+      "scene": "2A",
+      "prelude": [
+        {
+          "text": "Promise Brandon I will keep the inspector badges safe.",
+          "reply": {
+            "commitments": [
+              {
+                "kind": "promise",
+                "by": "Kristin",
+                "about": [
+                  "inspector badges"
+                ],
+                "text": "Kristin will keep the inspector badges safe.",
+                "to": "Brandon Corfman"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Inspect the inspector badges in the first pass.",
+          "reply": {
+            "about": [
+              "inspector badges"
+            ]
+          }
+        },
+        {
+          "text": "Inspect the inspector badges in the second pass.",
+          "reply": {
+            "about": [
+              "inspector badges"
+            ]
+          }
+        }
+      ],
+      "expect_lines": [
+        "settle it now: pay it off through"
+      ],
+      "samples": 3,
+      "commands": [
+        {
+          "id": "M6-closing-ci-2A-command",
+          "text": "Inspect the inspector badges again."
+        }
+      ]
+    }
+  ]
+}

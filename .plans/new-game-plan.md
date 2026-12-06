@@ -24,7 +24,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 1. Freeze the contract; 1b. First code | done |
 | 2. Mechanical bridge | built |
 | 3. Persistent creativity | built 2026-12-01, all with fake replies ([record](new-game-plan/step3-order-and-specs.md#build-record)); the new instruction lines are untested on a model |
-| 4. Connect a real model and bounded review | in progress: the scene test is stopped at continuity 2A ([resume here](#resume-here)); 899 requests and $0.846 of the owner's ceiling of 1,400 / $1.60 ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
+| 4. Connect a real model and bounded review | in progress: the scene test passed 2026-12-06; the M series has run and failed ([resume here](#resume-here)); 1,302 requests and $1.236 of the owner's ceiling of 1,400 / $1.60 ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
 | 5. Evaluate once | not started. First: [open items before step 5](#before-step-5) |
 | Moving players over | not started; needs a separate approval. First: [open items before players move over](#before-players-move-over) |
 
@@ -75,11 +75,11 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-06, now: pull requests 938 and 939 are merged (the 2B record, the move redirect and the unreachable-parent guard); the scene test is stopped at 2B, first visit; waiting for the owner on resuming it.** Nothing has been sent to the model since the stop. Resume from 2B, first visit, under the restart approval (`step4-run/gate-s-door/restart-rename-approval.txt`) unless the owner wants a new one; the M-series reruns are approved for when their time comes. Option A for additions (a new thing on an item that cannot hold it) is not built; `bad_parent` still refuses it and a test pins that. ([record](new-game-plan/step4-prereg.md#move-redirect-and-guards-owner-yes-2026-12-06))
+**2026-12-06, now: the M-series ran on the new text and is scored: all five fail (M3 19 to 24 of 30, M4 11 of 18, M6 fails 3 of 5 parts, M7 9 to 15 of 18, M8 9 of 18).** 255 requests, $0.247; step 5 stays blocked and nothing is reworded without the owner's word. Only 98 requests and about $0.36 of the ceiling remain. The singular-name fix is built on branch `plural-name-binding` (free; below). The 18-line cue-move test ran (2026-12-06) and is not adopted: pressure fixes who acts but only 2 of 9 do something concrete, closing no better and one rejected line (details in step4-prereg.md). Waiting for the owner on rewording the cue lines, M7 which-one driver check, M5 labels; the earlier plan was the paid test of the cue move ([record](new-game-plan/step4-prereg.md#m-series-scored-2026-12-06)).
 
-**Then:** the rest of gate S; M3, M4, M6, M7 and M8 on the new text (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
+**Then:** decide on the M-series failures with the owner; (M4-07 is now "Push the back door closed."; Claude recommends keeping it as a command that should not earn); M5 with the owner's 30 labels; step 5; the full test suite once at the very end.
 
-**Spent:** Step 4 989 requests, $0.932 of 1,400 / $1.60.
+**Spent:** Step 4 1,331 requests, $1.262 of 1,400 / $1.60.
 
 **Done 2026-12-04:** version C is in the draft prompt; the back door starts open and forced and the deadbolt has no state ([record](new-game-plan/step4-prereg.md#the-back-door-starts-open-owner-2026-12-04)); the model now writes a failed try at moving a fixed thing, and closing the broken door is not a move ([record](new-game-plan/step4-prereg.md#fixed-things-the-model-writes-the-failure-owner-yes-2026-12-04)); story names and items are defined once and used as variables. After a story rename the remaining hand edits are two lines in `deployment/knowledge-timeline-script.json`, the schema digest in `test_package_view_scope`, and bench judge prompts and one-off scripts.
 
