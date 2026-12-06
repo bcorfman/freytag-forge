@@ -1,7 +1,7 @@
 set -e
 START=$(date +%s)
 [ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv
-export PYTHONPATH=$PWD TMPDIR=/tmp
+export PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp
 PY=.venv/bin/python
 OWNED=" packages/worldkeeper/src/worldkeeper/model.py storygame/runtime/draft_changes.py storygame/runtime/draft_additions.py storygame/runtime/draft_repair.py storygame/runtime/draft_records.py storygame/runtime/draft_record.py "
 for f in $(git status --porcelain | grep -v '\.venv' | sed 's/^...//'); do
