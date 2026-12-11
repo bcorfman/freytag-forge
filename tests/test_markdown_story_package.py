@@ -141,13 +141,14 @@ def test_scene_3c_places_broadcast_chamber_and_moves_archive_to_kristin() -> Non
     state.current_scene_id = "3C"
 
     refusals = apply_scene_placements(package, state.facts, "3C")
-    assert [(item.item_id, item.reason) for item in refusals] == [("phase_file", "that parent cannot hold things")]
+    assert refusals == ()
     world = world_for(package, state.facts)
     assert world.parent("player") == "broadcast_chamber"
     assert world.parent("friend") == "broadcast_chamber"
     assert world.parent("executive") == "executive_office"
     assert world.parent("theorist") == "broadcast_relay"
     assert world.parent("evidence_backup") == "executive"
+    assert world.parent("phase_file") == "copied_secret_system_files"
     assert set(world.companions("player")) == {"friend"}
 
     state.facts.assert_fact(Fact(predicate="evidence_backup_secured", subject="story", value="true"))
@@ -167,10 +168,11 @@ def test_scene_3c_places_captives_in_maintenance_network() -> None:
     state.current_scene_id = "3C"
 
     refusals = apply_scene_placements(package, state.facts, "3C")
-    assert [(item.item_id, item.reason) for item in refusals] == [("phase_file", "that parent cannot hold things")]
+    assert refusals == ()
     world = world_for(package, state.facts)
     assert world.parent("captives") == "maintenance_network"
     assert world.parent("senior_official") == "captives"
+    assert world.parent("phase_file") == "copied_secret_system_files"
 
 
 def test_scene_3c_places_pump_controls_and_declares_surface_location() -> None:
@@ -185,9 +187,10 @@ def test_scene_3c_places_pump_controls_and_declares_surface_location() -> None:
     state.current_scene_id = "3C"
 
     refusals = apply_scene_placements(package, state.facts, "3C")
-    assert [(item.item_id, item.reason) for item in refusals] == [("phase_file", "that parent cannot hold things")]
+    assert refusals == ()
     world = world_for(package, state.facts)
     assert world.parent("drainage_pump_controls") == "maintenance_network"
+    assert world.parent("phase_file") == "copied_secret_system_files"
     facility_escape = next(location for location in package.world.locations if location.id == "facility_escape")
     assert facility_escape.name == "Los Angeles surface"
     assert facility_escape.parent == "regional_facility"

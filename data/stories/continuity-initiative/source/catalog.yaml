@@ -585,6 +585,7 @@ items:
     - $secret_system evidence
     disclosure: public
     owner: player
+    kind: container
   archive_terminals:
     name: archive terminals
     aliases:

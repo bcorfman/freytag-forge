@@ -2285,7 +2285,7 @@ def test_turn_rules_omit_guarded_placement_after_fact_is_asserted() -> None:
     state = RuntimeState.bootstrap(package)
     state.current_scene_id = "3C"
     refusals = apply_scene_placements(package, state.facts, "3C")
-    assert [(item.item_id, item.reason) for item in refusals] == [("phase_file", "that parent cannot hold things")]
+    assert refusals == ()
     provider = CloudflareTurnProvider(worker_url="", token="", state=state)
 
     assert (
