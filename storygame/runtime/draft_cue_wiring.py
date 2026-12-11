@@ -6,6 +6,7 @@ from storygame.runtime.draft_cues import choose_cue, cue_lines
 from storygame.runtime.draft_detour import goal_off, pressure_sentence
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import known_ids
+from storygame.runtime.draft_nudge import nudge_delivery_for_turn
 from storygame.runtime.draft_pacing import stall_count
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_request import offered_opportunities
@@ -74,7 +75,7 @@ def build_draft_cue(state, earlier: tuple[PieceRecord, ...], projection):
         event.at_turn <= turn_in_scene for event in events
     )
     beat_next = any(event.at_turn == turn_in_scene + 1 for event in events)
-    nudge_now = bool(state.staged_handoff_fact_ids) or (
+    nudge_now = (bool(state.staged_handoff_fact_ids) and nudge_delivery_for_turn(state, state.facts) is not None) or (
         state.staged_cue_fact_id is not None and state.staged_cue_stage == 2
     )
     offered = offered_opportunities(projection)
