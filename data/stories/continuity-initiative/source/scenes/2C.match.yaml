@@ -79,7 +79,7 @@ claims:
     must_convey:
     - - tags
       - cart tags
-    - - week
+    - - already past
     - - sensor fault
   k_sl_2c_h_r1:
     aliases:

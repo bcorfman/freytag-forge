@@ -158,6 +158,7 @@ class NarrationSafetyValidator:
                 and (
                     any(self._contains(phrase.casefold(), form) for group in delivery.must_convey for phrase in group)
                     or self._contains(delivery.fallback_text.casefold(), form)
+                    or (delivery.nudge_text is not None and self._contains(delivery.nudge_text.casefold(), form))
                 )
                 for delivery in state.package.deliveries
             )
@@ -168,7 +169,12 @@ class NarrationSafetyValidator:
             if delivery.fact_id in candidate_state.staged_handoff_fact_ids
             and delivery.scene_id == candidate_state.current_scene_id
         )
-        handoff_text = " ".join(delivery.fallback_text for delivery in staged_handoff_deliveries).casefold()
+        handoff_text = " ".join(
+            text
+            for delivery in staged_handoff_deliveries
+            for text in (delivery.fallback_text, delivery.nudge_text)
+            if text is not None
+        ).casefold()
         projected_beat_text = self._projected_beat_text(state)
         scene_frame = next(
             frame

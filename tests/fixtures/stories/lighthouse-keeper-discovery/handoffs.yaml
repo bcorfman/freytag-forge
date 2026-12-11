@@ -5,3 +5,4 @@ deliveries:
   source_entity_id: ada
   must_convey: [[brass key], [Ada finds]]
   fallback_text: Ada finds the brass key and keeps it safe.
+  nudge_text: Tom's bench looks like it deserves a closer search.

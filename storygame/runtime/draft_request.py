@@ -50,6 +50,8 @@ CONDITIONAL_LINES = (
     ("travel", "Report that someone goes to another place only when PLACES lists it."),
     ("hold", "When a person ends up holding a thing, report a place change of the thing to that person."),
     ("seat", "When a person ends up on a seat or in a vehicle, report a place change to it."),
+    ("placed", "Keep each object where the scene puts it."),
+    ("owned", "Say who owns a thing the first time you name it."),
     ("companions", "The people WITH {protagonist} go where {protagonist} goes."),
     ("companions", "To leave one of them behind, report a place change for that person to where they stay."),
     ("discovery", "Request a listed discovery only when the command fulfills its stated condition."),
@@ -69,6 +71,8 @@ TRIGGERS = (
     "companions",
     "opening",
     "seat",
+    "placed",
+    "owned",
     "hold",
     "discovery",
     "repair",
@@ -130,11 +134,12 @@ def _outline_words(text: str) -> list[str]:
     return re.sub(r"[^A-Za-z0-9\s]", "", text.casefold()).split()
 
 
-def _scene(state: RuntimeState, *, pool=None, narrowed=False, excluded_ids=frozenset()) -> dict:
+def _scene(state: RuntimeState, *, pool=None, narrowed=False, excluded_ids=frozenset()) -> tuple[dict, frozenset[str]]:
     world = world_for(state.package, state.facts)
     protagonist_id = state.package.world.protagonist_id
     area_id = world.area(protagonist_id)
     rows = {"things": [], "people": []}
+    thing_ids = set()
     for entry in world.scene_view(protagonist_id):
         if entry.entity_id in excluded_ids:
             continue
@@ -151,6 +156,15 @@ def _scene(state: RuntimeState, *, pool=None, narrowed=False, excluded_ids=froze
             row["place"] = _name(state, world, entry.parent_id)
         if entry.relation == "under" and held_by is None:
             row["under"] = True
+        if is_thing:
+            placed = world.place_text(entry.entity_id)
+            if (
+                held_by is None
+                and isinstance(placed, str)
+                and placed
+                and not row["name"].casefold().endswith(placed.casefold())
+            ):
+                row["placed"] = placed
         if entry.axes:
             row["conditions"] = [
                 {"now": now, **({"can_be": list(poles)} if not narrowed or entry.entity_id in pool else {})}
@@ -193,6 +207,7 @@ def _scene(state: RuntimeState, *, pool=None, narrowed=False, excluded_ids=froze
             rows["people"].append(row)
         else:
             rows["things"].append(row)
+            thing_ids.add(entry.entity_id)
     custody = [
         {"thing": _name(state, world, thing_id), "holder": _name(state, world, holder_id)}
         for thing_id, holder_id in world.custody(known_ids(state))
@@ -205,7 +220,7 @@ def _scene(state: RuntimeState, *, pool=None, narrowed=False, excluded_ids=froze
         "people": rows["people"],
         "custody": custody,
     }
-    return result
+    return result, frozenset(thing_ids)
 
 
 def _description(state: RuntimeState, world, area_id: str) -> str | None:
@@ -247,12 +262,20 @@ def _places(state: RuntimeState) -> tuple[dict, frozenset[str]]:
     }, frozenset(row_ids)
 
 
-def additions_format(*, people: bool, opportunities: bool, places: bool = False) -> dict:
+def additions_format(*, people: bool, opportunities: bool, places: bool = False, locks: bool = False) -> dict:
     handles = "a listed discovery, " if opportunities else ""
     value = {
         "max": 4,
         "required": ["ref", "name", "kind", "parent", "description"],
-        "optional": ["under", "fixed", "role", "points_to", "made_from", *(["connects_to"] if places else [])],
+        "optional": [
+            "under",
+            "fixed",
+            "role",
+            "points_to",
+            "made_from",
+            *(["connects_to"] if places else []),
+            *(["opens"] if locks else []),
+        ],
         "ref": "new1, new2 and so on.",
         "name": "A name nothing here has yet.",
         "kind": ["thing", "container", "supporter", *(["character", "group"] if people else [])],
@@ -278,6 +301,8 @@ def additions_format(*, people: bool, opportunities: bool, places: bool = False)
     if places:
         value["kind"].append("area")
         value["connects_to"] = "For a place only: the listed places it opens onto."
+    if locks:
+        value["opens"] = "For a key or similar thing: the name of the locked thing here that it opens."
     return value
 
 
@@ -290,6 +315,7 @@ def _reply_format(
     has_places_room: bool,
     offer_detour: bool,
     protagonist: str,
+    has_lock: bool = False,
 ) -> dict:
     value = {
         "fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"]
@@ -303,7 +329,12 @@ def _reply_format(
             "Always include this field. Use [] unless the command could mean more than one thing. "
             "Then list two or more of their names."
         ),
-        "additions": additions_format(people=has_people_room, opportunities=has_opportunities, places=has_places_room),
+        "additions": additions_format(
+            people=has_people_room,
+            opportunities=has_opportunities,
+            places=has_places_room,
+            locks=has_lock,
+        ),
         "changes": {
             "max": 6,
             "op": "Each change has an op that is exactly one of: "
@@ -462,13 +493,21 @@ def _build_draft_payload(
     flags["discovery"] = bool(handles)
     remembered, _remembered_id = remembered_detail(state, earlier)
     flags["remembered"] = remembered is not None
-    scene = _scene(state, pool=pool, narrowed=narrowed, excluded_ids=excluded_ids)
+    scene, scene_thing_ids = _scene(state, pool=pool, narrowed=narrowed, excluded_ids=excluded_ids)
+    flags["placed"] = any("placed" in row for row in scene["things"])
+    flags["owned"] = any(
+        (owner_id := world.owner(entity_id)) is not None
+        and world.is_a(owner_id, "character")
+        and owner_id != protagonist_id
+        for entity_id in scene_thing_ids
+    )
     has_state = any(
         "can_be" in condition
         for rows in (scene["things"], scene["people"])
         for row in rows
         for condition in row.get("conditions", ())
     )
+    has_lock = any(world.is_lockable(entity_id) for entity_id in pool)
     side = any(world.seat_positions(entity_id) and world.has_free_place(entity_id) for entity_id in pool)
     offer_detour = should_offer(state, earlier, last_piece=allow_detour)
     flags["detour_offer"] = offer_detour
@@ -476,6 +515,7 @@ def _build_draft_payload(
         "instructions": instruction_lines(protagonist_name(state.package), flags, answered or ""),
         "reply_format": _reply_format(
             has_state=has_state,
+            has_lock=has_lock,
             side=side,
             has_opportunities=bool(handles),
             has_people_room=not flags["people_full"],

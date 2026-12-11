@@ -74,9 +74,11 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
         assert "phone" not in scene_prompt.casefold()
         phone_lines = {line.strip() for line in user_prompt.splitlines() if "phone" in line.casefold()}
         assert phone_lines <= {
-            sw("- Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop."),
             sw(
-                "- $friend.first's phone stores only $friend.first's things. $player.first's laptop stores only $player.first's things."  # noqa: E501
+                "- Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop, $player.first's watch."  # noqa: E501
+            ),
+            sw(
+                "- $friend.first's phone stores only $friend.first's things. $player.first's laptop stores only $player.first's things. $player.first's watch stores only $player.first's things."  # noqa: E501
             ),
             sw("- $friend.first's phone is on the kitchen floor."),
         }

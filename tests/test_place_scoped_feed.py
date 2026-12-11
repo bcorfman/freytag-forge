@@ -192,6 +192,10 @@ def test_in_scene_prompts_are_byte_identical_to_baselines(
         .replace(REMOVED_1A_AMBIENT, "")
         .replace(OLD_DRAWER_STATE, DRAWER_STATE)
         .replace("- back door. Place: Josephine's kitchen.", BACK_DOOR_STATE, 1)
+        .replace(
+            "- center console. Place: Claire's truck.",
+            "- Claire's watch. Held by: Claire.\n- center console. Place: Claire's truck.",
+        )
     )
     expected_user = _updated_baseline_order(expected_user)
     assert prompt["user"] == expected_user

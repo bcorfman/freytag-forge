@@ -79,6 +79,6 @@ def test_expected_reveal_ids_are_current_and_scene_specific(monkeypatch, tmp_pat
     }
     assert expected["3C"] == ["k_sl_3c_a_r1", "k_sl_3c_b_r2", "k_sl_3c_c_r1"]
     assert all(not item_id.startswith(("k_sl_2a_a_", "k_sl_2a_e_")) for ids in expected.values() for item_id in ids)
-    assert expected["1C"] == ["k_sl_1c_a_r1", "k_sl_1c_b_r1", "k_sl_1c_c_copy_numbers"]
+    assert expected["1C"] == ["k_sl_1c_a_r1", "k_sl_1c_b_r1"]
     assert "k_sl_1a_d_r1" not in expected["1A"]
     assert "k_sl_1b_a_r1" not in expected["1B"]

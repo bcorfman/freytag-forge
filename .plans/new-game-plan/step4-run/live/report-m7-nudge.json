@@ -1,0 +1,14 @@
+{
+  "calls_per_line": 2.5,
+  "estimated_usd": 0.010207518,
+  "lines": 6,
+  "proof": "m7-nudge",
+  "requests": 15,
+  "setup_failures": [],
+  "stopped": null,
+  "time_rule_met": true,
+  "transport_mean_s": 5.3851393870136235,
+  "transport_p90_s": 7.460250964039005,
+  "wall_mean_s": 5.461990985495504,
+  "wall_p90_s": 7.489384651998989
+}

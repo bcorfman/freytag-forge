@@ -73,7 +73,7 @@ PREFIX_TO_2A = [
     None,
     "k_sl_1c_a_r1",
     "k_sl_1c_b_r1",
-    "k_sl_1c_c_copy_numbers",
+    "k_sl_1c_c_reach_her",
     "k_sl_2a_b_r1",
 ]
 

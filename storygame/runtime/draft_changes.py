@@ -150,6 +150,20 @@ def _apply_one(
             if change.side not in positions or (occupant is not None and occupant != thing):
                 return _ApplyOneResult(refusal=_refusal(7, "seat_taken", [f"changes.{index}"]))
 
+    lock_key_id = None
+    if change.op == "state":
+        lock_match = world.axis_for_value(thing, change.value or "")
+        if lock_match is not None:
+            lock_axis, lock_value = lock_match
+            lock_axis_change = world.is_lockable(thing) and any(
+                definition["name"] == lock_axis and set(definition["poles"]) == {"locked", "unlocked"}
+                for definition in world.axis_definitions(thing)
+            )
+            if lock_axis_change and world.axis_values(thing).get(lock_axis) != lock_value:
+                lock_key_id = world.key_held_for(thing, by)
+                if lock_key_id is None:
+                    return _ApplyOneResult(refusal=_refusal(7, "lock_needs_key", [f"changes.{index}"]))
+
     targets = (thing,) if travel else ((thing, to) if to is not None else (thing,))
     if change.op == "place":
         openings = (
@@ -249,9 +263,21 @@ def _apply_one(
         match = world.axis_for_value(thing, change.value or "")
         if match is None:
             return _ApplyOneResult(refusal=_refusal(7, "undeclared_state", [f"changes.{index}"]))
-        axis = match[0] if match else None
+        axis = match[0]
         previous = world.axis_values(thing).get(axis) if axis else None
-        result = world.set_axis(thing, change.value or "")
+        is_lock_axis = world.is_lockable(thing) and any(
+            definition["name"] == axis and set(definition["poles"]) == {"locked", "unlocked"}
+            for definition in world.axis_definitions(thing)
+        )
+        if is_lock_axis and previous != match[1]:
+            assert lock_key_id is not None
+            result = (
+                world.unlock(lock_key_id, thing, by=by)
+                if match[1] == "unlocked"
+                else world.lock(lock_key_id, thing, by=by)
+            )
+        else:
+            result = world.set_axis(thing, change.value or "")
         if not result.ok:
             return _ApplyOneResult(refusal=_refusal(7, "change_refused", [f"changes.{index}"]))
         values = world.axis_values(thing)

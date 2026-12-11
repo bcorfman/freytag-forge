@@ -18,9 +18,8 @@ from typing import Any
 
 from storygame.story_package.loader import load_story_package
 
-STATES = ("none", "processing", "development", "marked", "all")
+STATES = ("none", "development", "marked", "all")
 FACT_STATES = {
-    "evidence_gap_processing_numbers": "processing",
     "evidence_gap_development_record": "development",
     "evidence_gap_marked_site_list": "marked",
 }
@@ -86,7 +85,7 @@ def expected_states(run_dir: Path, override: str | None) -> list[str]:
     state = override or next((value for value in STATES if run_dir.name.endswith(f"-{value}")), None)
     if state is None:
         raise ValueError(f"cannot infer expected state from {run_dir.name!r}")
-    return ["processing", "marked"] if state == "all" else ([] if state == "none" else [state])
+    return ["development", "marked"] if state == "all" else ([] if state == "none" else [state])
 
 
 def turn_text(turn: dict[str, Any]) -> str:
@@ -100,7 +99,7 @@ def quote(text: str) -> str:
 def score_replicate(replicate: dict[str, Any], state: str, gap_lines: dict[str, GapLine]) -> Score:
     turns = [turn for turn in replicate.get("turns", []) if isinstance(turn, dict)]
     texts = [turn_text(turn) for turn in turns]
-    expected_states = ["processing", "marked"] if state == "all" else [] if state == "none" else [state]
+    expected_states = ["development", "marked"] if state == "all" else [] if state == "none" else [state]
     expected = [gap_lines[value] for value in expected_states]
     expected_keys = {line.key for line in expected}
     absent_lines = [line for line in gap_lines.values() if line.key not in expected_keys]

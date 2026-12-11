@@ -81,12 +81,12 @@ def test_2a_completes_without_either_carried_advantage() -> None:
 
 
 def test_2a_entry_includes_both_variants_in_declaration_order() -> None:
-    state = _state_2a("processing_numbers_copied", "service_level_access_known")
+    state = _state_2a("possible_friend_reached", "service_level_access_known")
     metadata = next(scene.metadata for scene in PACKAGE.scenes if scene.metadata.scene_id == "2A")
     texts = scene_entry_texts(metadata, {fact.predicate for fact in state.facts.asserted})
     assert texts[1:] == (
         sw(
-            "$player.first still has the copied prisoner numbers. The codes on the supervisor's work orders look like the same system."  # noqa: E501
+            "$player's wrist is bare where her watch used to be. Somewhere past this gate is the hooded woman who has it."  # noqa: E501
         ),
         sw(
             "$theorist.first knows the service approach. If they get past this man, he can take them around the second checkpoint."  # noqa: E501

@@ -14,6 +14,7 @@ from storygame.runtime.draft_checks import review_reasons, warning_needed
 from storygame.runtime.draft_commitments import apply_commitments
 from storygame.runtime.draft_detour import apply_offer, end_checks
 from storygame.runtime.draft_names import bind_name
+from storygame.runtime.draft_nudge import apply_nudges, nudge_deliveries
 from storygame.runtime.draft_pending import prepare_draft_warning
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
@@ -522,7 +523,17 @@ def _commit(context):
     staged_cue_fact_id, staged_cue_stage = starting.staged_cue_fact_id, starting.staged_cue_stage
     canonical_event_id = None
     if starting.staged_handoff_fact_ids:
-        proposal, canonical_event_id = engine._prepare_handoff(proposal)
+        candidate_facts = starting.facts.clone()
+        for operation in proposal.operations:
+            starting._apply_operation(candidate_facts, operation)
+        for event in proposal.events:
+            for operation in event.operations:
+                starting._apply_operation(candidate_facts, operation)
+        deliveries = nudge_deliveries(starting, candidate_facts, proposal.narration)
+        if deliveries is not None:
+            proposal = apply_nudges(proposal, starting, deliveries)
+        else:
+            proposal, canonical_event_id = engine._prepare_handoff(proposal)
     opening_segments = tuple(
         NarrationSegment(
             kind="narration",

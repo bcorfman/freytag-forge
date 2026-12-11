@@ -24,6 +24,7 @@ items:
 - emergency_surface_gates
 - emergency_speakers
 - watertight_barrier
+- phase_file
 setting: []
 prop_pool: []
 entry: "The broadcast chamber lights are steady. $theorist's relay is open. $friend's evidence package is ready to send. Water is entering the outer access level.\n\n"
@@ -87,8 +88,8 @@ outline:
   - $antagonist.first’s control
   - rogue officials
   - rescue efforts
-  - partially recovered $secret_system file
-  prose: "The story ends at dawn, as soon as the evacuation is complete. The ending says plainly what is known. $friend is alive, the captives are out, and $theorist's fate is uncertain; he was last seen holding the relay. It changes with what $player did: whether she held the barrier or gave up the lower levels, whether $executive was captured, whether the archive copies went out, and whether $theorist's name was kept or erased from the $author_record.noun. $antagonist.first is still out there, and the ending says so before it teases anything else.\n\nThe national detention network begins to fracture:\n\n* Some facilities surrender.\n* Others release their prisoners.\n* Several remain under $antagonist.first’s control.\n* Government agencies deny involvement and blame rogue officials.\n* Communities begin organizing independent rescue efforts.\n* Families learn that many of the missing may still be alive.\n\nReports from other detention sites reach the broadcast chamber as families of the missing call for news.\n\n$player’s personal goal is fulfilled when she and $friend are reunited, but neither can return to their former life.\n\n$friend begins publishing the complete $federal_program archive. $player joins teams locating and opening the remaining facilities. $antagonist.first's last remote channel still carries a signal.\n\nOne recovered document in the archive remains unopened.\n\nIf $player opens it, the final revelation comes from a partially recovered $secret_system file. This is an optional epilogue. It never decides whether the rescue counts as finished. The disappearance operation was labeled **Phase One**.\n\nPhase Two was designed not to remove people, but to provoke conflict among those who remained.\n\nThe story closes with $antagonist.first observing the growing unrest from an unknown location. Although his conspiracy has been exposed, he believes the country is still moving toward the collapse he intended—and that frightened people may yet ask him to restore order.\n\n# Freytag Structure Summary\n\n## Exposition\n\n$player and $friend’s relationship, the post-disappearance crisis, $friend’s investigation, and the unstable condition of Los Angeles are established.\n\n## Inciting Incident\n\n$player discovers evidence that $friend was abducted and that her disappearance is connected to the $federal_program.\n\n## Rising Action\n\n$player meets $theorist, discovers the secret facility, learns the missing are alive, infiltrates the installation, uncovers $secret_system, and discovers both $theorist’s guilt and $friend’s resistance network.\n\n## Crisis\n\n$player must seemingly choose between transmitting evidence and rescuing the captives. $friend reveals a dangerous plan capable of accomplishing both.\n\n## Climax\n\n$player, $friend, and $theorist seize the emergency broadcast system while the prisoners revolt. $player defeats the facility’s predictive security system, $theorist holds open the communications relay, and $friend begins the national exposure of the conspiracy; the transmission’s public contest and consequences continue into Scene 3C.\n\n## Falling Action\n\nThe captives escape, $executive is captured, the flooded Los Angeles facility is exposed, and detention centers across the country begin responding to the broadcast.\n\n## Resolution\n\n$player and $friend reunite and commit themselves to freeing the remaining captives. $antagonist.first escapes, while the discovery of “Phase Two” creates a larger unresolved threat."
+  - $secret_system program file from the archive copies
+  prose: "The story ends at dawn, as soon as the evacuation is complete. The ending says plainly what is known. $friend is alive, the captives are out, and $theorist's fate is uncertain; he was last seen holding the relay. It changes with what $player did: whether she held the barrier or gave up the lower levels, whether $executive was captured, whether the archive copies went out, and whether $theorist's name was kept or erased from the $author_record.noun. $antagonist.first is still out there, and the ending says so before it teases anything else.\n\nThe national detention network begins to fracture:\n\n* Some facilities surrender.\n* Others release their prisoners.\n* Several remain under $antagonist.first’s control.\n* Government agencies deny involvement and blame rogue officials.\n* Communities begin organizing independent rescue efforts.\n* Families learn that many of the missing may still be alive.\n\nReports from other detention sites reach the broadcast chamber as families of the missing call for news.\n\n$player’s personal goal is fulfilled when she and $friend are reunited, but neither can return to their former life.\n\n$friend begins publishing the complete $federal_program archive. $player joins teams locating and opening the remaining facilities. $antagonist.first's last remote channel still carries a signal.\n\nOne $secret_system file in the archive copies remains unopened.\n\nIf $player opens it, the final revelation comes from a $secret_system program file from the archive copies. This is an optional epilogue. It never decides whether the rescue counts as finished. The disappearance operation was labeled **Phase One**.\n\nPhase Two was designed not to remove people, but to provoke conflict among those who remained.\n\nThe story closes with $antagonist.first observing the growing unrest from an unknown location. Although his conspiracy has been exposed, he believes the country is still moving toward the collapse he intended—and that frightened people may yet ask him to restore order.\n\n# Freytag Structure Summary\n\n## Exposition\n\n$player and $friend’s relationship, the post-disappearance crisis, $friend’s investigation, and the unstable condition of Los Angeles are established.\n\n## Inciting Incident\n\n$player discovers evidence that $friend was abducted and that her disappearance is connected to the $federal_program.\n\n## Rising Action\n\n$player meets $theorist, discovers the secret facility, learns the missing are alive, infiltrates the installation, uncovers $secret_system, and discovers both $theorist’s guilt and $friend’s resistance network.\n\n## Crisis\n\n$player must seemingly choose between transmitting evidence and rescuing the captives. $friend reveals a dangerous plan capable of accomplishing both.\n\n## Climax\n\n$player, $friend, and $theorist seize the emergency broadcast system while the prisoners revolt. $player defeats the facility’s predictive security system, $theorist holds open the communications relay, and $friend begins the national exposure of the conspiracy; the transmission’s public contest and consequences continue into Scene 3C.\n\n## Falling Action\n\nThe captives escape, $executive is captured, the flooded Los Angeles facility is exposed, and detention centers across the country begin responding to the broadcast.\n\n## Resolution\n\n$player and $friend reunite and commit themselves to freeing the remaining captives. $antagonist.first escapes, while the discovery of “Phase Two” creates a larger unresolved threat."
 facts:
   truth_no_longer_containable:
     purpose: Enough independently verifiable evidence is public that $antagonist.first cannot contain the conspiracy by controlling one channel.
@@ -96,6 +97,7 @@ facts:
       source_kind: broadcast
       fallback_text: The national broadcast stays live while $antagonist.first speaks over $friend.
       cue_text: The national broadcast is live. $antagonist.first speaks over $friend while her evidence package waits to be sent.
+      nudge_text: $antagonist.first is still calling $friend a terrorist on the live broadcast, and nobody has challenged him. $player feels her anger at a breaking point.
   evidence_backup_secured:
     purpose: The portable archive has been recovered from $executive’s sole control.
     on_assert:
@@ -112,6 +114,7 @@ facts:
       source_entity: player
       fallback_text: Water rises around the drainage pump controls.
       cue_text: Water rises around the drainage pump controls.
+      nudge_text: Water is rising around the drainage pump controls, and the pumps still have no power.
   evacuation_complete:
     purpose: The last captive has passed through the surface gates.
   barrier_held:
@@ -139,6 +142,7 @@ facts:
       source_entity: player
       fallback_text: Reports from other detention sites reach the broadcast chamber. Detention sites surrender or release prisoners as the national network breaks apart.
       cue_text: Reports from other detention sites reach the broadcast chamber.
+      nudge_text: Reports from other detention sites keep reaching the broadcast chamber, and the queue is growing.
   community_rescue_efforts_begun:
     purpose: Communities/families have begun independent rescue efforts.
     delivery:
@@ -146,15 +150,17 @@ facts:
       source_entity: player
       fallback_text: Families of the missing call the broadcast chamber for word. Families and communities organize independent rescue efforts. Many of the missing are still alive.
       cue_text: Families of the missing call the broadcast chamber for word. $player can answer the families with news of the captives.
+      nudge_text: Families of the missing are calling the broadcast chamber for word, and $player has news of the captives.
   phase_one_label_known:
     purpose: The disappearance operation is known to have been labeled Phase One.
   phase_two_conflict_plan_known:
-    purpose: The recovered $secret_system material states Phase Two was designed to provoke conflict among those who remained.
+    purpose: The $secret_system file in the archive copies states Phase Two was designed to provoke conflict among those who remained.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: A recovered document remains closed while $antagonist.first's signal runs through his last remote channel.
-      cue_text: A recovered document remains closed. $antagonist.first's signal still runs through his last remote channel.
+      fallback_text: One $secret_system file in the archive copies remains unopened.
+      cue_text: One $secret_system file in the archive copies has not been opened yet.
+      nudge_text: One $secret_system file in the archive copies is still unopened.
   antagonist_at_large:
     purpose: $antagonist.first remains at large after the Los Angeles exposure.
   facility_collapse_escalating:
@@ -166,6 +172,7 @@ facts:
       source_entity: player
       fallback_text: $executive leaves the executive office with the Portable $evidence_backup.noun.
       cue_text: $executive is leaving the executive office with the Portable $evidence_backup.noun in her hands.
+      nudge_text: $executive is heading for the door with the $evidence_backup.noun in her hands, and the prisoner locations are on it!
   friend_publishing_archive:
     purpose: $friend has begun distributing/publishing the $federal_program archive after the exposure.
   player_joined_rescue_efforts:
@@ -196,16 +203,15 @@ placements:
     parent: broadcast_relay
   captives:
     parent: maintenance_network
+  phase_file:
+    parent: copied_secret_system_files
+    text: among the archive copies
 beats:
 - id: collapse_3c
   at_turn: 4
   sets:
     facility_collapse_escalating: true
   say:
-  - when:
-      evidence_gap_processing_numbers: true
-    text: Water seeps under the outer doors. $player could not copy the full set of prisoner numbers from the processing line.
-    verbatim: true
   - when:
       evidence_gap_development_record: true
     text: Water seeps under the outer doors. $player left without a copy of the development record bearing $theorist's name.
@@ -714,7 +720,7 @@ reveals:
   storylet_id: SL-3C-E
   title: Phase One
   guidance:
-    pressure_role: Offer the recovered $secret_system file as an optional clue after the archive copies spread.
+    pressure_role: Offer the $secret_system file from the archive copies as an optional clue after the archive copies spread.
     window:
       earliest_turn: 0
       target_turn: 8
@@ -725,10 +731,10 @@ reveals:
   from_outline:
   - 3C.4
   notes:
-    available_when: "- Copies of the portable archive have been distributed.\n- A partially recovered $secret_system file is available."
-    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- Partially recovered $secret_system file"
+    available_when: "- Copies of the portable archive have been distributed.\n- The $secret_system file from the archive copies is available."
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $secret_system program file"
     dramatic_purpose: '- Offer the final sequel-scale reversal without deciding whether the evacuation is complete.'
-    possible_realizations: "- $friend or $player notices the operation label “Phase One.”\n- The recovered material identifies Phase Two as an effort to provoke conflict among those who remained.\n- The revelation changes the meaning of the unrest already visible outside the facility."
+    possible_realizations: "- $friend or $player notices the operation label “Phase One.”\n- The $secret_system file identifies Phase Two as an effort to provoke conflict among those who remained.\n- The revelation changes the meaning of the unrest already visible outside the facility."
     effects: "- Sets `phase_one_label_known`.\n- Sets `phase_two_conflict_plan_known`.\n- Preserves `antagonist_at_large`."
     completion: '- The final unresolved threat is established.'
     abort: '- None in canonical resolution.'
@@ -744,7 +750,7 @@ reveals:
         phase_two_conflict_plan_known: true
       helps_exit: []
       claim_id: k_sl_3c_e_r1
-      says: A recovered $secret_system file names the disappearances Phase One and reveals that Phase Two was meant to provoke conflict among survivors.
+      says: The $secret_system file from the archive copies names the disappearances Phase One and reveals that Phase Two was meant to provoke conflict among survivors.
       entities: []
       reach: []
       relevance:
@@ -761,11 +767,11 @@ reveals:
         captives_reaching_surface: true
         national_network_fragmenting: true
         antagonist_at_large: true
-      text: A recovered $secret_system file calls the disappearances Phase One. It names a second plan to provoke conflict among survivors.
-      earn_when: opens the recovered $secret_system file
+      text: The $secret_system file from the archive copies calls the disappearances Phase One. It names a second plan to provoke conflict among survivors.
+      earn_when: opens the $secret_system file in the archive copies
     r2:
       realization_id: SL-3C-E-R2
-      intent: Reveal the Phase One label and the Phase Two plan through the partially recovered $secret_system file. Show $antagonist.first watching the unrest from an unknown location, hoping frightened people will ask him to restore order.
+      intent: Reveal the Phase One label and the Phase Two plan through the $secret_system file from the archive copies. Show $antagonist.first watching the unrest from an unknown location, hoping frightened people will ask him to restore order.
       commits:
         phase_one_label_known: true
         phase_two_conflict_plan_known: true
@@ -788,7 +794,7 @@ reveals:
         captives_reaching_surface: true
         national_network_fragmenting: true
         antagonist_at_large: true
-      text: A partially recovered $secret_system file labels the disappearances Phase One. Phase Two was designed to provoke conflict among those who remained. From an unknown location, $antagonist.first watches the unrest, believing frightened people may yet ask him to restore order.
+      text: The $secret_system file from the archive copies labels the disappearances Phase One. Phase Two was designed to provoke conflict among those who remained. From an unknown location, $antagonist.first watches the unrest, believing frightened people may yet ask him to restore order.
       earn_when: traces $antagonist.first's unknown location
 bridge:
 - id: resolution_exposure_holds
@@ -948,7 +954,7 @@ bridge:
     phase_two_conflict_plan_known: true
   realized_by:
   - sl_3c_e
-  fallback_text: A recovered $secret_system file labels the operation Phase One and reveals that Phase Two was meant to provoke conflict among survivors.
+  fallback_text: The $secret_system file from the archive copies labels the operation Phase One and reveals that Phase Two was meant to provoke conflict among survivors.
 incidents:
 - id: i_3c_evacuation
   reveal: sl_3c_c
@@ -988,7 +994,7 @@ ending:
     text: $theorist's confession was the only proof.
   - when:
     - phase_two_conflict_plan_known
-    text: The recovered file labels the operation Phase One and shows Phase Two.
+    text: The file from the archive copies labels the operation Phase One and shows Phase Two.
   marker: The story ends here.
 order:
   deliveries:

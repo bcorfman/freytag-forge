@@ -48,7 +48,7 @@ UNCLOCKED_JOURNEY = [
     (None, "1C"),
     ("k_sl_1c_a_r1", "1C"),
     ("k_sl_1c_b_r1", "1C"),
-    ("k_sl_1c_c_copy_numbers", "2A"),
+    ("k_sl_1c_c_reach_her", "2A"),
     ("k_sl_2a_b_r1", "2A"),
     (None, "2A"),
     (None, "2A"),

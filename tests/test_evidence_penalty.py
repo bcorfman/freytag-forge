@@ -21,7 +21,6 @@ from tests.story_words import sw
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
 GAPS = (
-    "evidence_gap_processing_numbers",
     "evidence_gap_development_record",
     "evidence_gap_marked_site_list",
 )
@@ -152,8 +151,8 @@ def _resolution_reachability(gap_ids: tuple[str, ...]) -> tuple[object, ...]:
     return tuple(sorted(state.active_event_ids)), canonical, reveal_ids, reveal_reasons
 
 
-@pytest.mark.parametrize("gap_ids", product((False, True), repeat=3))
-def test_all_gap_combinations_preserve_3c_reachability(gap_ids: tuple[bool, bool, bool]) -> None:
+@pytest.mark.parametrize("gap_ids", product((False, True), repeat=2))
+def test_all_gap_combinations_preserve_3c_reachability(gap_ids: tuple[bool, bool]) -> None:
     selected = tuple(fact_id for fact_id, present in zip(GAPS, gap_ids, strict=True) if present)
 
     assert _resolution_reachability(selected) == _resolution_reachability(())
@@ -238,22 +237,16 @@ def _pacing_texts(gap_ids: tuple[str, ...]) -> tuple[str | None, str | None]:
     return collapse_text, state.last_turn_delivery.complication_text
 
 
-@pytest.mark.parametrize("gap_ids", product((False, True), repeat=3))
+@pytest.mark.parametrize("gap_ids", product((False, True), repeat=2))
 def test_3c_pacing_prioritizes_records_over_check_for_all_gap_combinations(
-    gap_ids: tuple[bool, bool, bool],
+    gap_ids: tuple[bool, bool],
 ) -> None:
     selected = tuple(fact_id for fact_id, present in zip(GAPS, gap_ids, strict=True) if present)
     collapse_text, routes_text = _pacing_texts(selected)
     collapse = next(event for event in PACKAGE.pacing.events if event.id == "collapse_3c")
     routes = next(event for event in PACKAGE.pacing.events if event.id == "routes_collapse_3c")
-    expected_collapse = (
-        collapse.realizations[0].text
-        if gap_ids[0]
-        else collapse.realizations[1].text
-        if gap_ids[1]
-        else collapse.realizations[-1].text
-    )
-    expected_routes = routes.realizations[0].text if gap_ids[2] else routes.realizations[-1].text
+    expected_collapse = collapse.realizations[0].text if gap_ids[0] else collapse.realizations[-1].text
+    expected_routes = routes.realizations[0].text if gap_ids[1] else routes.realizations[-1].text
 
     assert collapse_text == expected_collapse
     assert routes_text == expected_routes

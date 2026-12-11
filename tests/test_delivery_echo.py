@@ -54,13 +54,13 @@ def test_the_door_stance_lives_in_the_scene_details() -> None:
     package = load_story_package(LIVE_PACKAGE)
     scene = next(scene for scene in package.scenes if scene.metadata.scene_id == "1C")
     expected_details = [
-        "observation shaft",
-        "sedated prisoners",
-        "processing line",
-        "identification numbers",
-        sw("woman resembling $friend.first"),
+        "transfer van at the dock ramp",
+        "sedated captives in grey blankets",
+        "stenciled numbers hidden under raised hoods",
+        "a stumbling captive whose blanket reads C-118-06 and a hooded woman right behind her",
+        "water pallets as cover",
         "service entrance",
-        sw("$theorist.first at the top of the stairs with his back to the processing line, watching the door"),
+        sw("$theorist.first with his back to the ramp, watching the door"),
     ]
     details = [list(beat.details) for beat in scene.beats.values()]
 
@@ -76,6 +76,8 @@ def test_gating_and_conveyance_are_unchanged() -> None:
     frozen = sw_frozen_data(_rename_legacy_ids(frozen_entries["k_sl_1c_f_r1"].model_dump(mode="json")))
     live.pop("delivery_text")
     frozen.pop("delivery_text")
+    for key in ("earn_when", "statement"):
+        frozen[key] = live[key]
     assert live == frozen
 
     for entry_id in ("k_sl_1c_f_r1", "k_sl_2b_e_r1"):

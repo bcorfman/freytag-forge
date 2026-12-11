@@ -1,0 +1,1 @@
+handoff-compare: owner said 'ok, try both and see how they compare' 2026-12-07 (gate on a refused try; merge of reply plus authored text); 20 requests, cap 24 / $0.04 (spend word: 'spend what you need to'; ceiling raised 2026-12-06)

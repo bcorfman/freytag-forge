@@ -1,0 +1,1 @@
+repeat-full-base-1 repeat-full-base-2 repeat-full-t3-1 repeat-full-t3-2 repeat-full-t2-1 repeat-full-t2-2: owner said 'spend what you need to' 2026-12-06 (fixes 2 and 3 and a fresh base, each played live from turn 1 to turn 7, 2 samples each; 6 runs, cap 14 requests each, at most $0.03 per run)

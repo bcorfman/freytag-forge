@@ -26,6 +26,7 @@ WORLD_PREDICATES = (
     "wk_moved",
     "wk_memory",
     "wk_name",
+    "wk_opens",
     "wk_owner",
     "wk_parent",
     "wk_place_text",

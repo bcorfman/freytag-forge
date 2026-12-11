@@ -318,7 +318,7 @@ def test_shipped_package_declares_no_world_effects() -> None:
         "executive_office_reached",
         "military_override_codes_available",
         "evidence_backup_secured",
-        "processing_numbers_copied",
+        "possible_friend_reached",
         "patrol_on_scene",
         "patrol_in_house",
         "patrol_departed",
@@ -344,4 +344,5 @@ def test_shipped_package_declares_no_world_effects() -> None:
         "lemon_cake_calendar_read",
         "detention_uprising_started",
         "drawer_gap_pointed_out",
+        "watch_with_friend",
     }
