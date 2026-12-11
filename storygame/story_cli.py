@@ -338,12 +338,13 @@ def main(argv: list[str] | None = None) -> int:
     except SystemExit as error:
         return int(error.code)
     command_modules = discover()
-    if args.command in command_modules or args.command == "rename-many":
+    command_name = args.command.replace("-", "_")
+    if command_name in command_modules or args.command == "rename-many":
         root = _require_source_root(args.story)
         if root is None:
             return 2
         try:
-            module = command_modules["rename"] if args.command == "rename-many" else command_modules[args.command]
+            module = command_modules["rename"] if args.command == "rename-many" else command_modules[command_name]
             return module.run(args, root)
         except Exception as error:
             from storygame.story_source.diagnostics import SourceError
@@ -376,6 +377,7 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as error:
             print(str(error), file=sys.stderr)
             return 2
+    print(f"unknown command: {args.command}", file=sys.stderr)
     return 2
 
 

@@ -35,28 +35,36 @@ def test_1c_a_deliveries_have_the_reading_pointer() -> None:
 
 def test_1c_reading_pointer_matches_real_matcher() -> None:
     knowledge = _knowledge()
-    ids = ("k_sl_1c_a_r1", "k_sl_1c_b_r1", "k_sl_1c_b_r2", "k_sl_1c_c_copy_numbers", "k_sl_1c_c_secure_route")
+    ids = (
+        "k_sl_1c_a_r1",
+        "k_sl_1c_b_r1",
+        "k_sl_1c_b_r2",
+        "k_sl_1c_c_reach_her",
+        "k_sl_1c_c_secure_route",
+        "k_sl_1c_h_r1",
+    )
     candidates = {item_id: knowledge[item_id].action_evidence for item_id in ids}
     cases = {
         "k_sl_1c_b_r1": (
-            "Study the prisoners through the observation shaft.",
-            "Inspect the observation shaft and look for a way down into the processing area.",
+            "Study the prisoners at the dock ramp.",
+            "Inspect the dock ramp and look for a way down into the service level.",
         ),
-        "k_sl_1c_b_r1,k_sl_1c_b_r2": (sw("Watch $friend.first in the processing line."),),
-        "k_sl_1c_c_copy_numbers": ("Copy the prisoner numbers.",),
+        "k_sl_1c_b_r1,k_sl_1c_b_r2": (sw("Watch $friend.first on the ramp."),),
+        "k_sl_1c_c_reach_her": ("Give the hooded woman my watch.",),
         "k_sl_1c_c_secure_route": (
             sw("Ask $theorist.first about the transfer route."),
-            sw("Use the $route_clue.noun on the access panel."),
+            sw("Use the $route_clue.noun on the service entrance."),
         ),
+        "k_sl_1c_h_r1": ("Compare the blanket number with my sequence.",),
         "": (
             "Examine the locked stairs and the surrounding service level for a way to unlock or bypass them.",
-            "Climb down the ladder from the observation shaft to the service level.",
-            "Find an entrance to the processing line.",
+            "Climb down the ramp to the service level.",
+            "Find an entrance to the service level.",
             "Enter the biohazard containment zone.",
             "Inspect the uniforms.",
             "Read my notes about the missing people.",
-            "Check the numbers on my phone.",
-            "Read the prisoner numbers.",
+            "Check the notes on my phone.",
+            "Read the transfer records.",
         ),
     }
     for expected, commands in cases.items():
@@ -73,10 +81,11 @@ def test_1c_b_r1_first_two_evidence_groups_are_unchanged() -> None:
         (
             "prisoners",
             "captives",
-            "people in the processing area",
-            "processing line",
-            "shaft view",
-            "observation shaft",
+            "van",
+            "ramp",
+            "dock ramp",
+            "blankets",
+            "guards",
         ),
     )
 

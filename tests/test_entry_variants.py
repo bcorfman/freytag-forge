@@ -26,18 +26,18 @@ def test_entry_variants_are_ordered_and_require_all_facts(tmp_path: Path) -> Non
         "source/scenes/1A.yaml",
         "entry_additions",
         [
-            {"when": ["processing_numbers_copied"], "text": "The first conditional line."},
+            {"when": ["possible_friend_reached"], "text": "The first conditional line."},
             {"when": ["service_level_access_known"], "text": "The second conditional line."},
         ],
     )
     package = load_compiled_copy(root)
     metadata = next(scene.metadata for scene in package.scenes if scene.metadata.scene_id == "1A")
     assert scene_entry_texts(metadata, set()) == (metadata.entry_text,)
-    assert scene_entry_texts(metadata, {"processing_numbers_copied"}) == (
+    assert scene_entry_texts(metadata, {"possible_friend_reached"}) == (
         metadata.entry_text,
         "The first conditional line.",
     )
-    assert scene_entry_texts(metadata, {"processing_numbers_copied", "service_level_access_known"}) == (
+    assert scene_entry_texts(metadata, {"possible_friend_reached", "service_level_access_known"}) == (
         metadata.entry_text,
         "The first conditional line.",
         "The second conditional line.",
@@ -49,7 +49,7 @@ def test_entry_variants_are_ordered_and_require_all_facts(tmp_path: Path) -> Non
     [
         {"when": ["missing_fact"], "text": "A line."},
         {"when": [], "text": "A line."},
-        {"when": ["processing_numbers_copied"], "text": "   "},
+        {"when": ["possible_friend_reached"], "text": "   "},
     ],
 )
 def test_loader_rejects_invalid_entry_variants(tmp_path: Path, variant: dict[str, object]) -> None:
@@ -67,10 +67,10 @@ def test_loader_applies_entry_text_hygiene_to_variants(tmp_path: Path) -> None:
         "entry_additions",
         [
             {
-                "when": ["processing_numbers_copied"],
+                "when": ["designation_compared"],
                 "text": (
                     sw(
-                        "$player.first still has the copied prisoner numbers. The codes on the supervisor's work orders "  # noqa: E501
+                        "$player.first compares a blanket number with $friend_designation. The codes on the supervisor's work orders "  # noqa: E501
                     )
                     + "look like the same system."
                 ),
@@ -86,6 +86,6 @@ def test_variant_facts_are_read_as_player_facts() -> None:
     package = load_story_package(PACKAGE)
     metadata = next(scene.metadata for scene in package.scenes if scene.metadata.scene_id == "2A")
     base = scene_entry_texts(metadata, set())
-    with_numbers = scene_entry_texts(metadata, {"processing_numbers_copied"})
-    assert with_numbers[0] == base[0]
-    assert with_numbers[1].startswith(sw("$player.first still has the copied prisoner numbers."))
+    with_watch = scene_entry_texts(metadata, {"possible_friend_reached"})
+    assert with_watch[0] == base[0]
+    assert with_watch[1].startswith(sw("$player's wrist is bare where her watch used to be."))

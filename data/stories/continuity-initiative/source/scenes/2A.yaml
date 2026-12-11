@@ -39,8 +39,8 @@ prop_pool: []
 entry: "One night in $theorist's hideout has turned years of leaked $federal_program documents into two inspector badges and a work order for a cooling-water fault. Now the badges have to work. $player and $theorist stand at the facility gate while a shift supervisor walks out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he says. \"If there is a fault, show me. The cooling manifold is just inside the gate. Put your hands on the lines, read the gauge, trace the vent, and tell me exactly what is failing.\" $theorist murmurs, \"This is your field, $player. Be precise.\"\n\n"
 entry_additions:
 - when:
-  - processing_numbers_copied
-  text: $player still has the copied prisoner numbers. The codes on the supervisor's work orders look like the same system.
+  - possible_friend_reached
+  text: $player's wrist is bare where her watch used to be. Somewhere past this gate is the hooded woman who has it.
 - when:
   - service_level_access_known
   text: $theorist knows the service approach. If they get past this man, he can take them around the second checkpoint.
@@ -95,7 +95,7 @@ outline:
   - pumps and the heavy door
   - infrastructure corridors
   - inspection console
-  prose: "The supervisor will not argue at the gate. He walks them to the cooling manifold and says, \"Show me.\"\n\nThe fault is real. A pressure problem in the cooling water is getting worse, and the ventilation is masking it. $player finds it the way she would have in the Army, by feel, by gauge and by tracing the lines, and she explains in her own words what will fail if nobody fixes it. The supervisor has been blamed for alarms he could not explain. Hearing the real cause changes his manner.\n\nThe return line carries water back from the corridors into the manifold. Tracing it upstream shows where it comes from. It shares its feed with the pumps that keep the lower levels dry, and a heavy door across the corridor beyond holds water back. If the pressure fails, the pumps lose power first. This is a fact about the building and not a plan. Nothing here lets her touch either one.\n\nIf $player has the copied prisoner numbers, she recognizes the processing-line codes on his work orders. If she knows the service approach, $theorist steers them around the second checkpoint, and the supervisor notices the shortcut.\n\nA convincing explanation earns them restricted access to the infrastructure corridors. A vague or overlong one still gets them in, but the supervisor logs them for a follow-up audit and keeps an eye on them. If $player stalls, his patience runs out and he escorts them in himself, to watch. Every path reaches the corridors.\n\nThe corridor inspection console accepts their temporary credentials long enough to show water-pressure, ventilation, door and lighting diagnostics. $player notes its limits before they move on: it can report faults and cycle noncritical systems, but it cannot open detention cells or change the main flood controls."
+  prose: "The supervisor will not argue at the gate. He walks them to the cooling manifold and says, \"Show me.\"\n\nThe fault is real. A pressure problem in the cooling water is getting worse, and the ventilation is masking it. $player finds it the way she would have in the Army, by feel, by gauge and by tracing the lines, and she explains in her own words what will fail if nobody fixes it. The supervisor has been blamed for alarms he could not explain. Hearing the real cause changes his manner.\n\nThe return line carries water back from the corridors into the manifold. Tracing it upstream shows where it comes from. It shares its feed with the pumps that keep the lower levels dry, and a heavy door across the corridor beyond holds water back. If the pressure fails, the pumps lose power first. This is a fact about the building and not a plan. Nothing here lets her touch either one.\n\nIf she knows the service approach, $theorist steers them around the second checkpoint, and the supervisor notices the shortcut.\n\nA convincing explanation earns them restricted access to the infrastructure corridors. A vague or overlong one still gets them in, but the supervisor logs them for a follow-up audit and keeps an eye on them. If $player stalls, his patience runs out and he escorts them in himself, to watch. Every path reaches the corridors.\n\nThe corridor inspection console accepts their temporary credentials long enough to show water-pressure, ventilation, door and lighting diagnostics. $player notes its limits before they move on: it can report faults and cycle noncritical systems, but it cannot open detention cells or change the main flood controls."
 - id: 2A.4
   anchor: scene-2a4--the-first-complication
   title: The First Complication
@@ -129,6 +129,7 @@ facts:
       source_kind: npc
       source_entity: shift_supervisor
       fallback_text: The shift supervisor walks $player and $theorist to the cooling manifold. The real cooling-water pressure fault is present. The cooling-water pressure fault is real. A ventilation fault is present. He grants them access to the restricted infrastructure corridors.
+      nudge_text: The supervisor stands with the work order crumpled in one fist, waiting. He doesn't want an explanation. He wants someone to read his gauges and trace his lines until she can tell him exactly what is failing.
   executive_observing_infiltrators:
     purpose: $executive has quietly ordered the infiltrators observed; this fact is not automatically known to $player.
     delivery:
@@ -146,12 +147,14 @@ facts:
       source_kind: npc
       source_entity: shift_supervisor
       fallback_text: The shift supervisor is convinced that $player's cooling diagnosis is genuine. He grants them clean access to the restricted infrastructure corridors.
+      nudge_text: The supervisor is still weighing $player's story. She suspects a clear diagnosis of the cooling fault would settle it.
   inspection_console_used:
     purpose: $player has used the limited inspection console during the real fault diagnosis.
     delivery:
       source_kind: observation
       source_entity: player
       fallback_text: $player uses the limited inspection console. It can report faults and cycle noncritical systems. It cannot open detention cells or change the main flood controls.
+      nudge_text: The inspection console is still lit with its water-pressure, ventilation, door and lighting readouts. Nobody has touched it.
   inspection_window_missed:
     purpose: The supervisor's inspection window closed before $player resolved the incident.
     delivery:
@@ -817,7 +820,6 @@ exit:
   bridge: The supervisor leaves them at the inspection console in the infrastructure corridors. Behind it, the cooling-service panel leads into the records archive.
 order:
   deliveries:
-  - processing_numbers_copied
   - service_level_access_known
   - restricted_corridor_access
   - supervisor_convinced

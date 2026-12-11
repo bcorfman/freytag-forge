@@ -359,8 +359,10 @@ class Item(Entity):
     enter_pole: str | None = Field(default=None, pattern=_ID)
     unavailable: str | None = Field(default=None, pattern=_ID)
     seat_for: str | None = Field(default=None, pattern=_ID)
+    opens: list[str] = []
     positions: tuple[str, ...] = ()
     use_seated: bool = False
+    use_held: bool = False
     right_text: str | None = None
     enter_text: str | None = None
     leave_text: str | None = None
@@ -375,6 +377,13 @@ class Item(Entity):
     def validate_positions(cls, value: tuple[str, ...]) -> tuple[str, ...]:
         if any(not position.strip() for position in value) or len(set(value)) != len(value):
             raise ValueError("positions must contain distinct non-empty names")
+        return value
+
+    @field_validator("opens")
+    @classmethod
+    def validate_opens(cls, value: list[str]) -> list[str]:
+        if any(re.fullmatch(_ID, target) is None for target in value):
+            raise ValueError("opens ids must match the story ID pattern")
         return value
 
     @field_validator("description")
@@ -843,6 +852,7 @@ class FactDelivery(_Model):
     fallback_text: str = Field(min_length=1)
     cue_text: str | None = None
     escalation_text: str | None = None
+    nudge_text: str | None = None
     costs: tuple[RouteOperation, ...] = ()
 
     @field_validator("cue_text")
@@ -857,6 +867,13 @@ class FactDelivery(_Model):
     def non_empty_escalation_text(cls, value: str | None) -> str | None:
         if value is not None and not value.strip():
             raise ValueError("escalation_text must not be empty")
+        return value
+
+    @field_validator("nudge_text")
+    @classmethod
+    def non_empty_nudge_text(cls, value: str | None) -> str | None:
+        if value is not None and not value.strip():
+            raise ValueError("nudge_text must not be empty")
         return value
 
 

@@ -62,7 +62,7 @@ def test_copy_bootstrap_has_the_l0_lighthouse_layout():
     assert world.place_text("logbook") == "on the bench"
 
 
-def test_copy_differs_from_original_only_by_earn_when_line():
+def test_copy_differs_from_original_only_by_earn_when_and_nudge_lines():
     original_files = sorted(path.relative_to(ORIGINAL) for path in ORIGINAL.rglob("*") if path.is_file())
     copy_files = sorted(path.relative_to(COPY) for path in COPY.rglob("*") if path.is_file())
     assert copy_files == original_files
@@ -70,7 +70,7 @@ def test_copy_differs_from_original_only_by_earn_when_line():
     for relative_path in original_files:
         original_bytes = (ORIGINAL / relative_path).read_bytes()
         copy_bytes = (COPY / relative_path).read_bytes()
-        if relative_path != Path("knowledge.yaml"):
+        if relative_path not in {Path("knowledge.yaml"), Path("handoffs.yaml")}:
             assert copy_bytes == original_bytes
 
     original_lines = (ORIGINAL / "knowledge.yaml").read_text().splitlines(keepends=True)
@@ -80,3 +80,13 @@ def test_copy_differs_from_original_only_by_earn_when_line():
     assert copy_lines.count(added_line) == 1
     delivery_index = original_lines.index("  delivery_text: Ada finds the brass key.\n")
     assert copy_lines == original_lines[: delivery_index + 1] + [added_line] + original_lines[delivery_index + 1 :]
+
+    original_handoff_lines = (ORIGINAL / "handoffs.yaml").read_text().splitlines(keepends=True)
+    copy_handoff_lines = (COPY / "handoffs.yaml").read_text().splitlines(keepends=True)
+    nudge_line = "  nudge_text: Tom's bench looks like it deserves a closer search.\n"
+    assert nudge_line not in original_handoff_lines
+    assert copy_handoff_lines.count(nudge_line) == 1
+    fallback_index = original_handoff_lines.index("  fallback_text: Ada finds the brass key and keeps it safe.\n")
+    assert copy_handoff_lines == (
+        original_handoff_lines[: fallback_index + 1] + [nudge_line] + original_handoff_lines[fallback_index + 1 :]
+    )

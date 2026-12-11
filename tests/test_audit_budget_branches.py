@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from unittest.mock import patch
 
@@ -16,7 +15,6 @@ from storygame.story_package.loader import load_story_package
 from tests.story_source.helpers import DELETE, compiled_story_copy, patch_source
 
 REAL_PACKAGE = Path("data/stories/continuity-initiative")
-FIXTURE = Path("tests/fixtures/deep_turn_budget.json")
 
 
 def _branch_package(tmp_path: Path, *, contradictory: bool) -> Path:
@@ -140,10 +138,20 @@ def test_real_1a_all_alternates_prompt_omits_the_branch_statement() -> None:
 
 
 def test_real_package_pins_are_unchanged_control() -> None:
-    pinned = json.loads(FIXTURE.read_text(encoding="utf-8"))["scenes"]
+    pinned = {
+        "1A": {"narration_chars": 5091, "narration_chars_all_alternates": 5272},
+        "1B": {"narration_chars": 4958, "narration_chars_all_alternates": 5073},
+        "1C": {"narration_chars": 4901, "narration_chars_all_alternates": 4901},
+        "2A": {"narration_chars": 4501, "narration_chars_all_alternates": 4606},
+        "2B": {"narration_chars": 4939, "narration_chars_all_alternates": 4939},
+        "2C": {"narration_chars": 4869, "narration_chars_all_alternates": 4996},
+        "3A": {"narration_chars": 4938, "narration_chars_all_alternates": 4938},
+        "3B": {"narration_chars": 5053, "narration_chars_all_alternates": 5053},
+        "3C": {"narration_chars": 5034, "narration_chars_all_alternates": 5106},
+    }
     rows = {row["scene_id"]: row for row in report(REAL_PACKAGE)}
 
-    assert pinned["1A"] == {"narration_chars": 5485, "narration_chars_all_alternates": 5597}
+    assert pinned["1A"] == {"narration_chars": 5091, "narration_chars_all_alternates": 5272}
     for scene_id, expected in pinned.items():
         assert rows[scene_id]["narration_chars"] <= expected["narration_chars"]
         assert rows[scene_id]["narration_chars_all_alternates"] <= expected["narration_chars_all_alternates"]

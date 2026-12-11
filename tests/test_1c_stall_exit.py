@@ -40,8 +40,10 @@ MISS = (
     + 'We can still try the service entrance. Follow me through it if you want to try. We will have to risk the sweep."'
 )
 ADVANTAGE_FALLBACKS = (
-    sw("$player.first copies the prisoner numbers and matches them to missing-person records."),
-    sw("$theorist.first explains the transfer route and opens the service entrance."),
+    sw(
+        "$player.first crosses the open dock while the guards' backs are turned and presses her watch into the hooded woman's hand."  # noqa: E501
+    ),
+    sw("$theorist.first explains the transfer route and opens the service entrance with the $route_clue.noun."),
 )
 ACTION = sw("$player.first checks the loading docks.")
 
@@ -101,9 +103,8 @@ def test_staller_gets_miss_nudge_withdrawal_and_clean_no_advantage_handoff() -> 
     assert WITHDRAWAL in by_turn[8]
     assert state.current_scene_id == "2A"
     assert not {
-        "processing_numbers_copied",
         "service_level_access_known",
-        "evidence_gap_processing_numbers",
+        "possible_friend_reached",
         "trust_theorist",
         "terminal_sweep_closing",
         "facility_proof",

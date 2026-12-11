@@ -144,6 +144,23 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         assert realization.protected_knowledge_boundaries == ("secret_system_phase_two",)
 
 
+def test_sl_2b_f_text_when_with_designation_compared() -> None:
+    entry = _entries()["k_sl_2b_f_r1"]
+    variant = next(item for item in entry.delivery_variants if item.requires == ("designation_compared",))
+
+    assert "One is for group" in variant.text
+    assert "$friend" not in variant.text
+    assert sw("$friend.first").casefold() not in variant.text.casefold()
+
+
+def test_sl_2b_f_text_when_without_designation_compared() -> None:
+    entry = _entries()["k_sl_2b_f_r1"]
+
+    assert "One is for group" not in entry.delivery_text
+    assert "$friend" not in entry.delivery_text
+    assert sw("$friend.first").casefold() not in entry.delivery_text.casefold()
+
+
 def test_the_transfer_queue_and_the_build_record_are_reachable_when_earned():
     state, engine = _engine()
     handoff = _handoff(engine, state, "Read the transfer queue.")

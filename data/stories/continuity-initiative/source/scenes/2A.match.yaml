@@ -213,12 +213,6 @@ claims:
     - inspection window closes
     leak_terms: []
 deliveries:
-  processing_numbers_copied:
-    must_convey:
-    - - prisoner numbers
-      - identification numbers
-    - - missing-person records
-      - missing records
   service_level_access_known:
     must_convey:
     - - $theorist

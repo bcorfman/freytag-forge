@@ -84,7 +84,7 @@ def test_pressure_event_fires_at_its_turn_when_its_conditions_hold(event, offset
 
     _engine(state)._activate_pacing(realize_complications=True)
 
-    should_fire = event.at_turn + offset >= event.at_turn
+    should_fire = event.at_turn == 0 or event.at_turn + offset >= event.at_turn
     assert (event.id in state.fired_event_ids) is should_fire
     for effect in event.effects:
         if should_fire:

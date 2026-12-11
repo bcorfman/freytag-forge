@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from storygame.runtime.draft_wire import render_draft, request_data
+from storygame.runtime.draft_wire import _row, render_draft, request_data
 
 
 def payload():
@@ -122,3 +122,15 @@ def test_request_data_reads_new_and_old_rows():
     value = {"command": "Look."}
     assert request_data({"payload": value, "user": "not json"}) == value
     assert request_data({"user": json.dumps(value)}) == value
+
+
+def test_row_with_placed_renders_placed_sentence_after_place():
+    value = {"name": "kite", "place": "the park", "placed": "on the kitchen floor"}
+
+    assert _row(value) == "- kite. Place: the park. It is on the kitchen floor."
+
+
+def test_row_without_placed_renders_unchanged():
+    value = {"name": "kite", "place": "the park"}
+
+    assert _row(value) == "- kite. Place: the park."

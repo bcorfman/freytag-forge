@@ -142,6 +142,7 @@ def test_derives_seeded_snapshot_entry_state() -> None:
         "patrol_leaves_1a",
         "patrol_returns_1a",
         "pursuit_1b",
+        "watch_with_friend_3a",
     ]
     assert result["replicates"][0]["entry_state_source"] == "derived_snapshot"
 

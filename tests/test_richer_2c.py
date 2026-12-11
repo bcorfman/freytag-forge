@@ -112,7 +112,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
             ),
             ["cart_tags"],
             ("player", "cart_tags", "transfer_carts"),
-            ("week", "sensor fault", "held"),
+            ("already past", "sensor fault", "held"),
         ),
         "k_sl_2c_h_r1": (
             "SL-2C-H",

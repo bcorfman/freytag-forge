@@ -139,7 +139,7 @@ def test_real_engine_does_not_stage_spent_1c_cue_but_stages_it_when_ranked_first
     )
     spent_engine = RuntimeEngine(spent_state, lambda _command: {"segments": []})
     spent_engine._activate_pacing()
-    assert spent_engine.state.staged_cue_fact_id != "processing_numbers_copied"
+    assert spent_engine.state.staged_cue_fact_id != "possible_friend_reached"
 
     entry_state = next(state for label, state in _scene_states(PACKAGE, "1C") if label == "S0")
     for fact_id in ("facility_proof", "captives_confirmed_alive"):
@@ -148,7 +148,7 @@ def test_real_engine_does_not_stage_spent_1c_cue_but_stages_it_when_ranked_first
     monkeypatch.setattr(
         entry_engine,
         "_ranked_cue_fact_ids",
-        lambda: ("processing_numbers_copied",),
+        lambda: ("possible_friend_reached",),
     )
     entry_engine._activate_pacing()
     assert entry_engine.state.staged_cue_fact_id is None

@@ -25,7 +25,9 @@ def test_inspection_console_is_fixed_in_the_infrastructure_corridors(scene_id: s
     state = RuntimeState.bootstrap(PACKAGE)
     assert apply_scene_placements(PACKAGE, state.facts, "2A") == ()
     if scene_id != "2A":
-        assert apply_scene_placements(PACKAGE, state.facts, scene_id) == ()
+        refusals = apply_scene_placements(PACKAGE, state.facts, scene_id)
+        expected = [("phase_file", "that parent cannot hold things")] if scene_id == "3C" else []
+        assert [(item.item_id, item.reason) for item in refusals] == expected
     world = world_for(PACKAGE, state.facts)
 
     assert world.parent("inspection_console") == "infrastructure_corridors"

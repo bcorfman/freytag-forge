@@ -42,9 +42,16 @@ from storygame.runtime.draft_types import (
     PreparedPiece,
 )
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.engine_text import draft_name, fixed_actor_name, fixed_article_name
+from storygame.runtime.engine_text import (
+    draft_name,
+    fixed_actor_name,
+    fixed_article_name,
+    protagonist_name,
+    with_article,
+)
 from storygame.runtime.reference_resolution import Clarification, answer_option
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
+from storygame.runtime.seating import _command_names_thing
 from storygame.runtime.state import PendingReferenceQuestion, RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.world_model import world_for, world_schema_for
 
@@ -99,6 +106,31 @@ def _json_reply(reply: DraftReply, raw: str) -> dict:
     return value
 
 
+def _prepare_held_use(state: RuntimeState, command: str) -> str:
+    world = world_for(state.package, state.facts)
+    protagonist = state.package.world.protagonist_id
+    items = {item.id: item for item in state.package.world.items}
+    item_ids = tuple(items)
+    fixed_ids = {item.id for item in state.package.world.items if item.fixed}
+    steps: list[str] = []
+    for item_id in world.takeable_items(item_ids, protagonist, fixed_ids):
+        item = items[item_id]
+        if not item.use_held or not _command_names_thing(command, world.names(item_id)):
+            continue
+        parent = world.parent(item_id)
+        result = world.move(item_id, protagonist)
+        if not result.ok:
+            continue
+        if item.take_text:
+            steps.append(item.take_text)
+            continue
+        sentence = f"{protagonist_name(state.package)} picked up {with_article(world.name(item_id))}"
+        if parent is not None and not world.is_a(parent, "area"):
+            sentence += f" from {with_article(world.name(parent))}"
+        steps.append(sentence + ".")
+    return " ".join((*steps, command)) if steps else command
+
+
 def _prepare_piece(
     state: RuntimeState,
     line: str,
@@ -113,7 +145,6 @@ def _prepare_piece(
     state.require_turn_allowed()
     if state.story_complete:
         raise RuntimeStateError("the story is complete")
-    piece = line
     setup_state = deepcopy(state)
     before = setup_state.snapshot()
     turn_before = setup_state.turn_index
@@ -127,6 +158,7 @@ def _prepare_piece(
             "handoff_staged": bool(setup_state.staged_handoff_fact_ids),
         }
     )
+    piece = _prepare_held_use(setup_state, line)
     setup_engine.last_projection = setup_engine.projector.project(setup_state, PLAYER_AUDIENCE, "")
     handles = offered_opportunities(setup_engine.last_projection)
     payload, trimmed = _build_draft_payload_with_trim(

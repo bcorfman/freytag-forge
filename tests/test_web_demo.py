@@ -100,6 +100,7 @@ def test_hosted_adapter_reports_identity_and_serves_a_story_session(monkeypatch,
         "things": {
             sw("$player.first's laptop"): {"place": "center console", "held_by": None},
             sw("$player.first's truck"): {"place": "outside the house", "held_by": None},
+            sw("$player.first's watch"): {"place": sw("$player.full"), "held_by": sw("$player.full")},
             "center console": {"place": sw("$player.first's truck"), "held_by": None},
             sw("$friend.first's phone"): {"place": sw("$friend.first's kitchen"), "held_by": None},
             "back door": {"place": sw("$friend.first's kitchen"), "held_by": None},

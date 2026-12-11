@@ -147,6 +147,16 @@ def test_whole_package_findings_match_recorded_gaps():
     expected.append(
         {"check": 3, "scene_id": "2A", "gate": "t_2a_2b:restricted_corridor_access", "subject": "return_line"}
     )
+    expected.extend(
+        {
+            "check": check,
+            "scene_id": "1A",
+            "gate": gate,
+            "subject": "phase_file",
+        }
+        for gate in ("t_1a_1b:friend_lead_actionable", "t_1a_1b:patrol_return_pressure")
+        for check in (2, 3)
+    )
     actual = [
         {key: finding[key] for key in ("check", "scene_id", "gate", "subject")}
         for finding in check_affordance_map(package, amap)
@@ -160,13 +170,13 @@ def test_whole_package_findings_match_recorded_gaps():
     expected_1c = [
         {"check": 2, "scene_id": "1C", "gate": "t_1c_2a:facility_infiltration_needed", "subject": subject}
         for subject in (
-            "loading_docks",
-            "observation_shaft",
-            "processing_line",
-            "friend_home",
+            "dock_ramp",
             "kitchen",
-            "key_evidence",
+            "friend_home",
             "friend_phone",
+            "key_evidence",
+            "loading_docks",
+            "corridor_guards",
             "theorist_hideout",
             "service_level",
             "route_clue",

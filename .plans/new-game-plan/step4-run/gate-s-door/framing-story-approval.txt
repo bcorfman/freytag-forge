@@ -1,0 +1,1 @@
+framing-story: owner approved 2026-12-06 (corrected design: B = today draft prompt plus the line "You are the narrator of an interactive story. Write what happens when the player acts."; 8 commands in scene 1A; 8 requests, stop past 12; inside the approved framing test of about 30 requests)
