@@ -491,7 +491,7 @@ EXPECTED_HANDOFF_PLACEMENTS = {
     },
     "3C": {
         "copied_secret_system_files": ("player", "carried_by"),
-        "phase_file": ("copied_secret_system_files", "in"),
+        "phase_file": ("player", "carried_by"),
         "evidence_backup": ("executive", "carried_by"),
         "drainage_pump_controls": ("maintenance_network", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),

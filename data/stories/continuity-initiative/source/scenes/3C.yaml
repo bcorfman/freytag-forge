@@ -204,7 +204,7 @@ placements:
   captives:
     parent: maintenance_network
   phase_file:
-    parent: copied_secret_system_files
+    parent: player
     text: among the archive copies
 beats:
 - id: collapse_3c
