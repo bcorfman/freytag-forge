@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import shutil
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -8,15 +9,18 @@ import yaml
 
 from storygame.runtime import draft_judge, draft_line, draft_pending
 from storygame.runtime.contracts import NarrationSegment
+from storygame.runtime.draft_cue_wiring import build_draft_cue
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_pending import resolve_draft_warning
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeSnapshot, RuntimeState
 from storygame.story_package import StoryPackageError
 from storygame.story_package.loader import load_story_package
+from storygame.story_package.models import FactDelivery, RouteOperation
 from storygame.story_source.compiler import compile_source_tree
 from storygame.story_source.convert_facts import convert_facts
 from tests.story_source.helpers import copy_fixture, patch_source, require_story_source
@@ -24,6 +28,8 @@ from tests.story_source.helpers import copy_fixture, patch_source, require_story
 ROOT = Path(__file__).parents[1]
 LIGHTHOUSE = ROOT / "tests/fixtures/stories/lighthouse-keeper-discovery"
 NUDGE = "Tom's bench looks like it deserves a closer search."
+SECOND_FACT = "lamp_oil_found"
+SECOND_NUDGE = "The lamp oil waits beside the dark lantern."
 
 
 def _reply(prose: str = "Ada studies the bench.", *, discovery: str | None = None) -> dict:
@@ -69,6 +75,142 @@ def _run_nudge(state: RuntimeState, *, prose: str = "Ada studies the bench."):
 
 def _has_fact(state: RuntimeState, predicate: str, subject: str = "story") -> bool:
     return Fact(predicate=predicate, subject=subject, value="true") in state.facts.asserted
+
+
+def _multi_nudge_state(tmp_path: Path) -> RuntimeState:
+    package = _package_without_yaml_nudge(tmp_path)
+    second = FactDelivery(
+        fact_id=SECOND_FACT,
+        scene_id="1A",
+        source_kind="observation",
+        source_entity_id="ada",
+        must_convey=(("lamp oil",), ("Ada finds",)),
+        fallback_text="Ada finds the lamp oil and keeps it safe.",
+        nudge_text=SECOND_NUDGE,
+    )
+    package = package.model_copy(update={"deliveries": (*package.deliveries, second)})
+    window = next(item for item in package.pacing.scenes if item.scene_id == "1A")
+    pacing = package.pacing.model_copy(
+        update={
+            "scenes": (
+                window.model_copy(update={"handoff_after_turns": 99}),
+                *(item for item in package.pacing.scenes if item.scene_id != "1A"),
+            )
+        }
+    )
+    package = package.model_copy(update={"pacing": pacing})
+    state = RuntimeState.bootstrap(package)
+    state.active_event_ids.add("SL-1A-A")
+    state.turn_index = 0
+    state.staged_handoff_fact_ids = ("brass_key_found", SECOND_FACT)
+    return state
+
+
+def _draft_cue(state: RuntimeState):
+    setup = deepcopy(state)
+    setup.turn_index += 1
+    engine = RuntimeEngine(setup, lambda _request: None)
+    projection = engine.projector.project(setup, PLAYER_AUDIENCE, "")
+    return build_draft_cue(setup, (), projection)[0]
+
+
+def test_one_nudge_line_per_turn(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    state = _multi_nudge_state(tmp_path)
+    monkeypatch.setattr(RuntimeEngine, "_ranked_cue_fact_ids", lambda _self: (SECOND_FACT, "brass_key_found"))
+
+    result, _fake = _run_nudge(state)
+
+    assert result.published == f"Ada studies the bench. {SECOND_NUDGE}"
+    assert NUDGE not in result.published
+    assert _has_fact(state, "handoff_nudged", SECOND_FACT)
+    assert not _has_fact(state, "handoff_nudged", "brass_key_found")
+    assert state.current_scene_id == "1A"
+
+
+def test_nudge_quiet_turn_between_lines(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    state = _multi_nudge_state(tmp_path)
+    monkeypatch.setattr(RuntimeEngine, "_ranked_cue_fact_ids", lambda _self: ("brass_key_found", SECOND_FACT))
+
+    first, _fake = _run_nudge(state)
+    quiet, _fake = _run_nudge(state, prose="Ada waits beside the bench.")
+    third, _fake = _run_nudge(state, prose="Ada studies the lantern.")
+
+    assert NUDGE in first.published
+    assert SECOND_NUDGE not in first.published
+    assert quiet.published == "Ada waits beside the bench."
+    assert quiet.records[0].transition_cause == "none"
+    assert state.current_scene_id == "1A"
+    assert SECOND_NUDGE in third.published
+
+
+def test_unearnable_delivery_adds_no_line_and_no_forced_jump(tmp_path: Path) -> None:
+    state = _multi_nudge_state(tmp_path)
+    state.staged_handoff_fact_ids = (SECOND_FACT,)
+    delivery = next(item for item in state.package.deliveries if item.fact_id == SECOND_FACT)
+    closed = delivery.model_copy(
+        update={
+            "costs": (RouteOperation(op="assert", fact_id="scene_1a_entry_known", value=True),),
+        }
+    )
+    state.package = state.package.model_copy(update={"deliveries": (state.package.deliveries[0], closed)})
+
+    result, _fake = _run_nudge(state)
+
+    assert result.published == "Ada studies the bench."
+    assert state.current_scene_id == "1A"
+    assert not _has_fact(state, "handoff_nudged", SECOND_FACT)
+
+
+def test_already_conveyed_words_are_not_nudged(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    state = _multi_nudge_state(tmp_path)
+    monkeypatch.setattr(RuntimeEngine, "_ranked_cue_fact_ids", lambda _self: ("brass_key_found", SECOND_FACT))
+
+    result, _fake = _run_nudge(state, prose="Ada finds the brass key.")
+
+    assert NUDGE not in result.published
+    assert SECOND_NUDGE in result.published
+    assert not _has_fact(state, "handoff_nudged", "brass_key_found")
+    assert _has_fact(state, "handoff_nudged", SECOND_FACT)
+    assert state.current_scene_id == "1A"
+
+
+def test_nudge_now_only_on_a_turn_that_adds_a_line(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    state = _multi_nudge_state(tmp_path)
+    window = next(item for item in state.package.pacing.scenes if item.scene_id == "1A")
+    pacing = state.package.pacing.model_copy(
+        update={
+            "scenes": (
+                window.model_copy(update={"handoff_after_turns": 99}),
+                *(item for item in state.package.pacing.scenes if item.scene_id != "1A"),
+            )
+        }
+    )
+    state.package = state.package.model_copy(update={"pacing": pacing})
+    state.turn_index = 4
+    monkeypatch.setattr(RuntimeEngine, "_ranked_cue_fact_ids", lambda _self: ("brass_key_found", SECOND_FACT))
+
+    assert _draft_cue(state) is None
+    _run_nudge(state)
+
+    quiet_cue = _draft_cue(state)
+
+    assert quiet_cue is not None
+    assert quiet_cue["kind"] in {"goal", "pressure"}
+
+
+def test_nudge_spacing_survives_restore(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    state = _multi_nudge_state(tmp_path)
+    monkeypatch.setattr(RuntimeEngine, "_ranked_cue_fact_ids", lambda _self: ("brass_key_found", SECOND_FACT))
+    _run_nudge(state)
+
+    store = RuntimeStateSqliteStore(tmp_path / "nudge-spacing.sqlite")
+    store.save("nudge", state)
+    restored = store.load("nudge", state.package)
+    result, _fake = _run_nudge(restored, prose="Ada waits beside the bench.")
+
+    assert result.published == "Ada waits beside the bench."
+    assert SECOND_NUDGE not in result.published
+    assert restored.current_scene_id == "1A"
 
 
 def test_nudge_text_timer_due_keeps_reply_and_scene(tmp_path: Path) -> None:
