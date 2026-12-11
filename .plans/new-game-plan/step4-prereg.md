@@ -889,3 +889,19 @@ Owner: include "Say who owns a thing the first time you name it" and raise the d
 ### 1C rebuild and nudge lines: re-freeze (owner approved the final text, 2026-12-10; free)
 
 The 1C beat rebuild ("The Watch"), the 27 agreed nudge lines and the 3B and 3C gap fixes changed the story source, so saved first requests changed. Free dry runs: gate S 96 lines, M3 30, M4 48, M8 18 (`step4_proofs dry-run`); M6 45 and M7 18 (`step4_cues dry-run`, no missing cue line, no setup failures). C is unchanged. New hashes, also in `frozen-sha256.json`: `dry/payloads.jsonl` `b4138e7f99e4a97122eb13d7b53c692ef3b60997d54f2bd76ef3672751c747de`, `dry/m6/payloads.jsonl` `b8a090003905c77e6b511070dd00bca596f7e4956b10e5cd210b9a6abf43b571`, `dry/m7/payloads.jsonl` `f7b77a39f13d382797f8e82d6d94d0c20373ab564cac72bb2100f0121529c44b`. The step 4 tests pass (135). Bench `all` evidence-gap results no longer compare with earlier runs (the 3C processing-numbers gap was retired).
+
+### Nudge-follow check (preregistered 2026-12-10; billed, about 6 to 18 requests)
+
+Question: after the one-time nudge line, does a command that follows it earn the fact? Cases (`cases-m7-nudge.json`, 3 samples each, scripted turns up to the nudge, one billed command): lighthouse 1A "Search Tom's bench." (`brass_key_found`) and continuity 1B "Ask the man by the service path about Michelle." (`theorist_identified`).
+
+- **Pass:** per case, the fact lands in at least 2 of 3 samples through the listed discovery, and the nudge line is not shown again. A fact that lands only because the reply happens to contain the delivery's `must_convey` words is counted separately. No forced jump in any sample.
+- **1C `facility_proof` dropped (free probe, 2026-12-10):** its nudge cannot appear for a player who waits. The 1C beats move the story to 2A at turn 8; the handoff, which shows the nudge, is due at turn 11. So no 1C nudge line is reachable that way.
+- **1B shows all four nudge lines in one turn (same probe, turn 13):** `transport_route_identified`, `park_pursuit_resolved`, `theorist_identified` and `missing_may_be_alive` are appended together. Owner's call; not changed.
+
+**Result (2026-12-11, 15 requests, $0.010): both cases pass, 3 of 3.** [Every reply](step4-run/m7-nudge-replies.md).
+
+- Lighthouse: `brass_key_found` landed through discovery `o1` in all three; the model's reply is kept and the authored "Ada finds the brass key." follows it. No nudge line is repeated. Each line took 3 requests (a second draft after an invented compartment's parent was refused, then a review). The scene then moves on with the authored "Ada carries the lantern into the lamp room. Ada reaches the lamp room."
+- 1B: `theorist_identified` and `missing_may_be_alive` landed through discovery `o2` (`SL-1B-B-R2`) in all three; reply kept, no nudge repeated, no scene change.
+- The records label the lighthouse scene change `forced`. In the new turn that label means any scene change not caused by a deadline (`draft_records.py`), so it is not a forced handoff here: the fact was earned. The 2026-12-07 comparison picked its 20 turns by the same label.
+- **Story gap seen (not changed):** `SL-1B-B-R2` calls the man by name ("Brandon says he knew Michelle.") with no sentence where he gives it. `SL-1B-B-R1` has "The man says his name is ...".
+
