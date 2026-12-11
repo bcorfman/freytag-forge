@@ -107,9 +107,8 @@ def test_staller_gets_miss_nudge_withdrawal_and_clean_no_advantage_handoff() -> 
         "possible_friend_reached",
         "trust_theorist",
         "terminal_sweep_closing",
-        "facility_proof",
-        "captives_confirmed_alive",
     } & _facts(state)
+    assert {"facility_proof", "captives_confirmed_alive"} <= _facts(state)
     all_text = " ".join(text for texts in by_turn.values() for text in texts)
     assert not any(fallback in all_text for fallback in ADVANTAGE_FALLBACKS)
     assert by_turn[8] == _withdrawal_segments(state)
