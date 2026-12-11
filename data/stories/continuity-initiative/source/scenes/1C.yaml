@@ -184,6 +184,19 @@ beats:
   when:
     captives_confirmed_alive: false
     transfer_window_missed: false
+    facility_proof: false
+- id: van_arrives_late_1c
+  at_turn: 3
+  sets:
+    facility_proof: true
+    captives_confirmed_alive: true
+  say:
+  - text: 'An engine growls beyond the loading docks, and $theorist pulls $player down behind the water pallets. A transfer van backs up to the top of the dock ramp. Guards walk captives out of it and down toward the service level: long grey sleeves, grey blankets, hoods up, groggy but alive. Each blanket has a number stenciled across the upper back, and every raised hood folds down over it. At the top of the ramp one captive stumbles; her hood slides off and her blanket spreads flat under the floodlight: $designation_group-06. Right behind her walks a hooded woman, head down, her own number under the fold. $player checks her watch without thinking. $theorist says, "Every guard is on the ramp, so the service entrance is ours if we go now and nobody sees us. If someone on that ramp matters more to you, they watch faces, not hands, and something of yours could reach the right hand. But if they see you cross, we lose the entrance."'
+    verbatim: true
+  when:
+    facility_proof: true
+    captives_confirmed_alive: false
+    transfer_window_missed: false
 - id: transfer_window_1c
   at_turn: 5
   sets:

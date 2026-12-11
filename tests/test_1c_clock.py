@@ -73,6 +73,23 @@ def test_loading_docks_inspection_prevents_the_automatic_arrival() -> None:
     assert _arrival_text() not in {segment.text for segment in result.segments}
 
 
+def test_inspection_then_waiting_sees_arrival_on_turn_three() -> None:
+    state = _state()
+
+    def provider(command: str) -> dict[str, object]:
+        if command == "Inspect signs of activity at the loading docks.":
+            return _claim_provider("k_sl_1c_a_r1", command)
+        return _provider(command)
+
+    engine = RuntimeEngine(state, provider)
+    engine.turn("Inspect signs of activity at the loading docks.")
+    turn_two = engine.turn("Watch the loading docks.")
+    turn_three = engine.turn("Watch the loading docks.")
+
+    assert _arrival_text() not in {segment.text for segment in turn_two.segments}
+    assert _arrival_text() in {segment.text for segment in turn_three.segments}
+
+
 def test_reaching_at_turn_five_beats_the_door_and_reaching_after_door_is_rejected() -> None:
     state = _state()
 
