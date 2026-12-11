@@ -86,6 +86,7 @@
     "tests/test_1a_witnessed_recovery.py": 1.4,
     "tests/test_1b_spine_prompts.py": 0.64,
     "tests/test_1c_closeout.py": 0.04,
+    "tests/test_1c_clock.py": 1.74,
     "tests/test_1c_offers.py": 0.28,
     "tests/test_1c_reading_pointer.py": 0.07,
     "tests/test_1c_stall_exit.py": 2.92,
