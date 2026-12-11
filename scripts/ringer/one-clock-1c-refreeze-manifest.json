@@ -1,0 +1,25 @@
+{
+  "run_name": "one-clock-1c",
+  "workdir": "/home/bcorfman/dev/ringer-work/one-clock-1c",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-forge",
+  "tasks": [
+    {
+      "key": "refreeze-m6",
+      "task_type": "code-fix",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=low"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 1200,
+      "check_timeout_s": 2400,
+      "verified": "The step 4 M6 frozen requests match the new 1C and the related tests pass.",
+      "spec": "Your current working directory IS a git worktree of the repository. Edit only inside it. Never git commit, never run `uv`, never call a model or the network, never pass --cov to pytest, never run `git stash`, never run the whole test suite. First run: [ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv   (only link it; never write anywhere under that path). Then: export PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp and use .venv/bin/python.\n\nThe last commit changed story scene 1C, which changes the frozen first requests of the step 4 \"M6\" cue proof. Re-freeze that proof, free:\n1. Run: .venv/bin/python -m storygame.runtime.step4_cues dry-run --cases .plans/new-game-plan/step4-run/cases-m6.json --out .plans/new-game-plan/step4-run/dry/m6\n   (it rewrites .plans/new-game-plan/step4-run/dry/m6/payloads.jsonl and summary.json).\n2. In .plans/new-game-plan/step4-run/frozen-sha256.json, set the hash of \".plans/new-game-plan/step4-run/dry/m6/payloads.jsonl\" to the new sha256 of that file (sha256sum). Change no other hash.\n3. In .plans/new-game-plan/step4-prereg.md, the table row for step4-run/dry/m6/payloads.jsonl lists its hash; replace the old hash text with the new one (grep for the old hash from step 2's old value). Change nothing else in that file.\nEdit NO Python, NO story files, NO other dry directory (m7, m6-cuemove, m7-lighthouse, m7-nudge, c and the root dry run are already right or not frozen). Do not change code to make a command succeed: if a command fails, say exactly what failed in your final message and stop.\nThen run: .venv/bin/python -m pytest -q -p no:cacheprovider -n 6 tests/test_step4_live_cues.py tests/test_step4_cues.py and report the result.",
+      "check": "set -eu\n[ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\nPY=.venv/bin/python\nW=/home/bcorfman/dev/ringer-work/one-clock-1c\nR=.plans/new-game-plan/step4-run\n$PY $W/verify_1c.py\n$PY -m storygame.story_cli --story continuity-initiative fmt --check\n$PY -m storygame.story_cli --story continuity-initiative names --check\nrm -rf $W/dry-m6\n$PY -m storygame.runtime.step4_cues dry-run --cases $R/cases-m6.json --out $W/dry-m6 > $W/dry-m6.log 2>&1 || { tail -20 $W/dry-m6.log; exit 1; }\ncmp $W/dry-m6/payloads.jsonl $R/dry/m6/payloads.jsonl || { echo \"dry/m6 is not re-frozen\"; exit 1; }\nrm -rf $W/dry-gs\n$PY -m storygame.runtime.step4_proofs dry-run --cases $R/cases.json --out $W/dry-gs > $W/dry-gs.log 2>&1 || { tail -20 $W/dry-gs.log; exit 1; }\ncmp $W/dry-gs/payloads.jsonl $R/dry/payloads.jsonl || { echo \"gate S dry run is stale\"; exit 1; }\n$PY - <<'PYC'\nimport hashlib, json, pathlib\nfrozen = json.loads(pathlib.Path(\".plans/new-game-plan/step4-run/frozen-sha256.json\").read_text())\nbad = [p for p, h in frozen.items() if hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() != h]\nassert not bad, f\"frozen hashes stale: {bad}\"\nnew = frozen[\".plans/new-game-plan/step4-run/dry/m6/payloads.jsonl\"]\nassert new in pathlib.Path(\".plans/new-game-plan/step4-prereg.md\").read_text(), \"prereg table lacks the new m6 hash\"\nPYC\n.venv/bin/ruff check .\nfiles=$(grep -l -e \"1C\" -e \"1c_\" -e \"transfer_window\" -e \"dock_ramp\" -e \"SL-1C\" tests/test_*.py | sort -u)\ntimeout 1500 $PY -m pytest -q -p no:cacheprovider -n 8 $files tests/test_step4_*.py tests/test_package_view_scope.py tests/test_gap_rules.py tests/test_markdown_story_package.py tests/test_shard_balance.py tests/test_regen_shard_durations.py tests/test_quick_suite.py $(ls tests/test_*snapshot*.py) > $W/related-tests.log 2>&1 || { tail -60 $W/related-tests.log; exit 1; }\ntail -2 $W/related-tests.log\nrm .venv\ngit add -A\ngit diff --cached --stat\ngit diff --cached > $W/refreeze-m6.patch\nextra=$(git diff --cached --name-only | grep -v -e '^\\.plans/new-game-plan/step4-run/dry/m6/' -e '^\\.plans/new-game-plan/step4-run/frozen-sha256\\.json$' -e '^\\.plans/new-game-plan/step4-prereg\\.md$' || true)\nif [ -n \"$extra\" ]; then echo \"unexpected files: $extra\"; exit 1; fi\n"
+    }
+  ]
+}
