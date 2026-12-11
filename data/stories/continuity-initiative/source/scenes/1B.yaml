@@ -165,7 +165,7 @@ facts:
       source_kind: message
       source_entity: theorist
       fallback_text: $theorist claims that the missing are still alive, though he refuses to explain how he knows. His warning gives $player reason to believe the disappeared people are captives rather than casualties.
-      nudge_text: $theorist goes quiet whenever the missing come up, as if he knows what happened to them.
+      nudge_text: The stranger goes quiet whenever the missing come up, as if he knows what happened to them.
   theorist_retains_system_access:
     purpose: $player has observed $theorist using retained Continuity-system access.
   pursuit_closing_in:
