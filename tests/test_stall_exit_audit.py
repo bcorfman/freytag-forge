@@ -36,9 +36,9 @@ def test_neutral_staller_leaves_each_scene_by_handoff_plus_three(scene_id: str) 
 @pytest.mark.parametrize(
     ("scene_id", "carried"),
     [
-        ("2A", "processing_numbers_copied"),
+        ("2A", "possible_friend_reached"),
         ("2A", "service_level_access_known"),
-        ("2B", "processing_numbers_copied"),
+        ("2B", "possible_friend_reached"),
         ("2B", "service_level_access_known"),
         ("2B", "cover_suspected"),
     ],

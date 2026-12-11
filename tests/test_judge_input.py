@@ -111,7 +111,7 @@ def test_judge_turns_projects_character_place_labels_without_changing_turn() -> 
 
 def test_judge_turns_lists_fixed_things() -> None:
     turn = {
-        "narration": sw("$player.first checks the service entrance beside the processing line."),
+        "narration": sw("$player.first checks the service entrance beside the dock ramp."),
         "item_facts_before": {
             "service entrance": {"place": "service level"},
             sw("$route_clue.noun.cap"): {"place": sw("$player.first")},

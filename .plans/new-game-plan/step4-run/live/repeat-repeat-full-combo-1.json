@@ -1,0 +1,56 @@
+{
+  "proof": "repeat-full-combo-1",
+  "arm": "t3+t4+t1+nc",
+  "live_from": 1,
+  "turns": [
+    {
+      "turn": 1,
+      "command": "Search the back door for signs of forced entry.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 2,
+      "command": "Inspect the wall calendar carefully.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 3,
+      "command": "Study the lake photograph closely.",
+      "replayed": false,
+      "text": "Kristin's eyes fix on the lake photograph, and she takes a step closer to examine it more carefully. The image shows her and Michelle smiling, standing by the lake's edge, a moment captured in time that brings back fond memories. As she looks at it, she notices the way the sunlight reflects off the water's surface in the photo. The pear-shaped magnet still holds it firmly in place against the refrigerator.",
+      "stop": null
+    },
+    {
+      "turn": 4,
+      "command": "Read the text on Michelle's phone.",
+      "replayed": false,
+      "text": "Kristin's eyes are fixed on Michelle's phone as she begins to scroll through the messages, her thumb moving swiftly over the screen. She is searching for any clues that might explain Michelle's disappearance, and her expression turns serious as she scans the conversations. One thing she notices is that Michelle's phone has a few unread messages from an unknown number, and the most recent one is from earlier today. The sunlight streaming through the window highlights the concern etched on her face as she reads the messages.",
+      "stop": null
+    },
+    {
+      "turn": 5,
+      "command": "Look closely at the workstation.",
+      "replayed": false,
+      "text": "Kristin's eyes focus on the workstation, taking in the details of the area. The mug of tea sits on the edge of the workstation, next to the folded reading glasses on the manuscript pages marked in red pen. The wooden chair lies overturned on the floor, its single seat empty. The workstation itself appears tidy, with the drawer flush against the frame. One thing she notices is the manuscript pages, marked in red pen, which seem to be the focus of Michelle's recent work. Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.",
+      "stop": null
+    },
+    {
+      "turn": 6,
+      "command": "Open the drawer.",
+      "replayed": false,
+      "text": "Kristin reaches for the drawer and pulls it open. The drawer slides out smoothly, revealing its contents. Inside, she sees a collection of pens, pencils, and highlighters, all neatly organized in a tray. There's also a small notebook with a few scribbled notes and a pack of sticky notes. As she opens the drawer, she notices that it was closed and flush against the frame, but now it's open, revealing a small gap between the drawer and the workstation. One thing she notices about the drawer is that its interior is surprisingly tidy, with each item having its own designated space.",
+      "stop": null
+    },
+    {
+      "turn": 7,
+      "command": "Check the mug of tea.",
+      "replayed": false,
+      "text": "Kristin's eyes shift from the open drawer to the workstation, where the mug of tea sits beside the manuscript pages and reading glasses. She walks over to the workstation, her gaze fixed on the mug. It's still full, with no signs of spills or disturbance. The tea has likely gone cold by now, but it doesn't seem to have been touched during the apparent break-in. Kristin wonders if Michelle might have been interrupted while working, or if the tea was left here intentionally.",
+      "stop": null
+    }
+  ]
+}

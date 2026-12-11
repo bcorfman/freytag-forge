@@ -46,8 +46,8 @@ def _knowledge(knowledge_id: str):
 
 def test_1c_realizations_are_exclusive_once_the_storylet_fires() -> None:
     for first, other in (
-        ("k_sl_1c_c_copy_numbers", "k_sl_1c_c_secure_route"),
-        ("k_sl_1c_c_secure_route", "k_sl_1c_c_copy_numbers"),
+        ("k_sl_1c_c_reach_her", "k_sl_1c_c_secure_route"),
+        ("k_sl_1c_c_secure_route", "k_sl_1c_c_reach_her"),
     ):
         state = _scene_1c_state()
         state.active_event_ids.add("SL-1C-C")
@@ -59,8 +59,8 @@ def test_1c_realizations_are_exclusive_once_the_storylet_fires() -> None:
 
         engine = RuntimeEngine(state, provider)
         command = (
-            "Copy the prisoner numbers."
-            if first.endswith("copy_numbers")
+            "Give the hooded woman my watch."
+            if first.endswith("reach_her")
             else sw("Ask $theorist.first about the transfer route.")
         )
         engine.turn(command)
@@ -75,17 +75,17 @@ def test_1c_earned_reveal_and_forced_handoff_pin_delivery_cost_behavior() -> Non
     _fact(earned, "facility_proof")
     earned.active_event_ids.add("SL-1C-B")
     RuntimeEngine(earned, lambda _: _turn(_knowledge("k_sl_1c_b_r1").delivery_text, "k_sl_1c_b_r1")).turn(
-        "Read the identification numbers on the uniforms below."
+        "Study the captives on the ramp."
     )
-    earned_cost = earned.facts.matching("evidence_gap_processing_numbers", subject="story")
+    earned_cost = earned.facts.matching("possible_friend_reached", subject="story")
 
     forced = _scene_1c_state()
     _fact(forced, "facility_proof")
     forced.staged_handoff_fact_ids = ("captives_confirmed_alive",)
     RuntimeEngine(forced, lambda _: {"segments": [{"kind": "narration", "text": "The view is brief."}]}).turn(
-        "Search the processing line."
+        "Search the ramp."
     )
-    forced_cost = forced.facts.matching("evidence_gap_processing_numbers", subject="story")
+    forced_cost = forced.facts.matching("possible_friend_reached", subject="story")
 
     assert bool(earned_cost) is False
     assert bool(forced_cost) is False
@@ -98,11 +98,11 @@ def test_1c_incident_outcome_bypasses_min_turns_floor() -> None:
     engine = RuntimeEngine(
         state,
         lambda _: _turn(
-            sw("$player.first copies the prisoner numbers and matches them to missing-person records."),
-            "k_sl_1c_c_copy_numbers",
+            sw("$player.first reaches the hooded woman and presses her watch into her hand."),
+            "k_sl_1c_c_reach_her",
         ),
     )
-    result = engine.turn("Copy the prisoner numbers.")
+    result = engine.turn("Give the hooded woman my watch.")
     assert state.current_scene_id == "2A"
     assert state.turn_index - state.scene_entered_at_turn == 0
     assert result.segments[1].text == sw(
@@ -127,12 +127,12 @@ def test_rejected_turn_restores_security_pacing_then_accepted_turn_fires_it() ->
         return {"segments": [{"kind": "narration", "text": sw("$executive.first is in the room.")}]}
 
     with pytest.raises(ProposalValidationError):
-        RuntimeEngine(state, rejected).turn("Wait and watch the terminal.")
+        RuntimeEngine(state, rejected).turn("Inspect the loading docks.")
     assert state.snapshot() == before
     assert "transfer_window_1c" not in state.fired_event_ids
 
     accepted = RuntimeEngine(state, lambda _: {"segments": [{"kind": "narration", "text": "The terminal is quiet."}]})
-    result = accepted.turn("Wait and watch the terminal.")
+    result = accepted.turn("Inspect the loading docks.")
     assert "transfer_window_1c" in state.fired_event_ids
     assert Fact(predicate="transfer_window_missed", subject="story", value="true") in state.facts.asserted
     assert state.last_turn_delivery.complication_text == (
@@ -150,7 +150,7 @@ def test_clarification_turn_does_not_advance_pacing(monkeypatch: pytest.MonkeyPa
     clarification = Clarification(
         "Inspect the access point.",
         "access point",
-        (("service_entrance", "service entrance"), ("observation_shaft", "observation shaft")),
+        (("service_entrance", "service entrance"), ("dock_ramp", "dock ramp")),
         0,
     )
     monkeypatch.setattr(
@@ -175,7 +175,7 @@ def test_clarification_turn_does_not_advance_pacing(monkeypatch: pytest.MonkeyPa
 def test_1c_missed_window_withdraws_without_unearned_facts() -> None:
     state = _scene_1c_state()
     engine = RuntimeEngine(state, lambda _: {"segments": [{"kind": "narration", "text": "The terminal is quiet."}]})
-    results = [engine.turn("Wait and watch the terminal.") for _ in range(10)]
+    results = [engine.turn("Inspect the loading docks.") for _ in range(10)]
 
     assert state.facts.matching("transfer_window_missed", subject="story")
     assert state.facts.matching("facility_infiltration_needed", subject="story")

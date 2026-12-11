@@ -1,0 +1,113 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.entry_snapshots import check_entry_snapshots, load_entry_snapshot, state_from_snapshot
+from storygame.runtime.state import RuntimeState
+from storygame.runtime.world_model import world_for
+from storygame.story_package.loader import load_story_package
+
+ROOT = Path(__file__).parents[1]
+STORY_ROOT = ROOT / "data/stories/continuity-initiative"
+PACKAGE = load_story_package(STORY_ROOT)
+COMMAND = "Read the text on Michelle's phone."
+
+
+def _state() -> RuntimeState:
+    return state_from_snapshot(
+        PACKAGE,
+        load_entry_snapshot(STORY_ROOT, "1A"),
+        STORY_ROOT,
+    )
+
+
+def _reply(*, prose: str, about: list[str], changes: list[dict] | None = None) -> dict:
+    return {
+        "prose": prose,
+        "attempt": {"about": about, "relocates": []},
+        "clarify": [],
+        "additions": [],
+        "changes": changes or [],
+        "commitments": [],
+        "discovery": None,
+    }
+
+
+def _model(reply: dict) -> FakeModel:
+    return FakeModel([{"kind": "draft", "piece": 1, "reply": reply}])
+
+
+def test_held_use_picks_up_named_phone_before_request_and_commit() -> None:
+    state = _state()
+    model = _model(_reply(prose="Kristin reads the text on Michelle's phone.", about=["Michelle's phone"]))
+
+    result = run_draft_line(state, COMMAND, model)
+
+    request = model.requests[0].payload
+    phone = next(row for row in request["scene"]["things"] if row["name"] == "Michelle's phone")
+    assert request["command"].startswith("Kristin picked up Michelle's phone. ")
+    assert phone["held_by"] == "Kristin"
+    assert "placed" not in phone
+    assert world_for(state.package, state.facts).holder("friend_phone") == "player"
+    assert result.records[-1].outcome == "committed"
+
+
+def test_held_use_does_not_add_step_for_phone_already_held() -> None:
+    state = _state()
+    world = world_for(state.package, state.facts)
+    assert world.move("friend_phone", "player").ok
+    model = _model(_reply(prose="Kristin reads the text on Michelle's phone.", about=["Michelle's phone"]))
+
+    run_draft_line(state, COMMAND, model)
+
+    request = model.requests[0].payload
+    assert request["command"] == COMMAND
+    assert next(row for row in request["scene"]["things"] if row["name"] == "Michelle's phone")["held_by"] == "Kristin"
+
+
+def test_held_use_does_not_pick_up_an_unnamed_phone() -> None:
+    state = _state()
+    model = _model(_reply(prose="Kristin reads the wall calendar.", about=["wall calendar"]))
+
+    run_draft_line(state, "Read the wall calendar.", model)
+
+    assert model.requests[0].payload["command"] == "Read the wall calendar."
+    assert world_for(state.package, state.facts).parent("friend_phone") == "kitchen"
+
+
+def test_held_use_failed_line_leaves_phone_in_place() -> None:
+    state = _state()
+    before = world_for(state.package, state.facts).parent("friend_phone")
+    model = _model(
+        _reply(
+            prose="Kristin tries to move the phone.",
+            about=["Michelle's phone"],
+            changes=[
+                {"op": "place", "thing": "Michelle's phone", "to": "nowhere", "by": "Kristin"},
+            ],
+        )
+    )
+
+    result = run_draft_line(state, COMMAND, model, repair_used=True)
+
+    assert result.records[-1].stop == "piece_failure"
+    assert world_for(state.package, state.facts).parent("friend_phone") == before
+
+
+def test_held_use_ignores_a_named_thing_without_use_held() -> None:
+    state = _state()
+    model = _model(_reply(prose="Kristin reads the mug of tea.", about=["mug of tea"]))
+
+    run_draft_line(state, "Read the mug of tea.", model)
+
+    assert model.requests[0].payload["command"] == "Read the mug of tea."
+    assert world_for(state.package, state.facts).holder("friend_tea_mug") is None
+
+
+def test_held_use_package_field_and_entry_snapshots() -> None:
+    phone = next(item for item in PACKAGE.world.items if item.id == "friend_phone")
+
+    assert phone.use_held is True
+    assert check_entry_snapshots(STORY_ROOT) == []

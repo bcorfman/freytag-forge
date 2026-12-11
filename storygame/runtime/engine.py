@@ -37,6 +37,7 @@ from storygame.runtime.cue_lifecycle import (
     staged_cue_is_eligible,
     staged_cue_reveal_is_reachable,
 )
+from storygame.runtime.draft_nudge import eligible_staged_deliveries
 from storygame.runtime.embellishments import check_for_state, commit_for_state
 from storygame.runtime.facts import Fact
 from storygame.runtime.incidents import resolved_incident_outcome
@@ -1037,7 +1038,7 @@ class RuntimeEngine(CanonicalEventMixin):
         return {
             text
             for delivery in self.state.package.deliveries
-            for text in (delivery.cue_text, delivery.escalation_text, delivery.fallback_text)
+            for text in (delivery.cue_text, delivery.escalation_text, delivery.fallback_text, delivery.nudge_text)
             if text is not None
         }
 
@@ -1849,18 +1850,7 @@ class RuntimeEngine(CanonicalEventMixin):
         for event in proposal.events:
             for operation in event.operations:
                 self.state._apply_operation(candidate_facts, operation)
-        deliveries = {
-            fact_id: delivery
-            for fact_id, delivery in deliveries.items()
-            if staged_cue_is_eligible(
-                self.state,
-                delivery,
-                final_scene_id=self.state.current_scene_id,
-                final_facts=candidate_facts,
-                reveal_available=True,
-                check_stage=False,
-            )
-        }
+        deliveries = eligible_staged_deliveries(self.state, candidate_facts)
         delivery_operations = tuple(
             operation
             for delivery in deliveries.values()

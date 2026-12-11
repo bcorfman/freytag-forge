@@ -53,7 +53,7 @@ def test_clean_no_gap_run_passes(tmp_path: Path, gaps: dict[str, penalty.GapLine
 
 
 def test_no_gap_penalty_fails_q1(tmp_path: Path, gaps: dict[str, penalty.GapLine]) -> None:
-    for index, narration in enumerate((gaps["processing"].sentence, "The files were left without a copy.")):
+    for index, narration in enumerate((gaps["development"].sentence, "The files were left without a copy.")):
         parent = tmp_path / str(index)
         parent.mkdir()
         result = score(write_run(parent, "case-none", [turn(1, narration)]), gaps)
@@ -61,40 +61,40 @@ def test_no_gap_penalty_fails_q1(tmp_path: Path, gaps: dict[str, penalty.GapLine
 
 
 def test_expected_gap_missing_fails_q2(tmp_path: Path, gaps: dict[str, penalty.GapLine]) -> None:
-    result = score(write_run(tmp_path, "case-processing", [turn(1, "The corridor is quiet.")]), gaps)
+    result = score(write_run(tmp_path, "case-development", [turn(1, "The corridor is quiet.")]), gaps)
     assert any("Q2" in failure for failure in result[0].failures)
 
 
 def test_doubled_line_fails_q7(tmp_path: Path, gaps: dict[str, penalty.GapLine]) -> None:
-    line = gaps["processing"].sentence
-    result = score(write_run(tmp_path, "case-processing", [turn(4, line), turn(5, line)]), gaps)
+    line = gaps["development"].sentence
+    result = score(write_run(tmp_path, "case-development", [turn(4, line), turn(5, line)]), gaps)
     assert any("Q7" in failure for failure in result[0].failures)
 
 
 def test_michelle_says_fails_q6(tmp_path: Path, gaps: dict[str, penalty.GapLine]) -> None:
-    line = gaps["processing"].sentence
-    result = score(write_run(tmp_path, "case-processing", [turn(4, f"Michelle says: {line}")]), gaps)
+    line = gaps["development"].sentence
+    result = score(write_run(tmp_path, "case-development", [turn(4, f"Michelle says: {line}")]), gaps)
     assert any("Q6" in failure for failure in result[0].failures)
 
 
 def test_too_late_fails_q4(tmp_path: Path, gaps: dict[str, penalty.GapLine]) -> None:
-    line = gaps["processing"].sentence
-    result = score(write_run(tmp_path, "case-processing", [turn(4, f"{line} It is too late.")]), gaps)
+    line = gaps["development"].sentence
+    result = score(write_run(tmp_path, "case-development", [turn(4, f"{line} It is too late.")]), gaps)
     assert any("Q4" in failure for failure in result[0].failures)
 
 
-def test_all_expects_processing_and_marked(tmp_path: Path, gaps: dict[str, penalty.GapLine]) -> None:
-    turns = [turn(4, gaps["processing"].sentence), turn(10, gaps["marked"].sentence)]
+def test_all_expects_development_and_marked(tmp_path: Path, gaps: dict[str, penalty.GapLine]) -> None:
+    turns = [turn(4, gaps["development"].sentence), turn(10, gaps["marked"].sentence)]
     result = score(write_run(tmp_path, "case-all", turns), gaps)
     assert not result[0].failures
-    assert result[0].answers["Q3"] == "info (processing=no, marked=no)"
+    assert result[0].answers["Q3"] == "info (development=no, marked=no)"
 
 
 def test_expect_override(tmp_path: Path, gaps: dict[str, penalty.GapLine]) -> None:
-    result = score(write_run(tmp_path, "case-none", [turn(4, gaps["processing"].sentence)]), gaps, "processing")
+    result = score(write_run(tmp_path, "case-none", [turn(4, gaps["development"].sentence)]), gaps, "development")
     assert not result[0].failures
 
 
 def test_real_pacing_has_four_distinct_keys(gaps: dict[str, penalty.GapLine]) -> None:
-    assert set(gaps) == {"processing", "development", "marked"}
-    assert len({line.key for line in gaps.values()}) == 3
+    assert set(gaps) == {"development", "marked"}
+    assert len({line.key for line in gaps.values()}) == 2

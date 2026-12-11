@@ -45,13 +45,14 @@ def test_scene_frame_situation_may_be_omitted() -> None:
     assert SceneFrame(scene_id="3C", pressure="Expose the network and escape").situation == ""
 
 
-def test_scene_1c_frame_situation_names_the_processing_line() -> None:
+def test_scene_1c_frame_situation_names_the_dock_ramp() -> None:
     package = load_story_package(PACKAGE)
     frame = next(item for item in package.knowledge.scene_frames if item.scene_id == "1C")
 
     assert frame.situation == (
-        "The freight terminal has loading docks above a service level. The observation shaft overlooks the processing "
-        "line. The service entrance is at the freight terminal."
+        "The freight terminal has loading docks above a service level. A dock ramp runs down from the loading docks to "
+        "the service level, with a roll-up door at the bottom. Water pallets stand about ten metres from the top of "
+        "the ramp. The service entrance is at the freight terminal."
     )
 
 
@@ -139,7 +140,8 @@ def test_scene_3c_places_broadcast_chamber_and_moves_archive_to_kristin() -> Non
     assert apply_world_effects(package, state.facts) == ()
     state.current_scene_id = "3C"
 
-    assert apply_scene_placements(package, state.facts, "3C") == ()
+    refusals = apply_scene_placements(package, state.facts, "3C")
+    assert [(item.item_id, item.reason) for item in refusals] == [("phase_file", "that parent cannot hold things")]
     world = world_for(package, state.facts)
     assert world.parent("player") == "broadcast_chamber"
     assert world.parent("friend") == "broadcast_chamber"
@@ -164,7 +166,8 @@ def test_scene_3c_places_captives_in_maintenance_network() -> None:
     assert apply_world_effects(package, state.facts) == ()
     state.current_scene_id = "3C"
 
-    assert apply_scene_placements(package, state.facts, "3C") == ()
+    refusals = apply_scene_placements(package, state.facts, "3C")
+    assert [(item.item_id, item.reason) for item in refusals] == [("phase_file", "that parent cannot hold things")]
     world = world_for(package, state.facts)
     assert world.parent("captives") == "maintenance_network"
     assert world.parent("senior_official") == "captives"
@@ -181,7 +184,8 @@ def test_scene_3c_places_pump_controls_and_declares_surface_location() -> None:
     assert apply_world_effects(package, state.facts) == ()
     state.current_scene_id = "3C"
 
-    assert apply_scene_placements(package, state.facts, "3C") == ()
+    refusals = apply_scene_placements(package, state.facts, "3C")
+    assert [(item.item_id, item.reason) for item in refusals] == [("phase_file", "that parent cannot hold things")]
     world = world_for(package, state.facts)
     assert world.parent("drainage_pump_controls") == "maintenance_network"
     facility_escape = next(location for location in package.world.locations if location.id == "facility_escape")
@@ -296,11 +300,12 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "3B",
         "3C",
     ]
-    assert len(package.storylets) == 69  # SL-1A-K and SL-1A-L each add one authored storylet.
+    assert len(package.storylets) == 70  # SL-1A-K and SL-1A-L plus the new 1C-H storylet.
     assert all(storylet.source_links and storylet.sections["Protected boundary"] for storylet in package.storylets)
     assert package.knowledge.schema_version == "2.0"
     assert package.scenes[0].metadata.item_placements == {
         "key_evidence": ItemPlacement(parent="friend_drawer", under=True),
+        "player_watch": ItemPlacement(parent="player", text=sw("on $player.first's wrist")),
         "friend_phone": ItemPlacement(parent="kitchen", text="on the kitchen floor"),
         "player_laptop": ItemPlacement(
             parent="truck_center_console", text=sw("on the center console of $player.first's truck")
@@ -340,7 +345,6 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
     pacing_facts = {effect.fact_id for event in package.pacing.events for effect in event.effects}
     mapped_facts = set(package.knowledge_indexes.facts_to_knowledge)
     pacing_only_facts = {
-        "evidence_gap_processing_numbers",
         "evidence_gap_development_record",
         "evidence_gap_marked_site_list",
         "national_detention_network_known",
@@ -356,7 +360,6 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "inspector_cover_under_review",
         "player_deliberately_left_behind",
         "prisoner_records_corrupted",
-        "processing_numbers_used_in_confrontation",
         "purge_transfers_underway",
         "service_route_used_in_confrontation",
         "los_angeles_facility_lost",
@@ -634,7 +637,8 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_1c_a_r1",
         "k_sl_1c_b_r1",
         "k_sl_1c_b_r2",
-        "k_sl_1c_c_copy_numbers",
+        "k_sl_1c_c_reach_her",
+        "k_sl_1c_h_r1",
         "k_sl_1c_c_secure_route",
         "k_sl_1c_d_r1",
         "k_sl_1c_e_r1",

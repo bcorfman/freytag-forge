@@ -102,6 +102,7 @@ facts:
       source_kind: observation
       source_entity: player
       fallback_text: $player pulls her own file first. It says she was retained to lead investigators to $theorist.last. It says she was predicted to lead investigators to $theorist.last. The file names $secret_system. The $author_record.noun below names $theorist.first $theorist.last.
+      nudge_text: The archive terminal is still open, its cursor waiting. $player's own file is the quickest one to pull.
   badge_checks_read:
     purpose: $player has read the three checks listed in the $author_record.noun's access section.
     on_assert: []
@@ -119,24 +120,28 @@ facts:
       source_kind: observation
       source_entity: player
       fallback_text: $player was bait. $player's file says she was left behind as bait. $antagonist.first expected her to lead investigators to $theorist.
+      nudge_text: $player's file doesn't say taken, or missing. It says RETAINED.
   theorist_secret_system_role_known:
     purpose: $player knows $theorist wrote $secret_system AI software to identify threats.
     delivery:
       source_kind: message
       source_entity: theorist
       fallback_text: $theorist admits that he helped write $secret_system. He says he tried to stop it after he learned its purpose.
+      nudge_text: The $author_record.noun just below her file lists $theorist as its author. He hasn't said a word about it.
   theorist_claimed_reform_motive:
     purpose: $theorist has claimed he broke with $antagonist.first after learning $secret_system would be used for mass detention/control.
     delivery:
       source_kind: message
       source_entity: theorist
       fallback_text: $theorist says he tried to destroy $secret_system after he learned its purpose. He meant to expose the program and stop it from becoming a tool of political control.
+      nudge_text: $theorist built part of the machine that took $friend, and he has walked beside $player through all of it without a word. $player's hands shake with rage at $theorist's seeming betrayal, and she feels like she can barely contain her anger.
   friend_resistance_known:
     purpose: $player knows $friend is actively sabotaging the facility from inside.
     delivery:
       source_kind: message
       source_entity: friend
       fallback_text: $friend's resistance is active inside the facility. $friend's maintenance reply confirms that her hidden resistance is active inside the facility. Her coded messages have been delaying the program and helping people survive.
+      nudge_text: The maintenance line is signed with the name only $player uses for $friend. It is either her, or someone who wants $player to believe so.
   evidence_gap_development_record:
     purpose: $player missed copying the development record bearing $theorist's name when time ran out.
   theorist_name_kept:
@@ -150,6 +155,7 @@ facts:
       source_kind: message
       source_entity: theorist
       fallback_text: $theorist's name stays in the record. $player keeps $theorist's name in the $secret_system $author_record.noun. Evidence intact. The development evidence remains intact.
+      nudge_text: $theorist asked to delete his name from the $author_record.noun before they copy the files. It is still there.
   theorist_name_erased:
     purpose: $player allowed $theorist's name to be erased from the $secret_system $author_record.noun.
     on_assert:
@@ -161,12 +167,14 @@ facts:
       source_kind: message
       source_entity: theorist
       fallback_text: $theorist's name erased from the record. $player lets $theorist erase his name from the $secret_system $author_record.noun. The record has a gap. The development record now has a gap.
+      nudge_text: He is watching her face, waiting for an answer.
   friend_reply_received:
     purpose: $friend answered $player once through the medical terminal.
     delivery:
       source_kind: message
       source_entity: friend
       fallback_text: $player replies to the maintenance line on the medical terminal. $friend answers once. She is alive and working inside the facility. She will send a route.
+      nudge_text: The cursor on the maintenance line is still blinking, waiting on her reply.
   audit_window_missed:
     purpose: The archive audit reached the stacks before $player resolved the incident.
     delivery:
@@ -685,6 +693,10 @@ reveals:
         audit_window_missed: false
       text: Dozens of prisoner transfers sit held in the transfer queue, each pushed back a week under a maintenance ticket. Every ticket is closed with the same code, sensor fault. It is the excuse the building uses for anything it does not want to look at, and someone is using it on purpose.
       earn_when: opens or reads the transfer queue on the archive terminals
+      text_when:
+      - when:
+        - designation_compared
+        text: Dozens of onward transfers sit held in the transfer queue, each pushed back a week under a maintenance ticket. One is for group $designation_group, the group $player watched go down the ramp at the freight terminal; it has not moved since. Every ticket is closed with the same code, sensor fault. It is the excuse the building uses for anything it does not want to look at, and someone is using it on purpose.
 - id: sl_2b_g
   storylet_id: SL-2B-G
   title: The Ticket Header

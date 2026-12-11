@@ -146,6 +146,7 @@ class _Entity:
     enterable: bool | None = None
     enter_pole: str | None = None
     seat_for: str | None = None
+    opens: tuple[str, ...] = ()
     positions: tuple[str, ...] = ()
     view: tuple[dict[str, Any], ...] = ()
     contents_complete: bool = False
@@ -372,6 +373,11 @@ class WorldSchema:
                 fixed = declared_fixed(kind)
             if fixed is None:
                 fixed = any(default_kind in schema.ancestors(kind) for default_kind in ("furniture", "opening"))
+            opens = entity_data.get("opens", [])
+            if not isinstance(opens, (list, tuple)):
+                raise SchemaError(f"entity '{entity_id}' opens must be a list")
+            if any(not isinstance(target_id, str) or not target_id for target_id in opens):
+                raise SchemaError(f"entity '{entity_id}' opens contains an invalid entity id")
             entities[entity_id] = _Entity(
                 entity_id,
                 entity_data.get("name", ""),
@@ -388,6 +394,7 @@ class WorldSchema:
                 entity_data.get("enterable"),
                 entity_data.get("enter_pole"),
                 entity_data.get("seat_for"),
+                tuple(opens),
                 (),
                 tuple(view),
                 contents_complete,
@@ -443,6 +450,15 @@ class WorldSchema:
                 if content_id in entities:
                     raise SchemaError("duplicate expanded content")
                 entities[content_id] = _Entity(content_id, content_name, "thing", parent=entity.id)
+        for entity in entities.values():
+            for target_id in entity.opens:
+                if target_id == entity.id:
+                    raise SchemaError(f"entity '{entity.id}' opens itself '{target_id}'")
+                target = entities.get(target_id)
+                if target is None:
+                    raise SchemaError(f"entity '{entity.id}' opens an unknown entity '{target_id}'")
+                if not any(set(axis["poles"]) == {"locked", "unlocked"} for axis in target.axes):
+                    raise SchemaError(f"entity '{entity.id}' opens non-lockable entity '{target_id}'")
         axis_poles = {}
         for entity in entities.values():
             if entity.openable:
@@ -759,6 +775,79 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         """Return whether an entity can be opened and closed."""
         entity = self._entity(entity_id)
         return bool(entity and entity.openable)
+
+    def opens(self, entity_id) -> tuple[str, ...]:
+        """Return the declared and dynamic targets opened by an entity."""
+        entity = self._entity(entity_id)
+        if entity is None:
+            return ()
+        dynamic = (fact.object for fact in self._facts("wk_opens", entity_id) if fact.object is not None)
+        return tuple(sorted({*entity.opens, *dynamic}))
+
+    def keys_for(self, target_id) -> tuple[str, ...]:
+        """Return entities that open a target, in ID order."""
+        declared = {entity.id for entity in self.schema.entities.values() if target_id in entity.opens}
+        dynamic = {fact.subject for fact in self._facts("wk_opens") if fact.object == target_id}
+        return tuple(sorted(declared | dynamic))
+
+    def key_held_for(self, target_id, by) -> str | None:
+        """Return the first tied key held by an entity for a target."""
+        if by is None or not self.exists(target_id) or not self.exists(by):
+            return None
+        return next((key_id for key_id in self.keys_for(target_id) if self.holds(by, key_id)), None)
+
+    def is_lockable(self, entity_id) -> bool:
+        """Return whether an entity declares a locked/unlocked axis."""
+        return any(set(axis["poles"]) == {"locked", "unlocked"} for axis in self._axes(entity_id))
+
+    def set_opens(self, key_id, target_id) -> OpResult:
+        """Tie an entity to a lockable target it may open."""
+        if not self.exists(key_id):
+            return self._bad("unknown key")
+        if not self.exists(target_id):
+            return self._bad("unknown target")
+        if key_id == target_id:
+            return self._bad("key cannot open itself")
+        if not self.is_lockable(target_id):
+            return self._bad("target is not lockable")
+        self._add("wk_opens", key_id, object_value=target_id)
+        return OpResult(True, id=key_id)
+
+    def lock_state(self, entity_id) -> str | None:
+        """Return a lockable entity's current locked/unlocked pole."""
+        if not self.is_lockable(entity_id):
+            return None
+        axis = next(axis for axis in self._axes(entity_id) if set(axis["poles"]) == {"locked", "unlocked"})
+        state = self.axis_values(entity_id).get(axis["name"])
+        return state if state in {"locked", "unlocked"} else None
+
+    def unlock(self, key_id, target_id, *, by) -> OpResult:
+        """Unlock a tied lockable target with a held key."""
+        if not self.exists(key_id) or target_id not in self.opens(key_id):
+            return self._bad("key does not open that")
+        if not self.is_lockable(target_id):
+            return self._bad("target is not lockable")
+        if self.holder(key_id) != by:
+            return self._bad("key is not held")
+        if self.lock_state(target_id) == "unlocked":
+            return self._bad("already unlocked")
+        if self.lock_state(target_id) != "locked":
+            return self._bad("target state is unknown")
+        return self.set_axis(target_id, "unlocked")
+
+    def lock(self, key_id, target_id, *, by) -> OpResult:
+        """Lock a tied lockable target with a held key."""
+        if not self.exists(key_id) or target_id not in self.opens(key_id):
+            return self._bad("key does not open that")
+        if not self.is_lockable(target_id):
+            return self._bad("target is not lockable")
+        if self.holder(key_id) != by:
+            return self._bad("key is not held")
+        if self.lock_state(target_id) == "locked":
+            return self._bad("already locked")
+        if self.lock_state(target_id) != "unlocked":
+            return self._bad("target state is unknown")
+        return self.set_axis(target_id, "locked")
 
     def seed(self):
         """Write missing initial facts without overwriting played state."""

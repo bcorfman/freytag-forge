@@ -29,6 +29,7 @@ class _Addition(_RecordModel):
     kind: str
     role: str
     points_to: str | None = None
+    opens: str | None = Field(default=None, exclude_if=lambda value: value is None)
     downgraded: bool = False
     origin_turn: int
 

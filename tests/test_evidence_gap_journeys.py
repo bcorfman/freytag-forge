@@ -9,7 +9,7 @@ provenance and preserve the resulting costs through 3C.
 The gap itself is the provenance: the existing forced-delivery and earned-
 delivery tests establish that a selected gap is fallback and an unselected
 delivery is earned. The 3C routes-collapse text is covered synthetically for
-all eight subsets by
+all four subsets by
 ``test_3c_pacing_prioritizes_records_over_check_for_all_gap_combinations``.
 """
 
@@ -42,24 +42,21 @@ PLAYED = _legacy_package(PACKAGE)
 AUTHORED_TURN_BUDGET = 122
 
 GAPS = (
-    "evidence_gap_processing_numbers",
     "evidence_gap_development_record",
     "evidence_gap_marked_site_list",
 )
 DELIVERY_FACTS = (
-    "captives_confirmed_alive",
     "theorist_secret_system_role_known",
     "detention_locations_secured",
 )
 WITHHELD_REALIZATIONS = (
-    ("k_sl_1c_c_copy_numbers", "k_sl_1c_c_secure_route"),
     ("k_sl_2b_b_r4",),
     ("k_sl_3b_b_r1", "k_sl_3b_b_r2"),
 )
 # In 2B the development-record gap is the cost of the earned "erase Brandon's name" outcome, and the neutral
 # recovery carries no cost. A journey with the 2B gap withholds the keep-the-name outcome so the thorough policy
 # takes the erase outcome; a journey without it withholds the erase outcome so the policy keeps the name.
-WITHHELD_WHEN_GAP_NOT_SELECTED = ((), ("k_sl_2b_b_r5",), ())
+WITHHELD_WHEN_GAP_NOT_SELECTED = (("k_sl_2b_b_r5",), ())
 
 
 @dataclass
@@ -129,7 +126,7 @@ def _play(withheld: set[str]) -> Journey:
     return journey
 
 
-def _journey_for(combination: tuple[bool, bool, bool]) -> Journey:
+def _journey_for(combination: tuple[bool, bool]) -> Journey:
     withheld = {
         knowledge_id
         for chosen, selected_realizations, unselected_realizations in zip(
@@ -140,9 +137,9 @@ def _journey_for(combination: tuple[bool, bool, bool]) -> Journey:
     return _play(withheld)
 
 
-@pytest.mark.parametrize("combination", product((False, True), repeat=3))
+@pytest.mark.parametrize("combination", product((False, True), repeat=2))
 @pytest.mark.nightly
-def test_every_reachable_evidence_gap_combination(combination: tuple[bool, bool, bool]) -> None:
+def test_every_reachable_evidence_gap_combination(combination: tuple[bool, bool]) -> None:
     """A subset with gaps is labeled fallback, never earned."""
 
     selected_gaps = {gap for gap, chosen in zip(GAPS, combination, strict=True) if chosen}
@@ -154,16 +151,15 @@ def test_every_reachable_evidence_gap_combination(combination: tuple[bool, bool,
     assert {gap for gap in GAPS if _asserted(state, gap)} == selected_gaps
     assert all(_asserted(state, delivery) for delivery in DELIVERY_FACTS)
     assert journey.gaps_at_3c is not None
-    assert journey.gaps_at_3c & set(GAPS[:2]) == selected_gaps & set(GAPS[:2])
-    assert (GAPS[2] in journey.gaps_at_3c) == (GAPS[2] in selected_gaps)
+    assert journey.gaps_at_3c & set(GAPS) == selected_gaps
     for delivery, gap, chosen in zip(DELIVERY_FACTS, GAPS, combination, strict=True):
         assert _asserted(state, delivery)
         assert _asserted(state, gap) is chosen
 
 
-@pytest.mark.parametrize("combination", product((False, True), repeat=3))
+@pytest.mark.parametrize("combination", product((False, True), repeat=2))
 @pytest.mark.nightly
-def test_evidence_gap_3c_pressure_text(combination: tuple[bool, bool, bool]) -> None:
+def test_evidence_gap_3c_pressure_text(combination: tuple[bool, bool]) -> None:
     """Each 3C pressure realization follows the selected fallback gaps."""
 
     selected_gaps = {gap for gap, chosen in zip(GAPS, combination, strict=True) if chosen}

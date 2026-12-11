@@ -10,6 +10,7 @@ from storygame.runtime.draft_request import (
     TRIGGERS,
     build_draft_payload,
 )
+from storygame.runtime.draft_wire import render_draft
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.facts import Fact
@@ -214,10 +215,27 @@ def test_request_describes_carrying_and_nested_things_without_relations():
     )
     laptop = next(row for row in payload["scene"]["things"] if row["name"] == sw("$player.first's laptop"))
 
-    assert memory_card == {"name": sw("$friend.first's $key_evidence.noun"), "held_by": sw("$player.first")}
+    assert memory_card == {
+        "name": sw("$friend.first's $key_evidence.noun"),
+        "held_by": sw("$player.first"),
+    }
     assert laptop["place"] == "center console"
     assert "held_by" not in laptop
     assert all("relation" not in row for group in payload["scene"].values() if isinstance(group, list) for row in group)
+
+
+def test_request_omits_placed_for_held_things_but_keeps_phone_placement():
+    _, held_payload = _payload(ROOT / "data" / "stories" / "continuity-initiative", "1B")
+    memory_card = next(
+        row for row in held_payload["scene"]["things"] if row["name"] == sw("$friend.first's $key_evidence.noun")
+    )
+
+    _, phone_payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
+    phone = next(row for row in phone_payload["scene"]["things"] if row["name"] == "Michelle's phone")
+
+    assert memory_card["held_by"] == sw("$player.first")
+    assert "placed" not in memory_card
+    assert phone["placed"] == "on the kitchen floor"
 
 
 def test_request_omits_pressure_when_only_punctuation_and_spacing_differ():
@@ -229,3 +247,47 @@ def test_request_omits_pressure_when_only_punctuation_and_spacing_differ():
     rebuilt = build_draft_payload(state, command="Inspect the room.", projection=projection)
 
     assert rebuilt["outline"] == payload["outline"]
+
+
+def test_request_includes_placed_authored_phone_placement():
+    _state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
+
+    phone = next(row for row in payload["scene"]["things"] if row["name"] == "Michelle's phone")
+
+    assert phone["placed"] == "on the kitchen floor"
+
+
+def test_request_omits_placed_for_things_without_authored_placement():
+    state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
+    world = world_for(state.package, state.facts)
+
+    for row in payload["scene"]["things"]:
+        entity_id = world.resolve(row["name"])
+        if world.place_text(entity_id) is None:
+            assert "placed" not in row
+
+
+def test_request_omits_placed_authored_phone_placement_after_wk_moved():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state = _state(root)
+    state.facts.assert_fact(Fact(predicate="wk_moved", subject="friend_phone", value="true"))
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
+    payload = build_draft_payload(state, command="Inspect the room.", projection=projection)
+
+    phone = next(row for row in payload["scene"]["things"] if row["name"] == "Michelle's phone")
+
+    assert "placed" not in phone
+
+
+def test_request_never_includes_placed_for_people():
+    _state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
+
+    assert all("placed" not in row for row in payload["scene"]["people"])
+
+
+def test_rendered_request_includes_placed_phone_text():
+    _state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
+
+    _system, user = render_draft(payload)
+
+    assert "- Michelle's phone. Place: Michelle's kitchen. It is on the kitchen floor." in user

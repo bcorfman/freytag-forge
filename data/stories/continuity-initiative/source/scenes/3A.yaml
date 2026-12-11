@@ -26,6 +26,7 @@ items:
 - emergency_surface_gates
 - wrist_tags
 - checkpoint_reader
+- player_watch
 setting: []
 prop_pool: []
 entry: "A partly unsecured detention sector opens onto rows of captives. Secret messages crackle through $secret_channel.plural, and the prisoners move with a discipline no captor has taught them - someone inside has been organizing this long before rescue arrived.\n\n"
@@ -64,7 +65,7 @@ outline:
   - scattered radios
   - secret messages
   - tightening security
-  prose: "$player follows $friend's maintenance route into one partly unsecured detention sector, not a mass release. She expects rows of helpless captives. Instead, $friend speaks into $secret_channel.noun.a, coordinating prisoners through secret messages and sympathetic facility workers.\n\n$friend is beside the captives.\n\nThey are awake. The dose they were given is for the trip, and it wears off in the detention block. $friend says waking them was the easy part. Getting them to trust the announcements took longer.\n\nEach captive wears a plastic tag on the wrist, and every tag carries the same transfer date, a week old. They were all due out a week ago. They are alive because $friend held them, one ticket at a time, from the medical terminal in the archive; she could reach nothing else. If $player has seen the held transfers, she knows the closing code on the tags, and she knows who wrote the tickets she could not place in 2B. If she freed a cart in 2C, the tags on the cart's captives are the same.\n\nThe $secret_channel.plural are tuned to the facility's own loop, the same ninety seconds that played in the park and at the freight terminal. $friend's secret messages ride inside it and change one word. The captives know the loop by heart, and the guards have stopped hearing it, so it is the one voice upstairs does not listen to. That is how she taught them to trust a voice they could not see. When the loop stops, $friend says, everyone will know.\n\nThe reunion gets one unhurried moment before the purge countdown takes over again. $player and $friend can speak to each other before anyone asks either of them for anything.\n\n$player's choice in 2C shows here. If she freed a cart of captives, they came down with her, and they join $friend's people. If she transmitted the evidence, the upload is still running, the other sectors are sealed, and $friend's route was the only way in.\n\n$friend explains that the facility contains only a fraction of the missing millions. Freeing them will matter only if the broadcast reveals the locations of the remaining sites. $friend points toward the medical level, where the experiment records wait."
+  prose: "$player follows $friend's maintenance route into one partly unsecured detention sector, not a mass release. She expects rows of helpless captives. Instead, $friend speaks into $secret_channel.noun.a, coordinating prisoners through secret messages and sympathetic facility workers.\n\n$friend is beside the captives.\n\nThey are awake. The dose they were given is for the trip, and it wears off in the detention block. $friend says waking them was the easy part. Getting them to trust the announcements took longer.\n\nEach captive wears a plastic intake tag on the wrist, under the long sleeve, put on when they came down the ramp at the freight terminal. Every tag carries a designation and the same onward transfer date, already past. They were all due out before now. They are alive because $friend held them, one ticket at a time, from the medical terminal in the archive; she could reach nothing else. If $player has seen the held transfers, she knows the closing code on the tags, and she knows who wrote the tickets she could not place in 2B. If she freed a cart in 2C, the tags on the cart's captives are the same.\n\nThe $secret_channel.plural are tuned to the facility's own loop, the same ninety seconds that played in the park and at the freight terminal. $friend's secret messages ride inside it and change one word. The captives know the loop by heart, and the guards have stopped hearing it, so it is the one voice upstairs does not listen to. That is how she taught them to trust a voice they could not see. When the loop stops, $friend says, everyone will know.\n\nThe reunion gets one unhurried moment before the purge countdown takes over again. $player and $friend can speak to each other before anyone asks either of them for anything.\n\n$player's choice in 2C shows here. If she freed a cart of captives, they came down with her, and they join $friend's people. If she transmitted the evidence, the upload is still running, the other sectors are sealed, and $friend's route was the only way in.\n\n$friend explains that the facility contains only a fraction of the missing millions. Freeing them will matter only if the broadcast reveals the locations of the remaining sites. $friend points toward the medical level, where the experiment records wait."
 - id: 3A.2
   anchor: scene-3a2--the-experiments
   title: The Experiments
@@ -106,8 +107,9 @@ facts:
       source_entity: player
       fallback_text: $player reaches $friend among the holding blocks in the detention sector. They embrace and share one unhurried moment before $friend turns back to the radio and the rescue.
       cue_text: $friend speaks into $secret_channel.noun.a beside the captives.
+      nudge_text: $friend's voice carries from the holding blocks over a $secret_channel.noun. She can't be far.
   wrist_tags_read:
-    purpose: $player has read the wrist tags showing the captives were due out a week ago.
+    purpose: $player has read the wrist tags showing the captives' onward transfer date has already passed.
     on_assert: []
   radio_loop_known:
     purpose: $player knows $friend's code words ride inside the facility's repeating message.
@@ -139,6 +141,7 @@ facts:
       source_entity: senior_official
       fallback_text: The senior official $antagonist.first framed gives $player one-use authorization for the emergency surface gates. It will expire when $antagonist.first activates his new authority, so it creates a narrow escape window rather than a solution.
       cue_text: A prisoner with an official access seal watches the gate-status panel cycle toward expiry.
+      nudge_text: The senior official waits among the government prisoners, and he seems to know what the gate panel is for.
   detention_uprising_started:
     purpose: $friend’s resistance has openly begun coordinated action and the protagonists are committed to moving toward the command/broadcast levels.
     on_assert:
@@ -150,6 +153,7 @@ facts:
       source_entity: friend
       fallback_text: $friend hands $player the $secret_channel.noun and $player gives the signal. The uprising begins as prisoners rise, disable cameras, and seize internal checkpoints.
       cue_text: $friend turns toward prisoners gathering at the checkpoints. Several cameras show no picture.
+      nudge_text: Prisoners are gathering at the checkpoints, and $friend is holding the $secret_channel.noun out to $player.
   override_codes_deadline_known:
     purpose: $player and $friend understand that the senior official’s authorization to release the emergency surface gates will expire when $antagonist.first activates his new authority, whether or not the codes are secured.
   command_levels_assault_underway:
@@ -158,6 +162,12 @@ facts:
     purpose: $player knows $antagonist.first framed imprisoned officials for the catastrophe before the override deadline.
   detention_lockdown_spreading:
     purpose: Armed teams are sealing detention blocks and cutting the uprising's routes before it can reach the command levels.
+  watch_with_friend:
+    purpose: $player's watch is on $friend's wrist.
+    on_assert:
+    - move: player_watch
+      parent: friend
+      text: on $friend's wrist, under her sleeve
 placements:
   copied_secret_system_files:
     parent: player
@@ -172,7 +182,7 @@ placements:
     parent: facility_escape
   wrist_tags:
     parent: detention_level
-    text: on the wrists of the captives, each stamped with the same transfer date, a week old
+    text: on the captives' wrists under their long sleeves, each stamped with a designation and the same transfer date, already past
   checkpoint_reader:
     parent: detention_level
     text: beside the checkpoint door at the top of the block
@@ -198,6 +208,12 @@ beats:
   say:
   - text: Armored teams seal one holding block after another.
     verbatim: false
+- id: watch_with_friend_3a
+  at_turn: 0
+  when:
+    possible_friend_reached: true
+  sets:
+    watch_with_friend: true
 reveals:
 - id: sl_3a_a
   storylet_id: SL-3A-A
@@ -243,12 +259,19 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: "$player joins $friend beside the captives. They are awake: the dose they were given is for the trip, and it wears off in the detention block. $friend looks up, goes completely still, and then pulls $player into a tight embrace. \"You're here,\" she says, her voice breaking. \"You're really here.\" $player holds on just as hard, and for one unhurried moment nobody asks anything of either of them. Then $friend wipes her eyes, turns back to her secret messages, and points toward the medical level, where the experiment records wait."
+      text: "$player joins $friend beside the captives. They are awake: the dose they were given is for the trip, and it wears off in the detention block. $friend looks up, goes completely still, and then pulls $player into a tight embrace. \"You're here,\" she says, her voice breaking. \"You're really here.\" $player holds on just as hard, and for one unhurried moment nobody asks anything of either of them. Then $friend wipes her eyes and turns back to her secret messages. The prisoners here are ready to move, she says, and they will go on $player's word once there is a way out. She points toward the medical level, where the experiment records wait."
       speaker_text:
         friend: I've been organizing everyone with secret announcements over our $secret_channel.plural.
         theorist: Dr. $friend.last's been organizing everyone with secret announcements over the $secret_channel.plural.
         senior_official: Dr. $friend.last's been organizing everyone with secret announcements over the $secret_channel.plural.
       earn_when: finds $friend in detention, frees the captives, or helps $friend
+      text_when:
+      - when:
+        - possible_friend_reached
+        text: "$player joins $friend beside the captives. They are awake: the dose they were given is for the trip, and it wears off in the detention block. $friend looks up, goes completely still, and then pulls $player into a tight embrace. \"You're here,\" she says, her voice breaking. \"You're really here.\" When they step apart, $friend's sleeve rides up. $player's watch is on her wrist, above an intake tag stamped $friend_designation. For one unhurried moment nobody asks anything of either of them. Then $friend wipes her eyes and turns back to her secret messages. The prisoners here are ready to move, she says, and they will go on $player's word once there is a way out. She points toward the medical level, where the experiment records wait."
+      - when:
+        - possible_friend_unreached
+        text: "$player joins $friend beside the captives. They are awake: the dose they were given is for the trip, and it wears off in the detention block. $friend looks up, goes completely still, and then pulls $player into a tight embrace. \"You're here,\" she says, her voice breaking. \"You're really here.\" When they step apart, $player sees the intake tag on $friend's wrist. It is stamped $friend_designation. For one unhurried moment nobody asks anything of either of them. Then $friend wipes her eyes and turns back to her secret messages. The prisoners here are ready to move, she says, and they will go on $player's word once there is a way out. She points toward the medical level, where the experiment records wait."
     r2:
       realization_id: SL-3A-A-R2
       intent: $player and $friend share an unhurried moment, then $friend reveals that her small sabotage network has become coordinated resistance.
@@ -269,12 +292,19 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $friend looks up, goes completely still, and pulls $player into a tight embrace. "You're really here," she says, her voice breaking. For one unhurried moment nobody asks anything of either of them. Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. $friend points toward the medical level, where the experiment records wait.
+      text: $friend looks up, goes completely still, and pulls $player into a tight embrace. "You're really here," she says, her voice breaking. For one unhurried moment nobody asks anything of either of them. Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. The prisoners here are ready to move, she says, and they will go on $player's word once there is a way out. $friend points toward the medical level, where the experiment records wait.
       speaker_text:
         friend: Freeing this block doesn't mean much unless we expose the other sites too.
         theorist: Dr. $friend.last says freeing this block means little unless we expose the other sites.
         senior_official: Dr. $friend.last says freeing this block means little unless we expose the other sites.
       earn_when: asks $friend about other sites
+      text_when:
+      - when:
+        - possible_friend_reached
+        text: $friend looks up, goes completely still, and pulls $player into a tight embrace. "You're really here," she says, her voice breaking. When they step apart, $friend's sleeve rides up. $player's watch is on her wrist, above an intake tag stamped $friend_designation. For one unhurried moment nobody asks anything of either of them. Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. The prisoners here are ready to move, she says, and they will go on $player's word once there is a way out. $friend points toward the medical level, where the experiment records wait.
+      - when:
+        - possible_friend_unreached
+        text: $friend looks up, goes completely still, and pulls $player into a tight embrace. "You're really here," she says, her voice breaking. When they step apart, $player sees the intake tag on $friend's wrist. It is stamped $friend_designation. For one unhurried moment nobody asks anything of either of them. Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. The prisoners here are ready to move, she says, and they will go on $player's word once there is a way out. $friend points toward the medical level, where the experiment records wait.
 - id: sl_3a_b
   storylet_id: SL-3A-B
   title: The “Rescued” Captives Were Being Prepared
@@ -625,7 +655,7 @@ reveals:
       from_outline:
       - 3A.1
       claim_id: k_sl_3a_f_r1
-      says: The wrist tags show every captive was due out a week ago.
+      says: The wrist tags show every captive's onward transfer date has already passed.
       entities:
       - player
       - wrist_tags

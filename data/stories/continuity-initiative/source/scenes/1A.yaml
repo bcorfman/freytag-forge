@@ -37,6 +37,7 @@ items:
 - back_door_deadbolt
 - truck_radio
 - truck_center_console
+- player_watch
 setting:
 - Sirens carry from the next street.
 - A dog barks behind the empty house next door.
@@ -61,7 +62,7 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: "**Setting:** $friend’s house\n\n**Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n\n**Plot:** $player arrives at $friend's house shortly after the mass disappearance and discovers that $friend is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.\n\n**Hidden canon:** $friend hid $key_evidence.noun.a for $player, taped beneath the drawer in $friend's workstation. It stays hidden until $player finds it.\n\n**Established timeline:** Around midnight, once she knew she was being watched, $friend carved $player's initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted $player (\"Come to the house. Don't call.\") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as \"removable media, not recovered.\""
+brief: "**Setting:** $friend’s house\n\n**Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n\n**Plot:** $player arrives at $friend's house shortly after the mass disappearance and discovers that $friend is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.\n\n**Hidden canon:** $friend hid $key_evidence.noun.a for $player, taped beneath the drawer in $friend's workstation. It stays hidden until $player finds it. The program files on the card list the designation assigned to each person taken. $friend found her own, $friend_designation, and wrote it at the end of the sequence she left under the park bench.\n\n**Established timeline:** Around midnight, once she knew she was being watched, $friend carved $player's initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted $player (\"Come to the house. Don't call.\") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as \"removable media, not recovered.\""
 outline:
 - id: 1A.1
   anchor: scene-1a1--friend-is-gone
@@ -132,6 +133,7 @@ facts:
       cue_text: $player's initials, KMS, are newly carved into a drawer of $friend's workstation. $player did not carve them. In college they left notes for each other under desk drawers.
       costs:
         key_evidence_recovered: true
+      nudge_text: Something still seems off about the gap beneath the drawer in $friend's workstation. $player doesn't remember seeing it the last time she visited.
   friend_warning_known:
     purpose: $player has recovered $friend’s warning not to trust emergency broadcasts.
   key_evidence_recovered:
@@ -247,6 +249,9 @@ placements:
     text: the elderly neighbor from next door, at the fence between the yards
   truck_center_console:
     parent: player_truck
+  player_watch:
+    parent: player
+    text: on $player's wrist
 beats:
 - id: player_steadies_1a
   at_turn: 3
@@ -565,6 +570,7 @@ reveals:
       entities:
       - player
       - truck_radio
+      - player_watch
       reach: []
       relevance:
         entity_ids:
@@ -578,7 +584,7 @@ reveals:
       repeatable: false
       when:
         friend_warning_known: true
-      text: $player turns up the truck radio. The emergency statement ends, and a few minutes later it begins again. She times two passes on her watch. It is the same ninety seconds, word for word, down to the same breath before the last line. This is a recording on a loop, not a live voice. $friend was right not to trust it.
+      text: "$player turns up the truck radio. The emergency statement ends, and a few minutes later it begins again. Two passes by $player's watch: the same ninety seconds, word for word, down to the same breath before the last line. This is a recording on a loop, not a live voice. $friend was right not to trust it."
       earn_when: listens to the emergency broadcast on the truck radio long enough to catch it repeating
 - id: sl_1a_i
   storylet_id: SL-1A-I

@@ -21,4 +21,6 @@ principal_characters:
 - executive
 - senior_official
 - officer
-retired_ids: {}
+retired_ids:
+  claim:
+    k_sl_1c_c_copy_numbers: rebuilt 1C beat

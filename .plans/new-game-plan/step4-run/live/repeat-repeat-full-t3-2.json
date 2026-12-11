@@ -1,0 +1,56 @@
+{
+  "proof": "repeat-full-t3-2",
+  "arm": "t3",
+  "live_from": 1,
+  "turns": [
+    {
+      "turn": 1,
+      "command": "Search the back door for signs of forced entry.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 2,
+      "command": "Inspect the wall calendar carefully.",
+      "replayed": false,
+      "text": "Kristin's eyes dart to the wall calendar, still hanging by the refrigerator, as she calls out for Michelle again. The calendar appears untouched, with its usual array of notes and reminders scribbled in Michelle's handwriting. The current date is marked with a red 'X', but nothing else seems out of the ordinary. Kristin's gaze lingers on the calendar, searching for any clues, before shifting to the lake photograph beside it, which shows her and Michelle smiling together.",
+      "stop": null
+    },
+    {
+      "turn": 3,
+      "command": "Study the lake photograph closely.",
+      "replayed": false,
+      "text": "Kristin's eyes are fixed on the lake photograph, and she takes a step closer to it, studying the image of her and Michelle smiling together. The photograph appears to be a happy memory, with no visible signs of anything out of the ordinary. She notices the pear-shaped magnet holding it to the refrigerator, and her eyes scan the edges of the frame, searching for any hidden messages or clues. As she examines the photograph, she can't help but feel a sense of nostalgia and concern for her missing friend. Her gaze then shifts back to the wall calendar, and she notices that the current date is marked with a red 'X', which seems unusual, but she's not sure what to make of it.",
+      "stop": null
+    },
+    {
+      "turn": 4,
+      "command": "Read the text on Michelle's phone.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 5,
+      "command": "Look closely at the workstation.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 6,
+      "command": "Open the drawer.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 7,
+      "command": "Check the mug of tea.",
+      "replayed": false,
+      "text": "Kristin walks over to the workstation, her eyes fixed on the mug of tea. She picks it up, feeling the temperature of the mug, and sniffs the contents. The tea seems to be cold, and she can't help but wonder how long it's been sitting there. She examines the mug more closely, looking for any signs of disturbance or clues, but it appears to be just a ordinary mug of tea. Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.",
+      "stop": null
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+m7-lighthouse: owner approved 2026-12-06 ("yes, run the 3 lighthouse lines": the M7 which-one lighthouse group, 3 samples, after the case fix; estimate 3 to 9 requests, stop and report past 12)

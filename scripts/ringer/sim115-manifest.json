@@ -1,0 +1,25 @@
+{
+  "run_name": "sim115-lint",
+  "workdir": "/home/bcorfman/dev/ringer-work/sim115",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-forge",
+  "tasks": [
+    {
+      "key": "sim115",
+      "task_type": "code-fix",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=low"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 600,
+      "check_timeout_s": 180,
+      "verified": "ruff check passes on the whole repository, the script finds the same turns as before, and only that script changed.",
+      "spec": "Your current working directory IS a git worktree of the repository. Edit only here. CI's `ruff check .` fails with SIM115 in scripts/step4_handoff_compare.py inside forced_turns(): `for line in open(path):` must use a context manager (`with open(path, encoding=\"utf-8\") as handle:` then loop over handle). Make only that change, keep behaviour the same, keep it ruff-formatted. Do not commit, do not run the script (it can call a billed model), do not run `uv`, do not touch any other file.",
+      "check": "set -eu\n[ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src\n.venv/bin/ruff check .\n.venv/bin/ruff format --check scripts/step4_handoff_compare.py\ngrep -q \"with open(path\" scripts/step4_handoff_compare.py\ncount=$(.venv/bin/python -c \"import runpy; m=runpy.run_path('scripts/step4_handoff_compare.py'); print(len(m['forced_turns']()))\")\nwant=$(cd /home/bcorfman/dev/freytag-forge && PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src .venv/bin/python -c \"import runpy; m=runpy.run_path('scripts/step4_handoff_compare.py'); print(len(m['forced_turns']()))\")\n[ \"$count\" = \"$want\" ] || { echo \"forced_turns changed: $count != $want\"; exit 1; }\nrm .venv\ngit add -A\n[ \"$(git diff --cached --name-only)\" = \"scripts/step4_handoff_compare.py\" ] || { git diff --cached --name-only; echo \"only the one script may change\"; exit 1; }\ngit diff --cached > /home/bcorfman/dev/ringer-work/sim115/sim115.patch\n"
+    }
+  ]
+}

@@ -56,7 +56,7 @@
   },
   "scene_id": "2A",
   "schema": 1,
-  "source_fingerprint": "ae474eee4dd07146be251a3c0530c5d5c84b0b5104e407a3186fc7b8ccfca5ef",
+  "source_fingerprint": "ace4b208a3291abbcca339063cecf8d6250b781d59113ea63d0750ffb9550892",
   "story_facts": [
     {
       "object": null,
@@ -181,7 +181,7 @@
     {
       "object": null,
       "predicate": "knowledge_narrated",
-      "subject": "k_sl_1c_c_copy_numbers",
+      "subject": "k_sl_1c_c_reach_her",
       "value": "true"
     },
     {
@@ -228,7 +228,7 @@
     },
     {
       "object": null,
-      "predicate": "processing_numbers_copied",
+      "predicate": "possible_friend_reached",
       "subject": "story",
       "value": "true"
     },
@@ -329,7 +329,7 @@
       "value": null
     },
     {
-      "object": "processing_numbers_copied",
+      "object": "possible_friend_reached",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
@@ -497,6 +497,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "blanket_stencils",
+        "value": "dock_ramp"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "broadcast_chamber",
         "value": "executive_office"
       },
@@ -510,7 +516,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "captives",
-        "value": "processing_line"
+        "value": "dock_ramp"
       },
       {
         "object": null,
@@ -541,6 +547,12 @@
         "predicate": "wk_parent",
         "subject": "detention_level",
         "value": "regional_facility"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "dock_ramp",
+        "value": "loading_docks"
       },
       {
         "object": null,
@@ -665,12 +677,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "identification_numbers",
-        "value": "processing_line"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "infrastructure_corridors",
         "value": "regional_facility"
       },
@@ -685,6 +691,12 @@
         "predicate": "wk_parent",
         "subject": "inspector_badges",
         "value": "player"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "intake_bay",
+        "value": "service_level"
       },
       {
         "object": null,
@@ -743,12 +755,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "observation_shaft",
-        "value": "loading_docks"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "officer",
         "value": "patrol_staging"
       },
@@ -756,7 +762,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "overhead_speaker",
-        "value": "processing_line"
+        "value": "dock_ramp"
       },
       {
         "object": null,
@@ -821,14 +827,8 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "prisoner_number_record",
-        "value": "player"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "processing_line",
-        "value": "service_level"
+        "subject": "player_watch",
+        "value": "friend"
       },
       {
         "object": null,
@@ -911,6 +911,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "transfer_van",
+        "value": "loading_docks"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "truck_center_console",
         "value": "player_truck"
       },
@@ -971,8 +977,14 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "blanket_stencils",
+        "value": "stenciled a hand high across the upper back of each captive's blanket, where the raised hood folds down over it"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "captives",
-        "value": "moving through the processing line below"
+        "value": "in long-sleeved grey uniforms and grey blankets, hoods up, walked down the ramp by guards"
       },
       {
         "object": null,
@@ -1061,12 +1073,6 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "identification_numbers",
-        "value": "inked on each forearm"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
         "subject": "inspector_badges",
         "value": "clipped to the front of each jacket"
       },
@@ -1110,7 +1116,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "overhead_speaker",
-        "value": "on a bracket above the line"
+        "value": "on a bracket above the ramp"
       },
       {
         "object": null,
@@ -1157,8 +1163,8 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "prisoner_number_record",
-        "value": "with Kristin"
+        "subject": "player_watch",
+        "value": "in the hand of a hooded captive on the ramp"
       },
       {
         "object": null,
@@ -1189,6 +1195,12 @@
         "predicate": "wk_place_text",
         "subject": "tire_tracks",
         "value": "crossing the loading docks"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "transfer_van",
+        "value": "backed up to the top of the dock ramp, engine idling"
       },
       {
         "object": null,
@@ -1230,6 +1242,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "back_door_splinters",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "blanket_stencils",
         "value": "in"
       },
       {
@@ -1278,6 +1296,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "detention_level",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "dock_ramp",
         "value": "in"
       },
       {
@@ -1403,12 +1427,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "identification_numbers",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "infrastructure_corridors",
         "value": "in"
       },
@@ -1423,6 +1441,12 @@
         "predicate": "wk_relation",
         "subject": "inspector_badges",
         "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "intake_bay",
+        "value": "in"
       },
       {
         "object": null,
@@ -1476,12 +1500,6 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "neighbor",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "observation_shaft",
         "value": "in"
       },
       {
@@ -1559,14 +1577,8 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "prisoner_number_record",
+        "subject": "player_watch",
         "value": "carried_by"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "processing_line",
-        "value": "in"
       },
       {
         "object": null,
@@ -1644,6 +1656,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "tire_tracks",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "transfer_van",
         "value": "in"
       },
       {

@@ -42,6 +42,7 @@ branch that a row names, and merge it with a merge commit so the commits survive
 | `conflict_is_ignored`, which excluded reviewer objections quoting appended story text | `storygame/runtime/draft_reply.py`, `storygame/runtime/draft_judge.py`, `storygame/runtime/draft_turn.py`, `storygame/runtime/step4_m5.py` | `6cf4ac11` | yes, in `main` |
 | Finished one-off probe that compared four versions of three frozen draft requests | `scripts/ringer/step4-probe/` | `8a416f33` | yes, in `main` |
 | Retired JSON form of the draft request and the hand/pocket instruction line; recover with `git show 8a416f33^:<path>` | `storygame/runtime/step4_runner.py`, `storygame/runtime/draft_request.py` | `8a416f33` | yes, in `main` |
+| 2026-12-09: The 3C processing-numbers evidence-gap variation; retired with the 1C numbers-beat redesign, so bench "all" results no longer compare with earlier runs | `bench/variations/evidence-gap-processing-3c.json` | this worktree | no |
 
 Ringer's hidden checks and build inputs live outside git in `~/dev/ringer-work/draft-turn-bridge/`.
 They cannot be recovered from GitHub.

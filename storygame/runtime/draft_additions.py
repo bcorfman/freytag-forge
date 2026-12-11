@@ -191,6 +191,30 @@ def _validate_parent_bindings(state: RuntimeState, additions: tuple[Addition, ..
     return None
 
 
+def _validate_opens(
+    state: RuntimeState, additions: tuple[Addition, ...]
+) -> tuple[dict[str, str], AppliedAdditions | None]:
+    world = world_for(state.package, state.facts)
+    reachable, _ = reachable_places(state)
+    refs = {addition.ref for addition in additions}
+    names = {addition.name for addition in additions}
+    targets = {}
+    for index, addition in enumerate(additions):
+        if addition.opens is None:
+            continue
+        field = f"additions.{index}.opens"
+        if addition.opens in refs or addition.opens in names:
+            return {}, _refusal("bad_opens", field)
+        binding = bind_name(state, addition.opens)
+        if binding.status != "bound":
+            return {}, _refusal("bad_opens", field)
+        target_id = binding.entity_id
+        if not world.is_lockable(target_id) or world.area(target_id) not in reachable:
+            return {}, _refusal("bad_opens", field)
+        targets[addition.ref] = target_id
+    return targets, None
+
+
 def _batch_items(state: RuntimeState, additions: tuple[Addition, ...]) -> tuple[BatchItem, ...]:
     refs = {addition.ref for addition in additions}
     items = []
@@ -282,6 +306,9 @@ def apply_additions(
     parents = _validate_parent_bindings(state, additions)
     if parents is not None:
         return parents
+    opens, opens_refusal = _validate_opens(state, additions)
+    if opens_refusal is not None:
+        return opens_refusal
     snapshot = state.snapshot()
     reachable_before, _ = reachable_places(state)
     before_world = world_for(state.package, state.facts.clone())
@@ -296,6 +323,14 @@ def apply_additions(
     for addition in additions:
         entity_id = ref_ids[addition.ref]
         world.set_description(entity_id, addition.description)
+    for addition in additions:
+        target_id = opens.get(addition.ref)
+        if target_id is None:
+            continue
+        if not world.set_opens(ref_ids[addition.ref], target_id).ok:
+            state.restore_snapshot(snapshot)
+            index = next(index for index, item in enumerate(additions) if item.ref == addition.ref)
+            return _refusal("bad_opens", f"additions.{index}.opens")
     fixed_refusal = _fixed_move_refusal(state, additions, changes, ref_ids)
     if fixed_refusal is not None:
         state.restore_snapshot(snapshot)
@@ -323,17 +358,18 @@ def apply_additions(
             )
         if points_to is not None:
             state.facts.assert_fact(Fact(predicate="invention_points_to", subject=entity_id, value=points_to))
-        records.append(
-            {
-                "ref": addition.ref,
-                "id": entity_id,
-                "kind": addition.kind,
-                "role": role,
-                "points_to": points_to,
-                "downgraded": role != addition.role,
-                "origin_turn": state.turn_index,
-            }
-        )
+        record = {
+            "ref": addition.ref,
+            "id": entity_id,
+            "kind": addition.kind,
+            "role": role,
+            "points_to": points_to,
+            "downgraded": role != addition.role,
+            "origin_turn": state.turn_index,
+        }
+        if addition.ref in opens:
+            record["opens"] = opens[addition.ref]
+        records.append(record)
     return AppliedAdditions(tuple(records), before_world=before_world)
 
 

@@ -71,6 +71,7 @@ def test_export_lists_every_known_world_fact_and_drift_is_visible():
         "wk_moved",
         "wk_memory",
         "wk_name",
+        "wk_opens",
         "wk_owner",
         "wk_parent",
         "wk_place_text",

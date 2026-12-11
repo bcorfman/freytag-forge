@@ -777,7 +777,7 @@ def _catalog_references(tree: SourceTree) -> list[_Reference]:
             if not isinstance(record, dict):
                 continue
             address = f"entity:{identifier}"
-            for field in ("parent", "owner", "seat_for", "fallback_ids"):
+            for field in ("parent", "owner", "seat_for", "opens", "fallback_ids"):
                 _add_string_refs(references, record.get(field), "catalog.yaml", address, field, "entity")
     guards = _mapping(catalog.get("disclosure_guards"))
     if guards is not None:

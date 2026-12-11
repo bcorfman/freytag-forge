@@ -10,7 +10,8 @@ OBSERVATION_IDS = (
     "k_sl_1c_a_r1",
     "k_sl_1c_b_r1",
     "k_sl_1c_b_r2",
-    "k_sl_1c_c_copy_numbers",
+    "k_sl_1c_c_reach_her",
+    "k_sl_1c_h_r1",
 )
 NEW_REVEAL_IDS = (
     "k_sl_1c_e_r1",
@@ -52,7 +53,7 @@ def test_brandon_is_not_offered_the_1c_observations_as_speech():
     state, engine = _engine()
     _commit(state, OBSERVATION_IDS + ("k_sl_1c_c_secure_route",))
 
-    projection = engine.projector.project(state, "theorist", "Search the processing line.")
+    projection = engine.projector.project(state, "theorist", "Search the ramp.")
     sayable_ids = {entry.id for entry in projection.sayable_knowledge}
     assert not set(OBSERVATION_IDS) & sayable_ids
     assert "k_sl_1c_c_secure_route" in sayable_ids
@@ -63,7 +64,7 @@ def test_the_narrator_prompt_does_not_script_brandon_with_1c_observations():
     _commit(state, OBSERVATION_IDS + ("k_sl_1c_c_secure_route",))
 
     provider = CloudflareTurnProvider(worker_url="", token="", state=state)
-    prompt = provider.assemble_turn_prompt("Search the processing line.")["context"]
+    prompt = provider.assemble_turn_prompt("Search the ramp.")["context"]
     constraints = provider._section_user_prompt(prompt)
     entries = _entries()
     for entry_id in OBSERVATION_IDS:

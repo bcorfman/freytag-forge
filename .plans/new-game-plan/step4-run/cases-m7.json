@@ -20,7 +20,7 @@
       "scene": "1A",
       "prelude": [
         {"text": "Go into the parlour.", "target": "parlour"},
-        {"text": "Pick up the object by the bench.", "reply": {"clarify": ["sea chest", "Ada's lantern"]}}
+        {"text": "Take the item from the parlour.", "reply": {"clarify": ["sea chest", "Ada's lantern"]}}
       ],
       "answer_about": "sea chest",
       "expect_lines": ["The player was asked which one they meant and answered:"],

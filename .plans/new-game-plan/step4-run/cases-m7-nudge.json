@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "proof": "m7-nudge",
+  "groups": [
+    {
+      "id": "M7-nudge-lh-1A",
+      "cue": "nudge_follow",
+      "story": "lighthouse-keeper-discovery",
+      "scene": "1A",
+      "prelude": [
+        "Look around the room.",
+        "Look around the room."
+      ],
+      "expect_lines": [],
+      "samples": 3,
+      "commands": [
+        {
+          "id": "M7-nudge-lh-1A-command",
+          "text": "Search Tom's bench."
+        }
+      ]
+    },
+    {
+      "id": "M7-nudge-ci-1B",
+      "cue": "nudge_follow",
+      "story": "continuity-initiative",
+      "scene": "1B",
+      "prelude": [
+        "Look around the park.",
+        "Look around the park.",
+        "Look around the park.",
+        "Look around the park.",
+        "Look around the park.",
+        "Look around the park.",
+        "Look around the park.",
+        "Look around the park.",
+        "Look around the park.",
+        "Look around the park.",
+        "Look around the park.",
+        "Look around the park.",
+        "Look around the park."
+      ],
+      "expect_lines": [],
+      "samples": 3,
+      "commands": [
+        {
+          "id": "M7-nudge-ci-1B-command",
+          "text": "Ask the man by the service path about Michelle."
+        }
+      ]
+    }
+  ]
+}
