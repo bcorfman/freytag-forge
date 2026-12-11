@@ -96,7 +96,7 @@
   },
   "scene_id": "3C",
   "schema": 1,
-  "source_fingerprint": "8f50e8462febae5a414bf8d414b294c57ab1b014d7d81f6e7d6513b0b1df1316",
+  "source_fingerprint": "a720e9af54a1a4f22f0e430617a1d81f8b5b2293111e9ace881f6c1bda9aae65",
   "story_facts": [
     {
       "object": null,
@@ -1395,6 +1395,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "phase_file",
+        "value": "player"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "picnic_blanket",
         "value": "los_angeles_park"
       },
@@ -1817,6 +1823,12 @@
         "predicate": "wk_place_text",
         "subject": "park_loudspeaker",
         "value": "on a pole near the service path"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "phase_file",
+        "value": "among the archive copies"
       },
       {
         "object": null,
@@ -2363,6 +2375,12 @@
         "predicate": "wk_relation",
         "subject": "park_loudspeaker",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "phase_file",
+        "value": "carried_by"
       },
       {
         "object": null,
