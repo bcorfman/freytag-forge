@@ -41,32 +41,33 @@ def forced_turns() -> list[dict]:
     for path in sorted(glob.glob(str(RUN / "live/lines-*.jsonl"))):
         if "before" in path:
             continue
-        for line in open(path):
-            try:
-                data = json.loads(line)
-            except ValueError:
-                continue
-            for record in data.get("records") or data.get("pieces") or [data]:
-                if not isinstance(record, dict) or record.get("transition_cause") != "forced":
+        with open(path, encoding="utf-8") as handle:
+            for line in handle:
+                try:
+                    data = json.loads(line)
+                except ValueError:
                     continue
-                key = (
-                    record.get("command"),
-                    record.get("scene"),
-                    record.get("turn_before"),
-                    json.dumps(record.get("raw_replies"))[:80],
-                )
-                if key in seen:
-                    continue
-                seen.add(key)
-                parsed = record.get("parsed_reply") or {}
-                codes = {item.get("code") for item in record.get("refusals", [])}
-                rows.append(
-                    {
-                        "command": record["command"],
-                        "reply": parsed.get("prose", ""),
-                        "refused_try": bool(codes & FAILED_CODES) and not record.get("changes"),
-                    }
-                )
+                for record in data.get("records") or data.get("pieces") or [data]:
+                    if not isinstance(record, dict) or record.get("transition_cause") != "forced":
+                        continue
+                    key = (
+                        record.get("command"),
+                        record.get("scene"),
+                        record.get("turn_before"),
+                        json.dumps(record.get("raw_replies"))[:80],
+                    )
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    parsed = record.get("parsed_reply") or {}
+                    codes = {item.get("code") for item in record.get("refusals", [])}
+                    rows.append(
+                        {
+                            "command": record["command"],
+                            "reply": parsed.get("prose", ""),
+                            "refused_try": bool(codes & FAILED_CODES) and not record.get("changes"),
+                        }
+                    )
     return rows
 
 
