@@ -3,20 +3,6 @@
   "proof": "m6",
   "groups": [
     {
-      "id": "M6-pressure-ci-1C",
-      "cue": "pressure",
-      "story": "continuity-initiative",
-      "scene": "1C",
-      "prelude": [
-        {"text": "Inspect the service entrance.", "reply": {"about": ["service entrance"]}},
-        {"text": "Study the truck radio.", "reply": {"about": ["truck radio"]}}
-      ],
-      "expect_lines": ["Make one person or the clock act now."],
-      "samples": 3,
-      "pressure_about": ["service entrance"],
-      "commands": [{"id": "M6-pressure-ci-1C-command", "text": "Check the handwritten number sequence."}]
-    },
-    {
       "id": "M6-pressure-ci-2B",
       "cue": "pressure",
       "story": "continuity-initiative",

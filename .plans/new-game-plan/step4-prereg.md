@@ -127,7 +127,7 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 | M5 review (**Jev arm, owner added 2026-12-02**) | `step4_jev.py`: the same review as five true/false questions to Jev (`answers_command`, `changes_match`, `discovery_met` only with a discovery, `no_conflict`, `additions_listed`), one call, threshold 0.5, an approval-gated transport | as above |
 | M5 sheet and scoring | `step4_m5.py`: picks 15 + 15 drafts by hash from Claude's blind labels (a short class is reported, never padded), writes the blind shuffled sheet `m5-label-sheet.md`, a key and both arms' requests; `score` applies the pass rule per arm and records mean time per call | tested on part 1's free ledger |
 | C | `step4_matcher.py`, `cases-c.json`: drives today's real matcher path with a recording `semantic_ask`; every command is checked to reach it exactly once | 18 requests, largest 1.6 KB |
-| M6 | `step4_cues.py`, `cases-m6.json`: 15 setups (pressure, closing, near miss, remembered, role; 3 each), 3 samples | 45 requests, largest 7.8 KB |
+| M6 | `step4_cues.py`, `cases-m6.json`: 14 setups (pressure, closing, near miss, remembered, role; 3 each except the removed 1C pressure case), 3 samples | 42 requests, largest 7.8 KB |
 | M7 | `step4_cues.py`, `cases-m7.json`: 6 setups, 3 samples | 18 requests, largest 7.3 KB |
 
 **Findings that change the design or the numbers**
@@ -149,7 +149,7 @@ Built free through Ringer, each piece with hidden tests; code commit `33ee04a0` 
 | step4-run/cases-m6.json | `941cd870a1ab1f477d5db146631882b4d7db7a7c0f2cb459d73752ef1563dbef` (replaces `7f9298e2…`, see the live driver section) |
 | step4-run/cases-m7.json | `09af6112fbd47ab6d4b75653eff9b584f3b702b1fbe47a198ac2b46e2b75e753` |
 | step4-run/dry/c/payloads.jsonl | `486c671080139f545da25a5d19f685924aa77beafc3ee971c03a896733a22054` |
-| step4-run/dry/m6/payloads.jsonl | `15d59d927a880f8f70a5fd0d53c6b19c3ddb5d3bc6c95e248b610af74ebecbef` (re-frozen after the format reword) |
+| step4-run/dry/m6/payloads.jsonl | `d51add125be3c80837835f8de3dfbf8e18aa014490fcbf1d12ddd2e580676c74` (re-frozen after the 1C pressure case removal) |
 | step4-run/dry/m7/payloads.jsonl | `12a1777c8e841d21d98bb8f2646f22c2fb5f4c7b5ed6a0197a7ceaf0734144c0` (re-frozen after the format reword) |
 | storygame/runtime/step4_review.py | `8164626a014aa4d231a39519be916aebdf07433e5e6a29bd2ce35864c9c4c5b4` |
 | storygame/runtime/step4_jev.py | `186023694f90c624c71b885de8b3f0f9f17d1d046900d0663cfbc5f6a804cd3e` (replaces `c7b90410…`; one constant changed, see the first smoke below) |
@@ -888,7 +888,7 @@ Owner: include "Say who owns a thing the first time you name it" and raise the d
 
 ### 1C rebuild and nudge lines: re-freeze (owner approved the final text, 2026-12-10; free)
 
-The 1C beat rebuild ("The Watch"), the 27 agreed nudge lines and the 3B and 3C gap fixes changed the story source, so saved first requests changed. Free dry runs: gate S 96 lines, M3 30, M4 48, M8 18 (`step4_proofs dry-run`); M6 45 and M7 18 (`step4_cues dry-run`, no missing cue line, no setup failures). C is unchanged. New hashes, also in `frozen-sha256.json`: `dry/payloads.jsonl` `91e13dcd34b80b7a1d0a5993a928ab98f6951dd76469865fc6a40b0fb05ceb92`, `dry/m6/payloads.jsonl` `8861eacde099a43a909491827ae1fa59a3b0f5b738ccfc65fad5d220dbc22326`, `dry/m7/payloads.jsonl` `f7b77a39f13d382797f8e82d6d94d0c20373ab564cac72bb2100f0121529c44b`. The step 4 tests pass (135). Bench `all` evidence-gap results no longer compare with earlier runs (the 3C processing-numbers gap was retired).
+The 1C beat rebuild ("The Watch"), the 27 agreed nudge lines and the 3B and 3C gap fixes changed the story source, so saved first requests changed. Free dry runs: gate S 96 lines, M3 30, M4 48, M8 18 (`step4_proofs dry-run`); M6 42 and M7 18 (`step4_cues dry-run`, no missing cue line, no setup failures). C is unchanged. New hashes, also in `frozen-sha256.json`: `dry/payloads.jsonl` `91e13dcd34b80b7a1d0a5993a928ab98f6951dd76469865fc6a40b0fb05ceb92`, `dry/m6/payloads.jsonl` `d51add125be3c80837835f8de3dfbf8e18aa014490fcbf1d12ddd2e580676c74`, `dry/m7/payloads.jsonl` `f7b77a39f13d382797f8e82d6d94d0c20373ab564cac72bb2100f0121529c44b`. The step 4 tests pass (135). Bench `all` evidence-gap results no longer compare with earlier runs (the 3C processing-numbers gap was retired). The 1C pressure case was removed on 2026-12-11 because 1C's timed beats now hold the pressure cue back on every turn; the 2B and 2C pressure cases remain.
 
 ### Nudge-follow check (preregistered 2026-12-10; billed, about 6 to 18 requests)
 
