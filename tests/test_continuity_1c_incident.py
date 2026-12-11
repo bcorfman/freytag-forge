@@ -56,7 +56,7 @@ def test_real_package_declares_incident_outcomes_and_recovery() -> None:
     } <= incident_ids
     incident = next(item for item in PACKAGE.incidents if item.id == "i_1c_freight_transfer")
     assert incident.id == "i_1c_freight_transfer"
-    assert {outcome.id for outcome in incident.outcomes} == {"copy_numbers", "secure_route"}
+    assert {outcome.id for outcome in incident.outcomes} == {"reach_her", "secure_route"}
     assert incident.recovery_storylet_id == "SL-1C-D"
     assert {connection.id for connection in PACKAGE.connections} == {"house_to_outside", "outside_to_house"}
 
@@ -83,14 +83,12 @@ def test_real_package_loads_with_house_connections_and_service_level_command_fal
 def test_free_observation_establishes_only_observation_facts() -> None:
     state = _state()
     _assert_fact(state, "facility_proof")
-    engine = RuntimeEngine(state, _provider("k_sl_1c_b_r2", "Kristin watches the processing line for Michelle."))
+    engine = RuntimeEngine(state, _provider("k_sl_1c_b_r2", "Kristin searches the ramp for Michelle."))
 
-    engine.turn("Watch the processing line for Michelle.")
+    engine.turn("Search the ramp for Michelle.")
 
     assert {"captives_confirmed_alive", "friend_possible_sighting"} <= _facts(state)
-    assert not {"processing_numbers_copied", "service_level_access_known", "facility_infiltration_needed"} & _facts(
-        state
-    )
+    assert not {"possible_friend_reached", "service_level_access_known", "facility_infiltration_needed"} & _facts(state)
 
 
 def _outcome_state() -> RuntimeState:
@@ -100,20 +98,19 @@ def _outcome_state() -> RuntimeState:
     return state
 
 
-def test_copy_numbers_outcome_moves_record_and_enters_2a() -> None:
+def test_reach_her_outcome_moves_watch_and_enters_2a() -> None:
     state = _outcome_state()
     RuntimeEngine(
         state,
         _provider(
-            "k_sl_1c_c_copy_numbers",
-            "Kristin copies the prisoner numbers and matches them to missing-person records.",
+            "k_sl_1c_c_reach_her",
+            "Kristin reaches the hooded woman on the ramp and presses her watch into the woman's hand.",
         ),
-    ).turn("Copy the prisoner numbers.")
+    ).turn("Give the hooded woman my watch.")
 
-    assert {"processing_numbers_copied", "facility_infiltration_needed"} <= _facts(state)
-    assert "evidence_gap_processing_numbers" not in _facts(state)
+    assert {"possible_friend_reached", "facility_infiltration_needed"} <= _facts(state)
     assert state.current_scene_id == "2A"
-    assert world_for(PACKAGE, state.facts).parent("prisoner_number_record") == "player"
+    assert world_for(PACKAGE, state.facts).parent("player_watch") == "friend"
 
 
 def test_secure_route_outcome_asserts_route_gap_trust_and_enters_2a() -> None:
@@ -129,8 +126,7 @@ def test_secure_route_outcome_asserts_route_gap_trust_and_enters_2a() -> None:
         ),
     ).turn("Ask Brandon about the transfer route.")
 
-    assert {"service_level_access_known", "evidence_gap_processing_numbers", "trust_theorist"} <= _facts(state)
-    assert "processing_numbers_copied" not in _facts(state)
+    assert {"service_level_access_known", "possible_friend_unreached", "trust_theorist"} <= _facts(state)
     assert state.current_scene_id == "2A"
 
 
@@ -139,10 +135,10 @@ def test_outcomes_are_exclusive() -> None:
     RuntimeEngine(
         state,
         _provider(
-            "k_sl_1c_c_copy_numbers",
-            "Kristin copies the prisoner numbers and matches them to missing-person records.",
+            "k_sl_1c_c_reach_her",
+            "Kristin reaches the hooded woman on the ramp and presses her watch into the woman's hand.",
         ),
-    ).turn("Copy the prisoner numbers.")
+    ).turn("Give the hooded woman my watch.")
     before = state.snapshot()
 
     with pytest.raises(Exception, match="not eligible"):
@@ -166,7 +162,7 @@ def test_missed_window_withdraws_without_advantage_past_deadline() -> None:
         engine.turn("Inspect the terminal for signs of activity.")
 
     assert "transfer_window_missed" in _facts(state)
-    assert not {"processing_numbers_copied", "service_level_access_known"} & _facts(state)
+    assert not {"possible_friend_reached", "service_level_access_known"} & _facts(state)
     assert "facility_infiltration_needed" in _facts(state)
     assert state.current_scene_id == "2A"
     assert state.turn_index >= 8
@@ -186,7 +182,6 @@ def test_recovery_requires_missed_window_and_completes_scene() -> None:
 
     assert {
         "service_level_access_known",
-        "evidence_gap_processing_numbers",
         "facility_infiltration_needed",
         "trust_theorist",
         "terminal_sweep_closing",
@@ -209,4 +204,4 @@ def test_save_restore_after_outcome_keeps_facts() -> None:
     saved = RuntimeSnapshot.model_validate_json(state.snapshot().model_dump_json())
     restored = _state()
     restored.restore_snapshot(saved)
-    assert {"service_level_access_known", "evidence_gap_processing_numbers", "trust_theorist"} <= _facts(restored)
+    assert {"service_level_access_known", "possible_friend_unreached", "trust_theorist"} <= _facts(restored)

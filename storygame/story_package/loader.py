@@ -1700,9 +1700,18 @@ def _load_legacy_story_package_uncached(root: Path) -> StoryPackage:
             if item.kind not in known_kind_ids:
                 raise StoryPackageError(f"item '{item.id}' has unknown kind '{item.kind}'")
         declared_item_ids = {item.id for item in world.items}
+        items_by_id = {item.id: item for item in world.items}
         for item in world.items:
             if item.seat_for is not None and item.seat_for not in declared_item_ids:
                 raise StoryPackageError(f"item '{item.id}' seat_for names unknown item '{item.seat_for}'")
+            for target_id in item.opens:
+                if target_id == item.id:
+                    raise StoryPackageError(f"item '{item.id}' opens itself '{target_id}'")
+                if target_id not in declared_item_ids:
+                    raise StoryPackageError(f"item '{item.id}' opens unknown item '{target_id}'")
+                target = items_by_id[target_id]
+                if not any(set(axis) == {"locked", "unlocked"} for axis in target.axes):
+                    raise StoryPackageError(f"item '{item.id}' opens non-lockable item '{target_id}'")
             axis_poles = {pole for axis in item.axes for pole in axis}
             if item.enter_pole is not None and item.enter_pole not in axis_poles:
                 raise StoryPackageError(f"item '{item.id}' enter_pole is not a pole of its axes")

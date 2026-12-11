@@ -57,6 +57,7 @@ class Addition:
     person: Person | None
     connects_to: tuple[str, ...]
     made_from: tuple[str, ...] = ()
+    opens: str | None = None
 
 
 @dataclass(frozen=True)
@@ -305,6 +306,7 @@ def _addition(value: Any, index: int, refs: set[str]) -> Addition:
         "person",
         "connects_to",
         "made_from",
+        "opens",
     }
     _keys(obj, allowed, field)
     _required(obj, {"ref", "name", "kind", "parent", "description"}, field)
@@ -349,7 +351,14 @@ def _addition(value: Any, index: int, refs: set[str]) -> Addition:
     )
     if len(made_from) > 4:
         _refuse("too_many", f"{field}.made_from")
-    return Addition(ref, name, kind, parent, under, fixed, description, role, points_to, person, connects, made_from)
+    opens = None
+    if "opens" in obj:
+        opens = _string(obj["opens"], f"{field}.opens", nonempty=True, limit=80)
+        if kind not in {"thing", "container", "supporter"}:
+            _refuse("bad_value", f"{field}.opens")
+    return Addition(
+        ref, name, kind, parent, under, fixed, description, role, points_to, person, connects, made_from, opens
+    )
 
 
 def _change(value: Any, index: int) -> Change:

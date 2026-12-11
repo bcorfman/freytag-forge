@@ -1,0 +1,56 @@
+{
+  "proof": "repeat-full-nc-2",
+  "arm": "nc",
+  "live_from": 1,
+  "turns": [
+    {
+      "turn": 1,
+      "command": "Search the back door for signs of forced entry.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 2,
+      "command": "Inspect the wall calendar carefully.",
+      "replayed": false,
+      "text": "Kristin takes a step closer to the wall calendar, her eyes scanning it carefully as she tries to process the chaotic scene before her. The calendar appears to be untouched, with no visible signs of disturbance or notes that might indicate what happened to Michelle. She notices that the current month is still marked, with a few notes and reminders scribbled in the margins, including a reminder for a book club meeting that Michelle had mentioned a few days ago.",
+      "stop": null
+    },
+    {
+      "turn": 3,
+      "command": "Study the lake photograph closely.",
+      "replayed": false,
+      "text": "Kristin's eyes are fixed on the lake photograph, taking in every detail of the happy moment it captures. She notices the way the sunlight reflects off the water, the trees surrounding the lake, and the joyful expressions on her and Michelle's faces. The photograph seems to be a normal, untouched snapshot, but Kristin's gaze lingers on the pear-shaped magnet, wondering if its slightly askew position might be more than just a coincidence.",
+      "stop": null
+    },
+    {
+      "turn": 4,
+      "command": "Read the text on Michelle's phone.",
+      "replayed": false,
+      "text": "Kristin's eyes are still fixed on the screen of Michelle's phone, her mind racing with the implications of the cryptic messages she found. She looks up, taking in the kitchen surroundings once more, and her gaze falls on the workstation across the room. The overturned wooden chair and the manuscript pages marked in red pen seem to be calling her attention, and she wonders if there might be some connection between Michelle's work and her disappearance. The mug of tea and the reading glasses on the workstation appear to be undisturbed, but Kristin's instincts tell her that there might be more to it than meets the eye. Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.",
+      "stop": null
+    },
+    {
+      "turn": 5,
+      "command": "Look closely at the workstation.",
+      "replayed": false,
+      "text": "Kristin's eyes are fixed on the workstation as she takes a closer look, trying to notice any details that might have been missed initially. She sees the manuscript pages marked in red pen, the mug of tea, and the reading glasses folded on top of the pages. The overturned wooden chair is still catching her attention, and she wonders if Michelle might have been in a hurry or if someone else was involved. As she examines the workstation, she notices that the mug of tea appears to be undisturbed, with no signs of spills or splashes, which seems unusual given the overturned chair and the overall sense of disarray in the kitchen.",
+      "stop": null
+    },
+    {
+      "turn": 6,
+      "command": "Open the drawer.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 7,
+      "command": "Check the mug of tea.",
+      "replayed": false,
+      "text": "Kristin picks up the mug of tea from the workstation, examining it more closely. The tea inside appears to be cold, and there's no sign of disturbance or spills around the mug, which seems odd given the overturned chair and the sense of disarray in the kitchen. She sniffs the tea, trying to determine if it's been there for a while, and checks the bottom of the mug for any residue or stains.",
+      "stop": null
+    }
+  ]
+}

@@ -15,6 +15,7 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.state import RuntimeState, RuntimeStateError
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from storygame.story_source.lookup import story_text
 from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
@@ -581,7 +582,7 @@ def test_engine_opens_a_container_once_for_two_changes():
     assert [change.engine_added for change in result.records[0].changes] == [True, False, False]
 
 
-def test_opens_line_stays_first_through_a_handoff_fallback():
+def test_opens_line_stays_first_through_a_handoff_nudge():
     state = state_for()
     records = []
     for line_index in range(1, 15):
@@ -618,11 +619,13 @@ def test_opens_line_stays_first_through_a_handoff_fallback():
         earlier=records,
         line_index=15,
     )
+    nudge_text = sw(story_text("fact:federal_program_known.delivery.nudge_text", package=state.package))
     assert state.last_turn_delivery.handoff_staged
-    assert state.current_scene_id == "1B"
+    assert state.current_scene_id == "1A"
     assert result.published.startswith(sw("$player.first opens the drawer. "))
     assert result.published.count(sw("$player.first opens the drawer.")) == 1
-    assert "Draft prose." not in result.published
+    assert "Draft prose." in result.published
+    assert result.published == f"{sw('$player.first opens the drawer. ')}Draft prose. {nudge_text}"
 
 
 def test_review_refusal_does_not_destroy_phone():

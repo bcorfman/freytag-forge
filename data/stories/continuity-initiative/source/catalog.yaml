@@ -104,11 +104,14 @@ places:
   service_level:
     name: service level
     parent: freight_terminal
-  observation_shaft:
-    name: observation shaft
+  dock_ramp:
+    name: dock ramp
     parent: loading_docks
-  processing_line:
-    name: processing line
+    scoped_aliases:
+    - ramp
+    - ramp door
+  intake_bay:
+    name: intake bay
     parent: service_level
 characters:
   player:
@@ -202,6 +205,7 @@ items:
     name: $friend's phone
     scoped_aliases:
     - phone
+    use_held: true
   player_laptop:
     name: $player's laptop
     use_seated: true
@@ -449,9 +453,11 @@ items:
     aliases:
     - $evidence_backup.noun
     noun: data case
-  prisoner_number_record:
-    name: prisoner number record
-    hidden: true
+  player_watch:
+    name: $player's watch
+    hidden: false
+    scoped_aliases:
+    - watch
   service_entrance:
     name: service entrance
     fixed: true
@@ -469,9 +475,13 @@ items:
     - pallets
     - pallet
     fixed: true
-  identification_numbers:
-    name: identification numbers
+  blanket_stencils:
+    name: stenciled numbers
     fixed: true
+    scoped_aliases:
+    - stencils
+    - blanket numbers
+    - numbers
   overhead_speaker:
     name: overhead speaker
     scoped_aliases:
@@ -633,6 +643,16 @@ items:
     - center armrest
     kind: supporter
     fixed: true
+  transfer_van:
+    name: transfer van
+    scoped_aliases:
+    - van
+    kind: vehicle
+    fixed: true
+  phase_file:
+    name: $secret_system program file
+    scoped_aliases:
+    - file
 kinds:
   desk:
     is:
@@ -677,8 +697,6 @@ unplaced_facts:
     purpose: $player knows $antagonist.first and $executive intend to leverage the manufactured catastrophe for political reconstruction/control.
   theorist_prepared_before_event:
     purpose: $player knows $theorist prepared for the disappearance before it occurred.
-  processing_numbers_used_in_confrontation:
-    purpose: $player used the copied prisoner numbers in the supervisor confrontation.
   service_route_used_in_confrontation:
     purpose: $player used the known service approach in the supervisor confrontation.
   player_deliberately_left_behind:
@@ -700,3 +718,7 @@ names:
     name: JANUS
   federal_program:
     name: Continuity Initiative
+  designation_group:
+    name: C-118
+  friend_designation:
+    name: C-118-07

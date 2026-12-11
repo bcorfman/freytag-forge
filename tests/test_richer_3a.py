@@ -528,11 +528,11 @@ def test_the_probe_defects_are_cured_at_the_source():
     placements = _scene().item_placements
     # Echo: what the narrator would write before the delivery lives in the thing's placement text, so the
     # delivery says only what is new (the 1C door and 2B badge technique).
-    assert "same transfer date" in placements["wrist_tags"].text and "week" in placements["wrist_tags"].text
+    assert "same transfer date" in placements["wrist_tags"].text and "already past" in placements["wrist_tags"].text
     assert "repeat" in placements["secret_channel"].text
     tags = entries["k_sl_3a_f_r1"]
-    assert "week" not in tags.delivery_text.casefold()
-    assert all("week" not in variant.text.casefold() for variant in tags.delivery_variants)
+    assert "already past" not in tags.delivery_text.casefold()
+    assert all("already past" not in variant.text.casefold() for variant in tags.delivery_variants)
     assert [list(group) for group in tags.must_convey] == [["tag", "wrist tag"], ["held"]]
     loop = entries["k_sl_3a_g_r1"]
     assert "on repeat" not in loop.delivery_text.casefold()
@@ -555,6 +555,22 @@ def test_the_probe_defects_are_cured_at_the_source():
     assert not any("keypad" in term.casefold() for group in reader.must_convey for term in group)
     assert [list(group) for group in reader.must_convey] == [["checkpoint reader", "reader"], ["first pass"]]
     assert "reader" in reader.delivery_text.casefold()
+
+
+def test_sl_3a_a_text_when_with_reach() -> None:
+    entry = _entries()["k_sl_3a_a_r1"]
+    variant = next(item for item in entry.delivery_variants if item.requires == ("possible_friend_reached",))
+
+    assert "watch is on her wrist" in variant.text
+    assert "intake tag" in variant.text
+
+
+def test_sl_3a_a_text_when_without_reach() -> None:
+    entry = _entries()["k_sl_3a_a_r1"]
+    variant = next(item for item in entry.delivery_variants if item.requires == ("possible_friend_unreached",))
+
+    assert "watch is on her wrist" not in variant.text
+    assert "sees the intake tag on" in variant.text
 
 
 def test_guarded_terms_are_said_only_by_the_variants_that_require_their_facts():

@@ -573,7 +573,7 @@ def test_runtime_owned_opening_beat_is_still_projected() -> None:
             id="narrator_selected_candidates_keep_projecting_all_source_beats",
         ),
         pytest.param(
-            "k_sl_1c_c_copy_numbers",
+            "k_sl_1c_c_reach_her",
             "scene-1c2--proof-of-the-captives",
             id="candidate_beats_use_each_realization_source_beats_only",
         ),
@@ -2238,12 +2238,16 @@ def test_turn_rules_name_possessive_items_in_the_current_scene() -> None:
     rules = provider._turn_rules()
 
     assert (
-        sw_frozen("Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop.")
+        sw_frozen(
+            "Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop, "
+            "$player.first's watch."
+        )
         in rules
     )
     assert (
         sw_frozen(
-            "$friend.first's phone stores only $friend.first's things. $player.first's laptop stores only $player.first's things."  # noqa: E501
+            "$friend.first's phone stores only $friend.first's things. $player.first's laptop stores only "
+            "$player.first's things. $player.first's watch stores only $player.first's things."  # noqa: E501
         )
         in rules
     )
@@ -2263,7 +2267,10 @@ def test_turn_rules_omit_unplaced_possessive_scene_item() -> None:
 
     assert "Avery's hidden card" not in " ".join(rules)
     assert (
-        sw_frozen("Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop.")
+        sw_frozen(
+            "Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop, "
+            "$player.first's watch."
+        )
         in rules
     )
 
@@ -2277,7 +2284,8 @@ def test_turn_rules_omit_guarded_placement_after_fact_is_asserted() -> None:
     package = PACKAGE.model_copy(update={"world": custom_world})
     state = RuntimeState.bootstrap(package)
     state.current_scene_id = "3C"
-    assert apply_scene_placements(package, state.facts, "3C") == ()
+    refusals = apply_scene_placements(package, state.facts, "3C")
+    assert [(item.item_id, item.reason) for item in refusals] == [("phase_file", "that parent cannot hold things")]
     provider = CloudflareTurnProvider(worker_url="", token="", state=state)
 
     assert (
@@ -2307,12 +2315,16 @@ def test_opening_rules_omit_unplaced_memory_card(monkeypatch) -> None:
 
     assert sw_frozen("$friend.first's $key_evidence.noun") not in captured["payload"]["user"]
     assert (
-        sw_frozen("Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop.")
+        sw_frozen(
+            "Say who owns a thing the first time you name it: $friend.first's phone, $player.first's laptop, "
+            "$player.first's watch."
+        )
         in captured["payload"]["user"]
     )
     assert (
         sw_frozen(
-            "$friend.first's phone stores only $friend.first's things. $player.first's laptop stores only $player.first's things."  # noqa: E501
+            "$friend.first's phone stores only $friend.first's things. $player.first's laptop stores only "
+            "$player.first's things. $player.first's watch stores only $player.first's things."  # noqa: E501
         )
         in captured["payload"]["user"]
     )

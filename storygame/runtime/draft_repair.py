@@ -57,6 +57,7 @@ _REASONS = {
     "out_of_reach": "That is out of reach.",
     "container_closed": "It is inside something closed.",
     "change_refused": "That change is not possible.",
+    "lock_needs_key": "A lock changes only when the person holds a key that goes with it.",
     "undeclared_state": "Use only a value listed in can_be for that thing.",
     "move_refused": "That move is not possible.",
     "fixed_in_place": (
@@ -70,6 +71,7 @@ _REASONS = {
     "batch_cycle": "New things cannot be placed inside each other.",
     "bad_reference": "A parent ref must be the ref of another addition in this reply.",
     "bad_parent": "That cannot hold the new thing.",
+    "bad_opens": "A thing may open only a locked or unlocked thing that is here.",
     "parent_unreachable": "That place cannot be reached from here.",
     "bad_description": "Give each new thing a short description.",
     "place_shut": "The place for the new thing stays shut.",

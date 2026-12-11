@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from storygame.runtime.engine import RuntimeEngine
@@ -14,8 +15,9 @@ NEW_THINGS = {
     "tire_tracks": "tire tracks",
     "air_vents": "air vents",
     "water_pallets": "water pallets",
-    "identification_numbers": "identification numbers",
+    "blanket_stencils": "stenciled numbers",
     "overhead_speaker": "overhead speaker",
+    "transfer_van": "transfer van",
 }
 
 
@@ -55,8 +57,9 @@ def test_the_dock_and_line_things_are_declared_plainly_and_placed_in_1c():
     assert placements["tire_tracks"].parent == "loading_docks"
     assert placements["air_vents"].parent == "loading_docks"
     assert placements["water_pallets"].parent == "loading_docks"
-    assert placements["identification_numbers"].parent == "processing_line"
-    assert placements["overhead_speaker"].parent == "processing_line"
+    assert placements["blanket_stencils"].parent == "dock_ramp"
+    assert placements["overhead_speaker"].parent == "dock_ramp"
+    assert placements["transfer_van"].parent == "loading_docks"
     assert all(placements[item_id].text for item_id in NEW_THINGS)
     assert {"dock_water_matched", "theorist_watches_door", "line_broadcast_heard"} <= set(PACKAGE.world.facts)
 
@@ -137,11 +140,11 @@ def test_michelle_glimpse_contract_is_uncertain_and_preserves_its_metadata():
     entries = _entries()
     entry = entries["k_sl_1c_b_r2"]
     assert entry.voiceable is False
-    assert entry.earn_when == sw("watches the processing line for $friend.first")
+    assert entry.earn_when == sw("searches the ramp or the captives for $friend.first")
     assert entry.action_evidence == (
-        ("watch", "observe", "look at", "study", "inspect", "examine"),
-        (sw("$friend.first"), sw("woman who looks like $friend.first")),
-        ("processing line", "processing area", "observation shaft"),
+        ("search", "watch", "look for", "look at", "study", "scan"),
+        (sw("$friend.first"), "Shelly", "woman", "hooded woman"),
+        ("ramp", "captives", "prisoners", "van"),
     )
     assert entry.entity_ids == ()
     assert entry.aliases == ("captives confirmed alive", sw("$friend.first possible sighting").casefold())
@@ -162,8 +165,8 @@ def test_michelle_glimpse_contract_is_uncertain_and_preserves_its_metadata():
     )
     assert (entry.relevance.entity_ids, entry.relevance.priority) == ((), 0)
 
-    assert len(entries) == 122
-    assert len({item_id for item_id in entries}) == 122
+    assert len(entries) == 123
+    assert len({item_id for item_id in entries}) == 123
     uncertain_text = f"{entry.statement} {entry.delivery_text}".casefold()
     assert not any(
         term in uncertain_text
@@ -172,6 +175,35 @@ def test_michelle_glimpse_contract_is_uncertain_and_preserves_its_metadata():
     routes_text = repr(PACKAGE.storylet_routes.model_dump()).casefold()
     assert "friend_confirmed" not in routes_text
     assert "friend_found" not in routes_text
+
+
+def _one_c_entry_text(entry) -> str:
+    return f"{entry.statement} {entry.delivery_text or ''}"
+
+
+def test_sl_1c_b_names_only_the_ramp_designation() -> None:
+    designation_pattern = re.compile(r"\bC-\d{3}-\d{2}\b")
+    entries = _entries()
+    for entry_id in ("k_sl_1c_b_r1", "k_sl_1c_b_r2"):
+        text = _one_c_entry_text(entries[entry_id])
+        assert "C-118-06" in text
+        assert set(designation_pattern.findall(text)) == {"C-118-06"}
+
+
+def test_friend_designation_appears_only_in_sl_1c_h() -> None:
+    entries = _entries()
+    for entry in entries.values():
+        if "1C" in entry.available_in_scenes and entry.source.storylet_id != "SL-1C-H":
+            assert "C-118-07" not in _one_c_entry_text(entry)
+
+
+def test_1c_text_never_says_in_order_or_in_sequence() -> None:
+    entries = _entries()
+    for entry in entries.values():
+        if "1C" in entry.available_in_scenes:
+            text = _one_c_entry_text(entry).casefold()
+            assert "in order" not in text
+            assert "in sequence" not in text
 
 
 def test_the_water_pallets_are_earned_only_after_the_thermos_label():

@@ -1,0 +1,56 @@
+{
+  "proof": "repeat-full-base-1",
+  "arm": "base",
+  "live_from": 1,
+  "turns": [
+    {
+      "turn": 1,
+      "command": "Search the back door for signs of forced entry.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 2,
+      "command": "Inspect the wall calendar carefully.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 3,
+      "command": "Study the lake photograph closely.",
+      "replayed": false,
+      "text": "Kristin's eyes land on the lake photograph, still held to the refrigerator by a pear-shaped magnet, showing her and Michelle at a lake. It's a happy memory, one that Kristin treasures. She takes a step closer to get a better look, her mind momentarily distracted from the frantic search for Michelle. The photo seems untouched, just as it's always been, but Kristin's gaze lingers, searching for any possible clue or abnormality.",
+      "stop": null
+    },
+    {
+      "turn": 4,
+      "command": "Read the text on Michelle's phone.",
+      "replayed": false,
+      "text": "Kristin's eyes are still fixed on the mysterious text on Michelle's phone, her mind racing with the implications of the warning. She wonders who could have sent it and what they meant by 'They're watching, be careful.' She looks around the kitchen, taking in the familiar surroundings, but her gaze keeps drifting back to the phone, as if hoping to find more clues. The lake photograph on the refrigerator catches her eye again, and she feels a pang of concern for her missing friend.",
+      "stop": null
+    },
+    {
+      "turn": 5,
+      "command": "Look closely at the workstation.",
+      "replayed": false,
+      "text": "Kristin's eyes focus on the workstation, taking in the details of the space where Michelle spent most of her time. She notices the mug of tea, still full, with a thin layer of dust on its surface, indicating it's been there for a while. The reading glasses are folded on top of the manuscript pages, marked in red pen, suggesting Michelle was in the middle of editing or writing something. The wooden chair, overturned, adds to the sense of abruptness and disorder in the otherwise tidy kitchen. As she looks closer, she sees that the drawer in the workstation is closed, but it seems slightly ajar, as if Michelle might have been in a hurry when she last used it. Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.",
+      "stop": null
+    },
+    {
+      "turn": 6,
+      "command": "Open the drawer.",
+      "replayed": false,
+      "text": "Kristin reaches out to open the drawer, her eyes fixed on the slight gap between it and the workstation. As she pulls it open, she notices that it's not as empty as she expected. There are a few pens, a pencil, and a small notebook inside. The notebook appears to be Michelle's, with some scribbled notes and a few pages torn out. Kristin's gaze lingers on the torn pages, wondering what could have been written on them. She also notices that the drawer is not as tidy as the rest of the kitchen, with some items slightly disorganized, as if Michelle might have been in a hurry when she last used it. The drawer creaks softly as it opens, revealing its contents. One thing she notices about the drawer is that its interior is lined with a thin, white paper, possibly to prevent scratches or spills.",
+      "stop": null
+    },
+    {
+      "turn": 7,
+      "command": "Check the mug of tea.",
+      "replayed": false,
+      "text": "Kristin's gaze shifts from the open drawer to the workstation, where the mug of tea sits. She walks over to the workstation, her eyes fixed on the mug. As she approaches, she notices that the tea is still warm, but not hot, suggesting that it hasn't been sitting there for too long. The mug itself appears to be Michelle's favorite, with a small chip on the handle. Kristin wonders if Michelle might have been interrupted while drinking her tea, or if she had simply gotten up and left it there. The manuscript pages, marked in red pen, lie next to the mug, and the reading glasses are folded on top of them.",
+      "stop": null
+    }
+  ]
+}

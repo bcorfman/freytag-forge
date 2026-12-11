@@ -78,8 +78,10 @@ _ITEM_KEYS = _ENTITY_KEYS | {
     "enter_pole",
     "unavailable",
     "seat_for",
+    "opens",
     "positions",
     "use_seated",
+    "use_held",
     "right_text",
     "enter_text",
     "leave_text",
@@ -105,6 +107,7 @@ _DELIVERY_KEYS = {
     "fallback_text",
     "cue_text",
     "escalation_text",
+    "nudge_text",
     "costs",
 }
 _MATCH_FIELDS = {"aliases", "action_evidence", "must_convey", "leak_terms"}
@@ -492,8 +495,29 @@ def _validate_entity(
     if section == "characters":
         _validate_axes(file, address, record, diagnostics)
     if section == "items":
-        for name in ("fixed", "openable", "open", "hidden", "contents_complete", "enterable", "use_seated"):
+        for name in (
+            "fixed",
+            "openable",
+            "open",
+            "hidden",
+            "contents_complete",
+            "enterable",
+            "use_seated",
+            "use_held",
+        ):
             _field(diagnostics, file, address, record, name, bool)
+        if "opens" in record and _string_list(diagnostics, file, address, "opens", record["opens"]):
+            for index, target_id in enumerate(record["opens"]):
+                if isinstance(target_id, str) and _ID.fullmatch(target_id) is None:
+                    diagnostics.append(
+                        _diagnostic(
+                            "L1.id_pattern",
+                            file,
+                            _path(address, index),
+                            "opens",
+                            f"id {target_id!r} must match {_ID.pattern}",
+                        )
+                    )
         _validate_axes(file, address, record, diagnostics)
         _string_map_of_string_lists(file, address, record, "facets", diagnostics)
         _string_map(file, address, record, "authored_facets", diagnostics)
@@ -569,8 +593,10 @@ def _validate_fact_fields(file: str, address: str, record: dict[object, object],
     )
     for name in ("scene",):
         _field(diagnostics, file, address, delivery, name, str, pattern=_SCENE_ID)
-    for name in ("source_entity", "fallback_text", "cue_text", "escalation_text"):
+    for name in ("source_entity", "fallback_text", "cue_text", "escalation_text", "nudge_text"):
         _field(diagnostics, file, address, delivery, name, str)
+    if isinstance(delivery.get("nudge_text"), str) and not delivery["nudge_text"].strip():
+        diagnostics.append(_diagnostic("L1.value", file, address, "nudge_text", "nudge_text must not be blank"))
 
 
 def _validate_match(

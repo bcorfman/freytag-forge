@@ -1,0 +1,77 @@
+{
+  "proof": "repeat-owned-1",
+  "arm": "base",
+  "phone": [
+    {
+      "command": "Read the text on Michelle's phone.",
+      "text": "Kristin's eyes are fixed on Michelle's phone as she tries to read the text again, her mind still reeling from the initial shock. The screen displays a message that seems cryptic, but one thing catches her attention - the timestamp. It was sent a little after 4:00am, and now she's here, in Michelle's kitchen, with an eerie feeling that something is off. As she looks at the phone, she notices the battery level is low, and there are several missed calls from her own number, a grim reminder of her failed attempts to reach Michelle.",
+      "stop": null
+    },
+    {
+      "command": "Look closely at Michelle's phone.",
+      "text": "Kristin's eyes are fixed on Michelle's phone, her thumb scrolling through the messages. The screen displays a thread of conversations, with the most recent one being the ominous text Michelle sent a little after 4:00am. As she looks closely, Kristin notices the battery level of Michelle's phone is low, and there are several missed calls from her own number. The phone's background image is a picture of the two sisters taken on a sunny day at the lake, a stark contrast to the eerie feeling that's settling in.",
+      "stop": null
+    },
+    {
+      "command": "Pick up Michelle's phone.",
+      "text": "Kristin looks down at Michelle's phone, already in her hand, and notices the screen is locked on a conversation thread, with the name 'Sam' at the top, and a message from Sam that reads 'Meet me at the usual place at 5'",
+      "stop": null
+    },
+    {
+      "command": "Check the screen of Michelle's phone.",
+      "text": "Kristin's eyes are fixed on the screen of Michelle's phone as she checks it, the glow of the screen illuminating her frantic expression. The screen displays the lock screen, with a background image of a serene landscape, and a notification of a missed call from an unknown number. The time on the screen reads 4:47 am, and the battery level is at 27%. As she looks at the screen, she notices that Michelle's phone has a cracked screen, with a thin line running from the top to the bottom, and there are several missed calls and messages notifications.",
+      "stop": null
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "command": "Search the back door for signs of forced entry.",
+      "text": "Kristin examines the back door more closely, her eyes scanning the frame for any signs of forced entry. The splinters around the frame confirm her initial observation - the door has been forced open. She can see that the deadbolt is still intact, but the frame itself is splintered, rendering the lock useless. The door no longer latches, a clear indication that someone had to force their way in. As she looks at the back door, she notices that the wood around the lock is cracked and broken, with splinters of wood scattered on the floor.",
+      "stop": null
+    },
+    {
+      "turn": 2,
+      "command": "Inspect the wall calendar carefully.",
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 3,
+      "command": "Study the lake photograph closely.",
+      "text": "Kristin walks over to the refrigerator, her eyes fixed on the lake photograph held by a pear-shaped magnet. She studies it closely, noticing the serene atmosphere of the lake and the happy smiles on her and Michelle's faces. The photograph seems to be a normal one, with no visible signs of tampering or hidden messages. As she examines the photograph, she can't help but wonder if there's anything unusual about it, but so far, it just looks like a fond memory.",
+      "stop": null
+    },
+    {
+      "turn": 4,
+      "command": "Read the text on Michelle's phone.",
+      "text": "Kristin's eyes shift from the lake photograph to Michelle's phone, which she's holding. She navigates to the text messages, scrolling through the conversations. One message in particular catches her attention - a cryptic text from an unknown number that reads 'They're watching. Be careful.' The message is dated the day before Michelle's disappearance. Kristin's grip on the phone tightens as she wonders who could have sent this and what it might have to do with Michelle's vanishing. She notices the phone's battery is running low, and the screen displays a few unread messages from Michelle's friends and family, all asking where she is and if everything is okay. Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.",
+      "stop": null
+    },
+    {
+      "turn": 5,
+      "command": "Look closely at the workstation.",
+      "text": "Kristin's eyes are fixed on the workstation, taking in the details of the space where Michelle last worked. She notices the mug of tea, still full, and the reading glasses, folded on the manuscript pages, which are marked in red pen. The wooden chair, overturned on the floor, seems out of place in the otherwise tidy workstation. As she looks closer, Kristin sees that the drawer in the workstation is closed, but it looks like it might be slightly ajar, though it's hard to tell for sure.",
+      "stop": null
+    },
+    {
+      "turn": 6,
+      "command": "Open the drawer.",
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 7,
+      "command": "Check the mug of tea.",
+      "text": "Kristin walks over to the workstation and picks up the mug of tea, examining it closely. The tea is still warm, but not hot, and there's no sign of it being disturbed or spilled. She sniffs the tea, trying to determine if it's been tampered with, but it smells like normal tea. She sets the mug back down on the workstation, her eyes scanning the area again, this time noticing the manuscript pages more closely, with the reading glasses folded on top of them.",
+      "stop": null
+    },
+    {
+      "turn": 8,
+      "command": "Tidy the manuscript pages into a stack.",
+      "text": "Kristin reaches for the manuscript pages on the workstation, carefully gathering them into a neat stack. The reading glasses, which were folded on top of the pages, are now on the side, no longer holding down the manuscript. As she tidies the pages, she notices the red pen markings more clearly, but they don't immediately reveal any specific information about Michelle's disappearance. A federal emergency patrol pulls up outside Michelle's house. Two officers get out. One walks to the front door. The other looks over the street.",
+      "stop": null
+    }
+  ],
+  "seen": []
+}

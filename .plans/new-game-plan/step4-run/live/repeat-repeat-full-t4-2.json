@@ -1,0 +1,56 @@
+{
+  "proof": "repeat-full-t4-2",
+  "arm": "t4",
+  "live_from": 1,
+  "turns": [
+    {
+      "turn": 1,
+      "command": "Search the back door for signs of forced entry.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 2,
+      "command": "Inspect the wall calendar carefully.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 3,
+      "command": "Study the lake photograph closely.",
+      "replayed": false,
+      "text": "Kristin's frantic eyes land on the lake photograph, still held to the refrigerator by a pear-shaped magnet, showing her and Michelle at a lake. She takes a step closer to get a better look, her mind racing with thoughts of Michelle's disappearance. The photograph seems untouched, but Kristin's gaze lingers on it, searching for any possible clue. As she studies the image, she notices the happy memories it captures, but her anxiety about Michelle's whereabouts persists. Her gaze then shifts to the wall calendar beside it, and she notices that one of the days is circled in red.",
+      "stop": null
+    },
+    {
+      "turn": 4,
+      "command": "Read the text on Michelle's phone.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 5,
+      "command": "Look closely at the workstation.",
+      "replayed": false,
+      "text": "Kristin's eyes focus on the workstation, taking in the details of the area where Michelle spent a lot of time. She notices the manuscript pages marked in red pen, the reading glasses folded on top of them, and the mug of tea sitting nearby. The wooden chair, overturned on the floor, catches her attention as well. As she looks closely, she sees that the workstation has a drawer, which appears to be flush with the rest of the workstation, and a few scribbled notes on the edge of the manuscript pages.",
+      "stop": null
+    },
+    {
+      "turn": 6,
+      "command": "Open the drawer.",
+      "replayed": false,
+      "text": "Kristin reaches for the drawer in Michelle's workstation, trying to open it. She finds that it is a bit stiff, but after some effort, the drawer creaks open, revealing its contents. As she opens the drawer, she notices that it was previously flush with the workstation, but now it is gapped. She sees that the drawer's interior is dimly lit, and there's a faint scent of old paper. Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.",
+      "stop": null
+    },
+    {
+      "turn": 7,
+      "command": "Check the mug of tea.",
+      "replayed": false,
+      "text": "Kristin walks over to the workstation, her eyes fixed on the mug of tea sitting on it. As she approaches, she notices that the tea is still warm, and there's a slight steam rising from the liquid. She picks up the mug, feeling its warmth in her hands, and examines it more closely. The mug appears to be a ordinary one, with no visible signs of disturbance or struggle. She sniffs the tea, trying to determine if it's been tampered with, but it smells like regular tea. She sets the mug back down, her mind racing with possibilities. The warmth of the tea suggests that Michelle might have been taken recently, but the lack of any other signs of disturbance is puzzling.",
+      "stop": null
+    }
+  ]
+}

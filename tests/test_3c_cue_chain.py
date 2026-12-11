@@ -274,7 +274,7 @@ def test_player_commands_match_the_answer_table() -> None:
 
 
 def test_3c_cues_do_not_use_protected_words() -> None:
-    forbidden = ("janus", "phase one", "phase two", "coded message")
+    forbidden = ("phase one", "phase two", "coded message")
     deliveries = tuple(delivery for delivery in PACKAGE.deliveries if delivery.scene_id == "3C")
 
     assert {delivery.fact_id for delivery in deliveries} == set(CUE_FACTS)

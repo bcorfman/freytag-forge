@@ -30,28 +30,54 @@ claims:
       - examine
     - - prisoners
       - captives
-      - people in the processing area
-      - processing line
-      - shaft view
-      - observation shaft
+      - van
+      - ramp
+      - dock ramp
+      - blankets
+      - guards
     must_convey: []
+    leak_terms:
+    - $friend_designation
+    - numbers in order
+    - numbers run in order
+    - blankets in order
+    - in numerical order
+    - in numeric order
+    - numbers in sequence
+    - numbers run in sequence
+    - blankets in sequence
+    - consecutive numbers
   k_sl_1c_b_r2:
     aliases:
     - captives confirmed alive
     - $friend.lower possible sighting
     action_evidence:
-    - - watch
-      - observe
+    - - search
+      - watch
+      - look for
       - look at
       - study
-      - inspect
-      - examine
+      - scan
     - - $friend
-      - woman who looks like $friend
-    - - processing line
-      - processing area
-      - observation shaft
+      - $friend.nickname
+      - woman
+      - hooded woman
+    - - ramp
+      - captives
+      - prisoners
+      - van
     must_convey: []
+    leak_terms:
+    - $friend_designation
+    - numbers in order
+    - numbers run in order
+    - blankets in order
+    - in numerical order
+    - in numeric order
+    - numbers in sequence
+    - numbers run in sequence
+    - blankets in sequence
+    - consecutive numbers
   k_sl_1c_d_r1:
     aliases:
     - follow $theorist through the service entrance
@@ -122,23 +148,46 @@ claims:
     - - statement
       - broadcast
     - - word for word
-  k_sl_1c_c_copy_numbers:
+  k_sl_1c_c_reach_her:
     aliases:
-    - copy the prisoner numbers
+    - reach the hooded woman
+    - give her my watch
+    - cross to the ramp
     action_evidence:
-    - - copy
-      - write down
-      - record
-      - photograph
-    - - prisoner numbers
-      - identification numbers
-      - numbers
+    - - cross to
+      - go to
+      - run to
+      - reach
+      - approach
+      - hand
+      - give
+      - press
+      - slip
+      - touch
+      - call to
+      - whisper to
+    - - woman
+      - hooded woman
+      - her
+      - captive
+      - ramp
+      - $friend
+      - $friend.nickname
     must_convey:
-    - - prisoner numbers
-      - identification numbers
-    - - missing-person records
-      - missing records
-    leak_terms: []
+    - - watch
+    - - hand
+      - sleeve
+    leak_terms:
+    - $friend_designation
+    - numbers in order
+    - numbers run in order
+    - blankets in order
+    - in numerical order
+    - in numeric order
+    - numbers in sequence
+    - numbers run in sequence
+    - blankets in sequence
+    - consecutive numbers
   k_sl_1c_c_secure_route:
     aliases:
     - ask $theorist about the transfer route
@@ -169,6 +218,20 @@ claims:
     aliases:
     - facility
     - regional facility
+  k_sl_1c_h_r1:
+    aliases:
+    - The last line of $friend's sequence, underlined twice, reads $friend_designation.
+    action_evidence:
+    - - compare
+      - check
+      - match
+      - read
+      - reread
+    - - sequence
+      - $coded_clue.noun
+      - blanket numbers
+      - numbers
+      - stencils
 deliveries:
   facility_proof:
     must_convey:
@@ -186,24 +249,22 @@ deliveries:
       - operation beneath the terminal
   captives_confirmed_alive:
     must_convey:
-    - - observation shaft
-      - $player sees
-      - processing area
-      - the observation shaft
-      - saw the processing line
-      - prisoner processing area
-    - - sedated prisoners
-      - captives are alive
-      - prisoners alive
-      - living prisoners
+    - - dock ramp
+      - the ramp
+      - transfer van
+      - the van
+    - - captives are alive
       - prisoners are alive
       - living captives
-  processing_numbers_copied:
+      - they are alive
+      - alive and walking
+  possible_friend_reached:
     must_convey:
-    - - prisoner numbers
-      - identification numbers
-    - - missing-person records
-      - missing records
+    - - watch
+    - - hand
+      - hooded woman
+      - woman on the ramp
+      - her hand
   service_level_access_known:
     must_convey:
     - - $theorist

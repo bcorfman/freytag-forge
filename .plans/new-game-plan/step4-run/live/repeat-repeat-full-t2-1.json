@@ -1,0 +1,56 @@
+{
+  "proof": "repeat-full-t2-1",
+  "arm": "t2",
+  "live_from": 1,
+  "turns": [
+    {
+      "turn": 1,
+      "command": "Search the back door for signs of forced entry.",
+      "replayed": false,
+      "text": "Kristin examines the back door more closely, her eyes tracing the splintered frame and the intact deadbolt. She notices that the splinters are fresh, and the door's failure to latch is a clear sign of forced entry. As she inspects the door, she sees that it is slightly ajar, and the splintered wood around the frame is rough to the touch. The door creaks softly as she pushes it gently, and she notices that the gap between the door and the frame is slightly uneven, suggesting that the door was forced open with some amount of force.",
+      "stop": null
+    },
+    {
+      "turn": 2,
+      "command": "Inspect the wall calendar carefully.",
+      "replayed": false,
+      "text": "Kristin takes a closer look at the wall calendar, her eyes tracing the handwritten notes and reminders. She notices that the current month has a few entries, including the meeting with 'J' she saw earlier. As she inspects the calendar more closely, she sees that Michelle has also written down a phone number next to the meeting note, but it's partially scratched out. The handwriting still looks like Michelle's, but Kristin can't help feeling that something is off about the whole thing. She wonders who 'J' is and why Michelle would scratch out the phone number.",
+      "stop": null
+    },
+    {
+      "turn": 3,
+      "command": "Study the lake photograph closely.",
+      "replayed": false,
+      "text": "Kristin walks over to the refrigerator and examines the lake photograph more closely, taking in the details of the scene. The photograph shows her and Michelle standing together at the lake, both smiling and carefree. She notices that the photograph is held in place by a pear-shaped magnet, and she wonders if there's anything unusual about it. As she looks at the photograph, she can't help but think about the last time she and Michelle spent time together at the lake. Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.",
+      "stop": null
+    },
+    {
+      "turn": 4,
+      "command": "Read the text on Michelle's phone.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 5,
+      "command": "Look closely at the workstation.",
+      "replayed": false,
+      "text": "Kristin's eyes focus on the workstation, taking in the details of the area where Michelle last sat. She notices the mug of tea, still full, and the reading glasses folded on top of the manuscript pages, which are marked in red pen. The wooden chair lies overturned on the floor, a sign of the disturbance that occurred. As she looks closer, she sees that the manuscript pages appear to be a draft of some sort, with notes and corrections scribbled in the margins. The drawer, which is flush with the rest of the workstation, catches her attention, and she wonders what might be inside. The workstation itself seems to be in disarray, with papers and notes scattered about, but one thing that stands out is the mug of tea, which seems to be untouched, as if Michelle had just gotten up from her seat.",
+      "stop": null
+    },
+    {
+      "turn": 6,
+      "command": "Open the drawer.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 7,
+      "command": "Check the mug of tea.",
+      "replayed": false,
+      "text": "Kristin picks up the mug of tea, examining it more closely. The tea is still full, and the liquid is lukewarm to the touch, suggesting it hasn't been sitting there for too long. There's no sign of disturbance or spillage around the mug, which seems odd given the overturned chair and disarrayed workstation. As she inspects the mug, she notices that the tea doesn't seem to have been touched or sipped, adding to the enigma of Michelle's sudden disappearance.",
+      "stop": null
+    }
+  ]
+}

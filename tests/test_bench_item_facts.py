@@ -2394,6 +2394,7 @@ def test_package_seed_scene_1a_matches_authored_things():
             "place": sw("on the center console of $player.first's truck"),
             "condition": ["closed"],
         },
+        sw("$player.first's watch"): {"place": sw("$player.first"), "condition": []},
         "center console": {"place": sw("$player.first's truck"), "condition": []},
         "drawer": {
             "place": sw("in $friend.first's workstation"),

@@ -95,12 +95,12 @@ def test_scene_2a_narration_allows_things_from_entered_scenes() -> None:
 def test_scene_2a_narration_needs_the_earlier_scene_to_be_entered() -> None:
     state = _scene_2a_state()
     with pytest.raises(ProposalValidationError) as caught:
-        _scene_2a_narration(state, "Kristin thinks about the processing line.")
+        _scene_2a_narration(state, "Kristin thinks about the dock ramp.")
     assert caught.value.code == "narration_known_term_leak"
 
     state = _scene_2a_state()
     state.facts.assert_fact(Fact(predicate="scene_1c_entry_known", subject="story", value="true"))
-    _scene_2a_narration(state, "Kristin thinks about the processing line.")
+    _scene_2a_narration(state, "Kristin thinks about the dock ramp.")
 
 
 def test_scene_entry_uses_protagonist_placement_parent() -> None:

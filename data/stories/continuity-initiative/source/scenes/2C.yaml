@@ -76,7 +76,7 @@ outline:
   - transfer carts
   - detention sectors
   - $player's commitment
-  prose: "Free in the corridor, with the purge running, $player has to act. There is no time to argue it out.\n\nA player who looks first learns what each choice will cost. The uplink has one outbound channel, and a monitor light beside it burns steady amber: the facility's eye on its own traffic. Whatever goes out will be seen. Along the other wall the carts stand loaded and strapped, each with a tag on the rail. The tags carry a transfer date a week old and the closing code, sensor fault. If $player has seen the held transfers, she knows the code: these are the transfers that were held, and $antagonist.first's order moves them first. If she also matched the ticket header in the archive, she knows who held them. $theorist says they must send the evidence now, even if that makes a rescue impossible. $player will not abandon $friend and thousands of captives.\n\n$player commits by doing one of these:\n\n* **Transmit.** She heads for the uplink and starts sending the evidence. The outside world gets proof. The facility detects the transmission and seals the detention sectors.\n* **Rescue.** She heads for the transfer carts and frees one cart of captives before the guards react. Those prisoners are free, but nothing has been sent; the outside world still knows nothing.\n\nIf she does neither before the purge alarm sounds, the alarm drives them from the corridor and nothing is gained or lost."
+  prose: "Free in the corridor, with the purge running, $player has to act. There is no time to argue it out.\n\nA player who looks first learns what each choice will cost. The uplink has one outbound channel, and a monitor light beside it burns steady amber: the facility's eye on its own traffic. Whatever goes out will be seen. Along the other wall the carts stand loaded and strapped, each with a tag on the rail. The tags carry an onward transfer date already past and the closing code, sensor fault. If $player has seen the held transfers, she knows the code: these are the transfers that were held, and $antagonist.first's order moves them first. If she also matched the ticket header in the archive, she knows who held them. $theorist says they must send the evidence now, even if that makes a rescue impossible. $player will not abandon $friend and thousands of captives.\n\n$player commits by doing one of these:\n\n* **Transmit.** She heads for the uplink and starts sending the evidence. The outside world gets proof. The facility detects the transmission and seals the detention sectors.\n* **Rescue.** She heads for the transfer carts and frees one cart of captives before the guards react. Those prisoners are free, but nothing has been sent; the outside world still knows nothing.\n\nIf she does neither before the purge alarm sounds, the alarm drives them from the corridor and nothing is gained or lost."
 - id: 2C.4
   anchor: scene-2c4--living-with-the-choice
   title: Living With the Choice
@@ -105,6 +105,7 @@ facts:
       source_kind: message
       source_entity: executive
       fallback_text: $executive's tablet shows $antagonist.first's purge order. The purge begins within hours.
+      nudge_text: $executive's tablet chimes mid-sentence. She reads it, and her face changes.
   corridor_watch_lifted:
     purpose: The corridor camera has returned from watching $theorist to its normal sweep.
     on_assert: []
@@ -126,18 +127,21 @@ facts:
       source_kind: message
       source_entity: friend
       fallback_text: $friend says that $executive's office can broadcast the evidence. It can also open the detention cells.
+      nudge_text: $friend says $executive's office matters. $player wonders what else it does besides broadcast.
   committed_to_transmit:
     purpose: $player physically committed to sending the $secret_system evidence through the uplink.
     delivery:
       source_kind: observation
       source_entity: player
       fallback_text: $player heads to the uplink and starts sending the copied files.
+      nudge_text: The broadcast uplink has one outbound channel. The copied files could go out through it.
   committed_to_rescue:
     purpose: $player physically committed to freeing captives from the transfer carts.
     delivery:
       source_kind: observation
       source_entity: player
       fallback_text: $player heads to the transfer carts and frees a cart of captives.
+      nudge_text: The transfer carts are still loaded with captives. A single cart might be freed before anyone notices.
   detention_sectors_sealed:
     purpose: The detention sectors sealed when $player began transmitting the evidence.
     delivery:
@@ -166,12 +170,14 @@ facts:
       source_kind: observation
       source_entity: player
       fallback_text: $player carries the copied $secret_system files. The evidence is ready to transmit.
+      nudge_text: The copied $secret_system files are in $player's hands, ready to send.
   executive_office_required_for_broadcast:
     purpose: $executive's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
     delivery:
       source_kind: message
       source_entity: friend
       fallback_text: $friend's route leads to $executive's secured office. The office contains the manual command controls.
+      nudge_text: $friend's route crosses the command level, and she wouldn't take a risk like that without a purpose.
 placements:
   copied_secret_system_files:
     parent: player
@@ -620,7 +626,7 @@ reveals:
       from_outline:
       - 2C.3
       claim_id: k_sl_2c_g_r1
-      says: The cart tags carry a week-old date and the code sensor fault.
+      says: The cart tags carry a transfer date already past and the code sensor fault.
       entities:
       - player
       - cart_tags
@@ -640,7 +646,7 @@ reveals:
       when:
         purge_window_missed: false
         held_transfers_seen: true
-      text: The tags on the carts carry a transfer date a week old and the closing code, sensor fault. These are the transfers that were held.
+      text: The tags on the carts carry a transfer date already past and the closing code, sensor fault. These are the transfers that were held.
       earn_when: reads the tags on the transfer carts
 - id: sl_2c_h
   storylet_id: SL-2C-H

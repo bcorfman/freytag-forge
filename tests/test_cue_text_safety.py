@@ -53,12 +53,11 @@ def test_cue_text_is_accepted_on_the_first_scene_turn(delivery: FactDelivery, st
     state.staged_cue_stage = stage
     if stage == 2:
         state.delivered_cue_ids = (delivery.fact_id,)
+    if delivery.fact_id == "phase_two_conflict_plan_known":
+        state.facts.assert_fact(Fact(predicate=delivery.fact_id, subject="story", value="true"))
     state.turn_index = 0
 
-    engine = RuntimeEngine(
-        state,
-        lambda _input: {"segments": [{"kind": "narration", "text": cue_text}]},
-    )
+    engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": cue_text}]})
 
     proposal = engine.turn("Look around carefully.")
 

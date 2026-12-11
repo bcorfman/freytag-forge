@@ -226,7 +226,7 @@ def _find_record(
     raise _AddressError(address)
 
 
-def _locate(root: Path, address: str) -> _Location:
+def _locate(root: Path, address: str, *, allow_record: bool = False) -> _Location:
     if address == "catalog:story.protected_entities":
         path = root / "catalog.yaml"
         document = load_document(path)
@@ -238,6 +238,15 @@ def _locate(root: Path, address: str) -> _Location:
     kind, identifier, fields = _parse_address(address)
     if kind == "fact" and identifier in {f"scene_{path.stem.lower()}_entry_known" for path in _scene_files(root)}:
         raise _Refused("generated entry facts cannot be edited")
+    if kind == "delivery" and not fields and allow_record:
+        for scene_path in _scene_files(root):
+            match_path = scene_path.with_name(scene_path.stem + ".match.yaml")
+            if not match_path.is_file():
+                continue
+            match = load_document(match_path)
+            deliveries = match.get("deliveries", {}) if isinstance(match, dict) else {}
+            if isinstance(deliveries, dict) and identifier in deliveries:
+                return _Location(match_path, match, deliveries, identifier)
     if kind == "delivery" and fields and fields[0][0] == "must_convey":
         for scene_path in _scene_files(root):
             match_path = scene_path.with_name(scene_path.stem + ".match.yaml")
@@ -251,9 +260,21 @@ def _locate(root: Path, address: str) -> _Location:
                 location.document = match
                 return location
     path, doc, record_path = _find_record(root, kind, identifier, address)
-    if not fields:
+    # Drop needs record-level locations; set still rejects these below.
+    if not fields and not allow_record:
         raise _AddressError(address)
-    if kind == "claim" and fields[0][0] in {"aliases", "action_evidence", "must_convey", "leak_terms", "earn_when"}:
+    if (
+        fields
+        and kind == "claim"
+        and fields[0][0]
+        in {
+            "aliases",
+            "action_evidence",
+            "must_convey",
+            "leak_terms",
+            "earn_when",
+        }
+    ):
         match_path = path if path.name.endswith(".match.yaml") else path.with_name(path.stem + ".match.yaml")
         if not match_path.is_file():
             raise _AddressError(address)
@@ -271,8 +292,10 @@ def _locate(root: Path, address: str) -> _Location:
             location.path = match_path
             location.document = match
             return location
+        if len(fields) == 1 and fields[0][1] is None:
+            return _Location(match_path, match, owner, fields[0][0], missing=True)
     aliases = {"says": "says", "text": "text"}
-    if fields[0][0] in aliases:
+    if fields and fields[0][0] in aliases:
         fields[0] = (aliases[fields[0][0]], fields[0][1])
     location = _walk(doc, record_path + fields, address)
     location.path = path

@@ -46,7 +46,7 @@ def _check(mapping: Mapping[str, Any], allowed: set[str], where: str) -> None:
 def _row(row: Mapping[str, Any]) -> str:
     _check(
         row,
-        {"name", "held_by", "place", "under", "conditions", "damage", "notes", "seats", "description", "bio"},
+        {"name", "held_by", "place", "under", "placed", "conditions", "damage", "notes", "seats", "description", "bio"},
         "row",
     )
     line = f"- {_value(row['name'])}."
@@ -56,6 +56,8 @@ def _row(row: Mapping[str, Any]) -> str:
         line += f" Place: {'under ' if row.get('under') else ''}{_value(row['place'])}."
     elif "under" in row:
         raise ValueError("under requires place")
+    if "placed" in row:
+        line += f" It is {_value(row['placed'])}."
     for condition in row.get("conditions", []):
         _check(condition, {"now", "can_be"}, "condition")
         line += f" State: {_value(condition['now'])}."
@@ -113,6 +115,7 @@ def _format_shape(name: str, value: Any) -> list[str]:
             "role",
             "points_to",
             "made_from",
+            "opens",
             "person",
             "connects_to",
             "to",

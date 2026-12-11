@@ -216,15 +216,15 @@ def test_seating_names_possessive_head_still_asks_and_seats():
 
 def test_seating_nearby_nested_area_does_not_use_seat():
     _, world = _world()
-    assert world.move("player", "observation_shaft").ok
-    assert world.move("player_laptop", "observation_shaft").ok
+    assert world.move("player", "dock_ramp").ok
+    assert world.move("player_laptop", "dock_ramp").ok
     assert world.move("workstation_chair", "freight_terminal").ok
 
     result = seat_before_use(world, PACKAGE, "Read the files on my laptop.", lambda *_: True)
 
     assert result.steps == ()
     assert result.asked is False
-    assert world.parent("player") == "observation_shaft"
+    assert world.parent("player") == "dock_ramp"
 
 
 def test_truck_laptop_uses_driver_seat_and_is_picked_up():
@@ -322,7 +322,15 @@ def test_seated_kristin_stands_before_leaving():
         (
             "Go out to the truck.",
             "wooden chair",
-            ("drawer", "reading glasses", "mug of tea", "workstation", "manuscript pages", "wooden chair"),
+            (
+                "drawer",
+                "reading glasses",
+                "mug of tea",
+                "workstation",
+                "manuscript pages",
+                "Kristin's watch",
+                "wooden chair",
+            ),
         )
     ]
 

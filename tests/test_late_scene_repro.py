@@ -46,7 +46,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "the hallway",
     ),
     "1B": ("Los Angeles park",),
-    "1C": ("freight terminal", "abandoned freight terminal", "loading docks", "processing line"),
+    "1C": ("dock ramp", "loading docks", "freight terminal", "abandoned freight terminal"),
     "2A": (
         "Facility perimeter",
         sw("$theorist.first's hideout"),
@@ -109,6 +109,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "photograph": "lake_photograph",
         "photo": "lake_photograph",
         "phone": "friend_phone",
+        "watch": "player_watch",
         "laptop": "player_laptop",
         "truck": "player_truck",
     },
@@ -137,6 +138,11 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "pallet": "water_pallets",
         "speaker": "overhead_speaker",
         "truck": "player_truck",
+        "watch": "player_watch",
+        "stencils": "blanket_stencils",
+        "blanket numbers": "blanket_stencils",
+        "numbers": "blanket_stencils",
+        "van": "transfer_van",
         "token": "route_clue",
     },
     "2A": {
@@ -200,6 +206,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "prisoner": "captives",
         "captives": "captives",
         "captive": "captives",
+        "watch": "player_watch",
     },
     "3B": {
         "copied files": "copied_secret_system_files",
@@ -216,6 +223,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "captive": "captives",
         "speakers": "emergency_speakers",
         "barrier": "watertight_barrier",
+        "file": "phase_file",
     },
 }
 

@@ -40,7 +40,7 @@
   },
   "scene_id": "1B",
   "schema": 1,
-  "source_fingerprint": "ae474eee4dd07146be251a3c0530c5d5c84b0b5104e407a3186fc7b8ccfca5ef",
+  "source_fingerprint": "ace4b208a3291abbcca339063cecf8d6250b781d59113ea63d0750ffb9550892",
   "story_facts": [
     {
       "object": null,
@@ -289,12 +289,6 @@
       {
         "object": "true",
         "predicate": "wk_hidden",
-        "subject": "prisoner_number_record",
-        "value": null
-      },
-      {
-        "object": "true",
-        "predicate": "wk_hidden",
         "subject": "route_clue",
         "value": null
       },
@@ -351,6 +345,12 @@
         "predicate": "wk_parent",
         "subject": "detention_level",
         "value": "regional_facility"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "dock_ramp",
+        "value": "loading_docks"
       },
       {
         "object": null,
@@ -469,6 +469,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "intake_bay",
+        "value": "service_level"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "key_evidence",
         "value": "player"
       },
@@ -519,12 +525,6 @@
         "predicate": "wk_parent",
         "subject": "neighbor",
         "value": "outside_house"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "observation_shaft",
-        "value": "loading_docks"
       },
       {
         "object": null,
@@ -595,8 +595,8 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "processing_line",
-        "value": "service_level"
+        "subject": "player_watch",
+        "value": "player"
       },
       {
         "object": null,
@@ -823,6 +823,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "player_watch",
+        "value": "on Kristin's wrist"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "theorist",
         "value": "watching Kristin in the park"
       },
@@ -878,6 +884,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "detention_level",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "dock_ramp",
         "value": "in"
       },
       {
@@ -997,6 +1009,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "intake_bay",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "key_evidence",
         "value": "carried_by"
       },
@@ -1046,12 +1064,6 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "neighbor",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "observation_shaft",
         "value": "in"
       },
       {
@@ -1123,8 +1135,8 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "processing_line",
-        "value": "in"
+        "subject": "player_watch",
+        "value": "carried_by"
       },
       {
         "object": null,

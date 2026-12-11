@@ -28,7 +28,7 @@ def _state(scene_id: str = "3C", turn_index: int = 3, package=PACKAGE) -> Runtim
 
 def test_verbatim_text_is_appended_and_committed_when_provider_ignores_it() -> None:
     state = _state()
-    state.facts.assert_fact(Fact(predicate="evidence_gap_processing_numbers", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="evidence_gap_development_record", subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Keep moving."}]})
     realization = next(
         realization
@@ -71,7 +71,7 @@ def test_verbatim_defaults_false_and_loader_rejects_non_boolean(tmp_path: Path) 
 
 def test_continuity_gap_realizations_are_verbatim_but_defaults_are_not() -> None:
     expected = {
-        "collapse_3c": {"evidence_gap_processing_numbers", "evidence_gap_development_record"},
+        "collapse_3c": {"evidence_gap_development_record"},
         "routes_collapse_3c": {"evidence_gap_marked_site_list"},
     }
     for event_id, gap_ids in expected.items():
@@ -92,7 +92,7 @@ def test_collision_spends_event_without_emitting_gap_line() -> None:
         update={"pacing": PACKAGE.pacing.model_copy(update={"events": (competing, *PACKAGE.pacing.events)})}
     )
     state = _state(package=package)
-    state.facts.assert_fact(Fact(predicate="evidence_gap_processing_numbers", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="evidence_gap_development_record", subject="story", value="true"))
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Keep moving."}]})
 
     proposal = engine.turn("Keep moving toward the stairs.")

@@ -1,0 +1,1 @@
+repeat-base2 repeat-t3 repeat-t2 repeat-t1: owner approved 2026-12-06 (isolated repetition test in scene 1A; turns 1-4 replayed free from the saved baseline; base turns 5-8, t3 turns 5-8, t2 turns 5-8, t1 turns 2-3; caps 7, 7, 7, 4; at most 22 of the 25 requests left)

@@ -129,7 +129,8 @@ def test_scene_replacement_clears_stale_character_placement_text():
 
     apply_scene_placements(package, state.facts, "1C")
     world = world_for(package, state.facts)
-    assert world.place_text("captives") == "moving through the processing line below"
+    placement_text = "in long-sleeved grey uniforms and grey blankets, hoods up, walked down the ramp by guards"
+    assert world.place_text("captives") == placement_text
 
     scene_2c = next(scene for scene in package.scenes if scene.metadata.scene_id == "2C").metadata
     if "captives" in scene_2c.character_placements:
@@ -137,15 +138,15 @@ def test_scene_replacement_clears_stale_character_placement_text():
     apply_scene_placements(package, state.facts, "3A")
 
     assert world.parent("captives") == "detention_level"
-    assert world.place_text("captives") != "moving through the processing line below"
+    assert world.place_text("captives") != placement_text
     assert world.place_label("captives") == "detention level"
 
     apply_scene_placements(package, state.facts, "1C")
-    assert world.parent("captives") == "processing_line"
-    assert world.place_text("captives") == "moving through the processing line below"
-    assert world.place_label("captives") == "moving through the processing line below"
+    assert world.parent("captives") == "dock_ramp"
+    assert world.place_text("captives") == placement_text
+    assert world.place_label("captives") == placement_text
     apply_scene_placements(package, state.facts, "1C")
-    assert world.place_text("captives") == "moving through the processing line below"
+    assert world.place_text("captives") == placement_text
 
 
 def test_item_placement_forms_and_text():

@@ -1,0 +1,28 @@
+{
+  "proof": "repeat-t1",
+  "arm": "t1",
+  "live_from": 2,
+  "turns": [
+    {
+      "turn": 1,
+      "command": "Search the back door for signs of forced entry.",
+      "replayed": true,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 2,
+      "command": "Inspect the wall calendar carefully.",
+      "replayed": false,
+      "text": "That did not work. Goal: Find evidence of Michelle's disappearance. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 3,
+      "command": "Study the lake photograph closely.",
+      "replayed": false,
+      "text": "Kristin's eyes fix on the lake photograph, and for a moment, her frantic search for Michelle is replaced by a pang of nostalgia. The photo shows a happier time, a day spent at the lake with Michelle, one of Kristin's fondest memories. She recalls the laughter, the warmth of the sun, and the sense of peace that came with being surrounded by nature and good company. As she gazes at the photograph, she notices that it's still securely held to the refrigerator by the pear-shaped magnet, unchanged from its usual place. The familiarity of the scene in the photo contrasts sharply with the chaos and uncertainty of the present moment.",
+      "stop": null
+    }
+  ]
+}

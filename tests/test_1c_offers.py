@@ -57,8 +57,8 @@ def test_1c_offer_contract_is_gated_and_the_miss_is_visible() -> None:
     assert event.realizations[0].text in {segment.text for segment in missed_result.segments}
     assert "transfer_window_missed" in _facts(state)
     assert not {
-        "processing_numbers_copied",
         "service_level_access_known",
+        "possible_friend_reached",
         "facility_infiltration_needed",
     } & _facts(state)
 

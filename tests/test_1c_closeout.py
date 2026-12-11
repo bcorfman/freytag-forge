@@ -40,27 +40,27 @@ def test_the_optional_1c_reveals_last_until_the_transfer_window_closes():
 
 
 def test_a_more_specific_match_wins_and_equal_matches_still_tie():
-    command = sw("Watch the processing line for $friend.first.")
+    command = sw("Watch the ramp for $friend.first.")
     less_specific = _candidate(
         "X",
-        (("watch",), ("processing line",)),
+        (("watch",), ("ramp",)),
     )
     more_specific = _candidate(
         "Y",
-        (("watch",), ("processing line",), (sw("$friend.first"),)),
+        (("watch",), ("ramp",), (sw("$friend.first"),)),
     )
     assert uniquely_matched_authored_handoff(command, (less_specific, more_specific)).candidate.id == "Y"
 
-    tied_first = _candidate("first", (("watch",), ("processing line",)))
-    tied_second = _candidate("second", (("watch",), ("processing line",)))
+    tied_first = _candidate("first", (("watch",), ("ramp",)))
+    tied_second = _candidate("second", (("watch",), ("ramp",)))
     assert uniquely_matched_authored_handoff(command, (tied_first, tied_second)) is None
 
     repeatable = _candidate(
         "repeatable",
-        (("watch",), ("processing line",), (sw("$friend.first"),)),
+        (("watch",), ("ramp",), (sw("$friend.first"),)),
         repeatable=True,
     )
-    non_repeatable = _candidate("non-repeatable", (("watch",), ("processing line",)))
+    non_repeatable = _candidate("non-repeatable", (("watch",), ("ramp",)))
     assert uniquely_matched_authored_handoff(command, (repeatable, non_repeatable)).candidate.id == "non-repeatable"
 
     assert uniquely_matched_authored_handoff(command, (more_specific,)).candidate.id == "Y"
@@ -78,7 +78,7 @@ def test_the_michelle_command_reaches_the_michelle_glimpse():
 
     state, engine = _engine(true_facts=("facility_proof",))
     assert "transfer_window_missed" not in {fact.predicate for fact in state.facts.asserted}
-    handoff = _handoff(engine, state, sw("Watch the processing line for $friend.first."))
+    handoff = _handoff(engine, state, sw("Search the ramp for $friend.first."))
     assert handoff is not None and handoff.candidate.id == "k_sl_1c_b_r2"
 
     state, engine = _engine(true_facts=("facility_proof",))

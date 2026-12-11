@@ -29,8 +29,8 @@ def test_scene_1c_places_the_facility_arrival() -> None:
     assert "theorist" in world.companions("player")
     assert "regional_facility" in world.chain("player_laptop")
 
-    assert world.move("player", "observation_shaft").ok
-    assert world.parent("theorist") == "observation_shaft"
+    assert world.move("player", "loading_docks").ok
+    assert world.parent("theorist") == "loading_docks"
 
     locations = {location.id: location for location in PACKAGE.world.locations}
     for location_id in (
@@ -58,7 +58,7 @@ def test_scene_1c_declares_the_service_level_area_hierarchy() -> None:
     locations = {location.id: location for location in PACKAGE.world.locations}
 
     assert locations["service_level"].parent == "freight_terminal"
-    assert locations["observation_shaft"].parent == "loading_docks"
+    assert locations["dock_ramp"].parent == "loading_docks"
 
 
 def test_scene_1c_narration_allows_related_facility_areas() -> None:
@@ -69,14 +69,14 @@ def test_scene_1c_narration_allows_related_facility_areas() -> None:
             "segments": [
                 {
                     "kind": "narration",
-                    "text": "Kristin and Brandon cross the loading docks toward the observation shaft.",
+                    "text": "Kristin and Brandon cross the loading docks toward the dock ramp.",
                 }
             ],
             "selected_knowledge_ids": [],
         },
     ).turn("Search the loading docks for a way into the service level.")
 
-    assert proposal.segments[0].text == "Kristin and Brandon cross the loading docks toward the observation shaft."
+    assert proposal.segments[0].text == "Kristin and Brandon cross the loading docks toward the dock ramp."
 
 
 def test_scene_1c_narration_allows_entering_the_service_level() -> None:
