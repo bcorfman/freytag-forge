@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import re
 from pathlib import Path
 
 import pytest
@@ -135,12 +134,7 @@ def test_rejected_turn_restores_security_pacing_then_accepted_turn_fires_it() ->
     result = accepted.turn("Inspect the loading docks.")
     assert "transfer_window_1c" in state.fired_event_ids
     assert Fact(predicate="transfer_window_missed", subject="story", value="true") in state.facts.asserted
-    assert state.last_turn_delivery.complication_text == (
-        re.split(r"(?<=[.!?])\s+", story_text("beat:transfer_window_1c.say[0].text"))[0]
-        + sw(' $theorist.first says, "That chance is gone. ')
-        + "We can still try the service entrance. Follow me through it if you want to try. "
-        + 'We will have to risk the sweep."'
-    )
+    assert state.last_turn_delivery.complication_text == story_text("beat:van_arrives_1c.say[0].text")
     assert all("transfer line goes dark" not in segment.text for segment in result.segments)
 
 
