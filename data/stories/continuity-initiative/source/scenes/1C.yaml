@@ -91,7 +91,6 @@ facts:
       source_entity: player
       fallback_text: Fresh tire tracks, humming air vents, and heavy electrical service prove that the supposedly abandoned terminal hides an active facility. The signs point to an underground complex beneath the loading docks.
       cue_text: $theorist says, "Check the loading docks for signs of activity."
-      nudge_text: The terminal looks abandoned from here. The loading docks, where any real activity would show, are the part $player hasn't checked.
   possible_friend_reached:
     purpose: $player reached the hooded woman on the ramp and pressed her watch into the woman's hand.
     on_assert:
@@ -117,7 +116,6 @@ facts:
       source_entity: player
       fallback_text: A transfer van backs up to the dock ramp, and guards walk sedated captives down it to the service level. The captives are groggy in their grey blankets, but they are alive.
       cue_text: $theorist says, "Get down behind the pallets. Something is backing up to the ramp."
-      nudge_text: An engine idles near the top of the dock ramp, past the water pallets.
   transfer_window_missed:
     purpose: The ramp door closed before $player resolved the incident.
   theorist_urges_retreat:
@@ -175,6 +173,17 @@ placements:
     parent: loading_docks
     text: backed up to the top of the dock ramp, engine idling
 beats:
+- id: van_arrives_1c
+  at_turn: 2
+  sets:
+    facility_proof: true
+    captives_confirmed_alive: true
+  say:
+  - text: 'An engine growls beyond the loading docks, and $theorist pulls $player down behind the water pallets. A transfer van backs up to the top of the dock ramp. Guards walk captives out of it and down toward the service level: long grey sleeves, grey blankets, hoods up, groggy but alive. Each blanket has a number stenciled across the upper back, and every raised hood folds down over it. At the top of the ramp one captive stumbles; her hood slides off and her blanket spreads flat under the floodlight: $designation_group-06. Right behind her walks a hooded woman, head down, her own number under the fold. $player checks her watch without thinking. $theorist says, "Every guard is on the ramp, so the service entrance is ours if we go now and nobody sees us. If someone on that ramp matters more to you, they watch faces, not hands, and something of yours could reach the right hand. But if they see you cross, we lose the entrance."'
+    verbatim: true
+  when:
+    captives_confirmed_alive: false
+    transfer_window_missed: false
 - id: transfer_window_1c
   at_turn: 5
   sets:
@@ -182,6 +191,10 @@ beats:
   say:
   - text: The last captive goes down the ramp, and the ramp door rolls shut behind the line. $theorist says, "That chance is gone. We can still try the service entrance. Follow me through it if you want to try. We will have to risk the sweep."
     verbatim: true
+  when:
+    captives_confirmed_alive: true
+    possible_friend_reached: false
+    service_level_access_known: false
 - id: transfer_nudge_1c
   at_turn: 6
   sets:
@@ -280,6 +293,7 @@ reveals:
     available_while:
       facility_proof: true
       transfer_window_missed: false
+      captives_confirmed_alive: false
     boundaries:
     - secret_system_selection_system
     - theorist_history
@@ -359,6 +373,7 @@ reveals:
     available_while:
       facility_proof: true
       captives_confirmed_alive: true
+      transfer_window_missed: false
     boundaries:
     - secret_system_selection_system
     - theorist_history
@@ -407,6 +422,7 @@ reveals:
       when:
         facility_proof: true
         captives_confirmed_alive: true
+        transfer_window_missed: false
       text: $player waits for the nearer guard to turn, then crosses the open dock low and fast. She pulls off her watch and presses it into the hooded woman's hand. The fingers close around it, and it slides up the long grey sleeve. The hood never turns. A shout goes up behind $player as she drops back behind the pallets. $theorist says, "They saw something. The entrance is gone. We pull back and find another way in."
       earn_when: crosses to the hooded woman, reaches or touches her, calls to her, or hands her something
     r2:
@@ -445,6 +461,7 @@ reveals:
       when:
         facility_proof: true
         captives_confirmed_alive: true
+        transfer_window_missed: false
       text: $theorist explains the transfer route and opens the service entrance with the $route_clue.noun. Behind them the last captives go down the ramp, and $player never sees where the hooded woman goes. $theorist says, "We have an approach. Now we need to prepare."
       earn_when: asks $theorist about the transfer route or opens the service entrance with the $route_clue.noun
 - id: sl_1c_d
@@ -458,6 +475,9 @@ reveals:
       latest_turn: 10
     available_while:
       transfer_window_missed: true
+      captives_confirmed_alive: true
+      possible_friend_reached: false
+      service_level_access_known: false
     boundaries:
     - secret_system_selection_system
     - theorist_history
