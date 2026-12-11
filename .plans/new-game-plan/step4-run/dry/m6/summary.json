@@ -1,22 +1,6 @@
 {
-  "lines": 45,
-  "missing_line": [
-    {
-      "case": "M6-pressure-ci-1C",
-      "missing": "Make one person or the clock act now.",
-      "sample": 1
-    },
-    {
-      "case": "M6-pressure-ci-1C",
-      "missing": "Make one person or the clock act now.",
-      "sample": 2
-    },
-    {
-      "case": "M6-pressure-ci-1C",
-      "missing": "Make one person or the clock act now.",
-      "sample": 3
-    }
-  ],
-  "requests": 45,
+  "lines": 42,
+  "missing_line": [],
+  "requests": 42,
   "setup_failures": []
 }
