@@ -1,14 +1,14 @@
 {
-  "calls_per_line": 2.1666666666666665,
-  "estimated_usd": 0.016948754,
-  "lines": 6,
+  "calls_per_line": 2.0,
+  "estimated_usd": 0.004073757999999999,
+  "lines": 2,
   "proof": "m7-1cd",
-  "requests": 15,
+  "requests": 4,
   "setup_failures": [],
-  "stopped": "maximum request count reached",
+  "stopped": null,
   "time_rule_met": true,
-  "transport_mean_s": 7.421458205149975,
+  "transport_mean_s": 7.193181585785674,
   "transport_p90_s": 11.556664922973141,
-  "wall_mean_s": 7.561813524001211,
+  "wall_mean_s": 7.340602447446953,
   "wall_p90_s": 11.70943287294358
 }
