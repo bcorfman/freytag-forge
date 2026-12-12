@@ -10,7 +10,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
-from tests.journey_prefix import PLAYED, _blocked_for
+from tests.journey_prefix import PLAYED, _blocked_for, _default_walk, _offered
 from tests.test_game_path_journeys import Journey, play
 
 
@@ -61,6 +61,27 @@ def _assert_equivalent(preferred: tuple[str, ...]) -> None:
     assert actual.state.turn_index == expected.state.turn_index
     assert sorted(actual.state.facts.asserted, key=str) == sorted(expected.state.facts.asserted, key=str)
     assert actual.state.turn_records == expected.state.turn_records
+
+
+def test_a_preferred_claim_outside_the_four_candidates_is_still_offered() -> None:
+    state = RuntimeState.bootstrap(PLAYED)
+    state.restore_snapshot(_default_walk().checkpoints[23].snapshot)
+    engine = RuntimeEngine(state, _ScriptedProvider(PLAYED, state))
+    projection = engine.projector.project(state, PLAYER_AUDIENCE, "")
+    expected = tuple(candidate for candidate in projection.candidates if candidate.id not in set())
+
+    assert [candidate.id for candidate in expected] == [
+        "k_sl_1c_c_reach_her",
+        "k_sl_1c_c_secure_route",
+        "k_sl_1c_i_r1",
+        "k_sl_1c_e_r1",
+    ]
+    assert "k_sl_1c_h_r1" not in [candidate.id for candidate in expected]
+    assert [candidate.id for candidate in _offered(engine, state, set())] == [candidate.id for candidate in expected]
+    assert [candidate.id for candidate in _offered(engine, state, set(), preferred=("k_sl_1c_h_r1",))] == [
+        *[candidate.id for candidate in expected],
+        "k_sl_1c_h_r1",
+    ]
 
 
 @pytest.mark.nightly

@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from functools import cache
 from hashlib import sha256
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -17,6 +18,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, together_or_un
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
+from tests.journey_prefix import _default_walk
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 MAX_PROJECTION_PAYLOAD_BYTES = 8_192
@@ -73,21 +75,58 @@ def _position_for_item(state: RuntimeState, item: object) -> None:
 
     world = world_for(PACKAGE, state.facts)
     protagonist_id = PACKAGE.world.protagonist_id
+    item_entity_ids = set(getattr(item, "entity_ids", ()))
+
+    def carried_by_protagonist(entity_id: str, place: str | None) -> bool:
+        return world.holds(protagonist_id, entity_id) or (
+            place is None
+            and entity_id in item_entity_ids
+            and protagonist_id in item_entity_ids
+            and not world.is_visible(entity_id)
+        )
+
     reach_places = [world.area(entity_id) for entity_id in reach_entity_ids]
     missing_places = [
-        entity_id for entity_id, place in zip(reach_entity_ids, reach_places, strict=True) if place is None
+        entity_id
+        for entity_id, place in zip(reach_entity_ids, reach_places, strict=True)
+        if place is None and not carried_by_protagonist(entity_id, place)
     ]
     if missing_places:
         raise AssertionError(f"matrix fixture has no reachable place for {item.id!r}: {missing_places}")
 
-    destination = reach_places[0]
-    assert destination is not None
+    destination = next((place for place in reach_places if place is not None), None)
+    if destination is None:
+        return
     result = world.move(protagonist_id, destination)
     assert result.ok, f"matrix fixture could not move {protagonist_id!r} to {destination!r}: {result.reason}"
-    if not all(together_or_unplaced(world, protagonist_id, entity_id) for entity_id in reach_entity_ids):
+    for entity_id, place in zip(reach_entity_ids, reach_places, strict=True):
+        if place is None and carried_by_protagonist(entity_id, place) and not world.holds(protagonist_id, entity_id):
+            assert world.place(entity_id, protagonist_id).ok
+    if not all(
+        together_or_unplaced(world, protagonist_id, entity_id)
+        or carried_by_protagonist(entity_id, world.area(entity_id))
+        for entity_id in reach_entity_ids
+    ):
         raise AssertionError(
             f"matrix fixture could not place {protagonist_id!r} within reach of {item.id!r}: {list(reach_entity_ids)}"
         )
+
+
+def test_a_reach_entity_carried_by_the_protagonist_needs_no_place() -> None:
+    state = RuntimeState.bootstrap(PACKAGE)
+    state.restore_snapshot(_default_walk().checkpoints[23].snapshot)
+    protagonist_id = PACKAGE.world.protagonist_id
+    for fact in tuple(state.facts.asserted):
+        if fact.predicate == "wk_parent" and fact.subject == protagonist_id:
+            state.facts.retract_fact(fact)
+
+    _position_for_item(state, SimpleNamespace(id="carried_fixture", reach_entity_ids=("coded_clue",)))
+
+    with pytest.raises(
+        AssertionError,
+        match=r"matrix fixture has no reachable place for 'unplaced_fixture': \['facility_gate'\]",
+    ):
+        _position_for_item(state, SimpleNamespace(id="unplaced_fixture", reach_entity_ids=("facility_gate",)))
 
 
 def _probe_command(item: object) -> str:
