@@ -345,4 +345,6 @@ def test_shipped_package_declares_no_world_effects() -> None:
         "detention_uprising_started",
         "drawer_gap_pointed_out",
         "watch_with_friend",
+        "captives_confirmed_alive",
+        "transfer_window_missed",
     }

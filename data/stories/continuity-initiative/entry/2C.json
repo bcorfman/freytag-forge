@@ -67,7 +67,7 @@
   },
   "scene_id": "2C",
   "schema": 1,
-  "source_fingerprint": "4a92cf0465ac763d9fadde0ff7e83ea2b5b09035d17ce4f29a3320b4cfccf902",
+  "source_fingerprint": "888798f7fe346ba7303b9172985185853ef4f7ac7fcccdd2e2c04e3f807db842",
   "story_facts": [
     {
       "object": null,
@@ -460,6 +460,12 @@
       "value": null
     },
     {
+      "object": "captives_confirmed_alive",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
       "object": "key_evidence_recovered",
       "predicate": "world_effects_applied",
       "subject": "story",
@@ -479,6 +485,12 @@
     },
     {
       "object": "patrol_on_scene",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
+      "object": "possible_friend_reached",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
@@ -881,7 +893,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "hooded_woman",
-        "value": "dock_ramp"
+        "value": "loading_docks"
       },
       {
         "object": null,
@@ -1055,7 +1067,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "player_watch",
-        "value": "player"
+        "value": "hooded_woman"
       },
       {
         "object": null,
@@ -1097,7 +1109,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "service_entrance",
-        "value": "freight_terminal"
+        "value": "loading_docks"
       },
       {
         "object": null,
@@ -1337,7 +1349,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "hooded_woman",
-        "value": "right behind the stumbling captive"
+        "value": "at the top of the dock ramp, right behind the stumbling captive"
       },
       {
         "object": null,
@@ -1445,7 +1457,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "player_watch",
-        "value": "on Kristin's wrist"
+        "value": "up her long grey sleeve"
       },
       {
         "object": null,
@@ -1464,6 +1476,12 @@
         "predicate": "wk_place_text",
         "subject": "security_camera",
         "value": "on a pole above the cooling manifold with its lens turned toward the gate"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "service_entrance",
+        "value": "a steel door in the dock wall behind the pallets"
       },
       {
         "object": null,
@@ -1499,7 +1517,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "water_pallets",
-        "value": "shrink-wrapped by the loading doors"
+        "value": "in a row along the dock edge, ending a few steps from the top of the ramp"
       },
       {
         "object": null,
