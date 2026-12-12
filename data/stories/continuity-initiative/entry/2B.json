@@ -60,7 +60,7 @@
   },
   "scene_id": "2B",
   "schema": 1,
-  "source_fingerprint": "9b7f5968dc11ea6087e48595f893b4a44c15cf302e73c9c01c4cb16557b1f170",
+  "source_fingerprint": "4a92cf0465ac763d9fadde0ff7e83ea2b5b09035d17ce4f29a3320b4cfccf902",
   "story_facts": [
     {
       "object": null,
@@ -381,12 +381,6 @@
       "value": null
     },
     {
-      "object": "possible_friend_reached",
-      "predicate": "world_effects_applied",
-      "subject": "story",
-      "value": null
-    },
-    {
       "object": "theorist_identified",
       "predicate": "world_effects_applied",
       "subject": "story",
@@ -437,6 +431,12 @@
         "predicate": "wk_axis",
         "subject": "friend_drawer",
         "value": "closed"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "hooded_woman",
+        "value": "free"
       },
       {
         "object": "captive",
@@ -735,6 +735,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "hooded_woman",
+        "value": "dock_ramp"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "house_gate",
         "value": "outside_house"
       },
@@ -898,7 +904,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "player_watch",
-        "value": "friend"
+        "value": "player"
       },
       {
         "object": null,
@@ -1143,6 +1149,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "hooded_woman",
+        "value": "right behind the stumbling captive"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "house_gate",
         "value": "at the front of the house"
       },
@@ -1240,7 +1252,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "player_watch",
-        "value": "in the hand of a hooded captive on the ramp"
+        "value": "on Kristin's wrist"
       },
       {
         "object": null,
@@ -1510,6 +1522,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "holding_block",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "hooded_woman",
         "value": "in"
       },
       {

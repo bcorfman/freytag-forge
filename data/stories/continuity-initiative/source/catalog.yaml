@@ -179,6 +179,10 @@ characters:
     - Mr. $neighbor.last
     - the neighbor
     narrator_bio: A retired bus driver in his seventies whose wife is one of the missing. He is tired, careful with his words, and unsure what he saw.
+  hooded_woman:
+    name: hooded woman
+    aliases: []
+    narrator_bio: An unidentified captive on the dock ramp, hooded, head down, and silent.
 groups:
   captives:
     name: detention captives

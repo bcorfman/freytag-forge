@@ -48,7 +48,7 @@
   },
   "scene_id": "1C",
   "schema": 1,
-  "source_fingerprint": "9b7f5968dc11ea6087e48595f893b4a44c15cf302e73c9c01c4cb16557b1f170",
+  "source_fingerprint": "4a92cf0465ac763d9fadde0ff7e83ea2b5b09035d17ce4f29a3320b4cfccf902",
   "story_facts": [
     {
       "object": null,
@@ -321,6 +321,12 @@
       {
         "object": "captive",
         "predicate": "wk_axis",
+        "subject": "hooded_woman",
+        "value": "free"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
         "subject": "neighbor",
         "value": "free"
       },
@@ -569,6 +575,12 @@
         "predicate": "wk_parent",
         "subject": "holding_block",
         "value": "detention_level"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "hooded_woman",
+        "value": "dock_ramp"
       },
       {
         "object": null,
@@ -915,6 +927,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "hooded_woman",
+        "value": "right behind the stumbling captive"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "house_gate",
         "value": "at the front of the house"
       },
@@ -1210,6 +1228,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "holding_block",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "hooded_woman",
         "value": "in"
       },
       {

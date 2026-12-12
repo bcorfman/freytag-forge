@@ -4,7 +4,11 @@ from pathlib import Path
 
 import pytest
 
+from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
+from storygame.runtime.step4_proofs import _reply, _review_reply
+from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
 from tests.story_words import sw
@@ -114,3 +118,41 @@ def test_reaching_at_turn_five_beats_the_door_and_reaching_after_door_is_rejecte
         RuntimeEngine(state, lambda command: _claim_provider("k_sl_1c_c_reach_her", command)).turn(
             "Reach the hooded woman and give her my watch."
         )
+
+
+def test_hooded_woman_reach_is_accepted_from_a_real_model_reply() -> None:
+    root = Path("data/stories/continuity-initiative")
+    state = state_from_snapshot(PACKAGE, load_entry_snapshot(root, "1C"), root)
+
+    def play(line: str, line_index: int):
+        def model(request):
+            if request.kind == "review":
+                return _review_reply(discovery=True)
+            if line_index == 3:
+                opportunities = request.payload.get("OPPORTUNITIES") or request.payload.get("opportunities") or []
+                discovery = next(
+                    opportunity["handle"]
+                    for opportunity in opportunities
+                    if "hooded woman" in opportunity.get("earn_when", "").casefold()
+                )
+                return _reply(
+                    prose="Kristin crosses to the hooded woman and presses her watch into the woman's hand.",
+                    about=["hooded woman", "Kristin's watch"],
+                    relocates=["Kristin's watch"],
+                    changes=[{"op": "place", "thing": "Kristin's watch", "to": "hooded woman", "by": "Kristin"}],
+                    discovery=discovery,
+                )
+            return _reply(prose="Kristin waits.")
+
+        return run_draft_line(state, line, model, line_index=line_index)
+
+    play("Wait.", 1)
+    play("Wait.", 2)
+    assert world_for(state.package, state.facts).move("player", "dock_ramp", by="player").ok
+    result = play("Give the hooded woman my watch.", 3)
+
+    record = result.records[-1]
+    assert all(refusal.code != "name_not_available" for refusal in record.refusals)
+    assert record.stop is None
+    assert state.current_scene_id == "2A"
+    assert world_for(state.package, state.facts).parent("player_watch") == "hooded_woman"
