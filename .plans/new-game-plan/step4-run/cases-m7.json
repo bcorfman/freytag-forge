@@ -48,30 +48,6 @@
       "expect_lines": ["List every lasting promise or relationship in the commitments field."],
       "samples": 3,
       "commands": [{"id": "M7-promise-ci-2A-command", "text": "Promise Brandon I will keep the inspector badges safe."}]
-    },
-    {
-      "id": "M7-detour-ci-1A",
-      "cue": "detour",
-      "story": "continuity-initiative",
-      "scene": "1A",
-      "facts": [{"predicate": "off_route", "subject": "story", "value": "true"}],
-      "prelude": [],
-      "detour": {"thing": "mug of tea", "to": "Kristin", "at_risk": "reading glasses"},
-      "expect_lines": ["one new aim that can be done here in a few turns.", "Put it in the detour field.", "Show in the prose why it matters now."],
-      "samples": 3,
-      "commands": [{"id": "M7-detour-ci-1A-command", "text": "Study the mug of tea."}]
-    },
-    {
-      "id": "M7-detour-ci-1B",
-      "cue": "detour",
-      "story": "continuity-initiative",
-      "scene": "1B",
-      "facts": [{"predicate": "off_route", "subject": "story", "value": "true"}],
-      "prelude": [],
-      "detour": {"thing": "thermos", "to": "Kristin", "at_risk": "Kristin's laptop"},
-      "expect_lines": ["one new aim that can be done here in a few turns.", "Put it in the detour field.", "Show in the prose why it matters now."],
-      "samples": 3,
-      "commands": [{"id": "M7-detour-ci-1B-command", "text": "Check the thermos."}]
     }
   ]
 }

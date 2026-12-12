@@ -105,7 +105,7 @@ def test_lookalike_top_level_key_is_rejected_when_real_field_is_absent(key):
     refusal(parse_draft_reply, {**draft, key: None}, "unknown_field", key)
 
 
-def test_detour_is_rejected_when_not_offered():
+def test_removed_reply_field_is_rejected_as_unknown():
     refusal(parse_draft_reply, {**draft_base(), "detour": None}, "unknown_field", "detour")
 
 

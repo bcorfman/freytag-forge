@@ -52,8 +52,6 @@ def _raw_reply(spec: dict[str, Any] | str | None = None, request: DraftRequest |
         value["clarify"] = list(spec["clarify"])
     if "commitments" in spec:
         value["commitments"] = list(spec["commitments"])
-    if "detour" in spec:
-        value["detour"] = spec["detour"]
     return json.dumps(value, ensure_ascii=False)
 
 
@@ -179,8 +177,6 @@ def _final_reply(request: DraftRequest, group: dict[str, Any]) -> str:
         return _raw_reply({"additions": [_addition(request, group)]}, request)
     if cue == "promise":
         return _raw_reply({"commitments": [group["commitment"]]}, request)
-    if cue == "detour":
-        return _raw_reply({"detour": group["detour"]}, request)
     if cue == "which_one":
         return _raw_reply({"about": [group["answer_about"]]}, request)
     if cue == "pressure":
@@ -262,8 +258,6 @@ def run_dry(cases_path: Path, out_dir: Path) -> dict[str, Any]:
             rows.append(row)
             missing = [line for line in group["expect_lines"] if line not in request["system"]]
             payload = request["payload"]
-            if group["cue"] == "detour" and "detour" not in payload["reply_format"]:
-                missing.append("reply_format.detour")
             if group["cue"] == "role" and "role" not in json.dumps(
                 payload["reply_format"]["additions"], ensure_ascii=False
             ):
