@@ -232,6 +232,17 @@ claims:
       - blanket numbers
       - numbers
       - stencils
+  k_sl_1c_i_r1:
+    aliases:
+    - $player calls or shouts out loud to the hooded woman.
+    action_evidence:
+    - - call
+      - shout
+      - call out
+      - shout out
+    - - woman
+      - hooded woman
+      - her
 deliveries:
   facility_proof:
     must_convey:
