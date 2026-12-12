@@ -27,6 +27,7 @@ from tests.story_source.helpers import copy_fixture, patch_source, require_story
 
 ROOT = Path(__file__).parents[1]
 LIGHTHOUSE = ROOT / "tests/fixtures/stories/lighthouse-keeper-discovery"
+LIGHTHOUSE_INCIDENT = ROOT / "tests/fixtures/stories/lighthouse-incident"
 NUDGE = "Tom's bench looks like it deserves a closer search."
 SECOND_FACT = "lamp_oil_found"
 SECOND_NUDGE = "The lamp oil waits beside the dark lantern."
@@ -59,6 +60,37 @@ def _state(tmp_path: Path) -> RuntimeState:
     state = RuntimeState.bootstrap(_package_without_yaml_nudge(tmp_path))
     state.active_event_ids.add("SL-1A-A")
     return state
+
+
+def _early_state(tmp_path: Path) -> RuntimeState:
+    package = _package_without_yaml_nudge(tmp_path)
+    window = next(item for item in package.pacing.scenes if item.scene_id == "1A")
+    pacing = package.pacing.model_copy(
+        update={
+            "scenes": (
+                window.model_copy(update={"nudge_after_turns": 2, "handoff_after_turns": 4}),
+                *(item for item in package.pacing.scenes if item.scene_id != "1A"),
+            )
+        }
+    )
+    state = RuntimeState.bootstrap(package.model_copy(update={"pacing": pacing}))
+    state.active_event_ids.add("SL-1A-A")
+    return state
+
+
+def _incident_early_state() -> RuntimeState:
+    package = load_story_package(LIGHTHOUSE_INCIDENT)
+    delivery = package.deliveries[0].model_copy(update={"nudge_text": NUDGE})
+    window = next(item for item in package.pacing.scenes if item.scene_id == "1A")
+    pacing = package.pacing.model_copy(
+        update={
+            "scenes": (
+                window.model_copy(update={"nudge_after_turns": 2, "handoff_after_turns": 4}),
+                *(item for item in package.pacing.scenes if item.scene_id != "1A"),
+            )
+        }
+    )
+    return RuntimeState.bootstrap(package.model_copy(update={"deliveries": (delivery,), "pacing": pacing}))
 
 
 def _due_state(tmp_path: Path) -> RuntimeState:
@@ -112,6 +144,119 @@ def _draft_cue(state: RuntimeState):
     engine = RuntimeEngine(setup, lambda _request: None)
     projection = engine.projector.project(setup, PLAYER_AUDIENCE, "")
     return build_draft_cue(setup, (), projection)[0]
+
+
+def test_nudge_line_starts_at_nudge_turn_before_handoff_turn(tmp_path: Path) -> None:
+    state = _early_state(tmp_path)
+
+    before_nudge, _fake = _run_nudge(state)
+    at_nudge, _fake = _run_nudge(state)
+
+    assert before_nudge.published == "Ada studies the bench."
+    assert NUDGE in at_nudge.published
+    assert state.current_scene_id == "1A"
+    assert state.staged_handoff_fact_ids == ()
+    assert not _has_fact(state, "brass_key_found")
+    assert at_nudge.records[0].transition_cause == "none"
+
+
+def test_early_nudge_adds_no_line_and_no_jump_when_reply_conveys_the_words(tmp_path: Path) -> None:
+    state = _early_state(tmp_path)
+    delivery = state.package.deliveries[0].model_copy(update={"must_convey": (("bench",),)})
+    state.package = state.package.model_copy(update={"deliveries": (delivery,)})
+    state.turn_index = 1
+
+    result, _fake = _run_nudge(state, prose="Ada studies the bench.")
+
+    assert result.published == "Ada studies the bench."
+    assert NUDGE not in result.published
+    assert not _has_fact(state, "brass_key_found")
+    assert state.current_scene_id == "1A"
+    assert state.staged_handoff_fact_ids == ()
+
+
+def test_early_nudge_skips_delivery_without_nudge_text_and_never_forces_jump(tmp_path: Path) -> None:
+    state = _early_state(tmp_path)
+    state.package = state.package.model_copy(
+        update={"deliveries": (state.package.deliveries[0].model_copy(update={"nudge_text": None}),)}
+    )
+    state.turn_index = 1
+
+    early, _fake = _run_nudge(state)
+    before_handoff, _fake = _run_nudge(state)
+    handoff, _fake = _run_nudge(state)
+
+    assert early.published == "Ada studies the bench."
+    assert before_handoff.published == "Ada studies the bench."
+    assert state.current_scene_id == "1B"
+    assert _has_fact(state, "brass_key_found")
+    assert handoff.records[0].transition_cause == "forced"
+
+
+def test_early_nudge_waits_while_incident_open() -> None:
+    state = _incident_early_state()
+    state.turn_index = 1
+
+    result, _fake = _run_nudge(state)
+
+    assert result.published == "Ada studies the bench."
+    assert NUDGE not in result.published
+    assert state.current_scene_id == "1A"
+    assert state.staged_handoff_fact_ids == ()
+    assert not _has_fact(state, "brass_key_found")
+
+
+def test_early_nudge_now_cue_only_on_a_turn_that_adds_a_line(tmp_path: Path) -> None:
+    state = _early_state(tmp_path)
+    window = next(item for item in state.package.pacing.scenes if item.scene_id == "1A")
+    pacing = state.package.pacing.model_copy(
+        update={
+            "scenes": (
+                window.model_copy(update={"nudge_after_turns": 5, "handoff_after_turns": 7}),
+                *(item for item in state.package.pacing.scenes if item.scene_id != "1A"),
+            )
+        }
+    )
+    state.package = state.package.model_copy(update={"pacing": pacing})
+    state.turn_index = 4
+
+    early_cue = _draft_cue(state)
+    _run_nudge(state)
+    quiet_cue = _draft_cue(state)
+
+    assert early_cue is None
+    assert quiet_cue is not None
+    assert quiet_cue["kind"] in {"goal", "pressure"}
+
+
+def test_old_turn_path_still_stages_handoff_only_at_handoff_turn(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    state = _early_state(tmp_path)
+    staged_at_turn: dict[int, tuple[str, ...]] = {}
+    original_activate_pacing = RuntimeEngine._activate_pacing
+
+    def capture_staging(self, *args, **kwargs):
+        original_activate_pacing(self, *args, **kwargs)
+        if self.state.current_scene_id == "1A" and self.state.turn_index in {2, 4}:
+            staged_at_turn[self.state.turn_index] = self.state.staged_handoff_fact_ids
+
+    monkeypatch.setattr(RuntimeEngine, "_activate_pacing", capture_staging)
+    engine = RuntimeEngine(
+        state,
+        lambda _input: {"segments": [NarrationSegment(kind="narration", text="Ada studies the bench.").model_dump()]},
+    )
+
+    engine.turn("Wait.")
+    assert state.staged_handoff_fact_ids == ()
+    engine.turn("Wait again.")
+    assert state.staged_handoff_fact_ids == ()
+    engine.turn("Wait once more.")
+    assert state.staged_handoff_fact_ids == ()
+    engine.turn("Wait at the handoff.")
+
+    assert staged_at_turn[2] == ()
+    assert staged_at_turn[4] == ("brass_key_found",)
 
 
 def test_one_nudge_line_per_turn(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:

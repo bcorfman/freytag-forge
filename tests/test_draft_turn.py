@@ -584,6 +584,17 @@ def test_engine_opens_a_container_once_for_two_changes():
 
 def test_opens_line_stays_first_through_a_handoff_nudge():
     state = state_for()
+    source_package = state.package
+    window = next(item for item in state.package.pacing.scenes if item.scene_id == "1A")
+    pacing = state.package.pacing.model_copy(
+        update={
+            "scenes": (
+                window.model_copy(update={"nudge_after_turns": window.handoff_after_turns}),
+                *(item for item in state.package.pacing.scenes if item.scene_id != "1A"),
+            )
+        }
+    )
+    state.package = state.package.model_copy(update={"pacing": pacing})
     records = []
     for line_index in range(1, 15):
         result = run_draft_line(
@@ -619,7 +630,7 @@ def test_opens_line_stays_first_through_a_handoff_nudge():
         earlier=records,
         line_index=15,
     )
-    nudge_text = sw(story_text("fact:federal_program_known.delivery.nudge_text", package=state.package))
+    nudge_text = sw(story_text("fact:federal_program_known.delivery.nudge_text", package=source_package))
     assert state.last_turn_delivery.handoff_staged
     assert state.current_scene_id == "1A"
     assert result.published.startswith(sw("$player.first opens the drawer. "))

@@ -522,18 +522,17 @@ def _commit(context):
     proposal = deepcopy(context.proposal)
     staged_cue_fact_id, staged_cue_stage = starting.staged_cue_fact_id, starting.staged_cue_stage
     canonical_event_id = None
-    if starting.staged_handoff_fact_ids:
-        candidate_facts = starting.facts.clone()
-        for operation in proposal.operations:
+    candidate_facts = starting.facts.clone()
+    for operation in proposal.operations:
+        starting._apply_operation(candidate_facts, operation)
+    for event in proposal.events:
+        for operation in event.operations:
             starting._apply_operation(candidate_facts, operation)
-        for event in proposal.events:
-            for operation in event.operations:
-                starting._apply_operation(candidate_facts, operation)
-        deliveries = nudge_deliveries(starting, candidate_facts, proposal.narration)
-        if deliveries is not None:
-            proposal = apply_nudges(proposal, starting, deliveries)
-        else:
-            proposal, canonical_event_id = engine._prepare_handoff(proposal)
+    deliveries = nudge_deliveries(starting, candidate_facts, proposal.narration)
+    if deliveries is not None:
+        proposal = apply_nudges(proposal, starting, deliveries)
+    elif starting.staged_handoff_fact_ids:
+        proposal, canonical_event_id = engine._prepare_handoff(proposal)
     opening_segments = tuple(
         NarrationSegment(
             kind="narration",
