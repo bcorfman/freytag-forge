@@ -6,6 +6,7 @@ from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_repair import REPAIR_LINES, TRAVEL_LINES, repair_payload
 from storygame.runtime.draft_request import ALWAYS_LINES, CONDITIONAL_LINES, TRIGGERS
 from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.engine_text import protagonist_name
 from tests.test_draft_turn import payload, reply, state_for
 
 
@@ -53,6 +54,37 @@ def test_damage_retry_allowed_value_does_not_use_specific_problem():
     assert result["repair"]["problems"] == [
         {"field": "changes.0.value", "problem": "This field has a value that is not allowed."}
     ]
+
+
+def test_player_named_missing_thing_gets_the_concrete_repair():
+    state = state_for()
+    result = repair_payload(
+        {"instructions": [], "command": "Look for a glass."},
+        previous_reply="{}",
+        refusals=[{"step": 7, "code": "player_named_creation", "fields": ["additions.0.name"]}],
+        state=state,
+        first_reply={"additions": [{"name": "a glass"}]},
+    )
+
+    problem = result["repair"]["problems"][0]["problem"]
+    assert problem == f"There is no glass here. Show {protagonist_name(state.package)} look for it and not find it."
+
+
+def test_unlisted_player_named_thing_gets_the_concrete_repair():
+    state = state_for()
+
+    def problem(name):
+        result = repair_payload(
+            {"instructions": [], "command": "Pour a glass of water at the sink."},
+            previous_reply="{}",
+            refusals=[{"step": 7, "code": "name_not_available", "fields": ["additions.0.name"]}],
+            state=state,
+            first_reply={"additions": [{"name": name}]},
+        )
+        return result["repair"]["problems"][0]["problem"]
+
+    assert problem("glass").startswith("There is no glass here. Show")
+    assert problem("pliers") == "That name is not available."
 
 
 def test_repair_request_adds_only_problems():

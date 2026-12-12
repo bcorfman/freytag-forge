@@ -52,13 +52,21 @@ def bearing_thing(state, reveal_ids: Sequence[str], *, exclude: Collection[str] 
     return None
 
 
-def fallback_line(state, reveal_ids: Sequence[str], *, not_done: bool = False) -> str:
+def fallback_line(state, reveal_ids: Sequence[str], *, not_done: bool = False, missing_name: str | None = None) -> str:
     """Render the engine-owned line for a rejected or unfinished piece."""
     scene = next(item.metadata for item in state.package.scenes if item.metadata.scene_id == state.current_scene_id)
     goal = scene.objective.rstrip(".")
     if is_off_route(state):
         goal = None
     prefix = "That part was not done. Type it again." if not_done else "That did not work."
+    if missing_name is not None and not not_done:
+        prefix = (
+            f"{protagonist_name(state.package)} finds no {missing_name} here."
+            if state.turn_index % 3 == 0
+            else f"There is no {missing_name} anywhere {protagonist_name(state.package)} looks."
+            if state.turn_index % 3 == 1
+            else f"{protagonist_name(state.package)} looks for the {missing_name} and comes up empty."
+        )
     thing_id = bearing_thing(state, reveal_ids)
     if thing_id is None:
         return f"{prefix}" if goal is None else f"{prefix} Goal: {goal}."
