@@ -158,6 +158,15 @@ facts:
     purpose: The last captives are on the ramp and the ramp door is about to close.
   crossing_signal_given:
     purpose: $theorist told $player the moment to cross had come
+  crossing_heard:
+    purpose: $player called out and the guards heard a voice.
+    on_assert:
+    - move: hooded_woman
+      parent: holding_block
+      text: taken down behind the ramp door
+    - move: captives
+      parent: holding_block
+      text: taken down behind the ramp door
 placements:
   player_truck:
     parent: freight_terminal
@@ -214,6 +223,7 @@ beats:
     possible_friend_reached: false
     service_level_access_known: false
     transfer_window_missed: false
+    crossing_heard: false
 - id: transfer_window_1c
   at_turn: 5
   sets:
@@ -255,6 +265,7 @@ beats:
     possible_friend_reached: false
     service_level_access_known: false
     transfer_window_missed: false
+    crossing_heard: false
   sets:
     ramp_closing_warned: true
   say:
@@ -831,8 +842,7 @@ reveals:
       realization_id: SL-1C-I-R1
       intent: Call or shout out loud to the hooded woman.
       commits:
-        transfer_window_missed: true
-        crossing_signal_given: true
+        crossing_heard: true
       helps_exit: []
       from_outline:
       - 1C.2
@@ -854,8 +864,6 @@ reveals:
       audience: public
       text: The engine and the vents blur the words. The hooded head jerks up at the sound, then a guard shoves the woman on down the ramp and walks toward the pallets, and $player lies flat. His boots stop on the other side of the stack. Then the van's horn calls him back. The guards hurry the last captives down, and the ramp door rolls shut behind the line. $theorist's hand is shaking on her arm. "They heard a voice. Nothing more, I hope. But they will search here now. The service entrance is our only way in, and we have to go before the sweep."
       earn_when: calls or shouts out loud to the hooded woman
-      commits_subset:
-        crossing_signal_given: true
 bridge:
 - id: bridge_1c_infiltration_needed
   kind: bridge
