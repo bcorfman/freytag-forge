@@ -165,8 +165,8 @@ def test_michelle_glimpse_contract_is_uncertain_and_preserves_its_metadata():
     )
     assert (entry.relevance.entity_ids, entry.relevance.priority) == ((), 0)
 
-    assert len(entries) == 123
-    assert len({item_id for item_id in entries}) == 123
+    assert len(entries) == 124
+    assert len({item_id for item_id in entries}) == 124
     uncertain_text = f"{entry.statement} {entry.delivery_text}".casefold()
     assert not any(
         term in uncertain_text

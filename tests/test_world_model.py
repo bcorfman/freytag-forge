@@ -346,5 +346,6 @@ def test_shipped_package_declares_no_world_effects() -> None:
         "drawer_gap_pointed_out",
         "watch_with_friend",
         "captives_confirmed_alive",
+        "crossing_heard",
         "transfer_window_missed",
     }

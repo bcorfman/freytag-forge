@@ -152,24 +152,45 @@ def test_calling_out_closes_the_window_early() -> None:
 
     assert heard.records[-1].refusals == []
     assert heard.records[-1].deliveries == ["k_sl_1c_i_r1"]
-    assert "transfer_window_missed" in _facts(state)
+    assert "crossing_heard" in _facts(state)
     world = world_for(state.package, state.facts)
     assert world.parent("hooded_woman") == "holding_block"
+    assert world.parent("captives") == "holding_block"
 
-    turn_five = _watch(state, 4)
+    turn_four = _watch(state, 4)
+    assert "The van's back doors bang shut" not in turn_four.published
+    assert "The van's driver starts the engine" not in turn_four.published
+    assert "transfer_window_missed" in _facts(state)
+
+    late_handoff = _play(
+        state,
+        "Give the hooded woman my watch.",
+        4,
+        changes=[{"op": "place", "thing": "Kristin's watch", "to": "hooded woman", "by": "Kristin"}],
+        about=["hooded woman", "Kristin's watch"],
+        relocates=["Kristin's watch"],
+        prose="Kristin presses her watch toward the hooded woman.",
+    )
+    assert any(refusal.code == "out_of_reach" for refusal in late_handoff.records[-1].refusals)
+    assert "The van's back doors bang shut" not in late_handoff.published
+    assert "The van's driver starts the engine" not in late_handoff.published
+    assert world.parent("player_watch") == "player"
+
+    turn_five = _watch(state, 5)
     assert "That chance is gone." not in turn_five.published
 
-    turn_six = _play(
+    turn_six = _watch(state, 6)
+    assert "A siren sounds somewhere below." in turn_six.published
+
+    route = _play(
         state,
         "Follow Brandon through the service entrance.",
-        5,
-        earn_when="follows $theorist through the service entrance",
-        changes=[{"op": "place", "thing": "transit token", "to": "service entrance", "by": "Brandon"}],
-        about=["Brandon", "service entrance", "transit token"],
-        relocates=["transit token"],
+        6,
+        earn_when="follows brandon through the service entrance",
+        about=["Brandon", "service entrance"],
         prose="Brandon leads Kristin through the service entrance.",
     )
-    assert "A siren sounds somewhere below." in turn_six.published
+    assert route.records[-1].refusals == []
     assert state.current_scene_id == "2A"
 
 
