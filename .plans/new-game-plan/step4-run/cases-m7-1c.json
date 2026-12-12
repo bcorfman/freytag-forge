@@ -1,0 +1,110 @@
+{
+ "version": 1,
+ "proof": "m7-1c",
+ "groups": [
+  {
+   "id": "M7-1c-wait-t1",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [],
+   "expect_lines": [],
+   "samples": 3,
+   "commands": [
+    {
+     "id": "M7-1c-wait-t1-command",
+     "text": "Wait."
+    }
+   ]
+  },
+  {
+   "id": "M7-1c-wait-t2",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Wait."
+   ],
+   "expect_lines": [],
+   "samples": 3,
+   "commands": [
+    {
+     "id": "M7-1c-wait-t2-command",
+     "text": "Wait."
+    }
+   ]
+  },
+  {
+   "id": "M7-1c-wait-t3",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Wait.",
+    "Wait."
+   ],
+   "expect_lines": [],
+   "samples": 3,
+   "commands": [
+    {
+     "id": "M7-1c-wait-t3-command",
+     "text": "Wait."
+    }
+   ]
+  },
+  {
+   "id": "M7-1c-reach-t3",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Wait.",
+    "Wait."
+   ],
+   "expect_lines": [],
+   "samples": 3,
+   "commands": [
+    {
+     "id": "M7-1c-reach-t3-command",
+     "text": "Give the hooded woman my watch."
+    }
+   ]
+  },
+  {
+   "id": "M7-1c-van-t3",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Wait.",
+    "Wait."
+   ],
+   "expect_lines": [],
+   "samples": 3,
+   "commands": [
+    {
+     "id": "M7-1c-van-t3-command",
+     "text": "Look at the van."
+    }
+   ]
+  },
+  {
+   "id": "M7-1c-brandon-t3",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Wait.",
+    "Wait."
+   ],
+   "expect_lines": [],
+   "samples": 3,
+   "commands": [
+    {
+     "id": "M7-1c-brandon-t3-command",
+     "text": "Ask Brandon what we do."
+    }
+   ]
+  }
+ ]
+}
