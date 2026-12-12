@@ -79,7 +79,8 @@ def test_the_check_finds_a_restating_sentence_added_to_a_copy(tmp_path: Path) ->
     reveal = next(item for item in source["reveals"] if item["id"] == "sl_1c_e")
     variants = reveal["variants"]
     variants["r1"]["text"] = (
-        "Pallets of bottled emergency water stand shrink-wrapped by the loading doors. " + variants["r1"]["text"]
+        "The water pallets stand in a row along the dock edge, ending a few steps from the top of the ramp. "
+        + variants["r1"]["text"]
     )
     patch_source(package / "source", "scenes/1C.yaml", "reveals[sl_1c_e].variants", variants)
     load_compiled_copy(package)
