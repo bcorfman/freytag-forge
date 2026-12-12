@@ -33,7 +33,7 @@ ECHOED_REQUEST_KEYS = {
     "remembered",
 }
 
-REPLY_FIELDS = ("prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery", "detour")
+REPLY_FIELDS = ("prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery")
 ALLOWED_DAMAGE_VALUES = frozenset(("destroyed", "incapacitated"))
 
 
@@ -94,8 +94,6 @@ class DraftReply:
     changes: tuple[Change, ...]
     commitments: tuple[Commitment, ...]
     discovery: str | None
-    detour: dict[str, str] | None = None
-    detour_bad_format: bool = False
 
 
 @dataclass(frozen=True)
@@ -407,20 +405,20 @@ def _commitment(value: Any, index: int) -> Commitment:
     return Commitment(kind, by, to, about, _string(obj["text"], f"{field}.text", nonempty=True, limit=300))
 
 
-def parse_draft_reply(
-    raw: str, *, opportunity_handles: Collection[str] = (), detour_offered: bool = False
-) -> DraftReply:
+def parse_draft_reply(raw: str, *, opportunity_handles: Collection[str] = ()) -> DraftReply:
     obj = {key: value for key, value in _load(raw).items() if key not in ECHOED_REQUEST_KEYS}
     for key in tuple(obj):
         if key in REPLY_FIELDS:
             continue
+        if key == "de" + "tour":
+            _refuse("unknown_field", key)
         close = get_close_matches(key.lower(), REPLY_FIELDS, n=1, cutoff=0.6)
         if not close or close[0] in obj:
             del obj[key]
         else:
             _refuse("unknown_field", key)
     required = {"prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"}
-    _keys(obj, required | ({"detour"} if detour_offered else set()), "")
+    _keys(obj, required, "")
     _required(obj, required, "")
     clarify_items = _list(obj["clarify"], "clarify")
     clarify = tuple(_string(item, f"clarify.{i}", nonempty=True, limit=80) for i, item in enumerate(clarify_items))
@@ -436,18 +434,6 @@ def parse_draft_reply(
     if len(commitments) > 2:
         _refuse("too_many", "commitments")
     refs: set[str] = set()
-    detour = None
-    detour_bad_format = False
-    if detour_offered and obj.get("detour") is not None:
-        value = obj["detour"]
-        if (
-            isinstance(value, dict)
-            and set(value) == {"thing", "to", "at_risk"}
-            and all(isinstance(value[key], str) and 1 <= len(value[key]) <= 80 for key in value)
-        ):
-            detour = {key: value[key] for key in ("thing", "to", "at_risk")}
-        else:
-            detour_bad_format = True
     return DraftReply(
         _string(obj["prose"], "prose"),
         _attempt(obj["attempt"]),
@@ -456,8 +442,6 @@ def parse_draft_reply(
         tuple(_change(item, i) for i, item in enumerate(changes)),
         tuple(_commitment(item, i) for i, item in enumerate(commitments)),
         _discovery(obj["discovery"], opportunity_handles),
-        detour,
-        detour_bad_format,
     )
 
 

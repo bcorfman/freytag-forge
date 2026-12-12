@@ -139,7 +139,7 @@ def _format_shape(name: str, value: Any) -> list[str]:
 def _reply_format(fmt: Mapping[str, Any]) -> list[str]:
     _check(
         fmt,
-        {"fields", "prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery", "detour"},
+        {"fields", "prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"},
         "reply_format",
     )
     _check(fmt["attempt"], {"about", "relocates"}, "attempt")
@@ -164,12 +164,6 @@ def _reply_format(fmt: Mapping[str, Any]) -> list[str]:
     lines.extend(_format_shape("additions", fmt["additions"]))
     lines.extend(_format_shape("commitments", fmt["commitments"]))
     lines.append(f"discovery: {'Null.' if fmt['discovery'] is None else _value(fmt['discovery'])}")
-    if "detour" in fmt:
-        detour = fmt["detour"]
-        _check(detour, {"required", "optional", "max", "goal", "why", "steps", "at_risk", "thing", "to"}, "detour")
-        lines.append(f"detour needs: {_value(detour['required'])}.")
-        for key in sorted(set(detour) - {"required"}):
-            lines.append(f"- {key}: {_format_rule(detour[key])}")
     return lines
 
 

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from storygame.runtime.contracts import ResolvedTurnProposal
-from storygame.runtime.draft_detour import end_checks, is_off_route, route_remains
 from storygame.runtime.draft_history import replace_last_record
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
@@ -13,6 +12,7 @@ from storygame.runtime.draft_records import (
     pacing_fields,
     record_update,
 )
+from storygame.runtime.draft_route import is_off_route, return_to_route, route_remains
 from storygame.runtime.draft_threads import apply_thread_effects, sent_closing_thread_ids
 from storygame.runtime.draft_types import DraftLineResult
 from storygame.runtime.engine import RuntimeEngine
@@ -101,8 +101,6 @@ def prepare_draft_warning(context, starting, proposal, canonical_event_id, stage
         warning={"sources": sources, "threatened_ids": threatened, "by": by, "route_remained": route, "choice": None},
         **committed_reply_fields(context, source),
     )
-    if values.get("detour") is not None and (context.reply.detour is not None or context.reply.detour_bad_format):
-        values["detour"] = {"id": None, "event": "refused", "code": "detour_warned"}
     record = PieceRecord(**values)
     charged = record_update(
         record,
@@ -155,10 +153,10 @@ def _finish_record(state, pending, candidate, finished, choice):
                 "\n\nThe story as planned can no longer finish. "
                 f"{protagonist_name(state.package)} can keep going, with no set goal."
             )
-    detour_result = end_checks(state, before, values["text"])
-    end_text = detour_result["text"]
+    route_result = return_to_route(state, before, values["text"])
+    end_text = route_result["text"]
     values.update(committed_state_fields(before, state, finished))
-    values.update(detour_result["record"])
+    values.update(route_result["record"])
     values["text"] = end_text
     return PieceRecord.model_validate(values)
 

@@ -88,7 +88,6 @@ def test_all_record_fields_exist_and_round_trip_strictly():
         "fallback",
         "warning",
         "off_route",
-        "detour",
         "deliveries",
         "repeated_delivery",
         "witnesses",

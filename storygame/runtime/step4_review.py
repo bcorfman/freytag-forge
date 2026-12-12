@@ -15,7 +15,6 @@ def review_payload_from_saved(draft_user: dict, raw_reply: str) -> dict:
         reply = parse_draft_reply(
             raw_reply,
             opportunity_handles=[item["handle"] for item in opportunities],
-            detour_offered="detour" in draft_user.get("reply_format", {}),
         )
         discovery = None
         if reply.discovery is not None:
