@@ -1,0 +1,25 @@
+{
+  "run_name": "watch-t2f",
+  "workdir": "/home/bcorfman/dev/ringer-work/watch",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-forge",
+  "tasks": [
+    {
+      "key": "t2f",
+      "task_type": "code-feature",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=high"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 1500,
+      "check_timeout_s": 900,
+      "verified": "The coverage ledger is regenerated for the new 1C storylet and its tests pass.",
+      "spec": "Your current working directory IS a git worktree of the repository. Edit only inside it. Never git commit, never run `uv`, never call a model or the network, never pass --cov to pytest, never run `git stash`, never run the whole test suite. First run: [ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv   (only link it; never write anywhere under that path). Then: export PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp and use .venv/bin/python.\n\nStory data is edited ONLY with the story CLI: `.venv/bin/python -m storygame.story_cli --story continuity-initiative ...` (subcommands: show, set (also --add/--drop), drop, new fact|beat|claim|item|character, fmt, names). Never hand-edit files under data/stories/. Long or quoted texts must not go on a shell line: call the CLI from a short Python script with subprocess.run([...list args...]) and json.dumps(...) for YAML/JSON values, and read each result. Use `show <address>` to see how a record is shaped before you set it. If the CLI cannot do a step, STOP, change nothing for that step, and say exactly which command failed and what it printed. Do not weaken a test or a check. After the story edits run `.venv/bin/python -m storygame.runtime.entry_snapshots write`, then re-freeze the step 4 dry-run payloads and hashes exactly like this:\n  .venv/bin/python -m storygame.runtime.step4_proofs dry-run --cases .plans/new-game-plan/step4-run/cases.json --out .plans/new-game-plan/step4-run/dry\n  .venv/bin/python -m storygame.runtime.step4_cues dry-run --cases .plans/new-game-plan/step4-run/cases-m6.json --out .plans/new-game-plan/step4-run/dry/m6\nthen update .plans/new-game-plan/step4-run/frozen-sha256.json (sha256 of every file it lists, recomputed) and replace the old gate S and m6 hashes inside .plans/new-game-plan/step4-prereg.md with the new ones. Leave the finished proofs dry/m7-1c, dry/m7-1cb, dry/m7-1cc as they are unless a test you did not write requires otherwise (say so if it does).\nGround rules for text: people go by first name only in story text (use the $variables the source files use); the hooded woman is NEVER identified in 1C text; read docs/world-model-grounding.md before declaring or placing anything. Write Python ruff-formatted. Keep every new test under 10 s and register any NEW test FILE in tests/shard_durations.json. Pinned tests that read text or placements you change must be updated to the new truth (never loosened to hide a failure).\n\nThe design behind this task is committed at .plans/new-game-plan/step4-1c-watch-design.md (read it for background), but everything you must do is quoted below.\n\nTASK T2f: the 1C story gained a storylet (SL-1C-I), so the committed coverage ledger .plans/qualification/coverage-ledger.md is stale and tests/test_coverage_ledger.py::test_committed_header_counts_match fails. Regenerate it with the repo's generator exactly the way it was made: look at scripts/qualification/coverage_ledger.py (--journeys plays one journey per player-visible realization, about 30 s with 4 workers; --write PATH writes the file) and at the ledger's current header to match how it was produced, then run: .venv/bin/python scripts/qualification/coverage_ledger.py --journeys --write .plans/qualification/coverage-ledger.md\nThen read the diff: it should change only counts and lines for 1C (new realization SL-1C-I-R1 counted, crossing_heard and the new beat). If the generator reports the new storylet as unaccounted for (not reachable, not observer-only, not approved), STOP and say exactly what it prints; do not edit the approved or known-unreachable lists on your own. Edit only .plans/qualification/coverage-ledger.md. Run tests/test_coverage_ledger.py and tests/test_1c_clock.py.",
+      "check": "set -eu\n[ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\nPY=.venv/bin/python\nW=/home/bcorfman/dev/ringer-work/watch\n$PY -m pytest -q -p no:cacheprovider -n 0 -rs tests/test_coverage_ledger.py tests/test_1c_clock.py > $W/f.log 2>&1 || { tail -40 $W/f.log; exit 1; }\nif grep -E \"^SKIPPED\" $W/f.log; then echo \"a test was skipped\"; exit 1; fi\nrm .venv\ngit add -A\ngit diff --cached --stat\ngit diff --cached > $W/t2f.patch\nextra=$(git diff --cached --name-only | grep -v -e '^\\.plans/qualification/coverage-ledger\\.md$' || true)\n[ -z \"$extra\" ] || { echo \"unexpected files: $extra\"; exit 1; }\nn=$(git diff --cached --name-only | wc -l)\n[ \"$n\" -eq 1 ] || { echo \"the ledger was not changed\"; exit 1; }\n"
+    }
+  ]
+}
