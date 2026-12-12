@@ -1341,3 +1341,7 @@ order:
 wants:
   officer: To finish the check on the printed list, including its questions about research, and leave without trouble.
   neighbor: To learn what happened to his wife, and to keep the patrol from knowing that he talked.
+pressure_moments:
+  clock:
+  - A siren swells on the next street, then cuts off short, much closer than it should be.
+  - Tires slow outside the house. A car door shuts, and then another.

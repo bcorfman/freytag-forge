@@ -174,6 +174,8 @@ class PieceRecord(_RecordModel):
     candidates_offered: list[str] = []
     offered: dict[str, str] = Field(default_factory=dict, exclude_if=lambda value: value == {})
     pressure_event: bool = False
+    pressure_moment_sent: bool = False
+    pressure_moment_source: str | None = None
     npc_move: bool = False
     story_complete: bool = False
     ending_latched: bool = False

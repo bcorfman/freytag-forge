@@ -15,6 +15,7 @@ from storygame.runtime.draft_commitments import apply_commitments
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_nudge import apply_nudges, nudge_deliveries
 from storygame.runtime.draft_pending import prepare_draft_warning
+from storygame.runtime.draft_pressure import with_pressure_moment
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
     clarification_stop,
@@ -581,6 +582,7 @@ def _record_commit(context, starting, finished):
     record = with_closing_line(
         starting, apply_thread_effects(starting, record, set(sent_closing_thread_ids(context.earlier)))
     )
+    record = with_pressure_moment(starting, record, context.earlier)
     values["thread_events"] = record.thread_events
     values["text"] = record.text
     values.update(pacing_fields(record, context.earlier, baseline))

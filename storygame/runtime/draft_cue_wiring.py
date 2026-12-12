@@ -105,8 +105,5 @@ def build_draft_cue(state, earlier: tuple[PieceRecord, ...], projection):
         cue = None
     if cue is None:
         return None, []
-    name = None
-    if cue.get("entity_id") is not None:
-        name = bearing_name(state, cue["entity_id"])
-    wants = metadata.wants.get(cue["entity_id"]) if cue.get("entity_id") is not None else None
-    return cue, cue_lines(cue, name=name, pressure=projection.pressure, wants=wants)
+    name = bearing_name(state, cue["entity_id"]) if cue.get("kind") == "goal" else None
+    return cue, cue_lines(cue, name=name)

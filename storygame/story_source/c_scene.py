@@ -136,6 +136,7 @@ def _metadata(scene: Mapping[str, Any], entity_kinds: Mapping[str, str]) -> Scen
         item_placements=item_placements,
         companions=tuple(scene.get("companions", ())),
         wants=dict(scene.get("wants", {})),
+        pressure_moments={key: tuple(lines) for key, lines in scene.get("pressure_moments", {}).items()},
         character_placements=character_placements,
         setting_facts=tuple(scene.get("setting", ())),
         prop_pool=tuple(scene.get("prop_pool", ())),

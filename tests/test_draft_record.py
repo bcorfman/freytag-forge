@@ -94,6 +94,8 @@ def test_all_record_fields_exist_and_round_trip_strictly():
         "tentpole_fired",
         "model_calls",
         "draft_prose",
+        "pressure_moment_sent",
+        "pressure_moment_source",
     }
     assert set(record.model_fields) == expected, "the public record must expose every contract field"
     assert PieceRecord.model_validate_json(record.model_dump_json()) == record, "records must JSON round-trip"

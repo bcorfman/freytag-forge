@@ -905,6 +905,20 @@ def _validate(package: StoryPackage) -> None:
             )
         if package.protagonist_id in want_ids:
             raise StoryPackageError(f"scene {scene.metadata.scene_id} protagonist cannot have a wants entry")
+        moment_ids = set(scene.metadata.pressure_moments) - {"clock"}
+        invalid_moment_participants = moment_ids - set(scene.metadata.participant_ids)
+        if invalid_moment_participants:
+            raise StoryPackageError(
+                f"scene {scene.metadata.scene_id} pressure_moments must name participants: "
+                f"{sorted(invalid_moment_participants)}"
+            )
+        invalid_moment_npcs = moment_ids - npc_ids
+        if invalid_moment_npcs:
+            raise StoryPackageError(
+                f"scene {scene.metadata.scene_id} pressure_moments must name NPCs: {sorted(invalid_moment_npcs)}"
+            )
+        if package.protagonist_id in moment_ids:
+            raise StoryPackageError(f"scene {scene.metadata.scene_id} protagonist cannot have pressure_moments")
     transition_ids = set()
     outgoing: dict[str, list[str]] = {scene_id: [] for scene_id in scenes}
     asserted_true_facts = {
