@@ -19,6 +19,7 @@ def main() -> None:
     base = root / ".plans/new-game-plan/step4-run"
     parser = argparse.ArgumentParser()
     parser.add_argument("--approval", type=Path, required=True)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     try:
         check_approval(args.approval, PROOF)
@@ -37,6 +38,7 @@ def main() -> None:
             transport_factory=lambda _context: transport,
             approval_path=args.approval,
             expected_sha256=None,
+            resume=args.resume,
         )
         print(
             json.dumps(
