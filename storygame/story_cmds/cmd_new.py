@@ -51,6 +51,15 @@ def add_parser(commands: Any, add_global_options: Any) -> None:
     item.add_argument("--scene", action="append", required=True)
     item.add_argument("--text", action="append", default=[])
 
+    character = kinds.add_parser("character", help="create a character and place it in a scene")
+    character.add_argument("character_id")
+    character.add_argument("--name", required=True)
+    character.add_argument("--bio", required=True)
+    character.add_argument("--scene", required=True)
+    character.add_argument("--parent", required=True)
+    character.add_argument("--alias", action="append", default=[])
+    character.add_argument("--text")
+
 
 def _scene_path(root: Path, scene: str) -> Path:
     return root / "scenes" / f"{scene}.yaml"
@@ -230,6 +239,45 @@ def _make_item(args: Any, root: Path) -> tuple[dict[Path, tuple[bytes, str]], in
     return changes, 0
 
 
+def _make_character(args: Any, root: Path) -> tuple[dict[Path, tuple[bytes, str]], int] | int:
+    catalog_path = root / "catalog.yaml"
+    original_catalog = catalog_path.read_bytes()
+    catalog = load_document(catalog_path)
+    places = catalog.get("places", {})
+    if not isinstance(places, dict):
+        return _fail("catalog places is not a map")
+    if args.parent not in places:
+        return _fail(f"unknown place id: {args.parent}", 2)
+    characters = catalog.setdefault("characters", {})
+    if not isinstance(characters, dict):
+        return _fail("catalog characters is not a map")
+    if args.character_id in characters:
+        return _fail(f"id already used: {args.character_id}")
+
+    record: dict[str, Any] = {"name": args.name}
+    if args.alias:
+        record["aliases"] = args.alias
+    record["narrator_bio"] = args.bio
+    characters[args.character_id] = record
+
+    scene_path = _scene_path(root, args.scene)
+    original_scene = scene_path.read_bytes()
+    scene = load_document(scene_path)
+    placements = scene.setdefault("placements", {})
+    if not isinstance(placements, dict):
+        return _fail("placements is not a map")
+    placement: dict[str, str] = {"parent": args.parent}
+    if args.text is not None:
+        placement["text"] = args.text
+    placements[args.character_id] = placement
+
+    changes = {
+        catalog_path: (original_catalog, dumps_document(catalog)),
+        scene_path: (original_scene, dumps_document(scene)),
+    }
+    return changes, 0
+
+
 def _write_and_check(root: Path, changes: dict[Path, tuple[bytes, str]]) -> tuple[int, str]:
     for path, (_, text) in changes.items():
         path.write_text(text, encoding="utf-8")
@@ -269,6 +317,28 @@ def run(args: Any, root: Path) -> int:
         if args.item_id in used:
             return _fail(f"id already used: {args.item_id}")
         result = _make_item(args, root)
+        if isinstance(result, int):
+            return result
+        changes, _ = result
+        code, diff = _write_and_check(root, changes)
+        if code:
+            return code
+        changed = [path.relative_to(root).as_posix() for path in changes]
+        if args.json:
+            print(json.dumps({"changed": changed, "diff": diff}, ensure_ascii=False))
+        else:
+            print(diff, end="")
+        return 0
+
+    if args.kind == "character":
+        used = _used_ids(root)
+        if (bad_id := _validate_id(args.character_id, "character id")) is not None:
+            return bad_id
+        if args.character_id in used:
+            return _fail(f"id already used: {args.character_id}")
+        if args.scene not in _scene_ids(root) or not _scene_path(root, args.scene).is_file():
+            return _fail(f"unknown scene id: {args.scene}", 2)
+        result = _make_character(args, root)
         if isinstance(result, int):
             return result
         changes, _ = result
