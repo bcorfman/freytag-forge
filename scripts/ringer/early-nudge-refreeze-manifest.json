@@ -1,0 +1,25 @@
+{
+  "run_name": "early-nudge-refreeze",
+  "workdir": "/home/bcorfman/dev/ringer-work/early-nudge-refreeze",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-forge",
+  "tasks": [
+    {
+      "key": "refreeze",
+      "task_type": "code-fix",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=medium"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 1200,
+      "check_timeout_s": 900,
+      "verified": "Gate S and M6 dry runs are rebuilt, frozen hashes and prereg match, step 4 tests pass.",
+      "spec": "Your current working directory IS a git worktree of the repository. Edit only inside it. Never git commit, never run `uv`, never call a model or the network, never pass --cov to pytest, never run `git stash`, never run the whole test suite. First run: [ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv   (only link it; never write anywhere under that path). Then: export PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp and use .venv/bin/python.\n\nThe last commit starts authored nudge lines at a scene's nudge turn. In the small lighthouse fixture story this puts one nudge line one turn earlier, which changes the frozen first requests of two step 4 proofs (\"gate S\" and \"M6\"). Re-freeze both, free:\n1. Run: .venv/bin/python -m storygame.runtime.step4_proofs dry-run --cases .plans/new-game-plan/step4-run/cases.json --out .plans/new-game-plan/step4-run/dry\n   (rewrites .plans/new-game-plan/step4-run/dry/payloads.jsonl, summary.json and dry-run.md; it must not touch the dry/m6, dry/c or dry/m7 directories).\n2. Run: .venv/bin/python -m storygame.runtime.step4_cues dry-run --cases .plans/new-game-plan/step4-run/cases-m6.json --out .plans/new-game-plan/step4-run/dry/m6\n3. In .plans/new-game-plan/step4-run/frozen-sha256.json set the hash of \".plans/new-game-plan/step4-run/dry/payloads.jsonl\" and of \".plans/new-game-plan/step4-run/dry/m6/payloads.jsonl\" to the new sha256 of each file (sha256sum). Change no other hash.\n4. In .plans/new-game-plan/step4-prereg.md the table rows for those two files list their hashes; replace the old hash text with the new one for each (read the old values from step 3 before you change them). Change nothing else in that file.\nEdit NO Python, NO story files, NO other dry directory. Do not change code to make a command succeed: if a command fails, say exactly what failed and stop.\nThen run: .venv/bin/python -m pytest -q -p no:cacheprovider -n 6 tests/test_step4_live.py tests/test_step4_live_cues.py tests/test_step4_cues.py and report the result.\n",
+      "check": "set -eu\n[ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\nPY=.venv/bin/python\nW=/home/bcorfman/dev/ringer-work/early-nudge-refreeze\nR=.plans/new-game-plan/step4-run\nrm -rf $W/dry-m6 $W/dry-gs\n$PY -m storygame.runtime.step4_cues dry-run --cases $R/cases-m6.json --out $W/dry-m6 > $W/dry-m6.log 2>&1 || { tail -20 $W/dry-m6.log; exit 1; }\ncmp $W/dry-m6/payloads.jsonl $R/dry/m6/payloads.jsonl || { echo \"dry/m6 is not re-frozen\"; exit 1; }\n$PY -m storygame.runtime.step4_proofs dry-run --cases $R/cases.json --out $W/dry-gs > $W/dry-gs.log 2>&1 || { tail -20 $W/dry-gs.log; exit 1; }\ncmp $W/dry-gs/payloads.jsonl $R/dry/payloads.jsonl || { echo \"gate S dry run is stale\"; exit 1; }\n$PY - <<'PYC'\nimport hashlib, json, pathlib\nfrozen = json.loads(pathlib.Path(\".plans/new-game-plan/step4-run/frozen-sha256.json\").read_text())\nbad = [p for p, h in frozen.items() if hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() != h]\nassert not bad, f\"frozen hashes stale: {bad}\"\ntext = pathlib.Path(\".plans/new-game-plan/step4-prereg.md\").read_text()\nfor k in (\".plans/new-game-plan/step4-run/dry/m6/payloads.jsonl\", \".plans/new-game-plan/step4-run/dry/payloads.jsonl\"):\n    assert frozen[k] in text, f\"prereg lacks the new hash of {k}\"\nPYC\n.venv/bin/ruff check .\ntimeout 600 $PY -m pytest -q -p no:cacheprovider -n 8 tests/test_step4_*.py tests/test_package_view_scope.py tests/test_markdown_story_package.py > $W/tests.log 2>&1 || { tail -40 $W/tests.log; exit 1; }\ntail -2 $W/tests.log\nrm .venv\ngit add -A\ngit diff --cached --stat\ngit diff --cached > $W/refreeze.patch\nextra=$(git diff --cached --name-only | grep -v -e '^\\.plans/new-game-plan/step4-run/dry/' -e '^\\.plans/new-game-plan/step4-run/frozen-sha256\\.json$' -e '^\\.plans/new-game-plan/step4-prereg\\.md$' || true)\nif [ -n \"$extra\" ]; then echo \"unexpected files: $extra\"; exit 1; fi\nif git diff --cached --name-only | grep -E '^\\.plans/new-game-plan/step4-run/dry/(c|m7|m6-cuemove|m7-lighthouse|m7-nudge)/' ; then echo \"touched an unrelated dry dir\"; exit 1; fi\n"
+    }
+  ]
+}
