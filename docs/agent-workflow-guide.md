@@ -54,6 +54,9 @@ any review requirement.
   (`codebase-memory-mcp`) is switched off in the Ringer Codex config
   (`mcp_servers.codebase-memory-mcp.enabled=false`) because its export call is
   rejected and derails the attempt.
+- Every Ringer check runs the quick tier (`scripts/quick_suite.py -- -n 8`, with `--also` for the heavy
+  story files a story change touches), not hand-picked test globs: hand-picked globs let five pinned tests
+  break unseen in the M6 pressure task.
 - Every Ringer check starts with Ruff (fast failure), greps only with
   `--include="*.py"` (a bare `grep -r` matches stale `.pyc` files), fails on any
   changed file outside the task's allowed paths, and is run once on an untouched
