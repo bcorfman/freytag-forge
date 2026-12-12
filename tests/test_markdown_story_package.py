@@ -51,8 +51,9 @@ def test_scene_1c_frame_situation_names_the_dock_ramp() -> None:
 
     assert frame.situation == (
         "The freight terminal has loading docks above a service level. A dock ramp runs down from the loading docks to "
-        "the service level, with a roll-up door at the bottom. Water pallets stand about ten metres from the top of "
-        "the ramp. The service entrance is at the freight terminal."
+        "the service level, with a roll-up door at the bottom. A row of shrink-wrapped water pallets "
+        "runs along the dock edge and ends a few steps from the top of the ramp. A steel service entrance "
+        "is set in the dock wall behind the pallets."
     )
 
 

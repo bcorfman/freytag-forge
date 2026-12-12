@@ -110,7 +110,7 @@ def test_reach_her_outcome_moves_watch_and_enters_2a() -> None:
 
     assert {"possible_friend_reached", "facility_infiltration_needed"} <= _facts(state)
     assert state.current_scene_id == "2A"
-    assert world_for(PACKAGE, state.facts).parent("player_watch") == "friend"
+    assert world_for(PACKAGE, state.facts).parent("player_watch") == "hooded_woman"
 
 
 def test_secure_route_outcome_asserts_route_gap_trust_and_enters_2a() -> None:
