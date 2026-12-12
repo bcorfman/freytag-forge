@@ -261,7 +261,6 @@
     "tests/test_environment_baseline.py": 6.65,
     "tests/test_environment_classifier_smoke.py": 1.96,
     "tests/test_environment_isolation.py": 0.07,
-    "tests/test_environment_screen.py": 0.0,
     "tests/test_environment_smoke_direct.py": 0.23,
     "tests/test_established_reveal_match.py": 2.4,
     "tests/test_evidence_gap_journeys.py": 98.44,
