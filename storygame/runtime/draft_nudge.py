@@ -12,13 +12,33 @@ from storygame.runtime.validation import unconveyed_terms
 _NUDGE_TURN_PREDICATE = "handoff_nudge_turn"
 
 
-def eligible_staged_deliveries(state, final_facts) -> dict[str, object]:
+def _early_nudge_window_open(state) -> bool:
+    turns_since_entry = state.turn_index - state.scene_entered_at_turn
+    window = next(window for window in state.package.pacing.scenes if window.scene_id == state.current_scene_id)
+    return window.nudge_after_turns <= turns_since_entry < window.handoff_after_turns
+
+
+def _nudge_candidate_fact_ids(state) -> tuple[tuple[str, ...], bool]:
+    if state.staged_handoff_fact_ids:
+        return state.staged_handoff_fact_ids, False
+    if not _early_nudge_window_open(state):
+        return (), False
+
+    from storygame.runtime.engine import RuntimeEngine
+
+    engine = RuntimeEngine(state, lambda _request: None)
+    if engine._unresolved_incident() is not None or not engine._escalation_eligible():
+        return (), True
+    missing = engine._bridge_delivery_fact_ids()
+    return missing or engine._bridge_missing_fact_ids(), True
+
+
+def eligible_staged_deliveries(state, final_facts, fact_ids: tuple[str, ...] | None = None) -> dict[str, object]:
     """Return staged deliveries that pass the normal handoff eligibility filter."""
 
+    staged_fact_ids = state.staged_handoff_fact_ids if fact_ids is None else fact_ids
     deliveries = {
-        delivery.fact_id: delivery
-        for delivery in state.package.deliveries
-        if delivery.fact_id in state.staged_handoff_fact_ids
+        delivery.fact_id: delivery for delivery in state.package.deliveries if delivery.fact_id in staged_fact_ids
     }
     return {
         fact_id: delivery
@@ -58,8 +78,12 @@ def nudge_delivery_for_turn(
 ):
     """Pick the one staged delivery that may receive a draft-only nudge."""
 
-    deliveries = eligible_staged_deliveries(state, final_facts) if deliveries is None else deliveries
-    if not deliveries or any(delivery.nudge_text is None for delivery in deliveries.values()):
+    candidate_fact_ids, early_window = _nudge_candidate_fact_ids(state)
+    if deliveries is None:
+        deliveries = eligible_staged_deliveries(state, final_facts, candidate_fact_ids)
+    if early_window:
+        deliveries = {fact_id: delivery for fact_id, delivery in deliveries.items() if delivery.nudge_text is not None}
+    if not deliveries or (not early_window and any(delivery.nudge_text is None for delivery in deliveries.values())):
         return None
     if narration is not None and not any(
         unconveyed_terms(delivery.must_convey, narration) for delivery in deliveries.values()
@@ -73,7 +97,7 @@ def nudge_delivery_for_turn(
     ranked_state = state.model_copy(update={"facts": final_facts})
     engine = RuntimeEngine(ranked_state, lambda _request: None)
     ranked = engine._ranked_cue_fact_ids()
-    ordered_fact_ids = (*ranked, *state.staged_handoff_fact_ids)
+    ordered_fact_ids = (*ranked, *candidate_fact_ids)
     seen: set[str] = set()
     for fact_id in ordered_fact_ids:
         if fact_id in seen:
@@ -93,8 +117,11 @@ def nudge_delivery_for_turn(
 def nudge_deliveries(state, final_facts, narration: str) -> Mapping[str, object] | None:
     """Choose the draft-only nudge path when every eligible delivery is authored for it."""
 
-    deliveries = eligible_staged_deliveries(state, final_facts)
-    if not deliveries or any(delivery.nudge_text is None for delivery in deliveries.values()):
+    candidate_fact_ids, early_window = _nudge_candidate_fact_ids(state)
+    deliveries = eligible_staged_deliveries(state, final_facts, candidate_fact_ids)
+    if early_window:
+        deliveries = {fact_id: delivery for fact_id, delivery in deliveries.items() if delivery.nudge_text is not None}
+    if not deliveries or (not early_window and any(delivery.nudge_text is None for delivery in deliveries.values())):
         return None
     if not any(unconveyed_terms(delivery.must_convey, narration) for delivery in deliveries.values()):
         return None
