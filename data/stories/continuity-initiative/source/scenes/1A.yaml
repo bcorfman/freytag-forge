@@ -529,7 +529,41 @@ reveals:
       when:
         patrol_in_house: false
       text: "On the wall calendar Saturday is circled in her handwriting: K, lemon cake. It is $player's birthday. The photograph beside it shows the two of them laughing at a lake."
-      earn_when: looks closely at the wall calendar, the photograph or the refrigerator
+      earn_when: looks closely at the wall calendar
+    r2:
+      realization_id: SL-1A-L-R2
+      intent: $player reads the kitchen walls through the lake photograph and the birthday note it points toward.
+      commits:
+        lemon_cake_calendar_read: true
+      helps_exit: []
+      from_outline:
+      - 1A.1
+      entities:
+      - player
+      - friend_workstation
+      - kitchen_calendar
+      - lake_photograph
+      reach:
+      - lake_photograph
+      - kitchen_calendar
+      relevance:
+        entity_ids:
+        - friend_workstation
+        - kitchen_calendar
+        - lake_photograph
+        priority: 0
+      voiceable: true
+      repeatable: false
+      when:
+        patrol_in_house: false
+      earn_when: looks closely at the lake photograph
+      claim_id: k_sl_1a_l_r2
+      says: $player reads the lake photograph and the birthday note beside it.
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      text: "The photograph under the pear-shaped magnet shows the two of them laughing at a lake. Beside it, on the wall calendar, Saturday is circled in her handwriting: K, lemon cake. It is $player's birthday."
 - id: sl_1a_h
   storylet_id: SL-1A-H
   title: The Same Ninety Seconds
