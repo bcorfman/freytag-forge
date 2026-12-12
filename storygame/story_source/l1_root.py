@@ -60,7 +60,7 @@ _ENTITY_KEYS = {
 }
 _PLACE_KEYS = _ENTITY_KEYS | {"parent", "owner", "description"}
 _CHARACTER_KEYS = _ENTITY_KEYS | {"bio", "axes", "unavailable"}
-_CHARACTER_KEYS = _CHARACTER_KEYS | {"nickname"}
+_CHARACTER_KEYS = _CHARACTER_KEYS | {"nickname", "kept_promise_line"}
 _ITEM_KEYS = _ENTITY_KEYS | {
     "noun",
     "plural",
@@ -481,6 +481,7 @@ def _validate_entity(
     for name in (
         "unnamed_label",
         "narrator_bio",
+        "kept_promise_line",
         "bio",
         "description",
         "right_text",

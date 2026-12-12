@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 
 from storygame.runtime.draft_cues import PHASE_BOUNDS, cue_sent
 from storygame.runtime.draft_fallback import bearing_name
@@ -18,6 +18,7 @@ _PREDICATES = {
     "thing": "thread_thing",
     "target": "thread_target",
     "promiser": "thread_promiser",
+    "promisee": "thread_promisee",
     "deadline": "thread_deadline",
     "status": "thread_status",
     "expired_scene": "thread_expired_scene",
@@ -49,6 +50,7 @@ def _threads(state: RuntimeState) -> list[dict[str, str | int | None]]:
                 "thing": _value(state, thread_id, "thing"),
                 "target": _value(state, thread_id, "target"),
                 "promiser": _value(state, thread_id, "promiser"),
+                "promisee": _value(state, thread_id, "promisee"),
                 "deadline": _int_value(state, thread_id, "deadline"),
                 "status": _value(state, thread_id, "status") or "open",
                 "expired_scene": _value(state, thread_id, "expired_scene"),
@@ -80,6 +82,7 @@ def _new_thread(
     promiser: str | None,
     deadline: int | None,
     text: str | None = None,
+    promisee: str | None = None,
 ) -> dict:
     numbers = [
         int(thread_id[1:]) for thread_id in {row["id"] for row in _threads(state)} if str(thread_id).startswith("t")
@@ -90,6 +93,7 @@ def _new_thread(
         "thing": thing,
         "target": target,
         "promiser": promiser,
+        "promisee": promisee,
         "deadline": deadline,
         "status": "open",
         "scene_changes": 0,
@@ -102,6 +106,7 @@ def _new_thread(
         "thing": thing,
         "target": target,
         "promiser": promiser,
+        "promisee": promisee,
         "deadline": deadline,
         "status": "open",
         "expired_scene": None,
@@ -204,8 +209,17 @@ def _closing_points_to(state: RuntimeState, thread: dict) -> str:
     return bearing_name(state, target)
 
 
-def pending_closing_cue(state: RuntimeState, earlier: Sequence[PieceRecord], *, off_route: bool = False) -> dict | None:
-    """Choose the oldest pending, visible, nameable thread for a closing cue."""
+def pending_closing_cue(
+    state: RuntimeState,
+    earlier: Sequence[PieceRecord],
+    *,
+    off_route: bool = False,
+    revealable: Collection[str] = (),
+) -> dict | None:
+    """Choose the oldest pending, visible, nameable thread for a closing cue.
+
+    A thread whose thing can earn an offered reveal this turn is held: the reveal is its payoff.
+    """
     world = world_for(state.package, state.facts)
     protagonist = state.package.world.protagonist_id
     visible = set(world.perceivable_ids(protagonist))
@@ -215,7 +229,7 @@ def pending_closing_cue(state: RuntimeState, earlier: Sequence[PieceRecord], *, 
     sent_at = {thread_id: index for index, thread_id in enumerate(sent)}
     candidates = []
     for thread in _threads(state):
-        if not _thread_pending(thread, earlier, state):
+        if not _thread_pending(thread, earlier, state) or thread["thing"] in revealable:
             continue
         if not _eligible_thread(
             state,
@@ -263,11 +277,6 @@ def open_thread_rows(state: RuntimeState, *, off_route: bool = False) -> list[di
             row["promise"] = thread["text"]
         rows.append(row)
     return rows[:3]
-
-
-def closing_points_to(state: RuntimeState, thread_id: str) -> str:
-    thread = next(thread for thread in _threads(state) if thread["id"] == thread_id)
-    return _closing_points_to(state, thread)
 
 
 def _about(thread: dict, record: PieceRecord, *, carried: bool, sent_earlier: bool) -> bool:
@@ -329,7 +338,7 @@ def apply_thread_effects(state: RuntimeState, record: PieceRecord, sent_ids: set
             if index < len(parsed_commitments) and isinstance(parsed_commitments[index], dict)
             else None
         )
-        thread = _new_thread(state, "promise", thing, thing, commitment.by, deadline, text)
+        thread = _new_thread(state, "promise", thing, thing, commitment.by, deadline, text, commitment.to)
         newly_opened.add(thread["id"])
         known.add(thread["thing"])
         events.append(_event(thread, "opened"))
@@ -426,3 +435,40 @@ def failed_thread_events(state: RuntimeState, record: PieceRecord, earlier: Sequ
         if events
         else record
     )
+
+
+NARRATOR_CLOSE = "Looking again turns up nothing new."
+PROMISE_STANDS = " The promise still stands."
+
+
+def closing_line(state: RuntimeState, record: PieceRecord) -> str | None:
+    """The written line that ends a thread the engine closed empty on this turn."""
+    closed = [event for event in record.thread_events if event.event == "closed_empty"]
+    if not closed:
+        return None
+    thread = next((row for row in _threads(state) if row["id"] == closed[0].thread_id), None)
+    if thread is None:
+        return None
+    is_promise = thread["kind"] == "promise"
+    promisee = thread["promisee"] if is_promise else None
+    if promisee is not None:
+        world = world_for(state.package, state.facts)
+        protagonist = state.package.world.protagonist_id
+        npc = next((npc for npc in state.package.world.npcs if npc.id == promisee), None)
+        if (
+            npc is not None
+            and npc.kept_promise_line
+            and promisee in world.perceivable_ids(protagonist)
+            and world.area(promisee) == world.area(protagonist)
+        ):
+            return npc.kept_promise_line
+    return NARRATOR_CLOSE + (PROMISE_STANDS if is_promise else "")
+
+
+def with_closing_line(state: RuntimeState, record: PieceRecord) -> PieceRecord:
+    """Append the written close, set apart as the nudge and route lines are."""
+    line = closing_line(state, record)
+    if line is None:
+        return record
+    text = f"{record.text.rstrip()}\n\n{line}" if record.text else line
+    return PieceRecord.model_validate({**record.model_dump(mode="python"), "text": text})

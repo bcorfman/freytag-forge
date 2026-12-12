@@ -441,6 +441,8 @@ class PropDeclaration(_Model):
 class Npc(Entity):
     axes: list[dict[str, list[str]]] = Field(default_factory=list)
     unavailable: str | None = Field(default=None, pattern=_ID)
+    # Written line that ends a promise made to this character once looking again finds nothing.
+    kept_promise_line: str | None = None
 
     @field_validator("axes", mode="before")
     @classmethod

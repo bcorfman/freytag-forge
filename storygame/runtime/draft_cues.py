@@ -31,10 +31,6 @@ _PRESSURE_WANTS = "What {name} wants: {wants}"
 _PRESSURE_TEXT = "What presses now: {pressure}"
 _GOAL = "Show the player one concrete thing here that bears on the goal."
 _GOAL_THING = "That thing is {name}."
-_CLOSING = (
-    "If this action concerns {name}, settle it now: pay it off through {points_to}, "
-    "or show plainly it holds nothing more."
-)
 
 CUE_LINES = (
     ("pressure", _PRESSURE),
@@ -44,7 +40,6 @@ CUE_LINES = (
     ("pressure_text", _PRESSURE_TEXT),
     ("goal", _GOAL),
     ("goal_thing", _GOAL_THING),
-    ("closing", _CLOSING),
 )
 
 
@@ -174,7 +169,6 @@ def cue_lines(
     *,
     name: str | None = None,
     pressure: str | None = None,
-    points_to: str | None = None,
     wants: str | None = None,
 ) -> list[str]:
     kind = cue["kind"]
@@ -189,5 +183,5 @@ def cue_lines(
     if kind == "goal":
         return [_GOAL, _GOAL_THING.format(name=name)]
     if kind == "closing":
-        return [_CLOSING.format(name=name, points_to=points_to)]
+        return []
     raise ValueError(f"unknown cue kind: {kind}")
