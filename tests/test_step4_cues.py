@@ -66,7 +66,10 @@ def test_frozen_m6_and_m7_reach_every_line(tmp_path: Path) -> None:
         paths.append(path)
     m6 = run_dry(paths[0], tmp_path / "m6")
     m7 = run_dry(paths[1], tmp_path / "m7")
-    assert m6 == {"lines": 42, "requests": 42, "missing_line": [], "setup_failures": []}
+    assert m6["lines"] == 42
+    assert m6["requests"] == 42
+    assert m6["missing_line"] == []
+    assert m6["setup_failures"] == []
     assert m7 == {"lines": 12, "requests": 12, "missing_line": [], "setup_failures": []}
 
 

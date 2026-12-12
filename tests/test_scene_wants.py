@@ -85,20 +85,9 @@ def test_bad_wants_are_refused(tmp_path):
             load_story_package(root)
 
 
-def test_want_is_sent_only_with_its_person():
-    want = "Find a safe way through the park."
-    assert cue_lines({"kind": "pressure", "entity_id": "theorist"}, name=sw("$theorist.first"), wants=want)[-1] == (
-        sw("What $theorist.first wants: Find a safe way through the park.")
-    )
-    assert cue_lines({"kind": "pressure", "entity_id": "friend"}, name=sw("$friend.first"), wants=None) == [
-        "Make one person or the clock act now.",
-        sw("This time use $friend.first."),
-    ]
-    assert cue_lines({"kind": "pressure", "entity_id": None}, pressure="Follow the lead", wants=want) == [
-        "Make one person or the clock act now.",
-        "This time use the clock.",
-        "What presses now: Follow the lead",
-    ]
+def test_pressure_is_not_sent_with_its_person_or_want():
+    assert cue_lines({"kind": "pressure", "entity_id": "theorist"}) == []
+    assert cue_lines({"kind": "pressure", "entity_id": None}) == []
 
 
 def test_authored_wants_are_safe():
@@ -110,3 +99,63 @@ def test_authored_wants_are_safe():
     _assert_authored_want_safe("Keep searching the room.", package, "1A", "theorist")
     with pytest.raises(AssertionError):
         _assert_authored_want_safe(sw("$friend.full knows the secret."), package, "1A", "theorist")
+
+
+def test_scene_pressure_moments_load_for_2b_2c_and_1a(tmp_path):
+    package = load_story_package(STORY)
+    expected = {
+        "2B": {
+            "shift_supervisor": [
+                (
+                    "Two aisles over, the shift supervisor reads a badge number aloud and waits. Nobody answers. "
+                    "He marks his clipboard and turns into the next row, toward them."
+                ),
+                (
+                    "The shift supervisor stops at the end of the aisle and counts the terminals in use under his "
+                    "breath. He frowns at the number and starts over."
+                ),
+            ],
+            "theorist": [
+                sw(
+                    "$theorist hooks a chair out of the aisle with his foot so nothing will scrape if they have to "
+                    'move. "Two minutes," he whispers. "Then we go, with it or without it."'
+                )
+            ],
+            "clock": ["Somewhere behind the terminals a door bangs shut. The audit has reached the next row."],
+        },
+        "2C": {
+            "executive": [
+                sw(
+                    '$executive glances at the guard at the far end and lowers her voice. "I can keep them looking '
+                    'at me for one more minute. After that, you are on your own."'
+                )
+            ],
+            "theorist": [
+                sw("$theorist steps between $player and the nearer guard, close enough to hide her hands from him.")
+            ],
+            "clock": [
+                (
+                    "A guard's radio crackles at the far end of the corridor. He listens, then starts walking toward "
+                    "them."
+                )
+            ],
+        },
+        "1A": {
+            "clock": [
+                "A siren swells on the next street, then cuts off short, much closer than it should be.",
+                "Tires slow outside the house. A car door shuts, and then another.",
+            ]
+        },
+    }
+    for scene_id, moments in expected.items():
+        scene = next(scene for scene in package.scenes if scene.metadata.scene_id == scene_id)
+        assert scene.metadata.pressure_moments == {key: tuple(value) for key, value in moments.items()}
+
+    root = compiled_story_copy(tmp_path)
+    patch_source(root, "source/scenes/1B.yaml", "pressure_moments", {"unknown": ["A line."]})
+    with pytest.raises((StoryPackageError, SourceError), match="pressure_moments"):
+        load_story_package(root)
+    root = compiled_story_copy(tmp_path / "empty")
+    patch_source(root, "source/scenes/1B.yaml", "pressure_moments", {"theorist": [" "]})
+    with pytest.raises((StoryPackageError, SourceError), match="pressure_moments"):
+        load_story_package(root)

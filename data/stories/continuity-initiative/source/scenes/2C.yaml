@@ -802,3 +802,10 @@ order:
 wants:
   theorist: To hear exactly what is being offered while keeping the guards off $player.
   executive: To win help against the man in charge before he turns on her own people, while giving up little.
+pressure_moments:
+  executive:
+  - $executive glances at the guard at the far end and lowers her voice. "I can keep them looking at me for one more minute. After that, you are on your own."
+  theorist:
+  - $theorist steps between $player and the nearer guard, close enough to hide her hands from him.
+  clock:
+  - A guard's radio crackles at the far end of the corridor. He listens, then starts walking toward them.

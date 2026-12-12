@@ -662,6 +662,7 @@ class SceneMetadata(_Model):
     item_placements: Mapping[str, str | ItemPlacement] = {}
     companions: tuple[str, ...] = ()
     wants: Mapping[str, StrictStr] = {}
+    pressure_moments: Mapping[str, tuple[StrictStr, ...]] = {}
     character_placements: Mapping[str, CharacterPlacement] = {}
     setting_facts: tuple[str, ...] = ()
     prop_pool: tuple[str, ...] = ()

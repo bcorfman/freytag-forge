@@ -310,6 +310,8 @@ def _scene_doc(
     }
     if scene.metadata.wants:
         document["wants"] = dict(scene.metadata.wants)
+    if scene.metadata.pressure_moments:
+        document["pressure_moments"] = {key: list(lines) for key, lines in scene.metadata.pressure_moments.items()}
     if transition is not None:
         document["exit"] = {**_exit_record(transition), "bridge": scene.metadata.bridge_text[transition.id]}
     if ending is not None and ending.scene_id == scene_id:
