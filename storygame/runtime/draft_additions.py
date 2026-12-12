@@ -35,7 +35,11 @@ def _words(value: str) -> tuple[str, ...]:
 
 
 def _same_word(left: str, right: str) -> bool:
-    return left == right or (len(left) > 1 and left[:-1] == right) or (len(right) > 1 and right[:-1] == left)
+    return (
+        left == right
+        or (len(left) > 2 and left.endswith("s") and left[:-1] == right)
+        or (len(right) > 2 and right.endswith("s") and right[:-1] == left)
+    )
 
 
 def _name_words_in_command(name: str, command_words: tuple[str, ...]) -> bool:

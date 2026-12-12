@@ -9,6 +9,7 @@ from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_pacing import SceneBaseline, npc_move_actor, progress_kind
 from storygame.runtime.draft_record import PieceRecord
+from storygame.runtime.draft_repair import missing_player_named_name
 from storygame.runtime.draft_reply import DraftReply
 from storygame.runtime.engine_text import clarification_text
 from storygame.runtime.state import RuntimeState
@@ -127,6 +128,16 @@ def finish_refusal(
     fallback = stop == "piece_failure"
     fallback_state = base.get("_fallback_state")
     offered = tuple(base.get("offered", {}).values())
+    missing_name = next(
+        (
+            name
+            for item in refusals
+            if item.get("code") in {"player_named_creation", "name_not_available"}
+            for name in [missing_player_named_name(parsed, base.get("command", ""), item)]
+            if name is not None
+        ),
+        None,
+    )
     values = {key: value for key, value in base.items() if not key.startswith("_")}
     values.update(
         stop=stop,
@@ -141,7 +152,7 @@ def finish_refusal(
         discovery=discovery,
         review=review,
         fallback=fallback,
-        text=fallback_line(fallback_state, offered) if fallback else "",
+        text=fallback_line(fallback_state, offered, missing_name=missing_name) if fallback else "",
         stopped_by_call_limit=stopped_by_call_limit,
     )
     return PieceRecord(**values)

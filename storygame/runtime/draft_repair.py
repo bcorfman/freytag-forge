@@ -6,6 +6,7 @@ import json
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
 
+from storygame.runtime.draft_additions import _name_words_in_command, _words
 from storygame.runtime.draft_cues import cue_sent
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import bind_name
@@ -97,6 +98,33 @@ def reason_for(step: int, code: str) -> str:
         return _REASONS[code]
     except KeyError:
         raise KeyError(code) from None
+
+
+def missing_player_named_name(reply: Mapping | None, command: str, refusal: Mapping) -> str | None:
+    if not isinstance(reply, Mapping):
+        return None
+    for field in refusal.get("fields", ()) or ():
+        parts = field.split(".")
+        if len(parts) != 3 or parts[0] != "additions" or not parts[1].isdigit() or parts[2] != "name":
+            continue
+        additions = reply.get("additions")
+        index = int(parts[1])
+        if not isinstance(additions, Sequence) or index >= len(additions):
+            continue
+        addition = additions[index]
+        if not isinstance(addition, Mapping) or not isinstance(addition.get("name"), str):
+            continue
+        name = addition["name"].strip()
+        if not name:
+            continue
+        if name.split(None, 1)[0].casefold() in {"a", "an", "the"}:
+            name = name.split(None, 1)[1].strip() if len(name.split(None, 1)) == 2 else ""
+        if not name:
+            continue
+        if refusal.get("code") == "name_not_available" and not _name_words_in_command(name, _words(command)):
+            continue
+        return name
+    return None
 
 
 def _invalid_status_change(previous_reply: str, field: str) -> bool:
@@ -221,6 +249,14 @@ def repair_payload(
             continue
         for field in refusal.get("fields", ("",)) or ("",):
             problem = reason_for(refusal["step"], code)
+            missing_name = missing_player_named_name(first_reply, first_payload.get("command", ""), refusal)
+            if (
+                missing_name is not None
+                and code in {"player_named_creation", "name_not_available"}
+                and state is not None
+            ):
+                protagonist = protagonist_name(state.package)
+                problem = f"There is no {missing_name} here. Show {protagonist} look for it and not find it."
             if code == "bad_value" and _invalid_status_change(previous_reply, field):
                 problem = DAMAGE_REPAIR_PROBLEM
             row = {"field": field, "problem": problem}
