@@ -106,7 +106,7 @@ Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with
 | Item | SHA-256 |
 |---|---|
 | step4-run/cases.json (every command, scene, setup, expectation) | `6cdade3facc798cdf69b6032b506b242c90196e82c6a4db220eba186f07bf7c2` |
-| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `d628bf1e89c91cc0b01fbc29707132a4ee153219a03cb98089e8bd1819aa4fb6` (re-frozen for the 1C watch handoff setting) |
+| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `9fb50242febdda6ca3cbf817fd2e126666b967c69030f2797e59f924c09d572c` (re-frozen for the 1C watch handoff setting) |
 | storygame/runtime/step4_scoring.py (gate S scorer) | `b3484220afdcbc58e69ff29b8440d5109c01828a61e0531ffc6aa5fa3094d285` |
 | storygame/runtime/step4_runner.py (sender, ceilings, ledger) | `ddef865daa7ce8f364553f20731b26ab9d2715a84f2b627523c5c95c328ea1bd` |
 | storygame/runtime/step4_proofs.py (dry run and setups) | `2a75fbe408cc61ea6aa97f02c9fe7ef513fcc2ccd962b3dece184568d34939d6` |
@@ -888,7 +888,7 @@ Owner: include "Say who owns a thing the first time you name it" and raise the d
 
 ### 1C rebuild and nudge lines: re-freeze (owner approved the final text, 2026-12-10; free)
 
-The 1C beat rebuild ("The Watch"), the 27 agreed nudge lines and the 3B and 3C gap fixes changed the story source, so saved first requests changed. Free dry runs: gate S 96 lines, M3 30, M4 48, M8 18 (`step4_proofs dry-run`); M6 42 and M7 18 (`step4_cues dry-run`, no missing cue line, no setup failures). C is unchanged. New hashes, also in `frozen-sha256.json`: `dry/payloads.jsonl` `d628bf1e89c91cc0b01fbc29707132a4ee153219a03cb98089e8bd1819aa4fb6`, `dry/m6/payloads.jsonl` `8906f17a9753cde69aad012fb6bb940507a2b8966dc957921fdecc5a7a29576a`, `dry/m7/payloads.jsonl` `f7b77a39f13d382797f8e82d6d94d0c20373ab564cac72bb2100f0121529c44b`. The step 4 tests pass (135). Bench `all` evidence-gap results no longer compare with earlier runs (the 3C processing-numbers gap was retired). The 1C pressure case was removed on 2026-12-11 because 1C's timed beats now hold the pressure cue back on every turn; the 2B and 2C pressure cases remain.
+The 1C beat rebuild ("The Watch"), the 27 agreed nudge lines and the 3B and 3C gap fixes changed the story source, so saved first requests changed. Free dry runs: gate S 96 lines, M3 30, M4 48, M8 18 (`step4_proofs dry-run`); M6 42 and M7 18 (`step4_cues dry-run`, no missing cue line, no setup failures). C is unchanged. New hashes, also in `frozen-sha256.json`: `dry/payloads.jsonl` `9fb50242febdda6ca3cbf817fd2e126666b967c69030f2797e59f924c09d572c`, `dry/m6/payloads.jsonl` `8906f17a9753cde69aad012fb6bb940507a2b8966dc957921fdecc5a7a29576a`, `dry/m7/payloads.jsonl` `f7b77a39f13d382797f8e82d6d94d0c20373ab564cac72bb2100f0121529c44b`. The step 4 tests pass (135). Bench `all` evidence-gap results no longer compare with earlier runs (the 3C processing-numbers gap was retired). The 1C pressure case was removed on 2026-12-11 because 1C's timed beats now hold the pressure cue back on every turn; the 2B and 2C pressure cases remain.
 
 ### Nudge-follow check (preregistered 2026-12-10; billed, about 6 to 18 requests)
 
