@@ -1,0 +1,132 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from storygame.runtime import sync_derived
+
+
+def _step(name: str, path: Path, content: bytes, calls: list[str] | None = None) -> sync_derived.Step:
+    def build(_root: Path) -> dict[Path, bytes]:
+        if calls is not None:
+            calls.append(name)
+        return {path: content}
+
+    return sync_derived.Step(name, build)
+
+
+def test_sync_writes_changed_outputs_and_reports_unchanged_ones(tmp_path, capsys):
+    changed = tmp_path / "changed.txt"
+    unchanged = tmp_path / "unchanged.txt"
+    changed.write_bytes(b"old")
+    unchanged.write_bytes(b"same")
+
+    assert (
+        sync_derived.run(
+            tmp_path,
+            steps=(
+                _step("changed", changed, b"new"),
+                _step("unchanged", unchanged, b"same"),
+            ),
+        )
+        == 0
+    )
+
+    assert capsys.readouterr().out.splitlines() == [
+        "changed: wrote 1 file(s)",
+        "unchanged: unchanged",
+    ]
+    assert changed.read_bytes() == b"new"
+    assert unchanged.read_bytes() == b"same"
+
+
+def test_sync_check_mode_writes_nothing_and_exits_1_naming_stale_steps(tmp_path, capsys):
+    path = tmp_path / "output.txt"
+    path.write_bytes(b"old")
+
+    assert sync_derived.run(tmp_path, check=True, steps=(_step("sample", path, b"new"),)) == 1
+
+    assert capsys.readouterr().out.splitlines() == [f"sample: STALE 1 file(s): {path}"]
+    assert path.read_bytes() == b"old"
+
+
+def test_sync_check_mode_exits_0_when_everything_is_in_sync(tmp_path, capsys):
+    path = tmp_path / "output.txt"
+    path.write_bytes(b"same")
+
+    assert sync_derived.run(tmp_path, check=True, steps=(_step("sample", path, b"same"),)) == 0
+    assert capsys.readouterr().out == "sample: unchanged\n"
+
+
+def test_sync_stops_at_a_failing_step_and_exits_2_naming_it(tmp_path, capsys):
+    calls: list[str] = []
+
+    def fail(_root: Path) -> dict[Path, bytes]:
+        calls.append("broken")
+        raise ValueError("bad output")
+
+    assert (
+        sync_derived.run(
+            tmp_path,
+            steps=(sync_derived.Step("broken", fail), _step("later", tmp_path / "later", b"never", calls)),
+        )
+        == 2
+    )
+
+    assert calls == ["broken"]
+    assert capsys.readouterr().out.splitlines() == ["broken: error: bad output"]
+
+
+def test_sync_steps_run_in_the_documented_order():
+    assert tuple(step.name for step in sync_derived.STEPS) == (
+        "story_fmt",
+        "story_names",
+        "entry_snapshots",
+        "frozen_requests",
+        "frozen_hashes",
+        "schema_hash",
+        "coverage_ledger",
+        "shard_durations",
+    )
+
+
+def test_sync_never_touches_the_matcher_hash(tmp_path):
+    frozen = tmp_path / "frozen-sha256.json"
+    original = {
+        ".plans/new-game-plan/step4-run/dry/c/payloads.jsonl": "matcher",
+        ".plans/new-game-plan/step4-run/dry/m6/payloads.jsonl": "old-m6",
+        ".plans/new-game-plan/step4-run/dry/m7/payloads.jsonl": "old-m7",
+        ".plans/new-game-plan/step4-run/dry/payloads.jsonl": "old-s",
+    }
+    frozen.write_text(json.dumps(original, indent=2) + "\n", encoding="utf-8")
+    outputs = {
+        tmp_path / "dry" / "payloads.jsonl": b"s",
+        tmp_path / "dry" / "m6" / "payloads.jsonl": b"m6",
+        tmp_path / "dry" / "m7" / "payloads.jsonl": b"m7",
+    }
+
+    sync_derived.write_frozen_hashes(frozen, outputs)
+
+    value = json.loads(frozen.read_text(encoding="utf-8"))
+    assert value[".plans/new-game-plan/step4-run/dry/c/payloads.jsonl"] == "matcher"
+
+
+def test_shard_durations_step_adds_new_files_and_removes_deleted_ones(tmp_path):
+    tests_root = tmp_path / "tests"
+    tests_root.mkdir()
+    (tests_root / "test_new.py").write_text("", encoding="utf-8")
+    manifest = tests_root / "shard_durations.json"
+    manifest.write_text(
+        json.dumps({"version": 1, "files": {"tests/test_deleted.py": 9.0}}),
+        encoding="utf-8",
+    )
+
+    expected = sync_derived.build_shard_durations(
+        tmp_path,
+        report_seconds={"tests/test_new.py": 2.345},
+    )
+
+    assert json.loads(expected[manifest]) == {
+        "version": 1,
+        "files": {"tests/test_new.py": 2.35},
+    }

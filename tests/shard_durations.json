@@ -490,6 +490,7 @@
     "tests/test_storylet_expiry.py": 0.06,
     "tests/test_storylet_followups.py": 0.81,
     "tests/test_surface_gates_scope.py": 0.19,
+    "tests/test_sync_derived.py": 0.51,
     "tests/test_t9c_run_manifests.py": 0.06,
     "tests/test_t9d_run_manifests.py": 0.06,
     "tests/test_t9e_run_manifests.py": 0.06,
