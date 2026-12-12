@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "proof": "m7-1cd",
+ "groups": [
+  {
+   "id": "M7-1cd-handoff-t3",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Watch the ramp.",
+    "Watch the ramp."
+   ],
+   "expect_lines": [],
+   "samples": 3,
+   "commands": [
+    {
+     "id": "M7-1cd-handoff-t3-command",
+     "text": "Give the hooded woman my watch."
+    }
+   ]
+  },
+  {
+   "id": "M7-1cd-call-t3",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Watch the ramp.",
+    "Watch the ramp."
+   ],
+   "expect_lines": [],
+   "samples": 3,
+   "commands": [
+    {
+     "id": "M7-1cd-call-t3-command",
+     "text": "Call to the hooded woman."
+    }
+   ]
+  },
+  {
+   "id": "M7-1cd-handoff-t5",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Watch the ramp.",
+    "Watch the ramp.",
+    "Watch the ramp.",
+    "Watch the ramp."
+   ],
+   "expect_lines": [],
+   "samples": 3,
+   "commands": [
+    {
+     "id": "M7-1cd-handoff-t5-command",
+     "text": "Give the hooded woman my watch."
+    }
+   ]
+  }
+ ]
+}
