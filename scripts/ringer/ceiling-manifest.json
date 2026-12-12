@@ -1,0 +1,25 @@
+{
+  "run_name": "step4-ceiling-raise",
+  "workdir": "/home/bcorfman/dev/ringer-work/ceiling",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-forge",
+  "tasks": [
+    {
+      "key": "ceiling",
+      "task_type": "code-fix",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=medium"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 900,
+      "check_timeout_s": 600,
+      "verified": "TOTAL_REQUESTS is 1715, the dollar ceiling is unchanged, and the step 4 tests pass.",
+      "spec": "Your current working directory IS a git worktree of the repository. Edit only inside it. Never git commit, never run `uv`, never call a model or the network, never pass --cov to pytest, never run `git stash`, never run the whole test suite. First run: [ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv   (only link it). Then: export PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp and use .venv/bin/python.\n\nTASK: the owner raised the Step 4 paid request ceiling from 1,700 to 1,715 requests (2026-12-12). In storygame/runtime/step4_live.py change the constant `TOTAL_REQUESTS = 1700` to `TOTAL_REQUESTS = 1715`. Leave `TOTAL_USD = 1.75` unchanged. Edit nothing else except a nearby comment, if one states 1,700 (update it to 1,715). Then run: .venv/bin/python -m pytest -q -p no:cacheprovider -n 4 tests/test_step4_live.py tests/test_step4_live_cues.py tests/test_step4_replay.py tests/test_step4_proofs.py and make sure they pass without editing them (they use the TOTAL_REQUESTS name, not the number).",
+      "check": "set -eu\n[ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\nPY=.venv/bin/python\nW=/home/bcorfman/dev/ringer-work/ceiling\ngrep -q '^TOTAL_REQUESTS = 1715$' storygame/runtime/step4_live.py || { echo \"TOTAL_REQUESTS is not 1715\"; exit 1; }\ngrep -q '^TOTAL_USD = 1.75$' storygame/runtime/step4_live.py || { echo \"TOTAL_USD changed\"; exit 1; }\n.venv/bin/ruff check .\n.venv/bin/ruff format --check storygame\n$PY -m pytest -q -p no:cacheprovider -n 4 tests/test_step4_live.py tests/test_step4_live_cues.py tests/test_step4_replay.py tests/test_step4_proofs.py > $W/t.log 2>&1 || { tail -30 $W/t.log; exit 1; }\ntail -1 $W/t.log\nrm .venv\ngit add -A\ngit diff --cached --stat\ngit diff --cached > $W/ceiling.patch\nextra=$(git diff --cached --name-only | grep -v -e '^storygame/runtime/step4_live\\.py$' || true)\n[ -z \"$extra\" ] || { echo \"unexpected files: $extra\"; exit 1; }\nn=$(git diff --cached --name-only | wc -l)\n[ \"$n\" -eq 1 ] || { echo \"expected exactly one changed file\"; exit 1; }\n"
+    }
+  ]
+}
