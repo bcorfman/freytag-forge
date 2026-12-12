@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from storygame.runtime.draft_request import build_draft_payload
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
@@ -75,7 +76,7 @@ def test_the_kitchen_storylet_has_two_separate_reveals():
     workstation_storylet = next(item for item in PACKAGE.storylet_routes.storylets if item.id == "SL-1A-G")
     walls_storylet = next(item for item in PACKAGE.storylet_routes.storylets if item.id == "SL-1A-L")
     assert [realization.id for realization in workstation_storylet.realizations] == ["SL-1A-G-R1"]
-    assert [realization.id for realization in walls_storylet.realizations] == ["SL-1A-L-R1"]
+    assert [realization.id for realization in walls_storylet.realizations] == ["SL-1A-L-R1", "SL-1A-L-R2"]
     assert walls.source.storylet_id == "SL-1A-L"
     assert walls.source.realization_id == "SL-1A-L-R1"
     assert {operation.fact_id for operation in workstation.establishes} == {
@@ -85,6 +86,49 @@ def test_the_kitchen_storylet_has_two_separate_reveals():
     assert {operation.fact_id for operation in walls.establishes} == {
         "lemon_cake_calendar_read",
     }
+
+
+def test_photograph_look_is_offered_the_calendar_reveal():
+    state = RuntimeState.bootstrap(PACKAGE)
+    engine = RuntimeEngine(state, lambda _command: {"segments": [{"kind": "narration", "text": "Kristin looks."}]})
+    engine._activate_pacing()
+
+    photograph = engine.projector.project(state, PLAYER_AUDIENCE, "Study the lake photograph closely.")
+    calendar = engine.projector.project(state, PLAYER_AUDIENCE, "Study the wall calendar closely.")
+
+    photograph_payload = build_draft_payload(state, command="Study the lake photograph closely.", projection=photograph)
+    calendar_payload = build_draft_payload(state, command="Study the wall calendar closely.", projection=calendar)
+    photograph_conditions = [
+        row["earn_when"] for row in photograph_payload["opportunities"] if "lake photograph" in row["earn_when"]
+    ]
+    calendar_conditions = [
+        row["earn_when"] for row in calendar_payload["opportunities"] if "wall calendar" in row["earn_when"]
+    ]
+    assert photograph_conditions and "lake photograph" in photograph_conditions[0]
+    assert calendar_conditions and "wall calendar" in calendar_conditions[0]
+
+
+def test_photograph_reveal_text_is_player_visible():
+    from storygame.runtime.draft_fake_model import FakeModel
+    from storygame.runtime.draft_turn import run_draft_line
+    from tests.test_draft_turn import reply
+
+    state = RuntimeState.bootstrap(PACKAGE)
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": reply(prose="Kristin studies the photograph.", discovery="o5")},
+            {
+                "kind": "review",
+                "piece": 1,
+                "reply": {"answers_command": "yes", "changes_match": "yes", "discovery_met": "yes", "conflicts": []},
+            },
+        ]
+    )
+
+    result = run_draft_line(state, "Study the lake photograph closely.", fake)
+
+    assert "lake" in result.published
+    assert _true_fact(state, "lemon_cake_calendar_read")
 
 
 def test_a_calendar_command_offers_only_the_walls_reveal():
@@ -191,7 +235,7 @@ def test_calendar_claim_alone_produces_the_scene_3a_gate_fact():
         (producer.kind, producer.record_id)
         for producer in producers(PACKAGE, "lemon_cake_calendar_read")
         if producer.kind == "claim"
-    ] == [("claim", "k_sl_1a_g_r2")]
+    ] == [("claim", "k_sl_1a_g_r2"), ("claim", "k_sl_1a_l_r2")]
 
 
 def test_the_neighbor_does_not_depend_on_the_patrol_being_away():

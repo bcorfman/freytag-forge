@@ -10,6 +10,7 @@ places:
     - the living room
     - the front room
     - the hallway
+    - front hall
   kitchen:
     name: $friend's kitchen
     aliases:
@@ -210,6 +211,7 @@ items:
     scoped_aliases:
     - phone
     use_held: true
+    description: $player has known its passcode for years.
   player_laptop:
     name: $player's laptop
     use_seated: true

@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 19, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9, 3C: 12.
+Realization counts: 1A: 20, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9, 3C: 12.
 
 ## 1A
 
@@ -26,6 +26,7 @@ Realization counts: 1A: 19, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 - `k_sl_1a_j_r2`: **reachable_by_nightly_journey**
 - `k_sl_1a_j_r3`: **reachable_by_nightly_journey**
 - `k_sl_1a_k_r1`: **reachable_by_nightly_journey**
+- `k_sl_1a_l_r2`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 

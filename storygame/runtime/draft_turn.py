@@ -695,7 +695,8 @@ def _merge_repair(record, repaired, published, near_cue, state, question=None):
             "repair": {"attempted": True, "reasons": reasons, "repair_dropped": [], "flattened": False},
         },
     )
-    if merged.discovery is None and record.discovery is not None:
+    discovery_problem = any(field.startswith("discovery") for item in record.refusals for field in item.fields)
+    if merged.discovery is None and record.discovery is not None and not discovery_problem:
         merged = record_update(merged, {"discovery": record.discovery})
     if merged.review is None and record.review is not None:
         merged = record_update(merged, {"review": record.review})
