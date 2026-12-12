@@ -49,9 +49,9 @@ def test_scene_1c_declares_the_service_entrance() -> None:
     state = _scene_1c_state()
     world = world_for(PACKAGE, state.facts)
 
-    assert world.parent("service_entrance") == "freight_terminal"
+    assert world.parent("service_entrance") == "loading_docks"
     assert not world.move("service_entrance", "player").ok
-    assert "freight_terminal" in world.chain("service_entrance")
+    assert "loading_docks" in world.chain("service_entrance")
 
 
 def test_scene_1c_declares_the_service_level_area_hierarchy() -> None:

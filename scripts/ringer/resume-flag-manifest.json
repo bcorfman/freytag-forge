@@ -1,0 +1,25 @@
+{
+  "run_name": "step4-1cd-resume-flag",
+  "workdir": "/home/bcorfman/dev/ringer-work/resume",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-forge",
+  "tasks": [
+    {
+      "key": "resume",
+      "task_type": "code-fix",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=medium"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 900,
+      "check_timeout_s": 600,
+      "verified": "The 1C watch check script accepts --resume and still refuses without an approval.",
+      "spec": "Your current working directory IS a git worktree of the repository. Edit only inside it. Never git commit, never run `uv`, never call a model or the network, never pass --cov to pytest, never run `git stash`, never run the whole test suite. First run: [ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv   (only link it). Then: export PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp and use .venv/bin/python.\n\nTASK: in scripts/step4_1c_watch_run.py add an optional `--resume` flag (argparse `action=\"store_true\"`) and pass it to run_cue_proof as `resume=args.resume`. Nothing else changes: same approval handling, same printed report, same error handling. Do not edit any other file. Keep Python ruff-formatted. Do NOT run the script with a real approval file or the network; its only free test is the refusal in the check.",
+      "check": "set -eu\n[ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\nPY=.venv/bin/python\nW=/home/bcorfman/dev/ringer-work/resume\ngrep -q 'add_argument(\"--resume\"' scripts/step4_1c_watch_run.py || { echo \"no --resume flag\"; exit 1; }\ngrep -q 'resume=args.resume' scripts/step4_1c_watch_run.py || { echo \"resume is not passed on\"; exit 1; }\nprintf '' > $W/empty-approval.txt\nset +e\nenv -u CLOUDFLARE_WORKER_URL -u CLOUDFLARE_WORKER_TOKEN $PY scripts/step4_1c_watch_run.py --resume --approval $W/empty-approval.txt > $W/refusal.txt 2>&1\ncode=$?\nset -e\n[ \"$code\" -eq 2 ] || { echo \"script should refuse (exit 2) without an approval, got $code\"; cat $W/refusal.txt; exit 1; }\ngrep -q \"approval is required\" $W/refusal.txt || { cat $W/refusal.txt; exit 1; }\n.venv/bin/ruff check .\n.venv/bin/ruff format --check scripts/step4_1c_watch_run.py\nrm .venv\ngit add -A\ngit diff --cached --stat\ngit diff --cached > $W/resume.patch\nextra=$(git diff --cached --name-only | grep -v -e '^scripts/step4_1c_watch_run\\.py$' || true)\n[ -z \"$extra\" ] || { echo \"unexpected files: $extra\"; exit 1; }\n"
+    }
+  ]
+}

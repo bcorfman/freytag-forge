@@ -51,8 +51,9 @@ def test_scene_1c_frame_situation_names_the_dock_ramp() -> None:
 
     assert frame.situation == (
         "The freight terminal has loading docks above a service level. A dock ramp runs down from the loading docks to "
-        "the service level, with a roll-up door at the bottom. Water pallets stand about ten metres from the top of "
-        "the ramp. The service entrance is at the freight terminal."
+        "the service level, with a roll-up door at the bottom. A row of shrink-wrapped water pallets "
+        "runs along the dock edge and ends a few steps from the top of the ramp. A steel service entrance "
+        "is set in the dock wall behind the pallets."
     )
 
 
@@ -303,12 +304,14 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "3B",
         "3C",
     ]
-    assert len(package.storylets) == 70  # SL-1A-K and SL-1A-L plus the new 1C-H storylet.
+    assert len(package.storylets) == 71  # SL-1A-K and SL-1A-L plus the new 1C-H and 1C-I storylets.
     assert all(storylet.source_links and storylet.sections["Protected boundary"] for storylet in package.storylets)
     assert package.knowledge.schema_version == "2.0"
     assert package.scenes[0].metadata.item_placements == {
         "key_evidence": ItemPlacement(parent="friend_drawer", under=True),
-        "player_watch": ItemPlacement(parent="player", text=sw("on $player.first's wrist")),
+        "player_watch": ItemPlacement(
+            parent="player", text=sw("on $player.first's wrist, a birthday gift from $friend")
+        ),
         "friend_phone": ItemPlacement(parent="kitchen", text="on the kitchen floor"),
         "player_laptop": ItemPlacement(
             parent="truck_center_console", text=sw("on the center console of $player.first's truck")
@@ -642,6 +645,7 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_1c_b_r2",
         "k_sl_1c_c_reach_her",
         "k_sl_1c_h_r1",
+        "k_sl_1c_i_r1",
         "k_sl_1c_c_secure_route",
         "k_sl_1c_d_r1",
         "k_sl_1c_e_r1",

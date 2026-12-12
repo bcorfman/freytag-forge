@@ -1,0 +1,25 @@
+{
+  "run_name": "live-1cd-check-prep",
+  "workdir": "/home/bcorfman/dev/ringer-work/live-1cd",
+  "max_parallel": 1,
+  "worktrees": true,
+  "repo": "/home/bcorfman/dev/freytag-forge",
+  "tasks": [
+    {
+      "key": "prep-d",
+      "task_type": "code-feature",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=medium"
+      ],
+      "max_attempts": 2,
+      "timeout_s": 900,
+      "check_timeout_s": 600,
+      "verified": "Dry-run payloads (3) rebuilt, run script exists and refuses without approval.",
+      "spec": "Your current working directory IS a git worktree of the repository. Edit only inside it. Never git commit, never run `uv`, never call a model or the network, never pass --cov to pytest, never run `git stash`, never run the whole test suite. First run: [ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv   (only link it; never write anywhere under that path). Then: export PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp and use .venv/bin/python.\n\nPrepare (do NOT run live) a small paid check of scene 1C. Two things:\n1. Run: .venv/bin/python -m storygame.runtime.step4_cues dry-run --cases .plans/new-game-plan/step4-run/cases-m7-1cd.json --out .plans/new-game-plan/step4-run/dry/m7-1cd\n   It must write 9 lines to dry/m7-1cd/payloads.jsonl and a summary.json. Edit nothing else under .plans.\n2. Add scripts/step4_1c_watch_run.py: a copy of scripts/step4_1c_person_run.py for the proof \"m7-1cd\": PROOF = \"m7-1cd\", docstring \"Run the billed 1C turn-3 reach recheck after the hooded woman became a person.\", cases file .plans/new-game-plan/step4-run/cases-m7-1cd.json, payloads dry/m7-1cd/payloads.jsonl, same live dir, same approval handling and error handling, same printed report. Do not change scripts/step4_nudge_follow_run.py or any storygame code.\nKeep Python ruff-formatted (`.venv/bin/ruff format scripts/step4_1c_watch_run.py`). The script must never be run with a real approval file or network here: its only free test is the refusal below.\n\n3. Also update the pinned schema hash: tests/test_package_view_scope.py::test_unmodified_package_schema_is_byte_identical fails only because EXPECTED_SCHEMA_HASH is stale (the world gained the watch description and the 1C changes). Run the test, take the new hash it prints, and set EXPECTED_SCHEMA_HASH to it. Allowed edit: that one constant in tests/test_package_view_scope.py. Do not change anything else.\n",
+      "check": "set -eu\n[ -e .venv ] || ln -s /home/bcorfman/dev/freytag-forge/.venv .venv\nexport PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp\nPY=.venv/bin/python\nW=/home/bcorfman/dev/ringer-work/live-1cd\nR=.plans/new-game-plan/step4-run\ntest -f scripts/step4_1c_watch_run.py\nn=$(wc -l < $R/dry/m7-1cd/payloads.jsonl)\n[ \"$n\" -eq 9 ] || { echo \"dry/m7-1cd/payloads.jsonl has $n lines, need 9\"; exit 1; }\nrm -rf $W/dry\n$PY -m storygame.runtime.step4_cues dry-run --cases $R/cases-m7-1cd.json --out $W/dry > $W/dry.log 2>&1 || { tail -20 $W/dry.log; exit 1; }\ncmp $W/dry/payloads.jsonl $R/dry/m7-1cd/payloads.jsonl || { echo \"committed dry run differs from a rebuild\"; exit 1; }\ngrep -q 'PROOF = \"m7-1cd\"' scripts/step4_1c_watch_run.py\ngrep -q \"cases-m7-1cd.json\" scripts/step4_1c_watch_run.py\ngrep -q \"dry/m7-1cd/payloads.jsonl\" scripts/step4_1c_watch_run.py\nprintf '' > $W/empty-approval.txt\nset +e\nenv -u CLOUDFLARE_WORKER_URL -u CLOUDFLARE_WORKER_TOKEN $PY scripts/step4_1c_watch_run.py --approval $W/empty-approval.txt > $W/refusal.txt 2>&1\ncode=$?\nset -e\n[ \"$code\" -eq 2 ] || { echo \"script should refuse (exit 2) without an approval, got $code\"; cat $W/refusal.txt; exit 1; }\ngrep -q \"approval is required\" $W/refusal.txt || { cat $W/refusal.txt; exit 1; }\n.venv/bin/ruff check .\n.venv/bin/ruff format --check scripts/step4_1c_watch_run.py\n$PY -m pytest -q -p no:cacheprovider -n 0 tests/test_package_view_scope.py > $W/scope.log 2>&1 || { tail -30 $W/scope.log; exit 1; }\nrm .venv\ngit add -A\ngit diff --cached --stat\ngit diff --cached > $W/live-1cd.patch\nextra=$(git diff --cached --name-only | grep -v -e '^scripts/step4_1c_watch_run\\.py$' -e '^\\.plans/new-game-plan/step4-run/dry/m7-1cd/' -e '^tests/test_package_view_scope\\.py$' || true)\n[ -z \"$extra\" ] || { echo \"unexpected files: $extra\"; exit 1; }\n"
+    }
+  ]
+}
