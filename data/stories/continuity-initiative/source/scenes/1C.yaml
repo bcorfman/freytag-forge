@@ -224,6 +224,16 @@ beats:
     service_level_access_known: false
     transfer_window_missed: false
     crossing_heard: false
+- id: heard_closes_window_1c
+  at_turn: 4
+  sets:
+    transfer_window_missed: true
+  say: []
+  when:
+    crossing_heard: true
+    transfer_window_missed: false
+    possible_friend_reached: false
+    service_level_access_known: false
 - id: transfer_window_1c
   at_turn: 5
   sets:
@@ -465,6 +475,7 @@ reveals:
         facility_proof: true
         captives_confirmed_alive: true
         transfer_window_missed: false
+        crossing_heard: false
       text: $player waits for the nearer guard to look toward the van, then creeps along the back of the pallets to the last one and crosses the few open steps. She pulls off her birthday watch, engraved on the back, and presses it into the hooded woman's hand. The fingers close on it by reflex. The hood does not turn, and the woman walks on with her head down as the watch slides up the long grey sleeve. A shout goes up as $player drops back into cover. $theorist grips her shoulder. "It is with her now. When she gets a chance to look at it, I hope she knows. They saw movement, so the entrance is gone. We pull back and find another way in."
       earn_when: crosses to the hooded woman, reaches or touches her, or puts something into her hand
       text_when:
@@ -819,7 +830,6 @@ reveals:
       latest_turn: 4
     available_while:
       captives_confirmed_alive: true
-      possible_friend_reached: false
       service_level_access_known: false
       transfer_window_missed: false
     boundaries:
@@ -856,13 +866,12 @@ reveals:
       repeatable: false
       when:
         captives_confirmed_alive: true
-        possible_friend_reached: false
         service_level_access_known: false
         transfer_window_missed: false
       claim_id: k_sl_1c_i_r1
       says: $player calls or shouts out loud to the hooded woman.
       audience: public
-      text: The engine and the vents blur the words. The hooded head jerks up at the sound, then a guard shoves the woman on down the ramp and walks toward the pallets, and $player lies flat. His boots stop on the other side of the stack. Then the van's horn calls him back. The guards hurry the last captives down, and the ramp door rolls shut behind the line. $theorist's hand is shaking on her arm. "They heard a voice. Nothing more, I hope. But they will search here now. The service entrance is our only way in, and we have to go before the sweep."
+      text: The engine and the vents blur the words. The hooded head jerks up at the sound, then a guard shoves the woman on down the ramp and walks toward the pallets, and $player lies flat. His boots stop on the other side of the stack. Then the van's horn calls him back. The guards hurry the last captives down. $theorist's hand is shaking on her arm. "They heard a voice. Nothing more, I hope. But they will search here now. The service entrance is our only way in, and we have to go before the sweep."
       earn_when: calls or shouts out loud to the hooded woman
 bridge:
 - id: bridge_1c_infiltration_needed
