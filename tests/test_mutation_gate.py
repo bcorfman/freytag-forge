@@ -207,3 +207,33 @@ def test_sampling_keeps_an_evenly_spaced_deterministic_subset(tmp_path: Path) ->
     assert "sampled 3 of" in first.stdout
     assert first.stdout == second.stdout
     assert len([line for line in first.stdout.splitlines() if line.startswith("pkg/")]) == 3
+
+
+def test_a_return_none_that_is_already_none_is_not_a_mutant(tmp_path: Path) -> None:
+    _changed_repo(tmp_path, "def already_none():\n    return None\n", "")
+    result = _run(tmp_path, "--list")
+    assert result.returncode == 0
+    assert "pkg/calc.py:5 return-none" not in result.stdout
+
+
+def test_a_returned_bool_constant_gets_a_flip_but_no_return_none(tmp_path: Path) -> None:
+    _changed_repo(tmp_path, "def value():\n    return False\n", "")
+    result = _run(tmp_path, "--list")
+    assert result.returncode == 0
+    assert "pkg/calc.py:5 flip-constant" in result.stdout
+    assert "pkg/calc.py:5 return-none" not in result.stdout
+
+
+def test_no_mutant_equals_the_original_text(tmp_path: Path) -> None:
+    _changed_repo(
+        tmp_path,
+        "def values(a, b):\n    if a and b:\n        return False\n    return 1\n",
+        "from pkg.calc import values\n\ndef test_values():\n    assert values(True, True) is False\n",
+    )
+    result = _run(tmp_path)
+    assert result.returncode == 1
+    survivors = [line for line in result.stdout.splitlines() if line.startswith("SURVIVED ")]
+    assert survivors
+    for line in survivors:
+        original, replacement = line.split(": ", 1)[1].split(" -> ")
+        assert original != replacement

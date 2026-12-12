@@ -131,6 +131,8 @@ def _mutants(path: str, source: str, added: set[int]) -> list[Mutant]:
         if "# nomutate" in line:
             return
         start, end, original = _slice(source, offsets, node)
+        if original == replacement:
+            return
         result.append(Mutant(path, node.lineno, node.col_offset, operator, start, end, original, replacement))
 
     for node in ast.walk(tree):
@@ -165,7 +167,11 @@ def _mutants(path: str, source: str, added: set[int]) -> list[Mutant]:
                 replacement = repr(node.value.replace("\n\n", "\n").replace("\n", ""))
             if replacement is not None:
                 add(node, "flip-constant", replacement)
-        elif isinstance(node, ast.Return) and node.value is not None:
+        elif (
+            isinstance(node, ast.Return)
+            and node.value is not None
+            and not (isinstance(node.value, ast.Constant) and isinstance(node.value.value, bool))
+        ):
             function = node
             while function not in generators and not isinstance(function, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 function = parents.get(function)  # type: ignore[assignment]
