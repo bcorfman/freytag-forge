@@ -1,0 +1,25 @@
+{
+  "run_name": "ringer-fixes-r1",
+  "repo": "/home/bcorfman/dev/ringer",
+  "workdir": "/home/bcorfman/dev/ringer-work/r1",
+  "max_parallel": 1,
+  "worktrees": true,
+  "tasks": [
+    {
+      "key": "r1",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=medium"
+      ],
+      "task_type": "code-feature",
+      "max_attempts": 2,
+      "timeout_s": 2400,
+      "check_timeout_s": 600,
+      "verified": "Ringer writes <workdir>/<key>.check.sh for the worker and appends one paragraph to the worker's spec; stored specs are unchanged.",
+      "spec": "Your current working directory IS a git worktree of the Ringer repository (single-file ringer.py, stdlib only, Python 3.12+, frozen dataclasses). Edit only inside it. Never git commit, never call a model or the network, never run `git stash`. Run tests with: RINGER_NO_SELF_UPDATE=1 python3 -m unittest <module> (the whole suite is `python3 -m unittest discover -s tests` and takes about 25 seconds; run it once at the end). Read code with rg, grep, sed; do not use any MCP tool that indexes the repository. Edit only the files this task names (ringer.py, a new tests/test_*.py, and one short README.md or docs note); never delete or rewrite other files. Write the tests first, then the code. Match the house style in CONTRIBUTING.md: small, scoped, no drive-by refactors. Leave all changes uncommitted.\nTASK (worker-runnable check). Motivation (field, 2026-12-12): workers could not run the task's check, so lint-type failures and check failures only appeared after the worker had finished and cost a whole attempt (each worth 100k+ tokens). Make the check visible to the worker. Before attempt 1 of every task that has a non-empty `check`, Ringer writes an executable file `<workdir>/<key>.check.sh` OUTSIDE the task directory (the same parent directory that holds the task's worktree; find how TaskRuntime.taskdir and the run's workdir are built and reuse them) containing, in this order: `#!/bin/sh`, `export RINGER_SELF_CHECK=1`, `cd <taskdir>` (shell-quoted), then the task's check text exactly as written. Mode 0o755. Overwrite it each run. Then Ringer adds ONE paragraph to the end of the worker spec it sends (the first-attempt spec and the retry spec, which is built from `runtime.task.spec` plus the failure context, so add it in the one place that covers both) reading exactly: \"Before you finish, you can run the task's own verification: `sh <that path>`. It prints why it fails. RINGER_SELF_CHECK=1 is set while it runs, so checks may skip steps that export or clean up. Do not edit that file.\" Do not change the spec stored in run records or shown on Ringside (`runtime.task.spec` stays the author's text); the paragraph is added only to the text sent to the worker. Skip all of this when the task has no check. The check text must not be altered, and a failure to write the file must not fail the run (log one line to the task log and go on). Add a short note to README.md in the manifest/check section describing RINGER_SELF_CHECK and the file.\nNEW TESTS (exact names, new file tests/test_worker_check_script.py, unittest style, mock engine as other tests do, no model or network):\n- test_check_script_is_written_outside_the_taskdir_with_the_check_text  (file exists at <workdir>/<key>.check.sh, mode has the execute bit, lines are exactly \"#!/bin/sh\", \"export RINGER_SELF_CHECK=1\", the quoted cd line, then the check text verbatim)\n- test_worker_spec_gets_the_self_check_paragraph  (the exact paragraph text, with the real path, is the last paragraph of the spec the engine receives, on attempt 1 and on a retry)\n- test_stored_task_spec_is_unchanged  (runtime.task.spec / the run record spec equals the manifest text)\n- test_task_without_a_check_gets_no_script_and_no_paragraph\n- test_running_the_script_sets_the_self_check_variable  (a check `test \"$RINGER_SELF_CHECK\" = 1` passes when run through the script and the task's cwd is the taskdir)\n",
+      "check": "set -eu\nexport RINGER_NO_SELF_UPDATE=1\nW=/home/bcorfman/dev/ringer-work/r1\nmkdir -p $W/out\npython3 -m py_compile ringer.py\nfor t in test_check_script_is_written_outside_the_taskdir_with_the_check_text test_worker_spec_gets_the_self_check_paragraph test_stored_task_spec_is_unchanged test_task_without_a_check_gets_no_script_and_no_paragraph test_running_the_script_sets_the_self_check_variable; do grep -rq --include=\"*.py\" \"def $t\" tests || { echo \"missing test $t\"; exit 1; }; done\npython3 -m unittest discover -s tests > $W/out/suite.log 2>&1 || { tail -40 $W/out/suite.log; exit 1; }\ntail -3 $W/out/suite.log\n\ngit add -A\ngit diff --cached --stat | tail -12\ngit diff --cached > $W/r1.patch\nextra=$(git diff --cached --name-only | grep -v -E '^ringer\\.py$|^tests/|^README\\.md$|^docs/|^config\\.sample\\.toml$' || true)\n[ -z \"$extra\" ] || { echo \"unexpected files: $extra\"; exit 1; }\n"
+    }
+  ]
+}

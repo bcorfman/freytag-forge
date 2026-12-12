@@ -1,0 +1,25 @@
+{
+  "run_name": "ringer-fixes-r2",
+  "repo": "/home/bcorfman/dev/ringer",
+  "workdir": "/home/bcorfman/dev/ringer-work/r2",
+  "max_parallel": 1,
+  "worktrees": true,
+  "tasks": [
+    {
+      "key": "r2",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=medium"
+      ],
+      "task_type": "code-feature",
+      "max_attempts": 2,
+      "timeout_s": 2400,
+      "check_timeout_s": 600,
+      "verified": "ringer.py salvage re-runs a failed task's check in its kept worktree, prints PASS or FAIL with the reason, and changes no run records.",
+      "spec": "Your current working directory IS a git worktree of the Ringer repository (single-file ringer.py, stdlib only, Python 3.12+, frozen dataclasses). Edit only inside it. Never git commit, never call a model or the network, never run `git stash`. Run tests with: RINGER_NO_SELF_UPDATE=1 python3 -m unittest <module> (the whole suite is `python3 -m unittest discover -s tests` and takes about 25 seconds; run it once at the end). Read code with rg, grep, sed; do not use any MCP tool that indexes the repository. Edit only the files this task names (ringer.py, a new tests/test_*.py, and one short README.md or docs note); never delete or rewrite other files. Write the tests first, then the code. Match the house style in CONTRIBUTING.md: small, scoped, no drive-by refactors. Leave all changes uncommitted.\nTASK (new subcommand `ringer.py salvage`). Motivation (field, 2026-12-12): a failed worktree task keeps its worktree for post-mortems, but when the failure was only a lint error or a bug in the check, the orchestrator had to re-run the task's check by hand, with the right timeout and cwd, to learn whether the kept work now passes and to export its patch. Add `ringer.py salvage <manifest.json> <task_key> [--identity NAME]`: load the manifest like `run`/`lint` do, find the task, compute the task's taskdir exactly the way `run` does (find how TaskRuntime.taskdir is built; reuse that code, do not copy the rule), and fail with a clear message and exit code 2 when the taskdir does not exist or the task has no check. Otherwise run the task's check with the same runner `Verifier` uses (`Verifier._run_check`, with `check_timeout_for({\"check_timeout_s\": task.check_timeout_s})` and the task's expect_files test the same way `Verifier.verify` does; easiest is to call `Verifier().verify(task, taskdir)` through asyncio.run). Print the verdict line `salvage <task_key>: PASS` or `salvage <task_key>: FAIL`, then on FAIL the first 2000 characters of the check output (VerifyResult.raw_output_excerpt), and exit 0 on PASS, 1 on FAIL. It must NOT change any run record, model log, scoreboard or artifact, must not start the dashboard, must not touch the worker, and must not delete the worktree. Register the subparser next to the others (see `lint_parser = subparsers.add_parser(\"lint\", ...)`), add a short section to README.md under the command list, and a one-line mention in `docs/` only if a command list exists there.\nNEW TESTS (exact names, new file tests/test_salvage_command.py, unittest style, real temp directories, no model or network; run the CLI through its main entry the way tests/test_lint.py or other CLI tests do, with RINGER_NO_SELF_UPDATE=1 in the environment):\n- test_salvage_passes_when_the_kept_worktree_satisfies_the_check  (assert exit code 0 and the exact line \"salvage t1: PASS\")\n- test_salvage_fails_and_prints_why  (check prints \"WHY-IT-FAILED\" and exits 1; assert exit code 1, the FAIL line and that text in the output)\n- test_salvage_errors_when_the_taskdir_is_missing  (exit code 2, message names the missing path)\n- test_salvage_changes_no_run_records  (the state directory / ~/.ringer equivalent used by the test has no new run file; assert the directory listing is unchanged before and after)\n",
+      "check": "set -eu\nexport RINGER_NO_SELF_UPDATE=1\nW=/home/bcorfman/dev/ringer-work/r2\nmkdir -p $W/out\npython3 -m py_compile ringer.py\nfor t in test_salvage_passes_when_the_kept_worktree_satisfies_the_check test_salvage_fails_and_prints_why test_salvage_errors_when_the_taskdir_is_missing test_salvage_changes_no_run_records; do grep -rq --include=\"*.py\" \"def $t\" tests || { echo \"missing test $t\"; exit 1; }; done\npython3 -m unittest discover -s tests > $W/out/suite.log 2>&1 || { tail -40 $W/out/suite.log; exit 1; }\ntail -3 $W/out/suite.log\n\ngit add -A\ngit diff --cached --stat | tail -12\ngit diff --cached > $W/r2.patch\nextra=$(git diff --cached --name-only | grep -v -E '^ringer\\.py$|^tests/|^README\\.md$|^docs/|^config\\.sample\\.toml$' || true)\n[ -z \"$extra\" ] || { echo \"unexpected files: $extra\"; exit 1; }\n"
+    }
+  ]
+}
