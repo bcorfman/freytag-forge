@@ -7,17 +7,10 @@ import re
 from collections.abc import Collection, Mapping, Sequence
 
 from storygame.runtime.draft_additions import invented_people_count, invented_places_count
-from storygame.runtime.draft_detour import (
-    active_detour,
-    active_goal,
-    goal_off,
-    pressure_sentence,
-    reply_format,
-    should_offer,
-)
 from storygame.runtime.draft_names import known_ids
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_remembered import remembered_detail
+from storygame.runtime.draft_route import is_off_route
 from storygame.runtime.draft_threads import open_thread_rows
 from storygame.runtime.draft_travel import reachable_listing, reachable_places
 from storygame.runtime.draft_types import DraftRequestTooLarge
@@ -62,9 +55,6 @@ CONDITIONAL_LINES = (
     ("repair", "Keep every part that is not listed as a problem."),
     ("answered", "The player was asked which one they meant and answered: {answer}."),
     ("remembered", "Use the remembered detail only when it fits."),
-    ("detour_offer", "Give {protagonist} one new aim that can be done here in a few turns."),
-    ("detour_offer", "Put it in the detour field."),
-    ("detour_offer", "Show in the prose why it matters now."),
 )
 TRIGGERS = (
     "travel",
@@ -81,7 +71,6 @@ TRIGGERS = (
     "no_place_room",
     "answered",
     "remembered",
-    "detour_offer",
 )
 REQUEST_LIMIT_BYTES = 12 * 1024
 
@@ -313,13 +302,11 @@ def _reply_format(
     has_opportunities: bool,
     has_people_room: bool,
     has_places_room: bool,
-    offer_detour: bool,
     protagonist: str,
     has_lock: bool = False,
 ) -> dict:
     value = {
-        "fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"]
-        + (["detour"] if offer_detour else []),
+        "fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"],
         "prose": "The story text for this command.",
         "attempt": {
             "about": "Names of the things and people the command is about.",
@@ -379,10 +366,6 @@ def _reply_format(
         if has_opportunities
         else None,
     }
-    if offer_detour:
-        value["detour"] = {
-            **reply_format(protagonist),
-        }
     return value
 
 
@@ -449,7 +432,6 @@ def _build_draft_payload(
     earlier: Sequence[PieceRecord] = (),
     line_index: int = 1,
     answered: str | None = None,
-    allow_detour: bool = False,
     excluded_ids: Collection[str] = frozenset(),
 ) -> dict:
     """Build a deterministic, JSON-serialisable request without changing state."""
@@ -509,8 +491,6 @@ def _build_draft_payload(
     )
     has_lock = any(world.is_lockable(entity_id) for entity_id in pool)
     side = any(world.seat_positions(entity_id) and world.has_free_place(entity_id) for entity_id in pool)
-    offer_detour = should_offer(state, earlier, last_piece=allow_detour)
-    flags["detour_offer"] = offer_detour
     payload = {
         "instructions": instruction_lines(protagonist_name(state.package), flags, answered or ""),
         "reply_format": _reply_format(
@@ -520,7 +500,6 @@ def _build_draft_payload(
             has_opportunities=bool(handles),
             has_people_room=not flags["people_full"],
             has_places_room=flags["place_room"],
-            offer_detour=offer_detour,
             protagonist=protagonist_name(state.package),
         ),
         "command": command,
@@ -532,11 +511,8 @@ def _build_draft_payload(
         },
         "PLACES": places,
     }
-    if goal_off(state):
+    if is_off_route(state):
         payload["outline"]["goal"] = "None now. The planned story can no longer finish."
-    elif active_detour(state):
-        payload["outline"]["goal"] = active_goal(state)
-        payload["outline"]["pressure"] = pressure_sentence(state)
     if handles:
         known = known_ids(state)
         candidates_by_id = {candidate.id: candidate for candidate in projection.reveal_universe}
@@ -552,13 +528,13 @@ def _build_draft_payload(
             }
             for handle, reveal_id in handles.items()
         ]
-    off_route = goal_off(state)
+    off_route = is_off_route(state)
     if open_threads := open_thread_rows(state, off_route=off_route):
         payload["open_threads"] = open_threads
     if remembered is not None:
         payload["remembered"] = remembered
     goal = payload["outline"]["goal"]
-    if projection.pressure and not active_detour(state) and _outline_words(projection.pressure) != _outline_words(goal):
+    if projection.pressure and _outline_words(projection.pressure) != _outline_words(goal):
         payload["outline"]["pressure"] = projection.pressure
     committed = [item.statement for item in projection.committed_knowledge]
     if committed:
@@ -615,7 +591,6 @@ def _build_draft_payload_with_trim(
     earlier: Sequence[PieceRecord] = (),
     line_index: int = 1,
     answered: str | None = None,
-    allow_detour: bool = False,
 ) -> tuple[dict, int]:
     excluded_ids: set[str] = set()
     payload = _build_draft_payload(
@@ -625,7 +600,6 @@ def _build_draft_payload_with_trim(
         earlier=earlier,
         line_index=line_index,
         answered=answered,
-        allow_detour=allow_detour,
     )
     candidates = _trim_candidates(state, command, projection)
     if len(json.dumps(payload)) > REQUEST_LIMIT_BYTES and candidates:
@@ -641,7 +615,6 @@ def _build_draft_payload_with_trim(
                 earlier=earlier,
                 line_index=line_index,
                 answered=answered,
-                allow_detour=allow_detour,
                 excluded_ids=trial_excluded,
             )
             if len(json.dumps(trial_payload)) <= REQUEST_LIMIT_BYTES:
@@ -660,7 +633,6 @@ def _build_draft_payload_with_trim(
             earlier=earlier,
             line_index=line_index,
             answered=answered,
-            allow_detour=allow_detour,
             excluded_ids=excluded_ids,
         )
     size = len(json.dumps(payload))
@@ -677,7 +649,6 @@ def build_draft_payload(
     earlier: Sequence[PieceRecord] = (),
     line_index: int = 1,
     answered: str | None = None,
-    allow_detour: bool = False,
 ) -> dict:
     """Build a deterministic, JSON-serialisable request without changing state."""
     payload, _trimmed = _build_draft_payload_with_trim(
@@ -687,6 +658,5 @@ def build_draft_payload(
         earlier=earlier,
         line_index=line_index,
         answered=answered,
-        allow_detour=allow_detour,
     )
     return payload

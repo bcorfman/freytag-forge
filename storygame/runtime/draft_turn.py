@@ -8,7 +8,6 @@ from copy import deepcopy
 
 from storygame.runtime import draft_line
 from storygame.runtime.draft_cue_wiring import build_draft_cue
-from storygame.runtime.draft_detour import active_detour
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_history import append_records, records_from_log
 from storygame.runtime.draft_judge import finish_review, judge_draft, listed_names_in
@@ -168,7 +167,6 @@ def _prepare_piece(
         earlier=earlier,
         line_index=line_index,
         answered=answered,
-        allow_detour=include_cue,
     )
     request = DraftRequest(
         kind="draft",
@@ -198,10 +196,6 @@ def _prepare_piece(
     base["request_trimmed"] = trimmed
     base["listed_names"] = list(listed_names_in(payload))
     base["offered"] = dict(handles)
-    if request.detour_offered:
-        base["detour"] = {"id": None, "event": "offered", "code": None}
-    if active_detour(setup_state):
-        base["branch_id"] = "d1"
     base["cues"] = [cue] if cue is not None else []
     _remembered, remembered_id = remembered_detail(setup_state, earlier)
     if remembered_id is not None:
@@ -284,7 +278,6 @@ def _review_call_limit_result(pending: PendingReview) -> DraftLineResult:
     reply = parse_draft_reply(
         raw,
         opportunity_handles=pending.context.prepared.request.handles,
-        detour_offered=pending.context.prepared.request.detour_offered,
     )
     context = pending.context
     record = finish_refusal(
@@ -666,7 +659,6 @@ def _repeated_denied_discovery(record, raw, request, cue):
         parsed = parse_draft_reply(
             raw,
             opportunity_handles=request.handles,
-            detour_offered=request.detour_offered,
         )
     except ReplyRefused:
         return None

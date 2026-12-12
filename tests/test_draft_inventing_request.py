@@ -248,7 +248,6 @@ def test_reply_format_says_clarify_is_always_present_and_names_the_exact_change_
         "has_opportunities": False,
         "has_people_room": False,
         "has_places_room": False,
-        "offer_detour": False,
         "protagonist": "Kristin",
     }
     with_state = _reply_format(has_state=True, **common)
