@@ -257,6 +257,7 @@ def test_affordances_and_scene_location_include_aliases():
             "the living room",
             "the front room",
             "the hallway",
+            "front hall",
         ],
     }
     assert all("aliases" in affordance for gate in scene["gates"] for affordance in gate["affordances"])
