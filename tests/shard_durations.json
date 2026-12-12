@@ -255,6 +255,7 @@
     "tests/test_enforce_stage1_harness.py": 0.02,
     "tests/test_enforce_stage2_harness.py": 0.03,
     "tests/test_engine_error_line.py": 1.97,
+    "tests/test_entry_points_misc.py": 3.15,
     "tests/test_entry_snapshot_errors.py": 13.48,
     "tests/test_entry_snapshots.py": 46.07,
     "tests/test_entry_variants.py": 1.37,
