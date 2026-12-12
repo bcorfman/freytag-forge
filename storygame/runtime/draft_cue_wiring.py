@@ -75,7 +75,7 @@ def build_draft_cue(state, earlier: tuple[PieceRecord, ...], projection):
         event.at_turn <= turn_in_scene for event in events
     )
     beat_next = any(event.at_turn == turn_in_scene + 1 for event in events)
-    nudge_now = (bool(state.staged_handoff_fact_ids) and nudge_delivery_for_turn(state, state.facts) is not None) or (
+    nudge_now = nudge_delivery_for_turn(state, state.facts) is not None or (
         state.staged_cue_fact_id is not None and state.staged_cue_stage == 2
     )
     offered = offered_opportunities(projection)
