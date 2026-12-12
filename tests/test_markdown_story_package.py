@@ -309,7 +309,9 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
     assert package.knowledge.schema_version == "2.0"
     assert package.scenes[0].metadata.item_placements == {
         "key_evidence": ItemPlacement(parent="friend_drawer", under=True),
-        "player_watch": ItemPlacement(parent="player", text=sw("on $player.first's wrist")),
+        "player_watch": ItemPlacement(
+            parent="player", text=sw("on $player.first's wrist, a birthday gift from $friend")
+        ),
         "friend_phone": ItemPlacement(parent="kitchen", text="on the kitchen floor"),
         "player_laptop": ItemPlacement(
             parent="truck_center_console", text=sw("on the center console of $player.first's truck")

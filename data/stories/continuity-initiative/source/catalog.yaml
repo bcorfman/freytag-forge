@@ -462,6 +462,7 @@ items:
     hidden: false
     scoped_aliases:
     - watch
+    description: 'A steel wristwatch, a birthday gift from $friend, engraved on the back: Right on time. Always.'
   service_entrance:
     name: service entrance
     fixed: true
