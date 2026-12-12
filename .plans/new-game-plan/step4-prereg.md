@@ -106,7 +106,7 @@ Frozen: gate S, M3, M4 and M8 (192 typed lines, 216 floor requests). Verify with
 | Item | SHA-256 |
 |---|---|
 | step4-run/cases.json (every command, scene, setup, expectation) | `6cdade3facc798cdf69b6032b506b242c90196e82c6a4db220eba186f07bf7c2` |
-| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `c4c4de08496a59e8e8e76fa2c951c5f8b5565095dd5b7b05ded31e15fd539338` (re-frozen for the 1C automatic van arrival) |
+| step4-run/dry/payloads.jsonl (the exact first request of all 192 lines: instruction text, reply format, scene and offered discoveries) | `ce38bea0ae7c5f696f82a3bf702dfcc26f900af5d742c484384db935d4530c9f` (re-frozen for the 1C automatic van arrival) |
 | storygame/runtime/step4_scoring.py (gate S scorer) | `b3484220afdcbc58e69ff29b8440d5109c01828a61e0531ffc6aa5fa3094d285` |
 | storygame/runtime/step4_runner.py (sender, ceilings, ledger) | `ddef865daa7ce8f364553f20731b26ab9d2715a84f2b627523c5c95c328ea1bd` |
 | storygame/runtime/step4_proofs.py (dry run and setups) | `2a75fbe408cc61ea6aa97f02c9fe7ef513fcc2ccd962b3dece184568d34939d6` |
