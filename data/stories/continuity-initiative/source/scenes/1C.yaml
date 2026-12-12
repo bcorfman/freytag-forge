@@ -75,7 +75,7 @@ outline:
   - water pallets as cover
   - service entrance
   - $theorist with his back to the ramp, watching the door
-  prose: "A transfer van backs up to the top of the dock ramp. Guards walk sedated captives out of it and down the ramp to the service level. The captives wear long-sleeved grey uniforms and grey blankets with the hoods up. They are groggy, but they are alive and walking. Each blanket has a number stenciled a hand high across the upper back, and the raised hood folds down over it, so from behind the water pallets $player can read none of them. At the top of the ramp one captive stumbles. Her hood slides off, and her blanket spreads flat across her shoulders under the floodlight: $designation_group-06. A guard hauls her up and the hood goes back over it. Right behind her walks a hooded woman with her head down. Her own number stays under her hood, and her face never shows.\n\nIf $player compares what she saw with the sequence $friend left under the park bench, its last line, underlined twice, reads $friend_designation. Nothing on the ramp tells her whether the numbers run in order, and nothing may: not $theorist, not narration. Whether the woman behind 06 is 07 is $player's own guess. $player cannot be sure.\n\nWhile the guards work the ramp, $theorist keeps his back to it and watches the door. He argues for the service entrance now, while every guard is on the ramp. He allows that something of $player's might reach a captive's hand unseen, and he says plainly that a seen crossing costs them the entrance. There is time for one choice before the last captive is down and the ramp door closes.\n\nIf $player goes to the hooded woman, she presses her watch into the woman's hand. The fingers close on it, and it slides up the long sleeve. A guard sees movement, and the entrance is lost. If she follows $theorist instead, he shows her the service approach, and the woman goes down the ramp unreached. Either choice gives them a reason to pull back and prepare their entry into the facility.\n\nIf the ramp door closes first, $theorist offers to lead $player through the service entrance at greater risk. His offer does not open the entrance, establish the route, or move $player. Following him earns the service approach. The sweep closes in. They then withdraw to prepare their entry.\n\nIf $player still does not act, $theorist urges her to take the service entrance. If she waits three turns after the door closes, the sweep reaches the loading docks and $theorist pulls her out. They leave with no route, and they must find another way in. The withdrawal grants no route or trust.\n\nThe closure alone grants no confirmed sighting, route, or decision to infiltrate. $friend's identity remains uncertain. $theorist says nothing about his past work or the wider conspiracy."
+  prose: "A transfer van backs up to the top of the dock ramp. Guards walk sedated captives out of it and down the ramp to the service level. The captives wear long-sleeved grey uniforms and grey blankets with the hoods up. They are groggy, but they are alive and walking. Each blanket has a number stenciled a hand high across the upper back, and the raised hood folds down over it, so from behind the water pallets $player can read none of them. At the top of the ramp one captive stumbles. Her hood slides off, and her blanket spreads flat across her shoulders under the floodlight: $designation_group-06. A guard hauls her up and the hood goes back over it. Right behind her walks a hooded woman with her head down. Her own number stays under her hood, and her face never shows.\n\nIf $player compares what she saw with the sequence $friend left under the park bench, its last line, underlined twice, reads $friend_designation. Nothing on the ramp tells her whether the numbers run in order, and nothing may: not $theorist, not narration. Whether the woman behind 06 is 07 is $player's own guess. $player cannot be sure.\n\nWhile the guards work the ramp, $theorist keeps his back to it and watches the door. He argues for the service entrance now, while every guard is on the ramp. He knows what the watch would mean to a captive who sees it: someone came for her. He times the crossing with $player and says plainly that a seen crossing costs them the entrance. There is time for one choice before the last captive is down and the ramp door closes.\n\nIf $player goes to the hooded woman, she presses her watch into the woman's hand. If she calls out, the guards hurry the line down, the ramp door shuts early, and only $theorist's riskier route is left. The fingers close on it, and it slides up the long sleeve. A guard sees movement, and the entrance is lost. If she follows $theorist instead, he shows her the service approach, and the woman goes down the ramp unreached. Either choice gives them a reason to pull back and prepare their entry into the facility.\n\nIf the ramp door closes first, $theorist offers to lead $player through the service entrance at greater risk. His offer does not open the entrance, establish the route, or move $player. Following him earns the service approach. The sweep closes in. They then withdraw to prepare their entry.\n\nIf $player still does not act, $theorist urges her to take the service entrance. If she waits three turns after the door closes, the sweep reaches the loading docks and $theorist pulls her out. They leave with no route, and they must find another way in. The withdrawal grants no route or trust.\n\nThe closure alone grants no confirmed sighting, route, or decision to infiltrate. $friend's identity remains uncertain. $theorist says nothing about his past work or the wider conspiracy."
 - id: 1C.3
   anchor: scene-1c3--relocated
   title: Relocated
@@ -156,6 +156,8 @@ facts:
     purpose: $player compared the blanket numbers on the ramp with the last line of $friend's sequence.
   ramp_closing_warned:
     purpose: The last captives are on the ramp and the ramp door is about to close.
+  crossing_signal_given:
+    purpose: $theorist told $player the moment to cross had come
 placements:
   player_truck:
     parent: freight_terminal
@@ -195,10 +197,22 @@ beats:
     facility_proof: true
     captives_confirmed_alive: true
   say:
-  - text: 'An engine growls beyond the loading docks, and $theorist pulls $player down behind the water pallets. A transfer van backs up to the top of the dock ramp. Guards walk captives out of it and down toward the service level: long grey sleeves, grey blankets, hoods up, groggy but alive. Each blanket has a number stenciled across the upper back, and every raised hood folds down over it. At the top of the ramp one captive stumbles; her hood slides off and her blanket spreads flat under the floodlight: $designation_group-06. Right behind her walks a hooded woman, head down, her own number under the fold. $player checks her watch without thinking. $theorist says, "Every guard is on the ramp, so the service entrance is ours if we go now and nobody sees us. If someone on that ramp matters more to you, they watch faces, not hands, and something of yours could reach the right hand. But if they see you cross, we lose the entrance."'
+  - text: 'An engine growls beyond the loading docks, and $theorist pulls $player down behind the water pallets. A transfer van backs up to the top of the dock ramp. Guards walk captives out of it and down toward the service level: long grey sleeves, grey blankets, hoods up, groggy but alive. Each blanket has a number stenciled across the upper back, and every raised hood folds down over it. At the top of the ramp one captive stumbles; her hood slides off and her blanket spreads flat under the floodlight: $designation_group-06. Right behind her walks a hooded woman, head down, her own number under the fold. $player checks her watch without thinking. $theorist says, "Every guard is on the ramp. We could take the service entrance now. But if someone you came for is in that line, she needs to know you are here. Your watch in her hand would tell her. Your call. If you go, crawl along the pallets to the last one. If they see you, we lose the entrance."'
     verbatim: true
   when:
     captives_confirmed_alive: false
+    transfer_window_missed: false
+- id: crossing_signal_1c
+  at_turn: 3
+  sets:
+    crossing_signal_given: true
+  say:
+  - text: The van's back doors bang shut, and the nearer guard turns to shout at the driver. $theorist leans close to $player, his hand tight on her sleeve. "I watched you in that park. You can move when you have to. Go now, while his back is turned. Put it in the hand you choose and come straight back. Say nothing. If he turns, I will give him something else to look at."
+    verbatim: true
+  when:
+    captives_confirmed_alive: true
+    possible_friend_reached: false
+    service_level_access_known: false
     transfer_window_missed: false
 - id: transfer_window_1c
   at_turn: 5
@@ -211,6 +225,7 @@ beats:
     captives_confirmed_alive: true
     possible_friend_reached: false
     service_level_access_known: false
+    transfer_window_missed: false
 - id: transfer_nudge_1c
   at_turn: 6
   sets:
@@ -243,7 +258,7 @@ beats:
   sets:
     ramp_closing_warned: true
   say:
-  - text: The van's driver starts the engine for the drive out. Only a few captives are left at the top of the ramp, and the nearer guard turns toward the pallets before he looks away.
+  - text: The van's driver starts the engine for the drive out, and the roar fills the dock. Only a few captives are left at the top of the ramp, and the nearer guard turns toward the pallets before he looks away. $theorist whispers, "The engine will cover you. Whoever you are thinking of is still up top. This is the last chance."
     verbatim: true
 reveals:
 - id: sl_1c_a
@@ -301,7 +316,7 @@ reveals:
   storylet_id: SL-1C-B
   title: The Van at the Ramp
   guidance:
-    pressure_role: Show living captives on the dock ramp, one stenciled number laid bare by a stumble, and $theorist's case for the service entrance.
+    pressure_role: "Show living captives on the dock ramp, one stenciled number laid bare by a stumble, and $theorist's case for the service entrance: he knows the watch would tell a captive someone came, and times the crossing."
     window:
       earliest_turn: 0
       target_turn: 2
@@ -320,7 +335,7 @@ reveals:
     available_when: "- The active underground facility has been credibly confirmed.\n- The van is unloading at the dock ramp.\n- $friend's status remains unconfirmed.\n- The ramp door is still open."
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Sedated captives on the dock ramp\n- The stumbling captive and the hooded woman behind her"
     dramatic_purpose: "- Convert abstract conspiracy evidence into immediate human stakes.\n- Intensify $player’s rescue impulse while preserving uncertainty about $friend."
-    possible_realizations: "- $player watches the van unload from behind the water pallets.\n- A captive stumbles and one blanket number shows.\n- She searches the ramp for $friend.\n- $theorist argues for the service entrance and allows that something of hers might reach a captive's hand unseen."
+    possible_realizations: "- $player watches the van unload from behind the water pallets.\n- A captive stumbles and one blanket number shows.\n- She searches the ramp for $friend.\n- $theorist knows the watch would tell a captive someone came, and times the crossing."
     effects: "- May set `captives_confirmed_alive`.\n- May make rescue more urgent.\n- May set `friend_possible_sighting` without confirming $friend's location."
     completion: '- $player accepts that living captives are being held here.'
     abort: '- Observation becomes impossible because of security movement or scene progression.'
@@ -349,7 +364,7 @@ reveals:
       when:
         facility_proof: true
         transfer_window_missed: false
-      text: 'A transfer van backs up to the top of the dock ramp. Guards walk captives out of it and down toward the service level: long grey sleeves, grey blankets, hoods up, groggy but alive. Each blanket has a number stenciled across the upper back, and every raised hood folds down over it. At the top of the ramp one captive stumbles; her hood slides off and her blanket spreads flat under the floodlight: $designation_group-06. Right behind her walks a hooded woman, head down, her own number under the fold. $player checks her watch without thinking. $theorist says, "Every guard is on the ramp, so the service entrance is ours if we go now and nobody sees us. If someone on that ramp matters more to you, they watch faces, not hands, and something of yours could reach the right hand. But if they see you cross, we lose the entrance."'
+      text: 'A transfer van backs up to the top of the dock ramp. Guards walk captives out of it and down toward the service level: long grey sleeves, grey blankets, hoods up, groggy but alive. Each blanket has a number stenciled across the upper back, and every raised hood folds down over it. At the top of the ramp one captive stumbles; her hood slides off and her blanket spreads flat under the floodlight: $designation_group-06. Right behind her walks a hooded woman, head down, her own number under the fold. $player checks her watch without thinking. $theorist says, "Every guard is on the ramp. We could take the service entrance now. But if someone you came for is in that line, she needs to know you are here. Your watch in her hand would tell her. Your call. If you go, crawl along the pallets to the last one. If they see you, we lose the entrance."'
       earn_when: watches the van, the ramp or the captives
     r2:
       realization_id: SL-1C-B-R2
@@ -375,7 +390,7 @@ reveals:
       when:
         facility_proof: true
         transfer_window_missed: false
-      text: "$player searches the ramp for $friend. The captives come down it in long grey sleeves and grey blankets, hoods up, groggy but alive, every face turned to the concrete. Their stenciled numbers sit under the folds of their hoods. Near the top one captive stumbles, and for a moment her blanket lies flat under the floodlight: $designation_group-06. The woman right behind her keeps her hood up and her head down. $player's hand goes to her watch. $theorist says, \"Every guard is on the ramp, so the service entrance is ours if we go now and nobody sees us. If someone on that ramp matters more to you, they watch faces, not hands, and something of yours could reach the right hand. But if they see you cross, we lose the entrance.\""
+      text: "$player searches the ramp for $friend. The captives come down it in long grey sleeves and grey blankets, hoods up, groggy but alive, every face turned to the concrete. Their stenciled numbers sit under the folds of their hoods. Near the top one captive stumbles, and for a moment her blanket lies flat under the floodlight: $designation_group-06. The woman right behind her keeps her hood up and her head down. $player's hand goes to her watch. $theorist says, \"Every guard is on the ramp. We could take the service entrance now. But if someone you came for is in that line, she needs to know you are here. Your watch in her hand would tell her. Your call. If you go, crawl along the pallets to the last one. If they see you, we lose the entrance.\""
       earn_when: searches the ramp or the captives for $friend
 - id: sl_1c_c
   storylet_id: SL-1C-C
@@ -439,8 +454,12 @@ reveals:
         facility_proof: true
         captives_confirmed_alive: true
         transfer_window_missed: false
-      text: $player waits for the nearer guard to turn, then crosses the open dock low and fast. She pulls off her watch and presses it into the hooded woman's hand. The fingers close around it, and it slides up the long grey sleeve. The hood never turns. A shout goes up behind $player as she drops back behind the pallets. $theorist says, "They saw something. The entrance is gone. We pull back and find another way in."
-      earn_when: crosses to the hooded woman, reaches or touches her, calls to her, or hands her something
+      text: $player waits for the nearer guard to look toward the van, then creeps along the back of the pallets to the last one and crosses the few open steps. She pulls off her birthday watch, engraved on the back, and presses it into the hooded woman's hand. The fingers close on it by reflex. The hood does not turn, and the woman walks on with her head down as the watch slides up the long grey sleeve. A shout goes up as $player drops back into cover. $theorist grips her shoulder. "It is with her now. When she gets a chance to look at it, I hope she knows. They saw movement, so the entrance is gone. We pull back and find another way in."
+      earn_when: crosses to the hooded woman, reaches or touches her, or puts something into her hand
+      text_when:
+      - when:
+        - ramp_closing_warned
+        text: Under the roar of the engine, $player crawls to the last pallet and crosses the open steps. She presses her birthday watch, engraved on the back, into the hooded woman's hand. The fingers close on it by reflex, and the woman walks on without turning. The nearer guard starts to turn. $theorist slams his palm against the service door, and the guard swings toward the noise. $player drops back behind the pallets. $theorist crouches beside her, breathing hard. "I gave them the door instead of you. The watch is with her. I hope she gets a chance to look at it. We pull back and find another way in."
     r2:
       realization_id: SL-1C-C-R2
       intent: Ask $theorist about the transfer route or have him open the service entrance with the $route_clue.noun.
@@ -778,6 +797,65 @@ reveals:
         character_ids: []
         player_visible: true
       text: $player unfolds $friend's sequence. Its last line, underlined twice, reads $friend_designation.
+- id: sl_1c_i
+  storylet_id: SL-1C-I
+  title: Heard
+  guidance:
+    pressure_role: Make a spoken mistake close the transfer window early and leave only $theorist's riskier route.
+    window:
+      earliest_turn: 0
+      target_turn: 3
+      latest_turn: 4
+    available_while:
+      captives_confirmed_alive: true
+      possible_friend_reached: false
+      service_level_access_known: false
+      transfer_window_missed: false
+    boundaries:
+    - secret_system_selection_system
+    - theorist_history
+    - secret_system_phase_two
+  from_outline:
+  - 1C.2
+  notes:
+    available_when: "- The captives are alive on the ramp.\n- The transfer window remains open.\n- $player calls or shouts out loud to the hooded woman."
+    participants: "- $player.first\n- $theorist.first\n- The hooded woman on the ramp"
+    dramatic_purpose: '- Make speaking aloud a clear, costly mistake while keeping the route forward.'
+    possible_realizations: '- $player calls or shouts out loud to the hooded woman.'
+    effects: "- Sets `transfer_window_missed`.\n- Moves the hooded woman and captives to the holding block."
+    completion: '- The spoken mistake closes the transfer window early.'
+    abort: '- The transfer window closes without a spoken mistake.'
+    protected_boundary: '- Never identify the hooded woman or imply that she recognizes $player.'
+  variants:
+    r1:
+      realization_id: SL-1C-I-R1
+      intent: Call or shout out loud to the hooded woman.
+      commits:
+        transfer_window_missed: true
+        crossing_signal_given: true
+      helps_exit: []
+      from_outline:
+      - 1C.2
+      entities:
+      - hooded_woman
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      voiceable: false
+      repeatable: false
+      when:
+        captives_confirmed_alive: true
+        possible_friend_reached: false
+        service_level_access_known: false
+        transfer_window_missed: false
+      claim_id: k_sl_1c_i_r1
+      says: $player calls or shouts out loud to the hooded woman.
+      audience: public
+      text: The engine and the vents blur the words. The hooded head jerks up at the sound, then a guard shoves the woman on down the ramp and walks toward the pallets, and $player lies flat. His boots stop on the other side of the stack. Then the van's horn calls him back. The guards hurry the last captives down, and the ramp door rolls shut behind the line. $theorist's hand is shaking on her arm. "They heard a voice. Nothing more, I hope. But they will search here now. The service entrance is our only way in, and we have to go before the sweep."
+      earn_when: calls or shouts out loud to the hooded woman
+      commits_subset:
+        crossing_signal_given: true
 bridge:
 - id: bridge_1c_infiltration_needed
   kind: bridge
@@ -849,5 +927,6 @@ order:
   - k_bridge_1c_infiltration
   - k_scene_1c_entry
   - k_sl_1c_h_r1
+  - k_sl_1c_i_r1
 wants:
   theorist: To see what is happening below before either of them tries to get inside.
