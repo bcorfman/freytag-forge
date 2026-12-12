@@ -4,7 +4,12 @@ import json
 from pathlib import Path
 
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_threads import apply_thread_effects
+from storygame.runtime.draft_threads import (
+    _new_thread,
+    apply_thread_effects,
+    pending_closing_cue,
+    with_closing_line,
+)
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.world_model import world_for
@@ -90,17 +95,22 @@ def test_a_promise_about_a_plain_thing_starts_one_thread(monkeypatch):
     assert [event.event for event in result.thread_events] == ["opened"]
 
 
-def test_the_closing_line_is_sent_after_two_pursuits(monkeypatch):
+def _closing_cued(result):
+    return any(cue.kind == "closing" for record in result.records for cue in record.cues)
+
+
+def _settle_sentence_sent(fake, index=-1):
+    return any("settle it now" in line for line in fake.log[index]["payload"]["instructions"])
+
+
+def test_closing_cue_is_not_sent_to_the_model(monkeypatch):
     state = state_for()
     earlier = _open_and_pursue(state, monkeypatch)
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first sets the paper boat down."))}])
 
     result = run_draft_line(state, "Wait.", fake, earlier=earlier, line_index=4)
 
-    assert fake.log[-1]["payload"]["instructions"][-1] == (
-        "If this action concerns the paper boat, settle it now: pay it off through the goal, "
-        "or show plainly it holds nothing more."
-    )
+    assert not _settle_sentence_sent(fake)
     assert result.records[-1].cues[-1].model_dump() == {
         "kind": "closing",
         "thread_id": "t1",
@@ -124,14 +134,13 @@ def test_an_expired_promise_is_cued(monkeypatch):
     before = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first waits."))}])
 
     before_result = run_draft_line(state, "Wait.", before, earlier=earlier, line_index=2)
-    assert not any("settle it now" in line for line in before.log[-1]["payload"]["instructions"])
-    assert not any(cue.kind == "closing" for record in before_result.records for cue in record.cues)
+    assert not _closing_cued(before_result)
 
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first waits again."))}])
 
     deadline_result = run_draft_line(state, "Wait.", fake, earlier=(*earlier, *before_result.records), line_index=3)
 
-    assert any("settle it now" in line for line in fake.log[-1]["payload"]["instructions"])
+    assert not _settle_sentence_sent(fake)
     assert deadline_result.records[-1].cues[-1].model_dump() == {
         "kind": "closing",
         "thread_id": promise.thread_id,
@@ -148,9 +157,9 @@ def test_out_of_view_sends_no_cue(monkeypatch):
     assert world.move(thing, "outside_house", by="player").ok
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first waits."))}])
 
-    run_draft_line(state, "Wait.", fake, earlier=earlier, line_index=4)
+    result = run_draft_line(state, "Wait.", fake, earlier=earlier, line_index=4)
 
-    assert not any("settle it now" in line for line in fake.log[-1]["payload"]["instructions"])
+    assert not _closing_cued(result)
 
 
 def test_the_least_recently_sent_goes_first(monkeypatch):
@@ -164,9 +173,9 @@ def test_the_least_recently_sent_goes_first(monkeypatch):
     )
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first waits."))}])
 
-    run_draft_line(state, "Wait.", fake, earlier=(*earlier, first), line_index=5)
+    result = run_draft_line(state, "Wait.", fake, earlier=(*earlier, first), line_index=5)
 
-    assert any("settle it now" in line for line in fake.log[-1]["payload"]["instructions"])
+    assert _closing_cued(result)
 
 
 def test_only_the_last_piece_carries_it(monkeypatch):
@@ -179,10 +188,11 @@ def test_only_the_last_piece_carries_it(monkeypatch):
         ]
     )
 
-    run_draft_line(state, "Examine the paper boat and examine the paper boat.", fake, earlier=earlier, line_index=4)
+    result = run_draft_line(
+        state, "Examine the paper boat and examine the paper boat.", fake, earlier=earlier, line_index=4
+    )
 
-    assert all("settle it now" not in line for line in fake.log[0]["payload"]["instructions"])
-    assert any("settle it now" in line for line in fake.log[1]["payload"]["instructions"])
+    assert [any(cue.kind == "closing" for cue in record.cues) for record in result.records] == [False, True]
 
 
 def test_off_route_drops_goal_cues(monkeypatch):
@@ -200,6 +210,106 @@ def test_off_route_drops_goal_cues(monkeypatch):
     state.facts.assert_fact(Fact(predicate="off_route", subject="story", value="true"))
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first waits."))}])
 
-    run_draft_line(state, "Wait.", fake, earlier=earlier, line_index=4)
+    result = run_draft_line(state, "Wait.", fake, earlier=earlier, line_index=4)
 
-    assert any("settle it now" in line for line in fake.log[-1]["payload"]["instructions"])
+    assert _closing_cued(result)
+
+
+def test_closing_is_held_when_the_turn_can_earn_a_reveal_about_the_thing(monkeypatch):
+    state = state_for()
+    earlier = _open_and_pursue(state, monkeypatch)
+    thing = earlier[-1].thread_events[-1].thing
+
+    assert pending_closing_cue(state, earlier)["entity_id"] == thing
+    assert pending_closing_cue(state, earlier, revealable={thing}) is None
+    assert pending_closing_cue(state, earlier, revealable={"some_other_thing"})["entity_id"] == thing
+
+
+def test_promise_thread_remembers_who_it_was_made_to(monkeypatch):
+    state = state_for()
+    earlier, _deadline = _open_promise(state, monkeypatch)
+    promise = next(event for record in earlier for event in record.thread_events if event.promiser)
+
+    assert state.facts.matching("thread_promisee", promise.thread_id)[0].value == "player"
+
+
+def _closed_empty(state, record, thread):
+    event = {"thread_id": thread["id"], "event": "closed_empty", "thing": thread["thing"]}
+    return record.model_validate(
+        {**record.model_dump(mode="python"), "thread_events": [event], "text": "The page is blank."}
+    )
+
+
+def _promise_to(state, promisee):
+    return _new_thread(
+        state, "promise", "manuscript_pages", "manuscript_pages", "friend", 9, "I will keep it.", promisee
+    )
+
+
+def test_empty_promise_thread_ends_with_the_promisees_line(monkeypatch):
+    state = state_for()
+    earlier = _open_and_pursue(state, monkeypatch)
+    thread = _promise_to(state, "theorist")
+    assert world_for(state.package, state.facts).move("theorist", "kitchen", by="player").ok
+
+    record = with_closing_line(state, _closed_empty(state, earlier[-1], thread))
+
+    assert record.text == "The page is blank.\n\n" + sw(
+        '$theorist looks at what $player is holding. "Looking at it again will not change it. '
+        'Keep it the way you said you would."'
+    )
+
+
+def test_empty_thread_ends_with_the_narrator_line(monkeypatch):
+    state = state_for()
+    earlier = _open_and_pursue(state, monkeypatch)
+    plain = _new_thread(state, "lead", "manuscript_pages", "goal", None, None)
+    absent = _promise_to(state, "theorist")
+
+    assert with_closing_line(state, _closed_empty(state, earlier[-1], plain)).text == (
+        "The page is blank.\n\nLooking again turns up nothing new."
+    )
+    assert with_closing_line(state, _closed_empty(state, earlier[-1], absent)).text == (
+        "The page is blank.\n\nLooking again turns up nothing new. The promise still stands."
+    )
+
+
+def test_paid_off_thread_appends_no_closing_line(monkeypatch):
+    state = state_for()
+    earlier = _open_and_pursue(state, monkeypatch)
+    thread = _promise_to(state, "theorist")
+    paid = _closed_empty(state, earlier[-1], thread)
+    paid = paid.model_validate(
+        {
+            **paid.model_dump(mode="python"),
+            "thread_events": [{"thread_id": thread["id"], "event": "paid_off", "thing": thread["thing"]}],
+        }
+    )
+
+    assert with_closing_line(state, paid).text == "The page is blank."
+
+
+def test_kept_promise_lines_are_authored_for_the_theorist_and_friend():
+    npcs = {npc.id: npc for npc in state_for().package.world.npcs}
+
+    assert npcs["theorist"].kept_promise_line == sw(
+        '$theorist looks at what $player is holding. "Looking at it again will not change it. '
+        'Keep it the way you said you would."'
+    )
+    assert npcs["friend"].kept_promise_line == sw(
+        "$friend puts a hand on $player's arm. \"There is nothing more to find in it. "
+        'You told me what you would do with it."'
+    )
+    assert npcs["player"].kept_promise_line is None
+
+
+def test_a_pursued_thread_is_closed_with_a_written_line_in_a_full_turn(monkeypatch):
+    state = state_for()
+    earlier = _open_and_pursue(state, monkeypatch)
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first sets the paper boat down."))}])
+
+    result = run_draft_line(state, "Examine the paper boat.", fake, earlier=earlier, line_index=4)
+
+    assert [event.event for event in result.records[-1].thread_events] == ["closing_cue_sent", "closed_empty"]
+    assert result.published.endswith("\n\nLooking again turns up nothing new.")
+    assert result.records[-1].text == result.published

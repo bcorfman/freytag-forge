@@ -10,7 +10,7 @@ from storygame.runtime.draft_pacing import stall_count
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_request import offered_opportunities
 from storygame.runtime.draft_route import is_off_route
-from storygame.runtime.draft_threads import closing_points_to, pending_closing_cue
+from storygame.runtime.draft_threads import pending_closing_cue
 from storygame.runtime.validation import predicate_matches
 from storygame.runtime.world_model import world_for
 
@@ -80,7 +80,12 @@ def build_draft_cue(state, earlier: tuple[PieceRecord, ...], projection):
     )
     offered = offered_opportunities(projection)
     off_route = is_off_route(state)
-    closing = pending_closing_cue(state, earlier, off_route=off_route)
+    revealable = {
+        entity_id
+        for reveal_id in offered.values()
+        for entity_id in state.package.knowledge_indexes.by_id[reveal_id].reach_entity_ids
+    }
+    closing = pending_closing_cue(state, earlier, off_route=off_route, revealable=revealable)
     cue = choose_cue(
         earlier,
         scene=scene,
@@ -104,5 +109,4 @@ def build_draft_cue(state, earlier: tuple[PieceRecord, ...], projection):
     if cue.get("entity_id") is not None:
         name = bearing_name(state, cue["entity_id"])
     wants = metadata.wants.get(cue["entity_id"]) if cue.get("entity_id") is not None else None
-    points_to = closing_points_to(state, cue["thread_id"]) if cue.get("kind") == "closing" else None
-    return cue, cue_lines(cue, name=name, pressure=projection.pressure, points_to=points_to, wants=wants)
+    return cue, cue_lines(cue, name=name, pressure=projection.pressure, wants=wants)
