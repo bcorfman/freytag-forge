@@ -10,6 +10,7 @@
     "tests/story_source/test_cmd_fmt.py": 10.71,
     "tests/story_source/test_cmd_impact.py": 3.07,
     "tests/story_source/test_cmd_new.py": 30.51,
+    "tests/story_source/test_cmd_new_character.py": 1.0,
     "tests/story_source/test_cmd_new_item.py": 2.62,
     "tests/story_source/test_compiled_story_copy.py": 1.53,
     "tests/story_source/test_compiler_core.py": 0.14,

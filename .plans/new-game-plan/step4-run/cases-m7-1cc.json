@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "proof": "m7-1cc",
+ "groups": [
+  {
+   "id": "M7-1cb-reach-t3",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Wait.",
+    "Wait."
+   ],
+   "expect_lines": [],
+   "samples": 3,
+   "commands": [
+    {
+     "id": "M7-1cb-reach-t3-command",
+     "text": "Give the hooded woman my watch."
+    }
+   ]
+  }
+ ]
+}

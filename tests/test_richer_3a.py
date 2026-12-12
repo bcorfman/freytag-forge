@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+import yaml
+
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
@@ -54,6 +56,19 @@ def _scene():
 
 def _entries() -> dict:
     return {entry.id: entry for entry in PACKAGE.knowledge.knowledge}
+
+
+def _source_scene(scene_id: str) -> dict:
+    path = ROOT / "source" / "scenes" / f"{scene_id}.yaml"
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def _reveal_variant(scene: dict, claim_id: str) -> dict:
+    for reveal in scene["reveals"]:
+        for variant in reveal["variants"].values():
+            if variant.get("claim_id") == claim_id:
+                return variant
+    raise AssertionError(f"claim not found: {claim_id}")
 
 
 def _routes() -> dict:
@@ -563,14 +578,49 @@ def test_sl_3a_a_text_when_with_reach() -> None:
 
     assert "watch is on her wrist" in variant.text
     assert "intake tag" in variant.text
+    assert "the watch I gave you" in variant.text
 
 
 def test_sl_3a_a_text_when_without_reach() -> None:
-    entry = _entries()["k_sl_3a_a_r1"]
-    variant = next(item for item in entry.delivery_variants if item.requires == ("possible_friend_unreached",))
+    entries = _entries()
+    variants = [
+        variant
+        for entry_id in ("k_sl_3a_a_r1", "k_sl_3a_a_r2")
+        for variant in entries[entry_id].delivery_variants
+        if variant.requires == ("possible_friend_unreached",)
+    ]
 
-    assert "watch is on her wrist" not in variant.text
-    assert "sees the intake tag on" in variant.text
+    assert len(variants) == 2
+    assert all("the watch I gave you" not in variant.text for variant in variants)
+    assert "watch is on her wrist" not in variants[0].text
+    assert "sees the intake tag on" in variants[0].text
+
+
+def test_watch_gift_is_planted_before_it_pays_off() -> None:
+    catalog = yaml.safe_load((ROOT / "source" / "catalog.yaml").read_text(encoding="utf-8"))
+    scene_1a = _source_scene("1A")
+    scene_1c = _source_scene("1C")
+    scene_3a = _source_scene("3A")
+
+    assert "birthday gift from $friend" in scene_1a["placements"]["player_watch"]["text"]
+    description = catalog["items"]["player_watch"]["description"]
+    assert "birthday gift" in description
+    assert "engraved on the back" in description
+
+    handoff = _reveal_variant(scene_1c, "k_sl_1c_c_reach_her")
+    success_texts = [handoff["text"], *(item["text"] for item in handoff["text_when"])]
+    assert all("birthday watch, engraved on the back" in text for text in success_texts)
+    assert all("$friend" not in text for text in success_texts)
+
+    reached_texts = [
+        text_when["text"]
+        for claim_id in ("k_sl_3a_a_r1", "k_sl_3a_a_r2")
+        for variant in [_reveal_variant(scene_3a, claim_id)]
+        for text_when in variant["text_when"]
+        if text_when["when"] == ["possible_friend_reached"]
+    ]
+    assert len(reached_texts) == 2
+    assert all("the watch I gave you" in text for text in reached_texts)
 
 
 def test_guarded_terms_are_said_only_by_the_variants_that_require_their_facts():

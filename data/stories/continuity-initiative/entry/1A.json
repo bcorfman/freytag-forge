@@ -20,7 +20,7 @@
   },
   "scene_id": "1A",
   "schema": 1,
-  "source_fingerprint": "9b7f5968dc11ea6087e48595f893b4a44c15cf302e73c9c01c4cb16557b1f170",
+  "source_fingerprint": "6c0cd8816705a55f5b6dc1b434c980be1300797b89d1967173f4ca70953565ea",
   "story_facts": [
     {
       "object": null,
@@ -73,6 +73,12 @@
         "predicate": "wk_axis",
         "subject": "friend_drawer",
         "value": "closed"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "hooded_woman",
+        "value": "free"
       },
       {
         "object": "captive",
@@ -522,7 +528,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "player_watch",
-        "value": "on Kristin's wrist"
+        "value": "on Kristin's wrist, a birthday gift from Michelle"
       },
       {
         "object": null,

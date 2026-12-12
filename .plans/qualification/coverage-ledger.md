@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 19, 1B: 11, 1C: 10, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9, 3C: 12.
+Realization counts: 1A: 19, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9, 3C: 12.
 
 ## 1A
 
@@ -98,6 +98,7 @@ Realization counts: 1A: 19, 1B: 11, 1C: 10, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 - `k_sl_1c_f_r1`: **reachable_by_nightly_journey**
 - `k_sl_1c_g_r1`: **reachable_by_nightly_journey**
 - `k_sl_1c_h_r1`: **reachable_by_nightly_journey**
+- `k_sl_1c_i_r1`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -105,6 +106,9 @@ Realization counts: 1A: 19, 1B: 11, 1C: 10, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 
 ### PRESSURE RESPONSES
 
+- `van_arrives_1c`: not exercised
+- `crossing_signal_1c`: not exercised
+- `heard_closes_window_1c`: not exercised
 - `transfer_window_1c`: not exercised
 - `transfer_nudge_1c`: not exercised
 - `transfer_withdrawal_1c`: not exercised
@@ -112,7 +116,7 @@ Realization counts: 1A: 19, 1B: 11, 1C: 10, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 
 ### ENTRY-STATE CLASSES
 
-- facts: captives_confirmed_alive, designation_compared, emergency_water_label_read, facility_infiltration_needed, facility_proof, transfer_window_missed; journeys: 0
+- facts: captives_confirmed_alive, designation_compared, emergency_water_label_read, facility_infiltration_needed, facility_proof, possible_friend_reached, service_level_access_known, transfer_window_missed; journeys: 0
 
 ### ACTION CLASSES
 

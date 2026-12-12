@@ -251,7 +251,7 @@ placements:
     parent: player_truck
   player_watch:
     parent: player
-    text: on $player's wrist
+    text: on $player's wrist, a birthday gift from $friend
 beats:
 - id: player_steadies_1a
   at_turn: 3
