@@ -374,6 +374,7 @@
     "tests/test_package_audit.py": 3.72,
     "tests/test_package_validation_refusals.py": 4.6,
     "tests/test_package_view_scope.py": 4.39,
+    "tests/test_mutation_gate.py": 11.37,
     "tests/test_penalty_rubric.py": 0.51,
     "tests/test_persona_escalation.py": 0.01,
     "tests/test_phase1_slice_playthroughs.py": 0.01,
