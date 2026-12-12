@@ -62,7 +62,7 @@ def test_inherited_skip_is_not_transitive() -> None:
 EXPECTED_PRESENCE = {
     "1A": {"player": True, "friend": False, "officer": False, "neighbor": False},
     "1B": {"player": True, "theorist": True, "friend": False},
-    "1C": {"player": True, "theorist": True, "friend": False},
+    "1C": {"player": True, "theorist": True, "friend": False, "hooded_woman": False},
     "2A": {"player": True, "theorist": True, "shift_supervisor": True},
     "2B": {"player": True, "theorist": True, "friend": False, "shift_supervisor": False},
     "2C": {"player": True, "theorist": True, "friend": True, "executive": False},
