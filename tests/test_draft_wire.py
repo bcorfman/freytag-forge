@@ -48,7 +48,7 @@ def payload():
         "just_shown": "The kite trembles.",
         "earlier_in_line": [{"command": "Find the kite.", "about": ["kite"], "prose": "Priya finds it."}],
         "open_threads": [{"handle": "t1", "kind": "lead", "thing": "kite", "points_to": ["shed"]}],
-        "opportunities": [{"handle": "o1", "earn_when": "Look closely.", "needs": ["kite"]}],
+        "opportunities": [{"handle": "o1", "earn_when": "Look closely."}],
         "remembered": {"thing": "kite", "description": "Its tail is torn."},
         "repair": {"previous_reply": "{}", "problems": [{"field": "prose", "problem": "Be present tense."}]},
     }
@@ -128,6 +128,21 @@ def test_row_with_placed_renders_placed_sentence_after_place():
     value = {"name": "kite", "place": "the park", "placed": "on the kitchen floor"}
 
     assert _row(value) == "- kite. Place: the park. It is on the kitchen floor."
+
+
+def test_an_opportunity_row_has_no_needs():
+    _system, user = render_draft(payload())
+
+    assert "- o1: Look closely.." in user
+    assert "Needs:" not in user
+
+
+def test_render_draft_rejects_removed_opportunity_needs_key():
+    value = payload()
+    value["opportunities"][0]["needs"] = ["kite"]
+
+    with pytest.raises(ValueError, match="needs"):
+        render_draft(value)
 
 
 def test_row_without_placed_renders_unchanged():

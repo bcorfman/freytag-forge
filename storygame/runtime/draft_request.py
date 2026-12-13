@@ -428,6 +428,7 @@ def _build_draft_payload(
     state: RuntimeState,
     *,
     command: str,
+    narrow_on: str | None = None,
     projection: TurnKnowledgeContext,
     earlier: Sequence[PieceRecord] = (),
     line_index: int = 1,
@@ -439,7 +440,9 @@ def _build_draft_payload(
     protagonist_id = state.package.world.protagonist_id
     places, place_ids = _places(state)
     shown, reach, scene_ids, extra_names, replaced_names = _request_scope(state, world, places, place_ids)
-    named = world.named_in(command, shown, extra_names=extra_names, replaced_names=replaced_names)
+    named = world.named_in(
+        narrow_on if narrow_on is not None else command, shown, extra_names=extra_names, replaced_names=replaced_names
+    )
     narrowed = not all(world.is_a(entity_id, "character") or world.is_a(entity_id, "group") for entity_id in named)
     scope = world.with_contents(named, scene_ids) if narrowed else scene_ids
     pool = scene_ids & scope
@@ -514,17 +517,11 @@ def _build_draft_payload(
     if is_off_route(state):
         payload["outline"]["goal"] = "None now. The planned story can no longer finish."
     if handles:
-        known = known_ids(state)
         candidates_by_id = {candidate.id: candidate for candidate in projection.reveal_universe}
         payload["opportunities"] = [
             {
                 "handle": handle,
                 "earn_when": candidates_by_id[reveal_id].earn_when,
-                "needs": [
-                    _name(state, world, entity_id)
-                    for entity_id in state.package.knowledge_indexes.by_id[reveal_id].reach_entity_ids
-                    if entity_id in known
-                ],
             }
             for handle, reveal_id in handles.items()
         ]
@@ -547,11 +544,15 @@ def _build_draft_payload(
     return payload
 
 
-def _trim_candidates(state: RuntimeState, command: str, projection: TurnKnowledgeContext) -> list[str]:
+def _trim_candidates(
+    state: RuntimeState, command: str, projection: TurnKnowledgeContext, *, narrow_on: str | None = None
+) -> list[str]:
     world = world_for(state.package, state.facts)
     places, place_ids = _places(state)
     shown, _reach, _scene_ids, extra_names, replaced_names = _request_scope(state, world, places, place_ids)
-    named = world.named_in(command, shown, extra_names=extra_names, replaced_names=replaced_names)
+    named = world.named_in(
+        narrow_on if narrow_on is not None else command, shown, extra_names=extra_names, replaced_names=replaced_names
+    )
     protagonist_id = state.package.world.protagonist_id
     invented = {
         fact.subject
@@ -587,6 +588,7 @@ def _build_draft_payload_with_trim(
     state: RuntimeState,
     *,
     command: str,
+    narrow_on: str | None = None,
     projection: TurnKnowledgeContext,
     earlier: Sequence[PieceRecord] = (),
     line_index: int = 1,
@@ -596,12 +598,13 @@ def _build_draft_payload_with_trim(
     payload = _build_draft_payload(
         state,
         command=command,
+        narrow_on=narrow_on,
         projection=projection,
         earlier=earlier,
         line_index=line_index,
         answered=answered,
     )
-    candidates = _trim_candidates(state, command, projection)
+    candidates = _trim_candidates(state, command, projection, narrow_on=narrow_on)
     if len(json.dumps(payload)) > REQUEST_LIMIT_BYTES and candidates:
         low, high = 1, len(candidates)
         fitting_count = None
@@ -611,6 +614,7 @@ def _build_draft_payload_with_trim(
             trial_payload = _build_draft_payload(
                 state,
                 command=command,
+                narrow_on=narrow_on,
                 projection=projection,
                 earlier=earlier,
                 line_index=line_index,
@@ -629,6 +633,7 @@ def _build_draft_payload_with_trim(
         payload = _build_draft_payload(
             state,
             command=command,
+            narrow_on=narrow_on,
             projection=projection,
             earlier=earlier,
             line_index=line_index,

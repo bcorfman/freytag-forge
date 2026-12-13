@@ -163,6 +163,7 @@ def _prepare_piece(
     payload, trimmed = _build_draft_payload_with_trim(
         setup_state,
         command=piece,
+        narrow_on=line,
         projection=setup_engine.last_projection,
         earlier=earlier,
         line_index=line_index,

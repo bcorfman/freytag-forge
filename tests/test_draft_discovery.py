@@ -54,7 +54,39 @@ def test_offer_uses_opaque_handles_in_offer_order():
     payload = build_draft_payload(state, command="Inspect the drawer.", projection=projection)
 
     assert [row["handle"] for row in payload["opportunities"]] == ["o1", "o2"]
-    assert all(set(row) == {"handle", "earn_when", "needs"} for row in payload["opportunities"])
+    assert all(set(row) == {"handle", "earn_when"} for row in payload["opportunities"])
+
+
+def test_an_opportunity_row_has_no_needs():
+    state = _state_with_offer()
+    projection = _projection(state)
+    payload = build_draft_payload(state, command="Inspect the drawer.", projection=projection)
+
+    assert all(set(row) == {"handle", "earn_when"} for row in payload["opportunities"])
+
+
+def test_a_reply_asking_for_a_reveal_whose_thing_it_moved_away_is_still_refused():
+    state = _state_with_offer()
+    fake = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": _reply(
+                    discovery="o1",
+                    changes=[{"op": "place", "thing": "Kristin", "to": "outside the house", "by": "Kristin"}],
+                ),
+            }
+        ]
+    )
+
+    result = run_draft_line(state, "Inspect the drawer.", fake, repair_used=True)
+
+    assert result.records[0].refusals[0].model_dump(mode="json") == {
+        "step": 8,
+        "code": "discovery_not_eligible",
+        "fields": ["discovery"],
+    }
 
 
 def test_offer_leaves_out_secret_text_and_ids():

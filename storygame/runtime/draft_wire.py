@@ -281,10 +281,8 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
                     line += f" Points to: {_value(row['points_to'])}."
                 user.append(line)
             else:
-                _check(row, {"handle", "earn_when", "needs"}, key)
+                _check(row, {"handle", "earn_when"}, key)
                 line = f"- {_value(row['handle'])}: {_value(row['earn_when'])}."
-                if row.get("needs"):
-                    line += f" Needs: {_value(row['needs'])}."
                 user.append(line)
     if "repair" in payload:
         repair = payload["repair"]

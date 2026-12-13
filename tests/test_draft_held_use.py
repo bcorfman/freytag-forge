@@ -3,8 +3,11 @@ from __future__ import annotations
 from pathlib import Path
 
 from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_request import build_draft_payload
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.entry_snapshots import check_entry_snapshots, load_entry_snapshot, state_from_snapshot
+from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
@@ -52,6 +55,45 @@ def test_held_use_picks_up_named_phone_before_request_and_commit() -> None:
     assert "placed" not in phone
     assert world_for(state.package, state.facts).holder("friend_phone") == "player"
     assert result.records[-1].outcome == "committed"
+
+
+def test_a_held_use_request_is_narrowed_on_the_players_words() -> None:
+    state = _state()
+    model = _model(_reply(prose="Kristin opens Michelle's phone.", about=["Michelle's phone"]))
+
+    run_draft_line(state, "Open Michelle's phone.", model)
+
+    payload = model.requests[0].payload
+    assert payload["command"].startswith("Kristin picked up Michelle's phone. ")
+    assert "state" not in payload["reply_format"]["changes"]
+    kristin = next(row for row in payload["scene"]["people"] if row["name"] == "Kristin")
+    assert all("can_be" not in condition for condition in kristin.get("conditions", []))
+
+
+def test_a_held_use_request_things_match_the_bare_line_request() -> None:
+    held_state = _state()
+    held_model = _model(_reply(prose="Kristin opens Michelle's phone.", about=["Michelle's phone"]))
+
+    run_draft_line(held_state, "Open Michelle's phone.", held_model)
+    bare_world = world_for(held_state.package, held_state.facts)
+    assert bare_world.move("friend_phone", "player").ok
+    projection = KnowledgeProjector().project(held_state, PLAYER_AUDIENCE, "")
+    bare_payload = build_draft_payload(held_state, command="Open Michelle's phone.", projection=projection)
+
+    held_payload = held_model.requests[0].payload
+    assert held_payload["scene"]["things"] == bare_payload["scene"]["things"]
+    assert held_payload["scene"]["people"] == bare_payload["scene"]["people"]
+
+
+def test_a_held_use_line_that_names_a_person_still_shows_that_persons_values() -> None:
+    state = _state()
+    assert world_for(state.package, state.facts).move("neighbor", "kitchen").ok
+    model = _model(_reply(prose="Kristin shows the phone to Walt.", about=["Michelle's phone", "Walt"]))
+
+    run_draft_line(state, "Show Michelle's phone to Walt.", model)
+
+    walt = next(row for row in model.requests[0].payload["scene"]["people"] if row["name"] == "Walt")
+    assert any("can_be" in condition for condition in walt.get("conditions", []))
 
 
 def test_held_use_does_not_add_step_for_phone_already_held() -> None:
