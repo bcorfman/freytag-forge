@@ -22,7 +22,10 @@ def _package(closes_when: str | None = "scene_1b_entry_known", closed_text: str 
     package = load_story_package(PACKAGE_ROOT)
     location = next(location for location in package.world.locations if location.id == "outside_house")
     location = location.model_copy(update={"closes_when": closes_when, "closed_text": closed_text})
-    locations = tuple(location if item.id == location.id else item for item in package.world.locations)
+    locations = tuple(
+        location if item.id == location.id else item.model_copy(update={"closes_when": None, "closed_text": None})
+        for item in package.world.locations
+    )
     return package.model_copy(update={"world": package.world.model_copy(update={"locations": locations})})
 
 

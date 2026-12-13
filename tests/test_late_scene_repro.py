@@ -328,6 +328,22 @@ def test_late_scene_place_and_scoped_alias_declarations_are_characterized() -> N
                 "speaker": "park_loudspeaker",
                 "barrier": "checkpoint_barrier",
             }
+        if scene_id == "3B":
+            expected = {
+                **expected,
+                **{
+                    alias: "cooling_service_archive_panel"
+                    for alias in (
+                        "access panel",
+                        "hidden panel",
+                        "concealed panel",
+                        "panel",
+                        "grille",
+                        "ventilation grille",
+                        "seam",
+                    )
+                },
+            }
         assert _scoped_aliases(scene) == expected
 
 
