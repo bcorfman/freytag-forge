@@ -184,6 +184,21 @@ def _snapshot_path(story_root: Path, scene_id: str) -> Path:
     return Path(story_root) / "entry" / f"{scene_id}.json"
 
 
+def _fingerprint_path(story_root: Path) -> Path:
+    return Path(story_root) / "entry" / "fingerprint.json"
+
+
+def _load_entry_fingerprint(story_root: Path) -> str:
+    path = _fingerprint_path(story_root)
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise EntrySnapshotError(f"cannot load entry fingerprint {path}: {error}") from error
+    if not isinstance(value, dict) or not isinstance(value.get("source_fingerprint"), str):
+        raise EntrySnapshotError(f"entry fingerprint {path} must be an object with a source_fingerprint")
+    return value["source_fingerprint"]
+
+
 def write_entry_snapshots(story_root: Path) -> list[Path]:
     """Regenerate all default-package entry files and return their paths."""
 
@@ -192,10 +207,20 @@ def write_entry_snapshots(story_root: Path) -> list[Path]:
     fingerprint = _source_fingerprint(story_root)
     entry_dir = story_root / "entry"
     entry_dir.mkdir(exist_ok=True)
+    _fingerprint_path(story_root).write_text(
+        json.dumps(
+            {"schema": 1, "story_id": package.story_id, "source_fingerprint": fingerprint},
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     paths: list[Path] = []
     for state, path in _canonical_entries(package):
         snapshot = _snapshot_for_state(package, story_root, state, path)
         assert snapshot["source_fingerprint"] == fingerprint
+        del snapshot["source_fingerprint"]
         destination = _snapshot_path(story_root, state.current_scene_id)
         destination.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         paths.append(destination)
@@ -205,13 +230,20 @@ def write_entry_snapshots(story_root: Path) -> list[Path]:
 def load_entry_snapshot(story_root: Path, scene_id: str) -> dict[str, object]:
     """Load one JSON snapshot without silently accepting malformed data."""
 
-    path = _snapshot_path(Path(story_root), scene_id)
+    story_root = Path(story_root)
+    fingerprint = _load_entry_fingerprint(story_root)
+    path = _snapshot_path(story_root, scene_id)
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         raise EntrySnapshotError(f"cannot load entry snapshot {path}: {error}") from error
     if not isinstance(value, dict):
         raise EntrySnapshotError(f"entry snapshot {path} must be a JSON object")
+    if "source_fingerprint" in value:
+        raise EntrySnapshotError(
+            f"entry snapshot {path} must not carry source_fingerprint; it lives in entry/fingerprint.json"
+        )
+    value["source_fingerprint"] = fingerprint
     return value
 
 
@@ -414,8 +446,16 @@ def check_entry_snapshots(story_root: Path) -> list[str]:
         for state, path in _canonical_entries(package)
     }
     fingerprint = _source_fingerprint(story_root)
+    try:
+        entry_fingerprint = _load_entry_fingerprint(story_root)
+    except EntrySnapshotError as error:
+        problems = [str(error)]
+        entry_fingerprint = None
+    else:
+        problems = []
+        if entry_fingerprint != fingerprint:
+            problems.append("stale entry fingerprint file")
     loaded: dict[str, dict[str, object]] = {}
-    problems: list[str] = []
     for scene in package.scenes:
         scene_id = scene.metadata.scene_id
         path = _snapshot_path(story_root, scene_id)
@@ -428,8 +468,6 @@ def check_entry_snapshots(story_root: Path) -> list[str]:
             problems.append(str(error))
             continue
         loaded[scene_id] = snapshot
-        if snapshot.get("source_fingerprint") != fingerprint:
-            problems.append(f"stale fingerprint for scene {scene_id}")
         expected = expected_by_scene[scene_id]
         if snapshot != expected:
             problems.extend(_drift_lines(scene_id, snapshot, expected))
@@ -437,7 +475,7 @@ def check_entry_snapshots(story_root: Path) -> list[str]:
             problems.append(f"snapshot story_id mismatch for scene {scene_id}")
         if snapshot.get("scene_id") != scene_id:
             problems.append(f"snapshot scene_id mismatch for scene {scene_id}")
-        if snapshot.get("source_fingerprint") == fingerprint:
+        if entry_fingerprint == fingerprint:
             try:
                 state_from_snapshot(package, snapshot, story_root)
             except EntrySnapshotError as error:

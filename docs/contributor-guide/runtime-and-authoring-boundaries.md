@@ -20,7 +20,7 @@ Part of [the contributor guide](../contributor-guide.md).
 - Item nouns and catalog `names` definitions are likewise the only literal sources for their variables; use the story CLI to add or convert their references.
 - After a source change, regenerate the scene-entry snapshots with
   `python -m storygame.runtime.entry_snapshots write`; they record a
-  fingerprint of the source.
+  fingerprint in the shared `entry/fingerprint.json` file.
 - Do not add story- or genre-specific runtime branches, fixed action tables,
   hand-edit generated artifacts, accept unvalidated provider output, leak
   protected knowledge, or change facts after rendering.

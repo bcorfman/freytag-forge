@@ -168,10 +168,10 @@ def test_seeded_entry_validates_scene_and_state(monkeypatch, tmp_path) -> None:
 def test_edited_entry_snapshot_returns_422_without_saving_session(monkeypatch, tmp_path) -> None:
     story_root = tmp_path / "continuity-initiative"
     shutil.copytree(STORY_ROOT, story_root)
-    snapshot_path = story_root / "entry" / f"{SECOND_SCENE_ID}.json"
-    snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
-    snapshot["source_fingerprint"] = "edited-entry"
-    snapshot_path.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    fingerprint_path = story_root / "entry" / "fingerprint.json"
+    fingerprint = json.loads(fingerprint_path.read_text(encoding="utf-8"))
+    fingerprint["source_fingerprint"] = "edited-entry"
+    fingerprint_path.write_text(json.dumps(fingerprint, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     store_path = tmp_path / "edited.sqlite"
     app = _app(monkeypatch, store_path, package_roots=(story_root,))
 

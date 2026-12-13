@@ -31,8 +31,7 @@ def _copy_story(tmp_path: Path) -> Path:
 
 def _snapshot(root: Path, scene_id: str = "1A") -> tuple[object, dict[str, object]]:
     package = load_story_package(root)
-    path = root / "entry" / f"{scene_id}.json"
-    value = json.loads(path.read_text(encoding="utf-8"))
+    value = load_entry_snapshot(root, scene_id)
     return package, value
 
 
@@ -47,7 +46,7 @@ def _patch_expected_entries(monkeypatch: pytest.MonkeyPatch, root: Path) -> None
     package = load_story_package(root)
     entries = []
     for scene in package.scenes:
-        snapshot = json.loads((root / "entry" / f"{scene.metadata.scene_id}.json").read_text(encoding="utf-8"))
+        snapshot = load_entry_snapshot(root, scene.metadata.scene_id)
         path = snapshot["path"]
         entries.append(
             (
@@ -90,7 +89,6 @@ def test_state_from_snapshot_rejects_bad_header_and_shapes(tmp_path: Path) -> No
         ("schema", 2, "unknown entry snapshot schema"),
         ("story_id", "other_story", "story_id does not match"),
         ("scene_id", 42, "scene_id is missing"),
-        ("source_fingerprint", "tampered", "source_fingerprint does not match"),
         ("story_facts", {}, "story_facts must be a list"),
         ("runtime", [], "snapshot runtime must be an object"),
         ("world", [], "snapshot world must be an object"),
@@ -99,6 +97,53 @@ def test_state_from_snapshot_rejects_bad_header_and_shapes(tmp_path: Path) -> No
         snapshot[field] = value
         with pytest.raises(EntrySnapshotError, match=message):
             state_from_snapshot(package, snapshot, root)
+
+    fingerprint_path = root / "entry" / "fingerprint.json"
+    fingerprint = json.loads(fingerprint_path.read_text(encoding="utf-8"))
+    fingerprint["source_fingerprint"] = "tampered"
+    fingerprint_path.write_text(json.dumps(fingerprint, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    with pytest.raises(EntrySnapshotError, match="source_fingerprint does not match"):
+        state_from_snapshot(package, load_entry_snapshot(root, "1A"), root)
+
+
+def test_a_missing_or_malformed_fingerprint_file_is_a_plain_error(tmp_path: Path) -> None:
+    root = _copy_story(tmp_path)
+    path = root / "entry" / "fingerprint.json"
+    path.unlink()
+    with pytest.raises(EntrySnapshotError, match=f"cannot load entry fingerprint {path}"):
+        load_entry_snapshot(root, "1A")
+
+    path.write_text("[]", encoding="utf-8")
+    with pytest.raises(
+        EntrySnapshotError, match=f"entry fingerprint {path} must be an object with a source_fingerprint"
+    ):
+        load_entry_snapshot(root, "1A")
+
+
+def test_a_snapshot_that_still_carries_its_own_fingerprint_is_rejected(tmp_path: Path) -> None:
+    root = _copy_story(tmp_path)
+    path = root / "entry" / "1A.json"
+    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    snapshot["source_fingerprint"] = "old"
+    path.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    with pytest.raises(
+        EntrySnapshotError,
+        match=f"entry snapshot {path} must not carry source_fingerprint; it lives in entry/fingerprint.json",
+    ):
+        load_entry_snapshot(root, "1A")
+
+
+def test_a_stale_fingerprint_is_reported_once(tmp_path: Path) -> None:
+    root = _copy_story(tmp_path)
+    path = root / "entry" / "fingerprint.json"
+    fingerprint = json.loads(path.read_text(encoding="utf-8"))
+    fingerprint["source_fingerprint"] = "stale"
+    path.write_text(json.dumps(fingerprint, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    problems = check_entry_snapshots(root)
+
+    assert problems.count("stale entry fingerprint file") == 1
 
 
 def test_state_from_snapshot_rejects_non_mapping_snapshot() -> None:
@@ -156,14 +201,13 @@ def test_check_reports_missing_invalid_fingerprint_and_scene_story_mismatches(
     (root / "entry" / "1A.json").unlink()
     (root / "entry" / "1B.json").write_text("{", encoding="utf-8")
     snapshot = json.loads((root / "entry" / "1C.json").read_text(encoding="utf-8"))
-    snapshot["source_fingerprint"] = "stale"
     snapshot["story_id"] = "wrong"
     snapshot["scene_id"] = "wrong-scene"
     _write_snapshot(root, "1C", snapshot)
     problems = check_entry_snapshots(root)
     assert any(problem.startswith("missing entry snapshot:") and problem.endswith("1A.json") for problem in problems)
     assert any("cannot load entry snapshot" in problem for problem in problems)
-    assert "stale fingerprint for scene 1C" in problems
+    assert "stale entry fingerprint file" not in problems
     assert "snapshot story_id mismatch for scene 1C" in problems
     assert "snapshot scene_id mismatch for scene 1C" in problems
 
