@@ -5,8 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from storygame.runtime.draft_additions import _name_words_in_command
+from storygame.runtime import draft_additions as draft_additions_module
+from storygame.runtime.draft_additions import _name_words_in_command, apply_additions
 from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_names import NameBinding
+from storygame.runtime.draft_reply import parse_draft_reply
 from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.draft_types import DraftTransportError
@@ -88,6 +91,214 @@ def test_maker_is_not_a_player_named_make():
 
 def test_notes_is_still_player_named():
     assert _name_words_in_command("notes", ("read", "the", "notes"))
+
+
+M3_03_SAMPLE_1 = (
+    '{"prose":"Kristin hangs her coat on the back door, the splintered frame a stark reminder of the forced entry. '
+    "The door creaks slightly under the weight of her coat, but it holds. She takes a deep breath, trying to calm her "
+    'racing thoughts and focus on finding evidence of Michelle\'s disappearance.","attempt":{"about":["coat","back '
+    'door"],"relocates":["coat"]},"clarify":[],"additions":[{"ref":"new1","name":"Kristin\'s '
+    'coat","kind":"thing","parent":"back door","description":"a worn leather coat"}],"changes":[{"op":"place",'
+    '"thing":"Kristin\'s coat","to":"back door","by":"Kristin"}],"commitments":[],"discovery":null}'
+)
+M3_05_SAMPLE_2 = (
+    '{"prose":"Kristin heads out of the kitchen, into the front hall of Michelle\'s house, still calling for Shelly, '
+    "but there is no answer. The front hall is empty and quiet, a stark contrast to the chaotic kitchen she just "
+    'left.",'
+    '"attempt":{"about":["front hall"],"relocates":["Kristin"]},"clarify":[],"additions":[{"ref":"new1",'
+    '"name":"front hall","kind":"area","parent":"Michelle\'s house","description":"A quiet and empty hallway"}],'
+    '"changes":[{"op":"place","thing":"Kristin","to":"front hall","by":"Kristin"}],"commitments":[],'
+    '"discovery":null,"PLACES":["Michelle\'s kitchen","front hall","outside the house","Michelle\'s house"]}'
+)
+
+
+def test_a_possessive_name_for_a_player_named_thing_is_refused():
+    state = state_for()
+    result = run_draft_line(
+        state,
+        "Hang a coat on the back door.",
+        FakeModel([{"kind": "draft", "piece": 1, "raw": M3_03_SAMPLE_1}]),
+        repair_used=True,
+    )
+    assert result.records[0].refusals[0].code == "player_named_creation"
+
+
+def test_a_possessive_name_for_notes_the_player_named_is_refused():
+    state = state_for()
+    result = run_draft_line(
+        state,
+        "Read the notes pinned beside the wall calendar.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": reply(additions=[addition(name="Michelle's notes", parent="wall calendar")]),
+                }
+            ]
+        ),
+        repair_used=True,
+    )
+    assert result.records[0].refusals[0].code == "player_named_creation"
+
+
+def test_an_unrelated_possessive_name_is_still_allowed():
+    state = state_for()
+    result = run_draft_line(
+        state,
+        "Make a cup of coffee in the kitchen.",
+        FakeModel(
+            [{"kind": "draft", "piece": 1, "reply": reply(additions=[addition(name="Kristin's coffee filter")])}]
+        ),
+    )
+    assert result.records[0].stop is None
+    assert result.records[0].additions[0].id
+    assert world_for(state.package, state.facts).name(result.records[0].additions[0].id) == "Kristin's coffee filter"
+
+
+def test_a_possessive_in_the_middle_of_a_name_is_not_stripped():
+    assert not _name_words_in_command("coat of Kristin's", ("hang", "a", "coat", "on", "the", "back", "door"))
+    assert not _name_words_in_command("coat of Kristin's notes", ("notes",))
+    assert _name_words_in_command("my coat", ("hang", "a", "coat"))
+    assert _name_words_in_command("", ())
+
+
+def test_an_area_named_like_the_house_is_merged_into_the_house():
+    state = state_for()
+    result = run_draft_line(
+        state,
+        "Go to the front hall.",
+        FakeModel(
+            [
+                {"kind": "draft", "piece": 1, "raw": M3_05_SAMPLE_2},
+                {"kind": "review", "piece": 1, "reply": review_reply()},
+            ]
+        ),
+    )
+    assert result.records[0].stop is None
+    assert not result.records[0].refusals
+    assert result.records[0].changes[0].to == "friend_home"
+    assert result.records[0].additions[0].role == "scenery"
+    assert result.records[0].additions[0].downgraded is False
+    assert not any(
+        fact.predicate == "invention_scene" and fact.subject == "friend_home" for fact in state.facts.asserted
+    )
+
+
+def test_a_merged_addition_records_what_it_was_merged_into():
+    state = state_for()
+    item = parse_draft_reply(
+        json.dumps(reply(additions=[place_addition(name="front hall", parent=FRIEND_HOUSE)]))
+    ).additions[0]
+    result = apply_additions(state, (item,))
+    assert result.merged_into["new1"] == "friend_home"
+    climax = state_for()
+    climax.phase = "climax"
+    assert apply_additions(climax, (item,)).merged_into["new1"] == "friend_home"
+    thing = parse_draft_reply(json.dumps(reply(additions=[addition(name="mug of tea")]))).additions[0]
+    thing_result = apply_additions(state_for(), (thing,))
+    assert thing_result.merged_into["new1"] == "friend_tea_mug"
+    person = parse_draft_reply(
+        json.dumps(reply(additions=[person_addition(name="Kristin", kind="character")]))
+    ).additions[0]
+    assert apply_additions(state_for(), (person,)).merged_into["new1"] == "player"
+    group_state = state_for()
+    group_created = world_for(group_state.package, group_state.facts).create("nearby group", "kitchen", kind="group")
+    assert group_created.ok
+    group = parse_draft_reply(
+        json.dumps(reply(additions=[person_addition(name="nearby group", kind="group")]))
+    ).additions[0]
+    assert apply_additions(group_state, (group,)).merged_into["new1"] == group_created.id
+
+
+def test_a_taken_name_that_binds_only_to_a_hidden_thing_is_still_refused(monkeypatch):
+    state = state_for()
+    result = run_draft_line(
+        state,
+        "Notice something.",
+        FakeModel(
+            [{"kind": "draft", "piece": 1, "reply": reply(additions=[addition(name="stapler", parent="workstation")])}]
+        ),
+        repair_used=True,
+    )
+    assert result.records[0].refusals[0].code == "name_not_available"
+    stapler_id = world_for(state.package, state.facts).matching_ids("stapler")[0]
+    assert not any(fact.predicate == "invention_scene" and fact.subject == stapler_id for fact in state.facts.asserted)
+    remote_state = state_for()
+    remote_world = world_for(remote_state.package, remote_state.facts)
+    assert remote_world.create("remote stapler", "theorist_hideout", kind="thing").ok
+    remote_result = apply_additions(
+        remote_state,
+        (parse_draft_reply(json.dumps(reply(additions=[addition(name="remote stapler")]))).additions[0],),
+    )
+    assert remote_result.refusals[0]["code"] == "name_not_available"
+    hidden_state = state_for()
+    hidden_world = world_for(hidden_state.package, hidden_state.facts)
+    hidden = hidden_world.create("reachable hidden", "kitchen", kind="thing")
+    assert hidden.ok
+    hidden_state.facts.assert_fact(Fact(predicate="wk_hidden", subject=hidden.id, value="true"))
+    original_bind_name = draft_additions_module.bind_name
+
+    def bind_hidden_name(state, name, *, refs=()):
+        if name == "reachable hidden":
+            return NameBinding("bound", entity_id=hidden.id)
+        return original_bind_name(state, name, refs=refs)
+
+    monkeypatch.setattr(draft_additions_module, "bind_name", bind_hidden_name)
+    hidden_result = apply_additions(
+        hidden_state,
+        (parse_draft_reply(json.dumps(reply(additions=[addition(name="reachable hidden")]))).additions[0],),
+    )
+    assert hidden_result.refusals[0]["code"] == "name_not_available"
+
+
+def test_a_taken_name_of_a_different_kind_is_still_refused():
+    state = state_for()
+    result = run_draft_line(
+        state,
+        "Notice someone.",
+        FakeModel([{"kind": "draft", "piece": 1, "reply": reply(additions=[person_addition(name="mug of tea")])}]),
+        repair_used=True,
+    )
+    assert result.records[0].refusals[0].code == "name_not_available"
+    mug_id = world_for(state.package, state.facts).matching_ids("mug of tea")[0]
+    assert not any(fact.predicate == "invention_scene" and fact.subject == mug_id for fact in state.facts.asserted)
+
+
+def test_a_child_of_a_merged_ref_lands_inside_the_existing_thing():
+    state = state_for()
+    additions = [
+        place_addition(name="front hall", ref="new1", parent=FRIEND_HOUSE),
+        addition(name="hall rug", ref="new2", parent="new1"),
+    ]
+    result = run_draft_line(
+        state,
+        "Go to the front hall.",
+        FakeModel(
+            [
+                {"kind": "draft", "piece": 1, "reply": reply(additions=additions)},
+                {"kind": "review", "piece": 1, "reply": review_reply()},
+            ]
+        ),
+    )
+    assert result.records[0].stop is None
+    world = world_for(state.package, state.facts)
+    hall_rug = next(entity_id for entity_id in world.entity_ids() if world.name(entity_id) == "hall rug")
+    assert world.parent(hall_rug) == "friend_home"
+    invalid = apply_additions(
+        state_for(),
+        parse_draft_reply(
+            json.dumps(
+                reply(
+                    additions=[
+                        place_addition(name="front hall", ref="new1", parent=FRIEND_HOUSE),
+                        addition(name="hall rug", ref="new2", parent="new9"),
+                    ]
+                )
+            )
+        ).additions,
+    )
+    assert invalid.refusals[0]["code"] == "bad_reference"
 
 
 class JsonModel:
