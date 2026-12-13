@@ -38,6 +38,8 @@ items:
 - truck_radio
 - truck_center_console
 - player_watch
+- kitchen_refrigerator
+- refrigerator_magnet
 setting:
 - Sirens carry from the next street.
 - A dog barks behind the empty house next door.
@@ -252,6 +254,12 @@ placements:
   player_watch:
     parent: player
     text: on $player's wrist, a birthday gift from $friend
+  kitchen_refrigerator:
+    parent: kitchen
+    text: against the kitchen wall
+  refrigerator_magnet:
+    parent: kitchen_refrigerator
+    text: holding the lake photograph to the refrigerator
 beats:
 - id: player_steadies_1a
   at_turn: 3
