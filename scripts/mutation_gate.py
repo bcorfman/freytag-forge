@@ -15,7 +15,9 @@ import sys
 import tempfile
 import threading
 from dataclasses import dataclass
+from math import ceil
 from pathlib import Path
+from time import monotonic
 
 
 @dataclass(frozen=True)
@@ -320,13 +322,24 @@ def _make_scratch_copies(root: Path, jobs: int) -> tuple[Path, list[Path]]:
 
 
 def _run_parallel(
-    root: Path, mutants: list[Mutant], tests: list[str], workers: int, jobs: int, timeout: float
-) -> tuple[dict[Mutant, TestResult | None], TestResult]:
+    root: Path,
+    mutants: list[Mutant],
+    tests: list[str],
+    workers: int,
+    jobs: int,
+    baseline_timeout: float,
+    explicit_timeout: float | None,
+    min_timeout: float,
+) -> tuple[dict[Mutant, TestResult | None], TestResult, float, float]:
     scratch, copies = _make_scratch_copies(root, jobs)
     try:
-        baseline = _run_pytest(copies[0], tests, workers, timeout)
+        started = monotonic()
+        baseline = _run_pytest(copies[0], tests, workers, baseline_timeout)
+        baseline_seconds = monotonic() - started
         if baseline.returncode != 0:
-            return {}, baseline
+            return {}, baseline, baseline_seconds, 0
+        timeout = explicit_timeout if explicit_timeout is not None else max(min_timeout, ceil(3 * baseline_seconds))
+        print(f"baseline passed in {baseline_seconds:.1f} s; mutant timeout {_seconds_text(timeout)} s")
         mutant_queue: queue.SimpleQueue[Mutant] = queue.SimpleQueue()
         for mutant in mutants:
             mutant_queue.put(mutant)
@@ -346,7 +359,7 @@ def _run_parallel(
             results = {}
             for future in futures:
                 results.update(future.result())
-            return results, baseline
+            return results, baseline, baseline_seconds, timeout
         finally:
             executor.shutdown(wait=True, cancel_futures=True)
     finally:
@@ -360,7 +373,9 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--exempt")
     parser.add_argument("--max-survivors", type=int, default=0)
     parser.add_argument("--max-mutants", type=int, default=40)
-    parser.add_argument("--timeout", type=float, default=30)
+    parser.add_argument("--timeout", type=float, default=None)
+    parser.add_argument("--baseline-timeout", type=float, default=900)
+    parser.add_argument("--min-timeout", type=float, default=30)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1))
     parser.add_argument("--paths", nargs="+", default=["storygame", "scripts"])
@@ -372,10 +387,22 @@ def _collection_error_for_mutant(mutant: Mutant, output: str) -> bool:
     return any("error" in line.lower() and mutant.path in line for line in output.splitlines())
 
 
+def _seconds_text(seconds: float) -> str:
+    return str(int(seconds)) if seconds.is_integer() else f"{seconds:g}"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
-    if args.max_survivors < 0 or args.max_mutants < 1 or args.workers < 1 or args.jobs < 1 or args.timeout <= 0:
+    if (
+        args.max_survivors < 0
+        or args.max_mutants < 1
+        or args.workers < 1
+        or args.jobs < 1
+        or (args.timeout is not None and args.timeout <= 0)
+        or args.baseline_timeout <= 0
+        or args.min_timeout <= 0
+    ):
         parser.error("limits and timeout must be positive")
     if not args.list and not args.tests:
         parser.error("the following arguments are required: --tests")
@@ -398,7 +425,23 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         killed = survived = errors = 0
         if mutants:
-            results, baseline = _run_parallel(root, mutants, args.tests, args.workers, args.jobs, args.timeout)
+            results, baseline, _, _ = _run_parallel(
+                root,
+                mutants,
+                args.tests,
+                args.workers,
+                args.jobs,
+                args.baseline_timeout,
+                args.timeout,
+                args.min_timeout,
+            )
+            if baseline.returncode is None:
+                print(
+                    f"baseline timed out after {_seconds_text(args.baseline_timeout)} s: "
+                    "raise --baseline-timeout or pass fewer or faster tests"
+                )
+                print("\n".join(baseline.output.splitlines()[-30:]))
+                return 2
             if baseline.returncode != 0:
                 print("baseline failed: the tests do not pass without any mutation, so no mutant result can be trusted")
                 print("\n".join(baseline.output.splitlines()[-30:]))
