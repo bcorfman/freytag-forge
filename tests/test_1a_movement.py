@@ -88,6 +88,13 @@ def test_location_aliases_resolve() -> None:
     assert world.resolve("the hallway") == "friend_home"
 
 
+def test_front_hall_names_the_house() -> None:
+    state = RuntimeState.bootstrap(PACKAGE)
+    world = world_for(PACKAGE, state.facts)
+
+    assert world.resolve("front hall") == "friend_home"
+
+
 def test_scene_entry_bootstraps_kristin_in_the_house_and_connections_load() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
 

@@ -1,0 +1,25 @@
+{
+  "run_name": "ringer-fixes-r1b",
+  "repo": "/home/bcorfman/dev/ringer",
+  "workdir": "/home/bcorfman/dev/ringer-work/r1b",
+  "max_parallel": 1,
+  "worktrees": true,
+  "tasks": [
+    {
+      "key": "r1b",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=medium"
+      ],
+      "task_type": "code-feature",
+      "max_attempts": 2,
+      "timeout_s": 2400,
+      "check_timeout_s": 600,
+      "verified": "A Codex-shaped engine template with a -c config flag still gets the self-check paragraph; only a template whose spec directly follows -c is treated as an inline program.",
+      "spec": "Your current working directory IS a git worktree of the Ringer repository (single-file ringer.py, stdlib only, Python 3.12+, frozen dataclasses). Edit only inside it. Never git commit, never call a model or the network, never run `git stash`. Run tests with: RINGER_NO_SELF_UPDATE=1 python3 -m unittest <module> (the whole suite is `python3 -m unittest discover -s tests` and takes about 25 seconds; run it once at the end). Read code with rg, grep, sed; do not use any MCP tool that indexes the repository. Edit only the files this task names (ringer.py, a new tests/test_*.py, and one short README.md or docs note); never delete or rewrite other files. Write the tests first, then the code. Match the house style in CONTRIBUTING.md: small, scoped, no drive-by refactors. Leave all changes uncommitted.\nTASK (bug fix in the worker-check paragraph). `RingerRunner._engine_runs_spec_as_inline_program` (ringer.py) decides that an engine runs the spec as an inline program when `\"-c\" in engine.args_template and \"{spec}\" in engine.args_template`. That is wrong for real engines: the Codex template now contains `\"-c\", \"mcp_servers.codebase-memory-mcp.enabled=false\"` (a config flag) AND `\"{spec}\"` as its last element, so the check paragraph is silently never added for Codex workers. Fix the rule so it is true only when the element immediately before `\"{spec}\"` in args_template is exactly `\"-c\"` (the legacy `sh -c {spec}` / `python3 -c {spec}` shape). Read the existing tests in tests/test_worker_check_script.py and tests/ for those legacy fixtures first, and keep them passing.\nNEW TESTS (exact names, added to tests/test_worker_check_script.py; each asserts the exact paragraph text with the real script path, as the existing paragraph test does):\n- test_codex_shaped_template_with_a_config_flag_still_gets_the_paragraph  (args_template like [\"exec\", \"-c\", \"mcp_servers.x.enabled=false\", \"-C\", \"{taskdir}\", \"{spec}\"]; the spec the engine receives ends with the paragraph)\n- test_inline_program_template_gets_no_paragraph  (args_template [\"-c\", \"{spec}\"] keeps the spec byte-identical)\n- test_flag_c_elsewhere_in_the_template_is_not_an_inline_program  ([\"-c\", \"x=1\", \"{spec}\"] gets the paragraph)\n",
+      "check": "set -eu\nexport RINGER_NO_SELF_UPDATE=1\nW=/home/bcorfman/dev/ringer-work/r1b\nmkdir -p $W/out\npython3 -m py_compile ringer.py\nfor t in test_codex_shaped_template_with_a_config_flag_still_gets_the_paragraph test_inline_program_template_gets_no_paragraph test_flag_c_elsewhere_in_the_template_is_not_an_inline_program; do grep -rq --include=\"*.py\" \"def $t\" tests || { echo \"missing test $t\"; exit 1; }; done\npython3 -m unittest discover -s tests > $W/out/suite.log 2>&1 || { tail -40 $W/out/suite.log; exit 1; }\ntail -3 $W/out/suite.log\n\ngit add -A\ngit diff --cached --stat | tail -12\ngit diff --cached > $W/r1b.patch\nextra=$(git diff --cached --name-only | grep -v -E '^ringer\\.py$|^tests/|^README\\.md$|^docs/|^config\\.sample\\.toml$' || true)\n[ -z \"$extra\" ] || { echo \"unexpected files: $extra\"; exit 1; }\n"
+    }
+  ]
+}

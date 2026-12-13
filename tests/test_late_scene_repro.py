@@ -44,6 +44,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "the living room",
         "the front room",
         "the hallway",
+        "front hall",
     ),
     "1B": ("Los Angeles park",),
     "1C": ("dock ramp", "loading docks", "freight terminal", "abandoned freight terminal"),

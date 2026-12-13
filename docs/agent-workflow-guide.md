@@ -47,3 +47,19 @@ any review requirement.
   to the change) plus Ruff; the full suite runs in CI and before merge.
 - A worker's own verification uses the quick tier and runs the full suite at
   most once, at the end.
+- Every Ringer spec tells the worker to run `ruff check --fix` and `ruff format`
+  on each `.py` file it changed before finishing, to edit only the files the
+  task names, and to list the exact assertions each new test must make.
+- Workers keep Serena for code discovery; repository indexing
+  (`codebase-memory-mcp`) is switched off in the Ringer Codex config
+  (`mcp_servers.codebase-memory-mcp.enabled=false`) because its export call is
+  rejected and derails the attempt.
+- Every Ringer check runs the quick tier (`scripts/quick_suite.py -- -n 8`, with `--also` for the heavy
+  story files a story change touches), not hand-picked test globs: hand-picked globs let five pinned tests
+  break unseen in the M6 pressure task.
+- Every Ringer check starts with Ruff (fast failure), greps only with
+  `--include="*.py"` (a bare `grep -r` matches stale `.pyc` files), fails on any
+  changed file outside the task's allowed paths, and is run once on an untouched
+  tree to confirm it fails on the intended line before the task is launched.
+- Use `scripts/mutation_gate.py` in a Ringer check when new tests are intended to pin changed Python behavior; it reports survivors as `SURVIVED file:line operator: original -> mutated`, and JSON exemptions match a file and original text and must include a reason.
+  Mutation runs are parallel (`--jobs`) in scratch copies of the repository. The gate first proves the tests pass unmutated in the scratch copy and exits 2 if they do not.

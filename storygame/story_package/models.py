@@ -441,6 +441,8 @@ class PropDeclaration(_Model):
 class Npc(Entity):
     axes: list[dict[str, list[str]]] = Field(default_factory=list)
     unavailable: str | None = Field(default=None, pattern=_ID)
+    # Written line that ends a promise made to this character once looking again finds nothing.
+    kept_promise_line: str | None = None
 
     @field_validator("axes", mode="before")
     @classmethod
@@ -660,6 +662,7 @@ class SceneMetadata(_Model):
     item_placements: Mapping[str, str | ItemPlacement] = {}
     companions: tuple[str, ...] = ()
     wants: Mapping[str, StrictStr] = {}
+    pressure_moments: Mapping[str, tuple[StrictStr, ...]] = {}
     character_placements: Mapping[str, CharacterPlacement] = {}
     setting_facts: tuple[str, ...] = ()
     prop_pool: tuple[str, ...] = ()

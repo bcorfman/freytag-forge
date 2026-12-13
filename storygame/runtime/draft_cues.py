@@ -24,27 +24,12 @@ PHASE_BOUNDS = {
     "resolution": PhaseBounds(4, 5, None),
 }
 
-_PRESSURE = "Make one person or the clock act now."
-_PRESSURE_PERSON = "This time use {name}."
-_PRESSURE_CLOCK = "This time use the clock."
-_PRESSURE_WANTS = "What {name} wants: {wants}"
-_PRESSURE_TEXT = "What presses now: {pressure}"
 _GOAL = "Show the player one concrete thing here that bears on the goal."
 _GOAL_THING = "That thing is {name}."
-_CLOSING = (
-    "If this action concerns {name}, settle it now: pay it off through {points_to}, "
-    "or show plainly it holds nothing more."
-)
 
 CUE_LINES = (
-    ("pressure", _PRESSURE),
-    ("pressure_person", _PRESSURE_PERSON),
-    ("pressure_clock", _PRESSURE_CLOCK),
-    ("pressure_wants", _PRESSURE_WANTS),
-    ("pressure_text", _PRESSURE_TEXT),
     ("goal", _GOAL),
     ("goal_thing", _GOAL_THING),
-    ("closing", _CLOSING),
 )
 
 
@@ -60,6 +45,8 @@ def cue_sent(record: PieceRecord, kind: str) -> bool:
         record.stop == "piece_failure"
         or (record.stop == "warning" and record.warning is not None and record.warning.choice == "continue")
     ):
+        return False
+    if kind == "pressure" and not record.pressure_moment_sent:
         return False
     return any(cue.kind == kind for cue in record.cues)
 
@@ -173,21 +160,12 @@ def cue_lines(
     cue: dict,
     *,
     name: str | None = None,
-    pressure: str | None = None,
-    points_to: str | None = None,
-    wants: str | None = None,
 ) -> list[str]:
     kind = cue["kind"]
     if kind == "pressure":
-        lines = [_PRESSURE]
-        lines.append((_PRESSURE_PERSON if cue.get("entity_id") is not None else _PRESSURE_CLOCK).format(name=name))
-        if cue.get("entity_id") is not None and wants is not None:
-            lines.append(_PRESSURE_WANTS.format(name=name, wants=wants))
-        if cue.get("entity_id") is None and pressure is not None:
-            lines.append(_PRESSURE_TEXT.format(pressure=pressure))
-        return lines
+        return []
     if kind == "goal":
         return [_GOAL, _GOAL_THING.format(name=name)]
     if kind == "closing":
-        return [_CLOSING.format(name=name, points_to=points_to)]
+        return []
     raise ValueError(f"unknown cue kind: {kind}")

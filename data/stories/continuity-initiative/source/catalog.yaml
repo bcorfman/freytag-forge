@@ -10,6 +10,7 @@ places:
     - the living room
     - the front room
     - the hallway
+    - front hall
   kitchen:
     name: $friend's kitchen
     aliases:
@@ -129,6 +130,7 @@ characters:
     - $friend.nickname
     narrator_bio: A 48-year-old molecular biology and biotechnology researcher and author who is thoughtful, determined, and private. She is $player's closest friend; $player alone calls her "$friend.nickname", while everyone else addresses her as Dr. $friend.last.
     nickname: Shelly
+    kept_promise_line: $friend puts a hand on $player's arm. "There is nothing more to find in it. You told me what you would do with it."
   theorist:
     name: Brandon Corfman
     aliases:
@@ -143,6 +145,7 @@ characters:
       unconscious:
       - knocked out
     unavailable: unconscious
+    kept_promise_line: $theorist looks at what $player is holding. "Looking at it again will not change it. Keep it the way you said you would."
   antagonist:
     name: Charles Jenkins
     narrator_bio: A 58-year-old former senior government official with a forceful, disciplined manner and experience directing complex operations. He is $executive.first $executive.last's husband.
@@ -210,6 +213,7 @@ items:
     scoped_aliases:
     - phone
     use_held: true
+    description: $player has known its passcode for years.
   player_laptop:
     name: $player's laptop
     use_seated: true

@@ -30,6 +30,8 @@ ACTION_COMMANDS = {
     "k_sl_1b_g_r1": "Watch the stranger.",
     "k_sl_2a_g_r1": "Trace the return line.",
     "k_sl_2a_h_r1": "Look at the camera.",
+    "k_sl_1c_h_r1": "Compare the number on the blanket with my sequence.",
+    "k_sl_1a_j_r3": "Check the call log on Michelle's phone.",
 }
 
 
@@ -128,13 +130,24 @@ def _with_bench_discovery(preferred: tuple[str, ...]) -> tuple[str, ...]:
     return preferred
 
 
-def _offered(engine: RuntimeEngine, state: RuntimeState, blocked: set[str], player_input: str = ""):
+def _offered(
+    engine: RuntimeEngine,
+    state: RuntimeState,
+    blocked: set[str],
+    player_input: str = "",
+    preferred: tuple[str, ...] = (),
+):
     engine._activate_pacing()
-    return tuple(
+    projection = engine.projector.project(state, PLAYER_AUDIENCE, player_input)
+    candidates = tuple(candidate for candidate in projection.candidates if candidate.id not in blocked)
+    candidate_ids = {candidate.id for candidate in candidates}
+    preferred_candidates = tuple(
         candidate
-        for candidate in engine.projector.project(state, PLAYER_AUDIENCE, player_input).candidates
-        if candidate.id not in blocked
+        for preferred_id in preferred
+        for candidate in projection.reveal_universe
+        if candidate.id == preferred_id and candidate.id not in blocked and candidate.id not in candidate_ids
     )
+    return candidates + preferred_candidates
 
 
 def _turn(

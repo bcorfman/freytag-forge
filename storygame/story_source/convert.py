@@ -29,6 +29,7 @@ _SCENE_KEYS = (
     "scripted_opening",
     "companions",
     "wants",
+    "pressure_moments",
     "participants",
     "items",
     "setting",

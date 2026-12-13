@@ -130,6 +130,26 @@ def _wants(value: object, address: str, issue: Issue) -> None:
             issue("L1.value", address, "wants", "want text must be a single line")
 
 
+def _pressure_moments(value: object, address: str, issue: Issue) -> None:
+    """Check scene-local authored pressure moment lines."""
+
+    if not isinstance(value, dict):
+        return
+    for character_id, lines in value.items():
+        if not isinstance(character_id, str):
+            issue("L1.type", address, "pressure_moments", "pressure moment keys must be strings")
+        elif character_id != "clock":
+            _id(character_id, address, "pressure_moments", _SNAKE, issue)
+        if not isinstance(lines, list):
+            issue("L1.type", address, "pressure_moments", "pressure moment values must be lists")
+            continue
+        for index, line in enumerate(lines):
+            if not isinstance(line, str):
+                issue("L1.type", f"{address}[{index}]", "pressure_moments", "pressure moment lines must be strings")
+            elif not line.strip():
+                issue("L1.value", f"{address}[{index}]", "pressure_moments", "pressure moment lines must not be empty")
+
+
 def _cardinality(
     value: object, address: str, field: str, issue: Issue, minimum: int, maximum: int | None = None
 ) -> None:
@@ -903,6 +923,7 @@ def _check_scene_file(file: str, data: object, issue: Issue) -> None:
         "scripted_opening": _rule("bool"),
         "companions": _rule("list"),
         "wants": _rule("mapping"),
+        "pressure_moments": _rule("mapping"),
         "participants": _rule("list"),
         "items": _rule("list"),
         "setting": _rule("list"),
@@ -927,6 +948,8 @@ def _check_scene_file(file: str, data: object, issue: Issue) -> None:
         return
     if "wants" in record:
         _wants(record["wants"], f"scene:{file}.wants", issue)
+    if "pressure_moments" in record:
+        _pressure_moments(record["pressure_moments"], f"scene:{file}.pressure_moments", issue)
     scene = record.get("scene") if isinstance(record.get("scene"), str) else "unknown"
     scene_address = f"scene:{scene}"
     _check_header(record, scene_address, issue)

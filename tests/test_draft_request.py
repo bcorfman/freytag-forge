@@ -257,6 +257,14 @@ def test_request_includes_placed_authored_phone_placement():
     assert phone["placed"] == "on the kitchen floor"
 
 
+def test_friend_phone_row_carries_the_passcode():
+    _state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
+
+    phone = next(row for row in payload["scene"]["things"] if row["name"] == "Michelle's phone")
+
+    assert "known its passcode for years" in phone["description"]
+
+
 def test_request_omits_placed_for_things_without_authored_placement():
     state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
     world = world_for(state.package, state.facts)

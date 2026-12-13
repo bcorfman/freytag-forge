@@ -14,6 +14,8 @@ Set `trailing: true` on an event whose effects should land after the player's ac
 
 A scene may set `wants` as a mapping from a present NPC's character ID to one short, single-line want. Only scene participants who are package NPCs may have one; the protagonist may not. This text is sent to the narrator, so it must contain no secret and must not name anyone other than the protagonist.
 
+A scene may set `pressure_moments` as a mapping from a present NPC's character ID, or `clock`, to a list of short story-text lines. Each line is shown at most once after a quiet pressure turn; when a character's list is exhausted, the clock list is used. Only scene participants who are package NPCs may have a character key; the protagonist may not. Lines may use the normal `$name` variables and must be non-empty.
+
 An optional `incidents.yaml` file declares scene-local decision windows.
 Each incident has an `id`, `scene_id`, two or more `outcomes`, a missed-window event, and a successor transition.
 Each outcome names an `id`, one storylet realization, at least one advantage fact, and optional cost facts.
