@@ -41,6 +41,52 @@ def _snapshots(root: Path) -> dict[str, dict[str, object]]:
     return {scene_id: load_entry_snapshot(root, scene_id) for scene_id in SCENE_IDS}
 
 
+def test_the_fingerprint_is_stored_once_and_the_snapshots_do_not_carry_it(tmp_path: Path) -> None:
+    root = _copy_story(tmp_path)
+
+    write_entry_snapshots(root)
+
+    fingerprint = json.loads((root / "entry" / "fingerprint.json").read_text(encoding="utf-8"))
+    assert set(fingerprint) == {"schema", "story_id", "source_fingerprint"}
+    assert fingerprint["schema"] == 1
+    assert fingerprint["story_id"] == PACKAGE.story_id
+    assert isinstance(fingerprint["source_fingerprint"], str)
+    assert all(
+        "source_fingerprint" not in json.loads(path.read_text(encoding="utf-8"))
+        for path in (root / "entry").glob("*.json")
+        if path.name != "fingerprint.json"
+    )
+
+
+def test_loading_a_snapshot_merges_the_fingerprint_from_the_shared_file(tmp_path: Path) -> None:
+    root = _copy_story(tmp_path)
+
+    snapshot = load_entry_snapshot(root, "1A")
+
+    assert (
+        snapshot["source_fingerprint"]
+        == json.loads((root / "entry" / "fingerprint.json").read_text(encoding="utf-8"))["source_fingerprint"]
+    )
+
+
+def test_a_story_edit_changes_only_the_fingerprint_file_when_the_entry_state_is_unchanged(tmp_path: Path) -> None:
+    root = _copy_story(tmp_path)
+    before = {
+        path.name: path.read_bytes() for path in (root / "entry").glob("*.json") if path.name != "fingerprint.json"
+    }
+    old_fingerprint = (root / "entry" / "fingerprint.json").read_bytes()
+    source = root / "source" / "story.yaml"
+    source.write_text(source.read_text(encoding="utf-8") + "\n# source changed\n", encoding="utf-8")
+
+    write_entry_snapshots(root)
+
+    after = {
+        path.name: path.read_bytes() for path in (root / "entry").glob("*.json") if path.name != "fingerprint.json"
+    }
+    assert after == before
+    assert (root / "entry" / "fingerprint.json").read_bytes() != old_fingerprint
+
+
 def test_committed_snapshots_are_clean_and_list_optional_chains(capsys) -> None:
     assert check_entry_snapshots(STORY_ROOT) == []
 
@@ -126,10 +172,11 @@ def test_state_from_snapshot_uses_explicit_root_without_ambient_lookup(tmp_path:
 def test_tampered_world_fact_is_reported_as_drift_with_entity_id(tmp_path: Path) -> None:
     root = _copy_story(tmp_path)
     path = root / "entry" / "1B.json"
-    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    snapshot = load_entry_snapshot(root, "1B")
     snapshot["world"]["facts"].append(
         {"predicate": "wk_hidden", "subject": "key_evidence", "object": None, "value": "true"}
     )
+    snapshot.pop("source_fingerprint")
     path.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     problems = check_entry_snapshots(root)
@@ -141,8 +188,9 @@ def test_tampered_world_fact_is_reported_as_drift_with_entity_id(tmp_path: Path)
 def test_removed_story_fact_is_reported_as_drift(tmp_path: Path) -> None:
     root = _copy_story(tmp_path)
     path = root / "entry" / "1A.json"
-    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    snapshot = load_entry_snapshot(root, "1A")
     snapshot["story_facts"].pop()
+    snapshot.pop("source_fingerprint")
     path.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     problems = check_entry_snapshots(root)
@@ -161,7 +209,7 @@ def test_source_edit_stales_every_snapshot_and_blocks_resume(tmp_path: Path) -> 
 
     problems = check_entry_snapshots(root)
 
-    assert sum(problem.startswith("stale fingerprint") for problem in problems) == len(SCENE_IDS)
+    assert problems.count("stale entry fingerprint file") == 1
     with pytest.raises(EntrySnapshotError, match="source_fingerprint"):
         state_from_snapshot(edited_package, old_snapshot, root)
     assert package.story_id == edited_package.story_id
@@ -169,8 +217,7 @@ def test_source_edit_stales_every_snapshot_and_blocks_resume(tmp_path: Path) -> 
 
 def test_hidden_held_item_in_snapshot_is_refused(tmp_path: Path) -> None:
     root = _copy_story(tmp_path)
-    path = root / "entry" / "1B.json"
-    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    snapshot = load_entry_snapshot(root, "1B")
     snapshot["world"]["facts"].append(
         {"predicate": "wk_hidden", "subject": "key_evidence", "object": None, "value": "true"}
     )
