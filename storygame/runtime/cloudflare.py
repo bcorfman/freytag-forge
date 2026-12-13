@@ -1745,7 +1745,7 @@ class CloudflareTurnProvider:
                         for detail in beat.get("details", []):
                             scene.extend(paragraphs(detail))
             for item in player.get("committed_knowledge", []):
-                if item.get("id") in player.get("scene_hidden_ids", []):
+                if item.get("id") in (*player.get("scene_hidden_ids", []), *player.get("rested_ids", [])):
                     continue
                 brought_up.append(item["statement"])
                 definition = self.state.package.knowledge_indexes.by_id.get(item.get("id"))
