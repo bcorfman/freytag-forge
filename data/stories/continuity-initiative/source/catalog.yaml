@@ -662,6 +662,17 @@ items:
     name: $secret_system program file
     scoped_aliases:
     - file
+  kitchen_refrigerator:
+    name: refrigerator
+    scoped_aliases:
+    - fridge
+    kind: supporter
+    fixed: true
+  refrigerator_magnet:
+    name: pear-shaped magnet
+    scoped_aliases:
+    - magnet
+    kind: thing
 kinds:
   desk:
     is:

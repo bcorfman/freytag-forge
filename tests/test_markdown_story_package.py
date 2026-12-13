@@ -333,7 +333,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
             parent="kitchen", text="a paper calendar hanging on the wall by the refrigerator"
         ),
         "lake_photograph": ItemPlacement(
-            parent="kitchen",
+            parent="kitchen_refrigerator",
             text=sw(
                 "held to the refrigerator by a pear-shaped magnet, showing $player.first and $friend.first at a lake"
             ),
@@ -341,6 +341,10 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "back_door_splinters": ItemPlacement(parent="kitchen", text="around the back door frame"),
         "back_door_deadbolt": ItemPlacement(parent="kitchen", text="on the back door"),
         "truck_radio": ItemPlacement(parent="player_truck"),
+        "kitchen_refrigerator": ItemPlacement(parent="kitchen", text="against the kitchen wall"),
+        "refrigerator_magnet": ItemPlacement(
+            parent="kitchen_refrigerator", text="holding the lake photograph to the refrigerator"
+        ),
     }
     assert package.scenes[0].metadata.setting_facts == (
         "Sirens carry from the next street.",
