@@ -12,6 +12,7 @@ from pathlib import Path
 from scripts.mutation_gate import (
     Mutant,
     _failed_test_ids,
+    _pre_run_tests,
     _run_parallel,
     default_baseline_workers,
     default_jobs,
@@ -706,6 +707,102 @@ def test_a_pre_run_that_does_not_fail_falls_back_to_the_full_list(tmp_path: Path
     results, _, _, _, _, _ = _run_parallel(tmp_path, [mutant], ["tests/test_calc.py"], 1, 1, 10, 10, 1)
     assert results[mutant] == _TestResult(2, "")
     assert calls == [["tests/test_calc.py"], ["tests/test_calc.py"]]
+
+
+def test_first_tests_are_tried_before_the_full_list_for_the_very_first_mutant(tmp_path: Path, monkeypatch) -> None:
+    test = "from pkg.calc import value\n\n\ndef test_value():\n    assert value() == 1\n"
+    _repo(tmp_path, "def value():\n    return 1\n", test)
+    source = (tmp_path / "pkg" / "calc.py").read_bytes()
+    start = source.index(b"1")
+    mutant = Mutant("pkg/calc.py", 2, 11, "constant", start, start + 1, "1", "2")
+    import scripts.mutation_gate as gate
+
+    calls: list[list[str]] = []
+    real_run_pytest = gate._run_pytest
+
+    def record(root, tests, workers, timeout):
+        calls.append(tests)
+        return real_run_pytest(root, tests, workers, timeout)
+
+    monkeypatch.setattr(gate, "_run_pytest", record)
+    results, _, _, _, _, _ = _run_parallel(
+        tmp_path,
+        [mutant],
+        ["tests/test_calc.py"],
+        1,
+        1,
+        10,
+        10,
+        1,
+        ["tests/test_calc.py::test_value"],
+    )
+    assert calls[1] == ["tests/test_calc.py::test_value"]
+    assert calls.count(["tests/test_calc.py"]) == 1
+    assert results[mutant] and results[mutant].returncode == 1
+
+
+def test_first_tests_that_do_not_kill_fall_back_to_the_full_list(tmp_path: Path, monkeypatch) -> None:
+    test = "from pkg.calc import value\n\n\ndef test_value():\n    assert value() == 1\n"
+    _repo(tmp_path, "def value():\n    return 1\n", test)
+    source = (tmp_path / "pkg" / "calc.py").read_bytes()
+    start = source.index(b"1")
+    mutant = Mutant("pkg/calc.py", 2, 11, "constant", start, start + 1, "1", "1")
+    import scripts.mutation_gate as gate
+
+    calls: list[list[str]] = []
+    real_run_pytest = gate._run_pytest
+
+    def record(root, tests, workers, timeout):
+        calls.append(tests)
+        return real_run_pytest(root, tests, workers, timeout)
+
+    monkeypatch.setattr(gate, "_run_pytest", record)
+    results, _, _, _, _, _ = _run_parallel(
+        tmp_path,
+        [mutant],
+        ["tests/test_calc.py"],
+        1,
+        1,
+        10,
+        10,
+        1,
+        ["tests/test_calc.py::test_value"],
+    )
+    assert calls[1:] == [["tests/test_calc.py::test_value"], ["tests/test_calc.py"]]
+    assert results[mutant] and results[mutant].returncode == 0
+
+
+def test_results_match_with_and_without_first_tests_for_one_and_many_jobs(tmp_path: Path) -> None:
+    _changed_repo(tmp_path, "def sign(n):\n    if n > 0:\n        return n\n", _sign_test())
+
+    def relevant(result):
+        return [
+            line
+            for line in result.stdout.splitlines()
+            if line.startswith(("SURVIVED ", "ERROR ", "EXEMPT ", "mutation gate: "))
+        ]
+
+    for jobs in (1, 4):
+        without = _run(tmp_path, "--jobs", str(jobs), "--max-mutants", "2")
+        with_first = _run(
+            tmp_path,
+            "--jobs",
+            str(jobs),
+            "--max-mutants",
+            "2",
+            "--first-tests",
+            "tests/test_calc.py::test_sign",
+        )
+        assert with_first.returncode == without.returncode
+        assert relevant(with_first) == relevant(without)
+
+
+def test_first_tests_come_before_learned_killer_ids_without_duplicates() -> None:
+    assert _pre_run_tests(["first", "shared"], ["shared", "learned", "first"]) == [
+        "first",
+        "shared",
+        "learned",
+    ]
 
 
 def test_results_match_with_one_job_and_with_many_after_the_pre_run(tmp_path: Path) -> None:
