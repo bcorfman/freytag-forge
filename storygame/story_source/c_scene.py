@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
@@ -23,6 +24,8 @@ from storygame.story_package.models import (
 from storygame.story_package.scene_fields import PER_CHARACTER_FIELDS, to_metadata_value
 
 from .c_passages import predicates
+
+_ENTITY_TOKEN = re.compile(r"\$([a-z][a-z0-9_]*)(?:\.[a-z][a-z0-9_]*)?")
 
 
 def apply_scene_order(
@@ -67,11 +70,13 @@ class CompiledScene(Scene):
         return self.metadata.scene_id
 
 
-def build_scene(scene: Mapping[str, Any], entity_kinds: Mapping[str, str]) -> Scene:
+def build_scene(
+    scene: Mapping[str, Any], entity_kinds: Mapping[str, str], raw_scene: Mapping[str, Any] | None = None
+) -> Scene:
     """Compile one source scene into its runtime scene model."""
 
     beats = _beats(scene)
-    metadata = _metadata(scene, entity_kinds)
+    metadata = _metadata(scene, entity_kinds, raw_scene=raw_scene)
     prose = _render_prose(scene.get("brief", ""), beats)
     opening = next(beat for beat in beats.values() if beat.id == f"{scene['scene']}.1")
     return CompiledScene(metadata=metadata, prose=prose, beats=beats, opening_beat=opening)
@@ -104,9 +109,28 @@ def _render_prose(brief: str, beats: Mapping[str, SceneBeat]) -> str:
     return "\n\n".join(section for section in sections if section)
 
 
-def _metadata(scene: Mapping[str, Any], entity_kinds: Mapping[str, str]) -> SceneMetadata:
+def _metadata(
+    scene: Mapping[str, Any], entity_kinds: Mapping[str, str], *, raw_scene: Mapping[str, Any] | None = None
+) -> SceneMetadata:
     """Build metadata, routing placements by catalog entity kind."""
 
+    item_ids = {identifier for identifier, kind in entity_kinds.items() if kind == "item"}
+    mentioned_item_ids: set[str] = set()
+
+    def scan(value: object) -> None:
+        if isinstance(value, Mapping):
+            for key, child in value.items():
+                scan(key)
+                scan(child)
+        elif isinstance(value, list | tuple):
+            for child in value:
+                scan(child)
+        elif isinstance(value, str):
+            if value in item_ids:
+                mentioned_item_ids.add(value)
+            mentioned_item_ids.update(token for token in _ENTITY_TOKEN.findall(value) if token in item_ids)
+
+    scan(raw_scene if raw_scene is not None else scene)
     placements = scene.get("placements", {}) or {}
     item_placements: dict[str, object] = {}
     character_placements: dict[str, object] = {}
@@ -130,6 +154,7 @@ def _metadata(scene: Mapping[str, Any], entity_kinds: Mapping[str, str]) -> Scen
         freytag_phase=scene["freytag_phase"],
         participant_ids=tuple(scene.get("participants", ())),
         item_ids=tuple(scene.get("items", ())),
+        mentioned_item_ids=tuple(sorted(mentioned_item_ids)),
         entry_text=scene["entry"],
         entry_variants=additions,
         scripted_opening=scene.get("scripted_opening", False),
