@@ -75,3 +75,15 @@ def test_compiler_is_deterministic_and_preserves_source_record_ids(tmp_path: Pat
         for fact_id in (value.get("facts", {}) or {})
     }
     assert source_facts <= set(first.world.facts)
+
+
+def test_entry_claim_shown_once_compiles_to_knowledge(tmp_path: Path) -> None:
+    story_source = require_story_source()
+    root = copy_fixture("mini_ok", tmp_path)
+    patch_source(root, "scenes/1A.yaml", "entry_claims[k_scene_1a_entry].shown_once", True)
+    patch_source(root, "scenes/1A.yaml", "entry_claims[k_scene_1a_entry].recalled_by", ["player"])
+
+    package = story_source.compile_source_tree(root)
+    claim = next(item for item in package.knowledge.knowledge if item.id == "k_scene_1a_entry")
+    assert claim.shown_once is True
+    assert claim.recalled_by == ("player",)

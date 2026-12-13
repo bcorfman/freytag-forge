@@ -18,7 +18,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
-from storygame.story_package.models import Audience
+from storygame.story_package.models import Audience, KnowledgeDefinition
 from storygame.story_source.lookup import story_text
 from tests._legacy_package import legacy_package
 from tests.story_words import sw
@@ -164,6 +164,75 @@ def test_public_scene_entry_remains_in_players_committed_knowledge() -> None:
     projection = KnowledgeProjector().project(_scene_1b_state(), PLAYER_AUDIENCE, "Search the park.")
 
     assert "k_scene_1b_entry" in _ids(projection.committed_knowledge)
+
+
+def test_shown_once_claim_stays_committed_but_rests_after_the_opening() -> None:
+    claim = next(item for item in PACKAGE.knowledge.knowledge if item.id == "k_scene_1a_entry")
+    knowledge = PACKAGE.knowledge.model_copy(
+        update={
+            "knowledge": tuple(
+                claim.model_copy(update={"shown_once": True}) if item.id == claim.id else item
+                for item in PACKAGE.knowledge.knowledge
+            )
+        }
+    )
+    package = PACKAGE.model_copy(update={"knowledge": knowledge})
+    state = RuntimeState.bootstrap(package)
+    state.turn_index = 1
+
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the room.")
+
+    assert claim.id in _ids(projection.committed_knowledge)
+    assert projection.rested_ids == (claim.id,)
+
+
+def test_shown_once_claim_is_not_rested_on_the_opening_projection() -> None:
+    claim = next(item for item in PACKAGE.knowledge.knowledge if item.id == "k_scene_1a_entry")
+    knowledge = PACKAGE.knowledge.model_copy(
+        update={
+            "knowledge": tuple(
+                claim.model_copy(update={"shown_once": True}) if item.id == claim.id else item
+                for item in PACKAGE.knowledge.knowledge
+            )
+        }
+    )
+    package = PACKAGE.model_copy(update={"knowledge": knowledge})
+
+    projection = KnowledgeProjector().project(RuntimeState.bootstrap(package), PLAYER_AUDIENCE, "")
+
+    assert projection.rested_ids == ()
+
+
+def test_shown_once_claim_is_not_rested_when_input_names_a_recall_entity() -> None:
+    claim = next(item for item in PACKAGE.knowledge.knowledge if item.id == "k_scene_1a_entry")
+    knowledge = PACKAGE.knowledge.model_copy(
+        update={
+            "knowledge": tuple(
+                claim.model_copy(update={"shown_once": True, "recalled_by": ("lake_photograph",)})
+                if item.id == claim.id
+                else item
+                for item in PACKAGE.knowledge.knowledge
+            )
+        }
+    )
+    package = PACKAGE.model_copy(update={"knowledge": knowledge})
+    state = RuntimeState.bootstrap(package)
+    state.turn_index = 1
+
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the lake photograph.")
+
+    assert projection.rested_ids == ()
+
+
+def test_claim_without_shown_once_is_never_rested() -> None:
+    state = RuntimeState.bootstrap(PACKAGE)
+    state.turn_index = 1
+
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the room.")
+
+    shown_once_ids = {item.id for item in PACKAGE.knowledge.knowledge if item.shown_once}
+    assert set(projection.rested_ids) <= shown_once_ids
+    assert shown_once_ids, "the story rests at least one claim"
 
 
 def test_moving_3b_knowledge_hides_frame_and_scene_line_but_stays_projected() -> None:
@@ -603,3 +672,17 @@ def test_entity_references_use_whole_words_and_authored_aliases() -> None:
     assert "key_evidence" in _input_referenced_entity_ids(world, sw("Check $friend.nickname's $key_evidence.noun."))
     assert "friend_home" not in _input_referenced_entity_ids(world, sw("Inspect $friend.nickname's housework."))
     assert _input_referenced_entity_ids(world, "Inspect the blank wall.") == frozenset()
+
+
+def test_recalled_by_without_shown_once_is_refused() -> None:
+    claim = next(
+        item for item in PACKAGE.knowledge.knowledge if item.source.kind == "scene_entry" and not item.shown_once
+    )
+    defaults = claim.model_dump(mode="python")
+    assert "shown_once" not in defaults
+    assert "recalled_by" not in defaults
+    data = claim.model_dump(mode="python")
+    data["recalled_by"] = ("lake_photograph",)
+
+    with pytest.raises(ValueError, match=f"{claim.id}.*shown_once"):
+        KnowledgeDefinition.model_validate(data)

@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 from storygame.story_package.loader import load_legacy_story_package
-from storygame.story_source.convert_scene import convert_scenes
+from storygame.story_source.convert_scene import _claim_record, convert_scenes
 
 LEGACY_ROOT = Path("tests/fixtures/parity/continuity-initiative/legacy")
 
@@ -177,3 +177,16 @@ def test_match_entries_are_expanded_plain_values():
 
     assert_plain(result.scene_docs)
     assert_plain(result.match_docs)
+
+
+def test_claim_record_round_trips_shown_once():
+    package = load_legacy_story_package(LEGACY_ROOT)
+    claim = next(item for item in package.knowledge.knowledge if item.source.kind == "scene_entry")
+    default_record = _claim_record(claim)
+    assert "shown_once" not in default_record
+    assert "recalled_by" not in default_record
+    claim = claim.model_copy(update={"shown_once": True, "recalled_by": ("lake_photograph",)})
+
+    record = _claim_record(claim)
+    assert record["shown_once"] is True
+    assert record["recalled_by"] == ["lake_photograph"]

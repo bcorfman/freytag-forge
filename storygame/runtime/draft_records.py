@@ -281,3 +281,27 @@ def fixed_told_ids(state: RuntimeState, parsed: dict, refusals) -> frozenset[str
                 if binding.status == "bound":
                     ids.add(binding.entity_id)
     return frozenset(ids)
+
+
+def operated_fixed_ids(state: RuntimeState, parsed: dict) -> frozenset[str]:
+    attempt = parsed.get("attempt", {})
+    relocates = attempt.get("relocates", []) if isinstance(attempt, dict) else []
+    changes = parsed.get("changes", [])
+    state_changes = set()
+    move_changes = set()
+    fixed = fixed_ids(state)
+    for change in changes:
+        if not isinstance(change, dict):
+            continue
+        binding = bind_name(state, change.get("thing"))
+        if change.get("op") == "state":
+            state_changes.add(binding.entity_id)
+        elif change.get("op") in {"move", "place"}:
+            move_changes.add(binding.entity_id)
+
+    operated = set()
+    for name in relocates:
+        binding = bind_name(state, name)
+        if binding.entity_id in fixed and binding.entity_id in state_changes and binding.entity_id not in move_changes:
+            operated.add(binding.entity_id)
+    return frozenset(operated)

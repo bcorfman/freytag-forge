@@ -1,0 +1,17 @@
+from common import *
+SPEC = r'''TASK (make scripts/mutation_gate.py use the machine: it runs only 4 single-process pytest runs at a time on a 16-core machine, and its serial baseline alone takes 96 seconds on the snapshot tests). Change in scripts/mutation_gate.py only (plus the tests and one doc sentence below); mutant verdicts, the output format and every exit code stay exactly as they are:
+1. `--jobs` default becomes `max(1, (os.cpu_count() or 2) // 2)` (was min(4, cpu_count)). Number of scratch copies stays equal to the number of jobs actually used: `min(jobs, number_of_mutants)` (do not build copies that no mutant will use; the baseline uses copy 0).
+2. The baseline run uses pytest-xdist: `-n <baseline_workers>` where `baseline_workers = max(1, (os.cpu_count() or 2) // 2)` when `--workers` is 1 (the default), otherwise the user's `--workers`. Mutant runs keep using `--workers` exactly as today. The printed `baseline passed in <S> s; mutant timeout <T> s` line keeps using the measured baseline time; because the baseline is now faster than a serial mutant run, derive the mutant timeout from the baseline time multiplied by the number of baseline workers (a serial mutant run is slower than the parallel baseline): timeout = max(min_timeout, ceil(3 * baseline_seconds * baseline_workers)) unless `--timeout` is given. Keep `--baseline-timeout`.
+3. Print the job count once, on the line `baseline passed in ...`: `baseline passed in <S> s with <W> workers; mutant timeout <T> s; <J> jobs` (update the existing tests that assert the old text so they assert the new text; keep their intent).
+4. Create scratch copies in parallel: build the J copies with a ThreadPoolExecutor (copying is I/O bound) instead of one after another; the baseline starts as soon as copy 0 exists.
+5. Mutants are scheduled longest-expected-first is NOT needed; keep the deterministic order for results, as today.
+Add one sentence to the gate paragraph in docs/agent-workflow-guide.md: jobs default to half the cores and the baseline runs under xdist.
+NEW TESTS (exact names, appended to tests/test_mutation_gate.py, tmp git repo style, `--jobs 2` or smaller where the test needs it; keep them fast):
+- test_the_default_jobs_is_half_the_cores_and_copies_match_the_jobs_used  (monkeypatch os.cpu_count through an environment-independent route: call the helper that computes the default directly; add such a helper `default_jobs()` / `default_baseline_workers()` to the script and import them in the test; assert 16 cores -> 8, 1 core -> 1, 3 cores -> 1; a run with 2 mutants builds exactly 2 copies)
+- test_the_baseline_runs_under_xdist_and_the_line_reports_workers_and_jobs  (assert the exact line format with a regex `baseline passed in \d+\.\d s with \d+ workers; mutant timeout \d+ s; \d+ jobs`)
+- test_the_mutant_timeout_scales_with_baseline_workers  (helper `derive_timeout(baseline_seconds, workers, min_timeout)`: assert (10.0, 4, 30) -> 120, (0.5, 8, 30) -> 30, (1.1, 3, 5) -> 10)
+Time every new test and report any over 10 seconds.
+'''
+names=["test_the_default_jobs_is_half_the_cores_and_copies_match_the_jobs_used","test_the_baseline_runs_under_xdist_and_the_line_reports_workers_and_jobs","test_the_mutant_timeout_scales_with_baseline_workers"]
+allowed="^scripts/mutation_gate\\.py$|^tests/test_mutation_gate\\.py$|^docs/agent-workflow-guide\\.md$|^tests/shard_durations\\.json$"
+write("t19", manifest("t19", SPEC, "", allowed, "The gate defaults to half the cores, runs its baseline under xdist and scales the mutant timeout accordingly.", names, 3000, n=8))

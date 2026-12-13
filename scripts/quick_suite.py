@@ -110,7 +110,10 @@ def main(argv: list[str] | None = None, *, durations_path: Path = DURATIONS_PATH
         "no:cacheprovider",
         "-n",
         "auto",
-        *(str(path) for path in selected),
+        # The tests folder plus --ignore for each heavy file selects the same files as listing them all, and
+        # collects about four times faster in each worker than hundreds of file arguments.
+        "tests",
+        *(f"--ignore={path}" for path, _ in skipped),
         *pytest_arguments,
     ]
     environment = os.environ.copy()
