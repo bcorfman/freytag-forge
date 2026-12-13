@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+# ruff: noqa: E501
 import json
+from types import SimpleNamespace
 
+from storygame.runtime.draft_additions import _name_words_in_command, _without_possessive
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_repair import REPAIR_LINES, TRAVEL_LINES, repair_payload
+from storygame.runtime.draft_repair import REPAIR_LINES, TRAVEL_LINES, repair_payload, travel_repair_lines
 from storygame.runtime.draft_request import ALWAYS_LINES, CONDITIONAL_LINES, TRIGGERS
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine_text import protagonist_name
@@ -14,6 +17,130 @@ from tests.test_draft_turn import payload, reply, state_for
 
 def _damage_reply(value):
     return json.dumps(reply(changes=[{"op": "damage", "thing": "t", "by": "b", "value": value}]))
+
+
+M4_10_S3_RAW = r"""{"prose":"Kristin walks over to the refrigerator and straightens the lake photograph, which is slightly askew. The pear-shaped magnet still holds it firmly in place. The photo shows a happy memory of her and Michelle at a lake, but Kristin's mind is preoccupied with the present situation. She glances around the kitchen, taking in the disarray and searching for any signs of what might have happened to Michelle.","attempt":{"about":["lake photograph","Kristin"],"relocates":[]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"lake photograph","to":"refrigerator","by":"Kristin"}],"commitments":[],"discovery":null}"""
+M4_16_S1_RAW = r"""{"prose":"Kristin picks up the mug of tea from Michelle's workstation and walks over to the sink to rinse it, but her eyes keep drifting back to the overturned chair and the scattered manuscript pages. She turns on the faucet, and the sound of running water fills the kitchen. As she rinses the mug, she can't shake off the feeling that something is off. The kitchen is usually tidy, but now it looks like Michelle left in a hurry.","attempt":{"about":["mug of tea","sink"],"relocates":["mug of tea"]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"mug of tea","to":"sink","by":"Kristin"}],"commitments":[],"discovery":null}"""
+M4_12_S1_RAW = r"""{"prose":"Kristin wipes the screen of Michelle's phone, which she holds, with her thumb. The screen flickers to life, showing the lock screen and a few notifications, but nothing that immediately explains what happened to Michelle.","attempt":{"about":["Michelle's phone"],"relocates":[]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"Michelle's phone screen","to":"on","by":"Kristin"}],"commitments":[],"discovery":"o7"}"""
+
+
+def _retry_payload(command, raw):
+    fake = FakeModel(
+        [{"kind": "draft", "piece": 1, "raw": raw.replace('\\"', '"')}, {"kind": "draft", "piece": 1, "reply": reply()}]
+    )
+    run_draft_line(state_for(), command, fake)
+    return fake.log[1]["payload"]
+
+
+def test_a_thing_placed_on_an_untracked_name_gets_no_notice_about_line():
+    for raw, command in (
+        (M4_10_S3_RAW, "Straighten the lake photograph on the refrigerator."),
+        (M4_16_S1_RAW, "Rinse the mug of tea in the sink."),
+    ):
+        payload = _retry_payload(command, raw)
+        assert not any("notices about" in line for line in payload["instructions"])
+
+
+def test_a_person_sent_to_an_unreachable_place_still_gets_the_travel_line():
+    state = state_for()
+    fake = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(changes=[{"op": "place", "thing": "Kristin", "to": "hidden cove", "by": "Kristin"}]),
+            },
+            {"kind": "draft", "piece": 1, "reply": reply()},
+        ]
+    )
+    run_draft_line(state, "Walk there.", fake)
+    assert any("notices about" in line for line in fake.log[1]["payload"]["instructions"])
+
+
+def test_travel_notice_requires_each_name_change_guard(monkeypatch):
+    state = state_for()
+    first_reply = {"changes": [{"op": "place", "thing": "Kristin", "to": "hidden cove", "by": "Kristin"}]}
+    refusal = {"code": "name_not_available", "fields": ["changes.0.to"]}
+    assert any("notices about" in line for line in travel_repair_lines(state, first_reply, [refusal], offered_ids=()))
+    for bad_reply, bad_refusal in (
+        (first_reply, {"code": "other_refusal", "fields": ["changes.0.to"]}),
+        ({"changes": [{**first_reply["changes"][0], "op": "state"}]}, refusal),
+        (first_reply, {"code": refusal["code"], "fields": ["changes.0.thing"]}),
+        ({"changes": [{**first_reply["changes"][0], "thing": "unknown thing"}]}, refusal),
+    ):
+        assert not any(
+            "notices about" in line for line in travel_repair_lines(state, bad_reply, [bad_refusal], offered_ids=())
+        )
+    monkeypatch.setattr(
+        "storygame.runtime.draft_repair.bind_name",
+        lambda _state, _name: SimpleNamespace(status="unavailable", entity_id="player"),
+    )
+    assert not any(
+        "notices about" in line for line in travel_repair_lines(state, first_reply, [refusal], offered_ids=())
+    )
+    monkeypatch.setattr(
+        "storygame.runtime.draft_repair.bind_name",
+        lambda _state, _name: SimpleNamespace(status="bound", entity_id="captives"),
+    )
+    assert any("notices about" in line for line in travel_repair_lines(state, first_reply, [refusal], offered_ids=()))
+
+
+def test_a_missing_name_loses_its_leading_possessive():
+    payload = _retry_payload(
+        "Hang my coat on the back door.", M4_10_S3_RAW.replace("lake photograph", "Kristin's coat")
+    )
+    assert payload["repair"]["problems"] == [
+        {"field": "changes.0.thing", "problem": "There is no coat here. Show Kristin look for it and not find it."}
+    ]
+
+
+def test_a_piece_of_a_known_thing_is_not_called_missing():
+    state = state_for()
+    assert _without_possessive("Michelle's phone screen", state) is None
+    payload = repair_payload(
+        {"instructions": [], "command": "Wipe Michelle's phone screen."},
+        previous_reply="{}",
+        refusals=[{"step": 7, "code": "name_not_available", "fields": ["changes.0.thing"]}],
+        state=state,
+        first_reply=json.loads(M4_12_S1_RAW.replace('\\"', '"')),
+    )
+    assert not any(
+        "There is no" in row["problem"] and "screen" in row["problem"] for row in payload["repair"]["problems"]
+    )
+
+
+def test_a_single_unknown_word_is_still_called_missing():
+    state = state_for()
+    payload = repair_payload(
+        {"instructions": [], "command": "Look for a glass."},
+        previous_reply="{}",
+        refusals=[{"step": 7, "code": "name_not_available", "fields": ["changes.0.thing"]}],
+        state=state,
+        first_reply={"changes": [{"thing": "glass"}]},
+    )
+    assert payload["repair"]["problems"][0]["problem"].startswith("There is no glass here.")
+
+
+def test_possessive_stripping_is_shared(monkeypatch):
+    assert _without_possessive("") == ""
+    assert _without_possessive("Kristin's coat") == "coat"
+    assert _without_possessive("my coat") == "coat"
+    assert _without_possessive("the nurse's badge") == "badge"
+    assert _without_possessive("the coat") == "coat"
+    assert _without_possessive("my", state_for()) == ""
+    assert _without_possessive("coat") == "coat"
+    assert _without_possessive("front hall") == "front hall"
+    assert _name_words_in_command("Kristin's coat", ("hang", "my", "coat", "on", "the", "hook"))
+
+    def ambiguous_prefix(state, name):
+        return SimpleNamespace(status="ambiguous" if name == "known fragment" else "unavailable")
+
+    monkeypatch.setattr("storygame.runtime.draft_additions.bind_name", ambiguous_prefix)
+    assert _without_possessive("known fragment detail", state_for()) == "known fragment detail"
+
+
+def test_a_bound_single_word_is_not_called_missing():
+    assert _without_possessive("phone", state_for()) is None
 
 
 def test_damage_retry_uses_specific_problem_for_disallowed_damage():

@@ -6,7 +6,7 @@ import json
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
 
-from storygame.runtime.draft_additions import _name_words_in_command, _words
+from storygame.runtime.draft_additions import _name_words_in_command, _without_possessive, _words
 from storygame.runtime.draft_cues import cue_sent
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import bind_name
@@ -127,8 +127,7 @@ def missing_player_named_name(reply: Mapping | None, command: str, refusal: Mapp
         name = entry[parts[2]].strip()
         if not name:
             continue
-        if name.split(None, 1)[0].casefold() in {"a", "an", "the"}:
-            name = name.split(None, 1)[1].strip() if len(name.split(None, 1)) == 2 else ""
+        name = _without_possessive(name, state)
         if not name:
             continue
         if state is not None and bind_name(state, name).status in {"bound", "ambiguous"}:
@@ -199,6 +198,7 @@ def travel_repair_lines(
     thing_id = bearing_thing(state, offered_ids, exclude=used)
     thing_line = None if thing_id is None else TRAVEL_THING.format(thing=bearing_name(state, thing_id))
     lines = []
+    world = world_for(state.package, state.facts)
     changes = first_reply.get("changes", ())
     if not isinstance(changes, list):
         return lines
@@ -222,7 +222,14 @@ def travel_repair_lines(
                     lines.append(TRAVEL_SHUT.format(place=place))
                 if thing_line is not None:
                     lines.append(thing_line)
-            elif code == "name_not_available" and change.get("op") == "place" and field == f"changes.{index}.to":
+            elif code == "name_not_available":
+                if change.get("op") != "place" or field != f"changes.{index}.to":
+                    continue
+                binding = bind_name(state, str(change.get("thing", "")))
+                if binding.status != "bound":
+                    continue
+                if not (world.is_a(binding.entity_id, "character") or world.is_a(binding.entity_id, "group")):
+                    continue
                 if thing_line is not None:
                     lines.append(thing_line)
     return lines
