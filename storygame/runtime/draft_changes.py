@@ -89,6 +89,15 @@ def _apply_one(
     to = None
     if change.op == "place":
         to_binding, refusal = _bound(state, change.to or "", "to", index, refs, answered_entity_id)
+        if refusal and change.to is not None:
+            destination = change.to.strip()
+            if destination.casefold().startswith("the "):
+                destination = destination[4:].strip()
+            if destination.casefold() == "floor":
+                floor_area = world.floor_area(thing)
+                if floor_area is not None:
+                    to_binding = NameBinding("bound", entity_id=floor_area)
+                    refusal = None
         if refusal:
             return _ApplyOneResult(refusal=refusal)
         if to_binding.status == "ambiguous":

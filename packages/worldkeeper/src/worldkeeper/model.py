@@ -1438,6 +1438,10 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             else next((ancestor for ancestor in self.chain(entity_id) if self._is_a(ancestor, "area")), None)
         )
 
+    def floor_area(self, entity_id):
+        """Return the area that holds an entity, or the area itself."""
+        return self.area(entity_id)
+
     def areas_within(self, area_id) -> tuple[str, ...]:
         """Return an area and every descendant area, in sorted order."""
         if not self._is_a(area_id, "area"):
