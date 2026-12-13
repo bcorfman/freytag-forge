@@ -423,7 +423,7 @@ def parse_draft_reply(raw: str, *, opportunity_handles: Collection[str] = ()) ->
     clarify_items = _list(obj["clarify"], "clarify")
     clarify = tuple(_string(item, f"clarify.{i}", nonempty=True, limit=80) for i, item in enumerate(clarify_items))
     if len(clarify) == 1:
-        _refuse("bad_value", "clarify")
+        clarify = ()
     additions = _list(obj["additions"], "additions")
     if len(additions) > 4:
         _refuse("too_many", "additions")

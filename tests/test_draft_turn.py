@@ -20,6 +20,20 @@ from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
 
+M3_02_SAMPLE_3_RAW = (
+    '{"prose":"Kristin calls out to the postman and the neighbour, asking them to come in from the porch, but '
+    "there is no locksmith on the porch. The neighbour and the postman exchange a glance, then step further into "
+    'the kitchen.","attempt":{"about":["locksmith"],"relocates":[]},"clarify":["locksmith"],'
+    '"additions":[],"changes":[],"commitments":[],"discovery":null}'
+)
+M3_03_SAMPLE_3_RAW = (
+    '{"prose":"Kristin attempts to hang her coat on the back door, but it\'s not clear where she would put it '
+    "since the door is forced and doesn't latch properly. The splintered frame and open door make it difficult to "
+    'find a suitable place for her coat.","attempt":{"about":["coat","back door"],"relocates":["coat"]},'
+    '"clarify":["coat"],"additions":[{"ref":"new1","name":"Kristin\'s coat","kind":"thing",'
+    '"parent":"Kristin","description":"a coat"}],"changes":[],"commitments":[],"discovery":null}'
+)
+
 
 def reply(prose: str = sw("$player.first studies the back door."), **overrides):
     value = {
@@ -51,6 +65,50 @@ def payload(state: RuntimeState) -> str:
 
 def _change_reply(changes):
     return reply(sw("$player.first changes the scene."), attempt={"about": [], "relocates": []}, changes=changes)
+
+
+def test_the_locksmith_reply_commits_on_the_first_call():
+    state = state_for()
+    fake = FakeModel([{"kind": "draft", "piece": 1, "raw": M3_02_SAMPLE_3_RAW}])
+
+    result = run_draft_line(state, "Call the locksmith in from the porch.", fake)
+
+    assert len(fake.log) == 1
+    assert result.records[0].outcome == "committed"
+    assert result.published == (
+        "Kristin calls out to the postman and the neighbour, asking them to come in from the porch, but there is "
+        "no locksmith on the porch. The neighbour and the postman exchange a glance, then step further into the "
+        "kitchen."
+    )
+
+
+def test_the_coat_reply_is_refused_for_the_named_coat_and_retried_with_the_look_for_it_line():
+    state = state_for()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "raw": M3_03_SAMPLE_3_RAW},
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    "Kristin looks for the coat and does not find it.",
+                    attempt={"about": ["coat", "back door"], "relocates": []},
+                ),
+            },
+        ]
+    )
+
+    result = run_draft_line(state, "Hang a coat on the back door.", fake)
+
+    record = result.records[0]
+    assert any(
+        refusal.code == "player_named_creation" and refusal.fields == ["additions.0.name"]
+        for refusal in record.refusals
+    )
+    assert len(fake.log) == 2
+    problems = fake.log[1]["payload"]["repair"]["problems"]
+    assert not any(problem["problem"] == "This field has a value that is not allowed." for problem in problems)
+    assert problems[0]["field"] == "additions.0.name"
 
 
 def assert_refused_piece(setup, changes, expected):
