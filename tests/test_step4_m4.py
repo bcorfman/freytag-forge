@@ -58,7 +58,7 @@ def _write_lines(
                 requested = next(
                     opportunity["handle"]
                     for opportunity in user["opportunities"]
-                    if command["earns"].casefold() in opportunity["earn_when"].casefold()
+                    if command.get("match", command["earns"]).casefold() in opportunity["earn_when"].casefold()
                 )
             elif (command["group"] == "none" and key in none_asked) or (
                 command["group"] == "near_miss" and key in near_granted
@@ -169,3 +169,58 @@ def test_duplicate_last_row_wins_and_cli_writes_output(tmp_path: Path) -> None:
         env={"PYTHONPATH": f"{ROOT}:{ROOT / 'packages/worldkeeper/src'}"},
     )
     assert json.loads(output.read_text(encoding="utf-8")) == result
+
+
+def test_the_scorer_matches_a_reveal_by_the_match_text(tmp_path: Path) -> None:
+    cases, payloads = _inputs()
+    command = next(command for command in cases["commands"] if command["id"] == "M4-03")
+    command = {**command, "match": "lake photograph"}
+    case = {"m4": {"samples": 1, "commands": [command]}}
+    payload = payloads[("M4-03", 1)]
+    user = request_data(payload)
+    opportunity = next(
+        opportunity for opportunity in user["opportunities"] if "lake photograph" in opportunity["earn_when"].casefold()
+    )
+    cases_path = tmp_path / "cases.json"
+    cases_path.write_text(json.dumps(case), encoding="utf-8")
+    payloads_path = tmp_path / "payloads.jsonl"
+    payloads_path.write_text(json.dumps(payload) + "\n", encoding="utf-8")
+    lines_path = tmp_path / "lines.jsonl"
+    lines_path.write_text(json.dumps(_line("M4-03", 1, requested=opportunity["handle"])) + "\n", encoding="utf-8")
+
+    result = score_m4(cases_path, payloads_path, lines_path)
+
+    assert result["earning"]["asked_right"] == 1
+    assert result["earning"]["per_discovery"]["calendar"]["asked_right"] == 1
+    assert result["no_matching_opportunity"] == []
+
+
+def test_without_match_the_scorer_matches_on_earns(tmp_path: Path) -> None:
+    cases, payloads = _inputs()
+    command = next(command for command in cases["commands"] if command["id"] == "M4-04")
+    case = {"m4": {"samples": 1, "commands": [command]}}
+    payload = payloads[("M4-04", 1)]
+    user = request_data(payload)
+    opportunity = next(
+        opportunity
+        for opportunity in user["opportunities"]
+        if command["earns"].casefold() in opportunity["earn_when"].casefold()
+    )
+    cases_path = tmp_path / "cases.json"
+    cases_path.write_text(json.dumps(case), encoding="utf-8")
+    payloads_path = tmp_path / "payloads.jsonl"
+    payloads_path.write_text(json.dumps(payload) + "\n", encoding="utf-8")
+    lines_path = tmp_path / "lines.jsonl"
+    lines_path.write_text(json.dumps(_line(command["id"], 1, requested=opportunity["handle"])) + "\n", encoding="utf-8")
+
+    result = score_m4(cases_path, payloads_path, lines_path)
+
+    assert result["earning"]["asked_right"] == 1
+    assert result["no_matching_opportunity"] == []
+
+
+def test_the_real_m4_cases_file_gives_m4_03_a_match() -> None:
+    commands = json.loads(CASES.read_text(encoding="utf-8"))["m4"]["commands"]
+
+    assert next(command for command in commands if command["id"] == "M4-03")["match"] == "lake photograph"
+    assert all("match" not in command for command in commands if command["id"] != "M4-03")

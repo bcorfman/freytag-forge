@@ -160,6 +160,54 @@ def test_the_2a_reveal_check_offers_the_badge_reveal() -> None:
     assert any(reveal_id == "k_sl_2a_e_r1" for record in result.records for reveal_id in record.offered.values())
 
 
+def test_the_2a_reveal_check_is_a_first_look() -> None:
+    cases = json.loads((CASES_ROOT / "cases-m6.json").read_text(encoding="utf-8"))
+    reveal = next(group for group in cases["groups"] if group["id"] == "M6-reveal-ci-2A")
+
+    assert reveal["commands"][0]["text"] == "Inspect the inspector badges closely."
+    assert len(reveal["prelude"]) == 1
+    assert reveal["prelude"][0]["text"].startswith("Promise Brandon")
+
+
+def test_the_2a_reveal_check_request_offers_the_badge_reveal(tmp_path: Path) -> None:
+    cases = sw_frozen_data(json.loads((CASES_ROOT / "cases-m6.json").read_text(encoding="utf-8")))
+    group = next(group for group in cases["groups"] if group["id"] == "M6-reveal-ci-2A")
+    failures: list[dict] = []
+    state = step4_cues._prepare(group, failures)
+    seen = {}
+
+    def model(request):
+        seen.update(request.handles)
+        return step4_cues._raw_reply({"about": ["inspector badges"]}, request)
+
+    step4_cues.run_draft_line(state, group["commands"][0]["text"], model, line_index=1)
+
+    assert failures == []
+    assert seen and "k_sl_2a_e_r1" in seen.values()
+    assert group["commands"][0]["text"] == "Inspect the inspector badges closely."
+
+
+def test_the_other_m6_groups_are_unchanged_by_the_reveal_rebuild(tmp_path: Path) -> None:
+    cases = sw_frozen_data(json.loads((CASES_ROOT / "cases-m6.json").read_text(encoding="utf-8")))
+    path = tmp_path / "cases-m6.json"
+    path.write_text(json.dumps(cases), encoding="utf-8")
+    out = tmp_path / "out"
+    run_dry(path, out)
+
+    committed = [
+        json.loads(line)
+        for line in (CASES_ROOT / "dry/m6/payloads.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    rebuilt = [
+        json.loads(line) for line in (out / "payloads.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()
+    ]
+    committed_other = [row for row in committed if row["case"] != "M6-reveal-ci-2A"]
+    rebuilt_other = [row for row in rebuilt if row["case"] != "M6-reveal-ci-2A"]
+
+    assert rebuilt_other == committed_other
+
+
 def test_the_2a_closing_case_does_not_offer_the_badge_reveal() -> None:
     result = _run_m6_group(_m6_group("M6-closing-ci-2A"))
 
