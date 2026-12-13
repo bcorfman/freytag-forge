@@ -10,6 +10,7 @@ from storygame.runtime.step4_live import (
     GATE_S_REQUEST_LIMIT,
     GATE_S_REQUESTS_PER_LINE,
     TOTAL_REQUESTS,
+    TOTAL_USD,
     RefusedToStart,
     check_approval,
     gate_s_allows_next,
@@ -22,6 +23,11 @@ from tests.story_words import sw_frozen_data
 
 ROOT = Path(__file__).parents[1]
 RUN_ROOT = ROOT / ".plans/new-game-plan/step4-run"
+
+
+def test_paid_run_ceiling_values_are_pinned() -> None:
+    assert TOTAL_REQUESTS == 3000
+    assert pytest.approx(3.30) == TOTAL_USD
 
 
 def _frozen_payloads(tmp_path: Path) -> Path:
