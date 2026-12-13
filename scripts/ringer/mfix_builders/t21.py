@@ -1,0 +1,22 @@
+from common import *
+P="9367fb77"
+SPEC = r'''TASK (close six gaps the mutation gate found in the per-character scene field table, and remove two lines of dead code). The gate (scripts/mutation_gate.py; paragraph in docs/agent-workflow-guide.md) broke only the lines the table change added; six breakages survived every test. Read storygame/story_package/scene_fields.py, `_per_character_field` in storygame/story_source/l1_scene.py, the field loop in `storygame/story_source/convert_scene.py` and tests/test_scene_field_registry.py first.
+1. Dead code (two survivors on `... or ""`): `SourceMessages.multiline_value` and `line_wrong_type` are `str | None = None` and the validator writes `spec.source_messages.multiline_value or ""` / `... line_wrong_type or ""`. Make both plain `str = ""` fields (keep the same rows' values) and drop the two `or ""` fallbacks in `_per_character_field` (storygame/story_source/l1_scene.py). No message text changes. Update tests/test_scene_field_registry.py only where it asserts `None` for an unused message (it must now assert the empty string).
+2. A bare carriage return (l1_scene.py, the multi-line check `"\n" in raw_value or "\r" in raw_value`): add a test that a want containing only `"\r"` (for example `"first\rsecond"`) reports `want text must be a single line` while a clean one reports nothing.
+3. The `clock` key: `character_id not in spec.extra_keys` survives because `clock` also matches the snake-case id pattern, so checking it changes no result. Exempt exactly that mutant (reason: the extra key `clock` also matches the snake-case id pattern, so skipping the pattern check for it cannot change any result) in scripts/mutation_exemptions/t21.json as a JSON list of {"file","text","reason"} (copy the exact `file`/`text` form from the gate's SURVIVED line; see scripts/mutation_exemptions/draft_pressure.json for the shape).
+4. Empty values are omitted from the output (convert_scene.py, `if value:` in the field loop): add a test that builds the scene document for a scene whose `wants` and `pressure_moments` are empty and asserts neither key appears, and for a scene with `wants` set asserts the key appears with the same mapping. Use the same helper the existing round-trip test uses (read test_conversion_round_trips_every_registered_field).
+NEW TESTS (exact names, appended to tests/test_scene_field_registry.py):
+- test_a_bare_carriage_return_makes_a_want_multi_line
+- test_empty_per_character_fields_are_left_out_of_the_scene_document
+- test_unused_source_messages_are_empty_strings
+Prove it with the gate: `.venv/bin/python scripts/mutation_gate.py --base BASE --paths storygame/story_package/scene_fields.py storygame/story_source/l1_scene.py storygame/story_source/convert_scene.py storygame/story_source/c_scene.py storygame/story_package/loader.py --tests tests/test_scene_field_registry.py tests/test_scene_wants.py --exempt scripts/mutation_exemptions/t21.json` (about 3 minutes; run it once at the end); it must end `survived 0`. Time every new test and report any over 10 seconds.
+'''.replace("BASE", P)
+names=["test_a_bare_carriage_return_makes_a_want_multi_line","test_empty_per_character_fields_are_left_out_of_the_scene_document","test_unused_source_messages_are_empty_strings"]
+CHECK = r'''if [ "${RINGER_SELF_CHECK_TREE_OK:-}" != 1 ]; then
+  timeout 1200 $PY scripts/mutation_gate.py --base BASE --paths storygame/story_package/scene_fields.py storygame/story_source/l1_scene.py storygame/story_source/convert_scene.py storygame/story_source/c_scene.py storygame/story_package/loader.py --tests tests/test_scene_field_registry.py tests/test_scene_wants.py --exempt scripts/mutation_exemptions/t21.json > $W/out/gate21.log 2>&1 || { grep -E "^(SURVIVED|ERROR)|^mutation gate" $W/out/gate21.log | head -30; if grep -q "^baseline" $W/out/gate21.log; then grep -A 40 "^baseline" $W/out/gate21.log | head -45; fi; echo "the gate still lists uncaught mutants"; exit 1; }
+  tail -1 $W/out/gate21.log | grep -q "survived 0 of" || { tail -5 $W/out/gate21.log; exit 1; }
+fi
+if grep -nE "(multiline_value|line_wrong_type) or" storygame/story_source/l1_scene.py; then echo "the two or-empty-string fallbacks must be gone"; exit 1; fi
+'''.replace("BASE", P)
+allowed="^storygame/story_package/scene_fields\\.py$|^storygame/story_source/l1_scene\\.py$|^tests/test_scene_field_registry\\.py$|^scripts/mutation_exemptions/t21\\.json$"
+write("t21", manifest("t21", SPEC, CHECK, allowed, "The six table gaps are covered or exempted with a reason, and the dead or-empty fallbacks are gone.", names, 2400))
