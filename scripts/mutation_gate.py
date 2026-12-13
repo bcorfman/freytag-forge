@@ -30,7 +30,13 @@ class Mutant:
     replacement: str
 
 
-_active_processes: set[subprocess.Popen[bytes]] = set()
+@dataclass(frozen=True)
+class TestResult:
+    returncode: int | None
+    output: str
+
+
+_active_processes: set[subprocess.Popen[str]] = set()
 _active_lock = threading.Lock()
 
 
@@ -228,7 +234,48 @@ def _load_exemptions(path: str | None) -> list[dict[str, str]]:
     return entries
 
 
-def _run_mutant(root: Path, mutant: Mutant, tests: list[str], workers: int, timeout: float) -> bool | None:
+def _pytest_command(tests: list[str], workers: int) -> list[str]:
+    command = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "addopts=", "-x"]
+    if workers > 1:
+        command.extend(["-n", str(workers)])
+    command.extend(tests)
+    return command
+
+
+def _run_pytest(root: Path, tests: list[str], workers: int, timeout: float) -> TestResult:
+    process = subprocess.Popen(
+        _pytest_command(tests, workers),
+        cwd=root,
+        env={
+            **os.environ,
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": os.pathsep.join((str(root), str(root / "packages/worldkeeper/src"))),
+        },
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        start_new_session=True,
+    )
+    with _active_lock:
+        _active_processes.add(process)
+    try:
+        try:
+            output, _ = process.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired as error:
+            if os.name == "posix":
+                os.killpg(process.pid, signal.SIGTERM)
+            else:
+                process.terminate()
+            output, _ = process.communicate()
+            output = output or str(error)
+            return TestResult(None, output)
+        return TestResult(process.returncode, output)
+    finally:
+        with _active_lock:
+            _active_processes.discard(process)
+
+
+def _run_mutant(root: Path, mutant: Mutant, tests: list[str], workers: int, timeout: float) -> TestResult | None:
     path = root / mutant.path
     original = path.read_bytes()
     data = original[: mutant.start] + mutant.replacement.encode("utf-8") + original[mutant.end :]
@@ -237,55 +284,24 @@ def _run_mutant(root: Path, mutant: Mutant, tests: list[str], workers: int, time
     except SyntaxError:
         return None
     path.write_bytes(data)
-    command = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "addopts=", "-x"]
-    if workers > 1:
-        command.extend(["-n", str(workers)])
-    command.extend(tests)
-    process = subprocess.Popen(
-        command,
-        cwd=root,
-        env={
-            **os.environ,
-            "PYTHONDONTWRITEBYTECODE": "1",
-            "PYTHONPATH": os.pathsep.join((str(root), str(root / "packages/worldkeeper/src"))),
-        },
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        start_new_session=True,
-    )
-    with _active_lock:
-        _active_processes.add(process)
     try:
-        try:
-            returncode = process.wait(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            if os.name == "posix":
-                os.killpg(process.pid, signal.SIGTERM)
-            else:
-                process.terminate()
-            process.wait()
-            return False
-        return returncode == 0
-    except subprocess.TimeoutExpired:
-        return False
+        return _run_pytest(root, tests, workers, timeout)
     finally:
-        with _active_lock:
-            _active_processes.discard(process)
         path.write_bytes(original)
 
 
 def _copy_paths(root: Path, destination: Path) -> None:
-    excluded = {".plans", "scripts/ringer", "docs", ".venv", "node_modules"}
     paths = _git(["ls-files", "-z", "--cached", "--others", "--exclude-standard"], root).split("\0")
     for name in paths:
-        if not name or any(name == prefix or name.startswith(prefix + "/") for prefix in excluded):
+        if not name or name == ".venv":
             continue
         source = root / name
-        if source.is_symlink():
-            continue
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
+    venv = root / ".venv"
+    if venv.exists() or venv.is_symlink():
+        (destination / ".venv").symlink_to(venv.resolve())
 
 
 def _make_scratch_copies(root: Path, jobs: int) -> tuple[Path, list[Path]]:
@@ -305,30 +321,35 @@ def _make_scratch_copies(root: Path, jobs: int) -> tuple[Path, list[Path]]:
 
 def _run_parallel(
     root: Path, mutants: list[Mutant], tests: list[str], workers: int, jobs: int, timeout: float
-) -> dict[Mutant, bool | None]:
+) -> tuple[dict[Mutant, TestResult | None], TestResult]:
     scratch, copies = _make_scratch_copies(root, jobs)
-    mutant_queue: queue.SimpleQueue[Mutant] = queue.SimpleQueue()
-    for mutant in mutants:
-        mutant_queue.put(mutant)
-
-    def run_worker(copy: Path) -> list[tuple[Mutant, bool | None]]:
-        results = []
-        while True:
-            try:
-                mutant = mutant_queue.get_nowait()
-            except queue.Empty:
-                return results
-            results.append((mutant, _run_mutant(copy, mutant, tests, workers, timeout)))
-
-    executor = concurrent.futures.ThreadPoolExecutor(max_workers=min(jobs, len(mutants)))
     try:
-        futures = [executor.submit(run_worker, copy) for copy in copies]
-        results = {}
-        for future in futures:
-            results.update(future.result())
-        return results
+        baseline = _run_pytest(copies[0], tests, workers, timeout)
+        if baseline.returncode != 0:
+            return {}, baseline
+        mutant_queue: queue.SimpleQueue[Mutant] = queue.SimpleQueue()
+        for mutant in mutants:
+            mutant_queue.put(mutant)
+
+        def run_worker(copy: Path) -> list[tuple[Mutant, TestResult | None]]:
+            results = []
+            while True:
+                try:
+                    mutant = mutant_queue.get_nowait()
+                except queue.Empty:
+                    return results
+                results.append((mutant, _run_mutant(copy, mutant, tests, workers, timeout)))
+
+        executor = concurrent.futures.ThreadPoolExecutor(max_workers=min(jobs, len(mutants)))
+        try:
+            futures = [executor.submit(run_worker, copy) for copy in copies]
+            results = {}
+            for future in futures:
+                results.update(future.result())
+            return results, baseline
+        finally:
+            executor.shutdown(wait=True, cancel_futures=True)
     finally:
-        executor.shutdown(wait=True, cancel_futures=True)
         shutil.rmtree(scratch, ignore_errors=True)
 
 
@@ -345,6 +366,10 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--paths", nargs="+", default=["storygame", "scripts"])
     parser.add_argument("--list", action="store_true")
     return parser
+
+
+def _collection_error_for_mutant(mutant: Mutant, output: str) -> bool:
+    return any("error" in line.lower() and mutant.path in line for line in output.splitlines())
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -371,13 +396,26 @@ def main(argv: list[str] | None = None) -> int:
             for mutant in mutants:
                 print(f"{mutant.path}:{mutant.line} {mutant.operator}")
             return 0
-        killed = survived = 0
-        results = _run_parallel(root, mutants, args.tests, args.workers, args.jobs, args.timeout) if mutants else {}
+        killed = survived = errors = 0
+        if mutants:
+            results, baseline = _run_parallel(root, mutants, args.tests, args.workers, args.jobs, args.timeout)
+            if baseline.returncode != 0:
+                print("baseline failed: the tests do not pass without any mutation, so no mutant result can be trusted")
+                print("\n".join(baseline.output.splitlines()[-30:]))
+                return 2
+        else:
+            results = {}
         for mutant in mutants:
             result = results[mutant]
             if result is None:
                 continue
-            if result:
+            if (
+                result.returncode is None
+                or result.returncode == 1
+                or (result.returncode == 2 and _collection_error_for_mutant(mutant, result.output))
+            ):
+                killed += 1
+            elif result.returncode == 0:
                 survived += 1
                 exempt = next(
                     (
@@ -396,8 +434,12 @@ def main(argv: list[str] | None = None) -> int:
                         f"{_short(mutant.original)} -> {_short(mutant.replacement)}"
                     )
             else:
-                killed += 1
-        total = killed + survived
+                errors += 1
+                print(f"ERROR {mutant.path}:{mutant.line} {mutant.operator}: pytest exited {result.returncode}")
+        total = killed + survived + errors
+        if errors:
+            print(f"mutation gate: killed {killed}, survived {survived}, errors {errors} of {total}")
+            return 2
         print(f"mutation gate: killed {killed}, survived {survived} of {total}")
         return int(survived > args.max_survivors)
     except (OSError, RuntimeError, ValueError, SyntaxError) as error:
