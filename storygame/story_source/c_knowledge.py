@@ -422,6 +422,8 @@ def _definition(
         speaker_text=_speaker_text(claim, variant, parts),
         voiceable=claim.get("voiceable", variant.get("voiceable", reveal.get("voiceable", True))),
         repeatable=claim.get("repeatable", variant.get("repeatable", reveal.get("repeatable", False))),
+        shown_once=claim.get("shown_once", False),
+        recalled_by=tuple(claim.get("recalled_by", ())),
     )
 
 

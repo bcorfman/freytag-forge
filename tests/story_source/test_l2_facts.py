@@ -117,3 +117,15 @@ def test_undeclared_fact_diagnostic(tmp_path: Path) -> None:
     assert diagnostic.address and diagnostic.field
     assert "missing_fact" in diagnostic.message
     _assert_clean(story_source, tmp_path)
+
+
+def test_recalled_by_unknown_entity_is_reported(tmp_path: Path) -> None:
+    story_source = require_story_source()
+    root = copy_fixture("mini_ok", tmp_path)
+    patch_source(root, "scenes/1A.yaml", "entry_claims[k_scene_1a_entry].shown_once", True)
+    patch_source(root, "scenes/1A.yaml", "entry_claims[k_scene_1a_entry].recalled_by", ["missing_entity"])
+
+    diagnostics = story_source.check_source_tree(root)
+    assert _names(story_source, root) == ["L2.dangling_ref"]
+    assert diagnostics[0].field == "recalled_by"
+    assert "missing_entity" in diagnostics[0].message
