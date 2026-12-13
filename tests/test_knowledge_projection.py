@@ -18,7 +18,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
-from storygame.story_package.models import Audience
+from storygame.story_package.models import Audience, KnowledgeDefinition
 from storygame.story_source.lookup import story_text
 from tests._legacy_package import legacy_package
 from tests.story_words import sw
@@ -603,3 +603,15 @@ def test_entity_references_use_whole_words_and_authored_aliases() -> None:
     assert "key_evidence" in _input_referenced_entity_ids(world, sw("Check $friend.nickname's $key_evidence.noun."))
     assert "friend_home" not in _input_referenced_entity_ids(world, sw("Inspect $friend.nickname's housework."))
     assert _input_referenced_entity_ids(world, "Inspect the blank wall.") == frozenset()
+
+
+def test_recalled_by_without_shown_once_is_refused() -> None:
+    claim = next(item for item in PACKAGE.knowledge.knowledge if item.source.kind == "scene_entry")
+    defaults = claim.model_dump(mode="python")
+    assert "shown_once" not in defaults
+    assert "recalled_by" not in defaults
+    data = claim.model_dump(mode="python")
+    data["recalled_by"] = ("lake_photograph",)
+
+    with pytest.raises(ValueError, match=f"{claim.id}.*shown_once"):
+        KnowledgeDefinition.model_validate(data)

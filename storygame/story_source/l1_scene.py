@@ -343,6 +343,8 @@ def _claim(value: object, address: str, issue: Issue, *, entry: bool = False) ->
         "audience": _rule("any", True),
         "voiceable": _rule("bool"),
         "repeatable": _rule("bool"),
+        "shown_once": _rule("bool"),
+        "recalled_by": _rule("list"),
         "commits_subset": _rule("mapping"),
         "action_contract": _rule("mapping"),
         "extra_claims": _rule("list"),
@@ -357,6 +359,17 @@ def _claim(value: object, address: str, issue: Issue, *, entry: bool = False) ->
     _id(record.get("claim_id"), address, "claim_id", _SNAKE, issue)
     _strings(record.get("entities"), address, "entities", issue)
     _strings(record.get("reach"), address, "reach", issue)
+    if "recalled_by" in record:
+        _strings(record["recalled_by"], address, "recalled_by", issue)
+    if not entry:
+        for field in ("shown_once", "recalled_by"):
+            if field in record:
+                issue(
+                    "L1.claim_field",
+                    address,
+                    field,
+                    f"claim {record.get('claim_id')!r} may use {field!r} only in entry_claims",
+                )
     if "when" in record:
         _condition(record["when"], address, "when", issue)
     if "text_when" in record:
@@ -620,6 +633,8 @@ def _check_variant(value: object, address: str, issue: Issue, reveal_defaults: d
         "audience": _rule("any"),
         "voiceable": _rule("bool"),
         "repeatable": _rule("bool"),
+        "shown_once": _rule("bool"),
+        "recalled_by": _rule("list"),
         "commits_subset": _rule("mapping"),
         "action_contract": _rule("mapping"),
         "extra_claims": _rule("list"),
@@ -649,6 +664,14 @@ def _check_variant_claim(record: dict[Any, Any], address: str, issue: Issue, rev
         for key in claim_keys & record.keys():
             issue("L1.claim_keys_without_claim", address, str(key), f"claim key {key!r} requires 'claim_id'")
     else:
+        for field in ("shown_once", "recalled_by"):
+            if field in record:
+                issue(
+                    "L1.claim_field",
+                    address,
+                    field,
+                    f"claim {record.get('claim_id')!r} may use {field!r} only in entry_claims",
+                )
         for key in ("entities", "reach"):
             if key in record:
                 _strings(record[key], address, key, issue)
