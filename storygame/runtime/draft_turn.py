@@ -23,7 +23,7 @@ from storygame.runtime.draft_records import (
     refusal,
 )
 from storygame.runtime.draft_remembered import remembered_detail
-from storygame.runtime.draft_repair import MAX_LINE_CALLS, repair_payload
+from storygame.runtime.draft_repair import MAX_LINE_CALLS, missing_player_named_name, repair_payload
 from storygame.runtime.draft_reply import (
     DraftReply,
     ReplyRefused,
@@ -701,6 +701,29 @@ def _merge_repair(record, repaired, published, near_cue, state, question=None):
         merged = record_update(merged, {"discovery": record.discovery})
     if merged.review is None and record.review is not None:
         merged = record_update(merged, {"review": record.review})
+    first_missing_name = next(
+        (
+            name
+            for refusal_item in record.refusals
+            for name in [
+                missing_player_named_name(
+                    record.parsed_reply,
+                    record.command,
+                    refusal_item.model_dump(mode="python"),
+                    state=state,
+                )
+            ]
+            if name is not None
+        ),
+        None,
+    )
+    if not merged.fallback:
+        first_missing_name = None
+    if first_missing_name is not None:
+        merged = record_update(
+            merged,
+            {"text": fallback_line(state, tuple(merged.offered.values()), missing_name=first_missing_name)},
+        )
     dropped, flattened = _repair_diff(record, merged)
     merged = record_update(
         merged, {"repair": {"attempted": True, "reasons": reasons, "repair_dropped": dropped, "flattened": flattened}}

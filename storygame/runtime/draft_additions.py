@@ -44,12 +44,11 @@ def _same_word(left: str, right: str) -> bool:
     )
 
 
-def _name_words_in_command(name: str, command_words: tuple[str, ...]) -> bool:
-    original_words = _words(name)
+def _without_possessive(name: str, state=None) -> str | None:
     parts = name.strip().split()
     if not parts:
-        stripped = parts
-    elif parts[0].casefold() in {"my", "her", "his", "their", "our", "your"}:
+        return ""
+    if parts[0].casefold() in {"my", "her", "his", "their", "our", "your"}:
         stripped = parts[1:]
     else:
         possessive_index = next(
@@ -62,9 +61,25 @@ def _name_words_in_command(name: str, command_words: tuple[str, ...]) -> bool:
             None,
         )
         stripped = parts[possessive_index + 1 :] if possessive_index is not None else parts
-    words = _words(" ".join(stripped)) if stripped else original_words
-    if words and words[0] in {"a", "an", "the"}:
-        words = words[1:]
+    if stripped and stripped[0].casefold() in {"a", "an", "the"}:
+        stripped = stripped[1:]
+    if not stripped:
+        return ""
+    stripped_name = " ".join(stripped)
+    if state is None:
+        return stripped_name
+    if bind_name(state, stripped_name).status in {"bound", "ambiguous"}:
+        return None
+    for end in range(1, len(stripped)):
+        if bind_name(state, " ".join(stripped[:end])).status == "bound":
+            return None
+    return stripped_name
+
+
+def _name_words_in_command(name: str, command_words: tuple[str, ...]) -> bool:
+    original_words = _words(name)
+    stripped = _without_possessive(name)
+    words = _words(stripped) if stripped else original_words
     return all(any(_same_word(word, command_word) for command_word in command_words) for word in words)
 
 
