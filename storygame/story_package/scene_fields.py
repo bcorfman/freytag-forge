@@ -13,8 +13,8 @@ class SourceMessages:
     key_not_string: str
     value_wrong_type: str
     empty_value: str
-    multiline_value: str | None = None
-    line_wrong_type: str | None = None
+    multiline_value: str = ""
+    line_wrong_type: str = ""
 
 
 @dataclass(frozen=True)

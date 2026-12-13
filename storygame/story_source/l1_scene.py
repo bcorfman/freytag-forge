@@ -130,14 +130,14 @@ def _per_character_field(spec: PerCharacterField, value: object, address: str, i
             elif not raw_value.strip():
                 issue("L1.value", address, spec.name, spec.source_messages.empty_value)
             elif "\n" in raw_value or "\r" in raw_value:
-                issue("L1.value", address, spec.name, spec.source_messages.multiline_value or "")
+                issue("L1.value", address, spec.name, spec.source_messages.multiline_value)
             continue
         if not isinstance(raw_value, list):
             issue("L1.type", address, spec.name, spec.source_messages.value_wrong_type)
             continue
         for index, line in enumerate(raw_value):
             if not isinstance(line, str):
-                issue("L1.type", f"{address}[{index}]", spec.name, spec.source_messages.line_wrong_type or "")
+                issue("L1.type", f"{address}[{index}]", spec.name, spec.source_messages.line_wrong_type)
             elif not line.strip():
                 issue("L1.value", f"{address}[{index}]", spec.name, spec.source_messages.empty_value)
 
