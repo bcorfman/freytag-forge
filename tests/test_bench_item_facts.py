@@ -2427,6 +2427,8 @@ def test_package_seed_scene_1a_matches_authored_things():
         "splinters around the back door frame": {"place": "around the back door frame", "condition": []},
         "back door deadbolt": {"place": "on the back door", "condition": []},
         "truck radio": {"place": sw("$player.first's truck"), "condition": []},
+        "refrigerator": {"place": "against the kitchen wall", "condition": []},
+        "pear-shaped magnet": {"place": "holding the lake photograph to the refrigerator", "condition": []},
     }
     assert issues == []
 
