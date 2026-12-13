@@ -915,3 +915,17 @@ Question: after the one-time nudge line, does a command that follows it earn the
 ## Ceilings raised for the M-series fixes (owner, 2026-12-12)
 
 Owner approved a Step 4 ceiling of 1,900 requests and $2.00. Planned spend, not yet approved to run: the combined paid proof (about 85 requests, about $0.11) and the full 48-line M4 run (about 71 requests, about $0.09). Each run starts with a one-line smoke test, an estimate is written before and the actual after, and every reply is shown word for word.
+
+## Combined proof of the M-series fixes (owner: "yes", 2026-12-13)
+
+Estimate before: 54 lines, about 85 requests, about $0.11 (M6 pressure 2B and 2C x 3; M6 closing 3B, 2B and 2A x 3; M4-03, M4-06 and M4-10 x 3; M3 full 30). Actual: 78 requests, $0.085 (M6 19 requests $0.017; M4 13 requests $0.013; M3 46 requests $0.054). Each run began with a one-line smoke. The old ledgers and lines are kept as `*-before-mfix`. Total spent is now 1,797 requests and $1.808 of 1,900 and $2.00. Every reply, word for word: [replies](step4-run/m-fixes-proof/replies.md).
+
+| Part | Result | Rule |
+|---|---|---|
+| M6 pressure 2B, 2C | the appended pressure line showed in 5 of 6 (was 0 of 9); 2B sample 3 was a failed piece ("That did not work.") | the line shows |
+| M6 closing 3B, 2B, 2A | 3B: Michelle's "nothing more to find" line shows 3 of 3, but sample 2 invented a "shadow emergency program" in the prose before it; 2B: the authored reveal is the payoff, 3 of 3, nothing contradicting; 2A: no closing line at all (3 of 3), nothing contradicting | 7 of 9 settle with nothing contradicting, no promise re-listed, no new lead: 5 to 8 of 9 depending on whether 2A's silence counts as settled |
+| M4 | M4-03 1 of 3, M4-06 0 of 3, M4-10 granted 0 of 3 | needs M4-03 2 of 3 and M4-06 2 of 3: **fails** |
+| M3 | strict misses 5 of 30 (01.2, 01.3, 03.1, 05.2, 09.1), 09.3 ended "That did not work." (was 19 of 30 clean, now 25) | expected 1 to 3 strict misses |
+
+M4-06: all three samples asked for the discovery but set a state on the phone ("on", "unlocked", "free"), which the phone does not declare, so the engine refused the whole reply twice (`undeclared_state`, `changes.0`); the discovery request was dropped or the reply rejected. M4-03: only the sample whose first reply asked for `o5` was granted; the other two replies said "she doesn't focus on that now" and asked for none.
+
