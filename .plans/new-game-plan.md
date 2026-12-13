@@ -24,7 +24,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 1. Freeze the contract; 1b. First code | done |
 | 2. Mechanical bridge | built |
 | 3. Persistent creativity | built 2026-12-01, all with fake replies ([record](new-game-plan/step3-order-and-specs.md#build-record)); the new instruction lines are untested on a model |
-| 4. Connect a real model and bounded review | in progress: the scene test passed 2026-12-06; the M series has run and failed ([resume here](#resume-here)); 1,719 requests and $1.722 of the owner's ceiling of 1,730 / $1.75 ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
+| 4. Connect a real model and bounded review | in progress: the scene test passed 2026-12-06; the M series has run and failed ([resume here](#resume-here)); 1,719 requests and $1.722 of the owner's ceiling of 1,900 / $2.00 (2026-12-12) ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
 | 5. Evaluate once | not started. First: [open items before step 5](#before-step-5) |
 | Moving players over | not started; needs a separate approval. First: [open items before players move over](#before-players-move-over) |
 
@@ -76,6 +76,8 @@ Step 5's journeys include a deliberate detour, so settle these first.
 - Claude writes all story text (owner, 2026-11-30).
 
 ## Resume here
+
+**2026-12-12, now: the M-series fixes are built on branch `m-fixes` (M3 stemming, M4 discovery and front hall, M6 pressure moments appended as authored lines, 1C watch fixes), with the PR opened and merged on the owner's word; the combined paid proof and the full 48-line M4 run are NOT yet approved or run.** Owner approved the ceilings on 2026-12-12: 1,900 requests and $2.00 (about 85 requests, about $0.11, for the combined proof and about 71 requests, about $0.09, for the full M4 run). Also on this branch: one `python -m storygame.runtime.sync_derived [--check]` command that rebuilds or checks every derived story and request file; `scripts/mutation_gate.py` (breaks only the lines a task added, runs mutants in parallel in scratch copies, proves a passing baseline first; on the M6 pressure code it lists 12 uncaught mutants, which are the tests still to add); the 1C journey walker and leakage-matrix fixes and hermetic tests for the never-run proof entry points, which brought the nightly coverage gate back over 90% (it had failed since 2026-12-03 at 89%; green on the branch 2026-12-12). Next: write the missing M6 pressure tests the gate listed, then the storage moves (fingerprint into one file, scene fields declared once, story-data pins into one golden file), then the paid proofs.
 
 **2026-12-12, detour retired and M7 rescored (owner yes):** the model's side-goal offer ("detour") is deleted with its tests and its two M7 setups; only the return to the planned route stays (`draft_route.py`). M7 is 12 lines, 12 of 12 on which-one and listing promises: PASS ([record](new-game-plan/step4-prereg.md#detour-retired-m7-rescored-owner-yes-retire-the-detour-and-score-m7-on-the-other-two-2026-12-12-free)). Still failing and waiting for an Opus fix design with the fun lens: M6 pressure (0 of 9) and closing (about 2 of 9), M4 earning (11 of 18), M3 listing (19 to 24 of 30); M8 crafting should be fixed by the plural-name change (free replay 2 of 3) and needs a paid rerun; M5 needs the owner's 30 labels. About $0.03 of the dollar ceiling is left, so any paid proof needs the owner to raise it.
 
