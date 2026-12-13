@@ -112,6 +112,10 @@ def _claim_record(claim: Any, *, commits_subset: Mapping[str, Any] | None = None
     }
     if claim.earn_when is not None:
         record["earn_when"] = claim.earn_when
+    if claim.shown_once:
+        record["shown_once"] = True
+    if claim.recalled_by:
+        record["recalled_by"] = list(claim.recalled_by)
     if claim.delivery_text is not None:
         record["text"] = claim.delivery_text
     if claim.delivery_variants:

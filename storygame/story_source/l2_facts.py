@@ -592,6 +592,7 @@ def _collect_claim_references(references: list[_Reference], file: str, value: ob
         if isinstance(claim, dict):
             address = f"claim:{claim.get('claim_id', 'unknown')}"
             _add_string_refs(references, claim.get("entities"), file, address, "entities", "entity")
+            _add_string_refs(references, claim.get("recalled_by"), file, address, "recalled_by", "entity")
             _collect_claim_references(references, file, claim.get("extra_claims"))
 
 

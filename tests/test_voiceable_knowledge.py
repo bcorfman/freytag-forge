@@ -129,6 +129,48 @@ def test_real_gap_prompt_omits_non_voiceable_player_actions_but_keeps_committed_
     assert {"k_sl_1a_f_r1", "k_sl_1a_f_r2"} <= committed_ids
 
 
+def test_real_turn_prompt_omits_rested_claim_after_the_opening() -> None:
+    claim = next(item for item in PACKAGE.knowledge.knowledge if item.id == "k_scene_1a_entry")
+    knowledge = PACKAGE.knowledge.model_copy(
+        update={
+            "knowledge": tuple(
+                claim.model_copy(update={"shown_once": True}) if item.id == claim.id else item
+                for item in PACKAGE.knowledge.knowledge
+            )
+        }
+    )
+    state = RuntimeState.bootstrap(PACKAGE.model_copy(update={"knowledge": knowledge}))
+    state.turn_index = 1
+    provider = CloudflareTurnProvider(worker_url="", token="", state=state)
+
+    prompt = provider.assemble_turn_prompt("Inspect the room.")["context"]
+    user_prompt = provider._section_user_prompt(prompt)
+
+    assert claim.statement not in user_prompt
+
+
+def test_real_turn_prompt_keeps_rested_claim_when_input_names_recall_entity() -> None:
+    claim = next(item for item in PACKAGE.knowledge.knowledge if item.id == "k_scene_1a_entry")
+    knowledge = PACKAGE.knowledge.model_copy(
+        update={
+            "knowledge": tuple(
+                claim.model_copy(update={"shown_once": True, "recalled_by": ("lake_photograph",)})
+                if item.id == claim.id
+                else item
+                for item in PACKAGE.knowledge.knowledge
+            )
+        }
+    )
+    state = RuntimeState.bootstrap(PACKAGE.model_copy(update={"knowledge": knowledge}))
+    state.turn_index = 1
+    provider = CloudflareTurnProvider(worker_url="", token="", state=state)
+
+    prompt = provider.assemble_turn_prompt("Inspect the lake photograph.")["context"]
+    user_prompt = provider._section_user_prompt(prompt)
+
+    assert claim.statement in user_prompt
+
+
 @pytest.mark.parametrize(
     ("knowledge_id", "witnessed", "expected_error"),
     [

@@ -202,6 +202,8 @@ class KnowledgeDefinition(_Model):
     action_contract: ActionContract | None = None
     voiceable: StrictBool = Field(default=True, exclude_if=lambda value: value is True)
     repeatable: StrictBool = Field(default=False, exclude_if=lambda value: value is False)
+    shown_once: bool = Field(default=False, exclude_if=lambda value: value is False)
+    recalled_by: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
 
     @field_validator("speaker_text")
     @classmethod
@@ -217,6 +219,12 @@ class KnowledgeDefinition(_Model):
     def speaker_text_requires_voiceable(self) -> KnowledgeDefinition:
         if self.speaker_text and not self.voiceable:
             raise ValueError("speaker_text requires voiceable=true")
+        return self
+
+    @model_validator(mode="after")
+    def recalled_by_requires_shown_once(self) -> KnowledgeDefinition:
+        if self.recalled_by and not self.shown_once:
+            raise ValueError(f"claim {self.id}: recalled_by requires shown_once=true")
         return self
 
 

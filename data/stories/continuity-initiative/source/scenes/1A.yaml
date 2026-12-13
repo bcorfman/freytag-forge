@@ -64,6 +64,9 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
+  shown_once: true
+  recalled_by:
+  - lake_photograph
 brief: "**Setting:** $friend’s house\n\n**Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n\n**Plot:** $player arrives at $friend's house shortly after the mass disappearance and discovers that $friend is missing. Evidence inside the house suggests that she could have been taken rather than simply vanishing with the others.\n\n**Hidden canon:** $friend hid $key_evidence.noun.a for $player, taped beneath the drawer in $friend's workstation. It stays hidden until $player finds it. The program files on the card list the designation assigned to each person taken. $friend found her own, $friend_designation, and wrote it at the end of the sequence she left under the park bench.\n\n**Established timeline:** Around midnight, once she knew she was being watched, $friend carved $player's initials into the drawer with her letter opener and taped the card beneath it. At 4:07am she texted $player (\"Come to the house. Don't call.\") and began a recording. The recording ends when intruders enter. They take her tablet and work bag and miss the card. The break-in was staged from inside. The patrol that arrives later is a second pass for one item their inventory lists as \"removable media, not recovered.\""
 outline:
 - id: 1A.1
