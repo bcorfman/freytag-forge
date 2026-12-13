@@ -877,6 +877,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "cooling_service_archive_panel",
+        "value": "infrastructure_corridors"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "copied_secret_system_files",
         "value": "player"
       },
@@ -1263,6 +1269,12 @@
         "predicate": "wk_relation",
         "subject": "coded_clue",
         "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "cooling_service_archive_panel",
+        "value": "in"
       },
       {
         "object": null,
