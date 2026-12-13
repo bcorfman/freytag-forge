@@ -19,7 +19,7 @@ def _damage_reply(value):
     return json.dumps(reply(changes=[{"op": "damage", "thing": "t", "by": "b", "value": value}]))
 
 
-M4_10_S3_RAW = r"""{"prose":"Kristin walks over to the refrigerator and straightens the lake photograph, which is slightly askew. The pear-shaped magnet still holds it firmly in place. The photo shows a happy memory of her and Michelle at a lake, but Kristin's mind is preoccupied with the present situation. She glances around the kitchen, taking in the disarray and searching for any signs of what might have happened to Michelle.","attempt":{"about":["lake photograph","Kristin"],"relocates":[]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"lake photograph","to":"refrigerator","by":"Kristin"}],"commitments":[],"discovery":null}"""
+M4_10_S3_RAW = r"""{"prose":"Kristin walks over to the shelf and straightens the lake photograph, which is slightly askew. The pear-shaped magnet still holds it firmly in place. The photo shows a happy memory of her and Michelle at a lake, but Kristin's mind is preoccupied with the present situation. She glances around the kitchen, taking in the disarray and searching for any signs of what might have happened to Michelle.","attempt":{"about":["lake photograph","Kristin"],"relocates":[]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"lake photograph","to":"shelf","by":"Kristin"}],"commitments":[],"discovery":null}"""
 M4_16_S1_RAW = r"""{"prose":"Kristin picks up the mug of tea from Michelle's workstation and walks over to the sink to rinse it, but her eyes keep drifting back to the overturned chair and the scattered manuscript pages. She turns on the faucet, and the sound of running water fills the kitchen. As she rinses the mug, she can't shake off the feeling that something is off. The kitchen is usually tidy, but now it looks like Michelle left in a hurry.","attempt":{"about":["mug of tea","sink"],"relocates":["mug of tea"]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"mug of tea","to":"sink","by":"Kristin"}],"commitments":[],"discovery":null}"""
 M4_12_S1_RAW = r"""{"prose":"Kristin wipes the screen of Michelle's phone, which she holds, with her thumb. The screen flickers to life, showing the lock screen and a few notifications, but nothing that immediately explains what happened to Michelle.","attempt":{"about":["Michelle's phone"],"relocates":[]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"Michelle's phone screen","to":"on","by":"Kristin"}],"commitments":[],"discovery":"o7"}"""
 
@@ -34,7 +34,7 @@ def _retry_payload(command, raw):
 
 def test_a_thing_placed_on_an_untracked_name_gets_no_notice_about_line():
     for raw, command in (
-        (M4_10_S3_RAW, "Straighten the lake photograph on the refrigerator."),
+        (M4_10_S3_RAW, "Straighten the lake photograph on the shelf."),
         (M4_16_S1_RAW, "Rinse the mug of tea in the sink."),
     ):
         payload = _retry_payload(command, raw)
