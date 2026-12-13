@@ -334,6 +334,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "kitchen_refrigerator",
+        "value": "kitchen"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "lake_photograph",
         "value": "kitchen"
       },
@@ -396,6 +402,12 @@
         "predicate": "wk_parent",
         "subject": "purge_chamber",
         "value": "regional_facility"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "refrigerator_magnet",
+        "value": "kitchen_refrigerator"
       },
       {
         "object": null,
@@ -502,6 +514,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "kitchen_refrigerator",
+        "value": "against the kitchen wall"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "lake_photograph",
         "value": "held to the refrigerator by a pear-shaped magnet, showing Kristin and Michelle at a lake"
       },
@@ -528,6 +546,12 @@
         "predicate": "wk_place_text",
         "subject": "player_watch",
         "value": "on Kristin's wrist, a birthday gift from Michelle"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "refrigerator_magnet",
+        "value": "holding the lake photograph to the refrigerator"
       },
       {
         "object": null,
@@ -700,6 +724,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "kitchen_refrigerator",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "lake_photograph",
         "value": "in"
       },
@@ -762,6 +792,12 @@
         "predicate": "wk_relation",
         "subject": "purge_chamber",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "refrigerator_magnet",
+        "value": "on"
       },
       {
         "object": null,
