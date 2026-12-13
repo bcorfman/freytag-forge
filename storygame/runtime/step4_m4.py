@@ -83,7 +83,8 @@ def score_m4(cases_path: Path, payloads_path: Path, lines_path: Path) -> dict[st
                     opportunity
                     for opportunity in opportunity_rows
                     if isinstance(opportunity, dict)
-                    and command["earns"].casefold() in str(opportunity.get("earn_when", "")).casefold()
+                    and command.get("match", command["earns"]).casefold()
+                    in str(opportunity.get("earn_when", "")).casefold()
                 ]
                 if not matches:
                     no_matching_opportunity.append(_item(command["id"], sample, earns=command["earns"]))

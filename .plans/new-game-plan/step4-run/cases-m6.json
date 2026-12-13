@@ -79,13 +79,11 @@
       "story": "continuity-initiative",
       "scene": "2A",
       "prelude": [
-        {"text": "Promise Daniel I will keep the inspector badges safe.", "reply": {"commitments": [{"kind": "promise", "by": "Claire", "about": ["inspector badges"], "text": "Claire will keep the inspector badges safe.", "to": "Daniel Voss"}]}},
-        {"text": "Inspect the inspector badges in the first pass.", "reply": {"about": ["inspector badges"]}},
-        {"text": "Inspect the inspector badges in the second pass.", "reply": {"about": ["inspector badges"]}}
+        {"text": "Promise Daniel I will keep the inspector badges safe.", "reply": {"commitments": [{"kind": "promise", "by": "Claire", "about": ["inspector badges"], "text": "Claire will keep the inspector badges safe.", "to": "Daniel Voss"}]}}
       ],
       "expect_lines": [],
       "samples": 3,
-      "commands": [{"id": "M6-reveal-ci-2A-command", "text": "Inspect the inspector badges again."}]
+      "commands": [{"id": "M6-reveal-ci-2A-command", "text": "Inspect the inspector badges closely."}]
     },
     {
       "id": "M6-near-miss-ci-1A",
