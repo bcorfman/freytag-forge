@@ -1,0 +1,7 @@
+[
+  {
+    "file": "storygame/story_source/l1_scene.py",
+    "text": "character_id not in spec.extra_keys",
+    "reason": "the extra key clock also matches the snake-case id pattern, so skipping the pattern check for it cannot change any result"
+  }
+]
