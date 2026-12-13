@@ -13,7 +13,7 @@ from storygame.runtime.draft_travel import reachable_places, route_states
 from storygame.runtime.engine_text import draft_name
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.world_model import world_for
+from storygame.runtime.world_model import closed_place_ids, world_for
 
 
 @dataclass(frozen=True)
@@ -139,6 +139,8 @@ def _apply_one(
         )
         if restricted:
             reachable, shut = reachable_places(state, thing)
+            if to in closed_place_ids(state.package, state.facts):
+                return _ApplyOneResult(refusal=_refusal(7, "place_closed", [f"changes.{index}"]))
             if to not in reachable:
                 code = "way_shut" if to in shut else "place_unreachable"
                 return _ApplyOneResult(refusal=_refusal(7, code, [f"changes.{index}"]))

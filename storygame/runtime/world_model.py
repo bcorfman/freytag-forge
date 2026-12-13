@@ -90,6 +90,58 @@ def _true(facts: FactStore, fact_id: str) -> bool:
     return any(str(fact.value).lower() == "true" for fact in facts.matching(fact_id, "story"))
 
 
+def closed_place_ids(package: StoryPackage, facts: FactStore) -> frozenset[str]:
+    """Return authored places whose closing story fact is true."""
+    return frozenset(
+        location.id
+        for location in package.world.locations
+        if location.closes_when is not None and _true(facts, location.closes_when)
+    )
+
+
+def ground_root(package: StoryPackage, facts: FactStore, scene_id: str) -> str:
+    """Return the scene-grounded area used for travel discovery."""
+    scene = next(scene for scene in package.scenes if scene.metadata.scene_id == scene_id)
+    metadata = scene.metadata
+    location_id = metadata.location_id
+    protagonist_id = package.world.protagonist_id
+    placement = metadata.character_placements.get(protagonist_id)
+    if placement is None:
+        placement = metadata.item_placements.get(protagonist_id)
+    placed_id = placement.parent if hasattr(placement, "parent") else placement
+    if placed_id is None:
+        return location_id
+    common = world_for(package, facts).smallest_common_area(location_id, placed_id)
+    return common or location_id
+
+
+def route_states(package: StoryPackage, facts: FactStore) -> tuple[tuple[str, str, str], ...]:
+    """Return package connections with their current access state."""
+    return tuple(
+        (
+            connection.from_place_id,
+            connection.to_place_id,
+            "free"
+            if connection.access_fact_id is None
+            else ("open" if _true(facts, connection.access_fact_id) else "shut"),
+        )
+        for connection in package.connections
+    )
+
+
+def reachable_places_for_scene(
+    package: StoryPackage, facts: FactStore, scene_id: str, mover_id: str | None = None
+) -> tuple[frozenset[str], frozenset[str]]:
+    """Return reachable and shut areas from a scene's post-placement ground."""
+    protagonist_id = package.world.protagonist_id
+    return world_for(package, facts).reachable_areas(
+        ground_root(package, facts, scene_id),
+        route_states(package, facts),
+        mover_id or protagonist_id,
+        closed=closed_place_ids(package, facts),
+    )
+
+
 def display_name(package: StoryPackage, facts: FactStore, world: World, entity_id: str) -> str:
     """Return the name currently available to the player for an entity."""
     if world.is_a(entity_id, "character"):
@@ -199,4 +251,8 @@ def apply_scene_placements(package: StoryPackage, facts: FactStore, scene_id: st
             refusal = ScenePlacementRefusal(scene_id, companion_id, package.world.protagonist_id, result.reason)
             refusals.append(refusal)
             logging.getLogger(__name__).warning("scene companion refused: %s", refusal)
+    if scene_id != package.scenes[0].metadata.scene_id:
+        reachable, shut = reachable_places_for_scene(package, facts, scene_id)
+        roots = (*scene.metadata.mentioned_item_ids, *world.committed_entity_ids())
+        world.retire_things(roots, (*reachable, *shut))
     return tuple(refusals)
