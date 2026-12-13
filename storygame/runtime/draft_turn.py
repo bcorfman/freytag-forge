@@ -19,6 +19,7 @@ from storygame.runtime.draft_records import (
     finish_refusal,
     fixed_told_ids,
     model_call,
+    operated_fixed_ids,
     record_update,
     refusal,
 )
@@ -574,7 +575,8 @@ def _repair_once(
         raw,
         earlier=earlier,
         draft_calls=[model_call(True)],
-        fixed_told=fixed_told_ids(prepared.state, record.parsed_reply or {}, record.refusals),
+        fixed_told=fixed_told_ids(prepared.state, record.parsed_reply or {}, record.refusals)
+        | operated_fixed_ids(prepared.state, record.parsed_reply or {}),
         answered_entity_id=answered_entity_id,
     )
     if isinstance(second, PendingReview):

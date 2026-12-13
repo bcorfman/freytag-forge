@@ -9,7 +9,7 @@ import pytest
 
 from storygame.runtime import draft_turn
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_records import fixed_told_ids
+from storygame.runtime.draft_records import fixed_told_ids, operated_fixed_ids
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
@@ -1137,35 +1137,42 @@ def _fixed_turn(
     repair_changes=(),
     repair_attempt=None,
     repair_used=False,
+    discovery=None,
+    review=None,
+    repair_prose=None,
 ):
     if setup is not None:
         setup(state)
     before = payload(state)
-    fake = FakeModel(
-        [
-            {
-                "kind": "draft",
-                "piece": 1,
-                "reply": reply(
-                    sw("$player.first tries to move the fixed thing."),
-                    attempt=attempt or {"about": [], "relocates": ["drawer"]},
-                    changes=list(changes),
-                    clarify=list(clarify),
-                    additions=list(additions),
-                    commitments=list(commitments),
-                ),
-            },
-            {
-                "kind": "draft",
-                "piece": 1,
-                "reply": reply(
-                    sw("$player.first tries to move the fixed thing, but it does not budge."),
-                    attempt=repair_attempt or attempt or {"about": [], "relocates": ["drawer"]},
-                    changes=list(repair_changes),
-                ),
-            },
-        ]
+    calls = [
+        {
+            "kind": "draft",
+            "piece": 1,
+            "reply": reply(
+                sw("$player.first tries to move the fixed thing."),
+                attempt=attempt or {"about": [], "relocates": ["drawer"]},
+                changes=list(changes),
+                clarify=list(clarify),
+                additions=list(additions),
+                commitments=list(commitments),
+                discovery=discovery,
+            ),
+        },
+    ]
+    if review is not None:
+        calls.append({"kind": "review", "piece": 1, "reply": review})
+    calls.append(
+        {
+            "kind": "draft",
+            "piece": 1,
+            "reply": reply(
+                repair_prose or sw("$player.first tries to move the fixed thing, but it does not budge."),
+                attempt=repair_attempt or attempt or {"about": [], "relocates": ["drawer"]},
+                changes=list(repair_changes),
+            ),
+        },
     )
+    fake = FakeModel(calls)
     result = run_draft_line(state, "Move the fixed thing.", fake, repair_used=repair_used)
     return result, before, fake
 
@@ -1274,6 +1281,96 @@ def test_fixed_thing_listed_as_moved_with_state_change_publishes_model_prose():
     assert result.records[0].stop is None
     assert result.published == sw("$player.first tries to move the fixed thing.")
     assert payload(state) != before
+
+
+def test_fixed_thing_operated_in_a_reviewed_first_draft_keeps_the_repaired_try():
+    state = state_for()
+    repair_prose = sw("$player.first gets the back door mostly closed, but it still will not latch.")
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": ["back door"]},
+        changes=({"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")},),
+        discovery="o1",
+        review={"answers_command": "yes", "changes_match": "no", "discovery_met": "no", "conflicts": []},
+        repair_attempt={"about": [], "relocates": ["back door"]},
+        repair_prose=repair_prose,
+    )
+
+    record = result.records[0]
+    assert record.stop is None
+    assert result.published == repair_prose
+    assert record.turn_after == record.turn_before + 1
+    assert not record.fallback
+    assert world_for(state.package, state.facts).open_state("back_door") == "open"
+    assert payload(state) != before
+
+
+def test_fixed_thing_operated_in_the_first_draft_still_falls_back_when_the_repair_moves_it():
+    state = state_for()
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": ["back door"]},
+        changes=({"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")},),
+        discovery="o1",
+        review={"answers_command": "yes", "changes_match": "no", "discovery_met": "no", "conflicts": []},
+        repair_attempt={"about": [], "relocates": ["back door"]},
+        repair_changes=({"op": "place", "thing": "back door", "to": sw("$player.first"), "by": sw("$player.first")},),
+    )
+
+    record = result.records[0]
+    assert record.fallback
+    assert record.refusals[-1].code == "fixed_in_place"
+    assert result.published == record.text
+    assert payload(state) == before
+
+
+def test_fixed_thing_operated_in_the_first_draft_does_not_excuse_another_fixed_thing():
+    state = state_for()
+    result, before, _ = _fixed_turn(
+        state,
+        attempt={"about": [], "relocates": ["back door"]},
+        changes=({"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")},),
+        discovery="o1",
+        review={"answers_command": "yes", "changes_match": "no", "discovery_met": "no", "conflicts": []},
+        repair_attempt={"about": [], "relocates": ["drawer"]},
+    )
+
+    record = result.records[0]
+    assert record.fallback
+    assert result.published == record.text
+    assert payload(state) == before
+
+
+def test_operated_fixed_ids_reads_only_relocated_things_with_a_state_change_and_no_move():
+    state = state_for()
+    parsed = reply(
+        attempt={"about": [], "relocates": ["back door", "drawer", "phone", None, "not here"]},
+        changes=[
+            {"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")},
+            {"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},
+            {"op": "inspect", "thing": "drawer", "by": sw("$player.first")},
+            {"op": "place", "thing": "back door", "to": sw("$player.first"), "by": sw("$player.first")},
+            {"op": "state", "thing": "back door deadbolt", "value": "open", "by": sw("$player.first")},
+            "not a change",
+            {"op": "state", "thing": "phone", "value": "broken", "by": sw("$player.first")},
+        ],
+    )
+    original = deepcopy(parsed)
+
+    assert operated_fixed_ids(state, parsed) == frozenset({"friend_drawer"})
+    assert parsed == original
+
+    move_parsed = reply(
+        attempt={"about": [], "relocates": ["drawer"]},
+        changes=[{"op": "move", "thing": "drawer", "to": sw("$player.first"), "by": sw("$player.first")}],
+    )
+    assert operated_fixed_ids(state, move_parsed) == frozenset()
+
+    no_state_parsed = reply(
+        attempt={"about": [], "relocates": ["drawer"]},
+        changes=[{"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")}],
+    )
+    assert operated_fixed_ids(state, no_state_parsed) == frozenset()
 
 
 def test_fixed_attempt_repair_relocates_without_a_change():
