@@ -42,8 +42,8 @@
       "max_calls_on_a_line": 3,
       "max_input_tokens": 2645,
       "max_request_bytes": 7933,
-      "median_input_tokens": 2337.5,
-      "median_request_bytes": 7011.5,
+      "median_input_tokens": 2345,
+      "median_request_bytes": 7033.5,
       "requests": 69,
       "trimmed_lines": 0
     },

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import storygame.runtime.draft_turn as draft_turn
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_request import build_draft_payload
 from storygame.runtime.draft_turn import run_draft_line
@@ -55,6 +56,82 @@ def test_held_use_picks_up_named_phone_before_request_and_commit() -> None:
     assert "placed" not in phone
     assert world_for(state.package, state.facts).holder("friend_phone") == "player"
     assert result.records[-1].outcome == "committed"
+
+
+def test_a_take_verb_command_is_not_given_an_engine_pickup() -> None:
+    state = _state()
+    command = "Lift Josephine's phone."
+    model = _model(_reply(prose="Claire lifts Josephine's phone.", about=["Josephine's phone"]))
+
+    run_draft_line(state, command, model)
+
+    request = model.requests[0].payload
+    phone = next(row for row in request["scene"]["things"] if row["name"] == "Josephine's phone")
+    assert request["command"] == command
+    assert "Claire picked up" not in request["command"]
+    assert phone.get("held_by") is None
+
+
+def test_every_take_verb_skips_the_engine_pickup() -> None:
+    for command in (
+        "Take Josephine's phone.",
+        "Grab Josephine's phone.",
+        "Pick up Josephine's phone.",
+        "Get Josephine's phone.",
+        "Collect Josephine's phone.",
+        "Hold Josephine's phone.",
+    ):
+        state = _state()
+        model = _model(_reply(prose="Claire handles Josephine's phone.", about=["Josephine's phone"]))
+
+        run_draft_line(state, command, model)
+
+        request = model.requests[0].payload
+        phone = next(row for row in request["scene"]["things"] if row["name"] == "Josephine's phone")
+        assert request["command"] == command
+        assert phone.get("held_by") is None
+
+
+def test_a_please_take_verb_command_is_still_passed_through_unchanged() -> None:
+    state = _state()
+    command = "  PLEASE Lift Josephine's phone.  "
+    model = _model(_reply(prose="Claire lifts Josephine's phone.", about=["Josephine's phone"]))
+
+    run_draft_line(state, command, model)
+
+    request = model.requests[0].payload
+    phone = next(row for row in request["scene"]["things"] if row["name"] == "Josephine's phone")
+    assert request["command"] == command
+    assert phone.get("held_by") is None
+
+
+def test_an_exact_take_verb_is_not_treated_as_a_phone_use(monkeypatch) -> None:
+    state = _state()
+    monkeypatch.setattr(draft_turn, "_command_names_thing", lambda *_args: True)
+
+    command = "lift"
+    assert draft_turn._prepare_held_use(state, command) == command
+    assert world_for(state.package, state.facts).parent("friend_phone") == "kitchen"
+
+
+def test_other_phone_commands_still_get_the_engine_pickup() -> None:
+    for command in ("Read the text on Josephine's phone.", "Wipe the screen of Josephine's phone."):
+        state = _state()
+        model = _model(_reply(prose="Claire uses Josephine's phone.", about=["Josephine's phone"]))
+
+        run_draft_line(state, command, model)
+
+        assert model.requests[0].payload["command"].startswith("Claire picked up Josephine's phone. ")
+
+
+def test_a_command_that_merely_contains_a_take_verb_still_gets_the_pickup() -> None:
+    state = _state()
+    command = "Read the text on Josephine's phone before you lift it."
+    model = _model(_reply(prose="Claire reads Josephine's phone.", about=["Josephine's phone"]))
+
+    run_draft_line(state, command, model)
+
+    assert model.requests[0].payload["command"].startswith("Claire picked up Josephine's phone. ")
 
 
 def test_a_held_use_request_is_narrowed_on_the_players_words() -> None:

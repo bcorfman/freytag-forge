@@ -54,6 +54,8 @@ from storygame.runtime.seating import _command_names_thing
 from storygame.runtime.state import PendingReferenceQuestion, RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.world_model import world_for, world_schema_for
 
+_TAKE_VERBS = ("take", "grab", "pick up", "lift", "get", "collect", "hold")
+
 
 def _published_record(record: PieceRecord, attempt: str) -> str:
     return record.text if record.stop == "piece_failure" else attempt
@@ -106,6 +108,12 @@ def _json_reply(reply: DraftReply, raw: str) -> dict:
 
 
 def _prepare_held_use(state: RuntimeState, command: str) -> str:
+    bare_command = command.strip().casefold()
+    if bare_command.startswith("please "):
+        bare_command = bare_command[7:].lstrip()
+    if any(bare_command == verb or bare_command.startswith(f"{verb} ") for verb in _TAKE_VERBS):
+        return command
+
     world = world_for(state.package, state.facts)
     protagonist = state.package.world.protagonist_id
     items = {item.id: item for item in state.package.world.items}
