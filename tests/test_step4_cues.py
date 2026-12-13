@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import storygame.runtime.step4_cues as step4_cues
 from storygame.runtime.step4_cues import run_dry
 from tests.story_words import sw_frozen_data
 
@@ -65,7 +66,10 @@ def test_frozen_m6_and_m7_reach_every_line(tmp_path: Path) -> None:
         paths.append(path)
     m6 = run_dry(paths[0], tmp_path / "m6")
     m7 = run_dry(paths[1], tmp_path / "m7")
-    assert m6 == {"lines": 42, "requests": 42, "missing_line": [], "setup_failures": []}
+    assert m6["lines"] == 42
+    assert m6["requests"] == 42
+    assert m6["missing_line"] == []
+    assert m6["setup_failures"] == []
     assert m7 == {"lines": 12, "requests": 12, "missing_line": [], "setup_failures": []}
 
 
@@ -91,3 +95,27 @@ def test_dry_run_never_uses_live_transport(monkeypatch, tmp_path: Path) -> None:
         tmp_path / "out",
     )
     assert summary["setup_failures"] == []
+
+
+def test_the_reveal_guard_holds_closing_on_2a_and_2b_but_not_3b(monkeypatch, tmp_path: Path) -> None:
+    path = tmp_path / "cases-m6.json"
+    path.write_text(
+        json.dumps(sw_frozen_data(json.loads((CASES_ROOT / "cases-m6.json").read_text()))), encoding="utf-8"
+    )
+    cases = step4_cues.load_cases(path)
+    seen: dict[str, bool] = {}
+    real = step4_cues.run_draft_line
+
+    def record(state, text, model, **kwargs):
+        result = real(state, text, model, **kwargs)
+        seen["closing"] = any(cue.kind == "closing" for item in result.records for cue in item.cues)
+        return result
+
+    monkeypatch.setattr(step4_cues, "run_draft_line", record)
+    cued = {}
+    for group in cases["groups"]:
+        if group["cue"] == "closing":
+            step4_cues._run_line(step4_cues._prepare(group, []), group, group["commands"][0], 1, [])
+            cued[group["id"]] = seen["closing"]
+
+    assert cued == {"M6-closing-ci-3B": True, "M6-closing-ci-2B": False, "M6-closing-ci-2A": False}

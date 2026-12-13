@@ -555,6 +555,17 @@ claims:
     - $friend's phone
     - kitchen floor
     - empty house
+  k_sl_1a_l_r2:
+    aliases:
+    - $player reads the lake photograph and the birthday note beside it.
+    action_evidence:
+    - - look
+      - examine
+      - inspect
+      - study
+    - - lake photograph
+      - photograph
+      - photo
 deliveries:
   federal_program_known:
     must_convey:

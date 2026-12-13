@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from storygame.runtime.draft_additions import _name_words_in_command
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.draft_turn import run_draft_line
@@ -79,6 +80,14 @@ def place_addition(name="new room", *, ref="new1", parent=FRIEND_HOUSE, connects
     item = addition(name=name, ref=ref, parent=parent, kind="area")
     item["connects_to"] = list(connects_to)
     return item
+
+
+def test_maker_is_not_a_player_named_make():
+    assert not _name_words_in_command("coffee maker", ("make", "a", "cup", "of", "coffee"))
+
+
+def test_notes_is_still_player_named():
+    assert _name_words_in_command("notes", ("read", "the", "notes"))
 
 
 class JsonModel:

@@ -256,7 +256,9 @@ def run_dry(cases_path: Path, out_dir: Path) -> dict[str, Any]:
                 "max_tokens": request["max_tokens"],
             }
             rows.append(row)
-            missing = [line for line in group["expect_lines"] if line not in request["system"]]
+            # Closing and pressure cues are recorded by the engine but send no sentence to the model.
+            expected = [] if group["cue"] in {"closing", "pressure"} else group["expect_lines"]
+            missing = [line for line in expected if line not in request["system"]]
             payload = request["payload"]
             if group["cue"] == "role" and "role" not in json.dumps(
                 payload["reply_format"]["additions"], ensure_ascii=False

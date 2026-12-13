@@ -105,3 +105,5 @@ item_ids: [key_evidence, friend_phone]
 item_placements:
   friend_phone: on the kitchen floor
 ```
+
+A character may set the optional `kept_promise_line`: one authored line, written with `$` name variables. When a promise made to that character is settled with nothing more to find and the character is in the protagonist's area, the game appends this line to the turn instead of the narrator's plain closing line. Characters without one fall back to the plain line.

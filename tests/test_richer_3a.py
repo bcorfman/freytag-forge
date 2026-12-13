@@ -423,16 +423,17 @@ def test_the_wrist_tags_and_the_checkpoint_reader_are_declared_plainly_and_place
     assert set(PACKAGE.world.facts) >= NEW_FACTS
 
 
-def test_the_calendar_reveal_in_1a_alone_earns_the_lemon_cake_fact():
+def test_the_calendar_and_photograph_reveals_in_1a_earn_the_lemon_cake_fact():
     entries = _entries()
     earning = [
         entry.id
         for entry in entries.values()
         if any(operation.fact_id == "lemon_cake_calendar_read" for operation in entry.establishes)
     ]
-    assert earning == ["k_sl_1a_g_r2"]
-    facts = {(operation.fact_id, operation.value) for operation in entries["k_sl_1a_g_r2"].establishes}
-    assert facts == {("lemon_cake_calendar_read", True)}
+    assert earning == ["k_sl_1a_g_r2", "k_sl_1a_l_r2"]
+    for entry_id in earning:
+        facts = {(operation.fact_id, operation.value) for operation in entries[entry_id].establishes}
+        assert facts == {("lemon_cake_calendar_read", True)}
 
 
 def test_four_new_optional_storylets_share_their_beats_windows_and_conditions():

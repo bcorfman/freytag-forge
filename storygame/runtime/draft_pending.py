@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from storygame.runtime.contracts import ResolvedTurnProposal
 from storygame.runtime.draft_history import replace_last_record
+from storygame.runtime.draft_pressure import with_pressure_moment
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_records import (
     committed_reply_fields,
@@ -13,7 +14,7 @@ from storygame.runtime.draft_records import (
     record_update,
 )
 from storygame.runtime.draft_route import is_off_route, return_to_route, route_remains
-from storygame.runtime.draft_threads import apply_thread_effects, sent_closing_thread_ids
+from storygame.runtime.draft_threads import apply_thread_effects, sent_closing_thread_ids, with_closing_line
 from storygame.runtime.draft_types import DraftLineResult
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.engine_text import draft_name, fixed_article_name, protagonist_name
@@ -196,7 +197,10 @@ def resolve_draft_warning(state: RuntimeState, decision: str) -> DraftLineResult
         staged_cue_stage=pending["staged_cue_stage"],
     )
     record = _finish_record(state, pending, state, finished, "continue")
-    record = apply_thread_effects(state, record, set(pending.get("sent_closing_thread_ids", ())))
+    record = with_closing_line(
+        state, apply_thread_effects(state, record, set(pending.get("sent_closing_thread_ids", ())))
+    )
+    record = with_pressure_moment(state, record, state.draft_log[:-1])
     if any(event.event == "paid_off" for event in record.thread_events) and not record.progress:
         record = record_update(record, {"progress": True, "progress_kind": "thread"})
     state.draft_log = replace_last_record(saved_log, record)

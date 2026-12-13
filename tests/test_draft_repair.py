@@ -6,6 +6,9 @@ from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_repair import REPAIR_LINES, TRAVEL_LINES, repair_payload
 from storygame.runtime.draft_request import ALWAYS_LINES, CONDITIONAL_LINES, TRIGGERS
 from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.engine_text import protagonist_name
+from tests.test_draft_discovery import _reply as discovery_reply
+from tests.test_draft_discovery import _state_with_offer
 from tests.test_draft_turn import payload, reply, state_for
 
 
@@ -55,6 +58,37 @@ def test_damage_retry_allowed_value_does_not_use_specific_problem():
     ]
 
 
+def test_player_named_missing_thing_gets_the_concrete_repair():
+    state = state_for()
+    result = repair_payload(
+        {"instructions": [], "command": "Look for a glass."},
+        previous_reply="{}",
+        refusals=[{"step": 7, "code": "player_named_creation", "fields": ["additions.0.name"]}],
+        state=state,
+        first_reply={"additions": [{"name": "a glass"}]},
+    )
+
+    problem = result["repair"]["problems"][0]["problem"]
+    assert problem == f"There is no glass here. Show {protagonist_name(state.package)} look for it and not find it."
+
+
+def test_unlisted_player_named_thing_gets_the_concrete_repair():
+    state = state_for()
+
+    def problem(name):
+        result = repair_payload(
+            {"instructions": [], "command": "Pour a glass of water at the sink."},
+            previous_reply="{}",
+            refusals=[{"step": 7, "code": "name_not_available", "fields": ["additions.0.name"]}],
+            state=state,
+            first_reply={"additions": [{"name": name}]},
+        )
+        return result["repair"]["problems"][0]["problem"]
+
+    assert problem("glass").startswith("There is no glass here. Show")
+    assert problem("pliers") == "That name is not available."
+
+
 def test_repair_request_adds_only_problems():
     state = state_for()
     fake = FakeModel(
@@ -69,6 +103,45 @@ def test_repair_request_adds_only_problems():
     assert repair["repair"]["problems"] == [{"field": "", "problem": "The reply was not valid JSON."}]
     assert repair["command"] == "Inspect the back door."
     assert result.records[0].repair.attempted
+
+
+def test_repair_keeps_the_discovery_when_no_problem_names_it():
+    state = _state_with_offer()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": discovery_reply(discovery="o1")},
+            {
+                "kind": "review",
+                "piece": 1,
+                "reply": {"answers_command": "no", "changes_match": "yes", "discovery_met": "yes", "conflicts": []},
+            },
+            {"kind": "draft", "piece": 1, "reply": discovery_reply()},
+        ]
+    )
+
+    result = run_draft_line(state, "Inspect the drawer.", fake)
+
+    assert result.records[0].discovery.requested == "o1"
+    assert result.records[0].discovery.granted is False
+
+
+def test_repair_drops_the_discovery_when_a_problem_names_it():
+    state = _state_with_offer()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": discovery_reply(discovery="o1")},
+            {
+                "kind": "review",
+                "piece": 1,
+                "reply": {"answers_command": "yes", "changes_match": "yes", "discovery_met": "no", "conflicts": []},
+            },
+            {"kind": "draft", "piece": 1, "reply": discovery_reply()},
+        ]
+    )
+
+    result = run_draft_line(state, "Inspect the drawer.", fake)
+
+    assert result.records[0].discovery is None
 
 
 def test_one_repair_per_line():

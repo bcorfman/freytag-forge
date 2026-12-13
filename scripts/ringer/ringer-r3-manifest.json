@@ -1,0 +1,25 @@
+{
+  "run_name": "ringer-fixes-r3",
+  "repo": "/home/bcorfman/dev/ringer",
+  "workdir": "/home/bcorfman/dev/ringer-work/r3",
+  "max_parallel": 1,
+  "worktrees": true,
+  "tasks": [
+    {
+      "key": "r3",
+      "engine": "codex",
+      "model": "gpt-5.6-luna",
+      "engine_args": [
+        "-c",
+        "model_reasoning_effort=medium"
+      ],
+      "task_type": "code-feature",
+      "max_attempts": 2,
+      "timeout_s": 2400,
+      "check_timeout_s": 600,
+      "verified": "A recursive grep without --include is flagged by lint, and plain greps, rg, comments and --include greps are not.",
+      "spec": "Your current working directory IS a git worktree of the Ringer repository (single-file ringer.py, stdlib only, Python 3.12+, frozen dataclasses). Edit only inside it. Never git commit, never call a model or the network, never run `git stash`. Run tests with: RINGER_NO_SELF_UPDATE=1 python3 -m unittest <module> (the whole suite is `python3 -m unittest discover -s tests` and takes about 25 seconds; run it once at the end). Read code with rg, grep, sed; do not use any MCP tool that indexes the repository. Edit only the files this task names (ringer.py, a new tests/test_*.py, and one short README.md or docs note); never delete or rewrite other files. Write the tests first, then the code. Match the house style in CONTRIBUTING.md: small, scoped, no drive-by refactors. Leave all changes uncommitted.\nTASK (lint: a recursive grep in a check matches stale bytecode). Motivation (field failure, 2026-12-12): a check ran `grep -rq \"old sentence\" storygame/runtime && exit 1`; the worker had removed the sentence from the .py files, but compiled .pyc files in __pycache__ still held it, so the check failed on both attempts and burned a retry on a failure the worker could not fix.\nAdd a lint finding in `lint_manifest` (ringer.py, next to the `check_cannot_fail` / `check_may_fail_silently` findings, and written as a helper function of the same style) for a task check that runs `grep` (or `egrep`/`fgrep`) recursively, with `-r`, `-R`, `--recursive` or a combined short flag such as `-rq`, `-rn`, `-Rl`, and has no `--include` and no `--exclude-dir` option. Use the existing shell helpers (`strip_shell_comments`, `command_parts`, `has_command_prefix` and similar) to find commands, so a mention inside a comment or a quoted echo message does not trigger it. The finding text must name the task key and say: the check greps recursively without --include, so it also matches compiled .pyc files in __pycache__; add --include='*.py' (or the right extension) or --exclude-dir=__pycache__. `rg`, non-recursive grep, and a grep that already has `--include` or `--exclude-dir` must not trigger it. Add one line to README.md where the other lint findings are listed (find them with rg \"may fail silently\" README.md docs).\nNEW TESTS (exact names, in a new file tests/test_lint_recursive_grep.py, unittest style like tests/test_lint.py; each asserts the exact finding text or its absence):\n- test_recursive_grep_without_include_is_flagged  (cover `grep -rq`, `grep -r -q`, `grep -Rn`, `grep --recursive`; assert the finding starts with the task key and contains \"--include\")\n- test_recursive_grep_with_include_or_exclude_dir_is_not_flagged  (`grep -rq --include=\"*.py\"`, `grep -r --exclude-dir=__pycache__`)\n- test_plain_grep_rg_and_comments_are_not_flagged  (`grep -q x file`, `rg -n x dir`, a `# grep -r x dir` comment, `echo \"use grep -r\"`)\n- test_the_finding_names_the_task_key\n",
+      "check": "set -eu\nexport RINGER_NO_SELF_UPDATE=1\nW=/home/bcorfman/dev/ringer-work/r3\nmkdir -p $W/out\npython3 -m py_compile ringer.py\nfor t in test_recursive_grep_without_include_is_flagged test_recursive_grep_with_include_or_exclude_dir_is_not_flagged test_plain_grep_rg_and_comments_are_not_flagged test_the_finding_names_the_task_key; do grep -rq --include=\"*.py\" \"def $t\" tests || { echo \"missing test $t\"; exit 1; }; done\npython3 -m unittest discover -s tests > $W/out/suite.log 2>&1 || { tail -40 $W/out/suite.log; exit 1; }\ntail -3 $W/out/suite.log\n\ngit add -A\ngit diff --cached --stat | tail -12\ngit diff --cached > $W/r3.patch\nextra=$(git diff --cached --name-only | grep -v -E '^ringer\\.py$|^tests/|^README\\.md$|^docs/|^config\\.sample\\.toml$' || true)\n[ -z \"$extra\" ] || { echo \"unexpected files: $extra\"; exit 1; }\n"
+    }
+  ]
+}
