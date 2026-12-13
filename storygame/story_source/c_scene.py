@@ -20,6 +20,7 @@ from storygame.story_package.models import (
     StoryEnding,
     Transition,
 )
+from storygame.story_package.scene_fields import PER_CHARACTER_FIELDS, to_metadata_value
 
 from .c_passages import predicates
 
@@ -121,6 +122,7 @@ def _metadata(scene: Mapping[str, Any], entity_kinds: Mapping[str, str]) -> Scen
     exits = scene.get("exit")
     transition_ids = (exits["id"],) if isinstance(exits, Mapping) else ()
     bridge_text = {exits["id"]: exits["bridge"]} if isinstance(exits, Mapping) else {}
+    per_character = {spec.name: to_metadata_value(spec, scene.get(spec.name, {})) for spec in PER_CHARACTER_FIELDS}
     return SceneMetadata(
         scene_id=scene["scene"],
         location_id=scene["location"],
@@ -135,8 +137,7 @@ def _metadata(scene: Mapping[str, Any], entity_kinds: Mapping[str, str]) -> Scen
         bridge_text=bridge_text,
         item_placements=item_placements,
         companions=tuple(scene.get("companions", ())),
-        wants=dict(scene.get("wants", {})),
-        pressure_moments={key: tuple(lines) for key, lines in scene.get("pressure_moments", {}).items()},
+        **per_character,
         character_placements=character_placements,
         setting_facts=tuple(scene.get("setting", ())),
         prop_pool=tuple(scene.get("prop_pool", ())),

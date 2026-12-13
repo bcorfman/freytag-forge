@@ -22,8 +22,13 @@ changed: [Markdown story authoring](markdown-story-authoring.md),
 
 ## Detail files
 
+New draft-pipeline cases for clarify and shared-name behaviour are added as a row in `SCENARIOS` in `tests/test_draft_clarify_scenarios.py`, not as a new test function.
+
 - [Runtime and authoring boundaries](contributor-guide/runtime-and-authoring-boundaries.md): read this when changing the story engine, package declarations, world-model logic, generated artifacts, or hosted adapter.
 - [Gameplay, model, and interaction safety](contributor-guide/gameplay-model-and-interaction-safety.md): read this when changing player input, turn inference, provider responses, narration, dialogue, opening checks, or guard retries.
 - [Design and verification](contributor-guide/design-and-verification.md): read this when designing modules or dependencies, changing complexity or coverage expectations, or running tests and formatting.
 
-Run `.venv/bin/python -m storygame.runtime.sync_derived` after story or model-request changes to rebuild entry snapshots, frozen dry-run requests and hashes, the schema pin, the coverage ledger, and shard durations; use `--check` to verify that all of those derived files are current without changing them.
+Run `.venv/bin/python -m storygame.runtime.sync_derived` after story or model-request changes to rebuild entry snapshots and the shared `entry/fingerprint.json`, frozen dry-run requests and hashes, the schema pin, the coverage ledger, and shard durations; use `--check` to verify that all of those derived files are current without changing them.
+Story edits that change a count or the scene list make `tests/test_story_golden.py` fail with a diff; review it and run `python scripts/story_golden.py --write`.
+
+To add a scene field that maps a person to text or lines, add a row to `PER_CHARACTER_FIELDS` and one typed line to the scene metadata model; the validator, converter, output, and loader checks follow.

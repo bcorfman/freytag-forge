@@ -14,8 +14,11 @@ import subprocess
 import sys
 import tempfile
 import threading
+from collections.abc import Callable
 from dataclasses import dataclass
+from math import ceil
 from pathlib import Path
+from time import monotonic
 
 
 @dataclass(frozen=True)
@@ -242,6 +245,19 @@ def _pytest_command(tests: list[str], workers: int) -> list[str]:
     return command
 
 
+def default_jobs(cpu_count: int | None = None) -> int:
+    cores = os.cpu_count() if cpu_count is None else cpu_count
+    return max(1, (cores or 2) // 2)
+
+
+def default_baseline_workers(cpu_count: int | None = None) -> int:
+    return default_jobs(cpu_count)
+
+
+def derive_timeout(baseline_seconds: float, workers: int, min_timeout: float) -> int | float:
+    return max(min_timeout, ceil(3 * baseline_seconds * workers))
+
+
 def _run_pytest(root: Path, tests: list[str], workers: int, timeout: float) -> TestResult:
     process = subprocess.Popen(
         _pytest_command(tests, workers),
@@ -292,10 +308,16 @@ def _run_mutant(root: Path, mutant: Mutant, tests: list[str], workers: int, time
 
 def _copy_paths(root: Path, destination: Path) -> None:
     paths = _git(["ls-files", "-z", "--cached", "--others", "--exclude-standard"], root).split("\0")
+    _copy_paths_from_names(root, destination, paths)
+
+
+def _copy_paths_from_names(root: Path, destination: Path, paths: list[str]) -> None:
     for name in paths:
         if not name or name == ".venv":
             continue
         source = root / name
+        if source.is_dir():
+            continue
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
@@ -304,15 +326,25 @@ def _copy_paths(root: Path, destination: Path) -> None:
         (destination / ".venv").symlink_to(venv.resolve())
 
 
-def _make_scratch_copies(root: Path, jobs: int) -> tuple[Path, list[Path]]:
+def _make_scratch_copies(
+    root: Path, jobs: int, on_first_copy: Callable[[Path], None] | None = None
+) -> tuple[Path, list[Path]]:
     scratch = Path(tempfile.mkdtemp(prefix="mutgate."))
-    copies = []
+    copies = [scratch / f"copy-{index}" for index in range(jobs)]
     try:
-        for index in range(jobs):
-            copy = scratch / f"copy-{index}"
+        paths = _git(["ls-files", "-z", "--cached", "--others", "--exclude-standard"], root).split("\0")
+
+        def make_copy(copy: Path) -> Path:
             copy.mkdir()
-            _copy_paths(root, copy)
-            copies.append(copy)
+            _copy_paths_from_names(root, copy, paths)
+            return copy
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as executor:
+            futures = [executor.submit(make_copy, copy) for copy in copies]
+            if on_first_copy is not None:
+                on_first_copy(futures[0].result())
+            for future in futures:
+                future.result()
     except BaseException:
         shutil.rmtree(scratch, ignore_errors=True)
         raise
@@ -320,13 +352,41 @@ def _make_scratch_copies(root: Path, jobs: int) -> tuple[Path, list[Path]]:
 
 
 def _run_parallel(
-    root: Path, mutants: list[Mutant], tests: list[str], workers: int, jobs: int, timeout: float
-) -> tuple[dict[Mutant, TestResult | None], TestResult]:
-    scratch, copies = _make_scratch_copies(root, jobs)
+    root: Path,
+    mutants: list[Mutant],
+    tests: list[str],
+    workers: int,
+    jobs: int,
+    baseline_timeout: float,
+    explicit_timeout: float | None,
+    min_timeout: float,
+) -> tuple[dict[Mutant, TestResult | None], TestResult, float, float]:
+    actual_jobs = min(jobs, len(mutants))
+    baseline_workers = default_baseline_workers() if workers == 1 else workers
+    baseline_started = 0.0
+    baseline_seconds = 0.0
+    baseline: TestResult | None = None
+
+    def run_baseline(copy: Path) -> None:
+        nonlocal baseline, baseline_started, baseline_seconds
+        baseline_started = monotonic()
+        baseline = _run_pytest(copy, tests, baseline_workers, baseline_timeout)
+        baseline_seconds = monotonic() - baseline_started
+
+    scratch, copies = _make_scratch_copies(root, actual_jobs, run_baseline)
     try:
-        baseline = _run_pytest(copies[0], tests, workers, timeout)
+        assert baseline is not None
         if baseline.returncode != 0:
-            return {}, baseline
+            return {}, baseline, baseline_seconds, 0
+        timeout = (
+            explicit_timeout
+            if explicit_timeout is not None
+            else derive_timeout(baseline_seconds, baseline_workers, min_timeout)
+        )
+        print(
+            f"baseline passed in {baseline_seconds:.1f} s with {baseline_workers} workers; "
+            f"mutant timeout {_seconds_text(timeout)} s; {actual_jobs} jobs"
+        )
         mutant_queue: queue.SimpleQueue[Mutant] = queue.SimpleQueue()
         for mutant in mutants:
             mutant_queue.put(mutant)
@@ -340,13 +400,13 @@ def _run_parallel(
                     return results
                 results.append((mutant, _run_mutant(copy, mutant, tests, workers, timeout)))
 
-        executor = concurrent.futures.ThreadPoolExecutor(max_workers=min(jobs, len(mutants)))
+        executor = concurrent.futures.ThreadPoolExecutor(max_workers=actual_jobs)
         try:
             futures = [executor.submit(run_worker, copy) for copy in copies]
             results = {}
             for future in futures:
                 results.update(future.result())
-            return results, baseline
+            return results, baseline, baseline_seconds, timeout
         finally:
             executor.shutdown(wait=True, cancel_futures=True)
     finally:
@@ -360,9 +420,11 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--exempt")
     parser.add_argument("--max-survivors", type=int, default=0)
     parser.add_argument("--max-mutants", type=int, default=40)
-    parser.add_argument("--timeout", type=float, default=30)
+    parser.add_argument("--timeout", type=float, default=None)
+    parser.add_argument("--baseline-timeout", type=float, default=900)
+    parser.add_argument("--min-timeout", type=float, default=30)
     parser.add_argument("--workers", type=int, default=1)
-    parser.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1))
+    parser.add_argument("--jobs", type=int, default=default_jobs())
     parser.add_argument("--paths", nargs="+", default=["storygame", "scripts"])
     parser.add_argument("--list", action="store_true")
     return parser
@@ -372,10 +434,22 @@ def _collection_error_for_mutant(mutant: Mutant, output: str) -> bool:
     return any("error" in line.lower() and mutant.path in line for line in output.splitlines())
 
 
+def _seconds_text(seconds: float) -> str:
+    return str(int(seconds)) if seconds.is_integer() else f"{seconds:g}"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
-    if args.max_survivors < 0 or args.max_mutants < 1 or args.workers < 1 or args.jobs < 1 or args.timeout <= 0:
+    if (
+        args.max_survivors < 0
+        or args.max_mutants < 1
+        or args.workers < 1
+        or args.jobs < 1
+        or (args.timeout is not None and args.timeout <= 0)
+        or args.baseline_timeout <= 0
+        or args.min_timeout <= 0
+    ):
         parser.error("limits and timeout must be positive")
     if not args.list and not args.tests:
         parser.error("the following arguments are required: --tests")
@@ -398,7 +472,23 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         killed = survived = errors = 0
         if mutants:
-            results, baseline = _run_parallel(root, mutants, args.tests, args.workers, args.jobs, args.timeout)
+            results, baseline, _, _ = _run_parallel(
+                root,
+                mutants,
+                args.tests,
+                args.workers,
+                args.jobs,
+                args.baseline_timeout,
+                args.timeout,
+                args.min_timeout,
+            )
+            if baseline.returncode is None:
+                print(
+                    f"baseline timed out after {_seconds_text(args.baseline_timeout)} s: "
+                    "raise --baseline-timeout or pass fewer or faster tests"
+                )
+                print("\n".join(baseline.output.splitlines()[-30:]))
+                return 2
             if baseline.returncode != 0:
                 print("baseline failed: the tests do not pass without any mutation, so no mutant result can be trusted")
                 print("\n".join(baseline.output.splitlines()[-30:]))
