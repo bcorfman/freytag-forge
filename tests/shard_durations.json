@@ -390,6 +390,7 @@
     "tests/test_photo_scoped_alias.py": 0.66,
     "tests/test_pipeline_eval.py": 0.73,
     "tests/test_pipeline_eval_cases.py": 0.01,
+    "tests/test_place_closing_fields.py": 3.71,
     "tests/test_place_scoped_feed.py": 4.53,
     "tests/test_prompt_budget.py": 1.76,
     "tests/test_prompt_inert_lines.py": 0.12,
@@ -446,6 +447,7 @@
     "tests/test_scene_2a_grounding.py": 0.63,
     "tests/test_scene_commands_reach_reveals.py": 0.29,
     "tests/test_scene_field_registry.py": 7.37,
+    "tests/test_scene_mentions.py": 0.63,
     "tests/test_scene_progression_phase4.py": 1.83,
     "tests/test_scene_relative_pacing.py": 3.46,
     "tests/test_scene_roleplay_contract.py": 3.48,
@@ -528,6 +530,9 @@
     "tests/test_world_placements.py": 5.29,
     "tests/test_world_seats.py": 2.06,
     "tests/test_world_second_package.py": 1.1,
-    "tests/test_x1_condition_count.py": 0.02
+    "tests/test_x1_condition_count.py": 0.02,
+    "tests/test_closed_place_travel.py": 0.19,
+    "tests/test_scene_retire_adapter.py": 0.2,
+    "tests/test_scene_things_rule.py": 4.31
   }
 }

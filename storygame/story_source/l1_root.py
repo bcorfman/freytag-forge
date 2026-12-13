@@ -58,7 +58,7 @@ _ENTITY_KEYS = {
     "named_by",
     "narrator_bio",
 }
-_PLACE_KEYS = _ENTITY_KEYS | {"parent", "owner", "description"}
+_PLACE_KEYS = _ENTITY_KEYS | {"parent", "owner", "description", "closes_when", "closed_text"}
 _CHARACTER_KEYS = _ENTITY_KEYS | {"bio", "axes", "unavailable"}
 _CHARACTER_KEYS = _CHARACTER_KEYS | {"nickname", "kept_promise_line"}
 _ITEM_KEYS = _ENTITY_KEYS | {
@@ -491,7 +491,7 @@ def _validate_entity(
         "notice_text",
     ):
         _field(diagnostics, file, address, record, name, str)
-    for name in ("named_by", "parent", "owner", "unavailable", "kind", "enter_pole", "seat_for"):
+    for name in ("named_by", "parent", "owner", "unavailable", "kind", "enter_pole", "seat_for", "closes_when"):
         _field(diagnostics, file, address, record, name, str, pattern=_ID)
     if section == "characters":
         _validate_axes(file, address, record, diagnostics)

@@ -89,6 +89,7 @@ class SourceTree:
 
     root: Path
     files: dict[str, object]
+    raw_files: dict[str, object] = field(default_factory=dict, repr=False)
     _lines: dict[str, dict[tuple[PathPart, ...], int]] = field(default_factory=dict, repr=False)
 
     def line_of(self, file: str, path: tuple[PathPart, ...]) -> int | None:
@@ -125,6 +126,7 @@ def read_source_tree(root: Path) -> tuple[SourceTree, list[Diagnostic]]:
     """Read all YAML files below ``root`` and return parsed data plus reader diagnostics."""
 
     files: dict[str, object] = {}
+    raw_files: dict[str, object] = {}
     lines: dict[str, dict[tuple[PathPart, ...], int]] = {}
     diagnostics: list[Diagnostic] = []
     for path in sorted(root.rglob("*.yaml")):
@@ -137,6 +139,7 @@ def read_source_tree(root: Path) -> tuple[SourceTree, list[Diagnostic]]:
             stream.name = str(path)
             loader = _TrackingLoader(stream)
             files[relative] = loader.get_single_data()
+            raw_files[relative] = files[relative]
             lines[relative] = loader.lines
             diagnostics.extend(
                 Diagnostic(
@@ -153,6 +156,7 @@ def read_source_tree(root: Path) -> tuple[SourceTree, list[Diagnostic]]:
             )
         except Exception as error:
             files[relative] = None
+            raw_files[relative] = None
             if loader is not None:
                 lines[relative] = loader.lines
             diagnostics.append(_syntax_diagnostic(relative, error))
@@ -166,4 +170,4 @@ def read_source_tree(root: Path) -> tuple[SourceTree, list[Diagnostic]]:
     except Exception as error:
         file = getattr(error, "file", "catalog.yaml")
         diagnostics.append(_syntax_diagnostic(file, error))
-    return SourceTree(root=root, files=files, _lines=lines), diagnostics
+    return SourceTree(root=root, files=files, raw_files=raw_files, _lines=lines), diagnostics

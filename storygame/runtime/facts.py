@@ -175,6 +175,10 @@ class FactStore(BaseModel):
             self._sorted[cache_key] = cached
         return cached
 
+    def matching_all(self) -> tuple[Fact, ...]:
+        """Return all asserted facts for worldkeeper backend compatibility."""
+        return tuple(sorted(self.asserted, key=lambda fact: fact.key))
+
     def __eq__(self, other: object) -> bool:
         if isinstance(other, FactStore):
             return self.asserted == other.asserted

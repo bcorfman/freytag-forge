@@ -86,6 +86,14 @@ class MemoryWorldMixin:
             if entity_id in (commitment.by, commitment.to, *commitment.about)
         )
 
+    def committed_entity_ids(self: "World") -> frozenset[str]:
+        """Return entities named by the about side of recorded commitments."""
+        return frozenset(
+            entity_id
+            for commitment in self._commitments_in_order()
+            for entity_id in self._commitment_links(commitment)[2:]
+        )
+
     def commitment(self: "World", commitment_id) -> Commitment | None:
         return self._commitment(commitment_id)
 

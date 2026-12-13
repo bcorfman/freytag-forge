@@ -853,19 +853,119 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         """Write missing initial facts without overwriting played state."""
         first_seed = not self._facts("wk_seeded", "__world__")
         for entity in self.schema.entities.values():
-            if first_seed and entity.hidden:
-                self._replace_if_absent("wk_hidden", entity.id, "true")
-            if entity.parent:
-                self._replace_if_absent("wk_parent", entity.id, value=entity.parent)
-                self._replace_if_absent("wk_relation", entity.id, value="in")
-            if entity.openable:
-                self._seed_axis(entity.id, "open", "open" if entity.open else "closed")
-            if self._is_a(entity.id, "character"):
-                self._seed_axis(entity.id, "captive", "captive" if entity.captive else "free")
-            for axis in entity.axes:
-                self._seed_axis(entity.id, axis["name"], axis["initial"])
+            self._seed_entity(entity, first_seed)
         self._replace_if_absent("wk_seeded", "__world__", value="true")
         return OpResult(True)
+
+    def _seed_entity(self, entity, first_seed):
+        """Write one declaration's initial facts, preserving existing facts."""
+        if first_seed and entity.hidden:
+            self._replace_if_absent("wk_hidden", entity.id, "true")
+        if entity.parent:
+            self._replace_if_absent("wk_parent", entity.id, value=entity.parent)
+            self._replace_if_absent("wk_relation", entity.id, value="in")
+        if entity.openable:
+            self._seed_axis(entity.id, "open", "open" if entity.open else "closed")
+        if self._is_a(entity.id, "character"):
+            self._seed_axis(entity.id, "captive", "captive" if entity.captive else "free")
+        for axis in entity.axes:
+            self._seed_axis(entity.id, axis["name"], axis["initial"])
+
+    def retire_things(self, root_ids, open_area_ids) -> tuple[str, ...]:
+        """Reset or remove placed things that are no longer in the live world."""
+        thing_ids = {
+            entity_id
+            for entity_id in self._ids()
+            if self._is_a(entity_id, "thing")
+            and not any(self._is_a(entity_id, kind) for kind in ("area", "character", "group"))
+        }
+
+        def has_place(entity_id):
+            return bool(
+                self._facts("wk_parent", entity_id)
+                or self._facts("wk_place_text", entity_id)
+                or self._facts("wk_unplaced", entity_id)
+            )
+
+        placed = {entity_id for entity_id in thing_ids if has_place(entity_id)}
+        roots = set(root_ids) & thing_ids
+        open_areas = set(open_area_ids) & {entity_id for entity_id in self._ids() if self._is_a(entity_id, "area")}
+        actors = {
+            entity_id
+            for entity_id in self._ids()
+            if self._is_a(entity_id, "character") or self._is_a(entity_id, "group")
+        }
+        placed_actors = {entity_id for entity_id in actors if has_place(entity_id)}
+        changed = True
+        while changed:
+            changed = False
+            companions = {
+                fact.subject
+                for fact in self._facts("wk_companion")
+                if fact.object in placed_actors and fact.subject in actors
+            }
+            if not companions <= placed_actors:
+                placed_actors.update(companions)
+                changed = True
+
+        base = set(roots)
+        for entity_id in placed:
+            chain = self.chain(entity_id)
+            if any(ancestor in placed_actors for ancestor in chain) or self.area(entity_id) in open_areas:
+                base.add(entity_id)
+        for actor_id in placed_actors:
+            base.update(
+                ancestor
+                for ancestor in self.chain(actor_id)
+                if ancestor in thing_ids and not self._is_a(ancestor, "area")
+            )
+
+        kept = set(base)
+        for entity_id in tuple(base):
+            kept.update(descendant for descendant in self.descendants(entity_id) if descendant in thing_ids)
+        for entity_id in tuple(kept):
+            kept.update(ancestor for ancestor in self.chain(entity_id) if ancestor in thing_ids)
+
+        retired = sorted(placed - kept)
+        if not retired:
+            return ()
+        before = {entity_id: set(self._facts_for_subject(entity_id)) for entity_id in retired}
+        deleted = set()
+        for entity_id in retired:
+            if self._facts("wk_kind", entity_id):
+                deleted.add(entity_id)
+                for fact in self._facts_for_subject(entity_id):
+                    self.backend.retract_fact(fact)
+                for fact in self._facts("wk_memory", "__world__"):
+                    if fact.value == f"addition:{entity_id}":
+                        self.backend.retract_fact(fact)
+                continue
+            entity = self.schema.entities.get(entity_id)
+            if entity is None:
+                continue
+            for fact in before[entity_id]:
+                self.backend.retract_fact(fact)
+            self._seed_entity(entity, True)
+
+        for fact in tuple(self.backend.matching("wk_parent")):
+            if fact.value in deleted:
+                self.backend.retract_fact(fact)
+                for relation in self._facts("wk_relation", fact.subject):
+                    self.backend.retract_fact(relation)
+
+        return tuple(
+            entity_id
+            for entity_id in retired
+            if entity_id in deleted or set(self._facts_for_subject(entity_id)) != before[entity_id]
+        )
+
+    def _facts_for_subject(self, entity_id):
+        """Return all world facts belonging to one subject."""
+        return tuple(
+            fact
+            for fact in self.backend.matching_all()
+            if fact.subject == entity_id and fact.predicate.startswith("wk_")
+        )
 
     def _seed_axis(self, entity_id, axis_name, initial):
         if not any(fact.object == axis_name for fact in self._facts("wk_axis", entity_id)):
@@ -1366,7 +1466,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
                 return candidate
         return None
 
-    def reachable_areas(self, root_id, routes, mover_id) -> tuple[frozenset[str], frozenset[str]]:
+    def reachable_areas(self, root_id, routes, mover_id, closed=frozenset()) -> tuple[frozenset[str], frozenset[str]]:
         """Return areas reachable from a root and gated areas currently shut."""
         if not self.is_a(root_id, "area"):
             return frozenset(), frozenset()
@@ -1392,7 +1492,9 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             unlocked = set(unlocked_by_mover)
             unlocked.update(to_id for from_id, to_id, state in valid_routes if state == "open" and from_id in reachable)
             next_reachable = {
-                area_id for area_id in candidates if not ({area_id, *self.chain(area_id)} & gated - unlocked)
+                area_id
+                for area_id in candidates
+                if area_id not in closed and not (({area_id, *self.chain(area_id)} - set(closed)) & gated - unlocked)
             }
             if next_reachable == reachable:
                 break
@@ -1403,7 +1505,7 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             for from_id, to_id, state in valid_routes
             if state == "shut" and from_id in reachable and to_id not in unlocked
             for area_id in self.areas_within(to_id)
-            if area_id not in reachable
+            if area_id not in reachable and area_id not in closed
         }
         return frozenset(reachable), frozenset(shut)
 
