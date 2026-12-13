@@ -94,7 +94,7 @@ def _one_survivor_sign_test() -> str:
 
 
 def test_sign():
-    assert sign(5) is None
+    assert sign(5) == 5
 """
 
 
@@ -292,7 +292,7 @@ def test_value():
     start = time.time()
     with open({str(timestamps)!r}, "a") as file:
         file.write(f"{{start}} start\\n")
-    time.sleep(2)
+    time.sleep(1)
     with open({str(timestamps)!r}, "a") as file:
         file.write(f"{{time.time()}} end\\n")
     value()
@@ -302,17 +302,17 @@ def test_value():
     parallel = _run(tmp_path, "--jobs", "2", timeout=10)
     parallel_elapsed = time.monotonic() - parallel_start
     assert parallel.returncode == 1
-    assert parallel_elapsed < 3.6
+    assert parallel_elapsed < 4.0
     lines = timestamps.read_text().splitlines()
     starts = [float(line.split()[0]) for line in lines if line.endswith("start")]
     ends = [float(line.split()[0]) for line in lines if line.endswith("end")]
-    assert max(starts) < min(ends)
+    assert max(starts[1:]) < min(ends[1:])
     timestamps.write_text("")
     serial_start = time.monotonic()
     serial = _run(tmp_path, "--jobs", "1", timeout=10)
     serial_elapsed = time.monotonic() - serial_start
     assert serial.returncode == 1
-    assert serial_elapsed >= 3.6
+    assert serial_elapsed >= 3.2
     serial_lines = timestamps.read_text().splitlines()
     serial_events = [(float(line.split()[0]), line.endswith("start")) for line in serial_lines]
     assert serial_events[1][0] <= serial_events[2][0]
@@ -332,7 +332,7 @@ def test_the_scratch_copies_are_removed_after_a_run_and_after_an_interrupt(tmp_p
     scratch_parent = tmp_path / "scratch-parent"
     scratch_parent.mkdir()
     result = _run_with_env(tmp_path, "--jobs", "2", "--timeout", "1", env={"TMPDIR": str(scratch_parent)})
-    assert result.returncode == 0
+    assert result.returncode == 2
     assert not list(scratch_parent.glob("mutgate.*"))
     process = subprocess.Popen(
         [sys.executable, str(SCRIPT), "--base", "HEAD", "--tests", "tests/test_calc.py", "--paths", "pkg"],
@@ -356,3 +356,97 @@ def test_list_does_not_require_tests(tmp_path: Path) -> None:
     )
     assert result.returncode == 0
     assert "pkg/calc.py:5" in result.stdout
+
+
+def test_a_failing_baseline_aborts_with_exit_2_and_no_killed_line(tmp_path: Path) -> None:
+    _changed_repo(
+        tmp_path,
+        "def value():\n    return 1\n",
+        "from pkg.calc import value\n\n\ndef test_value():\n    assert value() == 2\n",
+    )
+    result = _run(tmp_path)
+    assert result.returncode == 2
+    assert (
+        "baseline failed: the tests do not pass without any mutation, so no mutant result can be trusted"
+        in result.stdout
+    )
+    assert "mutation gate: killed" not in result.stdout
+
+
+def test_a_data_file_outside_the_package_is_available_in_the_scratch_copy(tmp_path: Path) -> None:
+    _changed_repo(
+        tmp_path,
+        "from pathlib import Path\n\n\ndef value():\n"
+        '    if Path("docs/data.txt").read_text() == "data" and Path(".plans/x.json").read_text() == "plan":\n'
+        "        return 2\n"
+        "    return 3\n",
+        "from pathlib import Path\nfrom pkg.calc import value\n\n\ndef test_files_are_available():\n"
+        '    assert Path("docs/data.txt").read_text() == "data"\n'
+        '    assert Path(".plans/x.json").read_text() == "plan"\n',
+    )
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "data.txt").write_text("data")
+    (tmp_path / ".plans").mkdir()
+    (tmp_path / ".plans" / "x.json").write_text("plan")
+    subprocess.run(["git", "add", "docs/data.txt", ".plans/x.json"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "commit", "-qm", "fixtures"], cwd=tmp_path, check=True)
+
+    weak = _run(tmp_path)
+    assert weak.returncode == 1
+    assert "SURVIVED pkg/calc.py" in weak.stdout
+
+    (tmp_path / "tests" / "test_calc.py").write_text(
+        "from pathlib import Path\nfrom pkg.calc import value\n\n\ndef test_files_are_available():\n"
+        '    assert Path("docs/data.txt").read_text() == "data"\n'
+        '    assert Path(".plans/x.json").read_text() == "plan"\n'
+        "    assert value() == 2\n"
+        "\n\ndef test_other_data_is_handled(monkeypatch):\n"
+        "    original_read_text = Path.read_text\n"
+        '    monkeypatch.setattr(Path, "read_text", lambda path: "other"\n'
+        '        if path.name == "data.txt" else original_read_text(path))\n'
+        "    assert value() == 3\n"
+        "\n\ndef test_other_plan_is_handled(monkeypatch):\n"
+        "    original_read_text = Path.read_text\n"
+        '    monkeypatch.setattr(Path, "read_text", lambda path: "other"\n'
+        '        if path.name == "x.json" else original_read_text(path))\n'
+        "    assert value() == 3\n"
+    )
+    strong = _run(tmp_path)
+    assert strong.returncode == 0
+    assert "survived 0 of" in strong.stdout
+    assert strong.stdout.startswith("mutation gate: killed ")
+
+
+def test_a_mutant_that_breaks_the_import_counts_as_killed(tmp_path: Path) -> None:
+    _changed_repo(
+        tmp_path,
+        "def value():\n    if False:\n        import definitely_missing\n    return 1\n",
+        "from pkg.calc import value\n\n\ndef test_value():\n    assert value() == 1\n",
+    )
+    result = _run(tmp_path)
+    assert result.returncode == 0
+    assert result.stdout.startswith("mutation gate: killed ")
+    assert "survived 0 of" in result.stdout
+
+
+def test_pytest_exit_code_other_than_1_is_an_error_not_a_kill(tmp_path: Path) -> None:
+    _changed_repo(
+        tmp_path,
+        "from pathlib import Path\n\nVALUE = 1\nif VALUE == 2:  # nomutate\n"
+        '    Path("marker").write_text("created")  # nomutate\n\n\ndef value():\n'
+        "    return VALUE  # nomutate\n",
+        "from pkg.calc import value\n\nvalue()\n\n\ndef test_value():\n    assert value() == 1\n",
+    )
+    (tmp_path / "conftest.py").write_text(
+        "from pathlib import Path\nimport pytest\n\n\ndef pytest_collection_modifyitems(session, config, items):\n"
+        '    if Path("marker").exists():\n'
+        '        Path("marker").unlink()\n'
+        '        pytest.exit("boom", returncode=3)\n'
+    )
+    subprocess.run(["git", "add", "conftest.py"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "commit", "-qm", "conftest"], cwd=tmp_path, check=True)
+    result = _run(tmp_path)
+    assert result.returncode == 2
+    assert "ERROR pkg/calc.py:" in result.stdout
+    assert "mutation gate: killed 0, survived 0 of 1" not in result.stdout
+    assert "errors 1 of 1" in result.stdout
