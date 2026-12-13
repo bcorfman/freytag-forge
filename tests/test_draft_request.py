@@ -226,6 +226,20 @@ def test_rested_claim_returns_to_known_when_the_command_names_a_recall_entity():
     assert claim.statement in payload["known"]
 
 
+def test_1a_turn_leaves_out_the_missing_person_fact_except_for_the_lake_photograph():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state = _state(root, "1A")
+    state.turn_index = state.scene_entered_at_turn + 1
+    projector = KnowledgeProjector()
+    projection = projector.project(state, PLAYER_AUDIENCE, "")
+
+    calm = build_draft_payload(state, command="Pour a glass of water at the sink.", projection=projection)
+    photograph = build_draft_payload(state, command="Study the lake photograph closely.", projection=projection)
+
+    assert "Michelle is missing." not in calm.get("known", [])
+    assert "Michelle is missing." in photograph["known"]
+
+
 def test_request_names_bind_back():
     for root in (
         ROOT / "data" / "stories" / "continuity-initiative",
