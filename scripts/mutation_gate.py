@@ -304,6 +304,10 @@ def _failed_test_ids(output: str) -> list[str]:
     return result
 
 
+def _pre_run_tests(first_tests: list[str], killer_ids: list[str]) -> list[str]:
+    return list(dict.fromkeys([*first_tests, *killer_ids]))
+
+
 def _run_mutant(
     root: Path,
     mutant: Mutant,
@@ -313,6 +317,7 @@ def _run_mutant(
     killer_ids: list[str] | None = None,
     on_pre_killed: Callable[[], None] | None = None,
     on_full_result: Callable[[TestResult], None] | None = None,
+    first_tests: list[str] | None = None,
 ) -> TestResult | None:
     path = root / mutant.path
     original = path.read_bytes()
@@ -323,8 +328,9 @@ def _run_mutant(
         return None
     path.write_bytes(data)
     try:
-        if killer_ids:
-            pre_run = _run_pytest(root, killer_ids, 1, timeout)
+        pre_run_tests = _pre_run_tests(first_tests or [], killer_ids or [])
+        if pre_run_tests:
+            pre_run = _run_pytest(root, pre_run_tests, 1, timeout)
             if pre_run.returncode == 1:
                 if on_pre_killed is not None:
                     on_pre_killed()
@@ -391,6 +397,7 @@ def _run_parallel(
     baseline_timeout: float,
     explicit_timeout: float | None,
     min_timeout: float,
+    first_tests: list[str] | None = None,
 ) -> tuple[dict[Mutant, TestResult | None], TestResult, float, float, float, int]:
     actual_jobs = min(jobs, len(mutants))
     baseline_workers = default_baseline_workers() if workers == 1 else workers
@@ -451,7 +458,11 @@ def _run_parallel(
                     return results
                 with killer_lock:
                     current_killers = list(killer_ids)
-                if current_killers:
+                if not current_killers and not first_tests:
+                    result = _run_mutant(copy, mutant, tests, workers, timeout)
+                    if result is not None:
+                        add_full_result(result)
+                else:
                     result = _run_mutant(
                         copy,
                         mutant,
@@ -461,11 +472,8 @@ def _run_parallel(
                         current_killers,
                         mark_pre_run_kill,
                         add_full_result,
+                        first_tests,
                     )
-                else:
-                    result = _run_mutant(copy, mutant, tests, workers, timeout)
-                    if result is not None:
-                        add_full_result(result)
                 results.append((mutant, result))
 
         executor = concurrent.futures.ThreadPoolExecutor(max_workers=actual_jobs)
@@ -487,6 +495,7 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", required=True)
     parser.add_argument("--tests", nargs="+")
+    parser.add_argument("--first-tests", nargs="+", default=[])
     parser.add_argument("--exempt")
     parser.add_argument("--max-survivors", type=int, default=0)
     parser.add_argument("--max-mutants", type=int, default=40)
@@ -553,6 +562,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.baseline_timeout,
                 args.timeout,
                 args.min_timeout,
+                args.first_tests,
             )
             if baseline.returncode is None:
                 print(
