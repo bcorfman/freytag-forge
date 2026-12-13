@@ -25,14 +25,14 @@ run_now=$(printf '%%s\n' $tests_now $impacted_now | awk '!seen[$0]++' | tr '\n' 
 CHECK_TAIL = r'''.venv/bin/ruff check .
 changed=$(git status --porcelain | awk '{print $NF}' | grep '\.py$' | while read f; do [ -f "$f" ] && echo "$f"; done || true)
 [ -z "$changed" ] || .venv/bin/ruff format $changed
+quick_pid=""
+trap '[ -z "$quick_pid" ] || kill $quick_pid 2>/dev/null || true' EXIT
 if [ "${RINGER_SELF_CHECK_TREE_OK:-}" = 1 ]; then
   echo "quick tier skipped: the worker's self-check passed on these exact files"
 else
-  timeout 900 $PY scripts/quick_suite.py --also tests/test_entry_snapshots.py tests/test_markdown_story_package.py -- -n %(n)d > $W/out/pytest.log 2>&1 || { tail -40 $W/out/pytest.log; exit 1; }
-  tail -3 $W/out/pytest.log
+  timeout 900 $PY scripts/quick_suite.py --also tests/test_entry_snapshots.py tests/test_markdown_story_package.py -- -n %(n)d > $W/out/pytest.log 2>&1 &
+  quick_pid=$!
 fi
-end=$(date +%%s)
-[ $((end-start)) -le 1100 ] || { echo "check took $((end-start)) s, budget 1100 s"; exit 1; }
 # mutation gate: break only the lines this task added; every breakage must fail a test (or be exempted with a reason in scripts/mutation_exemptions/%(key)s.json)
 src_changed=$(git status --porcelain | awk '{print $NF}' | grep -E '^(storygame|scripts)/.*\.py$' | grep -v -E '^scripts/(ringer|mutation_gate|impact_scan|context_pack)' | while read f; do [ -f "$f" ] && echo "$f"; done || true)
 tests_changed=$( { git diff --numstat HEAD -- 'tests/test_*.py' | awk '$1>0{print $3}'; git ls-files --others --exclude-standard -- 'tests/test_*.py'; } | while read f; do [ -f "$f" ] && echo "$f"; done || true)
@@ -43,6 +43,18 @@ if [ -n "$src_changed" ] && [ -n "$tests_changed" ] && [ "${RINGER_SELF_CHECK_TR
   timeout 1200 $PY scripts/mutation_gate.py --base HEAD --paths $src_changed --tests $gate_tests --max-mutants 60 $exempt > $W/out/gate.log 2>&1 || { grep -E "^(SURVIVED|ERROR)|^mutation gate" $W/out/gate.log | head -30; if grep -q "^baseline failed" $W/out/gate.log; then grep -A 40 "^baseline failed" $W/out/gate.log | head -45; fi; echo "mutation gate: add a test that fails for each listed breakage (or, only if it cannot change behaviour, an exemption with a reason in scripts/mutation_exemptions/%(key)s.json)"; exit 1; }
   tail -1 $W/out/gate.log
 fi
+# the quick tier ran beside the gate: both must pass
+if [ -n "$quick_pid" ]; then
+  if wait $quick_pid; then
+    tail -3 $W/out/pytest.log
+  else
+    tail -40 $W/out/pytest.log
+    exit 1
+  fi
+  quick_pid=""
+fi
+end=$(date +%%s)
+[ $((end-start)) -le 1100 ] || { echo "check took $((end-start)) s, budget 1100 s"; exit 1; }
 [ -z "${RINGER_SELF_CHECK:-}" ] || { echo "self-check passed: Ringer exports the patch when it runs the real check"; exit 0; }
 rm .venv
 git add -A

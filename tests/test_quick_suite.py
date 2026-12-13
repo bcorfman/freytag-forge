@@ -71,3 +71,24 @@ def test_list_warns_about_missing_durations_and_prints_fix(tmp_path: Path, capsy
     assert "selected test files are missing from shard durations" in output
     assert "tests/test_quick_suite.py" in output
     assert "uv run python scripts/regen_shard_durations.py --missing-only" in output
+
+
+def test_run_selects_the_tests_folder_and_ignores_each_heavy_file(tmp_path: Path, monkeypatch) -> None:
+    durations = write_durations(tmp_path, {"tests/test_3c_carried_start.py": 15})
+    commands: list[list[str]] = []
+
+    def fake_run(command, **_kwargs):
+        commands.append(command)
+        return type("Done", (), {"returncode": 0})()
+
+    monkeypatch.setattr(quick_suite.subprocess, "run", fake_run)
+
+    quick_suite.main(["--", "-n", "6"], durations_path=durations)
+
+    command = commands[0]
+    heavy = str(quick_suite.ROOT / "tests/test_3c_carried_start.py")
+    assert "tests" in command
+    assert f"--ignore={heavy}" in command
+    assert heavy not in command
+    assert not any(part.endswith("test_game_path_journeys.py") for part in command)
+    assert command[-2:] == ["-n", "6"]
