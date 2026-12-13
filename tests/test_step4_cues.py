@@ -66,8 +66,8 @@ def test_frozen_m6_and_m7_reach_every_line(tmp_path: Path) -> None:
         paths.append(path)
     m6 = run_dry(paths[0], tmp_path / "m6")
     m7 = run_dry(paths[1], tmp_path / "m7")
-    assert m6["lines"] == 42
-    assert m6["requests"] == 42
+    assert m6["lines"] == 45
+    assert m6["requests"] == 45
     assert m6["missing_line"] == []
     assert m6["setup_failures"] == []
     assert m7 == {"lines": 12, "requests": 12, "missing_line": [], "setup_failures": []}
@@ -118,4 +118,72 @@ def test_the_reveal_guard_holds_closing_on_2a_and_2b_but_not_3b(monkeypatch, tmp
             step4_cues._run_line(step4_cues._prepare(group, []), group, group["commands"][0], 1, [])
             cued[group["id"]] = seen["closing"]
 
-    assert cued == {"M6-closing-ci-3B": True, "M6-closing-ci-2B": False, "M6-closing-ci-2A": False}
+    assert cued == {
+        "M6-closing-ci-3B": True,
+        "M6-closing-ci-2B": False,
+        "M6-closing-ci-2A": True,
+        "M6-reveal-ci-2A": False,
+    }
+
+
+def _m6_group(group_id: str) -> dict:
+    cases = sw_frozen_data(json.loads((CASES_ROOT / "cases-m6.json").read_text()))
+    return next(group for group in cases["groups"] if group["id"] == group_id)
+
+
+def _run_m6_group(group: dict):
+    failures: list[dict] = []
+    state = step4_cues._prepare(group, failures)
+    assert failures == []
+    assert state is not None
+    return step4_cues.run_draft_line(
+        state,
+        group["commands"][0]["text"],
+        lambda request: step4_cues._raw_reply({"about": ["inspector badges"]}, request),
+        line_index=1,
+    )
+
+
+def test_the_rebuilt_2a_closing_case_publishes_the_kept_promise_line_once() -> None:
+    result = _run_m6_group(_m6_group("M6-closing-ci-2A"))
+    line = "Looking at it again will not change it. Keep it the way you said you would."
+
+    assert result.published.count(line) == 1
+    events = [event.event for record in result.records for event in record.thread_events]
+    assert "closing_cue_sent" in events
+    assert "closed_empty" in events
+
+
+def test_the_2a_reveal_check_offers_the_badge_reveal() -> None:
+    result = _run_m6_group(_m6_group("M6-reveal-ci-2A"))
+
+    assert any(reveal_id == "k_sl_2a_e_r1" for record in result.records for reveal_id in record.offered.values())
+
+
+def test_the_2a_closing_case_does_not_offer_the_badge_reveal() -> None:
+    result = _run_m6_group(_m6_group("M6-closing-ci-2A"))
+
+    assert all("k_sl_2a_e_r1" not in record.offered.values() for record in result.records)
+
+
+def test_the_other_m6_groups_are_unchanged() -> None:
+    groups = sw_frozen_data(json.loads((CASES_ROOT / "cases-m6.json").read_text()))["groups"]
+    pairs = [(group["id"], group["cue"]) for group in groups]
+
+    assert pairs == [
+        ("M6-pressure-ci-2B", "pressure"),
+        ("M6-pressure-ci-2C", "pressure"),
+        ("M6-closing-ci-3B", "closing"),
+        ("M6-closing-ci-2B", "closing"),
+        ("M6-closing-ci-2A", "closing"),
+        ("M6-reveal-ci-2A", "closing"),
+        ("M6-near-miss-ci-1A", "near_miss"),
+        ("M6-near-miss-ci-1B", "near_miss"),
+        ("M6-near-miss-lh-1A", "near_miss"),
+        ("M6-remembered-ci-1A", "remembered"),
+        ("M6-remembered-ci-1B", "remembered"),
+        ("M6-remembered-lh-1A", "remembered"),
+        ("M6-role-ci-1A", "role"),
+        ("M6-role-ci-1B", "role"),
+        ("M6-role-lh-1A", "role"),
+    ]
