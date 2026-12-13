@@ -363,6 +363,15 @@ def _copy_paths_from_names(root: Path, destination: Path, paths: list[str]) -> N
         (destination / ".venv").symlink_to(venv.resolve())
 
 
+def _give_copy_a_git_repository(copy: Path) -> None:
+    """Make a throwaway repository so tests that run git (rev-parse HEAD and the like) pass in a copy."""
+    identity = ["-c", "user.name=gate", "-c", "user.email=gate@example.invalid"]
+    subprocess.run(["git", "init", "-q"], cwd=copy, check=True, capture_output=True)
+    subprocess.run(
+        ["git", *identity, "commit", "-q", "--allow-empty", "-m", "scratch"], cwd=copy, check=True, capture_output=True
+    )
+
+
 def _make_scratch_copies(
     root: Path, jobs: int, on_first_copy: Callable[[Path], None] | None = None
 ) -> tuple[Path, list[Path]]:
@@ -374,6 +383,7 @@ def _make_scratch_copies(
         def make_copy(copy: Path) -> Path:
             copy.mkdir()
             _copy_paths_from_names(root, copy, paths)
+            _give_copy_a_git_repository(copy)
             return copy
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as executor:

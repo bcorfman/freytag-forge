@@ -829,3 +829,16 @@ def test_the_timing_line_comes_before_the_summary_line(tmp_path: Path) -> None:
     assert len(timing) == 1
     assert lines[-1].startswith("mutation gate: ")
     assert lines.index(timing[0]) == len(lines) - 2
+
+
+def test_a_test_that_runs_git_passes_in_the_scratch_copy(tmp_path: Path) -> None:
+    _changed_repo(
+        tmp_path,
+        "def sign(n):\n    if n > 0:\n        return 1\n    return 0\n",
+        "import subprocess\n\nfrom pkg.calc import sign\n\n\ndef test_git_head_exists_and_sign_is_pinned():\n"
+        '    assert subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True).returncode == 0\n'
+        "    assert sign(2) == 1\n    assert sign(-1) == 0\n    assert sign(0) == 0\n",
+    )
+    result = _run(tmp_path)
+    assert "baseline failed" not in result.stdout
+    assert result.returncode == 0
