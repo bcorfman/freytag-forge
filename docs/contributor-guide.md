@@ -22,6 +22,8 @@ changed: [Markdown story authoring](markdown-story-authoring.md),
 
 ## Detail files
 
+New draft-pipeline cases for clarify and shared-name behaviour are added as a row in `SCENARIOS` in `tests/test_draft_clarify_scenarios.py`, not as a new test function.
+
 - [Runtime and authoring boundaries](contributor-guide/runtime-and-authoring-boundaries.md): read this when changing the story engine, package declarations, world-model logic, generated artifacts, or hosted adapter.
 - [Gameplay, model, and interaction safety](contributor-guide/gameplay-model-and-interaction-safety.md): read this when changing player input, turn inference, provider responses, narration, dialogue, opening checks, or guard retries.
 - [Design and verification](contributor-guide/design-and-verification.md): read this when designing modules or dependencies, changing complexity or coverage expectations, or running tests and formatting.
