@@ -1,0 +1,7 @@
+[
+  {
+    "file": "storygame/runtime/draft_additions.py",
+    "text": "not stripped",
+    "reason": "For an empty stripped name, removing the early return only performs an unavailable empty binding and returns the same empty string; no observable behavior can differ."
+  }
+]

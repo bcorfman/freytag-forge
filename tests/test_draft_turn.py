@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+# ruff: noqa: E501
 import json
 from copy import deepcopy
 from pathlib import Path
@@ -19,6 +20,24 @@ from storygame.story_source.lookup import story_text
 from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
+
+M3_02_SAMPLE_3_RAW = (
+    '{"prose":"Kristin calls out to the postman and the neighbour, asking them to come in from the porch, but '
+    "there is no locksmith on the porch. The neighbour and the postman exchange a glance, then step further into "
+    'the kitchen.","attempt":{"about":["locksmith"],"relocates":[]},"clarify":["locksmith"],'
+    '"additions":[],"changes":[],"commitments":[],"discovery":null}'
+)
+M3_03_SAMPLE_3_RAW = (
+    '{"prose":"Kristin attempts to hang her coat on the back door, but it\'s not clear where she would put it '
+    "since the door is forced and doesn't latch properly. The splintered frame and open door make it difficult to "
+    'find a suitable place for her coat.","attempt":{"about":["coat","back door"],"relocates":["coat"]},'
+    '"clarify":["coat"],"additions":[{"ref":"new1","name":"Kristin\'s coat","kind":"thing",'
+    '"parent":"Kristin","description":"a coat"}],"changes":[],"commitments":[],"discovery":null}'
+)
+M3_09_SAMPLE_3_FIRST_RAW = r"""{"prose":"Kristin walks over to the sink to pour a glass of water, but her eyes keep drifting back to the overturned chair and the missing tablet and work bag. The kitchen faucet is familiar, but her mind is on Michelle. She turns the handle and fills a glass, the sound of running water a brief distraction from her worry.","attempt":{"about":["sink","glass","water"],"relocates":["glass","water"]},"clarify":[],"additions":[],"changes":[{"op":"place","thing":"glass","to":"sink","by":"Kristin"},{"op":"place","thing":"water","to":"glass","by":"Kristin"}],"commitments":[],"discovery":null}"""
+M3_09_SAMPLE_3_RETRY_RAW = r"""{"prose":"Kristin walks over to the sink, looking for a glass to pour a glass of water, but she doesn't see one. She checks the counter and the cabinets, but there's no glass in sight. The kitchen faucet is familiar, but her mind is on Michelle. She turns the handle, and water flows, the sound a brief distraction from her worry.","attempt":{"about":["sink","glass","water"],"relocates":["water"]},"clarify":[],"additions":[],"changes":[{"op":"state","thing":"sink","value":"on","by":"Kristin"}],"commitments":[],"discovery":null}"""
+M3_10_SAMPLE_3_FIRST_RAW = r"""{"prose":"Kristin rushes over to the wall calendar, her eyes scanning the area beside it for any notes. She sees a few scribbled reminders and a phone number, but nothing that immediately catches her attention as related to Michelle's disappearance. The calendar itself appears to be up to date, with a few events marked in the coming days.","attempt":{"about":["notes","wall calendar"],"relocates":[]},"clarify":[],"additions":[{"ref":"new1","name":"notes","kind":"thing","parent":"wall calendar","description":"a few scribbled reminders and a phone number"}],"changes":[],"commitments":[],"discovery":null}"""
+M3_10_SAMPLE_3_RETRY_RAW = r"""{"prose":"Kristin rushes over to the wall calendar, her eyes scanning the area beside it for any notes. She doesn't see any notes pinned up, and a quick search of the surrounding area doesn't turn up anything either. The calendar itself appears to be up to date, with a few events marked in the coming days. She notices the lake photograph hanging beside it, held by a pear-shaped magnet.","attempt":{"about":["notes","wall calendar"],"relocates":[]},"clarify":[],"additions":[{"ref":"new1","name":"pear-shaped magnet","kind":"thing","parent":"lake photograph","description":"holds the lake photograph to the refrigerator"}],"changes":[],"commitments":[],"discovery":null}"""
 
 
 def reply(prose: str = sw("$player.first studies the back door."), **overrides):
@@ -51,6 +70,104 @@ def payload(state: RuntimeState) -> str:
 
 def _change_reply(changes):
     return reply(sw("$player.first changes the scene."), attempt={"about": [], "relocates": []}, changes=changes)
+
+
+def test_a_failed_retry_publishes_the_failed_search_for_what_the_player_asked_for():
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "raw": M3_09_SAMPLE_3_FIRST_RAW.replace('\\"', '"')},
+            {"kind": "draft", "piece": 1, "raw": M3_09_SAMPLE_3_RETRY_RAW.replace('\\"', '"')},
+        ]
+    )
+    result = run_draft_line(state_for(), "Pour a glass of water at the sink.", fake)
+    assert "glass" in result.published
+    assert "sink" not in result.published
+
+
+def test_a_failed_retry_after_a_player_named_thing_names_that_thing():
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "raw": M3_10_SAMPLE_3_FIRST_RAW.replace('\\"', '"')},
+            {"kind": "draft", "piece": 1, "raw": M3_10_SAMPLE_3_RETRY_RAW.replace('\\"', '"')},
+        ]
+    )
+    result = run_draft_line(state_for(), "Read the notes beside the wall calendar.", fake)
+    assert "notes" in result.published
+    assert "That did not work." not in result.published
+
+
+def test_a_successful_retry_does_not_publish_failed_search_text():
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "raw": M3_09_SAMPLE_3_FIRST_RAW.replace('\\"', '"')},
+            {"kind": "draft", "piece": 1, "reply": reply()},
+        ]
+    )
+    result = run_draft_line(state_for(), "Pour a glass of water at the sink.", fake)
+    assert result.records[0].fallback is False
+    assert result.published == "Kristin studies the back door."
+
+
+def test_a_failed_line_with_no_player_named_name_still_says_that_did_not_work():
+    result = run_draft_line(
+        state_for(),
+        "Make the proposed change.",
+        FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": _change_reply([{"op": "place", "thing": "glass", "to": "sink", "by": "Kristin"}]),
+                }
+            ]
+        ),
+        repair_used=True,
+    )
+    assert result.published.startswith("That did not work.")
+
+
+def test_the_locksmith_reply_commits_on_the_first_call():
+    state = state_for()
+    fake = FakeModel([{"kind": "draft", "piece": 1, "raw": M3_02_SAMPLE_3_RAW}])
+
+    result = run_draft_line(state, "Call the locksmith in from the porch.", fake)
+
+    assert len(fake.log) == 1
+    assert result.records[0].outcome == "committed"
+    assert result.published == (
+        "Kristin calls out to the postman and the neighbour, asking them to come in from the porch, but there is "
+        "no locksmith on the porch. The neighbour and the postman exchange a glance, then step further into the "
+        "kitchen."
+    )
+
+
+def test_the_coat_reply_is_refused_for_the_named_coat_and_retried_with_the_look_for_it_line():
+    state = state_for()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "raw": M3_03_SAMPLE_3_RAW},
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    "Kristin looks for the coat and does not find it.",
+                    attempt={"about": ["coat", "back door"], "relocates": []},
+                ),
+            },
+        ]
+    )
+
+    result = run_draft_line(state, "Hang a coat on the back door.", fake)
+
+    record = result.records[0]
+    assert any(
+        refusal.code == "player_named_creation" and refusal.fields == ["additions.0.name"]
+        for refusal in record.refusals
+    )
+    assert len(fake.log) == 2
+    problems = fake.log[1]["payload"]["repair"]["problems"]
+    assert not any(problem["problem"] == "This field has a value that is not allowed." for problem in problems)
+    assert problems[0]["field"] == "additions.0.name"
 
 
 def assert_refused_piece(setup, changes, expected):

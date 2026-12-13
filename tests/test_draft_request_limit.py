@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from storygame.runtime import draft_request, draft_types
-from storygame.runtime.draft_request import build_draft_payload
+from storygame.runtime.draft_request import _trim_candidates, build_draft_payload
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
@@ -93,6 +93,23 @@ def test_command_named_and_held_invented_things_are_never_trimmed():
 
     assert oldest_name in visible_names
     assert "held invented thing" in visible_names
+
+
+def test_narrow_on_does_not_protect_a_thing_named_only_in_the_full_command():
+    state = _state(STORY_ROOT, "1A")
+    created = _invented_things(state, 2)
+    world = world_for(state.package, state.facts)
+    named_only_in_command = world.name(created[0][0])
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
+
+    candidates = _trim_candidates(
+        state,
+        f"Kristin picked up {named_only_in_command}. Inspect the room.",
+        projection,
+        narrow_on="Inspect the room.",
+    )
+
+    assert created[0][0] in candidates
 
 
 def test_old_save_without_invention_serial_still_builds():

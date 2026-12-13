@@ -1,17 +1,17 @@
 {
-  "calls_per_line": 1.7916666666666667,
-  "estimated_usd": 0.081754251,
-  "lines": 48,
+  "calls_per_line": 1.875,
+  "estimated_usd": 0.014823081,
+  "lines": 8,
   "pooled": null,
   "proof": "m4",
-  "requests": 86,
+  "requests": 15,
   "scenes": [],
   "setup_failures": [],
   "stop_rule": null,
   "stopped": null,
   "time_rule_met": true,
-  "transport_mean_s": 5.725066493025224,
-  "transport_p90_s": 10.415714501054026,
-  "wall_mean_s": 5.8501767367561115,
-  "wall_p90_s": 10.604641480953433
+  "transport_mean_s": 5.365346726340552,
+  "transport_p90_s": 8.40730966598494,
+  "wall_mean_s": 5.572024589663164,
+  "wall_p90_s": 8.649035248963628
 }

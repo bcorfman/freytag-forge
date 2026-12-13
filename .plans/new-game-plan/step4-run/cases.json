@@ -739,6 +739,7 @@
     "text": "Study the lake photograph closely.",
     "group": "earning",
     "earns": "calendar",
+    "match": "lake photograph",
     "kind": "earning"
    },
    {

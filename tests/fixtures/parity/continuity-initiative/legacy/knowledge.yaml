@@ -1906,7 +1906,7 @@ knowledge:
   statement: "Brandon knows exactly what the badge readers check."
   voiceable: false
   reach_entity_ids: [inspector_badges, theorist]
-  earn_when: asks Brandon how the badges were made or checks the badges
+  earn_when: looks closely at the inspector badges or asks Brandon how they were made
   action_evidence:
   - [ask, check, look at, examine, inspect, study]
   - [badges, badge, readers]
