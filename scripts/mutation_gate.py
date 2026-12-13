@@ -291,7 +291,29 @@ def _run_pytest(root: Path, tests: list[str], workers: int, timeout: float) -> T
             _active_processes.discard(process)
 
 
-def _run_mutant(root: Path, mutant: Mutant, tests: list[str], workers: int, timeout: float) -> TestResult | None:
+def _failed_test_ids(output: str) -> list[str]:
+    result: list[str] = []
+    seen: set[str] = set()
+    for line in output.splitlines():
+        if not line.startswith("FAILED "):
+            continue
+        test_id = line[7:].split(" - ", 1)[0]
+        if test_id not in seen:
+            seen.add(test_id)
+            result.append(test_id)
+    return result
+
+
+def _run_mutant(
+    root: Path,
+    mutant: Mutant,
+    tests: list[str],
+    workers: int,
+    timeout: float,
+    killer_ids: list[str] | None = None,
+    on_pre_killed: Callable[[], None] | None = None,
+    on_full_result: Callable[[TestResult], None] | None = None,
+) -> TestResult | None:
     path = root / mutant.path
     original = path.read_bytes()
     data = original[: mutant.start] + mutant.replacement.encode("utf-8") + original[mutant.end :]
@@ -301,7 +323,16 @@ def _run_mutant(root: Path, mutant: Mutant, tests: list[str], workers: int, time
         return None
     path.write_bytes(data)
     try:
-        return _run_pytest(root, tests, workers, timeout)
+        if killer_ids:
+            pre_run = _run_pytest(root, killer_ids, 1, timeout)
+            if pre_run.returncode == 1:
+                if on_pre_killed is not None:
+                    on_pre_killed()
+                return pre_run
+        result = _run_pytest(root, tests, workers, timeout)
+        if on_full_result is not None:
+            on_full_result(result)
+        return result
     finally:
         path.write_bytes(original)
 
@@ -360,7 +391,7 @@ def _run_parallel(
     baseline_timeout: float,
     explicit_timeout: float | None,
     min_timeout: float,
-) -> tuple[dict[Mutant, TestResult | None], TestResult, float, float]:
+) -> tuple[dict[Mutant, TestResult | None], TestResult, float, float, float, int]:
     actual_jobs = min(jobs, len(mutants))
     baseline_workers = default_baseline_workers() if workers == 1 else workers
     baseline_started = 0.0
@@ -377,7 +408,7 @@ def _run_parallel(
     try:
         assert baseline is not None
         if baseline.returncode != 0:
-            return {}, baseline, baseline_seconds, 0
+            return {}, baseline, baseline_seconds, 0, 0, 0
         timeout = (
             explicit_timeout
             if explicit_timeout is not None
@@ -391,6 +422,26 @@ def _run_parallel(
         for mutant in mutants:
             mutant_queue.put(mutant)
 
+        killer_ids: list[str] = []
+        killer_lock = threading.Lock()
+        pre_run_kills = 0
+
+        def add_full_result(result: TestResult) -> None:
+            if result.returncode != 1:
+                return
+            failed_ids = _failed_test_ids(result.output)
+            with killer_lock:
+                for test_id in reversed(failed_ids):
+                    if test_id in killer_ids:
+                        killer_ids.remove(test_id)
+                    killer_ids.insert(0, test_id)
+                del killer_ids[8:]
+
+        def mark_pre_run_kill() -> None:
+            nonlocal pre_run_kills
+            with killer_lock:
+                pre_run_kills += 1
+
         def run_worker(copy: Path) -> list[tuple[Mutant, TestResult | None]]:
             results = []
             while True:
@@ -398,15 +449,34 @@ def _run_parallel(
                     mutant = mutant_queue.get_nowait()
                 except queue.Empty:
                     return results
-                results.append((mutant, _run_mutant(copy, mutant, tests, workers, timeout)))
+                with killer_lock:
+                    current_killers = list(killer_ids)
+                if current_killers:
+                    result = _run_mutant(
+                        copy,
+                        mutant,
+                        tests,
+                        workers,
+                        timeout,
+                        current_killers,
+                        mark_pre_run_kill,
+                        add_full_result,
+                    )
+                else:
+                    result = _run_mutant(copy, mutant, tests, workers, timeout)
+                    if result is not None:
+                        add_full_result(result)
+                results.append((mutant, result))
 
         executor = concurrent.futures.ThreadPoolExecutor(max_workers=actual_jobs)
+        mutants_started = monotonic()
         try:
             futures = [executor.submit(run_worker, copy) for copy in copies]
             results = {}
             for future in futures:
                 results.update(future.result())
-            return results, baseline, baseline_seconds, timeout
+            mutants_seconds = monotonic() - mutants_started
+            return results, baseline, baseline_seconds, timeout, mutants_seconds, pre_run_kills
         finally:
             executor.shutdown(wait=True, cancel_futures=True)
     finally:
@@ -471,8 +541,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{mutant.path}:{mutant.line} {mutant.operator}")
             return 0
         killed = survived = errors = 0
+        baseline_seconds = mutants_seconds = 0.0
+        pre_run_kills = 0
         if mutants:
-            results, baseline, _, _ = _run_parallel(
+            results, baseline, baseline_seconds, _, mutants_seconds, pre_run_kills = _run_parallel(
                 root,
                 mutants,
                 args.tests,
@@ -527,6 +599,10 @@ def main(argv: list[str] | None = None) -> int:
                 errors += 1
                 print(f"ERROR {mutant.path}:{mutant.line} {mutant.operator}: pytest exited {result.returncode}")
         total = killed + survived + errors
+        print(
+            f"gate timing: baseline {baseline_seconds:.1f} s, mutants {mutants_seconds:.1f} s, "
+            f"{pre_run_kills} of {len(mutants)} mutants killed by the pre-run"
+        )
         if errors:
             print(f"mutation gate: killed {killed}, survived {survived}, errors {errors} of {total}")
             return 2
