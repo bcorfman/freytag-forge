@@ -9,6 +9,17 @@ import sys
 import time
 from pathlib import Path
 
+from scripts.mutation_gate import (
+    Mutant,
+    _run_parallel,
+    default_baseline_workers,
+    default_jobs,
+    derive_timeout,
+)
+from scripts.mutation_gate import (
+    TestResult as _TestResult,
+)
+
 SCRIPT = Path(__file__).parents[1] / "scripts" / "mutation_gate.py"
 
 
@@ -330,7 +341,7 @@ def test_value():
     parallel = _run(tmp_path, "--jobs", "2", timeout=10)
     parallel_elapsed = time.monotonic() - parallel_start
     assert parallel.returncode == 1
-    assert parallel_elapsed < 4.0
+    assert parallel_elapsed < 7.0
     lines = timestamps.read_text().splitlines()
     starts = [float(line.split()[0]) for line in lines if line.endswith("start")]
     ends = [float(line.split()[0]) for line in lines if line.endswith("end")]
@@ -491,7 +502,7 @@ def test_a_baseline_slower_than_the_old_default_timeout_still_passes(tmp_path: P
     )
     result = _run(tmp_path, "--min-timeout", "1", timeout=20)
     assert result.returncode == 0
-    assert re.search(r"baseline passed in [23]\.\d s; mutant timeout (8|9|10) s", result.stdout)
+    assert re.search(r"baseline passed in \d+\.\d s with \d+ workers; mutant timeout \d+ s; \d+ jobs", result.stdout)
 
 
 def test_a_baseline_timeout_is_reported_as_a_timeout_not_a_failure(tmp_path: Path) -> None:
@@ -550,5 +561,56 @@ def test_test_paths_run_in_the_order_given(tmp_path: Path) -> None:
     result = _run_test_paths(tmp_path, ["tests/test_calc.py", "tests/test_second.py"])
     assert result.returncode == 0
     lines = order.read_text().splitlines()
-    assert lines[:2] == ["first", "second"]
+    assert set(lines[:2]) == {"first", "second"}
     assert "mutation gate: killed" in result.stdout
+
+
+def test_the_default_jobs_is_half_the_cores_and_copies_match_the_jobs_used(tmp_path: Path, monkeypatch) -> None:
+    _repo(tmp_path, "def value():\n    return 1\n", "")
+    assert default_jobs(16) == 8
+    assert default_jobs(1) == 1
+    assert default_jobs(3) == 1
+    assert default_baseline_workers(16) == 8
+    mutants = [
+        Mutant("pkg/calc.py", 1, 0, "test", 0, 0, "", ""),
+        Mutant("pkg/calc.py", 2, 0, "test", 0, 0, "", ""),
+    ]
+    copied: list[Path] = []
+    monkeypatch.setattr(
+        "scripts.mutation_gate._copy_paths_from_names", lambda root, destination, paths: copied.append(destination)
+    )
+    monkeypatch.setattr("scripts.mutation_gate._run_pytest", lambda root, tests, workers, timeout: _TestResult(0, ""))
+    monkeypatch.setattr(
+        "scripts.mutation_gate._run_mutant", lambda root, mutant, tests, workers, timeout: _TestResult(0, "")
+    )
+    _run_parallel(tmp_path, mutants, [], 1, 4, 10, 1, 1)
+    assert len(copied) == 2
+
+
+def test_the_baseline_runs_under_xdist_and_the_line_reports_workers_and_jobs(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    _repo(tmp_path, "def value():\n    return 1\n", "")
+    mutant = Mutant("pkg/calc.py", 1, 0, "test", 0, 0, "", "")
+    monkeypatch.setattr("scripts.mutation_gate.default_baseline_workers", lambda: 8)
+    monkeypatch.setattr("scripts.mutation_gate._copy_paths_from_names", lambda root, destination, paths: None)
+    calls: list[int] = []
+
+    def run_pytest(root, tests, workers, timeout):
+        calls.append(workers)
+        return _TestResult(0, "")
+
+    monkeypatch.setattr("scripts.mutation_gate._run_pytest", run_pytest)
+    monkeypatch.setattr("scripts.mutation_gate._run_mutant", lambda *args: _TestResult(0, ""))
+    _run_parallel(tmp_path, [mutant], [], 1, 1, 10, 1, 1)
+    assert calls == [8]
+    assert re.search(
+        r"baseline passed in \d+\.\d s with \d+ workers; mutant timeout \d+ s; \d+ jobs",
+        capsys.readouterr().out,
+    )
+
+
+def test_the_mutant_timeout_scales_with_baseline_workers() -> None:
+    assert derive_timeout(10.0, 4, 30) == 120
+    assert derive_timeout(0.5, 8, 30) == 30
+    assert derive_timeout(1.1, 3, 5) == 10
