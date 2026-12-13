@@ -1,0 +1,12 @@
+[
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "record.parsed_reply or {}",
+    "reason": "A repair is entered only after the first draft has parsed successfully, so this fallback is defensive and cannot change the repair behavior."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "{}",
+    "reason": "This empty fallback operand is defensive in the same parsed-repair path and cannot change the repair behavior."
+  }
+]
