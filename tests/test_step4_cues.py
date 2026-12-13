@@ -187,6 +187,26 @@ def test_the_2a_reveal_check_request_offers_the_badge_reveal(tmp_path: Path) -> 
     assert group["commands"][0]["text"] == "Inspect the inspector badges closely."
 
 
+def test_the_2a_badge_reveal_condition_reads_as_a_close_look() -> None:
+    group = _m6_group("M6-reveal-ci-2A")
+    failures: list[dict] = []
+    state = step4_cues._prepare(group, failures)
+    assert failures == []
+    assert state is not None
+    requests = []
+
+    def model(request):
+        _system, user, _payload = step4_cues._request_payload(request)
+        requests.append(user)
+        return step4_cues._raw_reply({"about": ["inspector badges"]}, request)
+
+    step4_cues.run_draft_line(state, group["commands"][0]["text"], model, line_index=1)
+
+    assert requests
+    assert "- o2: looks closely at the inspector badges or asks Brandon how they were made." in requests[0]
+    assert "or " + "checks the badges" not in requests[0]
+
+
 def test_the_other_m6_groups_are_unchanged_by_the_reveal_rebuild(tmp_path: Path) -> None:
     cases = sw_frozen_data(json.loads((CASES_ROOT / "cases-m6.json").read_text(encoding="utf-8")))
     path = tmp_path / "cases-m6.json"
