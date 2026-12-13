@@ -287,3 +287,48 @@ def test_main_rejects_unknown_command() -> None:
     # main: argparse unknown-command error path.
     with pytest.raises(SystemExit, match="2"):
         main(["unknown"])
+
+
+def test_a_fingerprint_file_without_a_string_fingerprint_is_rejected_in_every_shape(tmp_path: Path) -> None:
+    root = _copy_story(tmp_path)
+    path = root / "entry" / "fingerprint.json"
+    message = f"entry fingerprint {path} must be an object with a source_fingerprint"
+
+    for value in ({"source_fingerprint": 7}, {}, []):
+        path.write_text(json.dumps(value), encoding="utf-8")
+        with pytest.raises(EntrySnapshotError) as error:
+            load_entry_snapshot(root, "1A")
+        assert str(error.value) == message
+
+
+def test_a_current_fingerprint_runs_the_scene_invariant_check(tmp_path: Path) -> None:
+    root = _copy_story(tmp_path)
+    path = root / "entry" / "1B.json"
+    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    snapshot["world"]["facts"].append(
+        {"predicate": "wk_hidden", "subject": "key_evidence", "object": None, "value": "true"}
+    )
+    _write_snapshot(root, "1B", snapshot)
+
+    problems = check_entry_snapshots(root)
+
+    assert any(problem.startswith("entry invariant problem in scene 1B: ") for problem in problems)
+
+
+def test_a_stale_fingerprint_skips_the_scene_invariant_check_and_reports_once(tmp_path: Path) -> None:
+    root = _copy_story(tmp_path)
+    snapshot_path = root / "entry" / "1B.json"
+    snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    snapshot["world"]["facts"].append(
+        {"predicate": "wk_hidden", "subject": "key_evidence", "object": None, "value": "true"}
+    )
+    _write_snapshot(root, "1B", snapshot)
+    fingerprint_path = root / "entry" / "fingerprint.json"
+    fingerprint = json.loads(fingerprint_path.read_text(encoding="utf-8"))
+    fingerprint["source_fingerprint"] = "stale"
+    fingerprint_path.write_text(json.dumps(fingerprint, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    problems = check_entry_snapshots(root)
+
+    assert problems.count("stale entry fingerprint file") == 1
+    assert not any(problem.startswith("entry invariant problem") for problem in problems)

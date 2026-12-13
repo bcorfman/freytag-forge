@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -297,3 +298,26 @@ def test_cli_write_succeeds_and_check_is_clean(tmp_path: Path) -> None:
 
     assert main(["write", "--story-root", str(root)]) == 0
     assert main(["check", "--story-root", str(root)]) == 0
+
+
+def test_the_fingerprint_file_bytes_are_exactly_the_documented_json(tmp_path: Path) -> None:
+    root = _copy_story(tmp_path)
+    digest = hashlib.sha256()
+    for path in sorted(
+        path for path in root.rglob("*") if path.is_file() and path.relative_to(root).parts[0] != "entry"
+    ):
+        relative = path.relative_to(root)
+        digest.update(relative.as_posix().encode("utf-8"))
+        digest.update(path.read_bytes())
+    expected = (
+        json.dumps(
+            {"schema": 1, "story_id": PACKAGE.story_id, "source_fingerprint": digest.hexdigest()},
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n"
+    )
+
+    write_entry_snapshots(root)
+
+    assert (root / "entry" / "fingerprint.json").read_text(encoding="utf-8") == expected
