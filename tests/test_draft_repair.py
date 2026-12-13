@@ -89,6 +89,127 @@ def test_unlisted_player_named_thing_gets_the_concrete_repair():
     assert problem("pliers") == "That name is not available."
 
 
+def test_missing_player_named_name_ignores_unrelated_refusal_fields():
+    state = state_for()
+    result = repair_payload(
+        {"instructions": [], "command": "Look for a glass."},
+        previous_reply="{}",
+        refusals=[{"step": 7, "code": "name_not_available", "fields": ["other.0.name"]}],
+        state=state,
+        first_reply={"other": [{"name": "glass"}]},
+    )
+
+    assert result["repair"]["problems"] == [{"field": "other.0.name", "problem": "That name is not available."}]
+
+
+def test_repair_name_routing_keeps_malformed_fields_on_the_fallback_path():
+    state = state_for()
+
+    def problem(field, reply, *, code="name_not_available", command="Look for a glass.", with_state=True):
+        result = repair_payload(
+            {"instructions": [], "command": command},
+            previous_reply="{}",
+            refusals=[{"step": 7, "code": code, "fields": [field]}],
+            state=state if with_state else None,
+            first_reply=reply,
+        )
+        return result["repair"]["problems"][0]["problem"]
+
+    fallback = "That name is not available."
+    assert problem("additions.x.name", {"additions": [{"name": "glass"}]}) == fallback
+    assert problem("changes.0.name", {"changes": [{"name": "glass"}]}) == fallback
+    assert problem("changes.1.thing", {"changes": [{"thing": "glass"}]}) == fallback
+    assert problem("changes.x.thing", {"changes": [{"thing": "glass"}]}) == fallback
+    assert problem("changes.0.thing", {"changes": {0: {"thing": "glass"}}}) == fallback
+    assert problem("changes.0.thing", {"changes": [None]}) == fallback
+    assert problem("changes.0.thing", {"changes": [{"thing": 7}]}) == fallback
+    assert problem("changes.0.by", {"changes": [{"by": 7}]}) == fallback
+    assert (
+        problem(
+            "changes.0.thing",
+            {"changes": [{"thing": "glass", "value": "on"}]},
+            with_state=False,
+        )
+        == fallback
+    )
+    assert (
+        problem(
+            "changes.0.by",
+            {"changes": [{"thing": "glass", "by": "Kristin"}]},
+            code="undeclared_state",
+        )
+        == "Use only a value listed in can_be for that thing."
+    )
+    assert (
+        problem(
+            "changes.0.thing",
+            {"changes": [{"thing": "glass", "value": "on"}]},
+            code="undeclared_state",
+        )
+        == "Use only a value listed in can_be for that thing."
+    )
+    assert (
+        problem(
+            "changes.0",
+            {"changes": [{"thing": "glass", "value": "on"}]},
+        )
+        == fallback
+    )
+    assert (
+        problem(
+            "changes.0.by",
+            {"changes": [{"thing": "glass", "by": "Kristin's observation"}]},
+            with_state=False,
+        )
+        == fallback
+    )
+    assert (
+        problem(
+            "additions.0.by",
+            {
+                "additions": [{"name": "glass", "by": "Kristin's observation"}],
+                "changes": [{"by": "Kristin's observation"}],
+            },
+        )
+        == fallback
+    )
+    assert (
+        problem(
+            "changes.1.by",
+            {"changes": [{"thing": "glass", "by": "Kristin's observation"}]},
+        )
+        == fallback
+    )
+    assert (
+        problem(
+            "changes.x.by",
+            {"changes": [{"thing": "glass", "by": "Kristin's observation"}]},
+        )
+        == fallback
+    )
+
+
+def test_repair_state_routing_keeps_unreadable_state_changes_on_the_fallback_path():
+    state = state_for()
+
+    def problem(field, reply):
+        result = repair_payload(
+            {"instructions": [], "command": "Look at the sink."},
+            previous_reply="{}",
+            refusals=[{"step": 7, "code": "undeclared_state", "fields": [field]}],
+            state=state,
+            first_reply=reply,
+        )
+        return result["repair"]["problems"][0]["problem"]
+
+    fallback = "Use only a value listed in can_be for that thing."
+    assert problem("changes.x", {"changes": [{"thing": "glass", "value": "on"}]}) == fallback
+    assert problem("changes.0", {"changes": {0: {"thing": "glass", "value": "on"}}}) == fallback
+    assert problem("changes.0", {"changes": [None]}) == fallback
+    assert problem("changes.0", {"changes": [{"thing": 7, "value": "on"}]}) == fallback
+    assert problem("changes.0", {"changes": [{"thing": "glass", "value": 7}]}) == fallback
+
+
 def test_repair_request_adds_only_problems():
     state = state_for()
     fake = FakeModel(
@@ -218,3 +339,159 @@ def test_every_repair_line_has_a_trigger():
         line in ALWAYS_LINES or any(line == candidate for _trigger, candidate in CONDITIONAL_LINES)
         for line in ALWAYS_LINES
     )
+
+
+def test_an_undeclared_state_retry_names_the_thing_and_value():
+    state = state_for()
+    first_reply = json.loads(
+        r"""{"prose":"Kristin's hands shake as she tries to open Michelle's phone, but she knows the passcode and """
+        r"""types it in. The screen lights up, and she sees the text Michelle sent her, the one she missed in the """
+        r"""flurry of emergency """
+        r"""alerts. It reads: 'They're watching. I have to go.'","attempt":{"about":["Michelle's phone","Kristin"],"""
+        r""""relocates":[]},"clarify":[],"additions":[],"changes":[{"op":"state","thing":"Michelle's phone","""
+        r""""value":"on","by":"Kristin"}],"commitments":[],"discovery":"o7"}"""
+    )
+    result = repair_payload(
+        {"instructions": [], "command": "Kristin picked up Michelle's phone. Open Michelle's phone."},
+        previous_reply="{}",
+        refusals=[{"step": 7, "code": "undeclared_state", "fields": ["changes.0"]}],
+        state=state,
+        first_reply=first_reply,
+    )
+    assert result["repair"]["problems"] == [
+        {"field": "changes.0", "problem": "Michelle's phone cannot be on. Remove that change."}
+    ]
+
+
+def test_an_unreadable_undeclared_state_change_keeps_the_old_retry_text():
+    result = repair_payload(
+        {"instructions": []},
+        previous_reply="{}",
+        refusals=[{"step": 7, "code": "undeclared_state", "fields": ["changes.1"]}],
+        first_reply={"changes": [{"thing": "phone", "value": "on"}]},
+    )
+    assert result["repair"]["problems"] == [
+        {"field": "changes.1", "problem": "Use only a value listed in can_be for that thing."}
+    ]
+
+
+def test_a_state_change_by_a_non_person_gets_a_plain_retry_line():
+    state = state_for()
+    first_reply = json.loads(
+        r"""{"prose":"Kristin watches the shift supervisor for a reaction, trying to gauge their response to the """
+        r"""situation. The supervisor seems focused on their work, but Kristin notices a slight twitch in their eye, """
+        r"""suggesting they might be hiding something. Brandon stands nearby, observing the scene with """
+        r"""interest.","attempt":{"""
+        r""""about":["shift supervisor","Kristin"],"relocates":[]},"clarify":[],"additions":[{"ref":"new1","""
+        r""""name":"nervous glance","kind":"thing","parent":"shift supervisor","description":"a brief, nervous """
+        r"""glance"}],"changes":[{"op":"state","thing":"shift supervisor","value":"nervous","by":"""
+        r""""Kristin's observation"}],"commitments":[],"discovery":null}"""
+    )
+    result = repair_payload(
+        {"instructions": [], "command": "Watch the supervisor for a reaction."},
+        previous_reply="{}",
+        refusals=[{"step": 7, "code": "name_not_available", "fields": ["changes.0.by"]}],
+        state=state,
+        first_reply=first_reply,
+    )
+    assert result["repair"]["problems"] == [
+        {
+            "field": "changes.0.by",
+            "problem": ("Kristin's observation is not a person here. If no person makes this change, remove it."),
+        }
+    ]
+
+
+def test_a_bound_by_name_keeps_the_old_retry_text():
+    result = repair_payload(
+        {"instructions": [], "command": "Watch Kristin."},
+        previous_reply="{}",
+        refusals=[{"step": 7, "code": "name_not_available", "fields": ["changes.0.by"]}],
+        state=state_for(),
+        first_reply={"changes": [{"by": "Kristin"}]},
+    )
+    assert result["repair"]["problems"] == [{"field": "changes.0.by", "problem": "That name is not available."}]
+
+
+def test_a_missing_thing_in_a_change_gets_the_look_for_it_line():
+    state = state_for()
+    first_reply = json.loads(
+        r"""{"prose":"Kristin rushes to the sink to pour a glass of water, but her eyes keep darting back to the """
+        r"""disarray """
+        r"""around Michelle's workstation. The overturned chair and missing tablet and work bag only add to her """
+        r"""growing unease. She fills a glass with water, but her hands are shaking, and she's not even sure why """
+        r"""she's doing this - she doesn't feel thirsty, just frantic. The sound of sirens outside seems to be """
+        r"""getting louder, and she wonders what's going on in the neighborhood. As she stands there, she calls out """
+        r"""for Shelly """
+        r"""silence.","attempt":{"about":["sink","glass","water"],"relocates":["glass"]},"clarify":[],"""
+        r""""additions":[],"changes":[{"op":"place","thing":"glass","to":"sink","by":"Kristin"},{"op":"state","""
+        r""""thing":"glass","value":"full","by":"Kristin"}],"commitments":[],"discovery":null}"""
+    )
+    result = repair_payload(
+        {"instructions": [], "command": "Pour a glass of water at the sink."},
+        previous_reply="{}",
+        refusals=[{"step": 7, "code": "name_not_available", "fields": ["changes.0.thing"]}],
+        state=state,
+        first_reply=first_reply,
+    )
+    assert result["repair"]["problems"] == [
+        {"field": "changes.0.thing", "problem": "There is no glass here. Show Kristin look for it and not find it."}
+    ]
+
+
+def test_a_line_refused_twice_on_a_missing_thing_ends_with_the_failed_search_text():
+    raw_reply = (
+        r"""{"prose":"Kristin rushes to the sink to pour a glass of water, but her eyes keep drifting back to the """
+        r"""signs of disarray in the kitchen. The forced back door, the overturned chair, and the missing tablet and """
+        r"""work bag all scream that something is terribly wrong. She fills a glass with water, but her mind is """
+        r"""elsewhere, consumed """
+        r"""worry for Michelle.","attempt":{"about":["sink","glass","water"],"relocates":["glass"]},"clarify":[],"""
+        r""""additions":[],"changes":[{"op":"place","thing":"glass","to":"Kristin","by":"Kristin"}],"commitments":[],"""
+        r""""discovery":null}"""
+    )
+    result = run_draft_line(
+        state_for(),
+        "Pour a glass of water at the sink.",
+        FakeModel([{"kind": "draft", "piece": 1, "raw": raw_reply}] * 2),
+    )
+    assert "glass" in result.published
+    assert not result.published.startswith("That did not work.")
+
+
+def test_a_name_that_already_names_something_is_not_called_missing():
+    state = state_for()
+    first_reply = json.loads(
+        r"""{"prose":"Kristin heads out of the kitchen, into the front hall of Michelle's house, still calling for """
+        r"""Shelly, but there is no answer. The front hall is empty and quiet, a stark contrast to the chaotic """
+        r"""kitchen """
+        r"""she just left.","""
+        r""""attempt":{"about":["front hall"],"relocates":["Kristin"]},"clarify":[],"additions":[{"ref":"new1","""
+        r""""name":"front hall","kind":"area","parent":"Michelle's house","description":"A quiet and """
+        r"""empty hallway"}],"""
+        r""""changes":[{"op":"place","thing":"Kristin","to":"front hall","by":"Kristin"}],"commitments":[],"""
+        r""""discovery":null,"PLACES":["Michelle's kitchen","front hall","outside the house","Michelle's house"]}"""
+    )
+    result = repair_payload(
+        {"instructions": [], "command": "Go to the front hall."},
+        previous_reply="{}",
+        refusals=[{"step": 7, "code": "name_not_available", "fields": ["additions.0.name"]}],
+        state=state,
+        first_reply=first_reply,
+    )
+    assert all("There is no front hall here" not in row["problem"] for row in result["repair"]["problems"])
+
+
+def test_first_requests_are_unchanged_by_the_retry_changes():
+    first_payload = {
+        "instructions": ["original instruction"],
+        "command": "Kristin picked up Michelle's phone. Open Michelle's phone.",
+    }
+    result = repair_payload(
+        first_payload,
+        previous_reply="{}",
+        refusals=[{"step": 7, "code": "undeclared_state", "fields": ["changes.0"]}],
+        state=state_for(),
+        first_reply={"changes": [{"thing": "Michelle's phone", "value": "on"}]},
+    )
+    assert result["command"] == first_payload["command"]
+    assert result["instructions"][: len(first_payload["instructions"])] == first_payload["instructions"]
