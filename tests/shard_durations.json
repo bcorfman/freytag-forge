@@ -442,6 +442,7 @@
     "tests/test_scene_2a_corridors.py": 0.3,
     "tests/test_scene_2a_grounding.py": 0.63,
     "tests/test_scene_commands_reach_reveals.py": 0.29,
+    "tests/test_scene_field_registry.py": 7.37,
     "tests/test_scene_progression_phase4.py": 1.83,
     "tests/test_scene_relative_pacing.py": 3.46,
     "tests/test_scene_roleplay_contract.py": 3.48,

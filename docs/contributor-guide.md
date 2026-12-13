@@ -27,3 +27,5 @@ changed: [Markdown story authoring](markdown-story-authoring.md),
 - [Design and verification](contributor-guide/design-and-verification.md): read this when designing modules or dependencies, changing complexity or coverage expectations, or running tests and formatting.
 
 Run `.venv/bin/python -m storygame.runtime.sync_derived` after story or model-request changes to rebuild entry snapshots and the shared `entry/fingerprint.json`, frozen dry-run requests and hashes, the schema pin, the coverage ledger, and shard durations; use `--check` to verify that all of those derived files are current without changing them.
+
+To add a scene field that maps a person to text or lines, add a row to `PER_CHARACTER_FIELDS` and one typed line to the scene metadata model; the validator, converter, output, and loader checks follow.

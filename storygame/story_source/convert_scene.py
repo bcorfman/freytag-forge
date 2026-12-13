@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from storygame.story_package.models import StoryPackage
+from storygame.story_package.scene_fields import PER_CHARACTER_FIELDS, to_document_value
 
 
 @dataclass(frozen=True)
@@ -308,10 +309,10 @@ def _scene_doc(
         "incidents": incidents,
         "entry_claims": entry_claims,
     }
-    if scene.metadata.wants:
-        document["wants"] = dict(scene.metadata.wants)
-    if scene.metadata.pressure_moments:
-        document["pressure_moments"] = {key: list(lines) for key, lines in scene.metadata.pressure_moments.items()}
+    for spec in PER_CHARACTER_FIELDS:
+        value = getattr(scene.metadata, spec.name)
+        if value:
+            document[spec.name] = to_document_value(spec, value)
     if transition is not None:
         document["exit"] = {**_exit_record(transition), "bridge": scene.metadata.bridge_text[transition.id]}
     if ending is not None and ending.scene_id == scene_id:
