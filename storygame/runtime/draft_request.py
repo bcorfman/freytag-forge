@@ -15,7 +15,7 @@ from storygame.runtime.draft_threads import open_thread_rows
 from storygame.runtime.draft_travel import reachable_listing, reachable_places
 from storygame.runtime.draft_types import DraftRequestTooLarge
 from storygame.runtime.engine_text import draft_name, protagonist_name
-from storygame.runtime.knowledge import TurnKnowledgeContext
+from storygame.runtime.knowledge import KnowledgeProjector, TurnKnowledgeContext
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import display_name, world_for
 from storygame.story_package.models import scene_entry_texts
@@ -533,7 +533,12 @@ def _build_draft_payload(
     goal = payload["outline"]["goal"]
     if projection.pressure and _outline_words(projection.pressure) != _outline_words(goal):
         payload["outline"]["pressure"] = projection.pressure
-    committed = [item.statement for item in projection.committed_knowledge]
+    claims_by_id = {claim.id: claim for claim in state.package.knowledge.knowledge}
+    committed = [
+        item.statement
+        for item in projection.committed_knowledge
+        if item.id not in projection.rested_ids or KnowledgeProjector.recalls(claims_by_id[item.id], named)
+    ]
     if committed:
         payload["known"] = committed
     earlier_values = _earlier(state, world, earlier, line_index)

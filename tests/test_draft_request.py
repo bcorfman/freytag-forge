@@ -174,6 +174,58 @@ def test_request_leaves_out_hidden_things_and_unshown_text():
     assert "knowledge" not in payload
 
 
+def _package_with_resting_claim():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    package = load_story_package(root)
+    claim = next(item for item in package.knowledge.knowledge if item.id == "k_scene_1a_entry")
+    knowledge = package.knowledge.model_copy(
+        update={
+            "knowledge": tuple(
+                claim.model_copy(update={"shown_once": True, "recalled_by": ("lake_photograph",)})
+                if item.id == claim.id
+                else item
+                for item in package.knowledge.knowledge
+            )
+        }
+    )
+    return package.model_copy(update={"knowledge": knowledge}), claim
+
+
+def test_rested_claim_is_left_out_of_known():
+    package, claim = _package_with_resting_claim()
+    state = RuntimeState.bootstrap(package)
+    state.turn_index = 1
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the room.")
+
+    payload = build_draft_payload(state, command="Inspect the room.", projection=projection)
+
+    assert claim.id in {item.id for item in projection.committed_knowledge}
+    assert "known" not in payload
+
+
+def test_non_rested_claim_stays_in_known():
+    package, claim = _package_with_resting_claim()
+    state = RuntimeState.bootstrap(package)
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the room.")
+
+    payload = build_draft_payload(state, command="Inspect the room.", projection=projection)
+
+    assert claim.id in {item.id for item in projection.committed_knowledge}
+    assert claim.statement in payload["known"]
+
+
+def test_rested_claim_returns_to_known_when_the_command_names_a_recall_entity():
+    package, claim = _package_with_resting_claim()
+    state = RuntimeState.bootstrap(package)
+    state.turn_index = 1
+    command = "Inspect the lake photograph."
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
+
+    payload = build_draft_payload(state, command=command, projection=projection)
+
+    assert claim.statement in payload["known"]
+
+
 def test_request_names_bind_back():
     for root in (
         ROOT / "data" / "stories" / "continuity-initiative",

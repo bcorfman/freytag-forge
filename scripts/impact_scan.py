@@ -89,7 +89,10 @@ def main() -> int:
     mentions: dict[Path, list[tuple[int, str]]] = {}
     mentioned_names: set[str] = set()
     file_names: dict[Path, list[str]] = {}
-    for test_path in sorted(Path("tests").rglob("*.py")) + sorted(Path("tests").rglob("*.json")):
+    test_paths = sorted(Path("tests").rglob("*.py"))
+    if not args.tests_only:
+        test_paths += sorted(Path("tests").rglob("*.json"))
+    for test_path in test_paths:
         text = test_path.read_text(encoding="utf-8")
         found = [name for name in names if re.search(rf"\b{re.escape(name)}\b", text)]
         if found:
