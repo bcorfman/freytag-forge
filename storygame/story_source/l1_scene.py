@@ -7,6 +7,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
+from storygame.story_package.scene_fields import PER_CHARACTER_FIELDS, PerCharacterField
+
 from .checks import layer1_check
 from .diagnostics import Diagnostic
 from .reader import SourceTree
@@ -112,42 +114,32 @@ def _strings(value: object, address: str, field: str, issue: Issue, ids: bool = 
             _id(item, f"{address}[{index}]", field, _SNAKE, issue)
 
 
-def _wants(value: object, address: str, issue: Issue) -> None:
-    """Check the scene-local person-to-want mapping."""
+def _per_character_field(spec: PerCharacterField, value: object, address: str, issue: Issue) -> None:
+    """Check one scene-local person-to-text or person-to-lines mapping."""
 
     if not isinstance(value, dict):
         return
-    for character_id, want in value.items():
+    for character_id, raw_value in value.items():
         if not isinstance(character_id, str):
-            issue("L1.type", address, "wants", "want character IDs must be strings")
-        else:
-            _id(character_id, address, "wants", _SNAKE, issue)
-        if not isinstance(want, str):
-            issue("L1.type", address, "wants", "want text must be a string")
-        elif not want.strip():
-            issue("L1.value", address, "wants", "want text must not be empty or whitespace-only")
-        elif "\n" in want or "\r" in want:
-            issue("L1.value", address, "wants", "want text must be a single line")
-
-
-def _pressure_moments(value: object, address: str, issue: Issue) -> None:
-    """Check scene-local authored pressure moment lines."""
-
-    if not isinstance(value, dict):
-        return
-    for character_id, lines in value.items():
-        if not isinstance(character_id, str):
-            issue("L1.type", address, "pressure_moments", "pressure moment keys must be strings")
-        elif character_id != "clock":
-            _id(character_id, address, "pressure_moments", _SNAKE, issue)
-        if not isinstance(lines, list):
-            issue("L1.type", address, "pressure_moments", "pressure moment values must be lists")
+            issue("L1.type", address, spec.name, spec.source_messages.key_not_string)
+        elif character_id not in spec.extra_keys:
+            _id(character_id, address, spec.name, _SNAKE, issue)
+        if spec.value_kind == "text":
+            if not isinstance(raw_value, str):
+                issue("L1.type", address, spec.name, spec.source_messages.value_wrong_type)
+            elif not raw_value.strip():
+                issue("L1.value", address, spec.name, spec.source_messages.empty_value)
+            elif "\n" in raw_value or "\r" in raw_value:
+                issue("L1.value", address, spec.name, spec.source_messages.multiline_value or "")
             continue
-        for index, line in enumerate(lines):
+        if not isinstance(raw_value, list):
+            issue("L1.type", address, spec.name, spec.source_messages.value_wrong_type)
+            continue
+        for index, line in enumerate(raw_value):
             if not isinstance(line, str):
-                issue("L1.type", f"{address}[{index}]", "pressure_moments", "pressure moment lines must be strings")
+                issue("L1.type", f"{address}[{index}]", spec.name, spec.source_messages.line_wrong_type or "")
             elif not line.strip():
-                issue("L1.value", f"{address}[{index}]", "pressure_moments", "pressure moment lines must not be empty")
+                issue("L1.value", f"{address}[{index}]", spec.name, spec.source_messages.empty_value)
 
 
 def _cardinality(
@@ -922,8 +914,7 @@ def _check_scene_file(file: str, data: object, issue: Issue) -> None:
         "turns": _rule("mapping", True),
         "scripted_opening": _rule("bool"),
         "companions": _rule("list"),
-        "wants": _rule("mapping"),
-        "pressure_moments": _rule("mapping"),
+        **{spec.name: _rule("mapping") for spec in PER_CHARACTER_FIELDS},
         "participants": _rule("list"),
         "items": _rule("list"),
         "setting": _rule("list"),
@@ -946,10 +937,9 @@ def _check_scene_file(file: str, data: object, issue: Issue) -> None:
     record = _record(data, f"scene:{file}", root_rules, issue)
     if record is None:
         return
-    if "wants" in record:
-        _wants(record["wants"], f"scene:{file}.wants", issue)
-    if "pressure_moments" in record:
-        _pressure_moments(record["pressure_moments"], f"scene:{file}.pressure_moments", issue)
+    for spec in PER_CHARACTER_FIELDS:
+        if spec.name in record:
+            _per_character_field(spec, record[spec.name], f"scene:{file}.{spec.name}", issue)
     scene = record.get("scene") if isinstance(record.get("scene"), str) else "unknown"
     scene_address = f"scene:{scene}"
     _check_header(record, scene_address, issue)

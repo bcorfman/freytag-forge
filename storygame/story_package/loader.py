@@ -38,6 +38,7 @@ from storygame.story_package.models import (
     term_lookup_forms,
 )
 from storygame.story_package.obligations import required_storylet_ids
+from storygame.story_package.scene_fields import PER_CHARACTER_FIELDS
 from storygame.story_package.world_schema import world_source_schema_data
 
 
@@ -892,33 +893,21 @@ def _validate(package: StoryPackage) -> None:
             unknown.add(scene.metadata.location_id)
         if unknown:
             raise StoryPackageError(f"scene {scene.metadata.scene_id} references unknown entities: {sorted(unknown)}")
-        want_ids = set(scene.metadata.wants)
-        invalid_want_participants = want_ids - set(scene.metadata.participant_ids)
-        if invalid_want_participants:
-            raise StoryPackageError(
-                f"scene {scene.metadata.scene_id} wants must name participants: {sorted(invalid_want_participants)}"
-            )
-        invalid_want_npcs = want_ids - npc_ids
-        if invalid_want_npcs:
-            raise StoryPackageError(
-                f"scene {scene.metadata.scene_id} wants must name NPCs: {sorted(invalid_want_npcs)}"
-            )
-        if package.protagonist_id in want_ids:
-            raise StoryPackageError(f"scene {scene.metadata.scene_id} protagonist cannot have a wants entry")
-        moment_ids = set(scene.metadata.pressure_moments) - {"clock"}
-        invalid_moment_participants = moment_ids - set(scene.metadata.participant_ids)
-        if invalid_moment_participants:
-            raise StoryPackageError(
-                f"scene {scene.metadata.scene_id} pressure_moments must name participants: "
-                f"{sorted(invalid_moment_participants)}"
-            )
-        invalid_moment_npcs = moment_ids - npc_ids
-        if invalid_moment_npcs:
-            raise StoryPackageError(
-                f"scene {scene.metadata.scene_id} pressure_moments must name NPCs: {sorted(invalid_moment_npcs)}"
-            )
-        if package.protagonist_id in moment_ids:
-            raise StoryPackageError(f"scene {scene.metadata.scene_id} protagonist cannot have pressure_moments")
+        for spec in PER_CHARACTER_FIELDS:
+            field_ids = set(getattr(scene.metadata, spec.name)) - set(spec.extra_keys)
+            invalid_participants = field_ids - set(scene.metadata.participant_ids)
+            if invalid_participants:
+                raise StoryPackageError(
+                    f"scene {scene.metadata.scene_id} {spec.loader_noun} must name participants: "
+                    f"{sorted(invalid_participants)}"
+                )
+            invalid_npcs = field_ids - npc_ids
+            if invalid_npcs:
+                raise StoryPackageError(
+                    f"scene {scene.metadata.scene_id} {spec.loader_noun} must name NPCs: {sorted(invalid_npcs)}"
+                )
+            if package.protagonist_id in field_ids:
+                raise StoryPackageError(f"scene {scene.metadata.scene_id} {spec.protagonist_message}")
     transition_ids = set()
     outgoing: dict[str, list[str]] = {scene_id: [] for scene_id in scenes}
     asserted_true_facts = {
