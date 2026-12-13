@@ -33,6 +33,25 @@ def test_identical_packages_have_no_differences_and_pass() -> None:
     assert report["summary"]["unreviewed"] == 0
 
 
+def test_legacy_parity_ignores_compile_only_scene_metadata() -> None:
+    legacy = _PackageDump({"scenes": [{"metadata": {"scene_id": "1A"}}]})
+    compiled = _PackageDump({"scenes": [{"metadata": {"scene_id": "1A", "mentioned_item_ids": ["park_bench"]}}]})
+
+    report = check_parity(legacy, compiled)
+
+    assert report["differences"] == []
+    assert report["summary"]["pass"] is True
+
+
+def test_legacy_parity_tolerates_non_mapping_scene_metadata() -> None:
+    package = _PackageDump({"scenes": [{"metadata": "not metadata"}]})
+
+    report = check_parity(package, package)
+
+    assert report["differences"] == []
+    assert report["summary"]["pass"] is True
+
+
 def test_stale_review_digest_is_unreviewed() -> None:
     path = "storylets[SL-1A-E].title"
     legacy_value = "Legacy title"

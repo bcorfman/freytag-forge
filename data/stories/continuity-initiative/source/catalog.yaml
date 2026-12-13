@@ -11,12 +11,16 @@ places:
     - the front room
     - the hallway
     - front hall
+    closes_when: scene_1b_entry_known
+    closed_text: The patrol marked the house. Going back now means being caught there.
   kitchen:
     name: $friend's kitchen
     aliases:
     - kitchen
     - the kitchen
     parent: friend_home
+    closes_when: scene_1b_entry_known
+    closed_text: The patrol marked the house. Going back now means being caught there.
   outside_house:
     name: outside the house
     aliases:
@@ -27,34 +31,46 @@ places:
     - the curb
     - the front of the house
     description: $friend's house stands behind a low gate. $player's truck is parked at the curb, and sirens carry from the next street.
+    closes_when: scene_1b_entry_known
+    closed_text: The patrol marked the house. Going back now means being caught there.
   patrol_staging:
     name: patrol staging area
   los_angeles_park:
     name: Los Angeles park
     scoped_aliases:
     - park
+    closes_when: scene_1c_entry_known
+    closed_text: Checkpoints and patrols are closing in around the park now. Going back is too risky.
   theorist_hideout:
     name: $theorist's hideout
     aliases:
     - hideout
     - communications center
+    closes_when: scene_2b_entry_known
+    closed_text: The gate is behind them now. Going back that way would draw attention at once.
   regional_facility:
     name: Regional facility
   facility_perimeter:
     name: Facility perimeter
     parent: regional_facility
+    closes_when: scene_2b_entry_known
+    closed_text: The gate is behind them now. Going back that way would draw attention at once.
   secret_system_archive:
     name: records archive
     aliases:
     - restricted records archive
     - $secret_system archive
     parent: regional_facility
+    closes_when: scene_2c_entry_known
+    closed_text: The audit sweep is working the archive aisles. Going back in means walking straight into it.
   purge_chamber:
     name: command levels
     aliases:
     - command level
     - upper command corridors
     parent: regional_facility
+    closes_when: scene_3a_entry_known
+    closed_text: The command levels are locked down behind them. There is no way back through the guards.
   maintenance_network:
     name: maintenance network
     aliases:
@@ -99,21 +115,31 @@ places:
     aliases:
     - abandoned freight terminal
     parent: regional_facility
+    closes_when: scene_2a_entry_known
+    closed_text: Walking back to the freight terminal would break the inspection pretext and bring the guards down on them.
   loading_docks:
     name: loading docks
     parent: freight_terminal
+    closes_when: scene_2a_entry_known
+    closed_text: Walking back to the freight terminal would break the inspection pretext and bring the guards down on them.
   service_level:
     name: service level
     parent: freight_terminal
+    closes_when: scene_2a_entry_known
+    closed_text: Walking back to the freight terminal would break the inspection pretext and bring the guards down on them.
   dock_ramp:
     name: dock ramp
     parent: loading_docks
     scoped_aliases:
     - ramp
     - ramp door
+    closes_when: scene_2a_entry_known
+    closed_text: Walking back to the freight terminal would break the inspection pretext and bring the guards down on them.
   intake_bay:
     name: intake bay
     parent: service_level
+    closes_when: scene_2a_entry_known
+    closed_text: Walking back to the freight terminal would break the inspection pretext and bring the guards down on them.
 characters:
   player:
     name: Kristin Schweitzer

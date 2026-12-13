@@ -9,7 +9,7 @@ from typing import Literal
 from storygame.runtime.draft_travel import reachable_listing_entity_ids, reachable_places
 from storygame.runtime.knowledge import player_known_entity_ids, scoped_alias_entity_ids_all
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.world_model import display_name, world_for, world_schema_for
+from storygame.runtime.world_model import closed_place_ids, display_name, world_for, world_schema_for
 
 
 @dataclass(frozen=True)
@@ -34,6 +34,7 @@ def known_ids(state: RuntimeState) -> frozenset[str]:
         )
     ids.update(player_known_entity_ids(state))
     ids.update(reachable_places(state)[0])
+    ids.update(closed_place_ids(state.package, state.facts))
     package_ids = set(world_schema_for(state.package).entities)
     ids.update(entity_id for entity_id in world.entity_ids() if entity_id not in package_ids)
     return frozenset(

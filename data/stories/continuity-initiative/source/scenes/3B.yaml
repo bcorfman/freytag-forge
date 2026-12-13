@@ -24,6 +24,7 @@ items:
 - executive_desk
 - inspection_console
 - emergency_surface_gates
+- cooling_service_archive_panel
 setting: []
 prop_pool: []
 entry: "Alarms layer over alarms as the facility fights to predict its attackers. Water-pressure warnings flash on the inspection console while doors open and close in empty service corridors that $secret_system watches move by move.\n\n"
@@ -168,6 +169,8 @@ placements:
     parent: infrastructure_corridors
   emergency_surface_gates:
     parent: facility_escape
+  cooling_service_archive_panel:
+    parent: infrastructure_corridors
   player:
     parent: security_corridors
   executive:

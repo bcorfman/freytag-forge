@@ -410,24 +410,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "back_door",
-        "value": "kitchen"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "back_door_deadbolt",
-        "value": "kitchen"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "back_door_splinters",
-        "value": "kitchen"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "blanket_stencils",
         "value": "dock_ramp"
       },
@@ -452,12 +434,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "checkpoint_barrier",
-        "value": "los_angeles_park"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "coded_clue",
         "value": "player"
       },
@@ -472,12 +448,6 @@
         "predicate": "wk_parent",
         "subject": "dock_ramp",
         "value": "loading_docks"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "dog_leash",
-        "value": "park_fence"
       },
       {
         "object": null,
@@ -506,12 +476,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "friend_drawer",
-        "value": "friend_workstation"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "friend_drawer_binder_clips",
         "value": "friend_drawer"
       },
@@ -536,50 +500,14 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "friend_phone",
-        "value": "kitchen"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "friend_photograph",
         "value": "player"
       },
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "friend_reading_glasses",
-        "value": "friend_workstation"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "friend_tea_mug",
-        "value": "friend_workstation"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "friend_workstation",
-        "value": "kitchen"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "gate_keypad",
-        "value": "los_angeles_park"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "holding_block",
         "value": "detention_level"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "house_gate",
-        "value": "outside_house"
       },
       {
         "object": null,
@@ -608,24 +536,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "kitchen_calendar",
-        "value": "kitchen"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "kitchen_refrigerator",
-        "value": "kitchen"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "lake_photograph",
-        "value": "kitchen_refrigerator"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "loading_docks",
         "value": "freight_terminal"
       },
@@ -634,12 +544,6 @@
         "predicate": "wk_parent",
         "subject": "maintenance_network",
         "value": "purge_chamber"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "manuscript_pages",
-        "value": "friend_workstation"
       },
       {
         "object": null,
@@ -664,48 +568,6 @@
         "predicate": "wk_parent",
         "subject": "overhead_speaker",
         "value": "dock_ramp"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "park_bench",
-        "value": "los_angeles_park"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "park_bicycle",
-        "value": "los_angeles_park"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "park_fence",
-        "value": "los_angeles_park"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "park_loudspeaker",
-        "value": "los_angeles_park"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "picnic_blanket",
-        "value": "los_angeles_park"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "picnic_cups",
-        "value": "picnic_blanket"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "picnic_thermos",
-        "value": "picnic_blanket"
       },
       {
         "object": null,
@@ -740,12 +602,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "refrigerator_magnet",
-        "value": "kitchen_refrigerator"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "route_clue",
         "value": "player"
       },
@@ -770,20 +626,8 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "service_gate",
-        "value": "los_angeles_park"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "service_level",
         "value": "freight_terminal"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "storm_drain",
-        "value": "los_angeles_park"
       },
       {
         "object": null,
@@ -835,27 +679,9 @@
       },
       {
         "object": null,
-        "predicate": "wk_parent",
-        "subject": "workstation_chair",
-        "value": "kitchen"
-      },
-      {
-        "object": null,
         "predicate": "wk_place_text",
         "subject": "air_vents",
         "value": "humming along the dock wall"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "back_door_deadbolt",
-        "value": "on the back door"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "back_door_splinters",
-        "value": "around the back door frame"
       },
       {
         "object": null,
@@ -872,32 +698,8 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "checkpoint_barrier",
-        "value": "at the park entrance"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
         "subject": "coded_clue",
         "value": "with Kristin"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "dog_leash",
-        "value": "tied to the fence with its loop empty"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "friend_drawer",
-        "value": "in Michelle's workstation"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "friend_phone",
-        "value": "on the kitchen floor"
       },
       {
         "object": null,
@@ -908,62 +710,8 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "friend_reading_glasses",
-        "value": "folded on her manuscript pages"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "friend_tea_mug",
-        "value": "on Michelle's workstation"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "friend_workstation",
-        "value": "across the kitchen from the back door"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "gate_keypad",
-        "value": "beside the service gate"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "house_gate",
-        "value": "at the front of the house"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
         "subject": "key_evidence",
         "value": "with Kristin"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "kitchen_calendar",
-        "value": "a paper calendar hanging on the wall by the refrigerator"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "kitchen_refrigerator",
-        "value": "against the kitchen wall"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "lake_photograph",
-        "value": "held to the refrigerator by a pear-shaped magnet, showing Kristin and Michelle at a lake"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "manuscript_pages",
-        "value": "marked in red pen"
       },
       {
         "object": null,
@@ -986,42 +734,6 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "park_bicycle",
-        "value": "on its kickstand beside the path"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "park_fence",
-        "value": "along the edge of the grass"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "park_loudspeaker",
-        "value": "on a pole near the service path"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "picnic_blanket",
-        "value": "spread on the grass"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "picnic_cups",
-        "value": "one tipped over and one still half full"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "picnic_thermos",
-        "value": "beside the cups"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
         "subject": "player_laptop",
         "value": "on the center console of Kristin's truck"
       },
@@ -1030,12 +742,6 @@
         "predicate": "wk_place_text",
         "subject": "player_watch",
         "value": "on Kristin's wrist"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "refrigerator_magnet",
-        "value": "holding the lake photograph to the refrigerator"
       },
       {
         "object": null,
@@ -1069,32 +775,8 @@
       },
       {
         "object": null,
-        "predicate": "wk_place_text",
-        "subject": "workstation_chair",
-        "value": "at Michelle's workstation"
-      },
-      {
-        "object": null,
         "predicate": "wk_relation",
         "subject": "air_vents",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "back_door",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "back_door_deadbolt",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "back_door_splinters",
         "value": "in"
       },
       {
@@ -1124,12 +806,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "checkpoint_barrier",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "coded_clue",
         "value": "carried_by"
       },
@@ -1144,12 +820,6 @@
         "predicate": "wk_relation",
         "subject": "dock_ramp",
         "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "dog_leash",
-        "value": "on"
       },
       {
         "object": null,
@@ -1178,12 +848,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "friend_drawer",
-        "value": "part_of"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "friend_drawer_binder_clips",
         "value": "in"
       },
@@ -1208,49 +872,13 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "friend_phone",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "friend_photograph",
         "value": "carried_by"
       },
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "friend_reading_glasses",
-        "value": "on"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "friend_tea_mug",
-        "value": "on"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "friend_workstation",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "gate_keypad",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "holding_block",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "house_gate",
         "value": "in"
       },
       {
@@ -1280,24 +908,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "kitchen_calendar",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "kitchen_refrigerator",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "lake_photograph",
-        "value": "on"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "loading_docks",
         "value": "in"
       },
@@ -1306,12 +916,6 @@
         "predicate": "wk_relation",
         "subject": "maintenance_network",
         "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "manuscript_pages",
-        "value": "on"
       },
       {
         "object": null,
@@ -1336,48 +940,6 @@
         "predicate": "wk_relation",
         "subject": "overhead_speaker",
         "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "park_bench",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "park_bicycle",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "park_fence",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "park_loudspeaker",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "picnic_blanket",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "picnic_cups",
-        "value": "on"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "picnic_thermos",
-        "value": "on"
       },
       {
         "object": null,
@@ -1412,12 +974,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "refrigerator_magnet",
-        "value": "on"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "route_clue",
         "value": "carried_by"
       },
@@ -1442,19 +998,7 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "service_gate",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "service_level",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "storm_drain",
         "value": "in"
       },
       {
@@ -1503,12 +1047,6 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "water_pallets",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "workstation_chair",
         "value": "in"
       },
       {

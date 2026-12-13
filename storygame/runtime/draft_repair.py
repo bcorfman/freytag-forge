@@ -54,6 +54,7 @@ _REASONS = {
     "holder_invalid": "A group cannot hold a thing.",
     "way_shut": "That way is shut.",
     "place_unreachable": "That place cannot be reached from here now.",
+    "place_closed": "That place is closed to the story now.",
     "seat_taken": "That seat or side is not free.",
     "out_of_reach": "That is out of reach.",
     "container_closed": "It is inside something closed.",
@@ -214,12 +215,26 @@ def travel_repair_lines(
             change = changes[index]
             if not isinstance(change, Mapping):
                 continue
-            if code in {"place_unreachable", "way_shut"}:
+            if code in {"place_unreachable", "way_shut", "place_closed"}:
                 place = str(change.get("to", "")).strip()
                 if code == "place_unreachable":
                     lines.append(TRAVEL_UNREACHABLE.format(mover=_travel_mover(state, change), place=place))
-                else:
+                elif code == "way_shut":
                     lines.append(TRAVEL_SHUT.format(place=place))
+                else:
+                    destination = bind_name(state, place)
+                    location = next(
+                        (
+                            candidate
+                            for candidate in state.package.world.locations
+                            if candidate.id == destination.entity_id
+                        ),
+                        None,
+                    )
+                    if location is not None and location.closed_text:
+                        lines.append(f"{location.closed_text} Show {_travel_mover(state, change)} deciding against it.")
+                    else:
+                        lines.append(TRAVEL_UNREACHABLE.format(mover=_travel_mover(state, change), place=place))
                 if thing_line is not None:
                     lines.append(thing_line)
             elif code == "name_not_available":

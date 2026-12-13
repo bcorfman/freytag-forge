@@ -61,7 +61,10 @@ def _build_package(tree: SourceTree) -> StoryPackage:
     facts = build_facts(scene_records, catalog)
     world = build_world(story, catalog, facts)
     entity_kinds = _entity_kinds(world)
-    scenes = tuple(build_scene(scene, entity_kinds) for _, scene in scene_records)
+    scenes = tuple(
+        build_scene(scene, entity_kinds, raw_scene=tree.raw_files.get(f"scenes/{scene_id}.yaml"))
+        for scene_id, scene in scene_records
+    )
     scene_contexts = contexts(scene_records, tree.files)
     storylets, routes = build_routes(scene_contexts)
     claims, deliveries = build_knowledge(scene_contexts, routes)
