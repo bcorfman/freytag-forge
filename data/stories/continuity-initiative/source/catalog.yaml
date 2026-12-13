@@ -40,21 +40,21 @@ places:
     scoped_aliases:
     - park
     closes_when: scene_1c_entry_known
-    closed_text: The park is full of patrols now, and the man who was watching her is still out there. Going back is too risky.
+    closed_text: Checkpoints and patrols are closing in around the park now. Going back is too risky.
   theorist_hideout:
     name: $theorist's hideout
     aliases:
     - hideout
     - communications center
     closes_when: scene_2b_entry_known
-    closed_text: The gate is behind them, and the guards there have the way back covered. Going back would draw attention at once.
+    closed_text: The gate is behind them now. Going back that way would draw attention at once.
   regional_facility:
     name: Regional facility
   facility_perimeter:
     name: Facility perimeter
     parent: regional_facility
     closes_when: scene_2b_entry_known
-    closed_text: The gate is behind them, and the guards there have the way back covered. Going back would draw attention at once.
+    closed_text: The gate is behind them now. Going back that way would draw attention at once.
   secret_system_archive:
     name: records archive
     aliases:
