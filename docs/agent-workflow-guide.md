@@ -62,7 +62,7 @@ any review requirement.
   changed file outside the task's allowed paths, and is run once on an untouched
   tree to confirm it fails on the intended line before the task is launched.
 - Use `scripts/mutation_gate.py` in a Ringer check when new tests are intended to pin changed Python behavior; it reports survivors as `SURVIVED file:line operator: original -> mutated`, and JSON exemptions match a file and original text and must include a reason.
-  Mutation runs are parallel (`--jobs`) in scratch copies of the repository. The gate first proves the tests pass unmutated in the scratch copy and exits 2 if they do not.
+  Mutation runs are parallel (`--jobs`) in scratch copies of the repository. Jobs default to half the cores, and the baseline runs under xdist. The gate first proves the tests pass unmutated in the scratch copy and exits 2 if they do not.
   List the new tests first; the mutant timeout follows three times the baseline time.
 
 Use `scripts/impact_scan.py` before writing a spec that changes a model, record, or id list, and use `scripts/context_pack.py` to embed a file outline in a spec.
