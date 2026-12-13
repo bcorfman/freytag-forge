@@ -59,6 +59,7 @@ def _updated_baseline_order(text: str) -> str:
     home_prefixes = (
         "- house gate.",
         "- wall calendar.",
+        "- refrigerator.",
         "- lake photograph.",
         "- manuscript pages.",
         sw("- $player.first."),
@@ -87,7 +88,10 @@ def _updated_baseline_order(text: str) -> str:
     park_truck = sw("- $player.first's truck. Place: Los Angeles park.\n")
     text = text.replace(park_truck, "")
     park_anchor = "- picnic blanket. Place: spread on the grass.\n"
-    return text.replace(park_anchor, park_anchor + park_truck)
+    text = text.replace(park_anchor, park_anchor + park_truck)
+    magnet = "- pear-shaped magnet. Place: holding the lake photograph to the refrigerator.\n"
+    watch = sw("- $player.first's watch. Held by: $player.first.\n")
+    return text.replace(magnet + watch, watch + magnet)
 
 
 class _Response:

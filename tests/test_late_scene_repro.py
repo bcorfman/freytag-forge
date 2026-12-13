@@ -109,6 +109,8 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "center armrest": "truck_center_console",
         "photograph": "lake_photograph",
         "photo": "lake_photograph",
+        "fridge": "kitchen_refrigerator",
+        "magnet": "refrigerator_magnet",
         "phone": "friend_phone",
         "watch": "player_watch",
         "laptop": "player_laptop",
