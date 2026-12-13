@@ -48,6 +48,33 @@ def _run(tmp_path: Path, *extra: str, timeout: float = 20) -> subprocess.Complet
     )
 
 
+def _run_with_env(
+    tmp_path: Path, *extra: str, env: dict[str, str] | None = None, timeout: float = 20
+) -> subprocess.CompletedProcess[str]:
+    combined = os.environ.copy()
+    combined["PYTHONDONTWRITEBYTECODE"] = "1"
+    if env:
+        combined.update(env)
+    return subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT),
+            "--base",
+            "HEAD",
+            "--tests",
+            "tests/test_calc.py",
+            "--paths",
+            "pkg",
+            *extra,
+        ],
+        cwd=tmp_path,
+        text=True,
+        capture_output=True,
+        timeout=timeout,
+        env=combined,
+    )
+
+
 def _changed_repo(tmp_path: Path, added: str, test: str) -> None:
     _repo(tmp_path, "def unchanged(n):\n    return n\n", test)
     (tmp_path / "pkg" / "calc.py").write_text("def unchanged(n):\n    return n\n\n" + added)
@@ -237,3 +264,95 @@ def test_no_mutant_equals_the_original_text(tmp_path: Path) -> None:
     for line in survivors:
         original, replacement = line.split(": ", 1)[1].split(" -> ")
         assert original != replacement
+
+
+def test_the_real_tree_is_never_written_while_mutants_run(tmp_path: Path) -> None:
+    calc = tmp_path / "pkg" / "calc.py"
+    real_path = str(calc)
+    original = "def unchanged(n):\n    return n\n\ndef value():\n    return 1\n"
+    _changed_repo(
+        tmp_path,
+        "def value():\n    return 1\n",
+        f"from pathlib import Path\n\n\ndef test_real_tree_is_unchanged():\n"
+        f"    assert Path({real_path!r}).read_text() == {original!r}\n",
+    )
+    result = _run(tmp_path, "--jobs", "2")
+    assert result.returncode == 1
+    assert result.stdout.endswith("mutation gate: killed 0, survived 2 of 2\n")
+    assert calc.read_text() == original
+
+
+def test_jobs_run_mutants_at_the_same_time(tmp_path: Path) -> None:
+    timestamps = tmp_path / "timestamps.txt"
+    test = f"""import time
+from pkg.calc import value
+
+
+def test_value():
+    start = time.time()
+    with open({str(timestamps)!r}, "a") as file:
+        file.write(f"{{start}} start\\n")
+    time.sleep(2)
+    with open({str(timestamps)!r}, "a") as file:
+        file.write(f"{{time.time()}} end\\n")
+    value()
+"""
+    _changed_repo(tmp_path, "def value():\n    1 + 2\n", test)
+    parallel_start = time.monotonic()
+    parallel = _run(tmp_path, "--jobs", "2", timeout=10)
+    parallel_elapsed = time.monotonic() - parallel_start
+    assert parallel.returncode == 1
+    assert parallel_elapsed < 3.6
+    lines = timestamps.read_text().splitlines()
+    starts = [float(line.split()[0]) for line in lines if line.endswith("start")]
+    ends = [float(line.split()[0]) for line in lines if line.endswith("end")]
+    assert max(starts) < min(ends)
+    timestamps.write_text("")
+    serial_start = time.monotonic()
+    serial = _run(tmp_path, "--jobs", "1", timeout=10)
+    serial_elapsed = time.monotonic() - serial_start
+    assert serial.returncode == 1
+    assert serial_elapsed >= 3.6
+    serial_lines = timestamps.read_text().splitlines()
+    serial_events = [(float(line.split()[0]), line.endswith("start")) for line in serial_lines]
+    assert serial_events[1][0] <= serial_events[2][0]
+
+
+def test_results_are_identical_for_one_and_for_many_jobs(tmp_path: Path) -> None:
+    _changed_repo(tmp_path, "def sign(n):\n    if n > 0:\n        return n\n", _sign_test())
+    one = _run(tmp_path, "--jobs", "1")
+    many = _run(tmp_path, "--jobs", "3")
+    assert one.returncode == many.returncode
+    assert one.stdout == many.stdout
+    assert one.stderr == many.stderr
+
+
+def test_the_scratch_copies_are_removed_after_a_run_and_after_an_interrupt(tmp_path: Path) -> None:
+    _changed_repo(tmp_path, "def value():\n    return 1\n", "import time\n\ndef test_sleep():\n    time.sleep(30)\n")
+    scratch_parent = tmp_path / "scratch-parent"
+    scratch_parent.mkdir()
+    result = _run_with_env(tmp_path, "--jobs", "2", "--timeout", "1", env={"TMPDIR": str(scratch_parent)})
+    assert result.returncode == 0
+    assert not list(scratch_parent.glob("mutgate.*"))
+    process = subprocess.Popen(
+        [sys.executable, str(SCRIPT), "--base", "HEAD", "--tests", "tests/test_calc.py", "--paths", "pkg"],
+        cwd=tmp_path,
+        env={**os.environ, "TMPDIR": str(scratch_parent), "PYTHONDONTWRITEBYTECODE": "1"},
+    )
+    time.sleep(0.5)
+    process.send_signal(signal.SIGTERM)
+    assert process.wait(timeout=10) == 130
+    assert not list(scratch_parent.glob("mutgate.*"))
+
+
+def test_list_does_not_require_tests(tmp_path: Path) -> None:
+    _changed_repo(tmp_path, "def value():\n    return 1\n", "")
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--base", "HEAD", "--paths", "pkg", "--list"],
+        cwd=tmp_path,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0
+    assert "pkg/calc.py:5" in result.stdout

@@ -62,3 +62,4 @@ any review requirement.
   changed file outside the task's allowed paths, and is run once on an untouched
   tree to confirm it fails on the intended line before the task is launched.
 - Use `scripts/mutation_gate.py` in a Ringer check when new tests are intended to pin changed Python behavior; it reports survivors as `SURVIVED file:line operator: original -> mutated`, and JSON exemptions match a file and original text and must include a reason.
+  Mutation runs are parallel (`--jobs`) in scratch copies of the repository.
