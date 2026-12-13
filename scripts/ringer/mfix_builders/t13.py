@@ -1,0 +1,26 @@
+from common import *
+SPEC = r'''TASK (fix a serious flaw in scripts/mutation_gate.py: it can report "every mutant killed" when the tests cannot run at all). Evidence: on storygame/runtime/draft_pressure.py and draft_cues.py the serial gate reported `killed 50, survived 12 of 62`; after the change to scratch copies the same command reported `killed 62, survived 0 of 62` in 43 seconds. The reason: the scratch copies skip `.plans`, `scripts/ringer` and `docs`, so tests that read `.plans/new-game-plan/step4-run/cases-m6.json` fail with FileNotFoundError in the copy, and a failing test counts as "killed". A gate that cannot tell "the tests caught the breakage" from "the tests never ran" is worse than none.
+Fix in scripts/mutation_gate.py:
+1. Copy EVERY file from `git ls-files -z --cached --others --exclude-standard` into each scratch copy (no directory skipping at all; the whole set is about 71 MB), still symlinking `.venv`. Keep copying with `shutil.copy2` and keep the copies built once up front.
+2. Baseline run: before any mutant, run the same pytest command, unmutated, in the first scratch copy. If it exits non-zero or times out, print `baseline failed: the tests do not pass without any mutation, so no mutant result can be trusted`, then the last 30 lines of its output, remove the scratch copies and exit 2. No `killed ... of ...` line is printed in that case. Pytest exit code 5 (no tests collected) is also a baseline failure.
+3. A mutant is KILLED only when pytest exits with code 1 (tests failed) or the run times out. Any other non-zero exit code (2 interrupted/collection error, 3 internal error, 4 usage error, 5 nothing collected) is an infrastructure error: print `ERROR <file>:<line> <operator>: pytest exited <code>` for it, count it in neither killed nor survived, and make the final line `mutation gate: killed K, survived S, errors E of T` ONLY when E > 0 (when E is 0 the line is exactly as today); exit code 2 when E > 0.
+4. Collection errors from the mutant itself (an ImportError or SyntaxError the mutation introduces at import time) arrive as exit code 2 from pytest: treat those as KILLED, not errors, ONLY when the baseline passed: to separate them, an exit code 2 whose output contains `error` lines mentioning the mutated file path counts as KILLED; any other exit code 2 stays an error.
+Update the one paragraph in docs/agent-workflow-guide.md with one added sentence: the gate first proves the tests pass unmutated in the scratch copy and exits 2 if they do not.
+NEW TESTS (exact names, appended to tests/test_mutation_gate.py, tmp git repo style):
+- test_a_failing_baseline_aborts_with_exit_2_and_no_killed_line  (the test file asserts something false about the unmutated code: exit 2, output contains `baseline failed`, output has no `mutation gate: killed`)
+- test_a_data_file_outside_the_package_is_available_in_the_scratch_copy  (tests read a tracked `docs/data.txt` and a tracked `.plans/x.json`; the baseline passes and a weak test leaves a survivor, a strong test kills it)
+- test_a_mutant_that_breaks_the_import_counts_as_killed  (a mutant that makes the module fail to import while the baseline passes: counted killed, exit 0 with a good test)
+- test_pytest_exit_code_other_than_1_is_an_error_not_a_kill  (the tests use a plugin-free way to make the mutated run exit with an infrastructure code, e.g. a conftest that raises `pytest.exit("boom", returncode=3)` only when a marker file written by the mutation exists: assert the ERROR line, the `errors 1` summary and exit code 2)
+Time every new test and report any over 10 seconds.
+'''
+CHECK = r'''# on THIS repository: the t4 pressure code has known real misses; the gate must report survivors there (the old serial run found 12) and must still run in about a minute
+timeout 600 $PY scripts/mutation_gate.py --base 6724ba3a --paths storygame/runtime/draft_pressure.py storygame/runtime/draft_cues.py --tests tests/test_draft_cues.py tests/test_scene_wants.py tests/test_step4_cues.py tests/test_draft_record.py tests/test_draft_closing_cue.py tests/test_draft_turn.py --jobs 4 --max-mutants 80 --timeout 180 > $W/out/gate_t4.log 2>&1 || true
+tail -1 $W/out/gate_t4.log | grep -q "^mutation gate: killed" || { tail -30 $W/out/gate_t4.log; echo "no summary line"; exit 1; }
+grep -q "^SURVIVED storygame/runtime/draft_pressure.py:31 " $W/out/gate_t4.log || { tail -30 $W/out/gate_t4.log; echo "the known surviving mutant on draft_pressure.py:31 was not reported: the gate is not running the tests for real"; exit 1; }
+n=$(grep -c "^SURVIVED " $W/out/gate_t4.log)
+[ "$n" -ge 8 ] || { tail -30 $W/out/gate_t4.log; echo "only $n survivors; the serial run found 12"; exit 1; }
+if grep -q "^baseline failed" $W/out/gate_t4.log; then tail -40 $W/out/gate_t4.log; exit 1; fi
+'''
+names=["test_a_failing_baseline_aborts_with_exit_2_and_no_killed_line","test_a_data_file_outside_the_package_is_available_in_the_scratch_copy","test_a_mutant_that_breaks_the_import_counts_as_killed","test_pytest_exit_code_other_than_1_is_an_error_not_a_kill"]
+allowed="^scripts/mutation_gate\\.py$|^tests/test_mutation_gate\\.py$|^docs/agent-workflow-guide\\.md$|^tests/shard_durations\\.json$"
+write("t13", manifest("t13", SPEC, CHECK, allowed, "The gate proves a passing baseline in the scratch copy, copies every file, and reports known survivors on the t4 code.", names, 3000))

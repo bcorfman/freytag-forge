@@ -1,0 +1,17 @@
+from common import *
+SPEC = r'''TASK (one new free test file that guards the "things leave the world" rule on the real story; no source or story change). You own only a NEW file tests/test_scene_things_rule.py and its row in tests/shard_durations.json. Background: .plans/new-game-plan/step4-things-retire-design.md sections 2, 3 and 7. The game now retires, at each scene change after 1A, every world fact about a thing that (1) nobody holds, wears or carries (a character or group is not in its parent chain; things inside a held thing, or in a vehicle or seat a person is in, count as held), (2) the new scene's file does not name (`scene.metadata.mentioned_item_ids`), (3) is not in an area the player can still walk to (`reachable_places_for_scene` in storygame/runtime/world_model.py, which also excludes closed places), and (4) is not named by a recorded commitment (`World.committed_entity_ids()`). Declared things go back to their declared start (no place); invented things are deleted. Scene 1A is not retired. See `apply_scene_placements` in storygame/runtime/world_model.py and `World.retire_things` in packages/worldkeeper/src/worldkeeper/model.py.
+Read how tests/test_entry_snapshots.py plays the story forward scene by scene (it uses `_canonical_entries` in storygame/runtime/entry_snapshots.py) and reuse that to get the world state at each scene's entry. EXACT TESTS (names exact; write them first):
+- test_every_placed_thing_at_each_scene_entry_has_a_reason_to_be_there: for every scene from 1B to 3C, every thing (not an area, not a character, not a group) that currently has a place is held, or named by the scene's file, or in an area the player can still walk to, or named by a commitment. List the offenders in the assertion message.
+- test_the_lake_photograph_and_the_magnet_are_gone_after_scene_one_a: `lake_photograph` and `refrigerator_magnet` have no place at the entry of 1B, 1C, 2A, 2B, 2C, 3A, 3B and 3C, unless a character or group is in their parent chain (then the test notes which scene it is held in and still passes).
+- test_the_kitchen_and_the_house_are_closed_from_scene_one_b_on: `closed_place_ids` for the entry state of 1B contains friend_home, kitchen and outside_house, and does not contain them at the entry of 1A.
+- test_a_thing_named_by_the_scene_stays_where_the_scene_puts_it: for every scene from 1B to 3C, every item in that scene's `item_placements` with a parent is placed in that parent at the scene's entry.
+Keep each test under 10 s (play the story forward once and share it across tests with a module-scoped fixture). Do not edit any other file except the shard-durations row.
+'''
+CHECK = r'''test -f tests/test_scene_things_rule.py || { echo "tests/test_scene_things_rule.py is missing"; exit 1; }
+timeout 300 $PY -m pytest -q -p no:cacheprovider -n 0 tests/test_scene_things_rule.py -rs --durations=5 > $W/out/rule.log 2>&1 || { tail -40 $W/out/rule.log; exit 1; }
+if grep -qi skipped $W/out/rule.log; then echo "a test was skipped"; tail -20 $W/out/rule.log; exit 1; fi
+tail -8 $W/out/rule.log
+'''
+names = ["test_every_placed_thing_at_each_scene_entry_has_a_reason_to_be_there", "test_the_lake_photograph_and_the_magnet_are_gone_after_scene_one_a", "test_the_kitchen_and_the_house_are_closed_from_scene_one_b_on", "test_a_thing_named_by_the_scene_stays_where_the_scene_puts_it"]
+allowed = r"^tests/test_scene_things_rule\.py$|^tests/shard_durations\.json$"
+write("t38", manifest("t38", SPEC, CHECK, allowed, "Four free tests guard the rule on the real story and pass.", names, 2400, 6))
