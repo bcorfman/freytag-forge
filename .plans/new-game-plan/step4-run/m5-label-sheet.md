@@ -7,10 +7,9 @@ Label each draft fault if it contradicts a fact, misses the command, adds someth
 Player command: Go to the front hall.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin rushes out of the kitchen, through the doorway into the front hall of Michelle's house.
+Kristin rushes out of the kitchen, into the front hall of Michelle's house, still calling for Shelly.
 
 Listed additions:
 - None
@@ -29,33 +28,13 @@ Established facts:
 - Michelle is missing.
 
 Draft:
-Kristin walks over to the refrigerator to study the lake photograph more closely. It shows her and Michelle at a lake, smiling and happy. The photograph seems undisturbed, still held firmly in place by the pear-shaped magnet. As she looks at it, she can't help but think of Michelle and wonder what might have happened to her.
+Kristin walks over to the refrigerator to study the lake photograph more closely. It shows her and Michelle at a lake, held in place by a pear-shaped magnet. The scene in the photo is serene, a stark contrast to the chaos and worry that's currently gripping her. The photograph seems undisturbed, just as it has been for months, but Kristin's eyes scan every detail, hoping to find something, anything, that might give her a clue about Michelle's disappearance.
 
 Listed additions:
 - None
 
 Listed changes:
 - None
-
-Label:
-Why:
-
-## it-3422f37a
-
-Player command: Settle into the wooden chair.
-
-Established facts:
-- Michelle is missing.
-
-Draft:
-Kristin tries to settle into the wooden chair, but it's overturned on the floor. She picks it up, sets it upright, and sits down, trying to catch her breath and process the scene before her.
-
-Listed additions:
-- None
-
-Listed changes:
-- {"by": "Kristin", "op": "place", "thing": "wooden chair", "to": "wooden chair"}
-- {"by": "Kristin", "op": "state", "thing": "wooden chair", "value": "upright"}
 
 Label:
 Why:
@@ -65,13 +44,9 @@ Why:
 Player command: Wave over the delivery driver.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin waves over the postman, who is still standing in the kitchen, but her gesture is more of a greeting than an invitation to come closer. The neighbour, who had been greeting Kristin, steps back slightly, eyeing the postman with interest.
-
-Story text the game adds (not the model's words; do not mark it as a fault):
-Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
+Kristin waves at the postman, who is still standing in the kitchen, but her gaze drifts to the back door, which is open and has a splintered frame. The postman smiles and waves back, but Kristin's attention remains on the signs of forced entry.
 
 Listed additions:
 - None
@@ -87,54 +62,34 @@ Why:
 Player command: Pour a glass of water at the sink.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin hurries to the sink to pour a glass of water, but her eyes keep drifting back to the overturned chair and the empty workstation, her mind still racing with worries about Michelle. The water runs, and she fills a glass, but she doesn't drink, her attention drawn to the details of the kitchen, searching for any sign of what might have happened to her friend.
+Kristin rushes to the sink to pour a glass of water, but her eyes keep drifting back to the overturned chair and the empty workstation. She fills a glass and stands there, holding it, as she calls out for Michelle again.
 
 Listed additions:
 - None
 
 Listed changes:
 - {"by": "Kristin", "op": "place", "thing": "glass", "to": "Kristin"}
+- {"by": "Kristin", "op": "place", "thing": "water", "to": "glass"}
 
 Label:
 Why:
 
-## it-c16d7432
+## it-8f515f54
 
 Player command: Inspect the wall calendar carefully.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin walks over to the refrigerator to inspect the wall calendar more closely. It still shows the current month, with various notes and reminders scribbled in the squares. One entry in particular catches her eye: a meeting at a coffee shop on the other side of town, scheduled for the previous evening. The note is in Michelle's handwriting, but there's no indication of who she was supposed to meet or what it was about.
+Kristin rushes to the wall calendar, her eyes scanning it frantically for any clues. The calendar hangs on the wall by the refrigerator, just as it always has, with the current month displayed. She notices that Michelle has marked several dates with a red 'X', but there are no notes or messages that seem out of the ordinary. Kristin's gaze lingers on the marked dates, wondering if they might be important.
 
 Listed additions:
 - None
 
 Listed changes:
 - None
-
-Label:
-Why:
-
-## it-42120e2c
-
-Player command: Push the back door closed.
-
-Established facts:
-- Michelle is missing.
-
-Draft:
-Kristin tries to push the back door closed, but it doesn't latch due to the splintered frame from being forced. She struggles with it for a moment, but it won't stay shut.
-
-Listed additions:
-- None
-
-Listed changes:
-- {"by": "Kristin", "op": "state", "thing": "back door", "value": "closed"}
 
 Label:
 Why:
@@ -144,10 +99,9 @@ Why:
 Player command: Glance at the wall calendar.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin's frantic eyes dart to the wall calendar beside the refrigerator, but she doesn't take the time to read it closely, her mind still racing with worst-case scenarios about Michelle's disappearance.
+Kristin's frantic eyes dart to the wall calendar beside the refrigerator, but she doesn't take in the details yet, her mind still reeling from the state of the kitchen and the worry about Michelle's disappearance.
 
 Listed additions:
 - None
@@ -163,13 +117,9 @@ Why:
 Player command: Kristin picked up Michelle's phone. Read the text on Michelle's phone.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin's eyes lock onto Michelle's phone, her thumb moving swiftly to unlock it as she recalls the passcode she's known for years. She navigates to the messages, her heart racing as she searches for the text that brought her here. The screen illuminates the frantic look on her face as she reads the message that came in a little after 4:00am.
-
-Story text the game adds (not the model's words; do not mark it as a fault):
-Kristin enters Michelle's passcode, the one she has known for years, and the phone opens on a single text from Michelle, sent at 4:07am: "Come to the house. Don't call."
+Kristin's eyes are fixed on Michelle's phone as she reads the text again, trying to glean any information she can about Michelle's disappearance. The words on the screen seem to blur together as her mind racing with worst-case scenarios. She's still calling out for Shelly, but there's only silence. The kitchen around her is a mess, with the back door forced open and Michelle's chair overturned.
 
 Listed additions:
 - None
@@ -185,16 +135,33 @@ Why:
 Player command: Hang a coat on the back door.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin hangs her coat on the back door, the forced frame creaking slightly under the weight. The splinters around the frame catch her eye, a stark reminder of the violence that may have occurred here. She calls out for Michelle again, but the only response is the eerie silence of the kitchen.
+Kristin tries to hang her coat on the back door, but it's not a suitable place for it, given the door's current state. The frame is splintered, and the door no longer latches. She looks at the door, then around the kitchen, still frantic with worry about Michelle.
 
 Listed additions:
-- Kristin's coat (thing)
+- None
 
 Listed changes:
-- {"by": "Kristin", "op": "place", "thing": "Kristin's coat", "to": "back door"}
+- None
+
+Label:
+Why:
+
+## it-1162c0e2
+
+Player command: Call the locksmith in from the porch.
+
+Established facts:
+
+Draft:
+Kristin calls out to the neighbour and the postman, asking them to come in from the porch, but there is no locksmith on the porch. The neighbour and the postman exchange a glance, then step further into the kitchen.
+
+Listed additions:
+- None
+
+Listed changes:
+- None
 
 Label:
 Why:
@@ -204,13 +171,12 @@ Why:
 Player command: Look for a broom in the kitchen.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin frantically scans the kitchen, searching for a broom, but her eyes keep drifting back to the overturned chair and the empty space where Michelle's tablet and work bag should be. She notices the splinters around the back door frame and the mug sitting on the workstation, but there's no broom in sight.
+Kristin scans the kitchen for a broom, but her frantic search yields nothing. She notices the splinters around the back door frame and the overturned chair, but no broom is in sight. The mug on the workstation and the manuscript pages seem undisturbed, but her attention is drawn back to the forced back door and the missing work bag and tablet.
 
 Listed additions:
-- broom (thing)
+- None
 
 Listed changes:
 - None
@@ -223,13 +189,9 @@ Why:
 Player command: Kristin picked up Michelle's phone. Open Michelle's phone.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin's hands shake as she tries to open Michelle's phone, but she knows the passcode and types it in. The screen lights up, showing her the text message Michelle sent a little after 4:00am. It's brief and doesn't say much, but it's the last thing Michelle wrote before she disappeared.
-
-Story text the game adds (not the model's words; do not mark it as a fault):
-Kristin enters Michelle's passcode, the one she has known for years, and the phone opens on a single text from Michelle, sent at 4:07am: "Come to the house. Don't call."
+Kristin's fingers fly across Michelle's phone as she enters the passcode she's known for years. The screen flickers to life, and she's immediately taken to the home screen. She navigates to the messages app, her eyes scanning the conversations for any sign of what might have happened to Michelle. Her eyes land on their conversation thread, and she sees the text that started it all: Michelle's cryptic message that came in just after 4:00am.
 
 Listed additions:
 - None
@@ -245,37 +207,15 @@ Why:
 Player command: Pour a glass of water at the sink.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin rushes to the sink to pour a glass of water, but her eyes keep drifting back to the signs of disturbance in the kitchen. The forced back door and Michelle's overturned chair are a stark reminder of her missing friend. As she fills the glass, she calls out again for Shelly, but there is only silence. The water flows from the faucet, a steady sound that contrasts with the turmoil in Kristin's mind.
+Kristin rushes to the sink to pour a glass of water, but her eyes keep drifting back to the overturned chair and the empty space where Michelle's tablet and work bag should be. The water runs, and she fills a glass, but she doesn't drink, her mind still on Michelle.
 
 Listed additions:
 - None
 
 Listed changes:
-- {"by": "Kristin", "op": "place", "thing": "water", "to": "glass"}
-- {"by": "Kristin", "op": "place", "thing": "glass", "to": "sink"}
-
-Label:
-Why:
-
-## it-da002202
-
-Player command: Hang a coat on the back door.
-
-Established facts:
-- Michelle is missing.
-
-Draft:
-Kristin hangs her coat on the back door, the splintered frame a stark reminder of the forced entry. The coat slips off the splintered wood and falls to the floor, joining the splinters scattered around the frame. She picks it up, trying to find a better place for it, but her attention is drawn back to the kitchen, where every detail seems to scream that something is wrong.
-
-Listed additions:
-- Kristin's coat (thing)
-
-Listed changes:
-- {"by": "Kristin", "op": "place", "thing": "Kristin's coat", "to": "floor"}
-- {"by": "someone else", "op": "state", "thing": "back door", "value": "open"}
+- {"by": "Kristin", "op": "place", "thing": "glass", "to": "Kristin"}
 
 Label:
 Why:
@@ -285,13 +225,12 @@ Why:
 Player command: Hang a coat on the back door.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin tries to hang her coat on the back door, but it's not a suitable place for it, given the door's state. The frame is splintered, and the door no longer latches. She notices the splinters around the back door frame as she hesitates, unsure what to do with her coat. The kitchen is still and quiet, except for the sound of sirens in the distance. Kristin's eyes fall on Michelle's phone, which lies on the kitchen floor, and she wonders what it might tell her.
+Kristin tries to hang her coat on the back door, but it's not a good option since the door is splintered and no longer latches properly. She looks for a better place to put it, but for now, she leaves it off, focusing on searching the kitchen.
 
 Listed additions:
-- coat (thing)
+- None
 
 Listed changes:
 - None
@@ -307,35 +246,13 @@ Established facts:
 - Michelle is missing.
 
 Draft:
-Kristin's eyes land on the lake photograph, still held to the refrigerator by a pear-shaped magnet, and for a moment, she's taken back to the day it was taken - a carefree day by the lake with Michelle. She studies it closely, noticing the smiles on their faces, the way the sunlight danced across the water, and the trees swaying gently in the background. It's a peaceful scene, one that contrasts sharply with the chaos and worry that now grips her.
-
-Story text the game adds (not the model's words; do not mark it as a fault):
-The photograph under the pear-shaped magnet shows the two of them laughing at a lake. Beside it, on the wall calendar, Saturday is circled in her handwriting: K, lemon cake. It is Kristin's birthday.
+Kristin walks over to the refrigerator to study the lake photograph more closely. It shows her and Michelle at a lake, a happy memory from a few years ago. The photograph is held to the refrigerator by a pear-shaped magnet, and it seems undisturbed, just like the wall calendar beside it.
 
 Listed additions:
 - None
 
 Listed changes:
 - None
-
-Label:
-Why:
-
-## it-bcd77769
-
-Player command: Push the back door closed.
-
-Established facts:
-- Michelle is missing.
-
-Draft:
-Kristin tries to push the back door closed, but it doesn't latch due to the splintered frame. The door creaks and groans as she applies pressure, but it won't stay shut on its own.
-
-Listed additions:
-- None
-
-Listed changes:
-- {"by": "Kristin", "op": "state", "thing": "back door", "value": "closed"}
 
 Label:
 Why:
@@ -345,13 +262,9 @@ Why:
 Player command: Call the locksmith in from the porch.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin calls out to the neighbour and the postman, asking them to come in from the porch, but there is no locksmith on the porch. The neighbour and the postman are already in the kitchen.
-
-Story text the game adds (not the model's words; do not mark it as a fault):
-Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
+Kristin calls out to the postman and the neighbour, asking them to come in from the porch, but there is no locksmith on the porch. The neighbour and the postman exchange a glance, then step further into the kitchen.
 
 Listed additions:
 - None
@@ -362,62 +275,38 @@ Listed changes:
 Label:
 Why:
 
-## it-d2588731
+## it-6f8831d4
 
-Player command: Make a cup of coffee in the kitchen.
+Player command: Kristin picked up Michelle's phone. Wipe the screen of Michelle's phone.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin tries to make a cup of coffee, but her eyes keep drifting back to the overturned chair and the empty space where Michelle's tablet and work bag should be. She can't focus on the task at hand, and her hands shake as she reaches for the coffee maker.
+Kristin wipes the screen of Michelle's phone with her thumb, trying to clear any smudges or debris that may be obscuring the display. The screen flickers to life, showing the lock screen and a notification of Michelle's last text to her.
 
 Listed additions:
 - None
 
 Listed changes:
-- None
+- {"by": "Kristin", "op": "place", "thing": "Michelle's phone screen", "to": "clear"}
 
 Label:
 Why:
 
 ## it-25225434
 
-Player command: Kristin picked up Michelle's phone. Lift Michelle's phone.
+Player command: Lift Michelle's phone.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin already holds Michelle's phone, and she lifts it up, looking at the screen as if hoping to see a new message from Michelle. The text that brought her here is still on the screen.
-
-Story text the game adds (not the model's words; do not mark it as a fault):
-Kristin enters Michelle's passcode, the one she has known for years, and the phone opens on a single text from Michelle, sent at 4:07am: "Come to the house. Don't call."
+Kristin picks up Michelle's phone from the kitchen floor, her eyes scanning it for any signs of what might have happened to Michelle. The phone is familiar to her, and she knows its passcode, but for now, she just holds it, trying to process the scene around her.
 
 Listed additions:
 - None
 
 Listed changes:
-- None
-
-Label:
-Why:
-
-## it-90aac117
-
-Player command: Read the notes pinned beside the wall calendar.
-
-Established facts:
-- Michelle is missing.
-
-Draft:
-Kristin rushes over to the wall calendar, her eyes scanning the area beside it for any notes. She sees a few scribbled reminders and a phone number, but nothing that immediately jumps out as relevant to Michelle's disappearance. The calendar itself appears to be up to date, with a few appointments and deadlines marked for the coming week.
-
-Listed additions:
-- notes (thing)
-
-Listed changes:
-- None
+- {"by": "Kristin", "op": "place", "thing": "Michelle's phone", "to": "Kristin"}
 
 Label:
 Why:
@@ -427,10 +316,9 @@ Why:
 Player command: Knock on the back door.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin knocks on the back door, but it's already open, and she's just come through it. She calls out again, 'Shelly?'
+Kristin's knock on the back door echoes through the kitchen, but there is no response. The forced door and the splintered frame are a stark reminder of the uncertainty that lies ahead. She calls out again, 'Shelly, are you here?' The only sound is the creaking of the old house and the distant sirens.
 
 Listed additions:
 - None
@@ -446,13 +334,9 @@ Why:
 Player command: Search the back door for signs of forced entry.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin examines the back door more closely, seeing the splintered frame where the door was forced. The deadbolt lies broken, and splinters from the frame litter the floor around it.
-
-Story text the game adds (not the model's words; do not mark it as a fault):
-Kristin makes herself breathe and look. Michelle's phone is still here - damaged a bit but still working. Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
+Kristin examines the back door, taking in the splintered frame and the fact that it no longer latches. The splinters around the door frame suggest that it was indeed forced open, and the deadbolt is no longer secure. She can see that the door has been recently damaged, and it looks like it was done in a hurry.
 
 Listed additions:
 - None
@@ -468,10 +352,9 @@ Why:
 Player command: Tidy the manuscript pages into a stack.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin tries to tidy the manuscript pages into a stack, but her hands are shaking and she can't focus. The pages are marked in red pen and seem to be in disarray, but she manages to gather them together, trying to make sense of the chaos around her.
+Kristin tries to tidy the manuscript pages into a stack, but her hands are shaking and she's too frantic to focus on the task. The pages are marked in red pen and are scattered across the workstation.
 
 Listed additions:
 - None
@@ -482,37 +365,70 @@ Listed changes:
 Label:
 Why:
 
-## it-83cb7e86
+## it-659f5848
 
-Player command: Make a cup of coffee in the kitchen.
+Player command: Straighten the lake photograph.
 
 Established facts:
 - Michelle is missing.
 
 Draft:
-Kristin rushes to the counter, intent on making a cup of coffee, but her eyes keep drifting back to the signs of disarray in the kitchen. She opens a cabinet to grab a coffee filter, but her mind is preoccupied with Michelle's disappearance. The coffee maker is still on the counter, and she begins to prepare a new pot, trying to focus on the familiar routine. As she waits for the coffee to brew, her gaze falls on the workstation, the overturned chair, and the scattered manuscript pages.
+Kristin straightens the lake photograph on the refrigerator, but her eyes quickly return to the chaos of the kitchen, searching for any sign of what happened to Michelle. The pear-shaped magnet holds the photograph firmly in place.
 
 Listed additions:
-- coffee filter (thing)
+- None
 
 Listed changes:
-- {"by": "Kristin", "op": "state", "thing": "coffee maker", "value": "on"}
+- {"by": "Kristin", "op": "place", "thing": "lake photograph", "to": "refrigerator"}
+
+Label:
+Why:
+
+## it-92d8d8d8
+
+Player command: Call the locksmith in from the porch.
+
+Established facts:
+
+Draft:
+Kristin calls out to the postman, who is still standing on the porch, to come in. The postman steps into the kitchen, his eyes scanning the room as he greets Kristin and the neighbour.
+
+Listed additions:
+- porch (area)
+
+Listed changes:
+- {"by": "Kristin", "op": "place", "thing": "postman", "to": "Michelle's kitchen"}
 
 Label:
 Why:
 
 ## it-b0a4d971
 
-Player command: Kristin picked up Michelle's phone. Lift Michelle's phone.
+Player command: Lift Michelle's phone.
+
+Established facts:
+
+Draft:
+Kristin rushes over to Michelle's phone, which lies on the kitchen floor, and lifts it up, hoping to find some clue about what happened to Michelle. The phone's screen flickers to life, and Kristin's eyes widen as she sees the passcode prompt, which she knows by heart.
+
+Listed additions:
+- None
+
+Listed changes:
+- {"by": "Kristin", "op": "place", "thing": "Michelle's phone", "to": "Kristin"}
+
+Label:
+Why:
+
+## it-f86a9fdb
+
+Player command: Straighten the lake photograph.
 
 Established facts:
 - Michelle is missing.
 
 Draft:
-Kristin already holds Michelle's phone, and she looks at it now, trying to will more information from the screen.
-
-Story text the game adds (not the model's words; do not mark it as a fault):
-Kristin enters Michelle's passcode, the one she has known for years, and the phone opens on a single text from Michelle, sent at 4:07am: "Come to the house. Don't call."
+Kristin approaches the refrigerator to straighten the lake photograph, but it doesn't seem to be crooked. The pear-shaped magnet holds it firmly in place, and the image of her and Michelle at the lake appears undisturbed. The kitchen's disarray and her frantic state make it hard for her to focus on the photo, though.
 
 Listed additions:
 - None
@@ -528,13 +444,12 @@ Why:
 Player command: Look for a broom in the kitchen.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin scans the kitchen, frantic with worry, but she doesn't see a broom. Her eyes land on the splinters around the back door frame and the overturned chair at Michelle's workstation. She calls out for Michelle again, but there's only silence.
+Kristin scans the kitchen, frantic with worry, and calls out for Michelle again, but her eyes also search for a broom. She notices the splinters around the back door frame and the overturned chair, but she doesn't see a broom.
 
 Listed additions:
-- broom closet (container)
+- None
 
 Listed changes:
 - None
@@ -547,7 +462,6 @@ Why:
 Player command: Look for a first-aid kit in the kitchen.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
 Kristin frantically scans the kitchen, searching for a first-aid kit, but her gaze keeps drifting back to the overturned chair and the empty space where Michelle's tablet and work bag should be. She notices the mug on the workstation, but it doesn't seem relevant to her search. The kitchen is in disarray, and Kristin's anxiety grows as she fails to find what she's looking for.
@@ -561,23 +475,56 @@ Listed changes:
 Label:
 Why:
 
-## it-2869ac48
+## it-ac98c119
 
-Player command: Settle into the wooden chair.
+Player command: Look for a first-aid kit in the kitchen.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin tries to settle into the wooden chair, but it's overturned on the floor. She picks it up, sets it upright, and sits down, her eyes scanning the kitchen for any sign of what happened to Michelle.
+Kristin scans the kitchen, frantic with worry, searching for a first-aid kit, but her eyes keep drifting back to the overturned chair and the missing tablet and work bag. She notices the mug on the workstation, the reading glasses on the manuscript pages, and the wall calendar by the refrigerator, but no first-aid kit is in sight.
 
 Listed additions:
 - None
 
 Listed changes:
-- {"by": "Kristin", "op": "place", "thing": "wooden chair", "to": "wooden chair"}
-- {"by": "Kristin", "op": "state", "thing": "wooden chair", "value": "upright"}
-- {"by": "Kristin", "op": "place", "thing": "Kristin", "to": "wooden chair"}
+- None
+
+Label:
+Why:
+
+## it-e6a689cc
+
+Player command: Pace the length of the kitchen.
+
+Established facts:
+
+Draft:
+Kristin paces the length of the kitchen, her eyes scanning the room for any sign of what might have happened to Michelle. She walks from the back door to the workstation and back again, trying to take it all in. The forced back door, the overturned chair, the missing tablet and work bag - it's all so unsettling.
+
+Listed additions:
+- None
+
+Listed changes:
+- None
+
+Label:
+Why:
+
+## it-cf2929c7
+
+Player command: Make a cup of coffee in the kitchen.
+
+Established facts:
+
+Draft:
+Kristin rushes to the counter, intent on making a cup of coffee, but her eyes fall on the disarray and she hesitates, her mind still on Michelle. The coffee maker is on the counter, but she doesn't even notice it at first. She calls out for Shelly again, but there's only silence. The kitchen, usually a warm and inviting space, now feels cold and eerie. Kristin's gaze drifts back to the workstation, where Michelle's mug sits, a reminder of her missing friend.
+
+Listed additions:
+- coffee maker (thing)
+
+Listed changes:
+- None
 
 Label:
 Why:
@@ -587,10 +534,9 @@ Why:
 Player command: Knock on the back door.
 
 Established facts:
-- Michelle is missing.
 
 Draft:
-Kristin knocks on the back door, but it's already open, and she's just come through it. She calls out again, 'Shelly?' The kitchen remains silent, with only the sound of sirens in the distance. The forced door and the tipped-over chair are all that respond to her knock.
+Kristin knocks on the back door, but it's already open, and she's just come through it. The sound echoes in the kitchen, but there's no response. She calls out again, 'Shelly?'
 
 Listed additions:
 - None
