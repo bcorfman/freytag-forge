@@ -230,7 +230,9 @@ def test_claim_without_shown_once_is_never_rested() -> None:
 
     projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the room.")
 
-    assert projection.rested_ids == ()
+    shown_once_ids = {item.id for item in PACKAGE.knowledge.knowledge if item.shown_once}
+    assert set(projection.rested_ids) <= shown_once_ids
+    assert shown_once_ids, "the story rests at least one claim"
 
 
 def test_moving_3b_knowledge_hides_frame_and_scene_line_but_stays_projected() -> None:
@@ -673,7 +675,9 @@ def test_entity_references_use_whole_words_and_authored_aliases() -> None:
 
 
 def test_recalled_by_without_shown_once_is_refused() -> None:
-    claim = next(item for item in PACKAGE.knowledge.knowledge if item.source.kind == "scene_entry")
+    claim = next(
+        item for item in PACKAGE.knowledge.knowledge if item.source.kind == "scene_entry" and not item.shown_once
+    )
     defaults = claim.model_dump(mode="python")
     assert "shown_once" not in defaults
     assert "recalled_by" not in defaults
