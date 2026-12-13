@@ -532,6 +532,7 @@
     "tests/test_world_second_package.py": 1.1,
     "tests/test_x1_condition_count.py": 0.02,
     "tests/test_closed_place_travel.py": 0.19,
-    "tests/test_scene_retire_adapter.py": 0.2
+    "tests/test_scene_retire_adapter.py": 0.2,
+    "tests/test_scene_things_rule.py": 4.31
   }
 }
