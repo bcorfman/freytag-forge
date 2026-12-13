@@ -1065,7 +1065,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "lake_photograph",
-        "value": "kitchen"
+        "value": "kitchen_refrigerator"
       },
       {
         "object": null,
@@ -2043,7 +2043,7 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "lake_photograph",
-        "value": "in"
+        "value": "on"
       },
       {
         "object": null,

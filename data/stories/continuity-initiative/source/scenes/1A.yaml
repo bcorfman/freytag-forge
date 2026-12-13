@@ -234,7 +234,7 @@ placements:
     parent: kitchen
     text: a paper calendar hanging on the wall by the refrigerator
   lake_photograph:
-    parent: kitchen
+    parent: kitchen_refrigerator
     text: held to the refrigerator by a pear-shaped magnet, showing $player and $friend at a lake
   back_door_splinters:
     parent: kitchen
