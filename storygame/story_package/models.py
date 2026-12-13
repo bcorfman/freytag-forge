@@ -327,6 +327,15 @@ class Location(Entity):
     parent: str | None = Field(default=None, pattern=_ID)
     owner: str | None = Field(default=None, pattern=_ID)
     description: str | None = None
+    closes_when: str | None = Field(default=None, pattern=_ID)
+    closed_text: str | None = None
+
+    @field_validator("closed_text")
+    @classmethod
+    def non_blank_closed_text(cls, value: str | None) -> str | None:
+        if value is not None and not value.strip():
+            raise ValueError("closed_text must be a non-blank string")
+        return value
 
 
 class ItemViewBlockedBy(_Model):
@@ -654,6 +663,7 @@ class SceneMetadata(_Model):
     objective: str = Field(min_length=1)
     participant_ids: tuple[str, ...] = ()
     item_ids: tuple[str, ...] = ()
+    mentioned_item_ids: tuple[str, ...] = ()
     entry_text: str = Field(min_length=1)
     entry_variants: tuple[EntryTextVariant, ...] = ()
     scripted_opening: bool = False

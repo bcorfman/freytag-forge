@@ -36,6 +36,7 @@ _MAPPING_FIELDS = {
     "leak_term_to_knowledge",
     "disclosure_guards",
 }
+_SCENE_METADATA_FIELDS_IGNORED_FOR_LEGACY_PARITY = {"mentioned_item_ids"}
 
 
 def load_review_file(path: Path) -> dict[str, Any]:
@@ -84,6 +85,11 @@ def _canonical(package: Any) -> dict[str, Any]:
     dumped = package.model_dump(mode="json", by_alias=True)
     if not isinstance(dumped, dict):
         raise TypeError("StoryPackage.model_dump() must return a mapping")
+    for scene in dumped.get("scenes", ()):
+        metadata = scene.get("metadata") if isinstance(scene, dict) else None
+        if isinstance(metadata, dict):
+            for field in _SCENE_METADATA_FIELDS_IGNORED_FOR_LEGACY_PARITY:
+                metadata.pop(field, None)
     return dumped
 
 
