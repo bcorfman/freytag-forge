@@ -6,7 +6,7 @@ import json
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
 
-from storygame.runtime.draft_additions import _name_words_in_command, _words
+from storygame.runtime.draft_additions import _name_words_in_command, _without_possessive, _words
 from storygame.runtime.draft_cues import cue_sent
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import bind_name
@@ -100,26 +100,37 @@ def reason_for(step: int, code: str) -> str:
         raise KeyError(code) from None
 
 
-def missing_player_named_name(reply: Mapping | None, command: str, refusal: Mapping) -> str | None:
+def _capitalize_first(value: str) -> str:
+    return value[:1].upper() + value[1:]
+
+
+def missing_player_named_name(reply: Mapping | None, command: str, refusal: Mapping, state=None) -> str | None:
     if not isinstance(reply, Mapping):
         return None
     for field in refusal.get("fields", ()) or ():
         parts = field.split(".")
-        if len(parts) != 3 or parts[0] != "additions" or not parts[1].isdigit() or parts[2] != "name":
+        if (
+            len(parts) != 3
+            or parts[0] not in {"additions", "changes"}
+            or not parts[1].isdigit()
+            or (parts[0] == "additions" and parts[2] != "name")
+            or (parts[0] == "changes" and parts[2] not in {"thing", "to"})
+        ):
             continue
-        additions = reply.get("additions")
+        entries = reply.get(parts[0])
         index = int(parts[1])
-        if not isinstance(additions, Sequence) or index >= len(additions):
+        if not isinstance(entries, Sequence) or index >= len(entries):
             continue
-        addition = additions[index]
-        if not isinstance(addition, Mapping) or not isinstance(addition.get("name"), str):
+        entry = entries[index]
+        if not isinstance(entry, Mapping) or not isinstance(entry.get(parts[2]), str):
             continue
-        name = addition["name"].strip()
+        name = entry[parts[2]].strip()
         if not name:
             continue
-        if name.split(None, 1)[0].casefold() in {"a", "an", "the"}:
-            name = name.split(None, 1)[1].strip() if len(name.split(None, 1)) == 2 else ""
+        name = _without_possessive(name, state)
         if not name:
+            continue
+        if state is not None and bind_name(state, name).status in {"bound", "ambiguous"}:
             continue
         if refusal.get("code") == "name_not_available" and not _name_words_in_command(name, _words(command)):
             continue
@@ -187,6 +198,7 @@ def travel_repair_lines(
     thing_id = bearing_thing(state, offered_ids, exclude=used)
     thing_line = None if thing_id is None else TRAVEL_THING.format(thing=bearing_name(state, thing_id))
     lines = []
+    world = world_for(state.package, state.facts)
     changes = first_reply.get("changes", ())
     if not isinstance(changes, list):
         return lines
@@ -210,7 +222,14 @@ def travel_repair_lines(
                     lines.append(TRAVEL_SHUT.format(place=place))
                 if thing_line is not None:
                     lines.append(thing_line)
-            elif code == "name_not_available" and change.get("op") == "place" and field == f"changes.{index}.to":
+            elif code == "name_not_available":
+                if change.get("op") != "place" or field != f"changes.{index}.to":
+                    continue
+                binding = bind_name(state, str(change.get("thing", "")))
+                if binding.status != "bound":
+                    continue
+                if not (world.is_a(binding.entity_id, "character") or world.is_a(binding.entity_id, "group")):
+                    continue
                 if thing_line is not None:
                     lines.append(thing_line)
     return lines
@@ -249,7 +268,37 @@ def repair_payload(
             continue
         for field in refusal.get("fields", ("",)) or ("",):
             problem = reason_for(refusal["step"], code)
-            missing_name = missing_player_named_name(first_reply, first_payload.get("command", ""), refusal)
+            if code == "undeclared_state" and field.startswith("changes.") and field.count(".") == 1:
+                index_text = field.split(".")[1]
+                changes = first_reply.get("changes") if isinstance(first_reply, Mapping) else None
+                if index_text.isdigit() and isinstance(changes, Sequence) and int(index_text) < len(changes):
+                    change = changes[int(index_text)]
+                    if (
+                        isinstance(change, Mapping)
+                        and isinstance(change.get("thing"), str)
+                        and isinstance(change.get("value"), str)
+                    ):
+                        problem = (
+                            f"{_capitalize_first(change['thing'])} cannot be {change['value']}. Remove that change."
+                        )
+            if (
+                code == "name_not_available"
+                and field.startswith("changes.")
+                and field.endswith(".by")
+                and state is not None
+            ):
+                parts = field.split(".")
+                changes = first_reply.get("changes") if isinstance(first_reply, Mapping) else None
+                if parts[1].isdigit() and isinstance(changes, Sequence) and int(parts[1]) < len(changes):
+                    change = changes[int(parts[1])]
+                    by = change.get("by") if isinstance(change, Mapping) else None
+                    if isinstance(by, str) and bind_name(state, by).status == "unavailable":
+                        problem = (
+                            f"{_capitalize_first(by)} is not a person here. If no person makes this change, remove it."
+                        )
+            missing_name = missing_player_named_name(
+                first_reply, first_payload.get("command", ""), refusal, state=state
+            )
             if (
                 missing_name is not None
                 and code in {"player_named_creation", "name_not_available"}

@@ -133,7 +133,7 @@ def finish_refusal(
             name
             for item in refusals
             if item.get("code") in {"player_named_creation", "name_not_available"}
-            for name in [missing_player_named_name(parsed, base.get("command", ""), item)]
+            for name in [missing_player_named_name(parsed, base.get("command", ""), item, state=fallback_state)]
             if name is not None
         ),
         None,

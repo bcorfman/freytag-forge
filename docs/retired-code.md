@@ -58,6 +58,7 @@ tests, in the change that moves players onto its replacement. The
 | Old piece | Replaced by |
 |---|---|
 | `reference_resolution` (its question text now lives in `engine_text`, which stays), `reference_binding`, `recent_cue` | draft reply names bound by `draft_names`; the contract's clarification |
+| Opportunity-row `Needs` lists | Removed because they read as command requirements; reach is still checked when opportunities are offered and again after a reply (`storygame/runtime/draft_request.py`, `draft_wire.py`) |
 | `match_traversal_command` | `move` changes (travel is not built, and no rung owns it yet) |
 | `seating`, `taking`, boarding and standing command steps | proposed changes with `World` reach and engine-added openings |
 | the command matching in `fixed_refusal` (its reply text stays; its name helpers now live in `engine_text`) | the fixed check on attempted effects (E4) |

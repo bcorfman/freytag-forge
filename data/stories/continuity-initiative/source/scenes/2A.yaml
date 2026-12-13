@@ -481,7 +481,7 @@ reveals:
       when:
         inspection_window_missed: false
       text: The badges are good work. $theorist says, "The readers only check three things. I know which three." He says it easily, and he does not say how he knows.
-      earn_when: asks $theorist how the badges were made or checks the badges
+      earn_when: looks closely at the inspector badges or asks $theorist how they were made
 - id: sl_2a_f
   storylet_id: SL-2A-F
   title: The Alarm Log

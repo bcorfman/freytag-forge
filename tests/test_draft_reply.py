@@ -105,6 +105,23 @@ def test_lookalike_top_level_key_is_rejected_when_real_field_is_absent(key):
     refusal(parse_draft_reply, {**draft, key: None}, "unknown_field", key)
 
 
+def test_a_one_item_clarify_parses_as_no_clarification():
+    parsed = parse_draft_reply(encode({**draft_base(), "clarify": ["only one"]}))
+
+    assert parsed.clarify == ()
+
+
+def test_two_clarify_names_still_ask_the_question():
+    parsed = parse_draft_reply(encode({**draft_base(), "clarify": ["first", "second"]}))
+
+    assert parsed.clarify == ("first", "second")
+
+
+def test_a_one_item_clarify_still_must_be_a_short_nonempty_string():
+    refusal(parse_draft_reply, {**draft_base(), "clarify": [""]}, "bad_value", "clarify.0")
+    refusal(parse_draft_reply, {**draft_base(), "clarify": ["x" * 81]}, "too_long", "clarify.0")
+
+
 def test_removed_reply_field_is_rejected_as_unknown():
     refusal(parse_draft_reply, {**draft_base(), "detour": None}, "unknown_field", "detour")
 
@@ -202,7 +219,6 @@ def walk_objects(value):
             "additions.0.description",
         ),
         (encode({**draft_base(), "attempt": {"about": [""], "relocates": []}}), "bad_value", "attempt.about.0"),
-        (encode({**draft_base(), "clarify": ["only one"]}), "bad_value", "clarify"),
         (
             encode(
                 {

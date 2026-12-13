@@ -23,7 +23,7 @@ from storygame.runtime.draft_records import (
     refusal,
 )
 from storygame.runtime.draft_remembered import remembered_detail
-from storygame.runtime.draft_repair import MAX_LINE_CALLS, repair_payload
+from storygame.runtime.draft_repair import MAX_LINE_CALLS, missing_player_named_name, repair_payload
 from storygame.runtime.draft_reply import (
     DraftReply,
     ReplyRefused,
@@ -53,6 +53,8 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.seating import _command_names_thing
 from storygame.runtime.state import PendingReferenceQuestion, RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.world_model import world_for, world_schema_for
+
+_TAKE_VERBS = ("take", "grab", "pick up", "lift", "get", "collect", "hold")
 
 
 def _published_record(record: PieceRecord, attempt: str) -> str:
@@ -106,6 +108,12 @@ def _json_reply(reply: DraftReply, raw: str) -> dict:
 
 
 def _prepare_held_use(state: RuntimeState, command: str) -> str:
+    bare_command = command.strip().casefold()
+    if bare_command.startswith("please "):
+        bare_command = bare_command[7:].lstrip()
+    if any(bare_command == verb or bare_command.startswith(f"{verb} ") for verb in _TAKE_VERBS):
+        return command
+
     world = world_for(state.package, state.facts)
     protagonist = state.package.world.protagonist_id
     items = {item.id: item for item in state.package.world.items}
@@ -163,6 +171,7 @@ def _prepare_piece(
     payload, trimmed = _build_draft_payload_with_trim(
         setup_state,
         command=piece,
+        narrow_on=line,
         projection=setup_engine.last_projection,
         earlier=earlier,
         line_index=line_index,
@@ -700,6 +709,29 @@ def _merge_repair(record, repaired, published, near_cue, state, question=None):
         merged = record_update(merged, {"discovery": record.discovery})
     if merged.review is None and record.review is not None:
         merged = record_update(merged, {"review": record.review})
+    first_missing_name = next(
+        (
+            name
+            for refusal_item in record.refusals
+            for name in [
+                missing_player_named_name(
+                    record.parsed_reply,
+                    record.command,
+                    refusal_item.model_dump(mode="python"),
+                    state=state,
+                )
+            ]
+            if name is not None
+        ),
+        None,
+    )
+    if not merged.fallback:
+        first_missing_name = None
+    if first_missing_name is not None:
+        merged = record_update(
+            merged,
+            {"text": fallback_line(state, tuple(merged.offered.values()), missing_name=first_missing_name)},
+        )
     dropped, flattened = _repair_diff(record, merged)
     merged = record_update(
         merged, {"repair": {"attempted": True, "reasons": reasons, "repair_dropped": dropped, "flattened": flattened}}

@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from collections.abc import Collection
+from dataclasses import dataclass, field
 
 from worldkeeper import BatchItem
 
-from storygame.runtime.draft_names import bind_name, new_name_available
+from storygame.runtime.draft_names import NameBinding, bind_name, new_name_available
 from storygame.runtime.draft_reply import Addition, Change
 from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.facts import Fact
@@ -20,6 +21,7 @@ class AppliedAdditions:
     records: tuple[dict, ...] = ()
     refusals: tuple[dict, ...] = ()
     before_world: object | None = None
+    merged_into: dict[str, str] = field(default_factory=dict)
 
 
 def _refusal(code: str, field: str) -> AppliedAdditions:
@@ -42,10 +44,42 @@ def _same_word(left: str, right: str) -> bool:
     )
 
 
+def _without_possessive(name: str, state=None) -> str | None:
+    parts = name.strip().split()
+    if not parts:
+        return ""
+    if parts[0].casefold() in {"my", "her", "his", "their", "our", "your"}:
+        stripped = parts[1:]
+    else:
+        possessive_index = next(
+            (
+                index
+                for index, part in enumerate(parts)
+                if re.search(r"['’]s$", part, re.IGNORECASE)
+                and all(word.casefold() in {"a", "an", "the"} for word in parts[:index])
+            ),
+            None,
+        )
+        stripped = parts[possessive_index + 1 :] if possessive_index is not None else parts
+    if stripped and stripped[0].casefold() in {"a", "an", "the"}:
+        stripped = stripped[1:]
+    if not stripped:
+        return ""
+    stripped_name = " ".join(stripped)
+    if state is None:
+        return stripped_name
+    if bind_name(state, stripped_name).status in {"bound", "ambiguous"}:
+        return None
+    for end in range(1, len(stripped)):
+        if bind_name(state, " ".join(stripped[:end])).status == "bound":
+            return None
+    return stripped_name
+
+
 def _name_words_in_command(name: str, command_words: tuple[str, ...]) -> bool:
-    words = _words(name)
-    if words and words[0] in {"a", "an", "the"}:
-        words = words[1:]
+    original_words = _words(name)
+    stripped = _without_possessive(name)
+    words = _words(stripped) if stripped else original_words
     return all(any(_same_word(word, command_word) for command_word in command_words) for word in words)
 
 
@@ -105,28 +139,62 @@ def _next_invention_serial(state: RuntimeState) -> int:
     return max(serials, default=0) + 1
 
 
+def _merge_target(state: RuntimeState, addition: Addition) -> str | None:
+    binding = bind_name(state, addition.name)
+    match binding:
+        case NameBinding(status="bound", entity_id=str(entity_id)):
+            pass
+        case _:
+            return None
+    world = world_for(state.package, state.facts)
+    reachable, _ = reachable_places(state)
+    in_reachable_place = world.area(entity_id) in reachable and world.is_visible(entity_id)
+    if not in_reachable_place:
+        return None
+    if addition.kind == "area":
+        return entity_id if world.is_a(entity_id, "area") else None
+    if addition.kind in {"person", "character", "group"}:
+        return entity_id if world.is_a(entity_id, "character") or world.is_a(entity_id, "group") else None
+    return entity_id if world.is_a(entity_id, "thing") else None
+
+
 def _validate_basic(state: RuntimeState, additions: tuple[Addition, ...]) -> AppliedAdditions | None:
     seen_names: set[str] = set()
+    merged_records = []
     people = invented_people_count(state)
     places = invented_places_count(state)
     for index, addition in enumerate(additions):
         field = f"additions.{index}"
+        name_available = new_name_available(state, addition.name)
+        merged_into = None if name_available else _merge_target(state, addition)
         if addition.kind in {"character", "group"}:
-            people += 1
+            people += merged_into is None
             if people > 2:
                 return _refusal("too_many_people", f"{field}.kind")
         if addition.kind == "area":
-            places += 1
+            places += merged_into is None
             if places > 1:
                 return _refusal("too_many_places", f"{field}.kind")
-            if state.phase == "climax":
+            if merged_into is None and state.phase == "climax":
                 return _refusal("no_places_now", f"{field}.kind")
-        if not new_name_available(state, addition.name) or _name_key(addition.name) in seen_names:
+        if (merged_into is None and not name_available) or _name_key(addition.name) in seen_names:
             return _refusal("name_not_available", f"{field}.name")
         seen_names.add(_name_key(addition.name))
+        if merged_into is not None:
+            merged_records.append(
+                {
+                    "ref": addition.ref,
+                    "id": merged_into,
+                    "kind": addition.kind,
+                    "role": "scenery",
+                    "points_to": None,
+                    "downgraded": False,
+                    "origin_turn": state.turn_index,
+                }
+            )
         if not addition.description.strip():
             return _refusal("bad_description", f"{field}.description")
-    return None
+    return AppliedAdditions(tuple(merged_records)) if merged_records else None
 
 
 def _connection_target(state, source, target_name, ref_ids, additions, reachable_before):
@@ -177,10 +245,14 @@ def _parent_refs(additions: tuple[Addition, ...]) -> tuple[dict[str, Addition], 
     return by_ref, {addition.ref: addition.parent for addition in additions if addition.parent in by_ref}
 
 
-def _validate_parent_bindings(state: RuntimeState, additions: tuple[Addition, ...]) -> AppliedAdditions | None:
+def _validate_parent_bindings(
+    state: RuntimeState, additions: tuple[Addition, ...], merged_refs: Collection[str] = ()
+) -> AppliedAdditions | None:
     by_ref, _ = _parent_refs(additions)
     for index, addition in enumerate(additions):
         field = f"additions.{index}.parent"
+        if addition.parent in merged_refs:
+            continue
         if re.fullmatch(r"new\d+", addition.parent):
             if addition.parent not in by_ref:
                 return _refusal("bad_reference", field)
@@ -219,12 +291,16 @@ def _validate_opens(
     return targets, None
 
 
-def _batch_items(state: RuntimeState, additions: tuple[Addition, ...]) -> tuple[BatchItem, ...]:
+def _batch_items(
+    state: RuntimeState, additions: tuple[Addition, ...], merged_ids: dict[str, str]
+) -> tuple[BatchItem, ...]:
     refs = {addition.ref for addition in additions}
     items = []
     for addition in additions:
         parent = (
-            {"parent_ref": addition.parent}
+            {"parent_id": merged_ids[addition.parent]}
+            if addition.parent in merged_ids
+            else {"parent_ref": addition.parent}
             if addition.parent in refs
             else {"parent_id": bind_name(state, addition.parent).entity_id}
         )
@@ -302,29 +378,33 @@ def apply_additions(
     if not additions:
         return AppliedAdditions()
     basic = _validate_basic(state, additions)
-    if basic is not None:
+    if basic is not None and basic.refusals:
         return basic
-    named = _validate_command_named_additions(state, additions, command)
+    merged_records = basic.records if basic is not None else ()
+    merged_ids = {record["ref"]: record["id"] for record in merged_records}
+    effective_additions = tuple(addition for addition in additions if addition.ref not in merged_ids)
+    merged_refs = set(merged_ids)
+    named = _validate_command_named_additions(state, effective_additions, command)
     if named is not None:
         return named
-    parents = _validate_parent_bindings(state, additions)
+    parents = _validate_parent_bindings(state, effective_additions, merged_refs)
     if parents is not None:
         return parents
-    opens, opens_refusal = _validate_opens(state, additions)
+    opens, opens_refusal = _validate_opens(state, effective_additions)
     if opens_refusal is not None:
         return opens_refusal
     snapshot = state.snapshot()
     reachable_before, _ = reachable_places(state)
     before_world = world_for(state.package, state.facts.clone())
-    result = world_for(state.package, state.facts).create_batch(_batch_items(state, additions))
+    result = world_for(state.package, state.facts).create_batch(_batch_items(state, effective_additions, merged_ids))
     if not result.ok:
         state.restore_snapshot(snapshot)
         code = "batch_cycle" if "cycle" in result.reason else "bad_parent"
-        index = next(index for index, addition in enumerate(additions) if addition.ref == result.ref)
+        index = next(index for index, addition in enumerate(effective_additions) if addition.ref == result.ref)
         return _refusal(code, f"additions.{index}.parent")
-    ref_ids = result.ids
+    ref_ids = {**merged_ids, **result.ids}
     world = world_for(state.package, state.facts)
-    for addition in additions:
+    for addition in effective_additions:
         entity_id = ref_ids[addition.ref]
         world.set_description(entity_id, addition.description)
     for addition in additions:
@@ -333,19 +413,19 @@ def apply_additions(
             continue
         if not world.set_opens(ref_ids[addition.ref], target_id).ok:
             state.restore_snapshot(snapshot)
-            index = next(index for index, item in enumerate(additions) if item.ref == addition.ref)
+            index = next(index for index, item in enumerate(effective_additions) if item.ref == addition.ref)
             return _refusal("bad_opens", f"additions.{index}.opens")
-    fixed_refusal = _fixed_move_refusal(state, additions, changes, ref_ids)
+    fixed_refusal = _fixed_move_refusal(state, effective_additions, changes, ref_ids)
     if fixed_refusal is not None:
         state.restore_snapshot(snapshot)
         return AppliedAdditions(refusals=(fixed_refusal,))
-    connection_refusal = _apply_connections(state, additions, ref_ids, reachable_before)
+    connection_refusal = _apply_connections(state, effective_additions, ref_ids, reachable_before)
     if connection_refusal is not None:
         state.restore_snapshot(snapshot)
         return connection_refusal
-    records = []
+    records = list(merged_records)
     invention_serial = _next_invention_serial(state)
-    for addition in additions:
+    for addition in effective_additions:
         entity_id = ref_ids[addition.ref]
         kept_target = _target(state, addition, ref_ids, handles)
         kept = addition.role == "scenery" or kept_target is not None
@@ -374,7 +454,11 @@ def apply_additions(
         if addition.ref in opens:
             record["opens"] = opens[addition.ref]
         records.append(record)
-    return AppliedAdditions(tuple(records), before_world=before_world)
+    return AppliedAdditions(
+        tuple(records),
+        before_world=before_world,
+        merged_into={record["ref"]: record["id"] for record in merged_records},
+    )
 
 
 def validate_placements(
