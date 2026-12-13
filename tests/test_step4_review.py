@@ -66,6 +66,14 @@ def test_saved_plain_reply_uses_known_facts_without_optional_lists():
     assert "commitments" not in payload
 
 
+def test_review_facts_keep_a_rested_claim():
+    claim = "Michelle is missing."
+
+    payload = review_payload_from_saved(_draft_user(known=[claim]), _reply())
+
+    assert payload["facts"] == [{"handle": "f1", "text": claim}]
+
+
 def test_saved_bad_reply_raises_value_error():
     with pytest.raises(ValueError):
         review_payload_from_saved(_draft_user(), "not json")

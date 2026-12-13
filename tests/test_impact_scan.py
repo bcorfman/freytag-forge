@@ -81,6 +81,16 @@ def test_impact_scan_tests_only_prints_sorted_paths(tmp_path: Path) -> None:
     assert _run(repo, "--files", "src/model.py", "--tests-only") == ["tests/test_a.py", "tests/test_z.py"]
 
 
+def test_impact_scan_tests_only_ignores_json_fixtures(tmp_path: Path) -> None:
+    repo, _ = _git_repo(
+        tmp_path,
+        "class AddedThing:\n    pass\n",
+        {"test_a.py": "AddedThing\n", "fixture.json": '{"value": "AddedThing"}\n'},
+    )
+
+    assert _run(repo, "--files", "src/model.py", "--tests-only") == ["tests/test_a.py"]
+
+
 def test_impact_scan_reports_a_broad_name_once(tmp_path: Path) -> None:
     tests = {f"test_{index:02}.py": "BroadThing\n" for index in range(41)}
     repo, _ = _git_repo(tmp_path, "class BroadThing:\n    pass\n", tests)

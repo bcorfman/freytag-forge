@@ -74,9 +74,10 @@ class TurnKnowledgeContext(_KnowledgeModel):
     reveal_universe: tuple[RevealCandidate, ...] = ()
     handoff_deliveries: tuple[FactDelivery, ...] = ()
     scene_hidden_ids: tuple[str, ...] = ()
+    rested_ids: tuple[str, ...] = ()
 
     def payload_size(self) -> int:
-        return len(self.model_dump_json(exclude={"sayable_knowledge", "reveal_universe"}).encode())
+        return len(self.model_dump_json(exclude={"sayable_knowledge", "reveal_universe", "rested_ids"}).encode())
 
 
 def _entity_surface_forms(entity) -> tuple[str, ...]:
@@ -289,6 +290,7 @@ class KnowledgeProjector:
         world = world_for(state.package, state.facts)
         protagonist_id = state.package.world.protagonist_id
         committed = self._committed_for(state, audience_id, player_input)
+        rested_ids = self._rested_ids(state, committed, player_input)
         scene_hidden_ids = self._effect_item_ids(state)
         protagonist_moving_facts = {
             fact_id
@@ -330,6 +332,7 @@ class KnowledgeProjector:
                 delivery for delivery in state.package.deliveries if delivery.fact_id in state.staged_handoff_fact_ids
             ),
             scene_hidden_ids=scene_hidden_ids,
+            rested_ids=rested_ids,
         )
 
     @staticmethod
@@ -434,6 +437,32 @@ class KnowledgeProjector:
         ]
         selected = [*in_scene, *recalled][: self.max_committed_knowledge]
         return tuple(self._projected(item) for item in selected)
+
+    def _rested_ids(
+        self, state: RuntimeState, committed: tuple[ProjectedKnowledge, ...], player_input: str
+    ) -> tuple[str, ...]:
+        world = world_for(state.package, state.facts)
+        scene = next(scene for scene in state.package.scenes if scene.metadata.scene_id == state.current_scene_id)
+        referenced = _input_referenced_entity_ids(
+            state.package.world,
+            player_input,
+            scope_world=world,
+            scene=scene,
+            protagonist_id=state.package.world.protagonist_id,
+        )
+        return tuple(
+            item.id
+            for item in committed
+            if (
+                (claim := next(claim for claim in state.package.knowledge.knowledge if claim.id == item.id)).shown_once
+                and state.turn_index > state.scene_entered_at_turn
+                and not self.recalls(claim, referenced)
+            )
+        )
+
+    @staticmethod
+    def recalls(item: KnowledgeDefinition, entity_ids: Collection[str]) -> bool:
+        return bool(set(item.recalled_by) & set(entity_ids))
 
     @staticmethod
     def _within_reach(item: KnowledgeDefinition, world, protagonist_id: str) -> bool:

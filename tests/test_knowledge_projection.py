@@ -166,6 +166,73 @@ def test_public_scene_entry_remains_in_players_committed_knowledge() -> None:
     assert "k_scene_1b_entry" in _ids(projection.committed_knowledge)
 
 
+def test_shown_once_claim_stays_committed_but_rests_after_the_opening() -> None:
+    claim = next(item for item in PACKAGE.knowledge.knowledge if item.id == "k_scene_1a_entry")
+    knowledge = PACKAGE.knowledge.model_copy(
+        update={
+            "knowledge": tuple(
+                claim.model_copy(update={"shown_once": True}) if item.id == claim.id else item
+                for item in PACKAGE.knowledge.knowledge
+            )
+        }
+    )
+    package = PACKAGE.model_copy(update={"knowledge": knowledge})
+    state = RuntimeState.bootstrap(package)
+    state.turn_index = 1
+
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the room.")
+
+    assert claim.id in _ids(projection.committed_knowledge)
+    assert projection.rested_ids == (claim.id,)
+
+
+def test_shown_once_claim_is_not_rested_on_the_opening_projection() -> None:
+    claim = next(item for item in PACKAGE.knowledge.knowledge if item.id == "k_scene_1a_entry")
+    knowledge = PACKAGE.knowledge.model_copy(
+        update={
+            "knowledge": tuple(
+                claim.model_copy(update={"shown_once": True}) if item.id == claim.id else item
+                for item in PACKAGE.knowledge.knowledge
+            )
+        }
+    )
+    package = PACKAGE.model_copy(update={"knowledge": knowledge})
+
+    projection = KnowledgeProjector().project(RuntimeState.bootstrap(package), PLAYER_AUDIENCE, "")
+
+    assert projection.rested_ids == ()
+
+
+def test_shown_once_claim_is_not_rested_when_input_names_a_recall_entity() -> None:
+    claim = next(item for item in PACKAGE.knowledge.knowledge if item.id == "k_scene_1a_entry")
+    knowledge = PACKAGE.knowledge.model_copy(
+        update={
+            "knowledge": tuple(
+                claim.model_copy(update={"shown_once": True, "recalled_by": ("lake_photograph",)})
+                if item.id == claim.id
+                else item
+                for item in PACKAGE.knowledge.knowledge
+            )
+        }
+    )
+    package = PACKAGE.model_copy(update={"knowledge": knowledge})
+    state = RuntimeState.bootstrap(package)
+    state.turn_index = 1
+
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the lake photograph.")
+
+    assert projection.rested_ids == ()
+
+
+def test_claim_without_shown_once_is_never_rested() -> None:
+    state = RuntimeState.bootstrap(PACKAGE)
+    state.turn_index = 1
+
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Inspect the room.")
+
+    assert projection.rested_ids == ()
+
+
 def test_moving_3b_knowledge_hides_frame_and_scene_line_but_stays_projected() -> None:
     state = _scene_state("3B")
     _assert_story_fact(state, "human_security_control")
