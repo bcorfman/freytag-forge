@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import argparse
 import ast
+import concurrent.futures
 import json
 import os
+import queue
+import shutil
 import signal
 import subprocess
 import sys
+import tempfile
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -25,12 +30,21 @@ class Mutant:
     replacement: str
 
 
-_active: tuple[Path, bytes] | None = None
+_active_processes: set[subprocess.Popen[bytes]] = set()
+_active_lock = threading.Lock()
 
 
 def _stop(_signum: int, _frame: object) -> None:
-    if _active is not None:
-        _active[0].write_bytes(_active[1])
+    with _active_lock:
+        processes = list(_active_processes)
+    for process in processes:
+        try:
+            if os.name == "posix":
+                os.killpg(process.pid, signal.SIGTERM)
+            else:
+                process.terminate()
+        except (ProcessLookupError, OSError):
+            pass
     raise SystemExit(130)
 
 
@@ -215,7 +229,6 @@ def _load_exemptions(path: str | None) -> list[dict[str, str]]:
 
 
 def _run_mutant(root: Path, mutant: Mutant, tests: list[str], workers: int, timeout: float) -> bool | None:
-    global _active
     path = root / mutant.path
     original = path.read_bytes()
     data = original[: mutant.start] + mutant.replacement.encode("utf-8") + original[mutant.end :]
@@ -223,32 +236,112 @@ def _run_mutant(root: Path, mutant: Mutant, tests: list[str], workers: int, time
         compile(data, str(path), "exec")
     except SyntaxError:
         return None
-    _active = (path, original)
     path.write_bytes(data)
+    command = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "addopts=", "-x"]
+    if workers > 1:
+        command.extend(["-n", str(workers)])
+    command.extend(tests)
+    process = subprocess.Popen(
+        command,
+        cwd=root,
+        env={
+            **os.environ,
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": os.pathsep.join((str(root), str(root / "packages/worldkeeper/src"))),
+        },
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        start_new_session=True,
+    )
+    with _active_lock:
+        _active_processes.add(process)
     try:
-        result = subprocess.run(
-            [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-x", "-n", str(workers), *tests],
-            cwd=root,
-            env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
-            timeout=timeout,
-        )
-        return result.returncode == 0
+        try:
+            returncode = process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            if os.name == "posix":
+                os.killpg(process.pid, signal.SIGTERM)
+            else:
+                process.terminate()
+            process.wait()
+            return False
+        return returncode == 0
     except subprocess.TimeoutExpired:
         return False
     finally:
+        with _active_lock:
+            _active_processes.discard(process)
         path.write_bytes(original)
-        _active = None
+
+
+def _copy_paths(root: Path, destination: Path) -> None:
+    excluded = {".plans", "scripts/ringer", "docs", ".venv", "node_modules"}
+    paths = _git(["ls-files", "-z", "--cached", "--others", "--exclude-standard"], root).split("\0")
+    for name in paths:
+        if not name or any(name == prefix or name.startswith(prefix + "/") for prefix in excluded):
+            continue
+        source = root / name
+        if source.is_symlink():
+            continue
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+
+
+def _make_scratch_copies(root: Path, jobs: int) -> tuple[Path, list[Path]]:
+    scratch = Path(tempfile.mkdtemp(prefix="mutgate."))
+    copies = []
+    try:
+        for index in range(jobs):
+            copy = scratch / f"copy-{index}"
+            copy.mkdir()
+            _copy_paths(root, copy)
+            copies.append(copy)
+    except BaseException:
+        shutil.rmtree(scratch, ignore_errors=True)
+        raise
+    return scratch, copies
+
+
+def _run_parallel(
+    root: Path, mutants: list[Mutant], tests: list[str], workers: int, jobs: int, timeout: float
+) -> dict[Mutant, bool | None]:
+    scratch, copies = _make_scratch_copies(root, jobs)
+    mutant_queue: queue.SimpleQueue[Mutant] = queue.SimpleQueue()
+    for mutant in mutants:
+        mutant_queue.put(mutant)
+
+    def run_worker(copy: Path) -> list[tuple[Mutant, bool | None]]:
+        results = []
+        while True:
+            try:
+                mutant = mutant_queue.get_nowait()
+            except queue.Empty:
+                return results
+            results.append((mutant, _run_mutant(copy, mutant, tests, workers, timeout)))
+
+    executor = concurrent.futures.ThreadPoolExecutor(max_workers=min(jobs, len(mutants)))
+    try:
+        futures = [executor.submit(run_worker, copy) for copy in copies]
+        results = {}
+        for future in futures:
+            results.update(future.result())
+        return results
+    finally:
+        executor.shutdown(wait=True, cancel_futures=True)
+        shutil.rmtree(scratch, ignore_errors=True)
 
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", required=True)
-    parser.add_argument("--tests", nargs="+", required=True)
+    parser.add_argument("--tests", nargs="+")
     parser.add_argument("--exempt")
     parser.add_argument("--max-survivors", type=int, default=0)
     parser.add_argument("--max-mutants", type=int, default=40)
     parser.add_argument("--timeout", type=float, default=30)
-    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1))
     parser.add_argument("--paths", nargs="+", default=["storygame", "scripts"])
     parser.add_argument("--list", action="store_true")
     return parser
@@ -257,8 +350,10 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
-    if args.max_survivors < 0 or args.max_mutants < 1 or args.workers < 1 or args.timeout <= 0:
+    if args.max_survivors < 0 or args.max_mutants < 1 or args.workers < 1 or args.jobs < 1 or args.timeout <= 0:
         parser.error("limits and timeout must be positive")
+    if not args.list and not args.tests:
+        parser.error("the following arguments are required: --tests")
     root = Path.cwd()
     try:
         exemptions = _load_exemptions(args.exempt)
@@ -277,8 +372,9 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{mutant.path}:{mutant.line} {mutant.operator}")
             return 0
         killed = survived = 0
+        results = _run_parallel(root, mutants, args.tests, args.workers, args.jobs, args.timeout) if mutants else {}
         for mutant in mutants:
-            result = _run_mutant(root, mutant, args.tests, args.workers, args.timeout)
+            result = results[mutant]
             if result is None:
                 continue
             if result:
