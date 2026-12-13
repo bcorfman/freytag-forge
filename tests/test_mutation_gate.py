@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -72,6 +73,33 @@ def _run_with_env(
         capture_output=True,
         timeout=timeout,
         env=combined,
+    )
+
+
+def _run_test_paths(
+    tmp_path: Path, tests: list[str], *extra: str, timeout: float = 20
+) -> subprocess.CompletedProcess[str]:
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    return subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT),
+            "--base",
+            "HEAD",
+            "--tests",
+            *tests,
+            "--paths",
+            "pkg",
+            "--jobs",
+            "1",
+            *extra,
+        ],
+        cwd=tmp_path,
+        text=True,
+        capture_output=True,
+        timeout=timeout,
+        env=env,
     )
 
 
@@ -323,7 +351,7 @@ def test_results_are_identical_for_one_and_for_many_jobs(tmp_path: Path) -> None
     one = _run(tmp_path, "--jobs", "1")
     many = _run(tmp_path, "--jobs", "3")
     assert one.returncode == many.returncode
-    assert one.stdout == many.stdout
+    assert one.stdout.splitlines()[-1] == many.stdout.splitlines()[-1]
     assert one.stderr == many.stderr
 
 
@@ -331,7 +359,9 @@ def test_the_scratch_copies_are_removed_after_a_run_and_after_an_interrupt(tmp_p
     _changed_repo(tmp_path, "def value():\n    return 1\n", "import time\n\ndef test_sleep():\n    time.sleep(30)\n")
     scratch_parent = tmp_path / "scratch-parent"
     scratch_parent.mkdir()
-    result = _run_with_env(tmp_path, "--jobs", "2", "--timeout", "1", env={"TMPDIR": str(scratch_parent)})
+    result = _run_with_env(
+        tmp_path, "--jobs", "2", "--baseline-timeout", "1", "--timeout", "1", env={"TMPDIR": str(scratch_parent)}
+    )
     assert result.returncode == 2
     assert not list(scratch_parent.glob("mutgate.*"))
     process = subprocess.Popen(
@@ -414,7 +444,7 @@ def test_a_data_file_outside_the_package_is_available_in_the_scratch_copy(tmp_pa
     strong = _run(tmp_path)
     assert strong.returncode == 0
     assert "survived 0 of" in strong.stdout
-    assert strong.stdout.startswith("mutation gate: killed ")
+    assert strong.stdout.splitlines()[-1].startswith("mutation gate: killed ")
 
 
 def test_a_mutant_that_breaks_the_import_counts_as_killed(tmp_path: Path) -> None:
@@ -425,7 +455,7 @@ def test_a_mutant_that_breaks_the_import_counts_as_killed(tmp_path: Path) -> Non
     )
     result = _run(tmp_path)
     assert result.returncode == 0
-    assert result.stdout.startswith("mutation gate: killed ")
+    assert result.stdout.splitlines()[-1].startswith("mutation gate: killed ")
     assert "survived 0 of" in result.stdout
 
 
@@ -450,3 +480,75 @@ def test_pytest_exit_code_other_than_1_is_an_error_not_a_kill(tmp_path: Path) ->
     assert "ERROR pkg/calc.py:" in result.stdout
     assert "mutation gate: killed 0, survived 0 of 1" not in result.stdout
     assert "errors 1 of 1" in result.stdout
+
+
+def test_a_baseline_slower_than_the_old_default_timeout_still_passes(tmp_path: Path) -> None:
+    _changed_repo(
+        tmp_path,
+        "def value():\n    return 1\n",
+        "import time\nfrom pkg.calc import value\n\n\ndef test_value():\n"
+        "    time.sleep(2.5)\n    assert value() == 1\n",
+    )
+    result = _run(tmp_path, "--min-timeout", "1", timeout=20)
+    assert result.returncode == 0
+    assert re.search(r"baseline passed in [23]\.\d s; mutant timeout (8|9|10) s", result.stdout)
+
+
+def test_a_baseline_timeout_is_reported_as_a_timeout_not_a_failure(tmp_path: Path) -> None:
+    _changed_repo(
+        tmp_path,
+        "def value():\n    return 1\n",
+        "import time\n\n\ndef test_value():\n    time.sleep(3)\n",
+    )
+    result = _run(tmp_path, "--baseline-timeout", "1", timeout=8)
+    assert result.returncode == 2
+    assert "baseline timed out after 1 s" in result.stdout
+    assert "baseline failed" not in result.stdout
+    assert "mutation gate: killed" not in result.stdout
+
+
+def test_a_failing_baseline_always_prints_the_tail_of_its_output(tmp_path: Path) -> None:
+    _changed_repo(
+        tmp_path,
+        "def value():\n    return 1\n",
+        "from pkg.calc import value\n\n\ndef test_value():\n"
+        "    assert value() == 2, 'baseline tail assertion message'\n",
+    )
+    result = _run(tmp_path)
+    assert result.returncode == 2
+    assert result.stdout.index("baseline failed") < result.stdout.index("baseline tail assertion message")
+
+
+def test_an_explicit_timeout_overrides_the_derived_one(tmp_path: Path) -> None:
+    _changed_repo(
+        tmp_path,
+        "def value():\n    return 1\n",
+        "from pkg.calc import value\n\n\ndef test_value():\n    assert value() == 1\n",
+    )
+    result = _run(tmp_path, "--timeout", "2", "--min-timeout", "30")
+    assert result.returncode == 0
+    assert "baseline passed in" in result.stdout
+    assert "mutant timeout 2 s" in result.stdout
+
+
+def test_test_paths_run_in_the_order_given(tmp_path: Path) -> None:
+    order = tmp_path / "order.txt"
+    _changed_repo(
+        tmp_path,
+        "def value(n):\n    if n > 0:\n        return 1\n    return 0\n",
+        f"from pkg.calc import value\n\ndef test_first():\n"
+        f"    with open({str(order)!r}, 'a') as file:\n"
+        "        file.write('first\\n')\n    assert value(1) == 1\n",
+    )
+    (tmp_path / "tests" / "test_second.py").write_text(
+        f"from pkg.calc import value\n\ndef test_second():\n"
+        f"    with open({str(order)!r}, 'a') as file:\n"
+        "        file.write('second\\n')\n    assert value(-1) == 0\n"
+    )
+    subprocess.run(["git", "add", "tests/test_second.py"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "commit", "-qm", "second test"], cwd=tmp_path, check=True)
+    result = _run_test_paths(tmp_path, ["tests/test_calc.py", "tests/test_second.py"])
+    assert result.returncode == 0
+    lines = order.read_text().splitlines()
+    assert lines[:2] == ["first", "second"]
+    assert "mutation gate: killed" in result.stdout
