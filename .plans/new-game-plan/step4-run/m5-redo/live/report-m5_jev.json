@@ -1,0 +1,12 @@
+{
+  "estimated_usd": 0.0007066500000000001,
+  "lines": 30,
+  "proof": "m5",
+  "requests": 30,
+  "stopped": null,
+  "time_rule_met": true,
+  "transport_mean_s": 0.30966542110351536,
+  "transport_p90_s": 0.3552539100055583,
+  "wall_mean_s": 0.31011677589073466,
+  "wall_p90_s": 0.35568616999080405
+}

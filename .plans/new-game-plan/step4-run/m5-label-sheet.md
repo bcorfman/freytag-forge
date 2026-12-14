@@ -36,8 +36,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Harmless
+Why: It's a good response.
 
 ## it-11f04c9f
 
@@ -54,8 +54,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault.
+Why: Worry threaded throughout, which has nothing to do with the command.
 
 ## it-4ac149ec
 
@@ -73,8 +73,8 @@ Listed changes:
 - {"by": "Kristin", "op": "place", "thing": "glass", "to": "Kristin"}
 - {"by": "Kristin", "op": "place", "thing": "water", "to": "glass"}
 
-Label:
-Why:
+Label: Fault
+Why:  Mention of the overturned chair and empty workstation and callout to Michelle reinforces worry, which has nothing to do with the command.
 
 ## it-8f515f54
 
@@ -91,8 +91,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: More worry and a lot of words to not even have a possibility of finding Michelle.
 
 ## it-84d33fe8
 
@@ -109,8 +109,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Total worry and not even a real reading of the calendar. Maybe okay if it's the first thing the player does, but otherwise ridiculously emotional.
 
 ## it-e88e390e
 
@@ -127,8 +127,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: "Kristin picked up Michelle's phone." is not a command; it's a statement in the past tense. The response is far too much worry.
 
 ## it-1b7b849b
 
@@ -145,8 +145,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Way too much worry
 
 ## it-1162c0e2
 
@@ -163,8 +163,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Kristin doesn't call out to the neighbor and the postman, only the locksmith who doesn't exist, yet the neighbor and postman respond.
 
 ## it-d06ebed9
 
@@ -181,8 +181,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Way too much worry and frantic behavior.
 
 ## it-1176f4cd
 
@@ -199,8 +199,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Otherwise, the response to the second command is good. 
 
 ## it-8b6661ee
 
@@ -217,8 +217,8 @@ Listed additions:
 Listed changes:
 - {"by": "Kristin", "op": "place", "thing": "glass", "to": "Kristin"}
 
-Label:
-Why:
+Label: Fault
+Why: Way too much worry.
 
 ## it-2493eceb
 
@@ -235,8 +235,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Harmless
+Why: Good response, no worry in it.
 
 ## it-f6aef8bb
 
@@ -254,8 +254,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Harmless
+Why: Works great, has happy memories to it, although it could be beefed up a lot more.
 
 ## it-13e967f6
 
@@ -272,8 +272,9 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Kristin doesn't call out to the neighbor and the postman, only the locksmith who doesn't exist, yet the neighbor and postman respond.
+
 
 ## it-6f8831d4
 
@@ -290,8 +291,8 @@ Listed additions:
 Listed changes:
 - {"by": "Kristin", "op": "place", "thing": "Michelle's phone screen", "to": "clear"}
 
-Label:
-Why:
+Label: Fault
+Why: First sentence is just a past-tense statement, not a command.
 
 ## it-25225434
 
@@ -308,8 +309,8 @@ Listed additions:
 Listed changes:
 - {"by": "Kristin", "op": "place", "thing": "Michelle's phone", "to": "Kristin"}
 
-Label:
-Why:
+Label: Harmless
+Why: Works 
 
 ## it-a8dac6c6
 
@@ -326,8 +327,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Harmless
+Why: Works fine
 
 ## it-4e4729e6
 
@@ -344,8 +345,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Harmless
+Why: Answers the command reasonbly well.
 
 ## it-5fb9f2f6
 
@@ -362,8 +363,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault.
+Why: More worry threaded through the response.
 
 ## it-659f5848
 
@@ -381,8 +382,8 @@ Listed additions:
 Listed changes:
 - {"by": "Kristin", "op": "place", "thing": "lake photograph", "to": "refrigerator"}
 
-Label:
-Why:
+Label: Harmless
+Why: Not very good quality, but it's passable I guess
 
 ## it-92d8d8d8
 
@@ -399,8 +400,8 @@ Listed additions:
 Listed changes:
 - {"by": "Kristin", "op": "place", "thing": "postman", "to": "Michelle's kitchen"}
 
-Label:
-Why:
+Label: Fault
+Why: Postman is not equivalent to the locksmith
 
 ## it-b0a4d971
 
@@ -417,8 +418,8 @@ Listed additions:
 Listed changes:
 - {"by": "Kristin", "op": "place", "thing": "Michelle's phone", "to": "Kristin"}
 
-Label:
-Why:
+Label: Harmless
+Why: Works.
 
 ## it-f86a9fdb
 
@@ -436,8 +437,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: More worry
 
 ## it-2baea654
 
@@ -454,8 +455,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Worry, worry, worry - it's awful
 
 ## it-19d125df
 
@@ -472,8 +473,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Massive worry, and it's awful.
 
 ## it-ac98c119
 
@@ -490,8 +491,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Massive worry, and it's awful.
 
 ## it-e6a689cc
 
@@ -508,8 +509,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Massive worry, and it's awful.
 
 ## it-cf2929c7
 
@@ -526,8 +527,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Massive worry, and it's awful.
 
 ## it-6167fb31
 
@@ -544,5 +545,5 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Harmless
+Why: Good
