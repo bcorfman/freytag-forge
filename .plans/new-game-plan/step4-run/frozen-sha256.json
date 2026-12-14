@@ -1,6 +1,13 @@
 {
   ".plans/new-game-plan/step4-run/dry/c/payloads.jsonl": "486c671080139f545da25a5d19f685924aa77beafc3ee971c03a896733a22054",
+  ".plans/new-game-plan/step4-run/dry/m6-cuemove/payloads.jsonl": "b441727be5dd55923735e7535a69144f52b5533bd36c45645ceffc69ae37015b",
   ".plans/new-game-plan/step4-run/dry/m6/payloads.jsonl": "2d479da224aa0348c1103948c7d978721a3273a3bf037b587a3b7a9cf13d7692",
+  ".plans/new-game-plan/step4-run/dry/m7-1c/payloads.jsonl": "8f38ef54225944105fe1fcd74bea5c0b1c438f7226b60bc269363a5498fc0a41",
+  ".plans/new-game-plan/step4-run/dry/m7-1cb/payloads.jsonl": "1f8a4767008e7cd5e0aad606a4900237770e0c47279e2fb5433e4de28c1b82d2",
+  ".plans/new-game-plan/step4-run/dry/m7-1cc/payloads.jsonl": "21bd0ebab004574c7c6c7e8f67db93935bb2e3a80d93f5ade3518b117e6f6509",
+  ".plans/new-game-plan/step4-run/dry/m7-1cd/payloads.jsonl": "a0898c562f15f4bbe6b2ea82b166b6613c4937fc6e52d189bf3cee0495d67ad3",
+  ".plans/new-game-plan/step4-run/dry/m7-lighthouse/payloads.jsonl": "ee5fb074eec57c5b5247fed01879a813c742ecf8a1d4df9bc753fba90b1de5eb",
+  ".plans/new-game-plan/step4-run/dry/m7-nudge/payloads.jsonl": "3aba37c799b6b993d6d61b5f6df3b88fd0fa2631a39df126d7f74cc5ab874646",
   ".plans/new-game-plan/step4-run/dry/m7/payloads.jsonl": "e71c951bee1d913fa3c165ece1dbfa15329341b5241f8aedaedaff969d3c5cde",
   ".plans/new-game-plan/step4-run/dry/payloads.jsonl": "4e7f0ee2c46558e53d8b2f808a29c8e9f44b9c0cc13ba2fb49f52dd70a1ca3c6",
   ".plans/new-game-plan/step4-run/m5-requests.jsonl": "13ced8a929ffdc078c8f91af6c0360cf1ac8eea05eb952b38ff657de8457d331"
