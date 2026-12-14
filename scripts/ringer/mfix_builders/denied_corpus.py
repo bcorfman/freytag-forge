@@ -64,8 +64,6 @@ for path in sorted(glob.glob(".plans/new-game-plan/**/ledger*.jsonl", recursive=
             dropped += len(got)
             if (row.get("case"), row.get("sample")) in NEEDED:
                 found.add((row.get("case"), row.get("sample")))
-            if row.get("case") in ("M3-03", "M3-04", "M3-08"):
-                wrongly.append((row.get("case"), row.get("sample")))
 if bad:
     print("denied_addition_refs differs from the reference on", len(bad), "replies, first:", bad[:3])
     sys.exit(1)
