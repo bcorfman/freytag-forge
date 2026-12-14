@@ -1,12 +1,18 @@
 from __future__ import annotations
 
 import re
+import subprocess
 from pathlib import Path
 
+from storygame.fast_yaml import load as load_yaml
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from storygame.story_source.compiler import compile_source_tree
+from storygame.story_source.lookup import story_text, story_value
+from storygame.story_source.variables import resolve_text
 from tests.scene_harness import authored_handoff, scene_engine
+from tests.story_source.helpers import compiled_story_copy
 from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
@@ -39,6 +45,95 @@ def _engine(*, true_facts: tuple[str, ...] = ()) -> tuple[RuntimeState, RuntimeE
 
 def _handoff(engine: RuntimeEngine, state: RuntimeState, command: str):
     return authored_handoff(engine, state, command)
+
+
+def _source_line(line_id: str) -> str:
+    scene = load_yaml((ROOT / "source/scenes/1C.yaml").read_text(encoding="utf-8"), "scenes/1C.yaml")
+    catalog = load_yaml((ROOT / "source/catalog.yaml").read_text(encoding="utf-8"), "catalog.yaml")
+    return resolve_text(scene["lines"][line_id], catalog)
+
+
+def test_1c_shared_lines_resolve_to_the_texts_they_replaced():
+    warning = _source_line("warning_1c")
+    van_unload = _source_line("van_unload_1c")
+    assert story_text("beat:van_arrives_1c.say[0].text", package=PACKAGE).endswith(warning)
+    assert story_text("claim:k_sl_1c_b_r1.text", package=PACKAGE) == f"{van_unload} {warning}"
+    assert (ROOT / "source/scenes/1C.yaml").read_text(encoding="utf-8").count("$lines.warning_1c") == 3
+
+
+def test_1c_hide_and_show_texts_read_as_approved():
+    v_text = story_text("beat:van_arrives_1c.say[0].text", package=PACKAGE)
+    b_r2_text = story_text("claim:k_sl_1c_b_r2.text", package=PACKAGE)
+    scene_source = load_yaml((ROOT / "source/scenes/1C.yaml").read_text(encoding="utf-8"), "scenes/1C.yaml")
+    catalog_source = load_yaml((ROOT / "source/catalog.yaml").read_text(encoding="utf-8"), "catalog.yaml")
+    placement_text = resolve_text(
+        scene_source["placements"]["captive_numbers"]["text"],
+        catalog_source,
+    )
+    assert (
+        "Each blanket has a number stenciled a hand high across the upper back, under the fold of the raised hood. "
+        "At the top of the ramp one captive stumbles; her hood slides off, and her blanket spreads flat across her "
+        "shoulders under the floodlight: C-118-06. Right behind her walks a hooded woman, head down, her own number "
+        "hidden the same way."
+    ) in v_text
+    assert (
+        "Each number sits under the fold of the raised hood. Near the top one captive stumbles. For a moment her "
+        "hood slides off, and her blanket spreads flat across her shoulders under the floodlight: C-118-06."
+    ) in b_r2_text
+    assert placement_text == (
+        "on each captive's blanket, stenciled a hand high across the upper back, under the fold of the raised hood"
+    )
+
+
+def test_1c_has_no_literal_carrier_word_outside_the_clothing_phrase():
+    scene_text = (ROOT / "source/scenes/1C.yaml").read_text(encoding="utf-8")
+    clothing_removed = re.sub(r"grey blankets", "", scene_text, flags=re.I)
+    assert "blanket" not in clothing_removed.casefold()
+    assert "stencil" not in scene_text.casefold()
+    assert "blanket" not in (ROOT / "source/scenes/1C.match.yaml").read_text(encoding="utf-8").casefold()
+    assert "stencil" not in (ROOT / "source/scenes/1C.match.yaml").read_text(encoding="utf-8").casefold()
+    catalog_text = (ROOT / "source/catalog.yaml").read_text(encoding="utf-8")
+    catalog_record = re.search(r"(?ms)^  captive_numbers:\n.*?(?=^  \w)", catalog_text).group()
+    assert "blanket" not in catalog_record.casefold()
+    assert "stencil" not in catalog_record.casefold()
+
+
+def test_one_carrier_edit_rewrites_every_carrier_text(tmp_path: Path):
+    copied_root = compiled_story_copy(tmp_path)
+    source_root = copied_root / "source"
+    subprocess.run(
+        [
+            str(Path(__file__).parents[1] / ".venv/bin/python"),
+            "-m",
+            "storygame.story_cli",
+            "--story",
+            "continuity-initiative",
+            "set",
+            "catalog:terms.number_carrier",
+            "{one: wristband, many: wristbands, marking: printed along the inside of the band, "
+            'cover: under the cuff of the long sleeve, reveal: "her sleeve rides up, and her wristband shows", '
+            "shown_name: printed numbers, short_name: bands}",
+        ],
+        cwd=source_root,
+        check=True,
+    )
+    package = compile_source_tree(source_root)
+    resolved = "\n".join(
+        [
+            story_text("outline:1C.2.prose", package=package),
+            *story_value("outline:1C.2.details", package=package),
+            story_text("scene:1C.placements.captive_numbers.text", package=package),
+            story_text("scene:1C.brief", package=package),
+            story_text("entity:captive_numbers.name", package=package),
+            story_text("entity:captive_numbers.scoped_aliases[0]", package=package),
+            story_text("entity:captive_numbers.scoped_aliases[1]", package=package),
+            story_text("claim:k_sl_1c_h_r1.text", package=package),
+            story_text("claim:k_sl_1c_b_r1.text", package=package),
+        ]
+    )
+    assert "wristband" in story_text("outline:1C.2.prose", package=package)
+    assert "stencil" not in resolved.casefold()
+    assert "blanket" not in resolved.casefold().replace("grey blankets", "")
 
 
 def test_the_dock_and_line_things_are_declared_plainly_and_placed_in_1c():
