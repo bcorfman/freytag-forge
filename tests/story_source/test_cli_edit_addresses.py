@@ -10,6 +10,7 @@ import pytest
 
 from storygame.story_cli import main
 from storygame.story_cmds.cmd_set import _find_record
+from storygame.story_source import check_source_tree
 from storygame.story_source.yamlio import dumps_document, load_document
 from tests.story_words import sw
 
@@ -70,6 +71,45 @@ def test_set_resolves_match_delivery_special_case_and_inherited_claim_field(tmp_
         sw("$friend.first's $key_evidence.noun")
     ]
     assert updated["shared"]["common"]["aliases"] == ["edited shared alias"]
+
+
+def test_setting_a_new_placement_adds_the_item_to_the_scene_items(tmp_path, monkeypatch) -> None:
+    root = copy_source(tmp_path)
+    scene_path = root / "scenes/1C.yaml"
+    scene = load_document(scene_path)
+    catalog = load_document(root / "catalog.yaml")
+    item_id = next(
+        item_id for item_id in catalog["items"] if item_id not in scene["items"] and item_id not in scene["placements"]
+    )
+    monkeypatch.chdir(root)
+
+    assert main(["set", f"scene:1C.placements.{item_id}", "{parent: loading_docks, text: on the dock}"]) == 0
+
+    updated = load_document(scene_path)
+    assert updated["items"][-1] == item_id
+    assert updated["items"].count(item_id) == 1
+    assert check_source_tree(root) == []
+
+
+def test_setting_a_placement_for_a_listed_item_does_not_duplicate_it(tmp_path, monkeypatch) -> None:
+    root = copy_source(tmp_path)
+    monkeypatch.chdir(root)
+
+    assert main(["set", "scene:1C.placements.coded_clue", "{parent: player, text: in her pocket}"]) == 0
+
+    scene = load_document(root / "scenes/1C.yaml")
+    assert scene["items"].count("coded_clue") == 1
+
+
+def test_setting_a_placement_for_a_group_does_not_touch_items(tmp_path, monkeypatch) -> None:
+    root = copy_source(tmp_path)
+    scene_path = root / "scenes/1C.yaml"
+    original_items = load_document(scene_path)["items"]
+    monkeypatch.chdir(root)
+
+    assert main(["set", "scene:1C.placements.captives.text", "on the ramp"]) == 0
+
+    assert load_document(scene_path)["items"] == original_items
 
 
 @pytest.mark.parametrize(

@@ -8,6 +8,12 @@ Freytag phase, objective, participant/item IDs, entry text, and transition IDs.
 Its metadata is descriptive; prose is scene-local model guidance, never runtime
 truth.
 
+Scene YAML may also define a `lines:` mapping of reusable single-line text by
+identifier. Any string in that scene or its `.match.yaml` file may use
+`$lines.<id>` (including catalog variables and other lines); the compiler
+resolves the reference before building the package, and does not retain the
+`lines` block as runtime scene data.
+
 `world.yaml` declares stable IDs for locations, NPCs, items, facts, protected
 knowledge, and explicit fallbacks. `knowledge.yaml` is currently schema `2.0`:
 it supplies typed fact purposes, one safe frame per scene, and audience-scoped

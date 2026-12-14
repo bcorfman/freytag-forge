@@ -326,6 +326,18 @@ def _conditional_text_list(value: object, address: str, issue: Issue) -> None:
             _condition(record["when"], entry_address, "when", issue, all_true=True)
 
 
+def _scene_lines(value: object, address: str, issue: Issue) -> None:
+    """Validate scene-local line identifiers and their single-line text."""
+
+    if not isinstance(value, dict):
+        return
+    for identifier, text in value.items():
+        if not isinstance(identifier, str) or _SNAKE.fullmatch(identifier) is None:
+            issue("L1.id", address, "lines", "line identifiers must match ^[a-z][a-z0-9_]*$")
+        if not isinstance(text, str) or "\n" in text or "\r" in text:
+            issue("L1.type", address, "lines", "line values must be single-line strings")
+
+
 def _claim(value: object, address: str, issue: Issue, *, entry: bool = False) -> None:
     """Validate a claim-shaped record used by entry, bridge, and extra claims."""
 
@@ -943,6 +955,7 @@ def _check_scene_file(file: str, data: object, issue: Issue) -> None:
         "setting": _rule("list"),
         "prop_pool": _rule("list"),
         "entry": _rule("str", True),
+        "lines": _rule("mapping"),
         "entry_additions": _rule("list"),
         "entry_claims": _rule("list"),
         "brief": _rule("str"),
@@ -960,6 +973,7 @@ def _check_scene_file(file: str, data: object, issue: Issue) -> None:
     record = _record(data, f"scene:{file}", root_rules, issue)
     if record is None:
         return
+    _scene_lines(record.get("lines"), f"scene:{file}.lines", issue)
     for spec in PER_CHARACTER_FIELDS:
         if spec.name in record:
             _per_character_field(spec, record[spec.name], f"scene:{file}.{spec.name}", issue)

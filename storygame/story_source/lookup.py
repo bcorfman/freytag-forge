@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -371,7 +371,7 @@ def _source_value(address: _Address, package: StoryPackage | None) -> object:
     if package is None:
         return _MISSING
     for tree in _source_trees(package):
-        raw = _source_record(address, tree)
+        raw = _source_record(address, replace(tree, files=tree.raw_files))
         if raw is _MISSING:
             continue
         value = _walk(raw, address.fields, address.address)
