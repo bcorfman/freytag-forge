@@ -209,7 +209,7 @@ beats:
     purge_window_missed: true
   say:
   - text: The purge alarm forces $player and $theorist out. A maintenance ticket scrolls across the nearest wall panel and opens a way forward.
-    verbatim: false
+    verbatim: true
   delivers:
   - k_purge_window_missed
 - id: purge_nudge_2c
@@ -217,8 +217,8 @@ beats:
   sets:
     purge_alarm_active: true
   say:
-  - text: The purge alarm is active. A maintenance channel is open. $player must follow it without making a commitment here.
-    verbatim: false
+  - text: The purge alarm keeps sounding. A maintenance channel is open, and the only way on is through it.
+    verbatim: true
   when:
     purge_window_missed: true
     committed_to_transmit: false

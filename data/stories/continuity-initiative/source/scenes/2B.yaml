@@ -213,8 +213,8 @@ beats:
   sets:
     audit_window_missed: true
   say:
-  - text: The audit reaches the archive stacks.
-    verbatim: false
+  - text: The audit sweep reaches the archive stacks. Footsteps are coming down the aisle.
+    verbatim: true
   delivers:
   - k_audit_window_missed
 - id: audit_nudge_2b
@@ -222,8 +222,8 @@ beats:
   sets:
     audit_reaches_stacks: true
   say:
-  - text: The shift supervisor is close to the archive stacks. $player must keep her confrontation with $theorist to a whisper.
-    verbatim: false
+  - text: The shift supervisor is close to the archive stacks. Every word between $player and $theorist has to stay a whisper.
+    verbatim: true
   when:
     audit_window_missed: true
     theorist_name_kept: false
