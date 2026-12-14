@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+import storygame.runtime.draft_request as draft_request
+from storygame.runtime.draft_history import append_records, records_from_log
 from storygame.runtime.draft_screenplay import (
     BRIEFING_LINES,
     SCREENPLAY_FORM,
@@ -203,3 +205,142 @@ def test_standing_facts_come_from_the_world_turn_by_turn():
         "hooded woman: at the top of the dock ramp, right behind the stumbling captive.",
         "Kristin: crouched behind the water pallets.",
     ]
+
+
+def test_blocked_line_errors_name_their_kind(monkeypatch):
+    with pytest.raises(ValueError) as not_known_error:
+        _request(2, ["Whether the blanket numbers run in order."])
+    assert str(not_known_error.value) == "not known yet line contains a blocked term: 'numbers run in order'"
+
+    monkeypatch.setattr(draft_request, "blocked_terms_for_scene", lambda _package, _scene: frozenset({"water pallets"}))
+    with pytest.raises(ValueError) as standing_error:
+        _request(2, [])
+    assert str(standing_error.value) == "standing fact contains a blocked term: 'water pallets'"
+
+
+def test_shown_candidates_are_this_scenes_fired_events_and_listed_claims(monkeypatch):
+    group = {
+        "id": "t",
+        "cue": "nudge_follow",
+        "story": "continuity-initiative",
+        "scene": "1C",
+        "prelude": ["Watch the ramp."] * 2,
+        "expect_lines": [],
+        "samples": 1,
+        "commands": [{"id": "c", "text": COMMAND}],
+    }
+    failures: list[dict] = []
+    state = _prepare(group, failures)
+    assert state is not None and not failures
+    assert any(
+        event.scene_id != "1C" and event.id in state.fired_event_ids and event.realizations
+        for event in PACKAGE.pacing.events
+    )
+    assert any(
+        event.scene_id == "1C" and event.id not in state.fired_event_ids and event.realizations
+        for event in PACKAGE.pacing.events
+    )
+
+    captured: dict = {}
+    real_shown_beat_texts = draft_request.shown_beat_texts
+
+    def spy(candidates, record_texts, **kwargs):
+        captured["candidates"] = list(candidates)
+        captured["record_texts"] = list(record_texts)
+        captured["kwargs"] = kwargs
+        return real_shown_beat_texts(candidates, record_texts, **kwargs)
+
+    monkeypatch.setattr(draft_request, "shown_beat_texts", spy)
+
+    def model(request):
+        return _final_reply(request, group)
+
+    with screenplay_form([]):
+        run_draft_line(copy.deepcopy(state), COMMAND, model)
+
+    one_c_events = [event for event in PACKAGE.pacing.events if event.scene_id == "1C"]
+    expected_event_texts = [
+        realization.text
+        for event in one_c_events
+        if event.id in state.fired_event_ids
+        for realization in event.realizations
+    ]
+    assert [
+        candidate.text for candidate in captured["candidates"] if candidate.claim_id is None
+    ] == expected_event_texts
+    claim = next(item for item in PACKAGE.knowledge.knowledge if item.id == "k_sl_1c_b_r1")
+    assert ShownCandidate(claim.delivery_text, "k_sl_1c_b_r1") in captured["candidates"]
+    listed_claim_ids = set(captured["kwargs"]["listed_claim_ids"])
+    assert all(
+        candidate.claim_id in listed_claim_ids for candidate in captured["candidates"] if candidate.claim_id is not None
+    )
+
+
+def test_shown_records_are_this_scenes_committed_records(monkeypatch):
+    group = {
+        "id": "t",
+        "cue": "nudge_follow",
+        "story": "continuity-initiative",
+        "scene": "1C",
+        "prelude": ["Watch the ramp."] * 2,
+        "expect_lines": [],
+        "samples": 1,
+        "commands": [{"id": "c", "text": COMMAND}],
+    }
+    failures: list[dict] = []
+    state = _prepare(group, failures)
+    assert state is not None and not failures
+    last_record = records_from_log(state.draft_log)[-1]
+    state.draft_log = append_records(
+        state.draft_log,
+        [
+            last_record.model_copy(update={"scene": "1B", "text": "Other scene text."}),
+            last_record.model_copy(
+                update={
+                    "outcome": "noncommitted",
+                    "stop": "clarification",
+                    "turn_after": last_record.turn_before,
+                    "text": "Not committed text.",
+                }
+            ),
+        ],
+    )
+
+    captured: dict = {}
+    real_shown_beat_texts = draft_request.shown_beat_texts
+
+    def spy(candidates, record_texts, **kwargs):
+        captured["record_texts"] = list(record_texts)
+        return real_shown_beat_texts(candidates, record_texts, **kwargs)
+
+    monkeypatch.setattr(draft_request, "shown_beat_texts", spy)
+
+    def model(request):
+        return _final_reply(request, group)
+
+    with screenplay_form([]):
+        run_draft_line(copy.deepcopy(state), COMMAND, model)
+
+    van = story_text("beat:van_arrives_1c.say[0].text", package=PACKAGE)
+    assert "Other scene text." not in captured["record_texts"]
+    assert "Not committed text." not in captured["record_texts"]
+    assert any(van in text for text in captured["record_texts"])
+
+
+def test_screenplay_blocks_render_in_place_and_validate():
+    payload, _rendered = _request(2, [])
+    payload.update({"standing_facts": ["s1"], "already_shown": ["a1"], "not_known_yet": ["n1"]})
+    _system, user = render_draft(payload)
+    assert user.count("STANDING FACTS:") == 1
+    assert user.count("ALREADY SHOWN:") == 1
+    assert user.count("NOT KNOWN YET:") == 1
+    assert user.index("STANDING FACTS:") < user.index("- Known:")
+    assert user.index("ALREADY SHOWN:") > user.rindex("- Known:")
+    assert user.split("ALREADY SHOWN:\n", 1)[1].startswith("- a1\nNOT KNOWN YET:\n- n1")
+
+    for key in ("standing_facts", "already_shown", "not_known_yet"):
+        invalid = copy.deepcopy(payload)
+        invalid[key] = ["x", 3]
+        with pytest.raises(ValueError) as error:
+            render_draft(invalid)
+        assert str(error.value) == f"{key} must be a list of strings"
