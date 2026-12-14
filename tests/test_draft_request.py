@@ -2,13 +2,17 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Literal
 
+from storygame.runtime.draft_history import record_to_log, records_from_log
 from storygame.runtime.draft_names import bind_name
+from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_request import (
     ALWAYS_LINES,
     CONDITIONAL_LINES,
     TRIGGERS,
     build_draft_payload,
+    instruction_lines,
 )
 from storygame.runtime.draft_wire import render_draft
 from storygame.runtime.engine_text import protagonist_name
@@ -41,11 +45,11 @@ def _payload(root: Path, scene_id: str = "1A", command: str = "Inspect the room.
 def test_request_has_the_approved_sections():
     state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
 
-    assert list(payload)[:6] == ["instructions", "reply_format", "command", "scene", "outline", "PLACES"]
+    assert list(payload)[:5] == ["instructions", "reply_format", "command", "scene", "PLACES"]
     assert payload["instructions"]
     assert payload["command"] == "Inspect the room."
     assert payload["scene"].keys() == {"protagonist", "place", "things", "people", "custody"}
-    assert payload["outline"].keys() == {"goal"}
+    assert "outline" not in payload
     assert payload["reply_format"]["fields"] == [
         "prose",
         "attempt",
@@ -82,6 +86,28 @@ def test_request_sends_only_lines_the_scene_needs():
         )
         for line in payload["instructions"]
     )
+
+
+def test_outline_instruction_keeps_following_lines_in_position():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, payload = _payload(root, "2A")
+    assert payload["instructions"][:4] == [*ALWAYS_LINES[:2], ALWAYS_LINES[2], ALWAYS_LINES[3]]
+    assert payload["instructions"][3] == ALWAYS_LINES[3]
+    assert state.current_scene_id == "2A"
+
+
+def test_outline_instruction_is_selected_without_shifting_later_lines():
+    protagonist = "Kristin"
+    without_outline = instruction_lines(protagonist, {"outline": False})
+    without_outline_default = instruction_lines(protagonist, {})
+    with_outline = instruction_lines(protagonist, {"outline": True})
+
+    assert without_outline[:3] == [ALWAYS_LINES[0], ALWAYS_LINES[1], ALWAYS_LINES[3]]
+    assert without_outline_default == without_outline
+    assert with_outline[:4] == [ALWAYS_LINES[0], ALWAYS_LINES[1], ALWAYS_LINES[2], ALWAYS_LINES[3]]
+    assert ALWAYS_LINES[2] not in without_outline
+    assert with_outline.count(ALWAYS_LINES[2]) == 1
+    assert with_outline.count(ALWAYS_LINES[3]) == 1
 
 
 def test_discovery_instruction_and_reply_format_follow_offered_opportunity():
@@ -312,7 +338,167 @@ def test_request_omits_pressure_when_only_punctuation_and_spacing_differ():
 
     rebuilt = build_draft_payload(state, command="Inspect the room.", projection=projection)
 
-    assert rebuilt["outline"] == payload["outline"]
+    assert rebuilt.get("outline") == payload.get("outline")
+
+
+def test_outline_left_out_when_pressure_matches_objective():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    _state, payload = _payload(root, "1A")
+    system, user = render_draft(payload) if "outline" in payload else ("", "")
+
+    assert "outline" not in payload
+    assert "Outline goal" not in user
+    assert "Pressure" not in user
+    assert "Use the scene outline" not in system
+    assert payload["instructions"][:3] == [*ALWAYS_LINES[:2], ALWAYS_LINES[3]]
+
+
+def test_scene_with_its_own_pressure_keeps_the_pressure_line():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    _state, payload = _payload(root, "2A")
+    system, user = render_draft(payload)
+
+    assert set(payload["outline"]) == {"pressure"}
+    assert "- Pressure:" in user
+    assert "Use the scene outline" in system
+
+
+def test_empty_pressure_does_not_create_an_outline_entry():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, _payload_value = _payload(root, "1A")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "").model_copy(update={"pressure": ""})
+
+    payload = build_draft_payload(state, command="Inspect the room.", projection=projection)
+
+    assert "outline" not in payload
+
+
+def test_off_route_keeps_none_now_goal():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, _payload_value = _payload(root, "1A")
+    state.facts.assert_fact(Fact(predicate="off_route", subject="story", value="true"))
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
+
+    payload = build_draft_payload(state, command="Inspect the room.", projection=projection)
+
+    assert payload["outline"] == {"goal": "None now. The planned story can no longer finish."}
+
+
+def _record(
+    *,
+    scene: str,
+    line_index: int,
+    piece_index: int,
+    text: str,
+    turn_before: int = 0,
+    outcome: Literal["committed", "rejected"] = "committed",
+) -> PieceRecord:
+    return PieceRecord(
+        line_index=line_index,
+        piece_index=piece_index,
+        command="Inspect the room.",
+        scene=scene,
+        freytag_phase="exposition",
+        objective_id="objective",
+        turn_before=turn_before,
+        turn_after=turn_before + 1 if outcome == "committed" else turn_before,
+        outcome=outcome,
+        stop="piece_failure" if outcome == "rejected" else None,
+        rejected=outcome == "rejected",
+        text=text,
+    )
+
+
+def test_just_shown_is_the_entry_text_only_on_the_first_turn_of_the_scene():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, _payload_value = _payload(root, "1A")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
+    first = build_draft_payload(state, command="Inspect the room.", projection=projection)
+    state.turn_index = state.scene_entered_at_turn + 1
+    state.draft_log = (record_to_log(_record(scene="1A", line_index=1, piece_index=1, text="A prior reply.")),)
+
+    second = build_draft_payload(
+        state,
+        command="Inspect the room.",
+        projection=projection,
+        earlier=records_from_log(state.draft_log),
+        line_index=2,
+    )
+
+    assert first["just_shown"]
+    assert "just_shown" not in second
+
+
+def test_just_shown_never_carries_an_earlier_turn_prose():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, _payload_value = _payload(root, "1A")
+    state.turn_index = state.scene_entered_at_turn + 1
+    state.draft_log = (record_to_log(_record(scene="1A", line_index=1, piece_index=1, text="An earlier turn.")),)
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
+
+    payload = build_draft_payload(
+        state,
+        command="Inspect the room.",
+        projection=projection,
+        earlier=records_from_log(state.draft_log),
+        line_index=2,
+    )
+
+    assert "just_shown" not in payload
+
+
+def test_just_shown_ignores_prose_from_an_earlier_scene():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, _payload_value = _payload(root, "2A")
+    state.turn_index = state.scene_entered_at_turn + 1
+    state.draft_log = (record_to_log(_record(scene="1A", line_index=2, piece_index=1, text="The old scene reply.")),)
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
+
+    payload = build_draft_payload(
+        state,
+        command="Inspect the room.",
+        projection=projection,
+        earlier=records_from_log(state.draft_log),
+        line_index=2,
+    )
+
+    assert payload["just_shown"]
+    assert "The old scene reply." not in payload["just_shown"]
+
+
+def test_just_shown_ignores_a_noncommitted_piece():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, _payload_value = _payload(root, "1A")
+    state.draft_log = (
+        record_to_log(
+            _record(scene="1A", line_index=2, piece_index=1, text="An uncommitted reply.", outcome="rejected")
+        ),
+    )
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
+
+    payload = build_draft_payload(
+        state,
+        command="Inspect the room.",
+        projection=projection,
+        earlier=records_from_log(state.draft_log),
+        line_index=2,
+    )
+
+    assert payload["just_shown"] != "An uncommitted reply."
+
+
+def test_compound_second_piece_still_gets_the_first_piece():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, _payload_value = _payload(root, "1A")
+    state.turn_index = state.scene_entered_at_turn + 1
+    earlier = (_record(scene="1A", line_index=2, piece_index=1, text="The first piece."),)
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
+
+    payload = build_draft_payload(
+        state, command="Inspect the room.", projection=projection, earlier=earlier, line_index=2
+    )
+
+    assert payload["just_shown"] == "The first piece."
 
 
 def test_request_includes_placed_authored_phone_placement():

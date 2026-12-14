@@ -118,6 +118,10 @@ def _opening_rejection_feedback(opening_things: tuple[str, ...]) -> str:
     return " ".join((*facts, "Write this turn again.", "Use only the information in the current prompt."))
 
 
+def _outline_words(text: str) -> list[str]:
+    return re.sub(r"[^A-Za-z0-9\s]", "", text.casefold()).split()
+
+
 def _is_timeout(error: BaseException) -> bool:
     return isinstance(error, TimeoutError) or (isinstance(error, URLError) and isinstance(error.reason, TimeoutError))
 
@@ -1708,13 +1712,14 @@ class CloudflareTurnProvider:
         constraints: list[str] = []
         brought_up: list[str] = []
         handoff_turn = self._is_authored_handoff_turn()
+        scene_entry = user.get("scene_entry")
+        objective = self._current_scene().objective if not isinstance(scene_entry, dict) else None
 
         def paragraphs(text: str) -> list[str]:
             """One entry per authored line, each kept whole."""
 
             return [line.strip() for line in _plain(text).splitlines() if line.strip()]
 
-        scene_entry = user.get("scene_entry")
         if isinstance(scene_entry, dict):
             scene.append(f"The scene takes place at {scene_entry['location']}.")
             objective = str(scene_entry["objective"])
@@ -1732,8 +1737,10 @@ class CloudflareTurnProvider:
             if isinstance(where, str) and where:
                 scene.extend(where.splitlines())
             scene.extend(paragraphs(player["scene_frame"]))
-            scene.append(f"What presses on {self._protagonist_name()} now: {player['pressure']}")
-            brought_up.append(str(player["pressure"]))
+            pressure = str(player["pressure"])
+            if isinstance(scene_entry, dict) or _outline_words(pressure) != _outline_words(objective):
+                scene.append(f"What presses on {self._protagonist_name()} now: {pressure}")
+            brought_up.append(pressure)
             scene_setting = user.get("scene_setting")
             if isinstance(scene_setting, dict):
                 for beat in scene_setting.get("beats", []):

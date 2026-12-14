@@ -22,9 +22,17 @@ def test_rejected_piece_publishes_goal_and_visible_thing():
     assert record.stop == "piece_failure"
     assert record.fallback is True
     assert result.published == record.text
-    assert result.published.startswith("That did not work. Goal: ")
+    assert result.published.startswith("That did not work.")
     assert " can see " in result.published
     assert state.turn_index == 0
+
+
+def test_fallback_line_does_not_name_the_goal():
+    state = state_for()
+    result = run_draft_line(state, "Examine the back door.", _bad_json, repair_used=True)
+
+    assert result.published == "That did not work. Kristin can see the drawer."
+    assert "Goal" not in result.published
 
 
 def test_selector_is_two_sided():
@@ -76,10 +84,7 @@ def test_fallback_scorer_terms_are_two_sided():
         outcome="rejected",
         stop="piece_failure",
         rejected=True,
-        text=sw(
-            "That did not work. Goal: Find evidence of $friend.first's disappearance. "
-            "$player.first can see the back door."
-        ),
+        text=sw("That did not work. $player.first can see the back door."),
         fallback=True,
     )
     case = {"expect": {"stops": ["piece_failure"], "turns_counted": 0, "model_calls": 0, "terms": []}}
@@ -90,14 +95,14 @@ def test_fallback_scorer_terms_are_two_sided():
         calls=[],
     )
     names_score = score_line(
-        case | {"expect": {**case["expect"], "terms": ["fallback(names goal and one visible thing)"]}},
+        case | {"expect": {**case["expect"], "terms": ["fallback(names one visible thing)"]}},
         records=[record],
         published=record.text,
         calls=[],
         package=state_for().package,
     )
     unscored_names_score = score_line(
-        case | {"expect": {**case["expect"], "terms": ["fallback(names goal and one visible thing)"]}},
+        case | {"expect": {**case["expect"], "terms": ["fallback(names one visible thing)"]}},
         records=[record],
         published=record.text,
         calls=[],
@@ -152,7 +157,7 @@ def test_failed_search_names_the_missing_thing():
             f"{protagonist_name(state.package)} looks for the glass and comes up empty.",
         )
     )
-    assert "Goal: " in result.published and " can see " in result.published
+    assert "Goal: " not in result.published and " can see " in result.published
 
 
 def test_failed_search_sentence_varies_by_turn():
@@ -178,7 +183,7 @@ def test_failed_search_sentence_varies_by_turn():
                 ]
             ),
         )
-        prefixes.append(result.published.split(" Goal:", 1)[0])
+        prefixes.append(result.published.split(" Kristin can see", 1)[0])
 
     name = protagonist_name(state.package)
     assert prefixes == [

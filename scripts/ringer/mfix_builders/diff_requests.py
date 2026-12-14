@@ -1,8 +1,9 @@
-"""Check that rebuilt frozen requests differ from the committed (HEAD) ones only by the dropped outline lines.
+"""Check that rebuilt frozen requests differ only by the intentional worry-source removals.
 
 Usage: diff_requests.py <repo-relative payloads.jsonl>...   (compares HEAD:<file> with the working file)
-Allowed differences per row: the `outline` payload entry (goal and/or pressure), the user lines starting with
-"- Outline goal:" or "- Pressure:", and the system line "Use the scene outline to guide the response."
+Allowed differences per row: the `outline` payload entry (goal and/or pressure), the `just_shown` payload entry,
+the user lines starting with "- Outline goal:", "- Pressure:", or "- Just shown:", and the system line
+"Use the scene outline to guide the response."
 Anything else is an error. Prints the number of rows that changed.
 """
 
@@ -11,15 +12,36 @@ import subprocess
 import sys
 
 DROPPED_SYSTEM = "Use the scene outline to guide the response."
-DROPPED_USER = ("- Outline goal:", "- Pressure:")
+DROPPED_USER = ("- Outline goal:", "- Pressure:", "- Just shown:")
 
 
 def strip(row):
     row = json.loads(json.dumps(row))
     payload = row.get("payload", {})
     payload.pop("outline", None)
+    payload.pop("just_shown", None)
     row["system"] = "\n".join(line for line in row["system"].splitlines() if line != DROPPED_SYSTEM)
-    row["user"] = "\n".join(line for line in row["user"].splitlines() if not line.startswith(DROPPED_USER))
+    user_lines = []
+    skipping_just_shown = False
+    user_source = row["user"].splitlines()
+    section_headers = {"THINGS:", "PLACES:", "OPPORTUNITIES:", "OPEN THREADS:", "EARLIER IN THIS LINE:"}
+    for index, line in enumerate(user_source):
+        if line.startswith("- Just shown:"):
+            skipping_just_shown = True
+            continue
+        if skipping_just_shown and not line.startswith("- "):
+            if line in section_headers:
+                skipping_just_shown = False
+                user_lines.append(line)
+                continue
+            if line == "" and index + 1 < len(user_source) and user_source[index + 1] in section_headers:
+                skipping_just_shown = False
+                user_lines.append(line)
+            continue
+        skipping_just_shown = False
+        if not line.startswith(DROPPED_USER):
+            user_lines.append(line)
+    row["user"] = "\n".join(user_lines)
     return row
 
 
