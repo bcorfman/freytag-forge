@@ -70,11 +70,12 @@ def test_scene_line_resolves_inside_text_with_exact_spacing(tmp_path: Path) -> N
 
 def test_scene_line_resolves_in_the_match_file(tmp_path: Path) -> None:
     root = copy_source(tmp_path)
-    add_line(root, "term_x", "blankets in order")
+    add_line(root, "term_x", "C-118-07")
     path = root / "scenes" / "1C.match.yaml"
     match = load_document(path)
     terms = match["claims"]["k_sl_1c_b_r1"]["leak_terms"]
-    terms[terms.index("blankets in order")] = "$lines.term_x"
+    terms[0] = "C-118-07"
+    terms[0] = "$lines.term_x"
     path.write_text(dumps_document(match), encoding="utf-8")
     untouched = compile_source_tree(copy_source(tmp_path, "untouched"))
     assert compile_source_tree(root).model_dump_json() == untouched.model_dump_json()
