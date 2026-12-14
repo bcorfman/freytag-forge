@@ -165,6 +165,21 @@ def _test_mentions(identifier: str) -> list[str]:
 
 def _show(args: argparse.Namespace, root: Path) -> int:
     from storygame.story_source.lookup import story_text, story_value
+    from storygame.story_source.reader import read_source_tree
+
+    line_match = re.fullmatch(r"scene:(?P<scene>[1-9][A-Z])\.lines\.(?P<line>[a-z][a-z0-9_]*)", args.address)
+    if line_match:
+        try:
+            tree, diagnostics = read_source_tree(root)
+            if diagnostics:
+                raise ValueError(diagnostics[0])
+            scene = tree.files[f"scenes/{line_match['scene']}.yaml"]
+            value = scene["lines"][line_match["line"]]
+            print(value)
+            return 0
+        except (KeyError, TypeError, ValueError):
+            print(f"unknown address: {args.address}", file=sys.stderr)
+            return 2
 
     try:
         package = _compile(root)

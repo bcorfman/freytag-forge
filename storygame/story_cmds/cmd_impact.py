@@ -11,6 +11,7 @@ from typing import Any
 
 import yaml
 
+from storygame.story_cmds.cmd_drop import _SCENE_LINE, line_use_addresses
 from storygame.story_package.impact_report import render_impact_report
 from storygame.story_source.compiler import compile_source_tree
 from storygame.story_source.lookup import story_value
@@ -56,6 +57,16 @@ def run(args: Any, root: Path) -> int:
     """Validate an address and print its existing read-only impact report."""
 
     try:
+        line_match = _SCENE_LINE.fullmatch(args.address)
+        if line_match:
+            report = "".join(
+                f"{address}\n" for address in line_use_addresses(root, line_match["scene"], line_match["line"])
+            )
+            if args.json:
+                print(json.dumps({"address": args.address, "uses": report.splitlines()}, ensure_ascii=False))
+            else:
+                print(report, end="")
+            return 0
         package = compile_source_tree(root)
         story_value(args.address, package=package)
         subject = _subject(args.address)

@@ -35,16 +35,23 @@ assert now.replace("captive_numbers", "blanket_stencils") == head, "the package 
 print("package identical after substituting the id back")
 EOF
 $PY - $W/head/data/stories/continuity-initiative/entry data/stories/continuity-initiative/entry <<'EOF'
+import json
 import sys
 from pathlib import Path
 head, now = Path(sys.argv[1]), Path(sys.argv[2])
+def norm(value):
+    if isinstance(value, dict):
+        return {key: norm(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return sorted((norm(item) for item in value), key=lambda item: json.dumps(item, sort_keys=True))
+    return value
 for path in sorted(head.glob("*.json")):
     if path.name == "fingerprint.json":
         continue
     old = path.read_text(encoding="utf-8")
     new = (now / path.name).read_text(encoding="utf-8")
     if path.name == "1C.json":
-        assert new.replace("captive_numbers", "blanket_stencils") == old, "entry/1C.json changed by more than the id"
+        assert norm(json.loads(new.replace("captive_numbers", "blanket_stencils"))) == norm(json.loads(old)), "entry/1C.json changed by more than the id (fact order may differ; content may not)"
     else:
         assert new == old, f"entry/{path.name} changed"
 print("entry snapshots: only the id changed")
