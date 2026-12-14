@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -61,6 +62,7 @@ def addition(
     under=False,
     fixed=False,
     person=None,
+    made_from=(),
 ):
     item = {
         "ref": ref,
@@ -76,6 +78,8 @@ def addition(
         item["points_to"] = points_to
     if person is not None:
         item["person"] = person
+    if made_from:
+        item["made_from"] = list(made_from)
     return item
 
 
@@ -101,6 +105,26 @@ def test_denied_addition_is_returned():
     item = _denial_addition()
     assert denied_addition_refs(
         "Kristin attempts to make coffee, but there's no coffee maker in sight.", (item,), (), ()
+    ) == {"new1"}
+
+
+def test_a_denied_addition_the_player_named_is_not_returned():
+    item = _denial_addition(name="coat")
+    prose = "there is no coat to hang"
+    assert denied_addition_refs(prose, (item,), (), (), command="Hang a coat on the back door.") == frozenset()
+    assert denied_addition_refs(prose, (item,), (), ()) == {"new1"}
+
+
+def test_a_denied_addition_with_made_from_is_not_returned():
+    item = _denial_addition(name="coat")
+    item = replace(item, made_from=("fabric",))
+    assert denied_addition_refs("there is no coat to hang", (item,), (), ()) == frozenset()
+
+
+def test_a_denied_addition_the_player_did_not_name_is_still_returned():
+    item = _denial_addition()
+    assert denied_addition_refs(
+        "there is no coffee maker here", (item,), (), (), command="Make a cup of coffee in the kitchen."
     ) == {"new1"}
 
 

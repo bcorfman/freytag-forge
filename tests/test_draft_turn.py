@@ -108,6 +108,52 @@ def test_denied_addition_is_not_written_to_the_world():
     )
 
 
+def test_a_player_named_thing_the_prose_denies_takes_the_repair_path():
+    state = state_for()
+    fake = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    "there is no coat to hang",
+                    attempt={"about": ["coat", "back door"], "relocates": []},
+                    additions=[
+                        {
+                            "ref": "new1",
+                            "name": "coat",
+                            "kind": "thing",
+                            "parent": "back door",
+                            "description": "A coat.",
+                            "role": "scenery",
+                            "under": False,
+                            "fixed": False,
+                        }
+                    ],
+                ),
+            },
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    "Kristin looks for the coat but cannot find one in the kitchen.",
+                    attempt={"about": ["coat", "back door"], "relocates": []},
+                ),
+            },
+        ]
+    )
+
+    result = run_draft_line(state, "Hang a coat on the back door.", fake)
+
+    record = result.records[0]
+    assert any(
+        refusal.code == "player_named_creation" and refusal.fields == ["additions.0.name"]
+        for refusal in record.refusals
+    )
+    assert len(fake.log) == 2
+    assert record.denied_additions == []
+
+
 def test_addition_the_prose_does_not_deny_is_still_written():
     state = state_for()
     prose = "Kristin notices a coffee maker in the kitchen."
