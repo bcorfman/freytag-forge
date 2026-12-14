@@ -33,19 +33,19 @@ claims:
       - van
       - ramp
       - dock ramp
-      - blankets
+      - $number_carrier.many
       - guards
     must_convey: []
     leak_terms:
     - $friend_designation
     - numbers in order
     - numbers run in order
-    - blankets in order
+    - $number_carrier.many in order
     - in numerical order
     - in numeric order
     - numbers in sequence
     - numbers run in sequence
-    - blankets in sequence
+    - $number_carrier.many in sequence
     - consecutive numbers
   k_sl_1c_b_r2:
     aliases:
@@ -71,12 +71,12 @@ claims:
     - $friend_designation
     - numbers in order
     - numbers run in order
-    - blankets in order
+    - $number_carrier.many in order
     - in numerical order
     - in numeric order
     - numbers in sequence
     - numbers run in sequence
-    - blankets in sequence
+    - $number_carrier.many in sequence
     - consecutive numbers
   k_sl_1c_d_r1:
     aliases:
@@ -181,12 +181,12 @@ claims:
     - $friend_designation
     - numbers in order
     - numbers run in order
-    - blankets in order
+    - $number_carrier.many in order
     - in numerical order
     - in numeric order
     - numbers in sequence
     - numbers run in sequence
-    - blankets in sequence
+    - $number_carrier.many in sequence
     - consecutive numbers
   k_sl_1c_c_secure_route:
     aliases:
@@ -229,9 +229,9 @@ claims:
       - reread
     - - sequence
       - $coded_clue.noun
-      - blanket numbers
+      - $number_carrier.one numbers
       - numbers
-      - stencils
+      - $number_carrier.short_name
   k_sl_1c_i_r1:
     aliases:
     - $player calls or shouts out loud to the hooded woman.
