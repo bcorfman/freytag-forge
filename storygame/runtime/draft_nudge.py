@@ -115,17 +115,20 @@ def nudge_delivery_for_turn(
 
 
 def nudge_deliveries(state, final_facts, narration: str) -> Mapping[str, object] | None:
-    """Choose the draft-only nudge path when every eligible delivery is authored for it."""
+    """Choose the draft-only nudge path for eligible deliveries the reply does not convey."""
 
     candidate_fact_ids, early_window = _nudge_candidate_fact_ids(state)
     deliveries = eligible_staged_deliveries(state, final_facts, candidate_fact_ids)
     if early_window:
         deliveries = {fact_id: delivery for fact_id, delivery in deliveries.items() if delivery.nudge_text is not None}
-    if not deliveries or (not early_window and any(delivery.nudge_text is None for delivery in deliveries.values())):
+    if not deliveries:
         return None
     if not any(unconveyed_terms(delivery.must_convey, narration) for delivery in deliveries.values()):
         return None
-    delivery = nudge_delivery_for_turn(state, final_facts, narration, deliveries=deliveries)
+    nudgeable_deliveries = {
+        fact_id: delivery for fact_id, delivery in deliveries.items() if delivery.nudge_text is not None
+    }
+    delivery = nudge_delivery_for_turn(state, final_facts, narration, deliveries=nudgeable_deliveries)
     return {} if delivery is None else {delivery.fact_id: delivery}
 
 

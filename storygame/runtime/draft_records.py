@@ -71,6 +71,45 @@ def committed_reply_fields(context, state: RuntimeState) -> dict:
     }
 
 
+def _timer_transition(before, state: RuntimeState, last_turn) -> bool:
+    visit_length = state.turn_index - before.scene_entered_at_turn
+    if visit_length <= 0:
+        return False
+    visit_records = state.turn_records[-visit_length:]
+    if not visit_records or last_turn.transition_id is None:
+        return False
+
+    transition = next(item for item in state.package.pacing.transitions if item.id == last_turn.transition_id)
+
+    transition_fact_ids = {trigger.fact_id for trigger in transition.triggers}
+    fired_beats = {
+        event.id: event
+        for event in state.package.pacing.events
+        if event.scene_id == before.current_scene_id
+        and event.id in state.fired_event_ids
+        and event.at_turn <= visit_length
+    }
+    beat_fact_ids = {effect.fact_id for event in fired_beats.values() for effect in event.effects}
+
+    true_facts = {fact.predicate for fact in state.facts.asserted if str(fact.value).lower() == "true"}
+    route_events = tuple(
+        event
+        for event in (*state.package.storylet_routes.bridge_events, *state.package.storylet_routes.resolution_events)
+        if event.scene_id == before.current_scene_id and event.id in state.fired_event_ids
+    )
+    for event in route_events:
+        operation_fact_ids = {operation.fact_id for operation in event.operations}
+        if not operation_fact_ids & transition_fact_ids:
+            continue
+        activation_facts = set(event.activation.all_facts_true) | set(event.activation.any_of)
+        pacing_activation_facts = activation_facts & beat_fact_ids
+        if not pacing_activation_facts:
+            continue
+        if not event.activation.is_satisfied(true_facts - pacing_activation_facts):
+            return True
+    return False
+
+
 def committed_state_fields(before, state: RuntimeState, finished) -> dict:
     before_facts = set(before.facts.asserted)
     after_facts = facts(state)
@@ -92,12 +131,13 @@ def committed_state_fields(before, state: RuntimeState, finished) -> dict:
         dict(
             tentpole_fired=tentpole_for(state.package, [item.model_dump(mode="json") for item in added]),
             pressure_source=("authored_beat" if state.last_turn_delivery.complication_text is not None else None),
+            # A scene move is timer-driven when a deadline backstop fired or a visit pacing beat completed its bridge.
             transition_cause=(
-                "timer"
-                if last_turn.deadline_event_ids
-                else "forced"
-                if state.current_scene_id != before.current_scene_id
-                else "none"
+                "none"
+                if state.current_scene_id == before.current_scene_id
+                else "timer"
+                if last_turn.deadline_event_ids or _timer_transition(before, state, last_turn)
+                else "earned"
             ),
             ending_latched=state.story_complete,
         )
