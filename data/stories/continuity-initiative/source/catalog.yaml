@@ -510,12 +510,12 @@ items:
     - pallets
     - pallet
     fixed: true
-  blanket_stencils:
-    name: stenciled numbers
+  captive_numbers:
+    name: $number_carrier.shown_name
     fixed: true
     scoped_aliases:
-    - stencils
-    - blanket numbers
+    - $number_carrier.short_name
+    - $number_carrier.one numbers
     - numbers
   overhead_speaker:
     name: overhead speaker
@@ -768,3 +768,12 @@ names:
     name: C-118
   friend_designation:
     name: C-118-07
+terms:
+  number_carrier:
+    one: blanket
+    many: blankets
+    marking: stenciled a hand high across the upper back
+    cover: under the fold of the raised hood
+    reveal: her hood slides off, and her blanket spreads flat across her shoulders
+    shown_name: stenciled numbers
+    short_name: stencils

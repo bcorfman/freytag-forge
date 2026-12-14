@@ -56,7 +56,7 @@ def test_the_door_stance_lives_in_the_scene_details() -> None:
     expected_details = [
         "transfer van at the dock ramp",
         "sedated captives in grey blankets",
-        "stenciled numbers hidden under raised hoods",
+        "numbers stenciled a hand high across the upper back, under the fold of the raised hood",
         "a stumbling captive whose blanket reads C-118-06 and a hooded woman right behind her",
         "water pallets as cover",
         "service entrance",

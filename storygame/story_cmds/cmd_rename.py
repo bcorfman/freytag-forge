@@ -250,6 +250,12 @@ def run(args: Any, root: Path) -> int:
     if args.command == "rename-many":
         return _run_many(args, root)
     kind, separator, old = args.address.partition(":")
+    if kind == "catalog" and old.startswith("terms."):
+        print("catalog terms cannot be renamed yet; set a new term and drop the old one")
+        return 2
+    if kind == "scene" and ".lines." in old:
+        print("scene lines cannot be renamed yet; set a new line and drop the old one", file=sys.stderr)
+        return 2
     if not separator or not kind or not old or not _valid_id(kind, args.new_id):
         print(f"invalid rename address or id: {args.address} {args.new_id}", file=sys.stderr)
         return 2

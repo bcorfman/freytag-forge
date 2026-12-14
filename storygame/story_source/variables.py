@@ -41,7 +41,7 @@ def _case(value: str, form: str) -> str:
 
 def _resolve_string(
     value: str,
-    values: Mapping[str, Mapping[str, str]],
+    values: Mapping[str, Mapping[str, Any]],
     stack: tuple[str, ...] = (),
     *,
     first_alias: bool = False,
@@ -52,10 +52,11 @@ def _resolve_string(
         parts = [part for part in match.group("parts").split(".") if part]
         case = parts.pop() if parts and parts[-1] in _CASES else ""
         self_form = bool(parts) and parts[0] in {"noun", "plural"}
+        reference = f"{identifier}.{parts[0]}" if identifier == "lines" and parts else identifier
         if (
             identifier not in values
             or len(parts) > 2
-            or (identifier in stack and not (identifier == stack[-1] and self_form and len(stack) == 1))
+            or (reference in stack and not (reference == stack[-1] and self_form and len(stack) == 1))
         ):
             raise VariableError(variable)
         if first_alias and (not parts or parts[0] not in {"full", "first", "last"} or len(parts) > 1):
@@ -74,7 +75,7 @@ def _resolve_string(
         if not result:
             raise VariableError(variable)
         if "$" in result:
-            result = _resolve_string(result, values, stack + (identifier,))
+            result = _resolve_string(result, values, stack + (reference,))
         return _case(result, case)
 
     return _VARIABLE.sub(replace, value)
@@ -125,6 +126,13 @@ def _catalog_values(catalog: Mapping[str, Any]) -> dict[str, dict[str, str]]:
             values[str(identifier)] = {"default": "", "noun": noun, "plural": plural}
             if isinstance(record.get("name"), str):
                 values[str(identifier)]["default"] = record["name"]
+    terms = catalog.get("terms", {})
+    if isinstance(terms, Mapping):
+        for identifier, record in terms.items():
+            if isinstance(record, Mapping):
+                values[str(identifier)] = {
+                    str(part): part_value for part, part_value in record.items() if isinstance(part_value, str)
+                }
     for identifier, record in values.items():
         for form in tuple(record):
             if record[form] and "$" in record[form]:
@@ -138,24 +146,38 @@ def resolve_source_files(files: dict[str, object]) -> dict[str, object]:
     catalog = files.get("catalog.yaml")
     values = _catalog_values(catalog if isinstance(catalog, Mapping) else {})
 
-    def walk(value: object, path: tuple[object, ...] = ()) -> object:
+    def walk(
+        value: object, path: tuple[object, ...] = (), local_values: Mapping[str, Mapping[str, Any]] = values
+    ) -> object:
         if isinstance(value, dict):
             return {
-                key: child if key == "from" and isinstance(child, list) else walk(child, path + (key,))
+                key: child if key == "from" and isinstance(child, list) else walk(child, path + (key,), local_values)
                 for key, child in value.items()
             }
         if isinstance(value, list):
-            return [walk(child, path + (index,)) for index, child in enumerate(value)]
+            return [walk(child, path + (index,), local_values) for index, child in enumerate(value)]
         if isinstance(value, str):
             if len(path) >= 3 and path[0] == "characters" and path[2] in {"name", "nickname"}:
                 return value
-            return _resolve_string(value, values)
+            return _resolve_string(value, local_values)
         return value
 
     resolved: dict[str, object] = {}
     for file, value in files.items():
         try:
-            resolved[file] = walk(value)
+            scene_match = re.fullmatch(r"scenes/([^/.]+)(\.match)?\.yaml", file)
+            local_values = values
+            if scene_match:
+                scene = files.get(f"scenes/{scene_match[1]}.yaml")
+                lines = scene.get("lines") if isinstance(scene, Mapping) else None
+                if isinstance(lines, Mapping):
+                    line_values = {
+                        str(identifier): line
+                        for identifier, line in lines.items()
+                        if isinstance(identifier, str) and isinstance(line, str)
+                    }
+                    local_values = {**values, "lines": line_values}
+            resolved[file] = walk(value, local_values=local_values)
         except VariableError as error:
             error.file = file
             raise

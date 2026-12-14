@@ -235,7 +235,36 @@ def _locate(root: Path, address: str, *, allow_record: bool = False) -> _Locatio
         if "protected_entities" in document:
             return _Location(path, document, document, "protected_entities")
         return _Location(path, document, document, "protected_entities", missing=True)
+    if address.startswith("catalog:terms."):
+        path = root / "catalog.yaml"
+        document = load_document(path)
+        if not isinstance(document, dict):
+            raise _AddressError(address)
+        parts = address.removeprefix("catalog:terms.").split(".")
+        if len(parts) not in {1, 2} or not all(parts):
+            raise _AddressError(address)
+        terms = document.setdefault("terms", {})
+        if not isinstance(terms, dict):
+            raise _AddressError(address)
+        term = terms.get(parts[0])
+        if len(parts) == 1:
+            return _Location(path, document, terms, parts[0], missing=parts[0] not in terms)
+        if not isinstance(term, dict):
+            if parts[0] in terms:
+                raise _AddressError(address)
+            term = {}
+            terms[parts[0]] = term
+        return _Location(path, document, term, parts[1], missing=parts[1] not in term)
     kind, identifier, fields = _parse_address(address)
+    if kind == "scene" and len(fields) == 2 and fields[0][0] == "lines" and fields[1][1] is None:
+        path = root / "scenes" / f"{identifier}.yaml"
+        if not path.is_file():
+            raise _AddressError(address)
+        document = load_document(path)
+        lines = document.setdefault("lines", {})
+        if not isinstance(lines, dict):
+            raise _AddressError(address)
+        return _Location(path, document, lines, fields[1][0], missing=fields[1][0] not in lines)
     if kind == "fact" and identifier in {f"scene_{path.stem.lower()}_entry_known" for path in _scene_files(root)}:
         raise _Refused("generated entry facts cannot be edited")
     if kind == "delivery" and not fields and allow_record:
@@ -325,6 +354,25 @@ def _diagnostics(root: Path) -> list[Any]:
     return []
 
 
+def _keep_scene_items_current(root: Path, address: str, document: Any) -> None:
+    """Add a newly placed catalog item to the owning scene's item list."""
+
+    kind, _, fields = _parse_address(address)
+    if kind != "scene" or len(fields) != 2 or fields[0] != ("placements", None):
+        return
+    item_id, selector = fields[1]
+    if selector is not None:
+        return
+    if not isinstance(document, dict) or not isinstance(document.get("items"), list):
+        return
+    catalog = load_document(root / "catalog.yaml")
+    catalog_items = catalog.get("items") if isinstance(catalog, dict) else None
+    if not isinstance(catalog_items, dict) or item_id not in catalog_items:
+        return
+    if item_id not in document["items"]:
+        document["items"].append(item_id)
+
+
 def _print_diagnostics(diagnostics: list[Any]) -> None:
     for diagnostic in diagnostics:
         print(str(diagnostic), file=sys.stderr)
@@ -378,6 +426,7 @@ def run(args: Any, root: Path) -> int:
                     return 1
         else:
             location.value = fast_yaml.load(args.yaml_value)
+        _keep_scene_items_current(root, args.address, location.document)
         new_text = dumps_document(location.document)
         location.path.write_text(new_text, encoding="utf-8")
         diagnostics = _diagnostics(root)

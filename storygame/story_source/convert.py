@@ -35,6 +35,7 @@ _SCENE_KEYS = (
     "setting",
     "prop_pool",
     "entry",
+    "lines",
     "entry_additions",
     "entry_claims",
     "brief",
