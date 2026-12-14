@@ -122,7 +122,7 @@ def nudge_deliveries(state, final_facts, narration: str) -> Mapping[str, object]
     if early_window:
         deliveries = {fact_id: delivery for fact_id, delivery in deliveries.items() if delivery.nudge_text is not None}
     if not deliveries:
-        return {}
+        return None
     if not any(unconveyed_terms(delivery.must_convey, narration) for delivery in deliveries.values()):
         return None
     nudgeable_deliveries = {
