@@ -69,6 +69,7 @@ def test_all_record_fields_exist_and_round_trip_strictly():
         "parsed_reply",
         "refusals",
         "additions",
+        "denied_additions",
         "changes",
         "facts_added",
         "facts_removed",
