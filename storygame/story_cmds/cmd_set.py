@@ -235,6 +235,26 @@ def _locate(root: Path, address: str, *, allow_record: bool = False) -> _Locatio
         if "protected_entities" in document:
             return _Location(path, document, document, "protected_entities")
         return _Location(path, document, document, "protected_entities", missing=True)
+    if address.startswith("catalog:terms."):
+        path = root / "catalog.yaml"
+        document = load_document(path)
+        if not isinstance(document, dict):
+            raise _AddressError(address)
+        parts = address.removeprefix("catalog:terms.").split(".")
+        if len(parts) not in {1, 2} or not all(parts):
+            raise _AddressError(address)
+        terms = document.setdefault("terms", {})
+        if not isinstance(terms, dict):
+            raise _AddressError(address)
+        term = terms.get(parts[0])
+        if len(parts) == 1:
+            return _Location(path, document, terms, parts[0], missing=parts[0] not in terms)
+        if not isinstance(term, dict):
+            if parts[0] in terms:
+                raise _AddressError(address)
+            term = {}
+            terms[parts[0]] = term
+        return _Location(path, document, term, parts[1], missing=parts[1] not in term)
     kind, identifier, fields = _parse_address(address)
     if kind == "scene" and len(fields) == 2 and fields[0][0] == "lines" and fields[1][1] is None:
         path = root / "scenes" / f"{identifier}.yaml"

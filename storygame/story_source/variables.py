@@ -126,6 +126,13 @@ def _catalog_values(catalog: Mapping[str, Any]) -> dict[str, dict[str, str]]:
             values[str(identifier)] = {"default": "", "noun": noun, "plural": plural}
             if isinstance(record.get("name"), str):
                 values[str(identifier)]["default"] = record["name"]
+    terms = catalog.get("terms", {})
+    if isinstance(terms, Mapping):
+        for identifier, record in terms.items():
+            if isinstance(record, Mapping):
+                values[str(identifier)] = {
+                    str(part): part_value for part, part_value in record.items() if isinstance(part_value, str)
+                }
     for identifier, record in values.items():
         for form in tuple(record):
             if record[form] and "$" in record[form]:

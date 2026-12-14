@@ -34,6 +34,7 @@ _CATALOG_KEYS = {
     "places",
     "characters",
     "names",
+    "terms",
     "groups",
     "items",
     "kinds",
@@ -347,7 +348,7 @@ def _validate_catalog(file: str, value: dict[object, object], diagnostics: list[
     """Validate catalog sections and the shape of their world records."""
 
     _unknown_keys(diagnostics, file, "root", value, _CATALOG_KEYS)
-    _required(diagnostics, file, "root", value, _CATALOG_KEYS - {"schema", "protected_entities", "names"})
+    _required(diagnostics, file, "root", value, _CATALOG_KEYS - {"schema", "protected_entities", "names", "terms"})
     for section in ("places", "characters", "groups", "items"):
         records = _id_map(diagnostics, file, section, value.get(section)) if section in value else None
         if records is not None:
@@ -366,7 +367,7 @@ def _validate_catalog(file: str, value: dict[object, object], diagnostics: list[
             for identifier, record in records.items():
                 _validate_entity(file, "names", identifier, record, {"name"}, diagnostics)
     seen_variable_ids: dict[str, str] = {}
-    for section in ("characters", "items", "names"):
+    for section in ("characters", "items", "names", "terms"):
         records = value.get(section)
         if not isinstance(records, dict):
             continue
@@ -382,7 +383,7 @@ def _validate_catalog(file: str, value: dict[object, object], diagnostics: list[
                     )
                 )
                 continue
-            if section == "items" and not isinstance(record, dict):
+            if section in {"items", "terms"} and not isinstance(record, dict):
                 continue
             if section == "items" and "noun" not in record:
                 continue
@@ -398,6 +399,46 @@ def _validate_catalog(file: str, value: dict[object, object], diagnostics: list[
                 )
             elif isinstance(identifier, str):
                 seen_variable_ids[identifier] = section
+    terms = value.get("terms")
+    if terms is not None:
+        records = _id_map(diagnostics, file, "terms", terms)
+        reserved = {
+            "cap",
+            "title",
+            "lower",
+            "upper",
+            "a",
+            "noun",
+            "plural",
+            "full",
+            "first",
+            "last",
+            "everyday",
+            "default",
+        }
+        if records is not None:
+            for identifier, record in records.items():
+                address = _path("terms", str(identifier))
+                if not _type_check(diagnostics, file, address, str(identifier), record, dict):
+                    continue
+                assert isinstance(record, dict)
+                for part, text in record.items():
+                    part_address = _path(address, str(part))
+                    if not isinstance(part, str) or _ID.fullmatch(part) is None:
+                        diagnostics.append(
+                            _diagnostic("L1.id_pattern", file, part_address, str(part), "term part id is invalid")
+                        )
+                    elif part in reserved:
+                        diagnostics.append(
+                            _diagnostic("L1.reserved", file, part_address, str(part), "term part name is reserved")
+                        )
+                    _type_check(diagnostics, file, part_address, str(part), text, str)
+                    if isinstance(text, str) and ("\n" in text or "\r" in text):
+                        diagnostics.append(
+                            _diagnostic(
+                                "L1.single_line", file, part_address, str(part), "term text must be single-line"
+                            )
+                        )
     _validate_simple_maps(file, value, diagnostics)
 
 
