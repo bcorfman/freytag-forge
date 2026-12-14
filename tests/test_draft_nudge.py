@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from storygame.runtime import draft_judge, draft_line, draft_pending
+from storygame.runtime import draft_judge, draft_line, draft_nudge, draft_pending
 from storygame.runtime.contracts import NarrationSegment
 from storygame.runtime.draft_cue_wiring import build_draft_cue
 from storygame.runtime.draft_fake_model import FakeModel
@@ -188,9 +188,10 @@ def test_early_nudge_skips_delivery_without_nudge_text_and_never_forces_jump(tmp
 
     assert early.published == "Ada studies the bench."
     assert before_handoff.published == "Ada studies the bench."
-    assert state.current_scene_id == "1B"
-    assert _has_fact(state, "brass_key_found")
-    assert handoff.records[0].transition_cause == "forced"
+    assert handoff.published == "Ada studies the bench."
+    assert state.current_scene_id == "1A"
+    assert not _has_fact(state, "brass_key_found")
+    assert handoff.records[0].transition_cause == "none"
 
 
 def test_early_nudge_waits_while_incident_open() -> None:
@@ -204,6 +205,14 @@ def test_early_nudge_waits_while_incident_open() -> None:
     assert state.current_scene_id == "1A"
     assert state.staged_handoff_fact_ids == ()
     assert not _has_fact(state, "brass_key_found")
+
+
+def test_early_nudge_with_no_eligible_deliveries_does_not_select_a_nudge(tmp_path: Path) -> None:
+    state = _early_state(tmp_path)
+    state.turn_index = 1
+    state.staged_handoff_fact_ids = ("missing_delivery",)
+
+    assert draft_nudge.nudge_deliveries(state, state.facts.clone(), "Ada studies the bench.") == {}
 
 
 def test_early_nudge_now_cue_only_on_a_turn_that_adds_a_line(tmp_path: Path) -> None:
@@ -381,7 +390,7 @@ def test_nudge_text_next_due_turn_does_not_repeat(tmp_path: Path) -> None:
     assert second.records[0].transition_cause == "none"
 
 
-def test_nudge_text_missing_delivery_field_forces_handoff(tmp_path: Path) -> None:
+def test_new_turn_never_forces_a_delivery_without_a_nudge_line(tmp_path: Path) -> None:
     package = _package_without_yaml_nudge(tmp_path)
     package = package.model_copy(
         update={"deliveries": (package.deliveries[0].model_copy(update={"nudge_text": None}),)}
@@ -392,11 +401,73 @@ def test_nudge_text_missing_delivery_field_forces_handoff(tmp_path: Path) -> Non
 
     result = run_draft_line(state, "Search the bench.", fake)
 
-    assert result.published.startswith("Ada finds the brass key and keeps it safe.")
-    assert "Ada carries the lantern into the lamp room." in result.published
+    assert result.published == "Ada studies the bench."
+    assert "Ada finds the brass key and keeps it safe." not in result.published
+    assert "Ada carries the lantern into the lamp room." not in result.published
+    assert not _has_fact(state, "brass_key_found")
+    assert not _has_fact(state, "handoff_nudged", "brass_key_found")
+    assert state.current_scene_id == "1A"
+    assert result.records[0].transition_cause == "none"
+
+
+def test_new_turn_waits_for_an_unconveyed_delivery_without_a_nudge_line_and_nudges_the_one_with_a_line(
+    tmp_path: Path,
+) -> None:
+    state = _multi_nudge_state(tmp_path)
+    state.package = state.package.model_copy(
+        update={
+            "deliveries": (
+                state.package.deliveries[0],
+                state.package.deliveries[1].model_copy(update={"nudge_text": None}),
+            )
+        }
+    )
+
+    result, _fake = _run_nudge(state, prose="Ada studies the bench.")
+
+    assert result.published == "Ada studies the bench. " + NUDGE
+    assert result.published.count(NUDGE) == 1
+    assert _has_fact(state, "handoff_nudged", "brass_key_found")
+    assert not _has_fact(state, "handoff_nudged", SECOND_FACT)
+    assert not _has_fact(state, "brass_key_found")
+    assert not _has_fact(state, SECOND_FACT)
+    assert state.current_scene_id == "1A"
+
+
+def test_new_turn_moves_when_the_reply_conveys_a_delivery_that_has_no_nudge_line(tmp_path: Path) -> None:
+    package = _package_without_yaml_nudge(tmp_path)
+    package = package.model_copy(
+        update={"deliveries": (package.deliveries[0].model_copy(update={"nudge_text": None}),)}
+    )
+    state = RuntimeState.bootstrap(package)
+    state.turn_index = 1
+
+    result, _fake = _run_nudge(state, prose="Ada finds the brass key.")
+
+    assert result.published.startswith("Ada finds the brass key.")
     assert _has_fact(state, "brass_key_found")
     assert state.current_scene_id == "1B"
-    assert result.records[0].transition_cause == "forced"
+    assert not _has_fact(state, "handoff_nudged", "brass_key_found")
+
+
+def test_new_turn_all_deliveries_without_a_nudge_line_add_no_nudge_text(tmp_path: Path) -> None:
+    state = _multi_nudge_state(tmp_path)
+    state.package = state.package.model_copy(
+        update={
+            "deliveries": tuple(
+                delivery.model_copy(update={"nudge_text": None}) for delivery in state.package.deliveries
+            )
+        }
+    )
+
+    result, _fake = _run_nudge(state, prose="Ada studies the bench.")
+
+    assert result.published == "Ada studies the bench."
+    assert NUDGE not in result.published
+    assert SECOND_NUDGE not in result.published
+    assert not _has_fact(state, "handoff_nudged", "brass_key_found")
+    assert not _has_fact(state, "handoff_nudged", SECOND_FACT)
+    assert not any(fact.predicate == "handoff_nudge_turn" for fact in state.facts.asserted)
 
 
 def test_nudge_conveyed_reply_is_not_nudged_and_moves_normally(tmp_path: Path) -> None:
