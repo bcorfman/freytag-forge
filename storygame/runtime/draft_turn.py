@@ -46,8 +46,6 @@ from storygame.runtime.engine_text import (
     draft_name,
     fixed_actor_name,
     fixed_article_name,
-    protagonist_name,
-    with_article,
 )
 from storygame.runtime.reference_resolution import Clarification, answer_option
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
@@ -120,23 +118,14 @@ def _prepare_held_use(state: RuntimeState, command: str) -> str:
     items = {item.id: item for item in state.package.world.items}
     item_ids = tuple(items)
     fixed_ids = {item.id for item in state.package.world.items if item.fixed}
-    steps: list[str] = []
     for item_id in world.takeable_items(item_ids, protagonist, fixed_ids):
         item = items[item_id]
         if not item.use_held or not _command_names_thing(command, world.names(item_id)):
             continue
-        parent = world.parent(item_id)
         result = world.move(item_id, protagonist)
         if not result.ok:
             continue
-        if item.take_text:
-            steps.append(item.take_text)
-            continue
-        sentence = f"{protagonist_name(state.package)} picked up {with_article(world.name(item_id))}"
-        if parent is not None and not world.is_a(parent, "area"):
-            sentence += f" from {with_article(world.name(parent))}"
-        steps.append(sentence + ".")
-    return " ".join((*steps, command)) if steps else command
+    return command
 
 
 def _prepare_piece(
