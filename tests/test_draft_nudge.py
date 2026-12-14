@@ -99,6 +99,13 @@ def _due_state(tmp_path: Path) -> RuntimeState:
     return state
 
 
+def test_nudge_deliveries_returns_none_when_no_delivery_is_eligible(tmp_path: Path):
+    state = _due_state(tmp_path)
+    state.staged_handoff_fact_ids = ("no_such_fact",)
+
+    assert draft_nudge.nudge_deliveries(state, state.facts, "Ada waits.") is None
+
+
 def _run_nudge(state: RuntimeState, *, prose: str = "Ada studies the bench."):
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(prose)}])
     result = run_draft_line(state, "Search the bench.", fake)
@@ -212,7 +219,7 @@ def test_early_nudge_with_no_eligible_deliveries_does_not_select_a_nudge(tmp_pat
     state.turn_index = 1
     state.staged_handoff_fact_ids = ("missing_delivery",)
 
-    assert draft_nudge.nudge_deliveries(state, state.facts.clone(), "Ada studies the bench.") == {}
+    assert draft_nudge.nudge_deliveries(state, state.facts.clone(), "Ada studies the bench.") is None
 
 
 def test_early_nudge_now_cue_only_on_a_turn_that_adds_a_line(tmp_path: Path) -> None:

@@ -291,6 +291,7 @@
     "tests/test_hidden_bench_discovery.py": 4.53,
     "tests/test_hidden_clues_smoke_report.py": 0.07,
     "tests/test_hidden_thing_audit.py": 1.08,
+    "tests/test_idle_scenes.py": 7.14,
     "tests/test_impact_report.py": 7.73,
     "tests/test_impact_scan.py": 0.1,
     "tests/test_incident_characterization.py": 2.21,

@@ -1,0 +1,94 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+import storygame.runtime.engine as engine_module
+from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
+from storygame.runtime.facts import Fact
+from storygame.story_package.loader import load_story_package
+
+ROOT = Path(__file__).parents[1]
+STORY_ROOT = ROOT / "data/stories/continuity-initiative"
+SCENE_IDS = ("1A", "1B", "1C", "2A", "2B", "2C", "3A", "3B", "3C")
+CASES = [(scene_id, None) for scene_id in SCENE_IDS] + [("2B", "theorist_name_kept"), ("2C", "committed_to_transmit")]
+IDLE_PROSE = "Kristin waits and listens."
+
+EXPECTED_BEATS = {
+    "2A": (
+        "The shift supervisor's patience ends. He escorts Kristin and Brandon in to watch the inspection.",
+        "The shift supervisor stays close. He tells Kristin to prove what is wrong with the cooling water.",
+    ),
+    "2B": (
+        "The audit sweep reaches the archive stacks. Footsteps are coming down the aisle.",
+        "The shift supervisor is close to the archive stacks. Every word between Kristin and Brandon "
+        "has to stay a whisper.",
+    ),
+    "2C": (
+        "The purge alarm forces Kristin and Brandon out. A maintenance ticket scrolls across the nearest wall "
+        "panel and opens a way forward.",
+        "The purge alarm keeps sounding. A maintenance channel is open, and the only way on is through it.",
+    ),
+}
+
+
+@pytest.mark.parametrize(("scene_id", "extra_fact"), CASES)
+def test_idle_scenes(scene_id: str, extra_fact: str | None, monkeypatch: pytest.MonkeyPatch) -> None:
+    package = load_story_package(STORY_ROOT)
+    state = state_from_snapshot(package, load_entry_snapshot(STORY_ROOT, scene_id), STORY_ROOT)
+    if extra_fact is not None:
+        state.facts.assert_fact(Fact(predicate=extra_fact, subject="story", value="true"))
+
+    handoff_calls = []
+    original_prepare_handoff = engine_module.RuntimeEngine._prepare_handoff
+
+    def spy_prepare_handoff(self, proposal):
+        handoff_calls.append(self.state.staged_handoff_fact_ids)
+        return original_prepare_handoff(self, proposal)
+
+    monkeypatch.setattr(engine_module.RuntimeEngine, "_prepare_handoff", spy_prepare_handoff)
+
+    def model(_request):
+        return json.dumps(
+            {
+                "prose": IDLE_PROSE,
+                "attempt": {"about": [], "relocates": []},
+                "clarify": [],
+                "additions": [],
+                "changes": [],
+                "commitments": [],
+                "discovery": None,
+            }
+        )
+
+    pacing = next(scene for scene in package.pacing.scenes if scene.scene_id == scene_id)
+    turn_cap = min(pacing.handoff_after_turns + 3, 24)
+    published_turns: list[str] = []
+    starting_scene = state.current_scene_id
+
+    for turn_number in range(1, turn_cap + 1):
+        result = run_draft_line(state, "Wait.", model)
+        published = result.published or ""
+        published_turns.append(published)
+
+        assert IDLE_PROSE in published, f"idle turn {turn_number} replaced the player's reply in {scene_id}"
+        for delivery in package.deliveries:
+            if delivery.fallback_text is not None:
+                assert delivery.fallback_text not in published, (
+                    f"idle turn {turn_number} emitted fallback delivery {delivery.fact_id} in {scene_id}"
+                )
+
+        if state.current_scene_id != starting_scene or state.story_complete:
+            break
+
+    assert state.current_scene_id != starting_scene or state.story_complete or len(published_turns) == turn_cap, (
+        f"idle run for {scene_id} neither changed scene, completed, nor reached its cap"
+    )
+
+    if extra_fact is None and scene_id in EXPECTED_BEATS:
+        published = "\n".join(published_turns)
+        for beat in EXPECTED_BEATS[scene_id]:
+            assert beat in published, f"idle run for {scene_id} did not publish authored beat: {beat}"
