@@ -410,12 +410,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "blanket_stencils",
-        "value": "dock_ramp"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "broadcast_chamber",
         "value": "executive_office"
       },
@@ -424,6 +418,12 @@
         "predicate": "wk_parent",
         "subject": "broadcast_relay",
         "value": "regional_facility"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "captive_numbers",
+        "value": "dock_ramp"
       },
       {
         "object": null,
@@ -686,7 +686,7 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "blanket_stencils",
+        "subject": "captive_numbers",
         "value": "stenciled a hand high across the upper back of each captive's blanket, where the raised hood folds down over it"
       },
       {
@@ -782,12 +782,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "blanket_stencils",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "broadcast_chamber",
         "value": "in"
       },
@@ -795,6 +789,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "broadcast_relay",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "captive_numbers",
         "value": "in"
       },
       {

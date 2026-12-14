@@ -25,7 +25,7 @@ items:
 - tire_tracks
 - air_vents
 - water_pallets
-- blanket_stencils
+- captive_numbers
 - overhead_speaker
 - truck_center_console
 - transfer_van
@@ -185,7 +185,7 @@ placements:
   water_pallets:
     parent: loading_docks
     text: in a row along the dock edge, ending a few steps from the top of the ramp
-  blanket_stencils:
+  captive_numbers:
     parent: dock_ramp
     text: stenciled a hand high across the upper back of each captive's blanket, where the raised hood folds down over it
   overhead_speaker:
@@ -360,7 +360,7 @@ reveals:
     effects: "- May set `captives_confirmed_alive`.\n- May make rescue more urgent.\n- May set `friend_possible_sighting` without confirming $friend's location."
     completion: '- $player accepts that living captives are being held here.'
     abort: '- Observation becomes impossible because of security movement or scene progression.'
-    protected_boundary: '- Narrate only what $player can see: one readable blanket, $designation_group-06. Never read the hooded woman''s number, never say the blankets run in order, and never show her face.'
+    protected_boundary: "- Narrate only what $player can see: one readable blanket, $designation_group-06. Never read the hooded woman's number, never say the blankets run in order, and never show her face."
   variants:
     r1:
       realization_id: SL-1C-B-R1
@@ -798,10 +798,10 @@ reveals:
       entities:
       - player
       - coded_clue
-      - blanket_stencils
+      - captive_numbers
       reach:
       - coded_clue
-      - blanket_stencils
+      - captive_numbers
       relevance:
         entity_ids:
         - coded_clue

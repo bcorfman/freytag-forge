@@ -510,7 +510,7 @@ items:
     - pallets
     - pallet
     fixed: true
-  blanket_stencils:
+  captive_numbers:
     name: stenciled numbers
     fixed: true
     scoped_aliases:

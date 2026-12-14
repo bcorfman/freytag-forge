@@ -15,7 +15,7 @@ NEW_THINGS = {
     "tire_tracks": "tire tracks",
     "air_vents": "air vents",
     "water_pallets": "water pallets",
-    "blanket_stencils": "stenciled numbers",
+    "captive_numbers": "stenciled numbers",
     "overhead_speaker": "overhead speaker",
     "transfer_van": "transfer van",
 }
@@ -57,7 +57,7 @@ def test_the_dock_and_line_things_are_declared_plainly_and_placed_in_1c():
     assert placements["tire_tracks"].parent == "loading_docks"
     assert placements["air_vents"].parent == "loading_docks"
     assert placements["water_pallets"].parent == "loading_docks"
-    assert placements["blanket_stencils"].parent == "dock_ramp"
+    assert placements["captive_numbers"].parent == "dock_ramp"
     assert placements["overhead_speaker"].parent == "dock_ramp"
     assert placements["transfer_van"].parent == "loading_docks"
     assert all(placements[item_id].text for item_id in NEW_THINGS)
