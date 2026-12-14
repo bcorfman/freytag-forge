@@ -219,7 +219,7 @@ beats:
     inspection_window_missed: true
   say:
   - text: The shift supervisor's patience ends. He escorts $player and $theorist in to watch the inspection.
-    verbatim: false
+    verbatim: true
   delivers:
   - k_inspection_window_missed
 - id: inspection_nudge_2a
@@ -228,7 +228,7 @@ beats:
     supervisor_escorting: true
   say:
   - text: The shift supervisor stays close. He tells $player to prove what is wrong with the cooling water.
-    verbatim: false
+    verbatim: true
   when:
     inspection_window_missed: true
     restricted_corridor_access: false
