@@ -65,7 +65,7 @@ def test_the_request_says_how_to_invent():
     )
 
     instructions = payload["instructions"]
-    assert instructions[3:6] == [
+    assert instructions[2:5] == [
         "End on something already here that the player could try.",
         "You may add people, objects and one place that fit the setting.",
         "List each one you add in the additions field.",

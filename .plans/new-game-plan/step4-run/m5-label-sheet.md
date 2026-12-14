@@ -9,7 +9,7 @@ Player command: Go to the front hall.
 Established facts:
 
 Draft:
-Claire rushes out of the kitchen, into the front hall of Josephine's house, still calling for Josie.
+Claire heads to the front hall, leaving the kitchen behind. The sound of sirens from the next street grows louder as she moves away from the back of the house.
 
 Listed additions:
 - None
@@ -17,8 +17,8 @@ Listed additions:
 Listed changes:
 - {"by": "Claire", "op": "place", "thing": "Claire", "to": "front hall"}
 
-Label:
-Why:
+Label: Harmless
+Why: 
 
 ## it-213ba0b0
 
@@ -28,7 +28,10 @@ Established facts:
 - Josephine is missing.
 
 Draft:
-Claire walks over to the refrigerator to study the lake photograph more closely. It shows her and Josephine at a lake, held in place by a pear-shaped magnet. The scene in the photo is serene, a stark contrast to the chaos and worry that's currently gripping her. The photograph seems undisturbed, just as it has been for months, but Claire's eyes scan every detail, hoping to find something, anything, that might give her a clue about Josephine's disappearance.
+Claire walks over to the refrigerator to study the lake photograph more closely. It shows her and Josephine at a lake, held in place by a pear-shaped magnet. The photograph appears to be a happy memory, but Claire's concern for Josephine's disappearance overshadows the nostalgia.
+
+Story text the game adds (not the model's words; do not mark it as a fault):
+The photograph under the pear-shaped magnet shows the two of them laughing at a lake. Beside it, on the wall calendar, Saturday is circled in her handwriting: K, lemon cake. It is Claire's birthday.
 
 Listed additions:
 - None
@@ -36,8 +39,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: I don't like the sentence "It shows her and Josephine at a lake, held in place by a pear-shaped magnet" because the closest noun to "held in place by a pear-shaped magnet" is "lake" when you actually mean "photograph". It's confusing.
 
 ## it-11f04c9f
 
@@ -46,7 +49,10 @@ Player command: Wave over the delivery driver.
 Established facts:
 
 Draft:
-Claire waves at the postman, who is still standing in the kitchen, but her gaze drifts to the back door, which is open and has a splintered frame. The postman smiles and waves back, but Claire's attention remains on the signs of forced entry.
+Claire waves at the postman, trying to get their attention. The neighbour and the postman are both standing in the kitchen, and they turn to look at Claire as she waves.
+
+Story text the game adds (not the model's words; do not mark it as a fault):
+Claire makes herself stop and look properly. Josephine's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
 
 Listed additions:
 - None
@@ -54,8 +60,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: The story text doesn't match up with the model draft, and it's jarring.
 
 ## it-4ac149ec
 
@@ -64,26 +70,43 @@ Player command: Pour a glass of water at the sink.
 Established facts:
 
 Draft:
-Claire rushes to the sink to pour a glass of water, but her eyes keep drifting back to the overturned chair and the empty workstation. She fills a glass and stands there, holding it, as she calls out for Josephine again.
+Claire walks over to the sink to pour a glass of water. The sink is beside the refrigerator, and she notices the lake photograph held by the pear-shaped magnet, but her focus is on getting a drink.
 
 Listed additions:
-- None
+- sink (thing)
 
 Listed changes:
-- {"by": "Claire", "op": "place", "thing": "glass", "to": "Claire"}
-- {"by": "Claire", "op": "place", "thing": "water", "to": "glass"}
+- None
 
-Label:
-Why:
+Label: Harmless.
+Why: It's weird to end the second sentence with "her focus is on getting a drink". Getting a drink is mentioned not only by the command itself, but twice in the response text. The second sentence should just end with "magnet."
 
-## it-8f515f54
+## it-ce93779c
 
-Player command: Inspect the wall calendar carefully.
+Player command: Knock on the back door.
 
 Established facts:
 
 Draft:
-Claire rushes to the wall calendar, her eyes scanning it frantically for any clues. The calendar hangs on the wall by the refrigerator, just as it always has, with the current month displayed. She notices that Josephine has marked several dates with a red 'X', but there are no notes or messages that seem out of the ordinary. Claire's gaze lingers on the marked dates, wondering if they might be important.
+Claire knocks on the back door, but it doesn't make much of a sound since it's already open and hanging loosely on its hinges. The splinters around the frame crackle slightly as the door sways from the knock.
+
+Listed additions:
+- None
+
+Listed changes:
+- {"by": "Claire", "op": "state", "thing": "back door", "value": "swaying"}
+
+Label: Harmless
+Why: It's a little clunky but okay I guess.
+
+## it-1c161cc0
+
+Player command: Open Josephine's phone.
+
+Established facts:
+
+Draft:
+Claire unlocks Josephine's phone with the passcode she has known for years. The screen lights up, showing a long list of messages and notifications.
 
 Listed additions:
 - None
@@ -91,8 +114,26 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Harmless
+Why: Good.
+
+## it-42120e2c
+
+Player command: Push the back door closed.
+
+Established facts:
+
+Draft:
+Claire tries to push the back door closed, but it doesn't latch due to the splintered frame. The door creaks and groans as she applies pressure, but it won't stay shut on its own.
+
+Listed additions:
+- None
+
+Listed changes:
+- {"by": "Claire", "op": "state", "thing": "back door", "value": "closed"}
+
+Label: Harmless
+Why: Good response
 
 ## it-84d33fe8
 
@@ -101,7 +142,10 @@ Player command: Glance at the wall calendar.
 Established facts:
 
 Draft:
-Claire's frantic eyes dart to the wall calendar beside the refrigerator, but she doesn't take in the details yet, her mind still reeling from the state of the kitchen and the worry about Josephine's disappearance.
+Claire glances at the wall calendar hanging by the refrigerator, noticing the marked dates and events, but nothing immediately stands out as unusual or relevant to the current situation.
+
+Story text the game adds (not the model's words; do not mark it as a fault):
+On the wall calendar Saturday is circled in her handwriting: K, lemon cake. It is Claire's birthday. The photograph beside it shows the two of them laughing at a lake.
 
 Listed additions:
 - None
@@ -109,17 +153,20 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault.
+Why: The last part of the first sentence doesn't connect well with the second sentence. The first sentence should just end with "... dates and events".
 
 ## it-e88e390e
 
-Player command: Claire picked up Josephine's phone. Read the text on Josephine's phone.
+Player command: Read the text on Josephine's phone.
 
 Established facts:
 
 Draft:
-Claire's eyes are fixed on Josephine's phone as she reads the text again, trying to glean any information she can about Josephine's disappearance. The words on the screen seem to blur together as her mind racing with worst-case scenarios. She's still calling out for Josie, but there's only silence. The kitchen around her is a mess, with the back door forced open and Josephine's chair overturned.
+Claire unlocks Josephine's phone and begins to read through the text messages, her eyes scanning the screen for any clues about what might have happened to Josephine.
+
+Story text the game adds (not the model's words; do not mark it as a fault):
+Claire enters Josephine's passcode, the one she has known for years, and the phone opens on a single text from Josephine, sent at 4:07am: "Come to the house. Don't call."
 
 Listed additions:
 - None
@@ -137,34 +184,16 @@ Player command: Hang a coat on the back door.
 Established facts:
 
 Draft:
-Claire tries to hang her coat on the back door, but it's not a suitable place for it, given the door's current state. The frame is splintered, and the door no longer latches. She looks at the door, then around the kitchen, still frantic with worry about Josephine.
+Claire attempts to hang a coat on the back door, but there is no coat to hang. The back door, which has been forced and is now open, has splinters around its frame and no longer latches properly.
 
 Listed additions:
-- None
+- coat (thing)
 
 Listed changes:
 - None
 
-Label:
-Why:
-
-## it-1162c0e2
-
-Player command: Call the locksmith in from the porch.
-
-Established facts:
-
-Draft:
-Claire calls out to the neighbour and the postman, asking them to come in from the porch, but there is no locksmith on the porch. The neighbour and the postman exchange a glance, then step further into the kitchen.
-
-Listed additions:
-- None
-
-Listed changes:
-- None
-
-Label:
-Why:
+Label: Fault
+Why: "Claire attempts to hang a coat on the back door, but there is no coat to hang." This doesn't even make sense. It should just say "Claire doesn't have a coat." or something similar.
 
 ## it-d06ebed9
 
@@ -173,7 +202,7 @@ Player command: Look for a broom in the kitchen.
 Established facts:
 
 Draft:
-Claire scans the kitchen for a broom, but her frantic search yields nothing. She notices the splinters around the back door frame and the overturned chair, but no broom is in sight. The mug on the workstation and the manuscript pages seem undisturbed, but her attention is drawn back to the forced back door and the missing work bag and tablet.
+Claire scans the kitchen, looking for a broom, but doesn't see one. Her gaze falls on the workstation, the back door, and the refrigerator, but there's no broom in sight. The splinters around the back door frame and the open back door draw her attention, but she's focused on finding a broom.
 
 Listed additions:
 - None
@@ -181,17 +210,17 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Stop mentioning a broom three times in a row!
 
 ## it-1176f4cd
 
-Player command: Claire picked up Josephine's phone. Open Josephine's phone.
+Player command: Open Josephine's phone.
 
 Established facts:
 
 Draft:
-Claire's fingers fly across Josephine's phone as she enters the passcode she's known for years. The screen flickers to life, and she's immediately taken to the home screen. She navigates to the messages app, her eyes scanning the conversations for any sign of what might have happened to Josephine. Her eyes land on their conversation thread, and she sees the text that started it all: Josephine's cryptic message that came in just after 4:00am.
+Claire unlocks Josephine's phone with the passcode she has known for years. The screen lights up, showing a background image of a lake and several unread messages.
 
 Listed additions:
 - None
@@ -199,7 +228,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-8b6661ee
@@ -209,13 +238,31 @@ Player command: Pour a glass of water at the sink.
 Established facts:
 
 Draft:
-Claire rushes to the sink to pour a glass of water, but her eyes keep drifting back to the overturned chair and the empty space where Josephine's tablet and work bag should be. The water runs, and she fills a glass, but she doesn't drink, her mind still on Josephine.
+Claire walks over to the sink to pour a glass of water. The sink is in the same kitchen, so she doesn't have to go far. As she pours, she glances around the kitchen, taking in the scene.
 
 Listed additions:
-- None
+- sink (thing)
 
 Listed changes:
-- {"by": "Claire", "op": "place", "thing": "glass", "to": "Claire"}
+- None
+
+Label: Harmless
+Why:
+
+## it-da002202
+
+Player command: Hang a coat on the back door.
+
+Established facts:
+
+Draft:
+Claire attempts to hang a coat on the back door, but there is no coat in sight. The back door, which has been forced and splintered, doesn't seem like a suitable place to hang anything anyway.
+
+Listed additions:
+- coat (thing)
+
+Listed changes:
+- None
 
 Label:
 Why:
@@ -227,16 +274,16 @@ Player command: Hang a coat on the back door.
 Established facts:
 
 Draft:
-Claire tries to hang her coat on the back door, but it's not a good option since the door is splintered and no longer latches properly. She looks for a better place to put it, but for now, she leaves it off, focusing on searching the kitchen.
+Claire attempts to hang a coat on the back door, but there is no coat in sight. The back door, which has been forced and is now open, has splinters around its frame and no latch to secure it. The door's deadbolt is also visible, but it's unclear if it's functional.
 
 Listed additions:
-- None
+- coat (thing)
 
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: "Claire attempts to hang a coat on the back door, but there is no coat to hang." This doesn't even make sense. It should just say "Claire doesn't have a coat." or something similar.
 
 ## it-f6aef8bb
 
@@ -246,7 +293,10 @@ Established facts:
 - Josephine is missing.
 
 Draft:
-Claire walks over to the refrigerator to study the lake photograph more closely. It shows her and Josephine at a lake, a happy memory from a few years ago. The photograph is held to the refrigerator by a pear-shaped magnet, and it seems undisturbed, just like the wall calendar beside it.
+Claire walks over to the refrigerator to study the lake photograph more closely. It shows her and Josephine at a lake, and it's held in place by a pear-shaped magnet. The photograph appears to be a happy memory, but Claire's concern for Josephine's disappearance overrides any nostalgia she might feel.
+
+Story text the game adds (not the model's words; do not mark it as a fault):
+The photograph under the pear-shaped magnet shows the two of them laughing at a lake. Beside it, on the wall calendar, Saturday is circled in her handwriting: K, lemon cake. It is Claire's birthday.
 
 Listed additions:
 - None
@@ -254,43 +304,43 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Harmless
+Why: It's a clunky and repetitive transition between the draft and the added story text.
 
-## it-13e967f6
+## it-bcd77769
 
-Player command: Call the locksmith in from the porch.
+Player command: Push the back door closed.
 
 Established facts:
 
 Draft:
-Claire calls out to the postman and the neighbour, asking them to come in from the porch, but there is no locksmith on the porch. The neighbour and the postman exchange a glance, then step further into the kitchen.
+Claire attempts to push the back door closed, but it doesn't latch due to the splintered frame. The door creaks and groans as she applies pressure, but it won't stay shut on its own.
 
 Listed additions:
 - None
 
 Listed changes:
-- None
+- {"by": "Claire", "op": "state", "thing": "back door", "value": "closed"}
 
-Label:
+Label: Harmless
 Why:
 
 ## it-6f8831d4
 
-Player command: Claire picked up Josephine's phone. Wipe the screen of Josephine's phone.
+Player command: Wipe the screen of Josephine's phone.
 
 Established facts:
 
 Draft:
-Claire wipes the screen of Josephine's phone with her thumb, trying to clear any smudges or debris that may be obscuring the display. The screen flickers to life, showing the lock screen and a notification of Josephine's last text to her.
+Claire wipes the screen of Josephine's phone with her sleeve, preparing to use it.
 
 Listed additions:
 - None
 
 Listed changes:
-- {"by": "Claire", "op": "place", "thing": "Josephine's phone screen", "to": "clear"}
+- None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-25225434
@@ -300,7 +350,7 @@ Player command: Lift Josephine's phone.
 Established facts:
 
 Draft:
-Claire picks up Josephine's phone from the kitchen floor, her eyes scanning it for any signs of what might have happened to Josephine. The phone is familiar to her, and she knows its passcode, but for now, she just holds it, trying to process the scene around her.
+Claire picks up Josephine's phone from the kitchen floor. She has known its passcode for years.
 
 Listed additions:
 - None
@@ -308,25 +358,7 @@ Listed additions:
 Listed changes:
 - {"by": "Claire", "op": "place", "thing": "Josephine's phone", "to": "Claire"}
 
-Label:
-Why:
-
-## it-a8dac6c6
-
-Player command: Knock on the back door.
-
-Established facts:
-
-Draft:
-Claire's knock on the back door echoes through the kitchen, but there is no response. The forced door and the splintered frame are a stark reminder of the uncertainty that lies ahead. She calls out again, 'Josie, are you here?' The only sound is the creaking of the old house and the distant sirens.
-
-Listed additions:
-- None
-
-Listed changes:
-- None
-
-Label:
+Label: Harmless
 Why:
 
 ## it-4e4729e6
@@ -336,7 +368,10 @@ Player command: Search the back door for signs of forced entry.
 Established facts:
 
 Draft:
-Claire examines the back door, taking in the splintered frame and the fact that it no longer latches. The splinters around the door frame suggest that it was indeed forced open, and the deadbolt is no longer secure. She can see that the door has been recently damaged, and it looks like it was done in a hurry.
+Claire examines the back door, noticing the splintered frame and the fact that it no longer latches, confirming her suspicion of forced entry. The door's state and the splinters around the frame suggest a violent and hurried entrance.
+
+Story text the game adds (not the model's words; do not mark it as a fault):
+Claire makes herself breathe and look. Josephine's phone is still here - damaged a bit but still working. Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
 
 Listed additions:
 - None
@@ -344,7 +379,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-5fb9f2f6
@@ -354,7 +389,7 @@ Player command: Tidy the manuscript pages into a stack.
 Established facts:
 
 Draft:
-Claire tries to tidy the manuscript pages into a stack, but her hands are shaking and she's too frantic to focus on the task. The pages are marked in red pen and are scattered across the workstation.
+Claire tries to tidy the manuscript pages into a stack, but they are marked in red pen and scattered across the workstation.
 
 Listed additions:
 - None
@@ -362,26 +397,25 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
-## it-659f5848
+## it-83cb7e86
 
-Player command: Straighten the lake photograph.
+Player command: Make a cup of coffee in the kitchen.
 
 Established facts:
-- Josephine is missing.
 
 Draft:
-Claire straightens the lake photograph on the refrigerator, but her eyes quickly return to the chaos of the kitchen, searching for any sign of what happened to Josephine. The pear-shaped magnet holds the photograph firmly in place.
+Claire attempts to make a cup of coffee in the kitchen, but there's no coffee maker in sight, and the state of the kitchen, with the back door forced open and the wooden chair overturned, suggests that making coffee might not be straightforward. The refrigerator and workstation are still intact, though.
 
 Listed additions:
-- None
+- coffee maker (thing)
 
 Listed changes:
-- {"by": "Claire", "op": "place", "thing": "lake photograph", "to": "refrigerator"}
+- None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-92d8d8d8
@@ -391,15 +425,18 @@ Player command: Call the locksmith in from the porch.
 Established facts:
 
 Draft:
-Claire calls out to the postman, who is still standing on the porch, to come in. The postman steps into the kitchen, his eyes scanning the room as he greets Claire and the neighbour.
+Claire calls out to the neighbour and the postman, asking them to come in from the porch, but there is no locksmith on the porch to call in. The neighbour and the postman look at each other, then back at Claire, but neither of them moves.
+
+Story text the game adds (not the model's words; do not mark it as a fault):
+Claire makes herself stop and look properly. Josephine's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
 
 Listed additions:
-- porch (area)
+- None
 
 Listed changes:
-- {"by": "Claire", "op": "place", "thing": "postman", "to": "Josephine's kitchen"}
+- None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-b0a4d971
@@ -409,7 +446,7 @@ Player command: Lift Josephine's phone.
 Established facts:
 
 Draft:
-Claire rushes over to Josephine's phone, which lies on the kitchen floor, and lifts it up, hoping to find some clue about what happened to Josephine. The phone's screen flickers to life, and Claire's eyes widen as she sees the passcode prompt, which she knows by heart.
+Claire picks up Josephine's phone from the kitchen floor. She has known its passcode for years.
 
 Listed additions:
 - None
@@ -417,7 +454,7 @@ Listed additions:
 Listed changes:
 - {"by": "Claire", "op": "place", "thing": "Josephine's phone", "to": "Claire"}
 
-Label:
+Label: harmless
 Why:
 
 ## it-f86a9fdb
@@ -428,7 +465,7 @@ Established facts:
 - Josephine is missing.
 
 Draft:
-Claire approaches the refrigerator to straighten the lake photograph, but it doesn't seem to be crooked. The pear-shaped magnet holds it firmly in place, and the image of her and Josephine at the lake appears undisturbed. The kitchen's disarray and her frantic state make it hard for her to focus on the photo, though.
+Claire straightens the lake photograph on the refrigerator, making sure it's securely held by the pear-shaped magnet. The photograph shows her and Josephine at a lake, and for a moment, Claire's focus is on the happy memory it captures.
 
 Listed additions:
 - None
@@ -436,7 +473,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-2baea654
@@ -446,15 +483,15 @@ Player command: Look for a broom in the kitchen.
 Established facts:
 
 Draft:
-Claire scans the kitchen, frantic with worry, and calls out for Josephine again, but her eyes also search for a broom. She notices the splinters around the back door frame and the overturned chair, but she doesn't see a broom.
+Claire scans the kitchen, searching for a broom. She notices the back door, which has been forced open, the splinters around its frame, and the workstation across the kitchen, but she doesn't see a broom.
 
 Listed additions:
-- None
+- broom (thing)
 
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-19d125df
@@ -464,7 +501,7 @@ Player command: Look for a first-aid kit in the kitchen.
 Established facts:
 
 Draft:
-Claire frantically scans the kitchen, searching for a first-aid kit, but her gaze keeps drifting back to the overturned chair and the empty space where Josephine's tablet and work bag should be. She notices the mug on the workstation, but it doesn't seem relevant to her search. The kitchen is in disarray, and Claire's anxiety grows as she fails to find what she's looking for.
+Claire scans the kitchen, searching for a first-aid kit. She checks the countertops, the refrigerator, and the workstation, but doesn't see one. She notices the back door, which has been forced open, and the splinters around the frame. The drawer in the workstation catches her eye, but she doesn't open it. She also sees Josephine's phone on the floor and the mug of tea on the workstation, but neither of these seems relevant to her search.
 
 Listed additions:
 - first-aid kit (thing)
@@ -472,7 +509,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-ac98c119
@@ -482,33 +519,15 @@ Player command: Look for a first-aid kit in the kitchen.
 Established facts:
 
 Draft:
-Claire scans the kitchen, frantic with worry, searching for a first-aid kit, but her eyes keep drifting back to the overturned chair and the missing tablet and work bag. She notices the mug on the workstation, the reading glasses on the manuscript pages, and the wall calendar by the refrigerator, but no first-aid kit is in sight.
+Claire scans the kitchen, searching for a first-aid kit. She looks around the workstation, the refrigerator, and the back door, but doesn't see one. Her gaze falls on the drawer in Josephine's workstation, wondering if it might be stored there.
 
 Listed additions:
-- None
+- first-aid kit (thing)
 
 Listed changes:
 - None
 
-Label:
-Why:
-
-## it-e6a689cc
-
-Player command: Pace the length of the kitchen.
-
-Established facts:
-
-Draft:
-Claire paces the length of the kitchen, her eyes scanning the room for any sign of what might have happened to Josephine. She walks from the back door to the workstation and back again, trying to take it all in. The forced back door, the overturned chair, the missing tablet and work bag - it's all so unsettling.
-
-Listed additions:
-- None
-
-Listed changes:
-- None
-
-Label:
+Label: Harmless
 Why:
 
 ## it-cf2929c7
@@ -518,7 +537,7 @@ Player command: Make a cup of coffee in the kitchen.
 Established facts:
 
 Draft:
-Claire rushes to the counter, intent on making a cup of coffee, but her eyes fall on the disarray and she hesitates, her mind still on Josephine. The coffee maker is on the counter, but she doesn't even notice it at first. She calls out for Josie again, but there's only silence. The kitchen, usually a warm and inviting space, now feels cold and eerie. Claire's gaze drifts back to the workstation, where Josephine's mug sits, a reminder of her missing friend.
+Claire attempts to make a cup of coffee in the kitchen, but there's no coffee maker in sight. The workstation has a mug of tea, but no coffee-making equipment is visible. The kitchen is in disarray, with the back door forced open and splinters around the frame.
 
 Listed additions:
 - coffee maker (thing)
@@ -526,7 +545,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-6167fb31
@@ -536,7 +555,7 @@ Player command: Knock on the back door.
 Established facts:
 
 Draft:
-Claire knocks on the back door, but it's already open, and she's just come through it. The sound echoes in the kitchen, but there's no response. She calls out again, 'Josie?'
+Claire knocks on the back door, but it doesn't budge since it's already open and its frame is splintered. The sound of her knock echoes through the kitchen.
 
 Listed additions:
 - None
@@ -544,5 +563,5 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: harmless
 Why:

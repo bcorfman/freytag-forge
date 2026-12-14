@@ -64,6 +64,37 @@ def test_render_draft_has_sections_in_order_and_preserves_plain_lines():
     assert user.endswith("PLAYER:\n- Priya. Place: the park.\n- Look at the kite.")
 
 
+def test_render_without_outline():
+    value = payload()
+    value.pop("outline")
+
+    system, user = render_draft(value)
+
+    assert "Use the scene outline" not in system
+    assert "Outline goal" not in user
+    assert "Pressure" not in user
+
+
+def test_render_outline_accepts_goal_only():
+    value = payload()
+    value["instructions"].append("Use the scene outline to guide the response.")
+    value["outline"] = {"goal": "Find the trail."}
+
+    system, user = render_draft(value)
+
+    assert "Use the scene outline" in system
+    assert "- Outline goal: Find the trail." in user
+    assert "Pressure" not in user
+
+
+def test_render_outline_rejects_unknown_keys():
+    value = payload()
+    value["outline"] = {"mystery": "not allowed"}
+
+    with pytest.raises(ValueError, match="mystery"):
+        render_draft(value)
+
+
 def test_render_draft_rejects_unknown_keys():
     value = payload()
     value["scene"]["mystery"] = "no"
