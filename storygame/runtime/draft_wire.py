@@ -189,8 +189,9 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
     )
     scene = payload["scene"]
     _check(scene, {"protagonist", "place", "people", "things", "custody"}, "scene")
-    outline = payload["outline"]
-    _check(outline, {"goal", "pressure"}, "outline")
+    outline = payload.get("outline")
+    if outline is not None:
+        _check(outline, {"goal", "pressure"}, "outline")
     places = payload["PLACES"]
     _check(places, {"here", "reachable", "shut", "WITH"}, "PLACES")
     if not isinstance(payload["instructions"], list):
@@ -212,9 +213,10 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
         "",
         "SCENE:",
         f"- Place: {_value(scene['place'])}.",
-        f"- Outline goal: {_value(outline['goal'])}",
     ]
-    if "pressure" in outline:
+    if outline is not None and "goal" in outline:
+        user.append(f"- Outline goal: {_value(outline['goal'])}")
+    if outline is not None and "pressure" in outline:
         user.append(f"- Pressure: {_value(outline['pressure'])}")
     if "just_shown" in payload:
         user.append(f"- Just shown: {_value(payload['just_shown'])}")

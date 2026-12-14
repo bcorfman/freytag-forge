@@ -48,6 +48,38 @@ def assert_score(result: Score, *, failed=(), unscored=()):
     assert result.unscored == tuple(unscored)
 
 
+def test_fallback_term_requires_one_visible_thing_and_not_the_goal():
+    package = load_story_package(ROOT / "data/stories/continuity-initiative")
+    visible_text = sw("That did not work. $player.first can see the drawer.")
+    goal_only_text = sw("That did not work. Goal: Find evidence of $friend.first's disappearance.")
+
+    def scored(text):
+        return score_line(
+            case(
+                ["fallback(names one visible thing)"],
+                stops=["piece_failure"],
+                turns=0,
+            ),
+            records=[
+                record(
+                    scene="1A",
+                    stop="piece_failure",
+                    outcome="rejected",
+                    rejected=True,
+                    turn_after=0,
+                    text=text,
+                    fallback=True,
+                )
+            ],
+            published=text,
+            calls=[],
+            package=package,
+        )
+
+    assert_score(scored(visible_text))
+    assert_score(scored(goal_only_text), failed=(("fallback(names one visible thing)", "missing_thing"),))
+
+
 def _fixed_score(
     term,
     *,
@@ -651,7 +683,7 @@ def test_bad_examples_have_unspoiled_and_spoiled_pairs():
         "B06": (
             "T25",
             (("model_calls", "unrecorded_calls"),),
-            ("nothing_changed", "fallback(names goal and one visible thing)"),
+            ("nothing_changed", "fallback(names one visible thing)"),
         ),
         "B07": (
             "T11",

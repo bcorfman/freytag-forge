@@ -11,7 +11,7 @@ from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
-from storygame.runtime.world_model import apply_world_effects
+from storygame.runtime.world_model import apply_scene_placements, apply_world_effects
 from storygame.story_package.loader import load_legacy_story_package, load_story_package
 from storygame.story_package.models import KnowledgeDefinition
 from storygame.story_source.compiler import SourceError
@@ -82,6 +82,37 @@ def _real_gap_and_patrol_state() -> RuntimeState:
     state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
     apply_world_effects(PACKAGE, state.facts)
     return state
+
+
+def test_turn_prompt_omits_pressure_equal_to_the_objective() -> None:
+    state = RuntimeState.bootstrap(PACKAGE)
+    provider = CloudflareTurnProvider(worker_url="", token="", state=state)
+
+    prompt = provider.assemble_turn_prompt("Look around.")["context"]
+    user_prompt = provider._section_user_prompt(prompt)
+    assert "What presses on" not in user_prompt
+    assert sw("$friend.full") in user_prompt
+    isolated_player = dict(prompt["knowledge_context"]["player"])
+    isolated_player.update({"scene_frame": "", "committed_knowledge": [], "candidates": []})
+    isolated_prompt = {
+        "knowledge_context": {"player": isolated_player, "speakers": {}},
+        "player_input": "Look around.",
+    }
+    assert sw("$friend.full") in provider._section_user_prompt(isolated_prompt)
+    opening_context = dict(prompt)
+    opening_context["scene_entry"] = provider._scene_entry()
+    assert "What presses on" in provider._section_user_prompt(opening_context)
+
+    scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "2A")
+    state.current_scene_id = "2A"
+    state.phase = scene.metadata.freytag_phase
+    state._assert_scene_entry_fact("2A")
+    apply_scene_placements(PACKAGE, state.facts, "2A")
+    provider = CloudflareTurnProvider(worker_url="", token="", state=state)
+
+    prompt = provider.assemble_turn_prompt("Look around.")["context"]
+    user_prompt = provider._section_user_prompt(prompt)
+    assert "What presses on" in user_prompt
 
 
 def test_default_voiceable_claim_is_sayable_for_a_present_speaker() -> None:

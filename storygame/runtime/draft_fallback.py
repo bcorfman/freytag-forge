@@ -6,7 +6,6 @@ from collections.abc import Collection, Sequence
 
 from storygame.runtime.draft_bearing import bearing_name
 from storygame.runtime.draft_names import known_ids
-from storygame.runtime.draft_route import is_off_route
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.world_model import world_for
 
@@ -54,10 +53,6 @@ def bearing_thing(state, reveal_ids: Sequence[str], *, exclude: Collection[str] 
 
 def fallback_line(state, reveal_ids: Sequence[str], *, not_done: bool = False, missing_name: str | None = None) -> str:
     """Render the engine-owned line for a rejected or unfinished piece."""
-    scene = next(item.metadata for item in state.package.scenes if item.metadata.scene_id == state.current_scene_id)
-    goal = scene.objective.rstrip(".")
-    if is_off_route(state):
-        goal = None
     prefix = "That part was not done. Type it again." if not_done else "That did not work."
     if missing_name is not None and not not_done:
         prefix = (
@@ -69,7 +64,6 @@ def fallback_line(state, reveal_ids: Sequence[str], *, not_done: bool = False, m
         )
     thing_id = bearing_thing(state, reveal_ids)
     if thing_id is None:
-        return f"{prefix}" if goal is None else f"{prefix} Goal: {goal}."
+        return prefix
     thing = bearing_name(state, thing_id)
-    goal_text = "" if goal is None else f" Goal: {goal}."
-    return f"{prefix}{goal_text} {protagonist_name(state.package)} can see {thing}."
+    return f"{prefix} {protagonist_name(state.package)} can see {thing}."
