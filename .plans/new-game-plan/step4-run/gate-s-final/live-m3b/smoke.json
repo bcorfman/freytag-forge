@@ -1,0 +1,9 @@
+{
+  "jev_model": "jev-1.13.0",
+  "jev_revision": "986ae9dc-150c-4797-952c-33d65379e528",
+  "llama_model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "ok": true,
+  "reason": "",
+  "requests": 2,
+  "revision": "986ae9dc-150c-4797-952c-33d65379e528"
+}
