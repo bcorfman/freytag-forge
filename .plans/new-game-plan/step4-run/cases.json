@@ -220,31 +220,34 @@
    "commands": [
     {
      "id": "S-1C-second-1",
-     "text": "Look around the freight terminal.",
+     "text": "Look around the loading docks.",
      "kind": "look",
      "about": [
-      "Kristin's truck"
+      "air vents",
+      "tire tracks",
+      "transfer van"
      ],
      "relocates": []
     },
     {
      "id": "S-1C-second-2",
-     "text": "Lift the lid of my laptop.",
+     "text": "Knock on the service entrance.",
      "kind": "action",
      "about": [
-      "Kristin's laptop"
+      "service entrance"
      ],
      "relocates": []
     },
     {
      "id": "S-1C-second-3",
-     "text": "Take my laptop from the center console.",
+     "text": "Set my watch on the water pallets.",
      "kind": "move",
      "about": [
-      "Kristin's laptop"
+      "Kristin's watch",
+      "water pallets"
      ],
      "relocates": [
-      "Kristin's laptop"
+      "Kristin's watch"
      ]
     }
    ]
