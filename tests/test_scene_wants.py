@@ -119,7 +119,15 @@ def test_scene_pressure_moments_load_for_2b_2c_and_1a(tmp_path):
                 sw(
                     "$theorist hooks a chair out of the aisle with his foot so nothing will scrape if they have to "
                     'move. "Two minutes," he whispers. "Then we go, with it or without it."'
-                )
+                ),
+                sw(
+                    "$theorist checks the end of the aisle, then the screen, then the aisle again. "
+                    '"Whatever you are doing," he whispers, "do it in the next minute."'
+                ),
+                sw(
+                    "$theorist has stopped whispering. He stands with his back to the shelving and his eyes on the "
+                    "gap where the aisle turns, counting the supervisor's steps."
+                ),
             ],
             "clock": ["Somewhere behind the terminals a door bangs shut. The audit has reached the next row."],
         },
