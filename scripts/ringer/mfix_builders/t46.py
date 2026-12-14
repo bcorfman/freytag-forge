@@ -1,0 +1,20 @@
+from common import *
+FILES = ["storygame/runtime/draft_turn.py"]
+SPEC = r'''TASK (the command is sent alone when a held thing is picked up; engine only, no story change). Owner decision: today `_prepare_held_use` in storygame/runtime/draft_turn.py moves a thing that has `use_held` (Michelle's phone, Kristin's laptop) into the protagonist's hands and then PREPENDS a sentence ("Kristin picked up Michelle's phone." or the thing's authored `take_text`) to the player's command, so the request shows a past-tense line as part of the command. The owner says that is not a command and must not be there. New behaviour: keep the world move exactly as it is (the thing is moved into the protagonist's hands before the request is built, `world.move`, same conditions, same order, same repair/setup state handling), but return the command UNCHANGED; send no pickup sentence and no `take_text` in the command. The request's THINGS list must therefore show the thing held by the protagonist (the row reads "Held by: Kristin") during that turn, and the world state after the turn must still have the thing in the protagonist's hands. Remove the now-unused code (`with_article`/`protagonist_name` imports only if nothing else uses them; ruff will tell). Do not touch storygame/runtime/taking.py (a different path), story files, or `item.take_text` in the story.
+EXACT NEW TESTS (names exact; write them first; reuse the fixtures in tests/test_draft_held_use.py):
+- tests/test_draft_held_use.py::test_held_use_command_is_sent_alone  (for "Read the text on Michelle's phone." in 1A the request `command` equals the player's command exactly and there is no "picked up" anywhere in the request text)
+- tests/test_draft_held_use.py::test_request_things_list_has_the_phone_held_by_kristin  (the rendered THINGS row of Michelle's phone contains "Held by: Kristin" and not "kitchen floor")
+- tests/test_draft_held_use.py::test_phone_stays_in_kristins_hands_after_the_turn  (after a fake-model turn "Read the text on Michelle's phone." the world parent of friend_phone is the protagonist)
+- tests/test_draft_held_use.py::test_laptop_is_sent_alone_too  (1C: "Lift the lid of my laptop." request command unchanged, laptop held by Kristin)
+Update old tests that pin the prefix: tests/test_draft_held_use.py (lines about 54, 71, 124, 134, 144), tests/test_draft_repair.py (about 482 and 614), tests/test_draft_request_limit.py (about 107), and anything else `rg "picked up" tests` shows that goes through `_prepare_held_use`. Do NOT edit tests/test_taking.py, tests/test_seating.py or tests/test_bench.py, and do NOT edit `.plans/new-game-plan/step4-run/m5-requests.jsonl` (it is rebuilt later).
+''' + "\n" + REFREEZE_SPEC + "\n" + pack(FILES, ["_prepare_held_use"]) + "\n" + impact(FILES, ["_prepare_held_use", "picked up"])
+names = ["test_held_use_command_is_sent_alone", "test_request_things_list_has_the_phone_held_by_kristin", "test_phone_stays_in_kristins_hands_after_the_turn", "test_laptop_is_sent_alone_too"]
+CHECK = DRY_FROZEN + r'''for f in dry/payloads.jsonl dry/m6/payloads.jsonl dry/m7/payloads.jsonl; do
+  $PY scripts/ringer/mfix_builders/diff_held.py $R/$f || { echo "a rebuilt request changed beyond the pickup sentence"; exit 1; }
+done
+timeout 300 $PY -m pytest -q -p no:cacheprovider -n 5 tests/test_draft_held_use.py tests/test_draft_repair.py tests/test_draft_request_limit.py tests/test_draft_turn.py tests/test_step4_proofs.py tests/test_taking.py > $W/out/wide.log 2>&1 || { tail -30 $W/out/wide.log; exit 1; }
+bad=$(git status --porcelain -- data || true)
+[ -z "$bad" ] || { echo "no story file may change in this task: $bad"; exit 1; }
+'''
+allowed = "^storygame/runtime/draft_turn\\.py$|^tests/|^\\.plans/new-game-plan/step4-run/(dry/|frozen-sha256\\.json$)|^\\.plans/qualification/"
+write("t46", manifest("t46", SPEC, CHECK, allowed, "A held-thing command is sent alone; the thing is held by Kristin in the request's things list and after the turn; every rebuilt frozen request differs only by the removed pickup sentence.", names, 3000, 12))

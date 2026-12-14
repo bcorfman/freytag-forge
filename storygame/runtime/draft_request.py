@@ -86,7 +86,9 @@ def offered_opportunities(projection: TurnKnowledgeContext) -> dict[str, str]:
 
 def instruction_lines(protagonist: str, flags: Mapping[str, bool], answer: str = "") -> list[str]:
     return [
-        *(line for line in ALWAYS_LINES[:4]),
+        *(line for line in ALWAYS_LINES[:2]),
+        *(line for line in ALWAYS_LINES[2:3] if flags.get("outline", False)),
+        ALWAYS_LINES[3],
         *(
             line.format(protagonist=protagonist, answer=answer)
             for trigger, line in CONDITIONAL_LINES
@@ -384,12 +386,24 @@ def _earlier(state: RuntimeState, world, records: Sequence[PieceRecord], line_in
     return result
 
 
-def _just_shown(state: RuntimeState, world, records: Sequence[PieceRecord]) -> str | None:
+def _just_shown(
+    state: RuntimeState, world, records: Sequence[PieceRecord], line_index: int | None = None
+) -> str | None:
+    current_line = line_index if line_index is not None else max((record.line_index for record in records), default=0)
     for record in reversed(records):
+        if record.line_index != current_line or record.scene != state.current_scene_id:
+            continue
         if record.outcome == "committed":
             text = record.text.strip()
             return text or None
+    committed_current_scene = any(
+        record.scene == state.current_scene_id and record.outcome == "committed" for record in records
+    )
+    if committed_current_scene:
+        return None
     scene = next(item for item in state.package.scenes if item.metadata.scene_id == state.current_scene_id)
+    if scene.metadata.scripted_opening:
+        return None
     true_facts = {fact.predicate for fact in state.facts.asserted if str(fact.value).lower() == "true"}
     texts = scene_entry_texts(scene.metadata, true_facts)
     text = "\n\n".join(texts).strip()
@@ -474,6 +488,14 @@ def _build_draft_payload(
     flags["place_room"] = state.phase != "climax" and invented_places_count(state) == 0
     flags["no_place_room"] = not flags["place_room"]
     flags["answered"] = answered is not None
+    current_scene = next(item for item in state.package.scenes if item.metadata.scene_id == state.current_scene_id)
+    off_route = is_off_route(state)
+    outline: dict[str, str] = {}
+    if off_route:
+        outline["goal"] = "None now. The planned story can no longer finish."
+    if projection.pressure and _outline_words(projection.pressure) != _outline_words(current_scene.metadata.objective):
+        outline["pressure"] = projection.pressure
+    flags["outline"] = bool(outline)
     handles = offered_opportunities(projection)
     flags["discovery"] = bool(handles)
     remembered, _remembered_id = remembered_detail(state, earlier)
@@ -507,15 +529,9 @@ def _build_draft_payload(
         ),
         "command": command,
         "scene": scene,
-        "outline": {
-            "goal": next(
-                item.metadata for item in state.package.scenes if item.metadata.scene_id == state.current_scene_id
-            ).objective
-        },
+        **({"outline": outline} if outline else {}),
         "PLACES": places,
     }
-    if is_off_route(state):
-        payload["outline"]["goal"] = "None now. The planned story can no longer finish."
     if handles:
         candidates_by_id = {candidate.id: candidate for candidate in projection.reveal_universe}
         payload["opportunities"] = [
@@ -525,14 +541,10 @@ def _build_draft_payload(
             }
             for handle, reveal_id in handles.items()
         ]
-    off_route = is_off_route(state)
     if open_threads := open_thread_rows(state, off_route=off_route):
         payload["open_threads"] = open_threads
     if remembered is not None:
         payload["remembered"] = remembered
-    goal = payload["outline"]["goal"]
-    if projection.pressure and _outline_words(projection.pressure) != _outline_words(goal):
-        payload["outline"]["pressure"] = projection.pressure
     claims_by_id = {claim.id: claim for claim in state.package.knowledge.knowledge}
     committed = [
         item.statement
@@ -544,7 +556,7 @@ def _build_draft_payload(
     earlier_values = _earlier(state, world, earlier, line_index)
     if earlier_values:
         payload["earlier_in_line"] = earlier_values
-    if shown := _just_shown(state, world, earlier):
+    if shown := _just_shown(state, world, earlier, line_index):
         payload["just_shown"] = shown
     return payload
 

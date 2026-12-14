@@ -11,7 +11,6 @@ from storygame.story_package.loader import load_story_package
 from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-SCENES = ("1A", "1B", "1C", "2A", "2B", "2C", "3A", "3B", "3C")
 
 
 def _prompt(package, scene_id: str) -> tuple[str, str]:
@@ -42,7 +41,7 @@ def test_kristin_bio_names_no_goal() -> None:
     assert "wants" not in bio
 
 
-@pytest.mark.parametrize("scene_id", SCENES)
-def test_every_scene_prompt_carries_its_own_goal_for_kristin(scene_id: str) -> None:
+@pytest.mark.parametrize("scene_id", ("2A", "2B", "2C"))
+def test_distinct_scene_pressure_stays_in_the_prompt_for_kristin(scene_id: str) -> None:
     _, user = _prompt(PACKAGE, scene_id)
     assert sw("What presses on $player.first now: ") in user

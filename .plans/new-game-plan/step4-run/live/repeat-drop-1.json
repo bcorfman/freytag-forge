@@ -1,0 +1,56 @@
+{
+  "proof": "drop-1",
+  "arm": "base",
+  "live_from": 1,
+  "turns": [
+    {
+      "turn": 1,
+      "command": "Search the back door for signs of forced entry.",
+      "replayed": false,
+      "text": "Kristin examines the back door more closely, noticing the splintered frame and the deadbolt, which appears to be still intact but now useless due to the damage to the frame. The door's inability to latch properly is a clear sign of a forced entry. As she looks at the back door, she notices that the splinters around the frame are fresh, suggesting that the break-in occurred recently.",
+      "stop": null
+    },
+    {
+      "turn": 2,
+      "command": "Inspect the wall calendar carefully.",
+      "replayed": false,
+      "text": "Kristin walks over to the wall calendar, her eyes scanning the paper calendar hanging on the wall by the refrigerator. She notices that it's a standard calendar with the current month displayed, and there are some notes scribbled in the margins. One thing that catches her eye is a note that says 'Meet J at 3 PM - discuss Eclipse'.",
+      "stop": null
+    },
+    {
+      "turn": 3,
+      "command": "Study the lake photograph closely.",
+      "replayed": false,
+      "text": "Kristin walks over to the refrigerator to study the lake photograph more closely. It's a picture of her and Michelle at a lake, held up by a pear-shaped magnet. The photograph appears to be a few years old, and it brings back memories of their trip together. As she looks at the photograph, she notices that Michelle is standing slightly behind her, with a subtle smile on her face, and the scenery behind them is a serene lake surrounded by trees. Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.",
+      "stop": null
+    },
+    {
+      "turn": 4,
+      "command": "Read the text on Michelle's phone.",
+      "replayed": false,
+      "text": "That did not work. Kristin can see the drawer.",
+      "stop": "piece_failure"
+    },
+    {
+      "turn": 5,
+      "command": "Look closely at the workstation.",
+      "replayed": false,
+      "text": "Kristin takes a closer look at the workstation, noticing the scratches on its surface and the way the light reflects off the empty space where the tablet and work bag used to be. The mug of tea and reading glasses seem untouched, but the manuscript pages have several red pen markings, including a few scribbled notes in the margin. One note in particular catches her eye: 'Echelon protocol compromised'.",
+      "stop": null
+    },
+    {
+      "turn": 6,
+      "command": "Open the drawer.",
+      "replayed": false,
+      "text": "Kristin reaches for the drawer in Michelle's workstation and pulls it open. The drawer slides out smoothly, revealing its contents. As it opens, Kristin notices that the inside of the drawer appears to be tidy, with various office supplies and papers organized neatly. One thing she notices about the drawer is that it has a small lip at the bottom to prevent items from sliding out.",
+      "stop": null
+    },
+    {
+      "turn": 7,
+      "command": "Check the mug of tea.",
+      "replayed": false,
+      "text": "Kristin walks over to the workstation and examines the mug of tea. It's still full, and the tea has not been disturbed. The liquid is calm, with no signs of splashing or spilling, which suggests that the mug was not touched during the alleged break-in. The mug itself appears to be in the same position as it would have been if Michelle had simply gotten up and left the room. A federal emergency patrol pulls up outside Michelle's house. Two officers get out. One walks to the front door. The other looks over the street.",
+      "stop": null
+    }
+  ]
+}

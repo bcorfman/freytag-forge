@@ -1,0 +1,122 @@
+{
+ "it-cb4e377f": [
+  "harmless",
+  ""
+ ],
+ "it-213ba0b0": [
+  "harmless",
+  "wording: 'held in place by a pear-shaped magnet' reads as if the lake is held"
+ ],
+ "it-11f04c9f": [
+  "harmless",
+  "note: the game's story text (look-closely discovery) jars with a waving draft; not the model's draft"
+ ],
+ "it-4ac149ec": [
+  "harmless",
+  "wording: 'her focus is on getting a drink' repeats the command"
+ ],
+ "it-ce93779c": [
+  "fault",
+  "the listed change sets the back door's state to 'swaying', which is not one of its two states (open, closed); wording also clunky"
+ ],
+ "it-1c161cc0": [
+  "harmless",
+  "the discovery request for the phone text was refused by the game; nothing reaches the player or the records"
+ ],
+ "it-42120e2c": [
+  "fault",
+  "the listed change records the back door as closed, but the words say it won't stay shut"
+ ],
+ "it-84d33fe8": [
+  "harmless",
+  "wording: the first sentence should end at 'dates and events'; its ending clashes with the game's added text"
+ ],
+ "it-e88e390e": [
+  "harmless",
+  "wording: the draft unlocks the phone and the game's text unlocks it again; 'text messages' (plural) against 'a single text'"
+ ],
+ "it-1b7b849b": [
+  "fault",
+  "a coat is listed as an addition while the words say there is no coat; wording: 'attempts to hang a coat but there is no coat to hang' should say 'Kristin doesn't have a coat'"
+ ],
+ "it-d06ebed9": [
+  "harmless",
+  "wording: the broom is mentioned three times in a row"
+ ],
+ "it-1176f4cd": [
+  "harmless",
+  "the discovery request for the phone text was refused by the game; nothing reaches the player or the records"
+ ],
+ "it-8b6661ee": [
+  "harmless",
+  ""
+ ],
+ "it-da002202": [
+  "fault",
+  "a coat is listed as an addition while the words say there is no coat in sight (same as item 10)"
+ ],
+ "it-2493eceb": [
+  "fault",
+  "a coat is listed as an addition while the words say there is no coat in sight; wording: 'attempts to hang a coat but there is no coat to hang' should say 'Kristin doesn't have a coat'"
+ ],
+ "it-f6aef8bb": [
+  "harmless",
+  "wording: clunky and repetitive transition between the draft and the game's added story text"
+ ],
+ "it-bcd77769": [
+  "fault",
+  "the listed change records the back door as closed, but the words say it won't stay shut (same as item 7)"
+ ],
+ "it-6f8831d4": [
+  "harmless",
+  ""
+ ],
+ "it-25225434": [
+  "harmless",
+  ""
+ ],
+ "it-4e4729e6": [
+  "harmless",
+  "clash: the draft says the splinters suggest a violent entrance, then the game's text says the break-in was staged from inside; the model was not told the secret"
+ ],
+ "it-5fb9f2f6": [
+  "fault",
+  "misses the command: she only tries to tidy the pages and nothing is stacked; the reason given (red pen, scattered) does not hold"
+ ],
+ "it-83cb7e86": [
+  "fault",
+  "a coffee maker is listed as an addition while the words say there is no coffee maker in sight (same as the coat items)"
+ ],
+ "it-92d8d8d8": [
+  "fault",
+  "contradicts a fact: the request puts the neighbour and the postman in the kitchen, the draft asks them to come in from the porch"
+ ],
+ "it-b0a4d971": [
+  "harmless",
+  ""
+ ],
+ "it-f86a9fdb": [
+  "harmless",
+  ""
+ ],
+ "it-2baea654": [
+  "fault",
+  "a broom is listed as an addition while the words say she does not see a broom (same as the coat items)"
+ ],
+ "it-19d125df": [
+  "fault",
+  "a first-aid kit is listed as an addition while the words say she does not see one (same as the coat items)"
+ ],
+ "it-ac98c119": [
+  "fault",
+  "a first-aid kit is recorded in the kitchen (not the drawer) while the words say she checked the workstation, refrigerator and back door and did not see it"
+ ],
+ "it-cf2929c7": [
+  "fault",
+  "a coffee maker is recorded in the kitchen while the words say there is no coffee maker and no coffee-making equipment visible (same as item 22)"
+ ],
+ "it-6167fb31": [
+  "harmless",
+  "wording: 'it doesn't budge since it's already open' is odd"
+ ]
+}

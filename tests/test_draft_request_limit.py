@@ -104,7 +104,7 @@ def test_narrow_on_does_not_protect_a_thing_named_only_in_the_full_command():
 
     candidates = _trim_candidates(
         state,
-        f"Kristin picked up {named_only_in_command}. Inspect the room.",
+        f"{named_only_in_command}. Inspect the room.",
         projection,
         narrow_on="Inspect the room.",
     )

@@ -479,7 +479,7 @@ def test_an_undeclared_state_retry_names_the_thing_and_value():
         r""""value":"on","by":"Kristin"}],"commitments":[],"discovery":"o7"}"""
     )
     result = repair_payload(
-        {"instructions": [], "command": "Kristin picked up Michelle's phone. Open Michelle's phone."},
+        {"instructions": [], "command": "Open Michelle's phone."},
         previous_reply="{}",
         refusals=[{"step": 7, "code": "undeclared_state", "fields": ["changes.0"]}],
         state=state,
@@ -611,7 +611,7 @@ def test_a_name_that_already_names_something_is_not_called_missing():
 def test_first_requests_are_unchanged_by_the_retry_changes():
     first_payload = {
         "instructions": ["original instruction"],
-        "command": "Kristin picked up Michelle's phone. Open Michelle's phone.",
+        "command": "Open Michelle's phone.",
     }
     result = repair_payload(
         first_payload,

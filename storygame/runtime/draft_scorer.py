@@ -11,6 +11,7 @@ from storygame.runtime.draft_history import records_from_log
 from storygame.runtime.draft_pacing import stall_count
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_state import UNSCORED, _load, _resolve, score_state_term
+from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.models import StoryPackage
@@ -385,26 +386,22 @@ def score_line(
                 fail(term, "not_published_fallback")
             continue
 
-        if term == "fallback(names goal and one visible thing)":
+        if term == "fallback(names one visible thing)":
             if package is None:
                 unknown(term)
                 continue
             matched = False
+            visible_clause = f"{protagonist_name(package)} can see "
             for record in records:
                 if not (
                     record.fallback and record.stop == "piece_failure" and record.text and record.text in published
                 ):
                     continue
-                scene = next((item.metadata for item in package.scenes if item.metadata.scene_id == record.scene), None)
-                if scene is None:
-                    continue
-                objective = scene.objective.rstrip(".")
-                after_objective = record.text.split(objective, 1)[1] if objective in record.text else ""
-                if " can see " in after_objective:
+                if visible_clause in record.text:
                     matched = True
                     break
             if not matched:
-                fail(term, "missing_goal_or_thing")
+                fail(term, "missing_thing")
             continue
 
         if term == "review_saw_delivery":
