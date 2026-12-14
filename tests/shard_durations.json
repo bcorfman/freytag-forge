@@ -238,6 +238,7 @@
     "tests/test_draft_travel_repair.py": 1.7,
     "tests/test_draft_clarify_scenarios.py": 5.78,
     "tests/test_draft_turn.py": 2.19,
+    "tests/test_draft_transition_cause.py": 8.19,
     "tests/test_draft_warning_cases.py": 1.62,
     "tests/test_draft_warnings.py": 0.0,
     "tests/test_draft_wire.py": 0.01,
