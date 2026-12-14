@@ -1,0 +1,1 @@
+smoke gate_s m3 m4: standing order 2026-12-13 (billed ceiling up to 3x, $3.30 / 3,000 requests); owner said 'a'. Reruns M3 and M4 on the game where the scripted 1A opening is not sent to the model as Just shown (t47); gate S first in the same folder (stops at the stale 1C second-visit lines as before). Estimate about 170 requests, about $0.20; stop and report above 230 requests.
