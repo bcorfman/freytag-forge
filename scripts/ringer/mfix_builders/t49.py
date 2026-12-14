@@ -1,0 +1,20 @@
+from common import *
+FILES = ["storygame/runtime/draft_additions.py", "storygame/runtime/draft_judge.py"]
+SPEC = r'''TASK (narrow t48: an addition the player named is NOT dropped; it keeps its repair). t48 added `denied_addition_refs(prose, additions, changes, commitments)` in storygame/runtime/draft_additions.py, called in `_build_context` in storygame/runtime/draft_judge.py. Live proof showed a side effect: when the player names the thing ("Hang a coat on the back door.", "Look for a broom"), t48 now drops the addition BEFORE the player-named-thing rule, so the model's first draft ("... but there is no coat to hang") is published as is. Before t48 that draft was refused as `player_named_creation` and repaired into a better line ("she can't find one in the kitchen"). Keep the repair path for those; t48 must only act on a thing the player did NOT name (the coffee maker for "Make a cup of coffee in the kitchen.": "maker" is not a word of the command).
+CHANGE, exactly: give `denied_addition_refs` a keyword parameter `command: str = ""`. An addition is NOT returned (it is left for the existing player-named rule) when `addition.made_from` is non-empty, or when `_name_words_in_command(addition.name, _words(command))` is true (reuse those two existing helpers; do not copy their logic; do not change them). With the default empty command nothing changes versus t48 except nothing is excluded, so every existing t48 test passes untouched. In `_build_context`, pass `command=prepared.request.payload["command"]` (the same value `apply_additions` already gets).
+EXACT NEW TESTS (names exact; write them first; put them next to the t48 tests):
+- tests/test_draft_additions.py::test_a_denied_addition_the_player_named_is_not_returned  (command "Hang a coat on the back door.", prose "there is no coat to hang", addition "coat" -> empty; the same call without `command` still returns it)
+- tests/test_draft_additions.py::test_a_denied_addition_with_made_from_is_not_returned  (an addition with non-empty `made_from` whose name is denied in the prose -> empty)
+- tests/test_draft_additions.py::test_a_denied_addition_the_player_did_not_name_is_still_returned  (command "Make a cup of coffee in the kitchen.", addition "coffee maker" denied -> returned)
+- tests/test_draft_turn.py::test_a_player_named_thing_the_prose_denies_takes_the_repair_path  (a fake first reply for "Hang a coat on the back door." that says "there is no coat to hang" and lists a coat: the turn refuses it as `player_named_creation`, sends the repair request, and the line record's `denied_additions` stays empty; use the existing helper style in the t48 turn tests)
+No other file may change except tests/ and scripts/mutation_exemptions/t49.json if needed.
+''' + "\n" + pack(["storygame/runtime/draft_additions.py"], ["denied_addition_refs", "_validate_command_named_additions", "_name_words_in_command", "_words"]) + "\n" + pack(["storygame/runtime/draft_judge.py"], ["_build_context"])
+names = ["test_a_denied_addition_the_player_named_is_not_returned", "test_a_denied_addition_with_made_from_is_not_returned", "test_a_denied_addition_the_player_did_not_name_is_still_returned", "test_a_player_named_thing_the_prose_denies_takes_the_repair_path"]
+CHECK = r'''$PY scripts/ringer/mfix_builders/denied_corpus.py > $W/out/corpus.log 2>&1 || { tail -20 $W/out/corpus.log; echo "the replay of saved replies through denied_addition_refs failed"; exit 1; }
+tail -1 $W/out/corpus.log
+timeout 400 $PY -m pytest -q -p no:cacheprovider -n 5 tests/test_draft_additions.py tests/test_draft_turn.py tests/test_draft_reply.py tests/test_draft_record.py tests/test_step4_proofs.py > $W/out/wide.log 2>&1 || { tail -30 $W/out/wide.log; exit 1; }
+bad=$(git status --porcelain -- data || true)
+[ -z "$bad" ] || { echo "no story file may change in this task: $bad"; exit 1; }
+'''
+allowed = "^storygame/runtime/(draft_additions|draft_judge)\\.py$|^tests/"
+write("t49", manifest("t49", SPEC, CHECK, allowed, "A denied addition the player named keeps its repair; only an unnamed one (the coffee maker) is dropped.", names, 3000, 12))
