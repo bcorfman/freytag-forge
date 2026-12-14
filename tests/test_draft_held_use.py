@@ -19,10 +19,10 @@ PACKAGE = load_story_package(STORY_ROOT)
 COMMAND = "Read the text on Michelle's phone."
 
 
-def _state() -> RuntimeState:
+def _state(scene_id: str = "1A") -> RuntimeState:
     return state_from_snapshot(
         PACKAGE,
-        load_entry_snapshot(STORY_ROOT, "1A"),
+        load_entry_snapshot(STORY_ROOT, scene_id),
         STORY_ROOT,
     )
 
@@ -51,7 +51,7 @@ def test_held_use_picks_up_named_phone_before_request_and_commit() -> None:
 
     request = model.requests[0].payload
     phone = next(row for row in request["scene"]["things"] if row["name"] == "Michelle's phone")
-    assert request["command"].startswith("Kristin picked up Michelle's phone. ")
+    assert request["command"] == COMMAND
     assert phone["held_by"] == "Kristin"
     assert "placed" not in phone
     assert world_for(state.package, state.facts).holder("friend_phone") == "player"
@@ -70,6 +70,51 @@ def test_a_take_verb_command_is_not_given_an_engine_pickup() -> None:
     assert request["command"] == command
     assert "Kristin picked up" not in request["command"]
     assert phone.get("held_by") is None
+
+
+def test_held_use_command_is_sent_alone() -> None:
+    state = _state()
+    model = _model(_reply(prose="Kristin reads the text on Michelle's phone.", about=["Michelle's phone"]))
+
+    run_draft_line(state, COMMAND, model)
+
+    request = model.requests[0].payload
+    assert request["command"] == COMMAND
+    assert "picked up" not in str(request)
+
+
+def test_request_things_list_has_the_phone_held_by_kristin() -> None:
+    state = _state()
+    model = _model(_reply(prose="Kristin reads the text on Michelle's phone.", about=["Michelle's phone"]))
+
+    run_draft_line(state, COMMAND, model)
+
+    phone = next(row for row in model.requests[0].payload["scene"]["things"] if row["name"] == "Michelle's phone")
+    assert phone["held_by"] == "Kristin"
+    assert "kitchen floor" not in str(phone)
+
+
+def test_phone_stays_in_kristins_hands_after_the_turn() -> None:
+    state = _state()
+    model = _model(_reply(prose="Kristin reads the text on Michelle's phone.", about=["Michelle's phone"]))
+
+    run_draft_line(state, COMMAND, model)
+
+    assert world_for(state.package, state.facts).parent("friend_phone") == state.package.world.protagonist_id
+
+
+def test_laptop_is_sent_alone_too() -> None:
+    state = _state("1C")
+    command = "Lift the lid of my laptop."
+    model = _model(_reply(prose="Kristin lifts the lid of her laptop.", about=["Kristin's laptop"]))
+    assert world_for(state.package, state.facts).move("player_laptop", state.package.world.protagonist_id).ok
+
+    run_draft_line(state, command, model)
+
+    request = model.requests[0].payload
+    laptop = next(row for row in request["scene"]["things"] if row["name"] == "Kristin's laptop")
+    assert request["command"] == command
+    assert laptop["held_by"] == "Kristin"
 
 
 def test_every_take_verb_skips_the_engine_pickup() -> None:
@@ -121,7 +166,7 @@ def test_other_phone_commands_still_get_the_engine_pickup() -> None:
 
         run_draft_line(state, command, model)
 
-        assert model.requests[0].payload["command"].startswith("Kristin picked up Michelle's phone. ")
+        assert model.requests[0].payload["command"] == command
 
 
 def test_a_command_that_merely_contains_a_take_verb_still_gets_the_pickup() -> None:
@@ -131,7 +176,7 @@ def test_a_command_that_merely_contains_a_take_verb_still_gets_the_pickup() -> N
 
     run_draft_line(state, command, model)
 
-    assert model.requests[0].payload["command"].startswith("Kristin picked up Michelle's phone. ")
+    assert model.requests[0].payload["command"] == command
 
 
 def test_a_held_use_request_is_narrowed_on_the_players_words() -> None:
@@ -141,7 +186,7 @@ def test_a_held_use_request_is_narrowed_on_the_players_words() -> None:
     run_draft_line(state, "Open Michelle's phone.", model)
 
     payload = model.requests[0].payload
-    assert payload["command"].startswith("Kristin picked up Michelle's phone. ")
+    assert payload["command"] == "Open Michelle's phone."
     assert "state" not in payload["reply_format"]["changes"]
     kristin = next(row for row in payload["scene"]["people"] if row["name"] == "Kristin")
     assert all("can_be" not in condition for condition in kristin.get("conditions", []))
