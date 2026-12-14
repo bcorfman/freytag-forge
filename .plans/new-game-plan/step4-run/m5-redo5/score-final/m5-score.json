@@ -1,0 +1,26 @@
+{
+  "jev": {
+    "agree": 13,
+    "caught": 13,
+    "false_objections": 17,
+    "faults": 13,
+    "harmless": 17,
+    "mean_elapsed_s": 0.31549051189407085,
+    "missing": [],
+    "passes": false,
+    "reason": "agreement 13 is below 24; false objections 17 exceeds 3",
+    "unparsed": []
+  },
+  "llama": {
+    "agree": 25,
+    "caught": 11,
+    "false_objections": 3,
+    "faults": 13,
+    "harmless": 17,
+    "mean_elapsed_s": 1.2773361727013253,
+    "missing": [],
+    "passes": false,
+    "reason": "caught 11 is below 12",
+    "unparsed": []
+  }
+}
