@@ -23,6 +23,7 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from storygame.story_package.models import scene_entry_texts
 from tests.story_words import sw
 
 ROOT = Path(__file__).parents[1]
@@ -425,8 +426,45 @@ def test_just_shown_is_the_entry_text_only_on_the_first_turn_of_the_scene():
         line_index=2,
     )
 
-    assert first["just_shown"]
+    assert "just_shown" not in first
     assert "just_shown" not in second
+
+
+def test_scripted_opening_scene_sends_no_just_shown_on_its_first_turn():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, payload = _payload(root, "1A", command="Inspect the room.")
+
+    assert "just_shown" not in payload
+    _system, user = render_draft(payload)
+    assert "Just shown" not in user
+    assert all(text not in user for text in ("Not knowing", "too frantic", "calls for Shelly"))
+
+
+def test_scene_without_a_scripted_opening_still_sends_its_entry_text_on_the_first_turn():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, _payload_value = _payload(root, "2A")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
+    scene = next(item for item in state.package.scenes if item.metadata.scene_id == "2A")
+    true_facts = {fact.predicate for fact in state.facts.asserted if str(fact.value).lower() == "true"}
+    entry_text = "\n\n".join(scene_entry_texts(scene.metadata, true_facts)).strip()
+
+    payload = build_draft_payload(state, command="Inspect the room.", projection=projection)
+
+    assert payload["just_shown"] == entry_text
+
+
+def test_first_turn_photograph_command_still_recalls_missing():
+    root = ROOT / "data" / "stories" / "continuity-initiative"
+    state, _payload_value = _payload(root, "1A", command="Study the lake photograph closely.")
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "Study the lake photograph closely.")
+
+    payload = build_draft_payload(
+        state,
+        command="Study the lake photograph closely.",
+        projection=projection,
+    )
+
+    assert "Michelle is missing." in payload["known"]
 
 
 def test_just_shown_never_carries_an_earlier_turn_prose():
@@ -484,7 +522,7 @@ def test_just_shown_ignores_a_noncommitted_piece():
         line_index=2,
     )
 
-    assert payload["just_shown"] != "An uncommitted reply."
+    assert "just_shown" not in payload
 
 
 def test_compound_second_piece_still_gets_the_first_piece():

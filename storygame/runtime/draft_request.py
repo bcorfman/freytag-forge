@@ -402,6 +402,8 @@ def _just_shown(
     if committed_current_scene:
         return None
     scene = next(item for item in state.package.scenes if item.metadata.scene_id == state.current_scene_id)
+    if scene.metadata.scripted_opening:
+        return None
     true_facts = {fact.predicate for fact in state.facts.asserted if str(fact.value).lower() == "true"}
     texts = scene_entry_texts(scene.metadata, true_facts)
     text = "\n\n".join(texts).strip()
