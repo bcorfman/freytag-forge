@@ -68,6 +68,7 @@
     "tests/story_source/test_parity_within_scene_order.py": 0.01,
     "tests/story_source/test_reader.py": 0.14,
     "tests/story_source/test_scene_order_key.py": 3.44,
+    "tests/story_source/test_scene_lines.py": 15.78,
     "tests/story_source/test_yamlio.py": 3.1,
     "tests/test_1a_arrival_glance.py": 3.2,
     "tests/test_1a_back_door_gap.py": 0.14,

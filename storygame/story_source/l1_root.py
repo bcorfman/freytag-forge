@@ -371,6 +371,17 @@ def _validate_catalog(file: str, value: dict[object, object], diagnostics: list[
         if not isinstance(records, dict):
             continue
         for identifier, record in records.items():
+            if isinstance(identifier, str) and identifier == "lines":
+                diagnostics.append(
+                    _diagnostic(
+                        "L1.variable_id",
+                        file,
+                        section,
+                        str(identifier),
+                        "variable id 'lines' is reserved for scene-local line templates",
+                    )
+                )
+                continue
             if section == "items" and not isinstance(record, dict):
                 continue
             if section == "items" and "noun" not in record:

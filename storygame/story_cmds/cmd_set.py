@@ -236,6 +236,15 @@ def _locate(root: Path, address: str, *, allow_record: bool = False) -> _Locatio
             return _Location(path, document, document, "protected_entities")
         return _Location(path, document, document, "protected_entities", missing=True)
     kind, identifier, fields = _parse_address(address)
+    if kind == "scene" and len(fields) == 2 and fields[0][0] == "lines" and fields[1][1] is None:
+        path = root / "scenes" / f"{identifier}.yaml"
+        if not path.is_file():
+            raise _AddressError(address)
+        document = load_document(path)
+        lines = document.setdefault("lines", {})
+        if not isinstance(lines, dict):
+            raise _AddressError(address)
+        return _Location(path, document, lines, fields[1][0], missing=fields[1][0] not in lines)
     if kind == "fact" and identifier in {f"scene_{path.stem.lower()}_entry_known" for path in _scene_files(root)}:
         raise _Refused("generated entry facts cannot be edited")
     if kind == "delivery" and not fields and allow_record:
