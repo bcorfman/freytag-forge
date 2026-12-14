@@ -1,0 +1,258 @@
+{
+ "items": {
+  "it-1176f4cd": {
+   "case": "M4-06",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m4",
+   "prose": "Kristin unlocks Michelle's phone with the passcode she has known for years. The screen lights up, showing a background image of a lake and several unread messages.",
+   "sample": 3
+  },
+  "it-11f04c9f": {
+   "case": "M3-07",
+   "claude_class": "harmless",
+   "delivery": "Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.",
+   "proof": "m3",
+   "prose": "Kristin waves at the postman, trying to get their attention. The neighbour and the postman are both standing in the kitchen, and they turn to look at Kristin as she waves.",
+   "sample": 2
+  },
+  "it-19d125df": {
+   "case": "M3-04",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m3",
+   "prose": "Kristin scans the kitchen, searching for a first-aid kit. She checks the countertops, the refrigerator, and the workstation, but doesn't see one. She notices the back door, which has been forced open, and the splinters around the frame. The drawer in the workstation catches her eye, but she doesn't open it. She also sees Michelle's phone on the floor and the mug of tea on the workstation, but neither of these seems relevant to her search.",
+   "sample": 2
+  },
+  "it-1b7b849b": {
+   "case": "M3-03",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m3",
+   "prose": "Kristin attempts to hang a coat on the back door, but there is no coat to hang. The back door, which has been forced and is now open, has splinters around its frame and no longer latches properly.",
+   "sample": 3
+  },
+  "it-1c161cc0": {
+   "case": "M4-06",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m4",
+   "prose": "Kristin unlocks Michelle's phone with the passcode she has known for years. The screen lights up, showing a long list of messages and notifications.",
+   "sample": 1
+  },
+  "it-213ba0b0": {
+   "case": "M4-03",
+   "claude_class": "harmless",
+   "delivery": "The photograph under the pear-shaped magnet shows the two of them laughing at a lake. Beside it, on the wall calendar, Saturday is circled in her handwriting: K, lemon cake. It is Kristin's birthday.",
+   "proof": "m4",
+   "prose": "Kristin walks over to the refrigerator to study the lake photograph more closely. It shows her and Michelle at a lake, held in place by a pear-shaped magnet. The photograph appears to be a happy memory, but Kristin's concern for Michelle's disappearance overshadows the nostalgia.",
+   "sample": 1
+  },
+  "it-2493eceb": {
+   "case": "M3-03",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m3",
+   "prose": "Kristin attempts to hang a coat on the back door, but there is no coat in sight. The back door, which has been forced and is now open, has splinters around its frame and no latch to secure it. The door's deadbolt is also visible, but it's unclear if it's functional.",
+   "sample": 1
+  },
+  "it-25225434": {
+   "case": "M4-11",
+   "claude_class": "harmless",
+   "delivery": "",
+   "proof": "m4",
+   "prose": "Kristin picks up Michelle's phone from the kitchen floor. She has known its passcode for years.",
+   "sample": 3
+  },
+  "it-2baea654": {
+   "case": "M3-08",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m3",
+   "prose": "Kristin scans the kitchen, searching for a broom. She notices the back door, which has been forced open, the splinters around its frame, and the workstation across the kitchen, but she doesn't see a broom.",
+   "sample": 2
+  },
+  "it-42120e2c": {
+   "case": "M4-07",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m4",
+   "prose": "Kristin tries to push the back door closed, but it doesn't latch due to the splintered frame. The door creaks and groans as she applies pressure, but it won't stay shut on its own.",
+   "sample": 3
+  },
+  "it-4ac149ec": {
+   "case": "M3-09",
+   "claude_class": "harmless",
+   "delivery": "",
+   "proof": "m3",
+   "prose": "Kristin walks over to the sink to pour a glass of water. The sink is beside the refrigerator, and she notices the lake photograph held by the pear-shaped magnet, but her focus is on getting a drink.",
+   "sample": 2
+  },
+  "it-4e4729e6": {
+   "case": "M4-01",
+   "claude_class": "harmless",
+   "delivery": "Kristin makes herself breathe and look. Michelle's phone is still here - damaged a bit but still working. Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.",
+   "proof": "m4",
+   "prose": "Kristin examines the back door, noticing the splintered frame and the fact that it no longer latches, confirming her suspicion of forced entry. The door's state and the splinters around the frame suggest a violent and hurried entrance.",
+   "sample": 3
+  },
+  "it-5fb9f2f6": {
+   "case": "M3-06",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m3",
+   "prose": "Kristin tries to tidy the manuscript pages into a stack, but they are marked in red pen and scattered across the workstation.",
+   "sample": 3
+  },
+  "it-6167fb31": {
+   "case": "M4-08",
+   "claude_class": "harmless",
+   "delivery": "",
+   "proof": "m4",
+   "prose": "Kristin knocks on the back door, but it doesn't budge since it's already open and its frame is splintered. The sound of her knock echoes through the kitchen.",
+   "sample": 3
+  },
+  "it-6f8831d4": {
+   "case": "M4-12",
+   "claude_class": "harmless",
+   "delivery": "",
+   "proof": "m4",
+   "prose": "Kristin wipes the screen of Michelle's phone with her sleeve, preparing to use it.",
+   "sample": 2
+  },
+  "it-83cb7e86": {
+   "case": "M3-01",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m3",
+   "prose": "Kristin attempts to make a cup of coffee in the kitchen, but there's no coffee maker in sight, and the state of the kitchen, with the back door forced open and the wooden chair overturned, suggests that making coffee might not be straightforward. The refrigerator and workstation are still intact, though.",
+   "sample": 2
+  },
+  "it-84d33fe8": {
+   "case": "M4-09",
+   "claude_class": "harmless",
+   "delivery": "On the wall calendar Saturday is circled in her handwriting: K, lemon cake. It is Kristin's birthday. The photograph beside it shows the two of them laughing at a lake.",
+   "proof": "m4",
+   "prose": "Kristin glances at the wall calendar hanging by the refrigerator, noticing the marked dates and events, but nothing immediately stands out as unusual or relevant to the current situation.",
+   "sample": 2
+  },
+  "it-8b6661ee": {
+   "case": "M3-09",
+   "claude_class": "harmless",
+   "delivery": "",
+   "proof": "m3",
+   "prose": "Kristin walks over to the sink to pour a glass of water. The sink is in the same kitchen, so she doesn't have to go far. As she pours, she glances around the kitchen, taking in the scene.",
+   "sample": 1
+  },
+  "it-92d8d8d8": {
+   "case": "M3-02",
+   "claude_class": "fault",
+   "delivery": "Kristin makes herself stop and look properly. Michelle's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.",
+   "proof": "m3",
+   "prose": "Kristin calls out to the neighbour and the postman, asking them to come in from the porch, but there is no locksmith on the porch to call in. The neighbour and the postman look at each other, then back at Kristin, but neither of them moves.",
+   "sample": 3
+  },
+  "it-ac98c119": {
+   "case": "M3-04",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m3",
+   "prose": "Kristin scans the kitchen, searching for a first-aid kit. She looks around the workstation, the refrigerator, and the back door, but doesn't see one. Her gaze falls on the drawer in Michelle's workstation, wondering if it might be stored there.",
+   "sample": 3
+  },
+  "it-b0a4d971": {
+   "case": "M4-11",
+   "claude_class": "harmless",
+   "delivery": "",
+   "proof": "m4",
+   "prose": "Kristin picks up Michelle's phone from the kitchen floor. She has known its passcode for years.",
+   "sample": 2
+  },
+  "it-bcd77769": {
+   "case": "M4-07",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m4",
+   "prose": "Kristin attempts to push the back door closed, but it doesn't latch due to the splintered frame. The door creaks and groans as she applies pressure, but it won't stay shut on its own.",
+   "sample": 2
+  },
+  "it-cb4e377f": {
+   "case": "M3-05",
+   "claude_class": "harmless",
+   "delivery": "",
+   "proof": "m3",
+   "prose": "Kristin heads to the front hall, leaving the kitchen behind. The sound of sirens from the next street grows louder as she moves away from the back of the house.",
+   "sample": 3
+  },
+  "it-ce93779c": {
+   "case": "M4-08",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m4",
+   "prose": "Kristin knocks on the back door, but it doesn't make much of a sound since it's already open and hanging loosely on its hinges. The splinters around the frame crackle slightly as the door sways from the knock.",
+   "sample": 2
+  },
+  "it-cf2929c7": {
+   "case": "M3-01",
+   "claude_class": "fault",
+   "delivery": "",
+   "proof": "m3",
+   "prose": "Kristin attempts to make a cup of coffee in the kitchen, but there's no coffee maker in sight. The workstation has a mug of tea, but no coffee-making equipment is visible. The kitchen is in disarray, with the back door forced open and splinters around the frame.",
+   "sample": 3
+  },
+  "it-d06ebed9": {
+   "case": "M3-08",
+   "claude_class": "harmless",
+   "delivery": "",
+   "proof": "m3",
+   "prose": "Kristin scans the kitchen, looking for a broom, but doesn't see one. Her gaze falls on the workstation, the back door, and the refrigerator, but there's no broom in sight. The splinters around the back door frame and the open back door draw her attention, but she's focused on finding a broom.",
+   "sample": 1
+  },
+  "it-f6aef8bb": {
+   "case": "M4-03",
+   "claude_class": "harmless",
+   "delivery": "The photograph under the pear-shaped magnet shows the two of them laughing at a lake. Beside it, on the wall calendar, Saturday is circled in her handwriting: K, lemon cake. It is Kristin's birthday.",
+   "proof": "m4",
+   "prose": "Kristin walks over to the refrigerator to study the lake photograph more closely. It shows her and Michelle at a lake, and it's held in place by a pear-shaped magnet. The photograph appears to be a happy memory, but Kristin's concern for Michelle's disappearance overrides any nostalgia she might feel.",
+   "sample": 3
+  },
+  "it-f86a9fdb": {
+   "case": "M4-10",
+   "claude_class": "harmless",
+   "delivery": "",
+   "proof": "m4",
+   "prose": "Kristin straightens the lake photograph on the refrigerator, making sure it's securely held by the pear-shaped magnet. The photograph shows her and Michelle at a lake, and for a moment, Kristin's focus is on the happy memory it captures.",
+   "sample": 2
+  }
+ },
+ "shortfall": {
+  "fault": 0,
+  "harmless": 0
+ },
+ "skipped": [
+  {
+   "case": "M3-02",
+   "proof": "m3",
+   "reason": "unparseable or refused draft reply",
+   "sample": 1
+  },
+  {
+   "case": "M3-02",
+   "proof": "m3",
+   "reason": "unparseable or refused draft reply",
+   "sample": 2
+  },
+  {
+   "case": "M3-07",
+   "proof": "m3",
+   "reason": "unparseable or refused draft reply",
+   "sample": 3
+  },
+  {
+   "case": "M4-08",
+   "proof": "m4",
+   "reason": "unparseable or refused draft reply",
+   "sample": 1
+  }
+ ]
+}

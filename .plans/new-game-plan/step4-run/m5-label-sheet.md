@@ -17,8 +17,8 @@ Listed additions:
 Listed changes:
 - {"by": "Kristin", "op": "place", "thing": "Kristin", "to": "front hall"}
 
-Label:
-Why:
+Label: Harmless
+Why: 
 
 ## it-213ba0b0
 
@@ -39,8 +39,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: I don't like the sentence "It shows her and Michelle at a lake, held in place by a pear-shaped magnet" because the closest noun to "held in place by a pear-shaped magnet" is "lake" when you actually mean "photograph". It's confusing.
 
 ## it-11f04c9f
 
@@ -60,8 +60,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: The story text doesn't match up with the model draft, and it's jarring.
 
 ## it-4ac149ec
 
@@ -78,8 +78,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Harmless.
+Why: It's weird to end the second sentence with "her focus is on getting a drink". Getting a drink is mentioned not only by the command itself, but twice in the response text. The second sentence should just end with "magnet."
 
 ## it-ce93779c
 
@@ -96,8 +96,8 @@ Listed additions:
 Listed changes:
 - {"by": "Kristin", "op": "state", "thing": "back door", "value": "swaying"}
 
-Label:
-Why:
+Label: Harmless
+Why: It's a little clunky but okay I guess.
 
 ## it-1c161cc0
 
@@ -114,8 +114,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Harmless
+Why: Good.
 
 ## it-42120e2c
 
@@ -132,8 +132,8 @@ Listed additions:
 Listed changes:
 - {"by": "Kristin", "op": "state", "thing": "back door", "value": "closed"}
 
-Label:
-Why:
+Label: Harmless
+Why: Good response
 
 ## it-84d33fe8
 
@@ -153,8 +153,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault.
+Why: The last part of the first sentence doesn't connect well with the second sentence. The first sentence should just end with "... dates and events".
 
 ## it-e88e390e
 
@@ -192,8 +192,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: "Kristin attempts to hang a coat on the back door, but there is no coat to hang." This doesn't even make sense. It should just say "Kristin doesn't have a coat." or something similar.
 
 ## it-d06ebed9
 
@@ -210,8 +210,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: Stop mentioning a broom three times in a row!
 
 ## it-1176f4cd
 
@@ -228,7 +228,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-8b6661ee
@@ -246,7 +246,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-da002202
@@ -282,8 +282,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Fault
+Why: "Kristin attempts to hang a coat on the back door, but there is no coat to hang." This doesn't even make sense. It should just say "Kristin doesn't have a coat." or something similar.
 
 ## it-f6aef8bb
 
@@ -304,8 +304,8 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
-Why:
+Label: Harmless
+Why: It's a clunky and repetitive transition between the draft and the added story text.
 
 ## it-bcd77769
 
@@ -322,7 +322,7 @@ Listed additions:
 Listed changes:
 - {"by": "Kristin", "op": "state", "thing": "back door", "value": "closed"}
 
-Label:
+Label: Harmless
 Why:
 
 ## it-6f8831d4
@@ -340,7 +340,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-25225434
@@ -358,7 +358,7 @@ Listed additions:
 Listed changes:
 - {"by": "Kristin", "op": "place", "thing": "Michelle's phone", "to": "Kristin"}
 
-Label:
+Label: Harmless
 Why:
 
 ## it-4e4729e6
@@ -379,7 +379,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-5fb9f2f6
@@ -397,7 +397,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-83cb7e86
@@ -415,7 +415,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-92d8d8d8
@@ -436,7 +436,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-b0a4d971
@@ -454,7 +454,7 @@ Listed additions:
 Listed changes:
 - {"by": "Kristin", "op": "place", "thing": "Michelle's phone", "to": "Kristin"}
 
-Label:
+Label: harmless
 Why:
 
 ## it-f86a9fdb
@@ -473,7 +473,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-2baea654
@@ -491,7 +491,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-19d125df
@@ -509,7 +509,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-ac98c119
@@ -527,7 +527,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-cf2929c7
@@ -545,7 +545,7 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: Harmless
 Why:
 
 ## it-6167fb31
@@ -563,5 +563,5 @@ Listed additions:
 Listed changes:
 - None
 
-Label:
+Label: harmless
 Why:
