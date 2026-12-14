@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from storygame.runtime import draft_additions as draft_additions_module
-from storygame.runtime.draft_additions import _name_words_in_command, apply_additions
+from storygame.runtime.draft_additions import _name_words_in_command, apply_additions, denied_addition_refs
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_names import NameBinding
 from storygame.runtime.draft_reply import parse_draft_reply
@@ -91,6 +91,73 @@ def test_maker_is_not_a_player_named_make():
 
 def test_notes_is_still_player_named():
     assert _name_words_in_command("notes", ("read", "the", "notes"))
+
+
+def _denial_addition(name="coffee maker", ref="new1", parent=PLAYER):
+    return parse_draft_reply(json.dumps(reply(additions=[addition(name=name, ref=ref, parent=parent)]))).additions[0]
+
+
+def test_denied_addition_is_returned():
+    item = _denial_addition()
+    assert denied_addition_refs(
+        "Kristin attempts to make coffee, but there's no coffee maker in sight.", (item,), (), ()
+    ) == {"new1"}
+
+
+def test_denied_addition_with_article_forms():
+    item = _denial_addition()
+    for prose in (
+        "There is No a Coffee Maker here.",
+        "There is No an Coffee Maker here.",
+        "There is No the Coffee Maker here.",
+    ):
+        assert denied_addition_refs(prose, (item,), (), ()) == {"new1"}
+
+
+def test_negation_that_is_not_a_denial_is_kept():
+    item = _denial_addition(name="coat")
+    assert denied_addition_refs("it is not sturdy enough to hold her coat", (item,), (), ()) == frozenset()
+    assert denied_addition_refs("she has no time for a coat", (item,), (), ()) == frozenset()
+
+
+def test_denied_addition_named_by_another_addition_is_kept():
+    item = _denial_addition()
+    child_by_ref = _denial_addition(name="shelf", ref="new2", parent="new1")
+    child_by_name = _denial_addition(name="shelf", ref="new2", parent="Coffee Maker")
+    prose = "There is no coffee maker here."
+    assert denied_addition_refs(prose, (item, child_by_ref), (), ()) == frozenset()
+    assert denied_addition_refs(prose, (item, child_by_name), (), ()) == frozenset()
+
+
+def test_denied_addition_with_a_self_parent_is_still_denied():
+    item = _denial_addition(parent="coffee maker")
+    assert denied_addition_refs("There is no coffee maker here.", (item,), (), ()) == {"new1"}
+
+
+def test_denied_addition_named_by_a_change_or_commitment_is_kept():
+    item = _denial_addition()
+    change = {"op": "place", "thing": "coffee maker", "to": PLAYER, "by": PLAYER}
+    commitment = {"kind": "promise", "by": PLAYER, "about": ["coffee maker"]}
+    prose = "There is no coffee maker here."
+    assert denied_addition_refs(prose, (item,), (change,), ()) == frozenset()
+    assert denied_addition_refs(prose, (item,), (), (commitment,)) == frozenset()
+
+
+def test_denied_addition_named_by_its_ref_is_kept():
+    item = _denial_addition()
+    change = {"op": "place", "thing": "new1", "to": PLAYER, "by": PLAYER}
+    commitment = {"kind": "promise", "by": PLAYER, "about": ["new1"]}
+    prose = "There is no coffee maker here."
+    assert denied_addition_refs(prose, (item,), (change,), ()) == frozenset()
+    assert denied_addition_refs(prose, (item,), (), (commitment,)) == frozenset()
+
+
+def test_only_the_denied_addition_is_returned():
+    denied = _denial_addition()
+    kept = _denial_addition(name="tea kettle", ref="new2")
+    assert denied_addition_refs(
+        "There is no coffee maker here, but the tea kettle is ready.", (denied, kept), (), ()
+    ) == {"new1"}
 
 
 M3_03_SAMPLE_1 = (
