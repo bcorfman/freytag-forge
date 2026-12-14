@@ -131,12 +131,12 @@ def committed_state_fields(before, state: RuntimeState, finished) -> dict:
         dict(
             tentpole_fired=tentpole_for(state.package, [item.model_dump(mode="json") for item in added]),
             pressure_source=("authored_beat" if state.last_turn_delivery.complication_text is not None else None),
-            # A scene move is timer-driven only when a visit pacing beat completed its bridge.
+            # A scene move is timer-driven when a deadline backstop fired or a visit pacing beat completed its bridge.
             transition_cause=(
                 "none"
                 if state.current_scene_id == before.current_scene_id
                 else "timer"
-                if _timer_transition(before, state, last_turn)
+                if last_turn.deadline_event_ids or _timer_transition(before, state, last_turn)
                 else "earned"
             ),
             ending_latched=state.story_complete,
