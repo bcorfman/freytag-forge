@@ -41,5 +41,5 @@ grep -q '"tests/story_source/test_catalog_terms.py"' tests/shard_durations.json 
 ''' + HEAD_CODE_DUMP + r'''timeout 400 $PY -m storygame.runtime.sync_derived --check > $W/out/sync.log 2>&1 || { cat $W/out/sync.log; echo "sync_derived --check must be clean"; exit 1; }
 timeout 600 $PY -m pytest -q -p no:cacheprovider -n 8 tests/story_source > $W/out/wide.log 2>&1 || { tail -30 $W/out/wide.log; exit 1; }
 '''
-allowed = "^storygame/story_source/(variables|l1_root|c_world|compiler)\\.py$|^storygame/story_cmds/(cmd_set|cmd_drop|cmd_impact|cmd_rename|cmd_names)\\.py$|^tests/story_source/test_.*\\.py$|^tests/shard_durations\\.json$|^docs/markdown-story-authoring/.*\\.md$"
+allowed = "^storygame/story_source/[a-z0-9_]+\\.py$|^storygame/story_cmds/cmd_[a-z_]+\\.py$|^storygame/story_cli\\.py$|^tests/story_source/test_.*\\.py$|^tests/shard_durations\\.json$|^docs/markdown-story-authoring/.*\\.md$"
 write("sf3b", manifest("sf3b", SPEC, CHECK, allowed, "catalog terms ($role.part) resolve before compile in every source file and are never compiled; the CLI sets, shows, drops, lists and refuses renames of them; the real story package is byte-identical under the new code.", names, 3600, 8))
