@@ -7,10 +7,10 @@ from types import SimpleNamespace
 import pytest
 
 from storygame.runtime.draft_fake_model import FakeModel
-from storygame.runtime.draft_records import _timer_transition
+from storygame.runtime.draft_records import _timer_transition, committed_state_fields
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
-from storygame.runtime.state import RuntimeState
+from storygame.runtime.state import RuntimeState, TurnRecord
 from storygame.story_package.loader import load_story_package
 from tests.test_draft_nudge import _due_state, _reply
 
@@ -171,6 +171,21 @@ def test_a_scene_move_caused_by_a_timed_beat_is_labelled_timer(scene_id: str) ->
     assert state.current_scene_id != scene_id
     assert records[-1].transition_cause == "timer"
     assert all(record.transition_cause == "none" for record in records[:-1])
+
+
+def test_a_scene_move_ended_by_a_deadline_event_is_labelled_timer() -> None:
+    state = _state("1A")
+    before = state.snapshot()
+    state = state.model_copy(
+        update={
+            "current_scene_id": "1B",
+            "turn_records": [TurnRecord(id="turn_1", deadline_event_ids=("resolution_1a_exit_fact",))],
+        }
+    )
+
+    fields = committed_state_fields(before, state, SimpleNamespace(narration=""))
+
+    assert fields["transition_cause"] == "timer"
 
 
 def test_a_scene_move_the_player_earned_is_labelled_earned(tmp_path: Path) -> None:
