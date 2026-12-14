@@ -5,10 +5,11 @@ from __future__ import annotations
 import json
 from collections.abc import Sequence
 from copy import deepcopy
+from dataclasses import replace
 
 from storygame.runtime.contracts import ResolvedTurnProposal, TurnProposal
 from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
-from storygame.runtime.draft_additions import apply_additions, validate_placements
+from storygame.runtime.draft_additions import apply_additions, denied_addition_refs, validate_placements
 from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_checks import review_reasons, warning_needed
 from storygame.runtime.draft_commitments import apply_commitments
@@ -92,7 +93,19 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         )
     except ReplyRefused as error:
         return _parse_failure(base, raw, error)
+    denied_refs = denied_addition_refs(
+        reply.prose,
+        reply.additions,
+        reply.changes,
+        reply.commitments,
+        command=prepared.request.payload["command"],
+    )
+    denied_names = [addition.name for addition in reply.additions if addition.ref in denied_refs]
     parsed = _json_reply(reply, raw)
+    if denied_refs:
+        reply = replace(
+            reply, additions=tuple(addition for addition in reply.additions if addition.ref not in denied_refs)
+        )
     stopped = _early_stop(prepared, starting, base, raw, parsed, reply, fixed_told, answered_entity_id)
     if stopped is not None:
         return stopped
@@ -169,6 +182,7 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         review=None,
         draft_calls=calls,
         earlier=earlier,
+        denied_additions=denied_names,
     )
 
 
