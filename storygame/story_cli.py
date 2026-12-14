@@ -16,6 +16,7 @@ import yaml
 
 from storygame import fast_yaml
 from storygame.story_cmds import discover
+from storygame.story_source.yamlio import load_document
 
 _DEFAULT_STORY = "continuity-initiative"
 
@@ -178,6 +179,19 @@ def _show(args: argparse.Namespace, root: Path) -> int:
             print(value)
             return 0
         except (KeyError, TypeError, ValueError):
+            print(f"unknown address: {args.address}", file=sys.stderr)
+            return 2
+
+    term_match = re.fullmatch(r"catalog:terms\.(?P<term>[a-z][a-z0-9_]*)(?:\.(?P<part>[a-z][a-z0-9_]*))?", args.address)
+    if term_match:
+        try:
+            catalog = load_document(root / "catalog.yaml")
+            value = catalog["terms"][term_match["term"]]
+            if term_match["part"] is not None:
+                value = value[term_match["part"]]
+            print(value)
+            return 0
+        except (KeyError, TypeError):
             print(f"unknown address: {args.address}", file=sys.stderr)
             return 2
 

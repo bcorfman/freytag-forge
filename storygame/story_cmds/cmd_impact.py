@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -11,7 +12,7 @@ from typing import Any
 
 import yaml
 
-from storygame.story_cmds.cmd_drop import _SCENE_LINE, line_use_addresses
+from storygame.story_cmds.cmd_drop import _SCENE_LINE, line_use_addresses, term_use_addresses
 from storygame.story_package.impact_report import render_impact_report
 from storygame.story_source.compiler import compile_source_tree
 from storygame.story_source.lookup import story_value
@@ -57,6 +58,22 @@ def run(args: Any, root: Path) -> int:
     """Validate an address and print its existing read-only impact report."""
 
     try:
+        term_match = re.fullmatch(r"catalog:terms\.([a-z][a-z0-9_]*)(?:\.([a-z][a-z0-9_]*))?", args.address)
+        if term_match:
+            catalog = yaml.safe_load((root / "catalog.yaml").read_text(encoding="utf-8"))
+            terms = catalog.get("terms", {}) if isinstance(catalog, dict) else {}
+            term = terms.get(term_match[1]) if isinstance(terms, dict) else None
+            if not isinstance(term, dict):
+                raise KeyError(args.address)
+            parts = [term_match[2]] if term_match[2] else list(term)
+            if any(part not in term for part in parts):
+                raise KeyError(args.address)
+            uses = sorted({address for part in parts for address in term_use_addresses(root, term_match[1], part)})
+            if args.json:
+                print(json.dumps({"address": args.address, "uses": uses}, ensure_ascii=False))
+            else:
+                print("\n".join(uses))
+            return 0
         line_match = _SCENE_LINE.fullmatch(args.address)
         if line_match:
             report = "".join(

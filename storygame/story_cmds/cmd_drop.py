@@ -59,6 +59,27 @@ def line_use_addresses(root: Path, scene_id: str, line_id: str) -> list[str]:
     return sorted(set(result))
 
 
+def term_use_addresses(root: Path, identifier: str, part: str) -> list[str]:
+    token = f"${identifier}.{part}"
+    result: list[str] = []
+
+    def walk(value: object, address: str) -> None:
+        if isinstance(value, str) and token in value:
+            result.append(address)
+        elif isinstance(value, dict):
+            for key, child in value.items():
+                walk(child, f"{address}.{key}")
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                walk(child, f"{address}[{index}]")
+
+    for path in sorted(root.rglob("*.yaml")):
+        document = load_document(path)
+        prefix = "catalog" if path.name == "catalog.yaml" else f"scene:{path.stem.replace('.match', '')}"
+        walk(document, prefix)
+    return sorted(set(result))
+
+
 def add_parser(commands: Any, add_global_options: Any) -> None:
     """Register the ``drop`` command with the story CLI parser."""
 
@@ -71,6 +92,15 @@ def run(args: Any, root: Path) -> int:
     """Remove one authored mapping key and revalidate the source tree."""
 
     try:
+        term_match = re.fullmatch(r"catalog:terms\.([a-z][a-z0-9_]*)(?:\.([a-z][a-z0-9_]*))?", args.address)
+        if term_match:
+            catalog = load_document(root / "catalog.yaml")
+            parts = [term_match[2]] if term_match[2] else list(catalog.get("terms", {}).get(term_match[1], {}) or {})
+            uses = sorted({address for part in parts for address in term_use_addresses(root, term_match[1], part)})
+            if uses:
+                print(f"refused {args.address}: term part is still in use", file=sys.stderr)
+                print("\n".join(uses), file=sys.stderr)
+                return 2
         line_match = _SCENE_LINE.fullmatch(args.address)
         if line_match:
             uses = line_use_addresses(root, line_match["scene"], line_match["line"])
