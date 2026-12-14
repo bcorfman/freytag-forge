@@ -25,6 +25,10 @@ def compute(story_root: Path) -> dict[str, object]:
     return compute_from_package(load_story_package(story_root))
 
 
+def golden_bytes(story_root: Path) -> bytes:
+    return (json.dumps(compute(story_root), indent=2, sort_keys=True) + "\n").encode("utf-8")
+
+
 def diff(expected: dict[str, object], actual: dict[str, object]) -> list[str]:
     lines = []
     for key in sorted(expected.keys() | actual.keys()):
@@ -44,13 +48,13 @@ def main(argv: list[str] | None = None) -> int:
     flags.add_argument("--write", action="store_true")
     args = parser.parse_args(argv)
 
-    actual = compute(args.story_root)
     if args.write:
         args.golden.parent.mkdir(parents=True, exist_ok=True)
-        args.golden.write_text(json.dumps(actual, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        args.golden.write_bytes(golden_bytes(args.story_root))
         print(f"story golden: written {args.golden}")
         return 0
 
+    actual = compute(args.story_root)
     expected = json.loads(args.golden.read_text(encoding="utf-8"))
     differences = diff(expected, actual)
     if differences:

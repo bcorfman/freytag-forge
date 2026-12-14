@@ -14,11 +14,22 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
+from scripts import story_golden
+
 ROOT = Path(__file__).resolve().parents[2]
 STORY_ROOT = ROOT / "data/stories/continuity-initiative"
 RUN_ROOT = ROOT / ".plans/new-game-plan/step4-run"
 FROZEN_HASHES = RUN_ROOT / "frozen-sha256.json"
 SCHEMA_TEST = ROOT / "tests/test_package_view_scope.py"
+PROOF_RECORDS = (
+    ".plans/new-game-plan/step4-run/dry/m6-cuemove/payloads.jsonl",
+    ".plans/new-game-plan/step4-run/dry/m7-1c/payloads.jsonl",
+    ".plans/new-game-plan/step4-run/dry/m7-1cb/payloads.jsonl",
+    ".plans/new-game-plan/step4-run/dry/m7-1cc/payloads.jsonl",
+    ".plans/new-game-plan/step4-run/dry/m7-1cd/payloads.jsonl",
+    ".plans/new-game-plan/step4-run/dry/m7-lighthouse/payloads.jsonl",
+    ".plans/new-game-plan/step4-run/dry/m7-nudge/payloads.jsonl",
+)
 
 
 @dataclass(frozen=True)
@@ -126,6 +137,25 @@ def _frozen_hashes(root: Path) -> Mapping[Path, bytes]:
     return {frozen_path: write_frozen_hashes(frozen_path, payloads)}
 
 
+def _proof_records(root: Path) -> Mapping[Path, bytes]:
+    frozen_path = root / ".plans/new-game-plan/step4-run/frozen-sha256.json"
+    frozen = json.loads(frozen_path.read_text(encoding="utf-8"))
+    records = {}
+    for path in PROOF_RECORDS:
+        if path not in frozen:
+            raise RuntimeError(f"proof record is not pinned: {path}")
+        record_path = root / path
+        record = record_path.read_bytes()
+        if hashlib.sha256(record).hexdigest() != frozen[path]:
+            raise RuntimeError(f"proof record changed: {path}; proof records are never rebuilt")
+        records[record_path] = record
+    return records
+
+
+def _story_golden(root: Path) -> Mapping[Path, bytes]:
+    return {root / "tests/golden/continuity_universe.json": story_golden.golden_bytes(STORY_ROOT)}
+
+
 def _schema_hash(root: Path) -> Mapping[Path, bytes]:
     from copy import deepcopy
 
@@ -191,7 +221,9 @@ STEPS = (
     Step("entry_snapshots", _entry_snapshots),
     Step("frozen_requests", _frozen_requests),
     Step("frozen_hashes", _frozen_hashes),
+    Step("proof_records", _proof_records),
     Step("schema_hash", _schema_hash),
+    Step("story_golden", _story_golden),
     Step("coverage_ledger", _coverage_ledger),
     Step("shard_durations", _shard_durations),
 )
