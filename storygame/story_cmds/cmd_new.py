@@ -174,6 +174,11 @@ def _make_claim(args: Any, scene: dict[str, Any], match: dict[str, Any]) -> None
     if "audience" not in variant and "audience" not in reveal:
         variant["audience"] = "public"
 
+    order = scene.get("order")
+    knowledge_order = order.get("knowledge") if isinstance(order, dict) else None
+    if isinstance(knowledge_order, list) and args.claim_id not in knowledge_order:
+        knowledge_order.append(args.claim_id)
+
     claims = match.setdefault("claims", {})
     if not isinstance(claims, dict):
         raise ValueError("match claims is not a map")
