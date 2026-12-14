@@ -60,6 +60,29 @@ def add_parser(commands: Any, add_global_options: Any) -> None:
     character.add_argument("--alias", action="append", default=[])
     character.add_argument("--text")
 
+    clue = kinds.add_parser("clue", help="create an item-backed scene clue")
+    clue.add_argument("scene")
+    clue.add_argument("item_id")
+    clue.add_argument("--name", required=True)
+    clue.add_argument("--parent", required=True)
+    clue.add_argument("--placement-text", required=True)
+    clue.add_argument("--fact", dest="fact_id", required=True)
+    clue.add_argument("--purpose", required=True)
+    clue.add_argument("--reveal", required=True)
+    clue.add_argument("--title", required=True)
+    clue.add_argument("--pressure-role", required=True)
+    clue.add_argument("--from-outline", required=True)
+    clue.add_argument("--window", required=True)
+    clue.add_argument("--intent", required=True)
+    clue.add_argument("--says", required=True)
+    clue.add_argument("--text", required=True)
+    clue.add_argument("--earn-when", required=True)
+    clue.add_argument("--evidence", action="append", required=True)
+    clue.add_argument("--must-convey", action="append", required=True)
+    clue.add_argument("--available-while", action="append", default=[])
+    clue.add_argument("--alias", action="append", default=[])
+    clue.add_argument("--noun")
+
 
 def _scene_path(root: Path, scene: str) -> Path:
     return root / "scenes" / f"{scene}.yaml"
@@ -283,6 +306,137 @@ def _make_character(args: Any, root: Path) -> tuple[dict[Path, tuple[bytes, str]
     return changes, 0
 
 
+def _split_groups(values: list[str]) -> list[list[str]]:
+    return [[part.strip() for part in value.split(",")] for value in values]
+
+
+def _parse_assignments(values: list[str]) -> dict[str, bool] | None:
+    parsed: dict[str, bool] = {}
+    for value in values:
+        key, separator, raw = value.partition("=")
+        if not separator or not key or raw not in {"true", "false"}:
+            return None
+        parsed[key] = raw == "true"
+    return parsed
+
+
+def _make_clue(args: Any, root: Path) -> tuple[dict[Path, tuple[bytes, str]], int] | int:
+    scene_path = _scene_path(root, args.scene)
+    match_path = _match_path(root, args.scene)
+    catalog_path = root / "catalog.yaml"
+    scene = load_document(scene_path)
+    match = load_document(match_path) if match_path.is_file() else {"schema": 1, "scene": args.scene}
+    catalog = load_document(catalog_path)
+    items = catalog.setdefault("items", {})
+    facts = scene.setdefault("facts", {})
+    reveals = scene.setdefault("reveals", [])
+    claims = match.setdefault("claims", {})
+    if (
+        not isinstance(items, dict)
+        or not isinstance(facts, dict)
+        or not isinstance(reveals, list)
+        or not isinstance(claims, dict)
+    ):
+        return _fail("clue source records have invalid shapes")
+    if args.item_id in items:
+        return _fail(f"id already used: {args.item_id}")
+    if args.fact_id in facts:
+        return _fail(f"id already used: {args.fact_id}")
+    if any(isinstance(item, dict) and item.get("id") == args.reveal for item in reveals):
+        return _fail(f"id already used: {args.reveal}")
+
+    claim_id = f"k_{args.reveal}_r1"
+    if claim_id in claims:
+        return _fail(f"id already used: {claim_id}")
+    if not re.fullmatch(rf"sl_{re.escape(args.scene.lower())}_[a-z0-9]+", args.reveal):
+        return _fail(f"reveal id does not match scene: {args.reveal}", 2)
+    try:
+        earliest, target, latest = (int(value) for value in args.window.split("/"))
+    except (ValueError, TypeError):
+        return _fail("window must be three integers", 2)
+    if earliest > target or target > latest:
+        return _fail("window must satisfy earliest <= target <= latest", 2)
+    available_while = _parse_assignments(args.available_while)
+    if available_while is None:
+        return _fail("available-while must be FACT=true|false", 2)
+
+    record: dict[str, Any] = {"name": args.name}
+    if args.noun is not None:
+        record["noun"] = args.noun
+    items[args.item_id] = record
+    _append_record(scene, "items", args.item_id)
+    placements = scene.setdefault("placements", {})
+    if not isinstance(placements, dict):
+        return _fail("placements is not a map")
+    placements[args.item_id] = {"parent": args.parent, "text": args.placement_text}
+    _make_fact(args, scene)
+
+    boundary_lists = [
+        item.get("guidance", {}).get("boundaries")
+        if isinstance(item, dict) and isinstance(item.get("guidance"), dict)
+        else None
+        for item in reveals
+    ]
+    boundaries = (
+        boundary_lists[0]
+        if boundary_lists and None not in boundary_lists and all(value == boundary_lists[0] for value in boundary_lists)
+        else None
+    )
+    guidance: dict[str, Any] = {
+        "pressure_role": args.pressure_role,
+        "window": {"earliest_turn": earliest, "target_turn": target, "latest_turn": latest},
+    }
+    if available_while:
+        guidance["available_while"] = available_while
+    if boundaries is not None:
+        guidance["boundaries"] = boundaries
+    variant: dict[str, Any] = {
+        "realization_id": f"SL-{args.scene.upper()}-{args.reveal.rsplit('_', 1)[1].upper()}-R1",
+        "intent": args.intent,
+        "commits": {args.fact_id: True},
+        "helps_exit": [],
+        "from_outline": [args.from_outline],
+        "claim_id": claim_id,
+        "says": args.says,
+        "entities": ["player", args.item_id],
+        "reach": [args.item_id],
+        "relevance": {"entity_ids": [args.item_id], "priority": -1},
+        "audience": {"kind": "public", "character_ids": [], "player_visible": True},
+        "voiceable": False,
+        "repeatable": False,
+        "text": args.text,
+        "earn_when": args.earn_when,
+    }
+    if available_while:
+        variant["when"] = available_while
+    _append_record(
+        scene,
+        "reveals",
+        {
+            "id": args.reveal,
+            "storylet_id": f"SL-{args.scene.upper()}-{args.reveal.rsplit('_', 1)[1].upper()}",
+            "title": args.title,
+            "guidance": guidance,
+            "from_outline": [args.from_outline],
+            "variants": {"r1": variant},
+        },
+    )
+    claims[claim_id] = {
+        "aliases": args.alias or [args.says],
+        "action_evidence": _split_groups(args.evidence),
+        "must_convey": _split_groups(args.must_convey),
+    }
+    order = scene.get("order")
+    if isinstance(order, dict) and isinstance(order.get("knowledge"), list):
+        order["knowledge"].append(claim_id)
+    changes = {
+        catalog_path: (catalog_path.read_bytes(), dumps_document(catalog)),
+        scene_path: (scene_path.read_bytes(), dumps_document(scene)),
+        match_path: (match_path.read_bytes() if match_path.is_file() else b"", dumps_document(match)),
+    }
+    return changes, 0
+
+
 def _write_and_check(root: Path, changes: dict[Path, tuple[bytes, str]]) -> tuple[int, str]:
     for path, (_, text) in changes.items():
         path.write_text(text, encoding="utf-8")
@@ -314,6 +468,28 @@ def _write_and_check(root: Path, changes: dict[Path, tuple[bytes, str]]) -> tupl
 
 def run(args: Any, root: Path) -> int:
     """Create one fact, pacing beat, or reveal claim."""
+
+    if args.kind == "clue":
+        if args.scene not in _scene_ids(root) or not _scene_path(root, args.scene).is_file():
+            return _fail(f"unknown scene id: {args.scene}", 2)
+        for value, label in ((args.item_id, "item id"), (args.fact_id, "fact id")):
+            if (bad_id := _validate_id(value, label)) is not None:
+                return bad_id
+        result = _make_clue(args, root)
+        if isinstance(result, int):
+            return result
+        changes, _ = result
+        code, diff = _write_and_check(root, changes)
+        if code:
+            if not changes[_match_path(root, args.scene)][0] and _match_path(root, args.scene).is_file():
+                _match_path(root, args.scene).unlink()
+            return code
+        changed = [path.relative_to(root).as_posix() for path in changes]
+        if args.json:
+            print(json.dumps({"changed": changed, "diff": diff}, ensure_ascii=False))
+        else:
+            print(diff, end="")
+        return 0
 
     if args.kind == "item":
         used = _used_ids(root)

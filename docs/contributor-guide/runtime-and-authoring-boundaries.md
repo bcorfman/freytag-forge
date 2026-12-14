@@ -19,6 +19,8 @@ Part of [the contributor guide](../contributor-guide.md).
 - The story CLI keeps `order.knowledge` current when `new claim` adds a claim,
   keeps a scene's `items` current when `set` adds a new catalog-item placement,
   and leaves `items` unchanged when `drop` removes a placement.
+- Use `new clue` to add an item-backed clue and its fact, reveal, realization,
+  matcher claim, and knowledge-order entry in one atomic source edit.
 - Write character names through catalog-backed `$id` variables (for example `$friend.first`); keep literals only in `characters.<id>.name` and `nickname`.
 - Item nouns and catalog `names` definitions are likewise the only literal sources for their variables; use the story CLI to add or convert their references.
 - After a source change, regenerate the scene-entry snapshots with
