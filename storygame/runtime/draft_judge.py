@@ -93,7 +93,13 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         )
     except ReplyRefused as error:
         return _parse_failure(base, raw, error)
-    denied_refs = denied_addition_refs(reply.prose, reply.additions, reply.changes, reply.commitments)
+    denied_refs = denied_addition_refs(
+        reply.prose,
+        reply.additions,
+        reply.changes,
+        reply.commitments,
+        command=prepared.request.payload["command"],
+    )
     denied_names = [addition.name for addition in reply.additions if addition.ref in denied_refs]
     parsed = _json_reply(reply, raw)
     if denied_refs:

@@ -83,11 +83,13 @@ def _name_words_in_command(name: str, command_words: tuple[str, ...]) -> bool:
     return all(any(_same_word(word, command_word) for command_word in command_words) for word in words)
 
 
-def denied_addition_refs(prose, additions, changes, commitments) -> frozenset[str]:
+def denied_addition_refs(prose, additions, changes, commitments, *, command: str = "") -> frozenset[str]:
     """Return additions that the prose denies without another reply field naming them."""
     denied = set()
     prose_casefolded = prose.casefold()
     for addition in additions:
+        if addition.made_from or _name_words_in_command(addition.name, _words(command)):
+            continue
         pattern = r"\bno (a |an |the )?" + re.escape(addition.name) + r"\b"
         if re.search(pattern, prose_casefolded, re.IGNORECASE) is None:
             continue
