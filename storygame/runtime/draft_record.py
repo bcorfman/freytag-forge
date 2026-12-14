@@ -191,6 +191,7 @@ class PieceRecord(_RecordModel):
     parsed_reply: dict[str, Any] | None = None
     refusals: list[_Refusal] = []
     additions: list[_Addition] = []
+    denied_additions: list[str] = []
     changes: list[_Change] = []
     facts_added: list[dict[str, Any]] = []
     facts_removed: list[dict[str, Any]] = []

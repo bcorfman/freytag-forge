@@ -1,0 +1,7 @@
+[
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "denied_refs",
+    "reason": "Replacing the reply unconditionally with the same additions tuple is behaviorally identical when denied_refs is empty; all downstream values are unchanged."
+  }
+]

@@ -72,6 +72,103 @@ def _change_reply(changes):
     return reply(sw("$player.first changes the scene."), attempt={"about": [], "relocates": []}, changes=changes)
 
 
+def _coffee_maker_reply(prose):
+    return reply(
+        prose,
+        additions=[
+            {
+                "ref": "new1",
+                "name": "coffee maker",
+                "kind": "thing",
+                "parent": "kitchen",
+                "description": "A coffee maker.",
+                "role": "scenery",
+                "under": False,
+                "fixed": False,
+            }
+        ],
+    )
+
+
+def test_denied_addition_is_not_written_to_the_world():
+    state = state_for()
+    prose = "Kristin attempts to make coffee, but there's no coffee maker in sight."
+    result = run_draft_line(
+        state,
+        "Look around the kitchen.",
+        FakeModel([{"kind": "draft", "piece": 1, "reply": _coffee_maker_reply(prose)}]),
+    )
+
+    assert result.published == prose
+    assert result.records[0].denied_additions == ["coffee maker"]
+    assert result.records[0].parsed_reply["additions"][0]["name"] == "coffee maker"
+    assert not any(fact.subject == "n_coffee_maker_1" for fact in state.facts.asserted)
+    assert not any(
+        fact.predicate == "invention_scene" and fact.subject == "n_coffee_maker_1" for fact in state.facts.asserted
+    )
+
+
+def test_a_player_named_thing_the_prose_denies_takes_the_repair_path():
+    state = state_for()
+    fake = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    "there is no coat to hang",
+                    attempt={"about": ["coat", "back door"], "relocates": []},
+                    additions=[
+                        {
+                            "ref": "new1",
+                            "name": "coat",
+                            "kind": "thing",
+                            "parent": "back door",
+                            "description": "A coat.",
+                            "role": "scenery",
+                            "under": False,
+                            "fixed": False,
+                        }
+                    ],
+                ),
+            },
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    "Kristin looks for the coat but cannot find one in the kitchen.",
+                    attempt={"about": ["coat", "back door"], "relocates": []},
+                ),
+            },
+        ]
+    )
+
+    result = run_draft_line(state, "Hang a coat on the back door.", fake)
+
+    record = result.records[0]
+    assert any(
+        refusal.code == "player_named_creation" and refusal.fields == ["additions.0.name"]
+        for refusal in record.refusals
+    )
+    assert len(fake.log) == 2
+    assert record.denied_additions == []
+
+
+def test_addition_the_prose_does_not_deny_is_still_written():
+    state = state_for()
+    prose = "Kristin notices a coffee maker in the kitchen."
+    result = run_draft_line(
+        state,
+        "Look around the kitchen.",
+        FakeModel([{"kind": "draft", "piece": 1, "reply": _coffee_maker_reply(prose)}]),
+    )
+
+    assert result.records[0].denied_additions == []
+    assert any(
+        fact.predicate == "invention_scene" and fact.subject == "n_coffee_maker_1" for fact in state.facts.asserted
+    )
+
+
 def test_a_failed_retry_publishes_the_failed_search_for_what_the_player_asked_for():
     fake = FakeModel(
         [
