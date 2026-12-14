@@ -11,7 +11,7 @@ from storygame.runtime.beat_position import beat_position_error
 from storygame.story_cli import main
 from storygame.story_source import check_source_tree
 from storygame.story_source.compiler import compile_source_tree
-from storygame.story_source.yamlio import load_document
+from storygame.story_source.yamlio import dumps_document, load_document
 
 SOURCE = Path(__file__).resolve().parents[2] / "data" / "stories" / "continuity-initiative" / "source"
 SCENE_IDS = load_document(SOURCE / "story.yaml")["scenes"]
@@ -151,6 +151,67 @@ def test_new_claim_adds_claim_and_match_entry_for_realization_only_variant(tmp_p
     match = load_document(root / "scenes" / "3C.match.yaml")
     assert match["claims"]["new_resolution_claim"]["aliases"] == ["A new public fact."]
     assert_fmt_clean(root, monkeypatch)
+
+
+def test_new_claim_appends_to_the_scene_knowledge_order_when_the_scene_has_one(tmp_path: Path, monkeypatch) -> None:
+    root = copy_source(tmp_path)
+    scene = load_document(root / "scenes" / "3C.yaml")
+    reveal = next(item for item in scene["reveals"] if item["id"] == "sl_3c_f")
+    variant_key = next(key for key, value in reveal["variants"].items() if "claim_id" not in value)
+    monkeypatch.chdir(root)
+
+    assert (
+        main(["new", "claim", "3C", "sl_3c_f", variant_key, "new_resolution_claim", "--says", "A new public fact."])
+        == 0
+    )
+
+    updated = load_document(root / "scenes" / "3C.yaml")
+    assert updated["order"]["knowledge"][-1] == "new_resolution_claim"
+    assert len(updated["order"]["knowledge"]) == 18
+    assert_fmt_clean(root, monkeypatch)
+
+
+def test_new_claim_leaves_a_scene_without_a_knowledge_order_alone(tmp_path: Path, monkeypatch) -> None:
+    root = copy_source(tmp_path)
+    scene_path = root / "scenes" / "3A.yaml"
+    scene = load_document(scene_path)
+    reveal = next(item for item in scene["reveals"] if item["id"] == "sl_3a_f")
+    variant = reveal["variants"]["r1"]
+    variant.pop("claim_id")
+    variant.pop("text")
+    variant.pop("text_when")
+    scene_path.write_text(dumps_document(scene), encoding="utf-8")
+    match_path = root / "scenes" / "3A.match.yaml"
+    match = load_document(match_path)
+    match["claims"].pop("k_sl_3a_f_r1")
+    match_path.write_text(dumps_document(match), encoding="utf-8")
+    monkeypatch.chdir(root)
+
+    assert main(["new", "claim", "3A", "sl_3a_f", "r1", "new_resolution_claim", "--says", "A new public fact."]) == 0
+
+    updated = load_document(root / "scenes" / "3A.yaml")
+    assert "order" not in updated
+
+
+def test_new_claim_keeps_the_compiled_claim_order(tmp_path: Path, monkeypatch) -> None:
+    root = copy_source(tmp_path)
+    scene = load_document(root / "scenes" / "3C.yaml")
+    reveal = next(item for item in scene["reveals"] if item["id"] == "sl_3c_f")
+    variant_key = next(key for key, value in reveal["variants"].items() if "claim_id" not in value)
+    before = compile_source_tree(root)
+    old_ids = [item.id for item in before.knowledge.knowledge if item.available_in_scenes == ("3C",)]
+    monkeypatch.chdir(root)
+
+    assert (
+        main(["new", "claim", "3C", "sl_3c_f", variant_key, "new_resolution_claim", "--says", "A new public fact."])
+        == 0
+    )
+
+    after = compile_source_tree(root)
+    assert [item.id for item in after.knowledge.knowledge if item.available_in_scenes == ("3C",)] == [
+        *old_ids,
+        "new_resolution_claim",
+    ]
 
 
 def test_new_duplicate_id_refuses_without_changing_files(tmp_path: Path, monkeypatch, capsys) -> None:

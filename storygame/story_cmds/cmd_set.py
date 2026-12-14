@@ -325,6 +325,25 @@ def _diagnostics(root: Path) -> list[Any]:
     return []
 
 
+def _keep_scene_items_current(root: Path, address: str, document: Any) -> None:
+    """Add a newly placed catalog item to the owning scene's item list."""
+
+    kind, _, fields = _parse_address(address)
+    if kind != "scene" or len(fields) != 2 or fields[0] != ("placements", None):
+        return
+    item_id, selector = fields[1]
+    if selector is not None:
+        return
+    if not isinstance(document, dict) or not isinstance(document.get("items"), list):
+        return
+    catalog = load_document(root / "catalog.yaml")
+    catalog_items = catalog.get("items") if isinstance(catalog, dict) else None
+    if not isinstance(catalog_items, dict) or item_id not in catalog_items:
+        return
+    if item_id not in document["items"]:
+        document["items"].append(item_id)
+
+
 def _print_diagnostics(diagnostics: list[Any]) -> None:
     for diagnostic in diagnostics:
         print(str(diagnostic), file=sys.stderr)
@@ -378,6 +397,7 @@ def run(args: Any, root: Path) -> int:
                     return 1
         else:
             location.value = fast_yaml.load(args.yaml_value)
+        _keep_scene_items_current(root, args.address, location.document)
         new_text = dumps_document(location.document)
         location.path.write_text(new_text, encoding="utf-8")
         diagnostics = _diagnostics(root)

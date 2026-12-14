@@ -16,6 +16,9 @@ Part of [the contributor guide](../contributor-guide.md).
   CLI (`python -m storygame.story_cli new|set|rename|fmt`). Committed source
   must be exactly what the CLI writes: CI runs `story_cli fmt --check`. When the CLI
   cannot make an edit, add the missing command rather than editing by hand.
+- The story CLI keeps `order.knowledge` current when `new claim` adds a claim,
+  keeps a scene's `items` current when `set` adds a new catalog-item placement,
+  and leaves `items` unchanged when `drop` removes a placement.
 - Write character names through catalog-backed `$id` variables (for example `$friend.first`); keep literals only in `characters.<id>.name` and `nickname`.
 - Item nouns and catalog `names` definitions are likewise the only literal sources for their variables; use the story CLI to add or convert their references.
 - After a source change, regenerate the scene-entry snapshots with
