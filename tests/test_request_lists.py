@@ -59,7 +59,7 @@ def test_a_scene_with_nothing_to_list_sends_neither_list(monkeypatch):
     assert not any(line in system for line in BRIEFING_LINES["already_shown"])
 
 
-def test_request_carries_standing_facts_and_already_shown_and_never_not_known_yet():
+def test_request_carries_standing_facts_and_already_shown():
     off, (system_a, _user_a) = _request(2)
     on, (system_b, user_b) = _request(2, ["The number under the hooded woman's hood."])
     assert off == on
@@ -320,8 +320,8 @@ def test_lists_render_in_place_and_validate():
         assert str(error.value) == f"{key} must be a list of strings"
 
 
-def test_render_draft_refuses_a_not_known_yet_key():
+def test_render_draft_accepts_a_not_known_yet_key():
     payload, _rendered = _request(0)
     payload["not_known_yet"] = ["hidden"]
-    with pytest.raises(ValueError, match="unknown key 'not_known_yet' in payload"):
-        render_draft(payload)
+    _system, user = render_draft(payload)
+    assert "NOT KNOWN YET:\n- hidden" in user

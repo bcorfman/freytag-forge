@@ -191,6 +191,7 @@ class KnowledgeDefinition(_Model):
     source: RevealSource
     relevance: Relevance = Field(default_factory=Relevance)
     earn_when: str | None = Field(default=None, min_length=1)
+    not_yet_known: str | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
     action_evidence: tuple[tuple[str, ...], ...] = ()
     must_convey: tuple[tuple[str, ...], ...] = ()
     leak_terms: tuple[str, ...] | None = None

@@ -1,0 +1,164 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+import yaml
+
+import tests.test_request_lists as request_lists
+from storygame.runtime.draft_screenplay import BRIEFING_LINES
+from storygame.runtime.draft_wire import render_draft
+from storygame.story_cli import main
+from storygame.story_package.loader import StoryPackageError, _validate_not_yet_known, load_story_package
+from storygame.story_source import check_source_tree
+from storygame.story_source.compiler import compile_source_tree
+from storygame.story_source.convert_reveals import _claim_fields
+from storygame.story_source.convert_scene import _claim_record
+
+ROOT = Path(__file__).parents[1]
+PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
+
+
+def _package_with_claims(*claims):
+    knowledge = PACKAGE.knowledge.model_copy(update={"knowledge": tuple(claims)})
+    return PACKAGE.model_copy(update={"knowledge": knowledge})
+
+
+def _use_package(monkeypatch, package):
+    import storygame.runtime.step4_proofs as step4_proofs
+
+    monkeypatch.setattr(step4_proofs, "load_story_package", lambda _root: package)
+
+
+def _claim(identifier: str, **updates):
+    claim = next(item for item in PACKAGE.knowledge.knowledge if item.id == identifier)
+    return claim.model_copy(update=updates)
+
+
+def _payload_with_list():
+    payload, _ = request_lists._request(0)
+    payload["not_known_yet"] = ["A hidden possibility."]
+    return payload
+
+
+def test_a_claim_without_the_field_adds_no_list():
+    payload, _ = request_lists._request(0)
+    assert "not_known_yet" not in payload
+
+
+def test_the_list_holds_this_scenes_unknown_claims_in_scene_order(monkeypatch):
+    claims = list(PACKAGE.knowledge.knowledge)
+    first = next(index for index, item in enumerate(claims) if item.id == "k_sl_1c_b_r1")
+    second = next(index for index, item in enumerate(claims) if item.id == "k_sl_1c_b_r2")
+    claims[first] = claims[first].model_copy(update={"not_yet_known": "First unknown possibility."})
+    claims[second] = claims[second].model_copy(update={"not_yet_known": "Second unknown possibility."})
+    _use_package(monkeypatch, _package_with_claims(*claims))
+    payload, _ = request_lists._request(0)
+    assert payload["not_known_yet"] == ["First unknown possibility.", "Second unknown possibility."]
+
+
+def test_a_known_claim_leaves_the_list(monkeypatch):
+    claims = list(PACKAGE.knowledge.knowledge)
+    index = next(index for index, item in enumerate(claims) if item.id == "k_scene_1c_entry")
+    claims[index] = claims[index].model_copy(update={"not_yet_known": "Already known possibility."})
+    _use_package(monkeypatch, _package_with_claims(*claims))
+    payload, _ = request_lists._request(0)
+    assert "Already known possibility." not in payload.get("not_known_yet", [])
+
+
+def test_a_claim_from_another_scene_is_not_listed(monkeypatch):
+    claim = _claim("k_sl_1a_b_r0", not_yet_known="Another scene possibility.")
+    claims = [claim if item.id == claim.id else item for item in PACKAGE.knowledge.knowledge]
+    _use_package(monkeypatch, _package_with_claims(*claims))
+    payload, _ = request_lists._request(0)
+    assert "Another scene possibility." not in payload.get("not_known_yet", [])
+
+
+def test_the_briefing_never_tells_the_model_to_be_unclear():
+    assert BRIEFING_LINES["not_known_yet"] == (
+        "NOT KNOWN YET is what nobody here knows yet. Do not say it.",
+        "Do not let any character guess it.",
+        "An opportunity below can still let you reveal it. Then follow the opportunity.",
+    )
+    assert all("unclear" not in line.casefold() for line in BRIEFING_LINES["not_known_yet"])
+
+
+def test_render_draft_renders_not_known_yet_after_already_shown():
+    payload = _payload_with_list()
+    payload["already_shown"] = ["Already shown."]
+    _system, user = render_draft(payload)
+    assert user.index("ALREADY SHOWN:") < user.index("NOT KNOWN YET:")
+    assert "NOT KNOWN YET:\n- A hidden possibility." in user
+
+
+def test_a_line_with_a_blocked_term_is_refused_at_load():
+    claim = _claim("k_sl_1c_b_r1", not_yet_known="The code C-118-07 is still hidden.")
+    with pytest.raises(StoryPackageError, match=r"k_sl_1c_b_r1.*c-118-07"):
+        _validate_not_yet_known(_package_with_claims(claim, *PACKAGE.knowledge.knowledge[1:]))
+
+
+def test_a_blank_line_is_refused_at_load():
+    claim = _claim("k_sl_1c_b_r1", not_yet_known=" ")
+    with pytest.raises(StoryPackageError, match="k_sl_1c_b_r1.*blank"):
+        _validate_not_yet_known(_package_with_claims(claim, *PACKAGE.knowledge.knowledge[1:]))
+
+
+def test_the_cli_can_set_the_field(tmp_path, monkeypatch):
+    import shutil
+
+    source = tmp_path / "source"
+    shutil.copytree(ROOT / "data/stories/continuity-initiative/source", source)
+    monkeypatch.chdir(source)
+    assert main(["set", "claim:k_sl_1a_b_r0.not_yet_known", "A future possibility."]) == 0
+    assert "not_yet_known: A future possibility." in (source / "scenes/1A.match.yaml").read_text()
+
+
+def test_the_field_survives_source_compile_and_the_package_round_trip(tmp_path):
+    import shutil
+
+    source = tmp_path / "source"
+    shutil.copytree(ROOT / "data/stories/continuity-initiative/source", source)
+    monkeypatch = pytest.MonkeyPatch()
+    try:
+        monkeypatch.chdir(source)
+        assert main(["set", "claim:k_sl_1a_b_r0.not_yet_known", "A future possibility."]) == 0
+        compiled = compile_source_tree(source)
+        claim = next(item for item in compiled.knowledge.knowledge if item.id == "k_sl_1a_b_r0")
+        assert claim.not_yet_known == "A future possibility."
+        restored = type(compiled).model_validate_json(compiled.model_dump_json())
+        restored_claim = next(item for item in restored.knowledge.knowledge if item.id == claim.id)
+        assert restored_claim.not_yet_known == claim.not_yet_known
+
+        assert "not_yet_known" in _claim_record(claim)
+        assert "not_yet_known" in _claim_fields(claim, {})
+        absent = next(item for item in compiled.knowledge.knowledge if item.id == "k_sl_1a_a_r1")
+        assert "not_yet_known" not in _claim_record(absent)
+        assert "not_yet_known" not in _claim_fields(absent, {})
+
+        match_path = source / "scenes/1A.match.yaml"
+        match_document = yaml.safe_load(match_path.read_text())
+        match_document["claims"]["k_sl_1a_b_r0"]["not_yet_known"] = "The memory card is hidden."
+        match_path.write_text(yaml.safe_dump(match_document, sort_keys=False))
+        with pytest.raises(Exception, match="not_yet_known"):
+            compile_source_tree(source)
+
+        match_document = yaml.safe_load(match_path.read_text())
+        match_document["claims"]["k_sl_1a_b_r0"]["not_yet_known"] = ["not a string"]
+        match_path.write_text(yaml.safe_dump(match_document, sort_keys=False))
+        diagnostics = check_source_tree(source)
+        assert any(diagnostic.field == "not_yet_known" for diagnostic in diagnostics)
+    finally:
+        monkeypatch.undo()
+
+
+def test_a_listed_line_with_a_blocked_term_is_refused_in_the_request(monkeypatch):
+    claim = _claim("k_sl_1c_b_r1", not_yet_known="A future possibility.")
+    claims = [claim if item.id == claim.id else item for item in PACKAGE.knowledge.knowledge]
+    _use_package(monkeypatch, _package_with_claims(*claims))
+    monkeypatch.setattr(
+        request_lists.draft_request,
+        "contains_blocked",
+        lambda text, _blocked: "blocked term" if "future possibility" in text else None,
+    )
+    with pytest.raises(ValueError, match="not known yet line contains a blocked term: 'blocked term'"):
+        request_lists._request(0)

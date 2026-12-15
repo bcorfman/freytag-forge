@@ -414,6 +414,15 @@ def _definition(
         source=source,
         relevance=Relevance.model_validate(relevance),
         earn_when=claim.get("earn_when", variant.get("earn_when", reveal.get("earn_when"))),
+        not_yet_known=claim.get(
+            "not_yet_known",
+            variant.get(
+                "not_yet_known",
+                effective_match(
+                    context.match, claim["claim_id"], "not_yet_known", lexicon=context.lexicon, lock=context.lock
+                ),
+            ),
+        ),
         action_evidence=action_evidence,
         must_convey=match_must_convey,
         leak_terms=leak_terms,

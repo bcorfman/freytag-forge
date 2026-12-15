@@ -19,6 +19,11 @@ BRIEFING_LINES: dict[str, tuple[str, ...]] = {
         "ALREADY SHOWN is what the player has already read. Do not tell it again.",
         "Do not retell it in other words.",
     ),
+    "not_known_yet": (
+        "NOT KNOWN YET is what nobody here knows yet. Do not say it.",
+        "Do not let any character guess it.",
+        "An opportunity below can still let you reveal it. Then follow the opportunity.",
+    ),
 }
 
 

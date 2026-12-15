@@ -606,13 +606,32 @@ def _build_draft_payload(
         record.text for record in earlier if record.scene == state.current_scene_id and record.outcome == "committed"
     ]
     already_shown = shown_beat_texts(candidates, record_texts, blocked=blocked, listed_claim_ids=listed_claim_ids)
-    for key, values in (("standing_facts", standing_facts), ("already_shown", already_shown)):
+    committed_ids = {item.id for item in projection.committed_knowledge}
+    not_known_yet = [
+        item.not_yet_known
+        for item in state.package.knowledge.knowledge
+        if item.not_yet_known is not None
+        and state.current_scene_id in item.available_in_scenes
+        and item.id not in committed_ids
+    ]
+    for text in not_known_yet:
+        if (term := contains_blocked(text, blocked)) is not None:
+            raise ValueError(f"not known yet line contains a blocked term: '{term}'")
+    for key, values in (
+        ("standing_facts", standing_facts),
+        ("already_shown", already_shown),
+        ("not_known_yet", not_known_yet),
+    ):
         if values:
             payload[key] = values
     insert_at = payload["instructions"].index("Return only a JSON object that follows the reply format.")
     payload["instructions"][insert_at:insert_at] = [
         line
-        for key, values in (("standing_facts", standing_facts), ("already_shown", already_shown))
+        for key, values in (
+            ("standing_facts", standing_facts),
+            ("already_shown", already_shown),
+            ("not_known_yet", not_known_yet),
+        )
         if values
         for line in BRIEFING_LINES[key]
     ]

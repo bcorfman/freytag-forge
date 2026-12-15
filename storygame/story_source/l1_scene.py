@@ -349,6 +349,7 @@ def _claim(value: object, address: str, issue: Issue, *, entry: bool = False) ->
         "text_when": _rule("list"),
         "speaker_text": _rule("mapping"),
         "earn_when": _rule("str"),
+        "not_yet_known": _rule("str"),
         "entities": _rule("list"),
         "reach": _rule("list"),
         "relevance": _rule("mapping"),
@@ -638,6 +639,7 @@ def _check_variant(value: object, address: str, issue: Issue, reveal_defaults: d
         "text_when": _rule("list"),
         "speaker_text": _rule("mapping"),
         "earn_when": _rule("str"),
+        "not_yet_known": _rule("str"),
         "entities": _rule("list"),
         "reach": _rule("list"),
         "relevance": _rule("mapping"),
@@ -741,6 +743,7 @@ def _check_reveals(value: object, address: str, issue: Issue) -> None:
         "voiceable": _rule("bool"),
         "repeatable": _rule("bool"),
         "earn_when": _rule("str"),
+        "not_yet_known": _rule("str"),
         "variants": _rule("mapping", True),
     }
     for index, item in enumerate(value):

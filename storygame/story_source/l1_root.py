@@ -111,7 +111,7 @@ _DELIVERY_KEYS = {
     "nudge_text",
     "costs",
 }
-_MATCH_FIELDS = {"aliases", "action_evidence", "must_convey", "leak_terms"}
+_MATCH_FIELDS = {"aliases", "action_evidence", "must_convey", "leak_terms", "not_yet_known"}
 _DERIVED_KEYS = {"first", "from", "add", "drop"}
 
 
@@ -728,8 +728,11 @@ def _validate_match_deliveries(file: str, value: object, diagnostics: list[Diagn
 def _validate_match_value(file: str, address: str, name: str, value: object, diagnostics: list[Diagnostic]) -> None:
     """Validate a matcher list or a lexicon-derived matcher value."""
 
+    if name == "not_yet_known":
+        _type_check(diagnostics, file, address, name, value, str)
+        return
     if isinstance(value, list):
-        if name == "aliases" or name == "leak_terms":
+        if name in {"aliases", "leak_terms"}:
             _string_list(diagnostics, file, address, name, value)
             return
         for index, group in enumerate(value):

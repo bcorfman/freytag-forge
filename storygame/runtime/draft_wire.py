@@ -194,6 +194,7 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
             "just_shown",
             "standing_facts",
             "already_shown",
+            "not_known_yet",
             "repair",
         },
         "payload",
@@ -234,6 +235,7 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
     user.extend(_screenplay_block(payload, "standing_facts", "STANDING FACTS:"))
     user.extend(f"- Known: {_value(item)}" for item in payload.get("known", []))
     user.extend(_screenplay_block(payload, "already_shown", "ALREADY SHOWN:"))
+    user.extend(_screenplay_block(payload, "not_known_yet", "NOT KNOWN YET:"))
     for custody in scene["custody"]:
         _check(custody, {"thing", "holder"}, "custody")
         user.append(f"- {_value(custody['holder'])} has {_value(custody['thing'])}.")
