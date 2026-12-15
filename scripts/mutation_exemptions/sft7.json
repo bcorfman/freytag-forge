@@ -1,0 +1,12 @@
+[
+  {
+    "file": "scripts/screenplay_scene_audit.py",
+    "text": "request.kind == \"review\"",
+    "reason": "The condition-false mutant is behaviorally equivalent because _final_reply independently returns the review response for review requests."
+  },
+  {
+    "file": "scripts/screenplay_scene_audit.py",
+    "text": "__name__ == \"__main__\"",
+    "reason": "The mutation gate runs the module under pytest, so changing the command-line launcher cannot alter the tested importable behavior."
+  }
+]
