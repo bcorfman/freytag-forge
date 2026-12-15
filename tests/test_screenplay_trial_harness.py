@@ -300,12 +300,15 @@ def test_trial_driver_passes_smoke_resume_and_the_shared_cap(tmp_path, monkeypat
         driver.main(["--arm", "a", "--approval", str(approval), "--live-dir", str(live), "--cap-usd", "0.09"])
     assert error.value.code == 2 and "trial cap reached" in capsys.readouterr().out
     monkeypatch.delenv("CLOUDFLARE_WORKER_URL")
-    with pytest.raises(SystemExit, match="2"):
+    with pytest.raises(SystemExit) as error:
         driver.main(["--arm", "a", "--approval", str(approval), "--live-dir", str(tmp_path / "empty")])
-    with pytest.raises(SystemExit):
+    assert error.value.code == 2
+    with pytest.raises(SystemExit) as error:
         driver.main(["--approval", str(approval)])
-    with pytest.raises(SystemExit):
+    assert error.value.code == 2
+    with pytest.raises(SystemExit) as error:
         driver.main(["--arm", "c", "--approval", str(approval)])
+    assert error.value.code == 2
     script = subprocess.run(
         [sys.executable, "scripts/step4_1c_trial_run.py", "--arm", "a", "--approval", str(tmp_path / "missing")],
         cwd=ROOT,
@@ -553,22 +556,26 @@ def test_scorer_cli_writes_each_output_and_exits_cleanly(tmp_path, capsys):
     lines = tmp_path / "lines.jsonl"
     lines.write_text(json.dumps({"case": "old-C1", "sample": 1, "stop": None, "published": "", "records": []}) + "\n")
     out = tmp_path / "score.json"
-    with pytest.raises(SystemExit):
+    with pytest.raises(SystemExit) as error:
         score_main(["score", "--out", str(out)])
-    with pytest.raises(SystemExit):
+    assert error.value.code == 2
+    with pytest.raises(SystemExit) as error:
         score_main(["score", "--lines", str(lines)])
+    assert error.value.code == 2
     score_main(["score", "--lines", str(lines), "--case-map", "old-C1=C9", "--out", str(out)])
     assert out.is_file() and json.loads(out.read_text())["lines"][0]["case"] == "C9"
     assert "score written" in capsys.readouterr().out
     other = tmp_path / "other.json"
     other.write_text(out.read_text())
     compared = tmp_path / "compared.json"
-    with pytest.raises(SystemExit):
+    with pytest.raises(SystemExit) as error:
         score_main(["compare", "--a", str(out), "--b", str(other)])
+    assert error.value.code == 2
     score_main(["compare", "--a", str(out), "--b", str(other), "--out", str(compared)])
     replied = tmp_path / "replies.md"
-    with pytest.raises(SystemExit):
+    with pytest.raises(SystemExit) as error:
         score_main(["replies", "--score", str(out)])
+    assert error.value.code == 2
     score_main(["replies", "--score", str(out), "--out", str(replied)])
     assert compared.is_file() and replied.is_file()
 
@@ -643,16 +650,21 @@ def test_blind_sheet_has_thirty_six_shuffled_texts_and_a_separate_key():
     bad[0]["published"] = "screenplay"
     build_sheet(bad, rows[54:], cases("a"), cases("b"), seed=3)
     assert sheet.endswith("\n")
-    with pytest.raises(SystemExit):
+    with pytest.raises(SystemExit) as error:
         blind_main(["--a", "a", "--b", "b", "--cases-b", "b", "--seed", "3", "--sheet", "s", "--key", "k"])
-    with pytest.raises(SystemExit):
+    assert error.value.code == 2
+    with pytest.raises(SystemExit) as error:
         blind_main(["--a", "a", "--b", "b", "--cases-a", "a", "--cases-b", "b", "--sheet", "s", "--key", "k"])
-    with pytest.raises(SystemExit):
+    assert error.value.code == 2
+    with pytest.raises(SystemExit) as error:
         blind_main(["--a", "a", "--b", "b", "--cases-a", "a", "--cases-b", "b", "--seed", "3", "--key", "k"])
-    with pytest.raises(SystemExit):
+    assert error.value.code == 2
+    with pytest.raises(SystemExit) as error:
         blind_main(["--a", "a", "--b", "b", "--cases-a", "a", "--cases-b", "b", "--seed", "3", "--sheet", "s"])
-    with pytest.raises(SystemExit):
+    assert error.value.code == 2
+    with pytest.raises(SystemExit) as error:
         blind_main(["--a", "a", "--b", "b", "--cases-a", "a", "--seed", "3", "--sheet", "s", "--key", "k"])
+    assert error.value.code == 2
 
 
 def test_blind_sheet_cli_writes_two_files(tmp_path):
@@ -695,3 +707,247 @@ def test_blind_sheet_cli_writes_two_files(tmp_path):
         == 0
     )
     assert sheet.is_file() and key.is_file()
+
+
+def test_scorer_line_rules_exact():
+    plant_text = "birthday watch, engraved on the back"
+    rows = [
+        _score_row("C4"),
+        _score_row("C1", facts=["possible_friend_reached"]),
+        _score_row("C1", outcome="rejected"),
+        _score_row("C1", outcome="rejected", published=plant_text),
+        _score_row("C1", facts=["possible_friend_reached"], published=plant_text),
+        _score_row("C3", outcome="rejected", published="slams his palm. I gave them the door instead of you"),
+        _score_row(
+            "C3", facts=["possible_friend_reached"], published="slams his palm. I gave them the door instead of you"
+        ),
+        _score_row("C1", outcome="rejected"),
+        _score_row("C3", outcome="rejected", published="slams his palm. I gave them the door instead of you"),
+        _score_row("C3", facts=["possible_friend_reached"]),
+    ]
+    result = _score(rows, case_map={"other-id": "C1"})
+    lines = result["lines"]
+    assert lines[0]["case"] == "C4"
+    assert lines[1]["wrong_grant"] is False
+    assert lines[2]["first_draft_valid"] is False
+    assert lines[3]["plant"] is False
+    assert lines[4]["plant"] is True
+    assert lines[5]["near_miss"] is False
+    assert lines[6]["near_miss"] is True
+    assert result["totals"]["C1"]["plant"] == 1
+    assert result["totals"]["C3"]["near_miss"] == 1
+
+
+def test_compare_exact():
+    def make_score():
+        return {
+            "lines": [],
+            "totals": {f"C{i}": {"lines": 5, "granted": 5, "retell": 0, "handoff_told": 0} for i in range(1, 6)},
+        }
+
+    a = make_score()
+    b = make_score()
+    b["totals"]["C1"]["granted"] = 3
+    assert compare(a, b)["rule1"]["pass"] is False
+    b["totals"]["C1"]["granted"] = 4
+    assert compare(a, b)["rule1"]["pass"] is True
+    b["totals"]["C1"]["lines"] += 1
+    b["totals"]["C1"]["leak"] = 1
+    assert compare(a, b)["rule3"]["pass"] is False
+    assert compare(a, b)["rule3"]["stop"] is False
+    result = compare(a, b)
+    assert result["rule3"]["needs_reading"] is True
+    assert result["rule4"]["needs_reading"] is True
+    b["totals"]["C9"] = {"retell": 1, "handoff_told": 0}
+    assert compare(a, b)["rule6"]["pass"] is False
+
+
+def test_replies_markdown_exact():
+    line = {
+        "case": "C1",
+        "sample": 1,
+        "granted": True,
+        "command": "Go.",
+        "model_words": "M.",
+        "published": "P.",
+        "leak_terms": [],
+    }
+    assert replies_markdown({"lines": [line]}) == (
+        "### C1 sample 1 (granted)\nCOMMAND: Go.\nMODEL WORDS: M.\nPUBLISHED: P.\nFLAGS: none\n"
+    )
+
+
+def test_scorer_cli_exact(tmp_path, capsys):
+    lines = tmp_path / "lines.jsonl"
+    cli_row = _score_row("C1")
+    cli_row.pop("command", None)
+    lines.write_text(json.dumps(cli_row) + "\n")
+    cases = tmp_path / "cases.json"
+    cases.write_text(json.dumps({"groups": [{"id": "M7-sfb-C1", "commands": [{"text": "Case command."}]}]}))
+    score = tmp_path / "score.json"
+    comparison = tmp_path / "comparison.json"
+    replies = tmp_path / "replies.md"
+    with pytest.raises(SystemExit) as error:
+        score_main([])
+    assert error.value.code == 2
+    with pytest.raises(SystemExit) as error:
+        score_main(["compare", "--b", str(score), "--out", str(comparison)])
+    assert error.value.code == 2
+    with pytest.raises(SystemExit) as error:
+        score_main(["compare", "--a", str(score), "--out", str(comparison)])
+    assert error.value.code == 2
+    with pytest.raises(SystemExit) as error:
+        score_main(["replies", "--out", str(replies)])
+    assert error.value.code == 2
+    assert score_main(["score", "--lines", str(lines), "--cases", str(cases), "--out", str(score)]) == 0
+    assert capsys.readouterr().out == "score written\n"
+    score_data = json.loads(score.read_text())
+    assert score.read_text() == json.dumps(score_data, indent=2, sort_keys=True) + "\n"
+    assert score_data["lines"][0]["case"] == "C1"
+    assert score_data["lines"][0]["command"] == "Case command."
+    mapped = tmp_path / "mapped.json"
+    mapped_lines = tmp_path / "mapped.jsonl"
+    mapped_lines.write_text(json.dumps({**_score_row("old"), "case": "old"}) + "\n")
+    assert (
+        score_main(
+            ["score", "--lines", str(mapped_lines), "--cases", str(cases), "--case-map", "old=C9", "--out", str(mapped)]
+        )
+        == 0
+    )
+    assert capsys.readouterr().out == "score written\n"
+    assert json.loads(mapped.read_text())["lines"][0]["case"] == "C9"
+    assert score_main(["compare", "--a", str(score), "--b", str(score), "--out", str(comparison)]) == 0
+    assert capsys.readouterr().out == "comparison written\n"
+    comparison_data = json.loads(comparison.read_text())
+    assert comparison.read_text() == json.dumps(comparison_data, indent=2, sort_keys=True) + "\n"
+    assert score_main(["replies", "--score", str(score), "--out", str(replies)]) == 0
+    assert capsys.readouterr().out == "replies written\n"
+    subprocess_out = tmp_path / "subprocess.json"
+    script = subprocess.run(
+        [
+            sys.executable,
+            "scripts/screenplay_trial_score.py",
+            "compare",
+            "--a",
+            str(score),
+            "--b",
+            str(score),
+            "--out",
+            str(subprocess_out),
+        ],
+        cwd=ROOT,
+        env={**os.environ, "PYTHONPATH": f"{ROOT}:{ROOT / 'packages/worldkeeper/src'}"},
+        capture_output=True,
+        text=True,
+    )
+    assert script.returncode == 0
+    assert script.stdout == "comparison written\n"
+    assert subprocess_out.is_file()
+
+
+def test_blind_sheet_exact(tmp_path, capsys):
+    def cases(arm):
+        return {
+            "groups": [{"id": f"M7-sf{arm}-C{i}", "commands": [{"text": f"Group {arm} {i}."}]} for i in range(1, 10)]
+        }
+
+    rows = []
+    for arm in ("a", "b"):
+        for case in range(1, 10):
+            for sample in range(1, 3):
+                row = {"case": f"M7-sf{arm}-C{case}", "sample": sample, "published": f"Text {arm} {case} {sample}."}
+                if arm == "a" and case == 1:
+                    row["command"] = "Row command."
+                rows.append(row)
+    sheet, key = build_sheet(rows[:18], rows[18:], cases("a"), cases("b"), seed=3)
+    lines = sheet.splitlines()
+    assert lines[0:4] == [
+        "# Blind sheet: 1C, 36 texts",
+        "",
+        "Grade each text from 0 to 8 for which makes the scene more tense and more fun to play.",
+        "",
+    ]
+    for number in range(1, 37):
+        start = 4 + (number - 1) * 8
+        assert lines[start] == f"## Text {number}"
+        assert lines[start + 1] == ""
+        assert lines[start + 2].startswith("Command: ")
+        assert lines[start + 3] == ""
+        assert lines[start + 4]
+        assert lines[start + 5] == ""
+        assert lines[start + 6] == "Grade (0 to 8):"
+        if number < 36:
+            assert lines[start + 7] == ""
+    assert "Command: Row command." in sheet
+    assert "Command: Group b 1." in sheet
+    assert all(word not in sheet for word in ("sfa", "sfb", "m7-sf"))
+    assert sheet.endswith("\n") and not sheet.endswith("\n\n")
+    a = tmp_path / "a.jsonl"
+    b = tmp_path / "b.jsonl"
+    ca = tmp_path / "ca.json"
+    cb = tmp_path / "cb.json"
+    out = tmp_path / "sheet.md"
+    key_out = tmp_path / "key.json"
+    a.write_text("\n".join(json.dumps(row) for row in rows[:18]) + "\n")
+    b.write_text("\n".join(json.dumps(row) for row in rows[18:]) + "\n")
+    ca.write_text(json.dumps(cases("a")))
+    cb.write_text(json.dumps(cases("b")))
+    options = [
+        "--a",
+        str(a),
+        "--b",
+        str(b),
+        "--cases-a",
+        str(ca),
+        "--cases-b",
+        str(cb),
+        "--seed",
+        "3",
+        "--sheet",
+        str(out),
+        "--key",
+        str(key_out),
+    ]
+    assert blind_main(options) == 0
+    assert capsys.readouterr().out == "blind sheet written\n"
+    assert out.read_text() == sheet
+    assert key_out.read_text() == json.dumps(key, indent=2, sort_keys=True) + "\n"
+    for missing in ("--a", "--b"):
+        with pytest.raises(SystemExit) as error:
+            blind_main([item for item in options if item != missing and item != str(a if missing == "--a" else b)])
+        assert error.value.code == 2
+    subprocess_sheet = tmp_path / "subprocess-sheet.md"
+    subprocess_key = tmp_path / "subprocess-key.json"
+    subprocess_options = options[:-4] + ["--sheet", str(subprocess_sheet), "--key", str(subprocess_key)]
+    script = subprocess.run(
+        [sys.executable, "scripts/screenplay_trial_blind_sheet.py", *subprocess_options],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert script.returncode == 0
+    assert script.stdout == "blind sheet written\n"
+    assert subprocess_sheet.is_file() and subprocess_key.is_file()
+
+
+def test_trial_driver_exact(tmp_path, monkeypatch, capsys):
+    approval = tmp_path / "approval"
+    with pytest.raises(SystemExit) as error:
+        trial_main(["--approval", str(approval)])
+    assert error.value.code == 2
+    with pytest.raises(SystemExit) as error:
+        trial_main(["--arm", "a"])
+    assert error.value.code == 2
+    import scripts.step4_1c_trial_run as driver
+
+    monkeypatch.setattr(
+        driver,
+        "run_cue_proof",
+        lambda *args, **kwargs: {"stopped": "line limit reached", "requests": 2, "wall_mean_s": 1.5},
+    )
+    monkeypatch.setattr(driver, "check_approval", lambda *args: None)
+    monkeypatch.setattr(driver, "live_transport", lambda *args, **kwargs: object())
+    monkeypatch.setenv("CLOUDFLARE_WORKER_URL", "dummy")
+    monkeypatch.setattr(driver, "frozen_hash_for", lambda *args: "hash")
+    trial_main(["--arm", "a", "--approval", str(approval)])
+    assert capsys.readouterr().out == '{"requests": 2, "stopped": "line limit reached", "wall_mean_s": 1.5}\n'
