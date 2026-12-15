@@ -1,7 +1,9 @@
 """Run the owner's 1C screenplay trial.
 
-Owner commands, in order: the worker smoke (existing), ``--arm a --smoke``,
-``--arm b --smoke``, then ``--arm a --resume`` and ``--arm b --resume``.
+Owner commands, in order: ``--arm c --smoke --cap-requests 40 --cap-usd 0.05``,
+``--arm d --smoke --cap-requests 40 --cap-usd 0.05``, then ``--arm c --resume``
+and ``--arm d --resume``. The approval file must name m7-sfa, m7-sfb, m7-sfc,
+and m7-sfd.
 """
 
 from __future__ import annotations
@@ -15,10 +17,20 @@ from storygame.runtime.step4_live import RefusedToStart, _row_cost, _rows, check
 from storygame.runtime.step4_live_cues import run_cue_proof
 from storygame.runtime.step4_runner import live_transport
 
+CAP_GROUPS = {
+    "a": ("m7-sfa", "m7-sfb"),
+    "b": ("m7-sfa", "m7-sfb"),
+    "c": ("m7-sfc", "m7-sfd"),
+    "d": ("m7-sfc", "m7-sfd"),
+}
+CAP_DEFAULTS = {"a": (330, 0.40), "b": (330, 0.40), "c": (40, 0.05), "d": (40, 0.05)}
 
-def trial_remaining(live_dir: Path, cap_requests: int, cap_usd: float) -> tuple[int, float]:
+
+def trial_remaining(
+    live_dir: Path, cap_requests: int, cap_usd: float, proofs=("m7-sfa", "m7-sfb")
+) -> tuple[int, float]:
     rows = []
-    for proof in ("m7-sfa", "m7-sfb"):
+    for proof in proofs:
         rows.extend(_rows(live_dir / f"ledger-{proof}.jsonl"))
     return max(0, cap_requests - len(rows)), max(0.0, cap_usd - sum(_row_cost(row) for row in rows))
 
@@ -27,18 +39,21 @@ def main(argv: list[str] | None = None) -> None:
     root = Path(__file__).resolve().parents[1]
     base = root / ".plans/new-game-plan/step4-run"
     parser = argparse.ArgumentParser()
-    parser.add_argument("--arm", choices=("a", "b"), required=True)
+    parser.add_argument("--arm", choices=("a", "b", "c", "d"), required=True)
     parser.add_argument("--approval", type=Path, required=True)
     parser.add_argument("--live-dir", type=Path, default=base / "live")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--smoke", action="store_true")
-    parser.add_argument("--cap-requests", type=int, default=330)
-    parser.add_argument("--cap-usd", type=float, default=0.40)
+    parser.add_argument("--cap-requests", type=int)
+    parser.add_argument("--cap-usd", type=float)
     args = parser.parse_args(argv)
     proof = f"m7-sf{args.arm}"
     try:
         check_approval(args.approval, proof)
-        max_requests, max_usd = trial_remaining(args.live_dir, args.cap_requests, args.cap_usd)
+        default_requests, default_usd = CAP_DEFAULTS[args.arm]
+        cap_requests = default_requests if args.cap_requests is None else args.cap_requests
+        cap_usd = default_usd if args.cap_usd is None else args.cap_usd
+        max_requests, max_usd = trial_remaining(args.live_dir, cap_requests, cap_usd, CAP_GROUPS[args.arm])
         if max_requests == 0 or max_usd == 0:
             raise RefusedToStart("trial cap reached")
         url = os.environ.get("CLOUDFLARE_WORKER_URL")

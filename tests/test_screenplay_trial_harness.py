@@ -307,7 +307,7 @@ def test_trial_driver_passes_smoke_resume_and_the_shared_cap(tmp_path, monkeypat
         driver.main(["--approval", str(approval)])
     assert error.value.code == 2
     with pytest.raises(SystemExit) as error:
-        driver.main(["--arm", "c", "--approval", str(approval)])
+        driver.main(["--arm", "e", "--approval", str(approval)])
     assert error.value.code == 2
     script = subprocess.run(
         [sys.executable, "scripts/step4_1c_trial_run.py", "--arm", "a", "--approval", str(tmp_path / "missing")],

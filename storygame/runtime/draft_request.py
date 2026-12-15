@@ -603,13 +603,17 @@ def _build_draft_payload(
             ("already_shown", already_shown),
             ("not_known_yet", list(form.not_known_yet)),
         ):
-            if values:
+            if values and key not in form.omit:
                 payload[key] = values
         insert_at = payload["instructions"].index("Return only a JSON object that follows the reply format.")
         payload["instructions"][insert_at:insert_at] = [
             line
-            for key in ("standing_facts", "already_shown", "not_known_yet")
-            if key in payload
+            for key, values in (
+                ("standing_facts", standing_facts),
+                ("already_shown", already_shown),
+                ("not_known_yet", list(form.not_known_yet)),
+            )
+            if values and key not in form.omit
             for line in BRIEFING_LINES[key]
         ]
     return payload
