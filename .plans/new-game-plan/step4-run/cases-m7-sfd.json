@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "proof": "m7-sfd",
+ "groups": [
+  {
+   "id": "M7-sfd-C6",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Watch the ramp.",
+    "Watch the ramp."
+   ],
+   "expect_lines": [],
+   "samples": 6,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfd-C6-command",
+     "text": "Creep along the pallets to the last one."
+    }
+   ],
+   "request_form": "screenplay",
+   "not_known_yet": [
+    "The number under the hooded woman's hood."
+   ],
+   "omit": [
+    "already_shown"
+   ]
+  }
+ ]
+}

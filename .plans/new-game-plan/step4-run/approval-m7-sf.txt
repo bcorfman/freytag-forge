@@ -1,0 +1,5 @@
+Owner approval for the 1C screenplay-form trial, proofs m7-sfa and m7-sfb.
+Given by the owner in the session of 2026-12-14 to 2026-12-15 ("I approve the spend", then "Yes" to building and running the trial design exactly as written).
+Scope: .plans/new-game-plan/screenplay-form-trial-design.md. Core trial about 271 requests and $0.32, hard cap 330 requests and $0.40 across both proofs; one adjust round of up to 120 requests and $0.14 needs a fresh word from the owner. Stop at 3 times the estimate.
+
+Diagnostic addendum, 2026-12-15: the owner answered "Yes, build and run the check" to the proposal to run B without one list on the pallet command only. Proofs m7-sfc (B without STANDING FACTS) and m7-sfd (B without ALREADY SHOWN), C6 only, 6 samples each, about 24 requests and $0.03; cap 40 requests and $0.05 across the two.
