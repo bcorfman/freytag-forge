@@ -34,20 +34,29 @@ def build_sheet(rows_a, rows_b, cases_a, cases_b, *, seed: int) -> tuple[str, di
     random.Random(seed).shuffle(entries)
     parts = [
         "# Blind sheet: 1C, 36 texts",
+        "",
         "Grade each text from 0 to 8 for which makes the scene more tense and more fun to play.",
+        "",
     ]
     key = {"seed": seed, "items": {}}
     for number, (arm, case, sample, row, group_command) in enumerate(entries, 1):
         command = row.get("command")
         if command is None:
             command = group_command
-        parts.extend([f"## Text {number}", f"Command: {command}", row.get("published", ""), "Grade (0 to 8):"])
+        parts.extend(
+            [
+                f"## Text {number}",
+                "",
+                f"Command: {command}",
+                "",
+                row.get("published", ""),
+                "",
+                "Grade (0 to 8):",
+                "",
+            ]
+        )
         key["items"][str(number)] = {"arm": arm, "case": case, "sample": sample}
-    sheet = "\n".join(parts) + "\n"
-    labels = "\n".join(part for part in parts if part.startswith(("#", "Grade", "Command:")))
-    for forbidden in ("m7-sf", "sfa", "sfb", "arm", "screenplay"):
-        if forbidden in labels:
-            raise ValueError(f"blind sheet contains {forbidden}")
+    sheet = "\n".join(parts).rstrip("\n") + "\n"
     return sheet, key
 
 

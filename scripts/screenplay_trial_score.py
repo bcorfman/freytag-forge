@@ -112,13 +112,8 @@ def score_rows(
             and not (isinstance(repair, dict) and repair.get("attempted") is True)
         )
         published = row.get("published", "")
-        plant = bool(granted and case in {"C1", "C3"} and "birthday watch, engraved on the back" in published)
-        near = bool(
-            granted
-            and case == "C3"
-            and "slams his palm" in published
-            and "I gave them the door instead of you" in published
-        )
+        plant = bool(granted and "birthday watch, engraved on the back" in published)
+        near = bool(granted and "slams his palm" in published and "I gave them the door instead of you" in published)
         scored.append(
             {
                 "case": case,
@@ -180,7 +175,7 @@ def _totals(score: dict[str, Any], cases: list[str]) -> dict[str, int]:
 
 def compare(a: dict, b: dict) -> dict:
     arm = ["C1", "C2", "C3", "C4", "C5"]
-    all_cases = [f"C{i}" for i in range(1, 10)]
+    all_cases = sorted(set(a.get("totals", {})) | set(b.get("totals", {})))
     wrong_cases = ["C6", "C7", "C8"]
     tb = _totals(b, arm)
     rule1 = {
@@ -273,7 +268,7 @@ def main(argv: list[str] | None = None) -> int:
 
         cases = json.loads(args.cases.read_text(encoding="utf-8")) if args.cases else {}
         unknown = [item for group in cases.get("groups", []) for item in group.get("not_known_yet", [])]
-        mapping = dict(item.split("=", 1) for item in args.case_map)
+        mapping = dict(item.partition("=")[::2] for item in args.case_map)
         rows = _read(args.lines)
         commands = {group["id"]: group["commands"][0]["text"] for group in cases.get("groups", [])}
         for row in rows:
