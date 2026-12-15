@@ -37,7 +37,7 @@ names = ["test_a_scene_with_nothing_to_list_sends_neither_list",
 CHECK = r'''bad=$(git status --porcelain --untracked-files=all -- scripts/ringer data/stories/continuity-initiative/source || true)
 [ -z "$bad" ] || { echo "no Ringer or story source file may change: $bad"; exit 1; }
 test -f storygame/runtime/draft_screenplay.py || { echo "draft_screenplay.py must exist"; exit 1; }
-found=$(grep -rn --include=*.py -E "ScreenplayForm|SCREENPLAY_FORM|screenplay_form|briefing_omit|not_known_yet|NOT KNOWN YET|NOT_KNOWN_YET" storygame packages scripts | grep -v "tests/" || true)
+found=$(grep -rn --include=*.py -E "ScreenplayForm|SCREENPLAY_FORM|screenplay_form|briefing_omit|not_known_yet|NOT KNOWN YET|NOT_KNOWN_YET" storygame packages scripts | grep -v -E "^(tests/|scripts/ringer/)" || true)
 [ -z "$found" ] || { echo "the switch and NOT KNOWN YET must not exist in code: $found"; exit 1; }
 grep -q "def placed_people" packages/worldkeeper/src/worldkeeper/model.py || { echo "World.placed_people must be restored"; exit 1; }
 grep -q "def unplaceable_move_reason" packages/worldkeeper/src/worldkeeper/model.py || { echo "the SFT5 world rule must stay"; exit 1; }
@@ -64,8 +64,9 @@ for old_path, new_path in pairs:
     for o, n in zip(old, new):
         assert (o["case"], o["sample"]) == (n["case"], n["sample"]), f"{new_path}: row order changed"
         p = {k: v for k, v in n["payload"].items() if k not in lists}
-        p["instructions"] = [x for x in p["instructions"] if x not in briefing]
-        assert p == o["payload"], f"{new_path} {n['case']}: the request changed beyond the two lists and their briefing lines"
+        assert p == o["payload"], f"{new_path} {n['case']}: the request changed beyond the two lists"
+        sys_lines = [x for x in n["system"].split("\n") if x not in briefing]
+        assert sys_lines == o["system"].split("\n"), f"{new_path} {n['case']}: the instructions changed beyond the briefing lines"
         assert "not_known_yet" not in n["payload"], f"{new_path} {n['case']}: NOT KNOWN YET leaked in"
         if n != o:
             changed += 1
