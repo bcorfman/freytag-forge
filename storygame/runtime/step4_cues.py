@@ -3,13 +3,11 @@
 from __future__ import annotations
 
 import argparse
-import contextlib
 import copy
 import json
 from pathlib import Path
 from typing import Any
 
-from storygame.runtime.draft_screenplay import screenplay_form
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.draft_types import DraftRequest
 from storygame.runtime.draft_wire import render_draft
@@ -217,9 +215,7 @@ def _run_line(
             last_draft_request = captured
         return _final_reply(request, group)
 
-    line_index, form = line_settings(group, sample)
-    with form:
-        run_draft_line(copy.deepcopy(state), command["text"], model, line_index=line_index)
+    run_draft_line(copy.deepcopy(state), command["text"], model, line_index=sample)
     if last_draft_request is None:
         raise RuntimeError(f"no real request captured for {group['id']}/{sample}")
     # A typed line has one emitted request: the final non-scripted draft or
@@ -227,36 +223,6 @@ def _run_line(
     # not additional rows in this dry-run proof.
     real_requests.append(last_draft_request)
     return last_draft_request
-
-
-def line_settings(group: dict[str, Any], sample: int) -> tuple[int, contextlib.AbstractContextManager]:
-    """Return the line index and optional request-form context for a test command."""
-    rule = group.get("line_rule")
-    if rule is None:
-        line_index = sample
-    elif rule == "own_line":
-        line_index = len(group.get("prelude", ())) + 1
-    else:
-        raise ValueError(f"unknown line_rule: {rule!r}")
-
-    request_form = group.get("request_form")
-    if request_form is None:
-        form = contextlib.nullcontext()
-    elif request_form == "screenplay":
-        not_known_yet = group.get("not_known_yet")
-        if not isinstance(not_known_yet, list) or not all(isinstance(item, str) for item in not_known_yet):
-            raise ValueError("screenplay request_form requires not_known_yet to be a list of strings")
-        omit = group.get("omit", [])
-        if not isinstance(omit, list) or not all(isinstance(item, str) for item in omit):
-            raise ValueError("screenplay omit must be a list of strings")
-        valid = {"standing_facts", "already_shown", "not_known_yet"}
-        for item in omit:
-            if item not in valid:
-                raise ValueError(f"unknown screenplay list: {item!r}")
-        form = screenplay_form(not_known_yet, omit=omit)
-    else:
-        raise ValueError(f"unknown request_form: {request_form!r}")
-    return line_index, form
 
 
 def run_dry(cases_path: Path, out_dir: Path) -> dict[str, Any]:

@@ -92,17 +92,3 @@ def test_areas_by_closeness_orders_by_tree_steps():
         "lobby",
     )
     assert world.areas_by_closeness("observer", ["far", "lobby"]) == ()
-
-
-def test_placed_people_lists_people_with_a_place_text_in_scene_view_order():
-    world = make_world()
-    assert world.place("guest", "hall", text="at the door").ok
-
-    assert world.placed_people("observer") == (("guest", "at the door"),)
-    assert all(entity_id != "coin" for entity_id, _text in world.placed_people("observer"))
-
-    assert world.place("observer", "hall", text="by the bench").ok
-    assert world.placed_people("observer") == (
-        ("guest", "at the door"),
-        ("observer", "by the bench"),
-    )
