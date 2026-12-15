@@ -1,10 +1,10 @@
 schema: 1
 scene: 1B
 location: los_angeles_park
-objective: Follow $friend's lead and survive the park
+objective: $lines.objective_pressure_1b
 freytag_phase: rising_action
 situation: A damaged public park with an ordinary bench near the service path. Checkpoints and emergency patrols make a simple search feel exposed.
-pressure: Follow $friend's lead and survive the park
+pressure: $lines.objective_pressure_1b
 turns:
   min: 8
   nudge: 10
@@ -278,7 +278,7 @@ reveals:
   from_outline:
   - 1B.1
   notes:
-    available_when: '- $player has not recovered the clues under the park bench.'
+    available_when: '$lines.bench_search_pending_1b'
     participants: "- $player.first $player.last\n- Park bench\n- $route_clue.noun.cap\n- Handwritten $coded_clue.noun\n- $friend's photograph"
     dramatic_purpose: '- Reward an underside search with the clues $friend left for $player.'
     possible_realizations: '- $player searches beneath the bench, retrieves all three clues, and keeps them with her.'
@@ -412,7 +412,7 @@ reveals:
   from_outline:
   - 1B.1
   notes:
-    available_when: '- $player has not recovered the clues under the park bench.'
+    available_when: '$lines.bench_search_pending_1b'
     participants: "- $player.first $player.last\n- Park bench"
     dramatic_purpose: "- Give a plain look at the bench a short authored reply.\n- Point $player toward the space beneath the bench without recovering the clues."
     possible_realizations: '- $player looks the bench over and notices the shadowed space beneath it.'
@@ -507,7 +507,7 @@ reveals:
       repeatable: false
       when:
         bench_clues_recovered: true
-      text: The man says his name is $theorist.first $theorist.last. He says the missing people are being moved alive. A tactical team is closing across the park. $theorist says he can open the secured service gate beside the storm drain. He tells $player to follow him.
+      text: The man says his name is $theorist.first $theorist.last. He says the missing people are being moved alive. $lines.tactical_team_closing_1b $lines.theorist_gate_access_1b He tells $player to follow him.
       earn_when: shows, holds up, hands, asks, questions, approaches, or confronts the man, watcher, or stranger with $friend's photograph
     r2:
       realization_id: SL-1B-B-R2
@@ -532,7 +532,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $theorist says he knew $friend. He insists the missing people may still be alive. His vague answers leave $player unsure whether he came to help or watch her. A tactical team is closing across the park. $theorist says he can open the secured service gate beside the storm drain. He tells $player to follow him.
+      text: $theorist says he knew $friend. He insists the missing people may still be alive. His vague answers leave $player unsure whether he came to help or watch her. $lines.tactical_team_closing_1b $lines.theorist_gate_access_1b He tells $player to follow him.
       earn_when: asks, questions, or presses the man, watcher, or stranger about $friend
 - id: sl_1b_c
   storylet_id: SL-1B-C
@@ -639,18 +639,18 @@ reveals:
     effects: '- Sets `park_left_behind_read`.'
     completion: '- $player has read the abandoned park as a moment cut short.'
     abort: '- $player leaves scene 1B.'
-    protected_boundary: "- Does not reveal $secret_system, $theorist's history, or $secret_system Phase Two."
+    protected_boundary: "$lines.protected_boundary_1b"
   variants:
     r1:
       realization_id: SL-1B-F-R1
-      intent: 'The park is abandoned: a bicycle and a picnic were left behind.'
+      intent: '$lines.park_abandoned_1b'
       commits:
         park_left_behind_read: true
       helps_exit: []
       from_outline:
       - 1B.1
       claim_id: k_sl_1b_f_r1
-      says: 'The park is abandoned: a bicycle and a picnic were left behind.'
+      says: '$lines.park_abandoned_1b'
       entities:
       - player
       - picnic_blanket
@@ -699,18 +699,18 @@ reveals:
     effects: '- Sets `stranger_knows_script`.'
     completion: '- $player has seen the stranger mouth the emergency statement ahead of the loudspeaker.'
     abort: '- $player leaves scene 1B.'
-    protected_boundary: "- Does not reveal $secret_system, $theorist's history, or $secret_system Phase Two."
+    protected_boundary: "$lines.protected_boundary_1b"
   variants:
     r1:
       realization_id: SL-1B-G-R1
-      intent: The stranger mouths the loudspeaker's emergency statement along with it.
+      intent: $lines.stranger_mouths_statement_1b
       commits:
         stranger_knows_script: true
       helps_exit: []
       from_outline:
       - 1B.2
       claim_id: k_sl_1b_g_r1
-      says: The stranger mouths the loudspeaker's emergency statement along with it.
+      says: $lines.stranger_mouths_statement_1b
       entities:
       - player
       - park_loudspeaker
@@ -758,18 +758,18 @@ reveals:
     effects: '- Sets `emergency_water_label_read`.'
     completion: '- $player has read the emergency-water label on the picnic thermos.'
     abort: '- $player leaves scene 1B.'
-    protected_boundary: "- Does not reveal $secret_system, $theorist's history, or $secret_system Phase Two."
+    protected_boundary: "$lines.protected_boundary_1b"
   variants:
     r1:
       realization_id: SL-1B-H-R1
-      intent: The thermos carries a county emergency-water label.
+      intent: $lines.thermos_label_1b
       commits:
         emergency_water_label_read: true
       helps_exit: []
       from_outline:
       - 1B.3
       claim_id: k_sl_1b_h_r1
-      says: The thermos carries a county emergency-water label.
+      says: $lines.thermos_label_1b
       entities:
       - player
       - picnic_thermos
@@ -852,3 +852,12 @@ order:
   - missing_may_be_alive
 wants:
   theorist: To find out whether $player can be trusted, and to keep them both out of the patrols' sight.
+lines:
+  objective_pressure_1b: Follow $friend's lead and survive the park
+  bench_search_pending_1b: '- $player has not recovered the clues under the park bench.'
+  tactical_team_closing_1b: A tactical team is closing across the park.
+  theorist_gate_access_1b: $theorist says he can open the secured service gate beside the storm drain.
+  protected_boundary_1b: "- Does not reveal $secret_system, $theorist's history, or $secret_system Phase Two."
+  park_abandoned_1b: 'The park is abandoned: a bicycle and a picnic were left behind.'
+  stranger_mouths_statement_1b: The stranger mouths the loudspeaker's emergency statement along with it.
+  thermos_label_1b: The thermos carries a county emergency-water label.
