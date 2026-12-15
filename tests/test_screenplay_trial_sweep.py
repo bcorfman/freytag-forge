@@ -53,7 +53,7 @@ def test_driver_new_arms_caps_and_ceiling():
     assert trial_run.CAP_GROUPS["g"] == ("m7-sfg", "m7-sfh")
     assert trial_run.CAP_GROUPS["i"] == ("m7-sfi", "m7-sfj")
     assert trial_run.TRIAL_CEILING == (813, 0.96)
-    assert trial_run.TRIAL_PROOFS[-7:] == (
+    assert trial_run.TRIAL_PROOFS[-9:] == (
         "m7-sfg",
         "m7-sfh",
         "m7-sfi",
@@ -61,6 +61,8 @@ def test_driver_new_arms_caps_and_ceiling():
         "m7-sfk",
         "m7-sfl",
         "m7-sfm",
+        "m7-sfn",
+        "m7-sfo",
     )
 
 

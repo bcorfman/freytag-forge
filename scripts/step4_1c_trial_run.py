@@ -13,6 +13,11 @@ and C2, 6 samples each, 48 lines, cap 100 requests / $0.10), inside the shared
 ceiling of 813 requests / $0.96 across every m7-sf proof." For B3 it must also contain: "Owner approval for the 1C
 adjust round (2026-12-15): proof m7-sfm (arm B3 = B2 without the NOT KNOWN YET list, all nine 1C cases, 6 samples
 each, 54 lines, cap 130 requests / $0.13), inside the shared ceiling of 813 requests / $0.96 across every m7-sf proof."
+Then the handoff-telling commands ``--arm n --smoke``, ``--arm o --smoke``, ``--arm n --resume``, and
+``--arm o --resume``. The approval file must contain this line (do not create it): "Owner approval for the 1C
+handoff-telling check (2026-12-15): proofs m7-sfn (A2) and m7-sfo (B3), cases C1 and C3, 8 samples each, 32
+lines, cap 60 requests / $0.06 per proof, inside the shared ceiling of 813 requests / $0.96 across every m7-sf
+proof."
 """
 
 from __future__ import annotations
@@ -38,6 +43,8 @@ CAP_GROUPS = {
     "k": ("m7-sfk", "m7-sfl"),
     "l": ("m7-sfk", "m7-sfl"),
     "m": ("m7-sfm",),
+    "n": ("m7-sfn",),
+    "o": ("m7-sfo",),
 }
 CAP_DEFAULTS = {
     "a": (330, 0.40),
@@ -51,6 +58,8 @@ CAP_DEFAULTS = {
     "k": (100, 0.10),
     "l": (100, 0.10),
     "m": (130, 0.13),
+    "n": (60, 0.06),
+    "o": (60, 0.06),
 }
 TRIAL_CEILING = (813, 0.96)
 TRIAL_PROOFS = (
@@ -65,6 +74,8 @@ TRIAL_PROOFS = (
     "m7-sfk",
     "m7-sfl",
     "m7-sfm",
+    "m7-sfn",
+    "m7-sfo",
 )
 
 
