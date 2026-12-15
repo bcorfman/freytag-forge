@@ -608,13 +608,15 @@ def _build_draft_payload(
     ]
     already_shown = shown_beat_texts(candidates, record_texts, blocked=blocked, listed_claim_ids=listed_claim_ids)
     committed_ids = {item.id for item in projection.committed_knowledge}
-    not_known_yet = [
-        item.not_yet_known
-        for item in state.package.knowledge.knowledge
-        if item.not_yet_known is not None
-        and state.current_scene_id in item.available_in_scenes
-        and item.id not in committed_ids
-    ]
+    not_known_yet = []
+    for item in state.package.knowledge.knowledge:
+        if (
+            item.not_yet_known is not None
+            and state.current_scene_id in item.available_in_scenes
+            and item.id not in committed_ids
+            and item.not_yet_known not in not_known_yet
+        ):
+            not_known_yet.append(item.not_yet_known)
     for text in not_known_yet:
         if (term := contains_blocked(text, blocked)) is not None:
             raise ValueError(f"not known yet line contains a blocked term: '{term}'")
@@ -626,15 +628,19 @@ def _build_draft_payload(
         if values:
             payload[key] = values
     insert_at = payload["instructions"].index("Return only a JSON object that follows the reply format.")
+    briefing_keys = ["standing_facts", "already_shown"]
+    if not_known_yet:
+        briefing_keys.append("not_known_yet")
+        if "opportunities" in payload:
+            briefing_keys.append("not_known_yet_opportunity")
+    briefing_values = {
+        "standing_facts": standing_facts,
+        "already_shown": already_shown,
+        "not_known_yet": not_known_yet,
+        "not_known_yet_opportunity": True,
+    }
     payload["instructions"][insert_at:insert_at] = [
-        line
-        for key, values in (
-            ("standing_facts", standing_facts),
-            ("already_shown", already_shown),
-            ("not_known_yet", not_known_yet),
-        )
-        if values
-        for line in BRIEFING_LINES[key]
+        line for key in briefing_keys if briefing_values[key] for line in BRIEFING_LINES[key]
     ]
     return payload
 

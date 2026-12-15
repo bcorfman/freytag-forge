@@ -135,6 +135,7 @@ def test_discovery_instruction_and_reply_format_follow_offered_opportunity():
         "Request a listed discovery only when the command fulfills its stated condition.",
         "When the command does what a listed opportunity asks for, put its handle in the discovery field.",
         "Leave protected discovery text to the game.",
+        BRIEFING_LINES["not_known_yet_opportunity"][0],
     ]
     assert (
         offered_payload["reply_format"]["discovery"]

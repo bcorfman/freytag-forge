@@ -8,6 +8,10 @@ import yaml
 import tests.test_request_lists as request_lists
 from storygame.runtime.draft_screenplay import BRIEFING_LINES
 from storygame.runtime.draft_wire import render_draft
+from storygame.runtime.facts import Fact
+from storygame.runtime.knowledge import KnowledgeProjector
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
+from storygame.runtime.state import RuntimeState
 from storygame.story_cli import main
 from storygame.story_package.loader import StoryPackageError, _validate_not_yet_known, load_story_package
 from storygame.story_source import check_source_tree
@@ -22,6 +26,12 @@ PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
 def _package_with_claims(*claims):
     knowledge = PACKAGE.knowledge.model_copy(update={"knowledge": tuple(claims)})
     return PACKAGE.model_copy(update={"knowledge": knowledge})
+
+
+def _bare_package():
+    return _package_with_claims(
+        *(claim.model_copy(update={"not_yet_known": None}) for claim in PACKAGE.knowledge.knowledge)
+    )
 
 
 def _use_package(monkeypatch, package):
@@ -41,17 +51,19 @@ def _payload_with_list():
     return payload
 
 
-def test_a_claim_without_the_field_adds_no_list():
+def test_a_claim_without_the_field_adds_no_list(monkeypatch):
+    _use_package(monkeypatch, _bare_package())
     payload, _ = request_lists._request(0)
-    assert payload["not_known_yet"] == [
-        "The number on the stumbling captive's blanket.",
-        "The number under the hooded woman's hood.",
-        "What the last line of Michelle's sequence says.",
-    ]
+    assert "not_known_yet" not in payload
+    assert all(
+        line not in payload["instructions"]
+        for key in ("not_known_yet", "not_known_yet_opportunity")
+        for line in BRIEFING_LINES[key]
+    )
 
 
 def test_the_list_holds_this_scenes_unknown_claims_in_scene_order(monkeypatch):
-    claims = list(PACKAGE.knowledge.knowledge)
+    claims = list(_bare_package().knowledge.knowledge)
     first = next(index for index, item in enumerate(claims) if item.id == "k_sl_1c_b_r1")
     second = next(index for index, item in enumerate(claims) if item.id == "k_sl_1c_b_r2")
     claims[first] = claims[first].model_copy(update={"not_yet_known": "First unknown possibility."})
@@ -61,9 +73,54 @@ def test_the_list_holds_this_scenes_unknown_claims_in_scene_order(monkeypatch):
     assert payload["not_known_yet"] == [
         "First unknown possibility.",
         "Second unknown possibility.",
-        "The number under the hooded woman's hood.",
-        "What the last line of Michelle's sequence says.",
     ]
+
+
+def test_a_line_two_claims_share_is_listed_once(monkeypatch):
+    claims = list(_bare_package().knowledge.knowledge)
+    updates = {
+        "k_sl_1c_b_r1": "Shared unknown possibility.",
+        "k_sl_1c_b_r2": "Shared unknown possibility.",
+        "k_bridge_1c_infiltration": "Another unknown possibility.",
+    }
+    claims = [claim.model_copy(update={"not_yet_known": updates.get(claim.id)}) for claim in claims]
+    _use_package(monkeypatch, _package_with_claims(*claims))
+    payload, _ = request_lists._request(0)
+    assert payload["not_known_yet"] == ["Shared unknown possibility.", "Another unknown possibility."]
+
+
+def test_the_opportunity_sentence_is_sent_only_with_a_listed_opportunity(monkeypatch):
+    bare_package = _bare_package()
+    claim = next(item for item in bare_package.knowledge.knowledge if item.id == "k_sl_1a_b_r0")
+    package = _package_with_claims(
+        *(
+            item.model_copy(update={"not_yet_known": "A hidden possibility."}) if item.id == claim.id else item
+            for item in bare_package.knowledge.knowledge
+        )
+    )
+    _use_package(monkeypatch, package)
+    state = RuntimeState.bootstrap(package)
+    state.active_event_ids.update({"SL-1A-E", "SL-1A-F"})
+    for reveal_id in ("k_sl_1a_f_r1", "k_sl_1a_f_r3"):
+        reveal = PACKAGE.knowledge_indexes.by_id[reveal_id]
+        for effect in reveal.establishes:
+            state.facts.assert_fact(Fact(predicate=effect.fact_id, subject="story", value=str(effect.value).lower()))
+        state.facts.assert_fact(Fact(predicate="knowledge_narrated", subject=reveal_id, value="true"))
+        state.fired_event_ids.add(reveal.source.storylet_id)
+    projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
+    payload = request_lists.draft_request.build_draft_payload(
+        state, command="Inspect the drawer.", projection=projection
+    )
+    opportunity_line = BRIEFING_LINES["not_known_yet_opportunity"][0]
+    assert opportunity_line in payload["instructions"]
+
+    plain_state = RuntimeState.bootstrap(package)
+    plain_projection = KnowledgeProjector().project(plain_state, PLAYER_AUDIENCE, "")
+    plain_payload = request_lists.draft_request.build_draft_payload(
+        plain_state, command="Inspect the room.", projection=plain_projection
+    )
+    assert opportunity_line not in plain_payload["instructions"]
+    assert all(line in plain_payload["instructions"] for line in BRIEFING_LINES["not_known_yet"])
 
 
 def test_a_known_claim_leaves_the_list(monkeypatch):
@@ -87,7 +144,6 @@ def test_the_briefing_never_tells_the_model_to_be_unclear():
     assert BRIEFING_LINES["not_known_yet"] == (
         "NOT KNOWN YET is what nobody here knows yet. Do not say it.",
         "Do not let any character guess it.",
-        "A listed opportunity can still reveal it. When the command fits one, put its handle in the discovery field.",
     )
     assert all("unclear" not in line.casefold() for line in BRIEFING_LINES["not_known_yet"])
 
@@ -175,7 +231,7 @@ def test_the_field_survives_source_compile_and_the_package_round_trip(tmp_path):
 
         assert "not_yet_known" in _claim_record(claim)
         assert "not_yet_known" in _claim_fields(claim, {})
-        absent = next(item for item in compiled.knowledge.knowledge if item.id == "k_sl_1a_a_r1")
+        absent = next(item for item in compiled.knowledge.knowledge if item.not_yet_known is None)
         assert "not_yet_known" not in _claim_record(absent)
         assert "not_yet_known" not in _claim_fields(absent, {})
 
