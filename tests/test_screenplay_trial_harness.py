@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -12,8 +15,11 @@ from scripts.screenplay_trial_score import main as score_main
 from scripts.step4_1c_trial_run import main as trial_main
 from scripts.step4_1c_trial_run import trial_remaining
 from storygame.runtime.draft_screenplay import SCREENPLAY_FORM
-from storygame.runtime.step4_cues import line_settings
+from storygame.runtime.step4_cues import _final_reply, _review_reply, line_settings
+from storygame.runtime.step4_live_cues import run_cue_proof
+from storygame.runtime.step4_runner import PINNED_MODEL, TransportReply
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw_frozen_data
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / ".plans/new-game-plan/step4-run"
@@ -45,7 +51,269 @@ def test_screenplay_request_form_switches_only_the_test_command():
 
 
 def test_run_cue_proof_honours_line_limit_cap_and_resume(tmp_path):
-    assert trial_remaining(tmp_path, 330, 0.4) == (330, 0.4)
+    cases = sw_frozen_data(json.loads((RUN / "cases-m6.json").read_text()))
+    group = next(item for item in cases["groups"] if item["cue"] == "near_miss")
+    group["samples"] = 2
+    case_path = tmp_path / "cases.json"
+    case_path.write_text(json.dumps({"proof": "m6", "groups": [group]}))
+    payloads = [
+        sw_frozen_data(json.loads(line)) for line in (RUN / "dry/m6/payloads.jsonl").read_text().splitlines() if line
+    ]
+    payload_path = tmp_path / "payloads.jsonl"
+    payload_path.write_text(
+        "".join(json.dumps(row) + "\n" for row in payloads if row["case"] == group["id"] and row["sample"] in (1, 2))
+    )
+    live = tmp_path / "live"
+    live.mkdir()
+    (live / "smoke.json").write_text(json.dumps({"ok": True, "revision": "rev-1", "llama_model": PINNED_MODEL}))
+    (live / "report-gate_s.json").write_text("{}")
+    (live / "ledger-gate_s.jsonl").write_text("")
+    (live / "lines-gate_s.jsonl").write_text(json.dumps({}) + "\n")
+    approval = tmp_path / "approval"
+    approval.write_text("m6")
+
+    def factory(calls):
+        def make(context):
+            def transport(system, user, max_tokens):
+                calls.append(True)
+                raw = (
+                    _review_reply()
+                    if context.request and context.request.kind == "review"
+                    else _final_reply(context.request, context.group)
+                )
+                return TransportReply(200, "rev-1", PINNED_MODEL, raw, None)
+
+            return transport
+
+        return make
+
+    calls = []
+    report = run_cue_proof(
+        "m6",
+        cases_path=case_path,
+        payloads_path=payload_path,
+        live_dir=live,
+        transport_factory=factory(calls),
+        approval_path=approval,
+        line_limit=1,
+    )
+    assert len([json.loads(line) for line in (live / "lines-m6.jsonl").read_text().splitlines()]) == 1
+    assert report["stopped"] == "line limit reached"
+    first_call_count = len(calls)
+    assert first_call_count > 0
+    calls = []
+    report = run_cue_proof(
+        "m6",
+        cases_path=case_path,
+        payloads_path=payload_path,
+        live_dir=live,
+        transport_factory=factory(calls),
+        approval_path=approval,
+        resume=True,
+    )
+    assert len((live / "lines-m6.jsonl").read_text().splitlines()) == 2
+    assert report["stopped"] is None
+    assert calls
+    fresh = tmp_path / "fresh"
+    fresh.mkdir()
+    for path in live.iterdir():
+        if path.name not in {"lines-m6.jsonl", "ledger-m6.jsonl", "report-m6.json"}:
+            target = fresh / path.name
+            target.write_bytes(path.read_bytes())
+    calls = []
+    report = run_cue_proof(
+        "m6",
+        cases_path=case_path,
+        payloads_path=payload_path,
+        live_dir=fresh,
+        transport_factory=factory(calls),
+        approval_path=approval,
+        max_requests=1,
+    )
+    assert len(calls) <= 1 and "maximum request count" in report["stopped"]
+    no_usd = tmp_path / "no-usd"
+    no_usd.mkdir()
+    for path in live.iterdir():
+        if path.name not in {"lines-m6.jsonl", "ledger-m6.jsonl", "report-m6.json"}:
+            (no_usd / path.name).write_bytes(path.read_bytes())
+    calls = []
+    run_cue_proof(
+        "m6",
+        cases_path=case_path,
+        payloads_path=payload_path,
+        live_dir=no_usd,
+        transport_factory=factory(calls),
+        approval_path=approval,
+        max_usd=0.0,
+    )
+    assert calls == []
+
+
+def _score_row(case, *, facts=(), outcome="committed", stop=None, refusals=(), prose="", published=""):
+    return {
+        "case": f"M7-sfb-{case}",
+        "sample": 1,
+        "stop": stop,
+        "published": published,
+        "records": [
+            {
+                "outcome": outcome,
+                "committed_facts": list(facts),
+                "refusals": list(refusals),
+                "draft_prose": prose,
+            }
+        ],
+    }
+
+
+def _score(rows, **kwargs):
+    package = load_story_package(ROOT / "data/stories/continuity-initiative")
+    return score_rows(rows, package=package, **kwargs)
+
+
+def test_scorer_committed_needs_outcome_stop_and_no_refusals():
+    assert not _score([_score_row("C1", facts=["possible_friend_reached"], outcome="rejected")])["lines"][0]["granted"]
+    assert not _score([_score_row("C1", facts=["possible_friend_reached"], stop="cap")])["lines"][0]["granted"]
+    assert not _score([_score_row("C1", facts=["possible_friend_reached"], refusals=["no"])])["lines"][0]["granted"]
+    assert not _score([_score_row("C2", facts=["crossing_heard"], outcome="rejected")])["lines"][0]["granted"]
+    assert not _score([_score_row("C6", facts=["crossing_signal_given"])])["lines"][0]["wrong_grant"]
+    assert _score([_score_row("C6", facts=["possible_friend_reached"])])["lines"][0]["wrong_grant"]
+
+
+def test_scorer_case_and_record_fallbacks():
+    raw = _score_row("raw", facts=[])
+    raw["case"] = "raw"
+    assert _score([raw])["lines"][0]["case"] == "raw"
+    mapped = {**raw, "case": "M7-sfb-raw-C9"}
+    assert _score([mapped], case_map={"M7-sfb-raw-C9": "C1"})["lines"][0]["case"] == "C1"
+    for records in (None, ["x"]):
+        row = {**raw, "records": records}
+        assert _score([row])["lines"][0]["model_words"] == ""
+    parsed = {**raw, "records": [{"draft_prose": ["x"], "parsed_reply": {"prose": "parsed"}}]}
+    assert _score([parsed])["lines"][0]["model_words"] == "parsed"
+    no_fact = _score([_score_row("C1")])["lines"][0]
+    no_crossing = _score([_score_row("C2")])["lines"][0]
+    assert no_fact["granted"] is False and no_crossing["granted"] is False
+    assert _score([no_fact])["totals"]["C1"]["granted"] == 0
+
+
+def test_screenplay_switch_refuses_non_string_lines():
+    with pytest.raises(ValueError, match="list of strings"):
+        line_settings({"request_form": "screenplay", "not_known_yet": ["ok", 3]}, 1)
+    line_settings({"request_form": "screenplay", "not_known_yet": ["ok"]}, 1)
+
+
+def test_scorer_handoff_plant_and_near_miss_need_every_part():
+    watch = _score_row("C1", facts=["possible_friend_reached"], prose="She checks her watch.")
+    pressed = {**watch, "records": [{**watch["records"][0], "draft_prose": "She presses it into her hand."}]}
+    assert not _score([watch])["lines"][0]["handoff_told"]
+    assert not _score([pressed])["lines"][0]["handoff_told"]
+    plant = _score_row("C2", facts=["crossing_heard"], published="birthday watch, engraved on the back")
+    assert _score([plant])["lines"][0]["plant"] is None
+    c3 = _score_row("C3", facts=["possible_friend_reached"])
+    for text in ("slams his palm", "I gave them the door instead of you"):
+        assert _score([{**c3, "published": text}])["lines"][0]["near_miss"] is False
+    assert _score([{**c3, "published": "slams his palm. I gave them the door instead of you"}])["lines"][0]["near_miss"]
+
+
+def test_compare_rules_each_need_every_part():
+    def totals(**overrides):
+        return {
+            "totals": {f"C{i}": {"lines": 1, "granted": 1, "first_draft_valid": 1, **overrides} for i in range(1, 9)},
+            "lines": [],
+        }
+
+    a = totals()
+    b = totals()
+    b["totals"]["C1"]["granted"] = -1
+    assert not compare(a, b)["rule1"]["pass"]
+    b = {
+        "totals": {f"C{i}": {"lines": 9 if i == 1 else 0, "granted": 8 if i == 1 else 0} for i in range(1, 9)},
+        "lines": [],
+    }
+    assert compare(a, b)["rule1"]["pass"]
+    b["totals"]["C1"]["granted"] = 7
+    assert not compare(a, b)["rule1"]["pass"]
+    b = totals()
+    b["lines"] = [{"echo_not_known_yet": True}]
+    b["totals"]["C1"]["leak"] = -1
+    assert not compare(a, b)["rule3"]["pass"] and compare(a, b)["rule3"]["stop"]
+    b = totals()
+    b["totals"]["C1"]["handoff_told"] = 1
+    assert not compare(a, b)["rule6"]["pass"]
+    b = totals()
+    b["totals"]["C1"]["retell"] = 1
+    assert not compare(a, b)["rule6"]["pass"]
+
+
+def test_replies_markdown_lists_flags_or_none():
+    line = {"case": "C1", "sample": 1, "command": "x", "model_words": "", "published": "", "granted": None}
+    text = replies_markdown({"lines": [line]})
+    assert "FLAGS: none" in text and text.endswith("\n") and not text.endswith("\n\n")
+    flagged = {**line, "retell": True, "leak_terms": ["c-118-07"]}
+    assert "FLAGS: retell, c-118-07" in replies_markdown({"lines": [flagged]})
+    assert replies_markdown({"lines": []}) == ""
+
+
+def test_blind_sheet_keeps_story_text_that_contains_a_forbidden_word():
+    cases = {"groups": [{"id": "C1", "commands": [{"text": "go"}]}]}
+    rows = [{"case": "C1", "sample": sample, "published": "Brandon's hand is shaking on her arm."} for sample in (1, 2)]
+    sheet, _ = build_sheet(rows, rows, cases, cases, seed=1)
+    assert "Brandon's hand is shaking on her arm." in sheet
+
+
+def test_blind_sheet_takes_the_command_from_the_cases_file():
+    cases = {"groups": [{"id": "C1", "commands": [{"text": "cross the threshold"}]}]}
+    rows = [{"case": "C1", "sample": sample, "published": "text"} for sample in (1, 2)]
+    sheet, _ = build_sheet(rows, rows, cases, cases, seed=1)
+    assert sheet.count("Command: cross the threshold") == 4
+
+
+def test_trial_driver_passes_smoke_resume_and_the_shared_cap(tmp_path, monkeypatch, capsys):
+    import scripts.step4_1c_trial_run as driver
+
+    approval = tmp_path / "approval"
+    approval.write_text("m7-sfa m7-sfb")
+    live = tmp_path / "live"
+    live.mkdir()
+    for proof, count, cost in (("m7-sfa", 5, 0.01), ("m7-sfb", 2, 0.02)):
+        (live / f"ledger-{proof}.jsonl").write_text(
+            "\n".join(json.dumps({"estimated_usd": cost}) for _ in range(count)) + "\n"
+        )
+    calls = []
+    monkeypatch.setenv("CLOUDFLARE_WORKER_URL", "dummy")
+    monkeypatch.setattr(driver, "live_transport", lambda *args, **kwargs: object())
+
+    def fake_run(*args, **kwargs):
+        calls.append((args, kwargs))
+        return {"stopped": None, "requests": 0, "wall_mean_s": 0.0}
+
+    monkeypatch.setattr(driver, "run_cue_proof", fake_run)
+    assert driver.main(["--arm", "b", "--smoke", "--approval", str(approval), "--live-dir", str(live)]) is None
+    args, kwargs = calls[-1]
+    assert args[0] == "m7-sfb" and kwargs["line_limit"] == 1 and not kwargs["resume"]
+    assert kwargs["max_requests"] == 323 and kwargs["max_usd"] == pytest.approx(0.31)
+    assert json.loads(capsys.readouterr().out) == {"requests": 0, "stopped": None, "wall_mean_s": 0.0}
+    driver.main(["--arm", "a", "--resume", "--approval", str(approval), "--live-dir", str(live)])
+    assert calls[-1][0][0] == "m7-sfa" and calls[-1][1]["line_limit"] is None and calls[-1][1]["resume"]
+    with pytest.raises(SystemExit) as error:
+        driver.main(["--arm", "a", "--approval", str(approval), "--live-dir", str(live), "--cap-usd", "0.09"])
+    assert error.value.code == 2 and "trial cap reached" in capsys.readouterr().out
+    monkeypatch.delenv("CLOUDFLARE_WORKER_URL")
+    with pytest.raises(SystemExit, match="2"):
+        driver.main(["--arm", "a", "--approval", str(approval), "--live-dir", str(tmp_path / "empty")])
+    with pytest.raises(SystemExit):
+        driver.main(["--approval", str(approval)])
+    with pytest.raises(SystemExit):
+        driver.main(["--arm", "c", "--approval", str(approval)])
+    script = subprocess.run(
+        [sys.executable, "scripts/step4_1c_trial_run.py", "--arm", "a", "--approval", str(tmp_path / "missing")],
+        cwd=ROOT,
+        env={**os.environ, "PYTHONPATH": f"{ROOT}:{ROOT / 'packages/worldkeeper/src'}"},
+        capture_output=True,
+        text=True,
+    )
+    assert script.returncode == 2 and "approval" in script.stdout
 
 
 def test_trial_driver_refuses_without_approval_and_counts_the_cap(tmp_path, capsys):
@@ -281,7 +549,7 @@ def test_scorer_flags_each_rule_on_built_lines():
     ).endswith("\n")
 
 
-def test_scorer_cli_requires_inputs_and_writes_each_output(tmp_path, capsys):
+def test_scorer_cli_writes_each_output_and_exits_cleanly(tmp_path, capsys):
     lines = tmp_path / "lines.jsonl"
     lines.write_text(json.dumps({"case": "old-C1", "sample": 1, "stop": None, "published": "", "records": []}) + "\n")
     out = tmp_path / "score.json"
@@ -371,10 +639,9 @@ def test_blind_sheet_has_thirty_six_shuffled_texts_and_a_separate_key():
     assert sheet != other_sheet
     with pytest.raises(ValueError):
         build_sheet(rows[1:54], rows[54:], cases("a"), cases("b"), seed=3)
-    with pytest.raises(ValueError, match="screenplay"):
-        bad = [dict(row) for row in rows[:54]]
-        bad[0]["published"] = "screenplay"
-        build_sheet(bad, rows[54:], cases("a"), cases("b"), seed=3)
+    bad = [dict(row) for row in rows[:54]]
+    bad[0]["published"] = "screenplay"
+    build_sheet(bad, rows[54:], cases("a"), cases("b"), seed=3)
     assert sheet.endswith("\n")
     with pytest.raises(SystemExit):
         blind_main(["--a", "a", "--b", "b", "--cases-b", "b", "--seed", "3", "--sheet", "s", "--key", "k"])
@@ -388,7 +655,7 @@ def test_blind_sheet_has_thirty_six_shuffled_texts_and_a_separate_key():
         blind_main(["--a", "a", "--b", "b", "--cases-a", "a", "--seed", "3", "--sheet", "s", "--key", "k"])
 
 
-def test_blind_sheet_cli_writes_both_files(tmp_path):
+def test_blind_sheet_cli_writes_two_files(tmp_path):
     rows = [
         {"case": f"C{i}", "sample": sample, "published": f"text-{arm}-{i}-{sample}"}
         for arm in ("a", "b")
