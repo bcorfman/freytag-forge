@@ -47,6 +47,7 @@ claims:
     - numbers run in sequence
     - $number_carrier.many in sequence
     - consecutive numbers
+    not_yet_known: The number on the stumbling captive's $number_carrier.one.
   k_sl_1c_b_r2:
     aliases:
     - captives confirmed alive
@@ -188,6 +189,7 @@ claims:
     - numbers run in sequence
     - $number_carrier.many in sequence
     - consecutive numbers
+    not_yet_known: The number under the hooded woman's hood.
   k_sl_1c_c_secure_route:
     aliases:
     - ask $theorist about the transfer route
@@ -232,6 +234,7 @@ claims:
       - $number_carrier.one numbers
       - numbers
       - $number_carrier.short_name
+    not_yet_known: What the last line of $friend's sequence says.
   k_sl_1c_i_r1:
     aliases:
     - $player calls or shouts out loud to the hooded woman.
