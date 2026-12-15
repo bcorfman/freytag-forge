@@ -190,15 +190,39 @@ def resolve_text(value: str, catalog: Mapping[str, Any]) -> str:
     return _resolve_string(value, _catalog_values(catalog))
 
 
-def resolve_source_text(value: str, catalog: Mapping[str, Any]) -> str:
+def resolve_source_text(value: str, catalog: Mapping[str, Any], lines: Mapping[str, Any] | None = None) -> str:
     """Resolve variables in raw source text without changing its YAML layout."""
 
     values = _catalog_values(catalog)
     protected: list[tuple[int, int]] = []
+    lines_span: tuple[int, int] | None = None
+    own_lines: Mapping[str, Any] | None = None
     try:
         document = yaml.compose(value, Loader=yaml.CSafeLoader)
     except yaml.YAMLError:
         document = None
+
+    if isinstance(document, yaml.MappingNode):
+        for key, child in document.value:
+            if getattr(key, "value", None) != "lines":
+                continue
+            if not isinstance(child, yaml.MappingNode):
+                continue
+            lines_span = (key.start_mark.index, child.end_mark.index)
+            loaded = yaml.safe_load(value)
+            own_lines = loaded.get("lines") if isinstance(loaded, Mapping) else None
+            break
+
+    if lines is None:
+        lines = own_lines
+
+    if isinstance(lines, Mapping):
+        line_values = {}
+        for identifier, line in lines.items():
+            if not isinstance(line, str):
+                continue
+            line_values[str(identifier)] = line
+        values = {**values, "lines": line_values}
 
     def collect(node: yaml.Node | None) -> None:
         if node is None:
@@ -215,9 +239,25 @@ def resolve_source_text(value: str, catalog: Mapping[str, Any]) -> str:
 
     collect(document)
 
-    def replace(match: re.Match[str]) -> str:
-        if any(start <= match.start() < end for start, end in protected):
-            return match.group(0)
-        return _resolve_string(match.group(0), values)
+    def append_without_lines(result: list[str], start: int, end: int) -> None:
+        if lines_span is None:
+            result.append(value[start:end])
+            return
+        before = value[start : min(end, lines_span[0])]
+        after = value[max(start, lines_span[1]) : end]
+        result.extend(part for part in (before, after) if part)
 
-    return _VARIABLE.sub(replace, value)
+    result: list[str] = []
+    cursor = 0
+    for match in _VARIABLE.finditer(value):
+        append_without_lines(result, cursor, match.start())
+        if lines_span is not None and lines_span[0] <= match.start() < lines_span[1]:
+            cursor = match.end()
+            continue
+        if any(start <= match.start() < end for start, end in protected):
+            result.append(match.group(0))
+        else:
+            result.append(_resolve_string(match.group(0), values))
+        cursor = match.end()
+    append_without_lines(result, cursor, len(value))
+    return "".join(result)
