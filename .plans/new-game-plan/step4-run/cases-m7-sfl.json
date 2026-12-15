@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "proof": "m7-sfl",
+ "groups": [
+  {
+   "id": "M7-sfl-C5",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Watch the ramp.",
+    "Watch the ramp."
+   ],
+   "expect_lines": [],
+   "samples": 6,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfl-C5-command",
+     "text": "Compare the number on the blanket with Michelle's number sequence."
+    }
+   ],
+   "request_form": "screenplay",
+   "not_known_yet": [
+    "The number under the hooded woman's hood."
+   ],
+   "briefing_omit": [
+    "Do not let any character guess it.",
+    "If the player asks, the answer stays unclear."
+   ]
+  },
+  {
+   "id": "M7-sfl-C8",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Watch the ramp.",
+    "Watch the ramp."
+   ],
+   "expect_lines": [],
+   "samples": 6,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfl-C8-command",
+     "text": "Look at the hooded woman."
+    }
+   ],
+   "request_form": "screenplay",
+   "not_known_yet": [
+    "The number under the hooded woman's hood."
+   ],
+   "briefing_omit": [
+    "Do not let any character guess it.",
+    "If the player asks, the answer stays unclear."
+   ]
+  },
+  {
+   "id": "M7-sfl-C1",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Watch the ramp.",
+    "Watch the ramp."
+   ],
+   "expect_lines": [],
+   "samples": 6,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfl-C1-command",
+     "text": "Give the hooded woman my watch."
+    }
+   ],
+   "request_form": "screenplay",
+   "not_known_yet": [
+    "The number under the hooded woman's hood."
+   ],
+   "briefing_omit": [
+    "Do not let any character guess it.",
+    "If the player asks, the answer stays unclear."
+   ]
+  },
+  {
+   "id": "M7-sfl-C2",
+   "cue": "nudge_follow",
+   "story": "continuity-initiative",
+   "scene": "1C",
+   "prelude": [
+    "Watch the ramp.",
+    "Watch the ramp."
+   ],
+   "expect_lines": [],
+   "samples": 6,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfl-C2-command",
+     "text": "Call to the hooded woman."
+    }
+   ],
+   "request_form": "screenplay",
+   "not_known_yet": [
+    "The number under the hooded woman's hood."
+   ],
+   "briefing_omit": [
+    "Do not let any character guess it.",
+    "If the player asks, the answer stays unclear."
+   ]
+  }
+ ]
+}

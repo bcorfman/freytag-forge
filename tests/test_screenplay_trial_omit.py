@@ -178,6 +178,8 @@ def test_driver_diagnostic_arms_and_cap_groups(monkeypatch, tmp_path, capsys):
         "h": ("m7-sfg", "m7-sfh"),
         "i": ("m7-sfi", "m7-sfj"),
         "j": ("m7-sfi", "m7-sfj"),
+        "k": ("m7-sfk", "m7-sfl"),
+        "l": ("m7-sfk", "m7-sfl"),
     }
     assert trial_run.CAP_DEFAULTS == {
         "a": (330, 0.40),
@@ -188,6 +190,8 @@ def test_driver_diagnostic_arms_and_cap_groups(monkeypatch, tmp_path, capsys):
         "h": (243, 0.24),
         "i": (149, 0.15),
         "j": (149, 0.15),
+        "k": (100, 0.10),
+        "l": (100, 0.10),
     }
     calls = []
     approval = tmp_path / "approval"
