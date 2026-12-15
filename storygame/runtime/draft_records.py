@@ -62,6 +62,7 @@ def committed_reply_fields(context, state: RuntimeState) -> dict:
         "model_calls": context.draft_calls,
         "about_ids": about_ids,
         "changes": list(context.change_result.records),
+        "dropped_moves": list(context.change_result.dropped_moves),
         "additions": list(context.addition_result.records),
         "commitments": list(context.commitment_result.records),
         "discovery": context.discovery,

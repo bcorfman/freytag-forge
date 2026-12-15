@@ -984,6 +984,20 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         """Return whether an entity is declared or backed by a creation fact."""
         return self._entity(entity_id) is not None
 
+    def unplaceable_move_reason(self, mover_id, target_id) -> str | None:
+        """Return why a person cannot be put on or in that target, leaving her where she is."""
+        if not (self.is_a(mover_id, "character") or self.is_a(mover_id, "group")):
+            return None
+        if target_id is None or not self.exists(target_id):
+            return "no_such_place"
+        if (
+            self.is_a(target_id, "thing")
+            and self.area(target_id) == self.area(mover_id)
+            and not self.is_enterable(target_id)
+        ):
+            return "cannot_hold_person"
+        return None
+
     def kind(self, entity_id):
         """Return an entity kind, or empty text for an unknown ID."""
         entity = self._entity(entity_id)
