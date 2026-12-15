@@ -203,6 +203,10 @@ def test_every_proof_record_is_pinned_in_frozen_sha256():
         ".plans/new-game-plan/step4-run/dry/m7-sfb/payloads.jsonl",
         ".plans/new-game-plan/step4-run/dry/m7-sfc/payloads.jsonl",
         ".plans/new-game-plan/step4-run/dry/m7-sfd/payloads.jsonl",
+        ".plans/new-game-plan/step4-run/dry/m7-sfg/payloads.jsonl",
+        ".plans/new-game-plan/step4-run/dry/m7-sfh/payloads.jsonl",
+        ".plans/new-game-plan/step4-run/dry/m7-sfi/payloads.jsonl",
+        ".plans/new-game-plan/step4-run/dry/m7-sfj/payloads.jsonl",
     )
     frozen = json.loads(Path(".plans/new-game-plan/step4-run/frozen-sha256.json").read_text(encoding="utf-8"))
 

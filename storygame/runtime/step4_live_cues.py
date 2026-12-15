@@ -8,7 +8,7 @@ import dataclasses
 import json
 import os
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from pathlib import Path
 from typing import Any
 
@@ -114,6 +114,7 @@ def run_cue_proof(
     max_requests: int | None = None,
     max_usd: float | None = None,
     line_limit: int | None = None,
+    groups: Collection[str] | None = None,
 ) -> dict:
     if proof.split("-")[0] not in {"m6", "m7"}:
         raise ValueError("cue proof must be m6 or m7")
@@ -137,6 +138,14 @@ def run_cue_proof(
         raise RefusedToStart(f"proof {proof} has already run; a rerun needs the owner's word")
 
     cases = json.loads(cases_path.read_text(encoding="utf-8"))
+    case_groups = cases.get("groups", [])
+    if groups is not None:
+        requested_groups = set(groups)
+        known_groups = {group["id"].rsplit("-", 1)[-1] for group in case_groups}
+        for name in requested_groups:
+            if name not in known_groups:
+                raise RefusedToStart(f"unknown group: {name}")
+        case_groups = [group for group in case_groups if group["id"].rsplit("-", 1)[-1] in requested_groups]
     frozen = load_frozen(payloads_path)
     context = CueContext(proof=proof)
     remaining_requests, remaining_usd = remaining(live_dir)
@@ -187,7 +196,7 @@ def run_cue_proof(
     before_ledger = len(_rows(ledger_path))
 
     try:
-        for group in cases.get("groups", []):
+        for group in case_groups:
             state = _prepare(group, setup_failures)
             if state is None:
                 continue
