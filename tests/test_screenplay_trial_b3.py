@@ -94,7 +94,7 @@ def test_driver_arm_m(monkeypatch, tmp_path, capsys):
     trial_run.main(["--arm", "m", "--resume", "--groups", "C6", "--approval", str(approval), "--live-dir", str(live)])
     assert calls[-1][1]["groups"] == ["C6"]
     assert calls[-1][1]["resume"] is True
-    assert trial_run.TRIAL_PROOFS[-1] == "m7-sfm"
+    assert trial_run.TRIAL_PROOFS[-3] == "m7-sfm"
     capsys.readouterr()
 
     (live / "ledger-m7-sfg.jsonl").write_text("".join('{"estimated_usd": 0.001}\n' for _ in range(803)))
