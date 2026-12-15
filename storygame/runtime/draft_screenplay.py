@@ -22,7 +22,7 @@ BRIEFING_LINES: dict[str, tuple[str, ...]] = {
     "not_known_yet": (
         "NOT KNOWN YET is what nobody here knows yet. Do not say it.",
         "Do not let any character guess it.",
-        "An opportunity below can still let you reveal it. Then follow the opportunity.",
+        "A listed opportunity can still reveal it. When the command fits one, put its handle in the discovery field.",
     ),
 }
 
