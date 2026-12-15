@@ -389,6 +389,47 @@ def test_lists_render_in_place_and_validate():
         assert str(error.value) == f"{key} must be a list of strings"
 
 
+def test_lists_come_after_the_holding_lines():
+    payload, _rendered = _request(2, [])
+    _system, user = render_draft(payload)
+    scene = user.split("SCENE:\n", 1)[1].split("\n\nTHINGS:", 1)[0]
+    lines = scene.splitlines()
+
+    holding_lines = [f"- {custody['holder']} has {custody['thing']}." for custody in payload["scene"]["custody"]]
+    last_holding = max(lines.index(line) for line in holding_lines)
+    already_shown = lines.index("ALREADY SHOWN:")
+    not_known_yet = lines.index("NOT KNOWN YET:")
+    assert last_holding < already_shown < not_known_yet
+    assert lines[-1].startswith("- ")
+    assert lines[-1] != holding_lines[-1]
+
+
+def test_holding_lines_and_remembered_line_stay_before_the_lists_without_a_not_known_yet_list():
+    payload, _rendered = _request(2, [])
+    payload.pop("not_known_yet")
+    payload["remembered"] = {"thing": "watch", "description": "It is still ticking."}
+    _system, user = render_draft(payload)
+    scene = user.split("SCENE:\n", 1)[1].split("\n\nTHINGS:", 1)[0]
+    lines = scene.splitlines()
+
+    remembered = "- Remembered: watch. It is still ticking."
+    already_shown = lines.index("ALREADY SHOWN:")
+    assert max(lines.index(line) for line in ("- Kristin has handwritten number sequence.", remembered)) < already_shown
+    assert lines[-1].startswith("- ")
+
+
+def test_a_request_without_lists_is_unchanged():
+    payload, _rendered = _request(2, [])
+    payload.pop("already_shown")
+    payload.pop("not_known_yet")
+    _system, user = render_draft(payload)
+    scene = user.split("SCENE:\n", 1)[1].split("\n\nTHINGS:", 1)[0]
+
+    assert "ALREADY SHOWN:" not in scene
+    assert "NOT KNOWN YET:" not in scene
+    assert scene.splitlines()[-1] == "- Kristin has Transit token."
+
+
 def test_render_draft_accepts_a_not_known_yet_key():
     payload, _rendered = _request(0)
     payload["not_known_yet"] = ["hidden"]

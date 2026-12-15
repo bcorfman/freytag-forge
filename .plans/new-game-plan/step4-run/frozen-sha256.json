@@ -1,7 +1,7 @@
 {
   ".plans/new-game-plan/step4-run/dry/c/payloads.jsonl": "486c671080139f545da25a5d19f685924aa77beafc3ee971c03a896733a22054",
   ".plans/new-game-plan/step4-run/dry/m6-cuemove/payloads.jsonl": "b441727be5dd55923735e7535a69144f52b5533bd36c45645ceffc69ae37015b",
-  ".plans/new-game-plan/step4-run/dry/m6/payloads.jsonl": "78606e492392e857d521f9befc235026a6ad95e06a5af266f5b2c2dd3b02fc28",
+  ".plans/new-game-plan/step4-run/dry/m6/payloads.jsonl": "2c285dd36c1ef47be2cde8b8aa5e3197d0e1e529474b34e9d428071772aa6969",
   ".plans/new-game-plan/step4-run/dry/m7-1c/payloads.jsonl": "8f38ef54225944105fe1fcd74bea5c0b1c438f7226b60bc269363a5498fc0a41",
   ".plans/new-game-plan/step4-run/dry/m7-1cb/payloads.jsonl": "1f8a4767008e7cd5e0aad606a4900237770e0c47279e2fb5433e4de28c1b82d2",
   ".plans/new-game-plan/step4-run/dry/m7-1cc/payloads.jsonl": "21bd0ebab004574c7c6c7e8f67db93935bb2e3a80d93f5ade3518b117e6f6509",
@@ -22,7 +22,8 @@
   ".plans/new-game-plan/step4-run/dry/m7-sfn/payloads.jsonl": "68e78fe5389d186d8515117d9f8de9fd819b516930df4b66a722de597bf418b7",
   ".plans/new-game-plan/step4-run/dry/m7-sfo/payloads.jsonl": "e67820a11ae9d4e1b50caa0e2dfb8ffae84464fa99b75766ac2bddbee9ba49a1",
   ".plans/new-game-plan/step4-run/dry/m7-sfp/payloads.jsonl": "d34adb7ce915319d124ec31ab9759d6b5063f50fd97486dd9e26e11b86191218",
+  ".plans/new-game-plan/step4-run/dry/m7-sfq/payloads.jsonl": "8b65d025d4c1478fc879ccefc02e8a3fc7448a011ff2840f2c14e380d91a99e0",
   ".plans/new-game-plan/step4-run/dry/m7/payloads.jsonl": "574c1d4a8583f24659a4ef2dab4796500b2cd6f3aee38e51f1a2b424aff51723",
-  ".plans/new-game-plan/step4-run/dry/payloads.jsonl": "609e993583fa200e800a2be381b007c89876fb683c6c8c3f416ba9642f9371fe",
+  ".plans/new-game-plan/step4-run/dry/payloads.jsonl": "5fb7cb8551595747f701e112f6e513d36435330740a1a50ce6ea4996d8d14022",
   ".plans/new-game-plan/step4-run/m5-requests.jsonl": "13ced8a929ffdc078c8f91af6c0360cf1ac8eea05eb952b38ff657de8457d331"
 }

@@ -2,9 +2,9 @@
 
 Owner commands: ``--arm p --smoke``, ``--arm p --resume --groups C5``, and
 ``--arm p --resume``. The approval file must contain this line (do not create it):
-"Owner approval for the 1C adopted-form check (2026-12-15): proof m7-sfp (the adopted request form with NOT KNOWN YET, \
-all nine 1C cases, 6 samples each, 54 lines, cap 130 requests / $0.13). The owner approved whatever budget is needed \
-(2026-12-15).".
+"Owner approval for the 1C adopted-form check (2026-12-15): proof m7-sfq (the adopted request form with NOT KNOWN YET, \
+holding lines before the lists, all nine 1C cases, 6 samples each, 54 lines, cap 130 requests / $0.13). The owner \
+approved whatever budget is needed (2026-12-15).".
 """
 
 from __future__ import annotations
@@ -18,11 +18,11 @@ from storygame.runtime.step4_live import RefusedToStart, _row_cost, _rows, check
 from storygame.runtime.step4_live_cues import run_cue_proof
 from storygame.runtime.step4_runner import live_transport
 
-CAP_GROUPS = {"p": ("m7-sfp",)}
+CAP_GROUPS = {"p": ("m7-sfq",)}
 CAP_DEFAULTS = {"p": (130, 0.13)}
 
 
-def trial_remaining(live_dir: Path, cap_requests: int, cap_usd: float, proofs=("m7-sfp",)) -> tuple[int, float]:
+def trial_remaining(live_dir: Path, cap_requests: int, cap_usd: float, proofs=("m7-sfq",)) -> tuple[int, float]:
     rows = []
     for proof in proofs:
         rows.extend(_rows(live_dir / f"ledger-{proof}.jsonl"))
@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--cap-usd", type=float)
     parser.add_argument("--groups", nargs="+")
     args = parser.parse_args(argv)
-    proof = "m7-sfp"
+    proof = "m7-sfq"
     try:
         check_approval(args.approval, proof)
         default_requests, default_usd = CAP_DEFAULTS[args.arm]
