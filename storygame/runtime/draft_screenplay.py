@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 
-from storygame.story_package.loader import guarded_narration_terms
+from storygame.story_package.loader import guarded_narration_terms, term_lookup_forms
 
 
 @dataclass(frozen=True)
@@ -73,6 +73,40 @@ def blocked_terms_for_scene(package, scene_id: str) -> frozenset[str]:
         for term in item.leak_terms or ()
     )
     return frozenset(_fold(term) for term in terms)
+
+
+def blocked_terms_for_state(package, scene_id: str, known_ids: Collection[str]) -> frozenset[str]:
+    """Return scene terms still blocked by the player's current knowledge.
+
+    A term stops blocking once the player knows the knowledge that names it, as
+    the story loader's own check allows; a term listed as a leak term never
+    stops blocking, because it names what must not be said.
+    """
+    known = set(known_ids)
+    licensed = {
+        _fold(form)
+        for item in package.knowledge.knowledge
+        if item.id in known
+        for alias in item.aliases
+        for form in term_lookup_forms(alias)
+    }
+    licensed.update(
+        _fold(form)
+        for item in package.knowledge.knowledge
+        if item.id in known
+        for group in item.must_convey
+        for phrasing in group
+        if len(phrasing.split()) > 1
+        for form in term_lookup_forms(phrasing)
+    )
+    explicit = {
+        _fold(form)
+        for item in package.knowledge.knowledge
+        if item.leak_terms is not None
+        for leak_term in item.leak_terms
+        for form in term_lookup_forms(leak_term)
+    }
+    return blocked_terms_for_scene(package, scene_id) - (licensed - explicit)
 
 
 def shown_beat_texts(
