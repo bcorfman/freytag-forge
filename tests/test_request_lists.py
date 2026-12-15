@@ -40,7 +40,7 @@ def _request(turns: int, lines: list[str] | None = None, after_prepare=None):
     state = _prepare(group, failures)
     assert state is not None and not failures
     if after_prepare is not None:
-        after_prepare()
+        after_prepare(state)
     captured: list[dict] = []
 
     def model(request):
@@ -182,17 +182,86 @@ def test_standing_facts_come_from_the_world_turn_by_turn():
     ]
 
 
-def test_blocked_standing_fact_error_names_its_kind(monkeypatch):
-    def setup():
+def test_a_person_line_keeps_the_name_the_request_already_uses(monkeypatch):
+    def setup(_state):
+        monkeypatch.setattr(draft_request, "_name", lambda *_args: "numbers run in order")
+
+    payload, _rendered = _request(2, after_prepare=setup)
+
+    assert "numbers run in order: crouched behind the water pallets." in payload["standing_facts"]
+
+
+def test_a_place_text_with_a_blocked_term_is_dropped(monkeypatch):
+    def setup(_state):
         monkeypatch.setattr(
             draft_request,
             "contains_blocked",
-            lambda text, _blocked: "water pallets" if "water pallets" in text else None,
+            lambda text, _blocked: "water pallets" if text == "crouched behind the water pallets" else None,
         )
 
-    with pytest.raises(ValueError) as standing_error:
-        _request(2, after_prepare=setup)
-    assert str(standing_error.value) == "standing fact contains a blocked term: 'water pallets'"
+    payload, _rendered = _request(2, after_prepare=setup)
+
+    frame = next(item for item in PACKAGE.knowledge.scene_frames if item.scene_id == "1C")
+    assert payload["standing_facts"] == [
+        frame.situation,
+        "hooded woman: at the top of the dock ramp, right behind the stumbling captive.",
+    ]
+
+
+def test_a_situation_with_a_blocked_term_is_dropped(monkeypatch):
+    frame = next(item for item in PACKAGE.knowledge.scene_frames if item.scene_id == "1C")
+
+    def setup(_state):
+        monkeypatch.setattr(
+            draft_request,
+            "contains_blocked",
+            lambda text, _blocked: "guarded situation" if text == frame.situation else None,
+        )
+
+    payload, _rendered = _request(2, after_prepare=setup)
+
+    assert payload["standing_facts"] == [
+        "hooded woman: at the top of the dock ramp, right behind the stumbling captive.",
+        "Kristin: crouched behind the water pallets.",
+    ]
+
+
+def test_every_line_dropped_leaves_no_list_and_no_briefing_line(monkeypatch):
+    frame = next(item for item in PACKAGE.knowledge.scene_frames if item.scene_id == "1C")
+    standing_texts = {
+        frame.situation,
+        "at the top of the dock ramp, right behind the stumbling captive",
+        "crouched behind the water pallets",
+    }
+
+    def setup(_state):
+        monkeypatch.setattr(
+            draft_request,
+            "contains_blocked",
+            lambda text, _blocked: "guarded standing fact" if text in standing_texts else None,
+        )
+
+    payload, (_system, user) = _request(2, after_prepare=setup)
+
+    assert "standing_facts" not in payload
+    assert "STANDING FACTS:" not in user
+
+
+def test_an_empty_situation_leaves_no_empty_standing_fact(monkeypatch):
+    def setup(state):
+        knowledge = state.package.knowledge
+        frames = tuple(
+            frame.model_copy(update={"situation": ""}) if frame.scene_id == "1C" else frame
+            for frame in knowledge.scene_frames
+        )
+        state.package = state.package.model_copy(
+            update={"knowledge": knowledge.model_copy(update={"scene_frames": frames})}
+        )
+
+    payload, (_system, user) = _request(2, after_prepare=setup)
+
+    assert "" not in payload["standing_facts"]
+    assert "- \n" not in user
 
 
 def test_shown_candidates_are_this_scenes_fired_events_and_listed_claims(monkeypatch):
