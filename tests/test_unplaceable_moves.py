@@ -10,14 +10,15 @@ from worldkeeper import World
 
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_turn import run_draft_line
-from storygame.runtime.step4_cues import _prepare, line_settings
+from storygame.runtime.step4_cues import _prepare
 from storygame.runtime.step4_proofs import _review_reply
 from storygame.runtime.world_model import world_for
 from tests.test_draft_additions import reply
 
 ROOT = Path(__file__).parents[1]
 CASES = json.loads((ROOT / ".plans/new-game-plan/step4-run/cases-m7-sfb.json").read_text())
-GROUP = next(item for item in CASES["groups"] if item["id"] == "M7-sfb-C6")
+source = next(item for item in CASES["groups"] if item["id"] == "M7-sfb-C6")
+GROUP = {key: source[key] for key in ("id", "cue", "story", "scene", "prelude", "expect_lines", "samples", "commands")}
 FIXTURE = json.loads((ROOT / "tests/fixtures/screenplay_c6_rejected_replies.json").read_text())
 
 
@@ -40,9 +41,8 @@ def _run(changes, *, state=None, monkeypatch=None):
         calls.append(request.kind)
         return json.dumps(reply(prose="P", changes=changes))
 
-    line_index, form = line_settings(GROUP, 1)
-    with form:
-        result = run_draft_line(state, "Creep along the pallets to the last one.", model, line_index=line_index)
+    line_index = len(GROUP["prelude"]) + 1
+    result = run_draft_line(state, "Creep along the pallets to the last one.", model, line_index=line_index)
     return state, result, calls, before_location
 
 
@@ -119,15 +119,14 @@ def test_other_changes_in_the_same_reply_still_land():
 
 def test_real_place_moves_are_not_dropped(monkeypatch):
     state = _state()
-    line_index, form = line_settings(GROUP, 1)
     captured = []
 
     def capture(request):
         captured.append(request)
         return json.dumps(reply(prose="P"))
 
-    with form:
-        run_draft_line(copy.deepcopy(state), "Creep along the pallets to the last one.", capture, line_index=line_index)
+    line_index = len(GROUP["prelude"]) + 1
+    run_draft_line(copy.deepcopy(state), "Creep along the pallets to the last one.", capture, line_index=line_index)
     text = json.dumps(captured[0].payload)
     reachable = [name for name in ("dock ramp", "hooded woman", "water pallets") if name in text]
     assert reachable
@@ -213,9 +212,8 @@ def test_replay_of_the_twelve_rejected_c6_turns():
             call_list.append(request.kind)
             return entry["raw_replies"][len(call_list) - 1]
 
-        line_index, form = line_settings(GROUP, 1)
-        with form:
-            result = run_draft_line(state, "Creep along the pallets to the last one.", model, line_index=line_index)
+        line_index = len(GROUP["prelude"]) + 1
+        result = run_draft_line(state, "Creep along the pallets to the last one.", model, line_index=line_index)
         record = result.records[-1]
         first = json.loads(item["raw_replies"][0])
         assert record.outcome == "committed"

@@ -8,13 +8,13 @@ import dataclasses
 import json
 import os
 import time
-from collections.abc import Callable, Collection
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.draft_types import DraftRequest
-from storygame.runtime.step4_cues import _prepare, _raw_reply, line_settings
+from storygame.runtime.step4_cues import _prepare, _raw_reply
 from storygame.runtime.step4_live import (
     PINNED_MODEL,
     RefusedToStart,
@@ -88,11 +88,12 @@ def _run_line(
     context.capture_first = True
     context.first_request = None
     context.no_draft_request = False
-    line_index, form = line_settings(group, sample)
-    with form:
-        result = run_draft_line(
-            copy.deepcopy(state), command["text"], _line_model(group, context, runner), line_index=line_index
-        )
+    result = run_draft_line(
+        copy.deepcopy(state),
+        command["text"],
+        _line_model(group, context, runner),
+        line_index=sample,
+    )
     context.capture_first = False
     if context.first_request is None:
         context.no_draft_request = True
@@ -111,10 +112,6 @@ def run_cue_proof(
     rerun: bool = False,
     resume: bool = False,
     expected_sha256: str | None = None,
-    max_requests: int | None = None,
-    max_usd: float | None = None,
-    line_limit: int | None = None,
-    groups: Collection[str] | None = None,
 ) -> dict:
     if proof.split("-")[0] not in {"m6", "m7"}:
         raise ValueError("cue proof must be m6 or m7")
@@ -138,19 +135,9 @@ def run_cue_proof(
         raise RefusedToStart(f"proof {proof} has already run; a rerun needs the owner's word")
 
     cases = json.loads(cases_path.read_text(encoding="utf-8"))
-    case_groups = cases.get("groups", [])
-    if groups is not None:
-        requested_groups = set(groups)
-        known_groups = {group["id"].rsplit("-", 1)[-1] for group in case_groups}
-        for name in requested_groups:
-            if name not in known_groups:
-                raise RefusedToStart(f"unknown group: {name}")
-        case_groups = [group for group in case_groups if group["id"].rsplit("-", 1)[-1] in requested_groups]
     frozen = load_frozen(payloads_path)
     context = CueContext(proof=proof)
-    remaining_requests, remaining_usd = remaining(live_dir)
-    max_requests = remaining_requests if max_requests is None else min(max_requests, remaining_requests)
-    max_usd = remaining_usd if max_usd is None else min(max_usd, remaining_usd)
+    max_requests, max_usd = remaining(live_dir)
     pin_drift = False
     inner: Transport
 
@@ -196,15 +183,12 @@ def run_cue_proof(
     before_ledger = len(_rows(ledger_path))
 
     try:
-        for group in case_groups:
+        for group in cases.get("groups", []):
             state = _prepare(group, setup_failures)
             if state is None:
                 continue
             command = group["commands"][0]
             for sample in range(1, int(group["samples"]) + 1):
-                if line_limit is not None and len(run_rows) >= line_limit:
-                    stopped = "line limit reached"
-                    break
                 key = (proof, group["id"], sample)
                 if resume and key in existing:
                     continue

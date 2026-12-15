@@ -88,7 +88,6 @@
     "tests/test_1a_research_files_eligibility.py": 0.26,
     "tests/test_1a_spine_prompts.py": 0.01,
     "tests/test_1a_witnessed_recovery.py": 1.4,
-    "tests/test_screenplay_sweep_score.py": 7.97,
     "tests/test_1b_spine_prompts.py": 0.64,
     "tests/test_1c_closeout.py": 0.04,
     "tests/test_1c_clock.py": 1.74,
@@ -232,13 +231,6 @@
     "tests/test_draft_reply.py": 0.5,
     "tests/test_draft_request.py": 2.76,
     "tests/test_draft_request_limit.py": 1.0,
-    "tests/test_screenplay_licensed_terms.py": 2.69,
-    "tests/test_screenplay_scene_audit.py": 30.65,
-    "tests/test_screenplay_trial_request.py": 7.74,
-    "tests/test_screenplay_trial_harness.py": 1.1,
-    "tests/test_screenplay_trial_omit.py": 4.41,
-    "tests/test_screenplay_trial_b3.py": 1.0,
-    "tests/test_screenplay_trial_briefing.py": 3.98,
     "tests/test_draft_restore.py": 2.5,
     "tests/test_draft_review.py": 1.6,
     "tests/test_draft_review_none.py": 0.8,
@@ -547,9 +539,6 @@
     "tests/test_x1_condition_count.py": 0.02,
     "tests/test_closed_place_travel.py": 0.19,
     "tests/test_scene_retire_adapter.py": 0.2,
-    "tests/test_scene_things_rule.py": 4.31,
-    "tests/test_screenplay_replay_audit.py": 12.74,
-    "tests/test_screenplay_trial_sweep.py": 2.56,
-    "tests/test_screenplay_trial_n_o.py": 0.08
+    "tests/test_scene_things_rule.py": 4.31
   }
 }
