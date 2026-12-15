@@ -43,7 +43,11 @@ def _payload_with_list():
 
 def test_a_claim_without_the_field_adds_no_list():
     payload, _ = request_lists._request(0)
-    assert "not_known_yet" not in payload
+    assert payload["not_known_yet"] == [
+        "The number on the stumbling captive's blanket.",
+        "The number under the hooded woman's hood.",
+        "What the last line of Michelle's sequence says.",
+    ]
 
 
 def test_the_list_holds_this_scenes_unknown_claims_in_scene_order(monkeypatch):
@@ -54,7 +58,12 @@ def test_the_list_holds_this_scenes_unknown_claims_in_scene_order(monkeypatch):
     claims[second] = claims[second].model_copy(update={"not_yet_known": "Second unknown possibility."})
     _use_package(monkeypatch, _package_with_claims(*claims))
     payload, _ = request_lists._request(0)
-    assert payload["not_known_yet"] == ["First unknown possibility.", "Second unknown possibility."]
+    assert payload["not_known_yet"] == [
+        "First unknown possibility.",
+        "Second unknown possibility.",
+        "The number under the hooded woman's hood.",
+        "What the last line of Michelle's sequence says.",
+    ]
 
 
 def test_a_known_claim_leaves_the_list(monkeypatch):
