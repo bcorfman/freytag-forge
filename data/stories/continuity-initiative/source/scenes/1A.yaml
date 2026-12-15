@@ -269,7 +269,7 @@ beats:
   sets:
     friend_abduction_suspicion: true
   say:
-  - text: $player makes herself stop and look properly. $friend's phone is still here - damaged a bit but still working. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
+  - text: $player makes herself stop and look properly. $lines.phone_still_here_1a Then she sees the back door. $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a $lines.break_in_staged_1a It looks staged.
     verbatim: true
   when:
     friend_abduction_suspicion: false
@@ -332,9 +332,9 @@ beats:
     text: The officer's radio crackles with a description that is hers. He backs out through the front door, eyes on her the whole way, and the patrol pulls away from the curb.
     verbatim: true
     elsewhere: The officer comes out of the house as his radio crackles with a description that is hers. He walks to the patrol car with his eyes on her the whole way, and the patrol pulls away from the curb.
-  - text: The patrol pulls away from the curb.
+  - text: $lines.patrol_pulls_away_1a
     verbatim: true
-    elsewhere: The patrol pulls away from the curb.
+    elsewhere: $lines.patrol_pulls_away_1a
   when:
     patrol_on_scene: true
   trailing: true
@@ -397,7 +397,7 @@ reveals:
     effects: "- May increase `friend_abduction_suspicion`.\n- May establish one or more already-authored evidence facts as noticed.\n- May make the $key_evidence.noun easier to discover without making this storylet the only route to it."
     completion: '- $player has enough physical evidence to treat forced removal as a serious possibility.'
     abort: "- $player leaves the house after the scene transition becomes valid.\n- The federal patrol forces the immediate threat situation to dominate."
-    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '$lines.boundary_1a'
   variants:
     r1:
       realization_id: SL-1A-A-R1
@@ -421,7 +421,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player makes herself breathe and look. $friend's phone is still here - damaged a bit but still working. Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. The splinters around the frame point outward, away from the house. A door forced from outside would splinter inward. Someone broke this one from inside to make it look like a break-in. It looks staged.
+      text: $player makes herself breathe and look. $lines.phone_still_here_1a Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a $lines.break_in_staged_1a It looks staged.
       earn_when: searches the kitchen or back door for signs of what happened
 - id: sl_1a_g
   storylet_id: SL-1A-G
@@ -441,14 +441,14 @@ reveals:
   from_outline:
   - 1A.1
   notes:
-    available_when: "- $player is at the house.\n- The patrol is not in the house."
+    available_when: "- $player is at the house.\n$lines.patrol_not_in_house_1a"
     participants: "- $player.first $player.last\n- $friend's workstation\n- Mug of tea, reading glasses, and manuscript pages"
     dramatic_purpose: "- Let the kitchen read as a person's last hour so $friend's disappearance feels like a loss."
     possible_realizations: "- $player reads the workstation as $friend's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages."
     effects: '- Sets `kitchen_last_hour_read` and preserves the existing abduction suspicion.'
     completion: "- $player has read the kitchen as $friend's last hour."
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '$lines.boundary_1a'
   variants:
     r1:
       realization_id: SL-1A-G-R1
@@ -498,14 +498,14 @@ reveals:
   from_outline:
   - 1A.1
   notes:
-    available_when: "- $player is at the house.\n- The patrol is not in the house."
+    available_when: "- $player is at the house.\n$lines.patrol_not_in_house_1a"
     participants: "- $player.first $player.last\n- Wall calendar, lake photograph, and refrigerator"
     dramatic_purpose: "- Let the kitchen walls read as a life interrupted so $friend's disappearance feels personal."
     possible_realizations: '- $player reads the kitchen walls as a life interrupted: the calendar with Saturday circled and the photograph of the two of them at a lake.'
     effects: '- Sets `lemon_cake_calendar_read`.'
     completion: '- $player has read the kitchen walls as a life interrupted.'
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '$lines.boundary_1a'
   variants:
     r1:
       realization_id: SL-1A-L-R1
@@ -600,7 +600,7 @@ reveals:
     effects: '- Sets `broadcast_loop_confirmed`.'
     completion: '- $player has timed the repeating broadcast.'
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '$lines.boundary_1a'
   variants:
     r1:
       realization_id: SL-1A-H-R1
@@ -655,7 +655,7 @@ reveals:
     effects: '- Sets `neighbor_account_heard`.'
     completion: "- $player has heard $neighbor.first $neighbor.last's account."
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '$lines.boundary_1a'
   variants:
     r1:
       realization_id: SL-1A-I-R1
@@ -707,7 +707,7 @@ reveals:
     effects: "- Sets `friend_text_read` when $player reads the text.\n- Sets `player_calls_read` when $player sees her unanswered calls.\n- Preserves the existing abduction suspicion without revealing what happened to $friend."
     completion: '- $player has seen her own unanswered calls to $friend on the phone.'
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '$lines.boundary_1a'
   variants:
     r1:
       realization_id: SL-1A-J-R1
@@ -736,7 +736,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"Come to the house. Don't call.\""
+      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"$lines.text_message_1a\""
       earn_when: reads $friend's text on her phone
     r2:
       realization_id: SL-1A-J-R2
@@ -766,7 +766,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: true
-      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"Come to the house. Don't call.\" $officer lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. $player turns the screen toward herself, uneasy."
+      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"$lines.text_message_1a\" $officer lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. $player turns the screen toward herself, uneasy."
       earn_when: reads $friend's text on her phone while the patrol is present
     r3:
       realization_id: SL-1A-J-R3
@@ -815,14 +815,14 @@ reveals:
   from_outline:
   - 1A.1
   notes:
-    available_when: "- $player does not yet have $friend's $key_evidence.noun."
+    available_when: "$lines.evidence_not_have_1a"
     participants: "- $player.first $player.last\n- $friend's workstation drawer carved KMS\n- Hidden $key_evidence.noun"
     dramatic_purpose: "- Let the KMS mark reward a careful search of $friend's workstation before the patrol closes in."
     possible_realizations: "- $player searches beneath the KMS drawer, finds $friend's hidden $key_evidence.noun, and keeps it with her.\n- While a patrol officer is in the house, $player finds the card in plain sight of the officer, who challenges her."
     effects: "- May set `key_evidence_recovered` when $player finds the card.\n- May set `card_challenged` and `player_marked_by_patrol` when an officer sees $player take the card.\n- The officer then demands the card (`officer_demanded_card`), and the departure line acknowledges the demand; custody remains the player's choice."
     completion: "- $player has $friend's $key_evidence.noun."
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '$lines.boundary_1a'
   variants:
     r1:
       realization_id: SL-1A-E-R1
@@ -855,8 +855,8 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: $player's fingers find something taped beneath the drawer. She peels it loose. It is $friend's $key_evidence.noun, and she pockets it. $friend always knew where $player would look. Her laptop is still out in her truck.
-      earn_when: searches the drawer, the gap in the drawer, or the space beneath it
+      text: $lines.fingers_find_taped_1a She peels it loose. $lines.evidence_pocketed_1a $lines.friend_knew_where_1a $lines.laptop_out_truck_1a
+      earn_when: $lines.drawer_search_1a
     r2:
       realization_id: SL-1A-E-R2
       intent: $player finds the hidden card while a patrol officer is in the house, and the officer challenges her.
@@ -890,8 +890,8 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: true
-      text: $player's fingers find something taped beneath the drawer. She peels it loose, and the tape rasps. It is $friend's $key_evidence.noun, and she pockets it. $friend always knew where $player would look. Her laptop is still out in her truck. The officer turns at the sound. "What have you got there?" His hand is already out.
-      earn_when: searches the drawer, the gap in the drawer, or the space beneath it
+      text: $lines.fingers_find_taped_1a She peels it loose, and the tape rasps. $lines.evidence_pocketed_1a $lines.friend_knew_where_1a $lines.laptop_out_truck_1a The officer turns at the sound. "What have you got there?" His hand is already out.
+      earn_when: $lines.drawer_search_1a
 - id: sl_1a_f
   storylet_id: SL-1A-F
   title: The Drawer Points to the Gap
@@ -910,14 +910,14 @@ reveals:
   from_outline:
   - 1A.1
   notes:
-    available_when: "- $player does not yet have $friend's $key_evidence.noun."
+    available_when: "$lines.evidence_not_have_1a"
     participants: "- $player.first $player.last\n- $friend's workstation drawer carved KMS\n- Hidden $key_evidence.noun"
     dramatic_purpose: "- Let opening the drawer show its contents without revealing the gap.\n- Let closing the opened drawer point $player toward the thin gap without recovering the $key_evidence.noun."
     possible_realizations: "- $player pulls or opens the drawer and sees a stapler, spare batteries, pens, and binder clips.\n- $player examines the carved initials after the gap has been found and repeats what she sees beneath the drawer.\n- $player closes the opened drawer and finds the thin gap beneath its lower edge."
     effects: "- Opening the drawer sets `drawer_opened`.\n- Closing the opened drawer sets `drawer_gap_pointed_out`.\n- Does not recover the $key_evidence.noun."
     completion: '- $player has been pointed toward the thin gap beneath the drawer.'
     abort: '- $player leaves scene 1A.'
-    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+    protected_boundary: '$lines.boundary_1a'
     non_coercion_note: Offer as a consequence of free-text investigation. Do not present it as a choice or required command; equivalent drawer searches may validate the same operation.
     storylet_title: Opening and Closing the Drawer
   variants:
@@ -980,7 +980,7 @@ reveals:
       when:
         drawer_gap_pointed_out: true
         key_evidence_recovered: false
-      text: The drawer rides high in its frame. A thin gap beneath its lower edge is wide enough for $player's fingers.
+      text: The drawer rides high in its frame. $lines.gap_wide_1a
       earn_when: examines, inspects, searches or checks the drawer without going underneath it
     r3:
       realization_id: SL-1A-F-R3
@@ -1011,7 +1011,7 @@ reveals:
       when:
         drawer_opened: true
         key_evidence_recovered: false
-      text: $player slides the drawer shut. It rides high in its frame. A thin gap beneath its lower edge is wide enough for $player's fingers.
+      text: $player slides the drawer shut. It rides high in its frame. $lines.gap_wide_1a
       earn_when: closes or shuts the drawer
 - id: sl_1a_b
   storylet_id: SL-1A-B
@@ -1040,7 +1040,7 @@ reveals:
     effects: "- May set `key_evidence_recovered` when $player secures the card.\n- May set `federal_program_known`.\n- May establish $player's distrust of the emergency broadcasts as part of the warning's emotional force.\n- May deepen the context for $friend's investigation.\n- May set `friend_lead_actionable` once $player has a concrete lead she can follow away from the house."
     completion: '- $player possesses or has securely copied the relevant evidence and understands that $friend expected danger.'
     abort: '- The evidence becomes inaccessible through a player-caused destructive proposal; if it is a required future dependency with no fallback, normal game-break handling applies.'
-    protected_boundary: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
+    protected_boundary: '$lines.federal_program_boundary_1a'
   variants:
     r1:
       realization_id: SL-1A-B-R1
@@ -1217,12 +1217,12 @@ reveals:
   variants:
     r1:
       realization_id: SL-1A-K-R1
-      intent: $player tries to drive to the park before the street is clear and holds back.
+      intent: $lines.park_holds_back_1a
       commits:
         departure_held: true
       helps_exit: []
       claim_id: k_sl_1a_k_r1
-      says: $player tries to drive to the park before the street is clear and holds back.
+      says: $lines.park_holds_back_1a
       entities:
       - player
       - player_truck
@@ -1243,14 +1243,14 @@ reveals:
       repeatable: true
       when:
         friend_lead_actionable: true
-      text: $player does not pull away yet. If anyone is watching the street, driving to the park now would lead them straight to the bench. She waits to see what the street does.
+      text: $player does not pull away yet. If anyone is watching the street, driving to the park now would lead them straight to the bench. $lines.waits_street_1a
       text_when:
       - when:
         - patrol_on_scene
         text: $player does not pull away yet. The patrol is still at the house, and the truck would be the first thing they follow. If she drives to the park now, she leads them straight to the bench. She waits to see what the patrol does.
       - when:
         - patrol_departed
-        text: $player does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she drives to the park now, she may lead it straight to the bench. She waits to see what the street does.
+        text: $player does not pull away yet. The patrol has only just left, and it could be waiting around the corner. If she drives to the park now, she may lead it straight to the bench. $lines.waits_street_1a
       earn_when: tries to drive or head to the park before the street is clear
 - id: sl_1a_d
   storylet_id: SL-1A-D
@@ -1279,7 +1279,7 @@ reveals:
     effects: "- Sets `federal_program_known`.\n- Sets `friend_lead_actionable` once $player has a concrete lead she can follow away from the house.\n- May set `friend_abduction_suspicion`."
     completion: '- $player holds or has copied $friend’s research and knows where to go next.'
     abort: '- The card becomes inaccessible through a player-caused destructive proposal; if it is a required future dependency with no fallback, normal game-break handling applies.'
-    protected_boundary: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
+    protected_boundary: '$lines.federal_program_boundary_1a'
   variants:
     r1:
       realization_id: SL-1A-D-R1
@@ -1356,3 +1356,22 @@ pressure_moments:
   clock:
   - A siren swells on the next street, then cuts off short, much closer than it should be.
   - Tires slow outside the house. A car door shuts, and then another.
+lines:
+  phone_still_here_1a: $friend's phone is still here - damaged a bit but still working.
+  splinters_point_outward_1a: The splinters around the frame point outward, away from the house.
+  door_splinter_inward_1a: A door forced from outside would splinter inward.
+  break_in_staged_1a: Someone broke this one from inside to make it look like a break-in.
+  patrol_pulls_away_1a: The patrol pulls away from the curb.
+  boundary_1a: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
+  patrol_not_in_house_1a: '- The patrol is not in the house.'
+  text_message_1a: "Come to the house. Don't call."
+  evidence_not_have_1a: "- $player does not yet have $friend's $key_evidence.noun."
+  gap_wide_1a: A thin gap beneath its lower edge is wide enough for $player's fingers.
+  park_holds_back_1a: $player tries to drive to the park before the street is clear and holds back.
+  waits_street_1a: She waits to see what the street does.
+  fingers_find_taped_1a: $player's fingers find something taped beneath the drawer.
+  evidence_pocketed_1a: It is $friend's $key_evidence.noun, and she pockets it.
+  friend_knew_where_1a: $friend always knew where $player would look.
+  laptop_out_truck_1a: Her laptop is still out in her truck.
+  drawer_search_1a: searches the drawer, the gap in the drawer, or the space beneath it
+  federal_program_boundary_1a: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
