@@ -582,13 +582,14 @@ def _build_draft_payload(
         state.package, state.current_scene_id, [item.id for item in projection.committed_knowledge]
     )
     frame = next(item for item in state.package.knowledge.scene_frames if item.scene_id == state.current_scene_id)
-    standing_facts = [frame.situation] if frame.situation else []
+    standing_facts: list[str] = []
+    if frame.situation:
+        standing_facts.extend([frame.situation] if contains_blocked(frame.situation, blocked) is None else [])
     standing_facts.extend(
-        f"{_name(state, world, entity_id)}: {text}." for entity_id, text in world.placed_people(protagonist_id)
+        f"{_name(state, world, entity_id)}: {text}."
+        for entity_id, text in world.placed_people(protagonist_id)
+        if contains_blocked(text, blocked) is None
     )
-    for text in standing_facts:
-        if (term := contains_blocked(text, blocked)) is not None:
-            raise ValueError(f"standing fact contains a blocked term: '{term}'")
     candidates = [
         ShownCandidate(realization.text, None)
         for event in state.package.pacing.events
