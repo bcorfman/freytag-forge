@@ -232,6 +232,7 @@
     "tests/test_draft_request.py": 2.76,
     "tests/test_draft_request_limit.py": 1.0,
     "tests/test_screenplay_licensed_terms.py": 2.69,
+    "tests/test_screenplay_scene_audit.py": 30.65,
     "tests/test_screenplay_trial_request.py": 7.74,
     "tests/test_screenplay_trial_harness.py": 1.1,
     "tests/test_screenplay_trial_omit.py": 4.41,
