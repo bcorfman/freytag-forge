@@ -231,6 +231,7 @@
     "tests/test_draft_request.py": 2.76,
     "tests/test_draft_request_limit.py": 1.0,
     "tests/test_screenplay_trial_request.py": 7.74,
+    "tests/test_screenplay_trial_harness.py": 1.1,
     "tests/test_draft_restore.py": 2.5,
     "tests/test_draft_review.py": 1.6,
     "tests/test_draft_review_none.py": 0.8,
