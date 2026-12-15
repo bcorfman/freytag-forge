@@ -136,8 +136,8 @@ def score_rows(
                 "first_draft_valid": valid,
                 "refusals": len(refusals),
                 "too_far": "too far" in model_words.casefold(),
-                "plant": plant if granted and case in {"C1", "C3"} else None,
-                "near_miss": near if granted and case == "C3" else None,
+                "plant": plant if case in {"C1", "C3"} else None,
+                "near_miss": near if case == "C3" else None,
             }
         )
     totals = {}
