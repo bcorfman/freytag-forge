@@ -88,6 +88,7 @@
     "tests/test_1a_research_files_eligibility.py": 0.26,
     "tests/test_1a_spine_prompts.py": 0.01,
     "tests/test_1a_witnessed_recovery.py": 1.4,
+    "tests/test_screenplay_sweep_score.py": 7.97,
     "tests/test_1b_spine_prompts.py": 0.64,
     "tests/test_1c_closeout.py": 0.04,
     "tests/test_1c_clock.py": 1.74,
