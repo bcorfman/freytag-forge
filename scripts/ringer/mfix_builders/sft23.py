@@ -101,7 +101,11 @@ for ref in set(re.findall(r"\$lines\.([a-z][a-z0-9_]*)", raw)):
 print(f"{len(lines)} lines defined, each used at least twice")
 PYEND
 $PY $W/scan.py {S}
-timeout 400 $PY -m storygame.runtime.sync_derived --check > $W/out/sync.log 2>&1 || { cat $W/out/sync.log; echo "sync_derived --check must be clean (the compiled package must be unchanged)"; exit 1; }
+# the source fingerprint (entry/fingerprint.json) hashes the source text, so it is stale after any source edit even when the package is identical: rewrite it, then prove nothing else moved, then drop it from this task's patch (the orchestrator rewrites it once for all scenes)
+timeout 600 $PY -m storygame.runtime.sync_derived > $W/out/sync.log 2>&1 || { tail -20 $W/out/sync.log; echo "sync_derived failed"; exit 1; }
+git checkout -- data/stories/continuity-initiative/entry/fingerprint.json
+moved=$(git status --porcelain --untracked-files=all | grep -v -E "data/stories/continuity-initiative/source/scenes/{S}(\.match)?\.yaml" || true)
+[ -z "$moved" ] || { echo "sync_derived changed files beyond the two {S} source files, so the compiled story or a frozen request changed: $moved"; exit 1; }
 timeout 120 $PY -m storygame.story_cli --story continuity-initiative fmt --check > $W/out/fmt.log 2>&1 || { cat $W/out/fmt.log; exit 1; }
 timeout 120 $PY -m storygame.story_cli --story continuity-initiative names --check > $W/out/names.log 2>&1 || { cat $W/out/names.log; exit 1; }
 ''' + DRY_SAME
