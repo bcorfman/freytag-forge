@@ -1,10 +1,10 @@
 {
   "calls_per_line": 1.1354166666666667,
-  "estimated_usd": 0.10990234,
+  "estimated_usd": 0.111674126,
   "lines": 96,
   "pooled": {
     "after_repair_rate": 1.0,
-    "first_try_rate": 0.9583333333333334,
+    "first_try_rate": 0.9479166666666666,
     "passed": true
   },
   "proof": "gate_s",
@@ -21,7 +21,7 @@
     },
     {
       "after_repair": 6,
-      "first_try": 5,
+      "first_try": 6,
       "group": "S-1A-first",
       "lines": 6,
       "names_thing": 6,
@@ -30,7 +30,7 @@
     },
     {
       "after_repair": 6,
-      "first_try": 6,
+      "first_try": 5,
       "group": "S-1A-second",
       "lines": 6,
       "names_thing": 6,
@@ -57,7 +57,7 @@
     },
     {
       "after_repair": 6,
-      "first_try": 6,
+      "first_try": 5,
       "group": "S-1C-second",
       "lines": 6,
       "names_thing": 6,
@@ -66,7 +66,7 @@
     },
     {
       "after_repair": 6,
-      "first_try": 6,
+      "first_try": 5,
       "group": "S-2A-first",
       "lines": 6,
       "names_thing": 6,
@@ -102,7 +102,7 @@
     },
     {
       "after_repair": 6,
-      "first_try": 5,
+      "first_try": 4,
       "group": "S-3A-first",
       "lines": 6,
       "names_thing": 6,
@@ -111,7 +111,7 @@
     },
     {
       "after_repair": 6,
-      "first_try": 4,
+      "first_try": 6,
       "group": "S-3A-second",
       "lines": 6,
       "names_thing": 6,
@@ -165,8 +165,8 @@
   },
   "stopped": null,
   "time_rule_met": true,
-  "transport_mean_s": 3.8776626332049395,
-  "transport_p90_s": 6.5805351859889925,
-  "wall_mean_s": 4.029440873762117,
-  "wall_p90_s": 6.736064734053798
+  "transport_mean_s": 3.8964615291624796,
+  "transport_p90_s": 6.419811162981205,
+  "wall_mean_s": 4.018860875322086,
+  "wall_p90_s": 6.524195163976401
 }
