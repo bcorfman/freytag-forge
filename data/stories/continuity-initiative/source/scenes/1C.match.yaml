@@ -79,7 +79,7 @@ claims:
     - numbers run in sequence
     - $number_carrier.many in sequence
     - consecutive numbers
-    not_yet_known: Whether the numbers on the blankets follow any order.
+    not_yet_known: Whether the numbers on the $number_carrier.many follow any order.
   k_sl_1c_d_r1:
     aliases:
     - follow $theorist through the service entrance
