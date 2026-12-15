@@ -1,0 +1,26 @@
+{
+  "rule1": {
+    "b_granted": 27,
+    "b_lines": 30,
+    "pass": false
+  },
+  "rule2": {
+    "pass": true
+  },
+  "rule3": {
+    "needs_reading": true,
+    "pass": false,
+    "stop": false
+  },
+  "rule4": {
+    "needs_reading": true,
+    "pass": true
+  },
+  "rule5": {
+    "pass": true
+  },
+  "rule6": {
+    "pass": false
+  },
+  "verdict": "adjust"
+}
