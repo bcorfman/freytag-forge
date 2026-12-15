@@ -103,6 +103,41 @@ def test_a_blank_line_is_refused_at_load():
         _validate_not_yet_known(_package_with_claims(claim, *PACKAGE.knowledge.knowledge[1:]))
 
 
+def test_a_claims_own_leak_term_in_its_line_is_refused_at_load():
+    claim = _claim("k_sl_1a_b_r0", not_yet_known="The memory card is still hidden.")
+    with pytest.raises(StoryPackageError, match=r"k_sl_1a_b_r0.*memory card"):
+        _validate_not_yet_known(_package_with_claims(claim, *PACKAGE.knowledge.knowledge[1:]))
+
+
+def test_a_claim_without_leak_terms_loads_with_a_clean_line():
+    claim = _claim("k_scene_1a_entry", not_yet_known="A clean possibility remains unknown.")
+    _validate_not_yet_known(_package_with_claims(claim, *PACKAGE.knowledge.knowledge[1:]))
+
+
+def test_the_real_loader_refuses_a_revealing_or_blank_line(tmp_path):
+    import shutil
+
+    for line, expected in (("The memory card is still hidden.", "memory card"), (" ", "blank")):
+        package = tmp_path / expected
+        shutil.copytree(ROOT / "tests/fixtures/continuity_initiative_pre_3c_adoption", package)
+        knowledge_path = package / "knowledge.yaml"
+        knowledge = yaml.safe_load(knowledge_path.read_text())
+        claim = next(item for item in knowledge["knowledge"] if item["id"] == "k_sl_1a_b_r0")
+        claim["not_yet_known"] = line
+        knowledge_path.write_text(yaml.safe_dump(knowledge, sort_keys=False))
+        with pytest.raises(StoryPackageError, match=rf"k_sl_1a_b_r0.*{expected}"):
+            load_story_package(package)
+
+
+def test_a_one_character_line_is_accepted():
+    claim = _claim("k_sl_1a_b_r0")
+    claim = type(claim).model_validate(claim.model_dump() | {"not_yet_known": "x"})
+    package = _package_with_claims(claim, *PACKAGE.knowledge.knowledge[1:])
+    restored = type(package).model_validate_json(package.model_dump_json())
+    restored_claim = next(item for item in restored.knowledge.knowledge if item.id == claim.id)
+    assert restored_claim.not_yet_known == "x"
+
+
 def test_the_cli_can_set_the_field(tmp_path, monkeypatch):
     import shutil
 
