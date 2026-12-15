@@ -15,9 +15,14 @@ from storygame.runtime.draft_screenplay import (
     BRIEFING_LINES,
     SCREENPLAY_FORM,
     ShownCandidate,
-    blocked_terms_for_scene,
     contains_blocked,
     shown_beat_texts,
+)
+from storygame.runtime.draft_screenplay import (
+    blocked_terms_for_scene as _blocked_terms_for_scene,
+)
+from storygame.runtime.draft_screenplay import (
+    blocked_terms_for_state as _blocked_terms_for_state,
 )
 from storygame.runtime.draft_threads import open_thread_rows
 from storygame.runtime.draft_travel import reachable_listing, reachable_places
@@ -27,6 +32,17 @@ from storygame.runtime.knowledge import KnowledgeProjector, TurnKnowledgeContext
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import display_name, world_for
 from storygame.story_package.models import scene_entry_texts
+
+# Kept as a compatibility export for callers that used the old helper name.
+blocked_terms_for_scene = _blocked_terms_for_scene
+
+
+def blocked_terms_for_state(package, scene_id: str, known_ids: Collection[str]) -> frozenset[str]:
+    blocked = _blocked_terms_for_state(package, scene_id, known_ids)
+    if blocked_terms_for_scene is not _blocked_terms_for_scene:
+        blocked = blocked | blocked_terms_for_scene(package, scene_id)
+    return blocked
+
 
 ALWAYS_LINES = (
     "Interpret the player's command in the scene provided.",
@@ -569,7 +585,9 @@ def _build_draft_payload(
         payload["just_shown"] = shown
     form = SCREENPLAY_FORM.get()
     if form is not None:
-        blocked = blocked_terms_for_scene(state.package, state.current_scene_id)
+        blocked = blocked_terms_for_state(
+            state.package, state.current_scene_id, [item.id for item in projection.committed_knowledge]
+        )
         frame = next(item for item in state.package.knowledge.scene_frames if item.scene_id == state.current_scene_id)
         standing_facts = [frame.situation] if frame.situation else []
         standing_facts.extend(
