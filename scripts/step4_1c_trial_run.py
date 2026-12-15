@@ -1,9 +1,15 @@
 """Run the owner's 1C screenplay trial.
 
-Owner commands, in order: ``--arm c --smoke --cap-requests 40 --cap-usd 0.05``,
-``--arm d --smoke --cap-requests 40 --cap-usd 0.05``, then ``--arm c --resume``
-and ``--arm d --resume``. The approval file must name m7-sfa, m7-sfb, m7-sfc,
-and m7-sfd.
+Owner commands, in order: ``--arm g --smoke``, ``--arm h --smoke``,
+``--arm g --resume --groups C6``, ``--arm h --resume --groups C6``,
+``--arm g --resume``, ``--arm h --resume``, then ``--arm i --smoke``,
+``--arm j --smoke``, ``--arm i --resume``, and ``--arm j --resume``. The
+approval file must contain this line (do not create it): "Owner approval for the
+screenplay-form all-scenes paid runs (2026-12-15): proofs m7-sfg and m7-sfh
+(1C rerun, arms A2 and B2, 108 lines, cap 243 requests / $0.24) and m7-sfi and
+m7-sfj (one command per scene in 11 scenes, arms A2 and B2, 66 lines, cap 149
+requests / $0.15), all inside the shared ceiling of 813 requests / $0.96 across
+every m7-sf proof."
 """
 
 from __future__ import annotations
@@ -22,8 +28,23 @@ CAP_GROUPS = {
     "b": ("m7-sfa", "m7-sfb"),
     "c": ("m7-sfc", "m7-sfd"),
     "d": ("m7-sfc", "m7-sfd"),
+    "g": ("m7-sfg", "m7-sfh"),
+    "h": ("m7-sfg", "m7-sfh"),
+    "i": ("m7-sfi", "m7-sfj"),
+    "j": ("m7-sfi", "m7-sfj"),
 }
-CAP_DEFAULTS = {"a": (330, 0.40), "b": (330, 0.40), "c": (40, 0.05), "d": (40, 0.05)}
+CAP_DEFAULTS = {
+    "a": (330, 0.40),
+    "b": (330, 0.40),
+    "c": (40, 0.05),
+    "d": (40, 0.05),
+    "g": (243, 0.24),
+    "h": (243, 0.24),
+    "i": (149, 0.15),
+    "j": (149, 0.15),
+}
+TRIAL_CEILING = (813, 0.96)
+TRIAL_PROOFS = ("m7-sfa", "m7-sfb", "m7-sfc", "m7-sfd", "m7-sfg", "m7-sfh", "m7-sfi", "m7-sfj")
 
 
 def trial_remaining(
@@ -39,13 +60,14 @@ def main(argv: list[str] | None = None) -> None:
     root = Path(__file__).resolve().parents[1]
     base = root / ".plans/new-game-plan/step4-run"
     parser = argparse.ArgumentParser()
-    parser.add_argument("--arm", choices=("a", "b", "c", "d"), required=True)
+    parser.add_argument("--arm", choices=tuple(CAP_GROUPS), required=True)
     parser.add_argument("--approval", type=Path, required=True)
     parser.add_argument("--live-dir", type=Path, default=base / "live")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--cap-requests", type=int)
     parser.add_argument("--cap-usd", type=float)
+    parser.add_argument("--groups", nargs="+")
     args = parser.parse_args(argv)
     proof = f"m7-sf{args.arm}"
     try:
@@ -54,6 +76,9 @@ def main(argv: list[str] | None = None) -> None:
         cap_requests = default_requests if args.cap_requests is None else args.cap_requests
         cap_usd = default_usd if args.cap_usd is None else args.cap_usd
         max_requests, max_usd = trial_remaining(args.live_dir, cap_requests, cap_usd, CAP_GROUPS[args.arm])
+        trial_requests, trial_usd = trial_remaining(args.live_dir, *TRIAL_CEILING, TRIAL_PROOFS)
+        max_requests = min(max_requests, trial_requests)
+        max_usd = min(max_usd, trial_usd)
         if max_requests == 0 or max_usd == 0:
             raise RefusedToStart("trial cap reached")
         url = os.environ.get("CLOUDFLARE_WORKER_URL")
@@ -75,6 +100,7 @@ def main(argv: list[str] | None = None) -> None:
             max_usd=max_usd,
             line_limit=1 if args.smoke else None,
             resume=args.resume,
+            groups=args.groups,
         )
         print(json.dumps({key: report.get(key) for key in ("stopped", "requests", "wall_mean_s")}, sort_keys=True))
     except RefusedToStart as error:

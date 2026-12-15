@@ -545,6 +545,7 @@
     "tests/test_closed_place_travel.py": 0.19,
     "tests/test_scene_retire_adapter.py": 0.2,
     "tests/test_scene_things_rule.py": 4.31,
-    "tests/test_screenplay_replay_audit.py": 12.74
+    "tests/test_screenplay_replay_audit.py": 12.74,
+    "tests/test_screenplay_trial_sweep.py": 2.56
   }
 }
