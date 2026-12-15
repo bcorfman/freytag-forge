@@ -302,6 +302,7 @@ def _locate(root: Path, address: str, *, allow_record: bool = False) -> _Locatio
             "must_convey",
             "leak_terms",
             "earn_when",
+            "not_yet_known",
         }
     ):
         match_path = path if path.name.endswith(".match.yaml") else path.with_name(path.stem + ".match.yaml")

@@ -112,6 +112,8 @@ def _claim_record(claim: Any, *, commits_subset: Mapping[str, Any] | None = None
     }
     if claim.earn_when is not None:
         record["earn_when"] = claim.earn_when
+    if claim.not_yet_known is not None:
+        record["not_yet_known"] = claim.not_yet_known
     if claim.shown_once:
         record["shown_once"] = True
     if claim.recalled_by:

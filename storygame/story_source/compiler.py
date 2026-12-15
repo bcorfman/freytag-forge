@@ -170,6 +170,7 @@ def _run_loader_checks(package: StoryPackage) -> None:
     loader._validate_entry_variants(package)
     loader._validate(package)
     loader._validate_authored_handoffs(package)
+    loader._validate_not_yet_known(package)
     loader._validate_deliveries(package)
     loader._validate_incidents(package)
     loader._validate_connections(package)
