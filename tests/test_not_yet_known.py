@@ -87,7 +87,7 @@ def test_the_briefing_never_tells_the_model_to_be_unclear():
     assert BRIEFING_LINES["not_known_yet"] == (
         "NOT KNOWN YET is what nobody here knows yet. Do not say it.",
         "Do not let any character guess it.",
-        "An opportunity below can still let you reveal it. Then follow the opportunity.",
+        "A listed opportunity can still reveal it. When the command fits one, put its handle in the discovery field.",
     )
     assert all("unclear" not in line.casefold() for line in BRIEFING_LINES["not_known_yet"])
 
