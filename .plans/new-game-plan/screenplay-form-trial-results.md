@@ -43,3 +43,25 @@ Case C6 only ("Creep along the pallets to the last one."), 6 samples per arm, sa
 - Neither list alone explains it. ALREADY SHOWN is the larger cause: it carries Brandon's own line "crawl along the pallets to the last one", which the player's command repeats, so the model treats the command as a move to a destination called "last pallet" and invents that name. STANDING FACTS adds to it.
 - The turn fails because the game refuses the invented name and the repair repeats it. A's one such case also hit the refusal, and was kept only because the repair dropped the move.
 - Reading: adding earlier text and standing facts to the request pushes this model toward proposing moves. That is a content effect, not a data-layout effect. The consolidation work does not depend on it.
+
+## Fix and rerun on every scene (2026-12-15)
+
+**The move rule (SFT5).** A person's move to a name the world does not have, or to a thing in her place that cannot hold her, is dropped on the first pass, recorded as `dropped_moves` in the turn record, and the rest of the turn is kept (`World.unplaceable_move_reason`, worldkeeper). Free replay of all recorded replies, rule off against on, every scene: 695 same, 18 improved (16 on 1C, 2 on 1A), 0 worse; 124 diverged and 420 stale rows (older code versions) count as no evidence.
+
+**1C rerun on the fixed rules, 6 samples per case (proofs m7-sfg = today's request, m7-sfh = B2).**
+
+| Case | Today's request | B2 (all three lists) |
+|---|---|---|
+| C6 pallet command | 6 of 6 turns through | 6 of 6 (was 0 of 6) |
+| C5 clue check | 6 of 6 granted | 1 of 6 granted |
+| C8 hidden-number command | 0 of 6 granted (correct) | 0 of 6 (1 echo flag) |
+
+**Why C5 failed.** B2's drafts hedged ("notices the sequence starts with a 'C'...") and the game refused the clue. Diagnostic arms (m7-sfk = without the NOT KNOWN YET list and its briefing; m7-sfl = list kept, first briefing line only), 6 per case: C5 granted 6 of 6 (k) and 3 of 6 (l). No arm leaked the hidden number, today's included, so the list protects nothing the leak guard does not.
+
+**B3 (B2 without NOT KNOWN YET), all nine 1C cases, 6 samples (m7-sfm), plus 8 more samples on C1 and C3 for both arms (m7-sfn, m7-sfo).** Grants on C1 to C5: 30 of 30 (and 28 of 28 on the extra C1 and C3 lines, both arms). Wrong grants and refusals: none more than today's. First drafts valid: 54 of 54 against 53 of 54, and 27 of 28 against 28 of 28 on the extra lines. Retelling: 0 in both. Hidden-value echo: one flag (C3, "her face still hidden in the shadows of her hood", no number stated, and B3 has no such list), benign. Handover told before the game's text: B3 12 of 12 against 9 of 12 on the first lines, and 28 of 28 against 25 of 28 pooled with the extra lines (two-sided chance about 0.24, not significant, but the form did not reduce this known flat spot either).
+
+**All 11 scenes, one command each, 3 samples per arm (proofs m7-sfi = today's request, m7-sfj = B2).** Turns committed 33 of 33 in both arms across 10 scenes; Lighthouse 1B 1 of 3 (today) against 2 of 3 (B2), the rest being the game's refusal of "Look around the lamp room" in a scene with no lamp room, in both arms. The scorer flags 2C and Lighthouse 1B for "leak" in both arms equally (scene terms such as "broadcast uplink", "cart tags", "lamp room"). Lists copied into a reply: 0 of 66. Retelling: 0 of 66. Dropped moves: none outside the pallet command. Audit of 17 request states in all 11 scenes: 0 errors; the form builds in every scene after SFT6 (the blocked-term check now follows the story loader).
+
+**Decision under the design's rules.** Go needs all rules to pass. Rule 6 (handover told no more often than today) is a literal miss, the one allowed adjust round is used, and the lists show no gain on any measure, so the three lists are not adopted. The game's requests stay as they are today. Kept: the move rule (a real fix for every scene), the consolidation tooling (SF1 to SF6), the data and results. Retired: the trial switch (SFT14; see `docs/retired-code.md`).
+
+**Spend.** Trial 194 requests / $0.189; first diagnostic 21 / $0.025; rerun, sweep, adjust arms and extra samples 515 / $0.494 (estimates: 194 + 119 + 85 + 95 + 51 = 544 / about $0.54). Total about 730 requests / $0.71 against the owner's ceiling of 813 / $0.96 (3x the original estimate). Not run, for budget: whole-scene lines for the 80% earned-exit bar across scenes.
