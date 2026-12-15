@@ -124,6 +124,12 @@ class _Repair(_RecordModel):
     flattened: bool
 
 
+class _DroppedMove(_RecordModel):
+    person: str
+    target: str
+    reason: Literal["no_such_place", "cannot_hold_person"]
+
+
 class _Warning(_RecordModel):
     sources: list[Literal["dependency", "protected_list"]] = Field(min_length=1)
     threatened_ids: list[str]
@@ -193,6 +199,7 @@ class PieceRecord(_RecordModel):
     additions: list[_Addition] = []
     denied_additions: list[str] = []
     changes: list[_Change] = []
+    dropped_moves: list[_DroppedMove] = Field(default_factory=list, exclude_if=lambda value: value == [])
     facts_added: list[dict[str, Any]] = []
     facts_removed: list[dict[str, Any]] = []
 

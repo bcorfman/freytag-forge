@@ -41,7 +41,7 @@ def test_a_thing_placed_on_an_untracked_name_gets_no_notice_about_line():
         assert not any("notices about" in line for line in payload["instructions"])
 
 
-def test_a_person_sent_to_an_unreachable_place_still_gets_the_travel_line():
+def test_a_person_sent_to_an_unknown_place_is_dropped_without_repair():
     state = state_for()
     fake = FakeModel(
         [
@@ -53,8 +53,12 @@ def test_a_person_sent_to_an_unreachable_place_still_gets_the_travel_line():
             {"kind": "draft", "piece": 1, "reply": reply()},
         ]
     )
-    run_draft_line(state, "Walk there.", fake)
-    assert any("notices about" in line for line in fake.log[1]["payload"]["instructions"])
+    result = run_draft_line(state, "Walk there.", fake)
+    assert len(fake.log) == 1
+    assert result.records[0].outcome == "committed"
+    assert [item.model_dump() for item in result.records[0].dropped_moves] == [
+        {"person": "Kristin", "target": "hidden cove", "reason": "no_such_place"}
+    ]
 
 
 def test_travel_notice_requires_each_name_change_guard(monkeypatch):

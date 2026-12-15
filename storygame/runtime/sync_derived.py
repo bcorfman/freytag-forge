@@ -29,6 +29,10 @@ PROOF_RECORDS = (
     ".plans/new-game-plan/step4-run/dry/m7-1cd/payloads.jsonl",
     ".plans/new-game-plan/step4-run/dry/m7-lighthouse/payloads.jsonl",
     ".plans/new-game-plan/step4-run/dry/m7-nudge/payloads.jsonl",
+    ".plans/new-game-plan/step4-run/dry/m7-sfa/payloads.jsonl",
+    ".plans/new-game-plan/step4-run/dry/m7-sfb/payloads.jsonl",
+    ".plans/new-game-plan/step4-run/dry/m7-sfc/payloads.jsonl",
+    ".plans/new-game-plan/step4-run/dry/m7-sfd/payloads.jsonl",
 )
 
 

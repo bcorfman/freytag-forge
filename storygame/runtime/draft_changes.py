@@ -22,6 +22,7 @@ class AppliedChanges:
     refusals: tuple[dict, ...] = ()
     clarification_options: tuple[tuple[str, str], ...] = ()
     fixed_thing: str | None = None
+    dropped_moves: tuple[dict, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,7 @@ class _ApplyOneResult:
     refusal: dict | None = None
     question: _ChangeQuestion | None = None
     fixed_thing: str | None = None
+    dropped: dict | None = None
 
 
 def _refusal(step: int, code: str, fields: list[str]) -> dict:
@@ -99,6 +101,14 @@ def _apply_one(
                     to_binding = NameBinding("bound", entity_id=floor_area)
                     refusal = None
         if refusal:
+            if (world.is_a(thing, "character") or world.is_a(thing, "group")) and not world.matching_ids_loose(
+                change.to
+            ):
+                reason = world.unplaceable_move_reason(thing, None)
+                if reason is not None:
+                    return _ApplyOneResult(
+                        dropped={"person": draft_name(state, thing, world), "target": change.to, "reason": reason}
+                    )
             return _ApplyOneResult(refusal=refusal)
         if to_binding.status == "ambiguous":
             options, option_refusal = _ambiguous_options(state, to_binding.candidates, "to", index)
@@ -112,6 +122,12 @@ def _apply_one(
     by = by_binding.entity_id
     if not (world.is_a(by, "character") or world.is_a(by, "group")):
         return _ApplyOneResult(refusal=_refusal(7, "actor_invalid", [f"changes.{index}"]))
+    if change.op == "place" and (world.is_a(thing, "character") or world.is_a(thing, "group")):
+        reason = world.unplaceable_move_reason(thing, to)
+        if reason is not None:
+            return _ApplyOneResult(
+                dropped={"person": draft_name(state, thing, world), "target": change.to, "reason": reason}
+            )
     if change.op == "place" and world.is_a(to, "group"):
         return _ApplyOneResult(refusal=_refusal(7, "holder_invalid", [f"changes.{index}"]))
     original_to = to
@@ -330,6 +346,7 @@ def apply_changes(
         refs = {}
     before = state.facts.clone()
     records: list[dict] = []
+    dropped: list[dict] = []
     for index, change in enumerate(changes):
         leave_ids = {
             binding.entity_id
@@ -350,7 +367,10 @@ def apply_changes(
             return AppliedChanges((), (result.refusal,))
         if result.fixed_thing is not None:
             return AppliedChanges(tuple(records), fixed_thing=result.fixed_thing)
+        if result.dropped is not None:
+            dropped.append(result.dropped)
+            continue
         records.extend(result.records or ())
 
     harm = protected_harm_refusals(state.model_copy(update={"facts": before}), state, changes, refs=refs)
-    return AppliedChanges(tuple(records), tuple(harm))
+    return AppliedChanges(tuple(records), tuple(harm), dropped_moves=tuple(dropped))

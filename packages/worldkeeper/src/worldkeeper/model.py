@@ -657,6 +657,15 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             )
         return tuple(entries)
 
+    def placed_people(self, observer_id) -> tuple[tuple[str, str], ...]:
+        return tuple(
+            (entry.entity_id, text)
+            for entry in self.scene_view(observer_id)
+            if (self.is_a(entry.entity_id, "character") or self.is_a(entry.entity_id, "group"))
+            and isinstance(text := self.place_text(entry.entity_id), str)
+            and text
+        )
+
     def has_free_place(self, entity_id) -> bool:
         """Return whether an entity offers an unoccupied place to sit or enter."""
         if not self.exists(entity_id) or self.is_hidden(entity_id):
@@ -974,6 +983,20 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
     def exists(self, entity_id):
         """Return whether an entity is declared or backed by a creation fact."""
         return self._entity(entity_id) is not None
+
+    def unplaceable_move_reason(self, mover_id, target_id) -> str | None:
+        """Return why a person cannot be put on or in that target, leaving her where she is."""
+        if not (self.is_a(mover_id, "character") or self.is_a(mover_id, "group")):
+            return None
+        if target_id is None or not self.exists(target_id):
+            return "no_such_place"
+        if (
+            self.is_a(target_id, "thing")
+            and self.area(target_id) == self.area(mover_id)
+            and not self.is_enterable(target_id)
+        ):
+            return "cannot_hold_person"
+        return None
 
     def kind(self, entity_id):
         """Return an entity kind, or empty text for an unknown ID."""
