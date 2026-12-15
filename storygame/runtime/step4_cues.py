@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from storygame.runtime.draft_screenplay import screenplay_form
+from storygame.runtime.draft_screenplay import BRIEFING_LINES, screenplay_form
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.draft_types import DraftRequest
 from storygame.runtime.draft_wire import render_draft
@@ -253,7 +253,14 @@ def line_settings(group: dict[str, Any], sample: int) -> tuple[int, contextlib.A
         for item in omit:
             if item not in valid:
                 raise ValueError(f"unknown screenplay list: {item!r}")
-        form = screenplay_form(not_known_yet, omit=omit)
+        briefing_omit = group.get("briefing_omit", [])
+        if not isinstance(briefing_omit, list) or not all(isinstance(item, str) for item in briefing_omit):
+            raise ValueError("screenplay briefing_omit must be a list of strings")
+        valid_briefing_lines = {line for lines in BRIEFING_LINES.values() for line in lines}
+        for item in briefing_omit:
+            if item not in valid_briefing_lines:
+                raise ValueError(f"unknown briefing line: {item!r}")
+        form = screenplay_form(not_known_yet, omit=omit, briefing_omit=briefing_omit)
     else:
         raise ValueError(f"unknown request_form: {request_form!r}")
     return line_index, form

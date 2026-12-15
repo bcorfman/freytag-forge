@@ -633,6 +633,7 @@ def _build_draft_payload(
             )
             if values and key not in form.omit
             for line in BRIEFING_LINES[key]
+            if line not in form.briefing_omit
         ]
     return payload
 
