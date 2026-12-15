@@ -25,6 +25,16 @@ PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
 COMMAND = "Give the hooded woman my watch."
 
 
+def test_every_briefing_line_has_a_job():
+    assert all(
+        isinstance(line, str) and line and "\n" not in line for lines in BRIEFING_LINES.values() for line in lines
+    )
+    assert len(BRIEFING_LINES["not_known_yet_opportunity"]) == 1
+    assert "discovery field" in BRIEFING_LINES["not_known_yet_opportunity"][0]
+    assert len(BRIEFING_LINES["not_known_yet"]) == 2
+    assert all("discovery field" not in line for line in BRIEFING_LINES["not_known_yet"])
+
+
 def _request(turns: int, lines: list[str] | None = None, after_prepare=None):
     group = {
         "id": "t",

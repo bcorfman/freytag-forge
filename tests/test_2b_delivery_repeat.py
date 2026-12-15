@@ -137,7 +137,7 @@ def test_the_entries_still_guard_every_leak_term_they_guarded_before() -> None:
 def test_the_gating_of_the_two_entries_is_unchanged() -> None:
     live_entries = _entries(LIVE_PACKAGE)
     frozen_entries = _entries(FROZEN_PACKAGE)
-    excluded = {"delivery_text", "must_convey", "leak_terms"}
+    excluded = {"delivery_text", "must_convey", "leak_terms", "not_yet_known"}
 
     for entry_id in ENTRY_IDS:
         live = sw_frozen_data(live_entries[entry_id].model_dump(mode="json"))
