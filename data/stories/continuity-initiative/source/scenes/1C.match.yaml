@@ -79,6 +79,7 @@ claims:
     - numbers run in sequence
     - $number_carrier.many in sequence
     - consecutive numbers
+    not_yet_known: Whether the numbers on the blankets follow any order.
   k_sl_1c_d_r1:
     aliases:
     - follow $theorist through the service entrance
@@ -216,6 +217,7 @@ claims:
     - deeper access
     leak_terms:
     - deeper access
+    not_yet_known: Whether watching from here will be enough.
   k_scene_1c_entry:
     aliases:
     - facility
