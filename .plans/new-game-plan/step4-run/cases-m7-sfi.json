@@ -1,0 +1,228 @@
+{
+ "version": 1,
+ "proof": "m7-sfi",
+ "groups": [
+  {
+   "scene": "1A",
+   "story": "lighthouse-keeper-discovery",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [
+    "Go into the parlour.",
+    "Look around the parlour."
+   ],
+   "start_place": "parlour",
+   "active_event_ids": [
+    "SL-1A-A"
+   ],
+   "id": "M7-sfi-LH1A",
+   "cue": "nudge_follow",
+   "expect_lines": [],
+   "samples": 3,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfi-LH1A-command",
+     "text": "Unlatch the sea chest."
+    }
+   ]
+  },
+  {
+   "scene": "1A",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [
+    "Look at the wooden chair."
+   ],
+   "id": "M7-sfi-1A",
+   "cue": "nudge_follow",
+   "expect_lines": [],
+   "samples": 3,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfi-1A-command",
+     "text": "Push the back door closed."
+    }
+   ]
+  },
+  {
+   "scene": "1B",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [
+    "Look around the park."
+   ],
+   "id": "M7-sfi-1B",
+   "cue": "nudge_follow",
+   "expect_lines": [],
+   "samples": 3,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfi-1B-command",
+     "text": "Study the gate keypad."
+    }
+   ]
+  },
+  {
+   "scene": "1C",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [
+    "Look around the freight terminal."
+   ],
+   "id": "M7-sfi-1C",
+   "cue": "nudge_follow",
+   "expect_lines": [],
+   "samples": 3,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfi-1C-command",
+     "text": "Lift the lid of my laptop."
+    }
+   ]
+  },
+  {
+   "scene": "2A",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [
+    "Look around the facility perimeter."
+   ],
+   "id": "M7-sfi-2A",
+   "cue": "nudge_follow",
+   "expect_lines": [],
+   "samples": 3,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfi-2A-command",
+     "text": "Scan the alarm log."
+    }
+   ]
+  },
+  {
+   "scene": "2B",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [
+    "Look around the records archive."
+   ],
+   "id": "M7-sfi-2B",
+   "cue": "nudge_follow",
+   "expect_lines": [],
+   "samples": 3,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfi-2B-command",
+     "text": "Search the build record."
+    }
+   ]
+  },
+  {
+   "scene": "2C",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [
+    "Look around the command levels."
+   ],
+   "id": "M7-sfi-2C",
+   "cue": "nudge_follow",
+   "expect_lines": [],
+   "samples": 3,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfi-2C-command",
+     "text": "Study the broadcast uplink."
+    }
+   ]
+  },
+  {
+   "scene": "3A",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [
+    "Look around the detention level."
+   ],
+   "id": "M7-sfi-3A",
+   "cue": "nudge_follow",
+   "expect_lines": [],
+   "samples": 3,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfi-3A-command",
+     "text": "Tap the gate-status panel."
+    }
+   ]
+  },
+  {
+   "scene": "3B",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [
+    "Look around the security corridors."
+   ],
+   "id": "M7-sfi-3B",
+   "cue": "nudge_follow",
+   "expect_lines": [],
+   "samples": 3,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfi-3B-command",
+     "text": "Ask Michelle about the broadcast relay."
+    }
+   ]
+  },
+  {
+   "scene": "3C",
+   "story": "continuity-initiative",
+   "visit": "first",
+   "leave_to": null,
+   "prelude": [
+    "Look around the broadcast chamber."
+   ],
+   "id": "M7-sfi-3C",
+   "cue": "nudge_follow",
+   "expect_lines": [],
+   "samples": 3,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfi-3C-command",
+     "text": "Question Michelle about the override codes."
+    }
+   ]
+  },
+  {
+   "id": "M7-sfi-LH1B",
+   "story": "lighthouse-keeper-discovery",
+   "scene": "1B",
+   "visit": "first",
+   "cue": "nudge_follow",
+   "prelude": [],
+   "expect_lines": [],
+   "samples": 3,
+   "line_rule": "own_line",
+   "commands": [
+    {
+     "id": "M7-sfi-LH1B-command",
+     "text": "Look around the lamp room."
+    }
+   ]
+  }
+ ]
+}

@@ -657,15 +657,6 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             )
         return tuple(entries)
 
-    def placed_people(self, observer_id) -> tuple[tuple[str, str], ...]:
-        return tuple(
-            (entry.entity_id, text)
-            for entry in self.scene_view(observer_id)
-            if (self.is_a(entry.entity_id, "character") or self.is_a(entry.entity_id, "group"))
-            and isinstance(text := self.place_text(entry.entity_id), str)
-            and text
-        )
-
     def has_free_place(self, entity_id) -> bool:
         """Return whether an entity offers an unoccupied place to sit or enter."""
         if not self.exists(entity_id) or self.is_hidden(entity_id):

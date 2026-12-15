@@ -11,14 +11,6 @@ from storygame.runtime.draft_names import known_ids
 from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_remembered import remembered_detail
 from storygame.runtime.draft_route import is_off_route
-from storygame.runtime.draft_screenplay import (
-    BRIEFING_LINES,
-    SCREENPLAY_FORM,
-    ShownCandidate,
-    blocked_terms_for_scene,
-    contains_blocked,
-    shown_beat_texts,
-)
 from storygame.runtime.draft_threads import open_thread_rows
 from storygame.runtime.draft_travel import reachable_listing, reachable_places
 from storygame.runtime.draft_types import DraftRequestTooLarge
@@ -554,12 +546,11 @@ def _build_draft_payload(
     if remembered is not None:
         payload["remembered"] = remembered
     claims_by_id = {claim.id: claim for claim in state.package.knowledge.knowledge}
-    listed_claim_ids = [
-        item.id
+    committed = [
+        item.statement
         for item in projection.committed_knowledge
         if item.id not in projection.rested_ids or KnowledgeProjector.recalls(claims_by_id[item.id], named)
     ]
-    committed = [claims_by_id[item_id].statement for item_id in listed_claim_ids]
     if committed:
         payload["known"] = committed
     earlier_values = _earlier(state, world, earlier, line_index)
@@ -567,55 +558,6 @@ def _build_draft_payload(
         payload["earlier_in_line"] = earlier_values
     if shown := _just_shown(state, world, earlier, line_index):
         payload["just_shown"] = shown
-    form = SCREENPLAY_FORM.get()
-    if form is not None:
-        blocked = blocked_terms_for_scene(state.package, state.current_scene_id)
-        frame = next(item for item in state.package.knowledge.scene_frames if item.scene_id == state.current_scene_id)
-        standing_facts = [frame.situation] if frame.situation else []
-        standing_facts.extend(
-            f"{_name(state, world, entity_id)}: {text}." for entity_id, text in world.placed_people(protagonist_id)
-        )
-        for text in (*standing_facts, *form.not_known_yet):
-            if (term := contains_blocked(text, blocked)) is not None:
-                label = "not known yet line" if text in form.not_known_yet else "standing fact"
-                raise ValueError(f"{label} contains a blocked term: '{term}'")
-        candidates = [
-            ShownCandidate(realization.text, None)
-            for event in state.package.pacing.events
-            if event.scene_id == state.current_scene_id and event.id in state.fired_event_ids
-            for realization in event.realizations
-        ]
-        candidates.extend(
-            ShownCandidate(text, item_id)
-            for item_id in listed_claim_ids
-            for item in [claims_by_id[item_id]]
-            for text in (item.delivery_text, *(variant.text for variant in item.delivery_variants))
-            if text is not None
-        )
-        record_texts = [
-            record.text
-            for record in earlier
-            if record.scene == state.current_scene_id and record.outcome == "committed"
-        ]
-        already_shown = shown_beat_texts(candidates, record_texts, blocked=blocked, listed_claim_ids=listed_claim_ids)
-        for key, values in (
-            ("standing_facts", standing_facts),
-            ("already_shown", already_shown),
-            ("not_known_yet", list(form.not_known_yet)),
-        ):
-            if values and key not in form.omit:
-                payload[key] = values
-        insert_at = payload["instructions"].index("Return only a JSON object that follows the reply format.")
-        payload["instructions"][insert_at:insert_at] = [
-            line
-            for key, values in (
-                ("standing_facts", standing_facts),
-                ("already_shown", already_shown),
-                ("not_known_yet", list(form.not_known_yet)),
-            )
-            if values and key not in form.omit
-            for line in BRIEFING_LINES[key]
-        ]
     return payload
 
 
