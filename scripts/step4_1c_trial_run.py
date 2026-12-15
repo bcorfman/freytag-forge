@@ -5,11 +5,14 @@ Owner commands, in order: ``--arm k --smoke``, ``--arm l --smoke``,
 ``--arm k --resume``, ``--arm l --resume``, then ``--arm g --smoke``,
 ``--arm g --resume --groups C6``, ``--arm h --resume --groups C6``,
 ``--arm g --resume``, ``--arm h --resume``, then ``--arm i --smoke``,
-``--arm j --smoke``, ``--arm i --resume``, and ``--arm j --resume``. The
+``--arm j --smoke``, ``--arm i --resume``, and ``--arm j --resume``; then
+the B3 commands ``--arm m --smoke``, ``--arm m --resume --groups C6``, and ``--arm m --resume``. The
 approval file must contain this line (do not create it): "Owner approval for the 1C
 NOT KNOWN YET diagnostic (2026-12-15): proofs m7-sfk and m7-sfl (cases C5, C8, C1
 and C2, 6 samples each, 48 lines, cap 100 requests / $0.10), inside the shared
-ceiling of 813 requests / $0.96 across every m7-sf proof."
+ceiling of 813 requests / $0.96 across every m7-sf proof." For B3 it must also contain: "Owner approval for the 1C
+adjust round (2026-12-15): proof m7-sfm (arm B3 = B2 without the NOT KNOWN YET list, all nine 1C cases, 6 samples
+each, 54 lines, cap 130 requests / $0.13), inside the shared ceiling of 813 requests / $0.96 across every m7-sf proof."
 """
 
 from __future__ import annotations
@@ -34,6 +37,7 @@ CAP_GROUPS = {
     "j": ("m7-sfi", "m7-sfj"),
     "k": ("m7-sfk", "m7-sfl"),
     "l": ("m7-sfk", "m7-sfl"),
+    "m": ("m7-sfm",),
 }
 CAP_DEFAULTS = {
     "a": (330, 0.40),
@@ -46,6 +50,7 @@ CAP_DEFAULTS = {
     "j": (149, 0.15),
     "k": (100, 0.10),
     "l": (100, 0.10),
+    "m": (130, 0.13),
 }
 TRIAL_CEILING = (813, 0.96)
 TRIAL_PROOFS = (
@@ -59,6 +64,7 @@ TRIAL_PROOFS = (
     "m7-sfj",
     "m7-sfk",
     "m7-sfl",
+    "m7-sfm",
 )
 
 
