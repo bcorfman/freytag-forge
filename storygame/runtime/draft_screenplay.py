@@ -12,14 +12,20 @@ from storygame.story_package.loader import guarded_narration_terms
 @dataclass(frozen=True)
 class ScreenplayForm:
     not_known_yet: tuple[str, ...]
+    omit: frozenset[str] = frozenset()
 
 
 SCREENPLAY_FORM: ContextVar[ScreenplayForm | None] = ContextVar("SCREENPLAY_FORM", default=None)
 
 
 @contextmanager
-def screenplay_form(not_known_yet: Sequence[str]) -> Iterator[None]:
-    token = SCREENPLAY_FORM.set(ScreenplayForm(tuple(not_known_yet)))
+def screenplay_form(not_known_yet: Sequence[str], omit: Collection[str] = ()) -> Iterator[None]:
+    valid = {"standing_facts", "already_shown", "not_known_yet"}
+    omit_set = frozenset(omit)
+    for item in omit_set:
+        if item not in valid:
+            raise ValueError(f"unknown screenplay list: {item!r}")
+    token = SCREENPLAY_FORM.set(ScreenplayForm(tuple(not_known_yet), omit_set))
     try:
         yield
     finally:

@@ -246,7 +246,14 @@ def line_settings(group: dict[str, Any], sample: int) -> tuple[int, contextlib.A
         not_known_yet = group.get("not_known_yet")
         if not isinstance(not_known_yet, list) or not all(isinstance(item, str) for item in not_known_yet):
             raise ValueError("screenplay request_form requires not_known_yet to be a list of strings")
-        form = screenplay_form(not_known_yet)
+        omit = group.get("omit", [])
+        if not isinstance(omit, list) or not all(isinstance(item, str) for item in omit):
+            raise ValueError("screenplay omit must be a list of strings")
+        valid = {"standing_facts", "already_shown", "not_known_yet"}
+        for item in omit:
+            if item not in valid:
+                raise ValueError(f"unknown screenplay list: {item!r}")
+        form = screenplay_form(not_known_yet, omit=omit)
     else:
         raise ValueError(f"unknown request_form: {request_form!r}")
     return line_index, form
