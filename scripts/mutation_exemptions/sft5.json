@@ -1,0 +1,7 @@
+[
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "reason is not None",
+    "reason": "For an unavailable destination, this branch has already established that the mover is a character or group and the World method necessarily returns no_such_place for target None; the condition-true mutant is behaviorally equivalent."
+  }
+]

@@ -40,14 +40,15 @@ def test_the_floor_with_an_article_commits_the_same_way():
     assert world_for(state.package, state.facts).parent("manuscript_pages") == "kitchen"
 
 
-def test_a_bare_floor_with_no_area_keeps_the_refusal():
+def test_a_bare_floor_with_no_area_drops_the_person_move():
     state = _state()
     world = world_for(state.package, state.facts)
     assert world.set_unplaced("player", "somewhere").ok
 
     applied = _apply(state, "floor", thing="Kristin")
 
-    assert applied.refusals == ({"step": 7, "code": "name_not_available", "fields": ["changes.0.to"]},)
+    assert applied.refusals == ()
+    assert applied.dropped_moves == ({"person": "Kristin", "target": "floor", "reason": "no_such_place"},)
 
 
 def test_other_unbound_destinations_keep_the_refusal():

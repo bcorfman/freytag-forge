@@ -91,10 +91,15 @@ def test_still_refuses_move_character_to_a_thing_in_another_place():
     assert world.parent("friend_photograph") == "player"
 
 
-def test_still_refuses_move_character_onto_a_plain_thing():
-    """Pins refusal of moving a character onto a reachable plain thing."""
+def test_drops_move_character_onto_a_plain_thing():
+    """Pins the recorded drop of moving a character onto a reachable plain thing."""
     state = _state()
-    _refusal(state, {"changes": [_place(PLAYER, sw("$author_record.noun"))]}, "move_refused")
+    result = _run(state, {"changes": [_place(PLAYER, sw("$author_record.noun"))]})
+    assert result.records[0].outcome == "committed"
+    assert result.records[0].refusals == []
+    assert [item.model_dump() for item in result.records[0].dropped_moves] == [
+        {"person": "Kristin", "target": "build record", "reason": "cannot_hold_person"}
+    ]
     assert world_for(state.package, state.facts).parent("player") == "secret_system_archive"
 
 

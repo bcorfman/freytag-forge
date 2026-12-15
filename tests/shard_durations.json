@@ -94,6 +94,7 @@
     "tests/test_1c_offers.py": 0.28,
     "tests/test_1c_reading_pointer.py": 0.07,
     "tests/test_1c_stall_exit.py": 2.92,
+    "tests/test_unplaceable_moves.py": 12.52,
     "tests/test_2a_spine_prompts.py": 0.01,
     "tests/test_2a_supervisor_impatience.py": 1.05,
     "tests/test_2b_delivery_repeat.py": 0.68,

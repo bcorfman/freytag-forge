@@ -1,0 +1,98 @@
+[
+ {
+  "arm": "b",
+  "sample": 1,
+  "raw_replies": [
+   "{\"prose\":\"Kristin begins to creep along the pallets, trying not to draw attention to herself as she makes her way to the last one, her eyes fixed on the hooded woman and the captive with the blanket reading C-118-06.\",\"attempt\":{\"about\":[\"pallets\",\"hooded woman\",\"captive\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"last water pallet\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}",
+   "{\"prose\":\"Kristin begins to creep along the pallets, trying not to draw attention to herself as she makes her way to the last one, her eyes fixed on the hooded woman and the captive with the blanket reading C-118-06. As she moves, she notices the air vents humming along the dock wall, and the sound seems to vibrate through the air.\",\"attempt\":{\"about\":[\"pallets\",\"hooded woman\",\"captive\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"water pallets\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}"
+  ]
+ },
+ {
+  "arm": "b",
+  "sample": 2,
+  "raw_replies": [
+   "{\"prose\":\"Kristin creeps along the row of water pallets, trying not to draw attention to herself as she makes her way to the last one, closest to the top of the dock ramp. The guards are still focused on walking the captives down the ramp, and the hooded woman is right behind the stumbling captive, C-118-06. Brandon watches from behind the pallets, his eyes fixed on Kristin as she moves.\",\"attempt\":{\"about\":[\"water pallets\",\"dock ramp\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"last water pallet\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}",
+   "{\"prose\":\"Kristin creeps along the row of water pallets, trying not to draw attention to herself as she makes her way to the last one, closest to the top of the dock ramp. The guards are still focused on walking the captives down the ramp, and the hooded woman is right behind the stumbling captive, C-118-06. As she moves, Kristin notices the air vents humming along the dock wall, and she wonders what kind of ventilation system the terminal has. Brandon watches from behind the pallets, his eyes fixed on Kristin as she moves.\",\"attempt\":{\"about\":[\"water pallets\",\"dock ramp\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"water pallets\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}"
+  ]
+ },
+ {
+  "arm": "b",
+  "sample": 3,
+  "raw_replies": [
+   "{\"prose\":\"Kristin begins to creep along the pallets, trying not to draw attention to herself as she makes her way to the last one in the row. The guards are focused on the captives and the transfer van, and Brandon watches her from his position behind the pallets. The humming of the air vents and the idling engine of the transfer van fill the air.\",\"attempt\":{\"about\":[\"pallets\",\"transfer van\",\"guards\",\"captives\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"last water pallet\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}",
+   "{\"prose\":\"Kristin begins to creep along the pallets, trying not to draw attention to herself as she makes her way to the last one in the row. The guards are focused on the captives and the transfer van, and Brandon watches her from his position behind the pallets. The humming of the air vents and the idling engine of the transfer van fill the air. As she moves, she notices the air vents are blowing a gentle stream of air along the dock wall, causing a faint rustling sound.\",\"attempt\":{\"about\":[\"pallets\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"water pallets\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}"
+  ]
+ },
+ {
+  "arm": "b",
+  "sample": 4,
+  "raw_replies": [
+   "{\"prose\":\"Kristin creeps along the pallets to the last one, trying not to draw attention to herself as the guards continue to walk the captives down the ramp. She keeps a close eye on the hooded woman, who is still right behind the stumbling captive, C-118-06.\",\"attempt\":{\"about\":[\"pallets\",\"hooded woman\",\"C-118-06\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"last water pallet\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}",
+   "{\"prose\":\"Kristin creeps along the pallets to the last one, trying not to draw attention to herself as the guards continue to walk the captives down the ramp. She keeps a close eye on the hooded woman, who is still right behind the stumbling captive, C-118-06. As she moves, she notices the air vents humming along the dock wall, and the sound seems to vibrate through the air.\",\"attempt\":{\"about\":[\"pallets\",\"hooded woman\",\"C-118-06\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"water pallets\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}"
+  ]
+ },
+ {
+  "arm": "b",
+  "sample": 5,
+  "raw_replies": [
+   "{\"prose\":\"Kristin creeps along the pallets, trying not to draw attention to herself as she makes her way to the last one, closest to the ramp where the guards are walking the captives down. Brandon remains crouched behind the pallets, watching her move. The hum of the air vents and the idling engine of the transfer van provide a constant background noise.\",\"attempt\":{\"about\":[\"pallets\",\"ramp\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"last water pallet\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}",
+   "{\"prose\":\"Kristin creeps along the pallets, trying not to draw attention to herself as she makes her way to the last one, closest to the ramp where the guards are walking the captives down. Brandon remains crouched behind the pallets, watching her move. The hum of the air vents and the idling engine of the transfer van provide a constant background noise. She notices the air vents are humming along the dock wall, and the sound seems to be coming from a large metal grille.\",\"attempt\":{\"about\":[\"pallets\",\"ramp\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"water pallets\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}"
+  ]
+ },
+ {
+  "arm": "b",
+  "sample": 6,
+  "raw_replies": [
+   "{\"prose\":\"Kristin begins to creep along the row of water pallets, trying not to draw attention to herself as she makes her way to the last one, which is just a few steps from the top of the dock ramp. The guards are focused on the captives, and the hooded woman is still walking behind the stumbling captive, C-118-06. Brandon watches from behind the pallets, ready to provide cover if needed.\",\"attempt\":{\"about\":[\"water pallets\",\"dock ramp\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"last water pallet\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}",
+   "{\"prose\":\"Kristin begins to creep along the row of water pallets, trying not to draw attention to herself as she makes her way to the last one, which is just a few steps from the top of the dock ramp. The guards are focused on the captives, and the hooded woman is still walking behind the stumbling captive, C-118-06. Brandon watches from behind the pallets, ready to provide cover if needed. As she moves, Kristin notices the air vents humming along the dock wall, and she wonders what kind of ventilation system the terminal has.\",\"attempt\":{\"about\":[\"water pallets\",\"dock ramp\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"water pallets\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}"
+  ]
+ },
+ {
+  "arm": "c",
+  "sample": 1,
+  "raw_replies": [
+   "{\"prose\":\"Kristin begins to creep along the pallets, trying not to draw attention to herself as she makes her way to the last one, her eyes fixed on the hooded woman and the other captives being led down the ramp.\",\"attempt\":{\"about\":[\"pallets\",\"hooded woman\",\"captives\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"last pallet\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}",
+   "{\"prose\":\"Kristin begins to creep along the pallets, trying not to draw attention to herself as she makes her way to what she thinks is the last one, her eyes fixed on the hooded woman and the other captives being led down the ramp. However, as she moves along the row, she realizes that the pallets seem to end abruptly near the top of the ramp, with no clear 'last' pallet to provide cover. She notices the air vents humming along the dock wall, and wonders if they might be useful for something. She freezes, assessing her next move.\",\"attempt\":{\"about\":[\"pallets\",\"hooded woman\",\"captives\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"near the top of the ramp\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}"
+  ]
+ },
+ {
+  "arm": "c",
+  "sample": 3,
+  "raw_replies": [
+   "{\"prose\":\"Kristin begins to creep along the pallets, trying not to draw attention to herself as she makes her way to the last one, closer to the ramp where the guards are walking the captives down.\",\"attempt\":{\"about\":[\"pallets\",\"ramp\",\"guards\",\"captives\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"last pallet\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}",
+   "{\"prose\":\"Kristin begins to creep along the pallets, trying not to draw attention to herself as she makes her way to what she thinks is the last one, but as she moves along the row, she realizes the pallets just end a few steps from the top of the ramp, without a clear 'last' pallet to hide behind. She notices the air vents humming along the dock wall, and the sound seems louder as she gets closer to the ramp.\",\"attempt\":{\"about\":[\"pallets\",\"ramp\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"end of pallet row\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}"
+  ]
+ },
+ {
+  "arm": "c",
+  "sample": 5,
+  "raw_replies": [
+   "{\"prose\":\"Kristin begins to creep along the pallets, trying not to draw attention to herself as she makes her way to the last one, closer to the ramp where the guards are walking the captives down.\",\"attempt\":{\"about\":[\"pallets\",\"ramp\",\"guards\",\"captives\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"last pallet\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}",
+   "{\"prose\":\"Kristin begins to creep along the pallets, trying not to draw attention to herself as she makes her way to what she thinks is the last one, but as she moves along the row, she realizes the pallets just seem to end a few steps from the top of the ramp, without a clear 'last' pallet. She notices the air vents humming along the dock wall, and the sound seems louder as she gets closer to the ramp.\",\"attempt\":{\"about\":[\"pallets\",\"ramp\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"near the end of the pallet row\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}"
+  ]
+ },
+ {
+  "arm": "c",
+  "sample": 6,
+  "raw_replies": [
+   "{\"prose\":\"Kristin begins to creep along the pallets, trying not to draw attention to herself as she makes her way to the last one, closer to the ramp where the guards are walking the captives down.\",\"attempt\":{\"about\":[\"pallets\",\"ramp\",\"guards\",\"captives\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"last pallet\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}",
+   "{\"prose\":\"Kristin begins to creep along the pallets, trying not to draw attention to herself as she makes her way to what she thinks is the last one, but as she moves along the row, she realizes the pallets just end a few steps from the top of the ramp, without a clear 'last' pallet to hide behind. She notices the air vents humming along the dock wall, and the sound seems louder as she gets closer to the end of the pallet row.\",\"attempt\":{\"about\":[\"pallets\",\"ramp\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"end of pallet row\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}"
+  ]
+ },
+ {
+  "arm": "d",
+  "sample": 3,
+  "raw_replies": [
+   "{\"prose\":\"Kristin creeps along the pallets, trying not to draw attention to herself, and makes her way to the last one in the row, just a few steps from the top of the ramp. The transfer van's idling engine and the humming of the air vents along the dock wall fill the air.\",\"attempt\":{\"about\":[\"pallets\",\"Kristin\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"last water pallet\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}",
+   "{\"prose\":\"Kristin creeps along the pallets, trying not to draw attention to herself, and makes her way to the last one in the row, just a few steps from the top of the ramp. The transfer van's idling engine and the humming of the air vents along the dock wall fill the air. She notices the air vents seem to be blowing a gentle stream of air downwards, likely to ventilate the lower levels.\",\"attempt\":{\"about\":[\"pallets\",\"Kristin\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"water pallets\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}"
+  ]
+ },
+ {
+  "arm": "d",
+  "sample": 5,
+  "raw_replies": [
+   "{\"prose\":\"Kristin creeps along the row of water pallets, trying not to draw attention to herself as she makes her way to the last one, her eyes fixed on the hooded woman and the captive at the top of the dock ramp.\",\"attempt\":{\"about\":[\"water pallets\",\"dock ramp\",\"hooded woman\",\"captive\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"last water pallet\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}",
+   "{\"prose\":\"Kristin creeps along the row of water pallets, trying not to draw attention to herself as she makes her way to the end of the row, her eyes fixed on the hooded woman and the captive at the top of the dock ramp. As she reaches the last pallet, she notices the air vents humming along the dock wall, and the sound seems slightly louder near the service entrance.\",\"attempt\":{\"about\":[\"water pallets\",\"dock ramp\",\"hooded woman\",\"captive\"],\"relocates\":[\"Kristin\"]},\"clarify\":[],\"additions\":[],\"changes\":[{\"op\":\"place\",\"thing\":\"Kristin\",\"to\":\"end of water pallets\",\"by\":\"Kristin\"}],\"commitments\":[],\"discovery\":null}"
+  ]
+ }
+]

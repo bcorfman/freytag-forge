@@ -97,18 +97,28 @@ def test_shut_way_line():
     assert payload["instructions"][-1].startswith("Show one thing the player notices about ")
 
 
-def test_unknown_destination_gets_only_a_lead():
+def test_unknown_destination_for_person_is_dropped_without_repair():
     state = state_for()
 
-    payload = repair_request(
-        state,
-        {"op": "place", "thing": sw("$player.first"), "to": "the hidden cove", "by": sw("$player.first")},
+    fake = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": travel_reply(
+                    {"op": "place", "thing": sw("$player.first"), "to": "the hidden cove", "by": sw("$player.first")}
+                ),
+            }
+        ]
     )
+    record = run_draft_line(state, "Walk there.", fake).records[0]
 
-    added = payload["instructions"][len(payload["instructions"]) - 1 :]
-    assert len(added) == 1
-    assert added[0].startswith("Show one thing the player notices about ")
-    assert "hidden cove" not in " ".join(added)
+    assert record.outcome == "committed"
+    assert record.refusals == []
+    assert [move.model_dump() for move in record.dropped_moves] == [
+        {"person": sw("$player.first"), "target": "the hidden cove", "reason": "no_such_place"}
+    ]
+    assert len(fake.log) == 1
 
 
 def test_repair_payload_ignores_non_list_travel_changes():
