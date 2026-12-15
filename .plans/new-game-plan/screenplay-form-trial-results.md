@@ -28,3 +28,18 @@ Design: [screenplay-form-trial-design.md](screenplay-form-trial-design.md). A is
 **Optional adjust round (needs a fresh owner word):** the C6 failure points to one list, STANDING FACTS ("Kristin: crouched behind the water pallets" and the place line), so one round of B without that list on C4, C5, C6 and C8 would show which list causes which fault. Up to 120 requests, $0.14.
 
 Files: `step4-run/screenplay-trial/` (scores, comparison, every reply word for word in `replies-a.md` and `replies-b.md`), `step4-run/live/lines-m7-sfa.jsonl` and `lines-m7-sfb.jsonl`.
+
+## Diagnostic: which list causes the pallet failure (2026-12-15, owner said "Yes, build and run the check")
+
+Case C6 only ("Creep along the pallets to the last one."), 6 samples per arm, same conditions. Cost: 21 requests, $0.025 (cap 40 requests, $0.05).
+
+| Arm | Turns that went through | Model proposed a move for Kristin |
+|---|---|---|
+| A, today's request | 6 of 6 | 1 of 6 |
+| B, all three lists | 0 of 6 | 6 of 6 |
+| B without STANDING FACTS (m7-sfc) | 2 of 6 | 6 of 6 |
+| B without ALREADY SHOWN (m7-sfd) | 4 of 6 | 3 of 6 |
+
+- Neither list alone explains it. ALREADY SHOWN is the larger cause: it carries Brandon's own line "crawl along the pallets to the last one", which the player's command repeats, so the model treats the command as a move to a destination called "last pallet" and invents that name. STANDING FACTS adds to it.
+- The turn fails because the game refuses the invented name and the repair repeats it. A's one such case also hit the refusal, and was kept only because the repair dropped the move.
+- Reading: adding earlier text and standing facts to the request pushes this model toward proposing moves. That is a content effect, not a data-layout effect. The consolidation work does not depend on it.
