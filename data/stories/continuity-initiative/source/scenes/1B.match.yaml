@@ -23,6 +23,7 @@ claims:
     - $friend's photograph
     - $friend's photo
     - bench clues recovered
+    not_yet_known: What $friend left for $player at the park.
   k_sl_1b_e_r1:
     aliases:
     - bench underside pointed out

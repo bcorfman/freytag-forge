@@ -601,6 +601,7 @@ claims:
     - remaining detention sites
     leak_terms:
     - remaining detention sites
+    not_yet_known: Whether other captives are still held.
   k_scene_3c_entry:
     aliases:
     - escape route
