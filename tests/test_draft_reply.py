@@ -900,6 +900,8 @@ def test_a_bullet_list_review_with_no_conflicts_is_read(raw, expected):
 @pytest.mark.parametrize(
     "raw",
     [
+        "* note: see below:\n* answers_command: yes\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
+        '* answers_command: "yesx\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []',
         "* answers_command: yes\n* changes_match: yes\n* conflicts: []",
         "* answers_command: yes\n* answers_command: no\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
         "* answers_command: maybe\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
