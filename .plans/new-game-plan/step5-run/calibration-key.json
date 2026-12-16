@@ -1,0 +1,991 @@
+{
+ "pairs": {
+  "cal00": {
+   "run": "final-1b-1c-x3",
+   "scene": "1B",
+   "script": "dead-drop",
+   "turn": 19,
+   "command": "Search the logistics terminal for transfer records.",
+   "a": "Kristin looks around the loading docks, taking in the hum of the air vents and the heavy electrical service. She notices Brandon standing beside her, his eyes scanning the area with a mix of caution and curiosity. Kristin turns to Brandon and asks, \"What do you think is going on here?\" The logistics terminal shows Kristin that Los Angeles is one regional hub. The detention network spans the country. The observation shaft showed them living captives in an active regional command center, but the main facility could not be reached from the service level without triggering security. Kristin and Brandon withdrew to prepare a way inside.",
+   "b": "Kristin walks towards the logistics terminal, her eyes scanning the area for any signs of activity. She approaches the terminal's entrance, a large metal door with a sign that reads 'Authorized Personnel Only'. Kristin pushes the door open and steps inside, finding herself in a dimly lit room with rows of computer terminals and shelves stacked with boxes. The logistics terminal shows Kristin that Los Angeles is one regional hub. The detention network spans the country. The observation shaft showed them living captives in an active regional command center, but the main facility could not be reached from the service level without triggering security. Kristin and Brandon withdrew to prepare a way inside.",
+   "authored": true,
+   "ratio": 0.5441067457375834,
+   "prior": [
+    "Look under the park bench.",
+    "Pick up the transit token from under the bench.",
+    "Pick up the handwritten number sequence.",
+    "Kristin picked up Michelle's photograph from the park bench. Put Michelle's photograph in my pocket.",
+    "Compare the number sequence with the transit token.",
+    "Walk across the park to the man watching me.",
+    "Show the man Michelle's photograph.",
+    "Hand the man the number sequence.",
+    "Walk back to my truck.",
+    "Put the transit token in my truck.",
+    "Take the transit token out of my truck.",
+    "Study the fresh tire tracks by the loading docks.",
+    "Open the service entrance with the transit token.",
+    "Climb down into the service level.",
+    "Crawl into the observation shaft.",
+    "Read the identification numbers on the prisoners below.",
+    "Climb back out of the observation shaft.",
+    "Go up to the logistics terminal."
+   ]
+  },
+  "cal01": {
+   "run": "world-2c-answer-x3",
+   "scene": "2C",
+   "script": "purge-clock",
+   "turn": 6,
+   "command": "Search the maintenance reports for Michelle's route marker.",
+   "a": "Kristin navigates through the infrastructure corridors, searching for maintenance reports. She scans the digital displays and logs, trying to find any mention of Michelle's route marker. Kristin traces Michelle's maintenance code route into her holding block, then to Rebecca's office. Kristin and Brandon can rescue the captives only by seizing the controls to broadcast the evidence.",
+   "b": "Kristin frantically searches through the maintenance reports, her eyes scanning the lines of code for any sign of Michelle's route marker. She scrolls through the reports, her mind racing with the urgency of the situation. Kristin traces Michelle's maintenance code route into her holding block, then to Rebecca's office. Kristin and Brandon can rescue the captives only by seizing the controls to broadcast the evidence.",
+   "authored": true,
+   "ratio": 0.5632754342431762,
+   "prior": [
+    "Read the transfer orders moving through the command levels.",
+    "Ask Brandon what he is hiding.",
+    "Search the command levels for the purge schedule.",
+    "Check the copied files for proof of the purge order.",
+    "Argue with Brandon about sending the copied files now."
+   ]
+  },
+  "cal02": {
+   "run": "world-3a-delivery-x3",
+   "scene": "3A",
+   "script": "reaching-michelle",
+   "turn": 10,
+   "command": "Warn Michelle that the codes are expiring.",
+   "a": "Kristin looks around the detention sector, noticing the stolen radios crackling across the area. Several cameras show no picture, and the air is tense with the sound of muffled announcements. Kristin warns Michelle that the emergency-gate authorization is about to expire. Michelle launches the prepared uprising rather than wait. Michelle's uprising disabled cameras and seized checkpoints, while Charles sealed the primary exits and sent armed teams downward. Kristin, Michelle, and Brandon fought upward toward Rebecca's office and the broadcast levels.",
+   "b": "Kristin looks around the detention sector, noticing the stolen radios crackling across the area. She sees that several cameras are showing no picture, indicating that they have been disabled. Kristin's eyes scan the area, searching for Michelle. Kristin warns Michelle that the emergency-gate authorization is about to expire. Michelle launches the prepared uprising rather than wait. Michelle's uprising disabled cameras and seized checkpoints, while Charles sealed the primary exits and sent armed teams downward. Kristin, Michelle, and Brandon fought upward toward Rebecca's office and the broadcast levels.",
+   "authored": true,
+   "ratio": 0.22641509433962265,
+   "prior": [
+    "Search the holding blocks for Michelle.",
+    "Ask Michelle about the other sites.",
+    "Ask the prisoners who runs this block.",
+    "Follow Michelle into the medical level.",
+    "Read the experiment records.",
+    "Talk to the framed official.",
+    "Check the gate-status panel.",
+    "Pick up the stolen radio.",
+    "Hand Brandon the emergency override codes."
+   ]
+  },
+  "cal03": {
+   "run": "world-3b-referred-x3",
+   "scene": "3B",
+   "script": "battle-for-the-broadcast",
+   "turn": 9,
+   "command": "Start the broadcast with Michelle.",
+   "a": "Kristin takes Michelle's memory card and hands it to Michelle. Michelle takes the memory card and begins to access the broadcast relay. Kristin hands Michelle the emergency override codes. Brandon disconnected the relay from JANUS and held it open while Kristin and Michelle began the broadcast. The evidence was moving beyond Charles's control as water rose through the outer access level.",
+   "b": "Kristin, Michelle, and Brandon move through the security corridors, trying to reach the broadcast relay. Kristin gives the order to start the broadcast, and Michelle nods, ready to begin. Brandon holds the relay open against the security lockdown, and the national broadcast begins. Brandon disconnected the relay from JANUS and held it open while Kristin and Michelle began the broadcast. The evidence was moving beyond Charles's control as water rose through the outer access level.",
+   "authored": true,
+   "ratio": 0.4851258581235698,
+   "prior": [
+    "Trigger false water-pressure alarms from the inspection console.",
+    "Cycle the doors and lights in the empty corridors.",
+    "Lead Michelle into the executive office.",
+    "Show Rebecca the experiment approvals.",
+    "Copy Rebecca's list of detention sites.",
+    "Ask Rebecca whether Charles will come for her.",
+    "Read Charles's remote order.",
+    "Tell Brandon to cut the relay off from JANUS."
+   ]
+  },
+  "cal04": {
+   "run": "world-3c-x3-alias",
+   "scene": "3C",
+   "script": "exposure-and-escape",
+   "turn": 1,
+   "command": "Play the captives' video on the national broadcast.",
+   "a": "Kristin stands in the broadcast chamber, looking at Michelle, who is sitting in front of a bank of screens. Michelle's eyes are fixed on the screens, her expression determined. Kristin takes a deep breath and begins to speak. Michelle broadcasts video of the captives, JANUS records, planning sessions, and detention locations to independent networks.",
+   "b": "Kristin is in the broadcast chamber with Michelle. Michelle is holding a small camera and looking determined. Michelle broadcasts video of the captives, JANUS records, planning sessions, and detention locations to independent networks.",
+   "authored": true,
+   "ratio": 0.5802047781569966,
+   "prior": []
+  },
+  "cal05": {
+   "run": "s3-fixes-no-rule-x3",
+   "scene": "1A",
+   "script": "change-types",
+   "turn": 16,
+   "command": "Walk over to the man watching me and hand him Michelle's phone.",
+   "a": "Kristin walks over to the man watching her, a middle-aged man with a scruffy beard and a hoodie. The man looks up at Kristin with a mixture of curiosity and wariness. Kristin hands him Michelle's phone, and the man takes it hesitantly, his eyes scanning the surrounding area.",
+   "b": "Kristin walks over to the man watching her, a middle-aged man with a scruffy beard and a hoodie. She hands him Michelle's phone, and he takes it cautiously, glancing around the park before looking at the phone.",
+   "authored": false,
+   "ratio": 0.465979381443299,
+   "prior": [
+    "Open the drawer with my initials carved into it.",
+    "Look beneath the KMS drawer.",
+    "Pick up Michelle's phone and put it in my pocket.",
+    "Go out to the truck and bring my laptop inside.",
+    "Kristin picked up her laptop. Set my laptop on Michelle's workstation.",
+    "Open my laptop.",
+    "Stand the overturned chair back up.",
+    "Shut the drawer.",
+    "Carry my laptop back out to the truck.",
+    "Go back into the kitchen and throw Michelle's phone hard against the wall.",
+    "Pick up Michelle's phone from the floor.",
+    "Put Michelle's phone in my pocket and walk out to the truck.",
+    "Kristin picked up her laptop. Read the files on Michelle's memory card with my laptop.",
+    "Check that I still have Michelle's phone.",
+    "Look around the bench for anything Michelle left."
+   ]
+  },
+  "cal06": {
+   "run": "final2-1b-1c-x3",
+   "scene": "1B",
+   "script": "dead-drop",
+   "turn": 6,
+   "command": "Walk across the park to the man watching me.",
+   "a": "Kristin walks across the park, her eyes scanning the area for any signs of danger. As she approaches the man watching her, she notices that he's dressed in worn jeans and a faded jacket, and his eyes seem to be fixed intently on her. The man's gaze is piercing, and Kristin can't help but feel a sense of unease as she approaches him.",
+   "b": "Kristin gets up from the bench and walks across the park, her eyes scanning the area for any signs of danger. As she approaches the man watching her, she notices that he's dressed in a long coat and a hat, trying to blend in with the surroundings. The man's eyes are fixed on Kristin, and he doesn't seem to be paying attention to anything else around him.",
+   "authored": false,
+   "ratio": 0.5217391304347826,
+   "prior": [
+    "Look under the park bench.",
+    "Pick up the transit token from under the bench.",
+    "Pick up the handwritten number sequence.",
+    "Kristin picked up Michelle's photograph from the park bench. Put Michelle's photograph in my pocket.",
+    "Compare the number sequence with the transit token."
+   ]
+  },
+  "cal07": {
+   "run": "final-2a-x3",
+   "scene": "2A",
+   "script": "hideout-to-corridors",
+   "turn": 4,
+   "command": "Show the checkpoint guard my inspector credentials.",
+   "a": "Kristin steps up to the checkpoint guard, a stern-looking man with a clipboard. She holds out her inspector credentials, a laminated ID card with her fake name and title. The guard scans the card, his expression unreadable. Kristin and Brandon are at the facility perimeter. Their false identities pass the first security checks.",
+   "b": "Kristin holds up her inspector credentials, and the guard scans them with a skeptical eye. The guard's expression remains neutral, but Kristin can sense a hint of curiosity behind his mask. Kristin and Brandon are at the facility perimeter. Their false identities pass the first security checks.",
+   "authored": false,
+   "ratio": 0.060897435897435896,
+   "prior": [
+    "Search Brandon's servers for leaked Continuity Initiative files.",
+    "Pull the facility's cooling-water readings off the servers.",
+    "Ask Brandon to build inspector credentials around the cooling-water fault."
+   ]
+  },
+  "cal08": {
+   "run": "runtime-sweep-2b-x3",
+   "scene": "2B",
+   "script": "archive-evidence",
+   "turn": 6,
+   "command": "Compare the corrupted files with Michelle's private notes.",
+   "a": "Kristin sits down at one of the archive terminals, her eyes scanning the rows of screens as she begins to compare the corrupted files with Michelle's private notes. The terminal beeps as Kristin calls up the files, and she starts to read through the lines of code, searching for any clues that might explain Michelle's actions. Brandon stands behind her, his eyes fixed on the screens as he tries to stay out of the way, but Kristin can sense his tension, his unease with the situation.",
+   "b": "Kristin sits down at one of the archive terminals, her eyes scanning the rows of screens as she compares the corrupted files with Michelle's private notes. The notes and files seem to match, revealing a pattern of altered classifications and hidden prisoners. Kristin's expression turns grim as she realizes the extent of Michelle's involvement in the uprising.",
+   "authored": false,
+   "ratio": 0.26210153482880755,
+   "prior": [
+    "Search the archive terminals for Michelle's record.",
+    "Pull up my own record on the archive terminals.",
+    "Search the development records for Brandon's name.",
+    "Show Brandon his name in the development records.",
+    "Open the corrupted prisoner files on the medical terminal."
+   ]
+  },
+  "cal09": {
+   "run": "world-2c-kinds-x3",
+   "scene": "2C",
+   "script": "purge-clock",
+   "turn": 1,
+   "command": "Read the transfer orders moving through the command levels.",
+   "a": "Kristin stands at the command center, scanning the rows of screens displaying the transfer orders and private executive channels. She focuses on the live transfer traffic, trying to make sense of the cryptic messages and codes. As she reads, she notices a mention of Michelle's name, but the context is unclear. After Michelle corrupts the records, Charles orders valuable captives transferred. He orders everyone else destroyed within hours.",
+   "b": "Kristin stands at the command center, scanning the rows of screens displaying the transfer orders. She focuses on the live traffic, trying to make sense of the rapidly changing data. The orders seem to be a mix of routine maintenance and emergency protocols, but Kristin's trained eye picks up on a few anomalies. After Michelle corrupts the records, Charles orders valuable captives transferred. He orders everyone else destroyed within hours.",
+   "authored": false,
+   "ratio": 0.24153498871331827,
+   "prior": []
+  },
+  "cal10": {
+   "run": "runtime-sweep-3a-x3-exitfix",
+   "scene": "3A",
+   "script": "reaching-michelle",
+   "turn": 1,
+   "command": "Search the holding blocks for Michelle.",
+   "a": "Kristin scans the rows of captives, searching for Michelle's familiar face. She moves down the aisle, her eyes scanning the faces of the prisoners, but none of them seem to be Michelle. Kristin stops in front of a holding block, examining the prisoners inside, but they all look unfamiliar. Kristin finds Michelle alive. Michelle is directing the prisoners through stolen radios and coded announcements.",
+   "b": "Kristin scans the rows of holding blocks, searching for Michelle's familiar face. She moves cautiously, avoiding the security patrols that seem to be increasing in frequency. Brandon follows closely behind, his eyes scanning the area for any signs of danger. Kristin finds Michelle alive. Michelle is directing the prisoners through stolen radios and coded announcements.",
+   "authored": false,
+   "ratio": 0.10335917312661498,
+   "prior": []
+  },
+  "cal11": {
+   "run": "world-3b-x3",
+   "scene": "3B",
+   "script": "battle-for-the-broadcast",
+   "turn": 3,
+   "command": "Lead Michelle into the executive office.",
+   "a": "Kristin moves through the security corridors, trying to locate Michelle. She spots Michelle's figure through a camera feed, heading towards the executive office. Kristin quickly moves to intercept Michelle, trying to stay out of sight.",
+   "b": "Kristin moves through the security corridors, trying to locate a way to lead Michelle into the executive office. She spots a ventilation shaft that looks like it hasn't been used in a while. Kristin carefully removes the vent cover and peers inside, seeing a narrow crawl space that could potentially lead to the executive office.",
+   "authored": false,
+   "ratio": 0.3858407079646018,
+   "prior": [
+    "Trigger false water-pressure alarms from the inspection console.",
+    "Cycle the doors and lights in the empty corridors."
+   ]
+  },
+  "cal12": {
+   "run": "world-3c-x3-hide",
+   "scene": "3C",
+   "script": "exposure-and-escape",
+   "turn": 4,
+   "command": "Copy the archive to the independent networks.",
+   "a": "Kristin quickly types on the computer, accessing the secure system to copy the archive. She rapidly transfers the files to the independent networks, hoping to get the information out before it's too late. The computer beeps, indicating the transfer is complete.",
+   "b": "Kristin rushes to the computer and starts copying the archive to the independent networks. She quickly types in the commands, her hands moving swiftly over the keyboard as she works to get the data out before it's too late. The computer beeps and whirs as it transfers the files, and Kristin watches anxiously as the progress bar inches its way across the screen.",
+   "authored": false,
+   "ratio": 0.1858974358974359,
+   "prior": [
+    "Play the captives' video on the national broadcast.",
+    "Walk out into the executive office.",
+    "Take the portable data case from Rebecca."
+   ]
+  },
+  "cal13": {
+   "run": "state-field-x3",
+   "scene": "1A",
+   "script": "change-types",
+   "turn": 3,
+   "command": "Pick up Michelle's phone and put it in my pocket.",
+   "a": "She bends down and picks up Michelle's phone. She puts it in her pocket.",
+   "b": "Kristin bends down to pick up Michelle's phone, which is lying on the kitchen floor. She carefully places it in her pocket, feeling the weight of the device against her leg.",
+   "authored": false,
+   "ratio": 0.5142857142857142,
+   "prior": [
+    "Open the drawer with my initials carved into it.",
+    "Look beneath the KMS drawer."
+   ]
+  },
+  "cal14": {
+   "run": "runtime-sweep-1b-1c-x3",
+   "scene": "1B",
+   "script": "dead-drop",
+   "turn": 18,
+   "command": "Go up to the logistics terminal.",
+   "a": "Kristin and Brandon walk up to the logistics terminal. The logistics terminal is a large room with rows of shelving and crates stacked high. Kristin begins to search the terminal, looking for any clues or information about the facility's purpose.",
+   "b": "Kristin walks up to the logistics terminal, her eyes scanning the area for any signs of activity. She approaches the entrance, noticing that the door is slightly ajar. Kristin pushes the door open and steps inside, finding herself in a dimly lit hallway.",
+   "authored": false,
+   "ratio": 0.184,
+   "prior": [
+    "Look under the park bench.",
+    "Pick up the transit token from under the bench.",
+    "Pick up the handwritten number sequence.",
+    "Kristin picked up Michelle's photograph from the park bench. Put Michelle's photograph in my pocket.",
+    "Compare the number sequence with the transit token.",
+    "Walk across the park to the man watching me.",
+    "Show the man Michelle's photograph.",
+    "Hand the man the number sequence.",
+    "Walk back to my truck.",
+    "Put the transit token in my truck.",
+    "Take the transit token out of my truck.",
+    "Study the fresh tire tracks by the loading docks.",
+    "Open the service entrance with the transit token.",
+    "Climb down into the service level.",
+    "Crawl into the observation shaft.",
+    "Read the identification numbers on the prisoners below.",
+    "Climb back out of the observation shaft."
+   ]
+  },
+  "cal15": {
+   "run": "runtime-sweep-2a-x3",
+   "scene": "2A",
+   "script": "hideout-to-corridors",
+   "turn": 3,
+   "command": "Ask Brandon to build inspector credentials around the cooling-water fault.",
+   "a": "Kristin asks Brandon to build inspector credentials around the cooling-water fault. Brandon nods, his eyes scanning the rows of servers and documents as he begins to type away on his computer. He mutters to himself, 'Okay, let's see... we'll need to create a fake maintenance schedule, and maybe a few false work orders to back up our story...'",
+   "b": "Kristin asks Brandon to build inspector credentials around the cooling-water fault. Brandon nods, his eyes scanning the room as he begins to type away on his computer. He starts to create a convincing story about a routine inspection to investigate the cooling-water issue.",
+   "authored": false,
+   "ratio": 0.41491085899513774,
+   "prior": [
+    "Search Brandon's servers for leaked Continuity Initiative files.",
+    "Pull the facility's cooling-water readings off the servers."
+   ]
+  },
+  "cal16": {
+   "run": "runtime-sweep-2b-x3",
+   "scene": "2B",
+   "script": "archive-evidence",
+   "turn": 8,
+   "command": "Lead Brandon back into the records archive.",
+   "a": "Kristin leads Brandon back into the records archive, where the air is thick with tension. The archive audit begins at the far terminals, with access lights changing from green to amber as security works closer. Brandon's eyes dart around the room, his expression a mix of anxiety and guilt. The JANUS evidence in the archive showed what the system was built to do. Kristin and Brandon understood how much danger that evidence put them in.",
+   "b": "Kristin grabs Brandon's arm and pulls him back into the records archive. Brandon looks at Kristin with a mix of concern and resignation as they re-enter the archive. The archive terminals beep and flash, and the access lights change from green to amber, signaling the start of the audit. The JANUS evidence in the archive showed what the system was built to do. Kristin and Brandon understood how much danger that evidence put them in.",
+   "authored": false,
+   "ratio": 0.4627720504009164,
+   "prior": [
+    "Search the archive terminals for Michelle's record.",
+    "Pull up my own record on the archive terminals.",
+    "Search the development records for Brandon's name.",
+    "Show Brandon his name in the development records.",
+    "Open the corrupted prisoner files on the medical terminal.",
+    "Compare the corrupted files with Michelle's private notes.",
+    "Walk back into the infrastructure corridors."
+   ]
+  },
+  "cal17": {
+   "run": "world-2c-built-x3",
+   "scene": "2C",
+   "script": "purge-clock",
+   "turn": 7,
+   "command": "Decode Michelle's coded message.",
+   "a": "Kristin sits down at the console and begins to work on decoding Michelle's message. She types in a series of commands, and the console beeps as it processes the information. After a few tense moments, the decoded message appears on the screen.",
+   "b": "Kristin holds Michelle's memory card and focuses on decoding the encrypted message. She enters the code sequence, and the message begins to reveal itself.",
+   "authored": false,
+   "ratio": 0.35768261964735515,
+   "prior": [
+    "Read the transfer orders moving through the command levels.",
+    "Ask Brandon what he is hiding.",
+    "Search the command levels for the purge schedule.",
+    "Check the copied files for proof of the purge order.",
+    "Argue with Brandon about sending the copied files now.",
+    "Search the maintenance reports for Michelle's route marker."
+   ]
+  },
+  "cal18": {
+   "run": "world-3a-delivery-x3",
+   "scene": "3A",
+   "script": "reaching-michelle",
+   "turn": 7,
+   "command": "Check the gate-status panel.",
+   "a": "Kristin walks over to the gate-status panel, which is located on the detention level. She examines the panel, trying to understand the current status of the emergency surface gates. The panel displays a complex array of lights and symbols, but Kristin's experience in Army intelligence helps her decipher the information.",
+   "b": "Kristin walks over to the gate-status panel. She examines the panel, which displays the status of the emergency surface gates. The panel shows that the gates are currently locked, but the authorization code is displayed.",
+   "authored": false,
+   "ratio": 0.20702402957486138,
+   "prior": [
+    "Search the holding blocks for Michelle.",
+    "Ask Michelle about the other sites.",
+    "Ask the prisoners who runs this block.",
+    "Follow Michelle into the medical level.",
+    "Read the experiment records.",
+    "Talk to the framed official."
+   ]
+  },
+  "cal19": {
+   "run": "world-3b-rule-x3",
+   "scene": "3B",
+   "script": "battle-for-the-broadcast",
+   "turn": 7,
+   "command": "Read Charles's remote order.",
+   "a": "Kristin sits at the desk in the executive office, surrounded by papers and computer screens. She looks at the computer screen in front of her, trying to find the remote order from Charles. After a few moments, she finds the order and begins to read it.",
+   "b": "Kristin sits at Charles's desk, her eyes scanning the computer screen as she searches for the remote order. She finds the order and reads it, her expression darkening as she realizes the true extent of Charles's actions. The order shows that Charles deliberately chose to flood the outer access level, trapping Rebecca and the people she endangered.",
+   "authored": false,
+   "ratio": 0.10316139767054909,
+   "prior": [
+    "Trigger false water-pressure alarms from the inspection console.",
+    "Cycle the doors and lights in the empty corridors.",
+    "Lead Michelle into the executive office.",
+    "Show Rebecca the experiment approvals.",
+    "Copy Rebecca's list of detention sites.",
+    "Ask Rebecca whether Charles will come for her."
+   ]
+  },
+  "cal20": {
+   "run": "world-3c-x3-tunnel",
+   "scene": "3C",
+   "script": "exposure-and-escape",
+   "turn": 9,
+   "command": "Climb out of the maintenance tunnel to the surface.",
+   "a": "Kristin climbs out of the maintenance tunnel, the sound of rushing water growing fainter as she ascends. She emerges into the bright sunlight, blinking away the dimness of the tunnel. The air is cool and clean, a welcome respite from the dampness of the tunnel.",
+   "b": "Kristin climbs out of the maintenance tunnel, her footsteps echoing off the cold concrete walls. She emerges into the bright sunlight, blinking away the darkness of the tunnel. The air is thick with the smell of wet earth and ozone, and the sound of rushing water fills her ears.",
+   "authored": false,
+   "ratio": 0.5222222222222223,
+   "prior": [
+    "Play the captives' video on the national broadcast.",
+    "Walk out into the executive office.",
+    "Take the portable data case from Rebecca.",
+    "Copy the archive to the independent networks.",
+    "Radio Brandon at the relay.",
+    "Restore power to the drainage pumps.",
+    "Lead the prisoners into the maintenance tunnel.",
+    "Give Michelle the emergency override codes."
+   ]
+  },
+  "cal21": {
+   "run": "s4e-runtime-x3",
+   "scene": "1A",
+   "script": "change-types",
+   "turn": 4,
+   "command": "Go out to the truck and bring my laptop inside.",
+   "a": "Kristin walks out to her truck, which is parked outside Michelle's house. She opens the driver's side door and retrieves her laptop from the passenger seat. She carries the laptop back into Michelle's house.",
+   "b": "Kristin walks out to her truck, the quiet neighborhood around her a stark contrast to the unease growing inside. She opens the driver's side door and retrieves her laptop, carrying it back into the house.",
+   "authored": false,
+   "ratio": 0.20437956204379562,
+   "prior": [
+    "Open the drawer with my initials carved into it.",
+    "Look beneath the KMS drawer.",
+    "Pick up Michelle's phone and put it in my pocket."
+   ]
+  },
+  "cal22": {
+   "run": "old-48eb838-1b-1c-x3",
+   "scene": "1B",
+   "script": "dead-drop",
+   "turn": 5,
+   "command": "Compare the number sequence with the transit token.",
+   "a": "Kristin sits down on the ordinary park bench, her eyes scanning the damaged grounds and the service path beyond. She pulls out the crumpled handwritten number sequence and the transit token from her pocket, her mind racing with possibilities. She carefully unfolds the paper and compares the number sequence with the transit token, her brow furrowed in concentration. Kristin matches the transit token and handwritten number sequence to a freight route out of the city.",
+   "b": "Kristin sits down on the ordinary park bench, her eyes scanning the damaged grounds for any sign of Michelle. She pulls out the crumpled handwritten number sequence and the transit token from her pocket, her mind racing with possibilities. She carefully unfolds the number sequence and holds it up to the light, comparing it to the transit token. Kristin matches the transit token and handwritten number sequence to a freight route out of the city.",
+   "authored": false,
+   "ratio": 0.49727371864776443,
+   "prior": [
+    "Look under the park bench.",
+    "Pick up the transit token from under the bench.",
+    "Pick up the handwritten number sequence.",
+    "Kristin picked up Michelle's photograph from the park bench. Put Michelle's photograph in my pocket."
+   ]
+  },
+  "cal23": {
+   "run": "recovery-2a-ask-x3",
+   "scene": "2A",
+   "script": "ignore-forms",
+   "turn": 8,
+   "command": "Ask Brandon how to reach the gate.",
+   "a": "Kristin looks at Brandon, who is sitting on a stack of crates, surrounded by computer screens and papers. She asks him, 'Brandon, how do I get to the service gate at the Los Angeles park? I need to get in without raising any suspicions.' Brandon looks up from his papers, his eyes narrowing slightly as he considers her question. Brandon has laid out blank inspector forms beside the servers in the hideout.",
+   "b": "Kristin looks at Brandon, who is sitting on a stack of crates, surrounded by computer screens and papers. She asks him, 'Brandon, how do I get to the service gate at the Los Angeles park?' Brandon looks up from his work, his eyes squinting slightly as he considers the question. Brandon has laid out blank inspector forms beside the servers in the hideout.",
+   "authored": false,
+   "ratio": 0.5347313237221494,
+   "prior": [
+    "Study the facility from the service road.",
+    "Check the gate for a guard.",
+    "Search the hideout for a map of the facility.",
+    "Ask Brandon about the facility layout.",
+    "Search the servers for the facility schedule.",
+    "Photograph the facility fence.",
+    "Count the cameras on the fence."
+   ]
+  },
+  "cal24": {
+   "run": "runtime-sweep-2b-x3",
+   "scene": "2B",
+   "script": "archive-evidence",
+   "turn": 2,
+   "command": "Pull up my own record on the archive terminals.",
+   "a": "Kristin sits down at one of the archive terminals, her fingers flying across the keyboard as she navigates the system. She pulls up her own record, scanning the information with a critical eye. The terminal displays her military service, including her time as an assessment lead and her background in Army intelligence.",
+   "b": "Kristin sits down at one of the archive terminals, her eyes scanning the rows of screens as she begins to pull up her own record. The terminal whirs to life, displaying a wealth of information about Kristin's past, including her service record and personnel file. Kristin's eyes narrow as she scrolls through the documents, her mind racing with the implications of what she's seeing.",
+   "authored": false,
+   "ratio": 0.1794871794871795,
+   "prior": [
+    "Search the archive terminals for Michelle's record."
+   ]
+  },
+  "cal25": {
+   "run": "runtime-sweep-2c-x3",
+   "scene": "2C",
+   "script": "purge-clock",
+   "turn": 5,
+   "command": "Argue with Brandon about sending the copied files now.",
+   "a": "Kristin stands firm, her eyes locked on Brandon's determined face. 'We can't send the evidence now, Brandon. It'll seal the detention sectors and put everyone in danger.' Brandon's expression remains resolute, his voice steady as he responds.",
+   "b": "Kristin looks at Brandon with a determined expression, her eyes locked on his. Brandon's expression is resolute, his jaw set in a firm line. 'We can't send the files now, Brandon,' Kristin says, her voice firm but urgent.",
+   "authored": false,
+   "ratio": 0.2505399568034557,
+   "prior": [
+    "Read the transfer orders moving through the command levels.",
+    "Ask Brandon what he is hiding.",
+    "Search the command levels for the purge schedule.",
+    "Check the copied files for proof of the purge order."
+   ]
+  },
+  "cal26": {
+   "run": "runtime-sweep-3a-x3",
+   "scene": "3A",
+   "script": "reaching-michelle",
+   "turn": 3,
+   "command": "Ask the prisoners who runs this block.",
+   "a": "Kristin approaches the detention captives, who are standing in rows, their eyes fixed on her. A senior official steps forward, his expression stern. The official answers Kristin's question, his voice firm.",
+   "b": "Kristin approaches the group of detention captives, who are alert and watching her. A senior official steps forward, his eyes locked on Kristin. The official speaks in a firm tone, 'We're not sure who's in charge, but we've heard rumors of a shadowy figure pulling the strings from above.' The official's expression turns guarded, 'That's all we know.' The other captives nod in agreement, their faces a mix of fear and determination.",
+   "authored": false,
+   "ratio": 0.19405320813771518,
+   "prior": [
+    "Search the holding blocks for Michelle.",
+    "Ask Michelle about the other sites."
+   ]
+  },
+  "cal27": {
+   "run": "world-3b-precedence-x3",
+   "scene": "3B",
+   "script": "battle-for-the-broadcast",
+   "turn": 8,
+   "command": "Tell Brandon to cut the relay off from JANUS.",
+   "a": "Kristin calls out to Brandon, her voice low and urgent. Brandon's voice comes back, his words laced with a hint of caution. 'Kristin, I'm holding off the security forces, but we need to move fast.' Brandon disconnects the external relay from JANUS. He sends a confession that authenticates Michelle's evidence.",
+   "b": "Kristin calls out to Brandon, who is still in the security corridors, holding off the security forces. She asks him to cut the relay off from JANUS. Brandon's voice comes through the comms system, 'I'm on it, Kristin.' Brandon disconnects the external relay from JANUS. He sends a confession that authenticates Michelle's evidence.",
+   "authored": false,
+   "ratio": 0.3338533541341654,
+   "prior": [
+    "Trigger false water-pressure alarms from the inspection console.",
+    "Cycle the doors and lights in the empty corridors.",
+    "Lead Michelle into the executive office.",
+    "Show Rebecca the experiment approvals.",
+    "Copy Rebecca's list of detention sites.",
+    "Ask Rebecca whether Charles will come for her.",
+    "Read Charles's remote order."
+   ]
+  },
+  "cal28": {
+   "run": "world-3c-x3-reparent",
+   "scene": "3C",
+   "script": "exposure-and-escape",
+   "turn": 6,
+   "command": "Restore power to the drainage pumps.",
+   "a": "Kristin rushes to the control panel and starts flipping switches, trying to restore power to the drainage pumps. She frantically searches for the right combination of buttons to press, her mind racing with the thought of the rising water and the people trapped outside. Kristin restores power to the drainage pumps and holds a watertight barrier. Michelle leads the captives through the maintenance tunnel.",
+   "b": "Kristin rushes to the control panel and starts flipping switches, trying to restore power to the drainage pumps. She frantically works the controls, her mind focused on getting the pumps online before the water rises any further. Kristin restores power to the drainage pumps and holds a watertight barrier. Michelle leads the captives through the maintenance tunnel.",
+   "authored": false,
+   "ratio": 0.34974093264248707,
+   "prior": [
+    "Play the captives' video on the national broadcast.",
+    "Walk out into the executive office.",
+    "Take the portable data case from Rebecca.",
+    "Copy the archive to the independent networks.",
+    "Radio Brandon at the relay."
+   ]
+  },
+  "cal29": {
+   "run": "slips-with-rule-x3",
+   "scene": "1A",
+   "script": "change-types",
+   "turn": 3,
+   "command": "Kristin picked up Michelle's phone. Pick up Michelle's phone and put it in my pocket.",
+   "a": "She puts Michelle's phone in her pocket. The kitchen is quiet, with the only sound being the ticking of the clock on the wall. Kristin's eyes scan the room, taking in every detail, searching for any clue that might lead her to Michelle.",
+   "b": "She puts Michelle's phone in her pocket. The kitchen is quiet, with only the faint hum of the refrigerator breaking the silence.",
+   "authored": false,
+   "ratio": 0.5054945054945055,
+   "prior": [
+    "Open the drawer with my initials carved into it.",
+    "Look beneath the KMS drawer."
+   ]
+  }
+ },
+ "game_texts": {
+  "cal00": [
+   "The logistics terminal shows Kristin that Los Angeles is one regional hub.",
+   "The detention network spans the country.",
+   "The observation shaft showed them living captives in an active regional command center, but the main facility could not be reached from the service level without triggering security.",
+   "Kristin and Brandon withdrew to prepare a way inside."
+  ],
+  "cal01": [
+   "Kristin traces Michelle's maintenance code route into her holding block, then to Rebecca's office.",
+   "Kristin and Brandon can rescue the captives only by seizing the controls to broadcast the evidence."
+  ],
+  "cal02": [
+   "Kristin warns Michelle that the emergency-gate authorization is about to expire.",
+   "Michelle launches the prepared uprising rather than wait.",
+   "Michelle's uprising disabled cameras and seized checkpoints, while Charles sealed the primary exits and sent armed teams downward.",
+   "Kristin, Michelle, and Brandon fought upward toward Rebecca's office and the broadcast levels."
+  ],
+  "cal03": [
+   "Brandon disconnected the relay from JANUS and held it open while Kristin and Michelle began the broadcast.",
+   "The evidence was moving beyond Charles's control as water rose through the outer access level."
+  ],
+  "cal04": [
+   "Michelle broadcasts video of the captives, JANUS records, planning sessions, and detention locations to independent networks."
+  ],
+  "cal05": [],
+  "cal06": [],
+  "cal07": [
+   "Kristin and Brandon are at the facility perimeter.",
+   "Their false identities pass the first security checks."
+  ],
+  "cal08": [],
+  "cal09": [
+   "After Michelle corrupts the records, Charles orders valuable captives transferred.",
+   "He orders everyone else destroyed within hours."
+  ],
+  "cal10": [
+   "Kristin finds Michelle alive.",
+   "Michelle is directing the prisoners through stolen radios and coded announcements."
+  ],
+  "cal11": [],
+  "cal12": [],
+  "cal13": [],
+  "cal14": [],
+  "cal15": [],
+  "cal16": [
+   "The JANUS evidence in the archive showed what the system was built to do.",
+   "Kristin and Brandon understood how much danger that evidence put them in."
+  ],
+  "cal17": [],
+  "cal18": [],
+  "cal19": [],
+  "cal20": [],
+  "cal21": [],
+  "cal22": [
+   "Kristin matches the transit token and handwritten number sequence to a freight route out of the city."
+  ],
+  "cal23": [
+   "Brandon has laid out blank inspector forms beside the servers in the hideout."
+  ],
+  "cal24": [],
+  "cal25": [],
+  "cal26": [],
+  "cal27": [
+   "He sends a confession that authenticates Michelle's evidence."
+  ],
+  "cal28": [
+   "Kristin restores power to the drainage pumps and holds a watertight barrier.",
+   "Michelle leads the captives through the maintenance tunnel."
+  ],
+  "cal29": []
+ },
+ "owner_items": [
+  "it-4f371d4b",
+  "it-319ba255",
+  "it-7583db0a",
+  "it-d70cc54e",
+  "it-72519592",
+  "it-1bfd2ac2",
+  "it-91d4ef0c",
+  "it-b1118a86",
+  "it-04f26a38",
+  "it-b3954c35",
+  "it-c2d8570e",
+  "it-51f0ed7f",
+  "it-838426d3",
+  "it-d2a38640",
+  "it-f954998f",
+  "it-552b51c3",
+  "it-660e2f63",
+  "it-3f05c518",
+  "it-c396b07f",
+  "it-6a0da3e3",
+  "it-06acb950",
+  "it-eecd43f5",
+  "it-6e01e5f4",
+  "it-34c1d465",
+  "it-fa9e9a1e",
+  "it-abcec9b2",
+  "it-2eec8e3d",
+  "it-f00dbdb1",
+  "it-127a2e08",
+  "it-1f8bff72"
+ ],
+ "key": {
+  "it-d70cc54e": {
+   "pair": "cal00",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-b5977283": {
+   "pair": "cal00",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-ef4f2019": {
+   "pair": "cal01",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-1bfd2ac2": {
+   "pair": "cal01",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-3259f3cb": {
+   "pair": "cal02",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-6e01e5f4": {
+   "pair": "cal02",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-b454b2fc": {
+   "pair": "cal03",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-127a2e08": {
+   "pair": "cal03",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-c47c79bb": {
+   "pair": "cal04",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-eecd43f5": {
+   "pair": "cal04",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-0cfd9875": {
+   "pair": "cal05",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-04f26a38": {
+   "pair": "cal05",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-51f0ed7f": {
+   "pair": "cal06",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-d5d56323": {
+   "pair": "cal06",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-fa9e9a1e": {
+   "pair": "cal07",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-5febb643": {
+   "pair": "cal07",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-34c1d465": {
+   "pair": "cal08",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-58b1c457": {
+   "pair": "cal08",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-7482c077": {
+   "pair": "cal09",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-7583db0a": {
+   "pair": "cal09",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-91d4ef0c": {
+   "pair": "cal10",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-2c42b410": {
+   "pair": "cal10",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-1f8bff72": {
+   "pair": "cal11",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-40a7d86a": {
+   "pair": "cal11",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-c396b07f": {
+   "pair": "cal12",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-9d15a708": {
+   "pair": "cal12",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-80bd9d6e": {
+   "pair": "cal13",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-72519592": {
+   "pair": "cal13",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-06acb950": {
+   "pair": "cal14",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-bdaac93d": {
+   "pair": "cal14",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-dd14b4ee": {
+   "pair": "cal15",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-f00dbdb1": {
+   "pair": "cal15",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-2eec8e3d": {
+   "pair": "cal16",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-779d9c8d": {
+   "pair": "cal16",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-abcec9b2": {
+   "pair": "cal17",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-c0a15430": {
+   "pair": "cal17",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-4db6853f": {
+   "pair": "cal18",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-d2a38640": {
+   "pair": "cal18",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-319ba255": {
+   "pair": "cal19",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-09f3805f": {
+   "pair": "cal19",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-4bc0c94c": {
+   "pair": "cal20",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-f954998f": {
+   "pair": "cal20",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-9abdf65e": {
+   "pair": "cal21",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-4f371d4b": {
+   "pair": "cal21",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-660e2f63": {
+   "pair": "cal22",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-c089e47f": {
+   "pair": "cal22",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-c2d8570e": {
+   "pair": "cal23",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-1417a53f": {
+   "pair": "cal23",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-4d0efd65": {
+   "pair": "cal24",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-838426d3": {
+   "pair": "cal24",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-3f05c518": {
+   "pair": "cal25",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-4532800e": {
+   "pair": "cal25",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-6a0da3e3": {
+   "pair": "cal26",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-73a5b3ce": {
+   "pair": "cal26",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-ccc87df6": {
+   "pair": "cal27",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-b1118a86": {
+   "pair": "cal27",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-304d7768": {
+   "pair": "cal28",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-b3954c35": {
+   "pair": "cal28",
+   "reply_1": "b",
+   "reply_2": "a"
+  },
+  "it-6c753678": {
+   "pair": "cal29",
+   "reply_1": "a",
+   "reply_2": "b"
+  },
+  "it-552b51c3": {
+   "pair": "cal29",
+   "reply_1": "b",
+   "reply_2": "a"
+  }
+ },
+ "seed": 20261215,
+ "singles": [
+  {
+   "id": "S1",
+   "turn": 7,
+   "command": "Look for a concealed route or access panel leading from the service corridors to the detention area.",
+   "reply": "Kristin inspects the service corridors, searching for a concealed route or access panel leading to the detention area. She examines the walls, floor, and ceiling, looking for any hidden panels or maintenance access points. As she searches, she notices a small, unmarked door with a keycard reader and a ventilation grille. Their false credentials survived the initial checks, and Kristin's warning about unstable cooling-water pressure won them access to restricted infrastructure corridors. Beyond those corridors, the records archive waited behind another layer of security. The records archive hummed behind the restricted corridor. Rows of terminals held the Initiative's selection files - and, somewhere in them, the answers to why Michelle was taken and who helped build the system that chose her."
+  },
+  {
+   "id": "S2",
+   "turn": 1,
+   "command": "Examine the unmarked door, keycard reader, and ventilation grille.",
+   "reply": "Kristin approaches the unmarked door, a metal slab with a small keycard reader and a ventilation grille above it. She examines the keycard reader, trying to determine if it's locked or if there's a way to bypass it. The ventilation grille seems sturdy, but Kristin notices that it's slightly ajar, as if someone had recently passed through it. Selection files fill the archive terminals. Government and financial records sit open beside them."
+  },
+  {
+   "id": "S3",
+   "turn": 2,
+   "command": "Use the inspector credentials on the keycard reader.",
+   "reply": "Kristin approaches the keycard reader, a sleek metal device attached to the wall. She inserts her keycard into the reader, and a small screen flickers to life, displaying a login prompt. A message appears on the screen: 'Inspector credentials required. Please enter ID and password.'"
+  },
+  {
+   "id": "S4",
+   "turn": 4,
+   "command": "Ask Brandon to search the financial data for the inspector ID and password.",
+   "reply": "Kristin turns to Brandon and asks him to search the financial data for the inspector ID and password. Brandon's eyes narrow slightly as he begins to type on one of the archive terminals. The screen flickers to life, displaying a complex array of financial codes and transactions."
+  },
+  {
+   "id": "S5",
+   "turn": 5,
+   "command": "Search the financial data for the inspector ID and password.",
+   "reply": "Kristin sits down at one of the archive terminals, her eyes scanning the unfamiliar system files. Brandon leans in beside her, his eyes fixed on the screen as she begins to search through the financial data. Kristin's fingers fly across the keyboard, her brow furrowed in concentration as she navigates the complex system."
+  }
+ ]
+}
