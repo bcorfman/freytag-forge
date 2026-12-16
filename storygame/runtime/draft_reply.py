@@ -460,20 +460,16 @@ _REVIEW_FIELDS = {"answers_command", "changes_match", "discovery_met", "conflict
 
 def _review_bullets(raw: str) -> dict[str, Any]:
     lines = raw.splitlines()
-    field_indexes = []
-    for index, line in enumerate(lines):
-        match = _REVIEW_BULLET.fullmatch(line)
-        if match is None:
-            continue
-        if _review_word(match.group("name")) in _REVIEW_FIELDS:
-            field_indexes.append(index)
-    first_field = field_indexes[0] if field_indexes else len(lines)
-    intro = [line.strip() for line in lines[:first_field] if line.strip()]
+    first_bullet = next(
+        (index for index, line in enumerate(lines) if _REVIEW_BULLET.fullmatch(line) is not None),
+        len(lines),
+    )
+    intro = [line.strip() for line in lines[:first_bullet] if line.strip()]
     if len(intro) > 1 or (intro and not intro[0].endswith(":")):
         _refuse("bad_json")
 
     values: dict[str, str] = {}
-    for line in lines[first_field:]:
+    for line in lines[first_bullet:]:
         if not line.strip():
             continue
         match = _REVIEW_BULLET.fullmatch(line)
