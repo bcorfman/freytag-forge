@@ -30,6 +30,7 @@ from storygame.runtime.draft_records import (
     fixed_refusal_fields,
     model_call,
     pacing_fields,
+    record_update,
     refusal,
 )
 from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
@@ -68,17 +69,52 @@ def judge_draft(
     return _pending_review(context)
 
 
-def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
+def finish_review(pending: PendingReview, review_raw: str, *, allow_denied_discovery: bool = False) -> DraftLineResult:
     """Evaluate a review reply against copies of the pending transaction."""
     context = _copy_pending_context(pending)
     context.review_raw = review_raw
     outcome = _review_outcome(context, review_raw)
     if isinstance(outcome, DraftLineResult):
+        if allow_denied_discovery and _only_denied_discovery(outcome.records[-1]):
+            return _commit_without_discovery(pending, review_raw)
         return outcome
     context.discovery, context.review = outcome
     if context.discovery is not None:
         context.discovery["granted"] = True
     return _commit(context)
+
+
+def _only_denied_discovery(record: PieceRecord) -> bool:
+    return bool(record.refusals) and all(
+        item.code in {"discovery_denied", "discovery_denied_before"} for item in record.refusals
+    )
+
+
+def _commit_without_discovery(pending: PendingReview, review_raw: str) -> DraftLineResult:
+    context = _copy_pending_context(pending)
+    context.review_raw = review_raw
+    outcome = _review_outcome(context, review_raw)
+    if isinstance(outcome, DraftLineResult):
+        failed = outcome.records[-1]
+        context.discovery = failed.discovery.model_dump(mode="python") if failed.discovery is not None else None
+        context.review = failed.review.model_dump(mode="python") if failed.review is not None else None
+    else:
+        context.discovery, context.review = outcome
+    delivery_text = context.delivery_text
+    context.reveal_id = None
+    context.delivery_text = None
+    context.proposal = context.proposal.model_copy(
+        update={
+            "segments": tuple(segment for segment in context.proposal.segments if segment.text != delivery_text),
+            "selected_knowledge_ids": (),
+        }
+    )
+    result = _commit(context)
+    record = record_update(
+        result.records[-1],
+        {"refusals": [refusal(12, "discovery_denied", ["discovery"])], "discovery": context.discovery},
+    )
+    return DraftLineResult(record.text, (record,))
 
 
 def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_entity_id=None):

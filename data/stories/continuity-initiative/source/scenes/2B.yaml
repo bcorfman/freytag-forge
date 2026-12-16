@@ -375,7 +375,7 @@ reveals:
       when:
         player_file_read: true
       text: The file names the system $secret_system. $lines.theorist_writes_2b $lines.theorist_stops_2b $player keeps his name in the record. The $secret_system files are copied. $player carries the copied files. $lines.maintenance_line_2b Only $player uses that name. $lines.reply_window_2b
-      earn_when: tells $theorist to leave his name in the $author_record.noun after reading $player's own file
+      earn_when: tells $theorist to leave his name in the $author_record.noun
     r5:
       realization_id: SL-2B-B-R5
       intent: $player lets $theorist erase his name while the archive preserves the $secret_system evidence and the confrontation.
@@ -427,7 +427,7 @@ reveals:
       when:
         player_file_read: true
       text: The file names the system $secret_system. $lines.theorist_writes_2b $lines.theorist_stops_2b $player lets him erase his name from the record. $lines.development_gap_2b The $secret_system files are copied. $player carries the copied files. $lines.maintenance_line_2b Only $player uses that name. $lines.reply_window_2b
-      earn_when: lets $theorist erase his name from the $author_record.noun after reading $player's own file
+      earn_when: lets $theorist erase his name from the $author_record.noun
 - id: sl_2b_c
   storylet_id: SL-2B-C
   title: $friend Answers Once

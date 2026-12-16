@@ -210,6 +210,7 @@
     "tests/test_draft_closing_cue.py": 4.49,
     "tests/test_draft_commitments.py": 1.0,
     "tests/test_draft_cues.py": 1.24,
+    "tests/test_draft_denied_discovery.py": 5.19,
     "tests/test_draft_discovery.py": 1.41,
     "tests/test_draft_dropped_state.py": 5.15,
     "tests/test_draft_fallback.py": 1.41,
