@@ -8,16 +8,16 @@ The model should be allowed to invent people, things and developments. Once acce
 
 ## Progress
 
-**About 78% of the 32 test steps** (updated 2026-12-01; the request is outside the 32 steps). Update this section after each completed and tested feature.
+**About 91% of the 32 test steps** (updated 2026-12-15; the request is outside the 32 steps). Update this section after each completed and tested feature.
 
 How it is counted: one step is one piece of the [test-first ladder](outcome-prototype/tdd.md), proven by its own tests. All steps count equally, so this is not a share of the effort or the budget. Partial credit is a judgment. A round that is running or failed adds nothing.
 
 | Test steps | Fully proven | Partly done |
 |---|---|---|
 | World (W1–W10) | 10 of 10 | none |
-| Game engine (E0–E15) | 15 of 16: E0–E14 | none |
-| Live model (M1–M6) | 0 of 6 | none |
-| **Total** | **25 of 32 (78%)** | none |
+| Game engine (E0–E15) | 16 of 16 | none |
+| Live model (M1–M6) | 3 of 6: M1, M4, M5 ([audit](new-game-plan/step5-run/preconditions.md)) | none |
+| **Total** | **29 of 32 (91%)** | none |
 
 | Stage ([section 6](new-game-plan/implementation-path.md#6-bounded-implementation-path)) | Status |
 |---|---|
@@ -25,7 +25,7 @@ How it is counted: one step is one piece of the [test-first ladder](outcome-prot
 | 2. Mechanical bridge | built |
 | 3. Persistent creativity | built 2026-12-01, all with fake replies ([record](new-game-plan/step3-order-and-specs.md#build-record)); the new instruction lines are untested on a model |
 | 4. Connect a real model and bounded review | in progress: the scene test passed 2026-12-06; the M series has run; M5 passed on Llama 2026-12-14 ([resume here](#resume-here)); 1,797 requests and $1.808 of the owner's ceiling of 1,900 / $2.00 (2026-12-13) ([preregistration](new-game-plan/step4-prereg.md)). [Open items in step 4](#in-step-4) |
-| 5. Evaluate once | not started. First: [open items before step 5](#before-step-5) |
+| 5. Evaluate once | preparing ([preconditions](new-game-plan/step5-run/preconditions.md)). First: [open items before step 5](#before-step-5) |
 | Moving players over | not started; needs a separate approval. First: [open items before players move over](#before-players-move-over) |
 
 Outside the 32 steps: travel in the new turn (TW, TR1, TB, TB-s and TR2 done; approved 2026-11-29), scene wants and building the model's request ([built](new-game-plan/model-request-rounds-47.md)). The new turn path is off for players.
@@ -77,7 +77,9 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-15, SFT26 done (branch `judge-bullet-reply`, not yet pushed).** A judge reply written as a plain four-line bullet list with no conflicts is now read instead of refused and retried. Replay of the 647 recorded judge replies: 631 parse, 16 stay refused (7 of the 8 bullet replies now parse; the eighth lists a real conflict). Ringer: first run died mid-check with 2 mutants alive; SFT26b closed them (67 of 67). No billed calls.
+**2026-12-15, step 5 preparation (branch `step5-prep`, free).** E15 (the judge packet) is built and the owner's [calibration sheet](new-game-plan/step5-run/calibration-sheet.md) is ready. Step 5 cannot run yet: the hidden 24-case file has not been found, several proofs have no final pass, and one pass does not fit the remaining budget ([preconditions](new-game-plan/step5-run/preconditions.md)). The E15 Ringer run was stopped because my check put 25 unrelated test files in the mutation gate; the worker's files passed the narrowed check (60 of 60). No billed calls.
+
+**2026-12-15, SFT26 done and merged (PR #966, staging deploy and gate green).** A judge reply written as a plain four-line bullet list with no conflicts is now read instead of refused and retried. Replay of the 647 recorded judge replies: 631 parse, 16 stay refused (7 of the 8 bullet replies now parse; the eighth lists a real conflict). Ringer: first run died mid-check with 2 mutants alive; SFT26b closed them (67 of 67). No billed calls.
 
 **2026-12-15 diagnosis.** The [clue-grant audit](not-known-yet-diagnosis.md) finds 27/30 final grants in both q and r. Two repaired r grants explain the scorer’s 25/30. No billed calls or change to ladder progress or spend.
 
