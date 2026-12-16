@@ -454,8 +454,66 @@ def _discovery(value: Any, handles: Collection[str]) -> str | None:
     return value
 
 
+_REVIEW_BULLET = re.compile(r"^\s*[-*]\s+(?P<name>[^:]+):\s*(?P<value>.+?)\s*$")
+_REVIEW_FIELDS = {"answers_command", "changes_match", "discovery_met", "conflicts"}
+
+
+def _review_bullets(raw: str) -> dict[str, Any]:
+    lines = raw.splitlines()
+    first_bullet = next(
+        (index for index, line in enumerate(lines) if _REVIEW_BULLET.fullmatch(line) is not None),
+        len(lines),
+    )
+    intro = [line.strip() for line in lines[:first_bullet] if line.strip()]
+    if len(intro) > 1 or (intro and not intro[0].endswith(":")):
+        _refuse("bad_json")
+
+    values: dict[str, str] = {}
+    for line in lines[first_bullet:]:
+        if not line.strip():
+            continue
+        match = _REVIEW_BULLET.fullmatch(line)
+        if not match:
+            if len(values) == len(_REVIEW_FIELDS) and not line.lstrip().startswith(("*", "-")):
+                continue
+            _refuse("bad_json")
+        name = _review_word(match.group("name"))
+        value = _review_word(match.group("value"))
+        if name not in _REVIEW_FIELDS:
+            _refuse("bad_json")
+        if name in values:
+            _refuse("bad_json")
+        values[name] = value
+    if any(name not in values for name in _REVIEW_FIELDS):
+        _refuse("bad_json")
+    answers = values["answers_command"].casefold()
+    changes_match = values["changes_match"].casefold()
+    discovery_met = values["discovery_met"].casefold()
+    conflicts = values["conflicts"].casefold()
+    if answers not in {"yes", "no"} or changes_match not in {"yes", "no"}:
+        _refuse("bad_json")
+    if discovery_met not in {"yes", "no", "uncertain", "null"}:
+        _refuse("bad_json")
+    if conflicts not in {"[]", "none"}:
+        _refuse("bad_json")
+    return {
+        "answers_command": answers,
+        "changes_match": changes_match,
+        "discovery_met": None if discovery_met == "null" else discovery_met,
+        "conflicts": [],
+    }
+
+
+def _review_word(value: str) -> str:
+    value = value.strip()
+    for wrapper in ("**", "`", '"'):
+        if value.startswith(wrapper) and value.endswith(wrapper):
+            return value[len(wrapper) : -len(wrapper)]
+    return value
+
+
 def parse_review_reply(raw: str, *, fact_handles: Collection[str] | None = ()) -> ReviewReply:
-    obj = _review_json(raw)
+    obj = _review_bullets(raw) if "{" not in raw else _review_json(raw)
     required = {"answers_command", "changes_match", "discovery_met", "conflicts"}
     _keys(obj, required, "")
     _required(obj, required, "")
