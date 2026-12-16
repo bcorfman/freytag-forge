@@ -403,12 +403,12 @@ def create_demo_app(
                 raise HTTPException(
                     status_code=503, detail="The storyteller did not answer. Type that again."
                 ) from error
+            except RuntimeStateError as error:
+                raise HTTPException(status_code=409, detail=REJECTED_TURN_MESSAGE) from error
             except ValueError as error:
                 if str(error) == REJECTED_TURN_MESSAGE:
                     raise HTTPException(status_code=409, detail=REJECTED_TURN_MESSAGE) from error
                 raise
-            except RuntimeStateError as error:
-                raise HTTPException(status_code=409, detail=REJECTED_TURN_MESSAGE) from error
             except HTTPException:
                 raise
             except Exception as error:
