@@ -243,8 +243,8 @@ items:
   player_laptop:
     name: $player's laptop
     use_seated: true
-    take_text: $player picked up her laptop.
-    notice_text: $player's laptop sat on the center console.
+    take_text: $player picks up her laptop.
+    notice_text: $player's laptop sits on the center console.
     axes:
     - closed:
       - shut
@@ -438,7 +438,7 @@ items:
     fixed: true
     kind: seat
     seat_for: player_truck
-    enter_text: $player sat down in the driver's seat.
+    enter_text: $player gets into the driver's seat of her truck.
     leave_text: $player got out of the truck.
   truck_passenger_seat:
     name: passenger seat

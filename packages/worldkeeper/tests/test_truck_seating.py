@@ -82,3 +82,23 @@ def test_truck_story_effect_seats_a_character():
     assert not refused[0].ok
     assert world.export_state() == before
     assert world.parent("other") == "room"
+
+
+def test_move_to_vehicle_travels_to_a_reachable_vehicle_and_seats_the_person():
+    world = make_world()
+
+    result = world.move_to_vehicle("leader", "truck", ("room",))
+
+    assert result.ok
+    assert world.parent("leader") == "operator_seat"
+
+
+def test_move_to_vehicle_refuses_an_unreachable_vehicle_without_moving():
+    world = make_world()
+    before = world.export_state()
+
+    result = world.move_to_vehicle("leader", "truck", ("other room",))
+
+    assert not result.ok
+    assert result.reason == "place_unreachable"
+    assert world.export_state() == before

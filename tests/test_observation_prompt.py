@@ -92,7 +92,7 @@ def test_observation_request_projects_entering_context_and_calls_narrator() -> N
     assert sw("- $player.first's laptop. Place: center console.") in user
     assert "- Enter the truck." not in user
     assert user.count("- Already done:") == 1
-    assert sw("Already done: $player.first sat down in the driver's seat.") in user
+    assert sw("Already done: $player.first gets into the driver's seat of her truck.") in user
     assert sw("- Show these in your reply: $player.first's laptop, $player.first's watch, truck radio.") in user
 
 
@@ -157,10 +157,10 @@ def test_observation_request_excludes_boarding_notice_from_completed_actions() -
         ObservationRequest("Enter the truck.", "enter", "player_truck"),
     )
 
-    assert sw("- Already done: $player.first sat down in the driver's seat.") in user
+    assert sw("- Already done: $player.first gets into the driver's seat of her truck.") in user
     assert (
         sw(
-            "Already done: $player.first sat down in the driver's seat. $player.first's laptop sat on "
+            "Already done: $player.first gets into the driver's seat of her truck. $player.first's laptop sits on "
             "the center console."
         )
         not in user
@@ -173,7 +173,8 @@ def test_default_prompt_keeps_boarding_notice_in_completed_actions() -> None:
 
     assert (
         sw(
-            "- Just before this: $player.first sat down in the driver's seat. $player.first's laptop sat on "
+            "- Just before this: $player.first gets into the driver's seat of her truck. "
+            "$player.first's laptop sits on "
             "the center console."
         )
         in user
@@ -198,10 +199,10 @@ def test_observation_prompt_without_notice_steps_keeps_only_the_seat_step(
         ObservationRequest("Enter the truck.", "enter", "player_truck"),
     )
 
-    assert sw("- Already done: $player.first sat down in the driver's seat.") in user
+    assert sw("- Already done: $player.first gets into the driver's seat of her truck.") in user
     assert (
         sw(
-            "- Already done: $player.first sat down in the driver's seat. $player.first's laptop sat on "
+            "- Already done: $player.first gets into the driver's seat of her truck. $player.first's laptop sits on "
             "the center console."
         )
         not in user
@@ -211,10 +212,10 @@ def test_observation_prompt_without_notice_steps_keeps_only_the_seat_step(
 def test_seating_result_notice_steps_are_steps_and_default_to_empty() -> None:
     from storygame.runtime.seating import SeatingResult
 
-    notice = sw("$player.first's laptop sat on the center console.")
+    notice = sw("$player.first's laptop sits on the center console.")
     result = SeatingResult(
-        sw("$player.first sat down in the driver's seat. ") + notice,
-        (sw("$player.first sat down in the driver's seat."), notice),
+        sw("$player.first gets into the driver's seat of her truck. ") + notice,
+        (sw("$player.first gets into the driver's seat of her truck."), notice),
         True,
         (),
         notice_steps=(notice,),
