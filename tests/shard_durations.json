@@ -220,6 +220,7 @@
     "tests/test_draft_live.py": 0.4,
     "tests/test_draft_lines.py": 0.0,
     "tests/test_draft_lock_change.py": 0.1,
+    "tests/test_draft_missing_move.py": 5.92,
     "tests/test_draft_names.py": 0.66,
     "tests/test_draft_names_plural.py": 1.62,
     "tests/test_draft_names_short.py": 1.0,
