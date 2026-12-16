@@ -1,0 +1,32 @@
+[
+  {
+    "file": "scripts/screenplay_trial_score.py",
+    "text": "if __name__ == \"__main__\":",
+    "reason": "The module launcher guard is not production behavior; direct CLI execution is covered by the subprocess test."
+  },
+  {
+    "file": "scripts/screenplay_trial_score.py",
+    "text": "raise SystemExit(main())",
+    "reason": "The module launcher call is not production behavior; direct CLI execution is covered by the subprocess test."
+  },
+  {
+    "file": "scripts/screenplay_trial_score.py",
+    "text": "__name__ == \"__main__\"",
+    "reason": "The module launcher guard is not production behavior; direct CLI execution is covered by the subprocess test."
+  },
+  {
+    "file": "scripts/screenplay_trial_score.py",
+    "text": "if __name__ == \"__main__\":\n    raise SystemExit(main())",
+    "reason": "The module launcher guard and call are not production behavior; direct CLI execution is covered by the subprocess test."
+  },
+  {
+    "file": "scripts/step4_1c_trial_run.py",
+    "text": "__name__ == \"__main__\"",
+    "reason": "The module launcher guard is not production behavior; the driver CLI behavior is covered through main tests."
+  },
+  {
+    "file": "scripts/step4_1c_trial_run.py",
+    "text": "main()",
+    "reason": "The call on the module launcher guard line is not production behavior; the driver CLI behavior is covered through main tests."
+  }
+]

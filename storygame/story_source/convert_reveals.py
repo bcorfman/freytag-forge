@@ -80,6 +80,8 @@ def _claim_fields(claim: KnowledgeDefinition, route_commits: Mapping[str, object
         fields["speaker_text"] = dict(claim.speaker_text)
     if claim.earn_when is not None:
         fields["earn_when"] = claim.earn_when
+    if claim.not_yet_known is not None:
+        fields["not_yet_known"] = claim.not_yet_known
     establishes = _operation_map(claim.establishes)
     if establishes != dict(route_commits):
         fields["commits_subset"] = establishes

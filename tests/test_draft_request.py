@@ -14,6 +14,7 @@ from storygame.runtime.draft_request import (
     build_draft_payload,
     instruction_lines,
 )
+from storygame.runtime.draft_screenplay import BRIEFING_LINES
 from storygame.runtime.draft_wire import render_draft
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
@@ -79,8 +80,10 @@ def test_request_sends_only_lines_the_scene_needs():
     state, payload = _payload(root, command="Inspect the room.")
 
     assert len(payload["instructions"]) < 29
+    briefing_lines = {line for lines in BRIEFING_LINES.values() for line in lines}
     assert all(
-        line in ALWAYS_LINES
+        line in briefing_lines
+        or line in ALWAYS_LINES
         or any(
             line == template.format(protagonist=protagonist_name(state.package), answer="answer")
             for _, template in CONDITIONAL_LINES
@@ -132,6 +135,7 @@ def test_discovery_instruction_and_reply_format_follow_offered_opportunity():
         "Request a listed discovery only when the command fulfills its stated condition.",
         "When the command does what a listed opportunity asks for, put its handle in the discovery field.",
         "Leave protected discovery text to the game.",
+        BRIEFING_LINES["not_known_yet_opportunity"][0],
     ]
     assert (
         offered_payload["reply_format"]["discovery"]

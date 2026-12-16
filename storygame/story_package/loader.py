@@ -757,6 +757,25 @@ def _validate_authored_handoffs(package: StoryPackage) -> None:
                 )
 
 
+def _validate_not_yet_known(package: StoryPackage) -> None:
+    """Reject blank or revealing authored lines for the not-yet-known list."""
+
+    guarded = guarded_narration_terms(package.knowledge_indexes)
+    for item in package.knowledge.knowledge:
+        if item.not_yet_known is None:
+            continue
+        if not item.not_yet_known.strip():
+            raise StoryPackageError(f"knowledge '{item.id}' not_yet_known must not be blank")
+        blocked = set(guarded)
+        blocked.update(term.casefold() for term in item.leak_terms or ())
+        for term in sorted(blocked):
+            if any(
+                re.search(rf"(?<!\w){re.escape(form)}(?!\w)", item.not_yet_known.casefold())
+                for form in term_lookup_forms(term)
+            ):
+                raise StoryPackageError(f"knowledge '{item.id}' not_yet_known contains blocked term '{term}'")
+
+
 def _validate_ending(package: StoryPackage) -> None:
     ending = package.pacing.ending
     if ending is None:
@@ -1864,6 +1883,7 @@ def _load_legacy_story_package_uncached(root: Path) -> StoryPackage:
     _validate_entry_variants(package)
     _validate(package)
     _validate_authored_handoffs(package)
+    _validate_not_yet_known(package)
     _validate_deliveries(package)
     _validate_incidents(package)
     _validate_connections(package)

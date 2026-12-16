@@ -112,8 +112,8 @@ facts:
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Water rises around the drainage pump controls.
-      cue_text: Water rises around the drainage pump controls.
+      fallback_text: $lines.water_rises_3c
+      cue_text: $lines.water_rises_3c
       nudge_text: Water is rising around the drainage pump controls, and the pumps still have no power.
   evacuation_complete:
     purpose: The last captive has passed through the surface gates.
@@ -140,16 +140,16 @@ facts:
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Reports from other detention sites reach the broadcast chamber. Detention sites surrender or release prisoners as the national network breaks apart.
-      cue_text: Reports from other detention sites reach the broadcast chamber.
+      fallback_text: $lines.reports_reach_chamber_3c Detention sites surrender or release prisoners as the national network breaks apart.
+      cue_text: $lines.reports_reach_chamber_3c
       nudge_text: Reports from other detention sites keep reaching the broadcast chamber, and the queue is growing.
   community_rescue_efforts_begun:
     purpose: Communities/families have begun independent rescue efforts.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: Families of the missing call the broadcast chamber for word. Families and communities organize independent rescue efforts. Many of the missing are still alive.
-      cue_text: Families of the missing call the broadcast chamber for word. $player can answer the families with news of the captives.
+      fallback_text: $lines.families_call_chamber_3c $lines.families_rescue_efforts_3c $lines.missing_still_alive_3c
+      cue_text: $lines.families_call_chamber_3c $player can answer the families with news of the captives.
       nudge_text: Families of the missing are calling the broadcast chamber for word, and $player has news of the captives.
   phase_one_label_known:
     purpose: The disappearance operation is known to have been labeled Phase One.
@@ -259,9 +259,9 @@ beats:
   say:
   - when:
       evidence_gap_marked_site_list: true
-    text: Rising water is closing routes through the facility. $executive gave $player the locations, but $player left without a copy of her marked site list.
+    text: $lines.routes_closing_3c $executive gave $player the locations, but $player left without a copy of her marked site list.
     verbatim: true
-  - text: Rising water is closing routes through the facility. The remaining routes are narrowing fast.
+  - text: $lines.routes_closing_3c The remaining routes are narrowing fast.
     verbatim: false
 reveals:
 - id: sl_3c_a
@@ -385,7 +385,7 @@ reveals:
       repeatable: false
       when:
         truth_no_longer_containable: true
-      text: $player takes the Portable $evidence_backup.noun from $executive. $friend sends its prisoner locations to independent networks. The drainage pumps need power. Water rises around the drainage pump controls.
+      text: $player takes the Portable $evidence_backup.noun from $executive. $friend sends its prisoner locations to independent networks. The drainage pumps need power. $lines.water_rises_3c
       earn_when: takes the $evidence_backup.noun from $executive
     r2:
       realization_id: SL-3C-B-R2
@@ -417,7 +417,7 @@ reveals:
   storylet_id: SL-3C-C
   title: Escape While the Facility Comes Apart
   guidance:
-    pressure_role: 'Keep falling action dangerous: $player’s Army infrastructure and operations choices preserve routes while $friend moves people, but no single maneuver guarantees every section survives.'
+    pressure_role: '$lines.falling_action_dangerous_3c'
     window:
       earliest_turn: 0
       target_turn: 11
@@ -431,14 +431,14 @@ reveals:
   - 3C.3
   - 3C.4
   notes:
-    available_when: "- $antagonist.first’s emergency deluge is running, and rising water is closing the outer access level.\n- The prisoners are moving toward escape routes.\n- $player can still use the inspection console to control drainage pumps and one watertight barrier."
+    available_when: "- $lines.deluge_closes_access_3c\n- $lines.prisoners_move_escape_3c\n- $lines.inspection_console_barrier_3c"
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $theorist.first $theorist.last only as allowed by his current status/fate\n- Escaping prisoners\n- Drainage pumps, a watertight barrier, and the maintenance tunnel\n- Emergency surface gates"
-    dramatic_purpose: "- Give $player one final infrastructure-and-operations problem while $friend leads the human evacuation.\n- Move the climax into falling action without removing danger too early."
-    possible_realizations: "- $player restores the pumps and holds the watertight barrier until the last captive passes.\n- $player gives the lower levels to the water so the captives can pass.\n- $friend organizes movement through maintenance tunnels.\n- The group must accept that not every section can be saved.\n- $friend uses the senior official’s authorization to release the surface gates once."
+    dramatic_purpose: "- $lines.final_infrastructure_problem_3c\n- $lines.climax_falling_action_3c"
+    possible_realizations: "- $player restores the pumps and holds the watertight barrier until the last captive passes.\n- $player gives the lower levels to the water so the captives can pass.\n- $friend organizes movement through maintenance tunnels.\n- The group must accept that not every section can be saved.\n- $lines.surface_gate_authorization_3c"
     effects: "- May intensify the deluge as $antagonist.first seals more access routes.\n- Sets `evacuation_route_open` and `evacuation_complete`.\n- The clean realization sets `barrier_held`.\n- The costly realization sets `captives_out_costly` and `lower_levels_lost`."
     completion: '- The last captive has passed through the surface gates.'
     abort: '- None in the canonical incident.'
-    protected_boundary: '- The final Phase Two revelation is delivered only by the authored recovered-$secret_system resolution event, not by this escape storylet.'
+    protected_boundary: '- $lines.phase_two_boundary_3c'
     storylet_title: Escape Through the Deluge
   variants:
     r1:
@@ -491,7 +491,7 @@ reveals:
         costs:
         - lower_levels_lost
       claim_id: k_sl_3c_c_r2
-      says: $player gives the lower levels to the water so the captives can pass.
+      says: $lines.lower_levels_water_3c
       entities: []
       reach: []
       relevance:
@@ -506,7 +506,7 @@ reveals:
       when:
         truth_no_longer_containable: true
         executive_captured: true
-      text: $player gives the lower levels to the water so the captives can pass. $friend uses the authorization to release the surface gates. $theorist remains at the relay.
+      text: $lines.lower_levels_water_3c $friend uses the authorization to release the surface gates. $theorist remains at the relay.
       earn_when: gives up the lower levels so the captives can pass
 - id: sl_3c_h
   storylet_id: SL-3C-H
@@ -582,7 +582,7 @@ reveals:
   storylet_id: SL-3C-F
   title: Open the Surface Gates
   guidance:
-    pressure_role: 'Keep falling action dangerous: $player’s Army infrastructure and operations choices preserve routes while $friend moves people, but no single maneuver guarantees every section survives.'
+    pressure_role: '$lines.falling_action_dangerous_3c'
     window:
       earliest_turn: 0
       target_turn: 11
@@ -596,14 +596,14 @@ reveals:
   - 3C.3
   - 3C.4
   notes:
-    available_when: "- $antagonist.first’s emergency deluge is running, and rising water is closing the outer access level.\n- The prisoners are moving toward escape routes.\n- $player can still use the inspection console to control drainage pumps and one watertight barrier."
+    available_when: "- $lines.deluge_closes_access_3c\n- $lines.prisoners_move_escape_3c\n- $lines.inspection_console_barrier_3c"
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $theorist.first $theorist.last only as allowed by his current status/fate\n- Escaping prisoners\n- Drainage pumps, a watertight barrier, and the maintenance tunnel\n- Emergency surface gates"
-    dramatic_purpose: "- Give $player one final infrastructure-and-operations problem while $friend leads the human evacuation.\n- Move the climax into falling action without removing danger too early."
-    possible_realizations: '- $friend uses the senior official’s authorization to release the surface gates once.'
+    dramatic_purpose: "- $lines.final_infrastructure_problem_3c\n- $lines.climax_falling_action_3c"
+    possible_realizations: '- $lines.surface_gate_authorization_3c'
     effects: '- May set `los_angeles_facility_lost`.'
     completion: '- The surface gates are released and the Los Angeles operation can no longer be concealed.'
     abort: '- Ends on transition to the resolution state.'
-    protected_boundary: '- The final Phase Two revelation is delivered only by the authored recovered-$secret_system resolution event, not by this escape storylet.'
+    protected_boundary: '- $lines.phase_two_boundary_3c'
   variants:
     r1:
       realization_id: SL-3C-F-R1
@@ -618,7 +618,7 @@ reveals:
   storylet_id: SL-3C-D
   title: The Network Fractures
   guidance:
-    pressure_role: After the canonical resolution conditions land, provide optional distributed consequence color without creating a new playable scene or new ending.
+    pressure_role: $lines.canonical_consequences_3c
     window:
       earliest_turn: 0
       target_turn: 13
@@ -631,14 +631,14 @@ reveals:
   from_outline:
   - 3C.4
   notes:
-    available_when: "- `truth_no_longer_containable` is true.\n- Captives have reached the surface.\n- The broadcast consequences are being summarized."
+    available_when: "- `truth_no_longer_containable` is true.\n- Captives have reached the surface.\n- $lines.broadcast_consequences_3c"
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- Public reports from other detention sites"
-    dramatic_purpose: '- Show distributed consequences without pulling unrelated off-scene NPC private state into the prompt.'
-    possible_realizations: "- Reports indicate some facilities surrender while others resist.\n- Families and communities begin independent rescue efforts.\n- Official agencies issue conflicting denials.\n- $player and $friend understand that Los Angeles was a victory, not an ending."
+    dramatic_purpose: '- $lines.distributed_consequences_3c'
+    possible_realizations: "- Reports indicate some facilities surrender while others resist.\n- $lines.families_begin_rescue_3c\n- Official agencies issue conflicting denials.\n- $player and $friend understand that Los Angeles was a victory, not an ending."
     effects: "- May set `national_network_fragmenting`.\n- May establish $player/$friend’s next-direction facts."
     completion: '- Reports from other detention sites show the national network breaking apart.'
     abort: '- None in canonical resolution.'
-    protected_boundary: '- Off-scene facilities are described only through public/currently-known reports.'
+    protected_boundary: '- $lines.off_scene_reports_3c'
     allowed_scene: '`3C` (resolution phase only)'
   variants:
     r1:
@@ -669,7 +669,7 @@ reveals:
   storylet_id: SL-3C-G
   title: Families Begin the Rescue
   guidance:
-    pressure_role: After the canonical resolution conditions land, provide optional distributed consequence color without creating a new playable scene or new ending.
+    pressure_role: $lines.canonical_consequences_3c
     window:
       earliest_turn: 0
       target_turn: 13
@@ -682,14 +682,14 @@ reveals:
   from_outline:
   - 3C.4
   notes:
-    available_when: "- `truth_no_longer_containable` is true.\n- Captives have reached the surface.\n- The broadcast consequences are being summarized."
+    available_when: "- `truth_no_longer_containable` is true.\n- Captives have reached the surface.\n- $lines.broadcast_consequences_3c"
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- Public reports from other detention sites"
-    dramatic_purpose: '- Show distributed consequences without pulling unrelated off-scene NPC private state into the prompt.'
-    possible_realizations: '- Families and communities begin independent rescue efforts.'
+    dramatic_purpose: '- $lines.distributed_consequences_3c'
+    possible_realizations: '- $lines.families_begin_rescue_3c'
     effects: '- May set `community_rescue_efforts_begun`.'
-    completion: '- Families and communities begin independent rescue efforts.'
+    completion: '- $lines.families_begin_rescue_3c'
     abort: '- None in canonical resolution.'
-    protected_boundary: '- Off-scene facilities are described only through public/currently-known reports.'
+    protected_boundary: '- $lines.off_scene_reports_3c'
     allowed_scene: '`3C` (resolution phase only)'
   variants:
     r1:
@@ -714,7 +714,7 @@ reveals:
       when:
         truth_no_longer_containable: true
         captives_reaching_surface: true
-      text: Families and communities organize independent rescue efforts. Many of the missing are still alive.
+      text: $lines.families_rescue_efforts_3c $lines.missing_still_alive_3c
       earn_when: calls the families of the missing
 - id: sl_3c_e
   storylet_id: SL-3C-E
@@ -862,7 +862,7 @@ bridge:
   realized_by:
   - sl_3c_d
   - sl_3c_g
-  fallback_text: Detention sites surrender or release prisoners as the national network breaks apart. Communities begin rescue efforts. $friend publishes the archive, $player joins the rescue work, and $antagonist.first escapes.
+  fallback_text: $lines.network_breaks_3c
   claim:
     claim_id: k_resolution_friend_publishing
     says: $friend has begun publishing the recovered archive.
@@ -895,7 +895,7 @@ bridge:
   realized_by:
   - sl_3c_d
   - sl_3c_g
-  fallback_text: Detention sites surrender or release prisoners as the national network breaks apart. Communities begin rescue efforts. $friend publishes the archive, $player joins the rescue work, and $antagonist.first escapes.
+  fallback_text: $lines.network_breaks_3c
   claim:
     claim_id: k_resolution_antagonist_at_large
     says: $antagonist.first remains at large after the national network consequences land.
@@ -926,7 +926,7 @@ bridge:
   realized_by:
   - sl_3c_d
   - sl_3c_g
-  fallback_text: Detention sites surrender or release prisoners as the national network breaks apart. Communities begin rescue efforts. $friend publishes the archive, $player joins the rescue work, and $antagonist.first escapes.
+  fallback_text: $lines.network_breaks_3c
   claim:
     claim_id: k_resolution_player_rescue
     says: $player has joined the wider rescue effort to find remaining detention sites.
@@ -1026,3 +1026,25 @@ wants:
   friend: To send the evidence out and get every captive away from the rising water.
   executive: To get away with the one thing she can still bargain with.
   theorist: To keep the relay open for as long as the broadcast needs it.
+lines:
+  water_rises_3c: Water rises around the drainage pump controls.
+  network_breaks_3c: Detention sites surrender or release prisoners as the national network breaks apart. Communities begin rescue efforts. $friend publishes the archive, $player joins the rescue work, and $antagonist.first escapes.
+  reports_reach_chamber_3c: Reports from other detention sites reach the broadcast chamber.
+  families_call_chamber_3c: Families of the missing call the broadcast chamber for word.
+  families_rescue_efforts_3c: Families and communities organize independent rescue efforts.
+  missing_still_alive_3c: Many of the missing are still alive.
+  routes_closing_3c: Rising water is closing routes through the facility.
+  prisoners_move_escape_3c: The prisoners are moving toward escape routes.
+  inspection_console_barrier_3c: $player can still use the inspection console to control drainage pumps and one watertight barrier.
+  final_infrastructure_problem_3c: Give $player one final infrastructure-and-operations problem while $friend leads the human evacuation.
+  climax_falling_action_3c: Move the climax into falling action without removing danger too early.
+  surface_gate_authorization_3c: $friend uses the senior official’s authorization to release the surface gates once.
+  phase_two_boundary_3c: The final Phase Two revelation is delivered only by the authored recovered-$secret_system resolution event, not by this escape storylet.
+  lower_levels_water_3c: $player gives the lower levels to the water so the captives can pass.
+  canonical_consequences_3c: After the canonical resolution conditions land, provide optional distributed consequence color without creating a new playable scene or new ending.
+  broadcast_consequences_3c: The broadcast consequences are being summarized.
+  distributed_consequences_3c: Show distributed consequences without pulling unrelated off-scene NPC private state into the prompt.
+  families_begin_rescue_3c: Families and communities begin independent rescue efforts.
+  off_scene_reports_3c: Off-scene facilities are described only through public/currently-known reports.
+  deluge_closes_access_3c: $antagonist.first’s emergency deluge is running, and rising water is closing the outer access level.
+  falling_action_dangerous_3c: 'Keep falling action dangerous: $player’s Army infrastructure and operations choices preserve routes while $friend moves people, but no single maneuver guarantees every section survives.'

@@ -38,8 +38,8 @@ from storygame.runtime.step4_runner import (
 from storygame.runtime.step4_scoring import Recognised, score_gate_line
 from storygame.runtime.world_model import world_for
 
-TOTAL_REQUESTS = 3000
-TOTAL_USD = 3.30
+TOTAL_REQUESTS = 4500
+TOTAL_USD = 4.95
 GATE_S_REQUEST_LIMIT = 144
 GATE_S_REQUESTS_PER_LINE = 1.5
 

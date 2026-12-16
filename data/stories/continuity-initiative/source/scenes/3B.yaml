@@ -236,7 +236,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player feeds $secret_system false alarms. Human operators take control. $executive's executive office waits beyond the security corridors.
+      text: $player feeds $secret_system false alarms. Human operators take control. $lines.executive_office_waits_beyond_corridors_in_3b
       earn_when: feeds $secret_system false alarms, uses the inspection console, or traces, follows, or inspects water-pressure warnings
     r2:
       realization_id: SL-3B-A-R2
@@ -257,7 +257,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player makes the emergencies impossible to predict. Security leaves $secret_system's guidance. $executive's executive office waits beyond the security corridors.
+      text: $player makes the emergencies impossible to predict. Security leaves $secret_system's guidance. $lines.executive_office_waits_beyond_corridors_in_3b
       earn_when: makes $secret_system guidance useless
 - id: sl_3b_e
   storylet_id: SL-3B-E
@@ -275,18 +275,18 @@ reveals:
   from_outline:
   - 3B.2
   notes:
-    available_when: '- $secret_system has been overloaded enough that human security has taken direct control.'
+    available_when: '- $lines.human_security_takes_control_in_3b'
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $theorist.first $theorist.last"
     dramatic_purpose: '- Bring $player and $friend into $executive’s office while $theorist holds off security forces.'
-    possible_realizations: '- $player and $friend enter $executive’s office while $theorist holds off security forces.'
+    possible_realizations: '- $lines.group_enters_executive_office_in_3b'
     effects: '- May set `executive_office_reached`.'
-    completion: '- $player and $friend have reached $executive’s office.'
+    completion: '- $lines.group_reaches_executive_office_in_3b'
     abort: '- The group leaves the scene before reaching $executive’s office.'
     protected_boundary: '- Reaching the office does not confront $executive; that remains `SL-3B-B`.'
   variants:
     r1:
       realization_id: SL-3B-E-R1
-      intent: $player and $friend enter $executive’s office while $theorist holds off security forces.
+      intent: $lines.group_enters_executive_office_in_3b
       commits:
         executive_office_reached: true
       helps_exit: []
@@ -324,7 +324,7 @@ reveals:
   from_outline:
   - 3B.2
   notes:
-    available_when: "- $secret_system has been overloaded enough that human security has taken direct control.\n- $player and $friend have reached $executive’s office.\n- $executive is present and has not yet escaped.\n- $antagonist.first has not fully destroyed the local situation."
+    available_when: "- $lines.human_security_takes_control_in_3b\n- $lines.group_reaches_executive_office_in_3b\n- $executive is present and has not yet escaped.\n- $antagonist.first has not fully destroyed the local situation."
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $executive.first $executive.last\n- $antagonist through remote communication\n- Detention-site location information available to $executive"
     dramatic_purpose: "- Put $executive’s self-preservation against $friend’s evidence of her direct responsibility.\n- Let the player evaluate $executive’s bargain before $antagonist.first collapses her position."
     possible_realizations: "- $executive claims surrender is the only way to save the failing facility.\n- $friend confronts her with approvals for experiments.\n- $executive offers all detention-site locations."
@@ -357,7 +357,7 @@ reveals:
       when:
         human_security_control: true
         executive_office_reached: true
-      text: $friend confronts $executive with the experiment approvals. $executive offers the detention-site locations as leverage. The executive screen carries a remote channel marked $antagonist.first.
+      text: $friend confronts $executive with the experiment approvals. $executive offers the detention-site locations as leverage. $lines.executive_screen_remote_channel_in_3b
       earn_when: confronts $executive with approvals
     r2:
       realization_id: SL-3B-B-R2
@@ -382,7 +382,7 @@ reveals:
       when:
         human_security_control: true
         executive_office_reached: true
-      text: $executive offers the detention-site locations. $friend secures them without trusting $executive. The executive screen carries a remote channel marked $antagonist.first.
+      text: $executive offers the detention-site locations. $friend secures them without trusting $executive. $lines.executive_screen_remote_channel_in_3b
       earn_when: examines, inspects, reads, checks, studies, or secures the marked site list
 - id: sl_3b_d
   storylet_id: SL-3B-D
@@ -412,13 +412,13 @@ reveals:
   variants:
     r1:
       realization_id: SL-3B-D-R1
-      intent: $antagonist.first locks down $executive's office, abandons her, and turns the harmless water emergency into a real deluge through the outer access level.
+      intent: $lines.antagonist_turns_emergency_real_in_3b
       commits:
         antagonist_abandoned_executive: true
         facility_destruction_threat: true
       helps_exit: []
       claim_id: k_sl_3b_d_r1
-      says: $antagonist.first locks down $executive's office, abandons her, and turns the harmless water emergency into a real deluge through the outer access level.
+      says: $lines.antagonist_turns_emergency_real_in_3b
       entities: []
       reach: []
       relevance:
@@ -599,3 +599,10 @@ wants:
   theorist: To hold security off long enough for the others to reach the controls.
   executive: To talk the intruders into surrendering to her, so she can take back control.
   antagonist: To stay in command and shut down anything that threatens that.
+lines:
+  group_enters_executive_office_in_3b: $player and $friend enter $executive’s office while $theorist holds off security forces.
+  executive_screen_remote_channel_in_3b: The executive screen carries a remote channel marked $antagonist.first.
+  executive_office_waits_beyond_corridors_in_3b: $executive's executive office waits beyond the security corridors.
+  human_security_takes_control_in_3b: $secret_system has been overloaded enough that human security has taken direct control.
+  group_reaches_executive_office_in_3b: $player and $friend have reached $executive’s office.
+  antagonist_turns_emergency_real_in_3b: $antagonist.first locks down $executive's office, abandons her, and turns the harmless water emergency into a real deluge through the outer access level.

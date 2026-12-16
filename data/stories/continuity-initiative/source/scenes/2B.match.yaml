@@ -186,6 +186,7 @@ claims:
     - keep $theorist's name
     - $secret_system files copied
     - copied files
+    not_yet_known: What the archive holds on $player.
   k_sl_2b_b_r5:
     aliases:
     - $theorist's name erased
@@ -242,12 +243,14 @@ claims:
     - record now has a gap
     - development record gap
     - missing name from the development record
+    not_yet_known: Who will answer for the $author_record.noun.
   k_bridge_2b_archive_crisis:
     aliases:
     - archive crisis
     - $friend's resistance
     leak_terms:
     - $friend's resistance
+    not_yet_known: What $friend was doing before she vanished.
   k_scene_2b_entry:
     aliases:
     - archive

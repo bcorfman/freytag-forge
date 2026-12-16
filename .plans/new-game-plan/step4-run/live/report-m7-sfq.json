@@ -1,0 +1,14 @@
+{
+  "calls_per_line": 2.0,
+  "estimated_usd": 0.006849719,
+  "lines": 4,
+  "proof": "m7-sfq",
+  "requests": 8,
+  "setup_failures": [],
+  "stopped": null,
+  "time_rule_met": true,
+  "transport_mean_s": 5.238496157698575,
+  "transport_p90_s": 8.278411899111234,
+  "wall_mean_s": 5.376609565668601,
+  "wall_p90_s": 8.454694509971887
+}

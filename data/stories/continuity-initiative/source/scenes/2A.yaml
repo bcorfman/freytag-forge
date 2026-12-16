@@ -140,7 +140,7 @@ facts:
     delivery:
       source_kind: npc
       source_entity: shift_supervisor
-      fallback_text: The shift supervisor logs them for a follow-up audit. He lets them enter under closer watch.
+      fallback_text: $lines.logs_followup_2a He lets them enter under closer watch.
   supervisor_convinced:
     purpose: The shift supervisor accepts $player's diagnosis of the real cooling fault.
     delivery:
@@ -153,7 +153,7 @@ facts:
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: $player uses the limited inspection console. It can report faults and cycle noncritical systems. It cannot open detention cells or change the main flood controls.
+      fallback_text: $player uses the limited inspection console. It can report faults and cycle noncritical systems. $lines.console_cannot_open_2a
       nudge_text: The inspection console is still lit with its water-pressure, ventilation, door and lighting readouts. Nobody has touched it.
   inspection_window_missed:
     purpose: The supervisor's inspection window closed before $player resolved the incident.
@@ -270,12 +270,12 @@ reveals:
     possible_realizations: "- $player feels the cooling lines, reads the gauge, or traces the vent.\n- The supervisor asks what is failing and what happens if nobody fixes it."
     effects: '- May set `manifold_fault_found`.'
     completion: '- $player has found the cooling-water pressure fault.'
-    abort: '- The scene is no longer `2A`.'
+    abort: '$lines.scene_ends_2a'
     protected_boundary: "- The full diagnosis and restricted access remain unresolved until the supervisor hears $player's explanation."
   variants:
     r1:
       realization_id: SL-2A-B-R1
-      intent: $player finds the cooling-water pressure fault at the manifold.
+      intent: $lines.fault_found_2a
       commits:
         manifold_fault_found: true
       helps_exit: []
@@ -283,7 +283,7 @@ reveals:
       - 2A.3
       - 2A.4
       claim_id: k_sl_2a_b_r1
-      says: $player finds the cooling-water pressure fault at the manifold.
+      says: $lines.fault_found_2a
       entities:
       - player
       - shift_supervisor
@@ -330,8 +330,8 @@ reveals:
     possible_realizations: "- The supervisor takes them to the cooling manifold and says, “Show me.”\n- $player feels the pipe, reads the gauge, and traces the vent.\n- She explains the real pressure fault in her own words.\n- A camera turns toward $theorist and stays on him.\n- The inspection console reports faults and cycles noncritical systems.\n- The console cannot open detention cells or change the main flood controls."
     effects: "- May set `restricted_corridor_access`.\n- May set `executive_observing_infiltrators`.\n- May set `inspection_console_used`.\n- A doubtful explanation may set `cover_suspected`."
     completion: '- $player and $theorist have reached the infrastructure corridors.'
-    abort: '- The scene is no longer `2A`.'
-    protected_boundary: '- $player and $theorist do not learn that $executive is watching them.'
+    abort: '$lines.scene_ends_2a'
+    protected_boundary: '- $lines.watching_them_2a'
   variants:
     r5:
       realization_id: SL-2A-C-R5
@@ -375,7 +375,7 @@ reveals:
       repeatable: false
       when:
         manifold_fault_found: true
-      text: $player proves that the genuine cooling-water pressure fault is real. She finds a ventilation fault. The shift supervisor grants access to the restricted infrastructure corridors. The limited console can report faults and cycle noncritical systems. It cannot open detention cells or change the main flood controls.
+      text: $player proves that the genuine cooling-water pressure fault is real. She finds a ventilation fault. The shift supervisor grants access to the restricted infrastructure corridors. $lines.console_limits_2a $lines.console_cannot_open_2a
       earn_when: diagnoses the cooling fault at the manifold and explains the pressure and ventilation problem to the shift supervisor
     r6:
       realization_id: SL-2A-C-R6
@@ -421,7 +421,7 @@ reveals:
       repeatable: false
       when:
         manifold_fault_found: true
-      text: $player gives a vague account of the cooling-water pressure fault and the ventilation fault. The shift supervisor logs them for a follow-up audit. He lets them enter the restricted infrastructure corridors under closer watch. The limited console can report faults and cycle noncritical systems. It cannot open detention cells or change the main flood controls.
+      text: $player gives a vague account of the cooling-water pressure fault and the ventilation fault. $lines.logs_followup_2a He lets them enter the restricted infrastructure corridors under closer watch. $lines.console_limits_2a $lines.console_cannot_open_2a
       earn_when: gives a vague or overlong explanation of the cooling and ventilation faults to the shift supervisor
 - id: sl_2a_e
   storylet_id: SL-2A-E
@@ -447,19 +447,19 @@ reveals:
     possible_realizations: '- $player asks $theorist about the badges or checks them.'
     effects: '- Sets `badge_craft_noted`.'
     completion: "- $player has noticed $theorist's precise knowledge of the badge readers."
-    abort: '- The scene is no longer `2A`.'
-    protected_boundary: "- The protected system, $theorist's past, and $executive's interest remain undisclosed."
+    abort: '$lines.scene_ends_2a'
+    protected_boundary: "- $lines.undisclosed_history_2a"
   variants:
     r1:
       realization_id: SL-2A-E-R1
-      intent: $theorist knows exactly what the badge readers check.
+      intent: $lines.badge_readers_2a
       commits:
         badge_craft_noted: true
       helps_exit: []
       from_outline:
       - 2A.2
       claim_id: k_sl_2a_e_r1
-      says: $theorist knows exactly what the badge readers check.
+      says: $lines.badge_readers_2a
       entities:
       - player
       - theorist
@@ -506,8 +506,8 @@ reveals:
     possible_realizations: "- $player reads or checks the alarm log on the supervisor's tablet."
     effects: '- Sets `alarm_log_read`.'
     completion: '- $player has read the cooling alarm history.'
-    abort: '- The scene is no longer `2A`.'
-    protected_boundary: "- The protected system, $theorist's past, and $executive's interest remain undisclosed."
+    abort: '$lines.scene_ends_2a'
+    protected_boundary: "- $lines.undisclosed_history_2a"
   variants:
     r1:
       realization_id: SL-2A-F-R1
@@ -566,8 +566,8 @@ reveals:
     possible_realizations: '- $player traces or follows the return line from the manifold.'
     effects: '- Sets `return_line_traced`.'
     completion: '- $player has traced the return line to the pumps and the heavy door.'
-    abort: '- The scene is no longer `2A`.'
-    protected_boundary: "- The protected system, $theorist's past, and $executive's interest remain undisclosed."
+    abort: '$lines.scene_ends_2a'
+    protected_boundary: "- $lines.undisclosed_history_2a"
   variants:
     r1:
       realization_id: SL-2A-G-R1
@@ -624,19 +624,19 @@ reveals:
     possible_realizations: '- $player looks at or watches the security camera.'
     effects: '- Sets `camera_on_theorist_seen`.'
     completion: '- $player has seen the camera turn toward $theorist.'
-    abort: '- The scene is no longer `2A`.'
+    abort: '$lines.scene_ends_2a'
     protected_boundary: "- The reason for the camera's attention remains undisclosed."
   variants:
     r1:
       realization_id: SL-2A-H-R1
-      intent: The security camera has turned toward $theorist.
+      intent: $lines.camera_turns_2a
       commits:
         camera_on_theorist_seen: true
       helps_exit: []
       from_outline:
       - 2A.4
       claim_id: k_sl_2a_h_r1
-      says: The security camera has turned toward $theorist.
+      says: $lines.camera_turns_2a
       entities:
       - player
       - theorist
@@ -685,8 +685,8 @@ reveals:
     possible_realizations: "- The supervisor’s patience ends.\n- He escorts $player and $theorist to the manifold and watches the test.\n- $player proves the fault well enough to reach the infrastructure corridors.\n- The supervisor logs the inspection for follow-up."
     effects: "- Sets `restricted_corridor_access`.\n- Sets `executive_observing_infiltrators`.\n- Sets `inspection_console_used`.\n- Sets `cover_suspected`.\n- Sets `supervisor_escorting`."
     completion: '- $player and $theorist have reached the infrastructure corridors under watch.'
-    abort: '- The scene is no longer `2A`.'
-    protected_boundary: '- $player and $theorist do not learn that $executive is watching them.'
+    abort: '$lines.scene_ends_2a'
+    protected_boundary: '- $lines.watching_them_2a'
   variants:
     r1:
       realization_id: SL-2A-D-R1
@@ -844,3 +844,13 @@ order:
 wants:
   theorist: To get past the gate and on to the records without drawing any eyes to himself.
   shift_supervisor: To see proof of the cooling fault before he lets two unexpected inspectors go any farther.
+lines:
+  fault_found_2a: $player finds the cooling-water pressure fault at the manifold.
+  watching_them_2a: $player and $theorist do not learn that $executive is watching them.
+  undisclosed_history_2a: The protected system, $theorist's past, and $executive's interest remain undisclosed.
+  badge_readers_2a: $theorist knows exactly what the badge readers check.
+  camera_turns_2a: The security camera has turned toward $theorist.
+  console_limits_2a: The limited console can report faults and cycle noncritical systems.
+  logs_followup_2a: The shift supervisor logs them for a follow-up audit.
+  scene_ends_2a: '- The scene is no longer `2A`.'
+  console_cannot_open_2a: It cannot open detention cells or change the main flood controls.

@@ -167,6 +167,15 @@ def _reply_format(fmt: Mapping[str, Any]) -> list[str]:
     return lines
 
 
+def _screenplay_block(payload: Mapping[str, Any], key: str, heading: str) -> list[str]:
+    if key not in payload:
+        return []
+    values = payload[key]
+    if not isinstance(values, list) or not all(isinstance(item, str) for item in values):
+        raise ValueError(f"{key} must be a list of strings")
+    return [heading, *(f"- {_value(item)}" for item in values)]
+
+
 def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
     _check(
         payload,
@@ -183,6 +192,9 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
             "known",
             "earlier_in_line",
             "just_shown",
+            "standing_facts",
+            "already_shown",
+            "not_known_yet",
             "repair",
         },
         "payload",
@@ -220,6 +232,7 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
         user.append(f"- Pressure: {_value(outline['pressure'])}")
     if "just_shown" in payload:
         user.append(f"- Just shown: {_value(payload['just_shown'])}")
+    user.extend(_screenplay_block(payload, "standing_facts", "STANDING FACTS:"))
     user.extend(f"- Known: {_value(item)}" for item in payload.get("known", []))
     for custody in scene["custody"]:
         _check(custody, {"thing", "holder"}, "custody")
@@ -238,6 +251,8 @@ def render_draft(payload: dict[str, Any]) -> tuple[str, str]:
             if remembered.get("about"):
                 line += f" About: {_value(remembered['about'])}."
             user.append(line)
+    user.extend(_screenplay_block(payload, "already_shown", "ALREADY SHOWN:"))
+    user.extend(_screenplay_block(payload, "not_known_yet", "NOT KNOWN YET:"))
     user.extend(["", "THINGS:", *(_row(row) for row in scene["things"]), "", "PLACES:"])
     here = places["here"]
     _check(here, {"name", "description"}, "PLACES.here")
