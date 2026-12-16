@@ -314,6 +314,8 @@ def repair_payload(
             continue
         for field in refusal.get("fields", ("",)) or ("",):
             problem = reason_for(refusal["step"], code)
+            if code == "narration_known_term_leak" and refusal.get("term"):
+                problem = f'Do not write "{refusal["term"]}".'
             if code == "undeclared_state" and field.startswith("changes.") and field.count(".") == 1:
                 index_text = field.split(".")[1]
                 changes = first_reply.get("changes") if isinstance(first_reply, Mapping) else None

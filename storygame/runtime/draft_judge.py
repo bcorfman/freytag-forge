@@ -383,13 +383,20 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             engine,
             reveal_id,
             delivery_text,
-            listed_names=listed_names_in(prepared.request.payload),
+            listed_names=listed_text_in(prepared.request.payload),
         )
     except ProposalValidationError as error:
         record = finish_refusal(
             base,
             stop="piece_failure",
-            refusals=[refusal(10, getattr(error, "code", None) or "narration_safety", ["prose"])],
+            refusals=[
+                refusal(
+                    10,
+                    getattr(error, "code", None) or "narration_safety",
+                    ["prose"],
+                    term=getattr(error, "term", None),
+                )
+            ],
             raw_replies=[raw],
             parsed=parsed,
             prose=reply.prose,
@@ -438,6 +445,24 @@ def listed_names_in(payload):
         for row in group
         if isinstance(row, dict) and isinstance(row.get("name"), str)
     )
+
+
+def listed_text_in(payload):
+    values = list(listed_names_in(payload))
+
+    def collect(value):
+        if isinstance(value, str):
+            values.append(value)
+        elif isinstance(value, dict):
+            for child in value.values():
+                collect(child)
+        elif isinstance(value, list):
+            for child in value:
+                collect(child)
+
+    collect(payload.get("scene", {}).get("things", ()))
+    collect(payload.get("PLACES", {}))
+    return tuple(values)
 
 
 def _review_request(prepared, reply, parsed, reveal_id, projection):

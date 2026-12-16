@@ -688,6 +688,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "pressure_gauge",
+        "value": "facility_perimeter"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "purge_chamber",
         "value": "regional_facility"
       },
@@ -816,6 +822,12 @@
         "predicate": "wk_place_text",
         "subject": "player_watch",
         "value": "up her long grey sleeve"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "pressure_gauge",
+        "value": "a dial on the return line of the cooling manifold"
       },
       {
         "object": null,
@@ -1050,6 +1062,12 @@
         "predicate": "wk_relation",
         "subject": "player_watch",
         "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "pressure_gauge",
+        "value": "in"
       },
       {
         "object": null,
