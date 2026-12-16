@@ -31,6 +31,11 @@ DAMAGE_REPAIR_PROBLEM = (
     "This field has a value that is not allowed. Use damage only for destroyed or incapacitated. "
     "Otherwise remove that change and keep the rest of your reply."
 )
+MISSING_PLAYER_MOVE_PROBLEM = (
+    "you listed {name} in attempt.relocates but no change moves {name}; if the draft takes {name} to another place, "
+    "add a place change for {name} to a place listed in PLACES; if it does not, leave {name} out of relocates and "
+    "write that {name} stays."
+)
 
 _REASONS = {
     "bad_json": "The reply was not valid JSON.",
@@ -137,6 +142,32 @@ def missing_player_named_name(reply: Mapping | None, command: str, refusal: Mapp
             continue
         return name
     return None
+
+
+def missing_player_move_names(reply: Mapping | None, state) -> tuple[tuple[str, int], ...]:
+    if not isinstance(reply, Mapping):
+        return ()
+    attempt = reply.get("attempt")
+    relocates = attempt.get("relocates") if isinstance(attempt, Mapping) else None
+    changes = reply.get("changes")
+    if not isinstance(relocates, Sequence) or not isinstance(changes, Sequence):
+        return ()
+    protagonist_id = state.package.world.protagonist_id
+    moved = {
+        binding.entity_id
+        for change in changes
+        if isinstance(change, Mapping)
+        and change.get("op") == "place"
+        and (binding := bind_name(state, change.get("thing"))).status == "bound"
+    }
+    named_relocates = ((index, name) for index, name in enumerate(relocates) if isinstance(name, str))
+    return tuple(
+        (name, index)
+        for index, name in named_relocates
+        if (binding := bind_name(state, name)).status == "bound"
+        and binding.entity_id == protagonist_id
+        and protagonist_id not in moved
+    )
 
 
 def _invalid_status_change(previous_reply: str, field: str) -> bool:
@@ -325,5 +356,12 @@ def repair_payload(
                 problem = DAMAGE_REPAIR_PROBLEM
             row = {"field": field, "problem": problem}
             problems.append(row)
+    for name, index in missing_player_move_names(first_reply, state):
+        problems.append(
+            {
+                "field": f"attempt.relocates.{index}",
+                "problem": MISSING_PLAYER_MOVE_PROBLEM.format(name=name),
+            }
+        )
     payload["repair"] = {"previous_reply": previous_reply, "problems": problems}
     return payload
