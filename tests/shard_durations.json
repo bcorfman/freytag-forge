@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "tests/test_1a_playthrough_story.py": 1.62,
     "tests/story_source/test_catalog_terms.py": 15.49,
     "tests/story_source/test_cli_add_name.py": 3.36,
     "tests/story_source/test_cli_core.py": 0.34,
