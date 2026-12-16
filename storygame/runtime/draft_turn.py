@@ -60,6 +60,7 @@ from storygame.runtime.world_model import world_for, world_schema_for
 
 _TAKE_VERBS = ("take", "grab", "pick up", "lift", "get", "collect", "hold")
 _LAPTOP_USE_VERBS = ("read", "plug", "insert", "open", "check", "view", "search", "load", "play")
+_DISCOVERY_USE_VERBS = ("plug", "insert", "read", "view", "check")
 
 
 def _published_record(record: PieceRecord, attempt: str) -> str:
@@ -220,6 +221,9 @@ def _prepare_piece(
     piece = _prepare_seated_use(setup_state, piece)
     setup_engine.last_projection = setup_engine.projector.project(setup_state, PLAYER_AUDIENCE, "")
     handles = offered_opportunities(setup_engine.last_projection)
+    forced_discovery = _seated_use_discovery(setup_state, piece, setup_engine.last_projection)
+    if forced_discovery not in handles.values():
+        forced_discovery = None
     payload, trimmed = _build_draft_payload_with_trim(
         setup_state,
         command=piece,
@@ -269,6 +273,39 @@ def _prepare_piece(
         request=request,
         projection=setup_engine.last_projection,
         source_state=state,
+        forced_discovery=forced_discovery,
+    )
+
+
+def _seated_use_discovery(state, command, projection):
+    bare = command.strip().casefold()
+    if bare.startswith("please "):
+        bare = bare[7:].lstrip()
+    if not any(bare == verb or bare.startswith(f"{verb} ") for verb in _DISCOVERY_USE_VERBS):
+        return None
+    return next((item.id for item in projection.reveal_universe if _seated_use_matches(state, command, item)), None)
+
+
+def _seated_use_matches(state, command, definition):
+    definition = state.package.knowledge_indexes.by_id[definition.id]
+    world = world_for(state.package, state.facts)
+    protagonist = state.package.world.protagonist_id
+    items = {item.id: item for item in state.package.world.items}
+    held = {item_id for item_id in items if world.holder(item_id) == protagonist}
+    held_item = next(
+        (
+            item_id
+            for entity_id in definition.entity_ids
+            for item_id in held
+            if item_id == entity_id or (items.get(entity_id) is not None and item_id in items[entity_id].fallback_ids)
+        ),
+        None,
+    )
+    if held_item is None or not _names_thing(command, (*world.names(held_item), *items[held_item].scoped_aliases)):
+        return False
+    return any(
+        items.get(entity_id) is not None and items[entity_id].use_seated and world.can_reach(protagonist, entity_id).ok
+        for entity_id in definition.reach_entity_ids
     )
 
 
