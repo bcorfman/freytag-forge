@@ -476,3 +476,100 @@ Claire raises the stolen radio to her mouth and calls out to Daniel, asking him 
 > Begin the public broadcast.
 Claire reaches for the broadcast control panel on the executive desk, intending to start a public broadcast. Josephine watches, concerned about the potential consequences. Diana's eyes narrow, unsure what Claire plans to say.
 (3B turn 105) [3s]
+
+> Read Preston's remote channel on the executive screen.
+Claire walks over to the executive desk and examines the executive screen, focusing on the remote channel marked Preston. Josephine stands beside her, watching with interest. The screen displays a live feed of Preston, who appears to be in a secure location, possibly the broadcast chamber. He seems to be monitoring the situation at the facility, his eyes fixed on a bank of screens in front of him. Preston locks down Diana's office. He turns the harmless water emergency into a real deluge through the outer access level. The access panel past the broadcast controls has fresh tool marks. Claire speculates that maybe Daniel could get it open.
+(3B turn 106) [11s]
+
+> Find Preston's flood order.
+Claire searches the executive desk and screen for any sign of Preston's flood order, trying to understand why he would choose to trap his own wife and others in the deluge.
+(3B turn 107) [2s]
+
+> Confront Diana with the approvals.
+Claire confronts Diana with the experiment approvals, her eyes narrowing as she demands to know what they entail. Josephine watches the exchange, her expression thoughtful, while Diana's face remains calm, though a hint of defensiveness creeps into her voice. Preston will call the evidence fabricated. Only Daniel can say otherwise.
+(3B turn 108) [8s]
+
+> Ask Daniel to send a confession.
+That did not work.
+(3B turn 108) [12s]
+
+> Begin the public broadcast.
+Claire approaches the broadcast control panel on the executive desk, intending to start the public broadcast. Josephine stands by, watching her. Diana, still in the office, eyes them warily. Daniel holds the relay open against the security lockdown. Claire and Josephine can begin the broadcast. Daniel disconnects the relay from JANUS and holds it open while Claire and Josephine begin the broadcast. The evidence is moving beyond Preston's control as water rises through the outer access level. The broadcast chamber lights are steady. Daniel's relay is open. Josephine's evidence package is ready to send. Water is entering the outer access level.
+(3C turn 109) [12s]
+
+> Send the evidence package from the broadcast controls.
+Claire looks around the broadcast chamber for Josephine's evidence package, but it's nowhere to be found. Josephine had said it was ready to send, but now Claire can't see it anywhere. The broadcast controls are still active, with Daniel's relay open, but without the evidence package, there's nothing to send.
+(3C turn 110) [12s]
+
+> Ask Josephine to start the broadcast.
+Claire asks Josephine to start the broadcast. Josephine looks at her and then at the equipment, considering the request.
+(3C turn 111) [2s]
+
+> Send the evidence to the news networks.
+Claire attempts to send the evidence to the news networks using her laptop, but she's not sure if it will work given their current situation. She looks at Josephine, who is watching her with a concerned expression.
+(3C turn 112) [7s]
+
+> Answer Preston's terrorist claim.
+Claire attempts to answer Preston's terrorist claim using the stolen radio, but she's not sure if she can reach him or if anyone is even listening. Josephine looks at her with concern, wondering what she's trying to accomplish. When Preston calls Josephine a terrorist, she answers with live revolts. The truth is impossible to contain. Diana still holds the Portable data case in her hands.
+(3C turn 113) [7s]
+
+> Chase Diana.
+Claire rushes towards Diana, trying to catch up to her in the broadcast chamber. Josephine follows close behind, her eyes fixed on the Portable data case still clutched in Diana's hands.
+(3C turn 114) [3s]
+
+> Go to the executive office.
+Claire heads to the executive office, Josephine walking alongside her. Diana is still there, holding the Portable data case.
+(3C turn 115) [5s]
+
+> Take the data case from Diana.
+Claire reaches for the Portable data case in Diana's hands, trying to take it from her. Diana's grip on the case tightens, her eyes narrowing slightly as she looks at Claire.
+(3C turn 116) [8s]
+
+> Restore power to the drainage pumps.
+Claire tries to restore power to the drainage pumps, but she's not sure where to start. Josephine, who is WITH her, looks at her with a questioning expression. The executive desk, with its broadcast control panel, is still in front of them. Diana, still holding the Portable data case, watches them with a mixture of curiosity and suspicion.
+(3C turn 117) [6s]
+
+> Open the surface gates.
+Claire tries to open the surface gates, but they are shut and she has no way to access them from the executive office. She looks at the broadcast control panel on the executive desk, wondering if it might have some connection to the gates.
+(3C turn 118) [3s]
+
+> Lead the captives to the surface.
+Claire decides to take the Portable data case from Diana, knowing it could be crucial in leading the captives to the surface. She reaches out to grab it, her eyes locked on Diana's. Josephine watches the scene unfold, ready to intervene if necessary. The air is tense with anticipation as Claire attempts to take the data case. Claire takes the Portable data case from Diana. Josephine sends its prisoner locations to independent networks. The drainage pumps need power. Water rises around the drainage pump controls. Dawn finds Josephine alive and Claire reunited with her. The captives are out. Daniel was last seen holding the relay, and no one knows what happened to him. Preston is still out there. Their old lives are gone. The surge, not a plan, carried the captives out. No one yet knows how many. Copies are with independent networks. The prisoners hold Diana. Daniel's confession stood beside the record.
+(3C turn 119) [11s]
+
+> Go to the infrastructure corridors.
+The story ends here.
+(3C turn 119) [0s]
+
+> Restore power to the drainage pumps.
+The story ends here.
+(3C turn 119) [0s]
+
+> Open the surface gates.
+The story ends here.
+(3C turn 119) [0s]
+
+> Lead the captives to the surface.
+The story ends here.
+(3C turn 119) [0s]
+
+
+---
+
+# Check after the last fix: the 2B choice, three games
+
+
+> NEW
+Claire and Daniel come through the cooling-service panel into the records archive just as the lights come up at the far end. An audit sweep has started. Voices and footsteps are working their way down the aisles toward them. They have a few minutes among the archive terminals. Daniel whispers, "Use the archive terminals. Pull your own file first. My name may be on whatever you find. If it is, let me delete it before we copy the files, or tell me to leave it. Your call."
+
+
+The supervisor logged them at the gate, and the audit sweep has started early because of it. The voices are already close, working down the nearest aisle. Claire and Daniel have barely a minute among the archive terminals.
+(2B turn 26) [0s]
+
+> Read my file on the archive terminal.
+Claire rushes to the nearest archive terminal and starts typing, her fingers flying across the keyboard as she searches for her own records. Daniel watches anxiously, his eyes darting between the terminal and the approaching voices. The terminal beeps, and her information appears on the screen. She scans the contents, her eyes widening as she takes in the information. Claire pulls her own file. It says she was retained to lead investigators to Voss. Claire was bait. The build record for the system names Daniel Voss as an author. Daniel whispers, "Let me delete my name from the record before we copy the files. Or tell me to leave it. Your call."
+(2B turn 27) [8s]
+
+> Tell Daniel to leave his name in the record.
+Claire tells Daniel to leave his name in the record, as the audit sweep led by the shift supervisor draws closer. Daniel looks at her warily, then nods and begins to access the build record on the nearest terminal. The file names the system JANUS. Daniel admits that he helped write JANUS. He says he tried to stop it after he learned its purpose. Claire keeps his name in the record. The JANUS files are copied. Claire carries the copied files. The medical terminal prints a maintenance line that ends with the name Josie. Only Claire uses that name. Before the audit reaches the aisle, Claire has time to type one reply on the medical terminal.
+(2B turn 28) [6s]
