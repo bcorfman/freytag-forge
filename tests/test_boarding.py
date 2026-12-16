@@ -41,8 +41,8 @@ def test_going_to_vehicle_boards():
     result = board_vehicle(world, PACKAGE, sw("Go out to $player.first's truck."), answer)
 
     assert result.steps == (
-        sw("$player.first sat down in the driver's seat."),
-        sw("$player.first's laptop sat on the center console."),
+        sw("$player.first gets into the driver's seat of her truck."),
+        sw("$player.first's laptop sits on the center console."),
     )
     assert result.asked is True
     assert asked == [(sw("Go out to $player.first's truck."), sw("$player.first's truck"))]
@@ -61,7 +61,7 @@ def test_only_boarding_command_is_consumed_after_seating():
     )
 
     assert result.command == sw(
-        "$player.first sat down in the driver's seat. $player.first's laptop sat on the center console."
+        "$player.first gets into the driver's seat of her truck. $player.first's laptop sits on the center console."
     )
     assert result.command_consumed is True
     assert world.parent("player") == "truck_driver_seat"
@@ -80,7 +80,7 @@ def test_boarding_command_with_another_action_is_not_consumed():
 
     assert result.command == (
         sw(
-            "$player.first sat down in the driver's seat. $player.first's laptop sat on the center console. Drive $player.first's truck."  # noqa: E501
+            "$player.first gets into the driver's seat of her truck. $player.first's laptop sits on the center console. Drive $player.first's truck."  # noqa: E501
         )
     )
     assert result.command_consumed is False
@@ -92,12 +92,12 @@ def test_boards_vehicle_and_notices_visible_laptop():
     result = board_vehicle(world, PACKAGE, sw("Get in $player.first's truck."), lambda *_: True)
 
     assert result.steps == (
-        sw("$player.first sat down in the driver's seat."),
-        sw("$player.first's laptop sat on the center console."),
+        sw("$player.first gets into the driver's seat of her truck."),
+        sw("$player.first's laptop sits on the center console."),
     )
     assert result.command == (
         sw(
-            "$player.first sat down in the driver's seat. $player.first's laptop sat on the center console. Get in $player.first's truck."  # noqa: E501
+            "$player.first gets into the driver's seat of her truck. $player.first's laptop sits on the center console. Get in $player.first's truck."  # noqa: E501
         )
     )
     assert world.parent("player") == "truck_driver_seat"
@@ -130,8 +130,8 @@ def test_contextual_boarding_uses_the_only_vehicle_in_the_area():
     result = board_vehicle(world, PACKAGE, "Get in.", lambda *args: asked.append(args) or True)
 
     assert result.steps == (
-        sw("$player.first sat down in the driver's seat."),
-        sw("$player.first's laptop sat on the center console."),
+        sw("$player.first gets into the driver's seat of her truck."),
+        sw("$player.first's laptop sits on the center console."),
     )
     assert asked == [("Get in.", sw("$player.first's truck"))]
     assert world.parent("player") == "truck_driver_seat"
@@ -156,7 +156,7 @@ def test_boarding_omits_a_carried_laptop_notice():
 
     result = board_vehicle(world, PACKAGE, "Get in.", lambda *_: True)
 
-    assert result.steps == (sw("$player.first sat down in the driver's seat."),)
+    assert result.steps == (sw("$player.first gets into the driver's seat of her truck."),)
 
 
 def test_boarding_omits_a_laptop_left_in_the_house():
@@ -166,7 +166,7 @@ def test_boarding_omits_a_laptop_left_in_the_house():
 
     result = board_vehicle(world, PACKAGE, "Get in.", lambda *_: True)
 
-    assert result.steps == (sw("$player.first sat down in the driver's seat."),)
+    assert result.steps == (sw("$player.first gets into the driver's seat of her truck."),)
 
 
 def test_already_aboard_is_asked_but_not_consumed():
@@ -309,12 +309,12 @@ def test_capture_records_boarding_steps_and_prefix():
     record = WorldCapture(provider, ask).before_turn(sw("Get in $player.first's truck."))
 
     assert record["boarding_steps"] == [
-        sw("$player.first sat down in the driver's seat."),
-        sw("$player.first's laptop sat on the center console."),
+        sw("$player.first gets into the driver's seat of her truck."),
+        sw("$player.first's laptop sits on the center console."),
     ]
     assert record["boarding_asked"] is True
     assert record["boarding_command_consumed"] is False
-    assert record["command"].startswith(sw("$player.first sat down in the driver's seat."))
+    assert record["command"].startswith(sw("$player.first gets into the driver's seat of her truck."))
     assert "boards_vehicle" in seen_questions
     assert "only_boards_vehicle" in seen_questions
     assert world.parent("player") == "truck_driver_seat"
@@ -339,7 +339,7 @@ def test_capture_consumes_a_command_that_only_boards():
     record = WorldCapture(provider, ask).before_turn(sw("Go out to $player.first's truck."))
 
     expected_steps = sw(
-        "$player.first sat down in the driver's seat. $player.first's laptop sat on the center console."
+        "$player.first gets into the driver's seat of her truck. $player.first's laptop sits on the center console."
     )
     assert record["command"] == expected_steps
     assert record["boarding_command_consumed"] is True
@@ -368,12 +368,12 @@ def test_product_provider_omits_only_consumed_boarding_command_from_prompt(
     if only_boards:
         assert captured
         user = provider._section_user_prompt(captured["user"])
-        assert sw("Already done: $player.first sat down in the driver's seat.") in user
-        assert sw("$player.first's laptop sat on the center console.") not in user
+        assert sw("Already done: $player.first gets into the driver's seat of her truck.") in user
+        assert sw("$player.first's laptop sits on the center console.") not in user
         assert provider.last_turn_engine_text is False
     else:
         user = provider._section_user_prompt(captured["user"])
-        before = sw("Already done: $player.first sat down in the driver's seat.")
+        before = sw("Already done: $player.first gets into the driver's seat of her truck.")
 
         assert before in user
         assert "- Go out to the truck." not in user

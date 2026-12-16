@@ -32,7 +32,9 @@ def _provider(knowledge_id: str):
 
 
 def _engine(knowledge_id: str) -> RuntimeEngine:
-    return RuntimeEngine(RuntimeState.bootstrap(PACKAGE), _provider(knowledge_id))
+    state = RuntimeState.bootstrap(PACKAGE)
+    assert world_for(PACKAGE, state.facts).move("player_laptop", "player").ok
+    return RuntimeEngine(state, _provider(knowledge_id))
 
 
 def _has_fact(state: RuntimeState, fact_id: str) -> bool:

@@ -134,7 +134,7 @@ facts:
     delivery:
       source_kind: message
       source_entity: friend
-      fallback_text: $player recovers $friend's $key_evidence.noun from beneath the drawer and reads the files on it. The card identifies the federal emergency program as the $federal_program, which was preparing to choose who remains.
+      fallback_text: $player recovers $friend's $key_evidence.noun from beneath the drawer. She takes it out to her truck and reads the files on her laptop. The card identifies the federal emergency program as the $federal_program, which was preparing to choose who remains.
       cue_text: $player's initials, KMS, are newly carved into a drawer of $friend's workstation. $player did not carve them. In college they left notes for each other under desk drawers.
       costs:
         key_evidence_recovered: true
@@ -1079,7 +1079,7 @@ reveals:
       when:
         key_evidence_recovered: true
       text: The card holds $friend's saved files and a damaged recording. $friend titled the folders after their old dorm, so only $player would read them as a message. The recording warns, "Do not trust the emergency broadcasts." The files name the $federal_program and point to a dead drop at a bench in the park.
-      earn_when: reads the files on $friend's recovered $key_evidence.noun
+      earn_when: plugs $friend's recovered $key_evidence.noun into her laptop or reads the files on it
     r2:
       realization_id: SL-1A-B-R2
       intent: $player plays the recovered card's damaged warning before reading the remaining files.
@@ -1096,7 +1096,8 @@ reveals:
       - friend
       - key_evidence
       - player_laptop
-      reach: []
+      reach:
+      - player_laptop
       relevance:
         entity_ids:
         - key_evidence

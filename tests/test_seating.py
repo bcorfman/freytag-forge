@@ -45,11 +45,11 @@ def test_overturned_chair_is_righted_then_kristin_sits():
     assert result.steps == (
         sw("$player.first set the wooden chair upright."),
         sw("$player.first sat down in the wooden chair."),
-        sw("$player.first picked up her laptop."),
+        sw("$player.first picks up her laptop."),
     )
     assert result.command == (
         sw("$player.first set the wooden chair upright. $player.first sat down in the wooden chair. ")
-        + sw("$player.first picked up her laptop. ")
+        + sw("$player.first picks up her laptop. ")
         + "Read the files on my laptop."
     )
     assert "upright" in world.axis_values("workstation_chair").values()
@@ -65,7 +65,7 @@ def test_upright_chair_only_seats_kristin():
 
     assert result.steps == (
         sw("$player.first sat down in the wooden chair."),
-        sw("$player.first picked up her laptop."),
+        sw("$player.first picks up her laptop."),
     )
     assert world.parent("player") == "workstation_chair"
 
@@ -80,7 +80,7 @@ def test_laptop_on_chosen_seat_is_picked_up():
 
     assert result.steps == (
         sw("$player.first sat down in the wooden chair."),
-        sw("$player.first picked up her laptop."),
+        sw("$player.first picks up her laptop."),
     )
     assert world.holder("player_laptop") == "player"
 
@@ -98,8 +98,8 @@ def test_laptop_on_a_seat_for_another_furniture_is_picked_up():
     )
 
     assert result.steps == (
-        sw("$player.first sat down in the driver's seat."),
-        sw("$player.first picked up her laptop."),
+        sw("$player.first gets into the driver's seat of her truck."),
+        sw("$player.first picks up her laptop."),
     )
     assert world.holder("player_laptop") == "player"
 
@@ -129,7 +129,7 @@ def test_already_seated_picks_up_thing_loose_in_vehicle():
         lambda *_: True,
     )
 
-    assert result.steps == (sw("$player.first picked up her laptop."),)
+    assert result.steps == (sw("$player.first picks up her laptop."),)
     assert world.holder("player_laptop") == "player"
     assert world.parent("player") == "truck_driver_seat"
 
@@ -209,7 +209,7 @@ def test_seating_names_possessive_head_still_asks_and_seats():
     assert result.steps == (
         sw("$player.first set the wooden chair upright."),
         sw("$player.first sat down in the wooden chair."),
-        sw("$player.first picked up her laptop."),
+        sw("$player.first picks up her laptop."),
     )
     assert result.asked is True
 
@@ -240,8 +240,8 @@ def test_truck_laptop_uses_driver_seat_and_is_picked_up():
     )
 
     assert result.steps == (
-        sw("$player.first sat down in the driver's seat."),
-        sw("$player.first picked up her laptop."),
+        sw("$player.first gets into the driver's seat of her truck."),
+        sw("$player.first picks up her laptop."),
     )
     assert world.parent("player") == "truck_driver_seat"
     assert world.holder("player_laptop") == "player"

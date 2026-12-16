@@ -9,6 +9,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
+from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.web_demo import create_demo_app
 from tests._rejection_codes import KNOWN_REJECTION_CODES
@@ -48,6 +49,7 @@ def _run_case(tmp_path: Path, case: str, player_input: str, provider: _EvidenceP
 
     def provider_factory(state):
         state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
+        assert world_for(PACKAGE, state.facts).move("player_laptop", "player").ok
         state.active_event_ids.add("SL-1A-B")
         provider.state = state
         return provider

@@ -257,6 +257,7 @@
     "tests/test_draft_travel.py": 0.83,
     "tests/test_draft_travel_repair.py": 1.7,
     "tests/test_draft_turn.py": 2.19,
+    "tests/test_draft_vehicle_seat.py": 5.55,
     "tests/test_draft_warning_cases.py": 1.62,
     "tests/test_draft_warnings.py": 0.0,
     "tests/test_draft_web.py": 6.74,

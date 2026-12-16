@@ -33,10 +33,11 @@ from storygame.runtime.draft_records import (
     record_update,
     refusal,
 )
-from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
+from storygame.runtime.draft_reply import Change, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_review import review_payload
 from storygame.runtime.draft_route import return_to_route
 from storygame.runtime.draft_threads import apply_thread_effects, sent_closing_thread_ids, with_closing_line
+from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.draft_types import (
     DraftContext,
     DraftLineResult,
@@ -49,6 +50,28 @@ from storygame.runtime.engine_text import draft_name, fixed_article_name, protag
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import world_for
+
+
+def _command_vehicle(command, world, protagonist):
+    bare = command.strip().casefold()
+    if bare.startswith("please "):
+        bare = bare[7:].lstrip()
+    match = re.match(r"^(?:go|head|walk|run|get|climb|return|step|hop)(?: out)? (?:back to|to|into|in) (.+)$", bare)
+    if match is None:
+        return None
+    target = match.group(1).rstrip(".!?")
+    for vehicle_id in world.entity_ids():
+        if not world.is_a(vehicle_id, "vehicle") or world.owner(vehicle_id) != protagonist:
+            continue
+        vehicle_name = world.name(vehicle_id)
+        names = (
+            *world.names(vehicle_id),
+            *((vehicle_name.rsplit("'s ", 1)[-1],) if "'s " in vehicle_name else ()),
+            *(name for seat in world.vehicle_seats(vehicle_id) for name in world.names(seat)),
+        )
+        if any(re.search(rf"(?<!\w){re.escape(name.casefold())}(?!\w)", target) for name in names):
+            return vehicle_id
+    return None
 
 
 def judge_draft(
@@ -64,7 +87,7 @@ def judge_draft(
     context = _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_entity_id)
     if isinstance(context, DraftLineResult):
         return context
-    if context.reveal_id is None and context.review_request is None:
+    if context.review_request is None:
         return _commit(context)
     return _pending_review(context)
 
@@ -130,6 +153,13 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         )
     except ReplyRefused as error:
         return _parse_failure(base, raw, error)
+    forced_discovery = prepared.forced_discovery
+    claimed_discovery = reply.discovery is not None
+    if forced_discovery is not None:
+        forced_handle = next(
+            handle for handle, reveal_id in prepared.request.handles.items() if reveal_id == forced_discovery
+        )
+        reply = replace(reply, discovery=forced_handle)
     denied_refs = denied_addition_refs(
         reply.prose,
         reply.additions,
@@ -222,6 +252,12 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
     proposal = _build_proposal(prepared, starting, base, raw, parsed, reply, engine, changes)
     if isinstance(proposal, DraftLineResult):
         return proposal
+    forced_handle = next(
+        (handle for handle, reveal_id in prepared.request.handles.items() if reveal_id == forced_discovery), None
+    )
+    discovery = proposal[4]
+    if forced_discovery is not None and not claimed_discovery:
+        discovery = {"requested": forced_handle, "verdict": None, "granted": True}
     return DraftContext(
         prepared=prepared,
         raw=raw,
@@ -239,14 +275,15 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         reveal_id=proposal[1],
         delivery_text=proposal[2],
         resolver_projection=proposal[3],
-        discovery=proposal[4],
-        review_request=proposal[5],
+        discovery=discovery,
+        review_request=proposal[5] if forced_discovery is None or claimed_discovery else None,
         review_reasons=proposal[6],
         review=None,
         draft_calls=calls,
         earlier=earlier,
         denied_additions=denied_names,
         dropped_addition_refusals=dropped_addition_refusals,
+        forced_discovery=forced_discovery is not None,
     )
 
 
@@ -346,9 +383,11 @@ def _apply_reply_changes(
 ):
     fixed_set = fixed_ids(starting)
     before_changes = deepcopy(starting)
+    auto_board = _automatic_boarding_change(starting, reply, prepared.request.payload["command"])
+    changes = (*reply.changes, auto_board) if auto_board is not None else reply.changes
     result = apply_changes(
         starting,
-        reply.changes,
+        changes,
         attempt_about=reply.attempt.about,
         attempt_relocates=reply.attempt.relocates,
         fixed_ids=fixed_set,
@@ -386,6 +425,30 @@ def _apply_reply_changes(
         )
         return DraftLineResult("", (record,))
     return result
+
+
+def _automatic_boarding_change(state, reply, command):
+    """Add the implied move when the draft says the player walks to her vehicle."""
+    world = world_for(state.package, state.facts)
+    protagonist = state.package.world.protagonist_id
+    if world.vehicle_aboard(protagonist) is not None:
+        return None
+    command_vehicle_id = _command_vehicle(command, world, protagonist)
+    if command_vehicle_id is None:
+        return None
+    vehicle_id = command_vehicle_id
+    vehicle_places = {vehicle_id, *world.vehicle_seats(vehicle_id)}
+    if any(
+        change.op == "place"
+        and bind_name(state, change.thing).entity_id == protagonist
+        and bind_name(state, change.to).entity_id in vehicle_places
+        for change in reply.changes
+    ):
+        return None
+    reachable, _ = reachable_places(state, protagonist)
+    if world.area(vehicle_id) not in reachable:
+        return None
+    return Change("place", world.name(protagonist), world.name(protagonist), world.name(vehicle_id), False, None)
 
 
 def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, changes):
@@ -580,6 +643,7 @@ def _copy_pending_context(pending: PendingReview) -> DraftContext:
         earlier=source.earlier,
         denied_additions=list(source.denied_additions),
         dropped_addition_refusals=deepcopy(source.dropped_addition_refusals),
+        forced_discovery=source.forced_discovery,
         review_raw=None,
     )
 
@@ -629,13 +693,22 @@ def _review_outcome(context, raw):
         ],
     }
     refusals = []
-    if context.reply.discovery is not None and review.discovery_met != "yes":
+    command = context.prepared.request.payload["command"].strip().casefold()
+    if command.startswith("please "):
+        command = command[7:].lstrip()
+    game_owned_discovery = context.prepared.forced_discovery is not None or (
+        context.reply.discovery is not None
+        and any(
+            command == verb or command.startswith(f"{verb} ") for verb in ("plug", "insert", "read", "view", "check")
+        )
+    )
+    if context.reply.discovery is not None and not game_owned_discovery and review.discovery_met != "yes":
         refusals.append(refusal(12, "discovery_denied", ["discovery"]))
     if review.answers_command == "no":
         refusals.append(refusal(12, "review_not_answered", ["prose"]))
     if review.changes_match == "no":
         refusals.append(refusal(12, "review_changes_mismatch", ["changes"]))
-    if any(not item.uncertain for item in counted_conflicts):
+    if not game_owned_discovery and any(not item.uncertain for item in counted_conflicts):
         refusals.append(refusal(12, "review_conflict", ["prose"]))
     if refusals:
         record = finish_refusal(
@@ -684,6 +757,11 @@ def _commit(context):
     )
     if opening_segments:
         proposal = proposal.model_copy(update={"segments": opening_segments + proposal.segments})
+    boarding_lines = _new_boarding_lines(starting, context.before)
+    if boarding_lines:
+        boarding_segments = tuple(NarrationSegment(kind="narration", text=line) for line in boarding_lines)
+        segments = (*proposal.segments, *boarding_segments)
+        proposal = proposal.model_copy(update={"segments": segments})
     starting.apply_proposal(proposal, canonical_event_ids=(canonical_event_id,) if canonical_event_id else ())
     if _warning_required(context, starting):
         return prepare_draft_warning(
@@ -697,6 +775,33 @@ def _commit(context):
         staged_cue_stage=staged_cue_stage,
     )
     return _record_commit(context, starting, finished)
+
+
+def _new_boarding_lines(state, before):
+    world = world_for(state.package, state.facts)
+    previous = world_for(state.package, before.facts)
+    protagonist = state.package.world.protagonist_id
+    if previous.vehicle_aboard(protagonist) is not None:
+        return ()
+    seat = world.current_seat(protagonist)
+    if seat is None:
+        return ()
+    vehicle = world.seat_anchor(seat)
+    items = {item.id: item for item in state.package.world.items}
+    lines = []
+    if items.get(seat) is not None and items[seat].enter_text:
+        lines.append(items[seat].enter_text)
+    for item_id in sorted(items):
+        item = items[item_id]
+        if (
+            item_id != protagonist
+            and item.notice_text
+            and world.is_visible(item_id)
+            and world.holder(item_id) != protagonist
+            and vehicle in world.chain(item_id)
+        ):
+            lines.append(item.notice_text)
+    return tuple(lines)
 
 
 def _warning_required(context, starting):

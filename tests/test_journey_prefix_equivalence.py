@@ -10,6 +10,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
+from storygame.runtime.world_model import world_for
 from tests.journey_prefix import PLAYED, _blocked_for, _default_walk, _offered
 from tests.test_game_path_journeys import Journey, play
 
@@ -66,6 +67,7 @@ def _assert_equivalent(preferred: tuple[str, ...]) -> None:
 def test_a_preferred_claim_outside_the_four_candidates_is_still_offered() -> None:
     state = RuntimeState.bootstrap(PLAYED)
     state.restore_snapshot(_default_walk().checkpoints[23].snapshot)
+    assert world_for(PLAYED, state.facts).move("player_laptop", "player").ok
     engine = RuntimeEngine(state, _ScriptedProvider(PLAYED, state))
     projection = engine.projector.project(state, PLAYER_AUDIENCE, "")
     expected = tuple(candidate for candidate in projection.candidates if candidate.id not in set())
