@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
+
 from storygame.runtime.contracts import ResolvedTurnProposal
 from storygame.runtime.draft_history import replace_last_record
 from storygame.runtime.draft_pressure import with_pressure_moment
@@ -126,6 +129,8 @@ def prepare_draft_warning(context, starting, proposal, canonical_event_id, stage
         "record": record.model_dump(mode="json"),
         "route_remained": route,
         "sent_closing_thread_ids": sent_closing_thread_ids(context.earlier),
+        "warning_id": "warning_"
+        + hashlib.sha256(json.dumps(state_dump, sort_keys=True).encode("utf-8")).hexdigest()[:16],
     }
     starting.restore_snapshot(starting.snapshot())
     return DraftLineResult(text, (record,))

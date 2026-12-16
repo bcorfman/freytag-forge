@@ -11,10 +11,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import NamedTuple
 
+from storygame.runtime.draft_live import PINNED_MODEL, render_request
 from storygame.runtime.draft_types import DraftRequest, DraftTransportError
-from storygame.runtime.draft_wire import render_draft
-
-PINNED_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
 
 class StopRun(Exception):
@@ -204,14 +202,12 @@ def draft_model(
     """Adapt a step 4 runner to the runtime's draft-line model protocol."""
 
     def model(request: DraftRequest) -> str:
-        if request.kind == "review":
-            system = "\n".join(request.payload["instructions"])
-            user_payload = {key: value for key, value in request.payload.items() if key != "instructions"}
-            user = json.dumps(user_payload, ensure_ascii=False, sort_keys=True)
-            payload = None
-        else:
-            system, user = render_draft(request.payload)
-            payload = {key: value for key, value in request.payload.items() if key != "instructions"}
+        system, user = render_request(request)
+        payload = (
+            None
+            if request.kind == "review"
+            else {key: value for key, value in request.payload.items() if key != "instructions"}
+        )
         try:
             return runner.send(
                 proof=proof,
