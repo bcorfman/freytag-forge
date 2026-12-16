@@ -37,6 +37,13 @@ def known_ids(state: RuntimeState) -> frozenset[str]:
     ids.update(closed_place_ids(state.package, state.facts))
     package_ids = set(world_schema_for(state.package).entities)
     ids.update(entity_id for entity_id in world.entity_ids() if entity_id not in package_ids)
+    vehicles = tuple(
+        entity_id
+        for entity_id in world.entity_ids()
+        if world.is_a(entity_id, "vehicle") and world.owner(entity_id) == protagonist
+    )
+    ids.update(vehicles)
+    ids.update(seat_id for vehicle_id in vehicles for seat_id in world.vehicle_seats(vehicle_id))
     return frozenset(
         entity_id
         for entity_id in ids

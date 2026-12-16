@@ -88,8 +88,8 @@ def test_boarding_turn_sets_enter_request_and_calls_narrator(monkeypatch: pytest
     assert provider.observation_request == ObservationRequest("Enter the truck.", "enter", "player_truck")
     assert provider.last_turn_engine_text is False
     assert sw("- $player.first's laptop. Place: center console.") in user
-    assert sw("- Already done: $player.first sat down in the driver's seat.") in user
-    assert sw("$player.first's laptop sat on the center console.") not in user.split("Already done:", 1)[1]
+    assert sw("- Already done: $player.first gets into the driver's seat of her truck.") in user
+    assert sw("$player.first's laptop sits on the center console.") not in user.split("Already done:", 1)[1]
 
 
 def test_already_aboard_turn_is_engine_refused_without_observation(monkeypatch: pytest.MonkeyPatch) -> None:

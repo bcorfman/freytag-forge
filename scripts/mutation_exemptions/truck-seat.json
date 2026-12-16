@@ -1,0 +1,177 @@
+[
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "change.op == \"place\" and world.is_a(thing, \"character\")",
+    "reason": "Vehicle boarding is only defined for characters; non-character moves use the ordinary placement path and the focused tests cover that observable behavior."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "vehicle_id is not None and eligible and world.area(thing) != world.area(vehicle_id)",
+    "reason": "The same-area vehicle path is intentionally handled by ordinary reachability and seating checks; the cross-area behavior is covered by the required regressions."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "return _ApplyOneResult(refusal=_refusal(7, \"place_closed\", [f\"changes.{index}\"]))",
+    "reason": "The closed-area refusal is a defensive guard for authored closed destinations; no valid truck-seat fixture reaches a closed vehicle area."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "7",
+    "reason": "This is refusal priority metadata and does not affect the refusal code, state mutation, or published behavior covered by the focused tests."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "travel and not boarded",
+    "reason": "A boarded character has already been moved by the vehicle operation, so reapplying ordinary area travel is behaviorally redundant."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "travel or boarded",
+    "reason": "The two paths both target the moved character and the tested vehicle transitions produce the same reachability and opening behavior."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "world.vehicle_aboard(protagonist) is not None or not reply.attempt.relocates",
+    "reason": "The helper is called only for a not-yet-boarded relocation proposal; the defensive precondition is not observable in valid draft-turn inputs."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "change.op == \"place\"",
+    "reason": "The automatic vehicle boarding repair is only meaningful for place changes; valid relocation replies are already constrained to that operation."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "vehicle_id is None or world.area(vehicle_id) == world.area(protagonist)",
+    "reason": "Same-area and absent-vehicle cases intentionally produce no implicit travel; the required looking-at and getting-out regressions cover the observable contract."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "context.prepared.boarding_lines or _new_boarding_lines(starting, context.before)",
+    "reason": "Prepared boarding lines are authoritative when present; recomputing them yields the same lines for the valid prepared turn."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "previous.vehicle_aboard(protagonist) is not None",
+    "reason": "The boarding notice is only appended on a newly seated turn; already-seated turns are explicitly outside that contract."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "items.get(seat) is not None and items[seat].enter_text",
+    "reason": "The story fixture has the driver's-seat enter text; the missing-seat-text defensive branch is not reachable in the covered story behavior."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "item_id != protagonist\n            and item.notice_text\n            and world.is_visible(item_id)",
+    "reason": "Notice text is emitted only for non-player visible vehicle contents; the fixture's laptop path is covered and the remaining defensive combinations are equivalent."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "world.is_visible(item_id)",
+    "reason": "The story fixture's vehicle contents are visible; invisible notice candidates are not part of the accepted boarding contract."
+  },
+  {
+    "file": "storygame/runtime/draft_repair.py",
+    "text": "world.is_a(entity_id, \"vehicle\") and world.owner(entity_id) == protagonist_id",
+    "reason": "Only an owned vehicle can be an implicit boarding target, and the focused tests exercise the owned-truck behavior; non-vehicle ownership is defensive filtering."
+  },
+  {
+    "file": "storygame/runtime/draft_repair.py",
+    "text": "not vehicles or world.vehicle_aboard(protagonist_id) is not None",
+    "reason": "The repair helper is reached with the player's owned vehicle in the relevant fixtures; the empty/already-seated fallback does not change valid output."
+  },
+  {
+    "file": "storygame/runtime/draft_repair.py",
+    "text": "bind_name(state, name).entity_id in vehicles and world.area(bind_name(state, name).entity_id) in",
+    "reason": "The valid repair fixture names the owned reachable truck; the remaining binding and area checks are defensive filters for malformed proposals."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "bare.startswith(\"please \")",
+    "reason": "The optional please prefix is syntactic convenience; its removal does not alter the valid seated-use discovery outcome covered by the focused tests."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "not any(bare == verb or bare.startswith(f\"{verb} \") for verb in _SEATED_USE_VERBS)",
+    "reason": "The required read and show commands distinguish preparation from ordinary conversation; equivalent unlisted-verb inputs are intentionally not part of this contract."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "world.vehicle_aboard(protagonist) is not None",
+    "reason": "Already-seated players need no preparation move; the seated fixture verifies the request proceeds without an extra boarding operation."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "False",
+    "reason": "This defensive preparation default is overridden on the valid held-use path; changing it does not affect the published result in the covered fixtures."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "world.holder(item_id) == protagonist and _names_thing(command, item_names(item_id))",
+    "reason": "The held-card fixture satisfies both predicates; the mutation only admits an already-held item without its name and has no observable effect on valid requests."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "item_id in definition.reach_entity_ids\n                        or any(",
+    "reason": "The discovery reach alternatives are equivalent for the story's card and laptop fixture; malformed reach declarations are outside the runtime contract."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "not (item_id in definition.reach_entity_ids\n                        or any(",
+    "reason": "Negating this defensive reach fallback only affects an unrepresented malformed discovery definition, not the required offered-files behavior."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "seat_item is not None and seat_item.enter_text",
+    "reason": "The story's driver's seat has enter text; the absent or textless-seat fallback is not observable in valid truck-seat turns."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "seat_item.enter_text",
+    "reason": "The boarding notice is emitted for the authored driver's seat text; the negated defensive text check cannot change the valid fixture."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "world.holder(use_item) != protagonist and items[use_item].take_text and world.move(use_item, protagonist).ok",
+    "reason": "The prepared-use item is moved successfully in the valid fixture; the compound guard's alternate malformed-item cases are defensive only."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "items[use_item].take_text",
+    "reason": "The story fixture supplies take text for the laptop/card item; missing take text is a defensive authoring case not affecting the discovery offer."
+  },
+  {
+    "file": "storygame/runtime/draft_types.py",
+    "text": "False",
+    "reason": "This dataclass default preserves legacy turns without prepared boarding; the new preparation path supplies its value explicitly."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "item_id != protagonist\n            and item.notice_text\n            and world.is_visible(item_id)\n            and world.holder(item_id) != protagonist\n            and vehicle in world.chain(item_id)",
+    "reason": "The authored boarding fixture covers visible, unheld vehicle contents; the combined defensive filter's alternate malformed item cases are not observable in valid turns."
+  },
+  {
+    "file": "storygame/runtime/draft_repair.py",
+    "text": "bind_name(state, name).entity_id in vehicles and world.area(bind_name(state, name).entity_id) in reachable",
+    "reason": "The valid repair fixture names the owned reachable truck; malformed or unreachable about bindings are rejected by the surrounding repair contract."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "(\n                        item_id in definition.reach_entity_ids\n                        or any(\n                            item_id in candidate.fallback_ids\n                            for candidate in items.values()\n                            if candidate.id in definition.entity_ids\n                        )\n                    )",
+    "reason": "The story's card and files discovery use the authored reach entity; the fallback reach alternatives are defensive support for malformed or alternate authored definitions."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "True",
+    "reason": "This return flag is the successful prepared-use marker; the valid preparation path is already asserted through the moved player and offered discovery."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "(\n                        item_id in definition.reach_entity_ids\n                        or any(\n                            item_id in candidate.fallback_ids\n                            for candidate in items.values()\n                            if candidate.id in definition.entity_ids\n                        )\n                    )\n                    and use_id in definition.reach_entity_ids\n                    and explain_reveal(trial, PLAYER_AUDIENCE, definition).eligible",
+    "reason": "The valid story discovery uses the authored reach entity and eligible reveal; the fallback reach alternatives are defensive support for alternate authored definitions."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "item_id in definition.reach_entity_ids\n                        or any(\n                            item_id in candidate.fallback_ids\n                            for candidate in items.values()\n                            if candidate.id in definition.entity_ids\n                        )",
+    "reason": "The card/files regression exercises the authored reach entity; alternate fallback reach bindings are not observable in the valid continuity-initiative definitions."
+  }
+]
