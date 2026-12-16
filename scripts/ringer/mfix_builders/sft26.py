@@ -28,7 +28,7 @@ TESTS, exact names, in tests/test_draft_reply.py (an existing file), written FIR
 - test_a_bullet_list_review_with_no_conflicts_is_read (the real reply above, word for word including the trailing sentence: answers yes, changes_match yes, discovery_met yes, no conflicts; and the same reply with `null` and `uncertain` for discovery_met and with `no` verdicts, with `**` bold names, and with `-` bullets).
 - test_a_bullet_list_review_is_refused_when_it_is_not_exactly_the_four_fields (each refused with bad_json: a missing field, a repeated field, `answers_command: maybe`, `conflicts: [x]`, a conflicts line followed by a nested bullet, an empty reply, a reply with the four fields but one before a stray non-intro line).
 - test_a_review_with_json_is_not_read_as_bullets (a reply containing `{` that is bad JSON but also holds the four bullet lines is still refused bad_json; a valid JSON reply is read as before).
-Keep every existing test passing: run tests/test_draft_reply.py, tests/test_draft_judge.py and tests/test_draft_turn.py.
+Keep every existing test passing: run tests/test_draft_reply.py, tests/test_draft_review.py and tests/test_draft_turn.py.
 Edit only: storygame/runtime/draft_reply.py, tests/test_draft_reply.py, tests/shard_durations.json if sync_derived asks. No other file.
 '''
 names = [
@@ -38,7 +38,7 @@ names = [
 ]
 CHECK = r'''bad=$(git status --porcelain --untracked-files=all | grep -v -E "storygame/runtime/draft_reply\.py|tests/test_draft_reply\.py|tests/shard_durations\.json|scripts/mutation_exemptions/sft26\.json" || true)
 [ -z "$bad" ] || { echo "unexpected changed files: $bad"; exit 1; }
-timeout 600 $PY -m pytest -q -p no:cacheprovider -n 4 tests/test_draft_reply.py tests/test_draft_judge.py tests/test_draft_turn.py > $W/out/focused.log 2>&1 || { tail -30 $W/out/focused.log; exit 1; }
+timeout 600 $PY -m pytest -q -p no:cacheprovider -n 4 tests/test_draft_reply.py tests/test_draft_review.py tests/test_draft_turn.py > $W/out/focused.log 2>&1 || { tail -30 $W/out/focused.log; exit 1; }
 tail -1 $W/out/focused.log
 # every recorded judge reply: none that is a plain bullet list may still be refused
 cat > $W/replay.py <<'PYEND'
