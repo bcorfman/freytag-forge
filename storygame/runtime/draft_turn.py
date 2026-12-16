@@ -425,10 +425,11 @@ def run_draft_line(
     if draft_line.composed_line_rejected(working, records):
         return DraftLineResult("", draft_line.restore_line_records(records, "composed_rejected"))
     working.draft_log = append_records(working.draft_log, records)
+    clarify_values = (records[-1].parsed_reply or {}).get("clarify", []) if records[-1].parsed_reply else []
     question = (
         PendingReferenceQuestion(
             original_command=records[-1].command,
-            noun="",
+            noun=clarify_values[0] if clarify_values else "that",
             options=question_options,
             turn_index=working.turn_index,
             scene_entered_at_turn=working.scene_entered_at_turn,
