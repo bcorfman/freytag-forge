@@ -17,9 +17,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from storygame.runtime import draft_web
 from storygame.runtime.capture import WorldCapture, build_capture_provider
 from storygame.runtime.cloudflare import CloudflareTurnProvider, NarrationProviderError
 from storygame.runtime.contracts import ResolvedTurnProposal, RuntimeContractError, contract_error_summary
+from storygame.runtime.draft_live import worker_draft_model
+from storygame.runtime.draft_types import DraftTransportError
 from storygame.runtime.engine import ClarificationTurn, RuntimeEngine
 from storygame.runtime.entry_seed import advance_state_to_scene, bare_state_for_scene
 from storygame.runtime.entry_snapshots import EntrySnapshotError, load_entry_snapshot, state_from_snapshot
@@ -201,6 +204,7 @@ def create_demo_app(
     package_roots: tuple[Path, ...] | None = None,
     store_path: Path | None = None,
     provider_factory: Callable[[RuntimeState], Callable[[str], object]] | None = None,
+    draft_model_factory: Callable[[], Callable] | None = None,
     clock: Callable[[], float] | None = None,
 ) -> FastAPI:
     """Build the single hosted surface without introducing gameplay policy."""
@@ -221,6 +225,16 @@ def create_demo_app(
     session_times: dict[str, deque[float]] = {}
     request_times_lock = Lock()
     now = clock or monotonic
+    draft_mode = draft_model_factory is not None or (
+        resolved_channel == "staging" and provider_factory is None and getenv("FREYTAG_TURN_PROVIDER", "") != "scripted"
+    )
+    draft_model = (
+        draft_model_factory()
+        if draft_model_factory is not None
+        else worker_draft_model(getenv("CLOUDFLARE_WORKER_URL", ""), getenv("CLOUDFLARE_WORKER_TOKEN", ""))
+        if draft_mode
+        else None
+    )
     app = FastAPI(title="Freytag Forge", version="3")
     allowed_headers = ["Content-Type", "Authorization"]
     allowed_headers.append("X-Freytag-Test-Clock-Token")
@@ -340,8 +354,8 @@ def create_demo_app(
         except (EntrySnapshotError, RuntimeError, ValueError) as error:
             raise HTTPException(status_code=422, detail=str(error)) from error
         try:
-            provider = provider_for(state)
-            opening = engine_for(state, provider).opening()
+            provider = None if draft_mode else provider_for(state)
+            opening = draft_web.opening_payload(state) if draft_mode else engine_for(state, provider).opening()
         except NarrationProviderError as error:
             raise _narration_http_error(error) from error
         except RuntimeContractError as error:
@@ -358,11 +372,13 @@ def create_demo_app(
             "opening": {
                 "scene_id": scene.scene_id,
                 "phase": scene.freytag_phase,
-                "text": opening.narration,
-                "segments": [item.model_dump(mode="json") for item in opening.segments],
+                "text": opening["text"] if draft_mode else opening.narration,
+                "segments": opening["segments"]
+                if draft_mode
+                else [item.model_dump(mode="json") for item in opening.segments],
             },
         }
-        if getenv("FREYTAG_EXPOSE_PROMPT", "") == "1":
+        if getenv("FREYTAG_EXPOSE_PROMPT", "") == "1" and not draft_mode:
             prompt = getattr(provider, "last_prompt", None)
             if prompt is not None:
                 payload["prompt"] = prompt
@@ -372,6 +388,32 @@ def create_demo_app(
     def turn(body: TurnRequest, request: Request) -> dict[str, object]:
         state = load_state(body.session_id)
         require_turn_rate_limit(body, request)
+        if draft_mode:
+            try:
+                payload = draft_web.turn_payload(state, body.input_text, draft_model)
+                store.save(body.session_id, state)
+                payload.update(
+                    {"state": _state_summary(state), "delivery": state.last_turn_delivery.model_dump(mode="json")}
+                )
+                if state.story_complete and state.package.pacing.ending is not None:
+                    payload["ending_marker"] = state.package.pacing.ending.marker
+                return payload
+            except DraftTransportError as error:
+                logger.warning("draft transport failure: %s", error)
+                raise HTTPException(
+                    status_code=503, detail="The storyteller did not answer. Type that again."
+                ) from error
+            except RuntimeStateError as error:
+                raise HTTPException(status_code=409, detail=REJECTED_TURN_MESSAGE) from error
+            except ValueError as error:
+                if str(error) == REJECTED_TURN_MESSAGE:
+                    raise HTTPException(status_code=409, detail=REJECTED_TURN_MESSAGE) from error
+                raise
+            except HTTPException:
+                raise
+            except Exception as error:
+                logger.exception("Unhandled draft error during turn: %s", error)
+                raise HTTPException(status_code=500, detail=REJECTED_TURN_MESSAGE) from error
         fact_keys_before = {
             fact.predicate
             for fact in state.facts.asserted
@@ -507,6 +549,21 @@ def create_demo_app(
     @app.post("/api/v1/game-break")
     def resolve_game_break(body: BreakResolutionRequest) -> dict[str, object]:
         state = load_state(body.session_id)
+        if draft_mode:
+            pending = state.pending_draft
+            if pending is None or pending.get("warning_id") != body.warning_id:
+                raise HTTPException(status_code=409, detail="game-break warning does not match this session")
+            try:
+                payload = draft_web.resolve_payload(state, "continue" if body.decision == "proceed" else "go_back")
+                store.save(body.session_id, state)
+                payload.update(
+                    {"state": _state_summary(state), "delivery": state.last_turn_delivery.model_dump(mode="json")}
+                )
+                if state.story_complete and state.package.pacing.ending is not None:
+                    payload["ending_marker"] = state.package.pacing.ending.marker
+                return payload
+            except RuntimeStateError as error:
+                raise HTTPException(status_code=409, detail=REJECTED_TURN_MESSAGE) from error
         if not state.pending_break or state.pending_break.warning_id != body.warning_id:
             raise HTTPException(status_code=409, detail="game-break warning does not match this session")
         try:

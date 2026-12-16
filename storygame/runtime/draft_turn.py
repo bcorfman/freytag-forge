@@ -24,7 +24,12 @@ from storygame.runtime.draft_records import (
     refusal,
 )
 from storygame.runtime.draft_remembered import remembered_detail
-from storygame.runtime.draft_repair import MAX_LINE_CALLS, missing_player_named_name, repair_payload
+from storygame.runtime.draft_repair import (
+    MAX_LINE_CALLS,
+    missing_player_move_names,
+    missing_player_named_name,
+    repair_payload,
+)
 from storygame.runtime.draft_reply import (
     DraftReply,
     ReplyRefused,
@@ -357,15 +362,31 @@ def _run_piece(
     if isinstance(first, PendingReview):
         return first.transport_result
     record = first.records[-1]
-    if _no_repair(record, repair_used):
+    missing_player_move = bool(missing_player_move_names(record.parsed_reply, prepared.state))
+    if _no_repair(record, repair_used) and not missing_player_move:
         return DraftLineResult(
             _published_record(first.records[-1], first.published), first.records, question=first.question
         )
+    if repair_used:
+        return DraftLineResult(_published_record(record, first.published), first.records, question=first.question)
     if calls_used + len(record.model_calls) >= MAX_LINE_CALLS:
+        if missing_player_move:
+            return DraftLineResult(_published_record(record, first.published), first.records, question=first.question)
         return _line_limit_after_repair(state, record, first)
     if "review_unusable" in {item.code for item in record.refusals}:
         return _retry_unusable_review(pending, record, model)
-    return _repair_once(prepared, record, first_request, model, earlier, line_index, calls_used, answered_entity_id)
+    return _repair_once(
+        prepared,
+        record,
+        first_request,
+        model,
+        earlier,
+        line_index,
+        calls_used,
+        answered_entity_id,
+        missing_move_only=not record.refusals,
+        first_result=first,
+    )
 
 
 def run_draft_line(
@@ -425,10 +446,11 @@ def run_draft_line(
     if draft_line.composed_line_rejected(working, records):
         return DraftLineResult("", draft_line.restore_line_records(records, "composed_rejected"))
     working.draft_log = append_records(working.draft_log, records)
+    clarify_values = (records[-1].parsed_reply or {}).get("clarify", []) if records[-1].parsed_reply else []
     question = (
         PendingReferenceQuestion(
             original_command=records[-1].command,
-            noun="",
+            noun=clarify_values[0] if clarify_values else "that",
             options=question_options,
             turn_index=working.turn_index,
             scene_entered_at_turn=working.scene_entered_at_turn,
@@ -533,6 +555,9 @@ def _repair_once(
     line_index,
     calls_used,
     answered_entity_id=None,
+    *,
+    missing_move_only,
+    first_result,
 ):
     near_lines, near_cue = _near_miss(prepared, record, earlier, line_index)
     payload = repair_payload(
@@ -555,6 +580,8 @@ def _repair_once(
     try:
         raw = model(repair_request)
     except DraftTransportError:
+        if missing_move_only:
+            return first_result
         return DraftLineResult("", (_repair_transport(record),))
     denied = _repeated_denied_discovery(record, raw, first_request, near_cue)
     if denied is not None:
@@ -575,6 +602,8 @@ def _repair_once(
             second = _finish_first_review(second, model, calls_used + len(record.model_calls))
     if isinstance(second, PendingReview):
         return second.transport_result
+    if missing_move_only and second.records[-1].stop in {"piece_failure", "infrastructure"}:
+        return first_result
     return _merge_repair(record, second.records[-1], second.published, near_cue, prepared.source_state, second.question)
 
 

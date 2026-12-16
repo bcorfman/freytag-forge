@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Sequence
 from copy import deepcopy
 from dataclasses import replace
@@ -101,6 +102,7 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         command=prepared.request.payload["command"],
     )
     denied_names = [addition.name for addition in reply.additions if addition.ref in denied_refs]
+    dropped_addition_refusals = []
     parsed = _json_reply(reply, raw)
     if denied_refs:
         reply = replace(
@@ -109,6 +111,7 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
     stopped = _early_stop(prepared, starting, base, raw, parsed, reply, fixed_told, answered_entity_id)
     if stopped is not None:
         return stopped
+    addition_snapshot = starting.snapshot()
     additions = apply_additions(
         starting,
         reply.additions,
@@ -117,16 +120,40 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         command=prepared.request.payload["command"],
     )
     if additions.refusals:
-        record = finish_refusal(
-            base,
-            stop="piece_failure",
-            refusals=additions.refusals,
-            raw_replies=[raw],
-            parsed=parsed,
-            prose=reply.prose,
-            usable=True,
+        dropped = _drop_refused_additions(reply, additions.refusals)
+        if dropped is None:
+            record = finish_refusal(
+                base,
+                stop="piece_failure",
+                refusals=additions.refusals,
+                raw_replies=[raw],
+                parsed=parsed,
+                prose=reply.prose,
+                usable=True,
+            )
+            return DraftLineResult("", (record,))
+        starting.restore_snapshot(addition_snapshot)
+        dropped_addition_refusals = list(additions.refusals)
+        reply, dropped_names = dropped
+        denied_names.extend(dropped_names)
+        additions = apply_additions(
+            starting,
+            reply.additions,
+            reply.changes,
+            handles=prepared.request.handles,
+            command=prepared.request.payload["command"],
         )
-        return DraftLineResult("", (record,))
+        if additions.refusals:
+            record = finish_refusal(
+                base,
+                stop="piece_failure",
+                refusals=additions.refusals,
+                raw_replies=[raw],
+                parsed=parsed,
+                prose=reply.prose,
+                usable=True,
+            )
+            return DraftLineResult("", (record,))
     changes = _apply_reply_changes(
         prepared, starting, base, raw, parsed, reply, additions, fixed_told, answered_entity_id
     )
@@ -183,6 +210,40 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         draft_calls=calls,
         earlier=earlier,
         denied_additions=denied_names,
+        dropped_addition_refusals=dropped_addition_refusals,
+    )
+
+
+def _drop_refused_additions(reply, refusals):
+    fields = [field for item in refusals for field in item.get("fields", ())]
+    if not fields or any(not field.startswith("additions") for field in fields):
+        return None
+    indexes = {
+        int(match.group(1))
+        for field in fields
+        if (match := re.fullmatch(r"additions\.(\d+)(?:\..*)?", field)) is not None
+    }
+    dropped = tuple(addition for index, addition in enumerate(reply.additions) if not indexes or index in indexes)
+    if not dropped:
+        return None
+    names = {addition.name.casefold() for addition in dropped}
+    refs = {addition.ref.casefold() for addition in dropped}
+
+    def refers(value):
+        return str(value).casefold() in names | refs
+
+    changes = tuple(
+        change for change in reply.changes if not any(refers(value) for value in (change.thing, change.by, change.to))
+    )
+    commitments = tuple(
+        commitment
+        for commitment in reply.commitments
+        if not any(refers(value) for value in (commitment.by, commitment.to, *commitment.about) if value is not None)
+    )
+    kept = tuple(addition for addition in reply.additions if addition not in dropped)
+    return (
+        replace(reply, additions=kept, changes=changes, commitments=commitments),
+        [addition.name for addition in dropped],
     )
 
 
@@ -456,6 +517,8 @@ def _copy_pending_context(pending: PendingReview) -> DraftContext:
         review=deepcopy(source.review),
         draft_calls=[*source.draft_calls, model_call(True, "review")],
         earlier=source.earlier,
+        denied_additions=list(source.denied_additions),
+        dropped_addition_refusals=deepcopy(source.dropped_addition_refusals),
         review_raw=None,
     )
 

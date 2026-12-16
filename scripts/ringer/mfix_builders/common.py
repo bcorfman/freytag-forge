@@ -18,7 +18,8 @@ changed_py=$(git status --porcelain | awk '{print $NF}' | grep '\.py$' | while r
 src_now=$(git status --porcelain | awk '{print $NF}' | grep -E '^(storygame|scripts)/.*\.py$' | grep -v -E '^scripts/(ringer|mutation_gate|impact_scan|context_pack)' | while read f; do [ -f "$f" ] && echo "$f"; done || true)
 tests_now=$( { git diff --numstat HEAD -- 'tests/test_*.py' | awk '$1>0{print $3}'; git ls-files --others --exclude-standard -- 'tests/test_*.py'; } | while read f; do [ -f "$f" ] && echo "$f"; done || true)
 impacted_now=""
-[ -z "$src_now" ] || impacted_now=$($PY scripts/impact_scan.py --files $src_now --base HEAD --tests-only 2>/dev/null | head -25 || true)
+src_old=$(for f in $src_now; do git cat-file -e "HEAD:$f" 2>/dev/null && echo "$f"; done || true)
+[ -z "$src_old" ] || impacted_now=$($PY scripts/impact_scan.py --files $src_old --base HEAD --tests-only 2>/dev/null | head -25 || true)
 run_now=$(printf '%%s\n' $tests_now $impacted_now | awk 'NF && !seen[$0]++' | tr '\n' ' ' | xargs || true)
 [ -z "$run_now" ] || timeout 400 $PY -m pytest -q -p no:cacheprovider -n 6 $run_now > $W/out/impacted.log 2>&1 || { tail -40 $W/out/impacted.log; echo "fix these first: they are the tests that mention what you changed"; exit 1; }
 '''
@@ -37,7 +38,9 @@ fi
 src_changed=$(git status --porcelain | awk '{print $NF}' | grep -E '^(storygame|scripts)/.*\.py$' | grep -v -E '^scripts/(ringer|mutation_gate|impact_scan|context_pack)' | while read f; do [ -f "$f" ] && echo "$f"; done || true)
 tests_changed=$( { git diff --numstat HEAD -- 'tests/test_*.py' | awk '$1>0{print $3}'; git ls-files --others --exclude-standard -- 'tests/test_*.py'; } | while read f; do [ -f "$f" ] && echo "$f"; done || true)
 if [ -n "$src_changed" ] && [ -n "$tests_changed" ] && [ "${RINGER_SELF_CHECK_TREE_OK:-}" != 1 ]; then
-  impacted=$($PY scripts/impact_scan.py --files $src_changed --base HEAD --tests-only 2>/dev/null | head -25 || true)
+  src_old=$(for f in $src_changed; do git cat-file -e "HEAD:$f" 2>/dev/null && echo "$f"; done || true)
+  impacted=""
+  [ -z "$src_old" ] || impacted=$($PY scripts/impact_scan.py --files $src_old --base HEAD --tests-only 2>/dev/null | head -25 || true)
   gate_tests=$(printf '%%s\n' $tests_changed $impacted | awk '!seen[$0]++' | tr '\n' ' ')
   exempt=""; [ ! -f scripts/mutation_exemptions/%(key)s.json ] || exempt="--exempt scripts/mutation_exemptions/%(key)s.json"
   timeout 1200 $PY scripts/mutation_gate.py --base HEAD --paths $src_changed --tests $gate_tests --max-mutants 60 $exempt > $W/out/gate.log 2>&1 || { grep -E "^(SURVIVED|ERROR)|^mutation gate" $W/out/gate.log | head -30; if grep -q "^baseline failed" $W/out/gate.log; then grep -A 40 "^baseline failed" $W/out/gate.log | head -45; fi; echo "mutation gate: add a test that fails for each listed breakage (or, only if it cannot change behaviour, an exemption with a reason in scripts/mutation_exemptions/%(key)s.json)"; exit 1; }
@@ -87,7 +90,8 @@ changed_py=$(git status --porcelain | awk '{print $NF}' | grep '\.py$' | while r
 src_now=$(git status --porcelain | awk '{print $NF}' | grep -E '^(storygame|scripts)/.*\.py$' | grep -v -E '^scripts/(ringer|mutation_gate|impact_scan|context_pack)' | while read f; do [ -f "$f" ] && echo "$f"; done || true)
 tests_now=$( { git diff --numstat HEAD -- 'tests/test_*.py' | awk '$1>0{print $3}'; git ls-files --others --exclude-standard -- 'tests/test_*.py'; } | while read f; do [ -f "$f" ] && echo "$f"; done || true)
 impacted_now=""
-[ -z "$src_now" ] || impacted_now=$($PY scripts/impact_scan.py --files $src_now --base HEAD --tests-only 2>/dev/null | head -25 || true)
+src_old=$(for f in $src_now; do git cat-file -e "HEAD:$f" 2>/dev/null && echo "$f"; done || true)
+[ -z "$src_old" ] || impacted_now=$($PY scripts/impact_scan.py --files $src_old --base HEAD --tests-only 2>/dev/null | head -25 || true)
 run_now=$(printf '%s\n' $tests_now $impacted_now | awk 'NF && !seen[$0]++' | tr '\n' ' ' | xargs || true)
 [ -z "$run_now" ] || timeout 400 $PY -m pytest -q -p no:cacheprovider -n 6 $run_now > /tmp/fast-check-$$.log 2>&1 || { tail -40 /tmp/fast-check-$$.log; exit 1; }
 [ -z "$run_now" ] || tail -2 /tmp/fast-check-$$.log

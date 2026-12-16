@@ -1,0 +1,323 @@
+import json
+from pathlib import Path
+
+from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_names import NameBinding
+from storygame.runtime.draft_repair import missing_player_move_names
+from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.state import RuntimeState
+from storygame.runtime.world_model import world_for
+from storygame.story_package.loader import load_story_package
+
+ROOT = Path(__file__).parents[1]
+
+
+def _state():
+    return RuntimeState.bootstrap(load_story_package(ROOT / "data" / "stories" / "continuity-initiative"))
+
+
+def _reply(prose, *, relocates=(), changes=()):
+    return {
+        "prose": prose,
+        "attempt": {"about": list(relocates), "relocates": list(relocates)},
+        "clarify": [],
+        "additions": [],
+        "changes": list(changes),
+        "commitments": [],
+        "discovery": None,
+    }
+
+
+def _place_reply(thing, to):
+    return {"op": "place", "thing": thing, "to": to, "by": "Kristin"}
+
+
+def test_a_listed_but_missing_move_is_repaired():
+    state = _state()
+    first = _reply("Kristin walks outside to her truck.", relocates=("Kristin",))
+    repaired = _reply(
+        "Kristin walks outside to her truck.",
+        relocates=("Kristin",),
+        changes=(_place_reply("Kristin", "outside the house"),),
+    )
+
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": first},
+            {"kind": "draft", "piece": 1, "reply": repaired},
+        ]
+    )
+    result = run_draft_line(state, "Walk to the truck.", fake)
+
+    assert result.records[0].repair.attempted
+    assert world_for(state.package, state.facts).parent(state.package.world.protagonist_id) == "outside_house"
+    assert fake.log[1]["payload"]["repair"]["problems"][0]["problem"] == (
+        "you listed Kristin in attempt.relocates but no change moves Kristin; if the draft takes Kristin to "
+        "another place, add a place change for Kristin to a place listed in PLACES; if it does not, leave Kristin "
+        "out of relocates and write that Kristin stays."
+    )
+
+
+def test_an_unrepaired_missing_move_still_publishes():
+    state = _state()
+    first = _reply("Kristin heads for the truck, but the draft does not record the move.", relocates=("Kristin",))
+    repaired = _reply("Kristin stays in the kitchen despite the prose.", relocates=("Kristin",))
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": first},
+            {"kind": "draft", "piece": 1, "reply": repaired},
+        ]
+    )
+    result = run_draft_line(
+        state,
+        "Walk to the truck.",
+        fake,
+    )
+
+    assert result.published == repaired["prose"]
+    assert result.records[0].repair.attempted
+    assert len(fake.log) == 2
+
+
+def test_an_unusable_repair_of_a_missing_move_publishes_the_first_draft():
+    state = _state()
+    first = _reply("Kristin heads outside, but the move is not recorded.", relocates=("Kristin",))
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": first},
+            {"kind": "draft", "piece": 1, "raw": "not json"},
+        ]
+    )
+
+    result = run_draft_line(state, "Walk to the truck.", fake)
+
+    assert result.published == first["prose"]
+    assert result.records[0].raw_replies == [json.dumps(first)]
+    assert result.records[0].repair is None
+
+
+def test_a_failed_repair_call_publishes_the_first_draft():
+    state = _state()
+    first = _reply("Kristin heads outside, but the move is not recorded.", relocates=("Kristin",))
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": first},
+            {"kind": "error", "piece": 1},
+        ]
+    )
+
+    result = run_draft_line(state, "Walk to the truck.", fake)
+
+    assert result.published == first["prose"]
+    assert result.records[0].raw_replies == [json.dumps(first)]
+    assert result.records[0].repair is None
+
+
+def test_an_ordinary_repair_still_replaces_a_rejected_first_draft():
+    state = _state()
+    first = _reply(
+        "Kristin examines the kitchen.",
+        changes=({"op": "damage", "thing": "Kristin", "value": "not allowed", "by": "Kristin"},),
+    )
+    repaired = _reply("Kristin examines the kitchen safely.")
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": first},
+            {"kind": "draft", "piece": 1, "reply": repaired},
+        ]
+    )
+
+    result = run_draft_line(state, "Look around.", fake)
+
+    assert result.published == repaired["prose"]
+    assert result.records[0].repair.attempted
+
+
+def test_an_ordinary_failed_repair_keeps_the_infrastructure_record():
+    state = _state()
+    first = _reply(
+        "Kristin examines the kitchen.",
+        changes=({"op": "damage", "thing": "Kristin", "value": "not allowed", "by": "Kristin"},),
+    )
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": first},
+            {"kind": "error", "piece": 1},
+        ]
+    )
+
+    result = run_draft_line(state, "Look around.", fake)
+
+    assert result.published == ""
+    assert result.records[0].stop == "infrastructure"
+
+
+def test_an_ordinary_rejected_repair_keeps_the_repair_record():
+    state = _state()
+    first = _reply(
+        "Kristin examines the kitchen.",
+        changes=({"op": "damage", "thing": "Kristin", "value": "not allowed", "by": "Kristin"},),
+    )
+    repaired = _reply(
+        "Kristin examines the kitchen.",
+        changes=({"op": "damage", "thing": "Kristin", "value": "also not allowed", "by": "Kristin"},),
+    )
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": first},
+            {"kind": "draft", "piece": 1, "reply": repaired},
+        ]
+    )
+
+    result = run_draft_line(state, "Look around.", fake)
+
+    assert result.records[0].repair.attempted
+    assert len(result.records[0].raw_replies) == 2
+
+
+def test_a_rejected_repair_of_a_missing_move_publishes_the_first_draft():
+    state = _state()
+    first = _reply("Kristin heads outside, but the move is not recorded.", relocates=("Kristin",))
+    repaired = _reply(
+        "Kristin heads outside and promises to return.",
+        relocates=("Kristin",),
+        changes=(_place_reply("Kristin", "outside the house"),),
+    )
+    repaired["commitments"] = [{"kind": "promise", "by": "Kristin", "about": ["returning"], "text": "I will return."}]
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": first},
+            {"kind": "draft", "piece": 1, "reply": repaired},
+            {
+                "kind": "review",
+                "piece": 1,
+                "reply": {"answers_command": "yes", "changes_match": "no", "discovery_met": None, "conflicts": []},
+            },
+        ]
+    )
+
+    result = run_draft_line(state, "Walk to the truck.", fake)
+
+    assert result.published == first["prose"]
+    assert result.records[0].raw_replies == [json.dumps(first)]
+    assert result.records[0].repair is None
+    assert world_for(state.package, state.facts).parent(state.package.world.protagonist_id) != "outside_house"
+
+
+def test_relocating_only_a_thing_needs_no_repair():
+    state = _state()
+    reply = _reply("Kristin shifts her watch in her hand.", relocates=("Kristin's watch",))
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply}])
+
+    result = run_draft_line(state, "Move my watch.", fake)
+
+    assert result.published == reply["prose"]
+    assert result.records[0].repair is None
+    assert len(fake.log) == 1
+
+
+def test_the_laptop_can_be_fetched_from_the_truck():
+    state = _state()
+    first = _reply(
+        "Kristin walks outside to her truck.",
+        relocates=("Kristin",),
+        changes=(_place_reply("Kristin", "outside the house"),),
+    )
+    fetch = _reply(
+        "Kristin takes her laptop from the truck.",
+        relocates=("Kristin's laptop",),
+        changes=(_place_reply("Kristin's laptop", "Kristin"),),
+    )
+    model = FakeModel([{"kind": "draft", "piece": 1, "reply": first}])
+    run_draft_line(state, "Walk to the truck.", model)
+    model = FakeModel([{"kind": "draft", "piece": 1, "reply": fetch}])
+    result = run_draft_line(state, "Get my laptop from the truck.", model)
+
+    assert result.published == fetch["prose"]
+    assert world_for(state.package, state.facts).parent("player_laptop") == state.package.world.protagonist_id
+
+
+def test_missing_move_requires_sequence_changes():
+    state = _state()
+    reply = _reply("Kristin heads outside.", relocates=("Kristin",))
+    reply["changes"] = {"op": "place", "thing": "Kristin"}
+
+    assert missing_player_move_names(reply, state) == ()
+
+
+def test_missing_move_returns_no_names_for_an_unparsed_reply():
+    state = _state()
+
+    assert missing_player_move_names(None, state) == ()
+
+
+def test_missing_move_requires_sequence_relocates():
+    state = _state()
+    reply = _reply("Kristin heads outside.", relocates=("Kristin",))
+    reply["attempt"]["relocates"] = {"Kristin": True}
+
+    assert missing_player_move_names(reply, state) == ()
+
+
+def test_missing_move_ignores_non_mapping_and_non_place_changes():
+    state = _state()
+    reply = _reply("Kristin heads outside.", relocates=("Kristin",))
+    reply["changes"] = [None, {"op": "state", "thing": "Kristin"}]
+
+    assert missing_player_move_names(reply, state) == (("Kristin", 0),)
+
+
+def test_missing_move_requires_bound_change_and_relocate_names(monkeypatch):
+    state = _state()
+    protagonist_id = state.package.world.protagonist_id
+    reply = _reply("Kristin heads outside.", relocates=(None, "Kristin"))
+    reply["changes"] = [{"op": "place", "thing": "not available"}]
+    bindings = {
+        "not available": NameBinding("unavailable", entity_id=protagonist_id),
+        "Kristin": NameBinding("unavailable", entity_id=protagonist_id),
+    }
+
+    monkeypatch.setattr(
+        "storygame.runtime.draft_repair.bind_name",
+        lambda _state, name: bindings.get(name, NameBinding("unavailable")),
+    )
+
+    assert missing_player_move_names(reply, state) == ()
+
+
+def test_call_limit_publishes_missing_move_prose_without_fallback():
+    state = _state()
+    reply = _reply("Kristin heads outside.", relocates=("Kristin",))
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply}])
+
+    result = run_draft_line(state, "Walk to the truck.", fake, calls_used=3)
+
+    assert result.published == reply["prose"]
+    assert not result.records[0].fallback
+
+
+def test_a_compound_line_does_not_repair_a_missing_move_twice():
+    state = _state()
+    reply = _reply("Kristin heads outside.", relocates=("Kristin",))
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply}])
+
+    result = run_draft_line(state, "Walk to the truck.", fake, repair_used=True)
+
+    assert result.published == reply["prose"]
+    assert len(fake.log) == 1
+    assert result.records[0].repair is None
+
+
+def test_call_limit_uses_fallback_for_an_ordinary_reply():
+    state = _state()
+    reply = _reply(
+        "Kristin examines the kitchen.",
+        changes=({"op": "damage", "thing": "Kristin", "value": "not allowed", "by": "Kristin"},),
+    )
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": reply}])
+
+    result = run_draft_line(state, "Look around.", fake, calls_used=3)
+
+    assert result.records[0].fallback
+    assert result.records[0].stopped_by_call_limit
+    assert result.published != reply["prose"]
