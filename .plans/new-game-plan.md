@@ -77,7 +77,7 @@ Step 5's journeys include a deliberate detour, so settle these first.
 
 ## Resume here
 
-**2026-12-15, SFT26 done (branch `judge-bullet-reply`, not yet pushed).** A judge reply written as a plain four-line bullet list with no conflicts is now read instead of refused and retried. Replay of the 647 recorded judge replies: 631 parse, 16 stay refused (7 of the 8 bullet replies now parse; the eighth lists a real conflict). Ringer: first run died mid-check with 2 mutants alive; SFT26b closed them (67 of 67). No billed calls.
+**2026-12-15, SFT26 done and merged (PR #966, staging deploy and gate green).** A judge reply written as a plain four-line bullet list with no conflicts is now read instead of refused and retried. Replay of the 647 recorded judge replies: 631 parse, 16 stay refused (7 of the 8 bullet replies now parse; the eighth lists a real conflict). Ringer: first run died mid-check with 2 mutants alive; SFT26b closed them (67 of 67). No billed calls.
 
 **2026-12-15 diagnosis.** The [clue-grant audit](not-known-yet-diagnosis.md) finds 27/30 final grants in both q and r. Two repaired r grants explain the scorer’s 25/30. No billed calls or change to ladder progress or spend.
 
