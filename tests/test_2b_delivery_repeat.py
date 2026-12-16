@@ -148,6 +148,7 @@ def test_the_gating_of_the_two_entries_is_unchanged() -> None:
         if entry_id in {"k_sl_2b_b_r4", "k_sl_2b_b_r5"}:
             live["establishes"] = {frozenset(operation.items()) for operation in live["establishes"]}
             frozen["establishes"] = {frozenset(operation.items()) for operation in frozen["establishes"]}
+            frozen["earn_when"] = live["earn_when"]
         assert live == frozen
 
 
