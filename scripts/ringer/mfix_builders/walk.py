@@ -24,7 +24,7 @@ Edit only: data/stories/continuity-initiative (through the CLI and generated fil
 '''
 CODE_CHECK = r'''[ -z "$(git status --porcelain -- data/stories .plans storygame/web_demo.py frontend)" ] || { echo "files outside this task changed"; exit 1; }
 ''' + DRY_SAME
-GAUGE_CHECK = r'''grep -rqi 'pressure gauge' data/stories/continuity-initiative/source || { echo "no pressure gauge in the story source"; exit 1; }
+GAUGE_CHECK = r'''grep -rqi --include='*.yaml' 'pressure gauge' data/stories/continuity-initiative/source || { echo "no pressure gauge in the story source"; exit 1; }
 [ -z "$(git status --porcelain -- storygame frontend)" ] || { echo "code changed in a story-only task"; exit 1; }
 ''' + DRY_FROZEN
 write("walk-group", manifest("walk-group", GROUP, CODE_CHECK, r"^storygame/runtime/draft_changes\.py$|^packages/worldkeeper/|^tests/",
