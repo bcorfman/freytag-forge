@@ -58,13 +58,22 @@ def test_real_package_declares_incident_outcomes_and_recovery() -> None:
     assert incident.id == "i_1c_freight_transfer"
     assert {outcome.id for outcome in incident.outcomes} == {"reach_her", "secure_route"}
     assert incident.recovery_storylet_id == "SL-1C-D"
-    assert {connection.id for connection in PACKAGE.connections} == {"house_to_outside", "outside_to_house"}
+    assert {connection.id for connection in PACKAGE.connections} == {
+        "house_to_outside",
+        "outside_to_house",
+        "evacuation_to_facility_escape",
+        "evacuation_to_facility_perimeter",
+        "evacuation_to_freight_terminal",
+    }
 
 
 def test_real_package_loads_with_house_connections_and_service_level_command_falls_through() -> None:
     assert {connection.id for connection in load_story_package(PACKAGE_ROOT).connections} == {
         "house_to_outside",
         "outside_to_house",
+        "evacuation_to_facility_escape",
+        "evacuation_to_facility_perimeter",
+        "evacuation_to_freight_terminal",
     }
     state = _state()
     calls: list[str] = []

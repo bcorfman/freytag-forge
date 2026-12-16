@@ -282,6 +282,7 @@
     "tests/test_established_reveal_match.py": 2.4,
     "tests/test_evidence_gap_journeys.py": 98.44,
     "tests/test_evidence_penalty.py": 1.31,
+    "tests/test_facility_locks.py": 0.56,
     "tests/test_exit_audit.py": 14.38,
     "tests/test_exit_backstop_invariant.py": 1.76,
     "tests/test_fact_store_index.py": 0.05,

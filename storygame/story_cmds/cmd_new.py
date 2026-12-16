@@ -60,6 +60,13 @@ def add_parser(commands: Any, add_global_options: Any) -> None:
     character.add_argument("--alias", action="append", default=[])
     character.add_argument("--text")
 
+    connection = kinds.add_parser("connection", help="create a catalog connection")
+    connection.add_argument("connection_id")
+    connection.add_argument("--from", dest="from_place", required=True)
+    connection.add_argument("--to", dest="to_place", required=True)
+    connection.add_argument("--arrival", required=True)
+    connection.add_argument("--access-fact")
+
     clue = kinds.add_parser("clue", help="create an item-backed scene clue")
     clue.add_argument("scene")
     clue.add_argument("item_id")
@@ -306,6 +313,29 @@ def _make_character(args: Any, root: Path) -> tuple[dict[Path, tuple[bytes, str]
     return changes, 0
 
 
+def _make_connection(args: Any, root: Path) -> tuple[dict[Path, tuple[bytes, str]], int] | int:
+    catalog_path = root / "catalog.yaml"
+    original_catalog = catalog_path.read_bytes()
+    catalog = load_document(catalog_path)
+    places = catalog.get("places", {})
+    if not isinstance(places, dict) or args.from_place not in places or args.to_place not in places:
+        return _fail("connection endpoints must be known places", 2)
+    connections = catalog.setdefault("connections", {})
+    if not isinstance(connections, dict):
+        return _fail("connections is not a map")
+    if args.connection_id in connections:
+        return _fail(f"id already used: {args.connection_id}")
+    record: dict[str, str] = {
+        "from": args.from_place,
+        "to": args.to_place,
+        "arrival": args.arrival,
+    }
+    if args.access_fact is not None:
+        record["access_fact"] = args.access_fact
+    connections[args.connection_id] = record
+    return {catalog_path: (original_catalog, dumps_document(catalog))}, 0
+
+
 def _split_groups(values: list[str]) -> list[list[str]]:
     return [[part.strip() for part in value.split(",")] for value in values]
 
@@ -483,6 +513,23 @@ def run(args: Any, root: Path) -> int:
         if code:
             if not changes[_match_path(root, args.scene)][0] and _match_path(root, args.scene).is_file():
                 _match_path(root, args.scene).unlink()
+            return code
+        changed = [path.relative_to(root).as_posix() for path in changes]
+        if args.json:
+            print(json.dumps({"changed": changed, "diff": diff}, ensure_ascii=False))
+        else:
+            print(diff, end="")
+        return 0
+
+    if args.kind == "connection":
+        if (bad_id := _validate_id(args.connection_id, "connection id")) is not None:
+            return bad_id
+        result = _make_connection(args, root)
+        if isinstance(result, int):
+            return result
+        changes, _ = result
+        code, diff = _write_and_check(root, changes)
+        if code:
             return code
         changed = [path.relative_to(root).as_posix() for path in changes]
         if args.json:
