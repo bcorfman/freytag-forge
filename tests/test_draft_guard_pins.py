@@ -106,10 +106,11 @@ def test_drops_move_character_onto_a_plain_thing():
 
 
 def test_still_refuses_placing_under_a_thing_that_cannot_hold():
-    """Pins refusal of an under-placement on a non-holder."""
-    _refusal(
-        state := _state(), {"changes": [_place("photograph", sw("$author_record.noun"), under=True)]}, "move_refused"
-    )
+    """Pins dropping an under-placement on a non-holder."""
+    state = _state()
+    result = _run(state, {"changes": [_place("photograph", sw("$author_record.noun"), under=True)]})
+    assert result.records[0].refusals == []
+    assert result.records[0].dropped_changes[0].reason == "destination_cannot_hold"
     assert world_for(state.package, state.facts).parent("friend_photograph") == "player"
 
 
@@ -123,11 +124,13 @@ def test_still_refuses_placing_on_a_thing_in_another_place():
 
 
 def test_still_refuses_placing_on_a_thing_a_character_holds():
-    """Pins refusal when a plain destination is carried by another character."""
+    """Pins dropping a placement on a plain destination carried by another character."""
     state = _state()
     world = world_for(state.package, state.facts)
     assert world.place("author_record", "theorist").ok
-    _refusal(state, {"changes": [_place("photograph", sw("$author_record.noun"))]}, "move_refused")
+    result = _run(state, {"changes": [_place("photograph", sw("$author_record.noun"))]})
+    assert result.records[0].refusals == []
+    assert result.records[0].dropped_changes[0].reason == "destination_cannot_hold"
     assert world.parent("friend_photograph") == "player"
 
 

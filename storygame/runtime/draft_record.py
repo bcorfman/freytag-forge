@@ -132,10 +132,12 @@ class _DroppedMove(_RecordModel):
 
 
 class _DroppedChange(_RecordModel):
-    op: Literal["state"]
+    op: Literal["state", "place"]
     thing: str
-    value: str | None
-    reason: Literal["unknown_thing", "undeclared_value"]
+    value: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    to: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    by: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    reason: Literal["unknown_thing", "undeclared_value", "destination_cannot_hold"]
 
 
 class _Warning(_RecordModel):
