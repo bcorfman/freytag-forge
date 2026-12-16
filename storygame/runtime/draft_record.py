@@ -21,6 +21,7 @@ class _Refusal(_RecordModel):
     step: int = Field(ge=1, le=14)
     code: str
     fields: list[StrictStr] = Field(default_factory=list, exclude_if=lambda value: value == [])
+    term: str | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class _Addition(_RecordModel):
@@ -130,6 +131,15 @@ class _DroppedMove(_RecordModel):
     reason: Literal["no_such_place", "cannot_hold_person"]
 
 
+class _DroppedChange(_RecordModel):
+    op: Literal["state", "place"]
+    thing: str
+    value: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    to: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    by: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    reason: Literal["unknown_thing", "undeclared_value", "destination_cannot_hold"]
+
+
 class _Warning(_RecordModel):
     sources: list[Literal["dependency", "protected_list"]] = Field(min_length=1)
     threatened_ids: list[str]
@@ -200,6 +210,7 @@ class PieceRecord(_RecordModel):
     denied_additions: list[str] = []
     changes: list[_Change] = []
     dropped_moves: list[_DroppedMove] = Field(default_factory=list, exclude_if=lambda value: value == [])
+    dropped_changes: list[_DroppedChange] = Field(default_factory=list, exclude_if=lambda value: value == [])
     facts_added: list[dict[str, Any]] = []
     facts_removed: list[dict[str, Any]] = []
 

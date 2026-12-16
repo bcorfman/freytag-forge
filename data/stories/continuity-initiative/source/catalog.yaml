@@ -699,6 +699,11 @@ items:
     scoped_aliases:
     - magnet
     kind: thing
+  pressure_gauge:
+    name: pressure gauge
+    kind: thing
+    fixed: true
+    description: A dial on the return line of the cooling manifold.
 kinds:
   desk:
     is:

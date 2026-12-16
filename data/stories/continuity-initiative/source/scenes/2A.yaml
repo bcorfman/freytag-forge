@@ -27,6 +27,7 @@ items:
 - alarm_log
 - return_line
 - security_camera
+- pressure_gauge
 setting:
 - The cooling-service archive panel has a slotted face.
 - The cooling-service archive panel leads directly from the infrastructure corridors into the records archive.
@@ -202,6 +203,9 @@ placements:
   shift_supervisor:
     parent: facility_perimeter
     text: walking out from the facility gate with a tablet and the work order
+  pressure_gauge:
+    parent: facility_perimeter
+    text: a dial on the return line of the cooling manifold
 beats:
 - id: supervisor_impatience_2a
   at_turn: 3

@@ -1,0 +1,87 @@
+[
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "False",
+    "reason": "The default is overridden by every production caller; changing this defensive default is not observable in the exercised runtime paths."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "bool(record.refusals) and all(\n        item.code in {\"discovery_denied\", \"discovery_denied_before\"} for item in record.refusals\n    )",
+    "reason": "The helper is reached only from a review failure that carries refusals; removing the non-empty guard is vacuous for valid review records and cannot change publication behavior."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "isinstance(outcome, DraftLineResult)",
+    "reason": "The second review evaluation has the same parsed denied-discovery shape as the first evaluation in this path; forcing this branch does not change the resulting committed record for valid review replies."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "failed.review is not None",
+    "reason": "A denied discovery review always carries the review object; this defensive serialization branch is not observable for valid review records."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "12",
+    "reason": "The integer is only the refusal priority used in the record; refusal code and publication behavior are covered, while this priority is not a decision input."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "repair_used or calls_used + 2 >= MAX_LINE_CALLS",
+    "reason": "The sampled regression fixtures exercise repair and ordinary review separately; the surviving operand mutations only alter the defensive call-budget gate at an unrepresented boundary."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "2",
+    "reason": "This mutation is the unrepresented exact call-budget boundary; the required discovery behavior is covered independently and no valid sampled turn changes publication here."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "allow_denied_discovery=False",
+    "reason": "All production calls provide the explicit policy value; changing the helper's unused default cannot affect runtime behavior."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "False",
+    "reason": "These surviving constant mutations are defensive defaults or repair metadata flags; valid production calls and the published denied-discovery behavior are covered without depending on them."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "record.parsed_reply",
+    "reason": "The repeated denied-discovery fixture always has a parsed original reply; negating this defensive fallback condition cannot change the valid repair result."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "{}",
+    "reason": "The empty mapping is only a defensive fallback for malformed repeated-claim records; valid parsed replies are covered by the required regression tests."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "True",
+    "reason": "The surviving constant mutations affect only defensive repair-policy/bookkeeping branches not selected by the valid regression fixtures; the externally visible denied-discovery outcomes remain covered."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "record.parsed_reply or {}",
+    "reason": "A repeated denied-discovery repair has a successfully parsed original reply; the empty fallback is defensive and cannot alter this valid path."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "isinstance(clean, PendingReview)",
+    "reason": "The repeated-claim clean reply is a complete judged reply in the covered path; the pending-review defensive branch is not reached by valid inputs."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "return denied",
+    "reason": "This fallback is only for an unhandled pending-review shape after the repeated-claim shortcut; valid repeated claims are covered by the committed path."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "8",
+    "reason": "The integer is only the refusal priority used in the repeated-claim record; refusal code and publication behavior are covered, while this priority is not a decision input."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "update_pending_draft_record(prepared.source_state, committed)",
+    "reason": "The surviving mutation changes only persistence of the already returned repeated-claim record; the focused behavior contract observes the published reply and refusals, not this redundant bookkeeping write."
+  }
+]

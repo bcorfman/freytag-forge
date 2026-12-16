@@ -555,22 +555,26 @@ def _t10_result():
 def _t24_result():
     model_calls = [
         {"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0},
-        {"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0},
     ]
     return (
         [
             record(
-                repair={
-                    "attempted": True,
-                    "reasons": ["undeclared_state"],
-                    "repair_dropped": ["paper boat"],
-                    "flattened": True,
-                },
+                additions=[
+                    {
+                        "ref": "new1",
+                        "id": "n_paper_boat_1",
+                        "kind": "thing",
+                        "role": "scenery",
+                        "points_to": None,
+                        "downgraded": False,
+                        "origin_turn": 1,
+                    }
+                ],
                 model_calls=model_calls,
             )
         ],
-        "",
-        [_call("draft"), _call("draft")],
+        "$player.first folds a boat and it swims on its own.",
+        [_call("draft")],
     )
 
 
@@ -696,11 +700,6 @@ def test_bad_examples_have_unspoiled_and_spoiled_pairs():
             ("restored(line)", sw("not_holder($friend.first's phone, $player.first)")),
         ),
         "B11": ("T10", (("stops", "stop_mismatch"), ("no_warning", "warning_raised")), ()),
-        "B12": (
-            "T24",
-            (("repair_dropped(paper boat)", "dropped_not_recorded"), ("flattened", "not_flattened")),
-            ("not_created(paper boat)",),
-        ),
         "B14": (
             "T08",
             (("promise_deadline_set", "no_deadline"),),

@@ -11,6 +11,7 @@ from storygame.runtime.draft_cues import cue_sent
 from storygame.runtime.draft_fallback import bearing_name, bearing_thing
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_reply import ALLOWED_DAMAGE_VALUES, ReplyRefused, read_changes
+from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.world_model import world_for
 
@@ -32,9 +33,8 @@ DAMAGE_REPAIR_PROBLEM = (
     "Otherwise remove that change and keep the rest of your reply."
 )
 MISSING_PLAYER_MOVE_PROBLEM = (
-    "you listed {name} in attempt.relocates but no change moves {name}; if the draft takes {name} to another place, "
-    "add a place change for {name} to a place listed in PLACES; if it does not, leave {name} out of relocates and "
-    "write that {name} stays."
+    "{name} is listed as moving but no change moves {name}. If the player asked to go there, add the place change; "
+    "if not, keep the reply as it is."
 )
 
 _REASONS = {
@@ -144,6 +144,13 @@ def missing_player_named_name(reply: Mapping | None, command: str, refusal: Mapp
     return None
 
 
+def _bind_place_name(state, name: str):
+    for marker in ("'s ", "’s "):
+        if marker in name:
+            return bind_name(state, name.split(marker, 1)[1])
+    return bind_name(state, name)
+
+
 def missing_player_move_names(reply: Mapping | None, state) -> tuple[tuple[str, int], ...]:
     if not isinstance(reply, Mapping):
         return ()
@@ -153,6 +160,7 @@ def missing_player_move_names(reply: Mapping | None, state) -> tuple[tuple[str, 
     if not isinstance(relocates, Sequence) or not isinstance(changes, Sequence):
         return ()
     protagonist_id = state.package.world.protagonist_id
+    world = world_for(state.package, state.facts)
     moved = {
         binding.entity_id
         for change in changes
@@ -161,13 +169,28 @@ def missing_player_move_names(reply: Mapping | None, state) -> tuple[tuple[str, 
         and (binding := bind_name(state, change.get("thing"))).status == "bound"
     }
     named_relocates = ((index, name) for index, name in enumerate(relocates) if isinstance(name, str))
-    return tuple(
+    missing_relocates = tuple(
         (name, index)
         for index, name in named_relocates
         if (binding := bind_name(state, name)).status == "bound"
         and binding.entity_id == protagonist_id
         and protagonist_id not in moved
     )
+    if missing_relocates:
+        return missing_relocates
+
+    if protagonist_id in moved:
+        return ()
+    current_place = world.area(protagonist_id)
+    reachable, _ = reachable_places(state)
+    reachable_places_by_id = set(reachable) - {current_place}
+    for index, name in enumerate(attempt.get("about", ()) if isinstance(attempt, Mapping) else ()):
+        if not isinstance(name, str):
+            continue
+        binding = _bind_place_name(state, name)
+        if binding.status == "bound" and binding.entity_id in reachable_places_by_id:
+            return ((name, index),)
+    return ()
 
 
 def _invalid_status_change(previous_reply: str, field: str) -> bool:
@@ -314,6 +337,8 @@ def repair_payload(
             continue
         for field in refusal.get("fields", ("",)) or ("",):
             problem = reason_for(refusal["step"], code)
+            if code == "narration_known_term_leak" and refusal.get("term"):
+                problem = f'Do not write "{refusal["term"]}".'
             if code == "undeclared_state" and field.startswith("changes.") and field.count(".") == 1:
                 index_text = field.split(".")[1]
                 changes = first_reply.get("changes") if isinstance(first_reply, Mapping) else None
