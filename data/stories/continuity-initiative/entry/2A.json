@@ -3,8 +3,6 @@
     "persona": "canonical",
     "storylets_delivered": [
       "SL-1A-E",
-      "SL-1A-B",
-      "SL-1A-D",
       "SL-1B-B",
       "SL-1B-C",
       "SL-1B-D",
@@ -13,7 +11,7 @@
       "SL-1C-B",
       "SL-1C-C"
     ],
-    "turns": 24
+    "turns": 26
   },
   "runtime": {
     "active_event_ids": [
@@ -25,8 +23,6 @@
     "current_scene_id": "2A",
     "delivered_cue_ids": [],
     "fired_event_ids": [
-      "SL-1A-B",
-      "SL-1A-D",
       "SL-1A-E",
       "SL-1B-A",
       "SL-1B-B",
@@ -44,15 +40,16 @@
       "patrol_enters_1a",
       "patrol_leaves_1a",
       "patrol_returns_1a",
+      "player_steadies_1a",
       "pursuit_1b"
     ],
     "phase": "rising_action",
-    "scene_entered_at_turn": 24,
+    "scene_entered_at_turn": 26,
     "staged_cue_fact_id": null,
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 24
+    "turn_index": 26
   },
   "scene_id": "2A",
   "schema": 1,
@@ -107,12 +104,6 @@
     },
     {
       "object": null,
-      "predicate": "friend_warning_known",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "home_search_window_narrowing",
       "subject": "story",
       "value": "true"
@@ -127,18 +118,6 @@
       "object": null,
       "predicate": "knowledge_narrated",
       "subject": "k_sl_1a_b_r0",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "knowledge_narrated",
-      "subject": "k_sl_1a_b_r2",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "knowledge_narrated",
-      "subject": "k_sl_1a_d_r1",
       "value": "true"
     },
     {
@@ -265,7 +244,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "1440"
+      "value": "1560"
     },
     {
       "object": null,

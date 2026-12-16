@@ -39,7 +39,6 @@ from storygame.runtime.draft_reply import (
 )
 from storygame.runtime.draft_request import _build_draft_payload_with_trim, offered_opportunities
 from storygame.runtime.draft_threads import failed_thread_events
-from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.draft_types import (
     DraftLineResult,
     DraftRequest,
@@ -55,12 +54,12 @@ from storygame.runtime.engine_text import (
     fixed_article_name,
 )
 from storygame.runtime.reference_resolution import Clarification, answer_option
-from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
+from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import PendingReferenceQuestion, RuntimeState, RuntimeStateError, TurnDelivery
 from storygame.runtime.world_model import world_for, world_schema_for
 
 _TAKE_VERBS = ("take", "grab", "pick up", "lift", "get", "collect", "hold")
-_SEATED_USE_VERBS = ("read", "open", "play", "check", "view", "search", "insert", "plug", "load")
+_LAPTOP_USE_VERBS = ("read", "plug", "insert", "open", "check", "view", "search", "load", "play")
 
 
 def _published_record(record: PieceRecord, attempt: str) -> str:
@@ -135,93 +134,59 @@ def _prepare_held_use(state: RuntimeState, command: str) -> str:
     return command
 
 
+def _prepare_seated_use(state: RuntimeState, command: str) -> str:
+    bare_command = command.strip().casefold()
+    if bare_command.startswith("please "):
+        bare_command = bare_command[7:].lstrip()
+    verb = next(
+        (candidate for candidate in _LAPTOP_USE_VERBS if bare_command.startswith(f"{candidate} ")),
+        None,
+    )
+    if verb is None:
+        return command
+
+    world = world_for(state.package, state.facts)
+    protagonist = state.package.world.protagonist_id
+    items = {item.id: item for item in state.package.world.items}
+    held = tuple(item_id for item_id in items if world.holder(item_id) == protagonist)
+
+    def item_names(item_id: str) -> tuple[str, ...]:
+        return tuple(
+            name
+            for item in items.values()
+            if item.id == item_id or item_id in item.fallback_ids
+            for name in (*world.names(item.id), *item.scoped_aliases)
+        )
+
+    held_item = next((item_id for item_id in held if _names_thing(command, item_names(item_id))), None)
+    if held_item is None:
+        return command
+    for definition in state.package.knowledge.knowledge:
+        lists_held_item = any(
+            held_item == entity_id or (items.get(entity_id) is not None and held_item in items[entity_id].fallback_ids)
+            for entity_id in definition.entity_ids
+        )
+        if not lists_held_item:
+            continue
+        for laptop_id in definition.reach_entity_ids:
+            laptop = items.get(laptop_id)
+            if laptop is None or not laptop.use_seated or not world.can_reach(protagonist, laptop_id).ok:
+                continue
+            laptop_names = (*world.names(laptop_id), *laptop.scoped_aliases)
+            if verb in {"plug", "insert"} and not _names_thing(command, laptop_names):
+                continue
+            if world.axis_values(laptop_id).get("closed") == "closed":
+                world.set_axis(laptop_id, "open")
+            return command
+    return command
+
+
 def _names_thing(command: str, names: tuple[str, ...]) -> bool:
     command = command.replace("’", "'").casefold()
     return any(re.search(rf"(?<!\w){re.escape(name.casefold())}(?!\w)", command) for name in names)
 
 
 _command_names_thing = _names_thing
-
-
-def _prepare_vehicle_seated_use(state: RuntimeState, command: str) -> tuple[tuple[str, ...], bool]:
-    bare = command.strip().casefold()
-    if bare.startswith("please "):
-        bare = bare[7:].lstrip()
-    if not any(bare == verb or bare.startswith(f"{verb} ") for verb in _SEATED_USE_VERBS):
-        return (), False
-    world = world_for(state.package, state.facts)
-    protagonist = state.package.world.protagonist_id
-    if world.vehicle_aboard(protagonist) is not None:
-        return (), False
-    vehicles = tuple(
-        entity_id
-        for entity_id in world.entity_ids()
-        if world.is_a(entity_id, "vehicle") and world.owner(entity_id) == protagonist
-    )
-    reachable, _ = reachable_places(state, protagonist)
-    vehicles = tuple(entity_id for entity_id in vehicles if world.area(entity_id) in reachable)
-    if not vehicles:
-        return (), False
-    items = {item.id: item for item in state.package.world.items}
-    use_items = tuple(item_id for item_id, item in items.items() if item.use_seated)
-
-    def item_names(item_id: str) -> tuple[str, ...]:
-        names = list(world.names(item_id))
-        names.extend(world.names(candidate.id) for candidate in items.values() if item_id in candidate.fallback_ids)
-        return tuple(name for group in names for name in ((group,) if isinstance(group, str) else group))
-
-    direct = tuple(
-        item_id
-        for item_id in use_items
-        if world.vehicle_aboard(item_id) in vehicles and _names_thing(command, item_names(item_id))
-    )
-    chosen = direct
-    if not chosen:
-        held = tuple(
-            item_id
-            for item_id in items
-            if world.holder(item_id) == protagonist and _names_thing(command, item_names(item_id))
-        )
-        trial = deepcopy(state)
-        trial_world = world_for(trial.package, trial.facts)
-        if trial_world.move_to_vehicle(protagonist, vehicles[0], reachable).ok:
-            chosen = tuple(
-                item_id
-                for item_id in held
-                if any(
-                    (
-                        item_id in definition.reach_entity_ids
-                        or any(
-                            item_id in candidate.fallback_ids
-                            for candidate in items.values()
-                            if candidate.id in definition.entity_ids
-                        )
-                    )
-                    and use_id in definition.reach_entity_ids
-                    and explain_reveal(trial, PLAYER_AUDIENCE, definition).eligible
-                    for definition in state.package.knowledge.knowledge
-                    for use_id in use_items
-                    if trial_world.vehicle_aboard(use_id) in vehicles
-                )
-            )
-    if not chosen:
-        return (), False
-    vehicle_id = vehicles[0]
-    if not world.move_to_vehicle(protagonist, vehicle_id, reachable).ok:
-        return (), False
-    use_item = (
-        chosen[0]
-        if chosen[0] in use_items
-        else next(item_id for item_id in use_items if world.vehicle_aboard(item_id) == vehicle_id)
-    )
-    lines = []
-    seat = world.current_seat(protagonist)
-    seat_item = items.get(seat)
-    if seat_item is not None and seat_item.enter_text:
-        lines.append(seat_item.enter_text)
-    if world.holder(use_item) != protagonist and items[use_item].take_text and world.move(use_item, protagonist).ok:
-        lines.append(items[use_item].take_text)
-    return tuple(lines), True
 
 
 def _prepare_piece(
@@ -252,7 +217,7 @@ def _prepare_piece(
         }
     )
     piece = _prepare_held_use(setup_state, line)
-    boarding_lines, boarding_before_model = _prepare_vehicle_seated_use(setup_state, piece)
+    piece = _prepare_seated_use(setup_state, piece)
     setup_engine.last_projection = setup_engine.projector.project(setup_state, PLAYER_AUDIENCE, "")
     handles = offered_opportunities(setup_engine.last_projection)
     payload, trimmed = _build_draft_payload_with_trim(
@@ -264,14 +229,6 @@ def _prepare_piece(
         line_index=line_index,
         answered=answered,
     )
-    if boarding_before_model:
-        payload = {
-            **payload,
-            "instructions": [
-                *payload["instructions"],
-                "The game just told the player what she did. Continue from there without telling it again.",
-            ],
-        }
     request = DraftRequest(
         kind="draft",
         piece=piece_index,
@@ -312,8 +269,6 @@ def _prepare_piece(
         request=request,
         projection=setup_engine.last_projection,
         source_state=state,
-        boarding_lines=boarding_lines,
-        boarding_before_model=boarding_before_model,
     )
 
 

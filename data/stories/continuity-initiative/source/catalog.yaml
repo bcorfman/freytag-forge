@@ -251,6 +251,7 @@ items:
       open: []
     scoped_aliases:
     - laptop
+    description: It sits within reach of the driver's seat.
   friend_drawer:
     name: drawer
     fixed: true

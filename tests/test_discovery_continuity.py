@@ -212,6 +212,7 @@ def test_rejected_acquisition_leaves_facts_custody_and_cue_state_untouched() -> 
 
 def test_acquire_then_recording_then_remaining_files_keeps_each_lead_distinct() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
+    assert world_for(PACKAGE, state.facts).move("player_laptop", "player").ok
 
     _play(
         state,

@@ -49,6 +49,7 @@ def test_recording_only_reveal_is_rejected_before_custody_is_committed() -> None
 
 def test_warning_first_path_secures_card_then_reads_remaining_files() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
+    assert world_for(PACKAGE, state.facts).move("player_laptop", "player").ok
     state.active_event_ids.add("SL-1A-E")
     responses = iter(
         (
@@ -129,6 +130,7 @@ def test_invalid_or_duplicate_selection_is_atomic(selected: list[str]) -> None:
 def test_grounding_cannot_name_an_unselected_or_invented_source() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
+    assert world_for(PACKAGE, state.facts).move("player_laptop", "player").ok
     state.active_event_ids.add("SL-1A-B")
     engine = RuntimeEngine(
         state,

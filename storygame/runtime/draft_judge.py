@@ -721,14 +721,10 @@ def _commit(context):
     )
     if opening_segments:
         proposal = proposal.model_copy(update={"segments": opening_segments + proposal.segments})
-    boarding_lines = context.prepared.boarding_lines or _new_boarding_lines(starting, context.before)
+    boarding_lines = _new_boarding_lines(starting, context.before)
     if boarding_lines:
         boarding_segments = tuple(NarrationSegment(kind="narration", text=line) for line in boarding_lines)
-        segments = (
-            (*boarding_segments, *proposal.segments)
-            if context.prepared.boarding_before_model
-            else (*proposal.segments, *boarding_segments)
-        )
+        segments = (*proposal.segments, *boarding_segments)
         proposal = proposal.model_copy(update={"segments": segments})
     starting.apply_proposal(proposal, canonical_event_ids=(canonical_event_id,) if canonical_event_id else ())
     if _warning_required(context, starting):

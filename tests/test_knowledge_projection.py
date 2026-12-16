@@ -383,6 +383,7 @@ def test_scene_1a_shadow_timeline_is_fact_backed_and_causal() -> None:
 
     state = RuntimeState.bootstrap(PACKAGE)
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
+    assert world_for(PACKAGE, state.facts).move("player_laptop", "player").ok
     projector = KnowledgeProjector(max_candidates=8)
 
     opening = projector.project(state, PLAYER_AUDIENCE, sw("Inspect $friend.first's phone."))
