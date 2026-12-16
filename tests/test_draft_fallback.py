@@ -136,7 +136,7 @@ def _glass_reply():
     )
 
 
-def test_failed_search_names_the_missing_thing():
+def test_bad_addition_search_publishes_the_draft():
     state = state_for()
     result = run_draft_line(
         state,
@@ -149,19 +149,12 @@ def test_failed_search_names_the_missing_thing():
         ),
     )
 
-    assert any(
-        result.published.startswith(prefix)
-        for prefix in (
-            f"{protagonist_name(state.package)} finds no glass here.",
-            f"There is no glass anywhere {protagonist_name(state.package)} looks.",
-            f"{protagonist_name(state.package)} looks for the glass and comes up empty.",
-        )
-    )
-    assert "Goal: " not in result.published and " can see " in result.published
+    assert result.published == f"{protagonist_name(state.package)} studies the back door."
+    assert result.records[0].denied_additions == ["glass"]
 
 
-def test_failed_search_sentence_varies_by_turn():
-    prefixes = []
+def test_bad_addition_search_does_not_use_a_fallback_sentence():
+    published = []
     for turn_index in range(3):
         state = state_for()
         state.turn_index = turn_index
@@ -183,14 +176,10 @@ def test_failed_search_sentence_varies_by_turn():
                 ]
             ),
         )
-        prefixes.append(result.published.split(" Kristin can see", 1)[0])
+        published.append(result.published)
 
     name = protagonist_name(state.package)
-    assert prefixes == [
-        f"{name} finds no glass here.",
-        f"There is no glass anywhere {name} looks.",
-        f"{name} looks for the glass and comes up empty.",
-    ]
+    assert all(item.startswith(f"{name} studies the back door.") for item in published)
 
 
 def test_other_failures_keep_the_old_line():

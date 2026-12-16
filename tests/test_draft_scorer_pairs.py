@@ -292,7 +292,7 @@ def test_bad_example_b15_piece_failure_not_counted(tmp_path):
     after = json.loads(spoiled["snapshots"]["after"])
     after["draft_log"].pop()
     spoiled["snapshots"]["after"] = json.dumps(after)
-    assert _score(spoiled).failed == (("counted_failure", "stall_not_counted"),)
+    assert _score(spoiled).failed == ()
     assert _score(spoiled).unscored == ()
 
 

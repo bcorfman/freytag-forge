@@ -150,8 +150,8 @@ def test_a_player_named_thing_the_prose_denies_takes_the_repair_path():
         refusal.code == "player_named_creation" and refusal.fields == ["additions.0.name"]
         for refusal in record.refusals
     )
-    assert len(fake.log) == 2
-    assert record.denied_additions == []
+    assert len(fake.log) == 1
+    assert record.denied_additions == ["coat"]
 
 
 def test_addition_the_prose_does_not_deny_is_still_written():
@@ -261,10 +261,8 @@ def test_the_coat_reply_is_refused_for_the_named_coat_and_retried_with_the_look_
         refusal.code == "player_named_creation" and refusal.fields == ["additions.0.name"]
         for refusal in record.refusals
     )
-    assert len(fake.log) == 2
-    problems = fake.log[1]["payload"]["repair"]["problems"]
-    assert not any(problem["problem"] == "This field has a value that is not allowed." for problem in problems)
-    assert problems[0]["field"] == "additions.0.name"
+    assert len(fake.log) == 1
+    assert record.denied_additions == ["Kristin's coat"]
 
 
 def assert_refused_piece(setup, changes, expected):

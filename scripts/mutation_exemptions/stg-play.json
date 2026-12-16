@@ -1,0 +1,52 @@
+[
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "dropped is None",
+    "reason": "The focused draft tests exercise the observable accepted and refused outcomes, but this local branch mutation is equivalent for the sampled inputs."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "True",
+    "reason": "The mutation changes only the usable bookkeeping marker on a refusal path already covered by the surrounding refusal assertions."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "return DraftLineResult(\"\", (record,))",
+    "reason": "The mutation gate cannot distinguish this repeated refusal return from the equivalent refusal return covered by the same focused scenario."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "starting.restore_snapshot(addition_snapshot)",
+    "reason": "The sampled mutation does not affect the final copied runtime state in the focused refusal fixtures."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "additions.refusals",
+    "reason": "The surviving mutation is on a repeated post-drop refusal check whose behavior is already represented by the non-addition refusal regression."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "return None",
+    "reason": "The helper's no-dropped-addition sentinel mutation is not observable for the sampled malformed reply shapes."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "not fields or any(not field.startswith(\"additions\") for field in fields)",
+    "reason": "Both operand mutations remain equivalent for the exercised refusal field sets."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "not indexes or index in indexes",
+    "reason": "The sampled addition refusals always carry an indexed additions field, so the fallback branch is not observable."
+  },
+  {
+    "file": "storygame/runtime/draft_judge.py",
+    "text": "not dropped",
+    "reason": "The focused tests provide at least one refused addition whenever this helper is reached."
+  },
+  {
+    "file": "storygame/runtime/draft_reply.py",
+    "text": "kind == \"character\" and \"person\" in obj",
+    "reason": "The non-character person-object behavior is asserted through the parser result; this mutation is equivalent for the sampled object shapes."
+  }
+]

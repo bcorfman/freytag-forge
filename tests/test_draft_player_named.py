@@ -55,7 +55,7 @@ def run(state, command, model, *, repair_used=True):
     return run_draft_line(state, command, FakeModel(model), repair_used=repair_used)
 
 
-def test_player_named_creation_is_refused_without_a_turn_or_entity():
+def test_player_named_creation_is_dropped_without_an_entity():
     state = state_for()
     result = run(
         state,
@@ -69,9 +69,9 @@ def test_player_named_creation_is_refused_without_a_turn_or_entity():
         ],
     )
 
-    assert result.records[0].stop == "piece_failure"
+    assert result.records[0].stop is None
     assert result.records[0].refusals[0].code == "player_named_creation"
-    assert state.turn_index == 0
+    assert state.turn_index == 1
     assert not world_for(state.package, state.facts).matching_ids(sw("blank $key_evidence.noun"))
 
 
@@ -85,8 +85,8 @@ def test_player_named_creation_repairs_to_an_uncommanded_enrichment():
 
     record = result.records[0]
     assert record.stop is None
-    assert record.repair.reasons == ["player_named_creation"]
-    assert world_for(state.package, state.facts).matching_ids("small card")
+    assert record.repair is None
+    assert not world_for(state.package, state.facts).matching_ids("small card")
 
 
 @pytest.mark.parametrize("name", [sw("the blank $key_evidence.plural"), sw("a blank $key_evidence.noun")])
@@ -99,7 +99,8 @@ def test_articles_and_simple_plural_forms_are_player_named(name):
     )
 
     assert result.records[0].refusals[0].code == "player_named_creation"
-    assert state.turn_index == 0
+    assert result.records[0].stop is None
+    assert state.turn_index == 1
 
 
 def test_a_named_person_is_refused_too():
@@ -161,7 +162,8 @@ def test_invalid_made_from_does_not_license_player_named_creation(command, made_
     )
 
     assert result.records[0].refusals[0].code == "player_named_creation"
-    assert state.turn_index == 0
+    assert result.records[0].stop is None
+    assert state.turn_index == 1
 
 
 def test_invalid_made_from_is_refused_even_for_an_enrichment():
