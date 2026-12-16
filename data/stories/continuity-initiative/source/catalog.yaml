@@ -720,6 +720,21 @@ connections:
     from: outside_house
     to: friend_home
     arrival: $player goes back inside through the forced back door.
+  evacuation_to_facility_escape:
+    from: regional_facility
+    to: facility_escape
+    arrival: $player makes it out along the evacuation path to the Los Angeles surface.
+    access_fact: evacuation_route_open
+  evacuation_to_facility_perimeter:
+    from: regional_facility
+    to: facility_perimeter
+    arrival: $player comes out along the evacuation path at the facility perimeter.
+    access_fact: evacuation_route_open
+  evacuation_to_freight_terminal:
+    from: regional_facility
+    to: freight_terminal
+    arrival: $player comes out along the evacuation path into the freight terminal.
+    access_fact: evacuation_route_open
 protected_knowledge:
 - secret_system_selection_system
 - theorist_history
@@ -768,6 +783,8 @@ names:
     name: C-118
   friend_designation:
     name: C-118-07
+  officer2:
+    name: second officer
 terms:
   number_carrier:
     one: blanket

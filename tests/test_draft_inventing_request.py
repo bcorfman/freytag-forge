@@ -91,7 +91,8 @@ def test_the_request_says_how_to_invent():
             "from a page; list the names of those things, which the command must name."
         ),
         "person": (
-            "Required for a character only: part, who they are here, and motivation, what they want. "
+            'Required for a character only: an object with two fields, "part" (who they are here) and '
+            '"motivation" (what they want). '
             "At most 200 characters each."
         ),
         "connects_to": "For a place only: the listed places it opens onto.",

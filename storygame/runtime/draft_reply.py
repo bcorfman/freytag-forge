@@ -306,7 +306,7 @@ def _addition(value: Any, index: int, refs: set[str]) -> Addition:
         "made_from",
         "opens",
     }
-    _keys(obj, allowed, field)
+    obj = {key: child for key, child in obj.items() if key in allowed}
     _required(obj, {"ref", "name", "kind", "parent", "description"}, field)
     ref = _string(obj["ref"], f"{field}.ref")
     if not re.fullmatch(r"new\d+", ref):
@@ -324,12 +324,10 @@ def _addition(value: Any, index: int, refs: set[str]) -> Addition:
     points_to = obj.get("points_to") if isinstance(obj.get("points_to"), str) else None
     if kind == "character" and "person" not in obj:
         _refuse("missing_field", f"{field}.person")
-    if kind != "character" and "person" in obj:
-        _refuse("bad_value", f"{field}.person")
     person = None
-    if "person" in obj:
+    if kind == "character" and "person" in obj:
         person_obj = _object(obj["person"], f"{field}.person")
-        _keys(person_obj, {"part", "motivation"}, f"{field}.person")
+        person_obj = {key: child for key, child in person_obj.items() if key in {"part", "motivation"}}
         _required(person_obj, {"part", "motivation"}, f"{field}.person")
         person = Person(
             _string(person_obj["part"], f"{field}.person.part", limit=200),

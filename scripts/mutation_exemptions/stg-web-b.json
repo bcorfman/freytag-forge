@@ -1,0 +1,17 @@
+[
+  {
+    "file": "storygame/runtime/draft_live.py",
+    "text": "logger.warning(\"draft transport failure: %s\", error)",
+    "reason": "Logging is observational only; transport behavior is covered by hermetic response and exception tests."
+  },
+  {
+    "file": "storygame/web_demo.py",
+    "text": "logger.warning(\"draft transport failure: %s\", error)",
+    "reason": "Logging is observational only; the HTTP error behavior is covered by hermetic endpoint tests."
+  },
+  {
+    "file": "storygame/web_demo.py",
+    "text": "logger.exception(\"Unhandled draft error during turn: %s\", error)",
+    "reason": "Logging is observational only; the HTTP 500 behavior is covered by hermetic endpoint tests."
+  }
+]

@@ -76,6 +76,7 @@ class DraftContext:
     draft_calls: list[dict[str, object]]
     earlier: Sequence[PieceRecord]
     denied_additions: list[str] = field(default_factory=list)
+    dropped_addition_refusals: list[dict[str, object]] = field(default_factory=list)
     review_raw: str | None = None
 
 

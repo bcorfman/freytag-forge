@@ -5,6 +5,8 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
+import pytest
+
 from storygame.story_cli import main
 from storygame.story_source.yamlio import load_document
 from tests.story_words import sw
@@ -139,3 +141,95 @@ def test_set_frozen_beat_id_is_still_refused(tmp_path: Path, monkeypatch) -> Non
     monkeypatch.chdir(root)
 
     assert main(["set", "beat:inspection_window_2a.id", "x"]) == 1
+
+
+def test_set_connection_field(tmp_path: Path, monkeypatch) -> None:
+    root = _copy_source(tmp_path)
+    monkeypatch.chdir(root)
+
+    arrival = sw("$player enters the house through the back door.")
+    assert main(["set", "connection:house_to_outside.arrival", repr(arrival)]) == 0
+
+    connections = load_document(root / "catalog.yaml")["connections"]
+    assert connections["house_to_outside"]["arrival"] == arrival
+
+
+def test_new_connection(tmp_path: Path, monkeypatch) -> None:
+    root = _copy_source(tmp_path)
+    monkeypatch.chdir(root)
+
+    assert (
+        main(
+            [
+                "new",
+                "connection",
+                "test_route",
+                "--from",
+                "regional_facility",
+                "--to",
+                "facility_escape",
+                "--arrival",
+                sw("$player reaches the Los Angeles surface."),
+                "--access-fact",
+                "evacuation_route_open",
+            ]
+        )
+        == 0
+    )
+
+    connection = load_document(root / "catalog.yaml")["connections"]["test_route"]
+    assert connection["access_fact"] == "evacuation_route_open"
+
+
+@pytest.mark.parametrize(
+    ("missing", "expected"),
+    [
+        ("from", "--from"),
+        ("to", "--to"),
+        ("arrival", "--arrival"),
+    ],
+)
+def test_new_connection_requires_route_fields(tmp_path: Path, monkeypatch, capsys, missing: str, expected: str) -> None:
+    root = _copy_source(tmp_path)
+    monkeypatch.chdir(root)
+    arguments = ["new", "connection", "test_route"]
+    if missing != "from":
+        arguments.extend(["--from", "regional_facility"])
+    if missing != "to":
+        arguments.extend(["--to", "facility_escape"])
+    if missing != "arrival":
+        arguments.extend(["--arrival", sw("$player reaches safety.")])
+
+    assert main(arguments) == 2
+    assert f"the following arguments are required: {expected}" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("from_place", "to_place"),
+    [("unknown_from", "facility_escape"), ("regional_facility", "unknown_to")],
+)
+def test_new_connection_requires_known_endpoints(
+    tmp_path: Path, monkeypatch, capsys, from_place: str, to_place: str
+) -> None:
+    root = _copy_source(tmp_path)
+    monkeypatch.chdir(root)
+    before = (root / "catalog.yaml").read_bytes()
+
+    assert (
+        main(
+            [
+                "new",
+                "connection",
+                "test_route",
+                "--from",
+                from_place,
+                "--to",
+                to_place,
+                "--arrival",
+                sw("$player reaches safety."),
+            ]
+        )
+        == 2
+    )
+    assert capsys.readouterr().err.strip() == "connection endpoints must be known places"
+    assert (root / "catalog.yaml").read_bytes() == before

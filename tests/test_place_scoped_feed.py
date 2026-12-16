@@ -351,7 +351,7 @@ def test_reach_scoped_committed_statements_follow_the_protagonist(monkeypatch: p
     inside_user = _turn_prompt(monkeypatch, inside)["user"]
     outside_user = _turn_prompt(monkeypatch, outside)["user"]
     assert sw("$player.first looks over the drawer.") in inside_user
-    assert sw("$player.first opens the drawer.") in inside_user
+    assert "The workstation drawer has been opened." in inside_user
     assert "thin gap" not in outside_user
 
 

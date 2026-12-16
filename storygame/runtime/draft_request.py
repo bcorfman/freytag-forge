@@ -305,7 +305,8 @@ def additions_format(*, people: bool, opportunities: bool, places: bool = False,
     }
     if people:
         value["person"] = (
-            "Required for a character only: part, who they are here, and motivation, what they want. "
+            'Required for a character only: an object with two fields, "part" (who they are here) and '
+            '"motivation" (what they want). '
             "At most 200 characters each."
         )
     if places:

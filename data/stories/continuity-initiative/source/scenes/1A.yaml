@@ -930,7 +930,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_f_r1
-      says: $player opens the drawer.
+      says: The workstation drawer has been opened.
       entities:
       - player
       - friend_drawer
@@ -991,7 +991,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_f_r3
-      says: $player closes the drawer and finds a gap.
+      says: The closed drawer sits high, with a gap beneath it.
       entities:
       - player
       - friend_drawer

@@ -169,6 +169,12 @@ def _find_record(
         for section in ("places", "characters", "groups", "items", "props", "kinds"):
             if identifier in (doc.get(section) or {}):
                 return path, doc, [(section, None), (identifier, None)]
+    if kind in {"connection", "connections"}:
+        path = root / "catalog.yaml"
+        doc = load_document(path)
+        connections = doc.get("connections") if isinstance(doc, dict) else None
+        if isinstance(connections, dict) and identifier in connections:
+            return path, doc, [("connections", None), (identifier, None)]
     if kind in {"beat", "outline", "bridge", "exit", "reveal", "storylet", "variant", "part", "outcome"}:
         for path in paths:
             doc = load_document(path)

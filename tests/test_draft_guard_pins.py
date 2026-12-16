@@ -47,9 +47,11 @@ def _place(thing, to, *, by=PLAYER, under=False):
     return {"op": "place", "thing": thing, "to": to, "by": by, "under": under}
 
 
-def test_still_refuses_bad_parent():
-    """Pins the atomic bad-parent guard for additions."""
-    _refusal(_state(), {"additions": [addition(parent="build record")]}, "bad_parent")
+def test_bad_parent_addition_is_dropped():
+    state = _state()
+    result = _run(state, {"additions": [addition(parent="build record")]})
+    assert result.records[0].stop is None
+    assert result.records[0].refusals[0].code == "bad_parent"
 
 
 def test_still_refuses_fixed_thing_moved():
@@ -64,8 +66,8 @@ def test_still_refuses_fixed_thing_moved():
     )
 
 
-def test_still_refuses_unconnected_new_place():
-    """Pins refusal of an authored new area with no reachable connection."""
+def test_unconnected_new_place_is_dropped():
+    """An addition-only place refusal does not reject otherwise valid prose."""
     state = _state()
     fake = FakeModel(
         [
@@ -78,8 +80,8 @@ def test_still_refuses_unconnected_new_place():
         ]
     )
     result = run_draft_line(state, "Examine the archive.", fake, repair_used=True)
+    assert result.records[0].stop is None
     assert result.records[0].refusals[0].code == "place_unconnected"
-    assert _payload(state) == payload(_state())
 
 
 def test_still_refuses_move_character_to_a_thing_in_another_place():
