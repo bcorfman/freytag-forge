@@ -101,7 +101,7 @@ facts:
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: $player pulls her own file first. It says she was retained to lead investigators to $theorist.last. It says she was predicted to lead investigators to $theorist.last. The file names $secret_system. The $author_record.noun below names $theorist.first $theorist.last.
+      fallback_text: $player pulls her own file first. $lines.file_retained_2b It says she was predicted to lead investigators to $theorist.last. The file names $secret_system. The $author_record.noun below names $theorist.first $theorist.last.
       nudge_text: The archive terminal is still open, its cursor waiting. $player's own file is the quickest one to pull.
   badge_checks_read:
     purpose: $player has read the three checks listed in the $author_record.noun's access section.
@@ -126,7 +126,7 @@ facts:
     delivery:
       source_kind: message
       source_entity: theorist
-      fallback_text: $theorist admits that he helped write $secret_system. He says he tried to stop it after he learned its purpose.
+      fallback_text: $lines.theorist_writes_2b $lines.theorist_stops_2b
       nudge_text: The $author_record.noun just below her file lists $theorist as its author. He hasn't said a word about it.
   theorist_claimed_reform_motive:
     purpose: $theorist has claimed he broke with $antagonist.first after learning $secret_system would be used for mass detention/control.
@@ -166,7 +166,7 @@ facts:
     delivery:
       source_kind: message
       source_entity: theorist
-      fallback_text: $theorist's name erased from the record. $player lets $theorist erase his name from the $secret_system $author_record.noun. The record has a gap. The development record now has a gap.
+      fallback_text: $theorist's name erased from the record. $player lets $theorist erase his name from the $secret_system $author_record.noun. The record has a gap. $lines.development_gap_2b
       nudge_text: He is watching her face, waiting for an answer.
   friend_reply_received:
     purpose: $friend answered $player once through the medical terminal.
@@ -263,12 +263,12 @@ reveals:
     possible_realizations: "- $player pulls her own file at the archive terminals.\n- The file says she was retained to lead investigators to $theorist.last and names $theorist as an author.\n- $theorist whispers the choice about keeping or erasing his name."
     effects: '- May set `player_file_read`.'
     completion: '- $player has pulled and read her own file.'
-    abort: '- The scene is no longer `2B`.'
+    abort: '$lines.abort_2b'
     protected_boundary: '- The full $secret_system history and the final name choice remain unresolved until the observation is complete.'
   variants:
     r1:
       realization_id: SL-2B-A-R1
-      intent: $player pulls and reads her own file in the archive.
+      intent: $lines.own_file_pull_2b
       commits:
         player_file_read: true
       helps_exit: []
@@ -276,7 +276,7 @@ reveals:
       - 2B.1
       - 2B.2
       claim_id: k_sl_2b_a_r1
-      says: $player pulls and reads her own file in the archive.
+      says: $lines.own_file_pull_2b
       entities:
       - player
       - theorist
@@ -298,7 +298,7 @@ reveals:
       repeatable: false
       when:
         audit_window_missed: false
-      text: $player pulls her own file. It says she was retained to lead investigators to $theorist.last. $player was bait. The $author_record.noun for the system names $theorist.first $theorist.last as an author. $theorist whispers, "Let me delete my name from the record before we copy the files. Or tell me to leave it. Your call."
+      text: $player pulls her own file. $lines.file_retained_2b $player was bait. The $author_record.noun for the system names $theorist.first $theorist.last as an author. $theorist whispers, "Let me delete my name from the record before we copy the files. Or tell me to leave it. Your call."
       earn_when: pulls $player's own file at the archive terminals
 - id: sl_2b_b
   storylet_id: SL-2B-B
@@ -324,7 +324,7 @@ reveals:
     possible_realizations: "- $player pulls her own file first.\n- The record reads, “RETAINED — predicted to lead investigators to $theorist.last.upper.”\n- The $author_record.noun below it names $theorist as $secret_system’s author.\n- $player confronts $theorist between the shelves while the audit passes.\n- $theorist admits that he wrote the software and claims he broke with $antagonist.first.\n- $theorist asks $player to remove his name before they copy the files.\n- $player keeps his name or lets him erase it."
     effects: "- May set `secret_system_known`.\n- May set `secret_system_evidence`.\n- May set `player_was_bait`.\n- May set `friend_selected_for_resistance_influence`.\n- May set `theorist_secret_system_role_known`.\n- May set `theorist_claimed_reform_motive`.\n- May set `archive_crisis_understood`."
     completion: '- $player has confronted $theorist and resolved whether his name stays in the $author_record.noun.'
-    abort: '- The scene is no longer `2B`.'
+    abort: '$lines.abort_2b'
     protected_boundary: '- $friend’s uprising and the broadcast solution remain undisclosed.'
   variants:
     r4:
@@ -374,7 +374,7 @@ reveals:
       repeatable: false
       when:
         player_file_read: true
-      text: The file names the system $secret_system. $theorist admits that he helped write $secret_system. He says he tried to stop it after he learned its purpose. $player keeps his name in the record. The $secret_system files are copied. $player carries the copied files. The medical terminal prints a maintenance line that ends with the name $friend.nickname. Only $player uses that name. Before the audit reaches the aisle, $player has time to type one reply on the medical terminal.
+      text: The file names the system $secret_system. $lines.theorist_writes_2b $lines.theorist_stops_2b $player keeps his name in the record. The $secret_system files are copied. $player carries the copied files. $lines.maintenance_line_2b Only $player uses that name. $lines.reply_window_2b
       earn_when: tells $theorist to leave his name in the $author_record.noun after reading $player's own file
     r5:
       realization_id: SL-2B-B-R5
@@ -426,7 +426,7 @@ reveals:
       repeatable: false
       when:
         player_file_read: true
-      text: The file names the system $secret_system. $theorist admits that he helped write $secret_system. He says he tried to stop it after he learned its purpose. $player lets him erase his name from the record. The development record now has a gap. The $secret_system files are copied. $player carries the copied files. The medical terminal prints a maintenance line that ends with the name $friend.nickname. Only $player uses that name. Before the audit reaches the aisle, $player has time to type one reply on the medical terminal.
+      text: The file names the system $secret_system. $lines.theorist_writes_2b $lines.theorist_stops_2b $player lets him erase his name from the record. $lines.development_gap_2b The $secret_system files are copied. $player carries the copied files. $lines.maintenance_line_2b Only $player uses that name. $lines.reply_window_2b
       earn_when: lets $theorist erase his name from the $author_record.noun after reading $player's own file
 - id: sl_2b_c
   storylet_id: SL-2B-C
@@ -450,8 +450,8 @@ reveals:
     possible_realizations: "- The medical terminal prints a maintenance line in $friend’s private phrasing.\n- The line ends with “$friend.nickname.”\n- $player types one reply.\n- $friend answers once.\n- She says she is alive, active, and will send a route."
     effects: "- Sets `friend_resistance_known`.\n- Sets `friend_reply_received`.\n- Sets `archive_crisis_understood`."
     completion: '- $player receives $friend’s single reply.'
-    abort: '- The scene is no longer `2B`.'
-    protected_boundary: '- The uprising and broadcast solution remain undisclosed.'
+    abort: '$lines.abort_2b'
+    protected_boundary: '$lines.uprising_boundary_2b'
   variants:
     r3:
       realization_id: SL-2B-C-R3
@@ -513,8 +513,8 @@ reveals:
     possible_realizations: "- The audit reaches the stacks.\n- The shift supervisor sees $player and $theorist but does not raise the alarm.\n- $player keeps $theorist’s name in the $author_record.noun.\n- They leave with the copied $secret_system files.\n- $friend’s maintenance line prints as they leave.\n- $player receives $friend’s one reply."
     effects: "- Sets `theorist_name_kept`.\n- Sets `secret_system_known`.\n- Sets `secret_system_evidence`.\n- Sets `player_was_bait`.\n- Sets `friend_selected_for_resistance_influence`.\n- Sets `theorist_secret_system_role_known`.\n- Sets `theorist_claimed_reform_motive`.\n- Sets `friend_resistance_known`.\n- Sets `friend_reply_received`.\n- Sets `archive_crisis_understood`."
     completion: '- $player and $theorist leave the archive with the files and the audit has passed.'
-    abort: '- The scene is no longer `2B`.'
-    protected_boundary: '- The uprising and broadcast solution remain undisclosed.'
+    abort: '$lines.abort_2b'
+    protected_boundary: '$lines.uprising_boundary_2b'
   variants:
     r1:
       realization_id: SL-2B-D-R1
@@ -602,8 +602,8 @@ reveals:
     possible_realizations: '- $player reads the access section of the $author_record.noun or checks what the badge readers check.'
     effects: '- Sets `badge_checks_read`.'
     completion: '- $player has read the access section of the $author_record.noun.'
-    abort: '- The scene is no longer `2B`.'
-    protected_boundary: '- The protected system, $theorist’s past, and $executive’s interest remain undisclosed.'
+    abort: '$lines.abort_2b'
+    protected_boundary: '$lines.protected_system_boundary_2b'
   variants:
     r1:
       realization_id: SL-2B-E-R1
@@ -660,8 +660,8 @@ reveals:
     possible_realizations: '- $player opens or reads the transfer queue on the archive terminals.'
     effects: '- Sets `held_transfers_seen`.'
     completion: '- $player has read the transfer queue.'
-    abort: '- The scene is no longer `2B`.'
-    protected_boundary: '- The protected system, $theorist’s past, and $executive’s interest remain undisclosed.'
+    abort: '$lines.abort_2b'
+    protected_boundary: '$lines.protected_system_boundary_2b'
   variants:
     r1:
       realization_id: SL-2B-F-R1
@@ -691,12 +691,12 @@ reveals:
       repeatable: false
       when:
         audit_window_missed: false
-      text: Dozens of prisoner transfers sit held in the transfer queue, each pushed back a week under a maintenance ticket. Every ticket is closed with the same code, sensor fault. It is the excuse the building uses for anything it does not want to look at, and someone is using it on purpose.
+      text: Dozens of prisoner transfers sit held in the transfer queue, each pushed back a week under a maintenance ticket. $lines.sensor_fault_excuse_2b $lines.building_excuse_2b
       earn_when: opens or reads the transfer queue on the archive terminals
       text_when:
       - when:
         - designation_compared
-        text: Dozens of onward transfers sit held in the transfer queue, each pushed back a week under a maintenance ticket. One is for group $designation_group, the group $player watched go down the ramp at the freight terminal; it has not moved since. Every ticket is closed with the same code, sensor fault. It is the excuse the building uses for anything it does not want to look at, and someone is using it on purpose.
+        text: Dozens of onward transfers sit held in the transfer queue, each pushed back a week under a maintenance ticket. One is for group $designation_group, the group $player watched go down the ramp at the freight terminal; it has not moved since. $lines.sensor_fault_excuse_2b $lines.building_excuse_2b
 - id: sl_2b_g
   storylet_id: SL-2B-G
   title: The Ticket Header
@@ -720,8 +720,8 @@ reveals:
     possible_realizations: '- $player reads or compares the maintenance line on the medical terminal with the held transfers.'
     effects: '- Sets `ticket_header_matched`.'
     completion: '- $player has matched the maintenance line to the held transfers.'
-    abort: '- The scene is no longer `2B`.'
-    protected_boundary: '- The protected system, $theorist’s past, and $executive’s interest remain undisclosed.'
+    abort: '$lines.abort_2b'
+    protected_boundary: '$lines.protected_system_boundary_2b'
   variants:
     r1:
       realization_id: SL-2B-G-R1
@@ -885,3 +885,16 @@ pressure_moments:
   - $theorist has stopped whispering. He stands with his back to the shelving and his eyes on the gap where the aisle turns, counting the supervisor's steps.
   clock:
   - Somewhere behind the terminals a door bangs shut. The audit has reached the next row.
+lines:
+  abort_2b: '- The scene is no longer `2B`.'
+  own_file_pull_2b: $player pulls and reads her own file in the archive.
+  file_retained_2b: It says she was retained to lead investigators to $theorist.last.
+  theorist_writes_2b: $theorist admits that he helped write $secret_system.
+  theorist_stops_2b: He says he tried to stop it after he learned its purpose.
+  development_gap_2b: The development record now has a gap.
+  maintenance_line_2b: The medical terminal prints a maintenance line that ends with the name $friend.nickname.
+  reply_window_2b: Before the audit reaches the aisle, $player has time to type one reply on the medical terminal.
+  uprising_boundary_2b: '- The uprising and broadcast solution remain undisclosed.'
+  protected_system_boundary_2b: '- The protected system, $theorist’s past, and $executive’s interest remain undisclosed.'
+  sensor_fault_excuse_2b: Every ticket is closed with the same code, sensor fault.
+  building_excuse_2b: It is the excuse the building uses for anything it does not want to look at, and someone is using it on purpose.

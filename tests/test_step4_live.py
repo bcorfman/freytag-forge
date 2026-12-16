@@ -26,8 +26,8 @@ RUN_ROOT = ROOT / ".plans/new-game-plan/step4-run"
 
 
 def test_paid_run_ceiling_values_are_pinned() -> None:
-    assert TOTAL_REQUESTS == 3000
-    assert pytest.approx(3.30) == TOTAL_USD
+    assert TOTAL_REQUESTS == 4500
+    assert pytest.approx(4.95) == TOTAL_USD
 
 
 def _frozen_payloads(tmp_path: Path) -> Path:

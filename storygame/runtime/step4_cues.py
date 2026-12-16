@@ -215,7 +215,7 @@ def _run_line(
             last_draft_request = captured
         return _final_reply(request, group)
 
-    run_draft_line(copy.deepcopy(state), command["text"], model, line_index=sample)
+    run_draft_line(copy.deepcopy(state), command["text"], model, line_index=line_settings(group, sample))
     if last_draft_request is None:
         raise RuntimeError(f"no real request captured for {group['id']}/{sample}")
     # A typed line has one emitted request: the final non-scripted draft or
@@ -223,6 +223,15 @@ def _run_line(
     # not additional rows in this dry-run proof.
     real_requests.append(last_draft_request)
     return last_draft_request
+
+
+def line_settings(group: dict[str, Any], sample: int) -> int:
+    rule = group.get("line_rule")
+    if rule is None:
+        return sample
+    if rule == "own_line":
+        return len(group.get("prelude", ())) + 1
+    raise ValueError(f"unknown line_rule: {rule!r}")
 
 
 def run_dry(cases_path: Path, out_dir: Path) -> dict[str, Any]:

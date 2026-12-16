@@ -259,8 +259,8 @@ reveals:
     possible_realizations: "- $player answers $executive by speaking, bluffing, threatening, refusing, or staying silent.\n- $executive’s tablet reveals the purge order and that her people are on the list.\n- $theorist says yes.\n- The guards stand down and $theorist identifies the broadcast uplink and transfer carts."
     effects: '- Sets `executive_offer_heard`.'
     completion: '- $player has answered $executive and learned the purge order and $theorist’s answer.'
-    abort: '- The scene is no longer `2C`.'
-    protected_boundary: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
+    abort: '$lines.abort_2c'
+    protected_boundary: '$lines.protected_boundary_2c'
   variants:
     r1:
       realization_id: SL-2C-C-R1
@@ -296,14 +296,14 @@ reveals:
       repeatable: false
       when:
         purge_window_missed: false
-      text: $executive answers $player without taking her eyes off $theorist. "Trust is a luxury. Decide quickly." Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the list." $theorist looks at $player, then says, "Yes." The guards stand down, and $executive goes to move against $antagonist.first. $theorist says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, $player."
+      text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist looks at $player, then says, "Yes." The guards stand down, and $executive goes to move against $antagonist.first. $lines.theorist_choice_2c
       text_when:
       - when:
         - theorist_name_kept
-        text: $executive answers $player without taking her eyes off $theorist. "Trust is a luxury. Decide quickly." Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the list." $theorist says, "Yes." He says it coldly and avoids $player's eyes. The guards stand down, and $executive goes to move against $antagonist.first. $theorist says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, $player."
+        text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist says, "Yes." He says it coldly and avoids $player's eyes. The guards stand down, and $executive goes to move against $antagonist.first. $lines.theorist_choice_2c
       - when:
         - theorist_name_erased
-        text: $executive answers $player without taking her eyes off $theorist. "Trust is a luxury. Decide quickly." Her tablet chimes. She reads it, and her face changes. "The purge order. It starts within hours, and my people are on the list." $theorist says, "Yes." He glances at $player as he says it. The guards stand down, and $executive goes to move against $antagonist.first. $theorist says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, $player."
+        text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist says, "Yes." He glances at $player as he says it. The guards stand down, and $executive goes to move against $antagonist.first. $lines.theorist_choice_2c
       earn_when: answers $executive's offer by speaking, bluffing, threatening, refusing, or staying silent
 - id: sl_2c_d
   storylet_id: SL-2C-D
@@ -331,8 +331,8 @@ reveals:
     possible_realizations: "- $executive offers $theorist $friend’s release if he helps remove $antagonist.first.\n- Her tablet shows the purge order during the negotiation.\n- The order includes $executive’s people.\n- $theorist says yes and the guards stand down.\n- $player commits by heading for the uplink or the transfer carts.\n- $friend sends a route through the maintenance network.\n- The route reaches $friend’s holding block and $executive’s secured office.\n- The office can broadcast the evidence and open the sealed detention sectors."
     effects: "- May set `executive_offer_active`.\n- May set `antagonist_split_known`.\n- May set `purge_clock_started`.\n- May set `evidence_ready_to_transmit`.\n- May set `executive_office_required_for_broadcast`.\n- May set `combined_broadcast_rescue_plan_known`."
     completion: '- $friend’s route makes the combined broadcast and rescue plan known.'
-    abort: '- The scene is no longer `2C`.'
-    protected_boundary: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
+    abort: '$lines.abort_2c'
+    protected_boundary: '$lines.protected_boundary_2c'
   variants:
     r3:
       realization_id: SL-2C-D-R3
@@ -386,11 +386,11 @@ reveals:
       repeatable: false
       when:
         executive_offer_heard: true
-      text: $player heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel. $friend's route leads to $executive's secured office. The office can broadcast the evidence and open the detention cells.
+      text: $player heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel. $friend's route leads to $executive's secured office. $lines.office_plan_2c
       text_when:
       - when:
         - ticket_header_matched
-        text: $player heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel with the archive header and the code sensor fault. $friend's route leads to $executive's secured office. The office can broadcast the evidence and open the detention cells.
+        text: $player heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel with the archive header and the code sensor fault. $friend's route leads to $executive's secured office. $lines.office_plan_2c
       earn_when: heads to the uplink and starts sending the copied $secret_system files
     r4:
       realization_id: SL-2C-D-R4
@@ -444,11 +444,11 @@ reveals:
       repeatable: false
       when:
         executive_offer_heard: true
-      text: $player heads to the transfer carts and frees a cart of captives. The evidence is not transmitted. A maintenance ticket scrolls across the cart's latch display. $friend's route leads to $executive's secured office. The office can broadcast the evidence and open the detention cells.
+      text: $player heads to the transfer carts and frees a cart of captives. The evidence is not transmitted. A maintenance ticket scrolls across the cart's latch display. $friend's route leads to $executive's secured office. $lines.office_plan_2c
       text_when:
       - when:
         - ticket_header_matched
-        text: $player heads to the transfer carts and frees a cart of captives. The evidence is not transmitted. A maintenance ticket scrolls across the cart's latch display with the archive header and the code sensor fault. $friend's route leads to $executive's secured office. The office can broadcast the evidence and open the detention cells.
+        text: $player heads to the transfer carts and frees a cart of captives. The evidence is not transmitted. A maintenance ticket scrolls across the cart's latch display with the archive header and the code sensor fault. $friend's route leads to $executive's secured office. $lines.office_plan_2c
       earn_when: heads to the transfer carts and frees a cart of captives
 - id: sl_2c_e
   storylet_id: SL-2C-E
@@ -474,8 +474,8 @@ reveals:
     possible_realizations: "- The purge alarm forces $player and $theorist out of the command corridor before $player has chosen between sending and rescuing.\n- $executive’s offer and the purge order remain unresolved behind them.\n- $friend’s route arrives through the maintenance network.\n- It leads toward her holding block and $executive’s secured office.\n- The group learns that the office can broadcast the evidence and open the detention sectors."
     effects: "- Sets `executive_offer_active`.\n- Sets `antagonist_split_known`.\n- Sets `purge_clock_started`.\n- Sets `evidence_ready_to_transmit`.\n- Sets `executive_office_required_for_broadcast`.\n- Sets `combined_broadcast_rescue_plan_known`.\n- Sets `purge_alarm_active`.\n- Does not set `committed_to_transmit`.\n- Does not set `committed_to_rescue`."
     completion: '- $friend’s route is known and neither commitment has been asserted.'
-    abort: '- The scene is no longer `2C`.'
-    protected_boundary: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
+    abort: '$lines.abort_2c'
+    protected_boundary: '$lines.protected_boundary_2c'
   variants:
     r1:
       realization_id: SL-2C-E-R1
@@ -556,8 +556,8 @@ reveals:
     possible_realizations: '- $player looks up at or watches the corridor camera.'
     effects: '- Sets `corridor_watch_lifted`.'
     completion: '- The corridor camera has returned to its sweep.'
-    abort: '- The scene is no longer `2C`.'
-    protected_boundary: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
+    abort: '$lines.abort_2c'
+    protected_boundary: '$lines.protected_boundary_2c'
   variants:
     r1:
       realization_id: SL-2C-F-R1
@@ -614,8 +614,8 @@ reveals:
     possible_realizations: '- $player reads the tags on the transfer carts.'
     effects: '- Sets `held_carts_known`.'
     completion: '- $player knows the carts carry held transfers.'
-    abort: '- The scene is no longer `2C`.'
-    protected_boundary: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
+    abort: '$lines.abort_2c'
+    protected_boundary: '$lines.protected_boundary_2c'
   variants:
     r1:
       realization_id: SL-2C-G-R1
@@ -670,8 +670,8 @@ reveals:
     possible_realizations: '- $player checks the monitor light on the uplink.'
     effects: '- Sets `uplink_eye_seen`.'
     completion: '- $player has seen the uplink’s monitor light.'
-    abort: '- The scene is no longer `2C`.'
-    protected_boundary: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
+    abort: '$lines.abort_2c'
+    protected_boundary: '$lines.protected_boundary_2c'
   variants:
     r1:
       realization_id: SL-2C-H-R1
@@ -809,3 +809,10 @@ pressure_moments:
   - $theorist steps between $player and the nearer guard, close enough to hide her hands from him.
   clock:
   - A guard's radio crackles at the far end of the corridor. He listens, then starts walking toward them.
+lines:
+  executive_offer_2c: $executive answers $player without taking her eyes off $theorist. "Trust is a luxury. Decide quickly."
+  purge_order_2c: '"The purge order. It starts within hours, and my people are on the list."'
+  theorist_choice_2c: $theorist says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, $player."
+  office_plan_2c: The office can broadcast the evidence and open the detention cells.
+  abort_2c: '- The scene is no longer `2C`.'
+  protected_boundary_2c: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'

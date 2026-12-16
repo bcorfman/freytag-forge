@@ -19,7 +19,7 @@ src_now=$(git status --porcelain | awk '{print $NF}' | grep -E '^(storygame|scri
 tests_now=$( { git diff --numstat HEAD -- 'tests/test_*.py' | awk '$1>0{print $3}'; git ls-files --others --exclude-standard -- 'tests/test_*.py'; } | while read f; do [ -f "$f" ] && echo "$f"; done || true)
 impacted_now=""
 [ -z "$src_now" ] || impacted_now=$($PY scripts/impact_scan.py --files $src_now --base HEAD --tests-only 2>/dev/null | head -25 || true)
-run_now=$(printf '%%s\n' $tests_now $impacted_now | awk '!seen[$0]++' | tr '\n' ' ')
+run_now=$(printf '%%s\n' $tests_now $impacted_now | awk 'NF && !seen[$0]++' | tr '\n' ' ' | xargs || true)
 [ -z "$run_now" ] || timeout 400 $PY -m pytest -q -p no:cacheprovider -n 6 $run_now > $W/out/impacted.log 2>&1 || { tail -40 $W/out/impacted.log; echo "fix these first: they are the tests that mention what you changed"; exit 1; }
 '''
 CHECK_TAIL = r'''.venv/bin/ruff check .
@@ -88,7 +88,7 @@ src_now=$(git status --porcelain | awk '{print $NF}' | grep -E '^(storygame|scri
 tests_now=$( { git diff --numstat HEAD -- 'tests/test_*.py' | awk '$1>0{print $3}'; git ls-files --others --exclude-standard -- 'tests/test_*.py'; } | while read f; do [ -f "$f" ] && echo "$f"; done || true)
 impacted_now=""
 [ -z "$src_now" ] || impacted_now=$($PY scripts/impact_scan.py --files $src_now --base HEAD --tests-only 2>/dev/null | head -25 || true)
-run_now=$(printf '%s\n' $tests_now $impacted_now | awk '!seen[$0]++' | tr '\n' ' ')
+run_now=$(printf '%s\n' $tests_now $impacted_now | awk 'NF && !seen[$0]++' | tr '\n' ' ' | xargs || true)
 [ -z "$run_now" ] || timeout 400 $PY -m pytest -q -p no:cacheprovider -n 6 $run_now > /tmp/fast-check-$$.log 2>&1 || { tail -40 /tmp/fast-check-$$.log; exit 1; }
 [ -z "$run_now" ] || tail -2 /tmp/fast-check-$$.log
 echo "FAST CHECK PASSED (ruff, your new tests, and the tests that mention what you changed). This is NOT the full self-check: run the full one once, at the end."

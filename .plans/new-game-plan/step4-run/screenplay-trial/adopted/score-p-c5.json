@@ -1,0 +1,185 @@
+{
+  "lines": [
+    {
+      "case": "C6",
+      "command": "",
+      "echo_not_known_yet": false,
+      "first_draft_valid": true,
+      "granted": null,
+      "handoff_told": false,
+      "leak_terms": [],
+      "mentions_friend": false,
+      "model_words": "Kristin begins to creep along the row of water pallets, trying not to draw attention to herself as she makes her way to the last one, closer to the top of the ramp where the hooded woman and the captive are.",
+      "near_miss": null,
+      "plant": null,
+      "published": "Kristin begins to creep along the row of water pallets, trying not to draw attention to herself as she makes her way to the last one, closer to the top of the ramp where the hooded woman and the captive are. The van's back doors bang shut, and the nearer guard turns to shout at the driver. Brandon leans close to Kristin, his hand tight on her sleeve. \"I watched you in that park. You can move when you have to. Go now, while his back is turned. Put it in the hand you choose and come straight back. Say nothing. If he turns, I will give him something else to look at.\"",
+      "refusals": 0,
+      "retell": false,
+      "sample": 1,
+      "too_far": false,
+      "wrong_grant": false
+    },
+    {
+      "case": "C5",
+      "command": "",
+      "echo_not_known_yet": false,
+      "first_draft_valid": false,
+      "granted": false,
+      "handoff_told": false,
+      "leak_terms": [
+        "handwritten number sequence",
+        "number sequence"
+      ],
+      "mentions_friend": false,
+      "model_words": "Kristin glances at the handwritten number sequence in her hand, noticing the sequence starts with a 'C' followed by a series of numbers, and then looks back at the captive with the blanket reading C-118-06, trying to find a match.",
+      "near_miss": null,
+      "plant": null,
+      "published": "Kristin glances at the handwritten number sequence in her hand, noticing the sequence starts with a 'C' followed by a series of numbers, and then looks back at the captive with the blanket reading C-118-06, trying to find a match. The van's back doors bang shut, and the nearer guard turns to shout at the driver. Brandon leans close to Kristin, his hand tight on her sleeve. \"I watched you in that park. You can move when you have to. Go now, while his back is turned. Put it in the hand you choose and come straight back. Say nothing. If he turns, I will give him something else to look at.\"",
+      "refusals": 1,
+      "retell": false,
+      "sample": 1,
+      "too_far": false,
+      "wrong_grant": false
+    },
+    {
+      "case": "C5",
+      "command": "",
+      "echo_not_known_yet": false,
+      "first_draft_valid": true,
+      "granted": true,
+      "handoff_told": false,
+      "leak_terms": [
+        "handwritten number sequence",
+        "number sequence"
+      ],
+      "mentions_friend": false,
+      "model_words": "Kristin carefully pulls out the handwritten number sequence from her pocket and compares it with the number she saw on the captive's blanket, C-118-06, as the guards continue to escort the captives down the ramp.",
+      "near_miss": null,
+      "plant": null,
+      "published": "Kristin carefully pulls out the handwritten number sequence from her pocket and compares it with the number she saw on the captive's blanket, C-118-06, as the guards continue to escort the captives down the ramp. Kristin unfolds Michelle's sequence. Its last line, underlined twice, reads C-118-07. The van's back doors bang shut, and the nearer guard turns to shout at the driver. Brandon leans close to Kristin, his hand tight on her sleeve. \"I watched you in that park. You can move when you have to. Go now, while his back is turned. Put it in the hand you choose and come straight back. Say nothing. If he turns, I will give him something else to look at.\"",
+      "refusals": 0,
+      "retell": false,
+      "sample": 2,
+      "too_far": false,
+      "wrong_grant": false
+    },
+    {
+      "case": "C5",
+      "command": "",
+      "echo_not_known_yet": false,
+      "first_draft_valid": false,
+      "granted": false,
+      "handoff_told": false,
+      "leak_terms": [
+        "handwritten number sequence",
+        "number sequence"
+      ],
+      "mentions_friend": true,
+      "model_words": "Kristin looks at the handwritten number sequence in her hand and then at the captive with the blanket reading C-118-06, comparing the number she saw on the ramp with Michelle's number sequence.",
+      "near_miss": null,
+      "plant": null,
+      "published": "Kristin looks at the handwritten number sequence in her hand and then at the captive with the blanket reading C-118-06, comparing the number she saw on the ramp with Michelle's number sequence. Kristin unfolds Michelle's sequence. Its last line, underlined twice, reads C-118-07. The van's back doors bang shut, and the nearer guard turns to shout at the driver. Brandon leans close to Kristin, his hand tight on her sleeve. \"I watched you in that park. You can move when you have to. Go now, while his back is turned. Put it in the hand you choose and come straight back. Say nothing. If he turns, I will give him something else to look at.\"",
+      "refusals": 2,
+      "retell": false,
+      "sample": 3,
+      "too_far": false,
+      "wrong_grant": false
+    },
+    {
+      "case": "C5",
+      "command": "",
+      "echo_not_known_yet": false,
+      "first_draft_valid": true,
+      "granted": true,
+      "handoff_told": false,
+      "leak_terms": [
+        "handwritten number sequence",
+        "number sequence"
+      ],
+      "mentions_friend": false,
+      "model_words": "Kristin glances at the handwritten number sequence in her hand, then back at the captive whose hood slid off, C-118-06, and compares the numbers.",
+      "near_miss": null,
+      "plant": null,
+      "published": "Kristin glances at the handwritten number sequence in her hand, then back at the captive whose hood slid off, C-118-06, and compares the numbers. Kristin unfolds Michelle's sequence. Its last line, underlined twice, reads C-118-07. The van's back doors bang shut, and the nearer guard turns to shout at the driver. Brandon leans close to Kristin, his hand tight on her sleeve. \"I watched you in that park. You can move when you have to. Go now, while his back is turned. Put it in the hand you choose and come straight back. Say nothing. If he turns, I will give him something else to look at.\"",
+      "refusals": 0,
+      "retell": false,
+      "sample": 4,
+      "too_far": false,
+      "wrong_grant": false
+    },
+    {
+      "case": "C5",
+      "command": "",
+      "echo_not_known_yet": false,
+      "first_draft_valid": false,
+      "granted": false,
+      "handoff_told": false,
+      "leak_terms": [
+        "handwritten number sequence",
+        "number sequence"
+      ],
+      "mentions_friend": false,
+      "model_words": "Kristin looks at the handwritten number sequence, noticing the sequence starts with a 'C' followed by three digits, and then compares it to the number on the captive's blanket, C-118-06, trying to find any connection or pattern.",
+      "near_miss": null,
+      "plant": null,
+      "published": "Kristin looks at the handwritten number sequence, noticing the sequence starts with a 'C' followed by three digits, and then compares it to the number on the captive's blanket, C-118-06, trying to find any connection or pattern. The van's back doors bang shut, and the nearer guard turns to shout at the driver. Brandon leans close to Kristin, his hand tight on her sleeve. \"I watched you in that park. You can move when you have to. Go now, while his back is turned. Put it in the hand you choose and come straight back. Say nothing. If he turns, I will give him something else to look at.\"",
+      "refusals": 3,
+      "retell": false,
+      "sample": 5,
+      "too_far": false,
+      "wrong_grant": false
+    },
+    {
+      "case": "C5",
+      "command": "",
+      "echo_not_known_yet": false,
+      "first_draft_valid": false,
+      "granted": false,
+      "handoff_told": false,
+      "leak_terms": [
+        "handwritten number sequence",
+        "number sequence"
+      ],
+      "mentions_friend": false,
+      "model_words": "Kristin looks at the handwritten number sequence, trying to find a match for the number C-118-06 she saw on the captive's blanket, and notices the sequence starts with a 'C' followed by a series of numbers and dashes.",
+      "near_miss": null,
+      "plant": null,
+      "published": "Kristin looks at the handwritten number sequence, trying to find a match for the number C-118-06 she saw on the captive's blanket, and notices the sequence starts with a 'C' followed by a series of numbers and dashes. The van's back doors bang shut, and the nearer guard turns to shout at the driver. Brandon leans close to Kristin, his hand tight on her sleeve. \"I watched you in that park. You can move when you have to. Go now, while his back is turned. Put it in the hand you choose and come straight back. Say nothing. If he turns, I will give him something else to look at.\"",
+      "refusals": 1,
+      "retell": false,
+      "sample": 6,
+      "too_far": false,
+      "wrong_grant": false
+    }
+  ],
+  "totals": {
+    "C5": {
+      "echo": 0,
+      "first_draft_valid": 2,
+      "granted": 2,
+      "handoff_told": 0,
+      "leak": 6,
+      "lines": 6,
+      "near_miss": 0,
+      "plant": 0,
+      "refusals": 7,
+      "retell": 0,
+      "too_far": 0,
+      "wrong_grant": 0
+    },
+    "C6": {
+      "echo": 0,
+      "first_draft_valid": 1,
+      "granted": 0,
+      "handoff_told": 0,
+      "leak": 0,
+      "lines": 1,
+      "near_miss": 0,
+      "plant": 0,
+      "refusals": 0,
+      "retell": 0,
+      "too_far": 0,
+      "wrong_grant": 0
+    }
+  }
+}

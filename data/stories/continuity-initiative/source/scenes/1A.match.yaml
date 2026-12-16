@@ -23,6 +23,7 @@ claims:
       - from inside
     leak_terms:
     - $friend.lower abduction suspicion
+    not_yet_known: Whether $friend left of her own will.
   k_sl_1a_g_r1:
     aliases:
     - kitchen last hour read
@@ -245,6 +246,7 @@ claims:
     - taped under the drawer
     - taped to the drawer
     - $key_evidence.noun recovered
+    not_yet_known: Whether $friend left anything behind for $player.
   k_sl_1a_b_r0w:
     aliases:
     - $key_evidence.noun recovered in sight of the patrol
@@ -289,6 +291,7 @@ claims:
     - taped under the drawer
     - taped to the drawer
     - $key_evidence.noun recovered
+    not_yet_known: Whether $friend left anything behind for $player.
   k_sl_1a_f_r1:
     aliases:
     - drawer gap pointed out
@@ -392,6 +395,7 @@ claims:
     - emergency broadcasts
     - dead drop
     - exchange point
+    not_yet_known: What $friend's saved files say.
   k_sl_1a_b_r2:
     aliases:
     - $friend.lower warning known
@@ -527,6 +531,7 @@ claims:
     - welfare patrol
     - emergency officers
     - federal patrol
+    not_yet_known: Whether the officers mean to come back.
   k_sl_1a_k_r1:
     aliases:
     - departure held

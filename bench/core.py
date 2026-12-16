@@ -454,7 +454,14 @@ def materialize_package(package_path: Path, overrides: object) -> Path:
             catalog_document = yaml.safe_load(catalog.read_text(encoding="utf-8"))
             if not isinstance(catalog_document, dict):
                 raise ValueError("source catalog must be a mapping")
-            content = resolve_source_text(content, catalog_document)
+            scene_lines = None
+            scene_match = re.fullmatch(r"source/scenes/([^/.]+)(?:\.match)?\.yaml", filename)
+            if scene_match:
+                scene = effective / "source" / "scenes" / f"{scene_match[1]}.yaml"
+                scene_document = yaml.safe_load(scene.read_text(encoding="utf-8"))
+                if isinstance(scene_document, dict) and isinstance(scene_document.get("lines"), dict):
+                    scene_lines = scene_document["lines"]
+            content = resolve_source_text(content, catalog_document, lines=scene_lines)
         for replacement in replacements:
             if not isinstance(replacement, dict):
                 raise ValueError(f"replacement for {filename} must be an object")
