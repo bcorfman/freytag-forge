@@ -72,6 +72,7 @@ def test_all_record_fields_exist_and_round_trip_strictly():
         "denied_additions",
         "changes",
         "dropped_moves",
+        "dropped_changes",
         "facts_added",
         "facts_removed",
         "quiet_count",

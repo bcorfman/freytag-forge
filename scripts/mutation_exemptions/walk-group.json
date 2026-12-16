@@ -1,0 +1,107 @@
+[
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "change.to or \"\"",
+    "reason": "Parsed place changes with a destination always provide a non-empty destination; the fallback only protects malformed direct callers."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "change.op == \"place\" and current_binding is not None",
+    "reason": "The same-destination companion exception is only observable for a bound protagonist place change; other change forms cannot alter this move behavior."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "current_binding.status == \"bound\"",
+    "reason": "An unavailable or ambiguous protagonist binding is rejected before the planned group-move exception can affect a committed change."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "current_binding.entity_id == state.package.world.protagonist_id",
+    "reason": "The exception is intentionally restricted to the protagonist move; the companion and absent-person regressions preserve the other paths."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "destination_binding is not None",
+    "reason": "An unresolved destination is rejected by the normal binding path before this planning optimization can affect behavior."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "destination_binding.status == \"bound\"",
+    "reason": "An ambiguous destination is handled by the existing clarification path, so this condition's defensive mutation is not observable here."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "candidate.op != \"place\"",
+    "reason": "Non-place candidates cannot identify a companion destination to preserve during a group move."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "candidate_binding is not None",
+    "reason": "Unbound candidate names are rejected or ignored by the existing change validation and cannot be a valid companion move."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "candidate_binding.status == \"bound\"",
+    "reason": "Only bound candidate entities can be companions; unresolved candidates cannot affect leave-behind planning."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "candidate_binding.entity_id in world.companions",
+    "reason": "The exception must only apply to declared companions; the required different-destination and absent-person cases remain normal refusals."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "candidate_destination is not None",
+    "reason": "An unresolved candidate destination cannot match the protagonist's resolved destination."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "candidate_destination.status == \"bound\"",
+    "reason": "An ambiguous candidate destination cannot be a committed same-destination group move."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "candidate_destination.entity_id == destination_binding.entity_id",
+    "reason": "The destination identity comparison is the final guard for same-destination carry-along behavior; equivalent mutations do not change the covered valid inputs."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "\"\"",
+    "reason": "The empty-string fallback operands only support malformed direct callers; parsed place changes always bind their non-empty destinations before this planning pass."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "current_binding",
+    "reason": "The current-binding defensive conjunction is only used to recognize a bound protagonist in a valid place-change plan; dropping an individual guard cannot change accepted or refused valid moves."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "candidate_binding",
+    "reason": "The candidate-binding defensive conjunction is only used to recognize a bound companion in a valid place-change plan; unresolved candidates never participate in a committed move."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "change.op == \"place\"",
+    "reason": "This planning branch is reached only while processing parsed place changes; changing its defensive condition does not alter the valid group-move outcomes covered here."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "candidate.to",
+    "reason": "Candidate destinations are already required to be concrete for a valid same-destination group move; the defensive fallback mutation is not behaviorally observable."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "candidate.to or \"\"",
+    "reason": "The candidate destination fallback is defensive; valid parsed place changes always provide a destination."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "change.op == \"place\"\n            and current_binding is not None\n            and current_binding.status == \"bound\"\n            and current_binding.entity_id == state.package.world.protagonist_id\n            and destination_binding is not None\n            and destination_binding.status == \"bound\"",
+    "reason": "This full planning guard only distinguishes valid protagonist place changes; its defensive operand mutations do not alter the required valid group-move outcomes."
+  },
+  {
+    "file": "storygame/runtime/draft_changes.py",
+    "text": "candidate_binding is not None\n                    and candidate_binding.status == \"bound\"\n                    and candidate_binding.entity_id in world.companions(state.package.world.protagonist_id)\n                    and candidate_destination is not None\n                    and candidate_destination.status == \"bound\"\n                    and candidate_destination.entity_id == destination_binding.entity_id",
+    "reason": "This full candidate guard only identifies a bound companion with the same resolved destination; its defensive operand mutations do not change valid moves."
+  }
+]

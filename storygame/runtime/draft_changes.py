@@ -23,6 +23,7 @@ class AppliedChanges:
     clarification_options: tuple[tuple[str, str], ...] = ()
     fixed_thing: str | None = None
     dropped_moves: tuple[dict, ...] = ()
+    dropped_changes: tuple[dict, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -39,6 +40,7 @@ class _ApplyOneResult:
     question: _ChangeQuestion | None = None
     fixed_thing: str | None = None
     dropped: dict | None = None
+    dropped_change: dict | None = None
 
 
 def _refusal(step: int, code: str, fields: list[str]) -> dict:
@@ -83,11 +85,29 @@ def _apply_one(
     world = world_for(state.package, state.facts)
     thing_binding, refusal = _bound(state, change.thing, "thing", index, refs, answered_entity_id)
     if refusal:
+        if change.op == "state":
+            return _ApplyOneResult(
+                dropped_change={
+                    "op": "state",
+                    "thing": change.thing,
+                    "value": change.value,
+                    "reason": "unknown_thing",
+                }
+            )
         return _ApplyOneResult(refusal=refusal)
     if thing_binding.status == "ambiguous":
         options, option_refusal = _ambiguous_options(state, thing_binding.candidates, "thing", index)
         return _ApplyOneResult(question=_ChangeQuestion(options, option_refusal, "thing"))
     thing = thing_binding.entity_id
+    if change.op == "state" and world.axis_for_value(thing, change.value or "") is None:
+        return _ApplyOneResult(
+            dropped_change={
+                "op": "state",
+                "thing": change.thing,
+                "value": change.value,
+                "reason": "undeclared_value",
+            }
+        )
     to = None
     if change.op == "place":
         to_binding, refusal = _bound(state, change.to or "", "to", index, refs, answered_entity_id)
@@ -347,13 +367,39 @@ def apply_changes(
     before = state.facts.clone()
     records: list[dict] = []
     dropped: list[dict] = []
+    dropped_changes: list[dict] = []
     for index, change in enumerate(changes):
+        world = world_for(state.package, state.facts)
         leave_ids = {
             binding.entity_id
             for candidate in changes
             if (binding := _bound(state, candidate.thing, "thing", 0, refs, answered_entity_id)[0]) is not None
             and binding.status == "bound"
         }
+        current_binding, _ = _bound(state, change.thing, "thing", index, refs, answered_entity_id)
+        destination_binding, _ = _bound(state, change.to or "", "to", index, refs, answered_entity_id)
+        if (
+            change.op == "place"
+            and current_binding is not None
+            and current_binding.status == "bound"
+            and current_binding.entity_id == state.package.world.protagonist_id
+            and destination_binding is not None
+            and destination_binding.status == "bound"
+        ):
+            for candidate in changes:
+                if candidate.op != "place":
+                    continue
+                candidate_binding, _ = _bound(state, candidate.thing, "thing", index, refs, answered_entity_id)
+                candidate_destination, _ = _bound(state, candidate.to or "", "to", index, refs, answered_entity_id)
+                if (
+                    candidate_binding is not None
+                    and candidate_binding.status == "bound"
+                    and candidate_binding.entity_id in world.companions(state.package.world.protagonist_id)
+                    and candidate_destination is not None
+                    and candidate_destination.status == "bound"
+                    and candidate_destination.entity_id == destination_binding.entity_id
+                ):
+                    leave_ids.discard(candidate_binding.entity_id)
         result = _apply_one(state, change, index, fixed_ids, leave_ids, refs, answered_entity_id)
         if result.question is not None:
             question = result.question
@@ -370,7 +416,12 @@ def apply_changes(
         if result.dropped is not None:
             dropped.append(result.dropped)
             continue
+        if result.dropped_change is not None:
+            dropped_changes.append(result.dropped_change)
+            continue
         records.extend(result.records or ())
 
     harm = protected_harm_refusals(state.model_copy(update={"facts": before}), state, changes, refs=refs)
-    return AppliedChanges(tuple(records), tuple(harm), dropped_moves=tuple(dropped))
+    return AppliedChanges(
+        tuple(records), tuple(harm), dropped_moves=tuple(dropped), dropped_changes=tuple(dropped_changes)
+    )

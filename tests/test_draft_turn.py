@@ -178,7 +178,8 @@ def test_a_failed_retry_publishes_the_failed_search_for_what_the_player_asked_fo
     )
     result = run_draft_line(state_for(), "Pour a glass of water at the sink.", fake)
     assert "glass" in result.published
-    assert "sink" not in result.published
+    assert "water flows" in result.published
+    assert result.records[0].dropped_changes[0].reason == "unknown_thing"
 
 
 def test_a_failed_retry_after_a_player_named_thing_names_that_thing():
@@ -571,12 +572,6 @@ def test_changes_apply_in_order_and_under_closed_container_stays_closed():
             ],
             [{"step": 7, "code": "move_refused", "fields": ["changes.0"]}],
         ),
-        (
-            "change refused",
-            lambda _s: None,
-            [{"op": "state", "thing": "drawer", "value": "nonsense", "by": sw("$player.first")}],
-            [{"step": 7, "code": "undeclared_state", "fields": ["changes.0"]}],
-        ),
     ],
 )
 def test_each_change_refusal_is_atomic(name, setup, changes, expected):
@@ -728,7 +723,7 @@ def test_engine_does_not_open_for_a_status_change():
     assert world_for(state.package, state.facts).axis_values("friend_drawer")["open"] == "closed"
 
 
-def test_engine_openings_are_discarded_when_a_later_change_is_refused():
+def test_engine_applies_a_valid_change_when_a_later_state_change_is_dropped():
     state = state_for()
     before = payload(state)
     result = run_draft_line(
@@ -755,9 +750,10 @@ def test_engine_openings_are_discarded_when_a_later_change_is_refused():
         ),
         repair_used=True,
     )
-    assert [refusal.code for refusal in result.records[0].refusals] == ["undeclared_state"]
-    assert result.records[0].changes == []
-    assert payload(state) == before
+    assert result.records[0].refusals == []
+    assert {change.op for change in result.records[0].changes} == {"state", "place"}
+    assert result.records[0].dropped_changes[0].reason == "undeclared_value"
+    assert payload(state) != before
 
 
 def test_engine_opens_a_container_once_for_two_changes():

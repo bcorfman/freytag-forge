@@ -41,8 +41,8 @@ def go_back_fields(record: PieceRecord) -> dict:
     }
 
 
-def refusal(step: int, code: str, fields: list[str]) -> dict[str, object]:
-    return {"step": step, "code": code, "fields": fields}
+def refusal(step: int, code: str, fields: list[str], *, term: str | None = None) -> dict[str, object]:
+    return {"step": step, "code": code, "fields": fields, **({"term": term} if term is not None else {})}
 
 
 def facts(state: RuntimeState):
@@ -63,6 +63,7 @@ def committed_reply_fields(context, state: RuntimeState) -> dict:
         "about_ids": about_ids,
         "changes": list(context.change_result.records),
         "dropped_moves": list(context.change_result.dropped_moves),
+        "dropped_changes": list(context.change_result.dropped_changes),
         "additions": list(context.addition_result.records),
         "commitments": list(context.commitment_result.records),
         "discovery": context.discovery,
