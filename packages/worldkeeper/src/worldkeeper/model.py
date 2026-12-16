@@ -1169,6 +1169,18 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         seats = [entity_id for entity_id in self._all_vehicle_seats(vehicle_id) if self.is_visible(entity_id)]
         return tuple(sorted(seats, key=lambda seat: (self.declared_seat_of(seat) != vehicle_id, seat)))
 
+    def move_to_vehicle(self, entity_id, vehicle_id, reachable_areas, *, seat_id=None):
+        """Travel an eligible person to a reachable vehicle and take a free seat."""
+        if not self._is_a(entity_id, "character") or not self._is_a(vehicle_id, "vehicle"):
+            return self._bad("vehicle boarding needs a person and a vehicle")
+        destination_area = self.area(vehicle_id)
+        if destination_area not in set(reachable_areas):
+            return self._bad("place_unreachable")
+        target = seat_id or vehicle_id
+        if seat_id is not None and self.seat_anchor(seat_id) != vehicle_id:
+            return self._bad("seat is not in that vehicle")
+        return self.move(entity_id, target)
+
     def name(self, entity_id):
         """Return an entity name, or empty text for an unknown ID."""
         entity = self._entity(entity_id)

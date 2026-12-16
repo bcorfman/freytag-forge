@@ -161,6 +161,29 @@ def _apply_one(
             )
     if change.op == "place" and world.is_a(to, "group"):
         return _ApplyOneResult(refusal=_refusal(7, "holder_invalid", [f"changes.{index}"]))
+    boarded = False
+    if change.op == "place" and world.is_a(thing, "character"):
+        protagonist = state.package.world.protagonist_id
+        vehicle_id = to if world.is_a(to, "vehicle") else world.seat_anchor(to)
+        eligible = thing == protagonist or thing in world.companions(protagonist)
+        if vehicle_id is not None and eligible and world.area(thing) != world.area(vehicle_id):
+            reachable, shut = reachable_places(state, thing)
+            destination_area = world.area(vehicle_id)
+            if destination_area in closed_place_ids(state.package, state.facts):
+                return _ApplyOneResult(refusal=_refusal(7, "place_closed", [f"changes.{index}"]))
+            if destination_area not in reachable:
+                code = "way_shut" if destination_area in shut else "place_unreachable"
+                return _ApplyOneResult(refusal=_refusal(7, code, [f"changes.{index}"]))
+            boarded_result = world.move_to_vehicle(
+                thing,
+                vehicle_id,
+                reachable,
+                seat_id=to if world.is_a(to, "seat") else None,
+            )
+            if not boarded_result.ok:
+                return _ApplyOneResult(refusal=_refusal(7, boarded_result.reason, [f"changes.{index}"]))
+            to = world.parent(thing)
+            boarded = True
     original_to = to
     if (
         change.op == "place"
@@ -175,7 +198,7 @@ def _apply_one(
         and world.area(thing) != to
         and (world.is_a(thing, "character") or world.is_a(thing, "group") or bool(world.carried_characters(thing)))
     )
-    if travel:
+    if travel and not boarded:
         protagonist = state.package.world.protagonist_id
         carried = world.carried_characters(thing)
         restricted = (
@@ -222,11 +245,11 @@ def _apply_one(
                 if lock_key_id is None:
                     return _ApplyOneResult(refusal=_refusal(7, "lock_needs_key", [f"changes.{index}"]))
 
-    targets = (thing,) if travel else ((thing, to) if to is not None else (thing,))
+    targets = (thing,) if travel or boarded else ((thing, to) if to is not None else (thing,))
     if change.op == "place":
         openings = (
             world.containers_to_open(by, thing)
-            if travel
+            if travel or boarded
             else world.containers_to_open_for_move(by, thing, to, under=bool(change.under))
         )
     else:

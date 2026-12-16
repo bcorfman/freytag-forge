@@ -685,7 +685,7 @@ def test_before_state_seating_records_post_step_place(monkeypatch) -> None:
     turn = result["turns"][0]
     combined = (
         sw("$player.first set the wooden chair upright. $player.first sat down in the wooden chair. ")
-        + sw("$player.first picked up her laptop. ")
+        + sw("$player.first picks up her laptop. ")
         + "Read the files on my laptop."
     )
     assert received == [typed_input]
@@ -697,7 +697,7 @@ def test_before_state_seating_records_post_step_place(monkeypatch) -> None:
     assert turn["seating_steps"] == [
         sw("$player.first set the wooden chair upright."),
         sw("$player.first sat down in the wooden chair."),
-        sw("$player.first picked up her laptop."),
+        sw("$player.first picks up her laptop."),
     ]
     assert turn["seating_asked"] is True
     assert turn["player_input"] == combined

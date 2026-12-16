@@ -171,7 +171,7 @@ def test_enter_truck_projects_laptop_and_separates_completed_step():
         world,
         ids["observer"],
         request,
-        completed_actions=(sw("$player.first sat down in the driver's seat."),),
+        completed_actions=(sw("$player.first gets into the driver's seat of her truck."),),
     )
 
     laptop = [thing for thing in context.visible_things if thing.name == sw("$player.first's laptop")]
@@ -180,7 +180,7 @@ def test_enter_truck_projects_laptop_and_separates_completed_step():
     assert laptop[0].holder is None
     assert context.required == (sw("$player.first's laptop"), sw("$player.first's watch"), "truck radio")
     assert context.action == "Enter the truck."
-    assert context.completed_actions == (sw("$player.first sat down in the driver's seat."),)
+    assert context.completed_actions == (sw("$player.first gets into the driver's seat of her truck."),)
     assert context.action not in context.completed_actions
     assert not any(entity_id in _prompt_strings(context.prompt_fields()) for entity_id in world.entity_ids())
 
@@ -318,7 +318,7 @@ def test_compound_enter_and_inspect_preserves_original_action():
 
     _, ObservationRequest, _, _, build = _observation_api()
     action = "Enter the truck and inspect my laptop."
-    completed = (sw("$player.first sat down in the driver's seat."),)
+    completed = (sw("$player.first gets into the driver's seat of her truck."),)
     context = build(
         world,
         ids["observer"],

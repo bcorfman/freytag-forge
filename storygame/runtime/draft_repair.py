@@ -177,6 +177,8 @@ def missing_player_move_names(reply: Mapping | None, state) -> tuple[tuple[str, 
         and protagonist_id not in moved
     )
     if missing_relocates:
+        if _automatic_vehicle_move_is_available(state, attempt, world, protagonist_id):
+            return ()
         return missing_relocates
 
     if protagonist_id in moved:
@@ -191,6 +193,22 @@ def missing_player_move_names(reply: Mapping | None, state) -> tuple[tuple[str, 
         if binding.status == "bound" and binding.entity_id in reachable_places_by_id:
             return ((name, index),)
     return ()
+
+
+def _automatic_vehicle_move_is_available(state, attempt, world, protagonist_id: str) -> bool:
+    vehicles = tuple(
+        entity_id
+        for entity_id in world.entity_ids()
+        if world.is_a(entity_id, "vehicle") and world.owner(entity_id) == protagonist_id
+    )
+    if not vehicles or world.vehicle_aboard(protagonist_id) is not None:
+        return False
+    reachable, _ = reachable_places(state, protagonist_id)
+    return any(
+        bind_name(state, name).entity_id in vehicles and world.area(bind_name(state, name).entity_id) in reachable
+        for name in attempt.get("about", ())
+        if isinstance(name, str)
+    )
 
 
 def _invalid_status_change(previous_reply: str, field: str) -> bool:

@@ -33,10 +33,11 @@ from storygame.runtime.draft_records import (
     record_update,
     refusal,
 )
-from storygame.runtime.draft_reply import ReplyRefused, parse_draft_reply, parse_review_reply
+from storygame.runtime.draft_reply import Change, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_review import review_payload
 from storygame.runtime.draft_route import return_to_route
 from storygame.runtime.draft_threads import apply_thread_effects, sent_closing_thread_ids, with_closing_line
+from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.draft_types import (
     DraftContext,
     DraftLineResult,
@@ -346,9 +347,11 @@ def _apply_reply_changes(
 ):
     fixed_set = fixed_ids(starting)
     before_changes = deepcopy(starting)
+    auto_board = _automatic_boarding_change(starting, reply)
+    changes = (*reply.changes, auto_board) if auto_board is not None else reply.changes
     result = apply_changes(
         starting,
-        reply.changes,
+        changes,
         attempt_about=reply.attempt.about,
         attempt_relocates=reply.attempt.relocates,
         fixed_ids=fixed_set,
@@ -386,6 +389,40 @@ def _apply_reply_changes(
         )
         return DraftLineResult("", (record,))
     return result
+
+
+def _automatic_boarding_change(state, reply):
+    """Add the implied move when the draft says the player walks to her vehicle."""
+    world = world_for(state.package, state.facts)
+    protagonist = state.package.world.protagonist_id
+    if world.vehicle_aboard(protagonist) is not None or not reply.attempt.relocates:
+        return None
+    if any(
+        change.op == "place" and bind_name(state, change.thing).entity_id == protagonist for change in reply.changes
+    ):
+        return None
+    if not any(bind_name(state, name).entity_id == protagonist for name in reply.attempt.relocates):
+        return None
+    vehicles = tuple(
+        entity_id
+        for entity_id in world.entity_ids()
+        if world.is_a(entity_id, "vehicle") and world.owner(entity_id) == protagonist
+    )
+    vehicle_id = next(
+        (
+            entity_id
+            for name in reply.attempt.about
+            for entity_id in vehicles
+            if bind_name(state, name).entity_id == entity_id
+        ),
+        None,
+    )
+    if vehicle_id is None or world.area(vehicle_id) == world.area(protagonist):
+        return None
+    reachable, _ = reachable_places(state, protagonist)
+    if world.area(vehicle_id) not in reachable:
+        return None
+    return Change("place", world.name(protagonist), world.name(protagonist), world.name(vehicle_id), False, None)
 
 
 def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, changes):
@@ -684,6 +721,15 @@ def _commit(context):
     )
     if opening_segments:
         proposal = proposal.model_copy(update={"segments": opening_segments + proposal.segments})
+    boarding_lines = context.prepared.boarding_lines or _new_boarding_lines(starting, context.before)
+    if boarding_lines:
+        boarding_segments = tuple(NarrationSegment(kind="narration", text=line) for line in boarding_lines)
+        segments = (
+            (*boarding_segments, *proposal.segments)
+            if context.prepared.boarding_before_model
+            else (*proposal.segments, *boarding_segments)
+        )
+        proposal = proposal.model_copy(update={"segments": segments})
     starting.apply_proposal(proposal, canonical_event_ids=(canonical_event_id,) if canonical_event_id else ())
     if _warning_required(context, starting):
         return prepare_draft_warning(
@@ -697,6 +743,33 @@ def _commit(context):
         staged_cue_stage=staged_cue_stage,
     )
     return _record_commit(context, starting, finished)
+
+
+def _new_boarding_lines(state, before):
+    world = world_for(state.package, state.facts)
+    previous = world_for(state.package, before.facts)
+    protagonist = state.package.world.protagonist_id
+    if previous.vehicle_aboard(protagonist) is not None:
+        return ()
+    seat = world.current_seat(protagonist)
+    if seat is None:
+        return ()
+    vehicle = world.seat_anchor(seat)
+    items = {item.id: item for item in state.package.world.items}
+    lines = []
+    if items.get(seat) is not None and items[seat].enter_text:
+        lines.append(items[seat].enter_text)
+    for item_id in sorted(items):
+        item = items[item_id]
+        if (
+            item_id != protagonist
+            and item.notice_text
+            and world.is_visible(item_id)
+            and world.holder(item_id) != protagonist
+            and vehicle in world.chain(item_id)
+        ):
+            lines.append(item.notice_text)
+    return tuple(lines)
 
 
 def _warning_required(context, starting):

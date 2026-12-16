@@ -98,7 +98,7 @@ def test_1a_boarding_from_the_kitchen_seats_kristin_and_leaves_truck_outside() -
 
     result = board_vehicle(world, PACKAGE, sw("Get in $player.first's truck."), lambda *_args: True)
 
-    assert result.steps[0] == sw("$player.first sat down in the driver's seat.")
+    assert result.steps[0] == sw("$player.first gets into the driver's seat of her truck.")
     assert world.parent("player") == "truck_driver_seat"
     assert world.parent("player_truck") == "outside_house"
 

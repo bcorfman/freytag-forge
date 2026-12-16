@@ -17,8 +17,8 @@ from tests.test_place_scoped_feed import _synthetic_package
 ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
 BOARDING_STEPS = (
-    sw("$player.first sat down in the driver's seat."),
-    sw("$player.first's laptop sat on the center console."),
+    sw("$player.first gets into the driver's seat of her truck."),
+    sw("$player.first's laptop sits on the center console."),
 )
 
 
