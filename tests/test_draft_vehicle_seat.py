@@ -95,6 +95,29 @@ def test_going_to_the_truck_seats_her_when_the_reply_reports_no_move():
     assert result.records[0].outcome == "committed"
 
 
+def test_a_reported_walk_outside_still_seats_her():
+    state = _state()
+    result = _run(
+        state,
+        "Go to the truck.",
+        _reply(
+            "Kristin walks outside.",
+            changes=({"op": "place", "thing": "Kristin", "to": "outside", "by": "Kristin"},),
+        ),
+    )
+
+    assert world_for(PACKAGE, state.facts).parent("player") == "truck_driver_seat"
+    assert result.records[0].outcome == "committed"
+
+
+def test_part_of_the_vehicles_name_does_not_seat_her():
+    state = _state()
+    result = _run(state, "Go to Kristin's old apartment.", _reply("Kristin goes to her apartment."))
+
+    assert world_for(PACKAGE, state.facts).parent("player") == "kitchen"
+    assert result.records[0].outcome == "committed"
+
+
 def test_looking_or_asking_about_the_truck_moves_nobody():
     for command in ("Look at the truck.", "Ask Walt about the truck."):
         state = _state()

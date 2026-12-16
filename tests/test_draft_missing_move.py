@@ -54,7 +54,7 @@ def test_a_listed_but_missing_move_is_repaired():
     result = run_draft_line(state, "Walk to the truck.", fake)
 
     assert result.records[0].repair.attempted
-    assert world_for(state.package, state.facts).parent(state.package.world.protagonist_id) == "outside_house"
+    assert world_for(state.package, state.facts).parent(state.package.world.protagonist_id) == "truck_driver_seat"
     assert fake.log[1]["payload"]["repair"]["problems"][0]["problem"] == (
         "Kristin is listed as moving but no change moves Kristin. If the player asked to go there, add the place "
         "change; if not, keep the reply as it is."
