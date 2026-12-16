@@ -225,7 +225,13 @@ def _scene(state: RuntimeState, *, pool=None, narrowed=False, excluded_ids=froze
     ]
     result = {
         "protagonist": _name(state, world, protagonist_id),
-        "place": _name(state, world, area_id),
+        "place": ", ".join(
+            name
+            for name in (_name(state, world, world.current_seat(protagonist_id)), _name(state, world, area_id))
+            if name
+        )
+        if world.current_seat(protagonist_id) is not None
+        else _name(state, world, area_id),
         "things": rows["things"],
         "people": rows["people"],
         "custody": custody,

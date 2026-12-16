@@ -824,6 +824,9 @@ def test_evidence_without_delivery_text_still_loads(tmp_path: Path) -> None:
 def test_scene_1a_recording_warning_handoff_matches_one_exact_action() -> None:
     package = load_story_package(PACKAGE)
     state = RuntimeState.bootstrap(package)
+    world = world_for(package, state.facts)
+    assert world.move("player", "truck_driver_seat").ok
+    assert world.move("player_laptop", "player").ok
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
     projection = KnowledgeProjector().project(
@@ -842,12 +845,14 @@ def test_scene_1a_recording_warning_handoff_matches_one_exact_action() -> None:
     assert handoff.delivery_text == package.knowledge_indexes.by_id["k_sl_1a_b_r2"].delivery_text
 
 
-def test_1a_deadline_fallback_names_the_drawer() -> None:
+def test_1a_deadline_fallback_sends_the_card_to_the_laptop() -> None:
     delivery = next(item for item in load_story_package(PACKAGE).deliveries if item.fact_id == "federal_program_known")
 
     assert delivery.scene_id == "1A"
     assert "KMS" not in delivery.fallback_text
-    assert "drawer" in delivery.fallback_text.casefold()
+    assert "memory card" in delivery.fallback_text.casefold()
+    assert "truck" in delivery.fallback_text.casefold()
+    assert "laptop" in delivery.fallback_text.casefold()
 
 
 def test_scene_1a_files_evidence_requires_reading_saved_files() -> None:

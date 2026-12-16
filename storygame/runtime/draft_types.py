@@ -49,8 +49,6 @@ class PreparedPiece:
     request: DraftRequest
     projection: object
     source_state: object
-    boarding_lines: tuple[str, ...] = ()
-    boarding_before_model: bool = False
 
 
 @dataclass

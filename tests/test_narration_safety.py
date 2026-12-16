@@ -9,6 +9,7 @@ from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
+from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import Audience
 from tests.story_words import sw
@@ -53,6 +54,7 @@ def _run_rejected(
 def _run_accepted(text: str, *, beats: tuple[str, ...] = (), package=PACKAGE):
     state = RuntimeState.bootstrap(package)
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
+    assert world_for(PACKAGE, state.facts).move("player_laptop", "player").ok
     state.active_event_ids.add("SL-1A-B")
 
     def provider(_player_input: str) -> dict[str, object]:
@@ -160,6 +162,7 @@ def test_earned_memory_card_accepts_determiner_but_unearned_term_is_rejected() -
     knowledge_id = "k_sl_1a_b_r2"
     knowledge = PACKAGE.knowledge_indexes.by_id[knowledge_id]
     state = RuntimeState.bootstrap(PACKAGE)
+    assert world_for(PACKAGE, state.facts).move("player_laptop", "player").ok
     for effect in knowledge.establishes:
         state.facts.assert_fact(Fact(predicate=effect.fact_id, subject="story", value=str(effect.value).lower()))
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
@@ -388,6 +391,7 @@ def test_wrong_speaker_dialogue_cannot_use_a_private_projection() -> None:
     )
     state = RuntimeState.bootstrap(package)
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
+    assert world_for(package, state.facts).move("player_laptop", "player").ok
     state.active_event_ids.add("SL-1A-B")
     text = sw(
         "$friend.first's $key_evidence.noun was under the KMS drawer and plays the damaged recording about emergency broadcasts."  # noqa: E501

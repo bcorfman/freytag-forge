@@ -74,6 +74,7 @@ def test_route_package_has_the_fixed_canonical_scene_chain() -> None:
 def test_storylet_event_cannot_be_reused_after_acceptance() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
+    assert world_for(PACKAGE, state.facts).move("player_laptop", "player").ok
     state.active_event_ids.add("SL-1A-B")
     knowledge_id = "k_sl_1a_b_r2"
     event_payload = {

@@ -131,7 +131,7 @@ def test_derives_seeded_snapshot_entry_state() -> None:
         story_root=Path("data/stories/continuity-initiative"),
     )
     entry = result["replicates"][0]["entry_state"]
-    assert entry["turn_index"] == 40
+    assert entry["turn_index"] == 42
     assert entry["fired_pacing_event_ids"] == [
         "detention_lockdown_3a",
         "home_search_narrows_1a",
@@ -141,6 +141,7 @@ def test_derives_seeded_snapshot_entry_state() -> None:
         "patrol_enters_1a",
         "patrol_leaves_1a",
         "patrol_returns_1a",
+        "player_steadies_1a",
         "pursuit_1b",
         "watch_with_friend_3a",
     ]

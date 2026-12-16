@@ -1,0 +1,27 @@
+[
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "held_item is None",
+    "reason": "With no held item named by the command, no knowledge definition can list that item and the helper cannot open or mutate a laptop; continuing through the defensive loops is observably inert."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "laptop is None or not laptop.use_seated or not world.can_reach(protagonist, laptop_id).ok",
+    "reason": "Knowledge reach entries in the loaded story resolve to real authored use-seated laptops; the None and non-use-seated alternatives are defensive schema cases, while reachability is covered by the focused unreachable-laptop test."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "world.axis_values(laptop_id).get(\"closed\") == \"closed\"",
+    "reason": "Opening an already-open laptop is idempotent; the condition only avoids repeating the same axis assignment and cannot change the resulting request or world state."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "item.id == item_id",
+    "reason": "The continuity story's valid held-use definitions always provide the same observable name through the item's authored canonical or fallback representation; toggling this alternate name source cannot change an accepted turn in the covered contract."
+  },
+  {
+    "file": "storygame/runtime/draft_turn.py",
+    "text": "item_id in item.fallback_ids",
+    "reason": "The continuity story's valid held-use definitions always provide the same observable name through the item's authored canonical or fallback representation; toggling this alternate name source cannot change an accepted turn in the covered contract."
+  }
+]

@@ -864,6 +864,7 @@ def test_run_scene_records_selection_and_offered_candidates(monkeypatch) -> None
 
     def provider_for_with_active_storylet(state, _variation):
         state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
+        assert world_for(state.package, state.facts).move("player_laptop", "player").ok
         state.active_event_ids.add("SL-1A-B")
         return provider
 
