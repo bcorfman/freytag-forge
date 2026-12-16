@@ -434,7 +434,7 @@ reveals:
         human_security_control: true
         detention_locations_secured: true
       text: $antagonist.first locks down $executive's office. He turns the harmless water emergency into a real deluge through the outer access level.
-      earn_when: accesses, examines, inspects, reads, or checks $antagonist.first's remote channel or executive screen and learns he abandons $executive
+      earn_when: accesses, examines, inspects, reads, or checks $antagonist.first's remote channel or executive screen
     r2:
       realization_id: SL-3B-D-R2
       intent: A remote order proves $antagonist.first has chosen to flood the access level rather than lose control of the evidence, leaving $executive trapped with the people she endangered.

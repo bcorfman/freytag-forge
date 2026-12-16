@@ -68,9 +68,8 @@ def test_grant_publishes_delivery_once():
     assert [call.kind for call in record.model_calls] == ["draft", "review"]
 
 
-def test_denied_discovery_changes_nothing():
+def test_denied_discovery_publishes_without_delivery():
     state = _state()
-    before = state.snapshot()
     fake = FakeModel(
         [
             {"kind": "draft", "piece": 1, "reply": _draft("o:k_sl_1a_b_r0")},
@@ -80,8 +79,10 @@ def test_denied_discovery_changes_nothing():
     result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake, repair_used=True)
 
     assert result.published == result.records[0].text
-    assert result.published.startswith("That did not work.")
-    assert state.snapshot().model_copy(update={"draft_log": before.draft_log}) == before
+    assert not result.published.startswith("That did not work.")
+    assert result.records[0].discovery.granted is False
+    assert result.records[0].deliveries == []
+    assert state.turn_index == 1
     assert [item.code for item in result.records[0].refusals] == ["discovery_denied"]
 
 

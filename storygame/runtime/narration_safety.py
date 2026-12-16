@@ -221,6 +221,8 @@ class NarrationSafetyValidator:
                 if not self._contains(text, form):
                     continue
                 entity_set = set(entity_ids)
+                if any(self._contains(listed, form) for listed in listed_names):
+                    continue
                 if entity_set & location_ids and self._contains_optional_plural(authored_scene_text, form):
                     continue
                 statement_covers_entity = any(
@@ -245,7 +247,7 @@ class NarrationSafetyValidator:
             for form in known_terms:
                 if not self._contains(text, form):
                     continue
-                if self._all_occurrences_within_listed_names(text, form, listed_names):
+                if any(self._contains(listed, form) for listed in listed_names):
                     continue
                 if available_entity_ids & set(indexes.entity_alias_to_entities.get(self._normalize(form), ())):
                     continue

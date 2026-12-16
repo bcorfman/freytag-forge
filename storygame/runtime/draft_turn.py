@@ -358,7 +358,12 @@ def _run_piece(
         answered_entity_id=answered_entity_id,
     )
     pending = first if isinstance(first, PendingReview) else None
-    first = _finish_first_review(first, model, calls_used)
+    first = _finish_first_review(
+        first,
+        model,
+        calls_used,
+        allow_denied_discovery=repair_used or calls_used + 2 >= MAX_LINE_CALLS,
+    )
     if isinstance(first, PendingReview):
         return first.transport_result
     record = first.records[-1]
@@ -480,7 +485,7 @@ def _current_answer(state, pending, line):
     return (choice[0], choice[1]) if choice is not None else None
 
 
-def _finish_first_review(result, model, calls_used):
+def _finish_first_review(result, model, calls_used, *, allow_denied_discovery=False):
     if not isinstance(result, PendingReview):
         return result
     if calls_used + 2 > MAX_LINE_CALLS:
@@ -489,7 +494,7 @@ def _finish_first_review(result, model, calls_used):
         raw = model(result.request)
     except DraftTransportError:
         return DraftLineResult("", (result.transport_result,))
-    return finish_review(result, raw)
+    return finish_review(result, raw, allow_denied_discovery=allow_denied_discovery)
 
 
 def _no_repair(record, repair_used):
@@ -585,7 +590,7 @@ def _repair_once(
         return DraftLineResult("", (_repair_transport(record),))
     denied = _repeated_denied_discovery(record, raw, first_request, near_cue)
     if denied is not None:
-        return denied
+        return _commit_repeated_denied(prepared, record, raw, denied, earlier, answered_entity_id)
     second = _judge_piece(
         prepared,
         raw,
@@ -599,7 +604,12 @@ def _repair_once(
         if calls_used + len(record.model_calls) + 2 > MAX_LINE_CALLS:
             second = _review_call_limit_result(second)
         else:
-            second = _finish_first_review(second, model, calls_used + len(record.model_calls))
+            second = _finish_first_review(
+                second,
+                model,
+                calls_used + len(record.model_calls),
+                allow_denied_discovery=True,
+            )
     if isinstance(second, PendingReview):
         return second.transport_result
     if missing_move_only and second.records[-1].stop in {"piece_failure", "infrastructure"}:
@@ -711,6 +721,41 @@ def _repeated_denied_discovery(record, raw, request, cue):
         },
     )
     return DraftLineResult(denied.text, (denied,))
+
+
+def _commit_repeated_denied(prepared, record, raw, denied, earlier, answered_entity_id):
+    parsed = json.loads(raw)
+    parsed["discovery"] = None
+    clean = _judge_piece(
+        prepared,
+        json.dumps(parsed),
+        earlier=earlier,
+        draft_calls=[],
+        fixed_told=fixed_told_ids(prepared.state, record.parsed_reply or {}, record.refusals)
+        | operated_fixed_ids(prepared.state, record.parsed_reply or {}),
+        answered_entity_id=answered_entity_id,
+    )
+    if isinstance(clean, PendingReview):
+        return denied
+    committed = clean.records[-1]
+    committed = record_update(
+        committed,
+        {
+            "raw_replies": [*record.raw_replies, raw],
+            "refusals": [*record.refusals, refusal(8, "discovery_denied_before", ["discovery"])],
+            "model_calls": [*record.model_calls, model_call(True)],
+            "discovery": record.discovery,
+            "review": record.review,
+            "repair": {
+                "attempted": True,
+                "reasons": list(dict.fromkeys(item.code for item in record.refusals)),
+                "repair_dropped": [],
+                "flattened": False,
+            },
+        },
+    )
+    update_pending_draft_record(prepared.source_state, committed)
+    return DraftLineResult(committed.text, (committed,))
 
 
 def _merge_repair(record, repaired, published, near_cue, state, question=None):

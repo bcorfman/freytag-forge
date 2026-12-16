@@ -98,7 +98,7 @@ def test_every_cue_line_has_a_trigger():
     assert len({template for _trigger, template in CUE_LINES}) == len(CUE_LINES)
 
 
-def test_denied_again_records_hint_cue():
+def test_denied_again_publishes_without_hint_cue():
     state = state_for()
     fake = FakeModel(
         [
@@ -118,7 +118,8 @@ def test_denied_again_records_hint_cue():
     )
     result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake)
     assert result.records[0].refusals[-1].code == "discovery_denied_before"
-    assert result.records[0].cues[-1].kind == "near_miss"
+    assert not result.published.startswith("That did not work.")
+    assert result.records[0].cues == []
 
 
 def test_pressure_cue_sends_no_line_to_the_model():
