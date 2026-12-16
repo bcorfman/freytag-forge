@@ -25,13 +25,17 @@ def opening_payload(state: RuntimeState) -> dict[str, object]:
 
 
 def _complete_payload(state: RuntimeState) -> dict[str, object]:
-    marker = state.package.pacing.ending.marker
-    return {
-        "segments": [{"kind": "narration", "text": marker}],
-        "lines": [marker],
-        "story_complete": True,
-        "ending_marker": marker,
-    }
+    ending = state.package.pacing.ending
+    payload: dict[str, object] = {"segments": [], "lines": [], "story_complete": True}
+    if ending is not None:
+        payload.update(
+            {
+                "segments": [{"kind": "narration", "text": ending.marker}],
+                "lines": [ending.marker],
+                "ending_marker": ending.marker,
+            }
+        )
+    return payload
 
 
 def _published(result: DraftLineResult) -> str:

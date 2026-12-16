@@ -6,12 +6,13 @@ from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 
+from storygame import web_demo
 from storygame.runtime import draft_web
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_types import DraftTransportError
 from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
-from storygame.runtime.state import PendingReferenceQuestion, RuntimeState
+from storygame.runtime.state import PendingReferenceQuestion, RuntimeState, RuntimeStateError
 from storygame.runtime.validation import REJECTED_TURN_MESSAGE
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
@@ -84,6 +85,17 @@ def test_completed_draft_turn_returns_ending_without_calling_model():
     assert payload["ending_marker"] == PACKAGE.pacing.ending.marker
 
 
+def test_completed_draft_turn_without_an_ending_has_no_marker():
+    state = RuntimeState.bootstrap(PACKAGE)
+    state.story_complete = True
+    state.package = state.package.model_copy(
+        update={"pacing": state.package.pacing.model_copy(update={"ending": None})}
+    )
+    payload = draft_web.turn_payload(state, "Anything.", lambda _request: "unused")
+    assert payload["story_complete"] is True
+    assert "ending_marker" not in payload
+
+
 def test_warning_payload_keeps_earlier_pieces_but_not_candidate_prose(monkeypatch):
     state = RuntimeState.bootstrap(PACKAGE)
     state.pending_draft = {"warning_id": "warning_1"}
@@ -101,6 +113,41 @@ def test_warning_payload_keeps_earlier_pieces_but_not_candidate_prose(monkeypatc
     assert "Candidate piece." not in payload["segments"][0]["text"]
 
 
+def test_published_pieces_are_joined_with_blank_lines(monkeypatch):
+    state = RuntimeState.bootstrap(PACKAGE)
+    result = SimpleNamespace(
+        published="fallback",
+        question=None,
+        records=(
+            SimpleNamespace(stop=None, text=""),
+            SimpleNamespace(stop=None, text="First."),
+            SimpleNamespace(stop=None, text="Second."),
+        ),
+    )
+    monkeypatch.setattr(draft_web, "run_draft_line", lambda *_args: result)
+    payload = draft_web.turn_payload(state, "Continue.", lambda _request: "unused")
+    assert payload["segments"] == [{"kind": "narration", "text": "First.\n\nSecond."}]
+
+
+@pytest.mark.parametrize("stop", ["infrastructure", "warning"])
+def test_draft_transport_and_warning_stops_are_handled(monkeypatch, stop):
+    state = RuntimeState.bootstrap(PACKAGE)
+    state.pending_draft = {"warning_id": "warning_1"} if stop == "warning" else None
+    result = SimpleNamespace(
+        published="",
+        question=None,
+        records=(SimpleNamespace(stop=stop, text="Warning text."),),
+    )
+    monkeypatch.setattr(draft_web, "run_draft_line", lambda *_args: result)
+    if stop == "infrastructure":
+        with pytest.raises(DraftTransportError):
+            draft_web.turn_payload(state, "Continue.", lambda _request: "unused")
+    else:
+        payload = draft_web.turn_payload(state, "Continue.", lambda _request: "unused")
+        assert payload["game_break"]["reason"] == "Warning text."
+        assert payload["segments"] == []
+
+
 def test_composed_rejection_is_a_safe_rejected_turn(monkeypatch):
     state = RuntimeState.bootstrap(PACKAGE)
     result = SimpleNamespace(
@@ -111,6 +158,26 @@ def test_composed_rejection_is_a_safe_rejected_turn(monkeypatch):
     monkeypatch.setattr(draft_web, "run_draft_line", lambda *_args: result)
     with pytest.raises(ValueError, match=REJECTED_TURN_MESSAGE):
         draft_web.turn_payload(state, "No.", lambda _request: "unused")
+
+
+def test_published_text_wins_over_a_composed_rejection_record(monkeypatch):
+    state = RuntimeState.bootstrap(PACKAGE)
+    result = SimpleNamespace(
+        published="Already published.",
+        question=None,
+        records=(SimpleNamespace(stop="composed_rejected", text=""),),
+    )
+    monkeypatch.setattr(draft_web, "run_draft_line", lambda *_args: result)
+    payload = draft_web.turn_payload(state, "No.", lambda _request: "unused")
+    assert payload["lines"] == ["Already published."]
+
+
+def test_published_fallback_is_used_when_records_have_no_text(monkeypatch):
+    state = RuntimeState.bootstrap(PACKAGE)
+    result = SimpleNamespace(published="Fallback.", question=None, records=())
+    monkeypatch.setattr(draft_web, "run_draft_line", lambda *_args: result)
+    payload = draft_web.turn_payload(state, "Continue.", lambda _request: "unused")
+    assert payload["segments"] == [{"kind": "narration", "text": "Fallback."}]
 
 
 def test_question_payload_has_the_stored_nonempty_noun(monkeypatch):
@@ -126,6 +193,20 @@ def test_question_payload_has_the_stored_nonempty_noun(monkeypatch):
     monkeypatch.setattr(draft_web, "run_draft_line", lambda *_args: result)
     payload = draft_web.turn_payload(state, "drawer", lambda _request: "unused")
     assert payload["clarification"]["noun"] == "drawer"
+
+
+def test_question_payload_falls_back_when_noun_is_empty(monkeypatch):
+    state = RuntimeState.bootstrap(PACKAGE)
+    state.pending_reference_question = PendingReferenceQuestion(
+        original_command="Open it.",
+        noun="",
+        options=(("drawer", "drawer"),),
+        turn_index=0,
+        scene_entered_at_turn=0,
+    )
+    result = SimpleNamespace(published="Which?", question=(("drawer", "drawer"),), records=())
+    monkeypatch.setattr(draft_web, "run_draft_line", lambda *_args: result)
+    assert draft_web.turn_payload(state, "drawer", lambda _request: "unused")["clarification"]["noun"] == "that"
 
 
 def test_staging_opening_is_authored_text_without_a_model_call(tmp_path):
@@ -146,6 +227,9 @@ def test_staging_turn_publishes_the_draft_prose(tmp_path):
     assert response.status_code == 200
     assert response.json()["segments"] == [{"kind": "narration", "text": "The latch catches."}]
     assert response.json()["lines"] == ["The latch catches."]
+    assert response.json()["state"]
+    assert response.json()["delivery"]
+    assert "ending_marker" not in response.json()
 
 
 def test_production_keeps_the_old_turn(tmp_path):
@@ -177,6 +261,42 @@ def test_staging_transport_failure_returns_503_and_changes_nothing(tmp_path):
     assert response.status_code == 503
     assert response.json()["detail"] == "The storyteller did not answer. Type that again."
     assert _saved(tmp_path, session["session_id"]).snapshot() == before
+
+
+def test_staging_composed_rejection_returns_409(tmp_path, monkeypatch):
+    app = _app(tmp_path, lambda _request: "unused")
+    monkeypatch.setattr(
+        draft_web,
+        "turn_payload",
+        lambda *_args: (_ for _ in ()).throw(ValueError(REJECTED_TURN_MESSAGE)),
+    )
+    with TestClient(app) as client:
+        session = _session(client)
+        response = client.post("/api/v1/turn", json={"session_id": session["session_id"], "player_input": "No."})
+    assert response.status_code == 409
+
+
+@pytest.mark.parametrize("error", [ValueError("unexpected"), RuntimeError("unexpected")])
+def test_staging_unexpected_draft_errors_return_500(tmp_path, monkeypatch, error):
+    app = _app(tmp_path, lambda _request: "unused")
+    monkeypatch.setattr(draft_web, "turn_payload", lambda *_args: (_ for _ in ()).throw(error))
+    with TestClient(app) as client:
+        session = _session(client)
+        response = client.post("/api/v1/turn", json={"session_id": session["session_id"], "player_input": "No."})
+    assert response.status_code == 500
+
+
+def test_staging_runtime_state_error_returns_409(tmp_path, monkeypatch):
+    app = _app(tmp_path, lambda _request: "unused")
+    monkeypatch.setattr(
+        draft_web,
+        "turn_payload",
+        lambda *_args: (_ for _ in ()).throw(RuntimeStateError("stale")),
+    )
+    with TestClient(app) as client:
+        session = _session(client)
+        response = client.post("/api/v1/turn", json={"session_id": session["session_id"], "player_input": "No."})
+    assert response.status_code == 409
 
 
 def _warning_model():
@@ -234,6 +354,85 @@ def test_staging_warning_continue_and_go_back(tmp_path):
     assert returned.status_code == 200
     assert "holds back" in returned.text
     assert "snaps the card" not in returned.text
+
+
+def test_wrong_warning_id_returns_409_without_changing_state(tmp_path):
+    session, response = _prepare_warning(tmp_path, _warning_model())
+    before = _saved(tmp_path, session["session_id"]).snapshot()
+    with TestClient(_app(tmp_path, FakeModel([]))) as client:
+        rejected = client.post(
+            "/api/v1/game-break",
+            json={"session_id": session["session_id"], "warning_id": "wrong", "decision": "proceed"},
+        )
+    assert rejected.status_code == 409
+    assert _saved(tmp_path, session["session_id"]).snapshot() == before
+
+
+def test_staging_mode_selection_uses_worker_only_for_plain_staging(monkeypatch, tmp_path):
+    calls = []
+
+    def worker(url, token):
+        calls.append((url, token))
+        return lambda _request: "unused"
+
+    monkeypatch.setattr(web_demo, "worker_draft_model", worker)
+    monkeypatch.setenv("CLOUDFLARE_WORKER_URL", "https://worker.example")
+    monkeypatch.setenv("CLOUDFLARE_WORKER_TOKEN", "token")
+    monkeypatch.delenv("FREYTAG_TURN_PROVIDER", raising=False)
+    create_demo_app(channel="staging", store_path=tmp_path / "plain.sqlite")
+    assert calls == [("https://worker.example", "token")]
+
+    calls.clear()
+    monkeypatch.setenv("FREYTAG_TURN_PROVIDER", "scripted")
+    create_demo_app(channel="staging", store_path=tmp_path / "scripted.sqlite")
+    assert calls == []
+
+    calls.clear()
+    monkeypatch.delenv("FREYTAG_TURN_PROVIDER", raising=False)
+    create_demo_app(
+        channel="staging",
+        store_path=tmp_path / "provider.sqlite",
+        provider_factory=lambda _state: lambda _line: {},
+    )
+    assert calls == []
+
+
+def test_explicit_draft_model_factory_selects_draft_mode(monkeypatch, tmp_path):
+    monkeypatch.setenv("FREYTAG_TURN_PROVIDER", "scripted")
+    model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Draft reply.")}])
+    app = create_demo_app(
+        channel="production",
+        store_path=tmp_path / "explicit.sqlite",
+        draft_model_factory=lambda: model,
+    )
+    with TestClient(app) as client:
+        session = _session(client)
+        response = client.post("/api/v1/turn", json={"session_id": session["session_id"], "player_input": "Listen."})
+    assert response.status_code == 200
+    assert model.requests
+
+
+def test_expose_prompt_is_honored_for_non_draft_staging(monkeypatch, tmp_path):
+    class PromptProvider:
+        last_prompt = {"system": "system", "user": "user"}
+
+        def opening(self):
+            return {"segments": [{"kind": "narration", "text": "Opening."}]}
+
+        def __call__(self, _line):
+            return {"segments": [{"kind": "narration", "text": "Turn."}]}
+
+    monkeypatch.setenv("FREYTAG_EXPOSE_PROMPT", "1")
+    app = create_demo_app(
+        channel="staging",
+        store_path=tmp_path / "prompt.sqlite",
+        provider_factory=lambda _state: PromptProvider(),
+    )
+    with TestClient(app) as client:
+        session = _session(client)
+        turn = client.post("/api/v1/turn", json={"session_id": session["session_id"], "player_input": "Listen."})
+    assert session.get("prompt") == PromptProvider.last_prompt
+    assert turn.json().get("prompt") == PromptProvider.last_prompt
 
 
 def test_staging_which_one_question_is_answered_by_typing(tmp_path):
@@ -310,3 +509,45 @@ def test_staging_ending_shows_marker(tmp_path, monkeypatch):
     assert response.json()["story_complete"] is True
     assert response.json()["ending_marker"] == PACKAGE.pacing.ending.marker
     assert PACKAGE.pacing.ending.marker in response.text
+
+
+def test_staging_completed_turn_without_an_ending_has_no_marker(tmp_path, monkeypatch):
+    package = PACKAGE.model_copy(update={"pacing": PACKAGE.pacing.model_copy(update={"ending": None})})
+    monkeypatch.setattr(web_demo, "load_story_package", lambda _root: package)
+    app = _app(tmp_path, lambda _request: "unused")
+    with TestClient(app) as client:
+        session = _session(client)
+        state = _saved(tmp_path, session["session_id"])
+        state.story_complete = True
+        RuntimeStateSqliteStore(tmp_path / "sessions.sqlite").save(session["session_id"], state)
+        response = client.post("/api/v1/turn", json={"session_id": session["session_id"], "player_input": "Finish."})
+    assert response.status_code == 200
+    assert response.json()["story_complete"] is True
+    assert "ending_marker" not in response.json()
+
+
+@pytest.mark.parametrize("ending", [PACKAGE.pacing.ending, None], ids=["with-ending", "without-ending"])
+def test_game_break_ending_marker_requires_a_real_ending(tmp_path, monkeypatch, ending):
+    package = PACKAGE.model_copy(update={"pacing": PACKAGE.pacing.model_copy(update={"ending": ending})})
+    monkeypatch.setattr(web_demo, "load_story_package", lambda _root: package)
+    app = _app(tmp_path, lambda _request: "unused")
+    monkeypatch.setattr(
+        draft_web,
+        "resolve_payload",
+        lambda *_args: {"segments": [], "lines": [], "story_complete": True},
+    )
+    with TestClient(app) as client:
+        session = _session(client)
+        state = _saved(tmp_path, session["session_id"])
+        state.story_complete = True
+        state.pending_draft = {"warning_id": "warning_1"}
+        RuntimeStateSqliteStore(tmp_path / "sessions.sqlite").save(session["session_id"], state)
+        response = client.post(
+            "/api/v1/game-break",
+            json={"session_id": session["session_id"], "warning_id": "warning_1", "decision": "proceed"},
+        )
+    assert response.status_code == 200
+    if ending is None:
+        assert "ending_marker" not in response.json()
+    else:
+        assert response.json()["ending_marker"] == ending.marker
