@@ -218,6 +218,7 @@
     "tests/test_draft_guard_new.py": 1.82,
     "tests/test_draft_guard_pins.py": 2.55,
     "tests/test_draft_held_use.py": 3.97,
+    "tests/test_draft_insert_and_go.py": 5.73,
     "tests/test_draft_inventing_request.py": 2.76,
     "tests/test_draft_line_cases.py": 4.03,
     "tests/test_draft_live.py": 0.4,

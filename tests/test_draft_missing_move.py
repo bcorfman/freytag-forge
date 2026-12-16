@@ -52,9 +52,8 @@ def test_a_listed_but_missing_move_is_repaired():
     assert result.records[0].repair.attempted
     assert world_for(state.package, state.facts).parent(state.package.world.protagonist_id) == "outside_house"
     assert fake.log[1]["payload"]["repair"]["problems"][0]["problem"] == (
-        "you listed Kristin in attempt.relocates but no change moves Kristin; if the draft takes Kristin to "
-        "another place, add a place change for Kristin to a place listed in PLACES; if it does not, leave Kristin "
-        "out of relocates and write that Kristin stays."
+        "Kristin is listed as moving but no change moves Kristin. If the player asked to go there, add the place "
+        "change; if not, keep the reply as it is."
     )
 
 

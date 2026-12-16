@@ -73,6 +73,17 @@ def _ambiguous_options(state: RuntimeState, candidates: tuple[str, ...], field: 
     return tuple(sorted(zip(candidates, names, strict=True), key=lambda item: (item[1].casefold(), item[0]))), None
 
 
+def _ordinary_non_holder(world, entity_id: str) -> bool:
+    if not world.is_a(entity_id, "thing"):
+        return False
+    for kind in ("area", "character", "group", "container", "supporter"):
+        if world.is_a(entity_id, kind):
+            return False
+    if world.declared_seat_of(entity_id) is not None:
+        return False
+    return not world.seat_positions(entity_id)
+
+
 def _apply_one(
     state: RuntimeState,
     change: Change,
@@ -258,6 +269,16 @@ def _apply_one(
         if not result.ok:
             if world.fixed_in_view(thing, state.package.world.protagonist_id, fixed_ids):
                 return _ApplyOneResult(fixed_thing=thing)
+            if result.reason == "that parent cannot hold things" and _ordinary_non_holder(world, to):
+                return _ApplyOneResult(
+                    dropped_change={
+                        "op": "place",
+                        "thing": change.thing,
+                        "to": change.to,
+                        "by": change.by,
+                        "reason": "destination_cannot_hold",
+                    }
+                )
             return _ApplyOneResult(refusal=_refusal(7, "move_refused", [f"changes.{index}"]))
         mover_record = {
             "op": "place",
