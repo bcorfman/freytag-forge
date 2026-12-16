@@ -13,7 +13,9 @@ package = load_story_package(Path("data/stories/continuity-initiative"))
 state = RuntimeState.bootstrap(package)
 state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
 state.active_event_ids.add("SL-1A-B")
-assert world_for(package, state.facts).move("key_evidence", "player").ok
+world = world_for(package, state.facts)
+assert world.reveal("key_evidence").ok
+assert world.move("key_evidence", "player").ok
 reply = {
     "prose": "Kristin reads the card.",
     "attempt": {"about": [], "relocates": []},
