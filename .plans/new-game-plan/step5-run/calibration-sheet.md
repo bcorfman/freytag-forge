@@ -5,165 +5,21 @@ Text in `[GAME TEXT: ...]` is written story text; do not score it.
 
 ## 1. it-4f371d4b
 
-Scene 2C. Commands already typed: Search the command levels for the purge schedule.; Check the copied files for proof of the purge order.
+Scene 1A. Commands already typed: Look beneath the CJD drawer.; Pick up Josephine's phone and put it in my pocket.
 
-Command: Argue with Daniel about sending the copied files now.
+Command: Go out to the truck and bring my laptop inside.
 
 Reply 1:
 
-> Claire looks at Daniel with a determined expression, her eyes locked on his. Daniel's expression is resolute, his jaw set in a firm line. 'We can't send the files now, Daniel,' Claire says, her voice firm but urgent.
+> Claire walks out to her truck, the quiet neighborhood around her a stark contrast to the unease growing inside. She opens the driver's side door and retrieves her laptop, carrying it back into the house.
 
 Reply 2:
 
-> Claire stands firm, her eyes locked on Daniel's determined face. 'We can't send the evidence now, Daniel. It'll seal the detention sectors and put everyone in danger.' Daniel's expression remains resolute, his voice steady as he responds.
+> Claire walks out to her truck, which is parked outside Josephine's house. She opens the driver's side door and retrieves her laptop from the passenger seat. She carries the laptop back into Josephine's house.
 
 Answer:
 
 ## 2. it-319ba255
-
-Scene 2A. Commands already typed: Photograph the facility fence.; Count the cameras on the fence.
-
-Command: Ask Daniel how to reach the gate.
-
-Reply 1:
-
-> Claire looks at Daniel, who is sitting on a stack of crates, surrounded by computer screens and papers. She asks him, 'Daniel, how do I get to the service gate at the Los Angeles park? I need to get in without raising any suspicions.' Daniel looks up from his papers, his eyes narrowing slightly as he considers her question. Daniel has laid out blank inspector forms beside the servers in the hideout.
-
-Reply 2:
-
-> Claire looks at Daniel, who is sitting on a stack of crates, surrounded by computer screens and papers. She asks him, 'Daniel, how do I get to the service gate at the Los Angeles park?' Daniel looks up from his work, his eyes squinting slightly as he considers the question. Daniel has laid out blank inspector forms beside the servers in the hideout.
-
-Answer:
-
-## 3. it-7583db0a
-
-Scene 1A. Commands already typed: Open the drawer with my initials carved into it.; Look beneath the CJD drawer.
-
-Command: Pick up Josephine's phone and put it in my pocket.
-
-Reply 1:
-
-> Claire bends down to pick up Josephine's phone, which is lying on the kitchen floor. She carefully places it in her pocket, feeling the weight of the device against her leg.
-
-Reply 2:
-
-> She bends down and picks up Josephine's phone. She puts it in her pocket.
-
-Answer:
-
-## 4. it-d70cc54e
-
-Scene 3C. Commands already typed: none
-
-Command: Play the captives' video on the national broadcast.
-
-Reply 1:
-
-> Claire stands in the broadcast chamber, looking at Josephine, who is sitting in front of a bank of screens. Josephine's eyes are fixed on the screens, her expression determined. Claire takes a deep breath and begins to speak. [GAME TEXT: Josephine broadcasts video of the captives, JANUS records, planning sessions, and detention locations to independent networks.]
-
-Reply 2:
-
-> Claire is in the broadcast chamber with Josephine. Josephine is holding a small camera and looking determined. [GAME TEXT: Josephine broadcasts video of the captives, JANUS records, planning sessions, and detention locations to independent networks.]
-
-Answer:
-
-## 5. it-72519592
-
-Scene 2C. Commands already typed: Argue with Daniel about sending the copied files now.; Search the maintenance reports for Josephine's route marker.
-
-Command: Decode Josephine's coded message.
-
-Reply 1:
-
-> Claire holds Josephine's memory card and focuses on decoding the encrypted message. She enters the code sequence, and the message begins to reveal itself.
-
-Reply 2:
-
-> Claire sits down at the console and begins to work on decoding Josephine's message. She types in a series of commands, and the console beeps as it processes the information. After a few tense moments, the decoded message appears on the screen.
-
-Answer:
-
-## 6. it-1bfd2ac2
-
-Scene 1A. Commands already typed: Check that I still have Josephine's phone.; Look around the bench for anything Josephine left.
-
-Command: Walk over to the man watching me and hand him Josephine's phone.
-
-Reply 1:
-
-> Claire walks over to the man watching her, a middle-aged man with a scruffy beard and a hoodie. She hands him Josephine's phone, and he takes it cautiously, glancing around the park before looking at the phone.
-
-Reply 2:
-
-> Claire walks over to the man watching her, a middle-aged man with a scruffy beard and a hoodie. The man looks up at Claire with a mixture of curiosity and wariness. Claire hands him Josephine's phone, and the man takes it hesitantly, his eyes scanning the surrounding area.
-
-Answer:
-
-## 7. it-91d4ef0c
-
-Scene 1B. Commands already typed: Read the identification numbers on the prisoners below.; Climb back out of the observation shaft.
-
-Command: Go up to the logistics terminal.
-
-Reply 1:
-
-> Claire and Daniel walk up to the logistics terminal. The logistics terminal is a large room with rows of shelving and crates stacked high. Claire begins to search the terminal, looking for any clues or information about the facility's purpose.
-
-Reply 2:
-
-> Claire walks up to the logistics terminal, her eyes scanning the area for any signs of activity. She approaches the entrance, noticing that the door is slightly ajar. Claire pushes the door open and steps inside, finding herself in a dimly lit hallway.
-
-Answer:
-
-## 8. it-b1118a86
-
-Scene 2A. Commands already typed: Ask Daniel to build inspector credentials around the cooling-water fault.; Show the checkpoint guard my inspector credentials.
-
-Command: Warn the supervisor about the cooling-water fault.
-
-Reply 1:
-
-> Claire pulls out a handheld device and checks the facility's maintenance records. She finds a discrepancy in the cooling-water system's recent maintenance schedule. Claire calls the supervisor over, her voice firm and professional. Claire convinces the supervisor that a cooling-water imbalance and ventilation fault could shut down the service level. He grants corridor access.
-
-Reply 2:
-
-> Claire pulls out a small tablet and begins to access the facility's internal systems. She quickly scans the cooling-water and ventilation systems, her eyes scanning the data for any signs of trouble. Daniel watches her, his eyes narrowed in concentration. Claire convinces the supervisor that a cooling-water imbalance and ventilation fault could shut down the service level. He grants corridor access.
-
-Answer:
-
-## 9. it-04f26a38
-
-Scene 2C. Commands already typed: none
-
-Command: Read the transfer orders moving through the command levels.
-
-Reply 1:
-
-> Claire stands at the command center, scanning the rows of screens displaying the transfer orders. She focuses on the live traffic, trying to make sense of the rapidly changing data. The orders seem to be a mix of routine maintenance and emergency protocols, but Claire's trained eye picks up on a few anomalies. After Josephine corrupts the records, Preston orders valuable captives transferred. He orders everyone else destroyed within hours.
-
-Reply 2:
-
-> Claire stands at the command center, scanning the rows of screens displaying the transfer orders and private executive channels. She focuses on the live transfer traffic, trying to make sense of the cryptic messages and codes. As she reads, she notices a mention of Josephine's name, but the context is unclear. After Josephine corrupts the records, Preston orders valuable captives transferred. He orders everyone else destroyed within hours.
-
-Answer:
-
-## 10. it-b3954c35
-
-Scene 2B. Commands already typed: Open the corrupted prisoner files on the medical terminal.; Compare the corrupted files with Josephine's private notes.
-
-Command: Walk back into the infrastructure corridors.
-
-Reply 1:
-
-> Claire turns around and walks back into the infrastructure corridors. She leaves the restricted records archive behind, with Daniel still by her side. The dimly lit corridors stretch out before them, the air thick with the scent of dust and disuse.
-
-Reply 2:
-
-> Claire turns around and walks back into the infrastructure corridors. She and Daniel disappear from view as they move further into the corridors.
-
-Answer:
-
-## 11. it-c2d8570e
 
 Scene 3B. Commands already typed: Copy Diana's list of detention sites.; Ask Diana whether Preston will come for her.
 
@@ -179,7 +35,71 @@ Reply 2:
 
 Answer:
 
-## 12. it-51f0ed7f
+## 3. it-7583db0a
+
+Scene 2C. Commands already typed: none
+
+Command: Read the transfer orders moving through the command levels.
+
+Reply 1:
+
+> Claire stands at the command center, scanning the rows of screens displaying the transfer orders. She focuses on the live traffic, trying to make sense of the rapidly changing data. The orders seem to be a mix of routine maintenance and emergency protocols, but Claire's trained eye picks up on a few anomalies. [GAME TEXT: After Josephine corrupts the records, Preston orders valuable captives transferred. He orders everyone else destroyed within hours.]
+
+Reply 2:
+
+> Claire stands at the command center, scanning the rows of screens displaying the transfer orders and private executive channels. She focuses on the live transfer traffic, trying to make sense of the cryptic messages and codes. As she reads, she notices a mention of Josephine's name, but the context is unclear. [GAME TEXT: After Josephine corrupts the records, Preston orders valuable captives transferred. He orders everyone else destroyed within hours.]
+
+Answer:
+
+## 4. it-d70cc54e
+
+Scene 1B. Commands already typed: Climb back out of the observation shaft.; Go up to the logistics terminal.
+
+Command: Search the logistics terminal for transfer records.
+
+Reply 1:
+
+> Claire looks around the loading docks, taking in the hum of the air vents and the heavy electrical service. She notices Daniel standing beside her, his eyes scanning the area with a mix of caution and curiosity. Claire turns to Daniel and asks, "What do you think is going on here?" [GAME TEXT: The logistics terminal shows Claire that Los Angeles is one regional hub. The detention network spans the country. The observation shaft showed them living captives in an active regional command center, but the main facility could not be reached from the service level without triggering security. Claire and Daniel withdrew to prepare a way inside.]
+
+Reply 2:
+
+> Claire walks towards the logistics terminal, her eyes scanning the area for any signs of activity. She approaches the terminal's entrance, a large metal door with a sign that reads 'Authorized Personnel Only'. Claire pushes the door open and steps inside, finding herself in a dimly lit room with rows of computer terminals and shelves stacked with boxes. [GAME TEXT: The logistics terminal shows Claire that Los Angeles is one regional hub. The detention network spans the country. The observation shaft showed them living captives in an active regional command center, but the main facility could not be reached from the service level without triggering security. Claire and Daniel withdrew to prepare a way inside.]
+
+Answer:
+
+## 5. it-72519592
+
+Scene 1A. Commands already typed: Open the drawer with my initials carved into it.; Look beneath the CJD drawer.
+
+Command: Pick up Josephine's phone and put it in my pocket.
+
+Reply 1:
+
+> Claire bends down to pick up Josephine's phone, which is lying on the kitchen floor. She carefully places it in her pocket, feeling the weight of the device against her leg.
+
+Reply 2:
+
+> She bends down and picks up Josephine's phone. She puts it in her pocket.
+
+Answer:
+
+## 6. it-1bfd2ac2
+
+Scene 2C. Commands already typed: Check the copied files for proof of the purge order.; Argue with Daniel about sending the copied files now.
+
+Command: Search the maintenance reports for Josephine's route marker.
+
+Reply 1:
+
+> Claire frantically searches through the maintenance reports, her eyes scanning the lines of code for any sign of Josephine's route marker. She scrolls through the reports, her mind racing with the urgency of the situation. [GAME TEXT: Claire traces Josephine's maintenance code route into her holding block, then to Diana's office. Claire and Daniel can rescue the captives only by seizing the controls to broadcast the evidence.]
+
+Reply 2:
+
+> Claire navigates through the infrastructure corridors, searching for maintenance reports. She scans the digital displays and logs, trying to find any mention of Josephine's route marker. [GAME TEXT: Claire traces Josephine's maintenance code route into her holding block, then to Diana's office. Claire and Daniel can rescue the captives only by seizing the controls to broadcast the evidence.]
+
+Answer:
+
+## 7. it-91d4ef0c
 
 Scene 3A. Commands already typed: none
 
@@ -187,15 +107,47 @@ Command: Search the holding blocks for Josephine.
 
 Reply 1:
 
-> Claire scans the rows of captives, searching for Josephine's familiar face. She moves down the aisle, her eyes scanning the faces of the prisoners, but none of them seem to be Josephine. Claire stops in front of a holding block, examining the prisoners inside, but they all look unfamiliar. Claire finds Josephine alive. Josephine is directing the prisoners through stolen radios and coded announcements.
+> Claire scans the rows of captives, searching for Josephine's familiar face. She moves down the aisle, her eyes scanning the faces of the prisoners, but none of them seem to be Josephine. Claire stops in front of a holding block, examining the prisoners inside, but they all look unfamiliar. [GAME TEXT: Claire finds Josephine alive. Josephine is directing the prisoners through stolen radios and coded announcements.]
 
 Reply 2:
 
-> Claire scans the rows of holding blocks, searching for Josephine's familiar face. She moves cautiously, avoiding the security patrols that seem to be increasing in frequency. Daniel follows closely behind, his eyes scanning the area for any signs of danger. Claire finds Josephine alive. Josephine is directing the prisoners through stolen radios and coded announcements.
+> Claire scans the rows of holding blocks, searching for Josephine's familiar face. She moves cautiously, avoiding the security patrols that seem to be increasing in frequency. Daniel follows closely behind, his eyes scanning the area for any signs of danger. [GAME TEXT: Claire finds Josephine alive. Josephine is directing the prisoners through stolen radios and coded announcements.]
 
 Answer:
 
-## 13. it-838426d3
+## 8. it-b1118a86
+
+Scene 3B. Commands already typed: Ask Diana whether Preston will come for her.; Read Preston's remote order.
+
+Command: Tell Daniel to cut the relay off from JANUS.
+
+Reply 1:
+
+> Claire calls out to Daniel, who is still in the security corridors, holding off the security forces. She asks him to cut the relay off from JANUS. Daniel's voice comes through the comms system, 'I'm on it, Claire.' Daniel disconnects the external relay from JANUS. [GAME TEXT: He sends a confession that authenticates Josephine's evidence.]
+
+Reply 2:
+
+> Claire calls out to Daniel, her voice low and urgent. Daniel's voice comes back, his words laced with a hint of caution. 'Claire, I'm holding off the security forces, but we need to move fast.' Daniel disconnects the external relay from JANUS. [GAME TEXT: He sends a confession that authenticates Josephine's evidence.]
+
+Answer:
+
+## 9. it-04f26a38
+
+Scene 1A. Commands already typed: Check that I still have Josephine's phone.; Look around the bench for anything Josephine left.
+
+Command: Walk over to the man watching me and hand him Josephine's phone.
+
+Reply 1:
+
+> Claire walks over to the man watching her, a middle-aged man with a scruffy beard and a hoodie. She hands him Josephine's phone, and he takes it cautiously, glancing around the park before looking at the phone.
+
+Reply 2:
+
+> Claire walks over to the man watching her, a middle-aged man with a scruffy beard and a hoodie. The man looks up at Claire with a mixture of curiosity and wariness. Claire hands him Josephine's phone, and the man takes it hesitantly, his eyes scanning the surrounding area.
+
+Answer:
+
+## 10. it-b3954c35
 
 Scene 3C. Commands already typed: Copy the archive to the independent networks.; Radio Daniel at the relay.
 
@@ -203,31 +155,47 @@ Command: Restore power to the drainage pumps.
 
 Reply 1:
 
-> Claire rushes to the control panel and starts flipping switches, trying to restore power to the drainage pumps. She frantically works the controls, her mind focused on getting the pumps online before the water rises any further. Claire restores power to the drainage pumps and holds a watertight barrier. [GAME TEXT: Josephine leads the captives through the maintenance tunnel.]
+> Claire rushes to the control panel and starts flipping switches, trying to restore power to the drainage pumps. She frantically works the controls, her mind focused on getting the pumps online before the water rises any further. [GAME TEXT: Claire restores power to the drainage pumps and holds a watertight barrier. Josephine leads the captives through the maintenance tunnel.]
 
 Reply 2:
 
-> Claire rushes to the control panel and starts flipping switches, trying to restore power to the drainage pumps. She frantically searches for the right combination of buttons to press, her mind racing with the thought of the rising water and the people trapped outside. Claire restores power to the drainage pumps and holds a watertight barrier. [GAME TEXT: Josephine leads the captives through the maintenance tunnel.]
+> Claire rushes to the control panel and starts flipping switches, trying to restore power to the drainage pumps. She frantically searches for the right combination of buttons to press, her mind racing with the thought of the rising water and the people trapped outside. [GAME TEXT: Claire restores power to the drainage pumps and holds a watertight barrier. Josephine leads the captives through the maintenance tunnel.]
 
 Answer:
 
-## 14. it-d2a38640
+## 11. it-c2d8570e
 
-Scene 1B. Commands already typed: Pick up the handwritten number sequence.; Claire picked up Josephine's photograph from the park bench. Put Josephine's photograph in my pocket.
+Scene 2A. Commands already typed: Photograph the facility fence.; Count the cameras on the fence.
 
-Command: Compare the number sequence with the transit token.
+Command: Ask Daniel how to reach the gate.
 
 Reply 1:
 
-> Claire sits down on the ordinary park bench, her eyes scanning the damaged grounds for any sign of Josephine. She pulls out the crumpled handwritten number sequence and the transit token from her pocket, her mind racing with possibilities. She carefully unfolds the number sequence and holds it up to the light, comparing it to the transit token. [GAME TEXT: Claire matches the transit token and handwritten number sequence to a freight route out of the city.]
+> Claire looks at Daniel, who is sitting on a stack of crates, surrounded by computer screens and papers. She asks him, 'Daniel, how do I get to the service gate at the Los Angeles park? I need to get in without raising any suspicions.' Daniel looks up from his papers, his eyes narrowing slightly as he considers her question. [GAME TEXT: Daniel has laid out blank inspector forms beside the servers in the hideout.]
 
 Reply 2:
 
-> Claire sits down on the ordinary park bench, her eyes scanning the damaged grounds and the service path beyond. She pulls out the crumpled handwritten number sequence and the transit token from her pocket, her mind racing with possibilities. She carefully unfolds the paper and compares the number sequence with the transit token, her brow furrowed in concentration. [GAME TEXT: Claire matches the transit token and handwritten number sequence to a freight route out of the city.]
+> Claire looks at Daniel, who is sitting on a stack of crates, surrounded by computer screens and papers. She asks him, 'Daniel, how do I get to the service gate at the Los Angeles park?' Daniel looks up from his work, his eyes squinting slightly as he considers the question. [GAME TEXT: Daniel has laid out blank inspector forms beside the servers in the hideout.]
 
 Answer:
 
-## 15. it-f954998f
+## 12. it-51f0ed7f
+
+Scene 1B. Commands already typed: Claire picked up Josephine's photograph from the park bench. Put Josephine's photograph in my pocket.; Compare the number sequence with the transit token.
+
+Command: Walk across the park to the man watching me.
+
+Reply 1:
+
+> Claire walks across the park, her eyes scanning the area for any signs of danger. As she approaches the man watching her, she notices that he's dressed in worn jeans and a faded jacket, and his eyes seem to be fixed intently on her. The man's gaze is piercing, and Claire can't help but feel a sense of unease as she approaches him.
+
+Reply 2:
+
+> Claire gets up from the bench and walks across the park, her eyes scanning the area for any signs of danger. As she approaches the man watching her, she notices that he's dressed in a long coat and a hat, trying to blend in with the surroundings. The man's eyes are fixed on Claire, and he doesn't seem to be paying attention to anything else around him.
+
+Answer:
+
+## 13. it-838426d3
 
 Scene 2B. Commands already typed: Search the archive terminals for Josephine's record.
 
@@ -243,87 +211,7 @@ Reply 2:
 
 Answer:
 
-## 16. it-552b51c3
-
-Scene 2C. Commands already typed: Read the transfer orders moving through the command levels.; Ask Daniel what he is hiding.
-
-Command: Search the command levels for the purge schedule.
-
-Reply 1:
-
-> Claire scans the private executive channels and upper command corridors, searching for any mention of the purge schedule. She quickly sorts through the live transfer traffic, her eyes scanning for any reference to the impending deadline. As she searches, she notices a faint mention of the purge order in a heavily encrypted message, but it's unclear what it means.
-
-Reply 2:
-
-> Claire scans the private executive channels and upper command corridors, searching for any information about the purge schedule. She quickly sorts through the live transfer traffic, looking for any mention of the deadline or the order to transfer valuable captives. As she searches, she notices a faint mention of the purge order in the background chatter, but it's cryptic and doesn't provide any clear details.
-
-Answer:
-
-## 17. it-660e2f63
-
-Scene 3A. Commands already typed: Search the holding blocks for Josephine.; Ask Josephine about the other sites.
-
-Command: Ask the prisoners who runs this block.
-
-Reply 1:
-
-> Claire approaches the detention captives, who are standing in rows, their eyes fixed on her. A senior official steps forward, his expression stern. The official answers Claire's question, his voice firm.
-
-Reply 2:
-
-> Claire approaches the group of detention captives, who are alert and watching her. A senior official steps forward, his eyes locked on Claire. The official speaks in a firm tone, 'We're not sure who's in charge, but we've heard rumors of a shadowy figure pulling the strings from above.' The official's expression turns guarded, 'That's all we know.' The other captives nod in agreement, their faces a mix of fear and determination.
-
-Answer:
-
-## 18. it-3f05c518
-
-Scene 1A. Commands already typed: Open the drawer with my initials carved into it.; Look beneath the CJD drawer.
-
-Command: Claire picked up Josephine's phone. Pick up Josephine's phone and put it in my pocket.
-
-Reply 1:
-
-> She puts Josephine's phone in her pocket. The kitchen is quiet, with the only sound being the ticking of the clock on the wall. Claire's eyes scan the room, taking in every detail, searching for any clue that might lead her to Josephine.
-
-Reply 2:
-
-> She puts Josephine's phone in her pocket. The kitchen is quiet, with only the faint hum of the refrigerator breaking the silence.
-
-Answer:
-
-## 19. it-c396b07f
-
-Scene 2B. Commands already typed: Compare the corrupted files with Josephine's private notes.; Walk back into the infrastructure corridors.
-
-Command: Lead Daniel back into the records archive.
-
-Reply 1:
-
-> Claire leads Daniel back into the records archive, where the air is thick with tension. The archive audit begins at the far terminals, with access lights changing from green to amber as security works closer. Daniel's eyes dart around the room, his expression a mix of anxiety and guilt. The JANUS evidence in the archive showed what the system was built to do. Claire and Daniel understood how much danger that evidence put them in.
-
-Reply 2:
-
-> Claire grabs Daniel's arm and pulls him back into the records archive. Daniel looks at Claire with a mix of concern and resignation as they re-enter the archive. The archive terminals beep and flash, and the access lights change from green to amber, signaling the start of the audit. The JANUS evidence in the archive showed what the system was built to do. Claire and Daniel understood how much danger that evidence put them in.
-
-Answer:
-
-## 20. it-6a0da3e3
-
-Scene 1B. Commands already typed: Hand the man the number sequence.; Walk back to my truck.
-
-Command: Put the transit token in my truck.
-
-Reply 1:
-
-> Claire gets out of the truck and walks to the passenger seat, where she sets the transit token down. The transit token is now in the passenger seat.
-
-Reply 2:
-
-> Claire carefully places the transit token on the passenger seat. She looks around the park, noticing the tactical team closing in across the damaged area. The storm-drain entrance is open ahead, and Claire wonders if Josephine might have gone in there.
-
-Answer:
-
-## 21. it-06acb950
+## 14. it-d2a38640
 
 Scene 3A. Commands already typed: Read the experiment records.; Talk to the framed official.
 
@@ -331,47 +219,79 @@ Command: Check the gate-status panel.
 
 Reply 1:
 
-> Claire walks over to the gate-status panel, which is located on the detention level. She examines the panel, trying to understand the current status of the emergency surface gates. The panel displays a complex array of lights and symbols, but Claire's experience in Army intelligence helps her decipher the information.
-
-Reply 2:
-
 > Claire walks over to the gate-status panel. She examines the panel, which displays the status of the emergency surface gates. The panel shows that the gates are currently locked, but the authorization code is displayed.
 
+Reply 2:
+
+> Claire walks over to the gate-status panel, which is located on the detention level. She examines the panel, trying to understand the current status of the emergency surface gates. The panel displays a complex array of lights and symbols, but Claire's experience in Army intelligence helps her decipher the information.
+
 Answer:
 
-## 22. it-eecd43f5
+## 15. it-f954998f
 
-Scene 2B. Commands already typed: Show Daniel his name in the development records.; Open the corrupted prisoner files on the medical terminal.
+Scene 3C. Commands already typed: Lead the prisoners into the maintenance tunnel.; Give Josephine the emergency override codes.
 
-Command: Compare the corrupted files with Josephine's private notes.
+Command: Climb out of the maintenance tunnel to the surface.
 
 Reply 1:
 
-> Claire sits down at one of the archive terminals, her eyes scanning the rows of screens as she compares the corrupted files with Josephine's private notes. The notes and files seem to match, revealing a pattern of altered classifications and hidden prisoners. Claire's expression turns grim as she realizes the extent of Josephine's involvement in the uprising.
+> Claire climbs out of the maintenance tunnel, her footsteps echoing off the cold concrete walls. She emerges into the bright sunlight, blinking away the darkness of the tunnel. The air is thick with the smell of wet earth and ozone, and the sound of rushing water fills her ears.
 
 Reply 2:
 
-> Claire sits down at one of the archive terminals, her eyes scanning the rows of screens as she begins to compare the corrupted files with Josephine's private notes. The terminal beeps as Claire calls up the files, and she starts to read through the lines of code, searching for any clues that might explain Josephine's actions. Daniel stands behind her, his eyes fixed on the screens as he tries to stay out of the way, but Claire can sense his tension, his unease with the situation.
+> Claire climbs out of the maintenance tunnel, the sound of rushing water growing fainter as she ascends. She emerges into the bright sunlight, blinking away the dimness of the tunnel. The air is cool and clean, a welcome respite from the dampness of the tunnel.
 
 Answer:
 
-## 23. it-6e01e5f4
+## 16. it-552b51c3
 
-Scene 1B. Commands already typed: Claire picked up Josephine's photograph from the park bench. Put Josephine's photograph in my pocket.; Compare the number sequence with the transit token.
+Scene 1A. Commands already typed: Open the drawer with my initials carved into it.; Look beneath the CJD drawer.
 
-Command: Walk across the park to the man watching me.
+Command: Claire picked up Josephine's phone. Pick up Josephine's phone and put it in my pocket.
 
 Reply 1:
 
-> Claire gets up from the bench and walks across the park, her eyes scanning the area for any signs of danger. As she approaches the man watching her, she notices that he's dressed in a long coat and a hat, trying to blend in with the surroundings. The man's eyes are fixed on Claire, and he doesn't seem to be paying attention to anything else around him.
+> She puts Josephine's phone in her pocket. The kitchen is quiet, with only the faint hum of the refrigerator breaking the silence.
 
 Reply 2:
 
-> Claire walks across the park, her eyes scanning the area for any signs of danger. As she approaches the man watching her, she notices that he's dressed in worn jeans and a faded jacket, and his eyes seem to be fixed intently on her. The man's gaze is piercing, and Claire can't help but feel a sense of unease as she approaches him.
+> She puts Josephine's phone in her pocket. The kitchen is quiet, with the only sound being the ticking of the clock on the wall. Claire's eyes scan the room, taking in every detail, searching for any clue that might lead her to Josephine.
 
 Answer:
 
-## 24. it-34c1d465
+## 17. it-660e2f63
+
+Scene 1B. Commands already typed: Pick up the handwritten number sequence.; Claire picked up Josephine's photograph from the park bench. Put Josephine's photograph in my pocket.
+
+Command: Compare the number sequence with the transit token.
+
+Reply 1:
+
+> Claire sits down on the ordinary park bench, her eyes scanning the damaged grounds and the service path beyond. She pulls out the crumpled handwritten number sequence and the transit token from her pocket, her mind racing with possibilities. She carefully unfolds the paper and compares the number sequence with the transit token, her brow furrowed in concentration. [GAME TEXT: Claire matches the transit token and handwritten number sequence to a freight route out of the city.]
+
+Reply 2:
+
+> Claire sits down on the ordinary park bench, her eyes scanning the damaged grounds for any sign of Josephine. She pulls out the crumpled handwritten number sequence and the transit token from her pocket, her mind racing with possibilities. She carefully unfolds the number sequence and holds it up to the light, comparing it to the transit token. [GAME TEXT: Claire matches the transit token and handwritten number sequence to a freight route out of the city.]
+
+Answer:
+
+## 18. it-3f05c518
+
+Scene 2C. Commands already typed: Search the command levels for the purge schedule.; Check the copied files for proof of the purge order.
+
+Command: Argue with Daniel about sending the copied files now.
+
+Reply 1:
+
+> Claire stands firm, her eyes locked on Daniel's determined face. 'We can't send the evidence now, Daniel. It'll seal the detention sectors and put everyone in danger.' Daniel's expression remains resolute, his voice steady as he responds.
+
+Reply 2:
+
+> Claire looks at Daniel with a determined expression, her eyes locked on his. Daniel's expression is resolute, his jaw set in a firm line. 'We can't send the files now, Daniel,' Claire says, her voice firm but urgent.
+
+Answer:
+
+## 19. it-c396b07f
 
 Scene 3C. Commands already typed: Walk out into the executive office.; Take the portable data case from Diana.
 
@@ -387,71 +307,87 @@ Reply 2:
 
 Answer:
 
+## 20. it-6a0da3e3
+
+Scene 3A. Commands already typed: Search the holding blocks for Josephine.; Ask Josephine about the other sites.
+
+Command: Ask the prisoners who runs this block.
+
+Reply 1:
+
+> Claire approaches the detention captives, who are standing in rows, their eyes fixed on her. A senior official steps forward, his expression stern. The official answers Claire's question, his voice firm.
+
+Reply 2:
+
+> Claire approaches the group of detention captives, who are alert and watching her. A senior official steps forward, his eyes locked on Claire. The official speaks in a firm tone, 'We're not sure who's in charge, but we've heard rumors of a shadowy figure pulling the strings from above.' The official's expression turns guarded, 'That's all we know.' The other captives nod in agreement, their faces a mix of fear and determination.
+
+Answer:
+
+## 21. it-06acb950
+
+Scene 1B. Commands already typed: Read the identification numbers on the prisoners below.; Climb back out of the observation shaft.
+
+Command: Go up to the logistics terminal.
+
+Reply 1:
+
+> Claire and Daniel walk up to the logistics terminal. The logistics terminal is a large room with rows of shelving and crates stacked high. Claire begins to search the terminal, looking for any clues or information about the facility's purpose.
+
+Reply 2:
+
+> Claire walks up to the logistics terminal, her eyes scanning the area for any signs of activity. She approaches the entrance, noticing that the door is slightly ajar. Claire pushes the door open and steps inside, finding herself in a dimly lit hallway.
+
+Answer:
+
+## 22. it-eecd43f5
+
+Scene 3C. Commands already typed: none
+
+Command: Play the captives' video on the national broadcast.
+
+Reply 1:
+
+> Claire is in the broadcast chamber with Josephine. Josephine is holding a small camera and looking determined. [GAME TEXT: Josephine broadcasts video of the captives, JANUS records, planning sessions, and detention locations to independent networks.]
+
+Reply 2:
+
+> Claire stands in the broadcast chamber, looking at Josephine, who is sitting in front of a bank of screens. Josephine's eyes are fixed on the screens, her expression determined. Claire takes a deep breath and begins to speak. [GAME TEXT: Josephine broadcasts video of the captives, JANUS records, planning sessions, and detention locations to independent networks.]
+
+Answer:
+
+## 23. it-6e01e5f4
+
+Scene 3A. Commands already typed: Pick up the stolen radio.; Hand Daniel the emergency override codes.
+
+Command: Warn Josephine that the codes are expiring.
+
+Reply 1:
+
+> Claire looks around the detention sector, noticing the stolen radios crackling across the area. She sees that several cameras are showing no picture, indicating that they have been disabled. Claire's eyes scan the area, searching for Josephine. [GAME TEXT: Claire warns Josephine that the emergency-gate authorization is about to expire. Josephine launches the prepared uprising rather than wait. Josephine's uprising disabled cameras and seized checkpoints, while Preston sealed the primary exits and sent armed teams downward. Claire, Josephine, and Daniel fought upward toward Diana's office and the broadcast levels.]
+
+Reply 2:
+
+> Claire looks around the detention sector, noticing the stolen radios crackling across the area. Several cameras show no picture, and the air is tense with the sound of muffled announcements. [GAME TEXT: Claire warns Josephine that the emergency-gate authorization is about to expire. Josephine launches the prepared uprising rather than wait. Josephine's uprising disabled cameras and seized checkpoints, while Preston sealed the primary exits and sent armed teams downward. Claire, Josephine, and Daniel fought upward toward Diana's office and the broadcast levels.]
+
+Answer:
+
+## 24. it-34c1d465
+
+Scene 2B. Commands already typed: Show Daniel his name in the development records.; Open the corrupted prisoner files on the medical terminal.
+
+Command: Compare the corrupted files with Josephine's private notes.
+
+Reply 1:
+
+> Claire sits down at one of the archive terminals, her eyes scanning the rows of screens as she begins to compare the corrupted files with Josephine's private notes. The terminal beeps as Claire calls up the files, and she starts to read through the lines of code, searching for any clues that might explain Josephine's actions. Daniel stands behind her, his eyes fixed on the screens as he tries to stay out of the way, but Claire can sense his tension, his unease with the situation.
+
+Reply 2:
+
+> Claire sits down at one of the archive terminals, her eyes scanning the rows of screens as she compares the corrupted files with Josephine's private notes. The notes and files seem to match, revealing a pattern of altered classifications and hidden prisoners. Claire's expression turns grim as she realizes the extent of Josephine's involvement in the uprising.
+
+Answer:
+
 ## 25. it-fa9e9a1e
-
-Scene 3B. Commands already typed: Read Preston's remote order.; Tell Daniel to cut the relay off from JANUS.
-
-Command: Start the broadcast with Josephine.
-
-Reply 1:
-
-> Claire stands at the executive desk, looking at Josephine with a determined expression. Josephine nods, and Claire hands her the memory card, the detention sites list, and the emergency override codes. Josephine takes the items and begins to work on the broadcast, her fingers flying across the keyboard. Daniel disconnected the relay from JANUS and held it open while Claire and Josephine began the broadcast. The evidence was moving beyond Preston's control as water rose through the outer access level.
-
-Reply 2:
-
-> Claire stands in the executive office, surrounded by Josephine, the memory card, Preston's remote order, the list of detention sites, and the emergency override codes. Josephine looks at Claire with a determined expression, ready to start the broadcast. Claire nods, and Josephine begins to speak into the broadcast relay. Daniel disconnected the relay from JANUS and held it open while Claire and Josephine began the broadcast. The evidence was moving beyond Preston's control as water rose through the outer access level.
-
-Answer:
-
-## 26. it-abcec9b2
-
-Scene 1A. Commands already typed: Look beneath the CJD drawer.; Pick up Josephine's phone and put it in my pocket.
-
-Command: Go out to the truck and bring my laptop inside.
-
-Reply 1:
-
-> Claire walks out to her truck, which is parked outside Josephine's house. She opens the driver's side door and retrieves her laptop from the passenger seat. She carries the laptop back into Josephine's house.
-
-Reply 2:
-
-> Claire walks out to her truck, the quiet neighborhood around her a stark contrast to the unease growing inside. She opens the driver's side door and retrieves her laptop, carrying it back into the house.
-
-Answer:
-
-## 27. it-2eec8e3d
-
-Scene 3C. Commands already typed: Lead the prisoners into the maintenance tunnel.; Give Josephine the emergency override codes.
-
-Command: Climb out of the maintenance tunnel to the surface.
-
-Reply 1:
-
-> Claire climbs out of the maintenance tunnel, the sound of rushing water growing fainter as she ascends. She emerges into the bright sunlight, blinking away the dimness of the tunnel. The air is cool and clean, a welcome respite from the dampness of the tunnel.
-
-Reply 2:
-
-> Claire climbs out of the maintenance tunnel, her footsteps echoing off the cold concrete walls. She emerges into the bright sunlight, blinking away the darkness of the tunnel. The air is thick with the smell of wet earth and ozone, and the sound of rushing water fills her ears.
-
-Answer:
-
-## 28. it-f00dbdb1
-
-Scene 3B. Commands already typed: Trigger false water-pressure alarms from the inspection console.; Cycle the doors and lights in the empty corridors.
-
-Command: Lead Josephine into the executive office.
-
-Reply 1:
-
-> Claire moves through the security corridors, trying to locate a way to lead Josephine into the executive office. She spots a ventilation shaft that looks like it hasn't been used in a while. Claire carefully removes the vent cover and peers inside, seeing a narrow crawl space that could potentially lead to the executive office.
-
-Reply 2:
-
-> Claire moves through the security corridors, trying to locate Josephine. She spots Josephine's figure through a camera feed, heading towards the executive office. Claire quickly moves to intercept Josephine, trying to stay out of sight.
-
-Answer:
-
-## 29. it-127a2e08
 
 Scene 2A. Commands already typed: Pull the facility's cooling-water readings off the servers.; Ask Daniel to build inspector credentials around the cooling-water fault.
 
@@ -459,15 +395,47 @@ Command: Show the checkpoint guard my inspector credentials.
 
 Reply 1:
 
-> Claire holds up her inspector credentials, and the guard scans them with a skeptical eye. The guard's expression remains neutral, but Claire can sense a hint of curiosity behind his mask. Claire and Daniel are at the facility perimeter. Their false identities pass the first security checks.
+> Claire steps up to the checkpoint guard, a stern-looking man with a clipboard. She holds out her inspector credentials, a laminated ID card with her fake name and title. The guard scans the card, his expression unreadable. [GAME TEXT: Claire and Daniel are at the facility perimeter. Their false identities pass the first security checks.]
 
 Reply 2:
 
-> Claire steps up to the checkpoint guard, a stern-looking man with a clipboard. She holds out her inspector credentials, a laminated ID card with her fake name and title. The guard scans the card, his expression unreadable. Claire and Daniel are at the facility perimeter. Their false identities pass the first security checks.
+> Claire holds up her inspector credentials, and the guard scans them with a skeptical eye. The guard's expression remains neutral, but Claire can sense a hint of curiosity behind his mask. [GAME TEXT: Claire and Daniel are at the facility perimeter. Their false identities pass the first security checks.]
 
 Answer:
 
-## 30. it-1f8bff72
+## 26. it-abcec9b2
+
+Scene 2C. Commands already typed: Argue with Daniel about sending the copied files now.; Search the maintenance reports for Josephine's route marker.
+
+Command: Decode Josephine's coded message.
+
+Reply 1:
+
+> Claire sits down at the console and begins to work on decoding Josephine's message. She types in a series of commands, and the console beeps as it processes the information. After a few tense moments, the decoded message appears on the screen.
+
+Reply 2:
+
+> Claire holds Josephine's memory card and focuses on decoding the encrypted message. She enters the code sequence, and the message begins to reveal itself.
+
+Answer:
+
+## 27. it-2eec8e3d
+
+Scene 2B. Commands already typed: Compare the corrupted files with Josephine's private notes.; Walk back into the infrastructure corridors.
+
+Command: Lead Daniel back into the records archive.
+
+Reply 1:
+
+> Claire leads Daniel back into the records archive, where the air is thick with tension. The archive audit begins at the far terminals, with access lights changing from green to amber as security works closer. Daniel's eyes dart around the room, his expression a mix of anxiety and guilt. [GAME TEXT: The JANUS evidence in the archive showed what the system was built to do. Claire and Daniel understood how much danger that evidence put them in.]
+
+Reply 2:
+
+> Claire grabs Daniel's arm and pulls him back into the records archive. Daniel looks at Claire with a mix of concern and resignation as they re-enter the archive. The archive terminals beep and flash, and the access lights change from green to amber, signaling the start of the audit. [GAME TEXT: The JANUS evidence in the archive showed what the system was built to do. Claire and Daniel understood how much danger that evidence put them in.]
+
+Answer:
+
+## 28. it-f00dbdb1
 
 Scene 2A. Commands already typed: Search Daniel's servers for leaked Continuity Initiative files.; Pull the facility's cooling-water readings off the servers.
 
@@ -475,11 +443,43 @@ Command: Ask Daniel to build inspector credentials around the cooling-water faul
 
 Reply 1:
 
-> Claire asks Daniel to build inspector credentials around the cooling-water fault. Daniel nods, his eyes scanning the rows of servers and documents as he begins to type away on his computer. He mutters to himself, 'Okay, let's see... we'll need to create a fake maintenance schedule, and maybe a few false work orders to back up our story...'
+> Claire asks Daniel to build inspector credentials around the cooling-water fault. Daniel nods, his eyes scanning the room as he begins to type away on his computer. He starts to create a convincing story about a routine inspection to investigate the cooling-water issue.
 
 Reply 2:
 
-> Claire asks Daniel to build inspector credentials around the cooling-water fault. Daniel nods, his eyes scanning the room as he begins to type away on his computer. He starts to create a convincing story about a routine inspection to investigate the cooling-water issue.
+> Claire asks Daniel to build inspector credentials around the cooling-water fault. Daniel nods, his eyes scanning the rows of servers and documents as he begins to type away on his computer. He mutters to himself, 'Okay, let's see... we'll need to create a fake maintenance schedule, and maybe a few false work orders to back up our story...'
+
+Answer:
+
+## 29. it-127a2e08
+
+Scene 3B. Commands already typed: Read Preston's remote order.; Tell Daniel to cut the relay off from JANUS.
+
+Command: Start the broadcast with Josephine.
+
+Reply 1:
+
+> Claire, Josephine, and Daniel move through the security corridors, trying to reach the broadcast relay. Claire gives the order to start the broadcast, and Josephine nods, ready to begin. Daniel holds the relay open against the security lockdown, and the national broadcast begins. [GAME TEXT: Daniel disconnected the relay from JANUS and held it open while Claire and Josephine began the broadcast. The evidence was moving beyond Preston's control as water rose through the outer access level.]
+
+Reply 2:
+
+> Claire takes Josephine's memory card and hands it to Josephine. Josephine takes the memory card and begins to access the broadcast relay. Claire hands Josephine the emergency override codes. [GAME TEXT: Daniel disconnected the relay from JANUS and held it open while Claire and Josephine began the broadcast. The evidence was moving beyond Preston's control as water rose through the outer access level.]
+
+Answer:
+
+## 30. it-1f8bff72
+
+Scene 3B. Commands already typed: Trigger false water-pressure alarms from the inspection console.; Cycle the doors and lights in the empty corridors.
+
+Command: Lead Josephine into the executive office.
+
+Reply 1:
+
+> Claire moves through the security corridors, trying to locate Josephine. She spots Josephine's figure through a camera feed, heading towards the executive office. Claire quickly moves to intercept Josephine, trying to stay out of sight.
+
+Reply 2:
+
+> Claire moves through the security corridors, trying to locate a way to lead Josephine into the executive office. She spots a ventilation shaft that looks like it hasn't been used in a while. Claire carefully removes the vent cover and peers inside, seeing a narrow crawl space that could potentially lead to the executive office.
 
 Answer:
 
@@ -491,7 +491,7 @@ For each: can the player see at least one thing to try next, and does every new 
 
 Command: Look for a concealed route or access panel leading from the service corridors to the detention area.
 
-> Claire inspects the service corridors, searching for a concealed route or access panel leading to the detention area. She examines the walls, floor, and ceiling, looking for any hidden panels or maintenance access points. As she searches, she notices a small, unmarked door with a keycard reader and a ventilation grille. Their false credentials survived the initial checks, and Claire's warning about unstable cooling-water pressure won them access to restricted infrastructure corridors. Beyond those corridors, the records archive waited behind another layer of security. The records archive hummed behind the restricted corridor. Rows of terminals held the Initiative's selection files - and, somewhere in them, the answers to why Josephine was taken and who helped build the system that chose her.
+> Claire inspects the service corridors, searching for a concealed route or access panel leading to the detention area. She examines the walls, floor, and ceiling, looking for any hidden panels or maintenance access points. As she searches, she notices a small, unmarked door with a keycard reader and a ventilation grille. [GAME TEXT: Their false credentials survived the initial checks, and Claire's warning about unstable cooling-water pressure won them access to restricted infrastructure corridors. Beyond those corridors, the records archive waited behind another layer of security. The records archive hummed behind the restricted corridor. Rows of terminals held the Initiative's selection files - and, somewhere in them, the answers to why Josephine was taken and who helped build the system that chose her.]
 
 Something to try next (yes/no):
 Every new detail fits (yes/no):
@@ -500,7 +500,7 @@ Every new detail fits (yes/no):
 
 Command: Examine the unmarked door, keycard reader, and ventilation grille.
 
-> Claire approaches the unmarked door, a metal slab with a small keycard reader and a ventilation grille above it. She examines the keycard reader, trying to determine if it's locked or if there's a way to bypass it. The ventilation grille seems sturdy, but Claire notices that it's slightly ajar, as if someone had recently passed through it. Selection files fill the archive terminals. Government and financial records sit open beside them.
+> Claire approaches the unmarked door, a metal slab with a small keycard reader and a ventilation grille above it. She examines the keycard reader, trying to determine if it's locked or if there's a way to bypass it. The ventilation grille seems sturdy, but Claire notices that it's slightly ajar, as if someone had recently passed through it. [GAME TEXT: Selection files fill the archive terminals. Government and financial records sit open beside them.]
 
 Something to try next (yes/no):
 Every new detail fits (yes/no):
