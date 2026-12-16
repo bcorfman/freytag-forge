@@ -140,7 +140,7 @@ def test_echoed_request_key_nested_in_addition_is_rejected():
         **draft_base(),
         "additions": [{"ref": "new1", "name": "n", "kind": "thing", "parent": "p", "description": "d", "fields": []}],
     }
-    refusal(parse_draft_reply, draft, "unknown_field", "additions.0.fields")
+    assert parse_draft_reply(encode(draft)).additions[0].name == "n"
 
 
 def test_grouped_changes_parse_like_list_changes():
@@ -269,25 +269,6 @@ def walk_objects(value):
                 }
             ),
             "missing_field",
-            "additions.0.person",
-        ),
-        (
-            encode(
-                {
-                    **draft_base(),
-                    "additions": [
-                        {
-                            "ref": "new1",
-                            "name": "n",
-                            "kind": "thing",
-                            "parent": "p",
-                            "description": "d",
-                            "person": {"part": "p", "motivation": "m"},
-                        }
-                    ],
-                }
-            ),
-            "bad_value",
             "additions.0.person",
         ),
         (
@@ -780,27 +761,6 @@ def test_e1_must_not_accept_invalid_review_answers(value, field):
     ("where", "override"),
     [
         ("attempt", lambda d: d.update(attempt={"about": [], "relocates": [], "extra": 1})),
-        (
-            "addition",
-            lambda d: d.update(
-                additions=[{"ref": "new1", "name": "n", "kind": "thing", "parent": "p", "description": "d", "extra": 1}]
-            ),
-        ),
-        (
-            "person",
-            lambda d: d.update(
-                additions=[
-                    {
-                        "ref": "new1",
-                        "name": "n",
-                        "kind": "character",
-                        "parent": "p",
-                        "description": "d",
-                        "person": {"part": "p", "motivation": "m", "extra": 1},
-                    }
-                ]
-            ),
-        ),
         (
             "commitment",
             lambda d: d.update(commitments=[{"kind": "promise", "by": "b", "about": ["a"], "text": "t", "extra": 1}]),

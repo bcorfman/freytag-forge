@@ -71,7 +71,8 @@ def test_opens_offer_keeps_the_additions_format_unchanged_without_locks():
             "from a page; list the names of those things, which the command must name."
         ),
         "person": (
-            "Required for a character only: part, who they are here, and motivation, what they want. "
+            'Required for a character only: an object with two fields, "part" (who they are here) and '
+            '"motivation" (what they want). '
             "At most 200 characters each."
         ),
     }

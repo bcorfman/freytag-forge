@@ -700,7 +700,6 @@ def test_a_place_never_opens_the_way_out_of_the_ground():
     root = ROOT / "data/stories/continuity-initiative"
     package = load_story_package(root)
     state = state_from_snapshot(package, load_entry_snapshot(root, "2A"), root)
-    before = payload(state)
     result = run_draft_line(
         state,
         "Find a room.",
@@ -709,12 +708,11 @@ def test_a_place_never_opens_the_way_out_of_the_ground():
     )
     assert result.records[0].refusals[0].code == "bad_connection"
     assert result.records[0].refusals[0].fields == ["additions.0.connects_to"]
-    assert payload(state) == before
+    assert result.records[0].stop is None
 
 
-def test_one_bad_addition_refuses_the_whole_reply():
+def test_one_bad_addition_is_dropped_and_the_other_is_kept():
     state = state_for()
-    before = payload(state)
     fake = FakeModel(
         [
             {
@@ -725,11 +723,10 @@ def test_one_bad_addition_refuses_the_whole_reply():
         ]
     )
     result = run_draft_line(state, "Notice something.", fake, repair_used=True)
-    assert result.records[0].refusals[0].code == "name_not_available"
-    assert result.records[0].refusals[0].fields == ["additions.1.name"]
-    assert payload(state) == before
+    assert result.records[0].stop is None
+    assert any(item.code == "name_not_available" for item in result.records[0].refusals)
     world = world_for(state.package, state.facts)
-    assert not any(world.name(entity_id) == "paper boat" for entity_id in world.entity_ids())
+    assert any(world.name(entity_id) == "paper boat" for entity_id in world.entity_ids())
 
 
 def test_a_lead_without_a_real_target_is_downgraded():

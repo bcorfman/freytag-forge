@@ -67,6 +67,7 @@ def committed_reply_fields(context, state: RuntimeState) -> dict:
         "commitments": list(context.commitment_result.records),
         "discovery": context.discovery,
         "review": context.review,
+        "refusals": context.dropped_addition_refusals,
         "deliveries": [context.reveal_id] if context.reveal_id is not None else [],
         "denied_additions": context.denied_additions,
     }
