@@ -189,6 +189,7 @@ def _turn(
 @lru_cache(maxsize=1)
 def _default_walk() -> DefaultWalk:
     state = RuntimeState.bootstrap(PLAYED)
+    assert world_for(PLAYED, state.facts).move("player_laptop", "player").ok
     provider = _ScriptedProvider(PLAYED, state)
     engine = RuntimeEngine(state, provider)
     picked: list[str] = []
