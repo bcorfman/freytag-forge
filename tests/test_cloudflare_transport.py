@@ -90,6 +90,7 @@ def _package_without_authored_fields(package, knowledge_ids: set[str], *, strip_
 def _activate_card_reading(state: RuntimeState) -> None:
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
     state.active_event_ids.add("SL-1A-B")
+    assert world_for(PACKAGE, state.facts).move("player_laptop", "player").ok
 
 
 def _activate_card_reading_at_laptop(state: RuntimeState, package=PACKAGE) -> None:
