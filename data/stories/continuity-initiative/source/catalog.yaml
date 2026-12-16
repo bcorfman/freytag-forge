@@ -783,6 +783,8 @@ names:
     name: C-118
   friend_designation:
     name: C-118-07
+  officer2:
+    name: second officer
 terms:
   number_carrier:
     one: blanket
