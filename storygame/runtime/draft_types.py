@@ -49,6 +49,7 @@ class PreparedPiece:
     request: DraftRequest
     projection: object
     source_state: object
+    forced_discovery: str | None = None
 
 
 @dataclass
@@ -77,6 +78,7 @@ class DraftContext:
     earlier: Sequence[PieceRecord]
     denied_additions: list[str] = field(default_factory=list)
     dropped_addition_refusals: list[dict[str, object]] = field(default_factory=list)
+    forced_discovery: bool = False
     review_raw: str | None = None
 
 

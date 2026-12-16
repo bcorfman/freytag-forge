@@ -52,6 +52,34 @@ from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import world_for
 
 
+def _command_vehicle(command, world, protagonist):
+    bare = command.strip().casefold()
+    if bare.startswith("please "):
+        bare = bare[7:].lstrip()
+    match = re.match(r"^(?:go|head|walk|run|get|climb|return|step|hop)(?: out)? (?:back to|to|into|in) (.+)$", bare)
+    if match is None:
+        return None
+    target = match.group(1).rstrip(".!?")
+    for vehicle_id in world.entity_ids():
+        if not world.is_a(vehicle_id, "vehicle") or world.owner(vehicle_id) != protagonist:
+            continue
+        names = (
+            *world.names(vehicle_id),
+            *(name for seat in world.vehicle_seats(vehicle_id) for name in world.names(seat)),
+        )
+        if any(
+            re.search(rf"(?<!\w){re.escape(name.casefold())}(?!\w)", target)
+            or any(
+                re.search(rf"(?<!\w){re.escape(word.casefold().strip(chr(39)))}\b", target)
+                for word in name.split()
+                if len(word.strip(chr(39))) > 2
+            )
+            for name in names
+        ):
+            return vehicle_id
+    return None
+
+
 def judge_draft(
     prepared: PreparedPiece,
     raw: str,
@@ -65,7 +93,7 @@ def judge_draft(
     context = _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_entity_id)
     if isinstance(context, DraftLineResult):
         return context
-    if context.reveal_id is None and context.review_request is None:
+    if context.review_request is None:
         return _commit(context)
     return _pending_review(context)
 
@@ -131,6 +159,13 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         )
     except ReplyRefused as error:
         return _parse_failure(base, raw, error)
+    forced_discovery = prepared.forced_discovery
+    claimed_discovery = reply.discovery is not None
+    if forced_discovery is not None:
+        forced_handle = next(
+            handle for handle, reveal_id in prepared.request.handles.items() if reveal_id == forced_discovery
+        )
+        reply = replace(reply, discovery=forced_handle)
     denied_refs = denied_addition_refs(
         reply.prose,
         reply.additions,
@@ -223,6 +258,12 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
     proposal = _build_proposal(prepared, starting, base, raw, parsed, reply, engine, changes)
     if isinstance(proposal, DraftLineResult):
         return proposal
+    forced_handle = next(
+        (handle for handle, reveal_id in prepared.request.handles.items() if reveal_id == forced_discovery), None
+    )
+    discovery = proposal[4]
+    if forced_discovery is not None and not claimed_discovery:
+        discovery = {"requested": forced_handle, "verdict": None, "granted": True}
     return DraftContext(
         prepared=prepared,
         raw=raw,
@@ -240,14 +281,15 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         reveal_id=proposal[1],
         delivery_text=proposal[2],
         resolver_projection=proposal[3],
-        discovery=proposal[4],
-        review_request=proposal[5],
+        discovery=discovery,
+        review_request=proposal[5] if forced_discovery is None or claimed_discovery else None,
         review_reasons=proposal[6],
         review=None,
         draft_calls=calls,
         earlier=earlier,
         denied_additions=denied_names,
         dropped_addition_refusals=dropped_addition_refusals,
+        forced_discovery=forced_discovery is not None,
     )
 
 
@@ -347,7 +389,7 @@ def _apply_reply_changes(
 ):
     fixed_set = fixed_ids(starting)
     before_changes = deepcopy(starting)
-    auto_board = _automatic_boarding_change(starting, reply)
+    auto_board = _automatic_boarding_change(starting, reply, prepared.request.payload["command"])
     changes = (*reply.changes, auto_board) if auto_board is not None else reply.changes
     result = apply_changes(
         starting,
@@ -391,32 +433,20 @@ def _apply_reply_changes(
     return result
 
 
-def _automatic_boarding_change(state, reply):
+def _automatic_boarding_change(state, reply, command):
     """Add the implied move when the draft says the player walks to her vehicle."""
     world = world_for(state.package, state.facts)
     protagonist = state.package.world.protagonist_id
-    if world.vehicle_aboard(protagonist) is not None or not reply.attempt.relocates:
+    if world.vehicle_aboard(protagonist) is not None:
         return None
     if any(
         change.op == "place" and bind_name(state, change.thing).entity_id == protagonist for change in reply.changes
     ):
         return None
-    if not any(bind_name(state, name).entity_id == protagonist for name in reply.attempt.relocates):
+    command_vehicle_id = _command_vehicle(command, world, protagonist)
+    if command_vehicle_id is None:
         return None
-    vehicles = tuple(
-        entity_id
-        for entity_id in world.entity_ids()
-        if world.is_a(entity_id, "vehicle") and world.owner(entity_id) == protagonist
-    )
-    vehicle_id = next(
-        (
-            entity_id
-            for name in reply.attempt.about
-            for entity_id in vehicles
-            if bind_name(state, name).entity_id == entity_id
-        ),
-        None,
-    )
+    vehicle_id = command_vehicle_id
     if vehicle_id is None or world.area(vehicle_id) == world.area(protagonist):
         return None
     reachable, _ = reachable_places(state, protagonist)
@@ -617,6 +647,7 @@ def _copy_pending_context(pending: PendingReview) -> DraftContext:
         earlier=source.earlier,
         denied_additions=list(source.denied_additions),
         dropped_addition_refusals=deepcopy(source.dropped_addition_refusals),
+        forced_discovery=source.forced_discovery,
         review_raw=None,
     )
 
@@ -666,13 +697,22 @@ def _review_outcome(context, raw):
         ],
     }
     refusals = []
-    if context.reply.discovery is not None and review.discovery_met != "yes":
+    command = context.prepared.request.payload["command"].strip().casefold()
+    if command.startswith("please "):
+        command = command[7:].lstrip()
+    game_owned_discovery = context.prepared.forced_discovery is not None or (
+        context.reply.discovery is not None
+        and any(
+            command == verb or command.startswith(f"{verb} ") for verb in ("plug", "insert", "read", "view", "check")
+        )
+    )
+    if context.reply.discovery is not None and not game_owned_discovery and review.discovery_met != "yes":
         refusals.append(refusal(12, "discovery_denied", ["discovery"]))
     if review.answers_command == "no":
         refusals.append(refusal(12, "review_not_answered", ["prose"]))
     if review.changes_match == "no":
         refusals.append(refusal(12, "review_changes_mismatch", ["changes"]))
-    if any(not item.uncertain for item in counted_conflicts):
+    if not game_owned_discovery and any(not item.uncertain for item in counted_conflicts):
         refusals.append(refusal(12, "review_conflict", ["prose"]))
     if refusals:
         record = finish_refusal(

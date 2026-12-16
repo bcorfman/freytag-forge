@@ -35,6 +35,17 @@ def _reply(prose: str, *, about=(), relocates=(), changes=(), discovery=None):
     }
 
 
+def _review(*, discovery_met="no", conflicts=(), answers_command="yes", changes_match="yes"):
+    return {
+        "answers_command": answers_command,
+        "changes_match": changes_match,
+        "discovery_met": discovery_met,
+        "conflicts": [
+            {"caused_by": "draft", "draft_words": "the draft", "fact": "f1", "uncertain": False} for _ in conflicts
+        ],
+    }
+
+
 def _run(state, command, reply):
     return run_draft_line(state, command, FakeModel([{"kind": "draft", "piece": 1, "reply": reply}]))
 
@@ -74,6 +85,23 @@ def test_a_walk_to_the_truck_with_no_listed_move_is_added():
         _reply("Kristin goes to her truck.", about=("truck",), relocates=("Kristin",), changes=()),
     )
     assert result.records[0].changes
+
+
+def test_going_to_the_truck_seats_her_when_the_reply_reports_no_move():
+    state = _state()
+    result = _run(state, "Head out to the truck.", _reply("Kristin stays in the kitchen."))
+
+    assert world_for(PACKAGE, state.facts).parent("player") == "truck_driver_seat"
+    assert result.records[0].outcome == "committed"
+
+
+def test_looking_or_asking_about_the_truck_moves_nobody():
+    for command in ("Look at the truck.", "Ask Walt about the truck."):
+        state = _state()
+        result = _run(state, command, _reply("Kristin considers the truck."))
+
+        assert world_for(PACKAGE, state.facts).parent("player") == "kitchen"
+        assert result.records[0].outcome == "committed"
 
 
 def test_looking_at_the_truck_adds_no_move():
@@ -140,7 +168,12 @@ def test_the_card_is_readable_indoors_once_she_brings_the_laptop_in():
             changes=({"op": "place", "thing": "Kristin", "to": "inside", "by": "Kristin"},),
         ),
     )
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin reads the card.")}])
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _reply("Kristin reads the card.")},
+            {"kind": "review", "piece": 1, "reply": _review()},
+        ]
+    )
     result = run_draft_line(state, "Read the files on the memory card.", fake)
     assert world_for(PACKAGE, state.facts).parent("player") == "friend_home"
     assert "k_sl_1a_b_r1" in fake.requests[0].handles.values()
@@ -153,11 +186,80 @@ def test_plugging_the_card_in_from_the_seat_opens_the_laptop_and_offers_the_file
     state.active_event_ids.add("SL-1A-B")
     world = world_for(PACKAGE, state.facts)
     assert world.move("friend_phone", "player").ok
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin plugs in the card.")}])
+    fake = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": _reply("Kristin plugs in the card.", discovery="o:k_sl_1a_b_r1"),
+            },
+            {"kind": "review", "piece": 1, "reply": _review()},
+        ]
+    )
     result = run_draft_line(state, "Plug the memory card into the laptop.", fake)
     assert world_for(PACKAGE, state.facts).axis_values("player_laptop")["closed"] == "open"
     assert "k_sl_1a_b_r1" in fake.requests[0].handles.values()
     assert result.records[0].outcome == "committed"
+
+
+def test_plugging_the_card_in_reads_it_whatever_the_reviewer_says():
+    state = _state(seated=True)
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
+    state.active_event_ids.add("SL-1A-B")
+    world = world_for(PACKAGE, state.facts)
+    assert world.move("friend_phone", "player").ok
+    fake = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": _reply("Kristin plugs in the card.", discovery="o:k_sl_1a_b_r1"),
+            },
+            {"kind": "review", "piece": 1, "reply": _review(conflicts=(True,))},
+        ]
+    )
+
+    result = run_draft_line(state, "Plug the memory card into the laptop.", fake)
+
+    assert "k_sl_1a_b_r1" in fake.requests[0].handles.values()
+    assert result.records[0].outcome == "committed"
+    assert result.records[0].discovery.granted is True
+
+
+def test_reading_the_card_at_the_laptop_needs_no_claim_from_the_reply():
+    state = _state(seated=True)
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
+    state.active_event_ids.add("SL-1A-B")
+    world = world_for(PACKAGE, state.facts)
+    assert world.move("friend_phone", "player").ok
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _reply("Kristin reads the card.")},
+            {"kind": "review", "piece": 1, "reply": _review()},
+        ]
+    )
+
+    result = run_draft_line(state, "Read the memory card.", fake)
+
+    assert result.records[0].outcome == "committed"
+    assert "k_sl_1a_b_r1" in fake.requests[0].handles.values()
+    assert [request.kind for request in fake.requests] == ["draft"]
+
+
+def test_nothing_is_granted_when_the_laptop_is_out_of_reach_or_the_card_is_not_used():
+    for command, move_laptop in (("Read the memory card.", True), ("Show the memory card.", False)):
+        state = _state(seated=True)
+        state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
+        state.active_event_ids.add("SL-1A-B")
+        world = world_for(PACKAGE, state.facts)
+        assert world.move("friend_phone", "player").ok
+        if move_laptop:
+            assert world.move("player_laptop", "kitchen").ok
+        fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin looks at the card.")}])
+
+        result = run_draft_line(state, command, fake)
+
+        assert result.records[0].discovery is None
 
 
 def test_please_prefix_still_opens_the_laptop_for_a_card_command():
@@ -174,7 +276,12 @@ def test_phone_name_is_required_for_laptop_preparation():
     state.active_event_ids.add("SL-1A-B")
     world = world_for(PACKAGE, state.facts)
     assert world.move("friend_phone", "player").ok
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin checks the laptop.")}])
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _reply("Kristin checks the laptop.")},
+            {"kind": "review", "piece": 1, "reply": _review()},
+        ]
+    )
     run_draft_line(state, "Read Michelle's phone.", fake)
     assert "k_sl_1a_b_r1" in fake.requests[0].handles.values()
     assert world_for(PACKAGE, state.facts).axis_values("player_laptop")["closed"] == "open"
@@ -229,7 +336,12 @@ def test_from_the_drivers_seat_the_files_are_offered_without_holding_the_laptop(
     state.active_event_ids.add("SL-1A-B")
     world = world_for(PACKAGE, state.facts)
     assert world.move("friend_phone", "player").ok
-    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Kristin reads the card.")}])
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _reply("Kristin reads the card.")},
+            {"kind": "review", "piece": 1, "reply": _review()},
+        ]
+    )
     run_draft_line(state, "Read the files on the memory card.", fake)
     assert world.parent("player_laptop") == "truck_center_console"
     assert "k_sl_1a_b_r1" in fake.requests[0].handles.values()

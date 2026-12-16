@@ -1,7 +1,7 @@
 {
   "calls_by_kind": {
     "draft": 195,
-    "review": 21
+    "review": 18
   },
   "dry_failures": [],
   "max_calls_per_line_bound": 4,
@@ -21,16 +21,15 @@
     },
     "m3": {
       "calls_by_kind": {
-        "draft": 30,
-        "review": 3
+        "draft": 30
       },
       "lines": 30,
-      "max_calls_on_a_line": 2,
+      "max_calls_on_a_line": 1,
       "max_input_tokens": 2638,
       "max_request_bytes": 7913,
       "median_input_tokens": 2543,
       "median_request_bytes": 7628,
-      "requests": 33,
+      "requests": 30,
       "trimmed_lines": 0
     },
     "m4": {
@@ -61,7 +60,7 @@
       "trimmed_lines": 0
     }
   },
-  "requests": 216,
+  "requests": 213,
   "revisit_failures": [],
   "setup_failures": []
 }

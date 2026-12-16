@@ -32,6 +32,10 @@ def _place_reply(thing, to):
     return {"op": "place", "thing": thing, "to": to, "by": "Kristin"}
 
 
+def _assert_auto_boarded(published, prose):
+    assert published.startswith(f"{prose} Kristin gets into the driver's seat of her truck.")
+
+
 def test_a_listed_but_missing_move_is_repaired():
     state = _state()
     first = _reply("Kristin walks outside to her truck.", relocates=("Kristin",))
@@ -73,7 +77,7 @@ def test_an_unrepaired_missing_move_still_publishes():
         fake,
     )
 
-    assert result.published == repaired["prose"]
+    _assert_auto_boarded(result.published, repaired["prose"])
     assert result.records[0].repair.attempted
     assert len(fake.log) == 2
 
@@ -90,7 +94,7 @@ def test_an_unusable_repair_of_a_missing_move_publishes_the_first_draft():
 
     result = run_draft_line(state, "Walk to the truck.", fake)
 
-    assert result.published == first["prose"]
+    _assert_auto_boarded(result.published, first["prose"])
     assert result.records[0].raw_replies == [json.dumps(first)]
     assert result.records[0].repair is None
 
@@ -107,7 +111,7 @@ def test_a_failed_repair_call_publishes_the_first_draft():
 
     result = run_draft_line(state, "Walk to the truck.", fake)
 
-    assert result.published == first["prose"]
+    _assert_auto_boarded(result.published, first["prose"])
     assert result.records[0].raw_replies == [json.dumps(first)]
     assert result.records[0].repair is None
 
@@ -197,7 +201,7 @@ def test_a_rejected_repair_of_a_missing_move_publishes_the_first_draft():
 
     result = run_draft_line(state, "Walk to the truck.", fake)
 
-    assert result.published == first["prose"]
+    _assert_auto_boarded(result.published, first["prose"])
     assert result.records[0].raw_replies == [json.dumps(first)]
     assert result.records[0].repair is None
     assert world_for(state.package, state.facts).parent(state.package.world.protagonist_id) != "outside_house"
@@ -291,7 +295,7 @@ def test_call_limit_publishes_missing_move_prose_without_fallback():
 
     result = run_draft_line(state, "Walk to the truck.", fake, calls_used=3)
 
-    assert result.published == reply["prose"]
+    _assert_auto_boarded(result.published, reply["prose"])
     assert not result.records[0].fallback
 
 
@@ -302,7 +306,7 @@ def test_a_compound_line_does_not_repair_a_missing_move_twice():
 
     result = run_draft_line(state, "Walk to the truck.", fake, repair_used=True)
 
-    assert result.published == reply["prose"]
+    _assert_auto_boarded(result.published, reply["prose"])
     assert len(fake.log) == 1
     assert result.records[0].repair is None
 
