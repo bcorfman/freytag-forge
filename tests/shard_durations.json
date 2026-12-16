@@ -223,6 +223,7 @@
     "tests/test_draft_nudge.py": 1.0,
     "tests/test_draft_opens.py": 3.09,
     "tests/test_draft_opens_offer.py": 1.0,
+    "tests/test_draft_packet.py": 0.22,
     "tests/test_draft_owned_line.py": 1.1,
     "tests/test_draft_pacing.py": 0.11,
     "tests/test_draft_placed_line.py": 3.11,
