@@ -63,19 +63,13 @@ def _command_vehicle(command, world, protagonist):
     for vehicle_id in world.entity_ids():
         if not world.is_a(vehicle_id, "vehicle") or world.owner(vehicle_id) != protagonist:
             continue
+        vehicle_name = world.name(vehicle_id)
         names = (
             *world.names(vehicle_id),
+            *((vehicle_name.rsplit("'s ", 1)[-1],) if "'s " in vehicle_name else ()),
             *(name for seat in world.vehicle_seats(vehicle_id) for name in world.names(seat)),
         )
-        if any(
-            re.search(rf"(?<!\w){re.escape(name.casefold())}(?!\w)", target)
-            or any(
-                re.search(rf"(?<!\w){re.escape(word.casefold().strip(chr(39)))}\b", target)
-                for word in name.split()
-                if len(word.strip(chr(39))) > 2
-            )
-            for name in names
-        ):
+        if any(re.search(rf"(?<!\w){re.escape(name.casefold())}(?!\w)", target) for name in names):
             return vehicle_id
     return None
 
@@ -439,15 +433,17 @@ def _automatic_boarding_change(state, reply, command):
     protagonist = state.package.world.protagonist_id
     if world.vehicle_aboard(protagonist) is not None:
         return None
-    if any(
-        change.op == "place" and bind_name(state, change.thing).entity_id == protagonist for change in reply.changes
-    ):
-        return None
     command_vehicle_id = _command_vehicle(command, world, protagonist)
     if command_vehicle_id is None:
         return None
     vehicle_id = command_vehicle_id
-    if vehicle_id is None or world.area(vehicle_id) == world.area(protagonist):
+    vehicle_places = {vehicle_id, *world.vehicle_seats(vehicle_id)}
+    if any(
+        change.op == "place"
+        and bind_name(state, change.thing).entity_id == protagonist
+        and bind_name(state, change.to).entity_id in vehicle_places
+        for change in reply.changes
+    ):
         return None
     reachable, _ = reachable_places(state, protagonist)
     if world.area(vehicle_id) not in reachable:
