@@ -851,6 +851,92 @@ def test_review_reply_tolerates_one_object_envelope_and_bare_values():
     assert parsed.conflicts[0].uncertain is True
 
 
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        (
+            """Here is the review of the draft:
+
+* answers_command: yes
+* changes_match: yes
+* discovery_met: yes
+* conflicts: []
+
+The draft answers the player's command to look around ...""",
+            ("yes", "yes", "yes"),
+        ),
+        (
+            """Review:
+- **answers_command**: **no**
+- `changes_match`: `no`
+- discovery_met: null
+- conflicts: none
+More explanation.""",
+            ("no", "no", None),
+        ),
+        (
+            """* answers_command: yes
+* changes_match: no
+* discovery_met: uncertain
+* conflicts: []""",
+            ("yes", "no", "uncertain"),
+        ),
+        (
+            """* answers_command: yes
+
+* changes_match: yes
+* discovery_met: yes
+* conflicts: []""",
+            ("yes", "yes", "yes"),
+        ),
+    ],
+)
+def test_a_bullet_list_review_with_no_conflicts_is_read(raw, expected):
+    parsed = parse_review_reply(raw)
+    assert (parsed.answers_command, parsed.changes_match, parsed.discovery_met) == expected
+    assert parsed.conflicts == ()
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "* answers_command: yes\n* changes_match: yes\n* conflicts: []",
+        "* answers_command: yes\n* answers_command: no\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
+        "* answers_command: maybe\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
+        "* answers_command: yes\n* changes_match: maybe\n* discovery_met: yes\n* conflicts: []",
+        "* answers_command: yes\n* changes_match: yes\n* discovery_met: maybe\n* conflicts: []",
+        "* answers_command: yes\n* changes_match: yes\n* discovery_met: yes\n* conflicts: [x]",
+        "* answers_command: yes\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []\n* nested",
+        "* answers_command: yes\ncomment\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
+        "* answers_command: yes\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []\n* note: []",
+        "* answers_command: yes**\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
+        "* answers_command: abyes**\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
+        "First intro:\nSecond intro:\n"
+        "* answers_command: yes\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
+        "",
+        "Not an intro\n* answers_command: yes\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
+    ],
+)
+def test_a_bullet_list_review_is_refused_when_it_is_not_exactly_the_four_fields(raw):
+    with pytest.raises(ReplyRefused) as caught:
+        parse_review_reply(raw)
+    assert caught.value.code == "bad_json"
+
+
+def test_a_review_with_json_is_not_read_as_bullets():
+    raw = """A stray { means JSON:
+* answers_command: yes
+* changes_match: yes
+* discovery_met: yes
+* conflicts: []"""
+    with pytest.raises(ReplyRefused) as caught:
+        parse_review_reply(raw)
+    assert caught.value.code == "bad_json"
+
+    parsed = parse_review_reply(encode(review_base()))
+    assert (parsed.answers_command, parsed.changes_match, parsed.discovery_met) == ("yes", "yes", None)
+
+
 @pytest.mark.parametrize("raw", ['prefix {"answers_command":"yes"', '{"answers_command":"yes"} {"x":1}'])
 def test_review_reply_rejects_incomplete_or_extra_objects(raw):
     with pytest.raises(ReplyRefused) as caught:
