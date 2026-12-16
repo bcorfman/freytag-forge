@@ -105,13 +105,8 @@ LOCK_CHECK = r'''cat > $W/out/accept.py <<'PYEND'
 from storygame.story_package.default_root import default_package_root
 from storygame.story_package.loader import load_story_package
 package = load_story_package(default_package_root())
-rows = list(package.connections.values()) if isinstance(package.connections, dict) else list(package.connections)
-def field(row, *names):
-    data = row.model_dump()
-    return next((data[n] for n in names if n in data), None)
-locked = {field(r, "to", "to_area_id", "destination_id", "to_id") for r in rows
-          if field(r, "access_fact_id") == "evacuation_route_open"
-          and field(r, "from", "from_area_id", "source_id", "from_id") == "regional_facility"}
+rows = list(package.connections)
+locked = {r.to_place_id for r in rows if r.access_fact_id == "evacuation_route_open" and r.from_place_id == "regional_facility"}
 assert locked == {"facility_escape", "facility_perimeter", "freight_terminal"}, (locked, [r.model_dump() for r in rows])
 print("acceptance passed")
 PYEND
