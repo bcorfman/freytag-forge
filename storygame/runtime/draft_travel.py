@@ -41,8 +41,15 @@ def reachable_listing(state: RuntimeState) -> tuple[tuple[str, tuple[str, ...], 
     protagonist_id = state.package.world.protagonist_id
     here_id = world.area(protagonist_id)
     reachable, _ = reachable_places(state)
+    areas_by_closeness = world.areas_by_closeness(here_id, reachable)
+    scene = _current_scene(state).metadata
+    scene_owned_ids = (*scene.character_placements, *scene.item_placements)
+    scene_owned_areas = {world.area(entity_id) for entity_id in scene_owned_ids if world.area(entity_id) is not None}
+    listed_areas = tuple(area_id for area_id in areas_by_closeness if area_id in scene_owned_areas) + tuple(
+        area_id for area_id in areas_by_closeness if area_id not in scene_owned_areas
+    )
     result = []
-    for area_id in world.areas_by_closeness(here_id, reachable)[:6]:
+    for area_id in listed_areas[:6]:
         people = tuple(
             entity_id
             for entity_id in world.entity_ids()
