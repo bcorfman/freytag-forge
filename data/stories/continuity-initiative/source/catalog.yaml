@@ -715,7 +715,7 @@ items:
     kind: supporter
     fixed: true
   finale_evidence_package:
-    name: Michelle's evidence package
+    name: $friend's evidence package
     scoped_aliases:
     - evidence package
     kind: thing
