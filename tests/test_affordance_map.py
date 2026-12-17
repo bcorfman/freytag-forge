@@ -165,6 +165,19 @@ def test_whole_package_findings_match_recorded_gaps():
             "t_1a_1b:key_evidence_recovered",
         )
     )
+    expected.extend(
+        {
+            "check": check,
+            "scene_id": scene_id,
+            "gate": gate,
+            "subject": subject,
+        }
+        for scene_id, gate, subject in (
+            ("2B", "t_2b_2c:friend_reply_received", "finale_evidence_package"),
+            ("2C", "t_2c_3a:combined_broadcast_rescue_plan_known", "finale_evidence_package"),
+        )
+        for check in (2, 3)
+    )
     actual = [
         {key: finding[key] for key in ("check", "scene_id", "gate", "subject")}
         for finding in check_affordance_map(package, amap)
@@ -187,6 +200,7 @@ def test_whole_package_findings_match_recorded_gaps():
             "corridor_guards",
             "theorist_hideout",
             "service_level",
+            "finale_evidence_package",
             "route_clue",
         )
     ] + [
@@ -196,6 +210,7 @@ def test_whole_package_findings_match_recorded_gaps():
             "friend_phone",
             "theorist_hideout",
             "kitchen",
+            "finale_evidence_package",
             "route_clue",
         )
     ]

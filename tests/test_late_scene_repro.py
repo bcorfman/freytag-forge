@@ -227,6 +227,9 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "speakers": "emergency_speakers",
         "barrier": "watertight_barrier",
         "file": "phase_file",
+        "evidence package": "finale_evidence_package",
+        "networks": "national_broadcast_controls",
+        "news networks": "national_broadcast_controls",
     },
 }
 

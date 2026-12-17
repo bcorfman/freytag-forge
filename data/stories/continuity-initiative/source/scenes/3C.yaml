@@ -6,9 +6,9 @@ freytag_phase: resolution
 situation: ''
 pressure: Expose the network and escape
 turns:
-  min: 10
-  nudge: 11
-  handoff: 14
+  min: 15
+  nudge: 16
+  handoff: 19
 scripted_opening: false
 companions:
 - friend
@@ -25,6 +25,8 @@ items:
 - emergency_speakers
 - watertight_barrier
 - phase_file
+- national_broadcast_controls
+- finale_evidence_package
 setting: []
 prop_pool: []
 entry: "The broadcast chamber lights are steady. $theorist's relay is open. $friend's evidence package is ready to send. Water is entering the outer access level.\n\n"
@@ -206,6 +208,10 @@ placements:
   phase_file:
     parent: player
     text: among the archive copies
+  national_broadcast_controls:
+    parent: broadcast_chamber
+  finale_evidence_package:
+    parent: national_broadcast_controls
 beats:
 - id: collapse_3c
   at_turn: 4
@@ -219,7 +225,7 @@ beats:
   - text: Water seeps under the outer doors. $antagonist.first's emergency deluge is becoming real.
     verbatim: false
 - id: evacuation_window_3c
-  at_turn: 9
+  at_turn: 14
   sets:
     evacuation_window_missed: true
   say:
@@ -228,7 +234,7 @@ beats:
   delivers:
   - k_sl_3c_h_route_effects
 - id: evacuation_recovery_3c
-  at_turn: 10
+  at_turn: 15
   sets:
     evacuation_complete: true
     surge_forced_evacuation: true
@@ -239,7 +245,7 @@ beats:
   delivers:
   - k_sl_3c_h_route_effects
 - id: evacuation_nudge_3c
-  at_turn: 10
+  at_turn: 15
   sets:
     evacuation_surge_building: true
     evacuation_recovery_ready: true
@@ -421,7 +427,7 @@ reveals:
     window:
       earliest_turn: 0
       target_turn: 11
-      latest_turn: 12
+      latest_turn: 14
     available_while:
       truth_no_longer_containable: true
       executive_captured: true
@@ -514,9 +520,9 @@ reveals:
   guidance:
     pressure_role: Let the surge carry the captives out after $player misses the final intervention window.
     window:
-      earliest_turn: 9
-      target_turn: 10
-      latest_turn: 13
+      earliest_turn: 14
+      target_turn: 15
+      latest_turn: 18
     available_while:
       evacuation_window_missed: true
     boundaries:

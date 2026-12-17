@@ -1061,6 +1061,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "finale_evidence_package",
+        "value": "national_broadcast_controls"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "freight_terminal",
         "value": "regional_facility"
       },
@@ -1171,6 +1177,12 @@
         "predicate": "wk_parent",
         "subject": "medical_level",
         "value": "detention_level"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "national_broadcast_controls",
+        "value": "broadcast_chamber"
       },
       {
         "object": null,
@@ -1499,6 +1511,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "finale_evidence_package",
+        "value": "on"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "freight_terminal",
         "value": "in"
       },
@@ -1608,6 +1626,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "medical_level",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "national_broadcast_controls",
         "value": "in"
       },
       {
