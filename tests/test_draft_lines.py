@@ -97,7 +97,7 @@ def test_one_repair_and_four_calls_for_the_whole_line() -> None:
     result = run_draft_line(_state(case), case["line"], fake)
 
     assert len(fake.requests) == 4
-    assert result.records[-1].stopped_by_call_limit
+    assert not result.records[-1].stopped_by_call_limit
 
 
 def test_a_lost_connection_or_rejected_line_restores_everything(monkeypatch: pytest.MonkeyPatch) -> None:

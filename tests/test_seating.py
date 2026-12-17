@@ -323,6 +323,7 @@ def test_seated_claire_stands_before_leaving():
             "Go out to the truck.",
             "wooden chair",
             (
+                "drawer markings",
                 "drawer",
                 "reading glasses",
                 "mug of tea",

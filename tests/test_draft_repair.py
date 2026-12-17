@@ -374,7 +374,7 @@ def test_repair_keeps_the_discovery_when_no_problem_names_it():
     result = run_draft_line(state, "Inspect the drawer.", fake)
 
     assert result.records[0].discovery.requested == "o1"
-    assert result.records[0].discovery.granted is False
+    assert result.records[0].discovery.granted is True
 
 
 def test_repair_drops_the_discovery_when_a_problem_names_it():
@@ -393,7 +393,8 @@ def test_repair_drops_the_discovery_when_a_problem_names_it():
 
     result = run_draft_line(state, "Inspect the drawer.", fake)
 
-    assert result.records[0].discovery is None
+    assert result.records[0].discovery is not None
+    assert result.records[0].discovery.granted is False
 
 
 def test_one_repair_per_line():
@@ -436,7 +437,7 @@ def test_call_limit():
     assert result.records[0].fallback
 
 
-def test_near_miss_hint_sent_and_recorded():
+def test_denied_discovery_is_not_repaired_or_given_a_hint():
     state = state_for()
     fake = FakeModel(
         [
@@ -451,14 +452,11 @@ def test_near_miss_hint_sent_and_recorded():
                     "conflicts": [],
                 },
             },
-            {"kind": "draft", "piece": 1, "reply": reply()},
         ]
     )
     result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake)
-    assert any(
-        line.startswith("Show one thing the player notices about ") for line in fake.log[2]["payload"]["instructions"]
-    )
-    assert result.records[0].cues and result.records[0].cues[-1].kind == "near_miss"
+    assert len(fake.log) == 2
+    assert result.records[0].cues == []
 
 
 def test_every_repair_line_has_a_trigger():

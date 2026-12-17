@@ -5,64 +5,33 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 REVIEW_ALWAYS = (
-    "Check whether the draft answers the player's command.",
-    "Check whether the listed changes match the draft.",
-    "Say when the evidence is uncertain.",
+    "Decide only whether the claimed discovery was earned by the command and reply.",
+    "Return discovery_met as yes, no, or uncertain.",
     "Return only the requested review object.",
-)
-REVIEW_CONDITIONAL = (
-    ("discovery", "Check whether a requested discovery fulfills its condition."),
-    ("facts", "Check whether the draft changes an established fact without recording it."),
-    ("facts", "Say whether the command or the draft causes each conflict."),
-    ("facts", "Point to the conflicting statements for each problem you find."),
-    ("additions", "Check whether a new detail contradicts the supplied setting."),
-    ("additions", "Allow new details that fit what is established."),
-    ("additions", "Do not object to a new detail only because it is new."),
 )
 
 
 def review_instruction_lines(flags: Mapping[str, bool]) -> list[str]:
-    return [
-        *REVIEW_ALWAYS[:2],
-        *(line for trigger, line in REVIEW_CONDITIONAL if flags.get(trigger, False)),
-        *REVIEW_ALWAYS[2:],
-    ]
+    del flags
+    return list(REVIEW_ALWAYS)
 
 
 def review_payload(
     *,
     command: str,
     draft: str,
-    changes: list[dict],
-    discovery: str | None,
-    facts: list[dict],
+    discovery: str,
     scene: dict,
-    additions: list[dict] | None = None,
-    commitments: list[dict] | None = None,
 ) -> dict:
     payload = {
-        "instructions": review_instruction_lines(
-            {"discovery": discovery is not None, "facts": bool(facts), "additions": bool(additions)}
-        ),
+        "instructions": review_instruction_lines({}),
         "reply_format": {
-            "fields": ["answers_command", "changes_match", "discovery_met", "conflicts"],
-            "answers_command": "yes or no",
-            "changes_match": "yes or no",
-            "discovery_met": "yes, no or uncertain" if discovery is not None else "null",
-            "conflicts": (
-                "a list with caused_by command or draft, draft_words, a fact handle, and uncertain true or false"
-            ),
+            "fields": ["discovery_met"],
+            "discovery_met": "yes, no or uncertain",
         },
         "command": command,
-        "draft": draft,
-        "changes": changes,
-        "facts": facts,
+        "reply": draft,
+        "condition": discovery,
         "scene": scene,
     }
-    if discovery is not None:
-        payload["discovery"] = {"condition": discovery}
-    if additions:
-        payload["additions"] = additions
-    if commitments:
-        payload["commitments"] = commitments
     return payload

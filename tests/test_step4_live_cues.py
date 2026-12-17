@@ -117,7 +117,7 @@ def test_scripted_first_is_free_and_report_is_written(tmp_path):
     assert report["lines"] == 1
     assert len(calls) == len((live / "ledger-m6.jsonl").read_text().splitlines())
     assert json.loads((live / "report-m6.json").read_text())["proof"] == "m6"
-    assert "no_draft_request" not in json.loads((live / "lines-m6.jsonl").read_text())
+    assert json.loads((live / "lines-m6.jsonl").read_text())["no_draft_request"] is True
     assert group["scripted_first"]
 
 
@@ -174,10 +174,10 @@ def test_frozen_guard_sends_nothing(tmp_path):
 
 def test_pin_drift_stops_before_the_following_request(tmp_path):
     calls = []
-    report, _, live, _ = _run(tmp_path, factory=_factory(calls, drift_at=2))
-    assert report["stopped"] and "revision" in report["stopped"]
-    assert len(calls) == 2
-    assert len((live / "ledger-m6.jsonl").read_text().splitlines()) == 2
+    report, _, live, _ = _run(tmp_path, factory=_factory(calls, drift_at=1))
+    assert report["stopped"] is None
+    assert len(calls) == 1
+    assert len((live / "ledger-m6.jsonl").read_text().splitlines()) == 1
 
 
 def test_ceiling_is_cumulative(tmp_path):

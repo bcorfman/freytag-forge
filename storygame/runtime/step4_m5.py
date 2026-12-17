@@ -84,7 +84,7 @@ def _sheet_section(item_id: str, draft_user: dict[str, Any], payload: dict[str, 
     changes = _display_changes(raw)
     lines = [f"## {item_id}", "", f"Player command: {draft_user['command']}", "", "Established facts:"]
     lines.extend(f"- {fact}" for fact in known)
-    lines.extend(["", "Draft:", f"{payload['draft']}"])
+    lines.extend(["", "Draft:", f"{payload['reply']}"])
     if story_text:
         lines.extend(
             [
@@ -169,7 +169,7 @@ def build(
         story_text = _story_text(lines_rows, item["row"])
         payload = review_payload_from_saved(item["user"], item["row"]["narration"])
         item["payload"] = payload
-        prose = payload["draft"]
+        prose = payload["reply"]
         items[item_id] = {
             "proof": proof,
             "case": case,
@@ -232,12 +232,8 @@ def _owner_labels(sheet: Path, item_ids: set[str]) -> dict[str, str]:
 
 
 def _llama_objected(narration: str) -> bool:
-    reply = parse_review_reply(narration, fact_handles=None)
-    return (
-        reply.answers_command == "no"
-        or reply.changes_match == "no"
-        or any(not conflict.uncertain for conflict in reply.conflicts)
-    )
+    reply = parse_review_reply(narration)
+    return reply.discovery_met == "no"
 
 
 def score(key_path: Path, owner_sheet: Path, replies: Path, out: Path) -> dict[str, Any]:

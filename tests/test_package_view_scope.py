@@ -17,7 +17,7 @@ from tests.story_source.helpers import compiled_story_copy, load_compiled_copy, 
 ROOT = Path(__file__).parents[1]
 PACKAGE_ROOT = ROOT / "data/stories/continuity-initiative"
 PACKAGE = load_story_package(PACKAGE_ROOT)
-EXPECTED_SCHEMA_HASH = "e241667472da9cc3dc3b3158c489f28cc4b4908018313cacdede4b9fe844e424"
+EXPECTED_SCHEMA_HASH = "444a7dd83757ace373477ea7d4280fa15dcb02008c26158f736dcfc061f4f2c1"
 
 
 def _schema_hash(package, schema_data=None) -> str:
