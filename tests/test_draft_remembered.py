@@ -3,7 +3,6 @@ from __future__ import annotations
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_remembered import INSTRUCTION
 from storygame.runtime.draft_request import build_draft_payload
-from storygame.runtime.draft_review import review_payload
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
@@ -124,16 +123,3 @@ def test_a_new_scene_brings_back_one_detail_once():
     assert "remembered" not in fake.log[1]["payload"]
     assert INSTRUCTION not in fake.log[1]["payload"]["instructions"]
     assert not any(cue.kind == "remembered" for cue in second.records[0].cues)
-
-
-def test_the_review_gets_neither_part():
-    payload = review_payload(
-        command="Wait.",
-        draft=sw("$player.first waits."),
-        changes=[],
-        discovery=None,
-        facts=[],
-        scene={"protagonist": sw("$player.first"), "place": "the kitchen", "things": [], "people": [], "custody": []},
-    )
-    assert "open_threads" not in payload
-    assert "remembered" not in payload

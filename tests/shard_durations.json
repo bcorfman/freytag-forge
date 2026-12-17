@@ -243,6 +243,7 @@
     "tests/test_draft_remembered.py": 1.0,
     "tests/test_draft_repair.py": 1.8,
     "tests/test_draft_reply.py": 0.5,
+    "tests/test_draft_reply_check.py": 5.06,
     "tests/test_draft_request.py": 2.76,
     "tests/test_draft_request_limit.py": 1.0,
     "tests/test_draft_restore.py": 2.5,

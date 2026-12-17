@@ -33,9 +33,7 @@ from storygame.runtime.draft_repair import (
 )
 from storygame.runtime.draft_reply import (
     DraftReply,
-    ReplyRefused,
     parse_draft_reply,
-    parse_review_reply,
 )
 from storygame.runtime.draft_request import _build_draft_payload_with_trim, offered_opportunities
 from storygame.runtime.draft_threads import failed_thread_events
@@ -451,13 +449,7 @@ def _run_piece(
         draft_calls=[model_call(True)],
         answered_entity_id=answered_entity_id,
     )
-    pending = first if isinstance(first, PendingReview) else None
-    first = _finish_first_review(
-        first,
-        model,
-        calls_used,
-        allow_denied_discovery=repair_used or calls_used + 2 >= MAX_LINE_CALLS,
-    )
+    first = _finish_first_review(first, model, calls_used)
     if isinstance(first, PendingReview):
         return first.transport_result
     record = first.records[-1]
@@ -472,8 +464,6 @@ def _run_piece(
         if missing_player_move:
             return DraftLineResult(_published_record(record, first.published), first.records, question=first.question)
         return _line_limit_after_repair(state, record, first)
-    if "review_unusable" in {item.code for item in record.refusals}:
-        return _retry_unusable_review(pending, record, model)
     return _repair_once(
         prepared,
         record,
@@ -579,7 +569,7 @@ def _current_answer(state, pending, line):
     return (choice[0], choice[1]) if choice is not None else None
 
 
-def _finish_first_review(result, model, calls_used, *, allow_denied_discovery=False):
+def _finish_first_review(result, model, calls_used):
     if not isinstance(result, PendingReview):
         return result
     if calls_used + 2 > MAX_LINE_CALLS:
@@ -588,7 +578,7 @@ def _finish_first_review(result, model, calls_used, *, allow_denied_discovery=Fa
         raw = model(result.request)
     except DraftTransportError:
         return DraftLineResult("", (result.transport_result,))
-    return finish_review(result, raw, allow_denied_discovery=allow_denied_discovery)
+    return finish_review(result, raw)
 
 
 def _no_repair(record, repair_used):
@@ -605,44 +595,6 @@ def _line_limit_after_repair(state, record, result):
         },
     )
     return DraftLineResult(limited.text, (limited,))
-
-
-def _retry_unusable_review(pending, record, model):
-    try:
-        raw = model(pending.request)
-    except DraftTransportError:
-        failed = record_update(
-            record,
-            {
-                "stop": "infrastructure",
-                "outcome": "noncommitted",
-                "rejected": False,
-                "line_restored": True,
-                "fallback": False,
-                "text": "",
-                "model_calls": [*record.model_calls, model_call(False, "review")],
-                "repair": {"attempted": True, "reasons": ["review_unusable"], "repair_dropped": [], "flattened": False},
-            },
-        )
-        return DraftLineResult("", (failed,))
-    retried = finish_review(pending, raw)
-    retry_calls = retried.records[-1].model_calls[1:]
-    retried_record = record_update(
-        retried.records[-1],
-        {
-            "raw_replies": [record.raw_replies[0], record.raw_replies[-1], raw],
-            "refusals": retried.records[-1].refusals,
-            "model_calls": [*record.model_calls, *retry_calls],
-            "repair": {"attempted": True, "reasons": ["review_unusable"], "repair_dropped": [], "flattened": False},
-        },
-    )
-    update_pending_draft_record(pending.context.prepared.source_state, retried_record)
-    return DraftLineResult(
-        retried_record.text
-        if retried_record.stop == "piece_failure"
-        else _published_record(retried_record, retried.published),
-        (retried_record,),
-    )
 
 
 def _repair_once(
@@ -671,10 +623,7 @@ def _repair_once(
         record=record,
     )
     repair_request = DraftRequest(
-        kind="draft",
-        piece=first_request.piece,
-        payload=_repair_problems(payload, record, prepared),
-        handles=first_request.handles,
+        kind="draft", piece=first_request.piece, payload=payload, handles=first_request.handles
     )
     try:
         raw = model(repair_request)
@@ -682,9 +631,6 @@ def _repair_once(
         if missing_move_only:
             return first_result
         return DraftLineResult("", (_repair_transport(record),))
-    denied = _repeated_denied_discovery(record, raw, first_request, near_cue)
-    if denied is not None:
-        return _commit_repeated_denied(prepared, record, raw, denied, earlier, answered_entity_id)
     second = _judge_piece(
         prepared,
         raw,
@@ -698,12 +644,7 @@ def _repair_once(
         if calls_used + len(record.model_calls) + 2 > MAX_LINE_CALLS:
             second = _review_call_limit_result(second)
         else:
-            second = _finish_first_review(
-                second,
-                model,
-                calls_used + len(record.model_calls),
-                allow_denied_discovery=True,
-            )
+            second = _finish_first_review(second, model, calls_used + len(record.model_calls))
     if isinstance(second, PendingReview):
         return second.transport_result
     if missing_move_only and second.records[-1].stop in {"piece_failure", "infrastructure"}:
@@ -735,34 +676,6 @@ def _near_miss(prepared, record, earlier, line_index):
     }
 
 
-def _repair_problems(payload, record, prepared):
-    if record.review is None:
-        return payload
-    problems = payload["repair"]["problems"]
-    review_handles = {f"f{index}": fact.id for index, fact in enumerate(prepared.projection.committed_knowledge, 1)}
-    parsed_review = parse_review_reply(record.raw_replies[-1], fact_handles=review_handles)
-    fact_text = {f"f{index}": fact.statement for index, fact in enumerate(prepared.projection.committed_knowledge, 1)}
-    for conflict in parsed_review.conflicts:
-        if conflict.uncertain:
-            continue
-        problems.append(
-            {
-                "field": "prose",
-                "problem": "The draft goes against an established fact."
-                if conflict.caused_by == "draft"
-                else "The command goes against an established fact. Show the attempt failing or only partly working.",
-                "fact": fact_text.get(conflict.fact, conflict.fact),
-                **(
-                    {"draft_words": conflict.draft_words}
-                    if conflict.draft_words and conflict.draft_words in (record.draft_prose or "")
-                    else {}
-                ),
-            }
-        )
-    payload["repair"]["problems"] = problems
-    return payload
-
-
 def _repair_transport(record):
     return record_update(
         record,
@@ -783,73 +696,6 @@ def _repair_transport(record):
             },
         },
     )
-
-
-def _repeated_denied_discovery(record, raw, request, cue):
-    if record.discovery is None or "discovery_denied" not in {item.code for item in record.refusals}:
-        return None
-    try:
-        parsed = parse_draft_reply(
-            raw,
-            opportunity_handles=request.handles,
-        )
-    except ReplyRefused:
-        return None
-    if parsed.discovery != record.discovery.requested:
-        return None
-    denied = record_update(
-        record,
-        {
-            "raw_replies": [*record.raw_replies, raw],
-            "parsed_reply": _json_reply(parsed, raw),
-            "draft_prose": parsed.prose,
-            "refusals": [*record.refusals, refusal(8, "discovery_denied_before", ["discovery"])],
-            "model_calls": [*record.model_calls, model_call(True)],
-            "repair": {
-                "attempted": True,
-                "reasons": list(dict.fromkeys(item.code for item in record.refusals)),
-                "repair_dropped": [],
-                "flattened": False,
-            },
-            **({"cues": [*record.cues, cue]} if cue is not None else {}),
-        },
-    )
-    return DraftLineResult(denied.text, (denied,))
-
-
-def _commit_repeated_denied(prepared, record, raw, denied, earlier, answered_entity_id):
-    parsed = json.loads(raw)
-    parsed["discovery"] = None
-    clean = _judge_piece(
-        prepared,
-        json.dumps(parsed),
-        earlier=earlier,
-        draft_calls=[],
-        fixed_told=fixed_told_ids(prepared.state, record.parsed_reply or {}, record.refusals)
-        | operated_fixed_ids(prepared.state, record.parsed_reply or {}),
-        answered_entity_id=answered_entity_id,
-    )
-    if isinstance(clean, PendingReview):
-        return denied
-    committed = clean.records[-1]
-    committed = record_update(
-        committed,
-        {
-            "raw_replies": [*record.raw_replies, raw],
-            "refusals": [*record.refusals, refusal(8, "discovery_denied_before", ["discovery"])],
-            "model_calls": [*record.model_calls, model_call(True)],
-            "discovery": record.discovery,
-            "review": record.review,
-            "repair": {
-                "attempted": True,
-                "reasons": list(dict.fromkeys(item.code for item in record.refusals)),
-                "repair_dropped": [],
-                "flattened": False,
-            },
-        },
-    )
-    update_pending_draft_record(prepared.source_state, committed)
-    return DraftLineResult(committed.text, (committed,))
 
 
 def _merge_repair(record, repaired, published, near_cue, state, question=None):

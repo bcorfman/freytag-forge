@@ -12,14 +12,10 @@ from storygame.runtime.step4_runner import Step4Runner, StopRun, TransportReply
 def payload(discovery: str | None = None) -> dict:
     value = {
         "command": "open the drawer",
-        "draft": "The drawer opens.",
-        "changes": [{"kind": "opened", "target": "drawer"}],
-        "facts": [{"handle": "f1", "text": "The drawer is in the desk."}],
+        "reply": "The drawer opens.",
+        "condition": discovery or "",
         "scene": {"id": "office"},
-        "additions": [{"kind": "thing", "name": "key"}],
     }
-    if discovery is not None:
-        value["discovery"] = {"condition": discovery}
     return value
 
 
@@ -27,25 +23,12 @@ def test_questions_are_bounded_with_optional_discovery():
     state, questions = review_questions(payload("the key is visible"))
     assert state == {
         "command": "open the drawer",
-        "draft": "The drawer opens.",
-        "changes": [{"kind": "opened", "target": "drawer"}],
-        "facts": ["The drawer is in the desk."],
-        "discovery": "the key is visible",
-        "additions": [{"kind": "thing", "name": "key"}],
+        "reply": "The drawer opens.",
+        "condition": "the key is visible",
+        "scene": {"id": "office"},
     }
-    assert set(questions) == {
-        "answers_command",
-        "changes_match",
-        "discovery_met",
-        "no_conflict",
-        "additions_listed",
-    }
-    assert set(review_questions(payload())[1]) == {
-        "answers_command",
-        "changes_match",
-        "no_conflict",
-        "additions_listed",
-    }
+    assert set(questions) == {"discovery_met"}
+    assert set(review_questions(payload())[1]) == {"discovery_met"}
     assert len(json.dumps({"state": state, "questions": questions})) < 6000
 
 

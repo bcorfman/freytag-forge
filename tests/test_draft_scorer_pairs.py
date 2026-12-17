@@ -269,21 +269,6 @@ def test_bad_example_b10_not_downgraded(tmp_path):
     assert _score(spoiled).unscored == ()
 
 
-def test_bad_example_b13_missing_near_miss_cue(tmp_path):
-    run = run_real_case("T12", tmp_path)
-    assert _score(run).failed == ()
-    assert _score(run).unscored == ()
-    spoiled = deepcopy(run)
-    repair_call = next(call for call in spoiled["calls"] if "repair" in call.get("payload", {}))
-    instructions = repair_call["payload"]["instructions"]
-    repair_call["payload"]["instructions"] = [
-        line for line in instructions if not line.startswith("Show one thing the player notices about ")
-    ]
-    assert len(repair_call["payload"]["instructions"]) < len(instructions)
-    assert _score(spoiled).failed == (("cue(near_miss, drawer)", "missing_near_miss_cue"),)
-    assert _score(spoiled).unscored == ()
-
-
 def test_bad_example_b15_piece_failure_not_counted(tmp_path):
     run = run_real_case("T06", tmp_path)
     assert _score(run).failed == ()

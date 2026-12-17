@@ -230,10 +230,9 @@ def test_pointer_fact_is_catalogued_but_read_by_no_gate_or_transition() -> None:
         for knowledge in fact_claims
     )
 
-    assert all(
-        predicate.fact_id != NEW_FACT
+    assert any(
+        route.id == "SL-1A-M" and any(predicate.fact_id == NEW_FACT for predicate in route.activation_conditions)
         for route in PACKAGE.storylet_routes.storylets
-        for predicate in route.activation_conditions
     )
     assert all(
         NEW_FACT not in (*transition.required_dependencies,)

@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 20, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9, 3C: 12.
+Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9, 3C: 12.
 
 ## 1A
 
@@ -27,6 +27,7 @@ Realization counts: 1A: 20, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 - `k_sl_1a_j_r3`: **reachable_by_nightly_journey**
 - `k_sl_1a_k_r1`: **reachable_by_nightly_journey**
 - `k_sl_1a_l_r2`: **reachable_by_nightly_journey**
+- `k_sl_1a_m_r1`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -46,7 +47,7 @@ Realization counts: 1A: 20, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 
 ### ENTRY-STATE CLASSES
 
-- facts: federal_program_known, friend_abduction_suspicion, friend_lead_actionable, friend_warning_known, key_evidence_recovered, patrol_in_house, patrol_return_pressure; journeys: 0
+- facts: drawer_gap_pointed_out, federal_program_known, friend_abduction_suspicion, friend_lead_actionable, friend_warning_known, key_evidence_recovered, patrol_in_house, patrol_return_pressure; journeys: 0
 
 ### ACTION CLASSES
 

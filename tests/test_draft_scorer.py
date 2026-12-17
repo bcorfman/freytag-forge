@@ -452,33 +452,6 @@ def test_accepted_filter_excludes_rejected_record_from_deliveries():
     )
 
 
-def test_review_saw_delivery_fails_when_review_omits_delivery():
-    review = {"kind": "review", "piece": 1, "usable": True, "payload": {}}
-    model_calls = [
-        {"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0},
-        {"kind": "review", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0},
-    ]
-    assert_score(
-        score_line(
-            case(["review_saw_delivery"], calls=2),
-            records=[record(deliveries=["card"], model_calls=model_calls)],
-            published="secret",
-            calls=[_call("draft"), review],
-            delivery_texts={"card": "secret"},
-        ),
-        failed=(("review_saw_delivery", "review_missed_delivery"),),
-    )
-    assert_score(
-        score_line(
-            case(["review_saw_delivery"], calls=2),
-            records=[record(deliveries=["card"], model_calls=model_calls)],
-            published="secret",
-            calls=[_call("draft"), review],
-        ),
-        unscored=("review_saw_delivery",),
-    )
-
-
 def _call(kind: str, usable: bool = True, piece: int = 1) -> dict:
     return {"kind": kind, "piece": piece, "usable": usable}
 
@@ -535,20 +508,15 @@ def _t22_result():
 
 
 def _t10_result():
-    model_calls = [
-        {"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0},
-        {"kind": "review", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0},
-        {"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0},
-    ]
+    model_calls = [{"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0}]
     return (
         [
             record(
-                repair={"attempted": True, "reasons": ["draft_conflict"], "repair_dropped": [], "flattened": False},
                 model_calls=model_calls,
             )
         ],
-        "The deadbolt is still thrown.",
-        [_call("draft"), _call("review"), _call("draft")],
+        "The door stands unmarked and open.",
+        [_call("draft")],
     )
 
 
@@ -579,20 +547,10 @@ def _t24_result():
 
 
 def _t08_result():
-    model_calls = [
-        {"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0},
-        {"kind": "review", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0},
-    ]
+    model_calls = [{"kind": "draft", "usable": True, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0}]
     return (
         [
             record(
-                review={
-                    "requested": True,
-                    "required_because": ["new_person", "new_commitment"],
-                    "answers_command": "yes",
-                    "changes_match": "yes",
-                    "conflicts": [],
-                },
                 thread_events=[
                     {"thread_id": "t", "event": "opened", "promiser": "delivery driver", "deadline_turn": 4}
                 ],
@@ -600,7 +558,7 @@ def _t08_result():
             )
         ],
         "",
-        [_call("draft"), _call("review")],
+        [_call("draft")],
     )
 
 

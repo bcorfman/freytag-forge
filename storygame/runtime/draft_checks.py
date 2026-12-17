@@ -18,35 +18,6 @@ def review_reasons(
     reasons: list[str] = []
     if reply.discovery is not None:
         reasons.append("discovery")
-    if any(item.kind in {"character", "group"} for item in reply.additions):
-        reasons.append("new_person")
-    if any(item.kind == "area" for item in reply.additions):
-        reasons.append("new_place")
-    validator = ProgressionValidator(after.package)
-    required = {
-        dependency
-        for transition in validator._reachable_transitions(after.current_scene_id)
-        for dependency in transition.required_dependencies
-    }
-    unavailable = unavailable_entity_ids(after.package, after.facts)
-    protected = set(after.package.world.protected_entities)
-    dependency_touched = False
-    protected_touched = False
-    for record in records:
-        if record.get("engine_added") and record.get("op") == "place":
-            continue
-        thing = record.get("thing")
-        if thing in protected:
-            protected_touched = True
-        fallback = any(thing in validator._fallbacks(dependency) for dependency in required)
-        if thing in required or (fallback and (record.get("op") == "damage" or thing in unavailable)):
-            dependency_touched = True
-    if dependency_touched:
-        reasons.append("dependency_touched")
-    if protected_touched:
-        reasons.append("protected_touched")
-    if reply.commitments:
-        reasons.append("new_commitment")
     return reasons
 
 
