@@ -62,8 +62,7 @@ def test_all_offered_replies_parse_and_results_are_frozen():
                 else:
                     parsed.append(parse_draft_reply(encode(reply), opportunity_handles=handles))
             else:
-                handles = tuple(c["fact"] for c in reply["conflicts"])
-                parsed.append(parse_review_reply(encode(reply), fact_handles=handles))
+                parsed.append(parse_review_reply(encode(reply)))
     assert parsed
     with pytest.raises(FrozenInstanceError):
         parsed[0].prose = "changed"
@@ -368,46 +367,6 @@ def test_draft_rule_table(raw, code, field):
         assert caught.value.field == field
 
 
-@pytest.mark.parametrize(
-    "mutate, code, field",
-    [
-        (lambda x: x.update(extra=1), "unknown_field", "extra"),
-        (lambda x: x.update(answers_command=1), "bad_type", "answers_command"),
-        (lambda x: x.update(answers_command="maybe"), "bad_value", "answers_command"),
-        (lambda x: x.update(discovery_met="maybe"), "bad_value", "discovery_met"),
-        (
-            lambda x: x.update(conflicts=[{"caused_by": "draft", "draft_words": "x", "fact": "f1", "uncertain": "no"}]),
-            "bad_type",
-            "conflicts.0.uncertain",
-        ),
-        (
-            lambda x: x.update(
-                conflicts=[{"caused_by": "other", "draft_words": "x", "fact": "f1", "uncertain": False}]
-            ),
-            "bad_value",
-            "conflicts.0.caused_by",
-        ),
-    ],
-)
-def test_review_rule_table(mutate, code, field):
-    value = review_base()
-    mutate(value)
-    with pytest.raises(ReplyRefused) as caught:
-        parse_review_reply(encode(value), fact_handles=("f1",))
-    assert (caught.value.code, caught.value.field) == (code, field)
-
-
-def test_review_missing_and_unknown_handle():
-    value = review_base()
-    del value["conflicts"]
-    refusal(parse_review_reply, value, "missing_field", "conflicts")
-    value = review_base()
-    value["conflicts"] = [{"caused_by": "command", "draft_words": "x", "fact": "f9", "uncertain": False}]
-    with pytest.raises(ReplyRefused) as caught:
-        parse_review_reply(encode(value), fact_handles=("f1",))
-    assert (caught.value.code, caught.value.field) == ("unknown_handle", "conflicts.0.fact")
-
-
 @pytest.mark.parametrize("points_to", ["", "x" * 81, None, 1, True, [], {}])
 def test_e1_may_accept_an_invalid_points_to(points_to):
     value = draft_base()
@@ -431,7 +390,6 @@ def test_e1_may_accept_an_invalid_points_to(points_to):
         ("additions.0.person", "not a mapping", "additions.0.person"),
         ("changes.0", "not a mapping", "changes.0"),
         ("commitments.0", "not a mapping", "commitments.0"),
-        ("conflicts.0", "not a mapping", "conflicts.0"),
     ],
 )
 def test_e1_must_not_accept_wrong_container_shapes(part, bad, field):
@@ -491,10 +449,6 @@ def test_e1_must_not_accept_wrong_container_shapes(part, bad, field):
         ("commitment", {"kind": "promise", "by": "b", "text": "t"}, "commitments.0.about"),
         ("person", {"motivation": "m"}, "additions.0.person.part"),
         ("person", {"part": "p"}, "additions.0.person.motivation"),
-        ("conflict", {"draft_words": "w", "fact": "f", "uncertain": False}, "conflicts.0.caused_by"),
-        ("conflict", {"caused_by": "draft", "fact": "f", "uncertain": False}, "conflicts.0.draft_words"),
-        ("conflict", {"caused_by": "draft", "draft_words": "w", "uncertain": False}, "conflicts.0.fact"),
-        ("conflict", {"caused_by": "draft", "draft_words": "w", "fact": "f"}, "conflicts.0.uncertain"),
     ],
 )
 def test_e1_must_not_accept_missing_required_fields(kind, payload, missing):
@@ -523,6 +477,12 @@ def test_e1_must_not_accept_missing_required_fields(kind, payload, missing):
     with pytest.raises(ReplyRefused) as caught:
         parser(encode(draft if parser is parse_draft_reply else review), **handles)
     assert (caught.value.code, caught.value.field) == ("missing_field", missing)
+
+
+def test_a_review_must_include_discovery_met():
+    with pytest.raises(ReplyRefused) as caught:
+        parse_review_reply(encode({"answers_command": "yes"}))
+    assert (caught.value.code, caught.value.field) == ("missing_field", "discovery_met")
 
 
 @pytest.mark.parametrize(
@@ -745,172 +705,3 @@ def test_e1_must_not_accept_a_commitment_to_over_the_limit(length):
         with pytest.raises(ReplyRefused) as caught:
             parse_draft_reply(encode(draft))
         assert (caught.value.code, caught.value.field) == ("too_long", "commitments.0.to")
-
-
-@pytest.mark.parametrize("value, field", [("maybe", "changes_match")])
-def test_e1_must_not_accept_invalid_review_answers(value, field):
-    review = review_base()
-    review[field] = value
-    with pytest.raises(ReplyRefused) as caught:
-        parse_review_reply(encode(review))
-    assert (caught.value.code, caught.value.field) == ("bad_value", field)
-    assert parse_review_reply(encode(review_base()))
-
-
-@pytest.mark.parametrize(
-    ("where", "override"),
-    [
-        ("attempt", lambda d: d.update(attempt={"about": [], "relocates": [], "extra": 1})),
-        (
-            "commitment",
-            lambda d: d.update(commitments=[{"kind": "promise", "by": "b", "about": ["a"], "text": "t", "extra": 1}]),
-        ),
-    ],
-)
-def test_e1_must_not_accept_unknown_nested_fields(where, override):
-    draft = draft_base()
-    override(draft)
-    with pytest.raises(ReplyRefused) as caught:
-        parse_draft_reply(encode(draft))
-    assert caught.value.code == "unknown_field"
-    assert caught.value.field.endswith("extra")
-
-
-def test_e1_must_not_accept_unknown_review_conflict_field():
-    review = review_base()
-    review["conflicts"] = [{"caused_by": "draft", "draft_words": "w", "fact": "f", "uncertain": False, "extra": 1}]
-    with pytest.raises(ReplyRefused) as caught:
-        parse_review_reply(encode(review), fact_handles=("f",))
-    assert (caught.value.code, caught.value.field) == ("unknown_field", "conflicts.0.extra")
-
-
-def test_review_reply_reads_json_true_and_false_as_yes_and_no_but_nothing_else():
-    reply = {"answers_command": True, "changes_match": False, "discovery_met": True, "conflicts": []}
-    parsed = parse_review_reply(encode(reply), fact_handles=("f1",))
-    assert (parsed.answers_command, parsed.changes_match, parsed.discovery_met) == ("yes", "no", "yes")
-    for field, bad in (
-        ("answers_command", 1),
-        ("changes_match", "maybe"),
-        ("discovery_met", "true"),
-        ("answers_command", None),
-    ):
-        broken = {"answers_command": "yes", "changes_match": "yes", "discovery_met": None, "conflicts": [], field: bad}
-        with pytest.raises(ReplyRefused):
-            parse_review_reply(encode(broken), fact_handles=("f1",))
-
-
-def test_review_reply_tolerates_one_object_envelope_and_bare_values():
-    raw = (
-        'Here is the review object: {"answers_command": yes, "changes_match": no, '
-        '"discovery_met": "null", "conflicts": [{"caused_by":"draft",'
-        '"draft_words":"quoted", "fact_handle":"none", "uncertain":"true"}]} explanation'
-    )
-    parsed = parse_review_reply(raw, fact_handles=("f1",))
-    assert (parsed.answers_command, parsed.changes_match, parsed.discovery_met) == ("yes", "no", None)
-    assert parsed.conflicts[0].fact is None
-    assert parsed.conflicts[0].uncertain is True
-
-
-@pytest.mark.parametrize(
-    ("raw", "expected"),
-    [
-        (
-            """Here is the review of the draft:
-
-* answers_command: yes
-* changes_match: yes
-* discovery_met: yes
-* conflicts: []
-
-The draft answers the player's command to look around ...""",
-            ("yes", "yes", "yes"),
-        ),
-        (
-            """Review:
-- **answers_command**: **no**
-- `changes_match`: `no`
-- discovery_met: null
-- conflicts: none
-More explanation.""",
-            ("no", "no", None),
-        ),
-        (
-            """* answers_command: yes
-* changes_match: no
-* discovery_met: uncertain
-* conflicts: []""",
-            ("yes", "no", "uncertain"),
-        ),
-        (
-            """* answers_command: yes
-
-* changes_match: yes
-* discovery_met: yes
-* conflicts: []""",
-            ("yes", "yes", "yes"),
-        ),
-    ],
-)
-def test_a_bullet_list_review_with_no_conflicts_is_read(raw, expected):
-    parsed = parse_review_reply(raw)
-    assert (parsed.answers_command, parsed.changes_match, parsed.discovery_met) == expected
-    assert parsed.conflicts == ()
-
-
-@pytest.mark.parametrize(
-    "raw",
-    [
-        "* note: see below:\n* answers_command: yes\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
-        '* answers_command: "yesx\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []',
-        "* answers_command: yes\n* changes_match: yes\n* conflicts: []",
-        "* answers_command: yes\n* answers_command: no\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
-        "* answers_command: maybe\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
-        "* answers_command: yes\n* changes_match: maybe\n* discovery_met: yes\n* conflicts: []",
-        "* answers_command: yes\n* changes_match: yes\n* discovery_met: maybe\n* conflicts: []",
-        "* answers_command: yes\n* changes_match: yes\n* discovery_met: yes\n* conflicts: [x]",
-        "* answers_command: yes\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []\n* nested",
-        "* answers_command: yes\ncomment\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
-        "* answers_command: yes\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []\n* note: []",
-        "* answers_command: yes**\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
-        "* answers_command: abyes**\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
-        "First intro:\nSecond intro:\n"
-        "* answers_command: yes\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
-        "",
-        "Not an intro\n* answers_command: yes\n* changes_match: yes\n* discovery_met: yes\n* conflicts: []",
-    ],
-)
-def test_a_bullet_list_review_is_refused_when_it_is_not_exactly_the_four_fields(raw):
-    with pytest.raises(ReplyRefused) as caught:
-        parse_review_reply(raw)
-    assert caught.value.code == "bad_json"
-
-
-def test_a_review_with_json_is_not_read_as_bullets():
-    raw = """A stray { means JSON:
-* answers_command: yes
-* changes_match: yes
-* discovery_met: yes
-* conflicts: []"""
-    with pytest.raises(ReplyRefused) as caught:
-        parse_review_reply(raw)
-    assert caught.value.code == "bad_json"
-
-    parsed = parse_review_reply(encode(review_base()))
-    assert (parsed.answers_command, parsed.changes_match, parsed.discovery_met) == ("yes", "yes", None)
-
-
-@pytest.mark.parametrize("raw", ['prefix {"answers_command":"yes"', '{"answers_command":"yes"} {"x":1}'])
-def test_review_reply_rejects_incomplete_or_extra_objects(raw):
-    with pytest.raises(ReplyRefused) as caught:
-        parse_review_reply(raw)
-    assert caught.value.code == "bad_json"
-
-
-def test_review_reply_accepts_fact_alias_and_rejects_both_aliases():
-    value = {
-        **review_base(),
-        "conflicts": [{"caused_by": "draft", "draft_words": "x", "fact_handle": "f1", "uncertain": False}],
-    }
-    assert parse_review_reply(encode(value), fact_handles=("f1",)).conflicts[0].fact == "f1"
-    value["conflicts"][0]["fact"] = "f1"
-    refusal(parse_review_reply, value, "bad_value", "conflicts.0.fact")

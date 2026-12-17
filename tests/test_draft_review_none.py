@@ -16,7 +16,7 @@ def _state() -> RuntimeState:
     return state
 
 
-def test_person_addition_review_draft_does_not_end_with_none() -> None:
+def test_person_addition_does_not_request_a_review() -> None:
     prose = "Kristin notices a guard by the door."
     reply = {
         "prose": prose,
@@ -41,19 +41,8 @@ def test_person_addition_review_draft_does_not_end_with_none() -> None:
 
     def model(request):
         requests.append(request)
-        if request.kind == "review":
-            return json.dumps(
-                {
-                    "answers_command": "yes",
-                    "changes_match": "yes",
-                    "discovery_met": "null",
-                    "conflicts": [],
-                }
-            )
         return json.dumps(reply)
 
     run_draft_line(_state(), "Call to someone outside.", model)
 
-    review = next(request for request in requests if request.kind == "review")
-    assert review.payload["draft"] == prose
-    assert not review.payload["draft"].endswith("None")
+    assert all(request.kind == "draft" for request in requests)

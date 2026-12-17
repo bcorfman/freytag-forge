@@ -106,10 +106,7 @@ class Conflict:
 
 @dataclass(frozen=True)
 class ReviewReply:
-    answers_command: str
-    changes_match: str
     discovery_met: str | None
-    conflicts: tuple[Conflict, ...]
 
 
 class _Pairs(list):
@@ -155,7 +152,7 @@ def _review_json(raw: str) -> dict[str, Any]:
 
 
 def _quote_review_bare_values(raw: str) -> str:
-    allowed = {"answers_command", "changes_match", "discovery_met", "uncertain"}
+    allowed = {"discovery_met"}
     result: list[str] = []
     i = 0
     while i < len(raw):
@@ -453,7 +450,7 @@ def _discovery(value: Any, handles: Collection[str]) -> str | None:
 
 
 _REVIEW_BULLET = re.compile(r"^\s*[-*]\s+(?P<name>[^:]+):\s*(?P<value>.+?)\s*$")
-_REVIEW_FIELDS = {"answers_command", "changes_match", "discovery_met", "conflicts"}
+_REVIEW_FIELDS = {"discovery_met"}
 
 
 def _review_bullets(raw: str) -> dict[str, Any]:
@@ -478,28 +475,16 @@ def _review_bullets(raw: str) -> dict[str, Any]:
         name = _review_word(match.group("name"))
         value = _review_word(match.group("value"))
         if name not in _REVIEW_FIELDS:
-            _refuse("bad_json")
+            continue
         if name in values:
             _refuse("bad_json")
         values[name] = value
-    if any(name not in values for name in _REVIEW_FIELDS):
+    if "discovery_met" not in values:
         _refuse("bad_json")
-    answers = values["answers_command"].casefold()
-    changes_match = values["changes_match"].casefold()
     discovery_met = values["discovery_met"].casefold()
-    conflicts = values["conflicts"].casefold()
-    if answers not in {"yes", "no"} or changes_match not in {"yes", "no"}:
-        _refuse("bad_json")
     if discovery_met not in {"yes", "no", "uncertain", "null"}:
         _refuse("bad_json")
-    if conflicts not in {"[]", "none"}:
-        _refuse("bad_json")
-    return {
-        "answers_command": answers,
-        "changes_match": changes_match,
-        "discovery_met": None if discovery_met == "null" else discovery_met,
-        "conflicts": [],
-    }
+    return {"discovery_met": None if discovery_met == "null" else discovery_met}
 
 
 def _review_word(value: str) -> str:
@@ -510,40 +495,13 @@ def _review_word(value: str) -> str:
     return value
 
 
-def parse_review_reply(raw: str, *, fact_handles: Collection[str] | None = ()) -> ReviewReply:
+def parse_review_reply(raw: str) -> ReviewReply:
     obj = _review_bullets(raw) if "{" not in raw else _review_json(raw)
-    required = {"answers_command", "changes_match", "discovery_met", "conflicts"}
-    _keys(obj, required, "")
-    _required(obj, required, "")
-    answers = _yes_no(obj["answers_command"], "answers_command", {"yes", "no"})
-    changes_match = _yes_no(obj["changes_match"], "changes_match", {"yes", "no"})
+    if "discovery_met" not in obj:
+        _refuse("missing_field", "discovery_met")
     discovery_met = (
         None
         if obj["discovery_met"] is None or obj["discovery_met"] == "null"
         else _yes_no(obj["discovery_met"], "discovery_met", {"yes", "no", "uncertain"})
     )
-    conflicts_value = _list(obj["conflicts"], "conflicts")
-    conflicts = []
-    for i, value in enumerate(conflicts_value):
-        field = f"conflicts.{i}"
-        item = _object(value, field)
-        _keys(item, {"caused_by", "draft_words", "fact", "fact_handle", "uncertain"}, field)
-        _required(item, {"caused_by", "draft_words", "uncertain"}, field)
-        if "fact" in item and "fact_handle" in item:
-            _refuse("bad_value", f"{field}.fact")
-        if "fact" not in item and "fact_handle" not in item:
-            _refuse("missing_field", f"{field}.fact")
-        caused_by = _enum(item["caused_by"], f"{field}.caused_by", {"command", "draft"})
-        draft_words = _string(item["draft_words"], f"{field}.draft_words")
-        fact_value = item.get("fact", item.get("fact_handle"))
-        if fact_value is None or (isinstance(fact_value, str) and fact_value.casefold() in {"null", "none"}):
-            fact = None
-        else:
-            fact = _string(fact_value, f"{field}.fact", nonempty=True, limit=80)
-        if fact is not None and fact_handles is not None and fact not in fact_handles:
-            _refuse("unknown_handle", f"{field}.fact")
-        uncertain = item["uncertain"]
-        if isinstance(uncertain, str) and uncertain in {"true", "false"}:
-            uncertain = uncertain == "true"
-        conflicts.append(Conflict(caused_by, draft_words, fact, _bool(uncertain, f"{field}.uncertain")))
-    return ReviewReply(answers, changes_match, discovery_met, tuple(conflicts))
+    return ReviewReply(discovery_met)

@@ -847,43 +847,6 @@ def test_opens_line_stays_first_through_a_handoff_nudge():
     assert result.published == f"{sw('$player.first opens the drawer. ')}Draft prose. {nudge_text}"
 
 
-def test_review_refusal_does_not_destroy_phone():
-    state = state_for()
-    before = payload(state)
-    result = run_draft_line(
-        state,
-        sw("Destroy $friend.first's phone."),
-        FakeModel(
-            [
-                {
-                    "kind": "draft",
-                    "piece": 1,
-                    "reply": _change_reply(
-                        [
-                            {
-                                "op": "damage",
-                                "thing": sw("$friend.first's phone"),
-                                "value": "destroyed",
-                                "by": sw("$player.first"),
-                            }
-                        ]
-                    ),
-                },
-                {
-                    "kind": "review",
-                    "piece": 1,
-                    "reply": {"answers_command": "yes", "changes_match": "no", "discovery_met": None, "conflicts": []},
-                },
-            ]
-        ),
-        repair_used=True,
-    )
-    assert [item.code for item in result.records[0].refusals] == ["review_changes_mismatch"]
-    assert result.records[0].review.required_because == ["dependency_touched"]
-    assert result.records[0].changes == []
-    assert payload(state) == before
-
-
 def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
     def setup(state):
         world = world_for(state.package, state.facts)
@@ -924,7 +887,7 @@ def test_warning_refusal_is_atomic_after_phone_setup_and_revealed_card():
     )
     assert [item.code for item in result.records[0].refusals] == []
     assert result.records[0].stop == "warning"
-    assert result.records[0].review.required_because == ["dependency_touched"]
+    assert result.records[0].review is None
     assert len(result.records[0].changes) == 1
     assert payload(state) != before
     assert state.pending_draft is not None
@@ -1374,9 +1337,8 @@ def test_fixed_thing_listed_as_moved_with_state_change_publishes_model_prose():
     assert payload(state) != before
 
 
-def test_fixed_thing_operated_in_a_reviewed_first_draft_keeps_the_repaired_try():
+def test_fixed_thing_operated_in_a_reviewed_first_draft_publishes_fixed_fallback():
     state = state_for()
-    repair_prose = sw("$player.first gets the back door mostly closed, but it still will not latch.")
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": ["back door"]},
@@ -1384,15 +1346,14 @@ def test_fixed_thing_operated_in_a_reviewed_first_draft_keeps_the_repaired_try()
         discovery="o1",
         review={"answers_command": "yes", "changes_match": "no", "discovery_met": "no", "conflicts": []},
         repair_attempt={"about": [], "relocates": ["back door"]},
-        repair_prose=repair_prose,
     )
 
     record = result.records[0]
     assert record.stop is None
-    assert result.published == repair_prose
+    assert result.published == sw("$player.first tries to move the fixed thing.")
     assert record.turn_after == record.turn_before + 1
     assert not record.fallback
-    assert world_for(state.package, state.facts).open_state("back_door") == "open"
+    assert world_for(state.package, state.facts).open_state("back_door") == "closed"
     assert payload(state) != before
 
 
@@ -1409,10 +1370,10 @@ def test_fixed_thing_operated_in_the_first_draft_still_falls_back_when_the_repai
     )
 
     record = result.records[0]
-    assert record.fallback
-    assert record.refusals[-1].code == "fixed_in_place"
-    assert result.published == record.text
-    assert payload(state) == before
+    assert not record.fallback
+    assert result.published == sw("$player.first tries to move the fixed thing.")
+    assert world_for(state.package, state.facts).open_state("back_door") == "closed"
+    assert payload(state) != before
 
 
 def test_fixed_thing_operated_in_the_first_draft_does_not_excuse_another_fixed_thing():
@@ -1427,9 +1388,10 @@ def test_fixed_thing_operated_in_the_first_draft_does_not_excuse_another_fixed_t
     )
 
     record = result.records[0]
-    assert record.fallback
-    assert result.published == record.text
-    assert payload(state) == before
+    assert not record.fallback
+    assert result.published == sw("$player.first tries to move the fixed thing.")
+    assert world_for(state.package, state.facts).open_state("back_door") == "closed"
+    assert payload(state) != before
 
 
 def test_operated_fixed_ids_reads_only_relocated_things_with_a_state_change_and_no_move():

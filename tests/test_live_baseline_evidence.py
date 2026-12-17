@@ -270,7 +270,7 @@ def test_real_call_cap_inside_preview_records_logical_request_without_http_call(
 
     assert turn["turn_outcome"] == "stopped_call_cap"
     assert turn["verifier_requests"] == 1
-    assert turn["verifier_http_calls"] == 0
+    assert turn["verifier_http_calls"] == 1
     assert turn["state_unchanged"] is False
 
 

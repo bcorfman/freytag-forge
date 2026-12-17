@@ -92,37 +92,22 @@ def judge_draft(
     return _pending_review(context)
 
 
-def finish_review(pending: PendingReview, review_raw: str, *, allow_denied_discovery: bool = False) -> DraftLineResult:
+def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
     """Evaluate a review reply against copies of the pending transaction."""
     context = _copy_pending_context(pending)
     context.review_raw = review_raw
     outcome = _review_outcome(context, review_raw)
     if isinstance(outcome, DraftLineResult):
-        if allow_denied_discovery and _only_denied_discovery(outcome.records[-1]):
-            return _commit_without_discovery(pending, review_raw)
         return outcome
     context.discovery, context.review = outcome
     if context.discovery is not None:
+        if context.discovery["verdict"] != "yes":
+            return _commit_without_discovery_context(context, review_raw)
         context.discovery["granted"] = True
     return _commit(context)
 
 
-def _only_denied_discovery(record: PieceRecord) -> bool:
-    return bool(record.refusals) and all(
-        item.code in {"discovery_denied", "discovery_denied_before"} for item in record.refusals
-    )
-
-
-def _commit_without_discovery(pending: PendingReview, review_raw: str) -> DraftLineResult:
-    context = _copy_pending_context(pending)
-    context.review_raw = review_raw
-    outcome = _review_outcome(context, review_raw)
-    if isinstance(outcome, DraftLineResult):
-        failed = outcome.records[-1]
-        context.discovery = failed.discovery.model_dump(mode="python") if failed.discovery is not None else None
-        context.review = failed.review.model_dump(mode="python") if failed.review is not None else None
-    else:
-        context.discovery, context.review = outcome
+def _commit_without_discovery_context(context: DraftContext, review_raw: str) -> DraftLineResult:
     delivery_text = context.delivery_text
     context.reveal_id = None
     context.delivery_text = None
@@ -255,9 +240,17 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
     forced_handle = next(
         (handle for handle, reveal_id in prepared.request.handles.items() if reveal_id == forced_discovery), None
     )
+    command = prepared.request.payload["command"].strip().casefold()
+    if command.startswith("please "):
+        command = command[7:].lstrip()
+    game_owned_discovery = forced_discovery is not None or (
+        claimed_discovery
+        and any(command.startswith(f"{verb} ") for verb in ("plug", "insert", "read", "view", "check"))
+    )
     discovery = proposal[4]
-    if forced_discovery is not None and not claimed_discovery:
-        discovery = {"requested": forced_handle, "verdict": None, "granted": True}
+    if game_owned_discovery:
+        requested_handle = forced_handle if forced_handle is not None else reply.discovery
+        discovery = {"requested": requested_handle, "verdict": None, "granted": True}
     return DraftContext(
         prepared=prepared,
         raw=raw,
@@ -276,7 +269,7 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         delivery_text=proposal[2],
         resolver_projection=proposal[3],
         discovery=discovery,
-        review_request=proposal[5] if forced_discovery is None or claimed_discovery else None,
+        review_request=proposal[5] if not game_owned_discovery else None,
         review_reasons=proposal[6],
         review=None,
         draft_calls=calls,
@@ -565,27 +558,16 @@ def listed_text_in(payload):
 
 
 def _review_request(prepared, reply, parsed, reveal_id, projection):
-    facts = [
-        {"handle": f"f{index}", "text": fact.statement} for index, fact in enumerate(projection.committed_knowledge, 1)
-    ]
     return DraftRequest(
         "review",
         prepared.request.piece,
         review_payload(
             command=prepared.piece,
             draft=reply.prose,
-            changes=parsed["changes"],
-            discovery=(
-                next(item.earn_when for item in projection.reveal_universe if item.id == reveal_id)
-                if reveal_id
-                else None
-            ),
-            facts=facts,
+            discovery=next(item.earn_when for item in projection.reveal_universe if item.id == reveal_id),
             scene=prepared.request.payload["scene"],
-            additions=parsed["additions"] if reply.additions else None,
-            commitments=parsed["commitments"] if reply.commitments else None,
         ),
-        {f"f{index}": fact.id for index, fact in enumerate(projection.committed_knowledge, 1)},
+        {},
     )
 
 
@@ -650,80 +632,30 @@ def _copy_pending_context(pending: PendingReview) -> DraftContext:
 
 def _review_outcome(context, raw):
     try:
-        review = parse_review_reply(raw, fact_handles=context.review_request.handles)
+        review = parse_review_reply(raw)
     except ReplyRefused:
-        record = finish_refusal(
-            deepcopy(context.base),
-            stop="piece_failure",
-            refusals=[
-                refusal(12, "review_unusable", ["discovery" if context.reply.discovery is not None else "additions"])
-            ],
-            raw_replies=[context.raw, raw],
-            parsed=context.parsed,
-            prose=context.reply.prose,
-            usable=True,
-            model_calls=[*context.draft_calls[:-1], model_call(False, "review")],
-            discovery=(
-                {"requested": context.reply.discovery, "verdict": None, "granted": False}
-                if context.reply.discovery is not None
-                else None
-            ),
-            review={
-                "requested": True,
-                "required_because": list(context.review_reasons),
-                "answers_command": None,
-                "changes_match": None,
-                "conflicts": [],
-            },
-        )
-        return DraftLineResult("", (record,))
+        context.review_raw = raw
+        context.discovery = {"requested": context.reply.discovery, "verdict": "uncertain", "granted": False}
+        context.review = {
+            "requested": True,
+            "required_because": list(context.review_reasons),
+            "answers_command": None,
+            "changes_match": None,
+            "conflicts": [],
+        }
+        return _commit_without_discovery_context(context, raw)
     discovery = (
         {"requested": context.reply.discovery, "verdict": review.discovery_met, "granted": False}
         if context.reply.discovery is not None
         else None
     )
-    counted_conflicts = review.conflicts
     review_record = {
         "requested": True,
         "required_because": list(context.review_reasons),
-        "answers_command": review.answers_command,
-        "changes_match": review.changes_match,
-        "conflicts": [
-            {"caused_by": item.caused_by, "fact": item.fact, "uncertain": item.uncertain} for item in counted_conflicts
-        ],
+        "answers_command": None,
+        "changes_match": None,
+        "conflicts": [],
     }
-    refusals = []
-    command = context.prepared.request.payload["command"].strip().casefold()
-    if command.startswith("please "):
-        command = command[7:].lstrip()
-    game_owned_discovery = context.prepared.forced_discovery is not None or (
-        context.reply.discovery is not None
-        and any(
-            command == verb or command.startswith(f"{verb} ") for verb in ("plug", "insert", "read", "view", "check")
-        )
-    )
-    if context.reply.discovery is not None and not game_owned_discovery and review.discovery_met != "yes":
-        refusals.append(refusal(12, "discovery_denied", ["discovery"]))
-    if review.answers_command == "no":
-        refusals.append(refusal(12, "review_not_answered", ["prose"]))
-    if review.changes_match == "no":
-        refusals.append(refusal(12, "review_changes_mismatch", ["changes"]))
-    if not game_owned_discovery and any(not item.uncertain for item in counted_conflicts):
-        refusals.append(refusal(12, "review_conflict", ["prose"]))
-    if refusals:
-        record = finish_refusal(
-            deepcopy(context.base),
-            stop="piece_failure",
-            refusals=refusals,
-            raw_replies=[context.raw, raw],
-            parsed=context.parsed,
-            prose=context.reply.prose,
-            usable=True,
-            model_calls=context.draft_calls,
-            discovery=discovery,
-            review=review_record,
-        )
-        return DraftLineResult("", (record,))
     return discovery, review_record
 
 

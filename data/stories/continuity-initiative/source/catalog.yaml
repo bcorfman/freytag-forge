@@ -705,6 +705,8 @@ items:
     kind: thing
     fixed: true
     description: A dial on the return line of the cooling manifold.
+  drawer_markings:
+    name: drawer markings
 kinds:
   desk:
     is:

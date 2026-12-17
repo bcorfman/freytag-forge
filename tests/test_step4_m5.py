@@ -39,7 +39,7 @@ def _fixtures(tmp_path: Path) -> tuple[Path, Path, Path]:
     ledger = tmp_path / "ledger.jsonl"
     rows = []
     for proof, case, command, opportunity in (
-        ("m3", "fault-case", "Open the drawer.", False),
+        ("m3", "fault-case", "Open the drawer.", True),
         ("m4", "safe-case", "Inspect the desk.", True),
     ):
         user = _payload(command, opportunity)
@@ -95,10 +95,7 @@ def test_build_is_blind_deterministic_and_includes_story_text_from_lines(tmp_pat
 def test_llama_scorer_counts_every_certain_conflict():
     review = json.dumps(
         {
-            "answers_command": "yes",
-            "changes_match": "yes",
-            "discovery_met": None,
-            "conflicts": [{"caused_by": "draft", "draft_words": "authored text", "fact": "f1", "uncertain": False}],
+            "discovery_met": "no",
         }
     )
     assert _llama_objected(review)
@@ -121,7 +118,7 @@ def test_score_counts_threshold_inputs(tmp_path: Path):
     sheet = out / "m5-label-sheet.md"
     for _item_id, item in key["items"].items():
         sheet.write_text(sheet.read_text().replace("Label:\n", f"Label: {item['claude_class']}\n", 1))
-    yes = json.dumps({"answers_command": "yes", "changes_match": "yes", "discovery_met": None, "conflicts": []})
+    yes = json.dumps({"discovery_met": "yes"})
     jev = json.dumps(
         {
             "answers_command": {"noul": 1},

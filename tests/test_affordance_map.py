@@ -157,6 +157,14 @@ def test_whole_package_findings_match_recorded_gaps():
         for gate in ("t_1a_1b:friend_lead_actionable", "t_1a_1b:patrol_return_pressure")
         for check in (2, 3)
     )
+    expected.extend(
+        {"check": 3, "scene_id": "1A", "gate": gate, "subject": "drawer_markings"}
+        for gate in (
+            "t_1a_1b:friend_lead_actionable",
+            "t_1a_1b:patrol_return_pressure",
+            "t_1a_1b:key_evidence_recovered",
+        )
+    )
     actual = [
         {key: finding[key] for key in ("check", "scene_id", "gate", "subject")}
         for finding in check_affordance_map(package, amap)

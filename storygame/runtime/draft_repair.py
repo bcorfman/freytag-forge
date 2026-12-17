@@ -87,11 +87,6 @@ _REASONS = {
     "commitment_refused": "That promise or relationship is not possible.",
     "discovery_not_eligible": "That discovery cannot be earned after these changes.",
     "discovery_denied": "The listed discovery was not earned.",
-    "discovery_denied_before": "The listed discovery was not earned.",
-    "review_not_answered": "The draft does not answer the player's command.",
-    "review_changes_mismatch": "The listed changes do not match the draft.",
-    "review_conflict": "The draft goes against an established fact.",
-    "review_unusable": "The review reply was not usable.",
     "protected_harm_not_by_player": "That harm must not happen unless the player character causes it.",
     "narration_safety": "The prose says something it may not say here.",
 }
@@ -351,8 +346,6 @@ def repair_payload(
     problems = []
     for refusal in refusals:
         code = refusal["code"]
-        if code == "review_conflict":
-            continue
         for field in refusal.get("fields", ("",)) or ("",):
             problem = reason_for(refusal["step"], code)
             if code == "narration_known_term_leak" and refusal.get("term"):

@@ -571,6 +571,27 @@ claims:
     - - lake photograph
       - photograph
       - photo
+  k_sl_1a_m_r1:
+    aliases:
+    - drawer markings
+    - the drawer initials
+    action_evidence:
+    - - look
+      - examine
+      - inspect
+      - check
+    - - drawer
+      - drawer's
+      - workstation
+      - handle
+      - initials
+    must_convey:
+    - - three letters
+      - KMS
+    - - scratched
+      - carved
+      - cuts
+    - - initials
 deliveries:
   federal_program_known:
     must_convey:

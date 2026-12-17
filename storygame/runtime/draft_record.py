@@ -113,9 +113,9 @@ class _Conflict(_RecordModel):
 class _Review(_RecordModel):
     requested: bool
     required_because: list[str]
-    answers_command: Literal["yes", "no"] | None
-    changes_match: Literal["yes", "no"] | None
-    conflicts: list[_Conflict]
+    answers_command: Literal["yes", "no"] | None = None
+    changes_match: Literal["yes", "no"] | None = None
+    conflicts: list[_Conflict] = []
 
 
 class _Repair(_RecordModel):

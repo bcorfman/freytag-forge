@@ -13,7 +13,6 @@ from storygame.runtime.draft_names import NameBinding
 from storygame.runtime.draft_reply import parse_draft_reply
 from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.draft_turn import run_draft_line
-from storygame.runtime.draft_types import DraftTransportError
 from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.facts import Fact
 from storygame.runtime.persistence import RuntimeStateSqliteStore
@@ -431,11 +430,7 @@ def test_a_new_person_or_group_is_reviewed_and_created():
         record = result.records[0]
         assert record.stop is None
         assert record.discovery is None
-        assert record.review.required_because == ["new_person"]
-        assert fake.requests[1].kind == "review"
-        assert "discovery" not in fake.requests[1].payload
-        assert fake.requests[1].payload["reply_format"]["discovery_met"] == "null"
-        assert fake.requests[1].payload["additions"]
+        assert record.review is None
         world = world_for(state.package, state.facts)
         entity_id = next(entity for entity in world.entity_ids() if world.name(entity) == "new person")
         assert world.is_a(entity_id, kind)
@@ -473,7 +468,7 @@ def test_two_new_people_or_groups_per_scene_and_no_more():
     assert not any(world.name(entity) == "third person" for entity in world.entity_ids())
 
 
-def test_a_refused_review_creates_nobody():
+def test_a_new_person_is_committed_without_review():
     state = state_for()
     fake = JsonModel(
         [
@@ -485,50 +480,47 @@ def test_a_refused_review_creates_nobody():
 
     result = run_draft_line(state, "Call outside.", fake, repair_used=True)
 
-    assert result.records[0].refusals[0].code == "review_not_answered"
-    assert result.records[0].discovery is None
-    assert payload(state) == before
+    assert result.records[0].refusals == []
+    assert result.records[0].stop is None
+    assert payload(state) != before
     world = world_for(state.package, state.facts)
-    assert not any(world.name(entity) == "new person" for entity in world.entity_ids())
+    assert any(world.name(entity) == "new person" for entity in world.entity_ids())
 
 
-def test_unusable_review_is_repaired_once_and_then_can_commit():
+def test_a_non_discovery_reply_is_not_reviewed_or_repaired():
     state = state_for()
     fake = JsonModel([reply(additions=[person_addition()]), "not json", review_reply()])
 
     result = run_draft_line(state, "Call outside.", fake)
 
     assert result.records[0].stop is None
-    assert result.records[0].repair.attempted is True
-    assert len(fake.requests) == 3
+    assert result.records[0].repair is None
+    assert len(fake.requests) == 1
 
 
-def test_unusable_review_twice_refuses_with_additions_field():
+def test_unusable_review_is_ignored_when_no_discovery_is_claimed():
     state = state_for()
     fake = JsonModel([reply(additions=[person_addition()]), "not json", "still not json"])
 
     result = run_draft_line(state, "Call outside.", fake)
 
-    refusal = result.records[0].refusals[0]
-    assert refusal.code == "review_unusable"
-    assert refusal.fields == ["additions"]
-    assert result.records[0].discovery is None
-    assert payload(state) == payload(state_for())
+    assert result.records[0].refusals == []
+    assert result.records[0].stop is None
+    assert len(fake.requests) == 1
 
 
-def test_lost_review_call_keeps_discovery_null_for_a_new_person():
+def test_no_review_call_is_needed_for_a_new_person():
     state = state_for()
 
     def model(request):
         if request.kind == "draft":
             return json.dumps(reply(additions=[person_addition()]))
-        raise DraftTransportError("lost")
+        raise AssertionError("a non-discovery proposal must not be reviewed")
 
     result = run_draft_line(state, "Call outside.", model)
 
-    assert result.records[0].stop == "infrastructure"
-    assert result.records[0].discovery is None
-    assert result.records[0].review.required_because == ["new_person"]
+    assert result.records[0].stop is None
+    assert result.records[0].review is None
 
 
 def test_people_review_call_limit_has_no_discovery():
@@ -538,9 +530,8 @@ def test_people_review_call_limit_has_no_discovery():
     result = run_draft_line(state, "Call outside.", fake, calls_used=3)
 
     assert not fake.requests or [request.kind for request in fake.requests] == ["draft"]
-    assert result.records[0].stopped_by_call_limit is True
-    assert result.records[0].discovery is None
-    assert result.records[0].review.required_because == ["new_person"]
+    assert result.records[0].stopped_by_call_limit is False
+    assert result.records[0].review is None
 
 
 def test_t08_without_commitments_creates_and_reviews_new_person():
@@ -551,12 +542,12 @@ def test_t08_without_commitments_creates_and_reviews_new_person():
     )
     draft = dict(case["calls"][0]["reply"], commitments=[])
     state = state_for()
-    fake = JsonModel([draft, case["calls"][1]["reply"]])
+    fake = JsonModel([draft])
 
     result = run_draft_line(state, case["line"], fake)
 
     assert result.records[0].stop is None
-    assert result.records[0].review.required_because == ["new_person"]
+    assert result.records[0].review is None
     assert result.records[0].additions[0].kind == "character"
 
 
@@ -595,7 +586,7 @@ def test_a_new_place_is_connected_and_reachable(tmp_path):
     result = run_draft_line(state, "Look around.", fake)
 
     assert result.records[0].stop is None
-    assert result.records[0].review.required_because == ["new_place"]
+    assert result.records[0].review is None
     world = world_for(state.package, state.facts)
     new_room = world.matching_ids("new room")[0]
     assert new_room in reachable_places(state)[0]

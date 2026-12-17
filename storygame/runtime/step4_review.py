@@ -16,18 +16,16 @@ def review_payload_from_saved(draft_user: dict, raw_reply: str) -> dict:
             raw_reply,
             opportunity_handles=[item["handle"] for item in opportunities],
         )
+        if reply.discovery is None:
+            raise ValueError("a review requires a claimed discovery")
         discovery = None
         if reply.discovery is not None:
             discovery = next(item["earn_when"] for item in opportunities if item["handle"] == reply.discovery)
         return review_payload(
             command=draft_user["command"],
             draft=reply.prose,
-            changes=raw["changes"],
             discovery=discovery,
-            facts=[{"handle": f"f{i}", "text": text} for i, text in enumerate(draft_user.get("known", []), 1)],
             scene=draft_user["scene"],
-            additions=raw["additions"] if reply.additions else None,
-            commitments=raw["commitments"] if reply.commitments else None,
         )
     except (ReplyRefused, KeyError, TypeError, ValueError, json.JSONDecodeError) as error:
         raise ValueError("unparseable or refused draft reply") from error
