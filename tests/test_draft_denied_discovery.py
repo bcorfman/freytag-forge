@@ -31,7 +31,7 @@ def _clean_reply():
     return _draft()
 
 
-def test_a_denied_discovery_after_a_repair_publishes_without_it():
+def test_a_denied_discovery_publishes_without_a_repair():
     state = _state()
     fake = FakeModel(
         [
@@ -46,8 +46,8 @@ def test_a_denied_discovery_after_a_repair_publishes_without_it():
     record = result.records[0]
     assert result.published == record.text
     assert "That did not work." not in result.published
-    assert record.repair is not None and record.repair.attempted
-    assert record.discovery is None
+    assert record.repair is None
+    assert record.discovery is not None and record.discovery.granted is False
     assert [item.code for item in record.refusals] == ["discovery_denied"]
     assert record.deliveries == []
 
@@ -67,12 +67,12 @@ def test_a_repeated_denied_claim_publishes_without_it():
     record = result.records[0]
     assert "That did not work." not in result.published
     assert record.discovery is not None and record.discovery.granted is False
-    assert [item.code for item in record.refusals] == ["discovery_denied", "discovery_denied_before"]
-    assert [call.kind for call in record.model_calls] == ["draft", "review", "draft"]
+    assert [item.code for item in record.refusals] == ["discovery_denied"]
+    assert [call.kind for call in record.model_calls] == ["draft", "review"]
     assert record.deliveries == []
 
 
-def test_a_denied_discovery_still_gets_its_one_repair():
+def test_a_denied_discovery_does_not_get_a_repair():
     state = _state()
     fake = FakeModel(
         [
@@ -84,12 +84,11 @@ def test_a_denied_discovery_still_gets_its_one_repair():
 
     result = run_draft_line(state, COMMAND, fake)
 
-    assert len(fake.requests) == 3
-    assert "repair" in fake.requests[2].payload
-    assert result.records[0].repair is not None and result.records[0].repair.attempted
+    assert len(fake.requests) == 2
+    assert result.records[0].repair is None
 
 
-def test_a_denied_discovery_with_a_counted_conflict_is_still_refused():
+def test_a_denied_discovery_ignores_a_counted_conflict():
     state = _state()
     fake = FakeModel(
         [
@@ -107,9 +106,9 @@ def test_a_denied_discovery_with_a_counted_conflict_is_still_refused():
 
     result = run_draft_line(state, COMMAND, fake, repair_used=True)
 
-    assert result.published.startswith("That did not work.")
-    assert [item.code for item in result.records[0].refusals] == ["discovery_denied", "review_conflict"]
-    assert state.turn_index == 0
+    assert not result.published.startswith("That did not work.")
+    assert [item.code for item in result.records[0].refusals] == ["discovery_denied"]
+    assert state.turn_index == 1
 
 
 def test_no_condition_asks_for_what_the_reply_cannot_show():

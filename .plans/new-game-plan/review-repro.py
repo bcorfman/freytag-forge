@@ -70,7 +70,12 @@ scene = yaml.safe_load((ROOT / "source/scenes/1A.yaml").read_text())
 entry = scene["entry"]
 check("the opening mentions the drawer", "drawer" in entry, entry[-300:])
 check("the opening shows no initials", "KMS" not in entry)
-claims = [r for reveal in scene["reveals"] for key, r in reveal.items() if isinstance(r, dict) and "text" in r]
+claims = [
+    variant
+    for reveal in scene["reveals"]
+    for variant in (reveal.get("variants", {}) or {}).values()
+    if isinstance(variant, dict) and "text" in variant
+]
 texts = [str(r["text"]) for r in claims]
 check(
     "looking over the workstation notices a mark, without the letters",

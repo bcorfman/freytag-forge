@@ -345,6 +345,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "refrigerator_magnet": ItemPlacement(
             parent="kitchen_refrigerator", text="holding the lake photograph to the refrigerator"
         ),
+        "drawer_markings": ItemPlacement(parent="friend_workstation", text="scratched into the drawer front"),
     }
     assert package.scenes[0].metadata.setting_facts == (
         "Sirens carry from the next street.",
@@ -614,6 +615,7 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_1a_a_r1",
         "k_sl_1a_g_r1",
         "k_sl_1a_g_r2",
+        "k_sl_1a_m_r1",
         "k_sl_1a_l_r2",
         "k_sl_1a_h_r1",
         "k_sl_1a_i_r1",
@@ -1057,7 +1059,7 @@ def test_loader_rejects_selectable_transition_trigger_without_must_convey(tmp_pa
 
 @pytest.mark.parametrize(
     ("field", "message"),
-    [("facts", "fact .*home_search_window_narrowing.*not declared"), ("scene_frames", "no scene claim")],
+    [("facts", "fact .*drawer_initials_found.*not declared"), ("scene_frames", "no scene claim")],
 )
 def test_loader_rejects_incomplete_knowledge_catalog(tmp_path: Path, field: str, message: str) -> None:
     root = copied_package(tmp_path)

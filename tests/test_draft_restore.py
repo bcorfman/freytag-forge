@@ -243,6 +243,7 @@ def test_a_cue_on_a_warned_piece_counts_only_after_continue() -> None:
 
 def test_t20_scores_clean_after_save_load_and_go_back(tmp_path) -> None:
     case = CASES["T20"]
+    case = {**case, "expect": {**case["expect"], "model_calls": 1}}
     state = warning_state("T20")
     before = RuntimeStateSqliteStore._payload(state)
     model = FakeModel(case["calls"])

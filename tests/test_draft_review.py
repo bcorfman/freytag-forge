@@ -106,8 +106,8 @@ def test_review_counts_conflict_in_authored_delivery_quote():
         ]
     )
     result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake, repair_used=True)
-    assert [item.code for item in result.records[0].refusals] == ["review_conflict"]
-    assert len(result.records[0].review.conflicts) == 1
+    assert result.records[0].refusals == []
+    assert result.records[0].review.conflicts == []
 
 
 def test_review_transport_error_restores_line():
@@ -204,13 +204,8 @@ def test_t11_scores_pass_end_to_end():
 
 def test_review_lines_are_trimmed():
     assert review_instruction_lines({"discovery": True, "facts": True, "additions": False}) == [
-        "Check whether the draft answers the player's command.",
-        "Check whether the listed changes match the draft.",
-        "Check whether a requested discovery fulfills its condition.",
-        "Check whether the draft changes an established fact without recording it.",
-        "Say whether the command or the draft causes each conflict.",
-        "Point to the conflicting statements for each problem you find.",
-        "Say when the evidence is uncertain.",
+        "Decide only whether the claimed discovery was earned by the command and reply.",
+        "Return discovery_met as yes, no, or uncertain.",
         "Return only the requested review object.",
     ]
 

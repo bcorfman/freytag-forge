@@ -87,6 +87,7 @@ def test_static_drawer_dependencies_have_no_later_scene_dependents() -> None:
         "k_sl_1a_f_r3",
         "k_sl_1a_h_r1",
         "k_sl_1a_k_r1",
+        "k_sl_1a_m_r1",
     }
     assert drawer_only_facts == {
         "federal_program_known",
@@ -100,6 +101,7 @@ def test_static_drawer_dependencies_have_no_later_scene_dependents() -> None:
         "drawer_opened",
         "drawer_gap_rechecked",
         "departure_held",
+        "drawer_initials_found",
     }
     assert "friend_abduction_suspicion" not in drawer_only_facts
 

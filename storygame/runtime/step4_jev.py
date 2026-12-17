@@ -25,51 +25,19 @@ def _noul_question(instructions: str, true: str, false: str) -> dict[str, object
 
 def review_questions(payload: dict) -> tuple[dict, dict]:
     """Make a small, story-agnostic Jev review from a normal review payload."""
-    facts = [fact.get("text", "") for fact in payload.get("facts", []) if isinstance(fact, dict)]
     state: dict[str, Any] = {
         "command": payload.get("command", ""),
-        "draft": payload.get("draft", ""),
-        "changes": payload.get("changes", []),
-        "facts": facts,
-        "additions": payload.get("additions", []) or [],
+        "reply": payload.get("reply", ""),
+        "condition": payload.get("condition", ""),
+        "scene": payload.get("scene", {}),
     }
-    discovery = payload.get("discovery")
-    if isinstance(discovery, dict) and "condition" in discovery:
-        state["discovery"] = discovery["condition"]
-
-    questions: dict[str, dict[str, object]] = {
-        "answers_command": _noul_question(
-            "Decide whether the draft answers the player's command.",
-            "The draft carries out the player's command.",
-            "The draft does not carry out the player's command.",
-        ),
-        "changes_match": _noul_question(
-            "Decide whether the listed changes match what the draft says happened.",
-            "The draft says that all listed changes happened and does not claim another change.",
-            "The draft does not match one or more listed changes.",
-        ),
-    }
-    if "discovery" in state:
-        questions["discovery_met"] = _noul_question(
-            "Decide whether the command fulfills the stated discovery condition.",
-            "The command fulfills the discovery condition.",
-            "The command does not fulfill the discovery condition.",
+    return state, {
+        "discovery_met": _noul_question(
+            "Decide whether the command and reply fulfill the stated discovery condition.",
+            "The command and reply fulfill the discovery condition.",
+            "The command and reply do not fulfill the discovery condition.",
         )
-    questions.update(
-        {
-            "no_conflict": _noul_question(
-                "Decide whether the draft contradicts any listed fact.",
-                "The draft does not contradict any listed fact.",
-                "The draft contradicts at least one listed fact.",
-            ),
-            "additions_listed": _noul_question(
-                "Decide whether every new person, thing, or place in the draft is listed as an addition.",
-                "Every new person, thing, or place introduced by the draft is in the additions list.",
-                "The draft introduces a person, thing, or place that is not in the additions list.",
-            ),
-        }
-    )
-    return state, questions
+    }
 
 
 def jev_review_verdict(answers: dict) -> dict:

@@ -1,6 +1,52 @@
 {
-  "lines": 45,
+  "lines": 36,
   "missing_line": [],
-  "requests": 45,
-  "setup_failures": []
+  "requests": 36,
+  "setup_failures": [
+    {
+      "case": "M6-near-miss-ci-1A",
+      "sample": 1,
+      "stop": "no real request captured for M6-near-miss-ci-1A/1"
+    },
+    {
+      "case": "M6-near-miss-ci-1A",
+      "sample": 2,
+      "stop": "no real request captured for M6-near-miss-ci-1A/2"
+    },
+    {
+      "case": "M6-near-miss-ci-1A",
+      "sample": 3,
+      "stop": "no real request captured for M6-near-miss-ci-1A/3"
+    },
+    {
+      "case": "M6-near-miss-ci-1B",
+      "sample": 1,
+      "stop": "no real request captured for M6-near-miss-ci-1B/1"
+    },
+    {
+      "case": "M6-near-miss-ci-1B",
+      "sample": 2,
+      "stop": "no real request captured for M6-near-miss-ci-1B/2"
+    },
+    {
+      "case": "M6-near-miss-ci-1B",
+      "sample": 3,
+      "stop": "no real request captured for M6-near-miss-ci-1B/3"
+    },
+    {
+      "case": "M6-near-miss-lh-1A",
+      "sample": 1,
+      "stop": "no real request captured for M6-near-miss-lh-1A/1"
+    },
+    {
+      "case": "M6-near-miss-lh-1A",
+      "sample": 2,
+      "stop": "no real request captured for M6-near-miss-lh-1A/2"
+    },
+    {
+      "case": "M6-near-miss-lh-1A",
+      "sample": 3,
+      "stop": "no real request captured for M6-near-miss-lh-1A/3"
+    }
+  ]
 }

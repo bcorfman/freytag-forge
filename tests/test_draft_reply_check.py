@@ -1,0 +1,271 @@
+"""Focused coverage for discovery-only reply checks and the 1A drawer clue."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+import storygame.runtime.draft_turn as draft_turn
+from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_reply import ReplyRefused, parse_review_reply
+from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.facts import Fact
+from storygame.runtime.state import RuntimeState
+from storygame.runtime.world_model import world_for
+from storygame.story_package.loader import load_story_package
+
+ROOT = Path(__file__).parents[1]
+STORY = ROOT / "data" / "stories" / "continuity-initiative"
+LETTERS = "Three letters are scratched beside the handle, small enough to miss: KMS."
+
+
+def _state() -> RuntimeState:
+    return RuntimeState.bootstrap(load_story_package(STORY))
+
+
+def _draft(discovery=None):
+    return {
+        "prose": "Kristin examines the drawer.",
+        "attempt": {"about": ["drawer"], "relocates": []},
+        "clarify": [],
+        "additions": [],
+        "changes": [],
+        "commitments": [],
+        "discovery": discovery,
+    }
+
+
+def _review(verdict="yes"):
+    return {"discovery_met": verdict, "ignored_extra": "ignored"}
+
+
+def _card_state(*, laptop_reachable=True):
+    state = _state()
+    state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
+    state.active_event_ids.add("SL-1A-B")
+    world = world_for(state.package, state.facts)
+    assert world.move("friend_phone", "player").ok
+    assert world.move("player", "truck_driver_seat").ok
+    if not laptop_reachable:
+        assert world.move("player_laptop", "kitchen").ok
+    return state
+
+
+def _card_draft(discovery="o:k_sl_1a_b_r1"):
+    return {
+        "prose": "Kristin plugs the memory card into the laptop.",
+        "attempt": {"about": ["memory card", "laptop"], "relocates": []},
+        "clarify": [],
+        "additions": [],
+        "changes": [],
+        "commitments": [],
+        "discovery": discovery,
+    }
+
+
+def _drawer_letters_id(state):
+    return next(item.id for item in state.package.knowledge.knowledge if LETTERS in (item.delivery_text or ""))
+
+
+def _offered_ids(state):
+    seen = []
+
+    def model(request):
+        seen.append(request)
+        return json.dumps(_draft())
+
+    run_draft_line(state, "Examine the drawer.", model)
+    return set(seen[0].handles.values())
+
+
+def test_no_review_call_without_a_claimed_discovery():
+    state = _state()
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _draft()}])
+
+    run_draft_line(state, "Examine the drawer.", fake)
+
+    assert [request.kind for request in fake.requests] == ["draft"]
+
+
+def test_the_review_request_has_no_story_facts():
+    state = _state()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _draft("o6")},
+            {"kind": "review", "piece": 1, "reply": _review()},
+        ]
+    )
+
+    run_draft_line(state, "Examine the workstation.", fake)
+
+    payload = fake.requests[-1].payload
+    assert set(payload) == {"instructions", "reply_format", "command", "reply", "condition", "scene"}
+    assert "facts" not in payload
+    assert "changes" not in payload
+    assert "answers_command" not in json.dumps(payload)
+    assert "changes_match" not in json.dumps(payload)
+    assert "conflicts" not in json.dumps(payload)
+
+
+def test_a_denied_discovery_still_runs_the_command():
+    state = _state()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _draft("o6")},
+            {"kind": "review", "piece": 1, "reply": _review("no")},
+        ]
+    )
+
+    result = run_draft_line(state, "Examine the workstation.", fake)
+
+    assert state.turn_index == 1
+    assert result.records[0].outcome == "committed"
+    assert result.records[0].refusals[0].code == "discovery_denied"
+    assert "Kristin examines the drawer." in result.published
+
+
+def test_a_conflict_or_unanswered_verdict_from_the_reviewer_refuses_nothing():
+    state = _state()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _draft("o6")},
+            {
+                "kind": "review",
+                "piece": 1,
+                "reply": {"discovery_met": "yes", "answers_command": "no", "conflicts": ["ignored"]},
+            },
+        ]
+    )
+
+    result = run_draft_line(state, "Examine the workstation.", fake)
+
+    assert state.turn_index == 1
+    assert result.records[0].outcome == "committed"
+    assert result.records[0].refusals == []
+
+
+def test_a_reviewer_no_or_uncertain_commits_without_the_discovery():
+    for verdict in ("no", "uncertain"):
+        state = _state()
+        fake = FakeModel(
+            [
+                {"kind": "draft", "piece": 1, "reply": _draft("o6")},
+                {"kind": "review", "piece": 1, "reply": _review(verdict)},
+            ]
+        )
+
+        result = run_draft_line(state, "Examine the workstation.", fake)
+        record = result.records[0]
+
+        assert record.outcome == "committed"
+        assert record.text.startswith("Kristin examines the drawer.")
+        assert "Kristin examines the drawer." in result.published
+        assert record.discovery.granted is False
+        assert record.discovery.verdict == verdict
+        assert [call.kind for call in record.model_calls] == ["draft", "review"]
+        assert [item.code for item in record.refusals] == ["discovery_denied"]
+
+
+def test_an_unreadable_review_still_runs_the_command():
+    state = _state()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _draft("o6")},
+            {"kind": "review", "piece": 1, "raw": "not a review"},
+        ]
+    )
+
+    result = run_draft_line(state, "Examine the workstation.", fake)
+    record = result.records[0]
+
+    assert record.outcome == "committed"
+    assert "Kristin examines the drawer." in result.published
+    assert record.discovery.granted is False
+    assert record.discovery.verdict == "uncertain"
+    assert record.review.requested is True
+    assert record.review.answers_command is None
+    assert record.review.changes_match is None
+    assert record.review.conflicts == []
+    assert record.raw_replies[-1] == "not a review"
+    assert [call.kind for call in record.model_calls] == ["draft", "review"]
+
+
+def test_the_review_reply_parser_reads_old_and_new_forms():
+    old = '{"discovery_met": "yes", "answers_command": "no", "conflicts": ["ignored"]}'
+    assert parse_review_reply(old).discovery_met == "yes"
+    assert parse_review_reply("- discovery_met: **uncertain**\n- answers_command: no").discovery_met == "uncertain"
+    assert parse_review_reply('{"discovery_met": null}').discovery_met is None
+
+    for raw in (
+        '{"answers_command": yes}',
+        "- answers_command: yes\n- conflicts: []",
+    ):
+        with pytest.raises(ReplyRefused):
+            parse_review_reply(raw)
+
+
+def test_please_plug_the_card_is_granted_without_a_review(monkeypatch):
+    state = _card_state()
+    monkeypatch.setattr(draft_turn, "_seated_use_discovery", lambda *_args: None)
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _card_draft()}])
+
+    result = run_draft_line(state, "Please plug the memory card into the laptop.", fake)
+
+    assert result.records[0].outcome == "committed"
+    assert result.records[0].discovery.granted is True
+    assert "Kristin plugs the memory card into the laptop." in result.published
+    assert [request.kind for request in fake.requests] == ["draft"]
+
+    state = _card_state()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _card_draft()},
+            {"kind": "review", "piece": 1, "reply": _review("yes")},
+        ]
+    )
+    result = run_draft_line(state, "Show the memory card to the laptop.", fake)
+
+    assert result.records[0].outcome == "committed"
+    assert result.records[0].discovery.granted is True
+    assert [request.kind for request in fake.requests] == ["draft", "review"]
+
+    state = _card_state()
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _card_draft()}])
+    result = run_draft_line(state, "Plug the memory card into the laptop.", fake)
+
+    assert result.records[0].discovery.granted is True
+    assert [request.kind for request in fake.requests] == ["draft"]
+
+
+def test_the_opening_names_the_drawer_without_the_letters():
+    scene = next(scene for scene in load_story_package(STORY).scenes if scene.metadata.scene_id == "1A")
+    entry = scene.metadata.entry_text
+
+    assert "drawer" in entry
+    assert "KMS" not in entry
+
+
+def test_looking_at_the_drawer_shows_the_letters():
+    state = _state()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _draft("o8")},
+            {"kind": "review", "piece": 1, "reply": _review()},
+        ]
+    )
+
+    result = run_draft_line(state, "Examine the drawer.", fake)
+
+    assert LETTERS in result.published
+
+
+def test_the_letters_are_not_offered_after_the_gap_or_the_card():
+    state = _state()
+    letters_id = _drawer_letters_id(state)
+
+    for fact_id in ("drawer_gap_pointed_out", "key_evidence_recovered"):
+        gated = _state()
+        gated.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
+        assert letters_id not in _offered_ids(gated)
+
+    assert letters_id in _offered_ids(state)

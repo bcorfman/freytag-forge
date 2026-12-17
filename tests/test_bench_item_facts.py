@@ -2412,6 +2412,7 @@ def test_package_seed_scene_1a_matches_authored_things():
         "passenger seat": {"place": sw("$player.first's truck"), "condition": []},
         sw("$player.first's truck"): {"place": "outside the house", "condition": []},
         "workstation": {"place": "across the kitchen from the back door", "condition": []},
+        "drawer markings": {"place": "scratched into the drawer front", "condition": []},
         "back door": {"place": sw("$friend.first's kitchen"), "condition": ["open"]},
         "house gate": {"place": "at the front of the house", "condition": []},
         "mug of tea": {"place": sw("on $friend.first's workstation"), "condition": []},

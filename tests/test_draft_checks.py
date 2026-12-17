@@ -107,7 +107,7 @@ def test_player_harm_and_lost_needs_wait_for_the_warning() -> None:
     assert world_for(state.package, state.facts).status("officer") == "incapacitated"
 
 
-def test_changes_that_touch_a_need_or_a_listed_one_are_reviewed() -> None:
+def test_changes_that_touch_a_need_or_a_listed_one_still_warn_without_review() -> None:
     state = _state()
     world = world_for(state.package, state.facts)
     assert world.move("friend", "kitchen", by="player").ok
@@ -129,15 +129,14 @@ def test_changes_that_touch_a_need_or_a_listed_one_are_reviewed() -> None:
         FakeModel(
             [
                 {"kind": "draft", "piece": 1, "reply": reply},
-                {"kind": "review", "piece": 1, "reply": _review()},
             ]
         ),
         repair_used=True,
     )
 
     record = result.records[0]
-    assert [call.kind for call in record.model_calls] == ["draft", "review"]
-    assert record.review.required_because == ["dependency_touched", "protected_touched"]
+    assert [call.kind for call in record.model_calls] == ["draft"]
+    assert record.review is None
     assert [item.code for item in record.refusals] == []
     assert record.stop == "warning"
     assert record.line_restored is False

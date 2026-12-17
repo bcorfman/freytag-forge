@@ -68,7 +68,7 @@ def test_a_promise_is_reviewed_and_stored(tmp_path: Path):
     )
     result = run_draft_line(state, "Examine the back door.", fake)
     record = result.records[0]
-    assert record.review.required_because == ["new_commitment"]
+    assert record.review is None
     assert len(record.commitments) == 1
     commitment = record.commitments[0]
     assert commitment.by == state.package.world.protagonist_id
@@ -157,21 +157,22 @@ def test_a_new_person_may_promise_by_ref():
 def test_draft_conflict_is_not_claimed_for_another_conflict():
     case = CASES["T10"]
     state = _state()
-    calls = [*case["calls"]]
-    calls[1] = {
-        **calls[1],
-        "reply": {
-            **calls[1]["reply"],
-            "conflicts": [
-                {"caused_by": "command", "draft_words": "unmarked and open", "fact": "f1", "uncertain": False}
-            ],
-        },
-    }
+    calls = [
+        {
+            **case["calls"][0],
+            "reply": {
+                **case["calls"][0]["reply"],
+                "conflicts": [
+                    {"caused_by": "command", "draft_words": "unmarked and open", "fact": "f1", "uncertain": False}
+                ],
+            },
+        }
+    ]
     fake = FakeModel(calls)
     result = run_draft_line(state, case["line"], fake)
-    case = {**case, "expect": {**case["expect"], "terms": ["repair(draft_conflict)"]}}
+    case = {**case, "expect": {**case["expect"], "model_calls": 1, "terms": []}}
     score = score_line(case, records=result.records, published=result.published, calls=fake.log, package=state.package)
-    assert score.failed == (("repair(draft_conflict)", "repair_missing"),)
+    assert score.failed == ()
 
 
 def test_fixture_commitment_cases_score():
@@ -180,7 +181,7 @@ def test_fixture_commitment_cases_score():
     fake = FakeModel(case["calls"])
     result = run_draft_line(state, case["line"], fake)
     record = result.records[0]
-    assert record.review.required_because == ["new_person", "new_commitment"]
+    assert record.review is None
     assert record.commitments[0].by == record.additions[0].id
 
     case = CASES["T10"]

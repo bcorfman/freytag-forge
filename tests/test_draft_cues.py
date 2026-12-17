@@ -117,7 +117,7 @@ def test_denied_again_publishes_without_hint_cue():
         ]
     )
     result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake)
-    assert result.records[0].refusals[-1].code == "discovery_denied_before"
+    assert result.records[0].refusals[-1].code == "discovery_denied"
     assert not result.published.startswith("That did not work.")
     assert result.records[0].cues == []
 

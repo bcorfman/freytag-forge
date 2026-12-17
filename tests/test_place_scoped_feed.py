@@ -202,6 +202,10 @@ def test_in_scene_prompts_are_byte_identical_to_baselines(
         )
     )
     expected_user = _updated_baseline_order(expected_user)
+    expected_user = expected_user.replace(
+        "- drawer. Place: in Michelle's workstation.",
+        "- drawer markings. Place: scratched into the drawer front.\n- drawer. Place: in Michelle's workstation.",
+    )
     assert prompt["user"] == expected_user
 
 

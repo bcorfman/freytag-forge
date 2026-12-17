@@ -40,12 +40,13 @@ items:
 - player_watch
 - kitchen_refrigerator
 - refrigerator_magnet
+- drawer_markings
 setting:
 - Sirens carry from the next street.
 - A dog barks behind the empty house next door.
 - The rest of the house is quiet. $friend is not in it.
 prop_pool: []
-entry: "$friend's text came in a little after 4:00am, lost among the emergency alerts while $player finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed. $player ran for her truck and drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain. Was she hurt? Taken? Gone? Not knowing was the worst of it. She found the back door forced and let herself into the kitchen.\n\nThe kitchen is wrong at a glance. $friend's chair lies tipped over at her workstation across the room, and her tablet and work bag are nowhere in sight. A mug sits on the workstation beside a stack of manuscript pages. The calendar and the lake photograph hang by the refrigerator, where they always have. $player is too frantic to read any of it yet. She calls for $friend.nickname.\n\n"
+entry: "$friend's text came in a little after 4:00am, lost among the emergency alerts while $player finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed. $player ran for her truck and drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain. Was she hurt? Taken? Gone? Not knowing was the worst of it. She found the back door forced and let herself into the kitchen.\n\nThe kitchen is wrong at a glance. $friend's chair lies tipped over at her workstation across the room, and her tablet and work bag are nowhere in sight. A mug sits on the workstation, above its one shallow drawer, beside a stack of manuscript pages. The calendar and the lake photograph hang by the refrigerator, where they always have. $player is too frantic to read any of it yet. She calls for $friend.nickname.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_1a_entry
@@ -193,6 +194,8 @@ facts:
     purpose: The patrol has $player marked as someone to watch.
   home_search_window_narrowing:
     purpose: The returning patrol is widening its search around $friend's house, making a careful exit urgent.
+  drawer_initials_found:
+    purpose: $player has found the new initials on the drawer.
 placements:
   key_evidence:
     parent: friend_drawer
@@ -263,6 +266,9 @@ placements:
   refrigerator_magnet:
     parent: kitchen_refrigerator
     text: holding the lake photograph to the refrigerator
+  drawer_markings:
+    parent: friend_workstation
+    text: scratched into the drawer front
 beats:
 - id: player_steadies_1a
   at_turn: 3
@@ -382,7 +388,7 @@ reveals:
       latest_turn: 3
     available_while:
       friend_abduction_suspicion: false
-    boundaries:
+    boundaries: &id001
     - secret_system_selection_system
     - theorist_history
     - secret_system_phase_two
@@ -478,7 +484,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: A mug of tea sits on $friend's workstation, the bag still in it, faintly warm. Her reading glasses lie folded on her manuscript pages, which are marked in red pen. She never goes anywhere without them. $friend did not plan to be gone.
+      text: A mug of tea sits on $friend's workstation, the bag still in it, faintly warm. Her reading glasses lie folded on her manuscript pages, which are marked in red pen. She never goes anywhere without them. $friend did not plan to be gone. Something has been scratched into the drawer front, beside the handle.
       earn_when: looks closely at the workstation, the mug, the reading glasses or the manuscript pages
 - id: sl_1a_l
   storylet_id: SL-1A-L
@@ -1313,6 +1319,52 @@ reveals:
         friend_warning_known: true
       text: The rest of the files on $friend's $key_evidence.noun hold her research. They name the exchange point where she traded information.
       earn_when: reads the rest of the files on the $key_evidence.noun
+- id: sl_1a_m
+  storylet_id: SL-1A-M
+  title: The Drawer Markings
+  guidance:
+    pressure_role: Let a close look at the drawer reveal the new initials before the gap is found.
+    window:
+      earliest_turn: 0
+      target_turn: 2
+      latest_turn: 12
+    available_while: &id002
+      drawer_gap_pointed_out: false
+      key_evidence_recovered: false
+    boundaries: *id001
+  from_outline:
+  - 1A.1
+  variants:
+    r1:
+      realization_id: SL-1A-M-R1
+      intent: $player finds new initials scratched beside the drawer handle.
+      commits:
+        drawer_initials_found: true
+      helps_exit: []
+      from_outline:
+      - 1A.1
+      claim_id: k_sl_1a_m_r1
+      says: $player finds new initials on the drawer.
+      entities:
+      - player
+      - drawer_markings
+      reach:
+      - drawer_markings
+      relevance:
+        entity_ids:
+        - drawer_markings
+        priority: -1
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: false
+      repeatable: false
+      text: "Three letters are scratched beside the handle, small enough to miss: KMS. The cuts are pale and new. They are $player's initials, and $player did not make them."
+      earn_when: looks closely at, examines or checks the drawer
+      when: *id002
+  notes:
+    protected_boundary: '- Does not reveal who took $friend, $secret_system, $theorist’s role, the detention network, or the true mechanics of the disappearances.'
 bridge:
 - id: bridge_1a_actionable_lead
   kind: bridge
