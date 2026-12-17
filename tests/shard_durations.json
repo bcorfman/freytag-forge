@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "tests/test_draft_finale_flood.py": 0.62,
     "tests/test_1a_playthrough_story.py": 1.62,
     "tests/story_source/test_catalog_terms.py": 15.49,
     "tests/story_source/test_cli_add_name.py": 3.36,
@@ -215,6 +216,8 @@
     "tests/test_draft_dropped_state.py": 5.15,
     "tests/test_draft_fallback.py": 1.41,
     "tests/test_draft_floor_place.py": 1.21,
+    "tests/test_draft_finale_evidence.py": 0.66,
+    "tests/test_draft_finale_places.py": 0.42,
     "tests/test_draft_group_move.py": 5.56,
     "tests/test_draft_guard_new.py": 1.82,
     "tests/test_draft_guard_pins.py": 2.55,
