@@ -215,6 +215,7 @@
     "tests/test_draft_dropped_state.py": 5.15,
     "tests/test_draft_fallback.py": 1.41,
     "tests/test_draft_floor_place.py": 1.21,
+    "tests/test_draft_finale_evidence.py": 0.66,
     "tests/test_draft_group_move.py": 5.56,
     "tests/test_draft_guard_new.py": 1.82,
     "tests/test_draft_guard_pins.py": 2.55,

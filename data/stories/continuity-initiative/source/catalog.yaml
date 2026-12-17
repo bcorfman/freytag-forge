@@ -707,6 +707,18 @@ items:
     description: A dial on the return line of the cooling manifold.
   drawer_markings:
     name: drawer markings
+  national_broadcast_controls:
+    name: national broadcast controls
+    scoped_aliases:
+    - news networks
+    - networks
+    kind: supporter
+    fixed: true
+  finale_evidence_package:
+    name: Michelle's evidence package
+    scoped_aliases:
+    - evidence package
+    kind: thing
 kinds:
   desk:
     is:
