@@ -12,7 +12,7 @@ from storygame.story_package.loader import load_story_package
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 EVIDENCE_REPLY = {
     "prose": (
-        "Claire approaches the executive desk, where the broadcast controls are located, and prepares to send the "
+        "Claire approaches the broadcast controls and prepares to send the "
         "evidence package. Josephine stands beside her, a determined look on her face. The national broadcast is "
         "already underway, and Daniel's confession has authenticated Josephine's evidence. With the detention-site "
         "locations secured and the external relay open, Claire is ready to take the next step."

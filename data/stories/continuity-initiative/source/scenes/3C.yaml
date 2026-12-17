@@ -27,7 +27,6 @@ items:
 - phase_file
 - national_broadcast_controls
 - finale_evidence_package
-- executive_desk
 setting: []
 prop_pool: []
 entry: "The broadcast chamber lights are steady. $theorist's relay is open. $friend's evidence package is ready to send. Water is entering the outer access level.\n\n"
@@ -213,8 +212,6 @@ placements:
     parent: broadcast_chamber
   finale_evidence_package:
     parent: national_broadcast_controls
-  executive_desk:
-    parent: broadcast_chamber
 beats:
 - id: collapse_3c
   at_turn: 4
