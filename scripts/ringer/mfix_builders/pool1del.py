@@ -26,7 +26,7 @@ Then edit tests/shard_durations.json: remove the entry for each deleted file fro
 
 Also, in tests/test_carry_matrix.py change only the one comment line above `@pytest.mark.nightly` on `test_whole_real_story_has_a_reachable_entry_state_for_every_scene` so it becomes exactly these two comment lines (each under 120 characters): "# Searches every route through the current story and no longer finishes: redo as a small bounded check," and "# then delete this test. Runs only with --run-in-flux."
 
-Do not touch any other file. If a surviving test fails to collect or import, STOP and report which deleted file it needs; do not add helpers or edit other tests.
+Also, tests/test_quick_suite.py uses the file name tests/test_3c_carried_start.py as a stand-in heavy file in several places (it must exist on disk). Replace every occurrence of `tests/test_3c_carried_start.py` in tests/test_quick_suite.py with `tests/test_carry_matrix.py`, changing nothing else there.\n\nDo not touch any other file. If a surviving test fails to collect or import, STOP and report which deleted file it needs; do not add helpers or edit other tests.
 '''
 CHECK = r'''for f in tests/test_3c_entry_package.py tests/test_3c_item_facts_arm.py tests/test_3c_families_offer_arm.py tests/test_3c_pump_need.py tests/test_3c_carried_start.py tests/test_3c_world_capture_wiring.py tests/test_3c_item_facts_capture.py tests/test_3c_custody_result.py tests/test_3c_escape_result.py tests/test_invitation_report.py tests/test_affordance_map.py tests/test_adopted_trial_score.py tests/test_live_baseline_scene_state.py tests/test_3c_adopted_package.py; do [ ! -e "$f" ] || { echo "still present: $f"; exit 1; }; done
 $PY - <<'PYEOF'
