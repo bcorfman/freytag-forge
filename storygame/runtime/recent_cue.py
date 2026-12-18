@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -10,6 +11,12 @@ from storygame.runtime.candidate_matcher import _SYNONYM_CLASSES, _words
 from storygame.runtime.knowledge import _entity_surface_forms
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.validation import predicate_matches
+
+
+@functools.cache
+def _compiled(pattern: str, flags: int = 0) -> re.Pattern[str]:
+    return re.compile(pattern, flags)
+
 
 _STOPWORDS = frozenset(
     {
@@ -97,7 +104,9 @@ def named_entity_ids(state, player_input: str) -> frozenset[str]:
     return frozenset(
         entity.id
         for entity in _entities(state)
-        if any(re.search(rf"(?<!\w){re.escape(form)}(?!\w)", folded_input) for form in _entity_surface_forms(entity))
+        if any(
+            _compiled(rf"(?<!\w){re.escape(form)}(?!\w)").search(folded_input) for form in _entity_surface_forms(entity)
+        )
     )
 
 
