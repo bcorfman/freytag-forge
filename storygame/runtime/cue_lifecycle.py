@@ -4,6 +4,7 @@ from collections.abc import Collection
 from typing import Protocol
 
 from storygame.runtime.reveal_eligibility import NOT_REACHABLE, PLAYER_AUDIENCE, PREREQUISITE_MISSING, explain_reveal
+from storygame.runtime.validation import predicate_matches
 
 
 class _FactState(Protocol):
@@ -19,6 +20,7 @@ class _Delivery(Protocol):
     fact_id: str
     scene_id: str
     costs: Collection[object]
+    skip_cue_when: Collection[object]
 
 
 def staged_cue_reveal_is_reachable(state: _FactState, delivery: _Delivery) -> bool:
@@ -58,6 +60,13 @@ def staged_cue_is_eligible(
 
     facts = final_facts if final_facts is not None else state.facts
     if delivery.scene_id != (final_scene_id or state.current_scene_id):
+        return False
+    if (
+        check_stage
+        and state.staged_cue_stage == 1
+        and delivery.skip_cue_when
+        and all(predicate_matches(predicate, facts) for predicate in delivery.skip_cue_when)
+    ):
         return False
     if any(fact.predicate == delivery.fact_id and str(fact.value).lower() == "true" for fact in facts.asserted):
         return False

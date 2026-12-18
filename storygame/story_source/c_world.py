@@ -20,7 +20,7 @@ from storygame.story_package.models import (
     WorldSource,
 )
 
-from .c_passages import operations
+from .c_passages import operations, predicates
 
 
 def _records(section: object) -> list[tuple[str, dict[str, Any]]]:
@@ -162,6 +162,7 @@ def build_deliveries(
         data["scene_id"] = data.pop("scene", None) or scene_id
         data["must_convey"] = ()
         data["costs"] = operations(delivery.get("costs"))
+        data["skip_cue_when"] = predicates(delivery.get("skip_cue_when"))
         deliveries.append(FactDelivery.model_validate(data))
     return tuple(deliveries)
 

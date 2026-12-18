@@ -87,6 +87,7 @@ _ITEM_KEYS = _ENTITY_KEYS | {
     "enter_text",
     "leave_text",
     "take_text",
+    "contents_take_text",
     "notice_text",
     "axes",
     "facets",
@@ -109,6 +110,7 @@ _DELIVERY_KEYS = {
     "cue_text",
     "escalation_text",
     "nudge_text",
+    "skip_cue_when",
     "costs",
 }
 _MATCH_FIELDS = {"aliases", "action_evidence", "must_convey", "leak_terms", "not_yet_known"}
@@ -540,6 +542,7 @@ def _validate_entity(
         "enter_text",
         "leave_text",
         "take_text",
+        "contents_take_text",
         "notice_text",
     ):
         _field(diagnostics, file, address, record, name, str)
@@ -648,6 +651,8 @@ def _validate_fact_fields(file: str, address: str, record: dict[object, object],
         _field(diagnostics, file, address, delivery, name, str, pattern=_SCENE_ID)
     for name in ("source_entity", "fallback_text", "cue_text", "escalation_text", "nudge_text"):
         _field(diagnostics, file, address, delivery, name, str)
+    if "skip_cue_when" in delivery:
+        _field(diagnostics, file, address, delivery, "skip_cue_when", dict)
     if isinstance(delivery.get("nudge_text"), str) and not delivery["nudge_text"].strip():
         diagnostics.append(_diagnostic("L1.value", file, address, "nudge_text", "nudge_text must not be blank"))
 

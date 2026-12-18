@@ -12,6 +12,8 @@ class Item:
     aliases: tuple[str, ...] = ()
     fixed: bool | None = None
     take_text: str | None = None
+    contents_take_text: str | None = None
+    kind: str = "thing"
 
 
 @dataclass
@@ -48,7 +50,7 @@ def make_world(items, parents=None, areas=None, fixed=(), vehicles=()):
         entity = {
             "id": item.id,
             "name": item.name,
-            "kind": "vehicle" if item.id in vehicles else "thing",
+            "kind": "vehicle" if item.id in vehicles else item.kind,
             "aliases": list(item.aliases),
         }
         if item.fixed is not None or item.id in fixed:

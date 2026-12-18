@@ -83,15 +83,21 @@ def test_opening_the_drawer_shows_contents_and_no_gap() -> None:
 
 
 def test_the_opened_drawer_reveal_shows_everything_neatly_arranged() -> None:
-    assert (
+    assert OPEN_TEXT.startswith(
         sw(
             "The drawer slides out. Everything in it is arranged the way $friend always keeps it: the pens lined up side by side, the binder clips gathered in one corner, the spare batteries in a tidy row, the stapler squared to the front edge. Nothing in it has been touched."  # noqa: E501
         )
-        == OPEN_TEXT
-    )  # noqa: E501
+    )
     assert all(name in OPEN_TEXT for name in ("stapler", "spare batteries", "pens", "binder clips"))
-    assert "always keeps it" in OPEN_TEXT
-    assert "Nothing in it has been touched" in OPEN_TEXT
+
+
+def test_the_opened_drawer_reveal_ends_with_the_initials_beside_the_handle() -> None:
+    assert OPEN_TEXT.endswith(
+        sw(
+            "Beside the handle, three letters are scratched small enough to miss: KMS. The cuts are pale and new. They are $player's initials, and $player did not make them."  # noqa: E501
+        )
+    )
+    assert "drawer_initials_found" in _true_fact_ids("k_sl_1a_f_r1")
 
 
 def test_the_opened_drawer_reveal_withholds_the_gap_and_the_staging() -> None:

@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from storygame.runtime.candidate_matcher import _SYNONYM_CLASSES, _words
 from storygame.runtime.knowledge import _entity_surface_forms
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
+from storygame.runtime.validation import predicate_matches
 
 _STOPWORDS = frozenset(
     {
@@ -146,6 +147,12 @@ def _staged_cue_entries(state) -> tuple[tuple[str, object, str], ...]:
             None,
         )
         if delivery is None:
+            continue
+        if (
+            stage.stage == 1
+            and delivery.skip_cue_when
+            and all(predicate_matches(predicate, state.facts) for predicate in delivery.skip_cue_when)
+        ):
             continue
         cue_text = delivery.escalation_text if stage.stage == 2 else delivery.cue_text
         if stage.stage == 2 and not cue_text:

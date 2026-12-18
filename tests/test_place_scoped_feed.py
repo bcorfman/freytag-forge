@@ -351,6 +351,7 @@ def test_reach_scoped_committed_statements_follow_the_protagonist(monkeypatch: p
         state.facts.assert_fact(Fact(predicate="drawer_gap_pointed_out", subject="story", value="true"))
         state.facts.assert_fact(Fact(predicate="drawer_gap_rechecked", subject="story", value="true"))
         state.facts.assert_fact(Fact(predicate="drawer_opened", subject="story", value="true"))
+        state.facts.assert_fact(Fact(predicate="drawer_initials_found", subject="story", value="true"))
         apply_world_effects(PACKAGE, state.facts)
     inside_user = _turn_prompt(monkeypatch, inside)["user"]
     outside_user = _turn_prompt(monkeypatch, outside)["user"]
