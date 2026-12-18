@@ -8,6 +8,7 @@ import pytest
 
 from storygame.runtime import draft_wire
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
+from storygame.runtime.capture import WorldCapture
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
 from storygame.runtime.draft_turn import run_draft_line
@@ -21,6 +22,7 @@ from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
 from tests.story_words import sw
 from tests.test_observation_mode import _state_at
+from tests.test_observation_open_step import _real_capture
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 OPEN_IDS = ("k_sl_1a_f_r1",)  # k_sl_1a_b_r0w is the witnessed card recovery, not an open-drawer reply
@@ -141,6 +143,51 @@ def test_the_drawer_item_description_reaches_the_request_when_the_command_names_
     pens = next(line for line in things if line.startswith("- pens."))
     assert "Its magazine is full." in stapler
     assert "Description:" not in pens
+
+
+def _shipped_turn_prompt_for_drawer_command(monkeypatch: pytest.MonkeyPatch, command: str) -> str:
+    monkeypatch.setenv("CLOUDFLARE_WORKER_URL", "https://w.example")
+    _state, provider, _record = _real_capture(monkeypatch, "Open the drawer.", {"opens_container": True})
+    monkeypatch.setattr(
+        CloudflareTurnProvider,
+        "_request_item_facts",
+        lambda _self, _payload: {"refers": ["stapler"] if "stapler" in command.casefold() else [], "same_as": {}},
+    )
+
+    def ask(_state: object, questions: dict[str, object]) -> dict[str, dict[str, float]]:
+        return {key: {"noul": 0.0} for key in questions}
+
+    WorldCapture(provider, ask).before_turn(command)
+    return provider._section_user_prompt({})
+
+
+def test_shipped_turn_examine_prompt_carries_the_item_description(monkeypatch: pytest.MonkeyPatch) -> None:
+    prompt = _shipped_turn_prompt_for_drawer_command(monkeypatch, "Examine the stapler.")
+    things = prompt.split("\n\nTHINGS:\n", 1)[1].split("\n\n", 1)[0]
+    stapler = next(line for line in things.splitlines() if line.startswith("- stapler."))
+    pens = next((line for line in things.splitlines() if line.startswith("- pens.")), None)
+
+    assert " Description: A heavy gray desk stapler" in stapler
+    assert "Its magazine is full." in stapler
+    assert pens is None or "Description:" not in pens
+
+
+def test_shipped_turn_prompt_omits_description_when_command_does_not_name_it(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    prompt = _shipped_turn_prompt_for_drawer_command(monkeypatch, "Look around.")
+    things = prompt.split("\n\nTHINGS:\n", 1)[1].split("\n\n", 1)[0]
+
+    assert " Description:" not in things
+
+
+def test_shipped_turn_description_follows_the_place_part(monkeypatch: pytest.MonkeyPatch) -> None:
+    prompt = _shipped_turn_prompt_for_drawer_command(monkeypatch, "Examine the stapler.")
+    things = prompt.split("\n\nTHINGS:\n", 1)[1].split("\n\n", 1)[0]
+    stapler = next(line for line in things.splitlines() if line.startswith("- stapler."))
+    description = next(item.description for item in PACKAGE.world.items if item.id == "drawer_stapler")
+
+    assert stapler.startswith("- stapler. Place: drawer. Description: " + description)
 
 
 def test_opening_after_reading_the_initials_does_not_repeat_them() -> None:

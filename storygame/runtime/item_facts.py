@@ -523,6 +523,13 @@ class ItemFactsProvider(CloudflareTurnProvider):
                 label = "Held by" if self.held_by and parent_id and world.is_a(parent_id, "character") else "Place"
                 line += f" {label}: {place.strip()}."
             if (
+                narration
+                and name in self._referred_names
+                and entity_id
+                and (description := world.description(entity_id))
+            ):
+                line += f" Description: {description}"
+            if (
                 self.opening_things_fact
                 and narration
                 and name in self._referred_names
