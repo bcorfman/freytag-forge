@@ -88,6 +88,15 @@ def _warning_run(tmp_path, monkeypatch):
         ("Wait.", _reply(sw("$player.first waits."), attempt={"about": [], "relocates": []})),
         ("Wait again.", _reply(sw("$player.first waits again."), attempt={"about": [], "relocates": []})),
         ("Wait once more.", _reply(sw("$player.first waits once more."), attempt={"about": [], "relocates": []})),
+        (
+            "Wait after the pressure.",
+            _reply(sw("$player.first waits after the pressure."), attempt={"about": [], "relocates": []}),
+        ),
+        (
+            "Wait one more time.",
+            _reply(sw("$player.first waits one more time."), attempt={"about": [], "relocates": []}),
+        ),
+        ("Wait quietly.", _reply(sw("$player.first waits quietly."), attempt={"about": [], "relocates": []})),
     )
     history_records = ()
     for line_index, (line, reply) in enumerate(turns, start=1):
