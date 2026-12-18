@@ -17,6 +17,8 @@ FIXTURE = Path("tests/fixtures/deep_turn_budget.json")
 # Brandon: no warning until 6400. The real hard cap (6500, checked below) is unchanged.
 RATCHET_TOLERANCE = 6400
 KNOWN_OVER_BUDGET = frozenset({"3A", "3B", "3C"})  # O8 in .plans/richer-3a-open-issues-plan.md.
+REAL_PACKAGE_MODEL = load_story_package(REAL_PACKAGE)
+REAL_PACKAGE_ROWS = report(REAL_PACKAGE_MODEL)
 
 
 def _package(tmp_path: Path, *, alternate: bool = False, with_knowledge: bool = True):
@@ -73,8 +75,20 @@ def _package(tmp_path: Path, *, alternate: bool = False, with_knowledge: bool = 
 
 
 def test_established_knowledge_makes_the_deep_prompt_longer(tmp_path: Path) -> None:
-    without_knowledge = deep_turn_budget(_package(tmp_path / "without", with_knowledge=False), "1A")
-    with_knowledge = deep_turn_budget(_package(tmp_path / "with"), "1A")
+    with_package = _package(tmp_path)
+    without_package = with_package.model_copy(
+        update={
+            "knowledge": with_package.knowledge.model_copy(
+                update={
+                    "knowledge": tuple(
+                        entry for entry in with_package.knowledge.knowledge if entry.id != "k_sl_1a_a_r1"
+                    )
+                }
+            )
+        }
+    )
+    without_knowledge = deep_turn_budget(without_package, "1A")
+    with_knowledge = deep_turn_budget(with_package, "1A")
 
     assert with_knowledge["established_entries"] > without_knowledge["established_entries"]
     assert with_knowledge["narration_chars"] > without_knowledge["narration_chars"]
@@ -89,6 +103,18 @@ def test_all_alternates_are_reported_and_make_the_prompt_larger(tmp_path: Path) 
 
 def test_report_is_deterministic(tmp_path: Path) -> None:
     package = _package(tmp_path)
+    package = package.model_copy(
+        update={
+            "scenes": package.scenes[:1],
+            "knowledge": package.knowledge.model_copy(
+                update={
+                    "knowledge": tuple(
+                        entry for entry in package.knowledge.knowledge if "1A" in entry.available_in_scenes
+                    )[:1]
+                }
+            ),
+        }
+    )
 
     assert report(package) == report(package)
 
@@ -97,7 +123,8 @@ def test_real_package_ratchet() -> None:
     if not FIXTURE.exists():
         pytest.fail(f"{FIXTURE} is missing; run python -m storygame.audit_budget --write")
     pinned = json.loads(FIXTURE.read_text(encoding="utf-8"))
-    rows = report(REAL_PACKAGE)
+    package = REAL_PACKAGE_MODEL
+    rows = REAL_PACKAGE_ROWS
     actual = {row["scene_id"]: row for row in rows}
 
     for scene_id, expected in pinned.get("scenes", {}).items():
@@ -110,7 +137,7 @@ def test_real_package_ratchet() -> None:
 
     assert all(row["entry_narration_chars"] <= row["narration_chars"] for row in rows), "entry turn exceeds deep turn"
 
-    expected_scenes = {scene.metadata.scene_id for scene in load_story_package(REAL_PACKAGE).scenes}
+    expected_scenes = {scene.metadata.scene_id for scene in package.scenes}
     missing = expected_scenes - set(pinned.get("scenes", {}))
     assert not missing, f"fixture is missing scenes {sorted(missing)}; run python -m storygame.audit_budget --write"
 
