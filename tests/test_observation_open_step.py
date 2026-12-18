@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import json
 from pathlib import Path
 
 import pytest
@@ -126,6 +127,47 @@ def test_open_step_changes_only_closed_real_drawer_and_updates_prompt(monkeypatc
     assert "If the drawer opens" not in prompt
 
 
+def test_engine_opened_drawer_prompt_hides_its_open_state(monkeypatch: pytest.MonkeyPatch) -> None:
+    _state, provider, _record = _real_capture(monkeypatch, "Open the drawer.", {"opens_container": True})
+
+    prompt = provider._section_user_prompt({})
+    drawer_line = next(line for line in prompt.splitlines() if line.startswith("- drawer."))
+
+    assert "State: open" not in drawer_line
+    assert '"state": "closed"' not in drawer_line
+    assert "State: flush." in drawer_line
+    assert "- Show these in your reply: binder clips, pens, spare batteries, stapler." in prompt
+
+
+def test_already_open_drawer_prompt_keeps_its_open_state(monkeypatch: pytest.MonkeyPatch) -> None:
+    state = _state_at("kitchen")
+    world_for(PACKAGE, state.facts).set_axis("friend_drawer", "open")
+    provider = build_capture_provider(state)
+    capture = WorldCapture(provider, _ask_answers(monkeypatch, {"opens_container": True}))
+
+    record = capture.before_turn("Open the drawer.")
+    drawer_line = next(line for line in provider._section_user_prompt({}).splitlines() if line.startswith("- drawer."))
+
+    assert record["engine_opened"] is False
+    assert "State: open." in drawer_line
+
+
+def test_observation_request_round_trips_engine_opened(monkeypatch: pytest.MonkeyPatch) -> None:
+    state = _state_at("kitchen")
+    provider = build_capture_provider(state)
+    capture = WorldCapture(provider, _ask_answers(monkeypatch, {"opens_container": True}))
+    capture.before_turn("Open the drawer.")
+
+    context = json.loads(json.dumps(capture.context()))
+    resumed_provider = build_capture_provider(state)
+    resumed_capture = WorldCapture(resumed_provider, _ask_answers(monkeypatch, {"opens_container": True}))
+    resumed_capture.resume(context)
+
+    assert resumed_provider.observation_request is not None
+    assert resumed_provider.observation_request.engine_opened is True
+    assert ObservationRequest("x", "open", "y").engine_opened is False
+
+
 def test_look_inside_command_uses_the_same_open_step(monkeypatch: pytest.MonkeyPatch) -> None:
     state, provider, record = _real_capture(
         monkeypatch,
@@ -134,7 +176,9 @@ def test_look_inside_command_uses_the_same_open_step(monkeypatch: pytest.MonkeyP
     )
     world = world_for(PACKAGE, state.facts)
 
-    assert provider.observation_request == ObservationRequest("Look inside the drawer.", "open", "friend_drawer")
+    assert provider.observation_request == ObservationRequest(
+        "Look inside the drawer.", "open", "friend_drawer", engine_opened=True
+    )
     assert record["engine_opened"] is True
     assert record["focus_open_state_after"] == "open"
     assert world.axis_values("friend_drawer").get("open") == "open"

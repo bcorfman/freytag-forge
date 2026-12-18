@@ -91,6 +91,23 @@ def _updated_baseline_order(text: str) -> str:
     text = text.replace(park_anchor, park_anchor + park_truck)
     magnet = "- pear-shaped magnet. Place: holding the lake photograph to the refrigerator.\n"
     watch = sw("- $player.first's watch. Held by: $player.first.\n")
+    drawer_items = (
+        "- binder clips. Place: drawer.\n"
+        "- drawer markings. Place: scratched into the drawer front.\n"
+        "- pens. Place: drawer.\n"
+        "- spare batteries. Place: drawer.\n"
+        "- stapler. Place: drawer.\n"
+    )
+    old_items = (
+        "- binder clips. Place: drawer.\n"
+        "- pens. Place: drawer.\n"
+        "- spare batteries. Place: drawer.\n"
+        "- stapler. Place: drawer.\n"
+    )
+    drawer = "- drawer. Place: in Michelle's workstation."
+    drawer_state = f"{drawer} State: closed. It can be: open. State: flush. It can be: gapped."
+    text = text.replace(drawer_state + "\n" + old_items, drawer_items + drawer_state + "\n")
+    text = text.replace(drawer + "\n" + old_items, drawer_items + drawer + "\n")
     return text.replace(magnet + watch, watch + magnet)
 
 
@@ -202,10 +219,6 @@ def test_in_scene_prompts_are_byte_identical_to_baselines(
         )
     )
     expected_user = _updated_baseline_order(expected_user)
-    expected_user = expected_user.replace(
-        "- drawer. Place: in Michelle's workstation.",
-        "- drawer markings. Place: scratched into the drawer front.\n- drawer. Place: in Michelle's workstation.",
-    )
     assert prompt["user"] == expected_user
 
 

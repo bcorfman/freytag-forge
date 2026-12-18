@@ -51,7 +51,7 @@ def test_search_drawer_opens_it_and_waits_for_the_close(monkeypatch: pytest.Monk
     world = world_for(state.package, state.facts)
 
     assert calls == ["searches_underneath", "opens_container"]
-    assert provider.observation_request == ObservationRequest(command, "open", "friend_drawer")
+    assert provider.observation_request == ObservationRequest(command, "open", "friend_drawer", engine_opened=True)
     assert world.axis_values("friend_drawer").get("open") == "open"
     assert record["engine_opened"] is True
     context = provider._observation_context()
@@ -124,7 +124,7 @@ def test_open_drawer_still_uses_the_engine_open_step(monkeypatch: pytest.MonkeyP
     world = world_for(state.package, state.facts)
 
     assert calls == ["searches_underneath", "opens_container"]
-    assert provider.observation_request == ObservationRequest(command, "open", "friend_drawer")
+    assert provider.observation_request == ObservationRequest(command, "open", "friend_drawer", engine_opened=True)
     assert world.axis_values("friend_drawer").get("open") == "open"
     assert record["engine_opened"] is True
 
@@ -185,6 +185,8 @@ def test_synthetic_openable_container_obeys_under_first(
         assert calls == ["searches_underneath"]
     else:
         assert calls == ["searches_underneath", "opens_container"]
-    assert provider.observation_request == ObservationRequest(command, expected_kind, "tray")
+    assert provider.observation_request == ObservationRequest(
+        command, expected_kind, "tray", engine_opened=expected_engine_opened
+    )
     assert world.axis_values("tray").get("open") == expected_open
     assert record["engine_opened"] is expected_engine_opened

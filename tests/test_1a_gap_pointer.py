@@ -177,7 +177,15 @@ def test_drawer_gap_realizations_have_exact_deliveries_and_fact_metadata() -> No
     assert r2.statement == sw("$player.first looks over the drawer.")
     assert r2.delivery_text == R2_DELIVERY
     assert r2.repeatable is True
-    assert r1.entity_ids == r2.entity_ids == ("player", "friend_drawer")
+    assert r1.entity_ids == (
+        "player",
+        "friend_drawer",
+        "drawer_pens",
+        "drawer_binder_clips",
+        "drawer_stapler",
+        "drawer_spare_batteries",
+    )
+    assert r2.entity_ids == ("player", "friend_drawer")
     assert r1.relevance.priority == r2.relevance.priority == 0
     assert r1.source.storylet_id == r2.source.storylet_id == F_STORYLET
     assert r1.source.realization_id == "SL-1A-F-R1"
