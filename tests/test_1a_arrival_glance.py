@@ -14,27 +14,12 @@ from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
-OLD_OPENING = (
-    sw(
-        "$friend.first's text came in a little after 4:00am, lost among the emergency alerts while $player.first finished a late-night shift. "  # noqa: E501
-    )  # noqa: E501
-    + sw(
-        "She missed it by minutes. When she read it, her stomach dropped. Every call back failed. $player.first ran for her truck "  # noqa: E501
-    )  # noqa: E501
-    + "and drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason "  # noqa: E501
-    "anyone would explain. Was she hurt? Taken? Gone? Not knowing was the worst of it. She found the back door forced and "  # noqa: E501
-    "let herself into the kitchen."
-)
-GLANCE = (
-    sw(
-        "The kitchen is wrong at a glance. $friend.first's chair lies tipped over at her workstation across the room, and her tablet "  # noqa: E501
-    )  # noqa: E501
-    + "and work bag are nowhere in sight. A mug sits on the workstation, above its one shallow drawer, beside a stack of manuscript pages. The calendar and "  # noqa: E501
-    + sw(
-        "the lake photograph hang by the refrigerator, where they always have. $player.first is too frantic to read any of it yet. "  # noqa: E501
-    )  # noqa: E501
-    + sw("She calls for $friend.nickname.")
-)
+OPENING = sw(
+    "$friend's text came in a little after 4:00am, lost among the emergency alerts while $player finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed, and she told herself what she could: the networks were swamped, the whole city was shouting at once, and a dead line meant nothing by itself. Panic would not get her there any faster. She ran for her truck anyway, and she drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain, keeping her hands steady on the wheel and her mind off the worst answers. When she got to $friend's place, she knocked hard. The front door was unlocked, and she let herself in — making herself walk into the kitchen instead of bursting through it."  # noqa: E501
+)  # noqa: E501
+GLANCE = sw(
+    "The kitchen is wrong at a glance. $friend's chair lies tipped over at her workstation across the room, and her tablet and work bag are nowhere in sight. A mug sits on the workstation, above its one shallow drawer, beside a stack of manuscript pages. The calendar and the lake photograph hang by the refrigerator, where they always have, and the refrigerator hums on as if the night had been like any other. Under the wrongness is something odder, which $player can't put a name to. A room where something terrible just happened ought to look worse than this. Nothing is spilled or scattered, and nothing has been dragged. The chair is the only thing out of place, and it lies there almost neatly. $player is too keyed up to read any of it properly yet, and she doesn't trust the first conclusion her fear offers. She takes one slow breath and calls for $friend.nickname."  # noqa: E501
+)  # noqa: E501
 
 
 def _claim_sentence(index: int) -> str:
@@ -109,20 +94,38 @@ def _cloudflare_engine(monkeypatch, captured: list[str]) -> RuntimeEngine:
     )
 
 
-def test_entry_text_keeps_the_old_opening_and_adds_the_glance() -> None:
+def test_entry_text_is_the_opening_then_the_glance() -> None:
     entry = PACKAGE.scenes[0].metadata.entry_text
-    assert entry.startswith(OLD_OPENING)
+    assert entry.startswith(OPENING)
     assert GLANCE in entry
     assert entry.endswith("\n\n")
 
 
 def test_the_glance_names_the_room_and_withholds_every_meaning() -> None:
     entry = PACKAGE.scenes[0].metadata.entry_text
-    glance = entry.split(OLD_OPENING, 1)[1].strip()
+    glance = entry.split(OPENING, 1)[1].strip()
     assert all(word in glance for word in ("workstation", "chair", "tablet", "calendar"))
     assert not any(word in glance.casefold() for word in WITHHELD)
     lowered = entry.casefold()
     assert all(word not in lowered for word in ("phone", "kms"))
+
+
+def test_the_opening_shows_kristin_holding_herself_together() -> None:
+    entry = PACKAGE.scenes[0].metadata.entry_text
+    assert "making herself walk into the kitchen" in entry
+    assert "The front door was unlocked" in entry
+    assert "Panic would not get her there any faster" in entry
+    assert "back door" not in entry
+
+
+def test_the_glance_says_the_room_is_odd_before_anything_is_staged() -> None:
+    entry = PACKAGE.scenes[0].metadata.entry_text
+    glance = entry.split(OPENING, 1)[1]
+    assert "something odder" in glance
+    assert "ought to look worse than this" in glance
+    assert "almost neatly" in glance
+    lowered = entry.casefold()
+    assert not any(word in lowered for word in ("stage", "staged", "inside job", "from inside"))
 
 
 def test_kristin_steadies_event_is_declared() -> None:
