@@ -32,6 +32,11 @@ PACKAGE = load_story_package(STORY_ROOT)
 SCENE_IDS = tuple(scene.metadata.scene_id for scene in PACKAGE.scenes)
 
 
+@pytest.fixture(scope="module")
+def canonical_entries():
+    return snapshots_module._canonical_entries(PACKAGE)
+
+
 def _copy_story(tmp_path: Path) -> Path:
     destination = tmp_path / "continuity-initiative"
     shutil.copytree(STORY_ROOT, destination)
@@ -88,7 +93,8 @@ def test_a_story_edit_changes_only_the_fingerprint_file_when_the_entry_state_is_
     assert (root / "entry" / "fingerprint.json").read_bytes() != old_fingerprint
 
 
-def test_committed_snapshots_are_clean_and_list_optional_chains(capsys) -> None:
+def test_committed_snapshots_are_clean_and_list_optional_chains(capsys, monkeypatch, canonical_entries) -> None:
+    monkeypatch.setattr(snapshots_module, "_canonical_entries", lambda _package: canonical_entries)
     assert check_entry_snapshots(STORY_ROOT) == []
 
     report = carry_in_report(PACKAGE, _snapshots(STORY_ROOT).values())
@@ -120,8 +126,9 @@ def test_entry_snapshot_runtime_does_not_import_http_layer() -> None:
     assert result.stdout.strip() == "False"
 
 
-def test_regenerating_snapshots_twice_is_byte_identical(tmp_path: Path) -> None:
+def test_regenerating_snapshots_twice_is_byte_identical(tmp_path: Path, monkeypatch, canonical_entries) -> None:
     root = _copy_story(tmp_path)
+    monkeypatch.setattr(snapshots_module, "_canonical_entries", lambda _package: canonical_entries)
 
     paths = write_entry_snapshots(root)
     first = {path.name: path.read_bytes() for path in paths}
@@ -293,8 +300,9 @@ def test_required_synthetic_gate_still_fails_snapshot_check(tmp_path: Path, monk
     assert problems == ["carry-in gate problem: scene 1B fact synthetic_fact consumer required_gate is not supplied"]
 
 
-def test_cli_write_succeeds_and_check_is_clean(tmp_path: Path) -> None:
+def test_cli_write_succeeds_and_check_is_clean(tmp_path: Path, monkeypatch, canonical_entries) -> None:
     root = _copy_story(tmp_path)
+    monkeypatch.setattr(snapshots_module, "_canonical_entries", lambda _package: canonical_entries)
 
     assert main(["write", "--story-root", str(root)]) == 0
     assert main(["check", "--story-root", str(root)]) == 0

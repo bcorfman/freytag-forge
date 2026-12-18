@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 import storygame.runtime.carry_matrix as carry_matrix_module
+from storygame.runtime.entry_snapshots import load_entry_snapshot, state_from_snapshot
 from storygame.runtime.facts import Fact, FactStore
 from storygame.runtime.state import CueStage, RuntimeState, TurnRecord
 from storygame.story_package.loader import load_story_package
@@ -309,12 +310,21 @@ def test_cli_exit_codes_and_json_shape(tmp_path: Path, monkeypatch, capsys) -> N
     ) in capsys.readouterr().out
 
 
-# Searches every route through the current story and no longer finishes: redo as a small bounded check,
-# then delete this test. Runs only with --run-in-flux.
-@pytest.mark.nightly
-@pytest.mark.story_in_flux
-def test_whole_real_story_has_a_reachable_entry_state_for_every_scene() -> None:
-    package = load_story_package(ROOT / "data/stories/continuity-initiative")
-    report = carry_matrix_module.carry_matrix(package, mode="one_branch")
+# Search each scene alone, starting from its committed entry snapshot, with a small budget, instead of searching
+# every route through the whole story; skip the first scene because its search does not finish within a small budget
+# and tests/test_canonical_entry_path.py already proves the canonical path leaves it.
+root = ROOT / "data/stories/continuity-initiative"
+package = load_story_package(root)
+scene_ids = tuple(scene.scene_id for scene in package.pacing.scenes[1:])
 
-    assert all(report.entry_states.get(window.scene_id, 0) >= 1 for window in package.pacing.scenes)
+
+@pytest.mark.parametrize("scene_id", scene_ids)
+def test_every_scene_after_the_first_can_be_left_from_its_committed_entry_state(scene_id: str) -> None:
+    played = carry_matrix_module._legacy_package(package)
+    snapshot = load_entry_snapshot(root, scene_id)
+    state = state_from_snapshot(played, snapshot, root)
+    worker = carry_matrix_module._SearchWorker(
+        played, scene_id, carry_matrix_module.forward_reads(played, scene_id), 40
+    )
+    result = worker.search(carry_matrix_module._Point(state.snapshot()))
+    assert result.outcome == "earned", f"{scene_id}: {result.outcome}"
