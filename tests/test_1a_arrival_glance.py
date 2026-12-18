@@ -18,7 +18,7 @@ OPENING = sw(
     "$friend's text came in a little after 4:00am, lost among the emergency alerts while $player finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed, and she told herself what she could: the networks were swamped, the whole city was shouting at once, and a dead line meant nothing by itself. Panic would not get her there any faster. She ran for her truck anyway, and she drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain, keeping her hands steady on the wheel and her mind off the worst answers. When she got to $friend's place, she knocked hard. The front door was unlocked, and she let herself in — making herself walk into the kitchen instead of bursting through it."  # noqa: E501
 )  # noqa: E501
 GLANCE = sw(
-    "The kitchen is wrong at a glance. $friend's chair lies tipped over at her workstation across the room, and her tablet and work bag are nowhere in sight. A mug sits on the workstation, above its one shallow drawer, beside a stack of manuscript pages. The calendar and the lake photograph hang by the refrigerator, where they always have, and the refrigerator hums on as if the night had been like any other. Under the wrongness is something odder, which $player can't put a name to. A room where something terrible just happened ought to look worse than this. Nothing is spilled or scattered, and nothing has been dragged. The chair is the only thing out of place, and it lies there almost neatly. $player is too keyed up to read any of it properly yet, and she doesn't trust the first conclusion her fear offers. She takes one slow breath and calls for $friend.nickname."  # noqa: E501
+    "The kitchen is wrong at a glance. $friend's chair lies tipped over at her workstation across the room, and her tablet and work bag are nowhere in sight. A mug sits on the workstation, above its one shallow drawer, beside a stack of manuscript pages. The calendar and the lake photograph hang by the refrigerator, where they always have, and the refrigerator hums on as if the night had been like any other. Under the wrongness is something odder, which $player can't put a name to. A room where something terrible just happened ought to look worse than this. Nothing is spilled or scattered, and nothing has been dragged. Little else is out of place, and the chair lies there almost neatly. $player is too keyed up to read any of it properly yet, and she doesn't trust the first conclusion her fear offers. She takes one slow breath and calls for $friend.nickname."  # noqa: E501
 )  # noqa: E501
 
 
@@ -27,7 +27,7 @@ def _claim_sentence(index: int) -> str:
     return re.split(r"(?<=[.!?])\s+", passage)[index]
 
 
-CLAIM_EVIDENCE = tuple(_claim_sentence(index) for index in (1, 4, 5, 6))
+CLAIM_EVIDENCE = tuple(_claim_sentence(index) for index in (4, 5))
 STEADY = story_text("beat:player_steadies_1a.say[0].text", package=PACKAGE)
 WITHHELD = [
     "splinter",
@@ -132,7 +132,7 @@ def test_kristin_steadies_event_is_declared() -> None:
     event = next(event for event in PACKAGE.pacing.events if event.id == "player_steadies_1a")
     assert event.scene_id == "1A"
     assert event.trailing is True
-    assert event.at_turn == 3
+    assert event.at_turn == 5
     assert [(condition.fact_id, condition.equals) for condition in event.when] == [
         ("friend_abduction_suspicion", False)
     ]
@@ -141,16 +141,15 @@ def test_kristin_steadies_event_is_declared() -> None:
     assert event.realizations[0].verbatim is True
     assert all(sentence in event.realizations[0].text for sentence in CLAIM_EVIDENCE)
     assert event.scene_id == "1A"
-    assert event.at_turn == 3
+    assert event.at_turn == 5
     assert [(effect.fact_id, effect.equals) for effect in event.effects] == [("friend_abduction_suspicion", True)]
 
 
-def test_kristin_steadies_at_turn_three_when_nothing_earned_it(monkeypatch) -> None:
+def test_kristin_steadies_at_turn_five_when_nothing_earned_it(monkeypatch) -> None:
     state, engine = _engine(monkeypatch)
-    turns = [engine.turn("Wait and observe.") for _ in range(3)]
-    assert STEADY not in _texts(turns[0])
-    assert STEADY not in _texts(turns[1])
-    assert _texts(turns[2])[-1] == STEADY
+    turns = [engine.turn("Wait and observe.") for _ in range(5)]
+    assert all(STEADY not in _texts(turn) for turn in turns[:4])
+    assert _texts(turns[4])[-1] == STEADY
     assert sum(text == STEADY for turn in turns for text in _texts(turn)) == 1
     assert _has_fact(state, "friend_abduction_suspicion", True)
 
