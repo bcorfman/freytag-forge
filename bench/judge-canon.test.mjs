@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import test from "node:test";
 import { resolve } from "node:path";
 
@@ -29,6 +30,16 @@ test("package canon keeps the final scene plot block", () => {
 
   assert.match(canon.plot, /## Scene 3C/);
   assert.ok(canon.plot.length > "## Scene 3C".length);
+});
+
+test("package canon comes from the loaded story package, not legacy files", () => {
+  const canon = packageCanon("1B", relativeStoryRoot);
+
+  for (const key of ["plot", "storylets", "routes", "pacing", "world"]) {
+    assert.equal(typeof canon[key], "string");
+    assert.ok(canon[key].length > 0);
+  }
+  assert.equal(existsSync("data/stories/continuity-initiative/plot.md"), false);
 });
 
 test("canon selection falls back to the scene canon without a package path", () => {
