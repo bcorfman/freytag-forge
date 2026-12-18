@@ -293,6 +293,8 @@ def test_scene_reentry_clears_cues_and_allows_a_new_escalation(monkeypatch) -> N
     state._assert_scene_entry_fact("1B")
     assert state.cue_stages == ()
     assert state.delivered_cue_ids == ()
+    # The player forgets what they read on the first visit so the first hint can fire again.
+    state.facts.retract_fact(Fact(predicate="drawer_initials_found", subject="story", value="true"))
     state.current_scene_id = "1A"
     state.phase = "exposition"
     state._assert_scene_entry_fact("1A")

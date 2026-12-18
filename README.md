@@ -10,7 +10,7 @@ Freeform roleplay where every move changes what can happen next.
 - **Canon holds.** No invented facts, wrong speakers, or plot jumping ahead. 
 - **Delay costs you.** The clock keeps running, so every detour is a real choice.
 - **Break the story on purpose.** Moves that would wreck what comes next warn you first. Push on or take it back.
-- **Any story, one engine.** Authors write Markdown; the engine plays it.
+- **Any story, one engine.** Authors write declarative YAML and edit it with a story CLI; the engine plays it.
 
 ## Not your parser's world model
 
@@ -33,5 +33,7 @@ Python 3.12+ and [uv](https://docs.astral.sh/uv/) run the compiler and tests. Ho
 | `uv sync` | Install dependencies. |
 | `TMPDIR=/tmp uv run pytest -q` | Run the full suite. |
 | `uv run ruff check --fix . && uv run ruff format .` | Lint and format. |
+| `uv run python -m storygame.story_cli show scene:1A.entry` | Read or edit story source (see [story authoring](docs/story-authoring.md)). |
+| `make run` | Serve the API locally at `http://127.0.0.1:8000`. |
 
 Product and runtime reference: [docs/PRD.md](docs/PRD.md).

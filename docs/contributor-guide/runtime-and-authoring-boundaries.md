@@ -4,7 +4,7 @@ Part of [the contributor guide](../contributor-guide.md).
 
 ## Runtime and authoring boundaries
 
-- Build one story-agnostic engine for every Markdown package. Story, character,
+- Build one story-agnostic engine for every story package. Story, character,
   premise, and genre behavior belongs only in validated package data.
 - Facts are the sole canonical mutable runtime state. Packages, prose, saves,
   artifacts, traces, and transcripts are immutable inputs or integrity-checked

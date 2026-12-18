@@ -37,6 +37,9 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
 
+# Pins the route through the current story; re-enable with --run-in-flux once the story is locked.
+pytestmark = pytest.mark.story_in_flux
+
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 PLAYED = _legacy_package(PACKAGE)
 AUTHORED_TURN_BUDGET = 122

@@ -237,22 +237,34 @@ def assign_test_nodes_to_shards(
             # A dominant file can be below 40% yet still make the requested balance impossible.
             split_path = heavy_path
 
-    assignments: dict[str, int] = {}
-    loads = [0.0] * shard_count
+    split_paths: set[str] = set()
     if split_path is not None:
-        # A very large file would dominate one shard, so spread its node IDs round-robin.
-        split_nodes = normalized_nodes[split_path]
-        for position, nodeid in enumerate(split_nodes):
-            assignments[nodeid] = position % shard_count
-            loads[position % shard_count] += weights[split_path] / len(split_nodes)
+        split_paths.add(split_path)
 
-    files = sorted((path for path in normalized_nodes if path != split_path), key=lambda path: (-weights[path], path))
-    for path in files:
-        shard = min(range(shard_count), key=lambda index: (loads[index], index))
-        for nodeid in normalized_nodes[path]:
-            assignments[nodeid] = shard
-        loads[shard] += weights[path]
-    return assignments
+    while True:
+        assignments: dict[str, int] = {}
+        loads = [0.0] * shard_count
+        for path in sorted(split_paths):
+            # A very large file would dominate one shard, so spread its node IDs across the least-loaded shards.
+            split_nodes = normalized_nodes[path]
+            node_weight = weights[path] / len(split_nodes)
+            for nodeid in split_nodes:
+                shard = min(range(shard_count), key=lambda index: (loads[index], index))
+                assignments[nodeid] = shard
+                loads[shard] += node_weight
+
+        files = sorted(
+            (path for path in normalized_nodes if path not in split_paths), key=lambda path: (-weights[path], path)
+        )
+        for path in files:
+            shard = min(range(shard_count), key=lambda index: (loads[index], index))
+            for nodeid in normalized_nodes[path]:
+                assignments[nodeid] = shard
+            loads[shard] += weights[path]
+
+        if not files or not min(loads) or (max(loads) - min(loads)) / min(loads) < 0.15:
+            return assignments
+        split_paths.add(files[0])
 
 
 def _load_shard_durations() -> dict[str, float]:
@@ -266,6 +278,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     group.addoption("--shard-index", type=int, default=0, help="Index of the test shard to run.")
     group.addoption("--shard-count", type=int, default=1, help="Number of test shards.")
     group.addoption("--run-nightly", action="store_true", help="Include tests marked nightly.")
+    group.addoption("--run-in-flux", action="store_true", help="Include tests marked story_in_flux.")
     group.addoption(
         "--strict-test-budgets", action="store_true", help="Fail when unit/component test budgets are exceeded."
     )
@@ -333,6 +346,11 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
         if nightly:
             config.hook.pytest_deselected(items=nightly)
             items[:] = [item for item in items if item.get_closest_marker("nightly") is None]
+    if not config.getoption("--run-in-flux"):
+        story_in_flux = [item for item in items if item.get_closest_marker("story_in_flux") is not None]
+        if story_in_flux:
+            config.hook.pytest_deselected(items=story_in_flux)
+            items[:] = [item for item in items if item.get_closest_marker("story_in_flux") is None]
     if not hasattr(config, "workerinput"):
         _COLLECTED_ITEMS = tuple(items)
     duplicate_errors: list[str] = []

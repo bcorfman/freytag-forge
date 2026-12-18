@@ -1,8 +1,8 @@
 # Freytag Forge product reference
 
 Freytag Forge is a package-driven interactive-fiction engine for freeform
-roleplay. Markdown and typed knowledge compile into an immutable story package;
-gameplay code stays story-agnostic. Commands are in [README.md](../README.md).
+roleplay. Declarative YAML story source and typed knowledge compile into an
+immutable story package; gameplay code stays story-agnostic. Commands are in [README.md](../README.md).
 
 ## Hosting
 

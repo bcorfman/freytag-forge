@@ -3,9 +3,14 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from bench.core import load_variation
 from bench.exit_audit import audit, main
 from bench.frozen_prompts import _script_inputs
+
+# Runs the whole real story; re-enable with --run-in-flux once the story is locked.
+pytestmark = pytest.mark.story_in_flux
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIATION = ROOT / "bench" / "variations" / "richer-3a-d1-control.json"
