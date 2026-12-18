@@ -124,7 +124,9 @@ def _prepare_held_use(state: RuntimeState, command: str) -> str:
     item_ids = tuple(items)
     fixed_ids = {item.id for item in state.package.world.items if item.fixed}
     for item_id in world.takeable_items(item_ids, protagonist, fixed_ids):
-        item = items[item_id]
+        item = items.get(item_id)
+        if item is None:
+            continue
         if not item.use_held or not _command_names_thing(command, world.names(item_id)):
             continue
         result = world.move(item_id, protagonist)

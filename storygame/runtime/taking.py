@@ -61,8 +61,8 @@ def take_before_put(
         if not result.ok:
             issues.append(f"could not move '{name}' to protagonist: {result.reason}")
             continue
-        item = items[item_id]
-        if item.take_text:
+        item = items.get(item_id)
+        if item is not None and item.take_text:
             steps.append(item.take_text)
         else:
             sentence = f"{_protagonist_name(package)} picked up {_with_article(name)}"

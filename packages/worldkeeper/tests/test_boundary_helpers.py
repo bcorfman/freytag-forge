@@ -188,8 +188,69 @@ def test_takeable_items_filter_area_visibility_kind_fixed_and_holder():
     assert world.set_companion("companion", "observer").ok
     assert world.takeable_items(("apple", "vehicle", "fixed", "hidden", "unplaced", "luggage"), "observer") == (
         "apple",
+        "book",
+        "coin",
+        "deep",
+        "z_item",
     )
-    assert world.takeable_items(("apple",), "observer", fixed_ids=("apple",)) == ()
+    assert world.takeable_items(("apple",), "observer", fixed_ids=("apple",)) == ("book", "coin", "deep", "z_item")
+
+
+def make_drawer_world():
+    schema = WorldSchema.from_data(
+        {
+            "entities": [
+                {"id": "kitchen", "name": "kitchen", "kind": "area"},
+                {"id": "observer", "name": "observer", "kind": "character"},
+                {"id": "friend", "name": "friend", "kind": "character"},
+                {
+                    "id": "drawer",
+                    "name": "drawer",
+                    "kind": "container",
+                    "openable": True,
+                    "open": False,
+                    "fixed": True,
+                    "contents": ["stapler"],
+                },
+                {"id": "box", "name": "box", "kind": "container", "openable": True, "open": False},
+                {"id": "lamp", "name": "lamp", "kind": "thing", "hidden": True},
+            ]
+        }
+    )
+    world = World(schema, MemoryBackend())
+    assert world.seed().ok
+    assert world.move("observer", "kitchen").ok
+    assert world.move("friend", "kitchen").ok
+    assert world.place("drawer", "kitchen").ok
+    assert world.place("box", "kitchen").ok
+    assert world.place("lamp", "kitchen").ok
+    return world
+
+
+def test_takeable_items_include_a_things_declared_as_contents_of_an_open_container():
+    world = make_drawer_world()
+    assert world.set_axis("drawer", "open").ok
+    assert world.takeable_items((), "observer") == ("drawer_stapler",)
+
+
+def test_takeable_items_exclude_contents_of_a_closed_container():
+    world = make_drawer_world()
+    assert world.takeable_items((), "observer") == ()
+
+
+def test_takeable_items_keep_a_portable_container_takeable():
+    world = make_drawer_world()
+    assert world.takeable_items(("box",), "observer") == ("box",)
+
+
+def test_takeable_items_never_add_people_or_areas_from_the_schema():
+    world = make_drawer_world()
+    assert world.set_axis("drawer", "open").ok
+    result = world.takeable_items((), "observer")
+    assert "friend" not in result
+    assert "observer" not in result
+    assert "kitchen" not in result
+    assert "lamp" not in result
 
 
 def test_fixed_visible_items_support_default_and_explicit_scopes():

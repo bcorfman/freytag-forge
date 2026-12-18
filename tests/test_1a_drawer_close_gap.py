@@ -15,6 +15,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.story_words import sw
 from tests.test_observation_mode import _state_at
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
@@ -79,6 +80,23 @@ def test_opening_the_drawer_shows_contents_and_no_gap() -> None:
         assert "lower edge" not in entry.delivery_text.lower()
         assert OPENED_FACT in _true_fact_ids(knowledge_id)
         assert GAP_FACT not in _true_fact_ids(knowledge_id)
+
+
+def test_the_opened_drawer_reveal_shows_everything_neatly_arranged() -> None:
+    assert (
+        sw(
+            "The drawer slides out. Everything in it is arranged the way $friend always keeps it: the pens lined up side by side, the binder clips gathered in one corner, the spare batteries in a tidy row, the stapler squared to the front edge. Nothing in it has been touched."  # noqa: E501
+        )
+        == OPEN_TEXT
+    )  # noqa: E501
+    assert all(name in OPEN_TEXT for name in ("stapler", "spare batteries", "pens", "binder clips"))
+    assert "always keeps it" in OPEN_TEXT
+    assert "Nothing in it has been touched" in OPEN_TEXT
+
+
+def test_the_opened_drawer_reveal_withholds_the_gap_and_the_staging() -> None:
+    lowered = OPEN_TEXT.casefold()
+    assert not any(word in lowered for word in ("gap", "lower edge", "stage", "searched", "rifled", "card"))
 
 
 @pytest.mark.parametrize("command", ("Close the drawer.", "Shut the drawer.", "Push the drawer closed."))
