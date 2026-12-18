@@ -21,11 +21,12 @@ something true about the current game, and keep the 90% floor only as far as the
   story. Parking it behind `--run-in-flux` is not the fix. Redo it as a small, bounded check (a fixed set of entry
   states, or one route per scene) that finishes in seconds, then delete this one.
 
-## Parked until the story is locked (`story_in_flux`)
+## Parked until the story is locked (`story_in_flux`, run with `--run-in-flux`)
 
-- `tests/test_game_path_journeys.py`, `tests/test_journey_prefix_equivalence.py`, `tests/test_evidence_gap_journeys.py`
-  pin the route through the current 1A reveals.
+- Route-pinning journeys: `test_game_path_journeys`, `test_journey_prefix_equivalence`, `test_evidence_gap_journeys`.
+- Whole-story runs, parked 2026-12-18 in the slowest-20 pass (about 136 s on one worker): `test_recovery_after_choice`, `test_narration_corpus`, `test_exit_audit`, `test_audit_budget_branches`, `test_canon_journey`, `test_spine_expected_reveals`, `test_stall_exit_audit`, `test_game_path_completion` (this one holds engine-rule tests such as "pressure event fires only once"; split those out into a small-fixture test when the story locks).
 - The carry-matrix whole-story test above, and the scheduled run of the carry-matrix workflow.
+- Re-enable all of them when the story is locked, then fix what drifted.
 
 ## Findings
 
@@ -33,3 +34,5 @@ something true about the current game, and keep the 90% floor only as far as the
   hung a whole shard for hours. Anything marked `nightly` that runs over about ten seconds needs a decision, not a
   longer timeout.
 - The 2026-12-18 context report: 5,150 of 5,841 test cases cover no line that another case does not also cover.
+- **Method for each batch:** compute lines that only the batch covers with every file already deleted or parked counted as gone (not the original report alone, which was computed while the Step 4 tests still existed), count only lines in modules that still exist, and check the nightly coverage gate afterwards. The analysis counts lines, not branches; the gate counts both, and sat at 91% against a 90% floor on 2026-12-18.
+- **Time:** after the slowest-20 pass the default run holds about 5,900 tests. The rest of the redundant pool costs about 200 s on one worker, mostly files under 2 s that check real engine or compiler rules (kept).
