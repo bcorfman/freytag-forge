@@ -12,6 +12,7 @@ It skips manifest-recorded files at or above the 15-second threshold; `--also` r
 If the manifest is missing test files, refresh it with `uv run python scripts/regen_shard_durations.py --missing-only`.
 Use `.venv/bin/python -m storygame.runtime.sync_derived [--check]` to rebuild or verify all derived artifacts together.
 PR CI skips tests marked `nightly`; the nightly workflow runs them.
+Tests marked `story_in_flux` pin the route through the current story and are skipped unless you pass `--run-in-flux`.
 
 ### Timing new tests
 
