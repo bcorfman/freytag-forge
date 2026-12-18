@@ -64,6 +64,8 @@ def take_before_put(
         item = items.get(item_id)
         if item is not None and item.take_text:
             steps.append(item.take_text)
+        elif (container := items.get(parent)) is not None and container.contents_take_text:
+            steps.append(container.contents_take_text)
         else:
             sentence = f"{_protagonist_name(package)} picked up {_with_article(name)}"
             if parent is not None and not world.is_a(parent, "area"):

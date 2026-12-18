@@ -265,6 +265,7 @@ items:
     axes:
     - flush: []
       gapped: []
+    contents_take_text: Whoever came for her tablet never bothered with this drawer. It comes out of its place without disturbing anything else.
   back_door:
     name: back door
     fixed: true

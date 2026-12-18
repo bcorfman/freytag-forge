@@ -385,6 +385,7 @@ class Item(Entity):
     enter_text: str | None = None
     leave_text: str | None = None
     take_text: str | None = Field(default=None, min_length=1)
+    contents_take_text: str | None = Field(default=None, min_length=1)
     notice_text: str | None = Field(default=None, min_length=1)
     axes: list[dict[str, list[str]]] = Field(default_factory=list)
     facets: Mapping[str, tuple[str, ...]] = Field(default_factory=dict)

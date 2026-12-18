@@ -87,6 +87,7 @@ _ITEM_KEYS = _ENTITY_KEYS | {
     "enter_text",
     "leave_text",
     "take_text",
+    "contents_take_text",
     "notice_text",
     "axes",
     "facets",
@@ -541,6 +542,7 @@ def _validate_entity(
         "enter_text",
         "leave_text",
         "take_text",
+        "contents_take_text",
         "notice_text",
     ):
         _field(diagnostics, file, address, record, name, str)
