@@ -55,7 +55,7 @@ does, the E2E harness sends it as `X-Freytag-Test-Clock-Token` to the API only.
 On staging, that exempts the run from the app's rate limits. Production sets no
 token, so nothing is exempt there.
 
-`E2E_PACKAGE_CLOCK=1` instead drives milestones from `pacing.yaml` (used by
+`E2E_PACKAGE_CLOCK=1` instead drives milestones from the story's scene turn windows (used by
 `@llm-canon`). The harness refuses both opt-ins at once.
 
 **Expected API behavior:** a correct token advances story time; a wrong or

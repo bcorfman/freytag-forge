@@ -82,5 +82,4 @@ npm run test:e2e -- --grep @safety
 ```
 
 The target deployment must report `runtime: "scene-v1"` from
-`/api/v1/version`; a V2 deployment has a different request contract and is not
-a valid target for this suite.
+`/api/v1/version`.
