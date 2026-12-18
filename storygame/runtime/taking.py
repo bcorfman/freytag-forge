@@ -17,6 +17,7 @@ class TakingResult:
     asked: bool
     issues: tuple[str, ...]
     pickups: tuple[str, ...] = ()
+    pickup_texts: tuple[str, ...] = ()
 
 
 def take_before_put(
@@ -37,6 +38,7 @@ def take_before_put(
     issues: list[str] = []
     steps: list[str] = []
     pickups: list[str] = []
+    pickup_texts: list[str] = []
     for item_id in sorted(candidates):
         if not _command_names_thing(player_input, world.names(item_id)):
             continue
@@ -55,6 +57,10 @@ def take_before_put(
         if not moves:
             if picks_up:
                 pickups.append(item_id)
+                item = items.get(item_id)
+                container = items.get(parent := world.parent(item_id))
+                if (item is None or not item.take_text) and container is not None and container.contents_take_text:
+                    pickup_texts.append(container.contents_take_text)
             continue
         parent = world.parent(item_id)
         result = world.move(item_id, protagonist)
@@ -73,4 +79,4 @@ def take_before_put(
             steps.append(sentence + ".")
 
     command = " ".join((*steps, player_input)) if steps else player_input
-    return TakingResult(command, tuple(steps), asked, tuple(issues), tuple(pickups))
+    return TakingResult(command, tuple(steps), asked, tuple(issues), tuple(pickups), tuple(pickup_texts))

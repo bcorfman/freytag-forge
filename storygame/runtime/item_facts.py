@@ -725,6 +725,22 @@ class ItemFactsProvider(CloudflareTurnProvider):
             scene_location_id=scene.metadata.location_id,
         )
 
+    def _required_observation_names(self, context: ObservationContext) -> tuple[str, ...]:
+        """Keep only required things that the narrator still needs to describe."""
+
+        handoff = self.authored_handoff
+        if handoff is None or not handoff.delivery_text.strip():
+            return context.required
+        delivery_text = handoff.delivery_text.casefold()
+        world = self._world()
+        remaining = []
+        for name in context.required:
+            entity_id = world.resolve(name)
+            names = world.names(entity_id) if entity_id is not None else (name,)
+            if not any(re.search(rf"(?<!\w){re.escape(alias.casefold())}(?!\w)", delivery_text) for alias in names):
+                remaining.append(name)
+        return tuple(remaining)
+
     def _observation_thing_line(self, thing) -> str:
         if self.held_by and thing.holder:
             return f"- {thing.name}. Held by: {thing.holder}."
@@ -773,7 +789,9 @@ class ItemFactsProvider(CloudflareTurnProvider):
         context = self._observation_context(world)
         constraints = []
         if context is not None and context.required:
-            constraints.append(f"- Show these in your reply: {', '.join(context.required)}.")
+            required = self._required_observation_names(context)
+            if required:
+                constraints.append(f"- Show these in your reply: {', '.join(required)}.")
         request = self.observation_request
         if (
             context is not None

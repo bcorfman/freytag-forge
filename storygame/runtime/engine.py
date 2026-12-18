@@ -854,6 +854,7 @@ class RuntimeEngine(CanonicalEventMixin):
                 }
             )
             proposal, refusal_segment = self._handle_refusal(proposal, capture_record, command_text, provider_proposal)
+            proposal = self._append_pickup_texts(proposal, capture_record)
             newly = (
                 set(self.validator.unsatisfied_dependencies(self.state.current_scene_id, self.state.facts)) - already
             )
@@ -948,6 +949,21 @@ class RuntimeEngine(CanonicalEventMixin):
                 }
             )
         return proposal
+
+    @staticmethod
+    def _append_pickup_texts(proposal, capture_record):
+        texts = tuple(capture_record.get("pickup_texts", ()))
+        if not texts:
+            return proposal
+        existing = {segment.text for segment in proposal.segments}
+        texts = tuple(text for text in texts if text not in existing)
+        if not texts:
+            return proposal
+        return proposal.model_copy(
+            update={
+                "segments": (*proposal.segments, *(NarrationSegment(kind="narration", text=text) for text in texts))
+            }
+        )
 
     def _refusal_names(self, capture_record):
         provider = getattr(self.capture, "provider", None) if self.capture else None
@@ -1386,6 +1402,7 @@ class RuntimeEngine(CanonicalEventMixin):
             pending, refusal_segment = self._handle_refusal(
                 pending, capture_record, pending_capture.get("command", ""), pending
             )
+            pending = self._append_pickup_texts(pending, capture_record)
         else:
             refusal_segment = None
         self._record_turn(pending)
