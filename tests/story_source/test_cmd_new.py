@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import shutil
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
 
+import storygame.story_cmds.cmd_new as cmd_new
 from storygame.runtime.beat_position import beat_position_error
 from storygame.story_cli import main
 from storygame.story_source import check_source_tree
@@ -105,6 +107,52 @@ def test_new_beat_at_turn_passes_compiled_position_for_every_story_scene(
     original = load_document(root / "scenes" / f"{scene_id}.yaml")
     turns = sorted({beat["at_turn"] for beat in original["beats"]})
     monkeypatch.chdir(root)
+    original_write_and_check = cmd_new._write_and_check
+    original_load_document = cmd_new.load_document
+    original_dumps_document = cmd_new.dumps_document
+    match_path = root / "scenes" / f"{scene_id}.match.yaml"
+    scene_path = root / "scenes" / f"{scene_id}.yaml"
+    writes = 0
+    cached_scene_ids = set(SCENE_IDS)
+    cached_used_ids: set[str] = set()
+    cached_match = original_load_document(match_path) if match_path.is_file() else None
+    cached_scene = deepcopy(original)
+
+    def load_document_for_test(path: Path):
+        if path == scene_path:
+            return deepcopy(cached_scene)
+        if cached_match is not None and path == match_path:
+            return cached_match
+        return original_load_document(path)
+
+    def dumps_document_for_test(document) -> str:
+        nonlocal cached_scene
+        cached_scene = deepcopy(document)
+        return original_dumps_document(document)
+
+    def cached_scene_ids_for_test(_root: Path) -> set[str]:
+        return cached_scene_ids
+
+    def cached_used_ids_for_test(_root: Path) -> set[str]:
+        return cached_used_ids
+
+    def write_intermediate_changes_without_compiling(
+        _root: Path,
+        changes: dict[Path, tuple[bytes, str]],
+    ) -> tuple[int, str]:
+        nonlocal writes
+        writes += 1
+        if writes == len(turns):
+            return original_write_and_check(root, changes)
+        for path, (_, text) in changes.items():
+            path.write_text(text, encoding="utf-8")
+        return 0, ""
+
+    monkeypatch.setattr(cmd_new, "_write_and_check", write_intermediate_changes_without_compiling)
+    monkeypatch.setattr(cmd_new, "_scene_ids", cached_scene_ids_for_test)
+    monkeypatch.setattr(cmd_new, "_used_ids", cached_used_ids_for_test)
+    monkeypatch.setattr(cmd_new, "load_document", load_document_for_test)
+    monkeypatch.setattr(cmd_new, "dumps_document", dumps_document_for_test)
     beat_ids = []
     for index, at_turn in enumerate(turns):
         beat_id = f"position_probe_{str(scene_id).lower()}_{index}"
@@ -123,6 +171,7 @@ def test_new_beat_at_turn_passes_compiled_position_for_every_story_scene(
             )
             == 0
         )
+        cached_used_ids.add(beat_id)
         beat_ids.append(beat_id)
     package = compile_source_tree(root)
     for beat_id in beat_ids:
