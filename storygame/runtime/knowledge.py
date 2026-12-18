@@ -297,8 +297,15 @@ class KnowledgeProjector:
         scene = next(scene for scene in state.package.scenes if scene.metadata.scene_id == state.current_scene_id)
         world = world_for(state.package, state.facts)
         protagonist_id = state.package.world.protagonist_id
-        committed = self._committed_for(state, audience_id, player_input)
-        rested_ids = self._rested_ids(state, committed, player_input)
+        referenced_entity_ids = _input_referenced_entity_ids(
+            state.package.world,
+            player_input,
+            scope_world=world,
+            scene=scene,
+            protagonist_id=protagonist_id,
+        )
+        committed = self._committed_for(state, audience_id, player_input, referenced_entity_ids=referenced_entity_ids)
+        rested_ids = self._rested_ids(state, committed, player_input, referenced_entity_ids=referenced_entity_ids)
         scene_hidden_ids = self._effect_item_ids(state)
         protagonist_moving_facts = {
             fact_id
@@ -317,7 +324,9 @@ class KnowledgeProjector:
         # grounding basis; they are not the same list.
         sayable = self._established_for(state, audience_id, self.max_sayable_knowledge)
         established_ids = tuple(sorted({entity_id for item in committed for entity_id in item.entity_ids}))
-        referenced_ids = self._referenced_established_ids(state, player_input, established_ids)
+        referenced_ids = self._referenced_established_ids(
+            state, player_input, established_ids, referenced_entity_ids=referenced_entity_ids
+        )
         reveal_universe = self._candidates(state, audience_id, referenced_ids, player_input)
         return TurnKnowledgeContext(
             scene_id=state.current_scene_id,
@@ -397,7 +406,12 @@ class KnowledgeProjector:
         return tuple(self._projected(item) for item in established[-limit:])
 
     def _committed_for(
-        self, state: RuntimeState, audience_id: str, player_input: str
+        self,
+        state: RuntimeState,
+        audience_id: str,
+        player_input: str,
+        *,
+        referenced_entity_ids: frozenset[str],
     ) -> tuple[ProjectedKnowledge, ...]:
         """Project the scene's own knowledge, plus outside knowledge the player asked about.
 
@@ -427,13 +441,6 @@ class KnowledgeProjector:
         visible = [item for item in visible if self._within_reach(item, world, protagonist_id)]
         in_scene = [item for item in visible if state.current_scene_id in item.available_in_scenes]
         scene_ids = {item.id for item in in_scene}
-        referenced_entity_ids = _input_referenced_entity_ids(
-            state.package.world,
-            player_input,
-            scope_world=world_for(state.package, state.facts),
-            scene=next(scene for scene in state.package.scenes if scene.metadata.scene_id == state.current_scene_id),
-            protagonist_id=state.package.world.protagonist_id,
-        )
         character_ids = {entity.id for entity in state.package.world.npcs}
         character_ids.add(state.package.world.protagonist_id)
         recalled = [
@@ -447,24 +454,20 @@ class KnowledgeProjector:
         return tuple(self._projected(item) for item in selected)
 
     def _rested_ids(
-        self, state: RuntimeState, committed: tuple[ProjectedKnowledge, ...], player_input: str
+        self,
+        state: RuntimeState,
+        committed: tuple[ProjectedKnowledge, ...],
+        player_input: str,
+        *,
+        referenced_entity_ids: frozenset[str],
     ) -> tuple[str, ...]:
-        world = world_for(state.package, state.facts)
-        scene = next(scene for scene in state.package.scenes if scene.metadata.scene_id == state.current_scene_id)
-        referenced = _input_referenced_entity_ids(
-            state.package.world,
-            player_input,
-            scope_world=world,
-            scene=scene,
-            protagonist_id=state.package.world.protagonist_id,
-        )
         return tuple(
             item.id
             for item in committed
             if (
                 (claim := next(claim for claim in state.package.knowledge.knowledge if claim.id == item.id)).shown_once
                 and state.turn_index > state.scene_entered_at_turn
-                and not self.recalls(claim, referenced)
+                and not self.recalls(claim, referenced_entity_ids)
             )
         )
 
@@ -514,16 +517,14 @@ class KnowledgeProjector:
         return item.audience.kind == "public" or audience_id in item.audience.character_ids
 
     def _referenced_established_ids(
-        self, state: RuntimeState, player_input: str, established_ids: Iterable[str]
+        self,
+        state: RuntimeState,
+        player_input: str,
+        established_ids: Iterable[str],
+        *,
+        referenced_entity_ids: frozenset[str],
     ) -> tuple[str, ...]:
-        referenced = _input_referenced_entity_ids(
-            state.package.world,
-            player_input,
-            scope_world=world_for(state.package, state.facts),
-            scene=next(scene for scene in state.package.scenes if scene.metadata.scene_id == state.current_scene_id),
-            protagonist_id=state.package.world.protagonist_id,
-        )
-        return tuple(sorted(entity_id for entity_id in established_ids if entity_id in referenced))
+        return tuple(sorted(entity_id for entity_id in established_ids if entity_id in referenced_entity_ids))
 
     def _candidates(
         self,
