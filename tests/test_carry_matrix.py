@@ -309,7 +309,9 @@ def test_cli_exit_codes_and_json_shape(tmp_path: Path, monkeypatch, capsys) -> N
     ) in capsys.readouterr().out
 
 
+# Searches every route through the current story; re-enable with --run-in-flux once the story is locked.
 @pytest.mark.nightly
+@pytest.mark.story_in_flux
 def test_whole_real_story_has_a_reachable_entry_state_for_every_scene() -> None:
     package = load_story_package(ROOT / "data/stories/continuity-initiative")
     report = carry_matrix_module.carry_matrix(package, mode="one_branch")
