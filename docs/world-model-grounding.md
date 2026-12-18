@@ -2,7 +2,7 @@
 
 Read this before you add or place anything in a story package, or before you
 write any prompt line that tells a model about places or things. Field syntax
-lives in [markdown-story-authoring.md](markdown-story-authoring.md). The [world-model checklist](../.plans/world-model.md) tracks the remaining
+lives in [story-authoring.md](story-authoring.md). The [world-model checklist](../.plans/world-model.md) tracks the remaining
 conditional work and explains how to retrieve the historical decisions
 (W1–W14) and their amendments from git.
 
