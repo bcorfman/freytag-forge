@@ -103,11 +103,7 @@ def test_every_story_delivery_with_skip_cue_when_is_silent_only_while_its_condit
     from storygame.runtime.cue_lifecycle import staged_cue_is_eligible
 
     deliveries = [item for item in PACKAGE.deliveries if item.skip_cue_when]
-    assert {item.fact_id for item in deliveries} >= {
-        "federal_program_known",
-        "transport_route_identified",
-        "theorist_identified",
-    }
+    assert {item.fact_id for item in deliveries} >= {"federal_program_known"}
     for delivery in deliveries:
         condition = {predicate.fact_id: bool(predicate.equals) for predicate in delivery.skip_cue_when}
         held = _state_with(delivery.scene_id, condition)

@@ -51,7 +51,7 @@ def test_synthetic_cue_eligibility_uses_identity_predicates_and_scene() -> None:
         cue_stages=(),
         facts=SimpleNamespace(asserted=()),
     )
-    delivery = SimpleNamespace(fact_id="lead_known", scene_id="observatory")
+    delivery = SimpleNamespace(fact_id="lead_known", scene_id="observatory", skip_cue_when=())
 
     assert staged_cue_is_eligible(state, delivery)
     assert not staged_cue_is_eligible(
