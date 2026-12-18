@@ -337,6 +337,15 @@ def _locate(root: Path, address: str, *, allow_record: bool = False) -> _Locatio
             return location
         if len(fields) == 1 and fields[0][1] is None:
             return _Location(match_path, match, owner, fields[0][0], missing=True)
+    if kind == "delivery" and len(fields) == 2 and fields[0][0] == "skip_cue_when" and fields[1][1] is None:
+        delivery_location = _walk(doc, record_path, address)
+        delivery = delivery_location.value
+        if not isinstance(delivery, dict):
+            raise _AddressError(address)
+        predicates = delivery.setdefault("skip_cue_when", {})
+        if not isinstance(predicates, dict):
+            raise _AddressError(address)
+        return _Location(path, doc, predicates, fields[1][0], missing=fields[1][0] not in predicates)
     aliases = {"says": "says", "text": "text"}
     if fields and fields[0][0] in aliases:
         fields[0] = (aliases[fields[0][0]], fields[0][1])

@@ -140,6 +140,8 @@ facts:
       costs:
         key_evidence_recovered: true
       nudge_text: Something still seems off about the gap beneath the drawer in $friend's workstation. $player doesn't remember seeing it the last time she visited.
+      skip_cue_when:
+        drawer_initials_found: true
   friend_warning_known:
     purpose: $player has recovered $friend’s warning not to trust emergency broadcasts.
   key_evidence_recovered:

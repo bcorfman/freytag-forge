@@ -78,6 +78,7 @@ def _real_gap_and_patrol_state() -> RuntimeState:
     state.facts.assert_fact(Fact(predicate="drawer_gap_pointed_out", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="drawer_gap_rechecked", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="drawer_opened", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="drawer_initials_found", subject="story", value="true"))
     state.fired_event_ids.add("SL-1A-F")
     state.facts.assert_fact(Fact(predicate="patrol_in_house", subject="story", value="true"))
     apply_world_effects(PACKAGE, state.facts)

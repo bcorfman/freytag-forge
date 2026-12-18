@@ -188,6 +188,7 @@
     "tests/test_cue_escalation.py": 7.91,
     "tests/test_cue_lifecycle.py": 0.07,
     "tests/test_cue_line_rule.py": 1.15,
+    "tests/test_cue_skip_when.py": 4.11,
     "tests/test_cue_spent_reveal.py": 0.46,
     "tests/test_cue_text_safety.py": 0.85,
     "tests/test_deadline_fallback_license.py": 0.07,

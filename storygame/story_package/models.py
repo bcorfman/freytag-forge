@@ -875,6 +875,7 @@ class FactDelivery(_Model):
     cue_text: str | None = None
     escalation_text: str | None = None
     nudge_text: str | None = None
+    skip_cue_when: tuple[FactPredicate, ...] = ()
     costs: tuple[RouteOperation, ...] = ()
 
     @field_validator("cue_text")
