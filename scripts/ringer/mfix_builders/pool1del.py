@@ -24,7 +24,7 @@ These test finished 3C variation arms, the adopted-trial scorer, the invitation 
 
 Then edit tests/shard_durations.json: remove the entry for each deleted file from its "files" object. Keep the rest of the file byte-for-byte (same indent and key order) and keep it valid JSON.
 
-Also, in tests/test_carry_matrix.py change only the one comment line above `@pytest.mark.nightly` on `test_whole_real_story_has_a_reachable_entry_state_for_every_scene` so it reads: "# Searches every route through the current story and no longer finishes: redo as a small bounded check, then delete this test. Runs only with --run-in-flux."
+Also, in tests/test_carry_matrix.py change only the one comment line above `@pytest.mark.nightly` on `test_whole_real_story_has_a_reachable_entry_state_for_every_scene` so it becomes exactly these two comment lines (each under 120 characters): "# Searches every route through the current story and no longer finishes: redo as a small bounded check," and "# then delete this test. Runs only with --run-in-flux."
 
 Do not touch any other file. If a surviving test fails to collect or import, STOP and report which deleted file it needs; do not add helpers or edit other tests.
 '''
