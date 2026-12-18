@@ -308,6 +308,10 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
     assert package.knowledge.schema_version == "2.0"
     assert package.scenes[0].metadata.item_placements == {
         "key_evidence": ItemPlacement(parent="friend_drawer", under=True),
+        "drawer_pens": ItemPlacement(parent="friend_drawer"),
+        "drawer_binder_clips": ItemPlacement(parent="friend_drawer"),
+        "drawer_stapler": ItemPlacement(parent="friend_drawer"),
+        "drawer_spare_batteries": ItemPlacement(parent="friend_drawer"),
         "player_watch": ItemPlacement(
             parent="player", text=sw("on $player.first's wrist, a birthday gift from $friend")
         ),

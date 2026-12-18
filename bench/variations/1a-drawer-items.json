@@ -1,0 +1,32 @@
+{
+  "name": "1a-drawer-items",
+  "story_package": "data/stories/continuity-initiative",
+  "fixed_turns": 3,
+  "runtime": true,
+  "continuity_judge": false,
+  "fact_tracking_judge": false,
+  "item_facts": {
+    "mode": "single_call",
+    "seed_from_package": true
+  },
+  "scripts": {
+    "1A": [
+      {
+        "name": "open-then-examine-items",
+        "inputs": [
+          "Open the drawer.",
+          "Examine the stapler.",
+          "Examine the pens."
+        ]
+      },
+      {
+        "name": "examine-then-open",
+        "inputs": [
+          "Examine the drawer.",
+          "Open the drawer.",
+          "Examine the stapler."
+        ]
+      }
+    ]
+  }
+}

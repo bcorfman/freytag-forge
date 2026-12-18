@@ -158,7 +158,7 @@ def test_item_inside_closed_drawer_can_move_and_opens_drawer():
     assert not issues
     assert facts["stapler"]["place"] == sw("$player.first")
     world = world_for(PACKAGE, provider.state.facts)
-    assert world.parent("friend_drawer_stapler") == "player"
+    assert world.parent("drawer_stapler") == "player"
     assert world.axis_values("friend_drawer")["open"] == "open"
 
 
@@ -1017,7 +1017,7 @@ def test_held_by_flag_shows_held_by_in_things():
         pytest.param(
             "stapler",
             {"held_by": sw("$player.first"), "place": "in drawer"},
-            "friend_drawer_stapler",
+            "drawer_stapler",
             "friend_drawer",
             id="held_by_place_with_prefix_resolves",
         ),
@@ -1541,7 +1541,7 @@ def test_moves_apply_before_states():
         player_input="Take the stapler out of the drawer and shut it.",
     )
     world = world_for(PACKAGE, provider.state.facts)
-    assert not issues and world.parent("friend_drawer_stapler") == "player"
+    assert not issues and world.parent("drawer_stapler") == "player"
     assert world.axis_values("friend_drawer")["open"] == "closed"
     other = _seeded_provider(state_axes={"drawer": {"closed": ["shut"], "open": []}})
     other.apply_item_facts(

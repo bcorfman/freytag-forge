@@ -195,7 +195,7 @@ def test_lighthouse_story_uses_the_same_binder():
 
 def test_authored_thing_is_not_treated_as_created():
     state = state_for()
-    assert "friend_drawer_stapler" not in known_ids(state)
+    assert "drawer_stapler" not in known_ids(state)
     assert bind_name(state, "stapler") == NameBinding("unavailable")
 
 

@@ -13,6 +13,7 @@ class ObservationRequest:
     action: str
     kind: str
     focus: str | None = None
+    engine_opened: bool = False
 
     @property
     def focus_id(self) -> str | None:
