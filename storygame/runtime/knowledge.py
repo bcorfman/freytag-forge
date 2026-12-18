@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import re
 from collections.abc import Collection, Iterable
 
@@ -14,6 +15,11 @@ from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.models import ActionContract, FactDelivery, KnowledgeDefinition, entity_surface_forms
+
+
+@functools.cache
+def _compiled(pattern: str, flags: int = 0) -> re.Pattern[str]:
+    return re.compile(pattern, flags)
 
 
 class _KnowledgeModel(BaseModel):
@@ -240,14 +246,16 @@ def _input_referenced_entity_ids(
     referenced = {
         entity.id
         for entity in _declared_entities(world)
-        if any(re.search(rf"(?<!\w){re.escape(form)}(?!\w)", folded_input) for form in _entity_surface_forms(entity))
+        if any(
+            _compiled(rf"(?<!\w){re.escape(form)}(?!\w)").search(folded_input) for form in _entity_surface_forms(entity)
+        )
     }
     if scope_world is None or scene is None or protagonist_id is None:
         return frozenset(referenced)
     for entity in _scoped_entities(world):
         for alias in entity.scoped_aliases:
             normalized_alias = _normalize_scoped_alias(alias)
-            if re.search(rf"(?<!\w){re.escape(normalized_alias)}(?!\w)", folded_input):
+            if _compiled(rf"(?<!\w){re.escape(normalized_alias)}(?!\w)").search(folded_input):
                 referenced.update(
                     scoped_alias_entity_ids(
                         world,
