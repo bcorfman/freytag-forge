@@ -25,3 +25,11 @@ m=$(timeout 600 $PY -m pytest -q -p no:cacheprovider -n 0 --no-cov --run-in-flux
 echo "parked $m tests"
 '''
 light("slow20park", SPEC, CHECK, r"^tests/test_[a-z0-9_]+\.py$", "Eight whole-story test files are parked behind --run-in-flux", [])
+
+# The standard check runs every changed test file; once parked they are all deselected ("no tests ran", exit 5).
+# Run them with --run-in-flux so the harness still executes them.
+import json, pathlib
+_p = pathlib.Path(__file__).resolve().parent.parent / "mfix-slow20park-manifest.json"
+_t = _p.read_text()
+assert "-n 6 $run_now" in _t
+_p.write_text(_t.replace("-n 6 $run_now", "-n 6 --run-in-flux $run_now"))
