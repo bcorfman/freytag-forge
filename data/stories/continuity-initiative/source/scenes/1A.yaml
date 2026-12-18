@@ -46,7 +46,7 @@ setting:
 - A dog barks behind the empty house next door.
 - The rest of the house is quiet. $friend is not in it.
 prop_pool: []
-entry: "$friend's text came in a little after 4:00am, lost among the emergency alerts while $player finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed, and she told herself what she could: the networks were swamped, the whole city was shouting at once, and a dead line meant nothing by itself. Panic would not get her there any faster. She ran for her truck anyway, and she drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain, keeping her hands steady on the wheel and her mind off the worst answers. When she got to $friend's place, she knocked hard. The front door was unlocked, and she let herself in — making herself walk into the kitchen instead of bursting through it.\n\nThe kitchen is wrong at a glance. $friend's chair lies tipped over at her workstation across the room, and her tablet and work bag are nowhere in sight. A mug sits on the workstation, above its one shallow drawer, beside a stack of manuscript pages. The calendar and the lake photograph hang by the refrigerator, where they always have, and the refrigerator hums on as if the night had been like any other. Under the wrongness is something odder, which $player can't put a name to. A room where something terrible just happened ought to look worse than this. Nothing is spilled or scattered, and nothing has been dragged. The chair is the only thing out of place, and it lies there almost neatly. $player is too keyed up to read any of it properly yet, and she doesn't trust the first conclusion her fear offers. She takes one slow breath and calls for $friend.nickname.\n\n"
+entry: "$friend's text came in a little after 4:00am, lost among the emergency alerts while $player finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed, and she told herself what she could: the networks were swamped, the whole city was shouting at once, and a dead line meant nothing by itself. Panic would not get her there any faster. She ran for her truck anyway, and she drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain, keeping her hands steady on the wheel and her mind off the worst answers. When she got to $friend's place, she knocked hard. The front door was unlocked, and she let herself in — making herself walk into the kitchen instead of bursting through it.\n\nThe kitchen is wrong at a glance. $friend's chair lies tipped over at her workstation across the room, and her tablet and work bag are nowhere in sight. A mug sits on the workstation, above its one shallow drawer, beside a stack of manuscript pages. The calendar and the lake photograph hang by the refrigerator, where they always have, and the refrigerator hums on as if the night had been like any other. Under the wrongness is something odder, which $player can't put a name to. A room where something terrible just happened ought to look worse than this. Nothing is spilled or scattered, and nothing has been dragged. Little else is out of place, and the chair lies there almost neatly. $player is too keyed up to read any of it properly yet, and she doesn't trust the first conclusion her fear offers. She takes one slow breath and calls for $friend.nickname.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_1a_entry
@@ -271,11 +271,11 @@ placements:
     text: scratched into the drawer front
 beats:
 - id: player_steadies_1a
-  at_turn: 3
+  at_turn: 5
   sets:
     friend_abduction_suspicion: true
   say:
-  - text: $player makes herself stop and look properly. $lines.phone_still_here_1a Then she sees the back door. $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a $lines.break_in_staged_1a It looks staged.
+  - text: $player makes herself stop and look properly. Then she sees the back door. $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a It looks staged.
     verbatim: true
   when:
     friend_abduction_suspicion: false
