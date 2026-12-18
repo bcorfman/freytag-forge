@@ -6,7 +6,6 @@ import storygame.runtime.draft_live as draft_live
 from storygame.runtime.draft_live import PINNED_MODEL, render_request, worker_draft_model
 from storygame.runtime.draft_types import DraftRequest, DraftTransportError
 from storygame.runtime.draft_wire import render_draft
-from storygame.runtime.step4_runner import Step4Runner, TransportReply, draft_model
 
 
 def test_worker_draft_model_sends_the_proof_rendering():
@@ -141,45 +140,3 @@ def test_worker_draft_model_rejects_invalid_transport_contract(url, response_bod
     with pytest.raises(DraftTransportError):
         worker_draft_model(url, "secret", urlopen=urlopen)(DraftRequest("review", 1, {"instructions": []}))
     assert calls == [] if not url else calls
-
-
-def test_step4_review_omits_payload_and_draft_omits_instructions(tmp_path):
-    class Transport:
-        def __init__(self):
-            self.calls = []
-
-        def __call__(self, system, user, max_tokens):
-            self.calls.append((system, user, max_tokens))
-            return TransportReply(200, "revision", PINNED_MODEL, "reply", None)
-
-    transport = Transport()
-    runner = Step4Runner(transport, tmp_path / "ledger.jsonl", max_requests=2, max_usd=1)
-    model = draft_model(runner, proof="proof", case="case", sample=1)
-    review = DraftRequest("review", 1, {"instructions": ["review"], "fact": True})
-    draft = DraftRequest(
-        "draft",
-        1,
-        {
-            "instructions": ["omit"],
-            "scene": {"protagonist": "P", "place": "room", "people": [], "things": [], "custody": []},
-            "PLACES": {"here": {"name": "room", "description": "A room."}, "reachable": [], "shut": [], "WITH": []},
-            "command": "look",
-            "reply_format": {
-                "fields": [],
-                "prose": "text",
-                "attempt": {"about": [], "relocates": []},
-                "clarify": [],
-                "changes": {"max": 0, "op": "none"},
-                "additions": "none",
-                "commitments": "none",
-                "discovery": None,
-            },
-        },
-    )
-
-    assert model(review) == "reply"
-    assert model(draft) == "reply"
-    rows = [json.loads(line) for line in (tmp_path / "ledger.jsonl").read_text().splitlines()]
-    assert "payload" not in rows[0]
-    assert rows[1]["payload"]["command"] == "look"
-    assert "instructions" not in rows[1]["payload"]

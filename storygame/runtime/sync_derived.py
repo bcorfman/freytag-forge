@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import shutil
@@ -18,34 +17,7 @@ from scripts import story_golden
 
 ROOT = Path(__file__).resolve().parents[2]
 STORY_ROOT = ROOT / "data/stories/continuity-initiative"
-RUN_ROOT = ROOT / ".plans/new-game-plan/step4-run"
-FROZEN_HASHES = RUN_ROOT / "frozen-sha256.json"
 SCHEMA_TEST = ROOT / "tests/test_package_view_scope.py"
-PROOF_RECORDS = (
-    ".plans/new-game-plan/step4-run/dry/m6-cuemove/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-1c/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-1cb/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-1cc/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-1cd/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-lighthouse/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-nudge/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfa/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfb/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfc/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfd/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfg/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfh/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfi/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfj/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfk/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfl/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfm/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfn/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfo/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfp/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfq/payloads.jsonl",
-    ".plans/new-game-plan/step4-run/dry/m7-sfr/payloads.jsonl",
-)
 
 
 @dataclass(frozen=True)
@@ -86,86 +58,6 @@ def _entry_snapshots(root: Path) -> Mapping[Path, bytes]:
             root / "data/stories/continuity-initiative/entry" / path.relative_to(staged_story / "entry"): data
             for path, data in _files(staged_story / "entry").items()
         }
-
-
-def _dry_run(root: Path, module: str, cases: str, *, destination: str) -> dict[Path, bytes]:
-    from storygame.runtime import step4_cues, step4_proofs
-
-    with tempfile.TemporaryDirectory(prefix="sync-dry-", dir="/tmp") as temporary:
-        staged = Path(temporary) / "out"
-        runner = step4_cues.run_dry if module.endswith("step4_cues") else step4_proofs.run_dry
-        runner(RUN_ROOT / cases, staged)
-        target = root / destination
-        return {
-            target / path.relative_to(staged): data
-            for path, data in _files(staged).items()
-            if path.name != "ledger.jsonl"
-        }
-
-
-def _frozen_requests(root: Path) -> Mapping[Path, bytes]:
-    outputs: dict[Path, bytes] = {}
-    outputs.update(
-        _dry_run(
-            root,
-            "storygame.runtime.step4_proofs",
-            "cases.json",
-            destination=".plans/new-game-plan/step4-run/dry",
-        )
-    )
-    outputs.update(
-        _dry_run(
-            root,
-            "storygame.runtime.step4_cues",
-            "cases-m6.json",
-            destination=".plans/new-game-plan/step4-run/dry/m6",
-        )
-    )
-    outputs.update(
-        _dry_run(
-            root,
-            "storygame.runtime.step4_cues",
-            "cases-m7.json",
-            destination=".plans/new-game-plan/step4-run/dry/m7",
-        )
-    )
-    return outputs
-
-
-def write_frozen_hashes(path: Path, payloads: Mapping[Path, bytes]) -> bytes:
-    value = json.loads(path.read_text(encoding="utf-8"))
-    destinations = {
-        "dry/payloads.jsonl": ".plans/new-game-plan/step4-run/dry/payloads.jsonl",
-        "dry/m6/payloads.jsonl": ".plans/new-game-plan/step4-run/dry/m6/payloads.jsonl",
-        "dry/m7/payloads.jsonl": ".plans/new-game-plan/step4-run/dry/m7/payloads.jsonl",
-    }
-    for suffix, key in destinations.items():
-        matching = next((data for target, data in payloads.items() if target.as_posix().endswith(suffix)), None)
-        if matching is None:
-            raise ValueError(f"missing frozen payload {suffix}")
-        value[key] = hashlib.sha256(matching).hexdigest()
-    return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode("utf-8")
-
-
-def _frozen_hashes(root: Path) -> Mapping[Path, bytes]:
-    payloads = _frozen_requests(root)
-    frozen_path = root / ".plans/new-game-plan/step4-run/frozen-sha256.json"
-    return {frozen_path: write_frozen_hashes(frozen_path, payloads)}
-
-
-def _proof_records(root: Path) -> Mapping[Path, bytes]:
-    frozen_path = root / ".plans/new-game-plan/step4-run/frozen-sha256.json"
-    frozen = json.loads(frozen_path.read_text(encoding="utf-8"))
-    records = {}
-    for path in PROOF_RECORDS:
-        if path not in frozen:
-            raise RuntimeError(f"proof record is not pinned: {path}")
-        record_path = root / path
-        record = record_path.read_bytes()
-        if hashlib.sha256(record).hexdigest() != frozen[path]:
-            raise RuntimeError(f"proof record changed: {path}; proof records are never rebuilt")
-        records[record_path] = record
-    return records
 
 
 def _story_golden(root: Path) -> Mapping[Path, bytes]:
@@ -235,9 +127,6 @@ STEPS = (
     Step("story_fmt", _story_fmt),
     Step("story_names", _story_names),
     Step("entry_snapshots", _entry_snapshots),
-    Step("frozen_requests", _frozen_requests),
-    Step("frozen_hashes", _frozen_hashes),
-    Step("proof_records", _proof_records),
     Step("schema_hash", _schema_hash),
     Step("story_golden", _story_golden),
     Step("coverage_ledger", _coverage_ledger),

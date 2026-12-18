@@ -58,7 +58,7 @@ def test_sync_derived_schema_hash_and_shard_durations_steps(tmp_path, monkeypatc
     ]
 
 
-def test_sync_derived_dry_run_entry_snapshots_and_coverage_ledger_steps(tmp_path, monkeypatch, capsys):
+def test_sync_derived_entry_snapshots_and_coverage_ledger_steps(tmp_path, monkeypatch, capsys):
     story_root = tmp_path / "story"
     story_root.mkdir()
     (story_root / "entry").mkdir()
@@ -71,24 +71,6 @@ def test_sync_derived_dry_run_entry_snapshots_and_coverage_ledger_steps(tmp_path
     monkeypatch.setattr("storygame.runtime.entry_snapshots.write_entry_snapshots", write_snapshots)
     snapshots = sync_derived._entry_snapshots(tmp_path)
     assert snapshots == {tmp_path / "data/stories/continuity-initiative/entry/snapshot.json": b"snapshot"}
-
-    from storygame.runtime import step4_cues, step4_proofs
-
-    monkeypatch.setattr(
-        step4_proofs,
-        "run_dry",
-        lambda cases, destination: (destination.mkdir(), (destination / "payload.jsonl").write_bytes(b"proof")),
-    )
-    monkeypatch.setattr(
-        step4_cues,
-        "run_dry",
-        lambda cases, destination: (destination.mkdir(), (destination / "ledger.jsonl").write_bytes(b"skip")),
-    )
-    monkeypatch.setattr(sync_derived, "RUN_ROOT", tmp_path)
-    proof = sync_derived._dry_run(tmp_path, "storygame.runtime.step4_proofs", "cases.json", destination="dry")
-    cues = sync_derived._dry_run(tmp_path, "storygame.runtime.step4_cues", "cases.json", destination="dry/m6")
-    assert proof == {tmp_path / "dry/payload.jsonl": b"proof"}
-    assert cues == {}
 
     from scripts.qualification import coverage_ledger
 
