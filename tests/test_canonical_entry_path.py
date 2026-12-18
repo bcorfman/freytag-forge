@@ -24,6 +24,11 @@ def _entry_states(persona: str) -> list[RuntimeState]:
     return entries
 
 
+@pytest.fixture(scope="module")
+def canonical_entries() -> list[RuntimeState]:
+    return _entry_states("canonical")
+
+
 def _fact_tuples(state: RuntimeState) -> tuple[tuple[str, str, str | None, str | None], ...]:
     return tuple(sorted(fact.key for fact in state.facts.asserted))
 
@@ -36,21 +41,19 @@ def _true_story_facts(state: RuntimeState) -> set[str]:
     }
 
 
-def test_canonical_path_reaches_every_scene_in_order() -> None:
-    entries = _entry_states("canonical")
-
-    assert [state.current_scene_id for state in entries] == list(SCENE_IDS)
+def test_canonical_path_reaches_every_scene_in_order(canonical_entries: list[RuntimeState]) -> None:
+    assert [state.current_scene_id for state in canonical_entries] == list(SCENE_IDS)
 
 
-def test_canonical_path_is_deterministic_at_every_scene_entry() -> None:
-    first = _entry_states("canonical")
+def test_canonical_path_is_deterministic_at_every_scene_entry(canonical_entries: list[RuntimeState]) -> None:
+    first = canonical_entries
     second = _entry_states("canonical")
 
     assert [_fact_tuples(state) for state in first] == [_fact_tuples(state) for state in second]
 
 
-def test_canonical_entry_facts_are_a_strict_subset_of_thorough() -> None:
-    canonical = _entry_states("canonical")
+def test_canonical_entry_facts_are_a_strict_subset_of_thorough(canonical_entries: list[RuntimeState]) -> None:
+    canonical = canonical_entries
     thorough = _entry_states("thorough")
     canonical_facts = [_true_story_facts(state) for state in canonical]
     thorough_facts = [_true_story_facts(state) for state in thorough]

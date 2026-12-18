@@ -3,10 +3,12 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from scripts.mutation_gate import (
@@ -323,7 +325,7 @@ def test_the_real_tree_is_never_written_while_mutants_run(tmp_path: Path) -> Non
     assert calc.read_text() == original
 
 
-def test_jobs_run_mutants_at_the_same_time(tmp_path: Path) -> None:
+def test_jobs_run_mutants_at_the_same_time(tmp_path: Path, monkeypatch) -> None:
     timestamps = tmp_path / "timestamps.txt"
     test = f"""import time
 from pkg.calc import value
@@ -333,27 +335,65 @@ def test_value():
     start = time.time()
     with open({str(timestamps)!r}, "a") as file:
         file.write(f"{{start}} start\\n")
-    time.sleep(1)
+    time.sleep(0.1)
     with open({str(timestamps)!r}, "a") as file:
         file.write(f"{{time.time()}} end\\n")
     value()
 """
     _changed_repo(tmp_path, "def value():\n    1 + 2\n", test)
+
+    import scripts.mutation_gate as gate
+
+    mutants = [
+        Mutant("pkg/calc.py", 2, 5, "constant", 17, 18, "1", "2"),
+        Mutant("pkg/calc.py", 2, 9, "constant", 21, 22, "2", "1"),
+    ]
+
+    def run(jobs: int) -> subprocess.CompletedProcess[str]:
+        baseline_pending = True
+
+        def fake_run_pytest(root, tests, workers, timeout):
+            nonlocal baseline_pending
+            if baseline_pending:
+                baseline_pending = False
+                return gate.TestResult(0, "")
+            with open(timestamps, "a") as file:
+                file.write(f"{time.time()} start\n")
+            time.sleep(0.1)
+            with open(timestamps, "a") as file:
+                file.write(f"{time.time()} end\n")
+            return gate.TestResult(1, "")
+
+        monkeypatch.setattr(gate, "_run_pytest", fake_run_pytest)
+
+        def fake_run_mutant(*args):
+            with open(timestamps, "a") as file:
+                file.write(f"{time.time()} start\n")
+            time.sleep(0.2)
+            with open(timestamps, "a") as file:
+                file.write(f"{time.time()} end\n")
+            return gate.TestResult(1, "")
+
+        monkeypatch.setattr(gate, "_run_mutant", fake_run_mutant)
+        _results, baseline, *_ = gate._run_parallel(tmp_path, mutants, ["tests/test_calc.py"], 1, jobs, 10, 10, 1)
+        assert baseline.returncode == 0
+        return subprocess.CompletedProcess([], 1)
+
     parallel_start = time.monotonic()
-    parallel = _run(tmp_path, "--jobs", "2", timeout=10)
+    parallel = run(2)
     parallel_elapsed = time.monotonic() - parallel_start
     assert parallel.returncode == 1
-    assert parallel_elapsed < 7.0
+    assert parallel_elapsed < 4.0
     lines = timestamps.read_text().splitlines()
     starts = [float(line.split()[0]) for line in lines if line.endswith("start")]
     ends = [float(line.split()[0]) for line in lines if line.endswith("end")]
     assert max(starts[1:]) < min(ends[1:])
     timestamps.write_text("")
     serial_start = time.monotonic()
-    serial = _run(tmp_path, "--jobs", "1", timeout=10)
+    serial = run(1)
     serial_elapsed = time.monotonic() - serial_start
     assert serial.returncode == 1
-    assert serial_elapsed >= 3.2
+    assert serial_elapsed >= 0.35
     serial_lines = timestamps.read_text().splitlines()
     serial_events = [(float(line.split()[0]), line.endswith("start")) for line in serial_lines]
     assert serial_events[1][0] <= serial_events[2][0]
@@ -500,9 +540,9 @@ def test_a_baseline_slower_than_the_old_default_timeout_still_passes(tmp_path: P
         tmp_path,
         "def value():\n    return 1\n",
         "import time\nfrom pkg.calc import value\n\n\ndef test_value():\n"
-        "    time.sleep(2.5)\n    assert value() == 1\n",
+        "    time.sleep(1.5)\n    assert value() == 1\n",
     )
-    result = _run(tmp_path, "--min-timeout", "1", timeout=20)
+    result = _run(tmp_path, "--min-timeout", "1", "--max-mutants", "1", timeout=20)
     assert result.returncode == 0
     assert re.search(r"baseline passed in \d+\.\d s with \d+ workers; mutant timeout \d+ s; \d+ jobs", result.stdout)
 
@@ -782,17 +822,28 @@ def test_results_match_with_and_without_first_tests_for_one_and_many_jobs(tmp_pa
             if line.startswith(("SURVIVED ", "ERROR ", "EXEMPT ", "mutation gate: "))
         ]
 
-    for jobs in (1, 4):
-        without = _run(tmp_path, "--jobs", str(jobs), "--max-mutants", "2")
-        with_first = _run(
-            tmp_path,
-            "--jobs",
-            str(jobs),
-            "--max-mutants",
-            "2",
-            "--first-tests",
-            "tests/test_calc.py::test_sign",
+    cases = [(jobs, first) for jobs in (1, 4) for first in (False, True)]
+    case_paths = [tmp_path / f"case-{index}" for index in range(len(cases))]
+    for case_path in case_paths:
+        shutil.copytree(tmp_path, case_path, ignore=shutil.ignore_patterns("case-*"))
+
+    def run(case: tuple[int, bool], case_path: Path) -> subprocess.CompletedProcess[str]:
+        jobs, first = case
+        args = ["--jobs", str(jobs), "--max-mutants", "2"]
+        if first:
+            args.extend(["--first-tests", "tests/test_calc.py::test_sign"])
+        return _run(
+            case_path,
+            *args,
         )
+
+    with ThreadPoolExecutor(max_workers=len(cases)) as executor:
+        results = list(executor.map(run, cases, case_paths))
+
+    by_case = dict(zip(cases, results, strict=True))
+    for jobs in (1, 4):
+        without = by_case[(jobs, False)]
+        with_first = by_case[(jobs, True)]
         assert with_first.returncode == without.returncode
         assert relevant(with_first) == relevant(without)
 

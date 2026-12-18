@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import json
 import logging
 import re
@@ -72,6 +73,12 @@ from storygame.story_package.models import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+@functools.cache
+def _compiled(pattern: str, flags: int = 0) -> re.Pattern[str]:
+    return re.compile(pattern, flags)
+
 
 MAX_TURN_SEGMENTS = 5
 REQUEST_TIMEOUT_SECONDS = 20.0
@@ -270,17 +277,16 @@ def _speaker_present_in_prose(prose: str, aliases: tuple[str, ...]) -> bool:
     previous_direct_skip = False
     for sentence in re.split(r"(?<=[.!?])\s+", prose):
         folded = sentence.casefold()
-        mentions_speaker = any(re.search(rf"\b{re.escape(alias.casefold())}\b", folded) for alias in aliases)
+        mentions_speaker = any(_compiled(rf"\b{re.escape(alias.casefold())}\b").search(folded) for alias in aliases)
         words = set(re.findall(r"[a-z]+", folded))
         direct_skip = bool(words & _ABSENCE_OR_EVIDENCE)
         inherited_skip = previous_mentions_speaker and previous_direct_skip
         if mentions_speaker and not direct_skip and not inherited_skip:
             action_pattern = "|".join(sorted(_PRESENCE_ACTIONS, key=len, reverse=True))
             if any(
-                re.search(
+                _compiled(
                     rf"\b{re.escape(alias.casefold())}(?!['’]s)\b(?:\s+\w+){{0,2}}\s+(?:{action_pattern})\b",
-                    folded,
-                )
+                ).search(folded)
                 for alias in aliases
             ):
                 return True
@@ -901,7 +907,8 @@ class CloudflareTurnProvider:
                 break
             names = self._semantic_candidate_names(candidate)
             if any(
-                re.search(rf"(?<!\w){re.escape(name)}(?:['’]s)?(?!\w)", player_input, re.IGNORECASE) for name in names
+                _compiled(rf"(?<!\w){re.escape(name)}(?:['’]s)?(?!\w)", re.IGNORECASE).search(player_input)
+                for name in names
             ):
                 return ["The player found nothing new here.", "Show only what the story already says about it."]
         return []
@@ -1101,7 +1108,7 @@ class CloudflareTurnProvider:
             if any(
                 item.id not in visible_ids
                 and any(
-                    re.search(rf"(?<!\w){re.escape(surface)}(?!\w)", detail, re.IGNORECASE)
+                    _compiled(rf"(?<!\w){re.escape(surface)}(?!\w)", re.IGNORECASE).search(detail)
                     for surface in (item.name, *item.aliases)
                 )
                 for item in world_items
@@ -2202,7 +2209,7 @@ class CloudflareTurnProvider:
             new_ids: set[str] = set()
             for term in multi_word_terms:
                 normalized_term = " ".join(term.casefold().split())
-                if not re.search(rf"(?<!\w){re.escape(normalized_term)}(?!\w)", normalized_text):
+                if not _compiled(rf"(?<!\w){re.escape(normalized_term)}(?!\w)").search(normalized_text):
                     continue
                 owners = set(indexes.term_to_knowledge[term]) & committed_ids
                 if (
