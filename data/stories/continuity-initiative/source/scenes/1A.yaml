@@ -41,6 +41,10 @@ items:
 - kitchen_refrigerator
 - refrigerator_magnet
 - drawer_markings
+- drawer_pens
+- drawer_binder_clips
+- drawer_stapler
+- drawer_spare_batteries
 setting:
 - Sirens carry from the next street.
 - A dog barks behind the empty house next door.
@@ -271,6 +275,14 @@ placements:
   drawer_markings:
     parent: friend_workstation
     text: scratched into the drawer front
+  drawer_pens:
+    parent: friend_drawer
+  drawer_binder_clips:
+    parent: friend_drawer
+  drawer_stapler:
+    parent: friend_drawer
+  drawer_spare_batteries:
+    parent: friend_drawer
 beats:
 - id: player_steadies_1a
   at_turn: 5
@@ -960,6 +972,10 @@ reveals:
         key_evidence_recovered: false
       text: 'The drawer slides out. Everything in it is arranged the way $friend always keeps it: the pens lined up side by side, the binder clips gathered in one corner, the spare batteries in a tidy row, the stapler squared to the front edge. Nothing in it has been touched. Beside the handle, three letters are scratched small enough to miss: KMS. The cuts are pale and new. They are $player''s initials, and $player did not make them.'
       earn_when: pulls or opens the drawer
+      text_when:
+      - when:
+        - drawer_initials_found
+        text: 'The drawer slides out. Everything in it is arranged the way $friend always keeps it: the pens lined up side by side, the binder clips gathered in one corner, the spare batteries in a tidy row, the stapler squared to the front edge. Nothing in it has been touched.'
     r2:
       realization_id: SL-1A-F-R2
       intent: $player examines the carved initials and notices the thin gap beneath the drawer without finding the $key_evidence.noun.

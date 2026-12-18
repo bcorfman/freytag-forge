@@ -455,30 +455,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "friend_drawer_binder_clips",
-        "value": "friend_drawer"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "friend_drawer_pens",
-        "value": "friend_drawer"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "friend_drawer_spare_batteries",
-        "value": "friend_drawer"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "friend_drawer_stapler",
-        "value": "friend_drawer"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "friend_photograph",
         "value": "player"
       },
@@ -822,30 +798,6 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "freight_terminal",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "friend_drawer_binder_clips",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "friend_drawer_pens",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "friend_drawer_spare_batteries",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "friend_drawer_stapler",
         "value": "in"
       },
       {

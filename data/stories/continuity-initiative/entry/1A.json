@@ -214,8 +214,32 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "drawer_binder_clips",
+        "value": "friend_drawer"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "drawer_markings",
         "value": "friend_workstation"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "drawer_pens",
+        "value": "friend_drawer"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "drawer_spare_batteries",
+        "value": "friend_drawer"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "drawer_stapler",
+        "value": "friend_drawer"
       },
       {
         "object": null,
@@ -246,30 +270,6 @@
         "predicate": "wk_parent",
         "subject": "friend_drawer",
         "value": "friend_workstation"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "friend_drawer_binder_clips",
-        "value": "friend_drawer"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "friend_drawer_pens",
-        "value": "friend_drawer"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "friend_drawer_spare_batteries",
-        "value": "friend_drawer"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "friend_drawer_stapler",
-        "value": "friend_drawer"
       },
       {
         "object": null,
@@ -616,8 +616,32 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "drawer_binder_clips",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "drawer_markings",
         "value": "on"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "drawer_pens",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "drawer_spare_batteries",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "drawer_stapler",
+        "value": "in"
       },
       {
         "object": null,
@@ -648,30 +672,6 @@
         "predicate": "wk_relation",
         "subject": "friend_drawer",
         "value": "part_of"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "friend_drawer_binder_clips",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "friend_drawer_pens",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "friend_drawer_spare_batteries",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "friend_drawer_stapler",
-        "value": "in"
       },
       {
         "object": null,
