@@ -176,6 +176,7 @@
     "tests/test_command_split_negation.py": 0.57,
     "tests/test_complication_text_safety.py": 1.64,
     "tests/test_concealment_repro.py": 1.24,
+    "tests/test_contents_take_text.py": 2.21,
     "tests/test_condition_facets.py": 0.41,
     "tests/test_context_pack.py": 0.1,
     "tests/test_continuity_1c_incident.py": 1.95,

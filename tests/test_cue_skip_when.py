@@ -83,3 +83,35 @@ def test_story_cli_can_set_a_new_skip_condition(tmp_path: Path, monkeypatch) -> 
     assert main(["set", "delivery:federal_program_known.skip_cue_when.drawer_initials_found", "true"]) == 0
     scene = load_document(source / "scenes/1A.yaml")
     assert scene["facts"]["federal_program_known"]["delivery"]["skip_cue_when"] == {"drawer_initials_found": True}
+
+
+def _state_with(scene_id: str, facts: dict[str, bool], stage: int = 1):
+    from storygame.runtime.facts import Fact
+    from storygame.runtime.state import RuntimeState
+    from storygame.runtime.world_model import apply_world_effects
+
+    state = RuntimeState.bootstrap(PACKAGE)
+    state.current_scene_id = scene_id
+    state.staged_cue_stage = stage
+    for fact_id, value in facts.items():
+        state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value=str(value).lower()))
+    apply_world_effects(PACKAGE, state.facts)
+    return state
+
+
+def test_every_story_delivery_with_skip_cue_when_is_silent_only_while_its_condition_holds() -> None:
+    from storygame.runtime.cue_lifecycle import staged_cue_is_eligible
+
+    deliveries = [item for item in PACKAGE.deliveries if item.skip_cue_when]
+    assert {item.fact_id for item in deliveries} >= {
+        "federal_program_known",
+        "transport_route_identified",
+        "theorist_identified",
+    }
+    for delivery in deliveries:
+        condition = {predicate.fact_id: bool(predicate.equals) for predicate in delivery.skip_cue_when}
+        held = _state_with(delivery.scene_id, condition)
+        unmet = _state_with(delivery.scene_id, {key: not value for key, value in condition.items()})
+        assert not staged_cue_is_eligible(held, delivery), delivery.fact_id
+        assert staged_cue_is_eligible(unmet, delivery), delivery.fact_id
+        assert staged_cue_is_eligible(_state_with(delivery.scene_id, condition, stage=2), delivery), delivery.fact_id

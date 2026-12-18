@@ -170,10 +170,11 @@ def _find_record(
             claims = doc.get("claims", {}) if isinstance(doc, dict) else {}
             if identifier in claims:
                 return path, doc, [("claims", None), (identifier, None)]
-    if kind == "entity":
+    if kind in {"entity", "item"}:
         path = root / "catalog.yaml"
         doc = load_document(path)
-        for section in ("places", "characters", "groups", "items", "props", "kinds"):
+        sections = ("items",) if kind == "item" else ("places", "characters", "groups", "items", "props", "kinds")
+        for section in sections:
             if identifier in (doc.get(section) or {}):
                 return path, doc, [(section, None), (identifier, None)]
     if kind in {"connection", "connections"}:
