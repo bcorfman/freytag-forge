@@ -23,7 +23,8 @@ left = [f for f in files if f in d["files"]]
 assert not left, "still in shard_durations.json: %s" % left
 print("durations ok", len(d["files"]))
 PYEOF
-timeout 900 $PY -m pytest -q -p no:cacheprovider -n 4 --no-cov tests/test_shard_balance.py tests/test_regen_shard_durations.py tests/test_quick_suite.py > $W/out/sh.log 2>&1 || { tail -25 $W/out/sh.log; exit 1; }
+timeout 900 $PY -m pytest -q -p no:cacheprovider -n 0 --no-cov tests/test_shard_balance.py > $W/out/sh0.log 2>&1 || {{ tail -25 $W/out/sh0.log; exit 1; }}
+timeout 900 $PY -m pytest -q -p no:cacheprovider -n 4 --no-cov tests/test_regen_shard_durations.py tests/test_quick_suite.py > $W/out/sh.log 2>&1 || { tail -25 $W/out/sh.log; exit 1; }
 tail -1 $W/out/sh.log
 timeout 900 $PY -m pytest -q -p no:cacheprovider -n 4 --no-cov --collect-only tests > $W/out/col.log 2>&1 || { tail -25 $W/out/col.log; exit 1; }
 tail -1 $W/out/col.log
