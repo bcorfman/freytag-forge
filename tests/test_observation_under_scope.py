@@ -188,7 +188,7 @@ def test_visible_under_item_is_required_but_hidden_under_item_is_not() -> None:
     package = state.package
     world = world_for(package, state.facts)
     assert world.set_axis("friend_drawer", "open").ok
-    assert world.move("friend_drawer_binder_clips", "friend_drawer", under=True).ok
+    assert world.move("drawer_binder_clips", "friend_drawer", under=True).ok
     context = build_observation_context(
         world, "player", ObservationRequest("Search beneath the drawer.", "under", "friend_drawer")
     )

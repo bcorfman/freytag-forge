@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 from collections.abc import Callable
+from dataclasses import asdict
 from typing import Any
 
 from storygame.runtime.fixed_refusal import _fixed_article_name, fixed_refusal_text, refuse_fixed_move
@@ -433,7 +434,7 @@ class WorldCapture:
         ):
             result = world.set_axis(focus_id, "open")
             engine_opened = result.ok and world.axis_values(focus_id).get("open") == "open"
-        self.provider.observation_request = ObservationRequest(command, kind, focus_id)
+        self.provider.observation_request = ObservationRequest(command, kind, focus_id, engine_opened=engine_opened)
         focus_is_container = focus_id is not None and world.is_a(focus_id, "container")
         return engine_opened, world.open_state(focus_id) if focus_is_container else None
 
@@ -872,6 +873,11 @@ class WorldCapture:
         result["prior_notice_steps"] = _json_value(self.provider.prior_notice_steps)
         result["command_consumed"] = self.provider.command_consumed
         result["command"] = self._command
+        result["observation_request"] = (
+            _json_value(asdict(self.provider.observation_request))
+            if self.provider.observation_request is not None
+            else None
+        )
         if self._pending_preview is not None:
             result["observation_preview"] = self._pending_preview.to_json()
             result["observation_scene_state"] = self._pending_preview_scene_state
@@ -914,6 +920,8 @@ class WorldCapture:
         self.provider.prior_notice_steps = tuple(context.get("prior_notice_steps", ()))
         self.provider.command_consumed = bool(context.get("command_consumed", False))
         self._command = context.get("command", "")
+        request = context.get("observation_request")
+        self.provider.observation_request = ObservationRequest(**request) if request is not None else None
         self._pending_preview = (
             CandidatePreview.from_json(context["observation_preview"]) if "observation_preview" in context else None
         )
