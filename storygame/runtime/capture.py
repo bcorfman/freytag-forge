@@ -367,6 +367,8 @@ class WorldCapture:
             "standing_issues": list(standing.issues),
             "boarding_issues": list(boarding.issues),
             "taking_issues": list(taking.issues),
+            "taking_pickup_ids": list(taking.pickups),
+            "taking_pickup_texts": list(taking.pickup_texts),
             "seating_issues": list(seating.issues if seating else ()),
             "asked": {
                 "standing": standing.asked,
@@ -794,6 +796,16 @@ class WorldCapture:
             else set()
         )
         facts_after = self.provider.facts_for_names(things_given | self.provider._changed_last_turn, structural=True)
+        world = self.provider._world()
+        protagonist = self.provider.state.package.world.protagonist_id
+        pickup_texts = []
+        for item_id, text in zip(
+            (self.last_before or {}).get("taking_pickup_ids", ()),
+            (self.last_before or {}).get("taking_pickup_texts", ()),
+            strict=False,
+        ):
+            if text and world.parent(item_id) == protagonist and text not in pickup_texts:
+                pickup_texts.append(text)
         record = {
             "issues": _json_value(issues),
             "unplaced": _json_value(self.provider.last_item_facts_unplaced()),
@@ -803,6 +815,7 @@ class WorldCapture:
             "match_info": _json_value(self.provider.last_item_facts_match()),
             "narration_prompt": narration_prompt,
             "facts_after": _json_value(facts_after),
+            "pickup_texts": pickup_texts,
         }
         if observation_shadow is not None:
             record["observation_shadow"] = _json_value(observation_shadow)
