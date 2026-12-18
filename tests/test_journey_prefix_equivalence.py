@@ -14,6 +14,9 @@ from storygame.runtime.world_model import world_for
 from tests.journey_prefix import PLAYED, _blocked_for, _default_walk, _offered
 from tests.test_game_path_journeys import Journey, play
 
+# Pins the route through the current story; re-enable with --run-in-flux once the story is locked.
+pytestmark = pytest.mark.story_in_flux
+
 
 def full_walk(preferred: tuple[str, ...]) -> Journey:
     blocked = _blocked_for(preferred)

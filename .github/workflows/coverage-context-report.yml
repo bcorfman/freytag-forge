@@ -44,10 +44,13 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
       - name: Run context coverage report
-        run: TMPDIR=/tmp uv run pytest -q --cov --cov-context=test --tier-report=artifacts/test-suite-context-health.json
+        run: TMPDIR=/tmp uv run pytest -q --cov --cov-context=test --run-nightly --tier-report=artifacts/test-suite-context-health.json
       - name: Build per-test redundancy report
         if: always()
         run: TMPDIR=/tmp uv run python scripts/coverage_redundancy.py .coverage --out artifacts/test-redundancy.json
+      - name: Keep the raw context coverage data
+        if: always()
+        run: cp .coverage artifacts/coverage-contexts.data || true
       - name: Upload context coverage report
         if: always()
         uses: actions/upload-artifact@v7

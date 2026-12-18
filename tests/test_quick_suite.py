@@ -21,7 +21,7 @@ def test_threshold_is_inclusive_and_missing_files_are_selected(tmp_path: Path) -
     durations = write_durations(
         tmp_path,
         {
-            "tests/test_3c_carried_start.py": 15,
+            "tests/test_carry_matrix.py": 15,
             "tests/test_game_path_journeys.py": 14.999,
         },
     )
@@ -30,39 +30,39 @@ def test_threshold_is_inclusive_and_missing_files_are_selected(tmp_path: Path) -
 
     selected_relative = {path.relative_to(quick_suite.ROOT) for path in selected}
     skipped_relative = {(path.relative_to(quick_suite.ROOT), seconds) for path, seconds in skipped}
-    assert Path("tests/test_3c_carried_start.py") not in selected_relative
-    assert (Path("tests/test_3c_carried_start.py"), 15.0) in skipped_relative
+    assert Path("tests/test_carry_matrix.py") not in selected_relative
+    assert (Path("tests/test_carry_matrix.py"), 15.0) in skipped_relative
     assert Path("tests/test_game_path_journeys.py") in selected_relative
     assert Path("tests/test_quick_suite.py") in selected_relative
 
 
 def test_also_reincludes_heavy_file_and_accepts_any_test_path(tmp_path: Path) -> None:
-    durations = write_durations(tmp_path, {"tests/test_3c_carried_start.py": 15})
+    durations = write_durations(tmp_path, {"tests/test_carry_matrix.py": 15})
 
     selected, skipped = quick_suite.select_test_files(
         durations_path=durations,
-        also=["tests/test_3c_carried_start.py", "tests/test_game_path_journeys.py"],
+        also=["tests/test_carry_matrix.py", "tests/test_game_path_journeys.py"],
     )
 
     selected_relative = {path.relative_to(quick_suite.ROOT) for path in selected}
     skipped_relative = {path.relative_to(quick_suite.ROOT) for path, _ in skipped}
-    assert Path("tests/test_3c_carried_start.py") in selected_relative
-    assert Path("tests/test_3c_carried_start.py") not in skipped_relative
+    assert Path("tests/test_carry_matrix.py") in selected_relative
+    assert Path("tests/test_carry_matrix.py") not in skipped_relative
     assert Path("tests/test_game_path_journeys.py") in selected_relative
 
 
 def test_list_reports_selected_skipped_and_predicted_cpu(tmp_path: Path, capsys) -> None:
-    durations = write_durations(tmp_path, {"tests/test_3c_carried_start.py": 15})
+    durations = write_durations(tmp_path, {"tests/test_carry_matrix.py": 15})
     assert quick_suite.main(["--list"], durations_path=durations) == 0
 
     output = capsys.readouterr().out
     assert "SELECTED tests/test_game_path_journeys.py" in output
-    assert "SKIPPED tests/test_3c_carried_start.py (15.000s)" in output
+    assert "SKIPPED tests/test_carry_matrix.py (15.000s)" in output
     assert "Predicted quick-tier CPU seconds:" in output
 
 
 def test_list_warns_about_missing_durations_and_prints_fix(tmp_path: Path, capsys) -> None:
-    durations = write_durations(tmp_path, {"tests/test_3c_carried_start.py": 15})
+    durations = write_durations(tmp_path, {"tests/test_carry_matrix.py": 15})
 
     assert quick_suite.main(["--list"], durations_path=durations) == 0
 
@@ -74,7 +74,7 @@ def test_list_warns_about_missing_durations_and_prints_fix(tmp_path: Path, capsy
 
 
 def test_run_selects_the_tests_folder_and_ignores_each_heavy_file(tmp_path: Path, monkeypatch) -> None:
-    durations = write_durations(tmp_path, {"tests/test_3c_carried_start.py": 15})
+    durations = write_durations(tmp_path, {"tests/test_carry_matrix.py": 15})
     commands: list[list[str]] = []
 
     def fake_run(command, **_kwargs):
@@ -86,7 +86,7 @@ def test_run_selects_the_tests_folder_and_ignores_each_heavy_file(tmp_path: Path
     quick_suite.main(["--", "-n", "6"], durations_path=durations)
 
     command = commands[0]
-    heavy = str(quick_suite.ROOT / "tests/test_3c_carried_start.py")
+    heavy = str(quick_suite.ROOT / "tests/test_carry_matrix.py")
     assert "tests" in command
     assert f"--ignore={heavy}" in command
     assert heavy not in command

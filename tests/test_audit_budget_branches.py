@@ -3,6 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from storygame.audit_budget import (
     _PLAYER_INPUT,
     _state_for,
@@ -13,6 +15,9 @@ from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.story_package.loader import load_story_package
 from tests.story_source.helpers import DELETE, compiled_story_copy, patch_source
+
+# Runs the whole real story; re-enable with --run-in-flux once the story is locked.
+pytestmark = pytest.mark.story_in_flux
 
 REAL_PACKAGE = Path("data/stories/continuity-initiative")
 

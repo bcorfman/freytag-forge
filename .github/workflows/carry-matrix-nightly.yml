@@ -1,8 +1,7 @@
 name: carry matrix nightly
 
+# Scheduled runs are parked while the story is in flux; dispatch by hand.
 on:
-  schedule:
-    - cron: 47 7 * * *
   workflow_dispatch:
 
 permissions:

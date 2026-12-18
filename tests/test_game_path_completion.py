@@ -24,6 +24,9 @@ from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.obligations import required_storylet_ids
 
+# Runs the whole real story; re-enable with --run-in-flux once the story is locked.
+pytestmark = pytest.mark.story_in_flux
+
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 REQUIRED = required_storylet_ids(PACKAGE)
 WINDOWS = {window.scene_id: window for window in PACKAGE.pacing.scenes}

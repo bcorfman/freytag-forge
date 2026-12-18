@@ -1,1 +1,0 @@
-smoke gate_s m3: owner 2026-12-14 'you are authorized to spend whatever you need to in order to finish these up'. Full gate S on the rebuilt S-1C-second lines, then M3 to prove t48 (a denied addition is dropped) live. Estimate about 160 requests, about $0.17; stop and report above 300 requests.
