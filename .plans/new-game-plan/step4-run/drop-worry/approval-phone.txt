@@ -1,1 +1,0 @@
-drop-phone: standing order 2026-12-13 (billed ceiling up to 3x, $3.30 / 3,000 requests; consult Opus and execute fixes without direct input). Proves t46: a held-thing command is sent alone and the phone is held by Kristin in the things list: the 1A seven-turn repetition test, one run, turn 4 reads the phone. Estimate 14 requests / $0.016; stop at 14 requests.
