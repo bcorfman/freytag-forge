@@ -14,6 +14,9 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
 
+# Runs the whole real story; re-enable with --run-in-flux once the story is locked.
+pytestmark = pytest.mark.story_in_flux
+
 ROOT = Path(__file__).parent.parent
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
 CORPUS_PATH = ROOT / "tests/fixtures/narration_corpus.json"

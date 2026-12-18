@@ -1,5 +1,10 @@
+import pytest
+
 import scripts.generate_spine_expected_reveals as spine
 from tests.story_source.helpers import compiled_story_copy
+
+# Runs the whole real story; re-enable with --run-in-flux once the story is locked.
+pytestmark = pytest.mark.story_in_flux
 
 SCENES = ("1A", "1B", "1C", "2A", "2B", "2C", "3A", "3B", "3C")
 

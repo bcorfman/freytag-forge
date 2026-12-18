@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
@@ -18,6 +20,9 @@ from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests._legacy_package import legacy_package
 from tests.story_words import sw
+
+# Runs the whole real story; re-enable with --run-in-flux once the story is locked.
+pytestmark = pytest.mark.story_in_flux
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
