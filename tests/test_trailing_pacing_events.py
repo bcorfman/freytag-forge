@@ -189,5 +189,5 @@ def test_trailing_event_survives_snapshot_round_trip(tmp_path: Path, monkeypatch
 
 
 def test_trailing_flag_is_documented_control() -> None:
-    docs = Path(__file__).parents[1] / "docs/markdown-story-authoring/pacing-and-incidents.md"
+    docs = Path(__file__).parents[1] / "docs/story-authoring/pacing-and-incidents.md"
     assert "trailing" in docs.read_text()

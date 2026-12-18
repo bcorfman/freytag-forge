@@ -58,6 +58,7 @@ markers = [
     "authoring_quality: offline authoring completeness and causal-quality contract",
     "live_e2e: operator-owned test that intentionally reaches the deployed hosted demo",
     "nightly: slow end-to-end test that runs in the nightly workflow, not PR CI",
+    "story_in_flux: whole-game journey check that pins the route through the current story; skipped unless --run-in-flux, re-enable once the story is locked",
 ]
 
 [tool.coverage.run]
