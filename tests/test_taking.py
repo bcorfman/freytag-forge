@@ -107,6 +107,65 @@ def test_question_answers_and_candidate_filters():
     )
 
 
+def make_drawer_world_for_taking():
+    schema = WorldSchema.from_data(
+        {
+            "entities": [
+                {"id": "kitchen", "name": "kitchen", "kind": "area"},
+                {"id": "player", "name": "Kristin", "kind": "character"},
+                {
+                    "id": "drawer",
+                    "name": "drawer",
+                    "kind": "container",
+                    "openable": True,
+                    "open": False,
+                    "fixed": True,
+                    "contents": ["stapler"],
+                },
+            ]
+        }
+    )
+    world = World(schema, MemoryBackend())
+    assert world.seed().ok
+    assert world.move("player", "kitchen").ok
+    assert world.place("drawer", "kitchen").ok
+    return world
+
+
+def test_take_asks_about_a_thing_from_an_open_drawer():
+    drawer = Item("drawer", "drawer", fixed=True)
+    world = make_drawer_world_for_taking()
+    assert world.set_axis("drawer", "open").ok
+    result = take_before_put(
+        world,
+        package([drawer]),
+        "Take the stapler.",
+        lambda *_: True,
+        kind_of_thing=lambda _command, _name: (True, True),
+    )
+    assert result.asked is True
+    assert result.issues == ()
+    assert len(result.steps) == 1
+    assert "picked up" in result.steps[0]
+    assert "stapler" in result.steps[0]
+    assert world.parent("drawer_stapler") == "player"
+
+
+def test_take_does_not_ask_about_a_thing_in_a_closed_drawer():
+    drawer = Item("drawer", "drawer", fixed=True)
+    world = make_drawer_world_for_taking()
+    result = take_before_put(
+        world,
+        package([drawer]),
+        "Take the stapler.",
+        lambda *_: True,
+        kind_of_thing=lambda _command, _name: (True, True),
+    )
+    assert result.asked is False
+    assert result.steps == ()
+    assert world.parent("drawer_stapler") == "drawer"
+
+
 def test_take_before_put_never_takes_a_vehicle():
     truck = Item("truck", "Kristin's truck")
     token = Item("token", "Transit token")

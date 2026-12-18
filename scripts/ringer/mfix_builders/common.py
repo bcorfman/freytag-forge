@@ -98,23 +98,24 @@ run_now=$(printf '%s\n' $tests_now $impacted_now | awk 'NF && !seen[$0]++' | tr 
 echo "FAST CHECK PASSED (ruff, your new tests, and the tests that mention what you changed). This is NOT the full self-check: run the full one once, at the end."
 '''
 FAST_LINE = "ITERATING FAST: while you work, run `sh /home/bcorfman/dev/ringer-work/%(key)s/%(key)s.fast.sh` (about a minute: ruff, your new tests and the tests that mention what you changed). It does not replace the full self-check: run the full one named at the end of this brief once, when the fast one passes.\n"
-def need_tests(names):
+def need_tests(names, roots=("tests",)):
     if not names:
         return ""
     out = ""
+    rootlist = " ".join(roots)
     for n in names:
-        out += f'grep -rq --include="*.py" "def {n}" tests || {{ echo "missing test {n}"; exit 1; }}\n'
+        out += f'grep -rq --include="*.py" "def {n}" {rootlist} || {{ echo "missing test {n}"; exit 1; }}\n'
     ids = " ".join(f"-k {n}" for n in names[:0])
     expr = " or ".join(names)
-    out += f'''timeout 300 $PY -m pytest -q -p no:cacheprovider -n 0 tests -k "{expr}" -rs > $W/out/new.log 2>&1 || {{ tail -30 $W/out/new.log; exit 1; }}
+    out += f'''timeout 300 $PY -m pytest -q -p no:cacheprovider -n 0 {rootlist} -k "{expr}" -rs > $W/out/new.log 2>&1 || {{ tail -30 $W/out/new.log; exit 1; }}
 grep -q " passed" $W/out/new.log || {{ tail -20 $W/out/new.log; exit 1; }}
 grep -qi "skipped" $W/out/new.log && {{ echo "a new test was skipped"; cat $W/out/new.log | tail -20; exit 1; }}
 n=$(grep -oE "[0-9]+ passed" $W/out/new.log | head -1 | cut -d' ' -f1)
 [ "$n" -ge {len(names)} ] || {{ echo "only $n of {len(names)} new tests ran"; exit 1; }}
 '''
     return out
-def manifest(key, spec, check_body, allowed, verified, names, timeout=3000, n=8):
-    check = (CHECK_HEAD % {"key": key}) + check_body + need_tests(names) + (CHECK_TAIL % {"key": key, "allowed": allowed + "|^scripts/mutation_exemptions/" + key + "\\.json$", "n": n})
+def manifest(key, spec, check_body, allowed, verified, names, timeout=3000, n=8, roots=("tests",)):
+    check = (CHECK_HEAD % {"key": key}) + check_body + need_tests(names, roots) + (CHECK_TAIL % {"key": key, "allowed": allowed + "|^scripts/mutation_exemptions/" + key + "\\.json$", "n": n})
     return {"run_name": "m-fixes-" + key, "repo": REPO, "workdir": f"/home/bcorfman/dev/ringer-work/{key}", "max_parallel": 1, "worktrees": True,
             "tasks": [{"key": key, "engine": "codex", "model": "gpt-5.6-luna", "engine_args": ["-c", "model_reasoning_effort=medium"], "task_type": "code-feature",
                        "max_attempts": 2, "timeout_s": timeout, "check_timeout_s": 1500, "verified": verified, "spec": PREAMBLE + (FAST_LINE % {"key": key}) + spec, "check": check}]}
