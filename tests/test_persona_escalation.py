@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -18,8 +19,15 @@ WINDOWS = {window.scene_id: window for window in PACKAGE.pacing.scenes}
 
 
 @pytest.fixture(scope="module")
-def summaries() -> dict[str, dict[str, object]]:
-    return {name: storygame.personas.run_persona(name, PACKAGE) for name in PERSONAS}
+def summary_for() -> Callable[[str], dict[str, object]]:
+    summaries: dict[str, dict[str, object]] = {}
+
+    def get_summary(name: str) -> dict[str, object]:
+        if name not in summaries:
+            summaries[name] = storygame.personas.run_persona(name, PACKAGE)
+        return summaries[name]
+
+    return get_summary
 
 
 def _rows(summary: dict[str, object]) -> dict[str, dict[str, object]]:
@@ -28,8 +36,11 @@ def _rows(summary: dict[str, object]) -> dict[str, dict[str, object]]:
 
 @pytest.mark.parametrize("name", ["thorough", "staller", "wrong_lead"])
 @pytest.mark.nightly
-def test_persona_summary_is_json_serializable(name: str, summaries: dict[str, dict[str, object]]) -> None:
-    json.dumps(summaries[name])
+def test_persona_summary_is_json_serializable(
+    name: str,
+    summary_for: Callable[[str], dict[str, object]],
+) -> None:
+    json.dumps(summary_for(name))
 
 
 def test_persona_cli_writes_json(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
@@ -44,10 +55,11 @@ def test_persona_cli_writes_json(monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 
 
 @pytest.mark.nightly
-def test_persona_real_runs_complete(summaries: dict[str, dict[str, object]]) -> None:
-    for name in PERSONAS:
-        assert {"resolution_complete", "scenes"} <= set(summaries[name])
-    for name in ("staller", "wrong_lead"):
-        row = _rows(summaries[name])["1C"]
+@pytest.mark.parametrize("name", PERSONAS)
+def test_persona_real_runs_complete(name: str, summary_for: Callable[[str], dict[str, object]]) -> None:
+    summary = summary_for(name)
+    assert {"resolution_complete", "scenes"} <= set(summary)
+    if name in ("staller", "wrong_lead"):
+        row = _rows(summary)["1C"]
         assert row["turns_to_exit"] == 8
         assert row["costs_applied"] == []
