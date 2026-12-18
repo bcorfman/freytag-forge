@@ -63,7 +63,14 @@ def _parse_address(address: str) -> tuple[str, str, list[tuple[str, int | None]]
     kind, separator, rest = address.partition(":")
     if not separator or not kind or not rest:
         raise _AddressError(address)
-    identifier, _, field_text = rest.partition(".")
+    if kind == "outline" and rest.count(".") >= 1:
+        outline_id_part, _, remainder = rest.partition(".")
+        outline_suffix, separator, field_text = remainder.partition(".")
+        identifier = f"{outline_id_part}.{outline_suffix}"
+        if not separator:
+            field_text = ""
+    else:
+        identifier, _, field_text = rest.partition(".")
     fields: list[tuple[str, int | None]] = []
     for part in field_text.split(".") if field_text else []:
         if "[" in part:

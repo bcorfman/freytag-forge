@@ -1399,12 +1399,16 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
     def takeable_items(
         self, item_ids: Iterable[str], protagonist_id, fixed_ids: Collection[str] = ()
     ) -> tuple[str, ...]:
-        """Return package item IDs eligible for the take prompt."""
+        """Return visible, eligible package or schema-declared item IDs for the take prompt."""
         protagonist_area = self.area(protagonist_id)
         fixed = set(fixed_ids)
+        supplied_ids = tuple(item_ids)
+        candidates_to_check = supplied_ids + tuple(
+            entity_id for entity_id in self.schema.entities if entity_id not in supplied_ids and self.is_item(entity_id)
+        )
         candidates = [
             item_id
-            for item_id in item_ids
+            for item_id in candidates_to_check
             if self.is_visible(item_id)
             and not self.is_a(item_id, "vehicle")
             and not self.schema.is_fixed(item_id)

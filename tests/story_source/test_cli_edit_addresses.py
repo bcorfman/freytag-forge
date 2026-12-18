@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from storygame.story_cli import main
-from storygame.story_cmds.cmd_set import _find_record
+from storygame.story_cmds.cmd_set import _find_record, _parse_address
 from storygame.story_source import check_source_tree
 from storygame.story_source.yamlio import dumps_document, load_document
 from tests.story_words import sw
@@ -50,6 +50,43 @@ def test_set_resolves_each_supported_record_address(tmp_path, monkeypatch, addre
 
     assert main(["set", address, value]) == 0
     assert value.strip("[]").encode() in (root / relative_path).read_bytes()
+
+
+def test_set_edits_an_outline_beat_field_by_its_dotted_id(tmp_path, monkeypatch) -> None:
+    root = copy_source(tmp_path)
+    monkeypatch.chdir(root)
+
+    assert main(["set", "outline:1A.1.title", "Edited outline title"]) == 0
+
+    outline = load_document(root / "scenes/1A.yaml")["outline"]
+    assert outline[0]["title"] == "Edited outline title"
+    assert outline[0]["id"] == "1A.1"
+
+
+def test_set_adds_to_an_outline_beat_list_by_its_dotted_id(tmp_path, monkeypatch) -> None:
+    root = copy_source(tmp_path)
+    monkeypatch.chdir(root)
+
+    assert main(["set", "outline:1A.1.details", "--add", "a new detail"]) == 0
+
+    outline = load_document(root / "scenes/1A.yaml")["outline"]
+    assert outline[0]["details"][-1] == "a new detail"
+
+
+def test_set_refuses_an_unknown_dotted_outline_id(tmp_path, monkeypatch) -> None:
+    root = copy_source(tmp_path)
+    scene_path = root / "scenes/1A.yaml"
+    original = scene_path.read_bytes()
+    monkeypatch.chdir(root)
+
+    assert main(["set", "outline:1A.9.title", "x"]) == 2
+    assert scene_path.read_bytes() == original
+
+
+def test_parse_address_joins_a_dotted_outline_id() -> None:
+    assert _parse_address("outline:1A.1.prose") == ("outline", "1A.1", [("prose", None)])
+    assert _parse_address("outline:1A.1") == ("outline", "1A.1", [])
+    assert _parse_address("scene:1A.title") == ("scene", "1A", [("title", None)])
 
 
 def test_set_resolves_match_delivery_special_case_and_inherited_claim_field(tmp_path, monkeypatch) -> None:
