@@ -516,6 +516,7 @@ def _check_delivery(value: object, address: str, issue: Issue) -> None:
         "cue_text": _rule("str"),
         "escalation_text": _rule("str"),
         "nudge_text": _rule("str"),
+        "skip_cue_when": _rule("any"),
         "costs": _rule("mapping"),
     }
     record = _record(value, address, rules, issue)
@@ -523,6 +524,8 @@ def _check_delivery(value: object, address: str, issue: Issue) -> None:
         return
     if isinstance(record.get("nudge_text"), str) and not record["nudge_text"].strip():
         issue("L1.value", address, "nudge_text", "nudge_text must not be blank")
+    if "skip_cue_when" in record:
+        _condition(record["skip_cue_when"], address, "skip_cue_when", issue)
     if "costs" in record:
         _effects(record["costs"], address, "costs", issue)
 

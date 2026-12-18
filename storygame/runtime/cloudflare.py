@@ -56,6 +56,7 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import (
     derive_grounding,
     derive_statement_grounding,
+    predicate_matches,
     unconveyed_terms,
 )
 from storygame.runtime.world_model import apply_world_effects, world_for
@@ -1628,6 +1629,12 @@ class CloudflareTurnProvider:
             None,
         )
         if cue is None:
+            return proposal
+        if (
+            self.state.staged_cue_stage == 1
+            and cue.skip_cue_when
+            and all(predicate_matches(predicate, self.state.facts) for predicate in cue.skip_cue_when)
+        ):
             return proposal
         if not staged_cue_is_eligible(self.state, cue):
             clear_staged_cue(self.state)

@@ -399,6 +399,15 @@ def _collect_scene_fact_declaration_uses(uses: list[_FactUse], file: str, scene:
         delivery = _mapping(record.get("delivery")) if record is not None else None
         if delivery is not None:
             _add_facts(uses, file, scene, f"delivery:{identifier}", "costs", delivery.get("costs"), "effect")
+            _add_facts(
+                uses,
+                file,
+                scene,
+                f"delivery:{identifier}",
+                "skip_cue_when",
+                delivery.get("skip_cue_when"),
+                "condition",
+            )
 
 
 def _catalog_fact_uses(tree: SourceTree) -> list[_FactUse]:
