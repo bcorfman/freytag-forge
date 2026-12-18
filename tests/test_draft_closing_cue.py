@@ -171,9 +171,19 @@ def test_the_least_recently_sent_goes_first(monkeypatch):
             "cues": [{"kind": "closing", "thread_id": "t1", "entity_id": "n_paper_boat_1"}],
         }
     )
+    earlier = (*earlier, first)
+    for line_index in range(5, 8):
+        quiet = run_draft_line(
+            state,
+            "Wait.",
+            FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first waits."))}]),
+            earlier=earlier,
+            line_index=line_index,
+        )
+        earlier = (*earlier, *quiet.records)
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply(sw("$player.first waits."))}])
 
-    result = run_draft_line(state, "Wait.", fake, earlier=(*earlier, first), line_index=5)
+    result = run_draft_line(state, "Wait.", fake, earlier=earlier, line_index=8)
 
     assert _closing_cued(result)
 
