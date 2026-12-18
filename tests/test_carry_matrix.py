@@ -309,7 +309,8 @@ def test_cli_exit_codes_and_json_shape(tmp_path: Path, monkeypatch, capsys) -> N
     ) in capsys.readouterr().out
 
 
-# Searches every route through the current story; re-enable with --run-in-flux once the story is locked.
+# Searches every route through the current story and no longer finishes: redo as a small bounded check,
+# then delete this test. Runs only with --run-in-flux.
 @pytest.mark.nightly
 @pytest.mark.story_in_flux
 def test_whole_real_story_has_a_reachable_entry_state_for_every_scene() -> None:
