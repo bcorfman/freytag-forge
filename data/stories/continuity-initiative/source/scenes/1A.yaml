@@ -932,6 +932,7 @@ reveals:
       intent: $player pulls or opens the drawer and notices the thin gap beneath its lower edge without finding the $key_evidence.noun.
       commits:
         drawer_opened: true
+        drawer_initials_found: true
       helps_exit: []
       from_outline:
       - 1A.1
@@ -955,7 +956,7 @@ reveals:
       repeatable: false
       when:
         key_evidence_recovered: false
-      text: 'The drawer slides out. Everything in it is arranged the way $friend always keeps it: the pens lined up side by side, the binder clips gathered in one corner, the spare batteries in a tidy row, the stapler squared to the front edge. Nothing in it has been touched.'
+      text: 'The drawer slides out. Everything in it is arranged the way $friend always keeps it: the pens lined up side by side, the binder clips gathered in one corner, the spare batteries in a tidy row, the stapler squared to the front edge. Nothing in it has been touched. Beside the handle, three letters are scratched small enough to miss: KMS. The cuts are pale and new. They are $player''s initials, and $player did not make them.'
       earn_when: pulls or opens the drawer
     r2:
       realization_id: SL-1A-F-R2
@@ -1331,6 +1332,7 @@ reveals:
     available_while: &id002
       drawer_gap_pointed_out: false
       key_evidence_recovered: false
+      drawer_opened: false
     boundaries: *id001
   from_outline:
   - 1A.1

@@ -1,6 +1,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+
+import { packageCanon } from "./package-canon.mjs";
+
+export { packageCanon } from "./package-canon.mjs";
 
 const CONTINUITY_CRITERIA = [
   "contradicts_stated_fact",
@@ -231,36 +234,6 @@ function argument(name) {
   const index = process.argv.indexOf(name);
   if (index < 0 || !process.argv[index + 1]) throw new Error(`Missing ${name}.`);
   return process.argv[index + 1];
-}
-
-function sceneBlock(source, heading, nextHeading) {
-  const start = source.indexOf(heading);
-  if (start < 0) return "";
-  const end = source.indexOf(nextHeading, start + heading.length);
-  return source.slice(start, end < 0 ? undefined : end);
-}
-
-export function packageCanon(sceneId, packagePath, extraSceneIds = []) {
-  const root = resolve(packagePath);
-  const plot = readFileSync(resolve(root, "plot.md"), "utf8");
-  const sceneIds = [...plot.matchAll(/^## Scene ([1-9][A-Z])\b/gm)].map((match) => match[1]);
-  const selectedSceneIds = [
-    sceneId,
-    ...extraSceneIds.filter((extraSceneId, index) => extraSceneId !== sceneId && extraSceneIds.indexOf(extraSceneId) === index),
-  ];
-  return {
-    scene_id: sceneId,
-    plot: selectedSceneIds
-      .map((selectedSceneId) => {
-        const nextSelectedScene = sceneIds[sceneIds.indexOf(selectedSceneId) + 1];
-        return sceneBlock(
-          plot,
-          `## Scene ${selectedSceneId}`,
-          nextSelectedScene ? `## Scene ${nextSelectedScene}` : "\u0000",
-        );
-      })
-      .join(""),
-  };
 }
 
 async function main() {
