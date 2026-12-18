@@ -144,8 +144,6 @@ facts:
       fallback_text: The transport route leads toward the supposedly abandoned freight terminal and its evacuation tunnels.
       cue_text: $friend's trail points past this park, if $player can work out where.
       nudge_text: None of what $friend left makes sense on its own. $player suspects the clues add up to one place, if she can work out how they connect.
-      skip_cue_when:
-        bench_clues_recovered: true
   theorist_face_known:
     purpose: $player recognizes $theorist as the unidentified man in $friend’s photograph.
   theorist_identified:
@@ -161,8 +159,6 @@ facts:
       costs:
         trust_theorist: retract
       nudge_text: The man by the service path hasn't taken his eyes off $player. She wonders if he knows something.
-      skip_cue_when:
-        stranger_knows_script: true
   missing_may_be_alive:
     purpose: $player has credible reason to believe at least some missing people are alive.
     delivery:
