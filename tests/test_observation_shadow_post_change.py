@@ -108,6 +108,7 @@ def test_ordinary_shadow_keeps_relations_record_shape_and_one_ask(monkeypatch: p
         "match_info",
         "narration_prompt",
         "facts_after",
+        "pickup_texts",
         "observation_shadow",
     )
 

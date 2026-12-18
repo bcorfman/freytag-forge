@@ -81,6 +81,9 @@ must be short past-tense statements of what happened. The engine shows these
 lines to the narrator as `Just before this` when the player command uses a
 visible nearby seated-use item or leaves a seat.
 
+Containers may provide `contents_take_text`; it replaces the plain taking sentence
+for contents that have no `take_text` of their own.
+
 `enterable: false` on an item overrides an enterable kind. The two poles and
 all aliases in one axis must not overlap, ignoring case. Furniture descendants
 are fixed unless the nearest kind or the item explicitly sets `fixed: false`.

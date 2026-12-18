@@ -1,0 +1,13 @@
+from light import *
+
+SPEC = r'''TASK DRAFTTIMES (test-only; no real model or network call). Two draft-mode tests broke when the 1A back-door beat `player_steadies_1a` moved from turn 3 to turn 5 (data/stories/continuity-initiative/source/scenes/1A.yaml, beat `at_turn`): tests/test_draft_closing_cue.py::test_the_least_recently_sent_goes_first and tests/test_draft_scorer_pairs.py::test_bad_example_b08_quiet_count_not_restored. Proof: with `at_turn: 3` (a temporary local edit, which you must NOT keep) both pass; with `at_turn: 5` both fail (`_closing_cued(result)` is False; `quiet_count`/`stall_count` before/after comparison gives 0 where >= 1 is expected). The story data is right and stays as is: the beat now comes at turn 5 on purpose, so the tests' scripted turns must reach the same situation they used to reach at turn 3 (a pressure event has already happened, then quiet lines follow; the tests' helper `_open_and_pursue` / `_warning_run` / `warning_state("T20")` and the fixtures under tests/fixtures/draft_turn/ describe the scenario).
+THE CHANGE (ONE change, tests only): update those two tests (and only helper code in the same two test files, or tests/test_draft_turn.py helpers if truly needed) so they keep proving the same behaviour with the beat at turn 5, e.g. by running more scripted lines before the line under test, or by setting up the state the beat used to create. Diagnose first: print what differs (pressure_seen, quiet_count, stall_count, the chosen cue) between the two timings, then pick the smallest honest fix; say in your final message what the cause was. Do NOT edit anything under tests/fixtures/, data/, storygame/, packages/. Do not weaken an assertion; the same assertion must hold.
+TESTS: the two named tests must pass, and the rest of tests/test_draft_closing_cue.py, tests/test_draft_scorer_pairs.py, tests/test_draft_turn.py must still pass. Run with -n 4. Your whole job must finish within about 20 minutes.
+'''
+names = ["test_the_least_recently_sent_goes_first", "test_bad_example_b08_quiet_count_not_restored"]
+CHECK = r'''timeout 400 $PY -m pytest -q -p no:cacheprovider -n 4 tests/test_draft_closing_cue.py tests/test_draft_scorer_pairs.py tests/test_draft_turn.py > $W/out/old.log 2>&1 || { tail -40 $W/out/old.log; exit 1; }
+tail -1 $W/out/old.log
+grep -q "at_turn: 5" data/stories/continuity-initiative/source/scenes/1A.yaml || { echo "1A beat must stay at turn 5"; exit 1; }
+''' + DRY_FROZEN
+light("drafttimes", SPEC, CHECK, r"^tests/test_draft_[a-z_]*\.py$|^\.plans/new-game-plan/step4-run/",
+      "The draft-mode closing-cue and quiet-count tests reach their situation with the beat at turn 5", names)

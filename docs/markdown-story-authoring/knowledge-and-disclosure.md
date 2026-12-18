@@ -86,6 +86,8 @@ later in the same visit, from the optional `escalation_text` (the `cue_text`
 is reused when there is none). Write it at a 12th-grade reading level. A fact
 asserted by a pacing event needs no `cue_text`; its Deadline delivery remains
 the path that makes the fact true.
+Use optional `skip_cue_when` to suppress only the first cue while its listed
+fact predicates hold; the later escalation or nudge remains available.
 
 ```yaml
   cue_text: The marked gate stands beside the service path. Fresh tire tracks cross the mud.

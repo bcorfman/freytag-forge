@@ -385,6 +385,7 @@ class Item(Entity):
     enter_text: str | None = None
     leave_text: str | None = None
     take_text: str | None = Field(default=None, min_length=1)
+    contents_take_text: str | None = Field(default=None, min_length=1)
     notice_text: str | None = Field(default=None, min_length=1)
     axes: list[dict[str, list[str]]] = Field(default_factory=list)
     facets: Mapping[str, tuple[str, ...]] = Field(default_factory=dict)
@@ -875,6 +876,7 @@ class FactDelivery(_Model):
     cue_text: str | None = None
     escalation_text: str | None = None
     nudge_text: str | None = None
+    skip_cue_when: tuple[FactPredicate, ...] = ()
     costs: tuple[RouteOperation, ...] = ()
 
     @field_validator("cue_text")

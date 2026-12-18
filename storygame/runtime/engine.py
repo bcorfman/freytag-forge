@@ -472,13 +472,18 @@ class RuntimeEngine(CanonicalEventMixin):
             final_facts=self.state.facts,
             reveal_available=self._cue_reveal_available(staged_cue_fact_id),
         )
-        if staged_delivery is not None and (not staged_eligible or not staged_reveal_reachable):
+        staged_skip = (
+            staged_delivery is not None and staged_cue_stage == 1 and self._cue_skip_condition_matches(staged_delivery)
+        )
+        if staged_delivery is not None and (staged_skip or not staged_eligible or not staged_reveal_reachable):
             cue_text = staged_delivery.escalation_text if staged_cue_stage == 2 else staged_delivery.cue_text
             if cue_text is not None:
                 proposal = proposal.model_copy(
                     update={"segments": tuple(segment for segment in proposal.segments if segment.text != cue_text)}
                 )
-            if not staged_eligible:
+            if staged_skip:
+                self._record_skipped_cue(staged_delivery)
+            elif not staged_eligible:
                 clear_staged_cue(self.state)
             staged_cue_fact_id = None
         if (
@@ -849,6 +854,7 @@ class RuntimeEngine(CanonicalEventMixin):
                 }
             )
             proposal, refusal_segment = self._handle_refusal(proposal, capture_record, command_text, provider_proposal)
+            proposal = self._append_pickup_texts(proposal, capture_record)
             newly = (
                 set(self.validator.unsatisfied_dependencies(self.state.current_scene_id, self.state.facts)) - already
             )
@@ -943,6 +949,21 @@ class RuntimeEngine(CanonicalEventMixin):
                 }
             )
         return proposal
+
+    @staticmethod
+    def _append_pickup_texts(proposal, capture_record):
+        texts = tuple(capture_record.get("pickup_texts", ()))
+        if not texts:
+            return proposal
+        existing = {segment.text for segment in proposal.segments}
+        texts = tuple(text for text in texts if text not in existing)
+        if not texts:
+            return proposal
+        return proposal.model_copy(
+            update={
+                "segments": (*proposal.segments, *(NarrationSegment(kind="narration", text=text) for text in texts))
+            }
+        )
 
     def _refusal_names(self, capture_record):
         provider = getattr(self.capture, "provider", None) if self.capture else None
@@ -1381,6 +1402,7 @@ class RuntimeEngine(CanonicalEventMixin):
             pending, refusal_segment = self._handle_refusal(
                 pending, capture_record, pending_capture.get("command", ""), pending
             )
+            pending = self._append_pickup_texts(pending, capture_record)
         else:
             refusal_segment = None
         self._record_turn(pending)
@@ -1592,6 +1614,7 @@ class RuntimeEngine(CanonicalEventMixin):
                     if fact_id not in self.state.delivered_cue_ids
                     and deliveries.get(fact_id) is not None
                     and deliveries[fact_id].cue_text
+                    and not self._cue_skip_condition_matches(deliveries[fact_id])
                     and self._cue_reveal_available(fact_id)
                 ),
                 None,
@@ -1650,6 +1673,29 @@ class RuntimeEngine(CanonicalEventMixin):
             not in {STORYLET_SPENT, ALREADY_ESTABLISHED}
             for knowledge in reveals
         )
+
+    def _cue_skip_condition_matches(self, delivery: FactDelivery) -> bool:
+        """Return whether a delivery's stage-one cue should be silently consumed."""
+
+        return bool(delivery.skip_cue_when) and all(
+            predicate_matches(predicate, self.state.facts) for predicate in delivery.skip_cue_when
+        )
+
+    def _record_skipped_cue(self, delivery: FactDelivery) -> None:
+        """Consume a skipped stage-one cue so its later escalation remains eligible."""
+
+        if delivery.fact_id not in self.state.delivered_cue_ids:
+            self.state.delivered_cue_ids = (*self.state.delivered_cue_ids, delivery.fact_id)
+        self.state.cue_stages = (
+            *(stage for stage in self.state.cue_stages if stage.fact_id != delivery.fact_id),
+            RuntimeCueStage(
+                fact_id=delivery.fact_id,
+                stage=1,
+                last_turn=self.state.turn_index,
+                visit_entered_at=self.state.scene_entered_at_turn,
+            ),
+        )
+        clear_staged_cue(self.state)
 
     def _cue_reveal_reachable(self, fact_id: str) -> bool:
         """Return whether a staged cue's earning reveal is reachable right now."""
