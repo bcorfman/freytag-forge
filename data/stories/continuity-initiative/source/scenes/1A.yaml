@@ -955,8 +955,16 @@ reveals:
       entities:
       - player
       - friend_drawer
+      - drawer_pens
+      - drawer_binder_clips
+      - drawer_stapler
+      - drawer_spare_batteries
       reach:
       - friend_drawer
+      - drawer_pens
+      - drawer_binder_clips
+      - drawer_stapler
+      - drawer_spare_batteries
       relevance:
         entity_ids:
         - player
