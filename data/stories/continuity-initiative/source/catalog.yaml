@@ -257,11 +257,6 @@ items:
     fixed: true
     kind: container
     openable: true
-    contents:
-    - pens
-    - binder clips
-    - stapler
-    - spare batteries
     axes:
     - flush: []
       gapped: []
@@ -720,6 +715,22 @@ items:
     scoped_aliases:
     - evidence package
     kind: thing
+  drawer_pens:
+    name: pens
+    kind: thing
+    description: Six pens lie side by side, caps all pointing the same way. Two are the green gel pens $friend uses for margin notes.
+  drawer_binder_clips:
+    name: binder clips
+    kind: thing
+    description: Black binder clips from small to large, gathered in one corner of the drawer.
+  drawer_stapler:
+    name: stapler
+    kind: thing
+    description: A heavy gray desk stapler, squared to the front edge of the drawer. Its magazine is full.
+  drawer_spare_batteries:
+    name: spare batteries
+    kind: thing
+    description: Four AA batteries in a tidy row, their packaging long gone.
 kinds:
   desk:
     is:

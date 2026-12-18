@@ -122,7 +122,9 @@ def test_container_observation_kind_uses_open_question(
         answers={"opens_container": answer},
     )
 
-    assert provider.observation_request == ObservationRequest("Open the drawer.", kind, "friend_drawer")
+    assert provider.observation_request == ObservationRequest(
+        "Open the drawer.", kind, "friend_drawer", engine_opened=answer is True
+    )
 
 
 def test_character_only_match_keeps_default_prompt(monkeypatch: pytest.MonkeyPatch) -> None:

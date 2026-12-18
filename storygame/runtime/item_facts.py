@@ -454,7 +454,7 @@ class ItemFactsProvider(CloudflareTurnProvider):
         return "Each thing starts at the place THINGS gives it."
 
     @staticmethod
-    def _state_text(world, entity_id, *, narration):
+    def _state_text(world, entity_id, *, narration, skip_axis=None):
         if not entity_id:
             return ""
         if world.is_a(entity_id, "character"):
@@ -464,6 +464,8 @@ class ItemFactsProvider(CloudflareTurnProvider):
         axis_values = world.axis_values(entity_id)
         text = ""
         for axis in axes:
+            if axis["name"] == skip_axis:
+                continue
             current = axis_values.get(axis["name"])
             if not current:
                 continue
@@ -521,6 +523,13 @@ class ItemFactsProvider(CloudflareTurnProvider):
                 label = "Held by" if self.held_by and parent_id and world.is_a(parent_id, "character") else "Place"
                 line += f" {label}: {place.strip()}."
             if (
+                narration
+                and name in self._referred_names
+                and entity_id
+                and (description := world.description(entity_id))
+            ):
+                line += f" Description: {description}"
+            if (
                 self.opening_things_fact
                 and narration
                 and name in self._referred_names
@@ -530,7 +539,14 @@ class ItemFactsProvider(CloudflareTurnProvider):
                 line += " It has no open or closed state and nothing inside."
             if facts["condition"]:
                 axis_values = world.axis_values(entity_id) if entity_id else {}
-                line += self._state_text(world, entity_id, narration=narration and name in self._referred_names)
+                request = self.observation_request
+                skip_open = request is not None and request.engine_opened and entity_id == request.focus
+                line += self._state_text(
+                    world,
+                    entity_id,
+                    narration=narration and name in self._referred_names,
+                    skip_axis="open" if skip_open else None,
+                )
                 rendered = [condition for condition in facts["condition"] if condition not in axis_values.values()]
                 if rendered:
                     line += f" Condition: {', '.join(rendered)}."
