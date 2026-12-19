@@ -67,6 +67,16 @@ def test_request_has_the_approved_sections():
     assert state.current_scene_id == "1A"
 
 
+def test_damage_format_says_when_damage_is_meant():
+    _, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
+    reply_format, _ = render_draft(payload)
+
+    assert (
+        "Use damage only when a thing is destroyed or can no longer be used. "
+        "Describe tearing, bending or marking in the prose only."
+    ) in reply_format
+
+
 def test_request_uses_everyday_protagonist_name_and_binds_both_forms():
     state, payload = _payload(ROOT / "data" / "stories" / "continuity-initiative")
 

@@ -375,6 +375,10 @@ def _reply_format(
             "damage": {
                 "required": ["op", "thing", "value", "by"],
                 "by": "The name of who makes the change.",
+                "thing": (
+                    "Use damage only when a thing is destroyed or can no longer be used. "
+                    "Describe tearing, bending or marking in the prose only."
+                ),
                 "value": ["destroyed", "incapacitated"],
             },
         },
