@@ -208,6 +208,8 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
             makes=reply.attempt.makes,
             about=reply.attempt.about,
         )
+        if additions.made:
+            dropped_addition_fallback = None
         if additions.refusals:
             record = finish_refusal(
                 base,
