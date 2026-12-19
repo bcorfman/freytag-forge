@@ -311,7 +311,7 @@ beats:
   trailing: true
   where: friend_home
 - id: kitchen_walls_seen_from_door_1a
-  at_turn: 0
+  at_turn: 1
   sets:
     lemon_cake_calendar_read: true
   say:
