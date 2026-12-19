@@ -10,10 +10,17 @@ from dataclasses import replace
 
 from storygame.runtime.contracts import ResolvedTurnProposal, TurnProposal
 from storygame.runtime.delivery_text import resolve_delivery_text, true_fact_ids
-from storygame.runtime.draft_additions import apply_additions, denied_addition_refs, validate_placements
+from storygame.runtime.draft_additions import (
+    _name_words_in_command,
+    _words,
+    apply_additions,
+    denied_addition_refs,
+    validate_placements,
+)
 from storygame.runtime.draft_changes import apply_changes
 from storygame.runtime.draft_checks import review_reasons, warning_needed
 from storygame.runtime.draft_commitments import apply_commitments
+from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_nudge import apply_nudges, nudge_deliveries
 from storygame.runtime.draft_pending import prepare_draft_warning
@@ -33,6 +40,7 @@ from storygame.runtime.draft_records import (
     record_update,
     refusal,
 )
+from storygame.runtime.draft_repair import missing_player_named_name
 from storygame.runtime.draft_reply import Change, ReplyRefused, parse_draft_reply, parse_review_reply
 from storygame.runtime.draft_review import review_payload
 from storygame.runtime.draft_route import return_to_route
@@ -154,6 +162,7 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
     )
     denied_names = [addition.name for addition in reply.additions if addition.ref in denied_refs]
     dropped_addition_refusals = []
+    dropped_addition_fallback = None
     parsed = _json_reply(reply, raw)
     if denied_refs:
         reply = replace(
@@ -169,6 +178,8 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         reply.changes,
         handles=prepared.request.handles,
         command=prepared.request.payload["command"],
+        makes=reply.attempt.makes,
+        about=reply.attempt.about,
     )
     if additions.refusals:
         dropped = _drop_refused_additions(reply, additions.refusals)
@@ -187,13 +198,18 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         dropped_addition_refusals = list(additions.refusals)
         reply, dropped_names = dropped
         denied_names.extend(dropped_names)
+        dropped_addition_fallback = _dropped_addition_fallback(base, parsed, additions.refusals)
         additions = apply_additions(
             starting,
             reply.additions,
             reply.changes,
             handles=prepared.request.handles,
             command=prepared.request.payload["command"],
+            makes=reply.attempt.makes,
+            about=reply.attempt.about,
         )
+        if additions.made:
+            dropped_addition_fallback = None
         if additions.refusals:
             record = finish_refusal(
                 base,
@@ -276,6 +292,7 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         earlier=earlier,
         denied_additions=denied_names,
         dropped_addition_refusals=dropped_addition_refusals,
+        dropped_addition_fallback=dropped_addition_fallback,
         forced_discovery=forced_discovery is not None,
     )
 
@@ -289,7 +306,20 @@ def _drop_refused_additions(reply, refusals):
         for field in fields
         if (match := re.fullmatch(r"additions\.(\d+)(?:\..*)?", field)) is not None
     }
-    dropped = tuple(addition for index, addition in enumerate(reply.additions) if not indexes or index in indexes)
+    refused = tuple(addition for index, addition in enumerate(reply.additions) if not indexes or index in indexes)
+    refused_sources = {
+        source.casefold()
+        for addition in refused
+        for source in addition.made_from
+        if any(source.casefold() == candidate.name.casefold() for candidate in reply.additions)
+    }
+    dropped = tuple(
+        addition
+        for index, addition in enumerate(reply.additions)
+        if (not indexes or index in indexes) and addition.name.casefold() not in refused_sources
+    )
+    if refused_sources:
+        dropped = tuple(addition for addition in reply.additions if addition.name.casefold() in refused_sources)
     if not dropped:
         return None
     names = {addition.name.casefold() for addition in dropped}
@@ -306,11 +336,39 @@ def _drop_refused_additions(reply, refusals):
         for commitment in reply.commitments
         if not any(refers(value) for value in (commitment.by, commitment.to, *commitment.about) if value is not None)
     )
-    kept = tuple(addition for addition in reply.additions if addition not in dropped)
+    kept = tuple(
+        replace(
+            addition,
+            made_from=tuple(source for source in addition.made_from if source.casefold() not in names),
+        )
+        if addition.made_from
+        else addition
+        for addition in reply.additions
+        if addition not in dropped
+    )
     return (
         replace(reply, additions=kept, changes=changes, commitments=commitments),
         [addition.name for addition in dropped],
     )
+
+
+def _dropped_addition_fallback(base, parsed, refusals):
+    fallback_state = base.get("_fallback_state")
+    command = base.get("command", "")
+    missing_name = None
+    for item in refusals:
+        refusal_item = item.model_dump(mode="python") if hasattr(item, "model_dump") else item
+        if refusal_item.get("code") not in {"player_named_creation", "name_not_available"}:
+            continue
+        name = missing_player_named_name(parsed, command, refusal_item, state=fallback_state)
+        if name is None:
+            name = missing_player_named_name(parsed, command, refusal_item)
+        if name is not None and _name_words_in_command(name, _words(command)):
+            missing_name = name
+            break
+    if missing_name is None:
+        return None
+    return fallback_line(fallback_state, tuple(base.get("offered", {}).values()), missing_name=missing_name)
 
 
 def _json_reply(reply, raw):
@@ -625,6 +683,7 @@ def _copy_pending_context(pending: PendingReview) -> DraftContext:
         earlier=source.earlier,
         denied_additions=list(source.denied_additions),
         dropped_addition_refusals=deepcopy(source.dropped_addition_refusals),
+        dropped_addition_fallback=source.dropped_addition_fallback,
         forced_discovery=source.forced_discovery,
         review_raw=None,
     )
@@ -706,7 +765,11 @@ def _commit(context):
         staged_cue_fact_id=staged_cue_fact_id,
         staged_cue_stage=staged_cue_stage,
     )
-    return _record_commit(context, starting, finished)
+    result = _record_commit(context, starting, finished)
+    if context.dropped_addition_fallback is None:
+        return result
+    record = record_update(result.records[-1], {"text": context.dropped_addition_fallback})
+    return DraftLineResult(record.text, (record,))
 
 
 def _new_boarding_lines(state, before):

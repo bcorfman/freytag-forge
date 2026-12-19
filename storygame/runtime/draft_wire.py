@@ -10,7 +10,7 @@ EXAMPLE = {
     "prose": (
         "Priya drags the kite free of the sled. The wind catches its long tail at once and snaps it against her knees."
     ),
-    "attempt": {"about": ["kite", "sled"], "relocates": ["kite"]},
+    "attempt": {"about": ["kite", "sled"], "relocates": ["kite"], "makes": []},
     "clarify": [],
     "additions": [],
     "changes": [{"op": "place", "thing": "kite", "to": "Priya", "by": "Priya"}],
@@ -142,9 +142,9 @@ def _reply_format(fmt: Mapping[str, Any]) -> list[str]:
         {"fields", "prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"},
         "reply_format",
     )
-    _check(fmt["attempt"], {"about", "relocates"}, "attempt")
+    _check(fmt["attempt"], {"about", "relocates", "makes"}, "attempt")
     lines = [f"Fields: {_value(fmt['fields'])}.", f"prose: {_value(fmt['prose'])}"]
-    for key in ("about", "relocates"):
+    for key in ("about", "relocates", "makes"):
         lines.append(f"attempt.{key}: {_value(fmt['attempt'][key])}")
     lines.append(f"clarify: {_value(fmt['clarify'])}")
     changes = fmt["changes"]
