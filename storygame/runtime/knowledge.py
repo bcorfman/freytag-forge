@@ -43,6 +43,20 @@ class RevealCandidate(_KnowledgeModel):
     action_contract: ActionContract | None = Field(default=None, exclude=True)
 
 
+SPOKEN_OVERLAP_THRESHOLD = 0.8
+_SPOKEN_WORD_PATTERN = re.compile(r"[a-z0-9']+")
+
+
+def spoken_overlap(line: str, narration: str) -> float:
+    """Return the fraction of a line's distinct words present in the narration."""
+
+    line_words = set(_SPOKEN_WORD_PATTERN.findall(line.lower()))
+    narration_words = set(_SPOKEN_WORD_PATTERN.findall(narration.lower()))
+    if not line_words or not narration_words:
+        return 0.0
+    return len(line_words & narration_words) / len(line_words)
+
+
 def is_narrated(item: KnowledgeDefinition, facts: FactStore) -> bool:
     return any(fact.value == "true" for fact in facts.matching("knowledge_narrated", item.id))
 

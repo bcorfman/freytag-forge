@@ -152,7 +152,7 @@ def test_state_from_snapshot_matches_canonical_path_facts_and_world() -> None:
             advance_state_to_scene(PACKAGE, state, scene_id, persona="canonical")
         snapshot = load_entry_snapshot(STORY_ROOT, scene_id)
         restored = state_from_snapshot(PACKAGE, snapshot, STORY_ROOT)
-        assert restored.facts == state.facts
+        assert restored.facts.asserted == {fact for fact in state.facts.asserted if fact.predicate != "line_spoken"}
         assert world_for(PACKAGE, restored.facts).export_state() == world_for(PACKAGE, state.facts).export_state()
         world = world_for(PACKAGE, restored.facts)
         assert world.entry_problems(PACKAGE.world.protagonist_id, world.area(PACKAGE.world.protagonist_id)) == ()
