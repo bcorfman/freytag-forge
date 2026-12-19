@@ -93,7 +93,7 @@ outline:
   - $theorist.first $theorist.last
   - $federal_program
   - the stranger mouthing the broadcast
-  prose: "$player notices a man watching her from across the park. Believing the man works for the government, $player attempts to escape through abandoned service tunnels beneath the park. If $player speaks to him before he is identified, the man refuses to give his name and tells her to keep her voice down because patrols are nearby.\n\nWhen the loudspeaker starts its statement again, the man mouths the words a half-beat ahead of it. He stops when he sees $player watching. If she asks, he says that anyone made to repeat something long enough learns it.\n\nThe man watching $player waits near the service path. Once $player has recovered $friend's photograph, she can show it to him. She can also question him about $friend.\n\nThe man follows but saves $player when an emergency patrol corners her. He identifies himself as $theorist.first $theorist.last, the person in $friend’s photograph.\n\n$theorist says $friend contacted him because he had once worked on the $federal_program."
+  prose: "$player notices a man watching her from across the park. Believing the man works for the government, $player attempts to escape through abandoned service tunnels beneath the park. If $player speaks to him before he is identified, the man refuses to give his name and tells her to keep her voice down because patrols are nearby.\n\nWhen the loudspeaker starts its statement again, in the calm voice that signs off as the $loop_voice.office, the man mouths the words a half-beat ahead of it. He even takes the breath before the sign-off: he knows the speaker's cadence, not only the words. He stops when he sees $player watching. If she asks, he says that anyone made to repeat something long enough learns it.\n\nThe man watching $player waits near the service path. Once $player has recovered $friend's photograph, she can show it to him. She can also question him about $friend.\n\nThe man follows but saves $player when an emergency patrol corners her. He identifies himself as $theorist.first $theorist.last, the person in $friend’s photograph.\n\n$theorist says $friend contacted him because he had once worked on the $federal_program."
 - id: 1B.3
   anchor: scene-1b3--theorists-warning
   title: $theorist’s Warning
@@ -696,7 +696,9 @@ reveals:
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Park loudspeaker"
     dramatic_purpose: '- Let $player notice that the stranger knows the looping emergency statement.'
     possible_realizations: "- The stranger mouths the loudspeaker's emergency statement along with it."
-    effects: '- Sets `stranger_knows_script`.'
+    effects: '- Sets `stranger_knows_script`.
+
+      - Sets `loop_voice_heard`.'
     completion: '- $player has seen the stranger mouth the emergency statement ahead of the loudspeaker.'
     abort: '- $player leaves scene 1B.'
     protected_boundary: "$lines.protected_boundary_1b"
@@ -706,6 +708,7 @@ reveals:
       intent: $lines.stranger_mouths_statement_1b
       commits:
         stranger_knows_script: true
+        loop_voice_heard: true
       helps_exit: []
       from_outline:
       - 1B.2
@@ -731,7 +734,7 @@ reveals:
       repeatable: false
       when:
         theorist_identified: false
-      text: The loudspeaker on its pole starts the emergency statement again. The man by the service path mouths the words a half-beat ahead of it. When he sees $player watching, he stops.
+      text: "The loudspeaker on its pole starts the emergency statement again: a man's calm voice that signs off as the $loop_voice.office. The man by the service path mouths the words a half-beat ahead of it. He even takes the breath before the sign-off. When he sees $player watching, he stops."
       earn_when: listens to the loudspeaker or watches the stranger while the broadcast plays
 - id: sl_1b_h
   storylet_id: SL-1B-H

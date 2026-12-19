@@ -105,7 +105,7 @@ outline:
   - $friend whispers
   - national catastrophe
   - radio and looping emergency broadcast
-  prose: "On the card, $player finds a damaged voice recording $friend attempted to send shortly before she disappeared. In it, $friend says government officials have been tracking her and that a planned “activation event” is imminent.\n\nBefore naming her source, $friend hears someone enter the house. The recording ends after she whispers:\n\n> $player, do not trust the emergency broadcasts.\n\nThis becomes the story’s **inciting incident**. $player realizes $friend’s disappearance may be connected to the national catastrophe.\n\n$player can test the warning with her own skills. The truck radio carries the same emergency statement every few minutes. If she listens and times two passes, it is the same ninety seconds, word for word. It is a loop, not a live voice. This is optional and costs two turns."
+  prose: "On the card, $player finds a damaged voice recording $friend attempted to send shortly before she disappeared. In it, $friend says government officials have been tracking her and that a planned “activation event” is imminent.\n\nBefore naming her source, $friend hears someone enter the house. The recording ends after she whispers:\n\n> $player, do not trust the emergency broadcasts.\n\nThis becomes the story’s **inciting incident**. $player realizes $friend’s disappearance may be connected to the national catastrophe.\n\n$player can test the warning with her own skills. The truck radio carries the same emergency statement every few minutes, read by a man's calm, certain voice that signs off as the $loop_voice.office. If she listens and times two passes, it is the same ninety seconds, word for word, down to the same breath before he signs off. It is a loop, not a live voice. Act 1 gives the voice a title and never a name; the name first appears on $player's record in 2B. This is optional and costs two turns."
 - id: 1A.4
   anchor: scene-1a4--the-first-threat
   title: The First Threat
@@ -124,6 +124,8 @@ facts:
     purpose: $player has read the kitchen as $friend's last hour.
   broadcast_loop_confirmed:
     purpose: $player has timed the emergency broadcast and knows it repeats word for word.
+  loop_voice_heard:
+    purpose: $player has heard the man's calm voice that reads the looping emergency statement and signs off as the $loop_voice.office.
   neighbor_account_heard:
     purpose: $player has heard what $neighbor.first $neighbor.last saw before dawn.
   friend_text_read:
@@ -655,7 +657,9 @@ reveals:
     participants: "- $player.first $player.last\n- Truck radio"
     dramatic_purpose: "- Let $player test $friend's warning with her own skills."
     possible_realizations: '- $player turns up the truck radio, times two passes, and confirms the same ninety seconds repeat word for word.'
-    effects: '- Sets `broadcast_loop_confirmed`.'
+    effects: '- Sets `broadcast_loop_confirmed`.
+
+      - Sets `loop_voice_heard`.'
     completion: '- $player has timed the repeating broadcast.'
     abort: '- $player leaves scene 1A.'
     protected_boundary: '$lines.boundary_1a'
@@ -665,11 +669,12 @@ reveals:
       intent: $player times two passes of the emergency broadcast on the truck radio and confirms it is a loop.
       commits:
         broadcast_loop_confirmed: true
+        loop_voice_heard: true
       helps_exit: []
       from_outline:
       - 1A.3
       claim_id: k_sl_1a_h_r1
-      says: On the truck radio the emergency broadcast repeats the same ninety seconds word for word; timed twice, it is a loop, not a live voice.
+      says: On the truck radio the emergency broadcast repeats the same ninety seconds word for word; timed twice, it is a loop.
       entities:
       - player
       - truck_radio
@@ -687,7 +692,7 @@ reveals:
       repeatable: false
       when:
         friend_warning_known: true
-      text: "$player turns up the truck radio. The emergency statement ends, and a few minutes later it begins again. Two passes by $player's watch: the same ninety seconds, word for word, down to the same breath before the last line. This is a recording on a loop, not a live voice. $friend was right not to trust it."
+      text: "$player turns up the truck radio. A man's voice, calm and certain, reads the emergency statement and signs off as the $loop_voice.office. It runs on a loop: a few minutes later it begins again. Two passes by $player's watch: the same ninety seconds, word for word, down to the same breath before he signs off."
       earn_when: listens to the emergency broadcast on the truck radio long enough to catch it repeating
 - id: sl_1a_i
   storylet_id: SL-1A-I
@@ -1285,7 +1290,7 @@ reveals:
     completion: '- $player has held back from driving to the park while the street is not clear.'
     abort: '- $player leaves scene 1A.'
     protected_boundary: "- Does not reveal $secret_system, $theorist, detention, or dead-drop contents.\n- Does not set `key_evidence_recovered`, `friend_lead_actionable`, `patrol_return_pressure`, `patrol_departed`, or any transition trigger."
-    pacing_window: "- earliest: `turn 4`\n- target: `turn 10`\n- latest: `turn 12`\n\n## Storylets for [Scene 1B — The Lead in the Park](plot.md#scene-1b--the-lead-in-the-park)"
+    pacing_window: "- earliest: `turn 4`\n- target: `turn 10`\n- latest: `turn 12`"
   variants:
     r1:
       realization_id: SL-1A-K-R1
