@@ -12,6 +12,7 @@ from tests.story_source.helpers import DELETE, copy_fixture, load_compiled_copy,
 KNOWN_UNBOUND = frozenset(
     {
         ("k_sl_1a_a_r1", "friend_phone"),
+        ("k_sl_1a_a_r1", "manuscript_pages"),
         ("k_sl_1a_a_r1", "workstation_chair"),
         ("k_sl_1a_c_r1", "lake_photograph"),
         # The reveal names the magnet without listing it among the reveal entities.

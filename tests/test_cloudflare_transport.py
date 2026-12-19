@@ -2669,10 +2669,10 @@ def test_candidate_prompt_includes_earning_cue_and_a_selected_example(compiled_p
         worker_url="", token="", state=state, prompt_variant={"positive_selection_example": True}
     )
 
-    prompt = provider.assemble_turn_prompt("Search the kitchen for signs of what happened.")
+    prompt = provider.assemble_turn_prompt("Examine the back door.")
 
     assert (
-        "Earn it when the player searches the kitchen or back door for signs of what happened."
+        "Earn it when the player examines the back door, its frame or its deadbolt."
         in provider._section_user_prompt(prompt["context"])
     )
     assert '"selected_knowledge_ids":["k_sl_1a_a_r1"]' in prompt["system"]
@@ -2743,7 +2743,7 @@ def test_matcher_composes_migrated_reveal_on_the_action_that_earns_it(monkeypatc
 @pytest.mark.parametrize(
     ("candidate_id", "storylet_id", "player_input", "fact_ids"),
     [
-        pytest.param("k_sl_1a_a_r1", "SL-1A-A", "Search the kitchen.", (), id="house-search"),
+        pytest.param("k_sl_1a_a_r1", "SL-1A-A", "Inspect the back door.", (), id="house-search"),
         pytest.param(
             "k_sl_1a_c_r1",
             "SL-1A-C",
@@ -2783,8 +2783,9 @@ def test_scene_1a_migrated_reveal_composes_through_engine(
     proposal = RuntimeEngine(state, provider).turn(player_input)
     candidate = PACKAGE.knowledge_indexes.by_id[candidate_id]
 
-    assert proposal.segments[-1].text == candidate.delivery_text
-    assert proposal.segments[-1].grounding_ids[0] == candidate_id
+    # A trailing beat may follow the delivered reveal, as the kitchen walls follow the back door.
+    delivered = next(segment for segment in proposal.segments if segment.text == candidate.delivery_text)
+    assert delivered.grounding_ids[0] == candidate_id
     assert proposal.selected_knowledge_ids == (candidate_id,)
     assert provider.model_selected_knowledge_ids == ()
     for effect in candidate.establishes:

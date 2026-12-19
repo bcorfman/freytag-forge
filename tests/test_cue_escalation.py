@@ -31,6 +31,7 @@ def _state() -> RuntimeState:
     )
     state = RuntimeState(package=package, current_scene_id="1A", phase="exposition")
     state._assert_scene_entry_fact("1A")
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     return state
 
 

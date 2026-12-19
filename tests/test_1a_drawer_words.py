@@ -7,6 +7,7 @@ from storygame.runtime.candidate_matcher import uniquely_matched_authored_handof
 from storygame.runtime.capture import build_capture_provider, capture_prompt_variant
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
@@ -140,6 +141,7 @@ def test_1a_handoff_cue_mentions_lower_edge_gap() -> None:
 
 def test_1a_drawer_cue_is_only_composed_once_at_the_provider_boundary(monkeypatch) -> None:
     engine, captured = _captured_engine(monkeypatch)
+    engine.state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
 
     first_turn = engine.turn("Look around.")
     second_turn = engine.turn("Look around.")

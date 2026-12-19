@@ -30,6 +30,7 @@ def test_same_turn_discovery_does_not_show_the_staged_cue() -> None:
 
 def test_cloudflare_drops_a_cue_when_the_current_state_already_has_the_target() -> None:
     state = _state_1a(card_recovered=True)
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     state.facts.assert_fact(Fact(predicate="federal_program_known", subject="story", value="true"))
     state.staged_cue_fact_id = "federal_program_known"
     provider = CloudflareTurnProvider(worker_url="https://worker.invalid", token="test", state=state)
