@@ -20,6 +20,7 @@ ROOT = Path(__file__).parents[1]
 CASES = sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))
 T02 = next(case for case in CASES if case["id"] == "T02")
 T08 = next(case for case in CASES if case["id"] == "T08")
+T02["calls"][0]["reply"]["attempt"]["makes"] = ["paper boat"]
 DEFAULT_REPLY = sw("$player.first examines the paper boat.")
 
 

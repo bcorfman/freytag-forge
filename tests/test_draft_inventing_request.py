@@ -86,10 +86,7 @@ def test_the_request_says_how_to_invent():
             "For a lead: goal, or the name or ref of what it leads to. For an obstacle: "
             "the name or ref of what gets past it."
         ),
-        "made_from": (
-            "Only for a thing the player's action makes from things already here, such as a paper boat folded "
-            "from a page; list the names of those things, which the command must name."
-        ),
+        "made_from": ("For a thing listed in attempt.makes: the names of the things here it is made from."),
         "person": (
             'Required for a character only: an object with two fields, "part" (who they are here) and '
             '"motivation" (what they want). '

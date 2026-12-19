@@ -88,7 +88,8 @@ def test_a_player_named_thing_is_still_not_created():
 
     result = run_draft_line(state, "Search Michelle's files on my laptop.", model, repair_used=True)
 
-    assert result.published == prose
+    assert "laptop" in result.published
+    assert prose not in result.published
     assert result.records[0].stop is None
     assert not world_for(state.package, state.facts).matching_ids("laptop")
 

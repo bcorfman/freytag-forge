@@ -20,7 +20,7 @@ Status (2026-11-28): **stopped on the owner's word**; the new budget cap is appr
 | E8 compound line | **proven** (2026-12-01; [record](../new-game-plan/step3-order-and-specs.md#build-record)): T14, T15, T17, T18, T21, T22, T23, T27 and T28 pass. E9 is proven with it |
 | E11 threads and promises | **proven** (2026-12-01; [record](../new-game-plan/step3-order-and-specs.md#build-record)): T08, T09 and T10 pass with fake record runs; the ledger-choice fallback of the remembered detail is not built |
 | E12 fun state restore | **proven** (2026-12-01; [record](../new-game-plan/step3-order-and-specs.md#build-record)): the named go-back test and T20 pass with a save and load |
-| E13 detour | **proven** (2026-12-01; [record](../new-game-plan/step3-order-and-specs.md#build-record)): a created place is entered and left, and a detour with a stake is won, runs out, is left or gives way to the planned route, with fake replies |
+| E13 detour | **retired 2026-12-12, no longer counted**; was proven (2026-12-01; [record](../new-game-plan/step3-order-and-specs.md#build-record)): a created place is entered and left, and a detour with a stake is won, runs out, is left or gives way to the planned route, with fake replies |
 | E10a pacing counters | **proven** ([build record](../new-game-plan/e2-e10a-build.md#e2-and-e10a-build)) |
 | E10b cue choice | **proven** ([record](../new-game-plan/step2-order-and-specs.md#step-2-order-and-notes-for-specs)): fake record runs and runs through the turn |
 | All other rungs | not started |
@@ -126,7 +126,7 @@ replayed separately.
 | E10 pacing | E0 | everything in [fun.md §4](fun.md), tests not hard-coding the numbers. Two halves. **E10a counters:** stalls counted once per typed line from progress (an invention, a return to an earlier value, a change naming an invented thing and `closed_empty` do not reset it; a first look at a pre-existing thing and a pre-play change reached first do); quiet count on charged turns only. **E10b cue choice, on E10a:** first pressure due at turn F, waiting while suppressed and cancelled by an authored beat; then the cue timer at Q−1 with one-piece beat lookahead and rotating subject; goal cue at W−2, then W−2 stalled lines after each send, with a new thing, kept due when skipped; one cue per piece (closing, goal, pressure, with the closing take-turns exception), on the line's last piece, never with an authored beat or nudge; nothing at W; authored nudge and handoff unchanged; none on two charged pieces after a tentpole, incident outcomes included; nothing auto-awarded. A phase with no bounds (`inciting_incident`, `falling_action`; no story uses either) is an error, not a guess | fake record runs |
 | E11 threads and promises | E6, E10 | closing cue pending after two fruitless pursuits, sent before a line's last piece when the thing is present, visible or carried (or the promiser present), pending until `attempt.about` names it or it resolves; thread state crosses scene changes; a promise is due after max(W, 5) turns and is `lapsed` if never triggered by the end of the next scene (the turn record needs that new thread event); remembered detail at most once a scene | fake record runs |
 | E12 fun state restore | E8, E10, E11 | go back, line restore and save/load return counts, threads, caps and cue history to the checkpoint | T20 and record runs |
-| E13 detour | E6, E7, E11, W7 | a created area can be entered and left, and one detour with stakes and an end can finish. **Write its reply fields first** | to be written |
+| E13 detour (retired 2026-12-12) | E6, E7, E11, W7 | a created area can be entered and left, and one detour with stakes and an end can finish. **Write its reply fields first** | to be written |
 | E14 full-path scorer | starts beside E0 and E1; complete after E12 | fails every row of the bad examples, each for its stated reason, then passes the good cases | scorer-bad-examples |
 | E15 judge packet | E0 | engine-inserted text masked identically in both arms; arm labels absent; both orders produced | fake records |
 
@@ -161,6 +161,6 @@ set yet.
 |---|---|
 | 1b first code: E0, E1 and the scorer's first bad examples | the contract and examples are frozen, and the build is approved (**done 2026-11-28**) |
 | 2 mechanical bridge | step 1b proven and the scorer agrees with the examples it covers. Then W1 to W4, W9, E2 to E5, E9, E10 |
-| 3 persistent creativity | E3 proven; then RF, E2b, W5 to W8, W10, S1, SD, E6 to E8, TR3, E11 to E13 ([order and notes](../new-game-plan/step3-order-and-specs.md)) |
+| 3 persistent creativity | E3 proven; then RF, E2b, W5 to W8, W10, S1, SD, E6 to E8, TR3, E11 to E12; E13 retired ([order and notes](../new-game-plan/step3-order-and-specs.md)) |
 | 4 one model proposal and review | E0 to E14 proven; then M1 to M6 |
 | 5 evaluation | every rung and model proof green; E15; the owner's 30 calibration labels and the judge agreement check |
