@@ -336,10 +336,7 @@ def _reply_format(
         "attempt": {
             "about": "Names of the things and people the command is about.",
             "relocates": "Names of things the player tries to move. List them even if the try fails.",
-            "makes": (
-                "Names of new things the player makes from things here. "
-                "Use [] if the command makes nothing or the attempt stops before it is made."
-            ),
+            "makes": "Names of new things the player makes from things here. Use [] if the command makes nothing.",
         },
         "clarify": (
             "Always include this field. Use [] unless the command could mean more than one thing. "
