@@ -38,7 +38,9 @@
       "bridge_1b_departure",
       "bridge_1c_infiltration_needed",
       "bridge_2a_restricted_access",
+      "friend_tea_cools_1a",
       "home_search_narrows_1a",
+      "kitchen_walls_seen_from_door_1a",
       "park_lockdown_1b",
       "patrol_arrives_1a",
       "patrol_enters_1a",
@@ -58,6 +60,12 @@
   "scene_id": "2B",
   "schema": 1,
   "story_facts": [
+    {
+      "object": null,
+      "predicate": "back_door_examined",
+      "subject": "story",
+      "value": "true"
+    },
     {
       "object": null,
       "predicate": "bench_clues_recovered",
@@ -115,6 +123,12 @@
     {
       "object": null,
       "predicate": "friend_possible_sighting",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "friend_tea_cooled",
       "subject": "story",
       "value": "true"
     },
@@ -194,6 +208,12 @@
       "object": null,
       "predicate": "knowledge_narrated",
       "subject": "k_sl_2a_c_r6",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "lemon_cake_calendar_read",
+      "subject": "story",
       "value": "true"
     },
     {
@@ -341,7 +361,19 @@
       "value": null
     },
     {
+      "object": "friend_tea_cooled",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
       "object": "key_evidence_recovered",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
+      "object": "lemon_cake_calendar_read",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
@@ -421,6 +453,12 @@
         "predicate": "wk_axis",
         "subject": "friend_drawer",
         "value": "closed"
+      },
+      {
+        "object": "steaming",
+        "predicate": "wk_axis",
+        "subject": "friend_tea_mug",
+        "value": "steaming"
       },
       {
         "object": "captive",
@@ -517,6 +555,12 @@
         "predicate": "wk_parent",
         "subject": "author_record",
         "value": "secret_system_archive"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "back_hall",
+        "value": "friend_home"
       },
       {
         "object": null,
@@ -816,6 +860,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "author_record",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "back_hall",
         "value": "in"
       },
       {
