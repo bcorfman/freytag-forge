@@ -79,7 +79,7 @@ outline:
   title: $friend Is Gone
   details:
   - missing tablet and work bag
-  - back door in the back hall, splintered outward, deadbolt still thrown
+  - back door in the back hall, standing ajar
   - mug of tea, steaming, then faintly warm
   - unbroken reading glasses on the floor with the manuscript pages
   - wall calendar and lake photograph
@@ -476,7 +476,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player goes to the back door in the next room and looks at it properly. $lines.door_deadbolt_thrown_1a $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a $lines.break_in_staged_1a It looks staged. $lines.room_falls_into_place_1a
+      text: $player looks at the back door properly. $lines.door_deadbolt_thrown_1a $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a $lines.break_in_staged_1a It looks staged. $lines.room_falls_into_place_1a
       earn_when: examines the back door, its frame or its deadbolt
 - id: sl_1a_g
   storylet_id: SL-1A-G
