@@ -44,7 +44,7 @@ WORLD_STATE_PREDICATES = (
 DEFAULT_SEARCH_BUDGET = 300
 _EXIT_CAUSES = {"forced", "timer"}
 _DYNAMIC_FACT_PREFIXES = ("wk_",)
-_DYNAMIC_FACT_IDS = frozenset({"world_effects_applied", "knowledge_narrated", "story_elapsed_seconds"})
+_DYNAMIC_FACT_IDS = frozenset({"world_effects_applied", "knowledge_narrated", "line_spoken", "story_elapsed_seconds"})
 
 
 class CarryMatrixTooLarge(RuntimeError):

@@ -137,7 +137,11 @@ def _snapshot_for_state(
     _entry_defaults(state, state.current_scene_id)
     world = world_for(package, state.facts)
     story_facts = sorted(
-        (_fact_row(fact) for fact in state.facts.asserted if not fact.predicate.startswith("wk_")),
+        (
+            _fact_row(fact)
+            for fact in state.facts.asserted
+            if not fact.predicate.startswith("wk_") and fact.predicate != "line_spoken"
+        ),
         key=_fact_sort_key,
     )
     runtime = {
@@ -286,6 +290,8 @@ def state_from_snapshot(package: StoryPackage, snapshot: dict[str, object], stor
             raise EntrySnapshotError(f"invalid story fact: {error}") from error
         if fact.predicate.startswith("wk_"):
             raise EntrySnapshotError("story_facts may not contain worldkeeper facts")
+        if fact.predicate == "line_spoken":
+            raise EntrySnapshotError("story_facts may not contain line-spoken facts")
         facts.append(fact)
 
     runtime = _require_mapping(snapshot.get("runtime"), "runtime")
