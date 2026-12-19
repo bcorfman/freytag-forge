@@ -6,12 +6,12 @@ from tests.story_words import sw
 from tests.test_draft_player_named import addition, reply, run, state_for
 
 
-def _made_result(command, attempt, additions=()):
+def _made_result(command, attempt, additions=(), *, prose=None):
     state = state_for()
     result = run(
         state,
         command,
-        [{"kind": "draft", "piece": 1, "reply": reply(attempt=attempt, additions=additions)}],
+        [{"kind": "draft", "piece": 1, "reply": reply(prose=prose, attempt=attempt, additions=additions)}],
     )
     return state, result, world_for(state.package, state.facts)
 
@@ -118,3 +118,37 @@ def test_the_retry_sentence_for_player_named_creation_has_no_made_from_clause():
     assert _REASONS["player_named_creation"] == (
         "The player named that in the command, so do not add it. If it is not here, the attempt fails."
     )
+
+
+def test_a_dropped_part_name_keeps_the_prose_when_the_thing_was_made():
+    bookmark = addition("bookmark", parent=sw("$player.first"))
+    bookmark["ref"] = "new2"
+    state, result, world = _made_result(
+        "Tear a strip from the wall calendar to make a bookmark.",
+        {"about": ["wall calendar"], "relocates": [], "makes": ["bookmark"]},
+        [
+            addition("strip from wall calendar", parent=sw("$player.first")),
+            bookmark,
+        ],
+        prose="Kristin tears a strip from the wall calendar and keeps it as a bookmark.",
+    )
+
+    assert world.matching_ids("bookmark")
+    assert not world.matching_ids("strip from wall calendar")
+    published = result.records[0].text
+    assert "keeps it as a bookmark" in published
+    assert all(wording not in published for wording in ("finds no", "anywhere", "comes up empty"))
+
+
+def test_a_dropped_named_thing_still_publishes_the_failed_search_line_when_nothing_was_made():
+    _, result, world = _made_result(
+        "Tear a strip from the wall calendar to make a bookmark.",
+        {"about": ["wall calendar"], "relocates": [], "makes": []},
+        [addition("strip from wall calendar", parent=sw("$player.first"))],
+    )
+
+    published = result.records[0].text
+    assert "strip from wall calendar" in published
+    assert any(wording in published for wording in ("finds no", "anywhere", "comes up empty"))
+    assert "tears a strip" not in published
+    assert not world.matching_ids("strip from wall calendar")

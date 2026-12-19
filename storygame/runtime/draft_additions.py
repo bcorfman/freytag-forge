@@ -22,6 +22,7 @@ class AppliedAdditions:
     refusals: tuple[dict, ...] = ()
     before_world: object | None = None
     merged_into: dict[str, str] = field(default_factory=dict)
+    made: tuple[str, ...] = ()
 
 
 def _refusal(code: str, field: str) -> AppliedAdditions:
@@ -140,13 +141,14 @@ def _made_ref(state: RuntimeState, additions: tuple[Addition, ...]) -> str:
 
 def _prepare_makes(
     state: RuntimeState, additions: tuple[Addition, ...], makes, about, command: str
-) -> tuple[tuple[Addition, ...], frozenset[str], AppliedAdditions | None]:
+) -> tuple[tuple[Addition, ...], frozenset[str], AppliedAdditions | None, tuple[str, ...]]:
     command_words = _words(command)
     made_names = tuple(name for name in makes[:2] if _name_words_in_command(name, command_words))
     made_keys = frozenset(_name_key(name) for name in made_names)
     by_name = {_name_key(addition.name): addition for addition in additions}
     ignored_refs = set()
     prepared = list(additions)
+    applied_made_names = []
     for name in made_names:
         binding = bind_name(state, name)
         world = world_for(state.package, state.facts)
@@ -177,6 +179,7 @@ def _prepare_makes(
         if addition is not None:
             replacement = replace(addition, made_from=sources) if not addition.made_from else addition
             prepared = [replacement if item.ref == addition.ref else item for item in prepared]
+            applied_made_names.append(name)
             continue
         protagonist = state.package.world.protagonist_id
         prepared.append(
@@ -195,7 +198,8 @@ def _prepare_makes(
                 made_from=sources,
             )
         )
-    return tuple(item for item in prepared if item.ref not in ignored_refs), made_keys, None
+        applied_made_names.append(name)
+    return tuple(item for item in prepared if item.ref not in ignored_refs), made_keys, None, tuple(applied_made_names)
 
 
 def _validate_command_named_additions(
@@ -502,7 +506,7 @@ def apply_additions(
     makes=(),
     about=(),
 ) -> AppliedAdditions:
-    prepared, makes_keys, makes_refusal = _prepare_makes(state, additions, makes, about, command)
+    prepared, makes_keys, makes_refusal, made_names = _prepare_makes(state, additions, makes, about, command)
     if makes_refusal is not None:
         return makes_refusal
     if not prepared:
@@ -589,6 +593,7 @@ def apply_additions(
         tuple(records),
         before_world=before_world,
         merged_into={record["ref"]: record["id"] for record in merged_records},
+        made=made_names,
     )
 
 
