@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9, 3C: 12.
+Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9, 3C: 13.
 
 ## 1A
 
@@ -180,6 +180,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 
 ### PRESSURE RESPONSES
 
+- `loop_voice_signed_2b`: not exercised
 - `audit_window_2b`: not exercised
 - `audit_nudge_2b`: not exercised
 - `audit_recovery_2b`: not exercised
@@ -306,6 +307,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 - `k_sl_3c_e_r1`: **retired_or_unreachable** — the rebuilt 3C resolution ends the game before captives_reaching_surface can be earned, so the 3C aftermath storylets D and E cannot play; story gap N-3: the 3C aftermath storylets D and E cannot play; fix the package, then delete this entry
 - `k_sl_3c_e_r2`: **retired_or_unreachable** — the rebuilt 3C resolution ends the game before captives_reaching_surface can be earned, so the 3C aftermath storylets D and E cannot play; story gap N-3: the 3C aftermath storylets D and E cannot play; fix the package, then delete this entry
 - `k_sl_3c_h_route_effects`: **observer_only**
+- `k_sl_3c_i_r1`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -321,7 +323,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 
 ### ENTRY-STATE CLASSES
 
-- facts: archive_copies_distributed, broadcast_started, captives_reaching_surface, evacuation_window_missed, executive_captured, truth_no_longer_containable; journeys: 0
+- facts: archive_copies_distributed, broadcast_started, captives_reaching_surface, evacuation_complete, evacuation_window_missed, executive_captured, truth_no_longer_containable; journeys: 0
 
 ### ACTION CLASSES
 

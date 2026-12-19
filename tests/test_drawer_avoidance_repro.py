@@ -98,6 +98,7 @@ def test_static_drawer_dependencies_have_no_later_scene_dependents() -> None:
         "official_interest_in_friend_known",
         "patrol_return_pressure",
         "broadcast_loop_confirmed",
+        "loop_voice_heard",
         "drawer_opened",
         "drawer_gap_rechecked",
         "departure_held",

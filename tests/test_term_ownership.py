@@ -105,14 +105,15 @@ def test_an_earned_mouthing_may_be_echoed_in_1b() -> None:
     package = load_story_package(LIVE_PACKAGE)
     scene = next(scene for scene in package.scenes if scene.metadata.scene_id == "1B").metadata
     entry = next(item for item in package.knowledge.knowledge if item.id == "k_sl_1b_g_r1")
-    established_fact = next(operation.fact_id for operation in entry.establishes if operation.op == "assert")
+    established_facts = tuple(operation.fact_id for operation in entry.establishes if operation.op == "assert")
 
     state = RuntimeState.bootstrap(package)
     state.current_scene_id = "1B"
     state.phase = scene.freytag_phase
     state._assert_scene_entry_fact("1B")
     apply_scene_placements(package, state.facts, "1B")
-    state.facts.assert_fact(Fact(predicate=established_fact, subject="story", value="true"))
+    for established_fact in established_facts:
+        state.facts.assert_fact(Fact(predicate=established_fact, subject="story", value="true"))
     assert entry.id in KnowledgeGuards(state).earned_ids
     assert "k_sl_1c_g_r1" not in KnowledgeGuards(state).earned_ids
 

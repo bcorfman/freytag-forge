@@ -83,7 +83,7 @@ outline:
   - emergency deluge
   - anti-government terrorists
   - remote command site
-  prose: "$antagonist.first appears remotely and locks down $executive’s office. He reveals that he has already transferred control of the national network away from her.\n\nHe has already transferred national control away from Los Angeles. He intends to drown the local witnesses, captives, $executive, and infiltrators, then blame the catastrophe on anti-government terrorists who sabotaged the water system.\n\nHe turns $player's false emergency into a real one, opening the emergency deluge into the outer access level and sealing the public exits. Water begins to force its way toward the command and detention routes.\n\n$executive finally understands that $antagonist.first always considered her expendable."
+  prose: "$antagonist.first appears remotely and locks down $executive’s office. If $player has heard the emergency statement and seen his name on her record, she knows his voice before his face settles on the screen: the calm voice of the loop, live this time. He reveals that he has already transferred control of the national network away from her.\n\nHe has already transferred national control away from Los Angeles. He intends to drown the local witnesses, captives, $executive, and infiltrators, then blame the catastrophe on anti-government terrorists who sabotaged the water system.\n\nHe turns $player's false emergency into a real one, opening the emergency deluge into the outer access level and sealing the public exits. Water begins to force its way toward the command and detention routes.\n\n$executive finally understands that $antagonist.first always considered her expendable."
 - id: 3B.4
   anchor: scene-3b4--theorists-sacrifice
   title: $theorist’s Sacrifice
@@ -434,6 +434,10 @@ reveals:
         human_security_control: true
         detention_locations_secured: true
       text: $antagonist.first locks down $executive's office. He turns the harmless water emergency into a real deluge through the outer access level.
+      text_when:
+      - when:
+        - loop_voice_named
+        text: Before $antagonist.first's face settles on the executive screen, $player knows the voice. It is the calm voice of the emergency statement, live this time. He locks down $executive's office. He turns the harmless water emergency into a real deluge through the outer access level.
       earn_when: accesses, examines, inspects, reads, or checks $antagonist.first's remote channel or executive screen
     r2:
       realization_id: SL-3B-D-R2
@@ -459,6 +463,10 @@ reveals:
         human_security_control: true
         detention_locations_secured: true
       text: $antagonist.first orders the outer access level flooded rather than lose control of the evidence. This traps $executive with the people she endangered.
+      text_when:
+      - when:
+        - loop_voice_named
+        text: $antagonist.first orders the outer access level flooded rather than lose control of the evidence. The order goes out in the calm voice of the emergency statement, live this time. This traps $executive with the people she endangered.
       earn_when: finds $antagonist.first's flood order
 - id: sl_3b_c
   storylet_id: SL-3B-C

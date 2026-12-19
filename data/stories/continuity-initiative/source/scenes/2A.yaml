@@ -45,6 +45,9 @@ entry_additions:
 - when:
   - service_level_access_known
   text: $theorist knows the service approach. If they get past this man, he can take them around the second checkpoint.
+- when:
+  - withdrawal_spotted
+  text: 'The supervisor taps his tablet. "And security wants every unscheduled visitor logged tonight. Somebody was hiding behind the water pallets at the freight terminal during a transfer."'
 entry_claims:
 - claim_id: k_scene_2a_entry
   says: $player and $theorist are at the facility gate and must prove the cooling system is failing to get inside.
@@ -96,7 +99,7 @@ outline:
   - pumps and the heavy door
   - infrastructure corridors
   - inspection console
-  prose: "The supervisor will not argue at the gate. He walks them to the cooling manifold and says, \"Show me.\"\n\nThe fault is real. A pressure problem in the cooling water is getting worse, and the ventilation is masking it. $player finds it the way she would have in the Army, by feel, by gauge and by tracing the lines, and she explains in her own words what will fail if nobody fixes it. The supervisor has been blamed for alarms he could not explain. Hearing the real cause changes his manner.\n\nThe return line carries water back from the corridors into the manifold. Tracing it upstream shows where it comes from. It shares its feed with the pumps that keep the lower levels dry, and a heavy door across the corridor beyond holds water back. If the pressure fails, the pumps lose power first. This is a fact about the building and not a plan. Nothing here lets her touch either one.\n\nIf she knows the service approach, $theorist steers them around the second checkpoint, and the supervisor notices the shortcut.\n\nA convincing explanation earns them restricted access to the infrastructure corridors. A vague or overlong one still gets them in, but the supervisor logs them for a follow-up audit and keeps an eye on them. If $player stalls, his patience runs out and he escorts them in himself, to watch. Every path reaches the corridors.\n\nThe corridor inspection console accepts their temporary credentials long enough to show water-pressure, ventilation, door and lighting diagnostics. $player notes its limits before they move on: it can report faults and cycle noncritical systems, but it cannot open detention cells or change the main flood controls."
+  prose: "The supervisor will not argue at the gate. He walks them to the cooling manifold and says, \"Show me.\"\n\nThe fault is real. A pressure problem in the cooling water is getting worse, and the ventilation is masking it. While they stand at the manifold, the needle on the pressure gauge drops another notch, and the supervisor watches it fall. $player finds it the way she would have in the Army, by feel, by gauge and by tracing the lines, and she explains in her own words what will fail if nobody fixes it. The supervisor has been blamed for alarms he could not explain. Hearing the real cause changes his manner.\n\nThe return line carries water back from the corridors into the manifold. Tracing it upstream shows where it comes from. It shares its feed with the pumps that keep the lower levels dry, and a heavy door across the corridor beyond holds water back. If the pressure fails, the pumps lose power first. This is a fact about the building and not a plan. Nothing here lets her touch either one.\n\nIf she knows the service approach, $theorist steers them around the second checkpoint, and the supervisor notices the shortcut.\n\nA convincing explanation earns them restricted access to the infrastructure corridors. A vague or overlong one still gets them in, but the supervisor logs them for a follow-up audit and keeps an eye on them. If a guard's flashlight found their hiding place at the freight terminal, security is already logging every unscheduled visitor, and he says so at the gate. If $player stalls, his patience runs out and he escorts them in himself, to watch. Every path reaches the corridors.\n\nThe corridor inspection console accepts their temporary credentials long enough to show water-pressure, ventilation, door and lighting diagnostics. $player notes its limits before they move on: it can report faults and cycle noncritical systems, but it cannot open detention cells or change the main flood controls."
 - id: 2A.4
   anchor: scene-2a4--the-first-complication
   title: The First Complication
@@ -109,7 +112,7 @@ outline:
   prose: "While $player works the manifold, a security camera turns toward $theorist and stays on him. The narration may show the camera. Neither $player nor $theorist remarks on it.\n\nIf $player looks at the camera, she sees only that it has turned and stays on $theorist. $theorist does not look up. She learns nothing she can use from it.\n\nFacial recognition has identified $theorist as a former $federal_program developer and contractor. Instead of raising a general alarm, the system quietly alerts $executive.first $executive.last. $executive orders security to watch $theorist rather than arrest him. She wants to know why he has returned and whom he has brought.\n\n$player and $theorist do not know their infiltration has been compromised."
 facts:
   supervisor_impatient:
-    purpose: The shift supervisor has shown at the gate that his patience is running out.
+    purpose: The shift supervisor has watched the pressure gauge fall at the gate and is still waiting for $player's answer.
   manifold_fault_found:
     purpose: $player has found the cooling-water pressure fault at the manifold.
   badge_craft_noted:
@@ -212,7 +215,7 @@ beats:
   sets:
     supervisor_impatient: true
   say:
-  - text: The shift supervisor checks the time on his tablet. He is waiting for an answer.
+  - text: The needle on the pressure gauge drops another notch. The shift supervisor watches it, then $player.
     verbatim: true
   when:
     inspection_window_missed: false

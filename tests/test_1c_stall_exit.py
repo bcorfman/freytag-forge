@@ -23,13 +23,7 @@ def _story_sentence(address: str, index: int) -> str:
     return re.split(r"(?<=[.!?])\s+", story_text(address))[index]
 
 
-WITHDRAWAL = (
-    "The sweep reaches the loading docks. "
-    f"{_story_sentence('beat:transfer_withdrawal_1c.say[0].text', 1)} "
-    '"We are leaving. Now," he says. '
-    f"{_story_sentence('beat:transfer_withdrawal_1c.say[0].text', 4)} "
-    f"{_story_sentence('beat:transfer_withdrawal_1c.say[0].text', 5)}"
-)
+WITHDRAWAL = story_text("beat:transfer_withdrawal_1c.say[0].text")
 NUDGE = (
     sw("A siren sounds somewhere below. The sweep is coming closer. $theorist.first grabs $player.first's arm. ")
     + '"We are almost out of time," he says. "The service entrance is still open. '
