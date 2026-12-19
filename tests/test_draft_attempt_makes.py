@@ -59,8 +59,8 @@ def test_request_asks_for_makes_and_new_made_from_text():
     reply_format, _user = render_draft(payload)
 
     assert (
-        "attempt.makes: Names of new things the player makes from things here. Use [] if the command makes nothing."
-        in reply_format
+        "attempt.makes: Names of new things the player makes from things here. Use [] if the command makes nothing "
+        "or the attempt stops before it is made." in reply_format
     )
     assert "For a thing listed in attempt.makes: the names of the things here it is made from." in reply_format
     assert "such as a paper boat folded" not in reply_format
