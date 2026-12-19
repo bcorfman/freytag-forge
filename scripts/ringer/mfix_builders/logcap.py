@@ -17,7 +17,7 @@ TESTS, written first, in the new file tests/test_draft_history.py. Build records
 Time the new tests (--durations=10); report any over 10 s. Do not run the whole test suite. Run `tests/test_draft_*.py tests/test_door_request.py` once at the end with `-n 6` as the broad check.
 '''
 CHECK = r'''grep -q "MAX_LOG_RECORDS" storygame/runtime/draft_history.py || { echo "MAX_LOG_RECORDS missing in draft_history.py"; exit 1; }
-grep -rn "400" storygame/runtime/draft_history.py | grep -q "MAX_LOG_RECORDS" || { echo "MAX_LOG_RECORDS must be 400"; exit 1; }
+grep -n "400" storygame/runtime/draft_history.py | grep -q "MAX_LOG_RECORDS" || { echo "MAX_LOG_RECORDS must be 400"; exit 1; }
 git diff --quiet HEAD -- packages || { echo "packages must not change"; exit 1; }
 cp storygame/runtime/draft_history.py $W/out/new_history.py
 git show HEAD:storygame/runtime/draft_history.py > storygame/runtime/draft_history.py
