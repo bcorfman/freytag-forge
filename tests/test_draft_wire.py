@@ -11,7 +11,7 @@ def payload():
         "reply_format": {
             "fields": ["prose", "attempt", "clarify", "additions", "changes", "commitments", "discovery"],
             "prose": "Story text.",
-            "attempt": {"about": "Names.", "relocates": "Moves."},
+            "attempt": {"about": "Names.", "relocates": "Moves.", "makes": "Makes."},
             "clarify": "Always include.",
             "additions": "No additions.",
             "changes": {

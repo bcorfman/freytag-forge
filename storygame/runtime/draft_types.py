@@ -78,6 +78,7 @@ class DraftContext:
     earlier: Sequence[PieceRecord]
     denied_additions: list[str] = field(default_factory=list)
     dropped_addition_refusals: list[dict[str, object]] = field(default_factory=list)
+    dropped_addition_fallback: str | None = None
     forced_discovery: bool = False
     review_raw: str | None = None
 
