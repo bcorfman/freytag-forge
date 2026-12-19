@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Collection
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from worldkeeper import BatchItem
 
@@ -104,8 +104,102 @@ def denied_addition_refs(prose, additions, changes, commitments, *, command: str
     return frozenset(denied)
 
 
+def _source_entity(state: RuntimeState, source_name: str, command_words, target_name: str) -> str | None:
+    source = bind_name(state, source_name)
+    if source.status != "bound" or not _name_words_in_command(source_name, command_words):
+        return None
+    world = world_for(state.package, state.facts)
+    entity_id = source.entity_id
+    if entity_id is None or _name_key(source_name) == _name_key(target_name):
+        return None
+    if not world.can_reach(state.package.world.protagonist_id, entity_id).ok:
+        return None
+    if world.is_a(entity_id, "character") or world.is_a(entity_id, "group") or world.is_a(entity_id, "area"):
+        return None
+    return entity_id
+
+
+def _made_sources(state: RuntimeState, target_name: str, names, command_words) -> tuple[str, ...]:
+    sources = []
+    source_ids = set()
+    for source_name in names:
+        entity_id = _source_entity(state, source_name, command_words, target_name)
+        if entity_id is not None and entity_id not in source_ids:
+            sources.append(source_name)
+            source_ids.add(entity_id)
+    return tuple(sources)
+
+
+def _made_ref(state: RuntimeState, additions: tuple[Addition, ...]) -> str:
+    used = {addition.ref for addition in additions} | set(world_for(state.package, state.facts).entity_ids())
+    serial = 1
+    while f"new{serial}" in used:
+        serial += 1
+    return f"new{serial}"
+
+
+def _prepare_makes(
+    state: RuntimeState, additions: tuple[Addition, ...], makes, about, command: str
+) -> tuple[tuple[Addition, ...], frozenset[str], AppliedAdditions | None]:
+    command_words = _words(command)
+    made_names = tuple(name for name in makes[:2] if _name_words_in_command(name, command_words))
+    made_keys = frozenset(_name_key(name) for name in made_names)
+    by_name = {_name_key(addition.name): addition for addition in additions}
+    ignored_refs = set()
+    prepared = list(additions)
+    for name in made_names:
+        binding = bind_name(state, name)
+        world = world_for(state.package, state.facts)
+        if (
+            binding.status == "bound"
+            and binding.entity_id is not None
+            and world.is_a(binding.entity_id, "thing")
+            and world.can_reach(state.package.world.protagonist_id, binding.entity_id).ok
+        ):
+            existing = by_name.get(_name_key(name))
+            if existing is not None:
+                ignored_refs.add(existing.ref)
+            continue
+        addition = by_name.get(_name_key(name))
+        made_from = addition.made_from if addition is not None else ()
+        source_names = (*made_from, *about)
+        sources = _made_sources(state, name, source_names, command_words)
+        if addition is not None and addition.made_from:
+            invalid = any(_source_entity(state, source, command_words, name) is None for source in addition.made_from)
+            if invalid:
+                index = additions.index(addition)
+                return (), made_keys, _refusal("player_named_creation", f"additions.{index}.name")
+        if not sources:
+            if addition is not None:
+                index = additions.index(addition)
+                return (), made_keys, _refusal("player_named_creation", f"additions.{index}.name")
+            continue
+        if addition is not None:
+            replacement = replace(addition, made_from=sources) if not addition.made_from else addition
+            prepared = [replacement if item.ref == addition.ref else item for item in prepared]
+            continue
+        protagonist = state.package.world.protagonist_id
+        prepared.append(
+            Addition(
+                ref=_made_ref(state, tuple(prepared)),
+                name=name,
+                kind="thing",
+                parent=world.name(protagonist),
+                under=False,
+                fixed=False,
+                description="",
+                role="scenery",
+                points_to=None,
+                person=None,
+                connects_to=(),
+                made_from=sources,
+            )
+        )
+    return tuple(item for item in prepared if item.ref not in ignored_refs), made_keys, None
+
+
 def _validate_command_named_additions(
-    state: RuntimeState, additions: tuple[Addition, ...], command: str
+    state: RuntimeState, additions: tuple[Addition, ...], command: str, makes=()
 ) -> AppliedAdditions | None:
     if not command:
         return None
@@ -113,6 +207,8 @@ def _validate_command_named_additions(
     for index, addition in enumerate(additions):
         field = f"additions.{index}.name"
         player_named = _name_words_in_command(addition.name, command_words)
+        if player_named and _name_key(addition.name) not in makes:
+            return _refusal("player_named_creation", field)
         if not addition.made_from:
             if player_named:
                 return _refusal("player_named_creation", field)
@@ -120,15 +216,19 @@ def _validate_command_named_additions(
         parent = bind_name(state, addition.parent)
         for source_name in addition.made_from:
             source = bind_name(state, source_name)
-            if (
-                source.status != "bound"
-                or not _name_words_in_command(source_name, command_words)
-                or (parent.status == "bound" and source.entity_id == parent.entity_id)
-            ):
+            if source.status != "bound" or not _name_words_in_command(source_name, command_words):
                 return _refusal("player_named_creation", field)
             world = world_for(state.package, state.facts)
             protagonist = state.package.world.protagonist_id
-            if not world.can_reach(protagonist, source.entity_id).ok:
+            if (
+                source.entity_id is None
+                or (parent.status == "bound" and source.entity_id == parent.entity_id)
+                or source.entity_id == bind_name(state, addition.name).entity_id
+                or not world.can_reach(protagonist, source.entity_id).ok
+                or world.is_a(source.entity_id, "character")
+                or world.is_a(source.entity_id, "group")
+                or world.is_a(source.entity_id, "area")
+            ):
                 return _refusal("player_named_creation", field)
     return None
 
@@ -217,7 +317,7 @@ def _validate_basic(state: RuntimeState, additions: tuple[Addition, ...]) -> App
                     "origin_turn": state.turn_index,
                 }
             )
-        if not addition.description.strip():
+        if not addition.description.strip() and not addition.made_from:
             return _refusal("bad_description", f"{field}.description")
     return AppliedAdditions(tuple(merged_records)) if merged_records else None
 
@@ -399,17 +499,22 @@ def apply_additions(
     *,
     handles=(),
     command: str = "",
+    makes=(),
+    about=(),
 ) -> AppliedAdditions:
-    if not additions:
+    prepared, makes_keys, makes_refusal = _prepare_makes(state, additions, makes, about, command)
+    if makes_refusal is not None:
+        return makes_refusal
+    if not prepared:
         return AppliedAdditions()
-    basic = _validate_basic(state, additions)
+    basic = _validate_basic(state, prepared)
     if basic is not None and basic.refusals:
         return basic
     merged_records = basic.records if basic is not None else ()
     merged_ids = {record["ref"]: record["id"] for record in merged_records}
-    effective_additions = tuple(addition for addition in additions if addition.ref not in merged_ids)
+    effective_additions = tuple(addition for addition in prepared if addition.ref not in merged_ids)
     merged_refs = set(merged_ids)
-    named = _validate_command_named_additions(state, effective_additions, command)
+    named = _validate_command_named_additions(state, effective_additions, command, makes_keys)
     if named is not None:
         return named
     parents = _validate_parent_bindings(state, effective_additions, merged_refs)
@@ -431,7 +536,8 @@ def apply_additions(
     world = world_for(state.package, state.facts)
     for addition in effective_additions:
         entity_id = ref_ids[addition.ref]
-        world.set_description(entity_id, addition.description)
+        if addition.description:
+            world.set_description(entity_id, addition.description)
     for addition in additions:
         target_id = opens.get(addition.ref)
         if target_id is None:

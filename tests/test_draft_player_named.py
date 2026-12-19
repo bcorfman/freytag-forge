@@ -23,10 +23,10 @@ def state_for() -> RuntimeState:
     return RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
 
 
-def reply(*, additions=(), prose=None):
+def reply(*, additions=(), prose=None, attempt=None):
     return {
         "prose": sw(prose or "$player.first notices something."),
-        "attempt": {"about": ["workstation"], "relocates": []},
+        "attempt": attempt if attempt is not None else {"about": ["workstation"], "relocates": []},
         "clarify": [],
         "additions": list(additions),
         "changes": [],
@@ -131,7 +131,8 @@ def test_made_from_allows_a_thing_made_from_a_known_named_thing():
                 "kind": "draft",
                 "piece": 1,
                 "reply": reply(
-                    additions=[addition("paper boat", parent=sw("$player.first"), made_from=["manuscript pages"])]
+                    attempt={"about": ["manuscript pages"], "relocates": [], "makes": ["paper boat"]},
+                    additions=[addition("paper boat", parent=sw("$player.first"), made_from=["manuscript pages"])],
                 ),
             }
         ],
@@ -171,7 +172,8 @@ def test_made_from_source_in_reach_is_still_accepted():
                 "kind": "draft",
                 "piece": 1,
                 "reply": reply(
-                    additions=[addition("bookmark", parent=sw("$player.first"), made_from=["wall calendar"])]
+                    attempt={"about": ["wall calendar"], "relocates": [], "makes": ["bookmark"]},
+                    additions=[addition("bookmark", parent=sw("$player.first"), made_from=["wall calendar"])],
                 ),
             }
         ],
