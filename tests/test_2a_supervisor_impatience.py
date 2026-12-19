@@ -13,7 +13,7 @@ from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-WARNING = "The shift supervisor checks the time on his tablet. He is waiting for an answer."
+WARNING = "The needle on the pressure gauge drops another notch. The shift supervisor watches it, then Kristin."
 
 
 class _Response:

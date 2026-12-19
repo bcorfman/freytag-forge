@@ -16,7 +16,7 @@ from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
-from storygame.runtime.world_model import apply_scene_placements, world_for
+from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_package.models import Audience, KnowledgeDefinition
 from storygame.story_source.lookup import story_text
@@ -583,6 +583,8 @@ def test_committed_projection_stays_bounded_as_the_story_accumulates() -> None:
     state.phase = next(scene.metadata.freytag_phase for scene in package.scenes if scene.metadata.scene_id == "3C")
     for fact_id in sorted(package.world.facts):
         state.facts.assert_fact(Fact(predicate=fact_id, subject="story", value="true"))
+    apply_world_effects(package, state.facts)
+    apply_scene_placements(package, state.facts, "3C")
 
     projector = KnowledgeProjector()
     projection = projector.project(state, PLAYER_AUDIENCE, "Act.")
