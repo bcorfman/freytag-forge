@@ -269,16 +269,13 @@ def test_overlay_changes_effective_package_hash_and_assembled_prompt(tmp_path) -
         "replacements": [
             {
                 "old": (
-                    sw("$friend.first's home is otherwise untouched, but the back door has been forced. ")
-                    + sw(
-                        "The deadbolt is still thrown. $friend.first is missing, and her tablet and work bag are gone. "
-                    )
+                    sw("$friend.first's home is barely disturbed, but the back door stands ajar. ")
+                    + sw("$friend.first is missing, and her tablet and work bag are gone. ")
                     + sw("$player.first knows $friend.first would not leave her kitchen like this.")
                 ),
                 "new": (
-                    sw("$friend.first's home is otherwise untouched, but the back door has been forced. ")
-                    + sw("The deadbolt is definitely still thrown. $friend.first is missing, and her tablet ")
-                    + "and work bag are gone. "
+                    sw("$friend.first's home is barely disturbed, but the back door definitely stands ajar. ")
+                    + sw("$friend.first is missing, and her tablet and work bag are gone. ")
                     + sw("$player.first knows $friend.first would not leave her kitchen like this.")
                 ),
             }
@@ -297,7 +294,7 @@ def test_overlay_changes_effective_package_hash_and_assembled_prompt(tmp_path) -
     )
 
     prompt = prompt_for(overlay, "1A", PLAYER_INPUT, "1A.1")
-    assert "The deadbolt is definitely still thrown." in prompt["user"]
+    assert "the back door definitely stands ajar." in prompt["user"]
     assert "The deadbolt is still thrown." not in prompt["user"]
 
 

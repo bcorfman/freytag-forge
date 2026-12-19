@@ -134,6 +134,7 @@ def test_derives_seeded_snapshot_entry_state() -> None:
     assert entry["turn_index"] == 42
     assert entry["fired_pacing_event_ids"] == [
         "detention_lockdown_3a",
+        "friend_tea_cools_1a",
         "home_search_narrows_1a",
         "override_deadline_3a",
         "park_lockdown_1b",
@@ -141,7 +142,7 @@ def test_derives_seeded_snapshot_entry_state() -> None:
         "patrol_enters_1a",
         "patrol_leaves_1a",
         "patrol_returns_1a",
-        "player_steadies_1a",
+        "player_steadies_with_calendar_1a",
         "pursuit_1b",
         "watch_with_friend_3a",
     ]

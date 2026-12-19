@@ -325,10 +325,8 @@ def test_seated_claire_stands_before_leaving():
             (
                 "drawer markings",
                 "drawer",
-                "reading glasses",
                 "mug of tea",
                 "workstation",
-                "manuscript pages",
                 "Claire's watch",
                 "wooden chair",
             ),

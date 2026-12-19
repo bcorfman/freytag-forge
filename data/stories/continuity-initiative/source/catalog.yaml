@@ -21,6 +21,16 @@ places:
     parent: friend_home
     closes_when: scene_1b_entry_known
     closed_text: The patrol marked the house. Going back now means being caught there.
+  back_hall:
+    name: back hall
+    aliases:
+    - the back hall
+    - next room
+    - the next room
+    - mudroom
+    parent: friend_home
+    closes_when: scene_1b_entry_known
+    closed_text: The patrol marked the house. Going back now means being caught there.
   outside_house:
     name: outside the house
     aliases:
@@ -267,7 +277,7 @@ items:
     kind: opening
     openable: true
     open: true
-    description: It has been forced. The frame is splintered, so the door no longer latches.
+    description: It stands ajar.
   house_gate:
     name: house gate
     scoped_aliases:
@@ -306,6 +316,12 @@ items:
     scoped_aliases:
     - mug
     - tea
+    axes:
+    - steaming:
+      - lightly steaming
+      faintly warm:
+      - lukewarm
+      - cooled
   friend_reading_glasses:
     name: reading glasses
     scoped_aliases:
@@ -330,13 +346,13 @@ items:
     - photograph
     - photo
   back_door_splinters:
-    name: splinters around the back door frame
+    name: back door frame
     aliases:
+    - door frame
     - door splinters
     - splinters
     scoped_aliases:
     - frame
-    - door frame
     fixed: true
   back_door_deadbolt:
     name: back door deadbolt
@@ -347,7 +363,6 @@ items:
     - door lock
     fixed: true
     axes: []
-    description: It is still thrown, but with the frame broken it holds nothing.
   truck_radio:
     name: truck radio
     aliases:
@@ -751,7 +766,7 @@ connections:
   outside_to_house:
     from: outside_house
     to: friend_home
-    arrival: $player goes back inside through the forced back door.
+    arrival: $player goes back inside through the front door.
   evacuation_to_facility_escape:
     from: regional_facility
     to: facility_escape
