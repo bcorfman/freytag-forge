@@ -306,7 +306,20 @@ def _drop_refused_additions(reply, refusals):
         for field in fields
         if (match := re.fullmatch(r"additions\.(\d+)(?:\..*)?", field)) is not None
     }
-    dropped = tuple(addition for index, addition in enumerate(reply.additions) if not indexes or index in indexes)
+    refused = tuple(addition for index, addition in enumerate(reply.additions) if not indexes or index in indexes)
+    refused_sources = {
+        source.casefold()
+        for addition in refused
+        for source in addition.made_from
+        if any(source.casefold() == candidate.name.casefold() for candidate in reply.additions)
+    }
+    dropped = tuple(
+        addition
+        for index, addition in enumerate(reply.additions)
+        if (not indexes or index in indexes) and addition.name.casefold() not in refused_sources
+    )
+    if refused_sources:
+        dropped = tuple(addition for addition in reply.additions if addition.name.casefold() in refused_sources)
     if not dropped:
         return None
     names = {addition.name.casefold() for addition in dropped}
@@ -323,7 +336,16 @@ def _drop_refused_additions(reply, refusals):
         for commitment in reply.commitments
         if not any(refers(value) for value in (commitment.by, commitment.to, *commitment.about) if value is not None)
     )
-    kept = tuple(addition for addition in reply.additions if addition not in dropped)
+    kept = tuple(
+        replace(
+            addition,
+            made_from=tuple(source for source in addition.made_from if source.casefold() not in names),
+        )
+        if addition.made_from
+        else addition
+        for addition in reply.additions
+        if addition not in dropped
+    )
     return (
         replace(reply, additions=kept, changes=changes, commitments=commitments),
         [addition.name for addition in dropped],

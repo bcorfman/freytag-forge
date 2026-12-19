@@ -144,6 +144,43 @@ def test_a_dropped_part_name_keeps_the_prose_when_the_thing_was_made():
     assert all(wording not in published for wording in ("finds no", "anywhere", "comes up empty"))
 
 
+def test_a_dropped_part_is_not_a_source_of_the_thing_made():
+    state = state_for()
+    bookmark = addition("bookmark", parent=sw("$player.first"), made_from=["strip from wall calendar"])
+    bookmark["ref"] = "new2"
+    draft_reply = reply(
+        prose="Kristin tears a strip from the wall calendar and keeps it as a bookmark.",
+        attempt={"about": ["wall calendar"], "relocates": [], "makes": ["bookmark"]},
+        additions=[
+            addition("strip from wall calendar", parent=sw("$player.first")),
+            bookmark,
+        ],
+    )
+    draft_reply["changes"] = [
+        {
+            "op": "place",
+            "thing": "strip from wall calendar",
+            "to": sw("$player.first"),
+            "by": sw("$player.first"),
+        }
+    ]
+
+    result = run(
+        state,
+        "Tear a strip from the wall calendar to make a bookmark.",
+        [{"kind": "draft", "piece": 1, "reply": draft_reply}],
+    )
+    world = world_for(state.package, state.facts)
+
+    assert result.records[0].stop is None
+    assert result.records[0].repair is None
+    bookmark = world.matching_ids("bookmark")[0]
+    protagonist = state.package.world.protagonist_id
+    assert world.can_reach(protagonist, bookmark).ok
+    assert not world.matching_ids("strip from wall calendar")
+    assert "keeps it as a bookmark" in result.records[0].text
+
+
 def test_a_dropped_named_thing_still_publishes_the_failed_search_line_when_nothing_was_made():
     _, result, world = _made_result(
         "Tear a strip from the wall calendar to make a bookmark.",
