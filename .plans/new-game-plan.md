@@ -60,7 +60,7 @@ Step 5's creativity journeys no longer include a detour (retired 2026-12-12; the
 
 - **Done, checked 2026-12-18: the 3B and 3C facility exits are locked** until the evacuation route opens (`ec4991d4`, `tests/test_facility_locks.py`; the TS item in [step 3's notes](new-game-plan/step3-order-and-specs.md#later-ts-before-players-move-over) is built).
 - **Done, checked 2026-12-18: the new turn's answers are connected.** Continue and go back run through `/api/v1/game-break` in `draft_mode` (`draft_web.resolve_payload`, `draft_pending.resolve_draft_warning`); the "which one?" answer is read from the next typed line (`draft_turn._current_answer`). The detour was retired on 2026-12-12 (`draft_detour` is gone), so it has no sentences or endings to connect.
-- **One stored question field, two engines:** both today's game and the new turn write `pending_reference_question`. `draft_mode` is chosen per deployment (staging only), so no session mixes them now; it matters only if both engines ever run one deployment.
+- **One stored question field, two engines: no action (owner, 2026-12-18).** Both today's game and the new turn write `pending_reference_question`, but `draft_mode` is chosen per deployment (staging only), so no session mixes them; the old game's writer goes away when players move over.
 - **Limit save size: done 2026-12-18.** `draft_history.append_records` keeps only the newest 400 records (`MAX_LOG_RECORDS`, about 800 KB at 2 KB a record), which always covers the current scene; every reader of the log looks at the current scene's records or the last one. Five tests in `tests/test_draft_history.py`.
 - **Decide when players move over** (needs its own approval): production still runs the old game; staging runs the new turn.
 
