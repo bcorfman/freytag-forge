@@ -17,6 +17,7 @@ from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
 CASES = {row["id"]: row for row in sw_data(json.loads((ROOT / "tests/fixtures/draft_turn/cases.json").read_text()))}
+CASES["T02"]["calls"][0]["reply"]["attempt"]["makes"] = ["paper boat"]
 
 
 def state_for() -> RuntimeState:

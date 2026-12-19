@@ -838,6 +838,7 @@ def test_required_fixture_t03_survives_save_load(tmp_path):
     t02 = next(case for case in cases if case["id"] == "T02")
     t03 = next(case for case in cases if case["id"] == "T03")
     state = state_for()
+    t02["calls"][0]["reply"]["attempt"]["makes"] = ["paper boat"]
     run_draft_line(state, t02["line"], FakeModel(t02["calls"]))
     store = RuntimeStateSqliteStore(tmp_path / "draft-additions.sqlite")
     store.save("draft-additions", state)

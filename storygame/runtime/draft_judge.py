@@ -178,6 +178,8 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         reply.changes,
         handles=prepared.request.handles,
         command=prepared.request.payload["command"],
+        makes=reply.attempt.makes,
+        about=reply.attempt.about,
     )
     if additions.refusals:
         dropped = _drop_refused_additions(reply, additions.refusals)
@@ -203,6 +205,8 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
             reply.changes,
             handles=prepared.request.handles,
             command=prepared.request.payload["command"],
+            makes=reply.attempt.makes,
+            about=reply.attempt.about,
         )
         if additions.refusals:
             record = finish_refusal(
