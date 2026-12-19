@@ -141,6 +141,18 @@ claims:
       - $antagonist.first's lies
       - $antagonist.first's claim
       - his claim
+      - his recording
+      - the recording
+      - his loop
+      - the loop
+      - emergency statement
+      - his emergency statement
+      - his statement
+      - his voice
+      - my file
+      - my record
+      - retained record
+      - retained file
     must_convey: []
   k_sl_3c_b_r1:
     aliases:
@@ -541,6 +553,31 @@ claims:
       - $antagonist.first is hiding
       - $antagonist.first's last remote channel
       - his last remote channel
+    must_convey: []
+  k_sl_3c_i_r1:
+    aliases:
+    - gate authorization with $friend.first.lower
+    action_evidence:
+    - - give
+      - hand
+      - pass
+      - entrust
+      - trust
+      - leave
+      - offer
+      - press
+    - - gate authorization
+      - authorization
+      - authorization codes
+      - override codes
+      - emergency override codes
+      - gate codes
+      - codes
+      - surface-gate codes
+    - - $friend.first
+      - $friend.nickname
+      - Dr. $friend.last
+      - her
     must_convey: []
   k_sl_3c_c_r1:
     aliases:

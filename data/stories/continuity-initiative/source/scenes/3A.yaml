@@ -1,10 +1,10 @@
 schema: 1
 scene: 3A
 location: detention_level
-objective: Join the uprising
+objective: Give the signal that starts the uprising
 freytag_phase: crisis
 situation: 'The detention sector: rows of holding blocks, scattered $secret_channel.plural, and captives who are alert rather than passive. Security is tightening around the lower levels. $friend is beside the captives.'
-pressure: Join the uprising
+pressure: Give the signal that starts the uprising
 turns:
   min: 9
   nudge: 10
@@ -87,7 +87,7 @@ outline:
   - authorization codes
   - emergency surface gates
   - $antagonist.first’s broadcast
-  prose: "Among the captives is a senior official publicly blamed for causing the catastrophe. He reveals that $antagonist.first imprisoned members of his own government and fabricated evidence against them.\n\nHe possesses authorization codes that can release the facility's emergency surface gates once, but the codes will expire when $antagonist.first’s new authority is formally activated.\n\nThe rescue now has a strict deadline tied to $antagonist.first’s broadcast. $friend turns toward the prisoners at the checkpoints."
+  prose: "Among the captives is a senior official publicly blamed for causing the catastrophe. He reveals that $antagonist.first imprisoned members of his own government and fabricated evidence against them.\n\nHe gives $player authorization codes that can release the facility's emergency surface gates once, and she carries them from here. The codes will expire when $antagonist.first’s new authority is formally activated.\n\nThe rescue now has a strict deadline tied to $antagonist.first’s broadcast. $friend turns toward the prisoners at the checkpoints."
 - id: 3A.4
   anchor: scene-3a4--the-uprising-begins
   title: The Uprising Begins
@@ -131,7 +131,7 @@ facts:
       parent: medical_level
       text: in the medical level
   military_override_codes_available:
-    purpose: The resistance has secured the authorization codes that can release the emergency surface gates once.
+    purpose: $player holds the senior official's one-use authorization codes that can release the emergency surface gates once.
     on_assert:
     - move: override_codes
       parent: player
@@ -468,7 +468,7 @@ reveals:
     dramatic_purpose: "- Turn the political evidence into a human encounter with someone $antagonist.first framed and buried.\n- Give the group a narrow escape resource early enough to react to its cost and deadline."
     possible_realizations: "- The official explains why $antagonist.first framed and detained him.\n- He gives $player authorization that can release the emergency surface gates once.\n- A limited system response makes the expiry tied to $antagonist.first’s authority activation visible."
     effects: "- May set `military_override_codes_available`.\n- May set `antagonist_framed_officials_known`.\n- May set `override_codes_deadline_known`."
-    completion: '- The group has a one-use escape authorization and understands that it is a shrinking window, not a general solution.'
+    completion: '- $player holds a one-use escape authorization and understands that it is a shrinking window, not a general solution.'
     abort: '- The authority activation voids the code before it can be secured, requiring a declared alternate escape path.'
     protected_boundary: '- The authorization cannot open the sealed detention sectors or replace the later broadcast controls.'
     storylet_title: The Framed Official’s Window
@@ -505,7 +505,7 @@ reveals:
       earn_when: speaks with the senior official
     r2:
       realization_id: SL-3A-D-R2
-      intent: The official proves the gate authorization is real with a limited system response, making its approaching expiry visible while leaving the final escape to the group.
+      intent: The official proves the gate authorization is real with a limited system response, making its approaching expiry visible while the codes stay in $player's hands for the final escape.
       commits:
         military_override_codes_available: true
         antagonist_framed_officials_known: true
@@ -821,7 +821,7 @@ reveals:
     completion: '- $player knows the checkpoint reader opened on the first pass.'
     abort: '$lines.scene_abort_3a'
     protected_boundary: "- $secret_system's later phase remains undisclosed."
-    pacing_window: "- earliest: `turn 0`\n- target: `turn 8`\n- latest: `turn 9`\n\n## Storylets for [Scene 3B — The Battle for the Broadcast](plot.md#scene-3b--the-battle-for-the-broadcast)"
+    pacing_window: "- earliest: `turn 0`\n- target: `turn 8`\n- latest: `turn 9`"
   variants:
     r1:
       realization_id: SL-3A-I-R1

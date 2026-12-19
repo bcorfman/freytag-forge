@@ -316,10 +316,10 @@ def test_3a_michelle_cue_is_not_reoffered_after_save_load_and_revisit() -> None:
 
 def test_3a_wording_and_runtime_contracts_are_unchanged_except_for_the_requested_objective() -> None:
     frame = next(item for item in PACKAGE.knowledge.scene_frames if item.scene_id == "3A")
-    assert frame.pressure == "Join the uprising"
+    assert frame.pressure == "Give the signal that starts the uprising"
     assert frame.situation.endswith(sw("$friend.first is beside the captives."))
     assert _entries()["k_scene_3a_entry"].statement == story_text("claim:k_scene_3a_entry.says")
-    assert _scene().objective == "Join the uprising"
+    assert _scene().objective == "Give the signal that starts the uprising"
 
 
 def test_3a_michelle_handoff_delivery_is_unchanged() -> None:

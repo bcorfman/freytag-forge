@@ -34,6 +34,9 @@ entry_additions:
 - when:
   - cover_suspected
   text: The supervisor logged them at the gate, and the audit sweep has started early because of it. The voices are already close, working down the nearest aisle. $player and $theorist have barely a minute among the archive terminals.
+- when:
+  - withdrawal_spotted
+  text: 'The report from the freight terminal reached the audit office before they did: two unscheduled visitors hid behind the water pallets during a transfer. The sweep is checking every unfamiliar face against it.'
 entry_claims:
 - claim_id: k_scene_2b_entry
   says: The archive crisis is immediate and evidence must be secured.
@@ -71,7 +74,7 @@ outline:
   - anticipated journey
   - accessible evidence
   - held transfers
-  prose: "$player's record is short. It reads: **RETAINED — predicted to lead investigators to $theorist.last.upper.**\n\nShe was left behind on purpose. $antagonist.first expected her to look for $friend, find $theorist and lead security to his hidden network. Security left parts of $friend's evidence where $player could find them.\n\nThe terminals also list the transfer queue. If $player opens it, dozens of prisoner transfers are being held, each pushed back a week under a maintenance ticket, and every ticket is closed with the same code: sensor fault. It is the excuse the building uses for anything it does not want to look at, the same one that closed the supervisor's forty alarms. Someone is using it on purpose. $player does not know who yet.\n\n$player realizes that every step she has taken may have been anticipated. Directly below her record is the $secret_system $author_record.noun. Its author is $theorist.first $theorist.last."
+  prose: "$player's record is short. It reads: **RETAINED — predicted to lead investigators to $theorist.last.upper.**\n\nThe order comes from $antagonist.first, the $loop_voice.office. If $player has heard the emergency statement, she knows that title: it is how the calm voice on the loop signs off. The voice now has a name.\n\nShe was left behind on purpose. $antagonist.first expected her to look for $friend, find $theorist and lead security to his hidden network. Security left parts of $friend's evidence where $player could find them.\n\nThe terminals also list the transfer queue. If $player opens it, dozens of prisoner transfers are being held, each pushed back a week under a maintenance ticket, and every ticket is closed with the same code: sensor fault. It is the excuse the building uses for anything it does not want to look at, the same one that closed the supervisor's forty alarms. Someone is using it on purpose. $player does not know who yet.\n\n$player realizes that every step she has taken may have been anticipated. Directly below her record is the $secret_system $author_record.noun. Its author is $theorist.first $theorist.last."
 - id: 2B.3
   anchor: scene-2b3--theorists-role
   title: $theorist’s Role
@@ -119,7 +122,7 @@ facts:
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: $player was bait. $player's file says she was left behind as bait. $antagonist.first expected her to lead investigators to $theorist.
+      fallback_text: $player was bait. $player's file says she was left behind as bait, on the order of $antagonist.first, the $loop_voice.office. He expected her to lead investigators to $theorist.
       nudge_text: $player's file doesn't say taken, or missing. It says RETAINED.
   theorist_secret_system_role_known:
     purpose: $player knows $theorist wrote $secret_system AI software to identify threats.
@@ -191,6 +194,8 @@ facts:
     purpose: $player has identified $secret_system as the selection system before its records expose $theorist's role.
   friend_selected_for_resistance_influence:
     purpose: $player knows $secret_system selected $friend for her predicted ability to unite resistance.
+  loop_voice_named:
+    purpose: $player knows the name signed on her record belongs to the calm voice on the emergency statement.
 placements:
   archive_terminals:
     parent: secret_system_archive
@@ -208,6 +213,16 @@ placements:
     parent: secret_system_archive
     text: leading the audit sweep between the archive stacks
 beats:
+- id: loop_voice_signed_2b
+  at_turn: 1
+  sets:
+    loop_voice_named: true
+  say:
+  - text: The title on that order stays with $player. She has heard it at the end of every pass of the emergency statement, in the same calm voice.
+    verbatim: true
+  when:
+    player_file_read: true
+    loop_voice_heard: true
 - id: audit_window_2b
   at_turn: 5
   sets:
@@ -888,7 +903,7 @@ pressure_moments:
 lines:
   abort_2b: '- The scene is no longer `2B`.'
   own_file_pull_2b: $player pulls and reads her own file in the archive.
-  file_retained_2b: It says she was retained to lead investigators to $theorist.last.
+  file_retained_2b: It says she was retained to lead investigators to $theorist.last. The order comes from $antagonist.first, the $loop_voice.office.
   theorist_writes_2b: $theorist admits that he helped write $secret_system.
   theorist_stops_2b: He says he tried to stop it after he learned its purpose.
   development_gap_2b: The development record now has a gap.
