@@ -8,6 +8,7 @@ from typing import Any
 from storygame.runtime.draft_record import PieceRecord
 
 _VOLATILE_KEYS = {"raw_replies", "parsed_reply", "draft_prose"}
+MAX_LOG_RECORDS = 400
 
 
 def record_to_log(record: PieceRecord) -> dict[str, Any]:
@@ -25,7 +26,8 @@ def records_from_log(log: Iterable[Mapping[str, Any]]) -> tuple[PieceRecord, ...
 
 def append_records(log: Iterable[Mapping[str, Any]], records: Iterable[PieceRecord]) -> tuple[dict[str, Any], ...]:
     """Append records to a log without mutating the existing tuple or entries."""
-    return (*tuple(dict(entry) for entry in log), *(record_to_log(record) for record in records))
+    entries = (*tuple(dict(entry) for entry in log), *(record_to_log(record) for record in records))
+    return entries[-MAX_LOG_RECORDS:]
 
 
 def replace_last_record(log: Iterable[Mapping[str, Any]], record: PieceRecord) -> tuple[dict[str, Any], ...]:
