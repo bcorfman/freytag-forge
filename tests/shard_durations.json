@@ -442,6 +442,8 @@
     "tests/test_speaker_lines.py": 0.3,
     "tests/test_speaker_presence.py": 0.36,
     "tests/test_speaker_text.py": 1.48,
+    "tests/test_spoken_lines_state.py": 1.07,
+    "tests/test_spoken_lines_unit.py": 0.61,
     "tests/test_spine_expected_reveals.py": 10.84,
     "tests/test_spine_prompt_names.py": 0.03,
     "tests/test_staged_cue_reach.py": 0.2,
