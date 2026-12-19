@@ -1329,11 +1329,12 @@ def test_fixed_thing_listed_as_moved_with_state_change_publishes_model_prose():
     state = state_for()
     result, before, _ = _fixed_turn(
         state,
-        attempt={"about": [], "relocates": ["back door"]},
-        changes=({"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")},),
+        attempt={"about": [], "relocates": ["drawer"]},
+        changes=({"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},),
     )
     assert result.records[0].stop is None
     assert result.published == sw("$player.first tries to move the fixed thing.")
+    assert world_for(state.package, state.facts).open_state("friend_drawer") == "open"
     assert payload(state) != before
 
 
@@ -1341,11 +1342,11 @@ def test_fixed_thing_operated_in_a_reviewed_first_draft_publishes_fixed_fallback
     state = state_for()
     result, before, _ = _fixed_turn(
         state,
-        attempt={"about": [], "relocates": ["back door"]},
-        changes=({"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")},),
+        attempt={"about": [], "relocates": ["drawer"]},
+        changes=({"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},),
         discovery="o1",
         review={"answers_command": "yes", "changes_match": "no", "discovery_met": "no", "conflicts": []},
-        repair_attempt={"about": [], "relocates": ["back door"]},
+        repair_attempt={"about": [], "relocates": ["drawer"]},
     )
 
     record = result.records[0]
@@ -1353,7 +1354,7 @@ def test_fixed_thing_operated_in_a_reviewed_first_draft_publishes_fixed_fallback
     assert result.published == sw("$player.first tries to move the fixed thing.")
     assert record.turn_after == record.turn_before + 1
     assert not record.fallback
-    assert world_for(state.package, state.facts).open_state("back_door") == "closed"
+    assert world_for(state.package, state.facts).open_state("friend_drawer") == "open"
     assert payload(state) != before
 
 
@@ -1361,18 +1362,18 @@ def test_fixed_thing_operated_in_the_first_draft_still_falls_back_when_the_repai
     state = state_for()
     result, before, _ = _fixed_turn(
         state,
-        attempt={"about": [], "relocates": ["back door"]},
-        changes=({"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")},),
+        attempt={"about": [], "relocates": ["drawer"]},
+        changes=({"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},),
         discovery="o1",
         review={"answers_command": "yes", "changes_match": "no", "discovery_met": "no", "conflicts": []},
-        repair_attempt={"about": [], "relocates": ["back door"]},
-        repair_changes=({"op": "place", "thing": "back door", "to": sw("$player.first"), "by": sw("$player.first")},),
+        repair_attempt={"about": [], "relocates": ["drawer"]},
+        repair_changes=({"op": "place", "thing": "drawer", "to": sw("$player.first"), "by": sw("$player.first")},),
     )
 
     record = result.records[0]
     assert not record.fallback
     assert result.published == sw("$player.first tries to move the fixed thing.")
-    assert world_for(state.package, state.facts).open_state("back_door") == "closed"
+    assert world_for(state.package, state.facts).open_state("friend_drawer") == "open"
     assert payload(state) != before
 
 
@@ -1380,17 +1381,17 @@ def test_fixed_thing_operated_in_the_first_draft_does_not_excuse_another_fixed_t
     state = state_for()
     result, before, _ = _fixed_turn(
         state,
-        attempt={"about": [], "relocates": ["back door"]},
-        changes=({"op": "state", "thing": "back door", "value": "closed", "by": sw("$player.first")},),
+        attempt={"about": [], "relocates": ["drawer"]},
+        changes=({"op": "state", "thing": "drawer", "value": "open", "by": sw("$player.first")},),
         discovery="o1",
         review={"answers_command": "yes", "changes_match": "no", "discovery_met": "no", "conflicts": []},
-        repair_attempt={"about": [], "relocates": ["drawer"]},
+        repair_attempt={"about": [], "relocates": ["refrigerator"]},
     )
 
     record = result.records[0]
     assert not record.fallback
     assert result.published == sw("$player.first tries to move the fixed thing.")
-    assert world_for(state.package, state.facts).open_state("back_door") == "closed"
+    assert world_for(state.package, state.facts).open_state("friend_drawer") == "open"
     assert payload(state) != before
 
 
@@ -1428,7 +1429,7 @@ def test_operated_fixed_ids_reads_only_relocated_things_with_a_state_change_and_
 
 def test_fixed_attempt_repair_relocates_without_a_change():
     state = state_for()
-    result, before, _ = _fixed_turn(state, attempt={"about": [], "relocates": ["back door"]})
+    result, before, _ = _fixed_turn(state, attempt={"about": [], "relocates": ["drawer"]})
     _assert_fixed(state, result, before)
 
 

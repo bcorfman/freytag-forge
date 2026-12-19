@@ -9,6 +9,7 @@ import pytest
 
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.validation import ProposalValidationError
 from storygame.story_package.loader import load_story_package
@@ -36,6 +37,7 @@ class _Response:
 def _state() -> RuntimeState:
     state = RuntimeState.bootstrap(PACKAGE)
     state.active_event_ids.update({"SL-1A-E", "SL-1A-F"})
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     return state
 
 
@@ -199,7 +201,8 @@ def test_exact_negatives_keep_their_existing_targets(monkeypatch: pytest.MonkeyP
     assert explicit.selected_knowledge_ids == (CARD_REVEAL,)
 
     state, engine, _provider = _cue_state(monkeypatch)
-    wrong_target = engine.turn("Search the kitchen.")
+    state.facts.retract_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
+    wrong_target = engine.turn("Inspect the back door.")
     assert wrong_target.selected_knowledge_ids == (KITCHEN_REVEAL,)
     assert not _has_fact(state, "key_evidence_recovered")
 

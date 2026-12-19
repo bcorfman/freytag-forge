@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.contracts import NarrationSegment, TurnProposal
+from storygame.runtime.facts import Fact
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
@@ -117,6 +118,7 @@ def test_continuity_cue_is_hidden_in_the_truck_but_available_in_the_house() -> N
     delivery = next(item for item in package.deliveries if item.fact_id == "federal_program_known")
     state.staged_cue_fact_id = delivery.fact_id
     state.staged_cue_stage = 1
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
 
     result = engine.turn("Get in.")
 

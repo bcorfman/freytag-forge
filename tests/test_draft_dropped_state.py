@@ -23,7 +23,7 @@ def _state() -> RuntimeState:
     return RuntimeState.bootstrap(PACKAGE)
 
 
-def _change(op: str = "state", *, thing: str = "back door", value: str = "open") -> dict[str, str]:
+def _change(op: str = "state", *, thing: str = "drawer", value: str = "open") -> dict[str, str]:
     return {"op": op, "thing": thing, "value": value, "by": "Kristin"}
 
 
@@ -61,7 +61,7 @@ def test_an_undeclared_state_value_is_dropped() -> None:
 
     assert result.refusals == ()
     assert result.dropped_changes == (
-        {"op": "state", "thing": "back door", "value": "failing", "reason": "undeclared_value"},
+        {"op": "state", "thing": "drawer", "value": "failing", "reason": "undeclared_value"},
     )
 
 
@@ -89,13 +89,11 @@ def test_a_missing_state_value_is_dropped(monkeypatch) -> None:
 
     monkeypatch.setattr(type(world), "axis_for_value", spy_axis_for_value)
 
-    result = apply_changes(state, (Change("state", "back door", "Kristin", None, None, None),))
+    result = apply_changes(state, (Change("state", "drawer", "Kristin", None, None, None),))
 
     assert result.refusals == ()
     assert seen_values[-1] == ""
-    assert result.dropped_changes == (
-        {"op": "state", "thing": "back door", "value": None, "reason": "undeclared_value"},
-    )
+    assert result.dropped_changes == ({"op": "state", "thing": "drawer", "value": None, "reason": "undeclared_value"},)
 
 
 def test_a_dropped_state_change_needs_no_repair_call() -> None:
@@ -129,7 +127,7 @@ def test_a_valid_state_change_still_applies() -> None:
     assert result.dropped_changes == ()
     assert (
         world_for(state.package, state.facts).axis_values(
-            world_for(state.package, state.facts).matching_ids_loose("back door")[0]
+            world_for(state.package, state.facts).matching_ids_loose("drawer")[0]
         )["open"]
         == "open"
     )

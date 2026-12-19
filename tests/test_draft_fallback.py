@@ -37,7 +37,7 @@ def test_fallback_line_does_not_name_the_goal():
 
 def test_selector_is_two_sided():
     state = state_for()
-    visible = "back_door"
+    visible = "friend_workstation"
     hidden = "park_loudspeaker"
     protagonist = state.package.world.protagonist_id
 
