@@ -10,10 +10,10 @@ Part of [the new game plan](../../new-game-plan.md). Billed Step 5 has not start
 | M3 listing | open | third round 0 of 30 rejected; the 27 of 30 clean count was not recorded |
 | M4 earning | passed on a rescore | 17 of 18 after a scoring fault was fixed (15 as frozen) |
 | M5 review | passed | owner ruling 2026-12-14, 11 of 13 |
-| M6 pacing cues | open | authored pressure line showed 5 of 6; closing about 8 of 9 after 2A's line got 3 of 3 in the second round (bar 7 of 9); role not tested; no final verdict recorded |
+| M6 pacing cues | closed (owner, 2026-12-18) | pressure and closing send the model no line (authored moments the engine appends), so no model proof is left; remembered detail 9 of 9; role marking proof dropped after two runs where the model added nothing (0 of 18 lines), roles watched in step 5 |
 | M7 which one, promises | passed | 12 of 12 |
-| M8 crafting | at the bar, not ruled | 16 of 18 committed in the third round |
-| C matcher conditions | failed, not rerun | 6 of 9, needs 8 |
+| M8 crafting | passed (2026-12-18) | final code: 18 of 18 right (bar 16), 0 renames; bookmark 6 of 6, airplane 9 of 9; PR 978 merged |
+| C matcher conditions | dropped (owner, 2026-12-18) | old game's matcher; goes away when players move over |
 | M runs against the adopted request lists | not run | every M run above predates them |
 | E15 judge packet | built | `storygame/runtime/draft_packet.py` |
 | Owner's calibration labels | sheet ready | [calibration-sheet.md](calibration-sheet.md): 30 pairs (5 with a mostly written side) and 5 single replies; written story text masked against every past story version |
