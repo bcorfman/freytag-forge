@@ -215,7 +215,8 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         ("theorist_watches_door", True)
     }
     assert {(operation.fact_id, operation.value) for operation in entries["k_sl_1c_g_r1"].establishes} == {
-        ("line_broadcast_heard", True)
+        ("line_broadcast_heard", True),
+        ("loop_voice_heard", True),
     }
     assert all(
         phrase in entries["k_sl_1c_e_r1"].delivery_text.casefold()

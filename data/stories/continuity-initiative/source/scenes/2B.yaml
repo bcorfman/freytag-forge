@@ -214,7 +214,7 @@ placements:
     text: leading the audit sweep between the archive stacks
 beats:
 - id: loop_voice_signed_2b
-  at_turn: 0
+  at_turn: 1
   sets:
     loop_voice_named: true
   say:

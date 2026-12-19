@@ -349,4 +349,5 @@ def test_shipped_package_declares_no_world_effects() -> None:
         "captives_confirmed_alive",
         "crossing_heard",
         "transfer_window_missed",
+        "gate_authorization_with_friend",
     }
