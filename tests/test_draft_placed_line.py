@@ -52,6 +52,7 @@ def test_placed_line_is_not_sent_without_placed_scene_rows():
 def test_placed_line_is_not_sent_when_narrowed_request_excludes_placed_things():
     root = ROOT / "data" / "stories" / "continuity-initiative"
     state = _state(root)
+    assert world_for(state.package, state.facts).move("player", "back_hall", by="player").ok
     projection = KnowledgeProjector().project(state, PLAYER_AUDIENCE, "")
     world = world_for(state.package, state.facts)
     placed_ids = {
@@ -62,7 +63,7 @@ def test_placed_line_is_not_sent_when_narrowed_request_excludes_placed_things():
 
     payload = draft_request._build_draft_payload(
         state,
-        command="Inspect the wooden chair.",
+        command="Inspect the back door.",
         projection=projection,
         excluded_ids=placed_ids,
     )

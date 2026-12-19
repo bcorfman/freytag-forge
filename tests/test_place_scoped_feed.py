@@ -52,7 +52,32 @@ REMOVED_1A_AMBIENT = sw(
 OLD_DRAWER_STATE = sw("- drawer. Place: in $friend.first's workstation. State: closed. It can be: open.")
 DRAWER_STATE = f"{OLD_DRAWER_STATE} State: flush. It can be: gapped."
 OLD_DEADBOLT_STATE = "- back door deadbolt. Place: on the back door."
-BACK_DOOR_STATE = "- back door. Place: Michelle's kitchen. State: open. It can be: closed."
+BACK_DOOR_STATE = "- back door. Place: back hall. State: open. It can be: closed."
+REWRITTEN_1A_LINES = (
+    ("- back door. Place: Michelle's kitchen.", "- back door. Place: back hall."),
+    (
+        "- splinters around the back door frame. Place: around the back door frame.",
+        "- back door frame. Place: around the back door.",
+    ),
+    ("- workstation. Place: across the kitchen from the back door.", "- workstation. Place: across the kitchen."),
+    (
+        sw("$friend.first's home is otherwise untouched, but the back door has been forced. ")
+        + "The deadbolt is still thrown.",
+        sw("$friend.first's home is barely disturbed, but the back door stands ajar."),
+    ),
+    (
+        "- reading glasses. Place: folded on her manuscript pages.",
+        "- reading glasses. Place: on the floor with the manuscript pages, unbroken.",
+    ),
+    (
+        sw("- mug of tea. Place: on $friend.first's workstation.\n"),
+        sw("- mug of tea. Place: on $friend.first's workstation. State: steaming. It can be: faintly warm.\n"),
+    ),
+    (
+        "- manuscript pages. Place: marked in red pen.",
+        "- manuscript pages. Place: dumped on the floor next to the workstation chair, marked in red pen.",
+    ),
+)
 
 
 def _updated_baseline_order(text: str) -> str:
@@ -218,6 +243,9 @@ def test_in_scene_prompts_are_byte_identical_to_baselines(
             "- Kristin's watch. Held by: Kristin.\n- center console. Place: Kristin's truck.",
         )
     )
+    for old, new in REWRITTEN_1A_LINES:
+        # The mug's state shows only on its first, in-scene listing.
+        expected_user = expected_user.replace(old, new, 1 if "mug of tea" in old else -1)
     expected_user = _updated_baseline_order(expected_user)
     assert prompt["user"] == expected_user
 
@@ -308,7 +336,7 @@ def test_unplaced_protagonist_gets_the_in_house_feed(monkeypatch: pytest.MonkeyP
     assert "\n".join(
         line for line in unplaced_prompt["user"].splitlines() if not line.startswith(sw("- $player.first."))
     ) == "\n".join(line for line in in_house_prompt["user"].splitlines() if not line.startswith(sw("- $player.first.")))
-    assert sw("$friend.first's home is otherwise untouched") in unplaced_prompt["user"]
+    assert sw("$friend.first's home is barely disturbed") in unplaced_prompt["user"]
     assert sw("- drawer. Place: in $friend.first's workstation.") in unplaced_prompt["user"]
     assert "WHERE:" not in unplaced_prompt["user"]
 

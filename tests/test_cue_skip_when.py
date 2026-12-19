@@ -22,22 +22,29 @@ def _texts(result) -> tuple[str, ...]:
     return tuple(segment.text for segment in result.segments)
 
 
-def test_a_cue_with_no_skip_setting_still_comes_control(monkeypatch) -> None:
+def test_a_cue_is_suppressed_before_the_door_is_examined_and_shown_after(monkeypatch) -> None:
     _, engine = _engine(monkeypatch)
-    turns = [engine.turn("Wait and observe.") for _ in range(2)]
+    before = engine.turn("Wait and observe.")
+    engine.turn("Inspect the back door.")
+    after = engine.turn("Wait and observe.")
 
-    assert sum(KMS_HINT in _texts(turn) for turn in turns) == 1
+    assert KMS_HINT not in _texts(before)
+    assert KMS_HINT in _texts(after)
 
 
-def test_the_first_hint_is_skipped_once_the_initials_are_found(monkeypatch) -> None:
+def test_the_first_hint_is_skipped_until_the_back_door_is_examined(monkeypatch) -> None:
     state, engine = _engine(monkeypatch)
     turns = [engine.turn("Open the drawer.")]
-    turns.extend(engine.turn("Wait and observe.") for _ in range(4))
+    turns.append(engine.turn("Wait and observe."))
+    turns.append(engine.turn("Inspect the back door."))
+    turns.append(engine.turn("Wait and observe."))
 
     assert any(
         fact.predicate == "drawer_initials_found" and str(fact.value).lower() == "true" for fact in state.facts.asserted
     )
-    assert all(KMS_HINT not in _texts(turn) for turn in turns)
+    assert KMS_HINT not in _texts(turns[0])
+    assert KMS_HINT not in _texts(turns[1])
+    assert KMS_HINT in _texts(turns[3])
 
 
 def test_a_skipped_hint_still_lets_the_late_nudge_come(monkeypatch) -> None:
@@ -59,7 +66,7 @@ def test_a_skipped_hint_still_lets_the_late_nudge_come(monkeypatch) -> None:
 def test_skip_cue_when_loads_as_fact_predicates() -> None:
     delivery = next(item for item in PACKAGE.deliveries if item.fact_id == "federal_program_known")
 
-    assert [(item.fact_id, item.equals) for item in delivery.skip_cue_when] == [("drawer_initials_found", True)]
+    assert [(item.fact_id, item.equals) for item in delivery.skip_cue_when] == [("back_door_examined", False)]
 
 
 def test_skip_cue_when_names_a_known_fact(tmp_path: Path) -> None:
@@ -82,7 +89,10 @@ def test_story_cli_can_set_a_new_skip_condition(tmp_path: Path, monkeypatch) -> 
 
     assert main(["set", "delivery:federal_program_known.skip_cue_when.drawer_initials_found", "true"]) == 0
     scene = load_document(source / "scenes/1A.yaml")
-    assert scene["facts"]["federal_program_known"]["delivery"]["skip_cue_when"] == {"drawer_initials_found": True}
+    assert scene["facts"]["federal_program_known"]["delivery"]["skip_cue_when"] == {
+        "back_door_examined": False,
+        "drawer_initials_found": True,
+    }
 
 
 def _state_with(scene_id: str, facts: dict[str, bool], stage: int = 1):

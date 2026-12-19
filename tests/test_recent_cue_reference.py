@@ -44,6 +44,7 @@ class _Response:
 def _state() -> RuntimeState:
     state = RuntimeState.bootstrap(PACKAGE)
     state.active_event_ids.update({"SL-1A-E", "SL-1A-F"})
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     return state
 
 
@@ -348,7 +349,7 @@ def test_pending_reference_question_survives_save_load_and_old_payloads(
 
 @pytest.mark.parametrize(
     ("answer", "clarifies"),
-    (("not an option", "Examine the thing."), ("Search the kitchen.", None)),
+    (("not an option", "Examine the thing."), ("Inspect the workstation.", None)),
 )
 def test_invalid_or_different_command_drops_pending_reference_without_reusing_old_command(
     monkeypatch: pytest.MonkeyPatch, answer: str, clarifies: str | None
@@ -533,7 +534,7 @@ def test_character_name_does_not_bridge_recent_phone_reveal_to_work_bag(
 
 
 @pytest.mark.parametrize(
-    "command", ("Search the kitchen.", "Look around.", "Search the house.", sw_frozen("Call $friend.first."))
+    "command", ("Inspect the workstation.", "Look around.", "Search the house.", sw_frozen("Call $friend.first."))
 )
 def test_unresolved_recent_cue_keeps_the_plain_narrator_player_line(
     monkeypatch: pytest.MonkeyPatch, command: str
@@ -580,7 +581,8 @@ def test_hostile_reference_proposals_stay_plain_for_both_consumers(
     else:
         assert engine.provider.last_reveal_selection["recent_cue_owner"] is None
 
-    state = _state()
+    state = RuntimeState.bootstrap(PACKAGE)
+    state.active_event_ids.update({"SL-1A-E", "SL-1A-F"})
     captured = []
     request_log = []
     engine = _engine(
@@ -591,7 +593,7 @@ def test_hostile_reference_proposals_stay_plain_for_both_consumers(
         reference_mode="hostile",
         request_log=request_log,
     )
-    engine.turn("Search the kitchen.")
+    engine.turn("Inspect the back door.")
     phone = engine.turn(sw_frozen("Read $friend.first's phone."))
 
     assert phone.selected_knowledge_ids == ("k_sl_1a_j_r1",)
@@ -714,10 +716,10 @@ def test_unrelated_referent_never_resolves(monkeypatch: pytest.MonkeyPatch, sema
     engine = _engine(monkeypatch, state)
 
     first = engine.turn("Go in the house.")
-    result = engine.turn("Search the kitchen.")
+    result = engine.turn("Inspect the workstation.")
 
     assert first.selected_knowledge_ids == ()
-    assert result.selected_knowledge_ids == (KITCHEN_REVEAL,)
+    assert result.selected_knowledge_ids == ()
     assert not _has_fact(state, "key_evidence_recovered")
 
 
@@ -728,11 +730,11 @@ def test_staged_cue_referent_expires_after_unrelated_turn(monkeypatch: pytest.Mo
     engine = _engine(monkeypatch, state)
 
     first = engine.turn("Go in the house.")
-    unrelated = engine.turn("Search the kitchen.")
+    unrelated = engine.turn("Inspect the workstation.")
     result = engine.turn("Feel in the gap.")
 
     assert first.selected_knowledge_ids == ()
-    assert unrelated.selected_knowledge_ids == (KITCHEN_REVEAL,)
+    assert unrelated.selected_knowledge_ids == ()
     assert result.selected_knowledge_ids == ()
     assert not _has_fact(state, "key_evidence_recovered")
 

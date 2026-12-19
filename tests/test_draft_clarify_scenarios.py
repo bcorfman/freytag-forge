@@ -35,8 +35,8 @@ SCENARIOS = (
     ),
     Scenario(
         "clarify_question_uses_engine_names_not_reply_strings",
-        clarify=("tea mug", "deadbolt"),
-        published="Do you mean the mug of tea or the back door deadbolt?",
+        clarify=("tea mug", "fridge"),
+        published="Do you mean the mug of tea or the refrigerator?",
         stop="clarification",
         turn_unchanged=True,
     ),

@@ -218,8 +218,8 @@ def test_more_than_four_eligible() -> None:
         for item in PACKAGE.knowledge.knowledge
         if "1A" in item.available_in_scenes and explain_reveal(state, PLAYER_AUDIENCE, item).eligible
     )
-    # Turn-3 pacing and the laptop reach requirement leave eight eligible 1A claims in the kitchen.
-    assert len(eligible) == 8
+    # Turn-3 pacing and the laptop reach requirement leave nine eligible 1A claims in the kitchen.
+    assert len(eligible) == 9
     all_candidates = tuple(KnowledgeProjector._candidate(item) for item in eligible)
     handoff = uniquely_matched_authored_handoff("Inspect the reflective tape.", all_candidates)
     assert handoff is not None
@@ -229,5 +229,5 @@ def test_more_than_four_eligible() -> None:
     assert len(projection.candidates) == 4
     assert "k_sl_1a_c_r2" in {candidate.id for candidate in projection.candidates}
     # 1A laptop reach: b_r1 is excluded while Kristin remains in the kitchen.
-    assert len(projection.reveal_universe) == 8
+    assert len(projection.reveal_universe) == 9
     assert projection.reveal_universe[-1].id == "k_sl_1a_j_r1"
