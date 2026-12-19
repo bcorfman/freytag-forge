@@ -83,6 +83,7 @@ class Commitment:
 class Attempt(NamedTuple):
     about: tuple[str, ...]
     relocates: tuple[str, ...]
+    makes: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -274,7 +275,7 @@ def _yes_no(value: Any, field: str, choices: set[str]) -> str:
 
 def _attempt(value: Any) -> Attempt:
     obj = _object(value, "attempt")
-    _keys(obj, {"about", "relocates"}, "attempt")
+    _keys(obj, {"about", "relocates", "makes"}, "attempt")
     _required(obj, {"about", "relocates"}, "attempt")
     result = []
     for key in ("about", "relocates"):
@@ -282,7 +283,13 @@ def _attempt(value: Any) -> Attempt:
         result.append(
             tuple(_string(item, f"attempt.{key}.{i}", nonempty=True, limit=80) for i, item in enumerate(items))
         )
-    return Attempt(*result)
+    makes = tuple(
+        _string(item, f"attempt.makes.{i}", nonempty=True, limit=80)
+        for i, item in enumerate(_list(obj.get("makes", []), "attempt.makes"))
+    )
+    if len(makes) > 2:
+        _refuse("too_many", "attempt.makes")
+    return Attempt(*result, makes)
 
 
 def _addition(value: Any, index: int, refs: set[str]) -> Addition:

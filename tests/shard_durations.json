@@ -178,6 +178,7 @@
     "tests/test_discovery_data.py": 0.64,
     "tests/test_door_request.py": 0.75,
     "tests/test_draft_additions.py": 3.67,
+    "tests/test_draft_attempt_makes.py": 0.42,
     "tests/test_draft_bad_additions.py": 5.02,
     "tests/test_draft_case_scores.py": 3.6,
     "tests/test_draft_checks.py": 0.0,

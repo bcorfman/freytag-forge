@@ -304,10 +304,7 @@ def additions_format(*, people: bool, opportunities: bool, places: bool = False,
             f"For a lead: goal, {handles}or the name or ref of what it leads to. "
             "For an obstacle: the name or ref of what gets past it."
         ),
-        "made_from": (
-            "Only for a thing the player's action makes from things already here, such as a paper boat folded "
-            "from a page; list the names of those things, which the command must name."
-        ),
+        "made_from": ("For a thing listed in attempt.makes: the names of the things here it is made from."),
     }
     if people:
         value["person"] = (
@@ -339,6 +336,7 @@ def _reply_format(
         "attempt": {
             "about": "Names of the things and people the command is about.",
             "relocates": "Names of things the player tries to move. List them even if the try fails.",
+            "makes": "Names of new things the player makes from things here. Use [] if the command makes nothing.",
         },
         "clarify": (
             "Always include this field. Use [] unless the command could mean more than one thing. "

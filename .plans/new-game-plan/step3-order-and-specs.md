@@ -27,7 +27,7 @@ that is inside its estimate. Rung rules are in [tdd.md](../outcome-prototype/tdd
 | 12 | E8 | Several commands in one line, with T14, T15, T23 and T28 | RF, E7 | 400 to 800k |
 | 13 | E11 | Threads and promises | E6 | 250 to 500k |
 | 14 | E12 | Fun state restored | E8, E11 | 150 to 300k |
-| 15 | E13 | One detour; its reply fields are written first | E6, E7, E11, W7 | 300 to 600k |
+| 15 | E13 (retired 2026-12-12) | One detour; its reply fields are written first | E6, E7, E11, W7 | 300 to 600k |
 | 16 | SD-b (before step 4) | The drawer's two-value state, the second story's copy, and whether the "rest of the files" clue waits for the first read | | not estimated; outside the total |
 | | **Total** | | | **about 3.0 to 6.0 million** |
 

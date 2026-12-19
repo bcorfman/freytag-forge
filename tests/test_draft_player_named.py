@@ -23,9 +23,9 @@ def state_for() -> RuntimeState:
     return RuntimeState.bootstrap(load_story_package(ROOT / "data/stories/continuity-initiative"))
 
 
-def reply(*, additions=()):
+def reply(*, additions=(), prose=None):
     return {
-        "prose": sw("$player.first notices something."),
+        "prose": sw(prose or "$player.first notices something."),
         "attempt": {"about": ["workstation"], "relocates": []},
         "clarify": [],
         "additions": list(additions),
@@ -141,6 +141,46 @@ def test_made_from_allows_a_thing_made_from_a_known_named_thing():
     assert world_for(state.package, state.facts).matching_ids("paper boat")
 
 
+def test_made_from_source_out_of_reach_is_refused():
+    state = state_for()
+    result = run(
+        state,
+        "Fold the house gate into a paper airplane.",
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    additions=[addition("paper airplane", parent=sw("$player.first"), made_from=["house gate"])]
+                ),
+            }
+        ],
+    )
+
+    assert "player_named_creation" in {refusal.code for refusal in result.records[0].refusals}
+    assert not world_for(state.package, state.facts).matching_ids("paper airplane")
+
+
+def test_made_from_source_in_reach_is_still_accepted():
+    state = state_for()
+    result = run(
+        state,
+        "Tear a strip from the wall calendar to make a bookmark.",
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    additions=[addition("bookmark", parent=sw("$player.first"), made_from=["wall calendar"])]
+                ),
+            }
+        ],
+    )
+
+    assert result.records[0].stop is None
+    assert world_for(state.package, state.facts).matching_ids("bookmark")
+
+
 @pytest.mark.parametrize(
     "command,made_from",
     [
@@ -181,6 +221,88 @@ def test_invalid_made_from_is_refused_even_for_an_enrichment():
     )
 
     assert result.records[0].refusals[0].code == "player_named_creation"
+
+
+def test_dropped_named_thing_publishes_the_failed_search_line():
+    state = state_for()
+    result = run(
+        state,
+        "Make a paper airplane.",
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    prose="The paper airplane is now on the workstation.",
+                    additions=[addition("paper airplane", parent=sw("$player.first"))],
+                ),
+            }
+        ],
+    )
+
+    published = result.records[0].text
+    assert "paper airplane" in published
+    assert "is now on the workstation" not in published
+    assert any(
+        wording in published
+        for wording in (
+            "finds no paper airplane",
+            "no paper airplane anywhere",
+            "looks for the paper airplane and comes up empty",
+        )
+    )
+    assert not world_for(state.package, state.facts).matching_ids("paper airplane")
+
+
+def test_dropped_named_thing_failed_search_line_is_general():
+    state = state_for()
+    result = run(
+        state,
+        "Whittle a wooden spoon.",
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    prose="The wooden spoon sits finished on the counter.",
+                    additions=[addition("wooden spoon", parent=sw("$player.first"))],
+                ),
+            }
+        ],
+    )
+
+    published = result.records[0].text
+    assert "wooden spoon" in published
+    assert "sits finished on the counter" not in published
+    assert any(
+        wording in published
+        for wording in (
+            "finds no wooden spoon",
+            "no wooden spoon anywhere",
+            "looks for the wooden spoon and comes up empty",
+        )
+    )
+    assert not world_for(state.package, state.facts).matching_ids("wooden spoon")
+
+
+def test_refused_enrichment_not_named_in_the_command_keeps_the_model_prose():
+    state = state_for()
+    result = run(
+        state,
+        "Look around.",
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": reply(
+                    prose="The room feels unusually quiet.",
+                    additions=[addition("loose tile", made_from=["unknown thing"])],
+                ),
+            }
+        ],
+    )
+
+    assert "The room feels unusually quiet." in result.records[0].text
 
 
 def test_parser_rejects_non_string_made_from_entries():

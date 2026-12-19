@@ -20,7 +20,7 @@ def test_worker_draft_model_sends_the_proof_rendering():
             "reply_format": {
                 "fields": [],
                 "prose": "text",
-                "attempt": {"about": [], "relocates": []},
+                "attempt": {"about": [], "relocates": [], "makes": []},
                 "clarify": [],
                 "changes": {"max": 0, "op": "none"},
                 "additions": "none",

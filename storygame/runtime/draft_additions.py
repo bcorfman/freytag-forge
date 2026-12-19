@@ -126,6 +126,10 @@ def _validate_command_named_additions(
                 or (parent.status == "bound" and source.entity_id == parent.entity_id)
             ):
                 return _refusal("player_named_creation", field)
+            world = world_for(state.package, state.facts)
+            protagonist = state.package.world.protagonist_id
+            if not world.can_reach(protagonist, source.entity_id).ok:
+                return _refusal("player_named_creation", field)
     return None
 
 
