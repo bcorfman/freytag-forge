@@ -101,9 +101,9 @@ def test_only_named_fixed_things_are_asked():
     assert result.steps == ()
     assert asked == []
 
-    result = refuse_fixed_move(world, state.package, "Carry the workstation and back door.", answer)
+    result = refuse_fixed_move(world, state.package, "Carry the workstation and refrigerator.", answer)
     assert len(result.steps) == 2
-    assert asked == ["back door", "workstation"]
+    assert asked == ["workstation", "refrigerator"]
 
 
 def test_relocates_thing_reads_noul_answer():

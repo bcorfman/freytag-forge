@@ -227,7 +227,8 @@ def test_the_drawer_hint_names_only_the_carving(monkeypatch) -> None:
     )
     assert "gap" not in delivery.cue_text
     assert "lower edge" not in delivery.cue_text
-    _, engine = _engine(monkeypatch)
+    state, engine = _engine(monkeypatch)
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     texts = _texts(engine.turn("Look around."))
     assert delivery.cue_text in texts
     assert "gap" not in " ".join(texts).casefold()
@@ -239,7 +240,9 @@ def test_the_workstation_is_named_in_the_opening_before_the_hint(monkeypatch) ->
     delivery = next(
         item for item in PACKAGE.deliveries if item.scene_id == "1A" and item.fact_id == "federal_program_known"
     )
-    _, engine = _engine(monkeypatch)
+    state, engine = _engine(monkeypatch)
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="lemon_cake_calendar_read", subject="story", value="true"))
     assert _texts(engine.turn("Look around."))[-1] == delivery.cue_text
 
 

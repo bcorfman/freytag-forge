@@ -401,7 +401,8 @@ def test_judge_turns_projects_nested_place_contents_and_recorded_override() -> N
     contents = judge_turns([turn], [], PACKAGE)[0]["place_contents"]
 
     assert "workstation" not in contents["kitchen"]
-    assert "back door" in contents["kitchen"]
+    assert "back door" not in contents["kitchen"]
+    assert "back door" in contents["back hall"]
     assert "drawer" not in contents["kitchen"]
     assert "workstation" in contents["outside the house"]
     assert "drawer" in contents["outside the house"]

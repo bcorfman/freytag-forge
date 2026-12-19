@@ -38,19 +38,19 @@ def _thread(state, number, kind, thing, target=None, promiser=None, deadline=Non
 
 def test_open_threads_are_sent_in_view_up_to_three():
     state = state_for()
-    _thread(state, 1, "lead", "back_door", "goal")
-    _thread(state, 2, "obstacle", "back_door_deadbolt", "back_door")
+    _thread(state, 1, "lead", "friend_workstation", "goal")
+    _thread(state, 2, "obstacle", "friend_drawer", "friend_workstation")
     _thread(state, 3, "promise", "manuscript_pages", "manuscript_pages", "player", 0, "Keep the pages safe.")
-    _thread(state, 4, "lead", "back_door_splinters", "goal")
-    _thread(state, 5, "plain", "back_door")
+    _thread(state, 4, "lead", "kitchen_refrigerator", "goal")
+    _thread(state, 5, "plain", "kitchen_calendar")
 
     assert _payload(state)["open_threads"] == [
-        {"handle": "t1", "kind": "lead", "thing": "the back door", "points_to": "the goal"},
+        {"handle": "t1", "kind": "lead", "thing": "the workstation", "points_to": "the goal"},
         {
             "handle": "t2",
             "kind": "obstacle",
-            "thing": "the back door deadbolt",
-            "points_to": "the back door",
+            "thing": "the drawer",
+            "points_to": "the workstation",
         },
         {
             "handle": "t3",
@@ -64,7 +64,7 @@ def test_open_threads_are_sent_in_view_up_to_three():
 
 def test_plain_things_are_not_listed():
     state = state_for()
-    _thread(state, 1, "plain", "back_door")
+    _thread(state, 1, "plain", "friend_workstation")
     assert "open_threads" not in _payload(state)
 
 
