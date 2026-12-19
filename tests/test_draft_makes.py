@@ -1,6 +1,10 @@
 from __future__ import annotations
 
+import json
+
+from storygame.runtime.draft_additions import apply_additions
 from storygame.runtime.draft_repair import _REASONS
+from storygame.runtime.draft_reply import parse_draft_reply
 from storygame.runtime.world_model import world_for
 from tests.story_words import sw
 from tests.test_draft_player_named import addition, reply, run, state_for
@@ -152,3 +156,46 @@ def test_a_dropped_named_thing_still_publishes_the_failed_search_line_when_nothi
     assert any(wording in published for wording in ("finds no", "anywhere", "comes up empty"))
     assert "tears a strip" not in published
     assert not world.matching_ids("strip from wall calendar")
+
+
+def _call_or_none(state, additions, *, command, makes, about):
+    try:
+        return apply_additions(state, additions, command=command, makes=makes, about=about)
+    except ValueError:
+        return None
+
+
+def test_makes_with_an_addition_that_has_no_usable_source_is_refused_not_a_crash():
+    command = "Fold the house gate into a paper airplane."
+    additions = parse_draft_reply(
+        json.dumps(reply(additions=[addition("paper airplane", made_from=["house gate"])]))
+    ).additions
+
+    result = _call_or_none(
+        state_for(),
+        additions,
+        command=command,
+        makes=["paper airplane"],
+        about=["house gate"],
+    )
+
+    assert result is not None
+    assert result.refusals[0]["code"] == "player_named_creation"
+    assert result.made == ()
+
+
+def test_makes_with_an_addition_and_no_source_at_all_is_refused_not_a_crash():
+    command = "Fold a paper airplane."
+    additions = parse_draft_reply(json.dumps(reply(additions=[addition("paper airplane")]))).additions
+
+    result = _call_or_none(
+        state_for(),
+        additions,
+        command=command,
+        makes=["paper airplane"],
+        about=[],
+    )
+
+    assert result is not None
+    assert result.refusals[0]["code"] == "player_named_creation"
+    assert result.made == ()

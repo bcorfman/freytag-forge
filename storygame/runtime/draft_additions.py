@@ -170,11 +170,11 @@ def _prepare_makes(
             invalid = any(_source_entity(state, source, command_words, name) is None for source in addition.made_from)
             if invalid:
                 index = additions.index(addition)
-                return (), made_keys, _refusal("player_named_creation", f"additions.{index}.name")
+                return (), made_keys, _refusal("player_named_creation", f"additions.{index}.name"), ()
         if not sources:
             if addition is not None:
                 index = additions.index(addition)
-                return (), made_keys, _refusal("player_named_creation", f"additions.{index}.name")
+                return (), made_keys, _refusal("player_named_creation", f"additions.{index}.name"), ()
             continue
         if addition is not None:
             replacement = replace(addition, made_from=sources) if not addition.made_from else addition
