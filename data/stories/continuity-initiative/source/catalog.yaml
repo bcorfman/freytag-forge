@@ -781,6 +781,11 @@ disclosure_guards:
   drawer_initials_guard:
     terms:
     - CJD
+    - C J D
+    - C-J-D
+    - C, J, and D
+    - K, M, S
+    - K. M. S.
     unlock_fact: drawer_initials_found
 unplaced_facts:
   false_identities_ready:
