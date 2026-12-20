@@ -2283,8 +2283,6 @@ class CloudflareTurnProvider:
                 authored = knowledge_by_id[item.id]
                 if authored.speaker_text and speaker_id not in authored.speaker_text:
                     continue
-                if any(fact.value == "true" for fact in self.state.facts.matching("line_spoken", authored.id)):
-                    continue
                 sayable.append(
                     {
                         "id": item.id,

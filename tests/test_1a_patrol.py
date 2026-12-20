@@ -75,7 +75,7 @@ def test_scene_1a_patrol_is_a_fact_driven_placed_timeline(monkeypatch) -> None:
 
         if (
             turn < 10
-            and turn not in (3, 4, 5)
+            and turn not in (3, 5)
             and not any(
                 f"{sw('$officer.full').split(maxsplit=1)[1]} tugs at the workstation drawer." in text
                 for text in _texts(proposal)

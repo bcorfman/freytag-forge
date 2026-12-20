@@ -46,16 +46,6 @@ def boards_vehicle_payload(command: str, vehicle_name: str) -> tuple[dict[str, s
     return {"command": command, "vehicle": vehicle_name}, {"boards_vehicle": _noul_question(instructions, true, false)}
 
 
-def sits_at_thing_payload(command: str, thing_name: str) -> tuple[dict[str, str], dict[str, dict[str, object]]]:
-    instructions = "Decide whether the command has the player sit down at or in the thing."
-    true = "The command has the player sit down, take a seat, or sit at or in the thing."
-    false = (
-        "The command only walks to, looks at, examines, touches, uses, or talks about the thing, "
-        "stands up from it, or sits somewhere else."
-    )
-    return {"command": command, "thing": thing_name}, {"sits_at_thing": _noul_question(instructions, true, false)}
-
-
 def searches_underneath_payload(command: str, thing_name: str) -> tuple[dict[str, str], dict[str, dict[str, object]]]:
     instructions = (
         "Decide whether the command tells the player to go under the thing. "
@@ -121,11 +111,6 @@ def uses_thing(ask, command: str, thing_name: str) -> bool | None:
 def boards_vehicle(ask, command: str, vehicle_name: str) -> bool | None:
     state, questions = boards_vehicle_payload(command, vehicle_name)
     return _answer(ask, state, questions, "boards_vehicle")
-
-
-def sits_at_thing(ask, command: str, thing_name: str) -> bool | None:
-    state, questions = sits_at_thing_payload(command, thing_name)
-    return _answer(ask, state, questions, "sits_at_thing")
 
 
 def opens_container(ask, command: str, container_name: str) -> bool | None:

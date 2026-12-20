@@ -56,7 +56,8 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
 
     assert len(captured) == 2
     required_sentences = (
-        sw("$friend.first's home is barely disturbed, but the back door stands ajar."),
+        sw("$friend.first's home is otherwise untouched, but the back door has been forced."),
+        "The deadbolt is still thrown.",
         sw("$friend.first is missing, and her tablet and work bag are gone."),
         sw("$player.first knows $friend.first would not leave her kitchen like this."),
     )
@@ -66,7 +67,7 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
     )
     for payload in captured:
         user_prompt = payload["user"]
-        assert "workstation is across the kitchen." in user_prompt
+        assert "workstation is across the kitchen from the back door" in user_prompt
         assert all(sentence in user_prompt for sentence in required_sentences)
         scene_prompt = user_prompt.split("SCENE:\n", 1)[1].split("\n\nCONSTRAINTS:", 1)[0]
         assert all(sentence not in scene_prompt for sentence in removed_ambient_sentences)

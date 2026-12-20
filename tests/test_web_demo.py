@@ -43,22 +43,6 @@ def _prompt_provider(_state):
     return _PromptProvider("The prompt is captured.", "The opening is captured.")
 
 
-class _DoorThenStubProvider(_StubProvider):
-    def __call__(self, player_input: str) -> dict[str, object]:
-        if player_input == "Inspect the back door.":
-            return {
-                "segments": [
-                    {
-                        "kind": "narration",
-                        "text": PACKAGE.knowledge_indexes.by_id["k_sl_1a_a_r1"].delivery_text,
-                        "grounding_ids": ["k_sl_1a_a_r1"],
-                    }
-                ],
-                "selected_knowledge_ids": ["k_sl_1a_a_r1"],
-            }
-        return super().__call__(player_input)
-
-
 class _TurnFailureProvider(_StubProvider):
     """Keep the scene opening valid so a test can isolate an ordinary-turn failure."""
 
@@ -79,7 +63,7 @@ def test_hosted_adapter_reports_identity_and_serves_a_story_session(monkeypatch,
     app = create_demo_app(
         channel="staging",
         store_path=tmp_path / "sessions.sqlite",
-        provider_factory=lambda _state: _DoorThenStubProvider(
+        provider_factory=lambda _state: _StubProvider(
             "The lead sharpens.", sw("$player.first steps into a house that has already been searched.")
         ),
     )
@@ -88,11 +72,7 @@ def test_hosted_adapter_reports_identity_and_serves_a_story_session(monkeypatch,
         health = client.get("/api/v1/health")
         version = client.get("/api/v1/version")
         session = client.post("/api/v1/session", json={"story_id": "continuity_initiative"})
-        session_id = session.json()["session_id"]
-        _door_turn = client.post(
-            "/api/v1/turn", json={"session_id": session_id, "player_input": "Inspect the back door."}
-        )
-        turn = client.post("/api/v1/turn", json={"session_id": session_id, "player_input": "Listen."})
+        turn = client.post("/api/v1/turn", json={"session_id": session.json()["session_id"], "player_input": "Listen."})
 
     assert health.json() == {
         "status": "ok",
