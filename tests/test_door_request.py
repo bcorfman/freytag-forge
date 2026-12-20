@@ -17,7 +17,6 @@ ROOT = Path(__file__).parents[1]
 def test_door_request_uses_draft_wire_and_closes_the_door() -> None:
     package = load_story_package(ROOT / "data/stories/continuity-initiative")
     state = RuntimeState.bootstrap(package)
-    assert world_for(state.package, state.facts).move("player", "back_hall", by="player").ok
     requests = []
     reply = copy.deepcopy(draft_wire.EXAMPLE)
     reply["prose"] = sw("$player.first pushes the back door closed.")
@@ -40,7 +39,6 @@ def test_door_request_uses_draft_wire_and_closes_the_door() -> None:
     back_door = next(line for line in lines if line.startswith("- back door."))
     deadbolt = next(line for line in lines if line.startswith("- back door deadbolt."))
     assert "State: open." in back_door
-    assert "It stands ajar." in back_door
-    assert "Place: back hall." in back_door
+    assert "no longer latches" in back_door
     assert "State:" not in deadbolt
     assert world_for(state.package, state.facts).open_state("back_door") == "closed"

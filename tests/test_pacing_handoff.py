@@ -70,7 +70,6 @@ def _fallback_delivery_text(state: RuntimeState) -> str:
 
 def test_ordinary_turn_records_no_delivery_recovery_or_fallback() -> None:
     state = RuntimeState.bootstrap(PACKAGE)
-    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     state.last_turn_delivery = TurnDelivery(must_convey_misses=("previous_fact",), recovery_used=True)
     engine = RuntimeEngine(state, lambda _input: {"segments": [{"kind": "narration", "text": "Listen."}]})
 
