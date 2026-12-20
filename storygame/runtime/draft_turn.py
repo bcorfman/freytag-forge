@@ -8,6 +8,7 @@ from collections.abc import Callable, Mapping, Sequence
 from copy import deepcopy
 
 from storygame.runtime import draft_line
+from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.draft_cue_wiring import build_draft_cue
 from storygame.runtime.draft_fallback import fallback_line
 from storygame.runtime.draft_history import append_records, records_from_log
@@ -223,7 +224,16 @@ def _prepare_piece(
     handles = offered_opportunities(setup_engine.last_projection)
     forced_discovery = _seated_use_discovery(setup_state, piece, setup_engine.last_projection)
     if forced_discovery not in handles.values():
-        forced_discovery = None
+        offered = tuple(
+            candidate for candidate in setup_engine.last_projection.reveal_universe if candidate.id in handles.values()
+        )
+        exact_ids = frozenset(
+            candidate.id
+            for candidate in offered
+            if setup_state.package.knowledge_indexes.by_id[candidate.id].draft_exact_handoff
+        )
+        handoff = uniquely_matched_authored_handoff(piece, offered, whole_command_ids=exact_ids) if exact_ids else None
+        forced_discovery = handoff.candidate.id if handoff and handoff.candidate.id in exact_ids else None
     payload, trimmed = _build_draft_payload_with_trim(
         setup_state,
         command=piece,
