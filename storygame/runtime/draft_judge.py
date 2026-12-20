@@ -116,22 +116,33 @@ def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
 
 
 def _commit_without_discovery_context(context: DraftContext, review_raw: str) -> DraftLineResult:
-    delivery_text = context.delivery_text
-    denied_reveal_id = context.reveal_id
+    denied = refusal(12, "discovery_denied", ["discovery"])
     context.reveal_id = None
     context.delivery_text = None
-    context.proposal = context.proposal.model_copy(
-        update={
-            "segments": tuple(segment for segment in context.proposal.segments if segment.text != delivery_text),
-            "selected_knowledge_ids": (),
-            "events": tuple(event for event in context.proposal.events if denied_reveal_id not in event.knowledge_ids),
-        }
-    )
+    try:
+        context.proposal, _ = _validated_proposal(
+            context.starting,
+            context.reply,
+            context.engine,
+            None,
+            None,
+            listed_names=listed_text_in(context.prepared.request.payload),
+        )
+    except ProposalValidationError as error:
+        record = finish_refusal(
+            context.base,
+            stop="piece_failure",
+            refusals=[denied, _narration_refusal(error)],
+            raw_replies=[context.raw, review_raw],
+            parsed=context.parsed,
+            prose=context.reply.prose,
+            model_calls=context.draft_calls,
+            discovery=context.discovery,
+            review=context.review,
+        )
+        return DraftLineResult("", (record,))
     result = _commit(context)
-    record = record_update(
-        result.records[-1],
-        {"refusals": [refusal(12, "discovery_denied", ["discovery"])], "discovery": context.discovery},
-    )
+    record = record_update(result.records[-1], {"refusals": [denied], "discovery": context.discovery})
     return DraftLineResult(record.text, (record,))
 
 
@@ -556,14 +567,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
         record = finish_refusal(
             base,
             stop="piece_failure",
-            refusals=[
-                refusal(
-                    10,
-                    getattr(error, "code", None) or "narration_safety",
-                    ["prose"],
-                    term=getattr(error, "term", None),
-                )
-            ],
+            refusals=[_narration_refusal(error)],
             raw_replies=[raw],
             parsed=parsed,
             prose=reply.prose,
@@ -573,6 +577,10 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
     reasons = tuple(review_reasons(reply, starting, changes.records))
     review = _review_request(prepared, reply, parsed, reveal_id, projection) if reasons else None
     return proposal, reveal_id, delivery_text, projection, discovery, review, reasons
+
+
+def _narration_refusal(error):
+    return refusal(10, error.code or "narration_safety", ["prose"], term=error.term)
 
 
 def _validated_proposal(

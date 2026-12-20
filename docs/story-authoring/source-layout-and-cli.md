@@ -35,8 +35,8 @@ Every command takes `--story <id>` (default: the shipped story) and `--json`.
 | `fmt [--check]` | Format source |
 | `parity` | Compare a source scene with the frozen legacy package fixture |
 
-Addresses look like `scene:1A.entry`, `item:<id>.<field>` and
-`variant:<reveal>/<variant>.<field>`.
+Addresses look like `scene:1A.entry`, `item:<id>.<field>`,
+`variant:<reveal>/<variant>.<field>` and `catalog:disclosure_guards.<id>`.
 
 ## Scene file
 

@@ -249,26 +249,27 @@ def _locate(root: Path, address: str, *, allow_record: bool = False) -> _Locatio
         if "protected_entities" in document:
             return _Location(path, document, document, "protected_entities")
         return _Location(path, document, document, "protected_entities", missing=True)
-    if address.startswith("catalog:terms."):
+    if address.startswith(("catalog:terms.", "catalog:disclosure_guards.")):
         path = root / "catalog.yaml"
         document = load_document(path)
         if not isinstance(document, dict):
             raise _AddressError(address)
-        parts = address.removeprefix("catalog:terms.").split(".")
+        collection, _, record_address = address.removeprefix("catalog:").partition(".")
+        parts = record_address.split(".")
         if len(parts) not in {1, 2} or not all(parts):
             raise _AddressError(address)
-        terms = document.setdefault("terms", {})
-        if not isinstance(terms, dict):
+        records = document.setdefault(collection, {})
+        if not isinstance(records, dict):
             raise _AddressError(address)
-        term = terms.get(parts[0])
+        record = records.get(parts[0])
         if len(parts) == 1:
-            return _Location(path, document, terms, parts[0], missing=parts[0] not in terms)
-        if not isinstance(term, dict):
-            if parts[0] in terms:
+            return _Location(path, document, records, parts[0], missing=parts[0] not in records)
+        if not isinstance(record, dict):
+            if parts[0] in records:
                 raise _AddressError(address)
-            term = {}
-            terms[parts[0]] = term
-        return _Location(path, document, term, parts[1], missing=parts[1] not in term)
+            record = {}
+            records[parts[0]] = record
+        return _Location(path, document, record, parts[1], missing=parts[1] not in record)
     kind, identifier, fields = _parse_address(address)
     if kind == "scene" and len(fields) == 2 and fields[0][0] == "lines" and fields[1][1] is None:
         path = root / "scenes" / f"{identifier}.yaml"

@@ -319,6 +319,22 @@ def test_a_model_claim_outside_an_exact_command_still_requires_review():
     assert not state.facts.matching("drawer_initials_found", subject="story")
 
 
+@pytest.mark.parametrize("discovery", (None, "o:k_sl_1a_m_r1"))
+def test_the_draft_cannot_tell_the_letters_without_an_approved_discovery(discovery):
+    state = _state()
+    draft = {**_draft(discovery), "prose": "Kristin reads her initials KMS scratched beside the handle."}
+    replies = [{"kind": "draft", "piece": 1, "reply": draft}]
+    if discovery:
+        replies.append({"kind": "review", "piece": 1, "reply": _review("no")})
+    fake = FakeModel(replies)
+
+    result = run_draft_line(state, "Check the back door handle.", fake, repair_used=True)
+
+    assert "KMS" not in result.published
+    assert not state.facts.matching("drawer_initials_found", subject="story")
+    assert state.turn_index == 0
+
+
 def test_searching_under_the_drawer_does_not_force_the_less_specific_letters_clue():
     state = _state()
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _draft()}])
