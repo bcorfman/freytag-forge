@@ -585,6 +585,7 @@ claims:
       - workstation
       - handle
       - initials
+      - markings
     must_convey:
     - - three letters
       - KMS

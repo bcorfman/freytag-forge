@@ -96,7 +96,7 @@ def test_the_review_request_has_no_story_facts():
         ]
     )
 
-    run_draft_line(state, "Examine the workstation.", fake)
+    run_draft_line(state, "Look under the drawer.", fake)
 
     payload = fake.requests[-1].payload
     assert set(payload) == {"instructions", "reply_format", "command", "reply", "condition", "scene"}
@@ -116,7 +116,7 @@ def test_a_denied_discovery_still_runs_the_command():
         ]
     )
 
-    result = run_draft_line(state, "Examine the workstation.", fake)
+    result = run_draft_line(state, "Look under the drawer.", fake)
 
     assert state.turn_index == 1
     assert result.records[0].outcome == "committed"
@@ -137,7 +137,7 @@ def test_a_conflict_or_unanswered_verdict_from_the_reviewer_refuses_nothing():
         ]
     )
 
-    result = run_draft_line(state, "Examine the workstation.", fake)
+    result = run_draft_line(state, "Look under the drawer.", fake)
 
     assert state.turn_index == 1
     assert result.records[0].outcome == "committed"
@@ -154,7 +154,7 @@ def test_a_reviewer_no_or_uncertain_commits_without_the_discovery():
             ]
         )
 
-        result = run_draft_line(state, "Examine the workstation.", fake)
+        result = run_draft_line(state, "Look under the drawer.", fake)
         record = result.records[0]
 
         assert record.outcome == "committed"
@@ -175,7 +175,7 @@ def test_an_unreadable_review_still_runs_the_command():
         ]
     )
 
-    result = run_draft_line(state, "Examine the workstation.", fake)
+    result = run_draft_line(state, "Look under the drawer.", fake)
     record = result.records[0]
 
     assert record.outcome == "committed"
@@ -257,6 +257,42 @@ def test_looking_at_the_drawer_shows_the_letters():
     result = run_draft_line(state, "Examine the drawer.", fake)
 
     assert LETTERS in result.published
+
+
+@pytest.mark.parametrize("command", ("Examine the workstation.", "Examine the markings."))
+def test_direct_inspection_delivers_the_authored_drawer_letters(command):
+    state = _state()
+    prose = "Kristin cannot make sense of the scratches."
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": {**_draft(), "prose": prose}}])
+
+    result = run_draft_line(state, command, fake)
+
+    assert LETTERS in result.published
+    assert prose not in result.published
+    assert state.facts.matching("drawer_initials_found", subject="story")
+    assert [request.kind for request in fake.requests] == ["draft"]
+
+
+def test_searching_under_the_drawer_does_not_force_the_less_specific_letters_clue():
+    state = _state()
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _draft()}])
+
+    result = run_draft_line(state, "Look under the drawer.", fake)
+
+    assert LETTERS not in result.published
+    assert not state.facts.matching("drawer_initials_found", subject="story")
+
+
+def test_a_follow_up_inspection_supplies_the_letters_after_they_are_read():
+    state = _state()
+    first = FakeModel([{"kind": "draft", "piece": 1, "reply": _draft()}])
+    assert LETTERS in run_draft_line(state, "Examine the workstation.", first).published
+    assert not any("KMS" in fact for fact in first.requests[0].payload.get("known", ()))
+
+    followup = FakeModel([{"kind": "draft", "piece": 1, "reply": _draft()}])
+    run_draft_line(state, "Examine the markings.", followup)
+
+    assert any("KMS" in fact for fact in followup.requests[0].payload["known"])
 
 
 def test_the_letters_are_not_offered_after_the_gap_or_the_card():

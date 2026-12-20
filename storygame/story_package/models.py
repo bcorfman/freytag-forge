@@ -196,6 +196,7 @@ class KnowledgeDefinition(_Model):
     must_convey: tuple[tuple[str, ...], ...] = ()
     leak_terms: tuple[str, ...] | None = None
     delivery_text: str | None = None
+    draft_exact_handoff: StrictBool = Field(default=False, exclude_if=lambda value: not value)
     delivery_variants: tuple[DeliveryVariant, ...] = Field(default=(), exclude_if=lambda value: not value)
     speaker_text: Mapping[str, StrictStr] = Field(
         default_factory=_FrozenSpeakerText, exclude_if=lambda value: not value
@@ -215,6 +216,14 @@ class KnowledgeDefinition(_Model):
             if not text.strip():
                 raise ValueError(f"speaker_text for '{speaker_id}' must not be blank")
         return _FrozenSpeakerText(value)
+
+    @model_validator(mode="after")
+    def exact_handoff_requires_delivery(self) -> KnowledgeDefinition:
+        if self.draft_exact_handoff and (not self.action_evidence or not self.delivery_text or not self.earn_when):
+            raise ValueError(
+                f"claim {self.id}: draft_exact_handoff requires action evidence, delivery text and earn_when"
+            )
+        return self
 
     @model_validator(mode="after")
     def speaker_text_requires_voiceable(self) -> KnowledgeDefinition:

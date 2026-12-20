@@ -50,6 +50,39 @@ def _run(state, command, reply):
     return run_draft_line(state, command, FakeModel([{"kind": "draft", "piece": 1, "reply": reply}]))
 
 
+def test_sitting_in_the_workstation_chair_does_not_append_a_second_sitting_line():
+    state = _state()
+    assert world_for(PACKAGE, state.facts).set_axis("workstation_chair", "upright").ok
+    prose = "Kristin sits down in the wooden chair."
+
+    result = _run(
+        state,
+        "Sit in the wooden chair.",
+        _reply(
+            prose,
+            about=("wooden chair",),
+            relocates=("Kristin",),
+            changes=({"op": "place", "thing": "Kristin", "to": "wooden chair", "by": "Kristin"},),
+        ),
+    )
+
+    assert result.published == prose
+    assert world_for(PACKAGE, state.facts).current_seat("player") == "workstation_chair"
+
+
+def test_examining_the_mug_while_seated_does_not_repeat_sitting():
+    state = _state()
+    world = world_for(PACKAGE, state.facts)
+    assert world.set_axis("workstation_chair", "upright").ok
+    assert world.move("player", "workstation_chair").ok
+    prose = "Kristin looks at the mug."
+
+    result = _run(state, "Examine the mug.", _reply(prose, about=("mug",)))
+
+    assert result.published == prose
+    assert world_for(PACKAGE, state.facts).current_seat("player") == "workstation_chair"
+
+
 def test_going_to_the_truck_from_indoors_seats_her():
     state = _state()
     result = _run(
