@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass
 
 from storygame.runtime.engine_text import protagonist_name as _protagonist_name
@@ -31,6 +31,22 @@ def _command_names_thing(command: str, names: tuple[str, ...]) -> bool:
         if possessive and re.search(rf"(?<!\w){re.escape(possessive.group(1))}(?!\w)", command):
             return True
     return False
+
+
+def _sitting_candidate(world, package, item_id: str, player_input: str, reachable_area_ids: Collection[str] | None):
+    protagonist = package.protagonist_id
+    protagonist_area = world.area(protagonist)
+    item_area = world.area(item_id)
+    if not world.is_visible(item_id):
+        return None
+    if reachable_area_ids is None:
+        if protagonist_area is None or item_area != protagonist_area:
+            return None
+    elif item_area != protagonist_area and item_area not in reachable_area_ids:
+        return None
+    if not _command_names_thing(player_input, world.names(item_id)):
+        return None
+    return world.seat_to_sit_at(item_id, protagonist)
 
 
 def seat_before_use(world, package, player_input: str, uses_thing: Callable[[str, str], bool | None]) -> SeatingResult:
@@ -102,6 +118,49 @@ def seat_before_use(world, package, player_input: str, uses_thing: Callable[[str
                 else:
                     steps.append(item.take_text)
             return SeatingResult(" ".join((*steps, player_input)), tuple(steps), asked, tuple(issues))
+    return SeatingResult(player_input, (), asked, tuple(issues))
+
+
+def sit_at_thing(
+    world,
+    package,
+    player_input: str,
+    sits_at: Callable[[str, str], bool | None],
+    reachable_area_ids: Collection[str] | None = None,
+) -> SeatingResult:
+    protagonist = package.protagonist_id
+    if world.current_seat(protagonist) is not None:
+        return SeatingResult(player_input, (), False, ())
+
+    items = {item.id: item for item in package.world.items}
+    candidates = []
+    for item_id in sorted(items):
+        seat = _sitting_candidate(world, package, item_id, player_input, reachable_area_ids)
+        if seat is not None:
+            candidates.append((item_id, seat))
+
+    asked = False
+    issues: list[str] = []
+    for item_id, seat in candidates:
+        answer = sits_at(player_input, world.name(item_id))
+        asked = True
+        if answer is None:
+            issues.append(f"sitting question unanswered for '{world.name(item_id)}'")
+            continue
+        if answer is False:
+            continue
+
+        steps: list[str] = []
+        enter_pole = world.declared_enter_pole(seat)
+        if enter_pole and enter_pole not in world.axis_values(seat).values():
+            world.set_axis(seat, enter_pole)
+            steps.append(items[seat].right_text)
+        result = world.move(protagonist, seat)
+        if not result.ok:
+            issues.append(f"could not move protagonist into '{world.name(seat)}': {result.reason}")
+            return SeatingResult(player_input, (), asked, tuple(issues))
+        steps.append(items[seat].enter_text)
+        return SeatingResult(" ".join((*steps, player_input)), tuple(steps), asked, tuple(issues))
     return SeatingResult(player_input, (), asked, tuple(issues))
 
 

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import copy
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import asdict
 from typing import Any
 
@@ -23,6 +23,9 @@ from storygame.runtime.jev_questions import (
     thing_command_kind,
     uses_thing,
 )
+from storygame.runtime.jev_questions import (
+    sits_at_thing as sits_at_thing_question,
+)
 from storygame.runtime.observation import ObservationRequest
 from storygame.runtime.observation_preview import CallMemo, CandidatePreview
 from storygame.runtime.observation_verifier import (
@@ -33,12 +36,14 @@ from storygame.runtime.observation_verifier import (
 from storygame.runtime.seating import (
     SeatingResult,
     _command_names_thing,
+    _sitting_candidate,
     board_vehicle,
     seat_before_use,
+    sit_at_thing,
     stand_before_leave,
 )
 from storygame.runtime.taking import TakingResult, take_before_put
-from storygame.runtime.world_model import apply_scene_placements
+from storygame.runtime.world_model import apply_scene_placements, reachable_places_for_scene
 
 
 def _ask_adapter(ask):
@@ -66,7 +71,14 @@ def _should_engine_open(world, protagonist_id: str, kind: str, focus_id: str | N
     )
 
 
-def _prefetch_targets(world, package, command: str, *, fixed_refusal: bool) -> tuple[tuple[str, ...], ...]:
+def _prefetch_targets(
+    world,
+    package,
+    command: str,
+    *,
+    fixed_refusal: bool,
+    reachable_area_ids: Collection[str],
+) -> tuple[tuple[str, ...], ...]:
     relocates: list[str] = []
     if fixed_refusal:
         protagonist_area = world.area(package.protagonist_id)
@@ -120,7 +132,17 @@ def _prefetch_targets(world, package, command: str, *, fixed_refusal: bool) -> t
         and world.is_visible(item.id)
         and _command_names_thing(command, world.names(item.id))
     ]
-    return tuple(relocates), tuple(dict.fromkeys(boards)), tuple(dict.fromkeys(searches))
+    sitting = []
+    if world.current_seat(package.protagonist_id) is None:
+        for item in sorted(package.world.items, key=lambda item: item.id):
+            if _sitting_candidate(world, package, item.id, command, reachable_area_ids) is not None:
+                sitting.append(world.name(item.id))
+    return (
+        tuple(relocates),
+        tuple(dict.fromkeys(boards)),
+        tuple(dict.fromkeys(searches)),
+        tuple(dict.fromkeys(sitting)),
+    )
 
 
 _PREVIEW_PROVIDER_FIELDS = (
@@ -191,10 +213,21 @@ class WorldCapture:
         package = self.provider.state.package
         world = self.provider._world()
         self._turn_origin = (world.area(package.world.protagonist_id), self.provider.state.current_scene_id)
-        relocates, boards, searches = _prefetch_targets(world, package, command, fixed_refusal=self.fixed_refusal)
+        reachable_area_ids, _shut_area_ids = reachable_places_for_scene(
+            self.provider.state.package,
+            self.provider.state.facts,
+            self.provider.state.current_scene_id,
+        )
+        relocates, boards, searches, sitting = _prefetch_targets(
+            world,
+            package,
+            command,
+            fixed_refusal=self.fixed_refusal,
+            reachable_area_ids=reachable_area_ids,
+        )
         prefetch = JevPrefetch(
             self.ask,
-            question_specs(command, relocates=relocates, boards=boards, searches=searches),
+            question_specs(command, relocates=relocates, boards=boards, searches=searches, sitting=sitting),
         )
         prefetch.start()
         adapter = _ask_adapter(prefetch.ask)
@@ -263,19 +296,23 @@ class WorldCapture:
                     "boarding_command_consumed": False,
                     "taking_steps": [],
                     "seating_steps": [],
+                    "sitting_steps": [],
                     "standing_asked": False,
                     "boarding_asked": pre_boarding.asked,
                     "taking_asked": False,
                     "seating_asked": False,
+                    "sitting_asked": False,
                     "standing_issues": [],
                     "boarding_issues": list(pre_boarding.issues),
                     "taking_issues": [],
                     "seating_issues": [],
+                    "sitting_issues": [],
                     "asked": {
                         "standing": False,
                         "boarding": pre_boarding.asked,
                         "taking": False,
                         "seating": False,
+                        "sitting": False,
                         "fixed_refusal": fixed.asked if fixed else False,
                     },
                     "issues": [*refusal_issues, *pre_boarding.issues],
@@ -297,6 +334,7 @@ class WorldCapture:
             standing = SeatingResult(command, (), False, ())
             taking = TakingResult(command, (), False, ())
             boarding = SeatingResult(command, (), False, ())
+            sitting = SeatingResult(command, (), False, ())
             seating = SeatingResult(command, (), False, ())
         else:
             standing = stand_before_leave(world, package, command, lambda c, s, r: needs_to_stand(adapter, c, s, r))
@@ -323,22 +361,34 @@ class WorldCapture:
                     lambda c, v: only_boards_vehicle(adapter, c, v),
                 )
             )
+            sitting = (
+                sit_at_thing(
+                    world,
+                    package,
+                    command,
+                    lambda c, t: sits_at_thing_question(adapter, c, t),
+                    reachable_area_ids,
+                )
+                if not standing.steps and not boarding.steps
+                else SeatingResult(command, (), False, ())
+            )
             seating = (
                 seat_before_use(world, package, command, lambda c, t: uses_thing(adapter, c, t))
-                if not standing.steps and not boarding.steps
+                if not standing.steps and not boarding.steps and not sitting.steps
                 else None
             )
         fixed_steps = fixed.steps if fixed else ()
         already_aboard_in_observation = observe_automatically and boarding.already_aboard
         boarding_steps = () if already_aboard_in_observation else boarding.steps
+        sitting_steps = sitting.steps
         seating_steps = seating.steps if seating else ()
-        provider_steps = (*fixed_steps, *standing.steps, *boarding_steps, *taking.steps, *seating_steps)
+        provider_steps = (*fixed_steps, *standing.steps, *boarding_steps, *sitting_steps, *taking.steps, *seating_steps)
         self.provider.pickup_ids = frozenset(taking.pickups)
         self.provider.prior_steps = provider_steps
         self.provider.prior_notice_steps = () if already_aboard_in_observation else boarding.notice_steps
         self.provider.command_consumed = boarding.command_consumed and not already_aboard_in_observation
         command_record = (
-            " ".join((*fixed_steps, *standing.steps, boarding.command, *taking.steps, *seating_steps))
+            " ".join((*fixed_steps, *standing.steps, boarding.command, *sitting_steps, *taking.steps, *seating_steps))
             if self.provider.command_consumed
             else " ".join((*provider_steps, command))
         )
@@ -361,21 +411,25 @@ class WorldCapture:
             "boarding_command_consumed": self.provider.command_consumed,
             "taking_steps": list(taking.steps),
             "seating_steps": list(seating_steps),
+            "sitting_steps": list(sitting_steps),
             "standing_asked": standing.asked,
             "boarding_asked": boarding.asked,
             "taking_asked": taking.asked,
             "seating_asked": seating.asked if seating else False,
+            "sitting_asked": sitting.asked,
             "standing_issues": list(standing.issues),
             "boarding_issues": list(boarding.issues),
             "taking_issues": list(taking.issues),
             "taking_pickup_ids": list(taking.pickups),
             "taking_pickup_texts": list(taking.pickup_texts),
             "seating_issues": list(seating.issues if seating else ()),
+            "sitting_issues": list(sitting.issues),
             "asked": {
                 "standing": standing.asked,
                 "boarding": boarding.asked,
                 "taking": taking.asked,
                 "seating": seating.asked if seating else False,
+                "sitting": sitting.asked,
                 "fixed_refusal": fixed.asked if fixed else False,
             },
             "issues": [
@@ -383,6 +437,7 @@ class WorldCapture:
                 *standing.issues,
                 *boarding.issues,
                 *taking.issues,
+                *sitting.issues,
                 *(seating.issues if seating else ()),
             ],
             "match_info": _json_value(match_info),

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import copy
+import dataclasses
 import re
 from urllib.error import HTTPError, URLError
 
@@ -12,7 +13,7 @@ from worldkeeper import MemoryBackend, World, WorldSchema
 from storygame.runtime.character_names import short_name
 from storygame.runtime.cloudflare import CloudflareTurnProvider, NarrationProviderError
 from storygame.runtime.facts import Fact
-from storygame.runtime.knowledge import scoped_alias_entity_ids
+from storygame.runtime.knowledge import entity_is_protected, scoped_alias_entity_ids
 from storygame.runtime.observation import ObservationContext, ObservationRequest, build_observation_context
 from storygame.runtime.observation_preview import CallMemo
 from storygame.runtime.opening_check import OPENING_KIND
@@ -602,28 +603,36 @@ class ItemFactsProvider(CloudflareTurnProvider):
 
     def _thing_names(self):
         names = list(self._selected_names if self._selected_names is not None else self.dependency_names())
+        world = self._world()
+
+        def keep_observation_name(name):
+            if self.observation_request is None:
+                return True
+            entity_id = world.resolve(name)
+            return entity_id is None or not entity_is_protected(self.state, entity_id)
+
+        names = [name for name in names if keep_observation_name(name)]
         selected_names = set(names)
         protagonist = _protagonist_name(self.state.package)
         if protagonist in self.item_facts and protagonist not in names:
             names.append(protagonist)
-        world = self._world()
         index = 0
         while index < len(names):
             entity_id = world.resolve(names[index])
             if entity_id:
                 for child_id in world.given_with(entity_id):
                     child_name = self._entity_label(world, child_id)
-                    if child_name not in names and child_name in self.item_facts:
+                    if child_name not in names and child_name in self.item_facts and keep_observation_name(child_name):
                         names.insert(index + 1, child_name)
                 for seat_id in world.seats(entity_id):
                     seat_name = self._entity_label(world, seat_id)
-                    if seat_name not in names and seat_name in self.item_facts:
+                    if seat_name not in names and seat_name in self.item_facts and keep_observation_name(seat_name):
                         names.insert(index + 1, seat_name)
                 parent_id = world.parent(entity_id)
                 if parent_id and world.relation(entity_id) == "on":
                     for seat_id in world.seats(parent_id):
                         seat_name = self._entity_label(world, seat_id)
-                        if seat_name not in names and seat_name in self.item_facts:
+                        if seat_name not in names and seat_name in self.item_facts and keep_observation_name(seat_name):
                             names.insert(index + 1, seat_name)
             index += 1
         scene = next(
@@ -732,13 +741,24 @@ class ItemFactsProvider(CloudflareTurnProvider):
         scene = next(
             scene for scene in self.state.package.scenes if scene.metadata.scene_id == self.state.current_scene_id
         )
-        return build_observation_context(
+        context = build_observation_context(
             current_world,
             self.state.package.world.protagonist_id,
             request,
             label=self._entity_label,
             completed_actions=self._observation_completed_actions(),
             scene_location_id=scene.metadata.location_id,
+        )
+
+        def keep_name(name: str) -> bool:
+            entity_id = current_world.resolve(name)
+            return entity_id is None or not entity_is_protected(self.state, entity_id)
+
+        return dataclasses.replace(
+            context,
+            visible_things=tuple(thing for thing in context.visible_things if keep_name(thing.name)),
+            contingent_things=tuple(thing for thing in context.contingent_things if keep_name(thing.name)),
+            required=tuple(name for name in context.required if keep_name(name)),
         )
 
     def _required_observation_names(self, context: ObservationContext) -> tuple[str, ...]:
@@ -1388,6 +1408,10 @@ class ItemFactsProvider(CloudflareTurnProvider):
         if dropped_under:
             under = False
         if entity_id == place_parent:
+            return
+        if entity_id == self.state.package.world.protagonist_id and world.restates_seated_place(
+            entity_id, place_parent
+        ):
             return
         current_parent = world.parent(entity_id)
         current_relation = world.relation(entity_id)
