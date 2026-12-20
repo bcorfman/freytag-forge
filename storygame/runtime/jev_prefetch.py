@@ -192,13 +192,11 @@ def question_specs(
     relocates: Iterable[str] = (),
     boards: Iterable[str] = (),
     searches: Iterable[str] = (),
-    sitting: Iterable[str] = (),
 ) -> tuple[JevQuestion, ...]:
     from storygame.runtime.jev_questions import (
         boards_vehicle_payload,
         relocates_thing_payload,
         searches_underneath_payload,
-        sits_at_thing_payload,
     )
 
     specs: list[JevQuestion] = []
@@ -208,9 +206,6 @@ def question_specs(
     for name in boards:
         state, questions = boards_vehicle_payload(command, name)
         specs.append(JevQuestion("boards_vehicle", state, questions))
-    for name in sitting:
-        state, questions = sits_at_thing_payload(command, name)
-        specs.append(JevQuestion("sits_at_thing", state, questions))
     for name in searches:
         state, questions = searches_underneath_payload(command, name)
         specs.append(JevQuestion("searches_underneath", state, questions))

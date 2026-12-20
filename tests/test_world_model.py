@@ -322,7 +322,6 @@ def test_shipped_package_declares_no_world_effects() -> None:
         "patrol_on_scene",
         "patrol_in_house",
         "patrol_departed",
-        "friend_tea_cooled",
         "theorist_name_kept",
         "theorist_name_erased",
         "dock_water_matched",

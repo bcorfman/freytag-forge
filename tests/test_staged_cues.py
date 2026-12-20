@@ -79,7 +79,6 @@ def test_unavailable_first_ranked_cue_skips_to_next_available_cue() -> None:
 
 def test_1a_cue_is_available_from_its_assert_cost() -> None:
     state = _state_1a()
-    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
 
     assert RuntimeEngine(state, lambda _input: {"segments": []})._cue_reveal_available("federal_program_known")
 
@@ -87,7 +86,6 @@ def test_1a_cue_is_available_from_its_assert_cost() -> None:
 def test_1a_turn_1_stages_continuity_initiative_cue() -> None:
     state = _state_1a()
     state.turn_index = 1
-    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
 
     RuntimeEngine(state, lambda _input: {"segments": []})._activate_pacing()
 

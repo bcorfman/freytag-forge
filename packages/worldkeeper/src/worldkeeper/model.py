@@ -1164,23 +1164,6 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
             if candidate.seat_for == entity_id and self.is_visible(candidate.id)
         )
 
-    def seat_to_sit_at(self, entity_id, sitter_id) -> str | None:
-        """Return the visible seat selected by sitting at an entity, if any."""
-        if not self.exists(entity_id) or not self.exists(sitter_id):
-            return None
-        if self._is_a(entity_id, "vehicle") or not self.is_visible(entity_id):
-            return None
-        candidates = []
-        if self._is_seat(entity_id):
-            candidates.append(entity_id)
-        candidates.extend(sorted(self.seats(entity_id)))
-        for seat_id in candidates:
-            if self.current_seat(sitter_id) == seat_id:
-                return None
-            if self.has_room(seat_id, sitter_id):
-                return seat_id
-        return None
-
     def vehicle_seats(self, vehicle_id):
         """Return visible enterable supporter seats inside a vehicle."""
         seats = [entity_id for entity_id in self._all_vehicle_seats(vehicle_id) if self.is_visible(entity_id)]
@@ -1386,18 +1369,6 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
         if seat_id and self._is_seat(seat_id) and self.seat_anchor(seat_id) is not None:
             return seat_id
         return None
-
-    def restates_seated_place(self, entity_id, place_id) -> bool:
-        """Return whether a place names the seat or its non-vehicle surroundings."""
-        if not self.exists(entity_id) or not self.exists(place_id):
-            return False
-        seat_id = self.current_seat(entity_id)
-        if seat_id is None:
-            return False
-        anchor = self.seat_anchor(seat_id)
-        if anchor is None or self._is_a(anchor, "vehicle"):
-            return False
-        return place_id in {seat_id, anchor, self.area(seat_id)}
 
     def seat_anchor(self, seat_id) -> str | None:
         """Return the declared or containing-vehicle anchor for a seat."""

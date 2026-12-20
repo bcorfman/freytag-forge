@@ -260,15 +260,6 @@ class RuntimeState(BaseModel):
             # Known limit: Engine._prepare_handoff's fallback_text path selects no knowledge ID,
             # so an entry delivered by that forced handoff is not marked narrated.
             candidate_facts.assert_fact(Fact(predicate="knowledge_narrated", subject=knowledge_id, value="true"))
-        from storygame.runtime.knowledge import SPOKEN_OVERLAP_THRESHOLD, spoken_overlap
-
-        narration = " ".join(segment.text for segment in proposal.segments)
-        for item in self.package.knowledge.knowledge:
-            if not item.voiceable or self.current_scene_id not in item.available_in_scenes:
-                continue
-            spoken_texts = tuple(item.speaker_text.values()) or (item.statement,)
-            if any(spoken_overlap(text, narration) >= SPOKEN_OVERLAP_THRESHOLD for text in spoken_texts):
-                candidate_facts.assert_fact(Fact(predicate="line_spoken", subject=item.id, value="true"))
         next_scene_id = self.current_scene_id
         next_phase = self.phase
         if proposal.transition:

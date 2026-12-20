@@ -59,9 +59,7 @@
       "bridge_2c_combined_plan",
       "bridge_3a_command_assault",
       "detention_lockdown_3a",
-      "friend_tea_cools_1a",
       "home_search_narrows_1a",
-      "kitchen_walls_seen_from_door_1a",
       "override_deadline_3a",
       "park_lockdown_1b",
       "patrol_arrives_1a",
@@ -98,12 +96,6 @@
     {
       "object": null,
       "predicate": "archive_crisis_understood",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "back_door_examined",
       "subject": "story",
       "value": "true"
     },
@@ -265,12 +257,6 @@
     },
     {
       "object": null,
-      "predicate": "friend_tea_cooled",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "home_search_window_narrowing",
       "subject": "story",
       "value": "true"
@@ -399,12 +385,6 @@
       "object": null,
       "predicate": "knowledge_narrated",
       "subject": "k_sl_3a_d_r2",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "lemon_cake_calendar_read",
-      "subject": "story",
       "value": "true"
     },
     {
@@ -654,19 +634,7 @@
       "value": null
     },
     {
-      "object": "friend_tea_cooled",
-      "predicate": "world_effects_applied",
-      "subject": "story",
-      "value": null
-    },
-    {
       "object": "key_evidence_recovered",
-      "predicate": "world_effects_applied",
-      "subject": "story",
-      "value": null
-    },
-    {
-      "object": "lemon_cake_calendar_read",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
@@ -766,12 +734,6 @@
         "value": "closed"
       },
       {
-        "object": "steaming",
-        "predicate": "wk_axis",
-        "subject": "friend_tea_mug",
-        "value": "steaming"
-      },
-      {
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "hooded_woman",
@@ -860,12 +822,6 @@
         "predicate": "wk_moved",
         "subject": "override_codes",
         "value": null
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "back_hall",
-        "value": "friend_home"
       },
       {
         "object": null,
@@ -1238,12 +1194,6 @@
         "predicate": "wk_place_text",
         "subject": "wrist_tags",
         "value": "on the captives' wrists under their long sleeves, each stamped with a designation and the same transfer date, already past"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "back_hall",
-        "value": "in"
       },
       {
         "object": null,
