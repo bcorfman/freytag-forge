@@ -16,11 +16,8 @@ from storygame.story_source.lookup import story_text
 from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-CUE_TEXT = (
-    sw(
-        "$player.first's initials, KMS, are newly carved into a drawer of $friend.first's workstation. $player.first did not carve them. "  # noqa: E501
-    )
-    + "In college they left notes for each other under desk drawers."
+CUE_TEXT = sw(
+    "$player.first's eyes keep going back to the drawer in $friend.first's workstation. Something small is scratched low on its front, the kind of mark you would only see from the chair."  # noqa: E501
 )
 MICHELLE_KNEW_SENTENCE = sw("$friend.first always knew where $player.first would look.")
 

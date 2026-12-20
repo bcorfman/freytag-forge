@@ -16,7 +16,7 @@ from storygame.story_package.loader import load_story_package
 
 ROOT = Path(__file__).parents[1]
 STORY = ROOT / "data" / "stories" / "continuity-initiative"
-LETTERS = "Three letters are scratched beside the handle, small enough to miss: KMS."
+LETTERS = "Three letters are scratched low on the drawer front, beside the handle, small enough to miss: KMS."
 
 
 def _state() -> RuntimeState:
