@@ -91,6 +91,19 @@ test("does not require events from scenes after or before the reached scene", ()
   );
 });
 
+test("requires the departure event reached by the second piece of a compound command", () => {
+  const pacing = fakePacing([{ id: "departure_due", scene_id: "A", target_turn: 3 }]);
+
+  assert.deepEqual(requiredPacingEvents({
+    pacing,
+    sourceSceneId: "A",
+    reachedSceneId: "B",
+    observedTurns: 0,
+    turnsSinceSceneEntry: 1,
+    committedTurns: 2,
+  }), ["departure_due"]);
+});
+
 test("does not compare a destination turn counter with source-scene events", () => {
   const pacing = fakePacing([
     { id: "source_late", scene_id: "A", target_turn: 5 },
@@ -136,7 +149,7 @@ test("does not require transfer_window_1c after the real 1C early exit", () => {
   });
 
   assert.equal(required.includes("transfer_window_1c"), false);
-  assert.deepEqual(required, []);
+  assert.deepEqual(required, ["van_arrives_1c", "crossing_signal_1c"]);
 });
 
 test("returns a non-clarification payload without submitting an answer", async () => {

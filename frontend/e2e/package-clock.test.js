@@ -130,13 +130,18 @@ test("loads the real package and resolves turn milestones", () => {
       "drawer_gap_returns_1a",
       "pursuit_1b",
       "park_lockdown_1b",
+      "van_arrives_1c",
+      "crossing_signal_1c",
+      "heard_closes_window_1c",
       "transfer_window_1c",
       "transfer_nudge_1c",
       "transfer_withdrawal_1c",
+      "ramp_closing_1c",
       "supervisor_impatience_2a",
       "inspection_window_2a",
       "inspection_nudge_2a",
       "inspection_recovery_2a",
+      "loop_voice_signed_2b",
       "audit_window_2b",
       "audit_nudge_2b",
       "audit_recovery_2b",
@@ -145,6 +150,7 @@ test("loads the real package and resolves turn milestones", () => {
       "purge_recovery_2c",
       "override_deadline_3a",
       "detention_lockdown_3a",
+      "watch_with_friend_3a",
       "destruction_3b",
       "relay_power_3b",
       "collapse_3c",
@@ -206,6 +212,7 @@ test("reports conditional events in the real package pacing", () => {
 
   assert.equal(projection.isConditional("officer_presses_1a"), true);
   assert.equal(projection.isConditional("transfer_nudge_1c"), true);
+  assert.equal(projection.isConditional("loop_voice_signed_2b"), true);
   assert.equal(projection.isConditional("patrol_arrives_1a"), false);
   assert.equal(projection.isConditional("purge_window_2c"), false);
 });
@@ -218,15 +225,15 @@ test("selects pending real-package events by conditionality and turn", () => {
   assert.notEqual(atTurnFive?.event_id, "officer_presses_1a");
 
   const atTurnFour = nextPendingEvent(pacing, "1A", 4, new Set());
-  assert.equal(atTurnFour?.event_id, "patrol_arrives_1a");
-  assert.equal(atTurnFour?.target_turn, 6);
-  assert.equal(pacing.isConditional(atTurnFour.event_id), false);
+  assert.equal(atTurnFour?.event_id, "player_steadies_1a");
+  assert.equal(atTurnFour?.target_turn, 5);
+  assert.equal(pacing.isConditional(atTurnFour.event_id), true);
 
   const afterPatrolArrives = nextPendingEvent(
     pacing,
     "1A",
     4,
-    new Set(["patrol_arrives_1a"]),
+    new Set(["player_steadies_1a", "patrol_arrives_1a"]),
   );
   assert.equal(afterPatrolArrives?.event_id, "patrol_enters_1a");
   assert.equal(afterPatrolArrives?.target_turn > 4, true);

@@ -2,10 +2,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from storygame.runtime.candidate_matcher import _matches_all
+from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
+from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
 from tests.story_words import sw
@@ -53,9 +58,13 @@ def test_1c_reading_pointer_matches_real_matcher() -> None:
         "k_sl_1c_c_reach_her": ("Give the hooded woman my watch.",),
         "k_sl_1c_c_secure_route": (
             sw("Ask $theorist.first about the transfer route."),
+            sw("Follow $theorist.first through the service entrance."),
             sw("Use the $route_clue.noun on the service entrance."),
         ),
-        "k_sl_1c_h_r1": ("Compare the blanket number with my sequence.",),
+        "k_sl_1c_h_r1": (
+            "Compare the blanket number with my sequence.",
+            "Look at the number sequence.",
+        ),
         "": (
             "Examine the locked stairs and the surrounding service level for a way to unlock or bypass them.",
             "Climb down the ramp to the service level.",
@@ -99,3 +108,71 @@ def test_1c_a_delivery_is_accepted_after_facility_proof() -> None:
     assert text in result.narration
     assert state.facts.matching("facility_proof", subject="story")
     assert not state.facts.matching("captives_confirmed_alive", subject="story")
+
+
+@pytest.mark.parametrize("choose_watch", [True, False], ids=["watch", "service-entrance"])
+def test_crossing_signal_shows_the_clue_before_either_choice(choose_watch: bool) -> None:
+    state = _scene_1c_state()
+    state.facts.assert_fact(Fact(predicate="bench_clues_recovered", subject="story", value="true"))
+    apply_scene_placements(PACKAGE, state.facts, "1C")
+    assert not apply_world_effects(PACKAGE, state.facts)
+
+    def play(command: str, prose: str, claim_id: str | None = None) -> str:
+        calls = [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": {
+                    "prose": sw(prose),
+                    "attempt": {"about": [], "relocates": []},
+                    "clarify": [],
+                    "additions": [],
+                    "changes": [],
+                    "commitments": [],
+                    "discovery": f"o:{claim_id}" if claim_id else None,
+                },
+            },
+        ]
+        if claim_id:
+            calls.append(
+                {
+                    "kind": "review",
+                    "piece": 1,
+                    "reply": {
+                        "answers_command": "yes",
+                        "changes_match": "yes",
+                        "discovery_met": "yes",
+                        "conflicts": [],
+                    },
+                }
+            )
+        return run_draft_line(state, command, FakeModel(calls)).published
+
+    play("Inspect the tire tracks.", "$player.first studies the tire tracks.")
+    arrival = play("Look at the van.", "$player.first looks toward the van.")
+    assert "C-118-06" in arrival
+    assert "C-118-07" not in arrival
+
+    signal = play("Read the transit token.", "$player.first turns the token over.")
+    assert "C-118-06" in signal
+    assert "C-118-07" in signal
+    assert "your watch in her hand" in signal
+    assert "Keep quiet or they'll hurry her down the ramp." in signal
+    assert "follow me through the service entrance" in signal
+    assert not state.facts.matching("friend_reached", subject="story")
+
+    if choose_watch:
+        result = play("Give the hooded woman my watch.", "$player.first reaches out.", "k_sl_1c_c_reach_her")
+        assert "birthday watch, engraved on the back" in result
+        assert state.facts.matching("possible_friend_reached", subject="story")
+        assert world_for(PACKAGE, state.facts).holder("player_watch") == "hooded_woman"
+        assert not state.facts.matching("service_level_access_known", subject="story")
+    else:
+        result = play(
+            sw("Follow $theorist.first through the service entrance."),
+            "$player.first follows $theorist.first.",
+            "k_sl_1c_c_secure_route",
+        )
+        assert "We know the way now" in result
+        assert state.facts.matching("service_level_access_known", subject="story")
+        assert not state.facts.matching("possible_friend_reached", subject="story")

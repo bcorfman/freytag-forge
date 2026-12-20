@@ -455,6 +455,7 @@ items:
     scoped_aliases:
     - token
     noun: transit token
+    description: Three square notches cut into one edge. Their outline matches the rubbing on the handwritten $coded_clue.noun.
   friend_photograph:
     name: photograph of an unknown person
     scoped_aliases:
@@ -470,6 +471,7 @@ items:
     - handwritten sequence
     hidden: true
     noun: number sequence
+    description: A pencil rubbing of three square notches sits beside a row of numbers. The separate bottom line reads $friend_designation and is underlined twice.
   override_codes:
     name: emergency override codes
     hidden: true

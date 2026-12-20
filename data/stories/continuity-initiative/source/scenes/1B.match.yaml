@@ -46,10 +46,15 @@ claims:
       - compare
       - line up
       - check
-    - - $route_clue.noun
-      - token
-    - - handwritten $coded_clue.noun
-      - $coded_clue.noun
+      - inspect
+      - examine
+      - look at
+      - read
+      - study
+      - what is
+      - what does
+    - - $coded_clue.noun
+      - handwritten sequence
       - numbers
     must_convey: []
   k_sl_1b_a_r2:

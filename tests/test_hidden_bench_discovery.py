@@ -5,6 +5,8 @@ import json
 import pytest
 
 from storygame.runtime.cloudflare import CloudflareTurnProvider
+from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
@@ -85,6 +87,9 @@ def test_underside_commands_recover_all_hidden_bench_clues(monkeypatch: pytest.M
     world = world_for(PACKAGE, state.facts)
 
     assert result.selected_knowledge_ids == (DISCOVERY,)
+    assert "Three square notches" in result.narration
+    assert "pencil rubbing" in result.narration
+    assert "C-118-07" in result.narration
     assert POINTER not in result.selected_knowledge_ids
     assert _has_fact(state, RECOVERY_FACT)
     assert not _has_fact(state, POINTER_FACT)
@@ -196,8 +201,47 @@ def test_questioning_the_man_remains_ungated_before_recovery(monkeypatch: pytest
     result = _engine(monkeypatch, state).turn(sw("Ask the man about $friend.first."))
 
     assert result.selected_knowledge_ids == ("k_sl_1b_b_r2",)
+    assert sw("My name is $theorist.first $theorist.last.") in result.narration
     assert _has_fact(state, "theorist_identified")
     assert not _has_fact(state, RECOVERY_FACT)
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "reveal"),
+    [
+        (sw("Ask the stranger about $friend.first."), "Show him the photo.", "k_sl_1b_b_r2"),
+        ("Show him the photo.", sw("Ask the stranger about $friend.first."), "k_sl_1b_b_r1"),
+    ],
+)
+def test_draft_introduces_the_stranger_on_the_first_identifying_action(first: str, second: str, reveal: str) -> None:
+    state = _fresh_1b_state(recovered=True)
+    reply = {
+        "prose": "The man listens.",
+        "attempt": {"about": [], "relocates": []},
+        "clarify": [],
+        "additions": [],
+        "changes": [],
+        "commitments": [],
+        "discovery": f"o:{reveal}",
+    }
+    first_model = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": reply},
+            {
+                "kind": "review",
+                "piece": 1,
+                "reply": {"answers_command": "yes", "changes_match": "yes", "discovery_met": "yes", "conflicts": []},
+            },
+        ]
+    )
+
+    introduction = sw("My name is $theorist.first $theorist.last.")
+    assert introduction in run_draft_line(state, first, first_model).published
+    assert _has_fact(state, "theorist_identified")
+
+    second_model = FakeModel([{"kind": "draft", "piece": 1, "reply": {**reply, "discovery": None}}])
+    assert introduction not in run_draft_line(state, second, second_model).published
+    assert {"k_sl_1b_b_r1", "k_sl_1b_b_r2"}.isdisjoint(second_model.requests[0].handles.values())
 
 
 @pytest.mark.parametrize(
@@ -205,6 +249,9 @@ def test_questioning_the_man_remains_ungated_before_recovery(monkeypatch: pytest
     (
         (sw("Examine $friend.first's photograph."), "k_sl_1b_a_r2", "theorist_face_known"),
         (sw("Compare the $route_clue.noun with the $coded_clue.noun."), "k_sl_1b_a_r1", "transport_route_identified"),
+        ("Compare the token with the numbers.", "k_sl_1b_a_r1", "transport_route_identified"),
+        ("Read the handwritten number sequence.", "k_sl_1b_a_r1", "transport_route_identified"),
+        ("Look at the number sequence.", "k_sl_1b_a_r1", "transport_route_identified"),
         (sw("Show $friend.first's photograph to the man."), "k_sl_1b_b_r1", "theorist_identified"),
     ),
 )
@@ -227,6 +274,39 @@ def test_recovered_bench_find_is_not_rediscovered(monkeypatch: pytest.MonkeyPatc
 
     assert result.selected_knowledge_ids == ()
     assert _has_fact(state, RECOVERY_FACT)
+
+
+def test_draft_can_read_the_underlined_number_after_examining_the_photo() -> None:
+    state = _fresh_1b_state(recovered=True)
+    state.fired_event_ids.add("SL-1B-A")
+    state.facts.assert_fact(Fact(predicate="theorist_face_known", subject="story", value="true"))
+    model = FakeModel(
+        [
+            {
+                "kind": "draft",
+                "piece": 1,
+                "reply": {
+                    "prose": sw("$player.first reads the twice-underlined line: C-118-07."),
+                    "attempt": {"about": [], "relocates": []},
+                    "clarify": [],
+                    "additions": [],
+                    "changes": [],
+                    "commitments": [],
+                    "discovery": None,
+                },
+            },
+        ]
+    )
+
+    result = run_draft_line(state, "Look at the number sequence.", model)
+
+    paper = next(
+        thing
+        for thing in model.requests[0].payload["scene"]["things"]
+        if thing["name"] == sw("handwritten $coded_clue.noun")
+    )
+    assert "C-118-07" in paper["description"]
+    assert "C-118-07" in result.published
 
 
 def test_recovered_bench_pointer_is_gated_off(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -16,8 +16,8 @@ Part of [the testing runbook](../testing-runbook.md).
 
 ## 6. Hosted E2E categories (billed)
 
-**Purpose:** Exercise the deployed frontend, FastAPI service, and Cloudflare
-Worker end to end.
+**Purpose:** Drive the checkout's frontend in Playwright against the deployed
+staging FastAPI service and Cloudflare Worker.
 
 The blind player enters later scenes with seeded entry on staging only; seeded
 entry defaults to the committed canonical snapshot, while `thorough` and
@@ -37,7 +37,7 @@ source .env && cd frontend && E2E_TURN_TIMEOUT_MS=90000 npm run test:e2e -- --gr
 | Tag | Checks | Extra cost or setup |
 | --- | --- | --- |
 | `@smoke` | Session, opening, one turn; writes `artifacts/e2e-smoke-loaded.png` | Narration calls |
-| `@spine` | Scripted traversal toward 3C; delivery telemetry in `artifacts/e2e-spine.json` | Long run; use the 90 s timeout |
+| `@spine` | Scripted traversal through the 3C ending, with plot and delivery evidence in `artifacts/e2e-spine.json` | Long run; use the 90 s timeout |
 | `@storylets`, `@npc`, `@world-state`, `@safety` | Category policies | Narration calls |
 | `@llm-judge` | Two free-text turns judged for responsiveness | `OPENAI_API_KEY`; `E2E_JUDGE_MODEL` defaults to `gpt-5.6-luna` |
 | `@timed-events` | Pressure event fires via the test clock | See section 8 |
@@ -55,8 +55,10 @@ source .env && cd frontend && E2E_TURN_TIMEOUT_MS=90000 npm run test:e2e -- --gr
 - In `@spine` telemetry, `fallback_turns` counts turns where the player read
   authored fallback prose instead of responsive narration. Watch it when
   changing `must_convey` groups.
-- `@spine` and `@storylets` do not assert full storylet, branch, or ending
-  coverage. Do not claim that coverage from them.
+- `@spine` checks one ending route. When the API supplies attempt bundles it
+  checks committed reveal chains. On the draft API it checks the public
+  pacing and storylet IDs in `plot`. The run reports `chains: null` when
+  attempt bundles are unavailable.
 - A single HTTP 503 or a browser CORS error ends a run: rerun once before
   investigating. See section 11 for other failures.
   See [diagnosing hosted failures](worker-and-failures.md#11-diagnosing-hosted-failures).
