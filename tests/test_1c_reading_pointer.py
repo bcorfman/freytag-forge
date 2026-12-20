@@ -157,6 +157,7 @@ def test_crossing_signal_shows_the_clue_before_either_choice(choose_watch: bool)
     assert "C-118-06" in signal
     assert "C-118-07" in signal
     assert "your watch in her hand" in signal
+    assert "Keep quiet or they'll hurry her down the ramp." in signal
     assert "follow me through the service entrance" in signal
     assert not state.facts.matching("friend_reached", subject="story")
 
