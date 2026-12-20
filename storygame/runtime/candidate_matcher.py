@@ -180,7 +180,7 @@ def uniquely_matched_authored_handoff(
     candidates: tuple[RevealCandidate, ...],
     *,
     typed_input: str | None = None,
-    preferred_ids: frozenset[str] = frozenset(),
+    whole_command_ids: frozenset[str] = frozenset(),
 ) -> AuthoredHandoff | None:
     """Return one handoff only when exactly one projected candidate opts in.
 
@@ -191,9 +191,9 @@ def uniquely_matched_authored_handoff(
     candidates yield to any non-repeatable candidate, then matches with the
     most evidence groups are preferred. If that still leaves a tie and
     ``typed_input`` is provided, candidates whose complete action evidence
-    also matches the typed input are preferred when any exist. Explicitly
-    preferred IDs can break a remaining tie without winning over a more
-    specific match.
+    also matches the typed input are preferred when any exist. A candidate
+    in ``whole_command_ids`` must match the complete command in group order.
+    Such matches can break a tie with loose matches.
     """
 
     matches = []
@@ -201,7 +201,8 @@ def uniquely_matched_authored_handoff(
         delivery_text = candidate.delivery_text
         if not candidate.action_evidence or not isinstance(delivery_text, str) or not delivery_text.strip():
             continue
-        if _matches_all(candidate.action_evidence, player_input):
+        matches_evidence = _matches_whole_command if candidate.id in whole_command_ids else _matches_all
+        if matches_evidence(candidate.action_evidence, player_input):
             matches.append((candidate, delivery_text))
     if not matches:
         return None
@@ -214,8 +215,8 @@ def uniquely_matched_authored_handoff(
         typed_matches = [match for match in matches if _matches_all(match[0].action_evidence, typed_input)]
         if typed_matches:
             matches = typed_matches
-    if len(matches) > 1 and preferred_ids:
-        matches = [match for match in matches if match[0].id in preferred_ids] or matches
+    if len(matches) > 1 and whole_command_ids:
+        matches = [match for match in matches if match[0].id in whole_command_ids] or matches
     if len(matches) != 1:
         return None
     candidate, delivery_text = matches[0]
@@ -231,6 +232,27 @@ def _matches_all(groups: tuple[tuple[str, ...], ...], player_input: str) -> bool
 
 
 def _matches_one_group(phrases: tuple[str, ...], action_words: tuple[str, ...]) -> bool:
+    return any(_phrase_is_present(phrase, action_words) for phrase in _phrase_forms(phrases))
+
+
+def _matches_whole_command(groups: tuple[tuple[str, ...], ...], player_input: str) -> bool:
+    words = _words(player_input)
+    if words[:1] == ("please",):
+        words = words[1:]
+    words = tuple(word for word in words if word not in {"a", "an", "the"})
+    offsets = {0}
+    for group in groups:
+        forms = _phrase_forms(group)
+        offsets = {
+            offset + len(phrase)
+            for offset in offsets
+            for phrase in forms
+            if _same_phrase(phrase, words[offset : offset + len(phrase)])
+        }
+    return len(words) in offsets
+
+
+def _phrase_forms(phrases: tuple[str, ...]) -> tuple[tuple[str, ...], ...]:
     accepted_phrases = set(phrases)
     for phrase in phrases:
         normalized_phrase = " ".join(_words(phrase))
@@ -239,7 +261,7 @@ def _matches_one_group(phrases: tuple[str, ...], action_words: tuple[str, ...]) 
                 accepted_phrases.update(synonym_class)
                 if synonym_class is _SYNONYM_CLASSES[0]:
                     accepted_phrases.update(_LOOK_OPERATIONS)
-    return any(_phrase_is_present(_words(phrase), action_words) for phrase in accepted_phrases)
+    return tuple(_words(phrase) for phrase in accepted_phrases)
 
 
 def _phrase_is_present(phrase: tuple[str, ...], action: tuple[str, ...]) -> bool:
@@ -248,9 +270,13 @@ def _phrase_is_present(phrase: tuple[str, ...], action: tuple[str, ...]) -> bool
     width = len(phrase)
     for start in range(len(action) - width + 1):
         action_slice = action[start : start + width]
-        if action_slice == phrase or (width == 1 and _singular_plural_match(phrase[0], action_slice[0])):
+        if _same_phrase(phrase, action_slice):
             return True
     return False
+
+
+def _same_phrase(phrase: tuple[str, ...], words: tuple[str, ...]) -> bool:
+    return phrase == words or (len(phrase) == len(words) == 1 and _singular_plural_match(phrase[0], words[0]))
 
 
 def _singular_plural_match(authored_word: str, action_word: str) -> bool:

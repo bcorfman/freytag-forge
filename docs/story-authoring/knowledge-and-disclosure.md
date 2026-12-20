@@ -36,9 +36,10 @@ deliberately for each new declaration. `protected_knowledge` and
   that earns the claim. It is shown only with an already eligible candidate and
   guides the narrator; it never commits a fact or replaces validation.
 - `draft_exact_handoff: true` lets the draft runtime deliver an eligible
-  realization when the command matches all its action evidence. It requires
-  authored delivery text and `earn_when`. A more specific match takes
-  precedence. On a turn with no other proposed changes, the authored
+  realization when its action evidence groups match the entire command in
+  order. Use specific target names. The matcher can skip articles and an
+  initial "please." The realization requires authored delivery text and
+  `earn_when`. On a turn with no other proposed changes, the authored
   observation supplies the prose for that command.
 - `reach` lists world items, characters or groups the protagonist must be
   together with. The loader validates every id, and the runtime checks reach

@@ -117,12 +117,14 @@ def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
 
 def _commit_without_discovery_context(context: DraftContext, review_raw: str) -> DraftLineResult:
     delivery_text = context.delivery_text
+    denied_reveal_id = context.reveal_id
     context.reveal_id = None
     context.delivery_text = None
     context.proposal = context.proposal.model_copy(
         update={
             "segments": tuple(segment for segment in context.proposal.segments if segment.text != delivery_text),
             "selected_knowledge_ids": (),
+            "events": tuple(event for event in context.proposal.events if denied_reveal_id not in event.knowledge_ids),
         }
     )
     result = _commit(context)
@@ -250,6 +252,13 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
             usable=True,
         )
         return DraftLineResult("", (record,))
+    exact_handoff_claim = (
+        reply.discovery is not None
+        and starting.package.knowledge_indexes.by_id[prepared.request.handles[reply.discovery]].draft_exact_handoff
+    )
+    if exact_handoff_claim and dropped_addition_fallback is not None:
+        reply = replace(reply, discovery=None)
+        forced_discovery = None
     proposal = _build_proposal(prepared, starting, base, raw, parsed, reply, engine, changes)
     if isinstance(proposal, DraftLineResult):
         return proposal
@@ -261,6 +270,7 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         command = command[7:].lstrip()
     game_owned_discovery = forced_discovery is not None or (
         claimed_discovery
+        and not exact_handoff_claim
         and any(command.startswith(f"{verb} ") for verb in ("plug", "insert", "read", "view", "check"))
     )
     discovery = proposal[4]

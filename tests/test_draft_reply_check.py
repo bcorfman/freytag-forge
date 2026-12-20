@@ -259,7 +259,7 @@ def test_looking_at_the_drawer_shows_the_letters():
     assert LETTERS in result.published
 
 
-@pytest.mark.parametrize("command", ("Examine the workstation.", "Examine the markings."))
+@pytest.mark.parametrize("command", ("Examine the workstation.", "Examine the markings.", "Look at the drawer handle."))
 def test_direct_inspection_delivers_the_authored_drawer_letters(command):
     state = _state()
     prose = "Kristin cannot make sense of the scratches."
@@ -271,6 +271,52 @@ def test_direct_inspection_delivers_the_authored_drawer_letters(command):
     assert prose not in result.published
     assert state.facts.matching("drawer_initials_found", subject="story")
     assert [request.kind for request in fake.requests] == ["draft"]
+
+
+@pytest.mark.parametrize(
+    "command",
+    ("Check the back door handle.", "Examine the mug on the workstation.", "Examine the photograph beside the drawer."),
+)
+def test_inspecting_a_different_target_does_not_force_the_drawer_letters(command):
+    state = _state()
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _draft()}])
+
+    result = run_draft_line(state, command, fake)
+
+    assert LETTERS not in result.published
+    assert not state.facts.matching("drawer_initials_found", subject="story")
+
+
+@pytest.mark.parametrize("discovery", (None, "o:k_sl_1a_m_r1"))
+def test_a_search_with_a_dropped_addition_does_not_silently_discover_the_letters(discovery):
+    state = _state()
+    draft = _draft(discovery)
+    draft["additions"] = [
+        {"ref": "new1", "name": "pencil", "kind": "thing", "parent": "drawer", "description": "A pencil."}
+    ]
+    fake = FakeModel([{"kind": "draft", "piece": 1, "reply": draft}])
+
+    result = run_draft_line(state, "Check the drawer handle for a pencil.", fake, repair_used=True)
+
+    assert "no pencil" in result.published
+    assert LETTERS not in result.published
+    assert not state.facts.matching("drawer_initials_found", subject="story")
+
+
+def test_a_model_claim_outside_an_exact_command_still_requires_review():
+    state = _state()
+    fake = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _draft("o:k_sl_1a_m_r1")},
+            {"kind": "review", "piece": 1, "reply": _review("no")},
+        ]
+    )
+
+    result = run_draft_line(state, "Check the back door handle.", fake)
+
+    assert [request.kind for request in fake.requests] == ["draft", "review"]
+    assert LETTERS not in result.published
+    assert not state.facts.matching("drawer_initials_found", subject="story")
 
 
 def test_searching_under_the_drawer_does_not_force_the_less_specific_letters_clue():
