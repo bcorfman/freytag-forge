@@ -180,6 +180,7 @@ def uniquely_matched_authored_handoff(
     candidates: tuple[RevealCandidate, ...],
     *,
     typed_input: str | None = None,
+    preferred_ids: frozenset[str] = frozenset(),
 ) -> AuthoredHandoff | None:
     """Return one handoff only when exactly one projected candidate opts in.
 
@@ -190,7 +191,9 @@ def uniquely_matched_authored_handoff(
     candidates yield to any non-repeatable candidate, then matches with the
     most evidence groups are preferred. If that still leaves a tie and
     ``typed_input`` is provided, candidates whose complete action evidence
-    also matches the typed input are preferred when any exist.
+    also matches the typed input are preferred when any exist. Explicitly
+    preferred IDs can break a remaining tie without winning over a more
+    specific match.
     """
 
     matches = []
@@ -211,6 +214,8 @@ def uniquely_matched_authored_handoff(
         typed_matches = [match for match in matches if _matches_all(match[0].action_evidence, typed_input)]
         if typed_matches:
             matches = typed_matches
+    if len(matches) > 1 and preferred_ids:
+        matches = [match for match in matches if match[0].id in preferred_ids] or matches
     if len(matches) != 1:
         return None
     candidate, delivery_text = matches[0]

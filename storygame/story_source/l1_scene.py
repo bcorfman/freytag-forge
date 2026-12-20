@@ -636,6 +636,7 @@ def _check_variant(value: object, address: str, issue: Issue, reveal_defaults: d
         "helps_exit": _rule("list"),
         "outcome": _rule("mapping"),
         "claim_id": _rule("str"),
+        "draft_exact_handoff": _rule("bool"),
         "says": _rule("str"),
         "when": _rule("any"),
         "text": _rule("str"),
@@ -676,7 +677,16 @@ def _check_variant(value: object, address: str, issue: Issue, reveal_defaults: d
 def _check_variant_claim(record: dict[Any, Any], address: str, issue: Issue, reveal_defaults: dict[Any, Any]) -> None:
     """Check claim-only variant fields and the claimless-variant restriction."""
 
-    claim_keys = {"says", "text", "text_when", "speaker_text", "audience", "commits_subset", "extra_claims"}
+    claim_keys = {
+        "says",
+        "text",
+        "text_when",
+        "speaker_text",
+        "audience",
+        "commits_subset",
+        "extra_claims",
+        "draft_exact_handoff",
+    }
     if "claim_id" not in record:
         for key in claim_keys & record.keys():
             issue("L1.claim_keys_without_claim", address, str(key), f"claim key {key!r} requires 'claim_id'")

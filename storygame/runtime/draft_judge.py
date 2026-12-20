@@ -506,6 +506,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
     reveal_id = None
     delivery_text = None
     discovery = None
+    use_authored_observation = False
     projection = engine.last_projection
     if reply.discovery is not None:
         reveal_id = prepared.request.handles[reply.discovery]
@@ -526,6 +527,11 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
                 discovery=discovery,
             )
             return DraftLineResult("", (record,))
+        use_authored_observation = (
+            prepared.forced_discovery == reveal_id
+            and item.draft_exact_handoff
+            and not (changes.records or reply.additions or reply.commitments)
+        )
     try:
         proposal, projection = _validated_proposal(
             starting,
@@ -534,6 +540,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             reveal_id,
             delivery_text,
             listed_names=listed_text_in(prepared.request.payload),
+            include_draft_prose=not use_authored_observation,
         )
     except ProposalValidationError as error:
         record = finish_refusal(
@@ -558,8 +565,10 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
     return proposal, reveal_id, delivery_text, projection, discovery, review, reasons
 
 
-def _validated_proposal(starting, reply, engine, reveal_id, delivery_text, *, listed_names=()):
-    segments = [NarrationSegment(kind="narration", text=reply.prose)]
+def _validated_proposal(
+    starting, reply, engine, reveal_id, delivery_text, *, listed_names=(), include_draft_prose=True
+):
+    segments = [NarrationSegment(kind="narration", text=reply.prose)] if include_draft_prose else []
     projection = engine.last_projection
     if reveal_id is not None:
         projection = projection.model_copy(update={"candidates": projection.reveal_universe})
@@ -776,12 +785,12 @@ def _new_boarding_lines(state, before):
     world = world_for(state.package, state.facts)
     previous = world_for(state.package, before.facts)
     protagonist = state.package.world.protagonist_id
-    if previous.vehicle_aboard(protagonist) is not None:
+    vehicle = world.vehicle_aboard(protagonist)
+    if vehicle is None or previous.vehicle_aboard(protagonist) is not None:
         return ()
     seat = world.current_seat(protagonist)
     if seat is None:
         return ()
-    vehicle = world.seat_anchor(seat)
     items = {item.id: item for item in state.package.world.items}
     lines = []
     if items.get(seat) is not None and items[seat].enter_text:
