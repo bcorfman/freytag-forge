@@ -20,9 +20,8 @@ def test_continuity_opening_lists_visible_start_area_layout(monkeypatch: pytest.
     lines = _things_lines(_opening_prompt(monkeypatch, _state_at(None)))
 
     assert lines[0].startswith(sw("- $player.first."))
-    assert "- workstation. Place: across the kitchen." in lines
-    # The back door is in the back hall, so the kitchen opening does not list it.
-    assert not any(line.startswith("- back door") for line in lines)
+    assert "- workstation. Place: across the kitchen from the back door." in lines
+    assert any(line.startswith("- back door.") for line in lines)
     assert not any(
         forbidden.casefold() in "\n".join(lines).casefold()
         for forbidden in (sw("$key_evidence.noun"), "drawer", "binder clips", "pens", "stapler")

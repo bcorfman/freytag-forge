@@ -7,7 +7,6 @@ import pytest
 
 from storygame.runtime.capture import WorldCapture, build_capture_provider
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.facts import Fact
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
@@ -320,7 +319,6 @@ def test_boarded_snapshot_round_trip_preserves_following_turn(monkeypatch: pytes
 
 def test_staged_cue_is_withheld_from_engine_text_out_of_reach(monkeypatch: pytest.MonkeyPatch) -> None:
     state, provider, engine = _real_boarding_engine()
-    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     delivery = next(item for item in PACKAGE.deliveries if item.fact_id == "federal_program_known")
     state.staged_cue_fact_id = delivery.fact_id
     state.staged_cue_stage = 1

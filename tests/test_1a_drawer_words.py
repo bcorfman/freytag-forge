@@ -7,7 +7,6 @@ from storygame.runtime.candidate_matcher import uniquely_matched_authored_handof
 from storygame.runtime.capture import build_capture_provider, capture_prompt_variant
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
-from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
@@ -16,8 +15,11 @@ from storygame.story_source.lookup import story_text
 from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-CUE_TEXT = sw(
-    "$player.first's eyes keep going back to the drawer in $friend.first's workstation. Something small is scratched low on its front, the kind of mark you would only see from the chair."  # noqa: E501
+CUE_TEXT = (
+    sw(
+        "$player.first's initials, KMS, are newly carved into a drawer of $friend.first's workstation. $player.first did not carve them. "  # noqa: E501
+    )
+    + "In college they left notes for each other under desk drawers."
 )
 MICHELLE_KNEW_SENTENCE = sw("$friend.first always knew where $player.first would look.")
 
@@ -138,7 +140,6 @@ def test_1a_handoff_cue_mentions_lower_edge_gap() -> None:
 
 def test_1a_drawer_cue_is_only_composed_once_at_the_provider_boundary(monkeypatch) -> None:
     engine, captured = _captured_engine(monkeypatch)
-    engine.state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
 
     first_turn = engine.turn("Look around.")
     second_turn = engine.turn("Look around.")

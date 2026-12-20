@@ -3,7 +3,7 @@ scene: 1A
 location: friend_home
 objective: Find evidence of $friend's disappearance
 freytag_phase: exposition
-situation: $friend's home is barely disturbed, but the back door stands ajar. $friend is missing, and her tablet and work bag are gone. $player knows $friend would not leave her kitchen like this.
+situation: $friend's home is otherwise untouched, but the back door has been forced. The deadbolt is still thrown. $friend is missing, and her tablet and work bag are gone. $player knows $friend would not leave her kitchen like this.
 pressure: Find evidence of $friend's disappearance
 turns:
   min: 13
@@ -50,7 +50,7 @@ setting:
 - A dog barks behind the empty house next door.
 - The rest of the house is quiet. $friend is not in it.
 prop_pool: []
-entry: "$friend's text came in a little after 4:00am, lost among the emergency alerts while $player finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed, and she told herself what she could: the networks were swamped, the whole city was shouting at once, and a dead line meant nothing by itself. Panic would not get her there any faster. She ran for her truck anyway, and she drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain, keeping her hands steady on the wheel and her mind off the worst answers. When she got to $friend's place, she knocked hard. The front door was unlocked, and she let herself in — making herself walk into the kitchen instead of bursting through it.\n\nThe house was wrong at a glance. $friend's chair lay tipped over at her workstation across the room, and her tablet and work bag were nowhere in sight. A mug, still lightly steaming, sat on the workstation above its one shallow drawer. Her stack of manuscript pages were dumped on the floor next to the chair. $player could see to the next room that the back door was ajar.\n\nYet under the wrongness was something stranger, which $player couldn't put a name to. A room where something terrible had just happened ought to have looked worse than this. Nothing had been dragged. Even the manuscript on the floor looked like it had just been pushed off the desk. Little else was out of place, and the chair lay there almost neatly. $player was too keyed up to consider any more than first impressions, and she didn't trust what her fears offered. She took one slow breath and called for $friend.nickname.\n\n"
+entry: "$friend's text came in a little after 4:00am, lost among the emergency alerts while $player finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed, and she told herself what she could: the networks were swamped, the whole city was shouting at once, and a dead line meant nothing by itself. Panic would not get her there any faster. She ran for her truck anyway, and she drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain, keeping her hands steady on the wheel and her mind off the worst answers. When she got to $friend's place, she knocked hard. The front door was unlocked, and she let herself in — making herself walk into the kitchen instead of bursting through it.\n\nThe kitchen was wrong at a glance. $friend's chair lay tipped over at her workstation across the room, and her tablet and work bag were nowhere in sight. A mug sat on the workstation, above its one shallow drawer, beside a stack of manuscript pages. The calendar and the lake photograph hung by the refrigerator, where they always had, and the refrigerator hummed on as if it were any other morning. Under the wrongness was something odder, which $player couldn't put a name to. A room where something terrible had just happened ought to have looked worse than this. Nothing was spilled or scattered, and nothing had been dragged. Little else was out of place, and the chair lay there almost neatly. $player was too keyed up to read any of it properly yet, and she didn't trust the first conclusion her fear offered. She took one slow breath and called for $friend.nickname.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_1a_entry
@@ -79,11 +79,11 @@ outline:
   title: $friend Is Gone
   details:
   - missing tablet and work bag
-  - back door in the back hall, standing ajar
-  - mug of tea, steaming, then faintly warm
-  - unbroken reading glasses on the floor with the manuscript pages
+  - splintered back door frame and thrown deadbolt
+  - lukewarm mug of tea
+  - folded reading glasses on manuscript pages
   - wall calendar and lake photograph
-  prose: "$player reaches $friend's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. $player takes in the kitchen at a glance on arrival but is too frantic to read it yet. From the start the room feels slightly wrong in a way she cannot name. Through the doorway to the back hall, the back door stands ajar. That glimpse is all she gets until she goes to it.\n\nEach thing she looks at closely is one small click, never stated as a conclusion:\n\n* The chair at $friend.nickname's workstation lies tipped over, almost neatly.\n* A mug of tea sits on the workstation with the bag still in it. It is still lightly steaming when $player arrives and only faintly warm a few turns later.\n* The manuscript pages, marked in red pen, lie on the floor in one stack, pushed off the desk rather than thrown. Her reading glasses lie unbroken beside them. She never goes anywhere without them.\n* $friend's phone is on the kitchen floor, but her tablet and work bag are gone.\n\nThen $player examines the back door in the back hall, or, if she has not by turn 4, she stops and makes herself look at it. The frame is splintered around the deadbolt, and the bolt is still thrown. The splinters point outward, away from the house. It was broken from inside to look like a break-in. Every earlier click falls into place: someone set this room up. A player who is outside at that moment sees the door from the side yard instead.\n\nOnce she has read the door, the kitchen walls catch her eye the next time she is in the kitchen, unless she has already read them:\n\n* The wall calendar has Saturday circled in her handwriting: *K — lemon cake.* It is $player's birthday.\n* On the refrigerator, held by a pear-shaped magnet, a photograph of the two of them at a lake.\n\nThe rest of the house is quiet and empty; $friend is not in it.\n\nWith the room read as staged, her eyes go to the workstation drawer. $player's initials, 'KMS', are newly carved into it. $player did not carve them. In college they hid notes beneath desk drawers, and $friend has always known where $player would look.\n\nWhen $player opens the drawer, it slides out to reveal a stapler, spare batteries, pens, and binder clips, all arranged the way $friend always keeps them, nothing touched. When she closes it again, it rides high in its frame, leaving a thin gap beneath its lower edge wide enough for $player's fingers."
+  prose: "$player reaches $friend's neighborhood after navigating traffic jams, emergency vehicles and frightened people on a wide scale. $player takes in the room at a glance on arrival but is too frantic to read it yet. A few turns in, once she steadies herself, she reads the back door properly. $friend is missing, but the house does not read as a burglary. It reads as a person's last hour:\n\n* $friend's tablet and work bag are missing and not in their normal spots.\n* The chair at $friend.nickname's workstation has been overturned.\n* A mug of tea sits on the workstation with the bag still in it, faintly warm. $friend made it near the end.\n* Her reading glasses lie folded on a stack of manuscript pages marked in red pen. She never goes anywhere without them.\n* The wall calendar has Saturday circled in her handwriting: *K — lemon cake.* It is $player's birthday.\n* On the refrigerator, held by a pear-shaped magnet, a photograph of the two of them at a lake.\n* The back door shows signs of forced entry, but the splinters around the frame point outward, away from the house. It was broken from inside. The deadbolt is still thrown. The house is otherwise undisturbed, not burglarized.\n\nThe rest of the house is quiet and empty; $friend is not in it.\n\n$player knows $friend would not leave her kitchen like this.\n\n$player notices the drawer on $friend's workstation has $player's initials 'KMS' newly carved into it, making it worth looking at more closely. $player did not carve them. In college they hid notes beneath desk drawers, and $friend has always known where $player would look.\n\nWhen $player opens the drawer, it slides out to reveal a stapler, spare batteries, pens, and binder clips, all arranged the way $friend always keeps them, nothing touched. When she closes it again, it rides high in its frame, leaving a thin gap beneath its lower edge wide enough for $player's fingers."
 - id: 1A.2
   anchor: scene-1a2--friends-last-investigation
   title: $friend’s Last Investigation
@@ -142,12 +142,12 @@ facts:
       source_kind: message
       source_entity: friend
       fallback_text: $player recovers $friend's $key_evidence.noun from beneath the drawer. She takes it out to her truck and reads the files on her laptop. The card identifies the federal emergency program as the $federal_program, which was preparing to choose who remains.
-      cue_text: $player's eyes keep going back to the drawer in $friend's workstation. Something small is scratched low on its front, the kind of mark you would only see from the chair.
+      cue_text: $player's initials, KMS, are newly carved into a drawer of $friend's workstation. $player did not carve them. In college they left notes for each other under desk drawers.
       costs:
         key_evidence_recovered: true
       nudge_text: Something still seems off about the gap beneath the drawer in $friend's workstation. $player doesn't remember seeing it the last time she visited.
       skip_cue_when:
-        back_door_examined: false
+        drawer_initials_found: true
   friend_warning_known:
     purpose: $player has recovered $friend’s warning not to trust emergency broadcasts.
   key_evidence_recovered:
@@ -202,19 +202,8 @@ facts:
     purpose: The patrol has $player marked as someone to watch.
   home_search_window_narrowing:
     purpose: The returning patrol is widening its search around $friend's house, making a careful exit urgent.
-  back_door_examined:
-    purpose: $player has looked closely at the forced back door and read it as staged.
-  friend_tea_cooled:
-    purpose: The tea in $friend's mug has stopped steaming and is only faintly warm.
-    on_assert:
-    - set_axis: friend_tea_mug
-      value: faintly warm
   drawer_initials_found:
     purpose: $player has found the new initials on the drawer.
-  drawer_ram_witnessed:
-    purpose: $player was in the kitchen when the officer rammed the drawer shut.
-  officer_rammed_drawer:
-    purpose: The officer rammed the workstation drawer shut, whether or not $player was there to see it.
 placements:
   key_evidence:
     parent: friend_drawer
@@ -233,9 +222,9 @@ placements:
     parent: outside_house
   friend_workstation:
     parent: kitchen
-    text: across the kitchen
+    text: across the kitchen from the back door
   back_door:
-    parent: back_hall
+    parent: kitchen
   house_gate:
     parent: outside_house
     text: at the front of the house
@@ -250,11 +239,11 @@ placements:
     parent: friend_workstation
     text: on $friend's workstation
   friend_reading_glasses:
-    parent: kitchen
-    text: on the floor with the manuscript pages, unbroken
+    parent: friend_workstation
+    text: folded on her manuscript pages
   manuscript_pages:
-    parent: kitchen
-    text: dumped on the floor next to the workstation chair, marked in red pen
+    parent: friend_workstation
+    text: marked in red pen
   kitchen_calendar:
     parent: kitchen
     text: a paper calendar hanging on the wall by the refrigerator
@@ -262,10 +251,10 @@ placements:
     parent: kitchen_refrigerator
     text: held to the refrigerator by a pear-shaped magnet, showing $player and $friend at a lake
   back_door_splinters:
-    parent: back_hall
-    text: around the back door
+    parent: kitchen
+    text: around the back door frame
   back_door_deadbolt:
-    parent: back_hall
+    parent: kitchen
     text: on the back door
   truck_radio:
     parent: player_truck
@@ -298,41 +287,16 @@ placements:
     parent: friend_drawer
 beats:
 - id: player_steadies_1a
-  at_turn: 4
+  at_turn: 5
   sets:
     friend_abduction_suspicion: true
-    back_door_examined: true
   say:
-  - when:
-      key_evidence_recovered: true
-    text: "\n\n$player makes herself stop and think. Then she goes to the back door in the next room and looks at it properly. $lines.door_deadbolt_thrown_1a $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a $lines.break_in_staged_1a It looks staged.\n\n$lines.room_falls_into_place_1a"
-    verbatim: true
-    elsewhere: "\n\n$lines.door_from_yard_1a $lines.door_deadbolt_thrown_1a $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a $lines.break_in_staged_1a It looks staged.\n\n$lines.room_falls_into_place_1a"
-  - text: "\n\n$player makes herself stop and think. Then she goes to the back door in the next room and looks at it properly. $lines.door_deadbolt_thrown_1a $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a $lines.break_in_staged_1a It looks staged.\n\n$lines.room_falls_into_place_1a $lines.drawer_pointer_1a"
-    verbatim: true
-    elsewhere: "\n\n$lines.door_from_yard_1a $lines.door_deadbolt_thrown_1a $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a $lines.break_in_staged_1a It looks staged.\n\n$lines.room_falls_into_place_1a"
-  when:
-    back_door_examined: false
-    patrol_in_house: false
-  trailing: true
-  where: friend_home
-- id: kitchen_walls_seen_from_door_1a
-  at_turn: 1
-  sets:
-    lemon_cake_calendar_read: true
-  say:
-  - text: $lines.kitchen_walls_after_door_1a
+  - text: $player makes herself stop and look properly. Then she sees the back door. $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a It looks staged.
     verbatim: true
   when:
-    back_door_examined: true
-    lemon_cake_calendar_read: false
-    patrol_in_house: false
+    friend_abduction_suspicion: false
   trailing: true
   where: kitchen
-- id: friend_tea_cools_1a
-  at_turn: 3
-  sets:
-    friend_tea_cooled: true
 - id: patrol_arrives_1a
   at_turn: 6
   sets:
@@ -369,45 +333,15 @@ beats:
   at_turn: 8
   sets:
     drawer_gap_pointed_out: true
-    officer_rammed_drawer: true
   say:
   - text: $officer.last tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for $player's fingers. $officer.last never looks down. Only $player sees it.
     verbatim: true
-    elsewhere: From the kitchen comes the scrape of a drawer and a flat bang of wood on wood. $officer.last mutters something, and the house goes quiet again.
   when:
     patrol_in_house: true
     drawer_gap_pointed_out: false
     key_evidence_recovered: false
   trailing: true
   where: kitchen
-- id: officer_witness_check_1a
-  at_turn: 8
-  sets:
-    drawer_ram_witnessed: true
-  say: []
-  when:
-    patrol_in_house: true
-    drawer_gap_pointed_out: false
-    key_evidence_recovered: false
-  where: kitchen
-- id: drawer_gap_found_on_return_1a
-  at_turn: 8
-  sets:
-    drawer_ram_witnessed: true
-  say:
-  - when:
-      patrol_in_house: true
-    text: $officer.last is at the workstation when she comes back in. The drawer has been shoved shut crooked. It sits high in its frame, and a thin gap shows beneath its lower edge, wide enough for $player's fingers. "Had a look through the desk while you were out," he says, brushing dust from his glove. "Pens and staples. Nothing a person would hide." He never looks down. Only $player sees the gap.
-    verbatim: true
-  - text: The workstation drawer has been shoved shut crooked. It sits high in its frame, and a thin gap shows beneath its lower edge, wide enough for $player's fingers. The patrol went through this desk while she was out of the room, and whoever did it never looked down.
-    verbatim: true
-  when:
-    drawer_gap_pointed_out: true
-    officer_rammed_drawer: true
-    drawer_ram_witnessed: false
-    key_evidence_recovered: false
-  where: kitchen
-  trailing: true
 - id: patrol_leaves_1a
   at_turn: 10
   sets:
@@ -466,10 +400,10 @@ reveals:
     pressure_role: If $player searches slowly or treats the disappearance as generic chaos, foreground contradictory physical evidence so curiosity naturally tightens into abduction suspicion.
     window:
       earliest_turn: 0
-      target_turn: 4
-      latest_turn: 12
+      target_turn: 2
+      latest_turn: 3
     available_while:
-      back_door_examined: false
+      friend_abduction_suspicion: false
     boundaries: &id001
     - secret_system_selection_system
     - theorist_history
@@ -492,12 +426,11 @@ reveals:
       intent: Connect forced entry, blood, missing work materials, or localized disorder into a credible forced-removal theory.
       commits:
         friend_abduction_suspicion: true
-        back_door_examined: true
       helps_exit: []
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_a_r1
-      says: $player traces the forced entry, overturned chair, missing tablet and work bag, and $friend’s still-working phone to a removal too deliberate to be looting. The splinters point outward, so it looks staged.
+      says: $player traces the forced entry, overturned chair, missing tablet and work bag, and $friend’s undamaged phone to a removal too deliberate to be looting. The splinters point outward, so it looks staged.
       entities: []
       reach:
       - back_door
@@ -510,8 +443,8 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: "\n\n$player looks at the back door properly. $lines.door_deadbolt_thrown_1a $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a $lines.break_in_staged_1a It looks staged.\n\n$lines.room_falls_into_place_1a"
-      earn_when: examines the back door, its frame or its deadbolt
+      text: $player makes herself breathe and look. $lines.phone_still_here_1a Her tablet and work bag are gone, and her chair is tipped over. Then she sees the back door. $lines.splinters_point_outward_1a $lines.door_splinter_inward_1a $lines.break_in_staged_1a It looks staged.
+      earn_when: searches the kitchen or back door for signs of what happened
 - id: sl_1a_g
   storylet_id: SL-1A-G
   title: What the Kitchen Kept
@@ -533,7 +466,7 @@ reveals:
     available_when: "- $player is at the house.\n$lines.patrol_not_in_house_1a"
     participants: "- $player.first $player.last\n- $friend's workstation\n- Mug of tea, reading glasses, and manuscript pages"
     dramatic_purpose: "- Let the kitchen read as a person's last hour so $friend's disappearance feels like a loss."
-    possible_realizations: "- $player reads the workstation as $friend's last hour: a mug of tea with the bag still in it, and her unbroken reading glasses on the floor with the red-penned manuscript pages."
+    possible_realizations: "- $player reads the workstation as $friend's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages."
     effects: '- Sets `kitchen_last_hour_read` and preserves the existing abduction suspicion.'
     completion: "- $player has read the kitchen as $friend's last hour."
     abort: '- $player leaves scene 1A.'
@@ -541,7 +474,7 @@ reveals:
   variants:
     r1:
       realization_id: SL-1A-G-R1
-      intent: $player reads the workstation as $friend's last hour through the tea, glasses, and marked pages.
+      intent: $player reads the workstation as $friend's last hour through the warm tea, glasses, and marked pages.
       commits:
         kitchen_last_hour_read: true
         friend_abduction_suspicion: true
@@ -549,7 +482,7 @@ reveals:
       from_outline:
       - 1A.1
       claim_id: k_sl_1a_g_r1
-      says: "$player reads the workstation as $friend's last hour: a mug of tea with the bag still in it, and her unbroken reading glasses on the floor with the red-penned manuscript pages."
+      says: "$player reads the workstation as $friend's last hour: a faintly warm mug of tea and her reading glasses folded on red-penned manuscript pages."
       entities:
       - player
       - friend_workstation
@@ -567,11 +500,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: A mug of tea sits on $friend's workstation, the bag still in it, $lines.tea_steaming_1a $lines.glasses_on_floor_1a
-      text_when:
-      - when:
-        - friend_tea_cooled
-        text: A mug of tea sits on $friend's workstation, the bag still in it, $lines.tea_faintly_warm_1a $lines.glasses_on_floor_1a
+      text: A mug of tea sits on $friend's workstation, the bag still in it, faintly warm. Her reading glasses lie folded on her manuscript pages, which are marked in red pen. She never goes anywhere without them. $friend did not plan to be gone. Something has been scratched into the drawer front, beside the handle.
       earn_when: looks closely at the workstation, the mug, the reading glasses or the manuscript pages
 - id: sl_1a_l
   storylet_id: SL-1A-L
@@ -584,7 +513,6 @@ reveals:
       latest_turn: 11
     available_while:
       patrol_in_house: false
-      lemon_cake_calendar_read: false
     boundaries:
     - secret_system_selection_system
     - theorist_history
@@ -833,7 +761,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: "She had missed the phone at first in the clutter on the floor. $player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"$lines.text_message_1a\""
+      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"$lines.text_message_1a\""
       earn_when: reads $friend's text on her phone
     r2:
       realization_id: SL-1A-J-R2
@@ -863,7 +791,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: true
-      text: "She had missed the phone at first in the clutter on the floor. $player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"$lines.text_message_1a\" $officer lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. $player turns the screen toward herself, uneasy."
+      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"$lines.text_message_1a\" $officer lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. $player turns the screen toward herself, uneasy."
       earn_when: reads $friend's text on her phone while the patrol is present
     r3:
       realization_id: SL-1A-J-R3
@@ -1465,7 +1393,7 @@ reveals:
         player_visible: true
       voiceable: false
       repeatable: false
-      text: "Three letters are scratched low on the drawer front, beside the handle, small enough to miss: KMS. The cuts are pale and new. They are $player's initials, and $player did not make them. In college they left notes for each other under desk drawers."
+      text: "Three letters are scratched beside the handle, small enough to miss: KMS. The cuts are pale and new. They are $player's initials, and $player did not make them."
       earn_when: looks closely at, examines or checks the drawer
       when: *id002
   notes:
@@ -1515,15 +1443,8 @@ pressure_moments:
   - A siren swells on the next street, then cuts off short, much closer than it should be.
   - Tires slow outside the house. A car door shuts, and then another.
 lines:
-  door_deadbolt_thrown_1a: The frame is splintered around the deadbolt, and the bolt is still thrown.
+  phone_still_here_1a: $friend's phone is still here - damaged a bit but still working.
   splinters_point_outward_1a: The splinters around the frame point outward, away from the house.
-  kitchen_walls_after_door_1a: $player's eyes catch on the wall calendar by the refrigerator. In $friend's handwriting, Saturday is circled and marked K, lemon cake. It is $player's birthday. Beside it, under a pear-shaped magnet, a photograph shows the two of them laughing at a lake.
-  room_falls_into_place_1a: Now the kitchen makes sense to her. Someone tipped the chair over with care, pushed the manuscript off the desk in one piece, and left $friend's phone on the floor, but took her tablet and work bag.
-  door_from_yard_1a: $player looks back at the house. From the side yard she can see the back door standing ajar, and she goes close enough to study its frame.
-  drawer_pointer_1a: Her eyes go back across the kitchen to the workstation drawer and the fresh scratches beside its handle.
-  tea_steaming_1a: still lightly steaming.
-  tea_faintly_warm_1a: faintly warm.
-  glasses_on_floor_1a: Her reading glasses lie unbroken on the floor with her manuscript pages, which are marked in red pen. She never goes anywhere without them.
   door_splinter_inward_1a: A door forced from outside would splinter inward.
   break_in_staged_1a: Someone broke this one from inside to make it look like a break-in.
   patrol_pulls_away_1a: The patrol pulls away from the curb.
@@ -1538,5 +1459,5 @@ lines:
   evidence_pocketed_1a: It is $friend's $key_evidence.noun, and she pockets it.
   friend_knew_where_1a: $friend always knew where $player would look.
   laptop_out_truck_1a: Her laptop is still out in her truck.
-  drawer_search_1a: looks under the drawer, reaches under the drawer, or feels in the drawer gap or the space beneath it
+  drawer_search_1a: searches the drawer, the gap in the drawer, or the space beneath it
   federal_program_boundary_1a: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'

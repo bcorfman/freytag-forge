@@ -165,7 +165,6 @@ def test_out_of_view_sends_no_cue(monkeypatch):
 
 def test_the_least_recently_sent_goes_first(monkeypatch):
     state = state_for()
-    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     earlier = _open_and_pursue(state, monkeypatch)
     first = earlier[-1].model_validate(
         {

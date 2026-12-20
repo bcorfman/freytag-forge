@@ -9,12 +9,10 @@ claims:
       - examine
       - inspect
       - check
-    - - back door
-      - door frame
-      - frame
-      - deadbolt
-      - splinters
+    - - kitchen
+      - back door
       - forced lock
+      - overturned chair
     must_convey:
     - - phone
     - - tablet

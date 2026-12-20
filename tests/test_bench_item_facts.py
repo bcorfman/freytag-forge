@@ -2411,16 +2411,13 @@ def test_package_seed_scene_1a_matches_authored_things():
         "driver's seat": {"place": sw("$player.first's truck"), "condition": []},
         "passenger seat": {"place": sw("$player.first's truck"), "condition": []},
         sw("$player.first's truck"): {"place": "outside the house", "condition": []},
-        "workstation": {"place": "across the kitchen", "condition": []},
+        "workstation": {"place": "across the kitchen from the back door", "condition": []},
         "drawer markings": {"place": "scratched into the drawer front", "condition": []},
-        "back door": {"place": "back hall", "condition": ["open"]},
+        "back door": {"place": sw("$friend.first's kitchen"), "condition": ["open"]},
         "house gate": {"place": "at the front of the house", "condition": []},
-        "mug of tea": {"place": sw("on $friend.first's workstation"), "condition": ["steaming"]},
-        "reading glasses": {"place": "on the floor with the manuscript pages, unbroken", "condition": []},
-        "manuscript pages": {
-            "place": "dumped on the floor next to the workstation chair, marked in red pen",
-            "condition": [],
-        },
+        "mug of tea": {"place": sw("on $friend.first's workstation"), "condition": []},
+        "reading glasses": {"place": "folded on her manuscript pages", "condition": []},
+        "manuscript pages": {"place": "marked in red pen", "condition": []},
         "wall calendar": {"place": "a paper calendar hanging on the wall by the refrigerator", "condition": []},
         "lake photograph": {
             "place": sw(
@@ -2428,7 +2425,7 @@ def test_package_seed_scene_1a_matches_authored_things():
             ),
             "condition": [],
         },
-        "back door frame": {"place": "around the back door", "condition": []},
+        "splinters around the back door frame": {"place": "around the back door frame", "condition": []},
         "back door deadbolt": {"place": "on the back door", "condition": []},
         "truck radio": {"place": sw("$player.first's truck"), "condition": []},
         "refrigerator": {"place": "against the kitchen wall", "condition": []},
@@ -3312,15 +3309,15 @@ def test_omitted_same_as_adds_condition_only_thing_without_place(monkeypatch):
     provider = _provider()
     monkeypatch.setattr(CloudflareTurnProvider, "_request", lambda *_args: {"refers": [], "same_as": {}})
     provider.apply_item_facts(
-        {"back door frame": {"condition": ["damaged"]}},
-        player_input="Inspect the back door frame.",
+        {"splinters around the back door frame": {"condition": ["damaged"]}},
+        player_input="Inspect the splinters around the back door frame.",
     )
-    assert provider.item_facts["back door frame"] == {
-        "place": "around the back door",
+    assert provider.item_facts["splinters around the back door frame"] == {
+        "place": "around the back door frame",
         "condition": ["damaged"],
     }
     world = provider._world()
-    entity_id = world.resolve("back door frame")
+    entity_id = world.resolve("splinters around the back door frame")
     assert entity_id is not None
     assert list(world.conditions(entity_id)) == ["damaged"]
 

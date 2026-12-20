@@ -56,7 +56,7 @@ def test_flag_on_marks_openings_but_not_drawer_or_plain_thing() -> None:
     house_things = _narrator_things(house, ["back door", "drawer"])
 
     back_door = next(line for line in house_things.splitlines() if line.startswith("- back door."))
-    assert "- back door. Place: back hall. " in back_door
+    assert sw("- back door. Place: $friend.first's kitchen. ") in back_door
     assert OPENING_FACT in back_door
     assert sw("- drawer. Place: in $friend.first's workstation. ") + OPENING_FACT not in house_things
 
