@@ -319,7 +319,7 @@ def test_referent_match_finishes_before_implicit_taking(monkeypatch: pytest.Monk
                 self.error = error
 
     monkeypatch.setattr(capture_module, "ConcurrentCall", GatedConcurrentCall)
-    monkeypatch.setattr(capture_module, "_prefetch_targets", lambda *_args, **_kwargs: (("one", "two"), (), ()))
+    monkeypatch.setattr(capture_module, "_prefetch_targets", lambda *_args, **_kwargs: (("one", "two"), (), (), ()))
     monkeypatch.setattr(CloudflareTurnProvider, "_request_item_facts", request_item_facts)
     world_type = type(provider._world())
     original_world_move = world_type.move

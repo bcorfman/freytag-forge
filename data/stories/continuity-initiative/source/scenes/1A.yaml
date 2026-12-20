@@ -142,7 +142,7 @@ facts:
       source_kind: message
       source_entity: friend
       fallback_text: $player recovers $friend's $key_evidence.noun from beneath the drawer. She takes it out to her truck and reads the files on her laptop. The card identifies the federal emergency program as the $federal_program, which was preparing to choose who remains.
-      cue_text: $player's initials, KMS, are newly carved into a drawer of $friend's workstation. $player did not carve them. In college they left notes for each other under desk drawers.
+      cue_text: $player's eyes keep going back to the drawer in $friend's workstation. Something small is scratched low on its front, the kind of mark you would only see from the chair.
       costs:
         key_evidence_recovered: true
       nudge_text: Something still seems off about the gap beneath the drawer in $friend's workstation. $player doesn't remember seeing it the last time she visited.
@@ -1431,7 +1431,7 @@ reveals:
         player_visible: true
       voiceable: false
       repeatable: false
-      text: "Three letters are scratched beside the handle, small enough to miss: KMS. The cuts are pale and new. They are $player's initials, and $player did not make them."
+      text: "Three letters are scratched low on the drawer front, beside the handle, small enough to miss: KMS. The cuts are pale and new. They are $player's initials, and $player did not make them. In college they left notes for each other under desk drawers."
       earn_when: looks closely at, examines or checks the drawer
       when: *id002
   notes:

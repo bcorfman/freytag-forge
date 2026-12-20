@@ -892,6 +892,9 @@ def run_scene(variation: dict[str, Any], scene_id: str, script: dict[str, Any], 
             seating_steps: tuple[str, ...] = ()
             seating_asked = False
             seating_issues: tuple[str, ...] = ()
+            sitting_steps: tuple[str, ...] = ()
+            sitting_asked = False
+            sitting_issues: tuple[str, ...] = ()
             standing_steps: tuple[str, ...] = ()
             standing_asked = False
             standing_issues: tuple[str, ...] = ()
@@ -939,8 +942,11 @@ def run_scene(variation: dict[str, Any], scene_id: str, script: dict[str, Any], 
                 seating_steps = tuple(before_record.get("seating_steps", ()))
                 seating_asked = before_record.get("seating_asked", False)
                 seating_issues = tuple(before_record.get("seating_issues", ()))
+                sitting_steps = tuple(before_record.get("sitting_steps", ()))
+                sitting_asked = before_record.get("sitting_asked", False)
+                sitting_issues = tuple(before_record.get("sitting_issues", ()))
                 player_input = " ".join(
-                    (*fixed_refusal_steps, *standing_steps, *taking_steps, *seating_steps, typed_input)
+                    (*fixed_refusal_steps, *standing_steps, *sitting_steps, *taking_steps, *seating_steps, typed_input)
                 )
             if not runtime and isinstance(provider, ItemFactsProvider) and provider.item_facts_mode == "single_call":
                 match_info = provider.prepare_turn(typed_input)
@@ -1018,8 +1024,18 @@ def run_scene(variation: dict[str, Any], scene_id: str, script: dict[str, Any], 
                     seating_steps = tuple(before_record.get("seating_steps", ()))
                     seating_asked = before_record.get("seating_asked", False)
                     seating_issues = tuple(before_record.get("seating_issues", ()))
+                    sitting_steps = tuple(before_record.get("sitting_steps", ()))
+                    sitting_asked = before_record.get("sitting_asked", False)
+                    sitting_issues = tuple(before_record.get("sitting_issues", ()))
                     player_input = " ".join(
-                        (*fixed_refusal_steps, *standing_steps, *taking_steps, *seating_steps, typed_input)
+                        (
+                            *fixed_refusal_steps,
+                            *standing_steps,
+                            *sitting_steps,
+                            *taking_steps,
+                            *seating_steps,
+                            typed_input,
+                        )
                     )
                 if fixed_turns is None or error.error_code != "INVALID_PROPOSAL":
                     raise
@@ -1034,6 +1050,9 @@ def run_scene(variation: dict[str, Any], scene_id: str, script: dict[str, Any], 
                         "seating_steps": list(seating_steps),
                         "seating_asked": seating_asked,
                         "seating_issues": list(seating_issues),
+                        "sitting_steps": list(sitting_steps),
+                        "sitting_asked": sitting_asked,
+                        "sitting_issues": list(sitting_issues),
                         "taking_steps": list(taking_steps),
                         "taking_asked": taking_asked,
                         "taking_issues": list(taking_issues),
@@ -1083,8 +1102,18 @@ def run_scene(variation: dict[str, Any], scene_id: str, script: dict[str, Any], 
                     seating_steps = tuple(before_record.get("seating_steps", ()))
                     seating_asked = before_record.get("seating_asked", False)
                     seating_issues = tuple(before_record.get("seating_issues", ()))
+                    sitting_steps = tuple(before_record.get("sitting_steps", ()))
+                    sitting_asked = before_record.get("sitting_asked", False)
+                    sitting_issues = tuple(before_record.get("sitting_issues", ()))
                     player_input = " ".join(
-                        (*fixed_refusal_steps, *standing_steps, *taking_steps, *seating_steps, typed_input)
+                        (
+                            *fixed_refusal_steps,
+                            *standing_steps,
+                            *sitting_steps,
+                            *taking_steps,
+                            *seating_steps,
+                            typed_input,
+                        )
                     )
                 if isinstance(provider, ItemFactsProvider):
                     provider.discard_pending_item_facts()
@@ -1099,6 +1128,9 @@ def run_scene(variation: dict[str, Any], scene_id: str, script: dict[str, Any], 
                         "seating_steps": list(seating_steps),
                         "seating_asked": seating_asked,
                         "seating_issues": list(seating_issues),
+                        "sitting_steps": list(sitting_steps),
+                        "sitting_asked": sitting_asked,
+                        "sitting_issues": list(sitting_issues),
                         "taking_steps": list(taking_steps),
                         "taking_asked": taking_asked,
                         "taking_issues": list(taking_issues),
@@ -1183,8 +1215,11 @@ def run_scene(variation: dict[str, Any], scene_id: str, script: dict[str, Any], 
                 seating_steps = tuple(before_record.get("seating_steps", ()))
                 seating_asked = before_record.get("seating_asked", False)
                 seating_issues = tuple(before_record.get("seating_issues", ()))
+                sitting_steps = tuple(before_record.get("sitting_steps", ()))
+                sitting_asked = before_record.get("sitting_asked", False)
+                sitting_issues = tuple(before_record.get("sitting_issues", ()))
                 player_input = " ".join(
-                    (*fixed_refusal_steps, *standing_steps, *taking_steps, *seating_steps, typed_input)
+                    (*fixed_refusal_steps, *standing_steps, *sitting_steps, *taking_steps, *seating_steps, typed_input)
                 )
                 raw_item_facts = after_record.get("raw") or {}
                 fact_issues = (
@@ -1336,6 +1371,9 @@ def run_scene(variation: dict[str, Any], scene_id: str, script: dict[str, Any], 
                     "seating_steps": list(seating_steps),
                     "seating_asked": seating_asked,
                     "seating_issues": list(seating_issues),
+                    "sitting_steps": list(sitting_steps),
+                    "sitting_asked": sitting_asked,
+                    "sitting_issues": list(sitting_issues),
                     "taking_steps": list(taking_steps),
                     "taking_asked": taking_asked,
                     "taking_issues": list(taking_issues),

@@ -130,3 +130,4 @@ Step 5's creativity journeys no longer include a detour (retired 2026-12-12; the
 - [Step 3: order, estimates and notes for specs](new-game-plan/step3-order-and-specs.md): read this when building or specifying any step 3 work, or TS.
 - [Owner: start step 3](new-game-plan/owner-start-step3.md): read this for step 3's stop rule, merge groups and story data approval.
 - [E14 finish and the play-on decision](new-game-plan/e14-finish.md): read this when working on the scorer, case T04, or what play does after the planned story is lost.
+- [Sit at the workstation](new-game-plan/sit-at-workstation.md): read this when working on seating from a command, or the drawer-markings guard contradiction.

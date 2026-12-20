@@ -220,11 +220,10 @@ def test_the_drawer_hint_names_only_the_carving(monkeypatch) -> None:
     delivery = next(
         item for item in PACKAGE.deliveries if item.scene_id == "1A" and item.fact_id == "federal_program_known"
     )
-    assert delivery.cue_text == (
-        sw("$player.first's initials, KMS, are newly carved into a drawer of ")
-        + sw("$friend.first's workstation. $player.first did not carve them. ")
-        + "In college they left notes for each other under desk drawers."
+    assert delivery.cue_text == sw(
+        "$player.first's eyes keep going back to the drawer in $friend.first's workstation. Something small is scratched low on its front, the kind of mark you would only see from the chair."  # noqa: E501
     )
+    assert "KMS" not in delivery.cue_text
     assert "gap" not in delivery.cue_text
     assert "lower edge" not in delivery.cue_text
     state, engine = _engine(monkeypatch)
