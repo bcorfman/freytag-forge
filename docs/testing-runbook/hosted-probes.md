@@ -7,6 +7,13 @@ Part of [the testing runbook](../testing-runbook.md).
 **Purpose:** Independent quality judgment of a full nine-scene playthrough.
 Quality evidence, never runtime authority.
 
+Playwright drives the checkout's Vite frontend against the deployed staging
+API in a fresh session. The package clock tracks pacing milestones. One
+submitted command can commit several turns when it contains multiple
+imperatives. The progress report records the committed turn count for each
+submission. The test checks for the 2B broadcast voice recognition, the 3C
+gate authorization handoff, and the visible ending marker with input disabled.
+
 **Cost:** About 330 neurons per 30-turn run plus nine OpenAI judge calls.
 Neurons usually run out first.
 

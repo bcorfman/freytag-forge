@@ -39,6 +39,20 @@ export function partitionTransitionSegments(segments, { sourceSceneId, targetSce
     };
   }
 
+  if (segments.length === 1) {
+    const [segment] = segments;
+    const text = trimmedText(segment.text);
+    const boundary = entry ? text.lastIndexOf(`\n\n${trimmedText(entry)}`) : -1;
+    if (boundary >= 0) {
+      return {
+        departure: [{ ...segment, text: text.slice(0, boundary) }],
+        arrival: [{ ...segment, text: text.slice(boundary + 2) }],
+        method: "entry",
+      };
+    }
+    return { departure: [...segments], arrival: [], method: "fallback" };
+  }
+
   return {
     departure: segments.slice(0, -1),
     arrival: segments.slice(-1),

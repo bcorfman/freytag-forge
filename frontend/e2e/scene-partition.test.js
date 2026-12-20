@@ -82,6 +82,19 @@ test("uses the entry boundary when a verbatim event drops the bridge", () => {
   assert.equal(result.arrival.length, 2);
 });
 
+test("separates the authored entry from a single draft narration segment", () => {
+  const text = fixture.payload_segments.map((segment) => segment.text).join("\n\n");
+  const result = partitionTransitionSegments([{ kind: "narration", text }], {
+    sourceSceneId: fixture.source_scene,
+    targetSceneId: fixture.target_scene,
+    authored,
+  });
+
+  assert.equal(result.method, "entry");
+  assert.equal(result.departure[0].text, fixture.payload_segments.slice(0, 5).map((segment) => segment.text).join("\n\n"));
+  assert.equal(result.arrival[0].text, fixture.payload_segments.slice(5).map((segment) => segment.text).join("\n\n"));
+});
+
 test("falls back to the last segment when no boundary is identifiable", () => {
   const segments = [{ text: "Action." }, { text: "Unrecognized ending." }];
   const result = partitionTransitionSegments(segments, {

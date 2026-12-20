@@ -5,21 +5,21 @@ import * as journey from "./canon-journey.js";
 import { storyText } from "./story-view.js";
 
 const expectedOneA = [
-  "Search the kitchen and the back door for concrete signs of what happened here - the overturned chair, the forced lock, her phone left on the floor.",
+  "Search the kitchen for signs of a struggle.",
   "Search under the drawer in her workstation.",
-  storyText("Read the remaining research fragments on $friend.first's $key_evidence.noun."),
   "Go outside.",
-  storyText("Go out to $player.first's truck."),
+  "Get into my truck.",
   storyText("Read the files on $friend.first's $key_evidence.noun."),
   storyText("Play the damaged recording on $friend.first's $key_evidence.noun."),
-  storyText("Watch the officers ask about $friend.first's research."),
+  "Listen to two passes of the emergency broadcast on the truck radio.",
+  "Watch the patrol from my truck.",
 ];
 
 const expectedThreeC = [
   "Send the evidence package.",
   storyText("Copy $executive.first's archive."),
+  storyText("Hand the gate authorization to $friend.first."),
   "Restore the drainage pumps.",
-  "Open the surface gates.",
   "Check reports from other detention sites.",
   "Call the families of the missing.",
   "Open the recovered document.",

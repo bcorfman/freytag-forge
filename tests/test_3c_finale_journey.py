@@ -2,9 +2,12 @@
 
 from pathlib import Path
 
+from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_web import turn_payload
 from storygame.runtime.engine import RuntimeEngine
 from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
+from storygame.runtime.world_model import apply_world_effects, world_for
 from storygame.story_package.loader import load_story_package
 from tests.story_words import sw
 
@@ -99,3 +102,54 @@ def test_3c_finale_journey_completes_clean_costly_and_missed_recovery() -> None:
         for text in _texts(result)
     )
     assert "The surge, not a plan, carried the captives out. No one yet knows how many." in _texts(result)
+
+
+def test_3c_gate_authorization_handoff_changes_custody_and_ending_delivery() -> None:
+    def play(state: RuntimeState, command: str, knowledge_id: str, prose: str) -> dict[str, object]:
+        model = FakeModel(
+            [
+                {
+                    "kind": "draft",
+                    "piece": 1,
+                    "reply": {
+                        "prose": prose,
+                        "attempt": {"about": [], "relocates": []},
+                        "clarify": [],
+                        "additions": [],
+                        "changes": [],
+                        "commitments": [],
+                        "discovery": f"o:{knowledge_id}",
+                    },
+                },
+                {
+                    "kind": "review",
+                    "piece": 1,
+                    "reply": {
+                        "answers_command": "yes",
+                        "changes_match": "yes",
+                        "discovery_met": "yes",
+                        "conflicts": [],
+                    },
+                },
+            ]
+        )
+        return turn_payload(state, command, model)
+
+    state = _state()
+    state.facts.assert_fact(Fact(predicate="military_override_codes_available", subject="story", value="true"))
+    assert not apply_world_effects(PACKAGE, state.facts)
+    _start_at_evacuation(state)
+    assert world_for(PACKAGE, state.facts).holder("override_codes") == "player"
+
+    play(
+        state,
+        sw("Hand the gate authorization to $friend.first."),
+        "k_sl_3c_i_r1",
+        sw("$player.first offers her the codes."),
+    )
+    assert "SL-3C-I" in state.fired_event_ids
+    assert world_for(PACKAGE, state.facts).holder("override_codes") == "friend"
+
+    result = play(state, "Restore the drainage pumps.", "k_sl_3c_c_r1", sw("$player.first starts the pumps."))
+    assert result["story_complete"] is True
+    assert sw("$friend.first uses the authorization $player.first gave her") in result["lines"][0]
