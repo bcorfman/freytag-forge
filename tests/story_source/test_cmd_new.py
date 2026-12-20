@@ -69,7 +69,7 @@ def test_new_beat_at_turn_inserts_in_the_middle(tmp_path: Path, monkeypatch) -> 
     ids = [beat["id"] for beat in beats]
     assert ids.index("inserted_middle") + 1 == ids.index("patrol_leaves_1a")
     assert beats[ids.index("inserted_middle")]["at_turn"] == 9
-    assert ids[ids.index("inserted_middle") - 1] == "officer_rams_drawer_1a"
+    assert ids[ids.index("inserted_middle") - 1] == "drawer_gap_found_on_return_1a"
     assert_fmt_clean(root, monkeypatch)
 
 

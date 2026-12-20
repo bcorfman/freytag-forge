@@ -211,6 +211,10 @@ facts:
       value: faintly warm
   drawer_initials_found:
     purpose: $player has found the new initials on the drawer.
+  drawer_ram_witnessed:
+    purpose: $player was in the kitchen when the officer rammed the drawer shut.
+  officer_rammed_drawer:
+    purpose: The officer rammed the workstation drawer shut, whether or not $player was there to see it.
 placements:
   key_evidence:
     parent: friend_drawer
@@ -365,15 +369,45 @@ beats:
   at_turn: 8
   sets:
     drawer_gap_pointed_out: true
+    officer_rammed_drawer: true
   say:
   - text: $officer.last tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for $player's fingers. $officer.last never looks down. Only $player sees it.
     verbatim: true
+    elsewhere: From the kitchen comes the scrape of a drawer and a flat bang of wood on wood. $officer.last mutters something, and the house goes quiet again.
   when:
     patrol_in_house: true
     drawer_gap_pointed_out: false
     key_evidence_recovered: false
   trailing: true
   where: kitchen
+- id: officer_witness_check_1a
+  at_turn: 8
+  sets:
+    drawer_ram_witnessed: true
+  say: []
+  when:
+    patrol_in_house: true
+    drawer_gap_pointed_out: false
+    key_evidence_recovered: false
+  where: kitchen
+- id: drawer_gap_found_on_return_1a
+  at_turn: 8
+  sets:
+    drawer_ram_witnessed: true
+  say:
+  - when:
+      patrol_in_house: true
+    text: $officer.last is at the workstation when she comes back in. The drawer has been shoved shut crooked. It sits high in its frame, and a thin gap shows beneath its lower edge, wide enough for $player's fingers. "Had a look through the desk while you were out," he says, brushing dust from his glove. "Pens and staples. Nothing a person would hide." He never looks down. Only $player sees the gap.
+    verbatim: true
+  - text: The workstation drawer has been shoved shut crooked. It sits high in its frame, and a thin gap shows beneath its lower edge, wide enough for $player's fingers. The patrol went through this desk while she was out of the room, and whoever did it never looked down.
+    verbatim: true
+  when:
+    drawer_gap_pointed_out: true
+    officer_rammed_drawer: true
+    drawer_ram_witnessed: false
+    key_evidence_recovered: false
+  where: kitchen
+  trailing: true
 - id: patrol_leaves_1a
   at_turn: 10
   sets:
@@ -799,7 +833,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: false
-      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"$lines.text_message_1a\""
+      text: "She had missed the phone at first in the clutter on the floor. $player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"$lines.text_message_1a\""
       earn_when: reads $friend's text on her phone
     r2:
       realization_id: SL-1A-J-R2
@@ -829,7 +863,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: true
-      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"$lines.text_message_1a\" $officer lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. $player turns the screen toward herself, uneasy."
+      text: "She had missed the phone at first in the clutter on the floor. $player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"$lines.text_message_1a\" $officer lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. $player turns the screen toward herself, uneasy."
       earn_when: reads $friend's text on her phone while the patrol is present
     r3:
       realization_id: SL-1A-J-R3
@@ -1504,5 +1538,5 @@ lines:
   evidence_pocketed_1a: It is $friend's $key_evidence.noun, and she pockets it.
   friend_knew_where_1a: $friend always knew where $player would look.
   laptop_out_truck_1a: Her laptop is still out in her truck.
-  drawer_search_1a: searches the drawer, the gap in the drawer, or the space beneath it
+  drawer_search_1a: looks under the drawer, reaches under the drawer, or feels in the drawer gap or the space beneath it
   federal_program_boundary_1a: '- “$federal_program” may be known as $friend’s suspicious emergency program, but its actual national purpose remains protected.'
