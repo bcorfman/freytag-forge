@@ -232,7 +232,7 @@ def _prepare_piece(
             for candidate in offered
             if setup_state.package.knowledge_indexes.by_id[candidate.id].draft_exact_handoff
         )
-        handoff = uniquely_matched_authored_handoff(piece, offered, preferred_ids=exact_ids) if exact_ids else None
+        handoff = uniquely_matched_authored_handoff(piece, offered, whole_command_ids=exact_ids) if exact_ids else None
         forced_discovery = handoff.candidate.id if handoff and handoff.candidate.id in exact_ids else None
     payload, trimmed = _build_draft_payload_with_trim(
         setup_state,
