@@ -249,6 +249,7 @@ def test_draft_introduces_the_stranger_on_the_first_identifying_action(first: st
     (
         (sw("Examine $friend.first's photograph."), "k_sl_1b_a_r2", "theorist_face_known"),
         (sw("Compare the $route_clue.noun with the $coded_clue.noun."), "k_sl_1b_a_r1", "transport_route_identified"),
+        ("Compare the token with the numbers.", "k_sl_1b_a_r1", "transport_route_identified"),
         ("Read the handwritten number sequence.", "k_sl_1b_a_r1", "transport_route_identified"),
         ("Look at the number sequence.", "k_sl_1b_a_r1", "transport_route_identified"),
         (sw("Show $friend.first's photograph to the man."), "k_sl_1b_b_r1", "theorist_identified"),
