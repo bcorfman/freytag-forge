@@ -1074,7 +1074,7 @@ def test_loader_rejects_incomplete_knowledge_catalog(tmp_path: Path, field: str,
     root = copied_package(tmp_path)
     source, scene = _source_document(root, "scenes/1A.yaml")
     if field == "facts":
-        scene["facts"].popitem()  # type: ignore[union-attr]
+        scene["facts"].pop("drawer_initials_found")  # type: ignore[union-attr]
     else:
         scene["entry_claims"].clear()  # type: ignore[union-attr]
     _write_source(source, scene)
