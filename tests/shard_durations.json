@@ -77,6 +77,7 @@
     "tests/test_1a_clue_order.py": 1.08,
     "tests/test_1a_departure_hold.py": 0.73,
     "tests/test_1a_drawer_close_gap.py": 4.76,
+    "tests/test_1a_drawer_ram_return.py": 3.73,
     "tests/test_1a_drawer_words.py": 1.35,
     "tests/test_1a_gap_pointer.py": 1.7,
     "tests/test_1a_kitchen_start.py": 0.3,
