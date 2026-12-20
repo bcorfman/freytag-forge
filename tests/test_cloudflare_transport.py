@@ -2555,8 +2555,10 @@ def test_real_scene_1a_rejects_unearned_initials_on_unrelated_turns(monkeypatch)
         "$player.first's initials, KMS, are newly carved into a drawer of $friend.first's workstation. $player.first did not carve them."  # noqa: E501
     )
 
+    reply_text = visible_carving
+
     def open_request(_request, **_kwargs: object) -> _Response:
-        return _Response({"narration": json.dumps({"segments": [{"kind": "narration", "text": visible_carving}]})})
+        return _Response({"narration": json.dumps({"segments": [{"kind": "narration", "text": reply_text}]})})
 
     monkeypatch.setattr("storygame.runtime.cloudflare.urlopen", open_request)
     state = RuntimeState.bootstrap(PACKAGE)
@@ -2564,16 +2566,21 @@ def test_real_scene_1a_rejects_unearned_initials_on_unrelated_turns(monkeypatch)
         state, CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
     )
 
-    for player_input in (
+    commands = (
         "Search the kitchen.",
         "Check the back door.",
         "Look at the overturned chair.",
         "Look around the living room.",
-    ):
+    )
+    for turn_index, player_input in enumerate(commands):
+        reply_text = visible_carving
         with pytest.raises(ProposalValidationError, match="guarded term"):
             engine.turn(player_input)
-        assert state.turn_index == 0
+        assert state.turn_index == turn_index
         assert not state.facts.matching("drawer_initials_found", subject="story")
+        reply_text = "The house remains quiet."
+        engine.turn(player_input)
+        assert state.turn_index == turn_index + 1
 
 
 def test_scene_1a_hidden_canon_stays_out_of_beats_and_pre_reveal_prompts(monkeypatch) -> None:

@@ -327,6 +327,7 @@ def test_a_model_claim_outside_an_exact_command_still_requires_review():
         (None, "K M S"),
         (None, "K-M-S"),
         (None, "K, M, and S"),
+        (None, "K.M.S."),
     ),
 )
 def test_the_draft_cannot_tell_the_letters_without_an_approved_discovery(discovery, letters):
