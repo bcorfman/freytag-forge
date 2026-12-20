@@ -201,6 +201,7 @@ claims:
       - open
       - unlock
       - use
+      - follow
     - - $theorist
       - transfer route
       - service entrance
@@ -231,6 +232,12 @@ claims:
       - match
       - read
       - reread
+      - inspect
+      - examine
+      - look at
+      - study
+      - what is
+      - what does
     - - sequence
       - $coded_clue.noun
       - $number_carrier.one numbers

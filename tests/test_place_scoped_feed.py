@@ -229,7 +229,20 @@ def test_entry_prompts_are_byte_identical_to_baselines(
     prompt = _opening_prompt(monkeypatch, _state_at(None, scene_id=scene_id))
     expected = GOLDENS[label]["requests"][0]
     assert prompt["system"] == expected["system"]
-    assert prompt["user"] == _updated_baseline_order(expected["user"])
+    scene = next(scene.metadata for scene in PACKAGE.scenes if scene.metadata.scene_id == scene_id)
+    old_objective = sw("Follow $friend.first's lead and survive the park")
+    old_entry = sw(
+        "The park is quieter than the streets around it. The clues have led $player.first to an ordinary bench "
+        "near the service path. She crosses the damaged grounds, keeps clear of the checkpoints, "
+        "and kneels beside the bench."
+    )
+    expected_user = (
+        _updated_baseline_order(expected["user"])
+        .replace(old_objective, scene.objective)
+        .replace(old_objective[0].lower() + old_objective[1:], scene.objective[0].lower() + scene.objective[1:])
+        .replace(old_entry, scene.entry_text.strip())
+    )
+    assert prompt["user"] == expected_user
 
 
 def test_2a_entry_prompt_uses_the_facility_gate_contract(monkeypatch: pytest.MonkeyPatch) -> None:

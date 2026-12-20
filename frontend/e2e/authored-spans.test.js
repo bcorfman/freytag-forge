@@ -42,10 +42,16 @@ test("loads structural package text and scene-pair bridge", () => {
 test("loads entry variants by scene", () => {
   const real = loadAuthoredText();
   assert.ok(real.entryVariantTextsBySceneId.get("2A").includes(
-    storyText("$player.first still has the copied prisoner numbers. The codes on the supervisor's work orders look like the same system."),
+    storyText("$player.first's wrist is bare where her watch used to be. Somewhere past this gate is the hooded woman who has it."),
   ));
   assert.ok(real.entryVariantTextsBySceneId.get("2A").includes(
     storyText("$theorist.first knows the service approach. If they get past this man, he can take them around the second checkpoint."),
+  ));
+  assert.ok(real.entryVariantTextsBySceneId.get("2A").includes(
+    'The supervisor taps his tablet. "And security wants every unscheduled visitor logged tonight. Somebody was hiding behind the water pallets at the freight terminal during a transfer."',
+  ));
+  assert.ok(real.entryVariantTextsBySceneId.get("2B").includes(
+    "The report from the freight terminal reached the audit office before they did: two unscheduled visitors hid behind the water pallets during a transfer. The sweep is checking every unfamiliar face against it.",
   ));
 });
 
