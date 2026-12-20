@@ -427,6 +427,7 @@ def _definition(
         must_convey=match_must_convey,
         leak_terms=leak_terms,
         delivery_text=text,
+        draft_exact_handoff=claim.get("draft_exact_handoff", False),
         delivery_variants=text_when,
         speaker_text=_speaker_text(claim, variant, parts),
         voiceable=claim.get("voiceable", variant.get("voiceable", reveal.get("voiceable", True))),

@@ -806,6 +806,24 @@
     "reply": {
      "discovery_met": "no"
     }
+   },
+   {
+    "kind": "draft",
+    "piece": 1,
+    "reply": {
+     "prose": "$player.first searches the kitchen but finds no bag.",
+     "attempt": {
+      "about": [
+       "kitchen"
+      ],
+      "relocates": []
+     },
+     "clarify": [],
+     "additions": [],
+     "changes": [],
+     "commitments": [],
+     "discovery": null
+    }
    }
   ],
   "expect": {
@@ -813,7 +831,7 @@
     null
    ],
    "turns_counted": 1,
-   "model_calls": 2,
+   "model_calls": 3,
    "terms": [
     "no_reveal(any)"
    ]

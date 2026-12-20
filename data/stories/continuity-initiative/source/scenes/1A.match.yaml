@@ -581,10 +581,12 @@ claims:
       - inspect
       - check
     - - drawer
-      - drawer's
+      - drawer handle
+      - drawer markings
+      - drawer initials
       - workstation
-      - handle
       - initials
+      - markings
     must_convey:
     - - three letters
       - KMS

@@ -128,7 +128,7 @@ class _ScriptedProvider:
             knowledge = self.package.knowledge_indexes.by_id[self.selected[0]]
             text = knowledge.delivery_text or knowledge.statement
             if self.selected[0] == "k_sl_1a_b_r0":
-                text = sw("A $key_evidence.noun is taped beneath the KMS drawer. $friend.first left it there.")
+                text = sw("A $key_evidence.noun is taped beneath the drawer. $friend.first left it there.")
         return {
             "segments": [
                 {

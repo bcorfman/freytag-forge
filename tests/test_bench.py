@@ -819,7 +819,7 @@ def test_run_scene_records_selection_and_offered_candidates(monkeypatch) -> None
                 "kind": "narration",
                 "text": (
                     sw(
-                        "$friend.first's damaged $key_evidence.noun recording was under the KMS drawer and warns "
+                        "$friend.first's damaged $key_evidence.noun recording was under the drawer and warns "
                         "$player.first not to trust "
                     )
                     + "emergency broadcasts."

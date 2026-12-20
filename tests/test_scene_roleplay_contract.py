@@ -83,7 +83,7 @@ def test_storylet_event_cannot_be_reused_after_acceptance() -> None:
                 "kind": "narration",
                 "text": (
                     sw(
-                        "$player.first finds and secures $friend.first's $key_evidence.noun under the KMS drawer, then plays its damaged "  # noqa: E501
+                        "$player.first finds and secures $friend.first's $key_evidence.noun under the drawer, then plays its damaged "  # noqa: E501
                     )
                     + "recording: do not trust emergency broadcasts."
                 ),

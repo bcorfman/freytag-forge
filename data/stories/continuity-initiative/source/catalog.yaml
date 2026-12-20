@@ -778,6 +778,16 @@ disclosure_guards:
     terms:
     - card
     unlock_fact: key_evidence_recovered
+  drawer_initials_guard:
+    terms:
+    - KMS
+    - K M S
+    - K-M-S
+    - K, M, and S
+    - K, M, S
+    - K. M. S
+    - K.M.S
+    unlock_fact: drawer_initials_found
 unplaced_facts:
   false_identities_ready:
     purpose: $player and $theorist have credible technical-inspector identities and a cooling-water/ventilation cover story for entering the facility.

@@ -116,20 +116,33 @@ def finish_review(pending: PendingReview, review_raw: str) -> DraftLineResult:
 
 
 def _commit_without_discovery_context(context: DraftContext, review_raw: str) -> DraftLineResult:
-    delivery_text = context.delivery_text
+    denied = refusal(12, "discovery_denied", ["discovery"])
     context.reveal_id = None
     context.delivery_text = None
-    context.proposal = context.proposal.model_copy(
-        update={
-            "segments": tuple(segment for segment in context.proposal.segments if segment.text != delivery_text),
-            "selected_knowledge_ids": (),
-        }
-    )
+    try:
+        context.proposal, _ = _validated_proposal(
+            context.starting,
+            context.reply,
+            context.engine,
+            None,
+            None,
+            listed_names=listed_text_in(context.prepared.request.payload),
+        )
+    except ProposalValidationError as error:
+        record = finish_refusal(
+            context.base,
+            stop="piece_failure",
+            refusals=[denied, _narration_refusal(error)],
+            raw_replies=[context.raw, review_raw],
+            parsed=context.parsed,
+            prose=context.reply.prose,
+            model_calls=context.draft_calls,
+            discovery=context.discovery,
+            review=context.review,
+        )
+        return DraftLineResult("", (record,))
     result = _commit(context)
-    record = record_update(
-        result.records[-1],
-        {"refusals": [refusal(12, "discovery_denied", ["discovery"])], "discovery": context.discovery},
-    )
+    record = record_update(result.records[-1], {"refusals": [denied], "discovery": context.discovery})
     return DraftLineResult(record.text, (record,))
 
 
@@ -250,6 +263,13 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
             usable=True,
         )
         return DraftLineResult("", (record,))
+    exact_handoff_claim = (
+        reply.discovery is not None
+        and starting.package.knowledge_indexes.by_id[prepared.request.handles[reply.discovery]].draft_exact_handoff
+    )
+    if exact_handoff_claim and dropped_addition_fallback is not None:
+        reply = replace(reply, discovery=None)
+        forced_discovery = None
     proposal = _build_proposal(prepared, starting, base, raw, parsed, reply, engine, changes)
     if isinstance(proposal, DraftLineResult):
         return proposal
@@ -261,6 +281,7 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
         command = command[7:].lstrip()
     game_owned_discovery = forced_discovery is not None or (
         claimed_discovery
+        and not exact_handoff_claim
         and any(command.startswith(f"{verb} ") for verb in ("plug", "insert", "read", "view", "check"))
     )
     discovery = proposal[4]
@@ -506,6 +527,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
     reveal_id = None
     delivery_text = None
     discovery = None
+    use_authored_observation = False
     projection = engine.last_projection
     if reply.discovery is not None:
         reveal_id = prepared.request.handles[reply.discovery]
@@ -526,6 +548,11 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
                 discovery=discovery,
             )
             return DraftLineResult("", (record,))
+        use_authored_observation = (
+            prepared.forced_discovery == reveal_id
+            and item.draft_exact_handoff
+            and not (changes.records or reply.additions or reply.commitments)
+        )
     try:
         proposal, projection = _validated_proposal(
             starting,
@@ -534,19 +561,13 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
             reveal_id,
             delivery_text,
             listed_names=listed_text_in(prepared.request.payload),
+            include_draft_prose=not use_authored_observation,
         )
     except ProposalValidationError as error:
         record = finish_refusal(
             base,
             stop="piece_failure",
-            refusals=[
-                refusal(
-                    10,
-                    getattr(error, "code", None) or "narration_safety",
-                    ["prose"],
-                    term=getattr(error, "term", None),
-                )
-            ],
+            refusals=[_narration_refusal(error)],
             raw_replies=[raw],
             parsed=parsed,
             prose=reply.prose,
@@ -558,8 +579,14 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
     return proposal, reveal_id, delivery_text, projection, discovery, review, reasons
 
 
-def _validated_proposal(starting, reply, engine, reveal_id, delivery_text, *, listed_names=()):
-    segments = [NarrationSegment(kind="narration", text=reply.prose)]
+def _narration_refusal(error):
+    return refusal(10, error.code or "narration_safety", ["prose"], term=error.term)
+
+
+def _validated_proposal(
+    starting, reply, engine, reveal_id, delivery_text, *, listed_names=(), include_draft_prose=True
+):
+    segments = [NarrationSegment(kind="narration", text=reply.prose)] if include_draft_prose else []
     projection = engine.last_projection
     if reveal_id is not None:
         projection = projection.model_copy(update={"candidates": projection.reveal_universe})
@@ -776,12 +803,12 @@ def _new_boarding_lines(state, before):
     world = world_for(state.package, state.facts)
     previous = world_for(state.package, before.facts)
     protagonist = state.package.world.protagonist_id
-    if previous.vehicle_aboard(protagonist) is not None:
+    vehicle = world.vehicle_aboard(protagonist)
+    if vehicle is None or previous.vehicle_aboard(protagonist) is not None:
         return ()
     seat = world.current_seat(protagonist)
     if seat is None:
         return ()
-    vehicle = world.seat_anchor(seat)
     items = {item.id: item for item in state.package.world.items}
     lines = []
     if items.get(seat) is not None and items[seat].enter_text:

@@ -565,7 +565,7 @@ def test_turn_request_accepts_the_pre_scene_command_field(tmp_path) -> None:
 def test_api_returns_authored_handoff_as_ordinary_narration(tmp_path) -> None:
     authored_text = (
         sw(
-            "$friend.first's $key_evidence.noun from under the KMS drawer holds a damaged recording that warns $player.first not to trust "  # noqa: E501
+            "$friend.first's $key_evidence.noun from under the drawer holds a damaged recording that warns $player.first not to trust "  # noqa: E501
         )
         + "emergency broadcasts."
     )
@@ -651,7 +651,7 @@ def test_phase3_api_timeline_resolves_only_an_eligible_recording_selection(tmp_p
                         "kind": "narration",
                         "text": (
                             sw(
-                                "$player.first finds and secures $friend.first's $key_evidence.noun from under the KMS drawer, then "  # noqa: E501
+                                "$player.first finds and secures $friend.first's $key_evidence.noun from under the drawer, then "  # noqa: E501
                             )
                             + "plays its "
                             "damaged recording: do not trust emergency broadcasts."
