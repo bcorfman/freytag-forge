@@ -305,7 +305,10 @@ def test_reyes_rams_the_drawer_event_is_declared() -> None:
         (GAP_FACT, False),
         (CARD_FACT, False),
     }
-    assert [(effect.fact_id, effect.equals) for effect in event.effects] == [(GAP_FACT, True)]
+    assert {(effect.fact_id, effect.equals) for effect in event.effects} == {
+        (GAP_FACT, True),
+        ("officer_rammed_drawer", True),
+    }
     assert len(event.realizations) == 1
     assert event.realizations[0].verbatim is True
     assert event.realizations[0].text == RAM_TEXT
