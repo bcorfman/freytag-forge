@@ -494,7 +494,8 @@ reveals:
       - 1B.3
       claim_id: k_sl_1b_b_r1
       says: Confronted with $friend’s photograph, $theorist identifies himself and says the missing are being moved alive.
-      entities: []
+      entities:
+      - friend_photograph
       reach: []
       relevance:
         entity_ids: []
