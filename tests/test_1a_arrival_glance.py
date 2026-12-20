@@ -174,20 +174,18 @@ def test_orienting_commands_do_not_earn_the_deduction_on_turn_one_control(monkey
         assert not any("splinters" in text.casefold() for text in _texts(engine.turn(command)))
 
 
-def test_the_drawer_hint_names_only_the_carving(monkeypatch) -> None:
+def test_the_drawer_hint_points_to_the_workstation_before_the_initials(monkeypatch) -> None:
     delivery = next(
         item for item in PACKAGE.deliveries if item.scene_id == "1A" and item.fact_id == "federal_program_known"
     )
-    assert delivery.cue_text == (
-        sw("$player.first's initials, KMS, are newly carved into a drawer of ")
-        + sw("$friend.first's workstation. $player.first did not carve them. ")
-        + "In college they left notes for each other under desk drawers."
-    )
+    assert sw("$friend.first's workstation") in delivery.cue_text
+    assert "under desk drawers" in delivery.cue_text
     assert "gap" not in delivery.cue_text
     assert "lower edge" not in delivery.cue_text
     _, engine = _engine(monkeypatch)
     texts = _texts(engine.turn("Look around."))
     assert delivery.cue_text in texts
+    assert "KMS" not in " ".join(texts)
     assert "gap" not in " ".join(texts).casefold()
 
 

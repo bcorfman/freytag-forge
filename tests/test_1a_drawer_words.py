@@ -15,11 +15,8 @@ from storygame.story_source.lookup import story_text
 from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-CUE_TEXT = (
-    sw(
-        "$player.first's initials, KMS, are newly carved into a drawer of $friend.first's workstation. $player.first did not carve them. "  # noqa: E501
-    )
-    + "In college they left notes for each other under desk drawers."
+CUE_TEXT = sw(
+    "Fresh initials are scratched into the drawer at $friend.first's workstation. In college they used to leave notes for each other under desk drawers."  # noqa: E501
 )
 MICHELLE_KNEW_SENTENCE = sw("$friend.first always knew where $player.first would look.")
 
@@ -131,11 +128,12 @@ def test_1a_other_places_do_not_select_drawer_reveal(player_input: str) -> None:
     assert handoff is None or handoff.candidate.id != "k_sl_1a_b_r0"
 
 
-def test_1a_handoff_cue_mentions_lower_edge_gap() -> None:
+def test_1a_handoff_cue_points_to_the_drawer_without_revealing_the_clue() -> None:
     handoff = next(handoff for handoff in PACKAGE.deliveries if handoff.scene_id == "1A")
 
     assert handoff.cue_text == CUE_TEXT
     assert "gap" not in handoff.cue_text
+    assert "KMS" not in handoff.cue_text
 
 
 def test_1a_drawer_cue_is_only_composed_once_at_the_provider_boundary(monkeypatch) -> None:

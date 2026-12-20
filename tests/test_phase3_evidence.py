@@ -129,7 +129,7 @@ def test_phase3_knowledge_evidence(tmp_path, monkeypatch) -> None:
                 ["k_sl_1a_b_r2"],
                 ["k_sl_1a_b_r2"],
                 sw(
-                    "$friend.first's damaged $key_evidence.noun recording was under the KMS drawer and warns $player.first not to trust emergency broadcasts."  # noqa: E501
+                    "$friend.first's damaged $key_evidence.noun recording was under the drawer and warns $player.first not to trust emergency broadcasts."  # noqa: E501
                 ),
             ),
         ),

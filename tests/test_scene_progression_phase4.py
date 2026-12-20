@@ -54,7 +54,7 @@ def test_warning_first_path_secures_card_then_reads_remaining_files() -> None:
     responses = iter(
         (
             _turn(
-                sw("A $key_evidence.noun is taped beneath the KMS drawer. $friend.first left it there."),
+                sw("A $key_evidence.noun is taped beneath the drawer. $friend.first left it there."),
                 ["k_sl_1a_b_r0"],
             ),
             _turn(
@@ -88,7 +88,7 @@ def test_complete_path_secures_card_with_files_and_park_lead() -> None:
         state,
         lambda player_input: (
             _turn(
-                sw("A $key_evidence.noun is taped beneath the KMS drawer. $friend.first left it there."),
+                sw("A $key_evidence.noun is taped beneath the drawer. $friend.first left it there."),
                 ["k_sl_1a_b_r0"],
             )
             if "Search" in player_input

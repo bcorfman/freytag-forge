@@ -319,10 +319,19 @@ def test_a_model_claim_outside_an_exact_command_still_requires_review():
     assert not state.facts.matching("drawer_initials_found", subject="story")
 
 
-@pytest.mark.parametrize("discovery", (None, "o:k_sl_1a_m_r1"))
-def test_the_draft_cannot_tell_the_letters_without_an_approved_discovery(discovery):
+@pytest.mark.parametrize(
+    ("discovery", "letters"),
+    (
+        (None, "KMS"),
+        ("o:k_sl_1a_m_r1", "KMS"),
+        (None, "K M S"),
+        (None, "K-M-S"),
+        (None, "K, M, and S"),
+    ),
+)
+def test_the_draft_cannot_tell_the_letters_without_an_approved_discovery(discovery, letters):
     state = _state()
-    draft = {**_draft(discovery), "prose": "Kristin reads her initials KMS scratched beside the handle."}
+    draft = {**_draft(discovery), "prose": f"Kristin reads her initials {letters} scratched beside the handle."}
     replies = [{"kind": "draft", "piece": 1, "reply": draft}]
     if discovery:
         replies.append({"kind": "review", "piece": 1, "reply": _review("no")})
@@ -330,7 +339,7 @@ def test_the_draft_cannot_tell_the_letters_without_an_approved_discovery(discove
 
     result = run_draft_line(state, "Check the back door handle.", fake, repair_used=True)
 
-    assert "KMS" not in result.published
+    assert letters not in result.published
     assert not state.facts.matching("drawer_initials_found", subject="story")
     assert state.turn_index == 0
 

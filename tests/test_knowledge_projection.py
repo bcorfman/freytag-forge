@@ -458,9 +458,7 @@ def test_scene_1a_route_windows_preserve_the_recording_timeline() -> None:
                 "segments": [
                     {
                         "kind": "narration",
-                        "text": sw(
-                            "A $key_evidence.noun is taped beneath the KMS drawer. $friend.first left it there."
-                        ),
+                        "text": sw("A $key_evidence.noun is taped beneath the drawer. $friend.first left it there."),
                         "grounding_ids": ["k_sl_1a_b_r0"],
                     }
                 ],
@@ -497,7 +495,7 @@ def test_scene_1a_route_windows_preserve_the_recording_timeline() -> None:
     for player_input, expected in zip(
         (
             "Inspect the back door.",
-            "Look beneath the KMS drawer.",
+            "Look beneath the drawer.",
             sw("Read the files on $friend.first's $key_evidence.noun."),
             "Check the gate.",
         ),

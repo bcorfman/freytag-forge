@@ -99,7 +99,7 @@ def _activate_card_reading_at_laptop(state: RuntimeState, package=PACKAGE) -> No
 
 
 AUTHORED_DELIVERY = sw_frozen(
-    "$friend.first's $key_evidence.noun from under the drawer carved with her initials, KMS, holds a damaged recording that "  # noqa: E501
+    "$friend.first's $key_evidence.noun from under the drawer holds a damaged recording that "
 ) + sw_frozen("warns $player.first not to trust emergency broadcasts.")
 
 
@@ -2550,7 +2550,7 @@ def test_real_scene_1a_pre_reveal_prompts_keep_the_card_location_out(monkeypatch
         assert "drawer is shut.".casefold() not in body
 
 
-def test_real_scene_1a_accepts_visible_carving_on_turns_one_through_four(monkeypatch) -> None:
+def test_real_scene_1a_rejects_unearned_initials_on_unrelated_turns(monkeypatch) -> None:
     visible_carving = sw_frozen(
         "$player.first's initials, KMS, are newly carved into a drawer of $friend.first's workstation. $player.first did not carve them."  # noqa: E501
     )
@@ -2564,18 +2564,16 @@ def test_real_scene_1a_accepts_visible_carving_on_turns_one_through_four(monkeyp
         state, CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state)
     )
 
-    for turn_index, player_input in enumerate(
-        (
-            "Search the kitchen.",
-            "Check the back door.",
-            "Look at the overturned chair.",
-            "Look around the living room.",
-        ),
-        start=1,
+    for player_input in (
+        "Search the kitchen.",
+        "Check the back door.",
+        "Look at the overturned chair.",
+        "Look around the living room.",
     ):
-        proposal = engine.turn(player_input)
-        assert proposal.segments[0].text == visible_carving
-        assert state.turn_index == turn_index
+        with pytest.raises(ProposalValidationError, match="guarded term"):
+            engine.turn(player_input)
+        assert state.turn_index == 0
+        assert not state.facts.matching("drawer_initials_found", subject="story")
 
 
 def test_scene_1a_hidden_canon_stays_out_of_beats_and_pre_reveal_prompts(monkeypatch) -> None:
