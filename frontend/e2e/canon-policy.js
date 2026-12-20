@@ -4,6 +4,7 @@ export function requiredPacingEvents({
   reachedSceneId,
   observedTurns,
   turnsSinceSceneEntry,
+  committedTurns = 1,
 }) {
   return pacing.eventOrder.filter((eventId) => {
     const event = pacing.eventPoint(eventId);
@@ -12,7 +13,7 @@ export function requiredPacingEvents({
     const departingSourceEventIsDue =
       event.scene_id === sourceSceneId &&
       reachedSceneId !== sourceSceneId &&
-      turnsSinceSceneEntry + 1 >= event.target_turn;
+      turnsSinceSceneEntry + committedTurns >= event.target_turn;
     return reachedSceneEventIsDue || departingSourceEventIsDue;
   });
 }

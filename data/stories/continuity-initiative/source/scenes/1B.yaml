@@ -37,7 +37,7 @@ items:
 setting:
 - Dry leaves skitter across the empty paths.
 prop_pool: []
-entry: "The park is quieter than the streets around it. The clues have led $player to an ordinary bench near the service path. She crosses the damaged grounds, keeps clear of the checkpoints, and kneels beside the bench.\n\n"
+entry: "The park is quiet enough for $player to hear the loudspeaker take a breath. A bicycle stands on its kickstand. At the fence, an empty leash pulls tight in the wind. The bench where $friend met her source is just off the service path. Across the path a man looks up when $player stops at it. There is nobody else left for him to be watching.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_1b_entry
@@ -82,7 +82,7 @@ outline:
   - emergency patrols
   - abandoned picnic and bicycle
   - loudspeaker on its pole
-  prose: "$friend’s files reference an ordinary park bench where she exchanged information with a confidential source. $player travels there while avoiding checkpoints and emergency patrols. The bench could be nothing, or it could hold the only lead $friend prepared for her. Looking the bench over shows the shadowed space beneath it, deep enough for $player to reach under.\n\n$player searches beneath the park bench and retrieves $friend's $route_clue.noun, handwritten $coded_clue.noun and photograph. She keeps all three with her. Comparing the token with the sequence identifies a freight route out of the city. The sequence's last line, $friend_designation, is underlined twice and fits nothing on the token. Studying the photograph reveals that it shows the man watching her. Showing it to him gives him a reason to identify himself.\n\nThe records suggest that the mass disappearance was preceded by years of secret tests.\n\nThe park reads as a moment cut short. A bicycle stands on its kickstand where no one will ride it. A dog leash is still tied to the fence, its loop empty. On a picnic blanket two cups sit beside a thermos: one cup is tipped over, and the other is still half full. A loudspeaker on a pole near the service path repeats the same emergency statement, and at the park entrance a checkpoint barrier stands with no one at it. Nothing here is a clue yet. It shows how many people were taken from ordinary afternoons, and that someone was left sitting beside each of them."
+  prose: "$friend’s files reference an ordinary park bench where she exchanged information with a confidential source. $player travels there while avoiding checkpoints and emergency patrols. The bench could be nothing, or it could hold the only lead $friend prepared for her. Looking the bench over shows the shadowed space beneath it, deep enough for $player to reach under.\n\n$player searches beneath the park bench and retrieves $friend's $route_clue.noun, handwritten $coded_clue.noun and photograph. The token has three square notches, and a rubbing of that edge sits beside a row on the paper. The last line, $friend_designation, is underlined twice. She keeps all three objects. Reading either clue closely lets her line up the notches and learn that the marked row runs from the park's service gate to the freight terminal. The underlined line stands apart. Studying the photograph reveals that it shows the man watching her. Showing it to him gives him a reason to identify himself.\n\nThe records suggest that the mass disappearance was preceded by years of secret tests.\n\nThe park reads as a moment cut short. A bicycle stands on its kickstand where no one will ride it. A dog leash is still tied to the fence, its loop empty. On a picnic blanket two cups sit beside a thermos: one cup is tipped over, and the other is still half full. A loudspeaker on a pole near the service path repeats the same emergency statement, and at the park entrance a checkpoint barrier stands with no one at it. Nothing here is a clue yet. It shows how many people were taken from ordinary afternoons, and that someone was left sitting beside each of them."
 - id: 1B.2
   anchor: scene-1b2--the-man-following-her
   title: The Man Following Her
@@ -142,8 +142,8 @@ facts:
       source_kind: observation
       source_entity: player
       fallback_text: The transport route leads toward the supposedly abandoned freight terminal and its evacuation tunnels.
-      cue_text: $friend's trail points past this park, if $player can work out where.
-      nudge_text: None of what $friend left makes sense on its own. $player suspects the clues add up to one place, if she can work out how they connect.
+      cue_text: $friend picked this bench for a reason. Her trail may lead beyond the park.
+      nudge_text: The things $friend left were meant to be seen together. There may be a route in the marks.
   theorist_face_known:
     purpose: $player recognizes $theorist as the unidentified man in $friend’s photograph.
   theorist_identified:
@@ -315,7 +315,7 @@ reveals:
         player_visible: true
       voiceable: false
       repeatable: false
-      text: $player reaches beneath the park bench. She retrieves $route_clue.noun.a, a handwritten $coded_clue.noun and $friend's photograph. She keeps all three with her.
+      text: $player reaches under the bench and comes up with a $route_clue.noun, a handwritten $coded_clue.noun and $friend's photograph. Three square notches bite into the token's edge. On the paper, a pencil rubbing of that edge sits beside a row of numbers. Below it, $friend has underlined $friend_designation twice. $player pockets all three. Across the path the man takes one step toward the bench and stops.
       earn_when: looks, searches, inspects or checks beneath the park bench
 - id: sl_1b_a
   storylet_id: SL-1B-A
@@ -352,7 +352,7 @@ reveals:
       helps_exit:
       - t_1b_1c
       claim_id: k_sl_1b_a_r1
-      says: $player matches the $route_clue.noun and $coded_clue.noun to a freight route leading out of the city; one underlined line, $friend_designation, fits nothing on the token.
+      says: $player matches the $route_clue.noun and $coded_clue.noun to a route from the park's service gate to the freight terminal. The separate, underlined line reads $friend_designation.
       entities:
       - route_clue
       - coded_clue
@@ -368,8 +368,8 @@ reveals:
       repeatable: false
       when:
         bench_clues_recovered: true
-      text: $player matches the $route_clue.noun and handwritten $coded_clue.noun to a freight route out of the city. One line at the bottom, $friend_designation, is underlined twice, and it fits nothing on the token.
-      earn_when: matches the $route_clue.noun to the handwritten $coded_clue.noun
+      text: $player fits the $route_clue.noun to the rubbing on $friend's paper. All three notches line up. The marked row runs from the park's service gate to the freight terminal. Below it, double-underlined in $friend's hand, is $friend_designation. It stands apart from the route numbers. $friend wanted her to remember that one.
+      earn_when: reads the $coded_clue.noun or matches its markings to the $route_clue.noun
     r2:
       realization_id: SL-1B-A-R2
       intent: Identify the photographed stranger as a live lead while preserving uncertainty about his allegiance.
@@ -392,7 +392,7 @@ reveals:
       repeatable: false
       when:
         bench_clues_recovered: true
-      text: $friend's photograph shows $player the face of the man who has been following her.
+      text: $player looks down at $friend's photograph, then up at the man across the path. He turns as the loudspeaker pauses. In profile the face is the same. His eyes go straight to the photograph in her hand.
       earn_when: examines $friend's recovered photograph
 - id: sl_1b_e
   storylet_id: SL-1B-E
@@ -507,7 +507,7 @@ reveals:
       repeatable: false
       when:
         bench_clues_recovered: true
-      text: The man says his name is $theorist.first $theorist.last. He says the missing people are being moved alive. $lines.tactical_team_closing_1b $lines.theorist_gate_access_1b He tells $player to follow him.
+      text: The man looks from the photograph to $player. "$lines.theorist_introduction_1b The missing people are being moved alive." $lines.tactical_team_closing_1b $lines.theorist_gate_access_1b He tells $player to follow him.
       earn_when: shows, holds up, hands, asks, questions, approaches, or confronts the man, watcher, or stranger with $friend's photograph
     r2:
       realization_id: SL-1B-B-R2
@@ -520,7 +520,7 @@ reveals:
       - 1B.2
       - 1B.3
       claim_id: k_sl_1b_b_r2
-      says: $theorist admits he knew $friend and insists the missing may still be alive, but his evasions leave $player unsure whether he came to help or watch her.
+      says: The stranger introduces himself as $theorist.first $theorist.last. He admits he knew $friend and says the missing may still be alive, but his evasions leave $player unsure why he was watching her.
       entities: []
       reach: []
       relevance:
@@ -532,7 +532,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $theorist says he knew $friend. He insists the missing people may still be alive. His vague answers leave $player unsure whether he came to help or watch her. $lines.tactical_team_closing_1b $lines.theorist_gate_access_1b He tells $player to follow him.
+      text: The stranger lowers his voice. "I knew $friend. $lines.theorist_introduction_1b Some of the missing may have survived." He glances past $player toward the service path. $lines.tactical_team_closing_1b $lines.theorist_gate_access_1b He tells $player to follow him.
       earn_when: asks, questions, or presses the man, watcher, or stranger about $friend
 - id: sl_1b_c
   storylet_id: SL-1B-C
@@ -856,7 +856,7 @@ order:
 wants:
   theorist: To find out whether $player can be trusted, and to keep them both out of the patrols' sight.
 lines:
-  objective_pressure_1b: Follow $friend's lead and survive the park
+  objective_pressure_1b: Find what $friend left at the bench before the patrol closes in
   bench_search_pending_1b: '- $player has not recovered the clues under the park bench.'
   tactical_team_closing_1b: A tactical team is closing across the park.
   theorist_gate_access_1b: $theorist says he can open the secured service gate beside the storm drain.
@@ -864,3 +864,4 @@ lines:
   park_abandoned_1b: 'The park is abandoned: a bicycle and a picnic were left behind.'
   stranger_mouths_statement_1b: The stranger mouths the loudspeaker's emergency statement along with it.
   thermos_label_1b: The thermos carries a county emergency-water label.
+  theorist_introduction_1b: My name is $theorist.first $theorist.last.
