@@ -177,6 +177,10 @@ def test_the_kitchen_followup_skips_an_already_found_clue(state, earlier_fact, e
         "The splinters at the back door point outward.",
         "The frame is split around the deadbolt.",
         "The back door was splintered outward.",
+        "The deadbolt remains thrown.",
+        "The splinters fan outward from the frame.",
+        "Someone staged the break-in.",
+        "The back door was forced open from within the house.",
     ),
 )
 def test_narrator_cannot_publish_the_unexamined_door_deduction(state, prose):
@@ -247,12 +251,18 @@ def test_player_can_walk_to_the_side_yard_for_the_timed_view(state):
     assert text.count("Kristin walks into the side yard.") == 1
 
 
-def test_kitchen_investigation_does_not_delay_a_patrol_already_at_the_house(state):
+@pytest.mark.parametrize(
+    ("place", "command"),
+    (("kitchen", "Check the kitchen floor."), ("back_hall", "Inspect the back door.")),
+)
+def test_investigation_does_not_preempt_a_patrol_already_at_the_house(state, place, command):
     state.turn_index = 6
+    assert world_for(state.package, state.facts).move("player", place).ok
     state.facts.assert_fact(Fact(predicate="patrol_on_scene", subject="story", value="true"))
     state.fired_event_ids.add("patrol_arrives_1a")
-    text, _ = _turn(state, "Check the kitchen floor.")
+    text, _ = _turn(state, command)
 
     assert "The front door opens." in text
     assert DOOR_EVIDENCE not in text.casefold()
     assert DRAWER_CUE not in text.casefold()
+    assert not _has(state, "back_door_examined")

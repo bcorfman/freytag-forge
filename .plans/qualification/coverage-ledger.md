@@ -50,7 +50,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 
 ### ENTRY-STATE CLASSES
 
-- facts: back_door_examined, drawer_gap_pointed_out, drawer_opened, federal_program_known, friend_lead_actionable, friend_warning_known, key_evidence_recovered, lemon_cake_calendar_read, patrol_in_house, patrol_return_pressure; journeys: 0
+- facts: back_door_examined, drawer_gap_pointed_out, drawer_opened, federal_program_known, friend_lead_actionable, friend_warning_known, key_evidence_recovered, lemon_cake_calendar_read, patrol_in_house, patrol_on_scene, patrol_return_pressure; journeys: 0
 
 ### ACTION CLASSES
 
