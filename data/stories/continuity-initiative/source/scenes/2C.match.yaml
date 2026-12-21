@@ -188,6 +188,52 @@ claims:
     - purge window missed
     - purge alarm
     leak_terms: []
+  k_sl_2c_i_r1:
+    aliases:
+    - $player opens the transfer stair door with the $route_clue.noun.
+    action_evidence:
+    - - fit
+      - use
+      - insert
+      - put
+      - try
+      - unlock
+      - open
+      - turn
+      - slot
+    - - token
+      - key
+      - notches
+      - stair door
+      - lock
+      - plate
+    must_convey:
+    - - notches
+      - notch
+    - - stairs
+      - stair door
+      - door opens
+  k_sl_2c_i_r2:
+    aliases:
+    - $theorist forces the transfer stair door, and a siren starts somewhere above.
+    action_evidence:
+    - - force
+      - break
+      - pick
+      - pry
+      - jimmy
+      - card
+      - open
+      - unlock
+    - - stair door
+      - lock
+      - door
+    must_convey:
+    - - siren
+      - alarm
+    - - card
+      - lock gives
+      - lock
 deliveries:
   purge_clock_started:
     must_convey:
@@ -260,3 +306,18 @@ deliveries:
       - no evidence sent
     - - evidence in $player's hands
       - copied files remain with $player
+  transfer_door_opened:
+    must_convey:
+    - - notches
+      - notch
+      - key
+    - - stair door
+      - door
+  transfer_door_forced:
+    must_convey:
+    - - card
+      - forces
+      - force
+    - - siren
+      - alarm
+      - stair door

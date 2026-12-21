@@ -27,6 +27,7 @@ items:
 - wrist_tags
 - checkpoint_reader
 - player_watch
+- route_clue
 setting: []
 prop_pool: []
 entry: "A partly unsecured detention sector opens onto rows of captives. Secret messages crackle through $secret_channel.plural, and the prisoners move with a discipline no captor has taught them - someone inside has been organizing this long before rescue arrived.\n\n"
@@ -37,6 +38,12 @@ entry_additions:
 - when:
   - detention_sectors_sealed
   text: The upload is still running. The other detention sectors locked down the moment it started, and this is the one sector still open.
+- when:
+  - transfer_door_forced
+  text: The siren that started on the stairs is still sounding somewhere above. The captives have heard it too, and they are already looking toward the stairs.
+- when:
+  - transfer_door_opened
+  text: $friend sees the small notched piece of metal in $player's hand before she sees anything else. "You kept it," she says, and does not trust her voice with anything more yet.
 entry_claims:
 - claim_id: k_scene_3a_entry
   says: Supporting the uprising is the immediate priority.

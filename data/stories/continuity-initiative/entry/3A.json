@@ -16,9 +16,10 @@
       "SL-2B-B",
       "SL-2B-C",
       "SL-2C-C",
-      "SL-2C-D"
+      "SL-2C-D",
+      "SL-2C-I"
     ],
-    "turns": 33
+    "turns": 34
   },
   "runtime": {
     "active_event_ids": [
@@ -43,12 +44,14 @@
       "SL-2B-C",
       "SL-2C-C",
       "SL-2C-D",
+      "SL-2C-I",
       "bridge_1a_actionable_lead",
       "bridge_1b_departure",
       "bridge_1c_infiltration_needed",
       "bridge_2a_restricted_access",
       "bridge_2b_archive_crisis",
       "bridge_2c_combined_plan",
+      "bridge_2c_stairs_forced",
       "friend_tea_cools_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
@@ -62,12 +65,12 @@
       "watch_with_friend_3a"
     ],
     "phase": "crisis",
-    "scene_entered_at_turn": 33,
+    "scene_entered_at_turn": 34,
     "staged_cue_fact_id": "friend_reached",
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 33
+    "turn_index": 34
   },
   "scene_id": "3A",
   "schema": 1,
@@ -332,6 +335,12 @@
     },
     {
       "object": null,
+      "predicate": "knowledge_narrated",
+      "subject": "k_sl_2c_i_r2",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "lemon_cake_calendar_read",
       "subject": "story",
       "value": "true"
@@ -478,7 +487,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "1980"
+      "value": "2040"
     },
     {
       "object": null,
@@ -513,6 +522,18 @@
     {
       "object": null,
       "predicate": "theorist_secret_system_role_known",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "transfer_door_forced",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "transfer_stairs_reached",
       "subject": "story",
       "value": "true"
     },
