@@ -69,7 +69,7 @@
     ],
     "phase": "crisis",
     "scene_entered_at_turn": 43,
-    "staged_cue_fact_id": "friend_reached",
+    "staged_cue_fact_id": null,
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
