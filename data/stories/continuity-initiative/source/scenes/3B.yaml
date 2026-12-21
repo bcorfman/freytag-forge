@@ -51,6 +51,9 @@ entry_additions:
 - when:
   - tech_knocked_out
   text: $friend has noticed whose badge is clipped to $player's jacket. She has not asked what happened to the pump tech, and the silence sits between them.
+- when:
+  - official_left_behind
+  text: The one-use authorization in $player's pocket came through a door that has not opened since.
 entry_claims:
 - claim_id: k_scene_3b_entry
   says: $secret_system is tracking $player's group through the security corridors.

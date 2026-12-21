@@ -417,6 +417,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
                 assert effects == {
                     RouteOperation(op="assert", fact_id="detention_uprising_started", value=True),
                     RouteOperation(op="assert", fact_id="blocks_sealed_late", value=True),
+                    RouteOperation(op="assert", fact_id="signal_recovery_ready", value=True),
                 }
                 assert set(realization.operations) - effects == {
                     RouteOperation(op="assert", fact_id="friend_reached", value=True),
@@ -715,7 +716,6 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_3a_j_r1",
         "k_sl_3a_j_r2",
         "k_sl_3a_j_r3",
-        "k_sl_3a_k_r1",
         "k_sl_3b_a_r1",
         "k_sl_3b_a_r2",
         "k_sl_3b_e_r1",

@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 16, 3B: 9, 3C: 13.
+Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 9, 3C: 13.
 
 ## 1A
 
@@ -240,6 +240,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 16, 3B: 9
 
 ### STORYLETS
 
+- `k_signal_recovery_ready`: **observer_only**
 - `k_sl_3a_a_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_a_r2`: **reachable_by_nightly_journey**
 - `k_sl_3a_b_r1`: **reachable_by_nightly_journey**
@@ -255,7 +256,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 16, 3B: 9
 - `k_sl_3a_j_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_j_r2`: **reachable_by_nightly_journey**
 - `k_sl_3a_j_r3`: **reachable_by_nightly_journey**
-- `k_sl_3a_k_r1`: **reachable_by_nightly_journey**
+- `k_sl_3a_k_route_effects`: **observer_only**
 
 ### EARNED EXITS
 
@@ -264,9 +265,12 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 16, 3B: 9
 ### PRESSURE RESPONSES
 
 - `override_deadline_3a`: not exercised
+- `friend_sees_player_3a`: not exercised
 - `detention_lockdown_3a`: not exercised
 - `watch_with_friend_3a`: not exercised
+- `treatment_wing_sealed_3a`: not exercised
 - `signal_window_3a`: not exercised
+- `reunion_under_fire_3a`: not exercised
 - `signal_nudge_3a`: not exercised
 - `signal_recovery_3a`: not exercised
 
