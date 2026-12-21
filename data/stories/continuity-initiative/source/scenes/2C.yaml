@@ -556,6 +556,7 @@ reveals:
           executive_office_required_for_broadcast: true
           combined_broadcast_rescue_plan_known: true
           purge_alarm_active: true
+          transfer_door_forced: true
 - id: sl_2c_f
   storylet_id: SL-2C-F
   title: The Camera Lets Go
@@ -831,6 +832,7 @@ bridge:
     executive_office_required_for_broadcast: true
     combined_broadcast_rescue_plan_known: true
     purge_alarm_active: true
+    transfer_door_forced: true
   realized_by:
   - sl_2c_e
   claim:

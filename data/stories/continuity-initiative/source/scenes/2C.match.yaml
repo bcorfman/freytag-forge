@@ -316,8 +316,6 @@ deliveries:
   transfer_door_forced:
     must_convey:
     - - card
-      - forces
-      - force
+      - seam
     - - siren
-      - alarm
       - stair door
