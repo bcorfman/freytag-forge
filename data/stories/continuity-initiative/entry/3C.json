@@ -15,6 +15,8 @@
       "SL-2B-A",
       "SL-2B-B",
       "SL-2B-C",
+      "SL-2C-C",
+      "SL-2C-D",
       "SL-2C-I",
       "SL-3A-A",
       "SL-3A-G",
@@ -28,7 +30,7 @@
       "SL-3B-D",
       "SL-3B-C"
     ],
-    "turns": 57
+    "turns": 52
   },
   "runtime": {
     "active_event_ids": [
@@ -51,6 +53,8 @@
       "SL-2B-A",
       "SL-2B-B",
       "SL-2B-C",
+      "SL-2C-C",
+      "SL-2C-D",
       "SL-2C-I",
       "SL-3A-A",
       "SL-3A-B",
@@ -69,9 +73,7 @@
       "bridge_2a_restricted_access",
       "bridge_2b_archive_crisis",
       "bridge_2c_combined_plan",
-      "bridge_2c_missed_window_recovery",
       "bridge_2c_stairs_forced",
-      "bridge_2c_stairs_opened",
       "bridge_3a_command_assault",
       "bridge_3b_broadcast",
       "destruction_3b",
@@ -86,20 +88,17 @@
       "patrol_leaves_1a",
       "patrol_returns_1a",
       "player_steadies_1a",
-      "purge_nudge_2c",
-      "purge_recovery_2c",
-      "purge_window_2c",
       "pursuit_1b",
       "relay_power_3b",
       "watch_with_friend_3a"
     ],
     "phase": "resolution",
-    "scene_entered_at_turn": 57,
+    "scene_entered_at_turn": 52,
     "staged_cue_fact_id": "truth_no_longer_containable",
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 57
+    "turn_index": 52
   },
   "scene_id": "3C",
   "schema": 1,
@@ -172,6 +171,12 @@
     },
     {
       "object": null,
+      "predicate": "committed_to_rescue",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "cover_suspected",
       "subject": "story",
       "value": "true"
@@ -208,6 +213,12 @@
     },
     {
       "object": null,
+      "predicate": "evidence_not_transmitted",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "evidence_ready_to_transmit",
       "subject": "story",
       "value": "true"
@@ -221,6 +232,12 @@
     {
       "object": null,
       "predicate": "executive_offer_active",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "executive_offer_heard",
       "subject": "story",
       "value": "true"
     },
@@ -413,7 +430,19 @@
     {
       "object": null,
       "predicate": "knowledge_narrated",
-      "subject": "k_sl_2c_i_r1",
+      "subject": "k_sl_2c_c_r1",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "knowledge_narrated",
+      "subject": "k_sl_2c_d_r4",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "knowledge_narrated",
+      "subject": "k_sl_2c_i_r2",
       "value": "true"
     },
     {
@@ -574,25 +603,7 @@
     },
     {
       "object": null,
-      "predicate": "purge_alarm_active",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "purge_clock_started",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "purge_recovery_ready",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "purge_window_missed",
       "subject": "story",
       "value": "true"
     },
@@ -696,7 +707,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "3420"
+      "value": "3120"
     },
     {
       "object": null,
@@ -743,12 +754,6 @@
     {
       "object": null,
       "predicate": "transfer_door_forced",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "transfer_door_opened",
       "subject": "story",
       "value": "true"
     },
