@@ -83,12 +83,16 @@ def test_1a_cue_is_available_from_its_assert_cost() -> None:
     assert RuntimeEngine(state, lambda _input: {"segments": []})._cue_reveal_available("federal_program_known")
 
 
-def test_1a_turn_1_stages_continuity_initiative_cue() -> None:
+def test_1a_stages_continuity_initiative_cue_only_after_the_door() -> None:
     state = _state_1a()
     state.turn_index = 1
+    engine = RuntimeEngine(state, lambda _input: {"segments": []})
 
-    RuntimeEngine(state, lambda _input: {"segments": []})._activate_pacing()
+    engine._activate_pacing()
+    assert state.staged_cue_fact_id is None
 
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
+    engine._activate_pacing()
     assert state.staged_cue_fact_id == "federal_program_known"
 
 

@@ -34,6 +34,7 @@ from storygame.runtime.contracts import (
 )
 from storygame.runtime.cue_lifecycle import (
     clear_staged_cue,
+    first_cue_is_ready,
     staged_cue_is_eligible,
     staged_cue_reveal_is_reachable,
 )
@@ -426,6 +427,7 @@ class RuntimeEngine(CanonicalEventMixin):
         clock_seconds: int | None = None,
         staged_cue_fact_id: str | None = None,
         staged_cue_stage: int = 1,
+        compose_staged_cue: bool = False,
         refusal_segment: NarrationSegment | None = None,
     ) -> ResolvedTurnProposal:
         """Run the shared post-commit lifecycle for any accepted turn."""
@@ -472,11 +474,17 @@ class RuntimeEngine(CanonicalEventMixin):
             final_facts=self.state.facts,
             reveal_available=self._cue_reveal_available(staged_cue_fact_id),
         )
+        if staged_eligible and staged_cue_stage == 1:
+            staged_eligible = first_cue_is_ready(self.state, staged_delivery)
+        cue_text = None
+        if staged_delivery is not None:
+            cue_text = (
+                staged_delivery.escalation_text if staged_cue_stage == 2 else staged_delivery.cue_text
+            ) or staged_delivery.cue_text
         staged_skip = (
             staged_delivery is not None and staged_cue_stage == 1 and self._cue_skip_condition_matches(staged_delivery)
         )
         if staged_delivery is not None and (staged_skip or not staged_eligible or not staged_reveal_reachable):
-            cue_text = staged_delivery.escalation_text if staged_cue_stage == 2 else staged_delivery.cue_text
             if cue_text is not None:
                 proposal = proposal.model_copy(
                     update={"segments": tuple(segment for segment in proposal.segments if segment.text != cue_text)}
@@ -492,6 +500,17 @@ class RuntimeEngine(CanonicalEventMixin):
             and not (self.last_projection and self.last_projection.handoff_deliveries)
             and not self._provider_has_active_handoff()
         ):
+            place_bound_draft_cue = (
+                compose_staged_cue
+                and staged_cue_stage == 1
+                and staged_delivery is not None
+                and staged_delivery.cue_where is not None
+            )
+            if cue_text and (place_bound_draft_cue or any(segment.text == cue_text for segment in proposal.segments)):
+                segments = tuple(segment for segment in proposal.segments if segment.text != cue_text)
+                proposal = proposal.model_copy(
+                    update={"segments": (*segments, NarrationSegment(kind="narration", text=cue_text))}
+                )
             if staged_cue_fact_id not in self.state.delivered_cue_ids:
                 self.state.delivered_cue_ids = (*self.state.delivered_cue_ids, staged_cue_fact_id)
             self.state.cue_stages = (
@@ -1605,6 +1624,7 @@ class RuntimeEngine(CanonicalEventMixin):
             and staged in missing
             and deliveries.get(staged) is not None
             and (deliveries[staged].cue_text if self.state.staged_cue_stage == 1 else True)
+            and (self.state.staged_cue_stage != 1 or first_cue_is_ready(self.state, deliveries[staged]))
             and self._cue_reveal_available(staged)
         ):
             self.state.staged_cue_fact_id = next(
@@ -1614,6 +1634,7 @@ class RuntimeEngine(CanonicalEventMixin):
                     if fact_id not in self.state.delivered_cue_ids
                     and deliveries.get(fact_id) is not None
                     and deliveries[fact_id].cue_text
+                    and first_cue_is_ready(self.state, deliveries[fact_id])
                     and not self._cue_skip_condition_matches(deliveries[fact_id])
                     and self._cue_reveal_available(fact_id)
                 ),

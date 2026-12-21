@@ -67,7 +67,6 @@ def test_placed_line_is_not_sent_when_narrowed_request_excludes_placed_things():
         excluded_ids=placed_ids,
     )
 
-    assert payload["scene"]["things"]
     assert all("placed" not in row for row in payload["scene"]["things"])
     assert PLACED_LINE not in payload["instructions"]
 

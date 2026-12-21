@@ -791,6 +791,7 @@ def _commit(context):
         canonical_event_id=canonical_event_id,
         staged_cue_fact_id=staged_cue_fact_id,
         staged_cue_stage=staged_cue_stage,
+        compose_staged_cue=True,
     )
     result = _record_commit(context, starting, finished)
     if context.dropped_addition_fallback is None:

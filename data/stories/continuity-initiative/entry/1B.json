@@ -20,7 +20,9 @@
     "fired_event_ids": [
       "SL-1A-E",
       "bridge_1a_actionable_lead",
+      "friend_tea_cools_1a",
       "home_search_narrows_1a",
+      "kitchen_walls_after_door_1a",
       "patrol_arrives_1a",
       "patrol_enters_1a",
       "patrol_leaves_1a",
@@ -38,6 +40,12 @@
   "scene_id": "1B",
   "schema": 1,
   "story_facts": [
+    {
+      "object": null,
+      "predicate": "back_door_examined",
+      "subject": "story",
+      "value": "true"
+    },
     {
       "object": null,
       "predicate": "federal_program_known",
@@ -58,6 +66,12 @@
     },
     {
       "object": null,
+      "predicate": "friend_tea_cooled",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "home_search_window_narrowing",
       "subject": "story",
       "value": "true"
@@ -72,6 +86,12 @@
       "object": null,
       "predicate": "knowledge_narrated",
       "subject": "k_sl_1a_b_r0",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "lemon_cake_calendar_read",
+      "subject": "story",
       "value": "true"
     },
     {
@@ -117,7 +137,19 @@
       "value": "900"
     },
     {
+      "object": "friend_tea_cooled",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
       "object": "key_evidence_recovered",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
+      "object": "lemon_cake_calendar_read",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
@@ -185,6 +217,12 @@
         "predicate": "wk_axis",
         "subject": "friend_drawer",
         "value": "closed"
+      },
+      {
+        "object": "steaming",
+        "predicate": "wk_axis",
+        "subject": "friend_tea_mug",
+        "value": "steaming"
       },
       {
         "object": "captive",
@@ -281,6 +319,12 @@
         "predicate": "wk_moved",
         "subject": "officer",
         "value": null
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "back_hall",
+        "value": "friend_home"
       },
       {
         "object": null,
@@ -525,6 +569,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "side_yard",
+        "value": "outside_house"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "storm_drain",
         "value": "los_angeles_park"
       },
@@ -647,6 +697,12 @@
         "predicate": "wk_place_text",
         "subject": "theorist",
         "value": "watching Kristin in the park"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "back_hall",
+        "value": "in"
       },
       {
         "object": null,
@@ -886,6 +942,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "service_level",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "side_yard",
         "value": "in"
       },
       {

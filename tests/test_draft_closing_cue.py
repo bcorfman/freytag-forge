@@ -165,6 +165,7 @@ def test_out_of_view_sends_no_cue(monkeypatch):
 
 def test_the_least_recently_sent_goes_first(monkeypatch):
     state = state_for()
+    state.fired_event_ids.update(event.id for event in state.package.pacing.events if event.scene_id == "1A")
     earlier = _open_and_pursue(state, monkeypatch)
     first = earlier[-1].model_validate(
         {

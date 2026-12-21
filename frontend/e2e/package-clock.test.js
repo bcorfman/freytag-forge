@@ -76,7 +76,9 @@ test("loads the real package and resolves turn milestones", () => {
 
   assert.deepEqual(projection.sceneOrder, ["1A", "1B", "1C", "2A", "2B", "2C", "3A", "3B", "3C"]);
   assert.equal(projection.scenePoint("1A", "handoff").target_turn, 15);
-  assert.equal(projection.eventOrder[0], "player_steadies_1a");
+  assert.equal(projection.eventPoint("friend_tea_cools_1a").target_turn, 3);
+  assert.equal(projection.eventPoint("player_steadies_1a").target_turn, 4);
+  assert.equal(projection.eventPoint("door_from_side_yard_1a").target_turn, 4);
   assert.deepEqual(projection.scenePoint("1B", "min"), {
     kind: "scene_point",
     scene_id: "1B",
@@ -119,7 +121,10 @@ test("loads the real package and resolves turn milestones", () => {
   assert.deepEqual(
     [...projection.eventOrder],
     [
+      "friend_tea_cools_1a",
       "player_steadies_1a",
+      "door_from_side_yard_1a",
+      "kitchen_walls_after_door_1a",
       "patrol_arrives_1a",
       "patrol_enters_1a",
       "officer_presses_1a",
@@ -224,10 +229,10 @@ test("selects pending real-package events by conditionality and turn", () => {
   assert.equal(atTurnFive?.event_id, "patrol_arrives_1a");
   assert.notEqual(atTurnFive?.event_id, "officer_presses_1a");
 
-  const atTurnFour = nextPendingEvent(pacing, "1A", 4, new Set());
-  assert.equal(atTurnFour?.event_id, "player_steadies_1a");
-  assert.equal(atTurnFour?.target_turn, 5);
-  assert.equal(pacing.isConditional(atTurnFour.event_id), true);
+  const atTurnThree = nextPendingEvent(pacing, "1A", 3, new Set(["friend_tea_cools_1a"]));
+  assert.equal(atTurnThree?.event_id, "player_steadies_1a");
+  assert.equal(atTurnThree?.target_turn, 4);
+  assert.equal(pacing.isConditional(atTurnThree.event_id), true);
 
   const afterPatrolArrives = nextPendingEvent(
     pacing,

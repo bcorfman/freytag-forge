@@ -331,4 +331,4 @@ def test_staged_cue_is_withheld_from_engine_text_out_of_reach(monkeypatch: pytes
 
     assert all(step in result.narration for step in BOARDING_STEPS)
     assert delivery.cue_text not in result.narration
-    assert state.staged_cue_fact_id == delivery.fact_id
+    assert state.staged_cue_fact_id is None

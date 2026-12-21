@@ -156,6 +156,12 @@ def consumers(package: StoryPackage, fact_id: str, exclude_transition_id: str | 
                 Consumer("gate", transition.id, f"transition {transition.id} requires it", transition.source_scene_id)
             )
     for delivery in package.deliveries:
+        if any(condition.fact_id == fact_id for condition in delivery.cue_requires):
+            result.append(
+                Consumer(
+                    "gate", delivery.scene_id, f"the first hint for {delivery.fact_id} requires it", delivery.scene_id
+                )
+            )
         if any(condition.fact_id == fact_id for condition in delivery.skip_cue_when):
             result.append(
                 Consumer(

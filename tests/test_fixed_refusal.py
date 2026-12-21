@@ -8,6 +8,7 @@ import pytest
 from storygame.runtime.capture import WorldCapture, build_capture_provider
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.engine import RuntimeEngine
+from storygame.runtime.facts import Fact
 from storygame.runtime.fixed_refusal import _fixed_article_name, refuse_fixed_move
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.jev_questions import names_other_action, relocates_thing
@@ -101,9 +102,9 @@ def test_only_named_fixed_things_are_asked():
     assert result.steps == ()
     assert asked == []
 
-    result = refuse_fixed_move(world, state.package, "Carry the workstation and back door.", answer)
+    result = refuse_fixed_move(world, state.package, "Carry the workstation and refrigerator.", answer)
     assert len(result.steps) == 2
-    assert asked == ["back door", "workstation"]
+    assert asked == ["workstation", "refrigerator"]
 
 
 def test_relocates_thing_reads_noul_answer():
@@ -275,6 +276,7 @@ def test_engine_refusal_consumes_no_turn(monkeypatch: pytest.MonkeyPatch):
         lambda _state, questions: {next(iter(questions)): {"noul": 0.0 if "names_other_action" in questions else 1.0}},
         engine_refusal=True,
     )
+    engine.state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     engine.state.staged_cue_fact_id = "federal_program_known"
     before = engine.state.snapshot()
 

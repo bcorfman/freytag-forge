@@ -165,6 +165,7 @@ _CONDITION_FIELDS = {
     (EndingVariant, "requires"),
     (DeliveryVariant, "requires"),
     (FactDelivery, "skip_cue_when"),
+    (FactDelivery, "cue_requires"),
     (EntryTextVariant, "requires"),
     (DisclosureGuard, "unlock_fact"),
     (Connection, "access_fact_id"),

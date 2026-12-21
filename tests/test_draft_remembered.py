@@ -38,19 +38,19 @@ def _thread(state, number, kind, thing, target=None, promiser=None, deadline=Non
 
 def test_open_threads_are_sent_in_view_up_to_three():
     state = state_for()
-    _thread(state, 1, "lead", "back_door", "goal")
-    _thread(state, 2, "obstacle", "back_door_deadbolt", "back_door")
+    _thread(state, 1, "lead", "friend_drawer", "goal")
+    _thread(state, 2, "obstacle", "workstation_chair", "friend_drawer")
     _thread(state, 3, "promise", "manuscript_pages", "manuscript_pages", "player", 0, "Keep the pages safe.")
-    _thread(state, 4, "lead", "back_door_splinters", "goal")
+    _thread(state, 4, "lead", "kitchen_calendar", "goal")
     _thread(state, 5, "plain", "back_door")
 
     assert _payload(state)["open_threads"] == [
-        {"handle": "t1", "kind": "lead", "thing": "the back door", "points_to": "the goal"},
+        {"handle": "t1", "kind": "lead", "thing": "the drawer", "points_to": "the goal"},
         {
             "handle": "t2",
             "kind": "obstacle",
-            "thing": "the back door deadbolt",
-            "points_to": "the back door",
+            "thing": "the wooden chair",
+            "points_to": "the drawer",
         },
         {
             "handle": "t3",

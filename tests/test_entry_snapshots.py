@@ -101,7 +101,8 @@ def test_committed_snapshots_are_clean_and_list_optional_chains(capsys, monkeypa
     optional_chains = [
         row for row in report if row["consumer_kind"] == "gate" and not row["consumer_required"] and not row["supplied"]
     ]
-    assert len(optional_chains) == 7
+    assert len(optional_chains) == 5
+    assert all(row["fact_id"] != "lemon_cake_calendar_read" for row in optional_chains)
     assert all(row["consumer_required"] is False for row in optional_chains)
     assert all(row["supplied"] is False for row in optional_chains)
 

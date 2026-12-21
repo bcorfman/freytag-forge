@@ -4,7 +4,7 @@ from pathlib import Path
 
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.state import RuntimeState
-from storygame.runtime.world_model import apply_scene_placements
+from storygame.runtime.world_model import apply_scene_placements, world_for
 from storygame.story_package.loader import load_story_package
 from tests.story_words import sw
 
@@ -53,10 +53,11 @@ def test_flag_on_marks_openings_but_not_drawer_or_plain_thing() -> None:
     assert "- park bench. Place: Los Angeles park. " + OPENING_FACT not in park_things
 
     house = _provider("1A", opening_things_fact=True)
+    assert world_for(PACKAGE, house.state.facts).move("player", "back_hall").ok
     house_things = _narrator_things(house, ["back door", "drawer"])
 
     back_door = next(line for line in house_things.splitlines() if line.startswith("- back door."))
-    assert sw("- back door. Place: $friend.first's kitchen. ") in back_door
+    assert "- back door. Place: back hall. " in back_door
     assert OPENING_FACT in back_door
     assert sw("- drawer. Place: in $friend.first's workstation. ") + OPENING_FACT not in house_things
 

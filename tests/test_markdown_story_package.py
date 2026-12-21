@@ -323,16 +323,20 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "truck_driver_seat": ItemPlacement(parent="player_truck"),
         "truck_passenger_seat": ItemPlacement(parent="player_truck"),
         "player_truck": ItemPlacement(parent="outside_house"),
-        "friend_workstation": ItemPlacement(parent="kitchen", text="across the kitchen from the back door"),
+        "friend_workstation": ItemPlacement(parent="kitchen", text="across the kitchen"),
         "friend_drawer": ItemPlacement(
             parent="friend_workstation", part_of=True, text=sw("in $friend.first's workstation")
         ),
         "workstation_chair": ItemPlacement(parent="kitchen", text=sw("at $friend.first's workstation")),
-        "back_door": ItemPlacement(parent="kitchen"),
+        "back_door": ItemPlacement(parent="back_hall"),
         "house_gate": ItemPlacement(parent="outside_house", text="at the front of the house"),
         "friend_tea_mug": ItemPlacement(parent="friend_workstation", text=sw("on $friend.first's workstation")),
-        "friend_reading_glasses": ItemPlacement(parent="friend_workstation", text="folded on her manuscript pages"),
-        "manuscript_pages": ItemPlacement(parent="friend_workstation", text="marked in red pen"),
+        "friend_reading_glasses": ItemPlacement(
+            parent="kitchen", text="unbroken on the floor beside the manuscript pages"
+        ),
+        "manuscript_pages": ItemPlacement(
+            parent="kitchen", text="in a stack on the floor by the chair, marked in red pen"
+        ),
         "kitchen_calendar": ItemPlacement(
             parent="kitchen", text="a paper calendar hanging on the wall by the refrigerator"
         ),
@@ -342,8 +346,8 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
                 "held to the refrigerator by a pear-shaped magnet, showing $player.first and $friend.first at a lake"
             ),
         ),
-        "back_door_splinters": ItemPlacement(parent="kitchen", text="around the back door frame"),
-        "back_door_deadbolt": ItemPlacement(parent="kitchen", text="on the back door"),
+        "back_door_splinters": ItemPlacement(parent="back_hall", text="around the back door"),
+        "back_door_deadbolt": ItemPlacement(parent="back_hall", text="on the back door"),
         "truck_radio": ItemPlacement(parent="player_truck"),
         "kitchen_refrigerator": ItemPlacement(parent="kitchen", text="against the kitchen wall"),
         "refrigerator_magnet": ItemPlacement(
@@ -1070,7 +1074,7 @@ def test_loader_rejects_incomplete_knowledge_catalog(tmp_path: Path, field: str,
     root = copied_package(tmp_path)
     source, scene = _source_document(root, "scenes/1A.yaml")
     if field == "facts":
-        scene["facts"].popitem()  # type: ignore[union-attr]
+        scene["facts"].pop("drawer_initials_found")  # type: ignore[union-attr]
     else:
         scene["entry_claims"].clear()  # type: ignore[union-attr]
     _write_source(source, scene)

@@ -111,6 +111,8 @@ _DELIVERY_KEYS = {
     "escalation_text",
     "nudge_text",
     "skip_cue_when",
+    "cue_requires",
+    "cue_where",
     "costs",
 }
 _MATCH_FIELDS = {"aliases", "action_evidence", "must_convey", "leak_terms", "not_yet_known"}
@@ -649,10 +651,11 @@ def _validate_fact_fields(file: str, address: str, record: dict[object, object],
     )
     for name in ("scene",):
         _field(diagnostics, file, address, delivery, name, str, pattern=_SCENE_ID)
-    for name in ("source_entity", "fallback_text", "cue_text", "escalation_text", "nudge_text"):
+    for name in ("source_entity", "fallback_text", "cue_text", "escalation_text", "nudge_text", "cue_where"):
         _field(diagnostics, file, address, delivery, name, str)
-    if "skip_cue_when" in delivery:
-        _field(diagnostics, file, address, delivery, "skip_cue_when", dict)
+    for name in ("skip_cue_when", "cue_requires"):
+        if name in delivery:
+            _field(diagnostics, file, address, delivery, name, dict)
     if isinstance(delivery.get("nudge_text"), str) and not delivery["nudge_text"].strip():
         diagnostics.append(_diagnostic("L1.value", file, address, "nudge_text", "nudge_text must not be blank"))
 

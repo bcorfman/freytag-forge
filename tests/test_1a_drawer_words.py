@@ -139,8 +139,9 @@ def test_1a_handoff_cue_points_to_the_drawer_without_revealing_the_clue() -> Non
 def test_1a_drawer_cue_is_only_composed_once_at_the_provider_boundary(monkeypatch) -> None:
     engine, captured = _captured_engine(monkeypatch)
 
-    first_turn = engine.turn("Look around.")
-    second_turn = engine.turn("Look around.")
+    door_turn = engine.turn("Inspect the back door.")
+    first_turn = engine.turn("Check the kitchen floor.")
+    second_turn = engine.turn("Look at the chair.")
 
     for payload in captured:
         user_prompt = payload["user"]
@@ -157,6 +158,7 @@ def test_1a_drawer_cue_is_only_composed_once_at_the_provider_boundary(monkeypatc
         assert "under the drawer" not in guarded
         assert "beneath the drawer" not in guarded
 
+    assert all(segment.text != CUE_TEXT for segment in door_turn.segments)
     assert sum(segment.text == CUE_TEXT for segment in first_turn.segments) == 1
     assert sum(segment.text == CUE_TEXT for segment in second_turn.segments) == 0
 
@@ -176,7 +178,7 @@ def test_shipped_capture_prompt_delivers_1a_beat_details_not_prose(
     whole_shipped_prompt = "\n".join(
         (str(shipped_prompt["system"]), provider._section_user_prompt(shipped_prompt["context"]))
     )
-    assert "newly carved into" not in whole_shipped_prompt
+    assert "how they left notes beneath desk drawers" not in whole_shipped_prompt
 
     prose_provider = build_capture_provider(state)
     prose_provider.prompt_variant = {**shipped_variant, "beat_delivery": "prose"}
@@ -184,4 +186,4 @@ def test_shipped_capture_prompt_delivers_1a_beat_details_not_prose(
     whole_prose_prompt = "\n".join(
         (str(prose_prompt["system"]), prose_provider._section_user_prompt(prose_prompt["context"]))
     )
-    assert "newly carved into" in whole_prose_prompt
+    assert "how they left notes beneath desk drawers" in whole_prose_prompt

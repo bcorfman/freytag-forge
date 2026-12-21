@@ -510,6 +510,7 @@ def _scene_deliveries(context: SceneContext) -> list[FactDelivery]:
         )
         raw["costs"] = operations(delivery.get("costs"))
         raw["skip_cue_when"] = predicates(delivery.get("skip_cue_when"))
+        raw["cue_requires"] = predicates(delivery.get("cue_requires"))
         result.append(FactDelivery.model_validate(raw))
     return result
 
