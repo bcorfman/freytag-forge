@@ -136,6 +136,9 @@ claims:
       - vent
       - cooling fault
       - pressure problem
+      - return line
+      - sensor fault
+      - bleeding
     - - real
       - genuine
       - convincing
@@ -239,10 +242,20 @@ claims:
       - pickpocket
       - trick
       - distract
+      - take
+      - grab
+      - snatch
+      - borrow
     - - badge
       - lanyard
       - pump tech
       - tech
+    - - number
+      - hand
+      - help
+      - badge
+      - lanyard
+      - read
     must_convey:
     - - read her the number
       - number
