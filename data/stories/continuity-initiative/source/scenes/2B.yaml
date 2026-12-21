@@ -196,6 +196,8 @@ facts:
     purpose: $player knows $secret_system selected $friend for her predicted ability to unite resistance.
   loop_voice_named:
     purpose: $player knows the name signed on her record belongs to the calm voice on the emergency statement.
+  tech_found:
+    purpose: The facility has found the pump tech $player took the side-gate badge from, and knows a county badge was used to get in.
 placements:
   archive_terminals:
     parent: secret_system_archive
@@ -223,6 +225,24 @@ beats:
   when:
     player_file_read: true
     loop_voice_heard: true
+- id: tech_found_open_2b
+  at_turn: 1
+  sets:
+    tech_found: true
+  say:
+  - text: A radio at the far end of the stacks crackles. "Pump tech down at the side gate, out cold. Badge missing. Check every badge in the building."
+    verbatim: true
+  when:
+    tech_left_in_open: true
+- id: tech_found_hidden_2b
+  at_turn: 3
+  sets:
+    tech_found: true
+  say:
+  - text: The radio at the far end crackles again. "We found the pump tech in his own shed. Out cold, badge missing. Check every badge in the building."
+    verbatim: true
+  when:
+    tech_hidden: true
 - id: audit_window_2b
   at_turn: 5
   sets:

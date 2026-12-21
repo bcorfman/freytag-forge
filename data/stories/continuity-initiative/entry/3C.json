@@ -88,6 +88,7 @@
       "player_steadies_1a",
       "pursuit_1b",
       "relay_power_3b",
+      "tech_found_hidden_2b",
       "watch_with_friend_3a"
     ],
     "phase": "resolution",
@@ -688,6 +689,12 @@
       "predicate": "story_elapsed_seconds",
       "subject": "story",
       "value": "3060"
+    },
+    {
+      "object": null,
+      "predicate": "tech_found",
+      "subject": "story",
+      "value": "true"
     },
     {
       "object": null,

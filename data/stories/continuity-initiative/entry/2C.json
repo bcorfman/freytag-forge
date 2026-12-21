@@ -52,7 +52,8 @@
       "patrol_leaves_1a",
       "patrol_returns_1a",
       "player_steadies_1a",
-      "pursuit_1b"
+      "pursuit_1b",
+      "tech_found_hidden_2b"
     ],
     "phase": "crisis",
     "scene_entered_at_turn": 30,
@@ -382,6 +383,12 @@
       "predicate": "story_elapsed_seconds",
       "subject": "story",
       "value": "1800"
+    },
+    {
+      "object": null,
+      "predicate": "tech_found",
+      "subject": "story",
+      "value": "true"
     },
     {
       "object": null,
