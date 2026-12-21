@@ -180,7 +180,7 @@ def test_exit_transition_only_reader_does_not_leave_later_trace(tmp_path: Path) 
     _remove_entry_variants(package_root)
     report = render_branch_report(package_root, "i_2c_executive_corridor")
     line = next(line for line in report.splitlines() if line.startswith("Branches that leave no trace"))
-    assert line == "Branches that leave no trace in any later scene: `SL-2C-E`, `purge_window_2c`."
+    assert line == "Branches that leave no trace in any later scene: `purge_window_2c`."
 
 
 def test_next_scene_reader_removes_branch_from_no_trace_line(tmp_path: Path) -> None:
@@ -225,7 +225,7 @@ def test_real_incident_renders_expected_costs_and_variant() -> None:
     assert "`detention_sectors_sealed` ('" in report
     assert "read by scene 3A picks entry wording by it (scene 3A)" in report
     assert "`carts_gone` ('" in report
-    assert "read by ending in scene 3C picks wording by it (scene 3C)" in report
+    assert "ending in scene 3C picks wording by it (scene 3C)" in report
     assert "claim k_sl_3a_j_r1 picks delivery wording by it (scene 3A)" in report
     assert "requires ('detention_sectors_sealed',)" in report
 

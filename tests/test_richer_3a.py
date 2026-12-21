@@ -291,7 +291,8 @@ def test_3a_authored_a_turn_does_not_repeat_the_quiet_moment() -> None:
 
     state, engine = _engine(turn_index=12)
     text = _turn_text(engine.turn("Wait and watch the block.")).casefold()
-    assert sw("$player.first reaches $friend.first among the holding blocks").casefold() in text.casefold()
+    assert state.current_scene_id == "3B"
+    assert "two detention blocks never opened behind them" in text
     assert text.count("unhurried moment") <= 1
 
 
@@ -368,6 +369,7 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
         "k_sl_3a_j_r1",
         "k_sl_3a_j_r2",
         "k_sl_3a_j_r3",
+        "k_sl_3a_k_r1",
     }
     expected = {
         "k_sl_3a_b_r1": (
@@ -410,7 +412,7 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
         "k_sl_3a_a_r2": ((), (("friend_reached", True), ("uprising_prepared", True))),
         "k_sl_3a_c_r1": (
             (("friend_reached", True), ("uprising_prepared", True), ("military_override_codes_available", True)),
-            (("detention_uprising_started", True),),
+            (("detention_uprising_started", True), ("signal_given_by_player", True)),
         ),
         "k_sl_3a_c_r2": (
             (
@@ -419,7 +421,11 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
                 ("military_override_codes_available", True),
                 ("override_codes_deadline_known", True),
             ),
-            (("detention_uprising_started", True),),
+            (("detention_uprising_started", True), ("signal_given_after_warning", True)),
+        ),
+        "k_sl_3a_k_r1": (
+            (("signal_window_missed", True),),
+            (("detention_uprising_started", True), ("blocks_sealed_late", True)),
         ),
     }
     for entry_id, (requires, establishes) in expected.items():

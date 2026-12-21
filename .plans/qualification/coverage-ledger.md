@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 15, 3B: 9, 3C: 13.
+Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 16, 3B: 9, 3C: 13.
 
 ## 1A
 
@@ -223,6 +223,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 15, 3B: 9
 ### PRESSURE RESPONSES
 
 - `decision_case_2c`: not exercised
+- `carts_rolling_2c`: not exercised
 - `purge_window_2c`: not exercised
 - `purge_nudge_2c`: not exercised
 - `purge_recovery_2c`: not exercised
@@ -254,6 +255,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 15, 3B: 9
 - `k_sl_3a_j_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_j_r2`: **reachable_by_nightly_journey**
 - `k_sl_3a_j_r3`: **reachable_by_nightly_journey**
+- `k_sl_3a_k_r1`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -264,10 +266,13 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 15, 3B: 9
 - `override_deadline_3a`: not exercised
 - `detention_lockdown_3a`: not exercised
 - `watch_with_friend_3a`: not exercised
+- `signal_window_3a`: not exercised
+- `signal_nudge_3a`: not exercised
+- `signal_recovery_3a`: not exercised
 
 ### ENTRY-STATE CLASSES
 
-- facts: behavioral_experiments_known, command_levels_assault_underway, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, uprising_prepared; journeys: 0
+- facts: behavioral_experiments_known, command_levels_assault_underway, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, signal_window_missed, uprising_prepared; journeys: 0
 
 ### ACTION CLASSES
 
@@ -295,6 +300,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 15, 3B: 9
 
 - `destruction_3b`: not exercised
 - `relay_power_3b`: not exercised
+- `relay_drop_3b`: not exercised
 
 ### ENTRY-STATE CLASSES
 
