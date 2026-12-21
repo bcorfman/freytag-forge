@@ -45,11 +45,11 @@ def test_owned_place_name_is_unavailable_before_owner_enters_scene() -> None:
 
 
 def test_place_name_in_situation_allows_plural_narration_form() -> None:
-    _validate("2B", "The team heads toward the detention level.")
+    _validate("2B", "The team heads toward the records archives.")
 
 
 def test_place_name_not_in_situation_remains_unavailable() -> None:
-    with pytest.raises(ProposalValidationError, match="detention level") as caught:
-        _validate("1A", "The team heads toward the detention level.")
+    with pytest.raises(ProposalValidationError, match="records archive") as caught:
+        _validate("1A", "The team heads toward the records archive.")
 
     assert caught.value.code == "narration_known_term_leak"
