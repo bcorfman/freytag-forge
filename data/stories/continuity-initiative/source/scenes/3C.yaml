@@ -1083,6 +1083,12 @@ ending:
   - when:
     - phase_two_conflict_plan_known
     text: The file from the archive copies labels the operation Phase One and shows Phase Two.
+  - when:
+    - blocks_sealed_late
+    text: Two holding blocks never opened. Those are the names $friend keeps saying aloud.
+  - when:
+    - theorist_hurt_at_relay
+    text: The last anyone saw of $theorist, his burned hand was still on the relay.
   marker: The story ends here.
 order:
   deliveries:

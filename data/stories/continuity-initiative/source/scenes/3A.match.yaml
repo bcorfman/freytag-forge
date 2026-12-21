@@ -463,6 +463,23 @@ claims:
     - - through the wall
       - heard
       - weeks
+  k_sl_3a_k_r1:
+    aliases:
+    - friend gives the signal
+    action_evidence:
+    - - let
+      - wait
+      - watch
+      - step back
+      - hold back
+    - - signal
+      - $friend
+      - radio
+    must_convey:
+    - - gives the signal herself
+      - keys the signal
+    - - two blocks
+    leak_terms: []
 deliveries:
   friend_reached:
     must_convey:

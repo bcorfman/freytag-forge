@@ -220,6 +220,8 @@ facts:
       nudge_text: A maintenance tech wheeling a mop bucket passes close and does not look up.
   case_options_seen_2c:
     purpose: $player has weighed handing over, swapping or refusing to give up the $evidence_case.noun.
+  carts_rolling_seen:
+    purpose: The guard at the first cart has been seen with his hand on the latch while $player has not yet chosen.
 placements:
   evidence_case:
     parent: player
@@ -252,12 +254,23 @@ beats:
   say:
   - text: $player holds the $evidence_case.noun against her chest, and $executive's eyes never leave it. The guard at the first cart has his hand on the latch. If she hands it over, the latch stays shut and the carts stay loaded where they are; the case will be on $executive's desk. If she refuses and keeps it, he pulls the latch and the carts roll. $theorist shifts the empty twin on his shoulder strap, a decoy he took from the audit office, and watches her face. A swap would buy the carts and keep the real case. She has seconds to decide.
     verbatim: true
+- id: carts_rolling_2c
+  at_turn: 3
+  sets:
+    carts_rolling_seen: true
+  say:
+  - text: The guard at the first cart looks to $executive. His hand has not left the latch, and the carts will not wait for ever.
+    verbatim: true
+  when:
+    case_kept: false
+    case_handed_over: false
+    case_swapped: false
 - id: purge_window_2c
   at_turn: 5
   sets:
     purge_window_missed: true
   say:
-  - text: The purge alarm forces $player and $theorist out. A maintenance tech brushes past in the stairwell and drops a folded ticket that opens a way forward.
+  - text: The purge alarm forces $player and $theorist out. Behind them the guard at the first cart pulls the latch, and the carts roll. A maintenance tech brushes past in the stairwell and drops a folded ticket that opens a way forward.
     verbatim: true
   delivers:
   - k_purge_window_missed
@@ -592,6 +605,7 @@ reveals:
         purge_recovery_ready: true
         transfer_door_forced: true
         route_plan_ready: true
+        carts_gone: true
       helps_exit:
       - t_2c_3a
       from_outline:
@@ -637,6 +651,7 @@ reveals:
           purge_alarm_active: true
           transfer_door_forced: true
           route_plan_ready: true
+          carts_gone: true
 - id: sl_2c_f
   storylet_id: SL-2C-F
   title: The Camera Lets Go
