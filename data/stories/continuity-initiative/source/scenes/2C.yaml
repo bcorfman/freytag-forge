@@ -18,16 +18,23 @@ participants:
 - friend
 - executive
 items:
-- copied_secret_system_files
-- broadcast_uplink
+- evidence_case
+- decoy_case
 - transfer_carts
 - corridor_camera
-- monitor_light
 - cart_tags
+- transfer_stair_door
+- route_clue
 setting: []
 prop_pool: []
-entry: "Guards close the command corridor at both ends. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. She looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first $executive.last. \"$antagonist.first means to kill everyone below us, my people too. Help me remove him, $theorist, and I will give you $friend.\" $player still carries the copied $secret_system files.\n\n"
-entry_additions: []
+entry: "Guards close the command corridor at both ends. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. She looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first $executive.last. \"$antagonist.first means to kill everyone below us, my people too. Help me remove him, $theorist, and I will give you $friend.\" Her eyes drop to the $evidence_case.noun in $player's arms. \"And that is what he is afraid of,\" she says. \"I would like it on my desk. In return, the carts behind me stay exactly where they are.\""
+entry_additions:
+- when:
+  - tech_found
+  text: $executive glances at her tablet. "Someone put a county technician on the ground at my fence tonight," she says, "and his badge opened my side gate. I have the number. Let us not make this a conversation about that."
+- when:
+  - sweep_let_them_walk
+  text: $executive does not look surprised. "The sweep let you walk," she says. "He wanted you to reach me. Let us not waste it."
 entry_claims:
 - claim_id: k_scene_2c_entry
   says: $player fears a possible purge. She must choose her next move.
@@ -44,7 +51,7 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: "**Setting:** A command corridor on the facility’s command levels, above the detention sectors\n\n**Characters:**\n\n* $player.first $player.last\n* $theorist.first $theorist.last\n* $executive.first $executive.last\n* Dr. $friend.first $friend.last, through the maintenance network\n* $antagonist, through his orders\n\n**Plot:** $executive corners $player and $theorist in person and makes her offer face to face. $antagonist.first's purge order arrives in the middle of it. $theorist's apparent acceptance gets them free. $player commits to sending the evidence or rescuing captives by acting on it, and $friend then shows her a way to do both."
+brief: "**Setting:** A command corridor on the facility’s command levels, above the detention sectors\n\n**Characters:**\n\n* $player.first $player.last\n* $theorist.first $theorist.last\n* $executive.first $executive.last\n* Dr. $friend.first $friend.last, through the maintenance network\n* $antagonist, through his orders\n\n**Plot:** $executive corners $player and $theorist in person and makes her offer face to face. $antagonist.first's purge order arrives in the middle of it. $theorist's apparent acceptance gets them free. $player decides what to do with the $evidence_case.noun: hand it over, swap it for a decoy, or refuse, and $friend then shows her a way on."
 outline:
 - id: 2C.1
   anchor: scene-2c1--executives-offer
@@ -69,14 +76,14 @@ outline:
   prose: "Mid-conversation, $executive's tablet chimes. $antagonist.first has learned that $friend's network corrupted the $secret_system records. He has ordered a full transfer of the most valuable captives and the destruction of everyone else. The purge begins within hours. The order includes $executive's own staff. Her face changes.\n\nAt the same time, $antagonist.first is preparing a national broadcast claiming he has found survivors of the catastrophe. He will release a few selected captives to give his new emergency government legitimacy.\n\n$theorist says yes to $executive. The guards stand down, and the corridor camera, which has held on him through the whole offer, swings back to its slow sweep. $executive has called off the watch. If $player looks up, she sees it let go; $theorist does not. $executive leaves for her office to move against $antagonist.first. $player cannot tell whether $theorist means it. If she refused to let him erase his name in 2B, he says yes coldly and avoids her eyes. If she let him, he glances at her as he says it."
 - id: 2C.3
   anchor: scene-2c3--evidence-or-rescue
-  title: Evidence or Rescue
+  title: The Case
   details:
-  - copied evidence
-  - uplink
-  - transfer carts
-  - detention sectors
-  - $player's commitment
-  prose: "Free in the corridor, with the purge running, $player has to act. There is no time to argue it out.\n\nA player who looks first learns what each choice will cost. The uplink has one outbound channel, and a monitor light beside it burns steady amber: the facility's eye on its own traffic. Whatever goes out will be seen. Along the other wall the carts stand loaded and strapped, each with a tag on the rail. The tags carry an onward transfer date already past and the closing code, sensor fault. If $player has seen the held transfers, she knows the code: these are the transfers that were held, and $antagonist.first's order moves them first. If she also matched the ticket header in the archive, she knows who held them. $theorist says they must send the evidence now, even if that makes a rescue impossible. $player will not abandon $friend and thousands of captives.\n\n$player commits by doing one of these:\n\n* **Transmit.** She heads for the uplink and starts sending the evidence. The outside world gets proof. The facility detects the transmission and seals the detention sectors.\n* **Rescue.** She heads for the transfer carts and frees one cart of captives before the guards react. Those prisoners are free, but nothing has been sent; the outside world still knows nothing.\n\nIf she does neither before the purge alarm sounds, the alarm drives them from the corridor and nothing is gained or lost."
+  - the carts
+  - cart latches
+  - $evidence_case.noun
+  - the empty twin
+  - $executive's price
+  prose: "Free in the corridor, with the purge running, $player has to act. There is no time to argue it out.\n\n$executive names her price for the carts: the $evidence_case.noun, on her desk. A guard stands at the first cart with his hand on the latch. Along the wall the carts stand loaded and strapped. $theorist carries an empty twin of the case he took from the audit office, and it hangs on his shoulder strap where $player can see it. Nobody tells her what to do. She weighs it herself:\n\n* **Hand it over.** The guard takes his hand off the latch and the carts stay where they are. The case is on $executive's desk, and $player will have to take it back.\n* **Swap.** $theorist gives $executive the empty twin and $player keeps the real case. The carts stay, but $executive expects the case she has been given, and the guards will be waiting for a real one.\n* **Refuse.** $player keeps the case, the guard pulls the latch, the carts roll and the detention sectors seal.\n\nIf she does none of these before the purge alarm sounds, the alarm drives them from the corridor and nothing is gained or lost."
 - id: 2C.4
   anchor: scene-2c4--living-with-the-choice
   title: Living With the Choice
@@ -86,7 +93,7 @@ outline:
   - $theorist's guilt
   - $executive's offer
   - distrust
-  prose: "Whatever $player chose stays chosen. If she transmitted, the sectors are sealed and the evidence is out. If she rescued, the freed captives are with them and the evidence is still only in $player's hands.\n\n$theorist's yes to $executive still hangs between them. He may be buying time for the captives, or protecting himself. $player cannot know yet."
+  prose: "Whatever $player chose stays chosen. If she handed the case over, it is on $executive's desk and the carts are still loaded. If she swapped, the carts are held on a lie. If she refused, the carts are gone and the sectors are sealed, and $player still has the case.\n\n$theorist's yes to $executive still hangs between them. He may be buying time for the captives, or protecting himself. $player cannot know yet."
 - id: 2C.5
   anchor: scene-2c5--friend-changes-the-choice
   title: $friend Changes the Choice
@@ -97,7 +104,7 @@ outline:
   - emergency broadcast system
   - $executive’s secured office
   - combined mission
-  prose: "$friend's second message arrives through the maintenance network, as she promised in the archive. It comes as a maintenance ticket on the nearest panel: the uplink's status panel if $player went to the uplink, the cart's latch display if she went to the carts, a wall panel if the alarm drove them out first. It carries the same ticket header and the same closing code, sensor fault, as the held transfers. $player, if she matched the header in the archive, knows whose it is. It marks a route into her partly unsecured holding block. It explains that the facility's emergency broadcast system can transmit the evidence and open the sealed detention sectors at the same time.\n\nThe broadcast system can only be activated by hand from $executive's secured office.\n\n$friend does not undo $player's choice. Its cost and its gain carry forward. She widens the options into one far more dangerous combined mission.\n\n# Scene 3 — The Captives\n\n**Freytag Function:** Final rise, climax, falling action, and resolution\n\n**Central Plot:** $player, $theorist, and $friend coordinate an uprising, expose the $federal_program, and confront $antagonist.first and $executive as $antagonist.first turns a false emergency into a real flood.\n\n**Primary Characters:**\n\n* $player.first $player.last\n* Dr. $friend.first $friend.last\n* $theorist.first $theorist.last\n* $antagonist\n* $executive.first $executive.last"
+  prose: "$friend's second message arrives through the maintenance people she has recruited: a folded ticket dropped by $player's boot, in $friend's hand, if the corridor still holds, or pressed into her palm in the stairwell if the alarm drove them out first. It marks a route into her partly unsecured holding block. It explains that the broadcast mast can carry the case's contents to the whole country and open the sealed detention sectors at the same time.\n\nThe broadcast can only be started by hand from $executive's secured office.\n\n$friend does not undo $player's choice. She makes the next move bigger than it."
 facts:
   purge_clock_started:
     purpose: $antagonist.first has ordered valuable captives transferred and the rest destroyed within hours after $friend corrupts the records.
@@ -109,11 +116,8 @@ facts:
   corridor_watch_lifted:
     purpose: The corridor camera has returned from watching $theorist to its normal sweep.
     on_assert: []
-  uplink_eye_seen:
-    purpose: $player has seen the uplink's monitor light over its one outbound channel.
-    on_assert: []
   held_carts_known:
-    purpose: $player knows the transfer carts carry the held transfers.
+    purpose: $player knows the transfer carts carry captives who were held in the detention levels.
     on_assert: []
   executive_offer_active:
     purpose: $executive has offered $theorist safety/$friend’s release in exchange for helping her displace $antagonist.first.
@@ -122,38 +126,18 @@ facts:
   antagonist_split_known:
     purpose: $player has legitimate evidence that $executive and $antagonist.first are in conflict.
   combined_broadcast_rescue_plan_known:
-    purpose: $player and $theorist know $friend’s plan to enter her detention sector through local maintenance access, then combine evidence transmission with opening sealed detention sectors via $executive’s office.
+    purpose: "$player and $theorist know $friend's plan: enter her holding block through local maintenance access, then broadcast the case's contents and open the sealed detention sectors via $executive's office."
     delivery:
       source_kind: message
       source_entity: friend
-      fallback_text: $friend says that $executive's office can broadcast the evidence. It can also open the detention cells.
+      fallback_text: $friend says that $executive's office can broadcast the case's contents. It can also open the detention cells.
       nudge_text: $friend says $executive's office matters. $player wonders what else it does besides broadcast.
-  committed_to_transmit:
-    purpose: $player physically committed to sending the $secret_system evidence through the uplink.
-    delivery:
-      source_kind: observation
-      source_entity: player
-      fallback_text: $player heads to the uplink and starts sending the copied files.
-      nudge_text: The broadcast uplink has one outbound channel. The copied files could go out through it.
-  committed_to_rescue:
-    purpose: $player physically committed to freeing captives from the transfer carts.
-    delivery:
-      source_kind: observation
-      source_entity: player
-      fallback_text: $player heads to the transfer carts and frees a cart of captives.
-      nudge_text: The transfer carts are still loaded with captives. A single cart might be freed before anyone notices.
   detention_sectors_sealed:
-    purpose: The detention sectors sealed when $player began transmitting the evidence.
+    purpose: The detention sectors sealed when $player refused $executive's price.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: The detention sectors seal as transmission starts from the uplink.
-  evidence_not_transmitted:
-    purpose: $player rescued captives before sending the copied evidence.
-    delivery:
-      source_kind: observation
-      source_entity: player
-      fallback_text: Evidence not transmitted. The evidence in $player's hands remains with her. $player keeps the copied files with her.
+      fallback_text: The detention sectors seal behind the carts with a thud felt through the floor.
   purge_window_missed:
     purpose: The purge alarm forced the group out before $player made a commitment.
     delivery:
@@ -164,13 +148,6 @@ facts:
     purpose: The purge alarm has lasted long enough for the neutral route recovery to move the group onward.
   purge_alarm_active:
     purpose: The purge alarm is active while $friend's neutral route remains open.
-  evidence_ready_to_transmit:
-    purpose: The protagonists have enough authenticated evidence to attempt the combined exposure-and-rescue mission.
-    delivery:
-      source_kind: observation
-      source_entity: player
-      fallback_text: $player carries the copied $secret_system files. The evidence is ready to transmit.
-      nudge_text: The copied $secret_system files are in $player's hands, ready to send.
   executive_office_required_for_broadcast:
     purpose: $executive's secured office is the required manual activation point to broadcast the evidence and release the sealed detention sectors.
     delivery:
@@ -178,21 +155,80 @@ facts:
       source_entity: friend
       fallback_text: $friend's route leads to $executive's secured office. The office contains the manual command controls.
       nudge_text: $friend's route crosses the command level, and she wouldn't take a risk like that without a purpose.
+  transfer_door_opened:
+    purpose: $player has opened the notched transfer stair door with the key she carried from the park.
+    delivery:
+      source_kind: observation
+      source_entity: player
+      fallback_text: $player fits the $route_clue.noun into the plate on the stair door. The lock turns without a sound.
+      cue_text: A plate set into the wall past the carts has three square notches cut in it.
+      nudge_text: The plate on the stair door has three square notches. They are the same shape as the $route_clue.noun in $player's pocket.
+  transfer_door_forced:
+    purpose: $theorist has forced the notched transfer stair door with a card, and the lock has tripped an alarm.
+    delivery:
+      source_kind: observation
+      source_entity: theorist
+      fallback_text: $theorist works a card into the seam of the stair door and the lock gives with a crack. Somewhere above them a siren starts.
+      nudge_text: $theorist is already looking at the seam of the stair door, and at the guards behind them.
+  transfer_stairs_reached:
+    purpose: $player and $theorist have gone through the transfer stair door and are on the stairs to the detention levels.
+  case_kept:
+    purpose: $player refused $executive's price and kept the $evidence_case.noun.
+    delivery:
+      source_kind: observation
+      source_entity: player
+      fallback_text: $player holds the $evidence_case.noun against her chest and says no. The guard pulls the latch.
+      nudge_text: $executive's eyes are on the $evidence_case.noun, and the guard's hand has not left the latch.
+  case_handed_over:
+    purpose: $player gave $executive the $evidence_case.noun in return for the carts staying put.
+    on_assert:
+    - move: evidence_case
+      parent: executive
+      text: in $executive's hands
+    delivery:
+      source_kind: observation
+      source_entity: player
+      fallback_text: $player puts the $evidence_case.noun into $executive's hands. The guard takes his hand off the latch.
+      nudge_text: $executive is holding out her hands for the $evidence_case.noun.
+  case_swapped:
+    purpose: $player let $theorist give $executive the empty twin while she kept the $evidence_case.noun.
+    delivery:
+      source_kind: observation
+      source_entity: theorist
+      fallback_text: $theorist slides the empty twin from his strap into $executive's hands. The real $evidence_case.noun stays with $player.
+      nudge_text: $theorist shifts the empty twin on his shoulder strap. He is looking at $player, not at $executive.
+  executive_expects_decoy:
+    purpose: $executive believes she holds the real $evidence_case.noun and her guards will be waiting for it.
+    delivery:
+      source_kind: message
+      source_entity: executive
+      fallback_text: $executive tucks the twin under her arm and tells the guard to send word when she has opened it in her office.
+      nudge_text: $executive is already turning toward her office with the twin under her arm.
+  carts_gone:
+    purpose: The transfer carts rolled away through the far doors and the captives on them are lost.
+    delivery:
+      source_kind: observation
+      source_entity: player
+      fallback_text: The carts roll through the far doors one after another, loaded and strapped.
+      nudge_text: The guard at the first cart has his hand on the latch, and he is waiting for a word.
+  route_plan_ready:
+    purpose: $player has $friend's route and knows the $evidence_case.noun's fate is tied to $executive's office.
+    delivery:
+      source_kind: message
+      source_entity: friend
+      fallback_text: $friend's route into her holding block reaches $player on a folded ticket, dropped by a maintenance tech who does not look down.
+      nudge_text: A maintenance tech wheeling a mop bucket passes close and does not look up.
+  case_options_seen_2c:
+    purpose: $player has weighed handing over, swapping or refusing to give up the $evidence_case.noun.
 placements:
-  copied_secret_system_files:
+  evidence_case:
     parent: player
-  broadcast_uplink:
-    parent: purge_chamber
-    text: at the end of the command corridor
   transfer_carts:
     parent: purge_chamber
     text: at the other end of the command corridor
   corridor_camera:
     parent: purge_chamber
     text: over the guards at the near end of the command corridor, its lens held on $theorist
-  monitor_light:
-    parent: purge_chamber
-    text: burning steady amber beside the one outbound channel on the broadcast uplink
   cart_tags:
     parent: purge_chamber
     text: on the rails of the transfer carts
@@ -202,13 +238,26 @@ placements:
   corridor_guards:
     parent: purge_chamber
     text: holding both ends of the command corridor
+  transfer_stair_door:
+    parent: purge_chamber
+    text: set into the wall past the transfer carts, its lock a plate with three square notches
+  decoy_case:
+    parent: theorist
+    text: on his shoulder strap, empty
 beats:
+- id: decision_case_2c
+  at_turn: 2
+  sets:
+    case_options_seen_2c: true
+  say:
+  - text: $player holds the $evidence_case.noun against her chest, and $executive's eyes never leave it. The guard at the first cart has his hand on the latch. If she hands it over, the latch stays shut and the carts stay loaded where they are; the case will be on $executive's desk. If she refuses and keeps it, he pulls the latch and the carts roll. $theorist shifts the empty twin on his shoulder strap, a decoy he took from the audit office, and watches her face. A swap would buy the carts and keep the real case. She has seconds to decide.
+    verbatim: true
 - id: purge_window_2c
   at_turn: 5
   sets:
     purge_window_missed: true
   say:
-  - text: The purge alarm forces $player and $theorist out. A maintenance ticket scrolls across the nearest wall panel and opens a way forward.
+  - text: The purge alarm forces $player and $theorist out. A maintenance tech brushes past in the stairwell and drops a folded ticket that opens a way forward.
     verbatim: true
   delivers:
   - k_purge_window_missed
@@ -217,12 +266,13 @@ beats:
   sets:
     purge_alarm_active: true
   say:
-  - text: The purge alarm keeps sounding. A maintenance channel is open, and the only way on is through it.
+  - text: The purge alarm keeps sounding. The maintenance corridor is open, and the only way on is through it.
     verbatim: true
   when:
     purge_window_missed: true
-    committed_to_transmit: false
-    committed_to_rescue: false
+    case_kept: false
+    case_handed_over: false
+    case_swapped: false
   delivers:
   - k_sl_2c_e_route_effects
 - id: purge_recovery_2c
@@ -278,7 +328,6 @@ reveals:
       - theorist
       - executive
       - purge_chamber
-      - broadcast_uplink
       - transfer_carts
       reach: []
       relevance:
@@ -307,9 +356,9 @@ reveals:
       earn_when: answers $executive's offer by speaking, bluffing, threatening, refusing, or staying silent
 - id: sl_2c_d
   storylet_id: SL-2C-D
-  title: $friend Changes the Choice
+  title: The Case Dilemma
   guidance:
-    pressure_role: Let $executive’s offer, the purge, the physical commitment, and $friend’s route unfold as one live crisis.
+    pressure_role: "Make $player's choice about the $evidence_case.noun physical: the carts for the case, a lie, or neither."
     window:
       earliest_turn: 0
       target_turn: 13
@@ -326,26 +375,27 @@ reveals:
   - 2C.5
   notes:
     available_when: "- $player and $theorist are in the command corridor.\n- $executive has come to meet them.\n- `executive_offer_heard` is true."
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance network\n- Copied $secret_system files\n- $executive’s tablet\n- $executive’s secured office"
-    dramatic_purpose: "- Make $executive’s offer, the purge, and the physical commitment one live confrontation.\n- Let $friend widen the choice without erasing its cost."
-    possible_realizations: "- $executive offers $theorist $friend’s release if he helps remove $antagonist.first.\n- Her tablet shows the purge order during the negotiation.\n- The order includes $executive’s people.\n- $theorist says yes and the guards stand down.\n- $player commits by heading for the uplink or the transfer carts.\n- $friend sends a route through the maintenance network.\n- The route reaches $friend’s holding block and $executive’s secured office.\n- The office can broadcast the evidence and open the sealed detention sectors."
-    effects: "- May set `executive_offer_active`.\n- May set `antagonist_split_known`.\n- May set `purge_clock_started`.\n- May set `evidence_ready_to_transmit`.\n- May set `executive_office_required_for_broadcast`.\n- May set `combined_broadcast_rescue_plan_known`."
-    completion: '- $friend’s route makes the combined broadcast and rescue plan known.'
-    abort: '$lines.abort_2c'
-    protected_boundary: '$lines.protected_boundary_2c'
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance people\n- The $evidence_case.noun\n- The empty twin"
+    dramatic_purpose: "- Make $executive's price and the purge one live confrontation.\n- Let $friend widen the choice without erasing its cost."
+    possible_realizations: "- $player hands the $evidence_case.noun over and the carts stay loaded.\n- $theorist slides the empty twin into $executive's hands and $player keeps the real case.\n- $player refuses and the carts roll.\n- A maintenance tech drops $friend's ticket by $player's boot."
+    effects: "- Sets one of `case_kept`, `case_handed_over`, `case_swapped`.\n- Sets `route_plan_ready`.\n- Sets `combined_broadcast_rescue_plan_known`."
+    completion: "- $friend's route makes the combined broadcast and rescue plan known."
+    abort: $lines.abort_2c
+    protected_boundary: $lines.protected_boundary_2c
   variants:
     r3:
       realization_id: SL-2C-D-R3
-      intent: $player commits to the uplink after $executive’s offer and $friend’s route reveal. The detention sectors seal.
+      intent: $player keeps the $evidence_case.noun after $executive's offer. The carts roll and the detention sectors seal.
       commits:
+        case_kept: true
+        detention_sectors_sealed: true
+        carts_gone: true
         executive_offer_active: true
         antagonist_split_known: true
-        committed_to_transmit: true
-        detention_sectors_sealed: true
         purge_clock_started: true
-        evidence_ready_to_transmit: true
-        combined_broadcast_rescue_plan_known: true
+        route_plan_ready: true
         executive_office_required_for_broadcast: true
+        combined_broadcast_rescue_plan_known: true
       helps_exit:
       - t_2c_3a
       from_outline:
@@ -354,20 +404,22 @@ reveals:
       - 2C.3
       - 2C.5
       outcome:
-        id: committed_to_transmit
+        id: case_kept
         advantages:
-        - committed_to_transmit
+        - case_kept
         costs:
         - detention_sectors_sealed
+        - carts_gone
       claim_id: k_sl_2c_d_r3
-      says: $player starts the uplink as the detention sectors seal and receives $friend’s route to the combined plan.
+      says: $player refuses $executive's price, the carts roll, and she receives $friend's route to the combined plan.
       entities:
       - player
       - theorist
       - friend
       - executive
       - purge_chamber
-      - copied_secret_system_files
+      - evidence_case
+      - transfer_carts
       reach: []
       relevance:
         entity_ids:
@@ -376,7 +428,8 @@ reveals:
         - friend
         - executive
         - purge_chamber
-        - copied_secret_system_files
+        - evidence_case
+        - transfer_carts
         priority: 10
       audience:
         kind: public
@@ -386,24 +439,19 @@ reveals:
       repeatable: false
       when:
         executive_offer_heard: true
-      text: $player heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel. $friend's route leads to $executive's secured office. $lines.office_plan_2c
-      text_when:
-      - when:
-        - ticket_header_matched
-        text: $player heads to the uplink and starts sending the copied files. The detention sectors seal. A maintenance ticket scrolls up the uplink's status panel with the archive header and the code sensor fault. $friend's route leads to $executive's secured office. $lines.office_plan_2c
-      earn_when: heads to the uplink and starts sending the copied $secret_system files
+      text: $player tightens her arms around the $evidence_case.noun. "No." $executive's mouth thins. She lifts two fingers, and the guard at the first cart pulls the latch. The carts roll through the far doors one after another, loaded and strapped, and somewhere below them the detention sectors seal with a thud felt through the floor. $executive does not watch them go. She watches $player. $lines.route_ticket_2c $lines.office_plan_2c
+      earn_when: tells $executive no and keeps the $evidence_case.noun, or refuses to hand it over
     r4:
       realization_id: SL-2C-D-R4
-      intent: $player commits to the transfer carts after $executive’s offer and $friend’s route reveal. The evidence stays unsent.
+      intent: $player gives $executive the $evidence_case.noun for the carts staying put.
       commits:
+        case_handed_over: true
         executive_offer_active: true
         antagonist_split_known: true
-        committed_to_rescue: true
-        evidence_not_transmitted: true
         purge_clock_started: true
-        evidence_ready_to_transmit: true
-        combined_broadcast_rescue_plan_known: true
+        route_plan_ready: true
         executive_office_required_for_broadcast: true
+        combined_broadcast_rescue_plan_known: true
       helps_exit:
       - t_2c_3a
       from_outline:
@@ -412,20 +460,19 @@ reveals:
       - 2C.3
       - 2C.5
       outcome:
-        id: committed_to_rescue
+        id: case_handed_over
         advantages:
-        - committed_to_rescue
-        costs:
-        - evidence_not_transmitted
+        - case_handed_over
       claim_id: k_sl_2c_d_r4
-      says: $player commits to rescue, accepts that the evidence is not transmitted, and receives $friend’s route to the combined plan.
+      says: $player hands $executive the $evidence_case.noun, the carts stay loaded, and she receives $friend's route to the combined plan.
       entities:
       - player
       - theorist
       - friend
       - executive
       - purge_chamber
-      - copied_secret_system_files
+      - evidence_case
+      - transfer_carts
       reach: []
       relevance:
         entity_ids:
@@ -434,7 +481,8 @@ reveals:
         - friend
         - executive
         - purge_chamber
-        - copied_secret_system_files
+        - evidence_case
+        - transfer_carts
         priority: 10
       audience:
         kind: public
@@ -444,12 +492,66 @@ reveals:
       repeatable: false
       when:
         executive_offer_heard: true
-      text: $player heads to the transfer carts and frees a cart of captives. The evidence is not transmitted. A maintenance ticket scrolls across the cart's latch display. $friend's route leads to $executive's secured office. $lines.office_plan_2c
-      text_when:
-      - when:
-        - ticket_header_matched
-        text: $player heads to the transfer carts and frees a cart of captives. The evidence is not transmitted. A maintenance ticket scrolls across the cart's latch display with the archive header and the code sensor fault. $friend's route leads to $executive's secured office. $lines.office_plan_2c
-      earn_when: heads to the transfer carts and frees a cart of captives
+      text: $player puts the $evidence_case.noun into $executive's hands. She weighs it, tips her head at the guard at the first cart, and the guard takes his hand off the latch. "They stay where they are," she says. "I do not waste what I hold." $theorist does not look at $player. $lines.route_ticket_2c $lines.office_plan_2c
+      earn_when: hands the $evidence_case.noun to $executive, or gives her what she asked for
+    r5:
+      realization_id: SL-2C-D-R5
+      intent: $player lets $theorist give $executive the empty twin while she keeps the real $evidence_case.noun.
+      commits:
+        case_swapped: true
+        executive_expects_decoy: true
+        executive_offer_active: true
+        antagonist_split_known: true
+        purge_clock_started: true
+        route_plan_ready: true
+        executive_office_required_for_broadcast: true
+        combined_broadcast_rescue_plan_known: true
+      helps_exit:
+      - t_2c_3a
+      from_outline:
+      - 2C.1
+      - 2C.2
+      - 2C.3
+      - 2C.5
+      outcome:
+        id: case_swapped
+        advantages:
+        - case_swapped
+        costs:
+        - executive_expects_decoy
+      claim_id: k_sl_2c_d_r5
+      says: $theorist swaps the empty twin for the $evidence_case.noun, $executive takes the decoy, and $player receives $friend's route to the combined plan.
+      entities:
+      - player
+      - theorist
+      - friend
+      - executive
+      - purge_chamber
+      - evidence_case
+      - decoy_case
+      - transfer_carts
+      reach: []
+      relevance:
+        entity_ids:
+        - player
+        - theorist
+        - friend
+        - executive
+        - purge_chamber
+        - evidence_case
+        - decoy_case
+        - transfer_carts
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        executive_offer_heard: true
+      text: $player turns to $executive as if to hand the $evidence_case.noun across, and $theorist slides the empty twin from his strap into $executive's hands instead. She takes it without opening it, tips her head at the guard, and the guard takes his hand off the latch. "I will see it opened in my office," she says. The real $evidence_case.noun stays against $player's ribs. $lines.route_ticket_2c $lines.office_plan_2c
+      earn_when: swaps the decoy for the real $evidence_case.noun, or has $theorist give $executive the empty twin
 - id: sl_2c_e
   storylet_id: SL-2C-E
   title: $friend’s Route Arrives
@@ -468,12 +570,12 @@ reveals:
   - 2C.2
   - 2C.5
   notes:
-    available_when: '- `purge_window_missed` is true.'
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance network\n- Copied $secret_system files\n- $executive’s tablet"
+    available_when: '- `purge_window_missed` is false.'
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance network\n- The $evidence_case.noun\n- $executive’s tablet"
     dramatic_purpose: '- Let the purge force the group onto $friend’s route without deciding $player’s commitment.'
-    possible_realizations: "- The purge alarm forces $player and $theorist out of the command corridor before $player has chosen between sending and rescuing.\n- $executive’s offer and the purge order remain unresolved behind them.\n- $friend’s route arrives through the maintenance network.\n- It leads toward her holding block and $executive’s secured office.\n- The group learns that the office can broadcast the evidence and open the detention sectors."
-    effects: "- Sets `executive_offer_active`.\n- Sets `antagonist_split_known`.\n- Sets `purge_clock_started`.\n- Sets `evidence_ready_to_transmit`.\n- Sets `executive_office_required_for_broadcast`.\n- Sets `combined_broadcast_rescue_plan_known`.\n- Sets `purge_alarm_active`.\n- Does not set `committed_to_transmit`.\n- Does not set `committed_to_rescue`."
-    completion: '- $friend’s route is known and neither commitment has been asserted.'
+    possible_realizations: "- The purge alarm forces $player and $theorist out of the command corridor before $player has decided what to do with the $evidence_case.noun.\n- $executive’s offer and the purge order remain unresolved behind them.\n- $friend’s route arrives through the maintenance network.\n- It leads toward her holding block and $executive’s secured office.\n- The group learns that the office can broadcast the case's contents and open the detention sectors."
+    effects: "- Sets `executive_offer_active`.\n- Sets `antagonist_split_known`.\n- Sets `purge_clock_started`.\n- Sets `route_plan_ready`.\n- Sets `executive_office_required_for_broadcast`.\n- Sets `combined_broadcast_rescue_plan_known`.\n- Sets `purge_alarm_active`.\n- Does not set `case_kept`, `case_handed_over` or `case_swapped`."
+    completion: '- $friend''s route is known and the case has not been given up or refused.'
     abort: '$lines.abort_2c'
     protected_boundary: '$lines.protected_boundary_2c'
   variants:
@@ -484,11 +586,12 @@ reveals:
         executive_offer_active: true
         antagonist_split_known: true
         purge_clock_started: true
-        evidence_ready_to_transmit: true
         executive_office_required_for_broadcast: true
         combined_broadcast_rescue_plan_known: true
         purge_alarm_active: true
         purge_recovery_ready: true
+        transfer_door_forced: true
+        route_plan_ready: true
       helps_exit:
       - t_2c_3a
       from_outline:
@@ -529,10 +632,11 @@ reveals:
           executive_offer_active: true
           antagonist_split_known: true
           purge_clock_started: true
-          evidence_ready_to_transmit: true
           executive_office_required_for_broadcast: true
           combined_broadcast_rescue_plan_known: true
           purge_alarm_active: true
+          transfer_door_forced: true
+          route_plan_ready: true
 - id: sl_2c_f
   storylet_id: SL-2C-F
   title: The Camera Lets Go
@@ -593,44 +697,43 @@ reveals:
       earn_when: looks up at or watches the corridor camera
 - id: sl_2c_g
   storylet_id: SL-2C-G
-  title: The Cart Tags
+  title: The Cart Captives
   guidance:
-    pressure_role: Let $player connect the held transfer records to the carts in the chamber.
+    pressure_role: Let $player ask the people in the carts what they were told, so the price of the latch is human.
     window:
       earliest_turn: 0
       target_turn: 6
       latest_turn: 6
     available_while:
       purge_window_missed: false
-      held_transfers_seen: true
     boundaries:
     - secret_system_phase_two
   from_outline:
   - 2C.3
   notes:
-    available_when: "- `purge_window_missed` is false.\n- `held_transfers_seen` is true."
-    participants: "- $player.first $player.last\n- Cart tags\n- Transfer carts"
-    dramatic_purpose: '- Let $player connect the held transfer records to the carts in the chamber.'
-    possible_realizations: '- $player reads the tags on the transfer carts.'
+    available_when: "- `purge_window_missed` is false."
+    participants: "- $player.first $player.last\n- The captives in the transfer carts"
+    dramatic_purpose: '- Let $player hear from the people the carts carry.'
+    possible_realizations: '- $player asks the captives in the nearest cart where they were held and what they were told.'
     effects: '- Sets `held_carts_known`.'
-    completion: '- $player knows the carts carry held transfers.'
+    completion: '- $player knows the carts carry held captives.'
     abort: '$lines.abort_2c'
     protected_boundary: '$lines.protected_boundary_2c'
   variants:
     r1:
       realization_id: SL-2C-G-R1
-      intent: $player reads the tags on the transfer carts.
+      intent: $player asks the people in the carts what they were told.
       commits:
         held_carts_known: true
       helps_exit: []
       from_outline:
       - 2C.3
       claim_id: k_sl_2c_g_r1
-      says: The cart tags carry a transfer date already past and the code sensor fault.
+      says: The captives in the carts were held for a week and were told tonight's transfer is a release.
       entities:
       - player
-      - cart_tags
       - transfer_carts
+      - cart_tags
       reach:
       - cart_tags
       relevance:
@@ -645,70 +748,93 @@ reveals:
       repeatable: false
       when:
         purge_window_missed: false
-        held_transfers_seen: true
-      text: The tags on the carts carry a transfer date already past and the closing code, sensor fault. These are the transfers that were held.
-      earn_when: reads the tags on the transfer carts
-- id: sl_2c_h
-  storylet_id: SL-2C-H
-  title: The Monitor Light
+      text: "A woman in the nearest cart whispers through the strap: they were held below for a week and told tonight's transfer is a release. Nobody believes it. The tag on the rail carries a date that has already passed."
+      earn_when: asks the captives in the carts what they were told, or talks to the people in the transfer carts
+- id: sl_2c_i
+  storylet_id: SL-2C-I
+  title: The Notched Door
   guidance:
-    pressure_role: Let $player read the uplink’s visible warning about its outbound channel.
+    pressure_role: Turn the $route_clue.noun into the key to the way down, and let a rushed player pay for forcing the lock instead.
     window:
       earliest_turn: 0
-      target_turn: 6
-      latest_turn: 6
+      target_turn: 8
+      latest_turn: 12
     available_while:
-      purge_window_missed: false
+      combined_broadcast_rescue_plan_known: true
     boundaries:
     - secret_system_phase_two
   from_outline:
-  - 2C.3
+  - 2C.5
   notes:
-    available_when: '- `purge_window_missed` is false.'
-    participants: "- $player.first $player.last\n- Monitor light\n- Broadcast uplink"
-    dramatic_purpose: '- Let $player read the uplink’s visible warning about its outbound channel.'
-    possible_realizations: '- $player checks the monitor light on the uplink.'
-    effects: '- Sets `uplink_eye_seen`.'
-    completion: '- $player has seen the uplink’s monitor light.'
+    available_when: "- $friend's route is known and the transfer stair door is in reach."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The $route_clue.noun\n- Transfer stair door"
+    dramatic_purpose: "- Give the $route_clue.noun its one use: $friend left it so $player could reach her.\n- Make forcing the lock a real cost, not a dead end."
+    possible_realizations: "- $player fits the $route_clue.noun to the three notches.\n- $theorist forces the lock with a card and trips an alarm."
+    effects: "- May set `transfer_door_opened`.\n- May set `transfer_door_forced`."
+    completion: '- The transfer stair door stands open.'
     abort: '$lines.abort_2c'
     protected_boundary: '$lines.protected_boundary_2c'
   variants:
     r1:
-      realization_id: SL-2C-H-R1
-      intent: $player checks the monitor light on the uplink.
+      realization_id: SL-2C-I-R1
+      intent: $player fits the $route_clue.noun to the three square notches and the transfer stair door opens without an alarm.
       commits:
-        uplink_eye_seen: true
+        transfer_door_opened: true
       helps_exit: []
       from_outline:
-      - 2C.3
-      claim_id: k_sl_2c_h_r1
-      says: The uplink's monitor light burns amber over its one outbound channel.
+      - 2C.5
+      claim_id: k_sl_2c_i_r1
+      says: $player opens the transfer stair door with the $route_clue.noun.
+      audience: public
       entities:
       - player
-      - monitor_light
-      - broadcast_uplink
+      - route_clue
+      - transfer_stair_door
       reach:
-      - monitor_light
+      - transfer_stair_door
       relevance:
         entity_ids:
-        - monitor_light
-        priority: -1
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: false
-      repeatable: false
+        - transfer_stair_door
+        priority: 5
       when:
-        purge_window_missed: false
-      text: Whatever goes out will be seen.
-      earn_when: checks the monitor light on the uplink
+        combined_broadcast_rescue_plan_known: true
+      earn_when: fits the $route_clue.noun to the notched lock on the transfer stair door, or unlocks the stair door with it
+      voiceable: true
+      repeatable: false
+      text: $player fits the $route_clue.noun into the plate on the stair door. The lock turns without a sound, and the door opens on concrete stairs going down. $friend left that $route_clue.noun under a park bench for her to find, and it has been in $player's pocket ever since.
+    r2:
+      realization_id: SL-2C-I-R2
+      intent: $theorist forces the notched lock with a card, and the alarm he trips starts the lockdown early.
+      commits:
+        transfer_door_forced: true
+      helps_exit: []
+      from_outline:
+      - 2C.5
+      claim_id: k_sl_2c_i_r2
+      says: $theorist forces the transfer stair door, and a siren starts somewhere above.
+      audience: public
+      entities:
+      - player
+      - theorist
+      - transfer_stair_door
+      reach:
+      - transfer_stair_door
+      relevance:
+        entity_ids:
+        - transfer_stair_door
+        priority: 5
+      when:
+        combined_broadcast_rescue_plan_known: true
+      earn_when: has $theorist force the transfer stair door, or breaks the lock on it
+      voiceable: true
+      repeatable: false
+      text: $theorist drops to one knee, works a card into the seam of the stair door, and leans. The lock gives with a crack. Somewhere above them a siren starts, thin and far away. "That will have been heard," he says. The door swings open on the stairs.
 bridge:
 - id: bridge_2c_combined_plan
   kind: bridge
   when:
   - purge_clock_started
-  - evidence_ready_to_transmit
+  - route_plan_ready
   - executive_office_required_for_broadcast
   commits:
     combined_broadcast_rescue_plan_known: true
@@ -725,10 +851,11 @@ bridge:
     executive_offer_active: true
     antagonist_split_known: true
     purge_clock_started: true
-    evidence_ready_to_transmit: true
     executive_office_required_for_broadcast: true
     combined_broadcast_rescue_plan_known: true
     purge_alarm_active: true
+    transfer_door_forced: true
+    route_plan_ready: true
   realized_by:
   - sl_2c_e
   claim:
@@ -747,18 +874,37 @@ bridge:
     repeatable: false
     commits_subset:
       purge_window_missed: true
+- id: bridge_2c_stairs_opened
+  kind: bridge
+  when:
+  - transfer_door_opened
+  commits:
+    transfer_stairs_reached: true
+  realized_by:
+  - sl_2c_i
+- id: bridge_2c_stairs_forced
+  kind: bridge
+  when:
+  - transfer_door_forced
+  commits:
+    transfer_stairs_reached: true
+  realized_by:
+  - sl_2c_i
+  - sl_2c_e
 incidents:
 - id: i_2c_executive_corridor
   reveal: sl_2c_d
   outcomes:
   - r3
   - r4
+  - r5
   recovery: sl_2c_e
   missed_window: purge_window_2c
   observed_by:
   - k_sl_2c_c_r1
   - k_sl_2c_d_r3
   - k_sl_2c_d_r4
+  - k_sl_2c_d_r5
   successor: t_2c_3a
 exit:
   id: t_2c_3a
@@ -766,6 +912,7 @@ exit:
   priority: 10
   when_all:
   - combined_broadcast_rescue_plan_known
+  - transfer_stairs_reached
   needs:
   - item: theorist
     relation: exists
@@ -774,45 +921,50 @@ order:
   storylets:
   - SL-2C-F
   - SL-2C-G
-  - SL-2C-H
   - SL-2C-C
   - SL-2C-D
   - SL-2C-E
+  - SL-2C-I
   deliveries:
   - purge_clock_started
   - purge_window_missed
-  - evidence_ready_to_transmit
+  - route_plan_ready
   - executive_office_required_for_broadcast
   - combined_broadcast_rescue_plan_known
-  - committed_to_transmit
+  - case_kept
   - detention_sectors_sealed
-  - committed_to_rescue
-  - evidence_not_transmitted
+  - carts_gone
+  - case_handed_over
+  - case_swapped
+  - executive_expects_decoy
   knowledge:
   - k_sl_2c_c_r1
   - k_sl_2c_d_r3
   - k_sl_2c_d_r4
+  - k_sl_2c_d_r5
   - k_sl_2c_f_r1
   - k_sl_2c_g_r1
-  - k_sl_2c_h_r1
   - k_scene_2c_entry
   - k_purge_recovery_ready
   - k_sl_2c_e_route_effects
   - k_purge_window_missed
+  - k_sl_2c_i_r1
+  - k_sl_2c_i_r2
 wants:
   theorist: To hear exactly what is being offered while keeping the guards off $player.
-  executive: To win help against the man in charge before he turns on her own people, while giving up little.
+  executive: To get the $evidence_case.noun and win help against the man in charge before he turns on her own people, while giving up little.
 pressure_moments:
   executive:
   - $executive glances at the guard at the far end and lowers her voice. "I can keep them looking at me for one more minute. After that, you are on your own."
   theorist:
-  - $theorist steps between $player and the nearer guard, close enough to hide her hands from him.
+  - $theorist steps between $player and the nearer guard, close enough to hide the empty twin on his strap from him.
   clock:
   - A guard's radio crackles at the far end of the corridor. He listens, then starts walking toward them.
 lines:
   executive_offer_2c: $executive answers $player without taking her eyes off $theorist. "Trust is a luxury. Decide quickly."
   purge_order_2c: '"The purge order. It starts within hours, and my people are on the list."'
-  theorist_choice_2c: $theorist says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, $player."
-  office_plan_2c: The office can broadcast the evidence and open the detention cells.
+  theorist_choice_2c: $theorist keeps his eyes on the guard's hand at the first cart latch. Behind him a cart strap slaps against its rail, and he does not say a word.
+  office_plan_2c: The route leads on to $executive's secured office, where the broadcast can be started by hand and the detention cells opened.
   abort_2c: '- The scene is no longer `2C`.'
   protected_boundary_2c: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
+  route_ticket_2c: "A maintenance tech wheeling a mop bucket drops a folded ticket by $player's boot and does not look down. It is in $friend's hand: a route into her holding block."

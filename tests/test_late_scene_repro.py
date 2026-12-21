@@ -67,7 +67,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "infrastructure corridor",
     ),
     "2C": ("command levels", "command level", "upper command corridors"),
-    "3A": ("detention level", "Los Angeles surface"),
+    "3A": ("detention level", "medical level", "Los Angeles surface"),
     "3B": (
         "Broadcast relay",
         "security corridors",
@@ -160,12 +160,12 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "grille": "cooling_service_archive_panel",
         "ventilation grille": "cooling_service_archive_panel",
         "seam": "cooling_service_archive_panel",
-        "badges": "inspector_badges",
-        "badge": "inspector_badges",
+        "badge": "tech_badge",
+        "shed": "pump_shed",
+        "pickup": "pump_truck",
         "log": "alarm_log",
         "tablet": "alarm_log",
         "camera": "security_camera",
-        "token": "route_clue",
     },
     "2B": {
         "access panel": "cooling_service_archive_panel",
@@ -175,31 +175,25 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "grille": "cooling_service_archive_panel",
         "ventilation grille": "cooling_service_archive_panel",
         "seam": "cooling_service_archive_panel",
-        "access section": "author_record",
-        "build files": "author_record",
-        "queue": "transfer_queue",
-        "transfers": "transfer_queue",
-        "held transfers": "transfer_queue",
+        "case": "evidence_case",
+        "sealed case": "evidence_case",
+        "binders": "binder_cart",
+        "sweep reader": "sweep_reader",
+        "plate": "case_plate",
     },
     "2C": {
         "guards": "corridor_guards",
         "guard": "corridor_guards",
-        "copied files": "copied_secret_system_files",
-        sw("$secret_system files"): "copied_secret_system_files",
-        sw("$secret_system evidence"): "copied_secret_system_files",
-        "uplink": "broadcast_uplink",
         "camera": "corridor_camera",
-        "status light": "monitor_light",
-        "amber light": "monitor_light",
-        "light": "monitor_light",
         "tags": "cart_tags",
         "tag": "cart_tags",
         "cart tag": "cart_tags",
+        "token": "route_clue",
+        "stair door": "transfer_stair_door",
+        "case": "evidence_case",
+        "sealed case": "evidence_case",
     },
     "3A": {
-        "copied files": "copied_secret_system_files",
-        sw("$secret_system files"): "copied_secret_system_files",
-        sw("$secret_system evidence"): "copied_secret_system_files",
         "tags": "wrist_tags",
         "tag": "wrist_tags",
         "wrist tag": "wrist_tags",
@@ -210,26 +204,39 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "captives": "captives",
         "captive": "captives",
         "watch": "player_watch",
+        "token": "route_clue",
+        "cabinet": "records_cabinet",
+        "slip": "records_transfer_slip",
+        "case": "evidence_case",
+        "sealed case": "evidence_case",
     },
     "3B": {
-        "copied files": "copied_secret_system_files",
-        sw("$secret_system files"): "copied_secret_system_files",
-        sw("$secret_system evidence"): "copied_secret_system_files",
+        "case": "evidence_case",
+        "sealed case": "evidence_case",
+        "medical records": "detention_medical_records",
+        "survivor records": "detention_medical_records",
+        "experiment records": "detention_medical_records",
     },
     "3C": {
-        "copied files": "copied_secret_system_files",
-        sw("$secret_system files"): "copied_secret_system_files",
-        sw("$secret_system evidence"): "copied_secret_system_files",
         "prisoners": "captives",
         "prisoner": "captives",
         "captives": "captives",
         "captive": "captives",
+        "case": "evidence_case",
+        "sealed case": "evidence_case",
         "speakers": "emergency_speakers",
         "barrier": "watertight_barrier",
-        "file": "phase_file",
-        "evidence package": "finale_evidence_package",
         "networks": "national_broadcast_controls",
         "news networks": "national_broadcast_controls",
+        "mast": "broadcast_mast",
+    },
+}
+
+EXPECTED_CHARACTER_ALIASES_BY_SCENE = {
+    "2A": {
+        "pump tech": "pump_tech",
+        "tech": "pump_tech",
+        "county tech": "pump_tech",
     },
 }
 
@@ -318,6 +325,16 @@ def _scoped_aliases(scene: object) -> dict[str, str]:
     }
 
 
+def _character_aliases(scene: object) -> dict[str, str]:
+    metadata = scene.metadata  # type: ignore[union-attr]
+    return {
+        alias: character.id
+        for character in PACKAGE.world.npcs
+        if character.id == "pump_tech" and character.id in metadata.character_placements
+        for alias in character.aliases
+    }
+
+
 def test_late_scene_place_and_scoped_alias_declarations_are_characterized() -> None:
     for scene in PACKAGE.scenes:
         scene_id = scene.metadata.scene_id
@@ -348,6 +365,12 @@ def test_late_scene_place_and_scoped_alias_declarations_are_characterized() -> N
                 },
             }
         assert _scoped_aliases(scene) == expected
+
+
+def test_2a_pump_tech_character_aliases_are_characterized() -> None:
+    scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "2A")
+
+    assert _character_aliases(scene) == EXPECTED_CHARACTER_ALIASES_BY_SCENE["2A"]
 
 
 @pytest.mark.parametrize("scene_id", tuple(EXPECTED_PLACE_FORMS_BY_SCENE))
@@ -446,75 +469,78 @@ def test_3a_medical_record_reveal_places_the_entity_and_accepts_its_name(
     result = _engine(
         monkeypatch,
         state,
-        text=sw("$friend.first shows $player.first experiment records."),
-        selected=("k_sl_3a_b_r1",),
-        grounding=("k_sl_3a_b_r1",),
+        text="The empty cabinet and its transfer slip point to the executive office.",
+        selected=("k_sl_3a_b_r2",),
+        grounding=("k_sl_3a_b_r2",),
     ).turn("Read the medical records.")
 
-    assert result.selected_knowledge_ids == ("k_sl_3a_b_r1",)
+    assert result.selected_knowledge_ids == ("k_sl_3a_b_r2",)
     world = world_for(PACKAGE, state.facts)
-    assert (world.parent("detention_medical_records"), world.relation("detention_medical_records")) == (
+    assert world.parent("detention_medical_records") is None
+    assert (world.parent("records_cabinet"), world.relation("records_cabinet")) == ("medical_level", "in")
+    assert (world.parent("records_transfer_slip"), world.relation("records_transfer_slip")) == (
         "medical_level",
         "in",
     )
 
 
-@pytest.mark.parametrize("scene_id", ("2C", "3A"))
-def test_medical_file_bare_head_resolves_to_existing_copied_files(
+@pytest.mark.parametrize("scene_id", ("2B", "2C"))
+def test_case_bare_head_resolves_to_the_evidence_case(
     scene_id: str,
 ) -> None:
-    result = resolve_references(_scene_state(scene_id), "Read the medical file.")
-    assert result.resolutions == (("file", "copied_secret_system_files"),)
+    result = resolve_references(_scene_state(scene_id), "Read the case.")
+    assert result.resolutions == (("case", "evidence_case"),)
 
 
-def test_2b_medical_terminal_does_not_collide_with_medical_records() -> None:
+def test_2b_case_aliases_resolve_to_the_same_audit_item() -> None:
     state = _scene_state("2B")
-    specific = resolve_references(state, "Read the medical terminal.")
-    ambiguous = resolve_references(state, "Read the terminal.")
+    specific = resolve_references(state, "Read the sealed case.")
+    short = resolve_references(state, "Read the case.")
 
     assert specific.question is None
-    assert specific.resolutions == ()
-    assert ambiguous.question is not None
-    assert ambiguous.question.options == (
-        ("archive_terminals", "archive terminals"),
-        ("medical_terminal", "medical terminal"),
-    )
-    assert ambiguous.question.noun == "terminal"
-    assert (
-        f"Do you mean {ambiguous.question.options[0][1]} or {ambiguous.question.options[1][1]}?"
-        == "Do you mean archive terminals or medical terminal?"
-    )
+    assert specific.resolutions == (("case", "evidence_case"),)
+    assert short.question is None
+    assert short.resolutions == (("case", "evidence_case"),)
 
 
 EXPECTED_HANDOFF_PLACEMENTS = {
     "2B": {
-        "archive_terminals": ("secret_system_archive", "in"),
-        "medical_terminal": ("secret_system_archive", "in"),
+        "audit_desk": ("secret_system_archive", "in"),
+        "evidence_case": ("audit_desk", "in"),
+        "binder_cart": ("secret_system_archive", "in"),
+        "sweep_reader": ("secret_system_archive", "in"),
+        "audit_photo": ("audit_desk", "in"),
+        "case_plate": ("evidence_case", "in"),
     },
-    "2C": {"copied_secret_system_files": ("player", "carried_by")},
+    "2C": {
+        "evidence_case": ("player", "carried_by"),
+        "decoy_case": ("theorist", "in"),
+    },
     "3A": {
-        "copied_secret_system_files": ("player", "carried_by"),
+        "evidence_case": ("player", "carried_by"),
         "override_codes": ("senior_official", "carried_by"),
         "secret_channel": ("detention_level", "in"),
         "gate_status_panel": ("detention_level", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),
         "captives": ("detention_level", "in"),
-        "senior_official": ("captives", "in"),
+        "senior_official": ("medical_level", "in"),
+        "records_cabinet": ("medical_level", "in"),
+        "records_transfer_slip": ("medical_level", "in"),
         "friend": ("detention_level", "in"),
         "theorist": ("detention_level", "in"),
     },
     "3B": {
-        "copied_secret_system_files": ("player", "carried_by"),
+        "evidence_case": ("player", "carried_by"),
         "executive_desk": ("executive_office", "in"),
         "inspection_console": ("infrastructure_corridors", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),
         "theorist": ("security_corridors", "in"),
         "friend": ("security_corridors", "in"),
+        "detention_medical_records": ("executive_office", "in"),
     },
     "3C": {
-        "copied_secret_system_files": ("player", "carried_by"),
-        "phase_file": ("player", "carried_by"),
-        "evidence_backup": ("executive", "carried_by"),
+        "evidence_case": ("player", "carried_by"),
+        "broadcast_mast": ("broadcast_chamber", "in"),
         "drainage_pump_controls": ("maintenance_network", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),
         "captives": ("maintenance_network", "in"),

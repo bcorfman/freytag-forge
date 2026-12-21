@@ -184,41 +184,14 @@ claims:
       - wrestle
       - wrestle away
       - follow
-    - - $evidence_backup.noun
-      - $evidence_backup.plural
-      - portable $evidence_backup.noun
-      - portable $evidence_backup.plural
-      - $executive's $evidence_backup.noun
-      - $executive's $evidence_backup.plural
-      - $executive $evidence_backup.noun
-      - $executive $evidence_backup.plural
-      - her $evidence_backup.noun
-      - her $evidence_backup.plural
+    - - $evidence_case.noun
+      - case
+      - $executive's grip
       - $executive's escape
       - $executive escapes
       - $executive fleeing
       - $executive's flight
-      - $executive's exit
-      - $executive exits
-      - her escape
-      - her flight
-      - her exit
-      - $executive's hands
-      - her hands
-      - $executive's bag
-      - $executive's bags
-      - her bag
-      - her bags
-      - archive case
-      - archive cases
-      - portable case
-      - portable cases
-      - data briefcase
-      - data briefcases
-      - $executive's arm
-      - her arm
-      - follow $executive
-      - $executive's escape route
+      - her grip
     must_convey: []
   k_sl_3c_b_r2:
     aliases:
@@ -653,10 +626,10 @@ deliveries:
       - $antagonist.first's voice over $friend
   executive_captured:
     must_convey:
-    - - $executive leaves the executive office
-      - $executive is leaving the executive office
-    - - Portable $evidence_backup.noun
-      - $evidence_backup.noun
+    - - $executive lunges
+      - $executive is coming across the broadcast chamber
+      - $executive is crossing the broadcast chamber
+    - - $evidence_case.noun
   evacuation_route_open:
     must_convey:
     - - water rises

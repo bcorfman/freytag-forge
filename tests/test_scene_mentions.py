@@ -12,8 +12,8 @@ def _scene(scene_id: str):
 
 
 def test_token_and_effect_mentions_count_for_the_scene():
-    assert "copied_secret_system_files" in _scene("2B").metadata.mentioned_item_ids
-    assert "author_record" in _scene("3C").metadata.mentioned_item_ids
+    assert "evidence_case" in _scene("2B").metadata.mentioned_item_ids
+    assert "evidence_case" in _scene("3C").metadata.mentioned_item_ids
     assert "park_bench" in _scene("1A").metadata.mentioned_item_ids
 
 
@@ -37,10 +37,8 @@ def test_raw_scene_mapping_is_retained_before_variable_expansion():
     raw = tree.raw_files["scenes/2B.yaml"]
     resolved = tree.files["scenes/2B.yaml"]
 
-    raw_beat = next(beat for beat in raw["outline"] if beat["id"] == "2B.2")
-    resolved_beat = next(beat for beat in resolved["outline"] if beat["id"] == "2B.2")
-    assert "$author_record.noun" in raw_beat["prose"]
-    assert "$author_record.noun" not in resolved_beat["prose"]
+    assert "$evidence_case.noun" in raw["brief"]
+    assert "$evidence_case.noun" not in resolved["brief"]
     assert "raw_files" not in repr(tree)
 
 

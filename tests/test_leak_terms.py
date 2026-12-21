@@ -103,8 +103,8 @@ def test_loader_and_runtime_use_the_same_reviewed_vocabulary() -> None:
     package = load_story_package(Path("data/stories/continuity-initiative"))
     reply = package.knowledge_indexes.by_id["k_sl_2b_c_r3"]
 
-    assert any("maintenance line" in group for group in reply.action_evidence)
-    assert "maintenance line" not in package.knowledge_indexes.leak_term_to_knowledge
+    assert any("one reply" in group for group in reply.action_evidence)
+    assert "one reply" not in package.knowledge_indexes.leak_term_to_knowledge
 
 
 def _scene_state(scene_id: str) -> RuntimeState:
@@ -125,7 +125,7 @@ def _narrate(scene_id: str, text: str, player_input: str):
 
 def test_neutral_negotiation_is_not_a_leak_in_2c_before_commitment() -> None:
     state = _scene_state("2C")
-    assert not state.facts.matching("evidence_ready_to_transmit")
+    assert not state.facts.matching("case_kept")
     assert not state.facts.matching("combined_broadcast_rescue_plan_known")
     assert not state.facts.matching("executive_office_required_for_broadcast")
 

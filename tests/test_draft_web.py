@@ -490,7 +490,7 @@ def test_staging_scene_crossing_shows_bridge_and_entry_text(tmp_path):
 def test_staging_ending_shows_marker(tmp_path, monkeypatch):
     monkeypatch.setenv("FREYTAG_ALLOW_TEST_CLOCK", "1")
     monkeypatch.setenv("FREYTAG_TEST_CLOCK_TOKEN", "test")
-    model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("The last door opens.")}])
+    model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("The light flickers.")}])
     app = create_demo_app(channel="staging", store_path=tmp_path / "sessions.sqlite", draft_model_factory=lambda: model)
     with TestClient(app) as client:
         session = client.post(

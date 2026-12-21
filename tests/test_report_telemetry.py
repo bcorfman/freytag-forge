@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+import shutil
 from copy import deepcopy
 from pathlib import Path
 
 from storygame.runtime.contract_scene import build_contract_scene
+from storygame.runtime.entry_snapshots import write_entry_snapshots
 from storygame.runtime.outcome_contract import classify_run
 from storygame.runtime.report_telemetry import enrich_report, main
 from storygame.runtime.turn_telemetry import pacing_effects_by_event
@@ -120,19 +122,27 @@ def test_derives_start_entry_state() -> None:
     assert run["entry_state_source"] == "derived_start"
 
 
-def test_derives_seeded_snapshot_entry_state() -> None:
+def test_derives_seeded_snapshot_entry_state(tmp_path: Path) -> None:
     report = _report(entry=False)
     run = report["replicates"][0]
     run["scene"] = "3B"
     run["entry"] = {"mode": "seeded"}
+    story_root = tmp_path / "continuity-initiative"
+    shutil.copytree(Path("data/stories/continuity-initiative"), story_root)
+    write_entry_snapshots(story_root)
     result = enrich_report(
         report,
         PACKAGE,
-        story_root=Path("data/stories/continuity-initiative"),
+        story_root=story_root,
     )
     entry = result["replicates"][0]["entry_state"]
-    assert entry["turn_index"] == 42
+    assert entry["turn_index"] == 52
     assert entry["fired_pacing_event_ids"] == [
+        "audit_nudge_2b",
+        "audit_recovery_2b",
+        "audit_window_2b",
+        "decision_case_2b",
+        "decision_case_2c",
         "detention_lockdown_3a",
         "friend_tea_cools_1a",
         "home_search_narrows_1a",
@@ -144,7 +154,11 @@ def test_derives_seeded_snapshot_entry_state() -> None:
         "patrol_leaves_1a",
         "patrol_returns_1a",
         "player_steadies_1a",
+        "purge_nudge_2c",
+        "purge_recovery_2c",
+        "purge_window_2c",
         "pursuit_1b",
+        "tech_found_hidden_2b",
         "watch_with_friend_3a",
     ]
     assert result["replicates"][0]["entry_state_source"] == "derived_snapshot"

@@ -20,7 +20,7 @@ def _state():
     return state_from_snapshot(package, load_entry_snapshot(STORY_ROOT, "2B"), STORY_ROOT)
 
 
-def _run(state, draft, line="Put the photograph of an unknown person on the build record."):
+def _run(state, draft, line="Put the photograph of an unknown person on the brass plate."):
     return run_draft_line(
         state,
         line,
@@ -37,20 +37,20 @@ def _move(thing, to, by=PLAYER, under=False):
 
 
 def test_new_placing_on_a_plain_thing_lands_where_that_thing_is():
-    """The plain build record redirects the photograph into the archive."""
+    """The plain brass plate redirects the photograph into the case."""
     state = _state()
-    result = _run(state, {"changes": [_move("photograph of an unknown person", sw("$author_record.noun"))]})
+    result = _run(state, {"changes": [_move("photograph of an unknown person", "brass plate")]})
     assert result.records[0].outcome == "committed"
-    assert world_for(state.package, state.facts).parent("friend_photograph") == "secret_system_archive"
+    assert world_for(state.package, state.facts).parent("friend_photograph") == "evidence_case"
 
 
 def test_new_redirect_is_recorded():
-    """A redirected placement records the original destination."""
+    """A redirected placement records the original plate destination."""
     state = _state()
-    result = _run(state, {"changes": [_move("photograph of an unknown person", sw("$author_record.noun"))]})
+    result = _run(state, {"changes": [_move("photograph of an unknown person", "brass plate")]})
     place = next((change for change in result.records[0].changes if change.op == "place"), None)
     assert place is not None
-    assert place.redirected_from == "author_record"
+    assert place.redirected_from == "case_plate"
 
 
 def test_new_placing_on_a_plain_thing_inside_an_open_container_lands_in_that_container():
@@ -58,12 +58,12 @@ def test_new_placing_on_a_plain_thing_inside_an_open_container_lands_in_that_con
     state = _state()
     world = world_for(state.package, state.facts)
     assert world.place("friend_drawer", "secret_system_archive").ok
-    assert world.place("author_record", "friend_drawer").ok
+    assert world.place("case_plate", "friend_drawer").ok
     assert world.set_axis("friend_drawer", "open").ok
     result = _run(
         state,
-        {"changes": [_move("photograph", sw("$author_record.noun"))]},
-        "Put the photograph of an unknown person on the build record.",
+        {"changes": [_move("photograph", "brass plate")]},
+        "Put the photograph of an unknown person on the brass plate.",
     )
     assert result.records[0].outcome == "committed"
     assert world_for(state.package, state.facts).parent("friend_photograph") == "friend_drawer"

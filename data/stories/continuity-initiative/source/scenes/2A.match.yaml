@@ -34,28 +34,29 @@ claims:
       - examine
       - inspect
       - study
-    - - badges
-      - badge
+    - - reader
       - readers
+      - badge
+      - badges
     must_convey:
-    - - badges
+    - - reader
     - - three things
     - - $theorist
   k_sl_2a_f_r1:
     aliases:
     - alarm log read
     action_evidence:
-    - - read
-      - look at
-      - check
-      - examine
-      - inspect
-      - study
-    - - alarm log
-      - log
-      - tablet
+    - - ask
+      - tell
+      - question
+      - check with
+      - talk to
+      - speak to
+    - - alarm
       - alarms
-      - alarm
+      - cooling alarm
+      - supervisor
+      - pressure
     must_convey:
     - - forty
       - three weeks
@@ -135,6 +136,9 @@ claims:
       - vent
       - cooling fault
       - pressure problem
+      - return line
+      - sensor fault
+      - bleeding
     - - real
       - genuine
       - convincing
@@ -150,11 +154,12 @@ claims:
     must_convey:
     - - genuine cooling-water pressure fault
       - cooling-water pressure fault
-      - genuine pressure problem
-      - genuine cooling fault
+      - pressure is bleeding
+      - return line
     - - real ventilation fault
       - ventilation fault
       - ventilation problem
+      - vents
     - - restricted infrastructure corridors
       - infrastructure corridors
       - restricted corridor access
@@ -212,6 +217,89 @@ claims:
     - inspection window missed
     - inspection window closes
     leak_terms: []
+  k_sl_2a_i_r1:
+    aliases:
+    - placeholder
+    action_evidence:
+    - - tell
+      - call
+      - send
+      - shout
+      - warn
+      - lie
+      - say
+    - - pump tech
+      - tech
+      - supervisor wants
+    must_convey:
+    - - pump three
+    - - dash
+      - lanyard
+  k_sl_2a_i_r2:
+    aliases:
+    - placeholder
+    action_evidence:
+    - - ask
+      - help
+      - lift
+      - swipe
+      - steal
+      - pickpocket
+      - trick
+      - distract
+      - take
+      - grab
+      - snatch
+      - borrow
+    - - badge
+      - lanyard
+      - pump tech
+      - tech
+    - - number
+      - hand
+      - help
+      - badge
+      - lanyard
+      - read
+    must_convey:
+    - - read her the number
+      - number
+    - - lanyard
+  k_sl_2a_i_r3:
+    aliases:
+    - placeholder
+    action_evidence:
+    - - hide
+      - drag
+      - stash
+      - stow
+      - shove
+      - haul
+      - carry
+    - - pump tech
+      - tech
+      - shed
+      - pickup
+      - him
+    must_convey:
+    - - shed
+    - - hurt anyone
+  k_sl_2a_i_r4:
+    aliases:
+    - placeholder
+    action_evidence:
+    - - knock
+      - hit
+      - punch
+      - strike
+      - clobber
+      - slug
+      - club
+    - - pump tech
+      - tech
+    must_convey:
+    - - pickup
+    - - hurt anyone
 deliveries:
   service_level_access_known:
     must_convey:
@@ -279,3 +367,9 @@ deliveries:
     - - inspection oversight
       - supervisor's oversight
       - stays nearby
+  badge_taken:
+    must_convey:
+    - - side-gate reader
+      - reader
+    - - green
+      - gate

@@ -7,7 +7,6 @@ from storygame.runtime.contracts import GameBreakWarning, ResolvedTurnProposal
 from storygame.runtime.engine import ClarificationTurn, RuntimeEngine, StoryCompleteTurn
 from storygame.runtime.state import RuntimeState, RuntimeStateError
 from storygame.story_package.loader import load_story_package
-from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 
@@ -43,19 +42,19 @@ def test_answer_splices_only_the_ambiguous_noun() -> None:
     state = _state("2B")
     calls: list[str] = []
     engine = RuntimeEngine(state, _provider(calls))
-    command = f"Read the {sw('$key_evidence.noun').split()[-1]} and the terminal."
+    command = "Read the photo and the case."
 
     question = engine.turn(command)
-    result = engine.turn("medical", clarifies=command, clarification_round=0)
+    result = engine.turn("pinned", clarifies=command, clarification_round=0)
 
     assert isinstance(question, ClarificationTurn)
-    assert question.clarification.noun == "terminal"
+    assert question.clarification.noun == "photo"
     assert result.narration == "The scene continues."
-    assert calls == [f"Read the {sw('$key_evidence.noun').split()[-1]} and the medical terminal."]
+    assert calls == ["Read the pinned photo and the case."]
     assert engine.last_reference_resolution is not None
     assert engine.last_reference_resolution.resolutions == (
-        ("terminal", "medical_terminal"),
-        (sw("$key_evidence.noun").split()[-1], "key_evidence"),
+        ("photo", "audit_photo"),
+        ("case", "evidence_case"),
     )
 
 

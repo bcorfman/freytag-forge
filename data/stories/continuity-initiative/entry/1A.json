@@ -38,6 +38,12 @@
         "value": "free"
       },
       {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "audit_clerk",
+        "value": "free"
+      },
+      {
         "object": "open",
         "predicate": "wk_axis",
         "subject": "back_door",
@@ -108,6 +114,18 @@
         "predicate": "wk_axis",
         "subject": "player_laptop",
         "value": "closed"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "pump_tech",
+        "value": "free"
+      },
+      {
+        "object": "conscious",
+        "predicate": "wk_axis",
+        "subject": "pump_tech",
+        "value": "conscious"
       },
       {
         "object": "intact",

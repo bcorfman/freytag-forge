@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9, 3C: 13.
+Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 15, 3B: 9, 3C: 13.
 
 ## 1A
 
@@ -140,6 +140,10 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 - `k_sl_2a_f_r1`: **reachable_by_nightly_journey**
 - `k_sl_2a_g_r1`: **reachable_by_nightly_journey**
 - `k_sl_2a_h_r1`: **reachable_by_nightly_journey**
+- `k_sl_2a_i_r1`: **reachable_by_nightly_journey**
+- `k_sl_2a_i_r2`: **reachable_by_nightly_journey**
+- `k_sl_2a_i_r3`: **reachable_by_nightly_journey**
+- `k_sl_2a_i_r4`: **reachable_by_nightly_journey**
 - `k_supervisor_escorting`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
@@ -167,13 +171,13 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 
 - `k_audit_recovery_ready`: **observer_only**
 - `k_sl_2b_a_r1`: **reachable_by_nightly_journey**
+- `k_sl_2b_a_r2`: **reachable_by_nightly_journey**
+- `k_sl_2b_a_r3`: **reachable_by_nightly_journey**
 - `k_sl_2b_b_r4`: **reachable_by_nightly_journey**
 - `k_sl_2b_b_r5`: **reachable_by_nightly_journey**
 - `k_sl_2b_c_r3`: **reachable_by_nightly_journey**
 - `k_sl_2b_d_route_effects`: **observer_only**
 - `k_sl_2b_e_r1`: **reachable_by_nightly_journey**
-- `k_sl_2b_f_r1`: **reachable_by_nightly_journey**
-- `k_sl_2b_g_r1`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -182,13 +186,16 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 ### PRESSURE RESPONSES
 
 - `loop_voice_signed_2b`: not exercised
+- `tech_found_open_2b`: not exercised
+- `tech_found_hidden_2b`: not exercised
 - `audit_window_2b`: not exercised
 - `audit_nudge_2b`: not exercised
 - `audit_recovery_2b`: not exercised
+- `decision_case_2b`: not exercised
 
 ### ENTRY-STATE CLASSES
 
-- facts: archive_crisis_understood, audit_window_missed, friend_reply_received, held_transfers_seen, player_file_read; journeys: 0
+- facts: archive_crisis_understood, audit_window_missed, badge_taken, case_taken, friend_reply_received; journeys: 0
 
 ### ACTION CLASSES
 
@@ -202,10 +209,12 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 - `k_sl_2c_c_r1`: **reachable_by_nightly_journey**
 - `k_sl_2c_d_r3`: **reachable_by_nightly_journey**
 - `k_sl_2c_d_r4`: **reachable_by_nightly_journey**
+- `k_sl_2c_d_r5`: **reachable_by_nightly_journey**
 - `k_sl_2c_e_route_effects`: **observer_only**
 - `k_sl_2c_f_r1`: **reachable_by_nightly_journey**
 - `k_sl_2c_g_r1`: **reachable_by_nightly_journey**
-- `k_sl_2c_h_r1`: **reachable_by_nightly_journey**
+- `k_sl_2c_i_r1`: **reachable_by_nightly_journey**
+- `k_sl_2c_i_r2`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -213,13 +222,14 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 
 ### PRESSURE RESPONSES
 
+- `decision_case_2c`: not exercised
 - `purge_window_2c`: not exercised
 - `purge_nudge_2c`: not exercised
 - `purge_recovery_2c`: not exercised
 
 ### ENTRY-STATE CLASSES
 
-- facts: combined_broadcast_rescue_plan_known, executive_offer_heard, held_transfers_seen, purge_window_missed; journeys: 0
+- facts: combined_broadcast_rescue_plan_known, executive_offer_heard, purge_window_missed, transfer_stairs_reached; journeys: 0
 
 ### ACTION CLASSES
 
@@ -237,11 +247,13 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 - `k_sl_3a_c_r2`: **reachable_by_nightly_journey**
 - `k_sl_3a_d_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_d_r2`: **reachable_by_nightly_journey**
-- `k_sl_3a_e_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_f_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_g_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_h_r1`: **reachable_by_nightly_journey**
 - `k_sl_3a_i_r1`: **reachable_by_nightly_journey**
+- `k_sl_3a_j_r1`: **reachable_by_nightly_journey**
+- `k_sl_3a_j_r2`: **reachable_by_nightly_journey**
+- `k_sl_3a_j_r3`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -255,7 +267,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 10, 2B: 9, 2C: 8, 3A: 13, 3B: 9,
 
 ### ENTRY-STATE CLASSES
 
-- facts: behavioral_experiments_known, command_levels_assault_underway, conditioned_release_plan_known, friend_reached, lemon_cake_calendar_read, military_override_codes_available, uprising_prepared; journeys: 0
+- facts: behavioral_experiments_known, command_levels_assault_underway, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, uprising_prepared; journeys: 0
 
 ### ACTION CLASSES
 

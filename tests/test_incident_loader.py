@@ -81,11 +81,9 @@ def _unknown_advantage(root: Path) -> str:
 
 
 def _unasserted_fact(root: Path) -> str:
-    patch_source(
-        root, "source/scenes/2C.yaml", "reveals[sl_2c_d].variants.r4.outcome.advantages", ["committed_to_transmit"]
-    )
+    patch_source(root, "source/scenes/2C.yaml", "reveals[sl_2c_d].variants.r4.outcome.advantages", ["carts_gone"])
     patch_source(root, "source/scenes/2C.yaml", "reveals[sl_2c_d].variants.r4.outcome.costs", ["theorist"])
-    return "committed_to_transmit"
+    return "carts_gone"
 
 
 def _unknown_event(root: Path) -> str:
@@ -110,10 +108,8 @@ def _unknown_observation(root: Path) -> str:
 
 
 def _overlapping_delivery_cost(root: Path) -> str:
-    patch_source(
-        root, "source/scenes/2C.yaml", "facts.committed_to_transmit.delivery.costs", {"detention_sectors_sealed": True}
-    )
-    return "detention_sectors_sealed"
+    patch_source(root, "source/scenes/2C.yaml", "facts.route_plan_ready.delivery.costs", {"carts_gone": True})
+    return "carts_gone"
 
 
 def _unknown_recovery_storylet(root: Path) -> str:
@@ -130,9 +126,9 @@ def _recovery_has_no_qualifying_realization(root: Path) -> str:
     document = _load_source(root)
     recovery = next(item for item in document["reveals"] if item["id"] == "sl_2c_e")
     variant = recovery["variants"]["r1"]
-    variant["commits"] = {"committed_to_transmit": True}
+    variant["commits"] = {"route_plan_ready": True}
     variant.pop("extra_claims", None)
-    variant["commits_subset"] = {"committed_to_transmit": True}
+    variant["commits_subset"] = {"route_plan_ready": True}
     _write_source(root, "2C", document)
     _remove_match_claim(root, "k_sl_2c_e_route_effects")
     return "SL-2C-E"
@@ -142,9 +138,9 @@ def _recovery_awards_both_outcomes(root: Path) -> str:
     document = _load_source(root)
     recovery = next(item for item in document["reveals"] if item["id"] == "sl_2c_e")
     variant = recovery["variants"]["r1"]
-    variant["commits"] = {"committed_to_transmit": True, "committed_to_rescue": True}
+    variant["commits"] = {"case_kept": True, "case_handed_over": True}
     variant.pop("extra_claims", None)
-    variant["commits_subset"] = {"committed_to_transmit": True, "committed_to_rescue": True}
+    variant["commits_subset"] = {"case_kept": True, "case_handed_over": True}
     _write_source(root, "2C", document)
     _remove_match_claim(root, "k_sl_2c_e_route_effects")
     return "SL-2C-E"
@@ -172,7 +168,7 @@ REJECTIONS = [
     ("missed-window successor", _event_forces_successor, "t_1a_1b"),
     ("unknown successor transition", _unknown_transition, "missing_transition"),
     ("unknown observation knowledge", _unknown_observation, "missing_knowledge"),
-    ("delivery cost overlaps outcome", _overlapping_delivery_cost, "detention_sectors_sealed"),
+    ("delivery cost overlaps outcome", _overlapping_delivery_cost, "carts_gone"),
     ("unknown recovery storylet", _unknown_recovery_storylet, "SL-1A-C"),
     ("recovery reuses outcome storylet", _recovery_reuses_shared_storylet, "SL-2C-D"),
     ("recovery has no extra fact", _recovery_has_no_qualifying_realization, "purge_recovery_ready"),
@@ -181,19 +177,23 @@ REJECTIONS = [
 ]
 
 
-def test_incident_fixture_loads_with_two_outcomes() -> None:
+def test_incident_fixture_loads_with_three_case_outcomes() -> None:
     package = load_story_package(ROOT)
     assert len(package.incidents) == 5
-    assert [outcome.id for outcome in package.incidents[3].outcomes] == ["committed_to_transmit", "committed_to_rescue"]
+    assert [outcome.id for outcome in package.incidents[3].outcomes] == [
+        "case_kept",
+        "case_handed_over",
+        "case_swapped",
+    ]
 
 
-def test_neutral_zero_match_recovery_loads_with_two_outcomes(tmp_path: Path) -> None:
+def test_neutral_zero_match_recovery_loads_with_three_case_outcomes(tmp_path: Path) -> None:
     package = _copy_fixture(tmp_path)
     _recovery_asserts_only_extra_fact(package)
 
     loaded = load_compiled_copy(package)
 
-    assert len(loaded.incidents[3].outcomes) == 2
+    assert len(loaded.incidents[3].outcomes) == 3
 
 
 def test_real_package_declares_the_continuity_incident() -> None:
@@ -234,7 +234,7 @@ def test_incidents_yaml_requires_a_list_value(tmp_path: Path) -> None:
 def test_delivery_cost_without_incident_cost_overlap_is_valid(tmp_path: Path) -> None:
     package = _copy_fixture(tmp_path)
     patch_source(
-        package, "source/scenes/2C.yaml", "facts.committed_to_transmit.delivery.costs", {"purge_clock_started": True}
+        package, "source/scenes/2C.yaml", "facts.route_plan_ready.delivery.costs", {"purge_clock_started": True}
     )
     assert len(load_compiled_copy(package).incidents) == 5
 
