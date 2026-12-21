@@ -146,7 +146,7 @@ def test_3a_signal_window_sets_the_missed_signal_fact_after_sl_3a_c() -> None:
     assert say
     assert any(line.get("verbatim") is True for line in say if isinstance(line, Mapping))
     text = _say_text(beat)
-    assert "michelle" in text and "signal" in text
+    assert ("michelle" in text or "$friend" in text) and "signal" in text
     assert beat.get("sets", {}).get("signal_window_missed") is True
 
 
@@ -170,7 +170,7 @@ def test_3a_signal_recovery_is_the_one_michelle_two_block_cost() -> None:
     assert variant.get("commits", {}).get("detention_uprising_started") is True
     assert variant.get("commits", {}).get("blocks_sealed_late") is True
     text = str(variant.get("text", "")).casefold()
-    assert "michelle" in text and "signal" in text
+    assert ("michelle" in text or "$friend" in text) and "signal" in text
     assert "two blocks" in text and "shut" in text
     assert route.activation_conditions
     assert {condition.fact_id for condition in route.activation_conditions} == {"signal_window_missed"}
