@@ -1,4 +1,5 @@
 {
+  "version": 1,
   "files": {
     "tests/story_source/test_catalog_terms.py": 15.49,
     "tests/story_source/test_cli_add_name.py": 3.36,
@@ -487,8 +488,7 @@
     "tests/test_world_model.py": 2.93,
     "tests/test_world_placements.py": 5.29,
     "tests/test_world_seats.py": 2.06,
-    "tests/test_world_second_package.py": 1.1
-  },
-  "tests/test_3a_no_dead_end.py": 0.5,
-  "version": 1
+    "tests/test_world_second_package.py": 1.1,
+    "tests/test_3a_no_dead_end.py": 3.89
+  }
 }
