@@ -19,7 +19,7 @@ participants:
 - senior_official
 - executive
 items:
-- copied_secret_system_files
+- evidence_case
 - override_codes
 - secret_channel
 - gate_status_panel
@@ -35,11 +35,8 @@ prop_pool: []
 entry: "A partly unsecured detention sector opens onto rows of captives. Secret messages crackle through $secret_channel.plural, and the prisoners move with a discipline no captor has taught them - someone inside has been organizing this long before rescue arrived.\n\n"
 entry_additions:
 - when:
-  - committed_to_rescue
-  text: The captives $player freed from the transfer carts are already on this level. They stand among the organized rows as if they have always belonged there.
-- when:
   - detention_sectors_sealed
-  text: The upload is still running. The other detention sectors locked down the moment it started, and this is the one sector still open.
+  text: The carts rolled out above, and every other detention sector locked down behind them. This is the one sector still open, and the captives here heard the carts go.
 - when:
   - transfer_door_forced
   text: The siren that started on the stairs is still sounding somewhere above. The captives have heard it too, and they are already looking toward the stairs.
@@ -177,8 +174,6 @@ facts:
   official_believes:
     purpose: The senior official believes $player is not another of the facility's tests, because she has shown him proof, $friend has vouched for her, or she has said the changed word from the loop.
 placements:
-  copied_secret_system_files:
-    parent: player
   override_codes:
     parent: senior_official
   secret_channel:
@@ -371,7 +366,7 @@ reveals:
       speaker_text:
         friend: $lines.records_planned_3a $lines.conditioned_speech_3a
         theorist: $lines.records_planned_3a $lines.conditioned_speech_3a
-      earn_when: listens to the captive in the treatment chair, reads the monitor script, or asks $friend what the treatment room is for
+      earn_when: listens to the captive in the treatment chair, or asks $friend what the treatment room is for
     r2:
       realization_id: SL-3A-B-R2
       intent: Inspect treatment setup, establish the behavioral-experiment program without claiming guaranteed mind control, without yet resolving how the group will leave the facility.
@@ -627,11 +622,7 @@ reveals:
       repeatable: false
       when:
         friend_reached: true
-      text: $friend says she held the transfer behind every tag, one ticket at a time, from a terminal in the archive, because it was all she could reach.
-      text_when:
-      - when:
-        - held_transfers_seen
-        text: 'The closing code on every tag is the same one on the held transfers $player saw in the archive: sensor fault. $friend says she held them all, one ticket at a time, from a terminal in the archive, because it was all she could reach.'
+      text: $friend says she held the transfer behind every tag, one ticket at a time, through the maintenance reports, because it was all she could reach.
       earn_when: reads the wrist tags
 - id: sl_3a_g
   storylet_id: SL-3A-G
@@ -838,14 +829,14 @@ reveals:
   variants:
     r1:
       realization_id: SL-3A-J-R1
-      intent: $player shows the official his own entry in the copied files, and he believes her.
+      intent: $player opens the $evidence_case.noun for the senior official and shows him his own entry.
       commits:
         official_believes: true
       helps_exit: []
       from_outline:
       - 3A.3
       claim_id: k_sl_3a_j_r1
-      says: $player shows the senior official his own entry in the copied files.
+      says: $player shows the senior official his own entry in the $evidence_case.noun.
       audience: public
       entities:
       - player
@@ -861,8 +852,9 @@ reveals:
       when:
         friend_reached: true
         behavioral_experiments_known: true
-      text: $player puts the copied files in the senior official's hands and turns the page to his own entry. "They told the whole country I did this," he says, and he reads it twice before he speaks again. "Then someone was keeping count."
-      earn_when: shows the senior official his own entry in the copied files, or hands him the copied files
+        case_handed_over: false
+      text: $player sets the $evidence_case.noun on the table and opens its latch. Among the pages inside, she turns to the senior official's own entry and puts it in his hands. "They told the whole country I did this," he says, and he reads it twice before he speaks again. "Then someone was keeping count."
+      earn_when: shows the senior official his own entry in the $evidence_case.noun, or opens the $evidence_case.noun in front of him
     r2:
       realization_id: SL-3A-J-R2
       intent: $friend vouches for $player after the official has watched her face in the treatment room.

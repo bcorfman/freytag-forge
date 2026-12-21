@@ -46,17 +46,17 @@ claims:
     aliases:
     - alarm log read
     action_evidence:
-    - - read
-      - look at
-      - check
-      - examine
-      - inspect
-      - study
-    - - alarm log
-      - log
-      - tablet
+    - - ask
+      - tell
+      - question
+      - check with
+      - talk to
+      - speak to
+    - - alarm
       - alarms
-      - alarm
+      - cooling alarm
+      - supervisor
+      - pressure
     must_convey:
     - - forty
       - three weeks

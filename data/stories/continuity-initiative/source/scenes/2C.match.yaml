@@ -41,8 +41,9 @@ claims:
       - $theorist's yes
       - says
       - Yes.
-    - - broadcast uplink
-      - uplink
+    - - cart latch
+      - latch
+      - carts
   k_sl_2c_f_r1:
     aliases:
     - corridor watch lifted
@@ -65,40 +66,25 @@ claims:
   k_sl_2c_g_r1:
     aliases:
     - held carts known
+    - cart captives
     action_evidence:
-    - - read
-      - look at
-      - check
-      - examine
-      - inspect
-      - study
-    - - cart tags
-      - tags
-      - tag
-      - cart tag
+    - - ask
+      - talk to
+      - speak to
+      - question
+      - whisper to
+      - listen to
+      - check on
+    - - captives
+      - people in the carts
+      - woman in the cart
+      - prisoners
+      - carts
+      - cart
     must_convey:
-    - - tags
-      - cart tags
-    - - already past
-    - - sensor fault
-  k_sl_2c_h_r1:
-    aliases:
-    - uplink eye seen
-    action_evidence:
-    - - read
-      - look at
-      - check
-      - examine
-      - inspect
-      - study
-      - watch
-    - - monitor light
-      - status light
-      - amber light
-      - light
-      - indicator
-    must_convey:
-    - - seen
+    - - held
+    - - release
+      - transfer
   k_purge_recovery_ready:
     aliases:
     - purge recovery ready
@@ -114,70 +100,64 @@ claims:
       - route effects
   k_sl_2c_d_r3:
     aliases:
-    - committed to transmit
+    - case kept
     - detention sectors sealed
-    - combined broadcast rescue plan known
+    - carts gone
     action_evidence:
-    - - head
-      - go
-      - move
-      - start
-      - begin
-      - send
-      - transmit
-      - upload
-    - - uplink
-      - broadcast uplink
-      - copied files
-      - $secret_system files
-      - $secret_system evidence
-      - evidence
+    - - refuse
+      - say no
+      - keep
+      - hold on to
+      - clutch
+      - decline
+      - tell
+    - - case
+      - $evidence_case.noun
+      - $executive
+      - her offer
+      - her price
     must_convey:
-    - - starts sending the evidence
-      - transmit the evidence
-      - uplink
+    - - carts roll
+      - latch
+      - pulls the latch
     - - detention sectors seal
       - detention sectors sealed
     - - $friend's route
       - maintenance route
-      - route to $friend
+      - route into her holding block
     - - $executive's secured office
       - $executive's office
-    - - broadcast the evidence
+    - - broadcast
       - open the detention cells
       - combined plan
   k_sl_2c_d_r4:
     aliases:
-    - committed to rescue
-    - evidence not transmitted
-    - combined broadcast rescue plan known
+    - case handed over
     action_evidence:
-    - - head
-      - go
-      - move
-      - reach
-      - free
-      - release
-      - open
-    - - transfer carts
-      - rescue cart
-      - cart of captives
-      - frees a cart of captives
-      - free a cart of captives
-      - prisoners
-      - rescue
+    - - hand
+      - give
+      - pass
+      - offer
+      - put
+      - surrender
+      - yield
+    - - case
+      - $evidence_case.noun
+      - $executive
+      - her
     must_convey:
-    - - rescue cart
-      - frees a cart of captives
-      - rescue
-    - - evidence is not transmitted
-      - evidence remains in $player's hands
+    - - hands
+      - puts the $evidence_case.noun
+      - hand over
+    - - latch
+      - carts stay
+      - stay where they are
     - - $friend's route
       - maintenance route
-      - route to $friend
+      - route into her holding block
     - - $executive's secured office
       - $executive's office
-    - - broadcast the evidence
+    - - broadcast
       - open the detention cells
       - combined plan
   k_scene_2c_entry:
@@ -231,6 +211,39 @@ claims:
       - alarm
     - - lock gives
       - lock
+  k_sl_2c_d_r5:
+    aliases:
+    - case swapped
+    - decoy given
+    action_evidence:
+    - - swap
+      - trade
+      - substitute
+      - switch
+      - give
+      - hand
+      - slip
+      - tell
+      - let
+    - - decoy
+      - twin
+      - empty twin
+      - empty case
+      - fake
+      - other case
+    must_convey:
+    - - empty twin
+      - decoy
+    - - latch
+      - carts stay
+    - - $friend's route
+      - maintenance route
+      - route into her holding block
+    - - $executive's secured office
+      - $executive's office
+    - - broadcast
+      - open the detention cells
+      - combined plan
 deliveries:
   purge_clock_started:
     must_convey:
@@ -248,14 +261,6 @@ deliveries:
     - - command corridor
       - corridor
       - guards
-  evidence_ready_to_transmit:
-    must_convey:
-    - - copied $secret_system files
-      - copied files
-      - $secret_system evidence
-    - - evidence in hand
-      - ready to transmit
-      - transmit the evidence
   executive_office_required_for_broadcast:
     must_convey:
     - - $friend's route
@@ -267,42 +272,21 @@ deliveries:
       - command controls
   combined_broadcast_rescue_plan_known:
     must_convey:
-    - - broadcast the evidence
-      - transmit the evidence
+    - - broadcast the case
+      - case's contents
+      - broadcast the evidence
     - - open the detention cells
       - rescue the captives
     - - $executive's office
       - $executive's secured office
-  committed_to_transmit:
-    must_convey:
-    - - heads to the uplink
-      - goes to the uplink
-      - starts sending
-    - - copied files
-      - evidence
   detention_sectors_sealed:
     must_convey:
     - - detention sectors seal
       - detention sectors sealed
       - sectors lock
-    - - transmission starts
-      - transmission begins
-      - sending starts
-  committed_to_rescue:
-    must_convey:
-    - - heads to the transfer carts
-      - goes to the transfer carts
-      - rescue
-    - - frees a cart of captives
-      - frees captives
-      - captives get out
-  evidence_not_transmitted:
-    must_convey:
-    - - evidence not transmitted
-      - nothing has been sent
-      - no evidence sent
-    - - evidence in $player's hands
-      - copied files remain with $player
+    - - thud
+      - floor
+      - behind the carts
   transfer_door_opened:
     must_convey:
     - - lock turns
@@ -313,3 +297,35 @@ deliveries:
     - - seam
     - - siren
       - stair door
+  route_plan_ready:
+    must_convey:
+    - - $friend's route
+      - folded ticket
+    - - holding block
+      - maintenance tech
+  case_kept:
+    must_convey:
+    - - says no
+      - refuse
+    - - latch
+  case_handed_over:
+    must_convey:
+    - - puts the $evidence_case.noun into
+    - - takes his hand off the latch
+  case_swapped:
+    must_convey:
+    - - empty twin
+      - decoy
+    - - real
+  executive_expects_decoy:
+    must_convey:
+    - - twin
+      - opened in her office
+      - send word
+    - - office
+  carts_gone:
+    must_convey:
+    - - carts roll
+      - carts
+    - - far doors
+      - loaded

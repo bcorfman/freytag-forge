@@ -683,3 +683,7 @@ deliveries:
       - helped build the AI
       - $secret_system development role
       - his part in $secret_system
+  case_recovered:
+    must_convey:
+    - - $evidence_case.noun
+    - - under
