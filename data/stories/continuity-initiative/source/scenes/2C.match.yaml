@@ -208,10 +208,8 @@ claims:
       - lock
       - plate
     must_convey:
-    - - notches
-      - notch
+    - - lock turns
     - - stairs
-      - stair door
       - door opens
   k_sl_2c_i_r2:
     aliases:
@@ -308,9 +306,7 @@ deliveries:
       - copied files remain with $player
   transfer_door_opened:
     must_convey:
-    - - notches
-      - notch
-      - key
+    - - lock turns
     - - stair door
       - door
   transfer_door_forced:

@@ -185,8 +185,8 @@ facts:
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: $player fits the $route_clue.noun into the plate on the stair door. Three square notches take it, and the lock turns without a sound.
-      cue_text: The stair door has a plate with three square notches in it.
+      fallback_text: $player fits the $route_clue.noun into the plate on the stair door. The lock turns without a sound.
+      cue_text: A plate set into the wall past the carts has three square notches cut in it.
       nudge_text: The plate on the stair door has three square notches. They are the same shape as the $route_clue.noun in $player's pocket.
   transfer_door_forced:
     purpose: $theorist has forced the notched transfer stair door with a card, and the lock has tripped an alarm.
@@ -778,7 +778,7 @@ reveals:
       earn_when: fits the $route_clue.noun to the notched lock on the transfer stair door, or unlocks the stair door with it
       voiceable: true
       repeatable: false
-      text: $player fits the $route_clue.noun into the plate on the stair door. Three square notches take it. The lock turns without a sound, and the door opens on concrete stairs going down. $friend left that $route_clue.noun under a park bench for her to find, and it has been in $player's pocket ever since.
+      text: $player fits the $route_clue.noun into the plate on the stair door. The lock turns without a sound, and the door opens on concrete stairs going down. $friend left that $route_clue.noun under a park bench for her to find, and it has been in $player's pocket ever since.
     r2:
       realization_id: SL-2C-I-R2
       intent: $theorist forces the notched lock with a card, and the alarm he trips starts the lockdown early.

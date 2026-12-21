@@ -428,9 +428,8 @@ claims:
       - her
       - vouch
     must_convey:
-    - - her face
+    - - eyes are level
     - - nods once
-      - nods
   k_sl_3a_j_r3:
     aliases:
     - $player says the radio loop word to the senior official.
