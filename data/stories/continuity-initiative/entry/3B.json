@@ -75,6 +75,7 @@
       "patrol_returns_1a",
       "player_steadies_1a",
       "pursuit_1b",
+      "tech_found_hidden_2b",
       "watch_with_friend_3a"
     ],
     "phase": "climax",
@@ -585,6 +586,12 @@
       "predicate": "story_elapsed_seconds",
       "subject": "story",
       "value": "2520"
+    },
+    {
+      "object": null,
+      "predicate": "tech_found",
+      "subject": "story",
+      "value": "true"
     },
     {
       "object": null,

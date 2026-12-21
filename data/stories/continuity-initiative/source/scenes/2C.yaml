@@ -29,7 +29,10 @@ items:
 setting: []
 prop_pool: []
 entry: "Guards close the command corridor at both ends. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. She looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first $executive.last. \"$antagonist.first means to kill everyone below us, my people too. Help me remove him, $theorist, and I will give you $friend.\" $player still carries the copied $secret_system files.\n\n"
-entry_additions: []
+entry_additions:
+- when:
+  - tech_found
+  text: $executive glances at her tablet. "Someone put a county technician on the ground at my fence tonight," she says, "and his badge opened my side gate. I have the number. Let us not make this a conversation about that."
 entry_claims:
 - claim_id: k_scene_2c_entry
   says: $player fears a possible purge. She must choose her next move.
