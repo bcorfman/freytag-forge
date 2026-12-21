@@ -808,21 +808,32 @@ disclosure_guards:
     terms:
     - splinter
     - splinters
-    - splintered outward
+    - splintered
+    - splintering
+    - no longer latches
     - broken from inside
     - broken from the inside
+    - broken from within
     - broke the door from within
     - forced from inside
     - forced from the inside
+    - forced from within
     - forced open from within
-    - bolt is still thrown
-    - deadbolt is still thrown
+    - door has been forced
+    - door had been forced
+    - door was forced
+    - forced the back door
+    - forced back door
+    - still thrown
     - remains thrown
     - split around the deadbolt
     - staged break-in
     - staged the break-in
     - staged a break-in
     - break-in was staged
+    - staged burglary
+    - look like a break-in
+    - looked like a break-in
     unlock_fact: back_door_examined
 unplaced_facts:
   false_identities_ready:

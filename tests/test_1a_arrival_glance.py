@@ -148,8 +148,8 @@ def test_examining_the_door_early_earns_the_deduction_and_the_beat_stays_silent_
         engine.turn(command)
         for command in ("Inspect the back door.", "Call for Michelle.", "Check the floor.", "Look at the chair.")
     ]
-    all_text = " ".join(text for turn in turns for text in _texts(turn))
-    assert all_text.count(STEADY) == 1
+    assert _texts(turns[0]).count(STEADY) == 1
+    assert all(STEADY not in _texts(turn) for turn in turns[1:])
     assert _has_fact(state, "back_door_examined", True)
 
 
