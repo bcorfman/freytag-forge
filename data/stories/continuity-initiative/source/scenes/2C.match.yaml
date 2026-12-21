@@ -221,8 +221,8 @@ claims:
       - pry
       - jimmy
       - card
-      - open
-      - unlock
+      - kick
+      - shoulder
     - - stair door
       - lock
       - door

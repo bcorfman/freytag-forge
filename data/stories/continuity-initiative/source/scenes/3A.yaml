@@ -280,7 +280,6 @@ reveals:
       speaker_text:
         friend: I've been organizing everyone with secret announcements over our $secret_channel.plural.
         theorist: Dr. $lines.network_speech_3a
-        senior_official: Dr. $lines.network_speech_3a
       earn_when: finds $friend in detention, frees the captives, or helps $friend
       text_when:
       - when:
@@ -313,7 +312,6 @@ reveals:
       speaker_text:
         friend: Freeing this block doesn't mean much unless we expose the other sites too.
         theorist: Dr. $lines.network_exposure_speech_3a
-        senior_official: Dr. $lines.network_exposure_speech_3a
       earn_when: asks $friend about other sites
       text_when:
       - when:
@@ -373,7 +371,6 @@ reveals:
       speaker_text:
         friend: $lines.records_planned_3a $lines.conditioned_speech_3a
         theorist: $lines.records_planned_3a $lines.conditioned_speech_3a
-        senior_official: $lines.records_planned_3a $lines.conditioned_speech_3a
       earn_when: listens to the captive in the treatment chair, reads the monitor script, or asks $friend what the treatment room is for
     r2:
       realization_id: SL-3A-B-R2
@@ -400,8 +397,7 @@ reveals:
       speaker_text:
         friend: $lines.medical_experiments_speech_3a
         theorist: $lines.medical_experiments_speech_3a
-        senior_official: $lines.medical_experiments_speech_3a
-      earn_when: enters the medical level
+      earn_when: enters the medical level, or reads or opens the records, the cabinet or the transfer slip
 - id: sl_3a_d
   storylet_id: SL-3A-D
   title: The Framed Official's Window
@@ -865,7 +861,7 @@ reveals:
       when:
         friend_reached: true
         behavioral_experiments_known: true
-      text: $player puts the copied files in the senior official's hands. "They told the whole country I did this," he says, without turning a page. "Show me one piece of paper that says otherwise." She finds his name in the files and turns the page to him. He reads it twice before he speaks. "Then someone was keeping count," he says.
+      text: $player puts the copied files in the senior official's hands and turns the page to his own entry. "They told the whole country I did this," he says, and he reads it twice before he speaks again. "Then someone was keeping count."
       earn_when: shows the senior official his own entry in the copied files, or hands him the copied files
     r2:
       realization_id: SL-3A-J-R2
@@ -966,12 +962,12 @@ exit:
   needs: []
   bridge: $friend's uprising disables cameras and seizes checkpoints, while $antagonist.first seals the primary exits and sends armed teams downward. $player, $friend, and $theorist fight upward through the security corridors.
 wants:
-  friend: To keep the captives calm and ready to move together before security closes in.
+  friend: To keep the captives calm and ready to move together, and to win over the one official whose authorization can open the surface gates.
   theorist: To get through the locked doors ahead before the guards can regroup.
   senior_official: To get out, and to be believed when he says he was blamed for something he did not do.
 lines:
   medical_point_3a: $friend lowers her voice. "They will rise on your word. But not into a sealed building. The surface gates need an authorization, and the one man down here who has it will not give it to me. He thinks I am another of their tests. They had him in the treatment wing tonight."
-  official_waits_3a: The senior official sits apart in the treatment wing.
+  official_waits_3a: The senior official sits apart from the others, a headset hanging unused around his neck. He watches $friend with flat eyes. "Another test," he says. "Bring me one piece of paper that says I am not the man they say I am, and I will listen."
   friend_checkpoint_turns_3a: $friend turns toward the prisoners at the checkpoints.
   awake_captives_3a: 'They are awake: the dose they were given is for the trip, and it wears off in the detention block.'
   friend_embrace_then_3a: $friend looks up, goes completely still, and then pulls $player into a tight embrace.
