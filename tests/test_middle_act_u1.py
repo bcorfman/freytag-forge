@@ -6,6 +6,7 @@ from typing import Any
 
 from storygame.fast_yaml import load as load_yaml
 from storygame.story_package.loader import load_story_package
+from tests.story_words import sw
 
 ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
@@ -45,7 +46,7 @@ def test_2b_theorist_pressure_has_no_empty_hurry_lines() -> None:
     pressure = _scene("2B").metadata.pressure_moments["theorist"]
 
     assert pressure
-    assert any(line.startswith("$theorist has stopped whispering") for line in pressure)
+    assert any(line.startswith(sw("$theorist") + " has stopped whispering") for line in pressure)
     assert all("two minutes" not in line.casefold() and "next minute" not in line.casefold() for line in pressure)
 
 
