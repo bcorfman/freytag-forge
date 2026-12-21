@@ -73,39 +73,25 @@ claims:
     - conditioned release plan known
     action_evidence:
     - - look
-      - search
+      - listen
+      - watch
       - check
       - examine
-      - inspect
-      - read
       - study
-      - find
-      - review
+      - hear
+      - observe
       - scan
-      - open
-      - take
-    - - experiment record
-      - experiment records
-      - medical file
-      - medical files
-      - survivor list
-      - survivor lists
-      - planned survivor
-      - planned survivors
-      - conditioning record
-      - conditioning records
-      - record
-      - records
-      - experiment
-      - experiments
-      - survivor
-      - survivors
-      - conditioning
-      - experiment file
-      - experiment files
-      - medical records
-      - survivor records
-      - conditioning files
+    - - captive
+      - captives
+      - monitor
+      - script
+      - headset
+      - headsets
+      - chair
+      - treatment chair
+      - loop
+      - conditioned captive
+      - rescue story
     must_convey: []
   k_sl_3a_b_r2:
     aliases:
@@ -123,11 +109,31 @@ claims:
       - visit
       - explore
       - tour
+      - read
+      - inspect
+      - examine
+      - open
+      - check
+      - look
+      - review
+      - search
+      - find
     - - medical level
       - the medical level
       - med level
       - the med level
       - $friend
+      - cabinet
+      - records cabinet
+      - slip
+      - transfer slip
+      - experiment record
+      - experiment records
+      - medical record
+      - medical records
+      - survivor records
+      - records
+      - files
     must_convey: []
   k_sl_3a_d_r1:
     aliases:
@@ -409,8 +415,9 @@ claims:
     must_convey:
     - - whole country
       - did this
-    - - one piece of paper
-      - paper
+    - - keeping count
+      - own entry
+      - entry
   k_sl_3a_j_r2:
     aliases:
     - $friend vouches for $player to the senior official.

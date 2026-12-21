@@ -59,6 +59,7 @@ def red_task(key: str, test_file: str, min_failing: int, spec_body: str) -> dict
 
 def green_check(files: list[str], key: str, extra_run: str = "") -> str:
     listed = " ".join(files)
+    pylisted = " ".join(f for f in files if f.endswith(".py"))
     allowed = "|".join(files)
     return f"""set -eo pipefail
 mkdir -p {WORK}/out
@@ -85,7 +86,7 @@ export PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp
 pyfiles=$(git diff --cached --name-only --diff-filter=ACMR HEAD | grep '\\.py$' || true)
 [ -z "$pyfiles" ] || .venv/bin/python -m ruff format --check $pyfiles
 [ -z "$pyfiles" ] || .venv/bin/python -m ruff check $pyfiles
-.venv/bin/python -m pytest -q -p no:cacheprovider -n 0 --tb=short {listed} --durations=5 -rs > {WORK}/out/{key}.txt 2>&1 || {{ tail -80 {WORK}/out/{key}.txt; exit 1; }}
+.venv/bin/python -m pytest -q -p no:cacheprovider -n 0 --tb=short {pylisted} --durations=5 -rs > {WORK}/out/{key}.txt 2>&1 || {{ tail -80 {WORK}/out/{key}.txt; exit 1; }}
 if grep -qE "skipped|xfailed" {WORK}/out/{key}.txt; then echo "a test was skipped or xfailed"; tail -40 {WORK}/out/{key}.txt; exit 1; fi
 {extra_run}
 echo ok
