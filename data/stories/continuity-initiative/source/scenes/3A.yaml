@@ -45,7 +45,7 @@ entry_additions:
   text: The siren that started on the stairs is still sounding somewhere above. The captives have heard it too, and they are already looking toward the stairs.
 - when:
   - transfer_door_opened
-  text: $friend sees the small notched piece of metal in $player's hand before she sees anything else. "You kept it," she says, and does not trust her voice with anything more yet.
+  text: $friend sees the small notched piece of metal in $player's hand before she sees anything else. "You kept it," she says.
 entry_claims:
 - claim_id: k_scene_3a_entry
   says: Supporting the uprising is the immediate priority.
@@ -244,14 +244,19 @@ beats:
   sets:
     signal_window_missed: true
   say:
-  - text: The panel runs down to its last numbers. $friend takes the radio out of $player's reach and keys the signal herself.
+  - when:
+      signal_given_by_player: false
+      signal_given_after_warning: false
+    text: The window closes. $friend takes the radio out of $player's reach and keys the signal herself.
+    verbatim: true
+  - text: The seconds run out.
     verbatim: true
 - id: signal_nudge_3a
   at_turn: 12
   sets:
     signal_recovery_ready: true
   say:
-  - text: $friend is at the radio now, her thumb on the key, watching the panel run out.
+  - text: $friend is at the radio now, her thumb on the key, and she is not waiting for anyone.
     verbatim: true
   when:
     signal_window_missed: true
@@ -1017,7 +1022,7 @@ reveals:
       repeatable: false
       when:
         signal_window_missed: true
-      text: $friend takes what is left of the emergency-gate authorization and gives the signal herself. Prisoners seize the checkpoints and open a fighting route upward, but two blocks stay shut behind the lockdown. $friend does not look at $player while she counts them.
+      text: $friend gives the signal herself, with the gate code she kept back for this. Prisoners seize the checkpoints and open a fighting route upward, but two blocks stay shut behind the lockdown. $friend does not look at $player while she counts them.
       commits_subset:
         detention_uprising_started: true
         blocks_sealed_late: true
