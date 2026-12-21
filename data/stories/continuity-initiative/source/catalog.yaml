@@ -227,6 +227,18 @@ characters:
     name: hooded woman
     aliases: []
     narrator_bio: An unidentified captive on the dock ramp, hooded, head down, and silent.
+  pump_tech:
+    name: County pump tech
+    aliases:
+    - pump tech
+    - tech
+    - county tech
+    narrator_bio: A county water-district technician in his twenties who maintains the pumps outside the facility fence. He works alone at night with earbuds in and a badge swinging on his lanyard, and he is friendly, tired and not paid enough to be a hero.
+    axes:
+    - conscious:
+      - awake
+      unconscious:
+      - knocked out
 groups:
   captives:
     name: detention captives
@@ -553,12 +565,6 @@ items:
     scoped_aliases:
     - manifold
     fixed: true
-  inspector_badges:
-    name: inspector badges
-    scoped_aliases:
-    - badges
-    - badge
-    fixed: false
   alarm_log:
     name: alarm log
     scoped_aliases:
@@ -766,6 +772,31 @@ items:
     name: transfer slip
     scoped_aliases:
     - slip
+    kind: thing
+    fixed: true
+  tech_badge:
+    name: county badge
+    scoped_aliases:
+    - badge
+    kind: thing
+  side_gate_reader:
+    name: side-gate reader
+    kind: thing
+    fixed: true
+  pump_shed:
+    name: pump shed
+    scoped_aliases:
+    - shed
+    kind: thing
+    fixed: true
+  pump_truck:
+    name: county pickup
+    scoped_aliases:
+    - pickup
+    kind: thing
+    fixed: true
+  side_gate:
+    name: side gate
     kind: thing
     fixed: true
 kinds:

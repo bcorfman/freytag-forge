@@ -412,6 +412,7 @@
     "tests/test_richer_3a.py": 0.56,
     "tests/test_middle_act_u2.py": 0.5,
     "tests/test_middle_act_u3.py": 0.5,
+    "tests/test_middle_act_u4.py": 0.5,
     "tests/test_runtime_capture.py": 4.8,
     "tests/test_runtime_jev.py": 0.04,
     "tests/test_runtime_state_copy.py": 0.03,
