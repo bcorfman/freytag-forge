@@ -1,94 +1,135 @@
-# Heist revision: the files become a prop (2026-12-21)
+# Heist revision v2: one case, real choices, decisions laid out in prose (2026-12-21)
 
-Owner direction: the middle must not be about reading records, copying files or
-working terminals. The files are a MacGuffin, like the Death Star plans: one
-object the player carries, that matters again in the final attack, and whose
-contents nobody studies.
+Owner direction, in order:
 
-Owner choices: (1) 2B becomes a physical heist; (2) the drive is a bargaining
-chip in 2C and the key to the broadcast in 3C; (3) every other screen beat in
-2A through 3B is converted too.
+1. The middle must not be about reading records, copying files or working
+   terminals. The files are a MacGuffin (Death Star plans): one object, never
+   studied, back at the end.
+2. Choices: 2B is a physical heist; the case is a bargaining chip in 2C and the
+   key to the broadcast in 3C; every other screen beat in 2A through 3B is
+   converted too.
+3. **Narration lays out the major decisions in prose**, as Kristin working out
+   her options herself, or reading non-verbal hints from the theorist or the
+   friend, or conferring with a companion where the plot allows. The theorist
+   must never have to explain each next step. (Owner, 2026-12-21.)
+
+This version folds in the Opus editor's review of v1 (fake 2C choice, three
+evidence objects in 3C, bait told not found, passive 2B verbs, dangling plants).
 
 ## Rule that keeps this safe
 
-**Keep the fact graph, change the carriers.** Every fact id below stays, so
-the bridges, exits, gates, endings and the 3B confession keep working. What
-changes is the action that earns each fact, and the prose. The thing
-`copied_secret_system_files` keeps its id and its custody rules; its display
-name becomes "evidence drive" with the old names kept as aliases.
+**Keep the fact graph connected; rename a fact when its meaning changes.** The
+bridges, exits and endings keep working because the facts they read still get
+set. A fact whose meaning changes gets a new role-based id, with every reader
+swept in the same edit (never leave `player_file_read` meaning "has the case").
 
-## The drive (custody on every branch)
+## One MacGuffin: the data case
 
-- Taken in 2B. It is carried through 2C (Rebecca asks for it), 3A (shown, never
-  read) and plugged into the broadcast mast in 3C.
-- Today the move to the player is tied to `theorist_name_kept` or
-  `theorist_name_erased`. That stays, and the miss-window recovery path keeps
-  giving it too.
-- Rebecca's offer in 2C is Michelle in exchange for the drive. The player can
-  only refuse (existing SL-2C-C answers: speak, bluff, threaten, refuse, stay
-  silent). There is no hand-over branch, so the drive can never leave the
-  player and the 3C mast beat is always reachable.
+The thing `evidence_backup` ("Portable data case", 3C) and the thing
+`copied_secret_system_files` become **one object, the data case**, id
+`evidence_case`. It is the sealed case on the audit desk in 2B. It holds the
+system's files and the prisoner locations; nobody opens it on screen.
+
+- 2B: the player takes it (physical).
+- 2C: Rebecca wants it. Three real choices (below).
+- 3A: held up as the official's proof when the player still has it.
+- 3B/3C: it is on Rebecca's desk, in her hands as she flees, or still with the
+  player; in every branch the player's last act is plugging it into the
+  broadcast mast. `finale_evidence_package` and `phase_file` fold into it. The
+  optional Phase Two epilogue (N-3) becomes "the one file on the case nobody
+  opened", reached the same way as today (`archive_copies_distributed`).
+
+Custody is by fact `on_assert` moves, as the 2B name facts do today. The three
+2C branches each set a custody fact.
+
+## Decision prose (new rule, applies to every decision point)
+
+Each decision point has an authored, deterministic line (a scene beat or entry
+addition, verbatim) written as Kristin's own deliberation or a wordless hint,
+so the player sees the options without anyone explaining them. The line names
+each option in the world's own nouns. Decision points:
+
+| Where | Options named in the prose | Hint carrier |
+| --- | --- | --- |
+| 2A gate | talk the supervisor in; take the county tech's badge | Kristin sees the badge on the lanyard and the supervisor's raised voice at the manifold |
+| 2B case | fake radio call; binder-cart diversion; the badge past the reader | Kristin counts the clerk's habits; the theorist's glance at the cart |
+| 2B plate | scrape it off or leave it | the theorist's thumb on the plate (wordless) |
+| 2C Rebecca | hand over, hand over a swapped case, refuse | the theorist's hand on the latch (wordless), Rebecca's tablet |
+| 3A official | show the case; Michelle vouches; the changed word | Michelle's look at the radio; the case's seal |
+| 3B office | the pull of the case on the desk, the guards at the door | Kristin reading the room |
+
+A structural test checks each decision beat names every option noun.
 
 ## 2B, new shape: "The Audit Office"
 
-Entry: the sweep is already working down the aisles. The drive sits in a sealed
-case on the glass-walled audit desk at the end of the stacks. The theorist
-knows it is there because he built the case's lock. The clock is real: the
-radio in 2B reports the knocked-out pump tech (U5), and the sweep starts
-checking badges at the aisle ends. If the player took the tech's badge, that
-badge is now a liability.
+Entry: the sweep is already working down the aisles; the sealed case sits chained
+to the audit desk under the eye of an audit clerk. The clock is real: the radio
+reports the knocked-out tech (U5) and the sweep starts checking badges.
 
-Storylets (all physical or spoken; no screens):
-
-| New | Replaces | What the player does | Facts it commits |
+| Storylet | Replaces | Player verbs | Commits |
 | --- | --- | --- | --- |
-| SL-2B-A The Sealed Case | Her Own File | Wait for the clerk to step out and take the case (r1), or tell the theorist to knock over the binder cart as a diversion and take it (r2). | `player_file_read` (kept id; meaning: she has the case) |
-| SL-2B-B The Plate | $theorist's Name Is in the Records | The case carries a brass plate naming him as the system's architect. He asks to scrape it off before they leave; the player lets him or tells him to leave it. | the same facts as today (`theorist_name_kept` / `theorist_name_erased` and the facts both set) |
-| SL-2B-E The Badge Checks | The Badge Checks | The theorist, hearing the sweep leader, recites the three things readers check; the player sees how he knew. | `badge_checks_read` |
-| SL-2B-F The Held Carts | The Held Transfers | From the stacks window, the player sees transfer carts parked on the dock below, tagged for next week. | `held_transfers_seen` |
-| SL-2B-C The Note | Friend Answers Once | A runner from the clerk's office, one of Michelle's recruits, slips Kristin a folded note with the nickname only Kristin uses. The player writes one word back. | `friend_resistance_known`, `friend_reply_received` |
-| SL-2B-G The Same Hand | The Ticket Header | The note and the dock tags carry the same closing code in the same hand. | `ticket_header_matched` |
+| SL-2B-A The Chained Case | Her Own File | r1 send the clerk away with a fake radio call; r2 have the theorist topple the binder cart and take the case; r3 (only if `badge_taken`) have the theorist walk the badge past the sweep's reader to draw the clerk | `case_taken` (was `player_file_read`) |
+| SL-2B-B The Photo and the Plate | $theorist's Name Is in the Records | Lifting the case, her own photo is pinned under it, stamped RETAINED over the loop voice's title (she finds the bait reveal herself). The case's brass plate names the theorist as the system's architect; he scrapes it off or she tells him to leave it | the same reveal facts as today, set by r4 keep / r5 erase |
+| SL-2B-E The Reader | The Badge Checks | the theorist walks the badge past the handheld reader (a live demo of the three checks, which she watched at the gate) | `badge_checks_read` (needs `badge_taken`) |
+| SL-2B-C The Note | Friend Answers Once | a runner slips a folded note with the nickname only Kristin uses; she writes one word back | `friend_resistance_known`, `friend_reply_received` |
+| SL-2B-D Caught by the Sweep | The Audit Reaches the Stacks | recovery path now costs something: the supervisor's radio says "Let the woman walk. Coordinator's orders." and the badge is confiscated; Rebecca opens 2C already knowing (`sweep_let_them_walk`) | recovery still commits the case and the reveals |
+| SL-2B-F, SL-2B-G | Held Transfers, Ticket Header | cut; their readers (2C-G gate, 2C-D and 3A wording) are rewired in the same edit | n/a |
 
-Carrier table for the reveals the terminals used to carry:
+## 2C, new shape: the case is the price
 
-| Reveal | Old carrier | New carrier |
+Rebecca's offer stands (help remove the Director, get Michelle), the theorist's
+cold yes stays, and she does not leave. She names her price: the case, for the
+carts held and Michelle's block opened.
+
+| Branch | What the player does | Result |
 | --- | --- | --- |
-| Kristin was bait; the calm voice is the antagonist | her file | the clerk, caught at the desk, says her photo has sat there for weeks and that "the Director" wanted her to come looking. The calm voice on the loop is the Director's. (`player_was_bait`, `loop_voice_named`) |
-| The theorist wrote the system | reading the author record | his whispered confession between the shelves (outline 2B.3 already does this) and the plate. (`theorist_secret_system_role_known`) |
-| Michelle is alive and working inside | typing on the medical terminal | the folded note (above). |
-| Held transfers and the sensor-fault excuse | terminal queue and ticket header | the parked carts and the note's closing code. |
-| The three things the readers check | the access section of the record | the theorist's own mouth. |
+| Refuse (r3) | keeps the case | Rebecca seals the detention sectors as she leaves (`detention_sectors_sealed` finally has a cause); the carts roll (`carts_gone`); player keeps the case |
+| Hand over (r4) | gives it to Rebecca | carts held; the case moves to Rebecca; the player must win it back in 3B/3C |
+| Swap (r5) | the theorist, who can open his own lock, swaps the contents; hands her an empty case | carts held; player keeps the real case; in 3B Rebecca's guards are waiting (`executive_expects_decoy`) |
 
-## Other screen beats (inventory)
+The uplink item, SL-2C-H (monitor light), `uplink_eye_seen` and the "send the
+files" wording are retired. SL-2C-G (cart tags) becomes "ask the people in the
+carts"; a captive answers through the slats. `committed_to_transmit`,
+`committed_to_rescue`, `evidence_not_transmitted` are renamed by their new role
+(`case_kept`, `case_handed_over`, `case_with_executive`); their readers (the
+purge nudge, 3A and 3B entry wording) are swept.
+
+## Other screen beats
 
 | Where | Beat | Becomes |
 | --- | --- | --- |
-| 2A SL-2A-F | reads the alarm log | asks the supervisor how often the alarm has fired; he tells the forty-closed-alarms story out loud |
-| 2A SL-2A-H | watches the camera | unchanged (looking, not a terminal) |
-| 2C SL-2C-D r3 | starts sending the files from the uplink | keeps the drive and refuses Rebecca; the facts stay |
-| 2C SL-2C-G | reads the cart tags | asks the people in the carts; a captive answers through the slats |
-| 2C SL-2C-H | checks the uplink monitor light | cut (no uplink in the middle act; `uplink_eye_seen` retired) |
-| 3A SL-3A-B r1 | reads the monitor script | listens to the captive say the script |
-| 3A SL-3A-J r1 | the official reads his own entry in the copied files | the theorist stands before the official and says what he wrote; r2 and r3 unchanged |
-| 3B SL-3B-A | uses the inspection console to feed false alarms | trips the pull stations along the corridors |
-| 3B SL-3B-D | reads the antagonist's remote channel | hears him on the intercom locking down the office |
-| 3C SL-3C-A | sends evidence from a screen | plugs the drive into the broadcast mast (the payoff) |
-| 3C SL-3C-B, 3C-E | the executive's archive backup, opening the Phase One file | unchanged (final act, separate object) |
+| 2A SL-2A-F | reads the alarm log | asks the supervisor how often it has fired |
+| 2A SL-2A-B, -H | gauge, camera | unchanged (looking, not a terminal) |
+| 3A SL-3A-B r1 | reads the monitor script | listens to the captive say it |
+| 3A SL-3A-J r1 | the official reads his entry | holds up the case; he knows the seal. Available only while the player holds the case; r2, r3 unchanged |
+| 3B SL-3B-A | uses the inspection console | opens the relief valves (keep the water chain) |
+| 3B SL-3B-D | reads the Director's remote channel | hears him on the intercom |
+| 3C SL-3C-A | sends evidence from a screen | plugs the case into the broadcast mast (new fixed thing) |
+| 3C SL-3C-B | takes the backup from Rebecca | same, plus a branch where the player keeps it from her grip |
+| 3C SL-3C-E | opens the file in the archive copies | "the file nobody opened" |
 
 ## Tests (test-first)
 
-1. One class-level guard: no `earn_when` or `intent` from 2A through 3B may use
-   terminal, console, screen, log, queue, copy, upload, record or file verbs.
-   3C is exempt for the mast.
-2. Structural tests for each new storylet (facts committed, evidence routes,
-   no ties), in the style of `tests/test_middle_act_u3.py`.
-3. The drive's custody: it is held by the player after each 2B route, still
-   held on entry to 2C, 3A and 3C.
-4. Canon journey and the 3C prefix builder updated to walk the new steps.
-5. `prose-for-review.md` is regenerated after the rewrite.
+1. Class guard: no `earn_when` or `intent` from 2A through 3B may use device
+   nouns (terminal, console, screen, uplink, queue, upload, monitor, log).
+   Exemptions are a short named list.
+2. Structural tests per storylet: facts committed, no command ties, every
+   fact a bridge needs has a delivery.
+3. Custody: the case is held by the player after each 2B route; each 2C branch
+   moves it as stated; 3C plugging in is reachable from all three branches.
+4. Decision prose: every decision beat names each option noun.
+5. Canon journey, 3C prefix builder and the old pinned tests updated.
+6. `prose-for-review.md` regenerated.
 
-## Cost
+## Order of work
 
-2B is a rewrite of seven storylets plus an outline and a new character (the
-clerk). Everything else is a one-storylet edit each. The fact graph does not
-change, so downstream scenes need prose edits, not rewiring.
+V1 2B heist (red tests, story, green) → V2 2C dilemma and case custody →
+V3 3A/3B/3C conversions and the single payoff → V4 costs (`carts_gone` in the
+ending, the sweep, the plate readers) → full suite once → prose for review.
+Stretch only if time allows: `blocks_sealed_late`, `theorist_hurt_at_relay`.
+
+## Honest limits
+
+The three-way 2C choice and the 2B pacing need a playthrough. Whether a
+conditional placement or a recovery that commits a cost fact is supported is
+proved first by a structural test (V2 red task).
