@@ -73,7 +73,7 @@ def test_u3_2c_exit_requires_plan_and_stairs():
 def test_u3_purge_recovery_forces_the_transfer_door():
     """The 2C purge recovery commits the forced-door fallback fact."""
     recovery = next(
-        (storylet for storylet in PACKAGE.storylet_routes.storylets if storylet.id.casefold() == "sl_2c_e"),
+        (storylet for storylet in PACKAGE.storylet_routes.storylets if storylet.id.casefold() == "sl-2c-e"),
         None,
     )
     assert recovery is not None

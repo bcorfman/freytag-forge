@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import yaml
@@ -89,6 +90,15 @@ def test_u2_medical_pointer_lines_do_not_name_experiment_records() -> None:
 def test_u2_michelle_problem_line_mentions_authorization_or_the_official() -> None:
     """SL-3A-A states Michelle's gate problem by mentioning authorization or the official."""
     reveal = _reveal_source("SL-3A-A")
-    texts = [variant["text"] for variant in reveal["variants"].values()]
+    lines = SOURCE_3A["lines"]
+
+    def resolve_lines(text: str) -> str:
+        return re.sub(
+            r"\$lines\.([A-Za-z0-9_]+)",
+            lambda match: lines[match.group(1)],
+            text,
+        )
+
+    texts = [resolve_lines(variant["text"]) for variant in reveal["variants"].values()]
 
     assert any("authorization" in text.casefold() or "official" in text.casefold() for text in texts)

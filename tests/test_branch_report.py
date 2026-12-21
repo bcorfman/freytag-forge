@@ -166,7 +166,7 @@ def test_exit_transition_consumes_branch_fact() -> None:
 def test_real_incident_no_trace_line_names_only_later_scene_branches() -> None:
     report = render_branch_report(ROOT, "i_2c_executive_corridor")
     line = next(line for line in report.splitlines() if line.startswith("Branches that leave no trace"))
-    assert line == "Branches that leave no trace in any later scene: `SL-2C-E`, `purge_window_2c`."
+    assert line == "Branches that leave no trace in any later scene: `purge_window_2c`."
     assert "`committed_to_rescue`" not in line
     assert "`committed_to_transmit`" not in line
 

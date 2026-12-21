@@ -95,8 +95,8 @@ def test_scene_3a_applies_detention_group_and_codes_placements() -> None:
     world = world_for(package, state.facts)
     for entity_id in ("player", "theorist", "friend", "captives", "secret_channel", "gate_status_panel"):
         assert world.parent(entity_id) == "detention_level"
-    assert world.parent("senior_official") == "captives"
-    assert world.members("captives") == ("senior_official",)
+    assert world.parent("senior_official") == "medical_level"
+    assert world.members("captives") == ()
     assert world.parent("override_codes") == "senior_official"
     assert world.is_hidden("override_codes")
     assert "theorist" in world.companions("player")
@@ -172,7 +172,7 @@ def test_scene_3c_places_captives_in_maintenance_network() -> None:
     assert refusals == ()
     world = world_for(package, state.facts)
     assert world.parent("captives") == "maintenance_network"
-    assert world.parent("senior_official") == "captives"
+    assert world.parent("senior_official") == "medical_level"
     assert world.parent("phase_file") == "player"
 
 
@@ -305,6 +305,10 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "3C",
     ]
     assert all(storylet.source_links and storylet.sections["Protected boundary"] for storylet in package.storylets)
+    storylet_ids = {storylet.id for storylet in package.storylets}
+    assert "SL-3A-J" in storylet_ids
+    assert "SL-3A-E" not in storylet_ids
+    assert "SL-2C-I" in storylet_ids
     assert package.knowledge.schema_version == "2.0"
     assert package.scenes[0].metadata.item_placements == {
         "key_evidence": ItemPlacement(parent="friend_drawer", under=True),
@@ -381,6 +385,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "purge_transfers_underway",
         "service_route_used_in_confrontation",
         "los_angeles_facility_lost",
+        "transfer_stairs_reached",
     }
     assert mapped_facts <= set(package.world.facts)
     assert set(package.world.facts) - pacing_facts - pacing_only_facts <= mapped_facts
@@ -681,7 +686,6 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_3a_a_r2",
         "k_sl_3a_b_r1",
         "k_sl_3a_b_r2",
-        "k_sl_3a_e_r1",
         "k_sl_3a_c_r1",
         "k_sl_3a_c_r2",
         "k_sl_3a_d_r1",
@@ -690,6 +694,9 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_3a_g_r1",
         "k_sl_3a_h_r1",
         "k_sl_3a_i_r1",
+        "k_sl_3a_j_r1",
+        "k_sl_3a_j_r2",
+        "k_sl_3a_j_r3",
         "k_sl_3b_a_r1",
         "k_sl_3b_a_r2",
         "k_sl_3b_e_r1",
@@ -716,6 +723,8 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_2c_f_r1",
         "k_sl_2c_g_r1",
         "k_sl_2c_h_r1",
+        "k_sl_2c_i_r1",
+        "k_sl_2c_i_r2",
     }
     actual = {item.id for item in package.knowledge.knowledge if item.delivery_text}
 
