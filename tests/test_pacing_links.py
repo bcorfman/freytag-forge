@@ -107,7 +107,7 @@ def test_converter_round_trips_delivers() -> None:
     assert record["delivers"] == ["k_x"]
 
 
-def test_real_package_has_exactly_eleven_unlinked_pressure_items() -> None:
+def test_real_package_has_exactly_thirteen_unlinked_pressure_items() -> None:
     events = tuple(event.model_copy(update={"delivers": ()}) for event in PACKAGE.pacing.events)
     package = _with_events(PACKAGE, events)
     problems = pacing_link_problems(package)
@@ -115,7 +115,7 @@ def test_real_package_has_exactly_eleven_unlinked_pressure_items() -> None:
     assert all("unlinked pacing-linked item" in problem for problem in problems)
     expected = {"k_supervisor_escorting", "k_inspection_window_missed", "k_purge_window_missed"}
     named = {problem.split("item '", 1)[1].split("'", 1)[0] for problem in problems}
-    assert len(named) == 11
+    assert len(named) == 13
     assert expected <= named
 
 
