@@ -20,7 +20,7 @@ from storygame.runtime.validation import unconveyed_terms
 from storygame.runtime.world_model import apply_scene_placements, apply_world_effects, world_for
 from storygame.story_package import StoryPackageError as _StoryPackageError
 from storygame.story_package import load_story_package
-from storygame.story_package.models import ItemPlacement, SceneFrame
+from storygame.story_package.models import ItemPlacement, RouteOperation, SceneFrame
 from storygame.story_source.diagnostics import SourceError
 from tests.story_source.helpers import DELETE, compiled_story_copy
 from tests.story_source.helpers import patch_source as _patch_source
@@ -413,6 +413,16 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
                 for knowledge_id in knowledge_ids
                 for effect in package.knowledge_indexes.by_id[knowledge_id].establishes
             }
+            if source_key == "storylet:SL-3A-K:SL-3A-K-R1":
+                assert effects == {
+                    RouteOperation(op="assert", fact_id="detention_uprising_started", value=True),
+                    RouteOperation(op="assert", fact_id="blocks_sealed_late", value=True),
+                }
+                assert set(realization.operations) - effects == {
+                    RouteOperation(op="assert", fact_id="friend_reached", value=True),
+                    RouteOperation(op="assert", fact_id="military_override_codes_available", value=True),
+                }
+                continue
             assert effects == set(realization.operations)
 
 
@@ -705,6 +715,7 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_3a_j_r1",
         "k_sl_3a_j_r2",
         "k_sl_3a_j_r3",
+        "k_sl_3a_k_r1",
         "k_sl_3b_a_r1",
         "k_sl_3b_a_r2",
         "k_sl_3b_e_r1",

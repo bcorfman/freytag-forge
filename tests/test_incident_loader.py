@@ -179,7 +179,7 @@ REJECTIONS = [
 
 def test_incident_fixture_loads_with_three_case_outcomes() -> None:
     package = load_story_package(ROOT)
-    assert len(package.incidents) == 5
+    assert len(package.incidents) == 6
     assert [outcome.id for outcome in package.incidents[3].outcomes] == [
         "case_kept",
         "case_handed_over",
@@ -203,6 +203,7 @@ def test_real_package_declares_the_continuity_incident() -> None:
         "i_2a_real_leak",
         "i_2b_audit",
         "i_2c_executive_corridor",
+        "i_3a_signal",
         "i_3c_evacuation",
     ]
 
@@ -236,7 +237,7 @@ def test_delivery_cost_without_incident_cost_overlap_is_valid(tmp_path: Path) ->
     patch_source(
         package, "source/scenes/2C.yaml", "facts.route_plan_ready.delivery.costs", {"purge_clock_started": True}
     )
-    assert len(load_compiled_copy(package).incidents) == 5
+    assert len(load_compiled_copy(package).incidents) == 6
 
 
 def test_final_incident_skips_event_transition_comparison(tmp_path: Path) -> None:
