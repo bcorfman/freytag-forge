@@ -10,6 +10,7 @@ from storygame.runtime.facts import Fact
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
+from tests.test_draft_player_named import addition
 
 STORY = Path(__file__).parents[1] / "data/stories/continuity-initiative"
 DOOR_EVIDENCE = "splinters around the frame point outward"
@@ -21,7 +22,7 @@ def state():
     return RuntimeState.bootstrap(load_story_package(STORY))
 
 
-def _turn(state, command, *, prose="Kristin takes a breath.", changes=(), about=()):
+def _turn(state, command, *, prose="Kristin takes a breath.", changes=(), additions=(), about=()):
     requests = []
 
     def model(request):
@@ -35,7 +36,7 @@ def _turn(state, command, *, prose="Kristin takes a breath.", changes=(), about=
                 "prose": prose,
                 "attempt": {"about": list(about), "relocates": ["Kristin"] if changes else []},
                 "clarify": [],
-                "additions": [],
+                "additions": list(additions),
                 "changes": list(changes),
                 "commitments": [],
                 "discovery": None,
@@ -167,14 +168,63 @@ def test_the_kitchen_followup_skips_an_already_found_clue(state, earlier_fact, e
     assert remaining_text in followup.casefold()
 
 
-def test_narrator_cannot_publish_the_unexamined_door_deduction(state):
+@pytest.mark.parametrize(
+    "prose",
+    (
+        "The door was broken from inside.",
+        "The door was broken from the inside.",
+        "The deadbolt is still thrown.",
+        "The splinters at the back door point outward.",
+        "The frame is split around the deadbolt.",
+        "The back door was splintered outward.",
+    ),
+)
+def test_narrator_cannot_publish_the_unexamined_door_deduction(state, prose):
     published, _ = _turn(
         state,
         "Look around the kitchen.",
-        prose="The door was broken from inside.",
+        prose=prose,
     )
-    assert "broken from inside" not in published.casefold()
+    assert prose.casefold().rstrip(".") not in published.casefold()
     assert not _has(state, "back_door_examined")
+
+
+def test_authored_drawer_cue_cannot_publish_guarded_knowledge(state):
+    deliveries = tuple(
+        delivery.model_copy(update={"cue_text": "The drawer reads KMS."})
+        if delivery.fact_id == "federal_program_known"
+        else delivery
+        for delivery in state.package.deliveries
+    )
+    state = RuntimeState.bootstrap(state.package.model_copy(update={"deliveries": deliveries}))
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
+
+    published, _ = _turn(state, "Check the kitchen floor.")
+
+    assert "lemon cake" in published
+    assert "KMS" not in published
+    assert not _has(state, "drawer_initials_found")
+    assert "federal_program_known" not in state.delivered_cue_ids
+    assert state.turn_index == 1
+
+
+def test_dropped_umbrella_keeps_the_calendar_and_drawer_cue(state):
+    for command in ("Call for Michelle.", "Inspect the chair.", "Check the floor.", "Search the kitchen."):
+        _turn(state, command)
+
+    published, _ = _turn(
+        state,
+        "Search for an umbrella.",
+        prose="Kristin finds an umbrella beside the workstation.",
+        additions=(addition("umbrella"),),
+        about=("umbrella",),
+    )
+
+    assert "There is no umbrella" in published
+    assert "finds an umbrella" not in published
+    assert published.index("lemon cake") < published.index(DRAWER_CUE)
+    assert _has(state, "lemon_cake_calendar_read")
+    assert "federal_program_known" in state.delivered_cue_ids
 
 
 def test_player_can_walk_to_the_side_yard_for_the_timed_view(state):

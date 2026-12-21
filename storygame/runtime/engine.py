@@ -481,6 +481,24 @@ class RuntimeEngine(CanonicalEventMixin):
             cue_text = (
                 staged_delivery.escalation_text if staged_cue_stage == 2 else staged_delivery.cue_text
             ) or staged_delivery.cue_text
+        cue_segment = NarrationSegment(kind="narration", text=cue_text) if cue_text else None
+        place_bound_draft_cue = (
+            compose_staged_cue
+            and staged_cue_stage == 1
+            and staged_delivery is not None
+            and staged_delivery.cue_where is not None
+        )
+        if staged_eligible and place_bound_draft_cue and cue_segment is not None:
+            try:
+                self.narration_validator.validate(
+                    self.state,
+                    self.state,
+                    ResolvedTurnProposal(segments=(cue_segment,)),
+                    self.projector,
+                    "",
+                )
+            except ProposalValidationError:
+                staged_eligible = False
         staged_skip = (
             staged_delivery is not None and staged_cue_stage == 1 and self._cue_skip_condition_matches(staged_delivery)
         )
@@ -500,17 +518,11 @@ class RuntimeEngine(CanonicalEventMixin):
             and not (self.last_projection and self.last_projection.handoff_deliveries)
             and not self._provider_has_active_handoff()
         ):
-            place_bound_draft_cue = (
-                compose_staged_cue
-                and staged_cue_stage == 1
-                and staged_delivery is not None
-                and staged_delivery.cue_where is not None
-            )
-            if cue_text and (place_bound_draft_cue or any(segment.text == cue_text for segment in proposal.segments)):
+            if cue_segment is not None and (
+                place_bound_draft_cue or any(segment.text == cue_text for segment in proposal.segments)
+            ):
                 segments = tuple(segment for segment in proposal.segments if segment.text != cue_text)
-                proposal = proposal.model_copy(
-                    update={"segments": (*segments, NarrationSegment(kind="narration", text=cue_text))}
-                )
+                proposal = proposal.model_copy(update={"segments": (*segments, cue_segment)})
             if staged_cue_fact_id not in self.state.delivered_cue_ids:
                 self.state.delivered_cue_ids = (*self.state.delivered_cue_ids, staged_cue_fact_id)
             self.state.cue_stages = (

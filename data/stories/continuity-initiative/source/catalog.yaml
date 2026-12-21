@@ -807,8 +807,17 @@ disclosure_guards:
   back_door_evidence_guard:
     terms:
     - splinters around the frame point outward
+    - splinters at the back door point outward
+    - splinters point outward
+    - splintered outward
     - broken from inside
+    - broken from the inside
+    - broke the door from within
+    - forced from inside
+    - forced from the inside
     - bolt is still thrown
+    - deadbolt is still thrown
+    - split around the deadbolt
     - staged break-in
     unlock_fact: back_door_examined
 unplaced_facts:
