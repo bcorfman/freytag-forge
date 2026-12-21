@@ -204,6 +204,7 @@ M3_05_SAMPLE_2 = (
 
 def test_a_possessive_name_for_a_player_named_thing_is_refused():
     state = state_for()
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     result = run_draft_line(
         state,
         "Hang a coat on the back door.",
