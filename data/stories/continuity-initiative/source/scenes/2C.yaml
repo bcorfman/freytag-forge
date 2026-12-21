@@ -812,7 +812,7 @@ pressure_moments:
 lines:
   executive_offer_2c: $executive answers $player without taking her eyes off $theorist. "Trust is a luxury. Decide quickly."
   purge_order_2c: '"The purge order. It starts within hours, and my people are on the list."'
-  theorist_choice_2c: $theorist says, "There is no time to argue. The broadcast uplink is at one end of this corridor. We can send the evidence now. The transfer carts are at the other end. You can free a cart of captives before the guards react. Pick one, $player."
+  theorist_choice_2c: $theorist keeps his eyes on the amber light beside the uplink. "Every minute they hold us here, they get closer to burying it," he says, low and certain. "That channel is the only way this ever matters. I am not asking you to like it." Behind him a cart strap slaps against its rail as a guard checks the first tag.
   office_plan_2c: The office can broadcast the evidence and open the detention cells.
   abort_2c: '- The scene is no longer `2C`.'
   protected_boundary_2c: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'

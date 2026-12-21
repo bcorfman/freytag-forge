@@ -201,6 +201,8 @@ beats:
   say:
   - text: The emergency-gate authorization will expire soon.
     verbatim: false
+  when:
+    military_override_codes_available: true
 - id: detention_lockdown_3a
   at_turn: 8
   sets:
