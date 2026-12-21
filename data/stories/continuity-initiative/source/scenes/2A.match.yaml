@@ -34,11 +34,12 @@ claims:
       - examine
       - inspect
       - study
-    - - badges
-      - badge
+    - - reader
       - readers
+      - badge
+      - badges
     must_convey:
-    - - badges
+    - - reader
     - - three things
     - - $theorist
   k_sl_2a_f_r1:
@@ -150,16 +151,12 @@ claims:
     must_convey:
     - - genuine cooling-water pressure fault
       - cooling-water pressure fault
-      - genuine pressure problem
-      - genuine cooling fault
-    - - real ventilation fault
-      - ventilation fault
-      - ventilation problem
+      - pressure is bleeding
+      - return line
     - - restricted infrastructure corridors
-      - infrastructure corridors
-      - restricted corridor access
-    - - limited console
-      - console
+      - corridors
+    - - ventilation
+      - vents
   k_sl_2a_c_r6:
     aliases:
     - restricted corridor access
@@ -212,6 +209,79 @@ claims:
     - inspection window missed
     - inspection window closes
     leak_terms: []
+  k_sl_2a_i_r1:
+    aliases:
+    - placeholder
+    action_evidence:
+    - - tell
+      - call
+      - send
+      - shout
+      - warn
+      - lie
+      - say
+    - - pump tech
+      - tech
+      - supervisor wants
+    must_convey:
+    - - pump three
+    - - dash
+      - lanyard
+  k_sl_2a_i_r2:
+    aliases:
+    - placeholder
+    action_evidence:
+    - - ask
+      - help
+      - lift
+      - swipe
+      - steal
+      - pickpocket
+      - trick
+      - distract
+    - - badge
+      - lanyard
+      - pump tech
+      - tech
+    must_convey:
+    - - read her the number
+      - number
+    - - lanyard
+  k_sl_2a_i_r3:
+    aliases:
+    - placeholder
+    action_evidence:
+    - - hide
+      - drag
+      - stash
+      - stow
+      - shove
+      - haul
+      - carry
+    - - pump tech
+      - tech
+      - shed
+      - pickup
+      - him
+    must_convey:
+    - - shed
+    - - hurt anyone
+  k_sl_2a_i_r4:
+    aliases:
+    - placeholder
+    action_evidence:
+    - - knock
+      - hit
+      - punch
+      - strike
+      - clobber
+      - slug
+      - club
+    - - pump tech
+      - tech
+    must_convey:
+    - - pickup
+    - - hurt anyone
 deliveries:
   service_level_access_known:
     must_convey:
@@ -279,3 +349,9 @@ deliveries:
     - - inspection oversight
       - supervisor's oversight
       - stays nearby
+  badge_taken:
+    must_convey:
+    - - side-gate reader
+      - reader
+    - - green
+      - gate

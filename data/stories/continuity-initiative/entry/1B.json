@@ -255,6 +255,18 @@
         "value": "closed"
       },
       {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "pump_tech",
+        "value": "free"
+      },
+      {
+        "object": "conscious",
+        "predicate": "wk_axis",
+        "subject": "pump_tech",
+        "value": "conscious"
+      },
+      {
         "object": "intact",
         "predicate": "wk_axis",
         "subject": "route_clue",

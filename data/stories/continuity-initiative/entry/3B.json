@@ -10,8 +10,7 @@
       "SL-1C-A",
       "SL-1C-B",
       "SL-1C-C",
-      "SL-2A-B",
-      "SL-2A-C",
+      "SL-2A-I",
       "SL-2B-A",
       "SL-2B-B",
       "SL-2B-C",
@@ -25,7 +24,7 @@
       "SL-3A-D",
       "SL-3A-C"
     ],
-    "turns": 43
+    "turns": 42
   },
   "runtime": {
     "active_event_ids": [
@@ -43,8 +42,7 @@
       "SL-1C-A",
       "SL-1C-B",
       "SL-1C-C",
-      "SL-2A-B",
-      "SL-2A-C",
+      "SL-2A-I",
       "SL-2B-A",
       "SL-2B-B",
       "SL-2B-C",
@@ -60,7 +58,7 @@
       "bridge_1a_actionable_lead",
       "bridge_1b_departure",
       "bridge_1c_infiltration_needed",
-      "bridge_2a_restricted_access",
+      "bridge_2a_badge_in",
       "bridge_2b_archive_crisis",
       "bridge_2c_combined_plan",
       "bridge_2c_stairs_forced",
@@ -80,12 +78,12 @@
       "watch_with_friend_3a"
     ],
     "phase": "climax",
-    "scene_entered_at_turn": 43,
+    "scene_entered_at_turn": 42,
     "staged_cue_fact_id": "human_security_control",
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 43
+    "turn_index": 42
   },
   "scene_id": "3B",
   "schema": 1,
@@ -111,6 +109,12 @@
     {
       "object": null,
       "predicate": "back_door_examined",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "badge_taken",
       "subject": "story",
       "value": "true"
     },
@@ -147,12 +151,6 @@
     {
       "object": null,
       "predicate": "committed_to_rescue",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "cover_suspected",
       "subject": "story",
       "value": "true"
     },
@@ -284,12 +282,6 @@
     },
     {
       "object": null,
-      "predicate": "inspection_console_used",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "key_evidence_recovered",
       "subject": "story",
       "value": "true"
@@ -345,13 +337,7 @@
     {
       "object": null,
       "predicate": "knowledge_narrated",
-      "subject": "k_sl_2a_b_r1",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "knowledge_narrated",
-      "subject": "k_sl_2a_c_r6",
+      "subject": "k_sl_2a_i_r3",
       "value": "true"
     },
     {
@@ -429,12 +415,6 @@
     {
       "object": null,
       "predicate": "lemon_cake_calendar_read",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "manifold_fault_found",
       "subject": "story",
       "value": "true"
     },
@@ -604,7 +584,19 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "2580"
+      "value": "2520"
+    },
+    {
+      "object": null,
+      "predicate": "tech_hidden",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "tech_knocked_out",
+      "subject": "story",
+      "value": "true"
     },
     {
       "object": null,
@@ -857,6 +849,18 @@
         "value": "closed"
       },
       {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "pump_tech",
+        "value": "free"
+      },
+      {
+        "object": "conscious",
+        "predicate": "wk_axis",
+        "subject": "pump_tech",
+        "value": "conscious"
+      },
+      {
         "object": "intact",
         "predicate": "wk_axis",
         "subject": "route_clue",
@@ -1075,12 +1079,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "inspector_badges",
-        "value": "player"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "intake_bay",
         "value": "service_level"
       },
@@ -1143,6 +1141,12 @@
         "predicate": "wk_parent",
         "subject": "player_watch",
         "value": "friend"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "pump_tech",
+        "value": "facility_perimeter"
       },
       {
         "object": null,
@@ -1213,6 +1217,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "tech_badge",
+        "value": "pump_tech"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "theorist",
         "value": "security_corridors"
       },
@@ -1261,12 +1271,6 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "inspector_badges",
-        "value": "clipped to the front of each jacket"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
         "subject": "key_evidence",
         "value": "with Kristin"
       },
@@ -1287,6 +1291,12 @@
         "predicate": "wk_place_text",
         "subject": "player_watch",
         "value": "on Michelle's wrist, under her sleeve"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "pump_tech",
+        "value": "working alone at the pump shed down the fence, earbuds in"
       },
       {
         "object": null,
@@ -1323,6 +1333,12 @@
         "predicate": "wk_place_text",
         "subject": "shift_supervisor",
         "value": "leading the audit sweep between the archive stacks"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "tech_badge",
+        "value": "swinging on a lanyard at his chest"
       },
       {
         "object": null,
@@ -1489,12 +1505,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "inspector_badges",
-        "value": "carried_by"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "intake_bay",
         "value": "in"
       },
@@ -1561,6 +1571,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "pump_tech",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "purge_chamber",
         "value": "in"
       },
@@ -1623,6 +1639,12 @@
         "predicate": "wk_relation",
         "subject": "side_yard",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "tech_badge",
+        "value": "carried_by"
       },
       {
         "object": null,

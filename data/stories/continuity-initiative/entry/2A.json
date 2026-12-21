@@ -17,7 +17,8 @@
     "active_event_ids": [
       "SL-2A-B",
       "SL-2A-E",
-      "SL-2A-F"
+      "SL-2A-F",
+      "SL-2A-I"
     ],
     "cue_stages": [],
     "current_scene_id": "2A",
@@ -439,6 +440,18 @@
         "value": "closed"
       },
       {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "pump_tech",
+        "value": "free"
+      },
+      {
+        "object": "conscious",
+        "predicate": "wk_axis",
+        "subject": "pump_tech",
+        "value": "conscious"
+      },
+      {
         "object": "intact",
         "predicate": "wk_axis",
         "subject": "route_clue",
@@ -621,12 +634,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "inspector_badges",
-        "value": "player"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "intake_bay",
         "value": "service_level"
       },
@@ -693,6 +700,24 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "pump_shed",
+        "value": "facility_perimeter"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "pump_tech",
+        "value": "facility_perimeter"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "pump_truck",
+        "value": "facility_perimeter"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "purge_chamber",
         "value": "regional_facility"
       },
@@ -741,8 +766,26 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "side_gate",
+        "value": "facility_perimeter"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "side_gate_reader",
+        "value": "facility_perimeter"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "side_yard",
         "value": "outside_house"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "tech_badge",
+        "value": "pump_tech"
       },
       {
         "object": null,
@@ -801,12 +844,6 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "inspector_badges",
-        "value": "clipped to the front of each jacket"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
         "subject": "key_evidence",
         "value": "with Kristin"
       },
@@ -837,6 +874,24 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "pump_shed",
+        "value": "a low county pump shed at the fence line"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "pump_tech",
+        "value": "working alone at the pump shed down the fence, earbuds in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "pump_truck",
+        "value": "parked by the shed with its door open"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "return_line",
         "value": "carrying water back from the corridors into the cooling manifold"
       },
@@ -857,6 +912,24 @@
         "predicate": "wk_place_text",
         "subject": "shift_supervisor",
         "value": "walking out from the facility gate with a tablet and the work order"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "side_gate",
+        "value": "in the fence beside the pump shed, with a card plate and no guard booth"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "side_gate_reader",
+        "value": "a card plate on a post by the side gate"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "tech_badge",
+        "value": "swinging on a lanyard at his chest"
       },
       {
         "object": null,
@@ -987,12 +1060,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "inspector_badges",
-        "value": "carried_by"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "intake_bay",
         "value": "in"
       },
@@ -1059,6 +1126,24 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "pump_shed",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "pump_tech",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "pump_truck",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "purge_chamber",
         "value": "in"
       },
@@ -1107,8 +1192,26 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "side_gate",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "side_gate_reader",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "side_yard",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "tech_badge",
+        "value": "carried_by"
       },
       {
         "object": null,
