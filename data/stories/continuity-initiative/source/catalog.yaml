@@ -754,7 +754,7 @@ items:
     name: transfer stair door
     scoped_aliases:
     - stair door
-    kind: opening
+    kind: thing
     fixed: true
   records_cabinet:
     name: records cabinet
