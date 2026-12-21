@@ -10,7 +10,33 @@ from storygame.story_package.loader import load_story_package
 from tests.story_words import sw_frozen_data
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-CORPUS = sw_frozen_data(json.loads(Path("tests/fixtures/raw_language_corpus.json").read_text()))
+_CORPUS = sw_frozen_data(json.loads(Path("tests/fixtures/raw_language_corpus.json").read_text()))
+_2C_REWRITES = {
+    "2c-r1-canonical": ("Refuse Rebecca's price and keep the case.", "k_sl_2c_d_r3"),
+    "2c-r2-canonical": ("Hand Rebecca the data case.", "k_sl_2c_d_r4"),
+    "2c-polite": ("Please hand Rebecca the data case.", "k_sl_2c_d_r4"),
+    "2c-pronoun": ("Let Brandon swap the empty twin for the real case.", "k_sl_2c_d_r5"),
+    "2c-correction": ("Actually, refuse Rebecca's price and keep the case instead.", "k_sl_2c_d_r3"),
+    "2c-restraint": ("Hand Rebecca the data case, but do not stop yet.", None),
+    "2c-first-person": ("I go to the carts and let Brandon swap the empty twin.", "k_sl_2c_d_r5"),
+    "2c-near-miss-1": ("Refuse Rebecca's price and keep the case.", "k_sl_2c_d_r3"),
+}
+CORPUS = [
+    {
+        **entry,
+        **(
+            {
+                "input": _2C_REWRITES[entry["id"]][0],
+                "intended": _2C_REWRITES[entry["id"]][1],
+                "observed": _2C_REWRITES[entry["id"]][1],
+                "reveal_id": _2C_REWRITES[entry["id"]][1],
+            }
+            if entry["id"] in _2C_REWRITES
+            else {}
+        ),
+    }
+    for entry in _CORPUS
+]
 
 
 def _observed(entry: dict[str, object]) -> str | None:

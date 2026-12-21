@@ -24,7 +24,22 @@ class _ScriptedProvider:
         text = "A concrete authored consequence lands."
         if self.selected:
             knowledge = self.package.knowledge_indexes.by_id[self.selected[0]]
-            text = knowledge.delivery_text or knowledge.statement
+            text = {
+                "k_sl_2b_a_r1": knowledge.statement,
+                "k_sl_2c_d_r3": (
+                    "The carts roll and the detention sectors seal. Michelle's route reaches Rebecca's secured office. "
+                    "The broadcast can open the detention cells."
+                ),
+                "k_sl_2c_d_r4": (
+                    "Kristin puts the data case into Rebecca's hands. The guard takes his hand off the latch. "
+                    "Michelle's route reaches Rebecca's secured office. The broadcast can open the detention cells."
+                ),
+                "k_sl_2c_d_r5": (
+                    "Brandon gives Rebecca the empty twin decoy while Kristin keeps the real data case. "
+                    "The carts stay. Michelle's route reaches Rebecca's secured office. The broadcast can open the "
+                    "detention cells."
+                ),
+            }.get(knowledge.id, knowledge.delivery_text or knowledge.statement)
         return {
             "segments": [{"kind": "narration", "text": text, "grounding_ids": list(self.selected)}],
             "selected_knowledge_ids": list(self.selected),
@@ -156,10 +171,10 @@ def _start_at_2c() -> tuple[RuntimeState, _ScriptedProvider, RuntimeEngine]:
 )
 @pytest.mark.parametrize(
     ("read_observation", "commitment"),
-    [(True, "k_sl_2c_d_r3"), (True, "k_sl_2c_d_r4"), (False, None)],
-    ids=["read-r3", "read-r4", "no-read"],
+    [(True, "k_sl_2c_d_r3"), (True, "k_sl_2c_d_r4"), (True, "k_sl_2c_d_r5"), (False, None)],
+    ids=["read-keep", "read-hand-over", "read-swap", "no-choice"],
 )
-def test_2c_commitment_is_exclusive_and_late_commitment_is_honoured(
+def test_2c_case_choice_is_exclusive_and_late_choice_is_honoured(
     commitment: str | None, commit_turn: int, timing: str, read_observation: bool
 ) -> None:
     state, provider, engine = _start_at_2c()
@@ -174,14 +189,21 @@ def test_2c_commitment_is_exclusive_and_late_commitment_is_honoured(
     _drive(engine, provider, commitment if read_observation else None)
 
     facts = _true_facts(state)
-    commitments = {"committed_to_transmit", "committed_to_rescue"}
+    commitments = {"case_kept", "case_handed_over", "case_swapped"}
     assert commit_turn == {"before_5": 4, "at_5": 5, "at_6": 6, "at_7": 7}[timing]
     if read_observation:
-        expected_commitment = "committed_to_transmit" if commitment == "k_sl_2c_d_r3" else "committed_to_rescue"
-        other_commitment = "committed_to_rescue" if commitment == "k_sl_2c_d_r3" else "committed_to_transmit"
+        expected_commitment = {
+            "k_sl_2c_d_r3": "case_kept",
+            "k_sl_2c_d_r4": "case_handed_over",
+            "k_sl_2c_d_r5": "case_swapped",
+        }[commitment]
+        other_commitment = commitments - {expected_commitment}
         assert expected_commitment in facts
-        assert other_commitment not in facts
-        assert state.current_scene_id == "3A"
+        assert not other_commitment & facts
+        if commit_turn < 7:
+            assert state.current_scene_id == "2C"
+        else:
+            assert state.current_scene_id == "3A"
         if commit_turn < 7:
             assert "purge_recovery_ready" not in facts
         elif commit_turn == 7:
@@ -190,7 +212,7 @@ def test_2c_commitment_is_exclusive_and_late_commitment_is_honoured(
             assert "purge_recovery_ready" in facts
     else:
         assert not commitments & facts
-    assert not ("committed_to_transmit" in facts and "committed_to_rescue" in facts)
+    assert len(commitments & facts) <= 1
 
 
 def test_2c_neutral_staller_recovery_still_fires_and_exits() -> None:
@@ -205,4 +227,4 @@ def test_2c_neutral_staller_recovery_still_fires_and_exits() -> None:
     assert state.current_scene_id == "3A"
     assert "purge_recovery_ready" in facts
     assert "combined_broadcast_rescue_plan_known" in facts
-    assert not {"committed_to_transmit", "committed_to_rescue"} & facts
+    assert not {"case_kept", "case_handed_over", "case_swapped"} & facts

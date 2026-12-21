@@ -57,7 +57,7 @@ def test_scene_1c_frame_situation_names_the_dock_ramp() -> None:
     )
 
 
-def test_scene_2b_applies_archive_and_companion_placements() -> None:
+def test_scene_2b_applies_audit_office_and_companion_placements() -> None:
     package = load_story_package(PACKAGE)
     state = RuntimeState.bootstrap(package)
     state.current_scene_id = "2B"
@@ -67,8 +67,13 @@ def test_scene_2b_applies_archive_and_companion_placements() -> None:
     world = world_for(package, state.facts)
     assert world.parent("player") == "secret_system_archive"
     assert world.parent("theorist") == "secret_system_archive"
-    assert world.parent("archive_terminals") == "secret_system_archive"
-    assert world.parent("medical_terminal") == "secret_system_archive"
+    assert world.parent("audit_desk") == "secret_system_archive"
+    assert world.parent("evidence_case") == "audit_desk"
+    assert world.parent("binder_cart") == "secret_system_archive"
+    assert world.parent("sweep_reader") == "secret_system_archive"
+    assert world.parent("audit_photo") == "audit_desk"
+    assert world.parent("case_plate") == "evidence_case"
+    assert world.parent("audit_clerk") == "secret_system_archive"
     assert "theorist" in world.companions("player")
 
 
@@ -130,7 +135,7 @@ def test_scene_3b_places_group_in_security_corridors_and_moves_brandon_to_relay(
     assert world.parent("friend") == "security_corridors"
 
 
-def test_scene_3c_places_broadcast_chamber_and_moves_archive_to_kristin() -> None:
+def test_scene_3c_places_broadcast_chamber_and_secures_the_case() -> None:
     package = load_story_package(PACKAGE)
     state = RuntimeState.bootstrap(package)
     state.current_scene_id = "3A"
@@ -148,13 +153,12 @@ def test_scene_3c_places_broadcast_chamber_and_moves_archive_to_kristin() -> Non
     assert world.parent("friend") == "broadcast_chamber"
     assert world.parent("executive") == "executive_office"
     assert world.parent("theorist") == "broadcast_relay"
-    assert world.parent("evidence_backup") == "executive"
-    assert world.parent("phase_file") == "player"
+    assert world.parent("broadcast_mast") == "broadcast_chamber"
     assert set(world.companions("player")) == {"friend"}
 
-    state.facts.assert_fact(Fact(predicate="evidence_backup_secured", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="case_secured", subject="story", value="true"))
     assert apply_world_effects(package, state.facts) == ()
-    assert world_for(package, state.facts).parent("evidence_backup") == "player"
+    assert world_for(package, state.facts).parent("evidence_case") == "player"
 
 
 def test_scene_3c_places_captives_in_maintenance_network() -> None:
@@ -173,7 +177,7 @@ def test_scene_3c_places_captives_in_maintenance_network() -> None:
     world = world_for(package, state.facts)
     assert world.parent("captives") == "maintenance_network"
     assert world.parent("senior_official") == "medical_level"
-    assert world.parent("phase_file") == "player"
+    assert world.parent("broadcast_mast") == "broadcast_chamber"
 
 
 def test_scene_3c_places_pump_controls_and_declares_surface_location() -> None:
@@ -191,7 +195,7 @@ def test_scene_3c_places_pump_controls_and_declares_surface_location() -> None:
     assert refusals == ()
     world = world_for(package, state.facts)
     assert world.parent("drainage_pump_controls") == "maintenance_network"
-    assert world.parent("phase_file") == "player"
+    assert world.parent("broadcast_mast") == "broadcast_chamber"
     facility_escape = next(location for location in package.world.locations if location.id == "facility_escape")
     assert facility_escape.name == "Los Angeles surface"
     assert facility_escape.parent == "regional_facility"
@@ -251,7 +255,7 @@ def test_group_member_package_declares_group_and_places_member(tmp_path: Path) -
     world = world_for(package, state.facts)
     assert world.members("prisoners") == ("friend",)
     assert world.parent("executive") == "purge_chamber"
-    assert world.parent("copied_secret_system_files") == "player"
+    assert world.parent("evidence_case") == "player"
 
 
 def test_group_scoped_alias_loader_rejects_declared_name(tmp_path: Path) -> None:
@@ -682,10 +686,10 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_2b_b_r4",
         "k_sl_2b_b_r5",
         "k_sl_2b_a_r1",
+        "k_sl_2b_a_r2",
+        "k_sl_2b_a_r3",
         "k_sl_2b_c_r3",
         "k_sl_2b_e_r1",
-        "k_sl_2b_f_r1",
-        "k_sl_2b_g_r1",
         "k_sl_3a_a_r1",
         "k_sl_3a_a_r2",
         "k_sl_3a_b_r1",
@@ -723,10 +727,10 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_3c_e_r2",
         "k_sl_2c_d_r3",
         "k_sl_2c_d_r4",
+        "k_sl_2c_d_r5",
         "k_sl_2c_c_r1",
         "k_sl_2c_f_r1",
         "k_sl_2c_g_r1",
-        "k_sl_2c_h_r1",
         "k_sl_2c_i_r1",
         "k_sl_2c_i_r2",
     }

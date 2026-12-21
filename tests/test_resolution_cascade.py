@@ -91,7 +91,7 @@ def _reveal(engine: RuntimeEngine, knowledge_id: str, command: str) -> None:
 def _finish_a_through_c() -> RuntimeEngine:
     engine = RuntimeEngine(_state_3c(), _Provider("k_sl_3c_a_r1"))
     _reveal(engine, "k_sl_3c_a_r1", "Send the evidence package.")
-    _reveal(engine, "k_sl_3c_b_r1", sw("Take the Portable $evidence_backup.noun from $executive.first."))
+    _reveal(engine, "k_sl_3c_b_r1", sw("Take the Portable $evidence_case.noun from $executive.first."))
     _reveal(engine, "k_sl_3c_c_r1", "Restore the drainage pumps.")
     _reveal(engine, "k_sl_3c_c_r2", "Open the surface gates.")
     return engine
@@ -124,14 +124,14 @@ def test_resolution_d_chain_then_e_completes_without_deadline_events(first_d: st
     assert "evacuation_complete" in {fact.predicate for fact in engine.state.facts.asserted}
 
 
-def test_portable_archive_starts_with_rebecca() -> None:
+def test_broadcast_mast_is_fixed_in_the_broadcast_chamber() -> None:
     scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "3C")
-    placement = scene.metadata.item_placements["evidence_backup"]
+    placement = scene.metadata.item_placements["broadcast_mast"]
 
-    assert placement.parent == "executive"
-    assert sw("$executive.first") in placement.text
-    assert "evidence_backup" in scene.metadata.item_ids
-    assert "evidence_backup_secured" in PACKAGE.world.fact_effects
+    assert placement.parent == "broadcast_chamber"
+    assert placement.text == "on the roof above the broadcast chamber"
+    assert "broadcast_mast" in scene.metadata.item_ids
+    assert "case_secured" in PACKAGE.world.fact_effects
 
 
 def test_loader_rejects_resolution_event_without_fallback_text(tmp_path: Path) -> None:

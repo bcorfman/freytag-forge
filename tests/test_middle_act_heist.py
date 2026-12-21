@@ -216,10 +216,10 @@ def test_2b_loop_voice_beat_uses_case_taken_not_file_read() -> None:
     assert not any(fact_id in when for fact_id in REMOVED_IDS if fact_id not in {"SL-2B-F", "SL-2B-G", "SL-2C-H"})
 
 
-def test_2b_cart_tags_storylet_drops_transfer_read_requirement() -> None:
-    """The 2B cart-tag route no longer requires held transfers and does not earn through tags or reading."""
-    route = _route("SL-2B-G")
-    reveal = _reveal("2B", "SL-2B-G")
+def test_2c_cart_captives_storylet_drops_transfer_read_requirement() -> None:
+    """The 2C cart-captives route no longer requires held transfers and does not earn through tags or reading."""
+    route = _route("SL-2C-G")
+    reveal = _reveal("2C", "SL-2C-G")
     assert route is not None
     assert "held_transfers_seen" not in {condition.fact_id for condition in route.activation_conditions}
     variants = list(reveal.get("variants", {}).values())

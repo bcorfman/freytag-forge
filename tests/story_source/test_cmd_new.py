@@ -228,7 +228,6 @@ def test_new_claim_leaves_a_scene_without_a_knowledge_order_alone(tmp_path: Path
     variant = reveal["variants"]["r1"]
     variant.pop("claim_id")
     variant.pop("text")
-    variant.pop("text_when")
     scene_path.write_text(dumps_document(scene), encoding="utf-8")
     match_path = root / "scenes" / "3A.match.yaml"
     match = load_document(match_path)

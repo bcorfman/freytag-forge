@@ -14,7 +14,7 @@ from storygame.story_package.loader import load_story_package
 ROOT = Path(__file__).parents[1]
 STORY_ROOT = ROOT / "data/stories/continuity-initiative"
 SCENE_IDS = ("1A", "1B", "1C", "2A", "2B", "2C", "3A", "3B", "3C")
-CASES = [(scene_id, None) for scene_id in SCENE_IDS] + [("2B", "theorist_name_kept"), ("2C", "committed_to_transmit")]
+CASES = [(scene_id, None) for scene_id in SCENE_IDS] + [("2B", "theorist_name_kept"), ("2C", "case_swapped")]
 IDLE_PROSE = "Kristin waits and listens."
 
 EXPECTED_BEATS = {
@@ -28,9 +28,9 @@ EXPECTED_BEATS = {
         "has to stay a whisper.",
     ),
     "2C": (
-        "The purge alarm forces Kristin and Brandon out. A maintenance ticket scrolls across the nearest wall "
-        "panel and opens a way forward.",
-        "The purge alarm keeps sounding. A maintenance channel is open, and the only way on is through it.",
+        "The purge alarm forces Kristin and Brandon out. A maintenance tech brushes past in the stairwell and "
+        "drops a folded ticket that opens a way forward.",
+        "The purge alarm keeps sounding. The maintenance corridor is open, and the only way on is through it.",
     ),
 }
 

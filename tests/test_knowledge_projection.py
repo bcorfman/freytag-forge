@@ -275,7 +275,7 @@ def test_3c_effect_knowledge_stays_committed_when_hidden() -> None:
     _establish(state, "k_sl_3c_b_r1")
 
     projection = KnowledgeProjector().project(
-        state, PLAYER_AUDIENCE, sw("Take the portable $evidence_backup.noun from $executive.first.")
+        state, PLAYER_AUDIENCE, sw("Take the portable $evidence_case.noun from $executive.first.")
     )
 
     assert "k_sl_3c_b_r1" in projection.scene_hidden_ids

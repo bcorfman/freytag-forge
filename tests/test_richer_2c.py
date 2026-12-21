@@ -14,8 +14,9 @@ ROOT = Path("data/stories/continuity-initiative")
 PACKAGE = load_story_package(ROOT)
 NEW_THINGS = {
     "corridor_camera": "corridor camera",
-    "monitor_light": "monitor light",
     "cart_tags": "cart tags",
+    "evidence_case": "Steel data case",
+    "decoy_case": "empty twin",
 }
 
 
@@ -39,23 +40,34 @@ def _handoff(engine: RuntimeEngine, state: RuntimeState, command: str):
     return authored_handoff(engine, state, command)
 
 
-def test_the_camera_the_monitor_light_and_the_cart_tags_are_declared_plainly_and_placed_in_2c():
+def test_the_camera_the_cart_tags_and_cases_are_declared_plainly_and_placed_in_2c():
     items = {item.id: item for item in PACKAGE.world.items}
+    expected_kinds = {
+        "corridor_camera": "thing",
+        "cart_tags": "thing",
+        "evidence_case": "supporter",
+        "decoy_case": "supporter",
+    }
     for item_id, name in NEW_THINGS.items():
         assert item_id in items, f"missing world item {item_id}"
         item = items[item_id]
         assert item.name == name
-        assert item.fixed is (item_id != "cart_tags")  # the tags are small and readable, so they can be taken
-        assert item.kind == "thing"
-        assert item.owner is None and "'s " not in item.name
+        assert item.fixed is {"corridor_camera": True, "cart_tags": False, "evidence_case": False}.get(item_id)
+        assert item.kind == expected_kinds[item_id]
+        assert item.owner == ("player" if item_id == "evidence_case" else None)
         assert item_id in _scene().item_ids and item_id in _scene().item_placements, item_id
     assert items["corridor_camera"].scoped_aliases == ("camera",)
-    assert items["monitor_light"].scoped_aliases == ("status light", "amber light", "light")
     assert items["cart_tags"].scoped_aliases == ("tags", "tag", "cart tag")
+    assert items["evidence_case"].scoped_aliases == ("case", "sealed case")
+    assert items["decoy_case"].aliases == ("decoy", "twin case", "empty case")
     placements = _scene().item_placements
-    assert all(placements[item_id].text for item_id in NEW_THINGS)
-    assert all(placements[item_id].parent == "purge_chamber" for item_id in NEW_THINGS)
-    assert {"corridor_watch_lifted", "uplink_eye_seen", "held_carts_known"} <= set(PACKAGE.world.facts)
+    assert placements["corridor_camera"].text and placements["cart_tags"].text and placements["decoy_case"].text
+    assert placements["evidence_case"].text is None
+    assert placements["evidence_case"].parent == "player"
+    assert placements["decoy_case"].parent == "theorist"
+    assert {"corridor_watch_lifted", "held_carts_known", "case_kept", "case_handed_over", "case_swapped"} <= set(
+        PACKAGE.world.facts
+    )
 
 
 def test_three_new_optional_storylets_share_their_beats_windows_and_conditions():
@@ -66,10 +78,6 @@ def test_three_new_optional_storylets_share_their_beats_windows_and_conditions()
             "scene-2c2--the-purge-order",
         ),
         "SL-2C-G": (
-            {("purge_window_missed", False), ("held_transfers_seen", True)},
-            "scene-2c3--evidence-or-rescue",
-        ),
-        "SL-2C-H": (
             {("purge_window_missed", False)},
             "scene-2c3--evidence-or-rescue",
         ),
@@ -84,6 +92,7 @@ def test_three_new_optional_storylets_share_their_beats_windows_and_conditions()
         assert actual == conditions
         assert realization.id == f"{storylet_id}-R1"
         assert realization.source_beats == (source_beat,)
+    assert "SL-2C-H" not in routes
 
 
 def test_the_new_reveals_are_quiet_short_and_exact():
@@ -105,26 +114,14 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         "k_sl_2c_g_r1": (
             "SL-2C-G",
             "held_carts_known",
-            {("purge_window_missed", False), ("held_transfers_seen", True)},
-            (
-                ["read", "look at", "check", "examine", "inspect", "study"],
-                ["cart tags", "tags", "tag", "cart tag"],
-            ),
-            ["cart_tags"],
-            ("player", "cart_tags", "transfer_carts"),
-            ("already past", "sensor fault", "held"),
-        ),
-        "k_sl_2c_h_r1": (
-            "SL-2C-H",
-            "uplink_eye_seen",
             {("purge_window_missed", False)},
             (
-                ["read", "look at", "check", "examine", "inspect", "study", "watch"],
-                ["monitor light", "status light", "amber light", "light", "indicator"],
+                ["ask", "talk to", "speak to", "question", "whisper to", "listen to", "check on"],
+                ["captives", "people in the carts", "woman in the cart", "prisoners", "carts", "cart"],
             ),
-            ["monitor_light"],
-            ("player", "monitor_light", "broadcast_uplink"),
-            ("seen",),
+            ["cart_tags"],
+            ("player", "transfer_carts", "cart_tags"),
+            ("held", "release", "transfer"),
         ),
     }
     forbidden = ("friend", "uprising", "broadcast", "phase two", "route", "emergency")
@@ -137,7 +134,8 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         assert [list(group) for group in entry.action_evidence] == [*evidence]
         assert entry.reach_entity_ids == tuple(reach_entity_ids)
         assert entry.entity_ids == entity_ids
-        assert entry.must_convey and len(entry.statement) <= 90
+        assert entry.must_convey
+        assert len(entry.statement) == {"k_sl_2c_f_r1": 64, "k_sl_2c_g_r1": 93}[entry_id]
         assert not any(word in entry.delivery_text.casefold() for word in forbidden)
         phrases = tuple(sw_frozen("$theorist.first") if phrase == "brandon" else phrase for phrase in phrases)
         assert all(phrase.casefold() in entry.delivery_text.casefold() for phrase in phrases)
@@ -146,15 +144,15 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         assert realization.protected_knowledge_boundaries == ("secret_system_phase_two",)
 
 
-def test_the_cart_tags_wait_for_the_held_transfers():
-    command = "Read the cart tags."
-    state, engine = _engine(true_facts=("held_transfers_seen",))
+def test_the_cart_captives_can_be_asked_before_the_choice():
+    command = "Ask the captives in the carts what they were told."
+    state, engine = _engine()
     handoff = _handoff(engine, state, command)
     assert handoff is not None and handoff.candidate.id == "k_sl_2c_g_r1"
     state, engine = _engine()
     handoff = _handoff(engine, state, command)
-    assert handoff is None or handoff.candidate.id != "k_sl_2c_g_r1"
-    state, engine = _engine(true_facts=("held_transfers_seen", "purge_window_missed"))
+    assert handoff is not None and handoff.candidate.id == "k_sl_2c_g_r1"
+    state, engine = _engine(true_facts=("purge_window_missed",))
     handoff = _handoff(engine, state, command)
     assert handoff is None or handoff.candidate.id != "k_sl_2c_g_r1"
 
@@ -169,33 +167,33 @@ def test_the_camera_lets_go_only_after_brandon_has_said_yes():
     assert handoff is None or handoff.candidate.id != "k_sl_2c_f_r1"
 
 
-def test_the_monitor_light_can_be_read_before_the_choice():
-    state, engine = _engine()
-    handoff = _handoff(engine, state, "Check the monitor light.")
-    assert handoff is not None and handoff.candidate.id == "k_sl_2c_h_r1"
-    state, engine = _engine(true_facts=("purge_window_missed",))
-    handoff = _handoff(engine, state, "Check the monitor light.")
-    assert handoff is None or handoff.candidate.id != "k_sl_2c_h_r1"
+def test_the_case_choice_requires_rebeccas_offer_and_has_three_routes():
+    commands = {
+        "k_sl_2c_d_r3": "Refuse Rebecca's price and keep the case.",
+        "k_sl_2c_d_r4": "Hand Rebecca the data case.",
+        "k_sl_2c_d_r5": "Let Brandon swap the empty twin for the real case.",
+    }
+    for expected_id, command in commands.items():
+        state, engine = _engine(true_facts=("executive_offer_heard",))
+        handoff = _handoff(engine, state, command)
+        assert handoff is not None and handoff.candidate.id == expected_id
+        state, engine = _engine()
+        handoff = _handoff(engine, state, command)
+        assert handoff is None or handoff.candidate.id != expected_id
 
 
-def test_michelles_second_message_travels_as_a_maintenance_ticket():
+def test_michelles_second_message_travels_as_a_folded_route_ticket():
     entries = _entries()
-    for entry_id, place in (("k_sl_2c_d_r3", "uplink"), ("k_sl_2c_d_r4", "cart")):
+    for entry_id in ("k_sl_2c_d_r3", "k_sl_2c_d_r4", "k_sl_2c_d_r5"):
         entry = entries[entry_id]
         text = entry.delivery_text.casefold()
-        # "sensor fault" and "ticket header" are guarded terms first earned in 2A and 2B: only the variant for a
-        # player who matched the header may say them, or narration is rejected as unavailable knowledge.
-        assert "maintenance ticket" in text and place in text, entry_id
-        assert "sensor fault" not in text and "ticket header" not in text, entry_id
-        variants = [variant for variant in entry.delivery_variants if "ticket_header_matched" in variant.requires]
-        assert len(variants) == 1, entry_id
-        variant = variants[0].text.casefold()
-        assert "maintenance ticket" in variant and "sensor fault" in variant and "archive" in variant, entry_id
-        assert sw_frozen("$friend.first").casefold() in text or sw_frozen("$friend.first").casefold() in variant
+        assert "folded ticket" in text and "holding block" in text and "secured office" in text, entry_id
+        assert "maintenance ticket" not in text and "sensor fault" not in text and "archive" not in text, entry_id
+        assert sw_frozen("$friend.first").casefold() in text
         assert [list(group) for group in entry.must_convey][-2:] == [
             [sw_frozen("$executive.first's secured office"), sw_frozen("$executive.first's office")],
-            ["broadcast the evidence", "open the detention cells", "combined plan"],
+            ["broadcast", "open the detention cells", "combined plan"],
         ]
     pacing = {event.id: event for event in PACKAGE.pacing.events}
     first = pacing["purge_window_2c"].realizations[0].text.casefold()
-    assert "maintenance ticket" in first and "sensor fault" not in first
+    assert "maintenance tech" in first and "folded ticket" in first and "sensor fault" not in first

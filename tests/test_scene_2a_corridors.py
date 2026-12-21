@@ -31,7 +31,7 @@ def test_inspection_console_is_fixed_in_the_infrastructure_corridors(scene_id: s
 
     assert world.parent("inspection_console") == "infrastructure_corridors"
     if scene_id == "3C":
-        assert world.parent("phase_file") == "player"
+        assert world.parent("evidence_case") is None
     assert not world.move("inspection_console", "player").ok
 
 

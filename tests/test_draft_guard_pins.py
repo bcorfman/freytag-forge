@@ -49,7 +49,7 @@ def _place(thing, to, *, by=PLAYER, under=False):
 
 def test_bad_parent_addition_is_dropped():
     state = _state()
-    result = _run(state, {"additions": [addition(parent="build record")]})
+    result = _run(state, {"additions": [addition(parent="brass plate")]})
     assert result.records[0].stop is None
     assert result.records[0].refusals[0].code == "bad_parent"
 
@@ -89,18 +89,18 @@ def test_still_refuses_move_character_to_a_thing_in_another_place():
     state = _state()
     world = world_for(state.package, state.facts)
     assert world.place("player", "friend_home").ok
-    _refusal(state, {"changes": [_place("photograph", sw("$author_record.noun"))]}, "out_of_reach")
+    _refusal(state, {"changes": [_place("photograph", "binder cart")]}, "out_of_reach")
     assert world.parent("friend_photograph") == "player"
 
 
 def test_drops_move_character_onto_a_plain_thing():
     """Pins the recorded drop of moving a character onto a reachable plain thing."""
     state = _state()
-    result = _run(state, {"changes": [_place(PLAYER, sw("$author_record.noun"))]})
+    result = _run(state, {"changes": [_place(PLAYER, "brass plate")]})
     assert result.records[0].outcome == "committed"
     assert result.records[0].refusals == []
     assert [item.model_dump() for item in result.records[0].dropped_moves] == [
-        {"person": "Kristin", "target": "build record", "reason": "cannot_hold_person"}
+        {"person": "Kristin", "target": "brass plate", "reason": "cannot_hold_person"}
     ]
     assert world_for(state.package, state.facts).parent("player") == "secret_system_archive"
 
@@ -108,7 +108,7 @@ def test_drops_move_character_onto_a_plain_thing():
 def test_still_refuses_placing_under_a_thing_that_cannot_hold():
     """Pins dropping an under-placement on a non-holder."""
     state = _state()
-    result = _run(state, {"changes": [_place("photograph", sw("$author_record.noun"), under=True)]})
+    result = _run(state, {"changes": [_place("photograph", "brass plate", under=True)]})
     assert result.records[0].refusals == []
     assert result.records[0].dropped_changes[0].reason == "destination_cannot_hold"
     assert world_for(state.package, state.facts).parent("friend_photograph") == "player"
@@ -119,7 +119,7 @@ def test_still_refuses_placing_on_a_thing_in_another_place():
     state = _state()
     world = world_for(state.package, state.facts)
     assert world.place("player", "friend_home").ok
-    _refusal(state, {"changes": [_place("photograph", sw("$author_record.noun"))]}, "out_of_reach")
+    _refusal(state, {"changes": [_place("photograph", "binder cart")]}, "out_of_reach")
     assert world.parent("friend_photograph") == "player"
 
 
@@ -127,8 +127,8 @@ def test_still_refuses_placing_on_a_thing_a_character_holds():
     """Pins dropping a placement on a plain destination carried by another character."""
     state = _state()
     world = world_for(state.package, state.facts)
-    assert world.place("author_record", "theorist").ok
-    result = _run(state, {"changes": [_place("photograph", sw("$author_record.noun"))]})
+    assert world.place("case_plate", "theorist").ok
+    result = _run(state, {"changes": [_place("photograph", "brass plate")]})
     assert result.records[0].refusals == []
     assert result.records[0].dropped_changes[0].reason == "destination_cannot_hold"
     assert world.parent("friend_photograph") == "player"
@@ -137,8 +137,8 @@ def test_still_refuses_placing_on_a_thing_a_character_holds():
 def test_still_refuses_placing_on_a_hidden_thing():
     """Pins refusal when the plain destination is hidden."""
     state = _state()
-    state.facts.assert_fact(Fact(predicate="wk_hidden", subject="author_record", value="true"))
-    _refusal(state, {"changes": [_place("photograph", sw("$author_record.noun"))]}, "name_not_available")
+    state.facts.assert_fact(Fact(predicate="wk_hidden", subject="case_plate", value="true"))
+    _refusal(state, {"changes": [_place("photograph", "brass plate")]}, "name_not_available")
 
 
 def test_still_refuses_placing_on_a_thing_in_a_closed_container():
@@ -146,9 +146,9 @@ def test_still_refuses_placing_on_a_thing_in_a_closed_container():
     state = _state()
     world = world_for(state.package, state.facts)
     assert world.place("friend_drawer", "secret_system_archive").ok
-    assert world.place("author_record", "friend_drawer").ok
+    assert world.place("case_plate", "friend_drawer").ok
     assert world.set_axis("friend_drawer", "closed").ok
-    _refusal(state, {"changes": [_place("photograph", sw("$author_record.noun"), by="theorist")]}, "name_not_available")
+    _refusal(state, {"changes": [_place("photograph", "brass plate", by="theorist")]}, "name_not_available")
 
 
 def test_still_allows_a_new_thing_in_a_reachable_place():

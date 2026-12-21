@@ -17,10 +17,10 @@ from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 SENTENCES = (
-    sw("$player.first opens the $secret_system files in the records archive."),
-    sw("$player.first studies the $secret_system evidence on the terminal."),
-    sw("$player.first copies the files onto her drive and tucks the copied files away."),
-    sw("$player.first checks the copied $secret_system files."),
+    sw("$player.first opens the $evidence_case.noun in the command corridor."),
+    sw("$player.first studies the $evidence_case.noun beside the carts."),
+    sw("$player.first carries the steel $evidence_case.noun through the corridor."),
+    sw("$player.first checks the sealed case."),
 )
 BASE_VERDICTS = {
     "1A": (
@@ -117,35 +117,32 @@ def _resolver(scene_id: str) -> ItemFactsProvider:
     )
 
 
-def test_copied_files_are_placed_under_kristin_in_2c() -> None:
-    assert world_for(PACKAGE, _state("2C").facts).parent("copied_secret_system_files") == "player"
+def test_evidence_case_is_placed_under_kristin_in_2c() -> None:
+    assert world_for(PACKAGE, _state("2C").facts).parent("evidence_case") == "player"
 
 
-def test_scoped_aliases_resolve_only_in_2c() -> None:
+def test_scoped_aliases_resolve_when_the_case_is_placed() -> None:
     placed = _resolver("2C")
     absent = _resolver("1A")
-    assert placed._resolve_name(placed._world(), "copied files") == "copied_secret_system_files"
-    assert placed._resolve_name(placed._world(), sw("$secret_system evidence")) == "copied_secret_system_files"
-    assert absent._resolve_name(absent._world(), "copied files") is None
-    assert absent._resolve_name(absent._world(), sw("$secret_system evidence")) is None
+    assert placed._resolve_name(placed._world(), "case") == "evidence_case"
+    assert placed._resolve_name(placed._world(), "sealed case") == "evidence_case"
+    assert absent._resolve_name(absent._world(), "case") is None
+    assert absent._resolve_name(absent._world(), "sealed case") is None
 
 
-def test_recall_references_copied_files_only_when_placed() -> None:
-    # The projection's referenced_entity_ids only lists entities that knowledge records
-    # establish, and no 2C reveal lists this item in entity_ids, so test the recall
-    # surface directly.
+def test_recall_references_evidence_case_only_when_placed() -> None:
     def referenced(scene_id: str) -> frozenset[str]:
         state = _state(scene_id)
         return _input_referenced_entity_ids(
             PACKAGE.world,
-            "Check my copied files.",
+            "Check my case.",
             scope_world=world_for(PACKAGE, state.facts),
             scene=next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == scene_id),
             protagonist_id=PACKAGE.world.protagonist_id,
         )
 
-    assert "copied_secret_system_files" in referenced("2C")
-    assert "copied_secret_system_files" not in referenced("1A")
+    assert "evidence_case" in referenced("2C")
+    assert "evidence_case" not in referenced("1A")
 
 
 @pytest.mark.parametrize(
@@ -166,19 +163,17 @@ def test_early_secret_terms_remain_rejected(scene_id: str, text: str, expected: 
 
 
 @pytest.mark.parametrize(
-    "player_input",
+    ("player_input", "expected_id"),
     [
-        sw("Head to the uplink and transmit the copied $secret_system files."),
-        sw("Go to the broadcast uplink and send the $secret_system evidence."),
-        "Start sending the copied files from the uplink.",
-        sw("Move to the uplink and upload the $secret_system files."),
-        sw("Transmit the copied $secret_system evidence from the broadcast uplink."),
+        ("Keep the data case and refuse.", "k_sl_2c_d_r3"),
+        ("Hand the case to the executive.", "k_sl_2c_d_r4"),
+        ("Swap the case for the empty twin.", "k_sl_2c_d_r5"),
     ],
 )
-def test_2c_copied_file_commands_match_only_the_transmit_commitment(player_input: str) -> None:
+def test_2c_case_commands_match_only_the_case_choice(player_input: str, expected_id: str) -> None:
     candidates = tuple(
         item for item in PACKAGE.knowledge.knowledge if "2C" in item.available_in_scenes and item.action_evidence
     )
     result = uniquely_matched_authored_handoff(player_input, candidates)
     assert result is not None
-    assert result.candidate.id == "k_sl_2c_d_r3"
+    assert result.candidate.id == expected_id

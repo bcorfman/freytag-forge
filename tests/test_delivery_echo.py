@@ -85,7 +85,7 @@ def test_gating_and_conveyance_are_unchanged() -> None:
         assert unconveyed_terms(entry.must_convey, entry.delivery_text) == ()
 
     assert [list(group) for group in live_entries["k_sl_2b_e_r1"].must_convey] == [
-        ["badge readers"],
+        ["reader"],
         ["three"],
         [sw("$theorist.first")],
     ]

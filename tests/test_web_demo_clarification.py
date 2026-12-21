@@ -111,16 +111,16 @@ def test_second_clarification_round_is_capped_into_a_normal_turn(scene_2b, monke
         reference_resolution,
         "_scene_things",
         lambda _state: (
-            thing("archive_terminals", "archive terminals", ("terminal",)),
-            thing("medical_terminal", "medical terminal", ("terminal",)),
-            thing("archive_desk", "archive desk", ("desk",)),
-            thing("medical_desk", "medical desk", ("desk",)),
-            thing("archive_console", "archive console", ("console",)),
-            thing("medical_console", "medical console", ("console",)),
+            thing("cooling_service_archive_panel", "archive readers", ("reader",)),
+            thing("sweep_reader", "sweep readers", ("reader",)),
+            thing("audit_desk", "archive desk", ("desk",)),
+            thing("binder_cart", "sweep desk", ("desk",)),
+            thing("audit_photo", "archive photos", ("photo",)),
+            thing("friend_photograph", "sweep photos", ("photo",)),
         ),
     )
     client, session_id, calls, _db_path = scene_2b
-    original = "Read the terminal, then inspect the desk, then open the console."
+    original = "Read the reader, then inspect the desk, then open the photo."
 
     first = client.post(
         "/api/v1/turn",
@@ -130,7 +130,7 @@ def test_second_clarification_round_is_capped_into_a_normal_turn(scene_2b, monke
         "/api/v1/turn",
         json={
             "session_id": session_id,
-            "player_input": "medical",
+            "player_input": "sweep",
             "clarifies": original,
             "clarification_round": 0,
         },
@@ -151,7 +151,7 @@ def test_second_clarification_round_is_capped_into_a_normal_turn(scene_2b, monke
     assert second.json()["clarification"]["round"] == 1
     assert third.status_code == 200
     assert "clarification" not in third.json()
-    assert calls == ["Read the medical terminal, then inspect the archive desk, then open the console."]
+    assert calls == ["Read the sweep readers, then inspect the archive desk, then open the photo."]
 
 
 def test_cloudflare_clarification_is_returned_and_loaded_before_answer(monkeypatch, tmp_path: Path) -> None:

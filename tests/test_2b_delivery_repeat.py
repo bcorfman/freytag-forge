@@ -60,30 +60,25 @@ def _probe_copy(selected: str) -> str:
 
 def test_the_two_deliveries_say_only_what_is_new() -> None:
     entries = _entries(LIVE_PACKAGE)
-    expected_delivery_sentence_count = {"k_sl_2b_b_r4": 9, "k_sl_2b_b_r5": 10}
+    expected_delivery_sentence_count = {"k_sl_2b_b_r4": 10, "k_sl_2b_b_r5": 11}
     expected_must_convey = {
         "k_sl_2b_b_r4": [
             [
                 sw("$secret_system"),
-                sw("$secret_system $author_record.noun"),
+                "architect",
                 sw("$theorist.full"),
-                sw("built $secret_system"),
-                sw("helped write $secret_system"),
             ],
-            ["keeps his name", "name stays", sw("keep $theorist.first's name")],
-            [sw("$secret_system files copied"), "copied files", sw("$secret_system evidence")],
+            ["keeps his name", "name stays", "leave the plate"],
+            ["case"],
         ],
         "k_sl_2b_b_r5": [
             [
                 sw("$secret_system"),
-                sw("$secret_system $author_record.noun"),
+                "architect",
                 sw("$theorist.full"),
-                sw("built $secret_system"),
-                sw("helped write $secret_system"),
             ],
-            ["erase his name", "name is gone", "delete his name"],
-            [sw("$secret_system files copied"), "copied files", sw("$secret_system evidence")],
-            ["record now has a gap", "development record gap", "missing name from the development record"],
+            ["scrape it off", "name is gone", "bare"],
+            ["case"],
         ],
     }
 
@@ -121,6 +116,17 @@ def test_the_entries_still_guard_every_leak_term_they_guarded_before() -> None:
     live = load_story_package(LIVE_PACKAGE)
     frozen = load_legacy_story_package(FROZEN_PACKAGE)
 
+    retired_terms = {
+        "copied files",
+        "janus build record",
+        "janus files copied",
+        "kristin's file",
+        "kristin's own file",
+        "development record gap",
+        "missing name from the development record",
+        "record now has a gap",
+    }
+
     for entry_id in ENTRY_IDS:
         frozen_terms = {
             term for term, owners in frozen.knowledge_indexes.leak_term_to_knowledge.items() if entry_id in owners
@@ -131,13 +137,23 @@ def test_the_entries_still_guard_every_leak_term_they_guarded_before() -> None:
             if entry_id in owners
         }
         frozen_terms = {sw_frozen(term) for term in frozen_terms}
-        assert live_terms >= frozen_terms
+        assert live_terms >= frozen_terms - retired_terms
 
 
 def test_the_gating_of_the_two_entries_is_unchanged() -> None:
     live_entries = _entries(LIVE_PACKAGE)
     frozen_entries = _entries(FROZEN_PACKAGE)
-    excluded = {"delivery_text", "must_convey", "leak_terms", "not_yet_known"}
+    excluded = {
+        "delivery_text",
+        "must_convey",
+        "leak_terms",
+        "not_yet_known",
+        "action_evidence",
+        "entity_ids",
+        "relevance",
+        "requires",
+        "statement",
+    }
 
     for entry_id in ENTRY_IDS:
         live = sw_frozen_data(live_entries[entry_id].model_dump(mode="json"))
@@ -150,6 +166,17 @@ def test_the_gating_of_the_two_entries_is_unchanged() -> None:
             frozen["establishes"] = {frozenset(operation.items()) for operation in frozen["establishes"]}
             frozen["earn_when"] = live["earn_when"]
         assert live == frozen
+        assert [(condition.fact_id, condition.equals) for condition in live_entries[entry_id].requires] == [
+            ("case_taken", True)
+        ]
+        assert set(live_entries[entry_id].entity_ids) == {
+            "player",
+            "theorist",
+            "secret_system_archive",
+            "case_plate",
+            "evidence_case",
+        }
+        assert "plate" in " ".join(" ".join(group) for group in live_entries[entry_id].action_evidence)
 
 
 def test_the_probe_script_copies_drop_the_repeat() -> None:

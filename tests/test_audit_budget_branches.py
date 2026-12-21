@@ -144,19 +144,19 @@ def test_real_1a_all_alternates_prompt_omits_the_branch_statement() -> None:
 
 def test_real_package_pins_are_unchanged_control() -> None:
     pinned = {
-        "1A": {"narration_chars": 5091, "narration_chars_all_alternates": 5272},
-        "1B": {"narration_chars": 4958, "narration_chars_all_alternates": 5073},
-        "1C": {"narration_chars": 4901, "narration_chars_all_alternates": 4901},
-        "2A": {"narration_chars": 4501, "narration_chars_all_alternates": 4606},
-        "2B": {"narration_chars": 4939, "narration_chars_all_alternates": 4939},
-        "2C": {"narration_chars": 4869, "narration_chars_all_alternates": 4996},
-        "3A": {"narration_chars": 4938, "narration_chars_all_alternates": 4938},
-        "3B": {"narration_chars": 5053, "narration_chars_all_alternates": 5053},
-        "3C": {"narration_chars": 5034, "narration_chars_all_alternates": 5106},
+        "1A": {"narration_chars": 4825, "narration_chars_all_alternates": 5006},
+        "1B": {"narration_chars": 4892, "narration_chars_all_alternates": 5007},
+        "1C": {"narration_chars": 4064, "narration_chars_all_alternates": 4064},
+        "2A": {"narration_chars": 4906, "narration_chars_all_alternates": 5179},
+        "2B": {"narration_chars": 5525, "narration_chars_all_alternates": 5620},
+        "2C": {"narration_chars": 4808, "narration_chars_all_alternates": 5021},
+        "3A": {"narration_chars": 4954, "narration_chars_all_alternates": 4954},
+        "3B": {"narration_chars": 4720, "narration_chars_all_alternates": 4720},
+        "3C": {"narration_chars": 4996, "narration_chars_all_alternates": 5068},
     }
     rows = {row["scene_id"]: row for row in report(REAL_PACKAGE)}
 
-    assert pinned["1A"] == {"narration_chars": 5091, "narration_chars_all_alternates": 5272}
+    assert pinned["1A"] == {"narration_chars": 4825, "narration_chars_all_alternates": 5006}
     for scene_id, expected in pinned.items():
         assert rows[scene_id]["narration_chars"] <= expected["narration_chars"]
         assert rows[scene_id]["narration_chars_all_alternates"] <= expected["narration_chars_all_alternates"]

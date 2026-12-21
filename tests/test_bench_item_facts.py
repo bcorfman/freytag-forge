@@ -2537,37 +2537,45 @@ def test_package_seed_accepts_the_prefix_case_insensitively():
     assert issues == []
 
 
-def test_package_seed_moves_3c_archive_to_kristin():
+def test_world_effect_moves_3c_case_to_kristin():
     state = RuntimeState(package=PACKAGE, current_scene_id="3C", phase="resolution")
     state._assert_scene_entry_fact("3C")
-    things, _ = package_seed(PACKAGE, state, "3C")
-    assert things[sw("Portable $evidence_backup.noun")] == {"place": sw("$executive.first"), "condition": []}
-    state.facts.assert_fact(core.Fact(predicate="evidence_backup_secured", subject="story", value="true"))
-    things, _ = package_seed(PACKAGE, state, "3C")
-    assert things[sw("Portable $evidence_backup.noun")] == {"place": sw("$player.first"), "condition": []}
+    apply_scene_placements(PACKAGE, state.facts, "3C")
+    assert world_for(PACKAGE, state.facts).parent("evidence_case") is None
+    state.facts.assert_fact(core.Fact(predicate="case_secured", subject="story", value="true"))
+    apply_world_effects(PACKAGE, state.facts)
+    assert world_for(PACKAGE, state.facts).parent("evidence_case") == "player"
 
 
 def test_package_seed_honors_true_guarded_placement():
     scene = next(item for item in PACKAGE.scenes if item.metadata.scene_id == "3C")
-    guarded = ItemPlacement(
-        placement=sw("with $executive.first in her hands"), while_fact_true="evidence_backup_secured"
+    synthetic_item = next(item for item in PACKAGE.world.items if item.id == "friend_phone").model_copy(
+        update={"id": "synthetic_item", "name": "Test item"}
     )
-    metadata = scene.metadata.model_copy(update={"item_placements": {"evidence_backup": guarded}})
+    custom_world = PACKAGE.world.model_copy(update={"items": (*PACKAGE.world.items, synthetic_item)})
+    guarded = ItemPlacement(placement=sw("with $executive.first in her hands"), while_fact_true="case_secured")
+    metadata = scene.metadata.model_copy(
+        update={
+            "item_ids": (*scene.metadata.item_ids, "synthetic_item"),
+            "item_placements": {"synthetic_item": guarded},
+        }
+    )
     package = PACKAGE.model_copy(
         update={
+            "world": custom_world,
             "scenes": tuple(
                 scene.model_copy(update={"metadata": metadata}) if item is scene else item for item in PACKAGE.scenes
-            )
+            ),
         }
     )
     state = RuntimeState(package=package, current_scene_id="3C", phase="resolution")
     state._assert_scene_entry_fact("3C")
 
     things, _ = package_seed(package, state, "3C")
-    assert sw("Portable $evidence_backup.noun") not in things
-    state.facts.assert_fact(core.Fact(predicate="evidence_backup_secured", subject="story", value="true"))
+    assert "Test item" not in things
+    state.facts.assert_fact(core.Fact(predicate="case_secured", subject="story", value="true"))
     things, _ = package_seed(package, state, "3C")
-    assert things[sw("Portable $evidence_backup.noun")] == {
+    assert things["Test item"] == {
         "place": sw("with $executive.first in her hands"),
         "condition": [],
     }

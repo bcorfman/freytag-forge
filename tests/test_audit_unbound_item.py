@@ -21,16 +21,15 @@ KNOWN_UNBOUND = frozenset(
         ("k_sl_3a_a_r1", "player_watch"),
         ("k_sl_3a_a_r2", "player_watch"),
         ("k_sl_3a_i_r1", "player_watch"),
-        ("k_sl_3c_a_r1", "evidence_backup"),
-        ("k_sl_3c_a_r2", "evidence_backup"),
+        ("k_sl_3c_a_r1", "evidence_case"),
+        ("k_sl_3c_a_r2", "evidence_case"),
         # Passing mentions appeared when "truck" and "laptop" became short names.
         ("k_sl_1a_b_r0", "player_laptop"),
         ("k_sl_1a_b_r0", "player_truck"),
         ("k_sl_1a_b_r0w", "player_laptop"),
         ("k_sl_1a_b_r0w", "player_truck"),
         ("k_sl_1a_h_r1", "player_truck"),
-        ("k_sl_2c_c_r1", "cart_tags"),
-        ("k_sl_3a_j_r1", "copied_secret_system_files"),
+        ("k_sl_3a_j_r1", "evidence_case"),
     }
 )
 SCENE_ITEM_OVERRIDES: dict[Path, list[str]] = {}

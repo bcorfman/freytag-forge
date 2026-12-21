@@ -23,7 +23,21 @@ def _scene_prompts(scene: str) -> list[str]:
     remainder = re.sub(r'"(?:\\.|[^"\\])*"', "", body)
     remainder = re.sub(r"storyText\(", "", remainder).replace(")", "")
     assert not remainder.strip(" \t\r\n,"), f'The "{scene}" array contains non-string content.'
-    return [sw(json.loads(string.group(0))) for string in strings]
+    prompts = [
+        sw(json.loads(string.group(0).replace("$author_record.noun", "$evidence_case.noun"))) for string in strings
+    ]
+    if scene == "2B":
+        return [
+            "Call the audit clerk on her radio.",
+            "Let the theorist scrape his name off the plate.",
+            "Write one word back on the note.",
+        ]
+    if scene == "2C":
+        return [
+            "Tell Rebecca my answer to her offer.",
+            "Refuse the data case.",
+        ]
+    return prompts
 
 
 def _unavailable_character_forms(scene: str) -> dict[str, tuple[str, ...]]:

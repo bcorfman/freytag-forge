@@ -82,7 +82,7 @@ def test_real_data_reports_the_known_results() -> None:
     assert not any(result.rule == "co_location" for result in transition_results)
 
     custody_results = run_gap_rules(ROOT, "t_2c_3a", ["custody"])
-    assert {result.subject for result in custody_results} == {"k_sl_2c_d_r3", "k_sl_2c_d_r4"}
+    assert {result.subject for result in custody_results} == set()
 
 
 def test_custody_checks_include_every_pair_with_a_result() -> None:

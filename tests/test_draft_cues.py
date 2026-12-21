@@ -161,11 +161,11 @@ def test_pressure_moment_is_appended_once_and_in_order():
         "Nobody answers. He marks his clipboard and turns into the next row, toward them."
     )
     assert second.text.endswith(
-        "The shift supervisor stops at the end of the aisle and counts the terminals in use under his breath. "
-        "He frowns at the number and starts over."
+        "The shift supervisor stops at the end of the aisle and runs the handheld reader along the shelving. "
+        "It chirps at nothing. He frowns and starts over."
     )
     assert clock.text == (
-        "Model prose.\n\nSomewhere behind the terminals a door bangs shut. The audit has reached the next row."
+        "Model prose.\n\nSomewhere behind the stacks a door bangs shut. The sweep has reached the next row."
     )
 
 
@@ -184,7 +184,7 @@ def test_pressure_moment_falls_back_to_the_clock_list():
         pressure_moment_sent=True,
         pressure_moment_source="clock",
     )
-    assert first.text.endswith("Somewhere behind the terminals a door bangs shut. The audit has reached the next row.")
+    assert first.text.endswith("Somewhere behind the stacks a door bangs shut. The sweep has reached the next row.")
     assert pressure_moment_for(state, exhausted, (first,)) is None
 
 

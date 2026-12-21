@@ -276,11 +276,11 @@ def test_scene_1a_card_reveal_accepts_natural_synonyms(player_input: str) -> Non
 @pytest.mark.parametrize(
     ("player_input",),
     [
-        (sw("Go to the uplink and start sending the copied $secret_system evidence."),),
-        (sw("Transmit the $secret_system files from the broadcast uplink."),),
+        ("Refuse Rebecca's price and keep the data case.",),
+        ("Keep the data case and refuse Rebecca's price.",),
     ],
 )
-def test_scene_2c_transmit_matches_natural_player_actions(player_input: str) -> None:
+def test_scene_2c_refuse_matches_natural_player_actions(player_input: str) -> None:
     handoff = uniquely_matched_authored_handoff(player_input, SCENE_2C_CANDIDATES)
 
     assert handoff is not None
@@ -290,27 +290,25 @@ def test_scene_2c_transmit_matches_natural_player_actions(player_input: str) -> 
 @pytest.mark.parametrize(
     ("player_input",),
     [
-        ("Reach the transfer carts and free a cart of captives.",),
-        ("Go to the transfer carts and rescue the prisoners.",),
+        ("Hand the data case to Rebecca.",),
+        ("Give Rebecca the case.",),
     ],
 )
-def test_scene_2c_rescue_matches_natural_player_actions(player_input: str) -> None:
+def test_scene_2c_hand_over_matches_natural_player_actions(player_input: str) -> None:
     handoff = uniquely_matched_authored_handoff(player_input, SCENE_2C_CANDIDATES)
 
     assert handoff is not None
     assert handoff.candidate.id == "k_sl_2c_d_r4"
 
 
-def test_scene_2c_entry_text_hands_off_the_copied_files() -> None:
+def test_scene_2c_entry_text_hands_off_the_data_case() -> None:
     scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "2C")
 
-    assert sw("$player.first still carries the copied $secret_system files.") in scene.metadata.entry_text
+    assert sw("Her eyes drop to the $evidence_case.noun in $player.first's arms.") in scene.metadata.entry_text
 
 
-def test_scene_2c_d_r3_matches_sending_the_copied_files() -> None:
-    handoff = uniquely_matched_authored_handoff(
-        "Head to the uplink and start sending the copied files.", SCENE_2C_CANDIDATES
-    )
+def test_scene_2c_d_r3_matches_refusing_the_case_price() -> None:
+    handoff = uniquely_matched_authored_handoff("Refuse Rebecca's price and keep the data case.", SCENE_2C_CANDIDATES)
 
     assert handoff is not None
     assert handoff.candidate.id == "k_sl_2c_d_r3"
@@ -329,12 +327,13 @@ def test_scene_2c_unrelated_actions_match_neither_evidence_candidate(player_inpu
     assert handoff is None or handoff.candidate.id not in {
         "k_sl_2c_d_r3",
         "k_sl_2c_d_r4",
+        "k_sl_2c_d_r5",
     }
 
 
-def test_scene_2c_asking_brandon_to_retrieve_files_stays_tied() -> None:
+def test_scene_2c_asking_brandon_to_inspect_the_corridor_stays_tied() -> None:
     handoff = uniquely_matched_authored_handoff(
-        sw("Ask $theorist.first to retrieve the copied files."), SCENE_2C_CANDIDATES
+        sw("Ask $theorist.first to inspect the command corridor."), SCENE_2C_CANDIDATES
     )
 
     assert handoff is None
