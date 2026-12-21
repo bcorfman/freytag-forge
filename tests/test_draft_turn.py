@@ -241,6 +241,7 @@ def test_the_locksmith_reply_commits_on_the_first_call():
 
 def test_the_coat_reply_is_refused_for_the_named_coat_and_retried_with_the_look_for_it_line():
     state = state_for()
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     fake = FakeModel(
         [
             {"kind": "draft", "piece": 1, "raw": M3_03_SAMPLE_3_RAW},
