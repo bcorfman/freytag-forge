@@ -67,7 +67,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "infrastructure corridor",
     ),
     "2C": ("command levels", "command level", "upper command corridors"),
-    "3A": ("detention level", "Los Angeles surface"),
+    "3A": ("detention level", "medical level", "Los Angeles surface"),
     "3B": (
         "Broadcast relay",
         "security corridors",
@@ -165,7 +165,6 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "log": "alarm_log",
         "tablet": "alarm_log",
         "camera": "security_camera",
-        "token": "route_clue",
     },
     "2B": {
         "access panel": "cooling_service_archive_panel",
@@ -195,6 +194,8 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "tags": "cart_tags",
         "tag": "cart_tags",
         "cart tag": "cart_tags",
+        "token": "route_clue",
+        "stair door": "transfer_stair_door",
     },
     "3A": {
         "copied files": "copied_secret_system_files",
@@ -210,11 +211,17 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "captives": "captives",
         "captive": "captives",
         "watch": "player_watch",
+        "token": "route_clue",
+        "cabinet": "records_cabinet",
+        "slip": "records_transfer_slip",
     },
     "3B": {
         "copied files": "copied_secret_system_files",
         sw("$secret_system files"): "copied_secret_system_files",
         sw("$secret_system evidence"): "copied_secret_system_files",
+        "medical records": "detention_medical_records",
+        "survivor records": "detention_medical_records",
+        "experiment records": "detention_medical_records",
     },
     "3C": {
         "copied files": "copied_secret_system_files",
@@ -446,14 +453,16 @@ def test_3a_medical_record_reveal_places_the_entity_and_accepts_its_name(
     result = _engine(
         monkeypatch,
         state,
-        text=sw("$friend.first shows $player.first experiment records."),
-        selected=("k_sl_3a_b_r1",),
-        grounding=("k_sl_3a_b_r1",),
+        text="The empty cabinet and its transfer slip point to the executive office.",
+        selected=("k_sl_3a_b_r2",),
+        grounding=("k_sl_3a_b_r2",),
     ).turn("Read the medical records.")
 
-    assert result.selected_knowledge_ids == ("k_sl_3a_b_r1",)
+    assert result.selected_knowledge_ids == ("k_sl_3a_b_r2",)
     world = world_for(PACKAGE, state.facts)
-    assert (world.parent("detention_medical_records"), world.relation("detention_medical_records")) == (
+    assert world.parent("detention_medical_records") is None
+    assert (world.parent("records_cabinet"), world.relation("records_cabinet")) == ("medical_level", "in")
+    assert (world.parent("records_transfer_slip"), world.relation("records_transfer_slip")) == (
         "medical_level",
         "in",
     )
@@ -499,7 +508,9 @@ EXPECTED_HANDOFF_PLACEMENTS = {
         "gate_status_panel": ("detention_level", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),
         "captives": ("detention_level", "in"),
-        "senior_official": ("captives", "in"),
+        "senior_official": ("medical_level", "in"),
+        "records_cabinet": ("medical_level", "in"),
+        "records_transfer_slip": ("medical_level", "in"),
         "friend": ("detention_level", "in"),
         "theorist": ("detention_level", "in"),
     },
@@ -510,6 +521,7 @@ EXPECTED_HANDOFF_PLACEMENTS = {
         "emergency_surface_gates": ("facility_escape", "in"),
         "theorist": ("security_corridors", "in"),
         "friend": ("security_corridors", "in"),
+        "detention_medical_records": ("executive_office", "in"),
     },
     "3C": {
         "copied_secret_system_files": ("player", "carried_by"),

@@ -145,11 +145,18 @@ def test_real_package_has_exact_speaker_text_and_unchanged_canonical_material() 
         "k_sl_3a_c_r2",
         "k_sl_3a_d_r1",
         "k_sl_3a_d_r2",
-        "k_sl_3a_e_r1",
     }
     actual = {item.id: item.speaker_text for item in PACKAGE.knowledge.knowledge if item.speaker_text}
     assert set(actual) == expected_ids
-    assert all(set(speaker_text) == {"friend", "theorist", "senior_official"} for speaker_text in actual.values())
+    assert all(
+        set(actual[item_id])
+        == (
+            {"friend", "theorist"}
+            if item_id.startswith(("k_sl_3a_a", "k_sl_3a_b"))
+            else {"friend", "theorist", "senior_official"}
+        )
+        for item_id in expected_ids
+    )
     assert all(
         all(isinstance(text, str) and text.strip() for text in speaker_text.values())
         for speaker_text in actual.values()

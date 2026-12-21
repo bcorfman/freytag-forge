@@ -29,6 +29,8 @@ KNOWN_UNBOUND = frozenset(
         ("k_sl_1a_b_r0w", "player_laptop"),
         ("k_sl_1a_b_r0w", "player_truck"),
         ("k_sl_1a_h_r1", "player_truck"),
+        ("k_sl_2c_c_r1", "cart_tags"),
+        ("k_sl_3a_j_r1", "copied_secret_system_files"),
     }
 )
 SCENE_ITEM_OVERRIDES: dict[Path, list[str]] = {}
