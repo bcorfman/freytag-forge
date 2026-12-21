@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 
 from storygame.runtime.cloudflare import CloudflareTurnProvider
@@ -17,24 +16,11 @@ PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 OPENING = sw(
     "$friend's text came in a little after 4:00am, lost among the emergency alerts while $player finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed, and she told herself what she could: the networks were swamped, the whole city was shouting at once, and a dead line meant nothing by itself. Panic would not get her there any faster. She ran for her truck anyway, and she drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain, keeping her hands steady on the wheel and her mind off the worst answers. When she got to $friend's place, she knocked hard. The front door was unlocked, and she let herself in — making herself walk into the kitchen instead of bursting through it."  # noqa: E501
 )  # noqa: E501
-GLANCE = sw(
-    "The kitchen was wrong at a glance. $friend's chair lay tipped over at her workstation across the room, and her tablet and work bag were nowhere in sight. A mug sat on the workstation, above its one shallow drawer, beside a stack of manuscript pages. The calendar and the lake photograph hung by the refrigerator, where they always had, and the refrigerator hummed on as if it were any other morning. Under the wrongness was something odder, which $player couldn't put a name to. A room where something terrible had just happened ought to have looked worse than this. Nothing was spilled or scattered, and nothing had been dragged. Little else was out of place, and the chair lay there almost neatly. $player was too keyed up to read any of it properly yet, and she didn't trust the first conclusion her fear offered. She took one slow breath and called for $friend.nickname."  # noqa: E501
-)  # noqa: E501
-
-
-def _claim_sentence(index: int) -> str:
-    passage = story_text("claim:k_sl_1a_a_r1.text", package=PACKAGE)
-    return re.split(r"(?<=[.!?])\s+", passage)[index]
-
-
-CLAIM_EVIDENCE = tuple(_claim_sentence(index) for index in (4, 5))
 STEADY = story_text("beat:player_steadies_1a.say[0].text", package=PACKAGE)
 WITHHELD = [
     "splinter",
     "outward",
     "lukewarm",
-    "warm",
-    "glasses",
     "Saturday",
     "birthday",
     "KMS",
@@ -97,14 +83,14 @@ def _cloudflare_engine(monkeypatch, captured: list[str]) -> RuntimeEngine:
 def test_entry_text_is_the_opening_then_the_glance() -> None:
     entry = PACKAGE.scenes[0].metadata.entry_text
     assert entry.startswith(OPENING)
-    assert GLANCE in entry
+    assert len(entry.strip().split("\n\n")) == 3
     assert entry.endswith("\n\n")
 
 
 def test_the_glance_names_the_room_and_withholds_every_meaning() -> None:
     entry = PACKAGE.scenes[0].metadata.entry_text
     glance = entry.split(OPENING, 1)[1].strip()
-    assert all(word in glance for word in ("workstation", "chair", "tablet", "calendar"))
+    assert all(word in glance for word in ("workstation", "chair", "tablet", "manuscript pages", "lightly steaming"))
     assert not any(word in glance.casefold() for word in WITHHELD)
     lowered = entry.casefold()
     assert all(word not in lowered for word in ("phone", "kms"))
@@ -115,13 +101,12 @@ def test_the_opening_shows_kristin_holding_herself_together() -> None:
     assert "making herself walk into the kitchen" in entry
     assert "The front door was unlocked" in entry
     assert "Panic would not get her there any faster" in entry
-    assert "back door" not in entry
+    assert "back door" not in OPENING
 
 
 def test_the_glance_says_the_room_is_odd_before_anything_is_staged() -> None:
     entry = PACKAGE.scenes[0].metadata.entry_text
     glance = entry.split(OPENING, 1)[1]
-    assert "something odder" in glance
     assert "ought to have looked worse than this" in glance
     assert "almost neatly" in glance
     lowered = entry.casefold()
@@ -132,35 +117,40 @@ def test_kristin_steadies_event_is_declared() -> None:
     event = next(event for event in PACKAGE.pacing.events if event.id == "player_steadies_1a")
     assert event.scene_id == "1A"
     assert event.trailing is True
-    assert event.at_turn == 5
-    assert [(condition.fact_id, condition.equals) for condition in event.when] == [
-        ("friend_abduction_suspicion", False)
-    ]
-    assert [(effect.fact_id, effect.equals) for effect in event.effects] == [("friend_abduction_suspicion", True)]
-    assert len(event.realizations) == 1
+    assert event.at_turn == 4
+    assert {(condition.fact_id, condition.equals) for condition in event.when} == {
+        ("back_door_examined", False),
+        ("patrol_in_house", False),
+        ("patrol_on_scene", False),
+    }
+    assert {(effect.fact_id, effect.equals) for effect in event.effects} == {
+        ("back_door_examined", True),
+        ("friend_abduction_suspicion", True),
+    }
     assert event.realizations[0].verbatim is True
-    assert all(sentence in event.realizations[0].text for sentence in CLAIM_EVIDENCE)
-    assert event.scene_id == "1A"
-    assert event.at_turn == 5
-    assert [(effect.fact_id, effect.equals) for effect in event.effects] == [("friend_abduction_suspicion", True)]
+    assert story_text("claim:k_sl_1a_a_r1.text", package=PACKAGE) == STEADY
 
 
-def test_kristin_steadies_at_turn_five_when_nothing_earned_it(monkeypatch) -> None:
+def test_kristin_steadies_at_turn_four_when_nothing_earned_it(monkeypatch) -> None:
     state, engine = _engine(monkeypatch)
-    turns = [engine.turn("Wait and observe.") for _ in range(5)]
-    assert all(STEADY not in _texts(turn) for turn in turns[:4])
-    assert _texts(turns[4])[-1] == STEADY
-    assert sum(text == STEADY for turn in turns for text in _texts(turn)) == 1
-    assert _has_fact(state, "friend_abduction_suspicion", True)
+    turns = [
+        engine.turn(command)
+        for command in ("Call for Michelle.", "Look around the kitchen.", "Check the floor.", "Look at the chair.")
+    ]
+    assert all(STEADY not in _texts(turn) for turn in turns[:3])
+    assert _texts(turns[3])[-1] == STEADY
+    assert _has_fact(state, "back_door_examined", True)
 
 
 def test_examining_the_door_early_earns_the_deduction_and_the_beat_stays_silent_control(monkeypatch) -> None:
     state, engine = _engine(monkeypatch)
-    turns = [engine.turn(command) for command in ("Inspect the back door.", "Wait and observe.", "Wait and observe.")]
-    all_text = " ".join(text for turn in turns for text in _texts(turn))
-    assert all_text.count(_claim_sentence(4)) == 1
-    assert STEADY not in all_text
-    assert _has_fact(state, "friend_abduction_suspicion", True)
+    turns = [
+        engine.turn(command)
+        for command in ("Inspect the back door.", "Call for Michelle.", "Check the floor.", "Look at the chair.")
+    ]
+    assert _texts(turns[0]).count(STEADY) == 1
+    assert all(STEADY not in _texts(turn) for turn in turns[1:])
+    assert _has_fact(state, "back_door_examined", True)
 
 
 def test_orienting_commands_do_not_earn_the_deduction_on_turn_one_control(monkeypatch) -> None:
@@ -174,29 +164,16 @@ def test_orienting_commands_do_not_earn_the_deduction_on_turn_one_control(monkey
         assert not any("splinters" in text.casefold() for text in _texts(engine.turn(command)))
 
 
-def test_the_drawer_hint_points_to_the_workstation_before_the_initials(monkeypatch) -> None:
-    delivery = next(
-        item for item in PACKAGE.deliveries if item.scene_id == "1A" and item.fact_id == "federal_program_known"
-    )
-    assert sw("$friend.first's workstation") in delivery.cue_text
-    assert "under desk drawers" in delivery.cue_text
-    assert "gap" not in delivery.cue_text
-    assert "lower edge" not in delivery.cue_text
+def test_the_drawer_hint_points_to_the_workstation_without_giving_the_initials(monkeypatch) -> None:
+    cue = story_text("delivery:federal_program_known.cue_text", package=PACKAGE)
+    assert sw("$friend.first's workstation") in cue
+    assert "under desk drawers" in cue
+    assert "gap" not in cue
+    assert "lower edge" not in cue
     _, engine = _engine(monkeypatch)
-    texts = _texts(engine.turn("Look around."))
-    assert delivery.cue_text in texts
+    texts = _texts(engine.turn("Inspect the room."))
+    assert cue not in texts
     assert "KMS" not in " ".join(texts)
-    assert "gap" not in " ".join(texts).casefold()
-
-
-def test_the_workstation_is_named_in_the_opening_before_the_hint(monkeypatch) -> None:
-    entry = PACKAGE.scenes[0].metadata.entry_text
-    assert "workstation" in entry
-    delivery = next(
-        item for item in PACKAGE.deliveries if item.scene_id == "1A" and item.fact_id == "federal_program_known"
-    )
-    _, engine = _engine(monkeypatch)
-    assert _texts(engine.turn("Look around."))[-1] == delivery.cue_text
 
 
 def test_setting_facts_gain_the_house_line() -> None:

@@ -27,6 +27,8 @@ PLAYED = _legacy_package(PACKAGE)
 
 BENCH_DISCOVERY_REQUIRED = frozenset({"k_sl_1b_a_r1", "k_sl_1b_a_r2", "k_sl_1b_b_r1"})
 ACTION_COMMANDS = {
+    "k_sl_1a_a_r1": "Inspect the back door.",
+    "k_sl_1a_m_r1": "Inspect the drawer markings.",
     "k_sl_1b_g_r1": "Watch the stranger.",
     "k_sl_2a_g_r1": "Trace the return line.",
     "k_sl_2a_h_r1": "Look at the camera.",

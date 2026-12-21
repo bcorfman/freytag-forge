@@ -11,14 +11,9 @@ from tests.story_source.helpers import DELETE, copy_fixture, load_compiled_copy,
 # move on detention_uprising_started; the rest may be real missing effects or benign.
 KNOWN_UNBOUND = frozenset(
     {
-        ("k_sl_1a_a_r1", "friend_phone"),
-        ("k_sl_1a_a_r1", "workstation_chair"),
         ("k_sl_1a_c_r1", "lake_photograph"),
         # The reveal names the magnet without listing it among the reveal entities.
         ("k_sl_1a_l_r2", "refrigerator_magnet"),
-        ("k_sl_1a_g_r1", "friend_reading_glasses"),
-        ("k_sl_1a_g_r1", "friend_tea_mug"),
-        ("k_sl_1a_g_r1", "manuscript_pages"),
         ("k_sl_1c_c_secure_route", "route_clue"),
         ("k_sl_1c_b_r1", "player_watch"),
         ("k_sl_1c_b_r2", "player_watch"),

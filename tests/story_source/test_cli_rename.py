@@ -82,7 +82,7 @@ def test_rename_many_rewrites_exact_ids_without_retiring_or_changing_phrases(tmp
     assert "player_truck" not in after
     resolved, diagnostics = read_source_tree(root)
     assert not diagnostics
-    assert "Kristin" in resolved.files["scenes/1A.yaml"]["situation"]
+    assert "Kristin" in resolved.files["scenes/1A.yaml"]["entry"]
     assert "rebuilt 1C beat" in root.joinpath("story.yaml").read_text()
     assert before != after
     assert main(["fmt", "--check"]) == 0

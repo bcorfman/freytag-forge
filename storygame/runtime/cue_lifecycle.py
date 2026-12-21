@@ -5,6 +5,7 @@ from typing import Protocol
 
 from storygame.runtime.reveal_eligibility import NOT_REACHABLE, PLAYER_AUDIENCE, PREREQUISITE_MISSING, explain_reveal
 from storygame.runtime.validation import predicate_matches
+from storygame.runtime.world_model import world_for
 
 
 class _FactState(Protocol):
@@ -79,6 +80,18 @@ def staged_cue_is_eligible(
         if state.staged_cue_stage == 1 and delivery.fact_id in state.delivered_cue_ids:
             return False
     return True
+
+
+def first_cue_is_ready(state, delivery) -> bool:
+    """Check when and where the authored first cue can be shown."""
+    facts = state.facts
+    if not all(predicate_matches(condition, facts) for condition in delivery.cue_requires):
+        return False
+    if delivery.cue_where is None:
+        return True
+    world = world_for(state.package, facts)
+    player = state.package.world.protagonist_id
+    return world.area(player) == delivery.cue_where or world.contains(delivery.cue_where, player)
 
 
 def clear_staged_cue(state: _FactState) -> None:

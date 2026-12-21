@@ -46,13 +46,6 @@ from tests.story_words import sw, sw_frozen_data
 ROOT = Path(__file__).parents[1]
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
 GOLDENS = sw_frozen_data(json.loads((ROOT / "tests/fixtures/place_feed/baseline_prompts.json").read_text()))
-REMOVED_1A_AMBIENT = sw(
-    " A drawer on $friend.first's workstation has $player.first's initials, KMS, newly carved into it. $player.first did not carve them."  # noqa: E501
-)
-OLD_DRAWER_STATE = sw("- drawer. Place: in $friend.first's workstation. State: closed. It can be: open.")
-DRAWER_STATE = f"{OLD_DRAWER_STATE} State: flush. It can be: gapped."
-OLD_DEADBOLT_STATE = "- back door deadbolt. Place: on the back door."
-BACK_DOOR_STATE = "- back door. Place: Michelle's kitchen. State: open. It can be: closed."
 
 
 def _updated_baseline_order(text: str) -> str:
@@ -208,18 +201,7 @@ def test_in_scene_prompts_are_byte_identical_to_baselines(
     prompt = _turn_prompt(monkeypatch, _state_at(place), command)
     expected = GOLDENS[label]["requests"][0]
     assert prompt["system"] == expected["system"]
-    expected_user = (
-        expected["user"]
-        .replace(REMOVED_1A_AMBIENT, "")
-        .replace(OLD_DRAWER_STATE, DRAWER_STATE)
-        .replace("- back door. Place: Michelle's kitchen.", BACK_DOOR_STATE, 1)
-        .replace(
-            "- center console. Place: Kristin's truck.",
-            "- Kristin's watch. Held by: Kristin.\n- center console. Place: Kristin's truck.",
-        )
-    )
-    expected_user = _updated_baseline_order(expected_user)
-    assert prompt["user"] == expected_user
+    assert prompt["user"] == expected["user"]
 
 
 @pytest.mark.parametrize(("label", "scene_id"), (("1b_entry_opening", "1B"),))
@@ -321,7 +303,7 @@ def test_unplaced_protagonist_gets_the_in_house_feed(monkeypatch: pytest.MonkeyP
     assert "\n".join(
         line for line in unplaced_prompt["user"].splitlines() if not line.startswith(sw("- $player.first."))
     ) == "\n".join(line for line in in_house_prompt["user"].splitlines() if not line.startswith(sw("- $player.first.")))
-    assert sw("$friend.first's home is otherwise untouched") in unplaced_prompt["user"]
+    assert sw("$friend.first's house is quiet.") in unplaced_prompt["user"]
     assert sw("- drawer. Place: in $friend.first's workstation.") in unplaced_prompt["user"]
     assert "WHERE:" not in unplaced_prompt["user"]
 

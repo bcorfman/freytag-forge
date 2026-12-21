@@ -34,6 +34,7 @@ from storygame.runtime.contracts import (
 )
 from storygame.runtime.cue_lifecycle import (
     clear_staged_cue,
+    first_cue_is_ready,
     staged_cue_is_eligible,
     staged_cue_reveal_is_reachable,
 )
@@ -1636,6 +1637,9 @@ class CloudflareTurnProvider:
             None,
         )
         if cue is None:
+            return proposal
+        if self.state.staged_cue_stage == 1 and not first_cue_is_ready(self.state, cue):
+            clear_staged_cue(self.state)
             return proposal
         if (
             self.state.staged_cue_stage == 1

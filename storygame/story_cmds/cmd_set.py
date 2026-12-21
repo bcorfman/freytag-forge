@@ -249,7 +249,7 @@ def _locate(root: Path, address: str, *, allow_record: bool = False) -> _Locatio
         if "protected_entities" in document:
             return _Location(path, document, document, "protected_entities")
         return _Location(path, document, document, "protected_entities", missing=True)
-    if address.startswith(("catalog:terms.", "catalog:disclosure_guards.")):
+    if address.startswith(("catalog:terms.", "catalog:disclosure_guards.", "catalog:places.")):
         path = root / "catalog.yaml"
         document = load_document(path)
         if not isinstance(document, dict):

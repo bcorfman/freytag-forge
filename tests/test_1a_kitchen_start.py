@@ -55,23 +55,20 @@ def test_1a_opening_and_turn_prompts_keep_kitchen_grounding_and_hide_card(monkey
     provider("Search the kitchen for signs of a struggle.")
 
     assert len(captured) == 2
-    required_sentences = (
-        sw("$friend.first's home is otherwise untouched, but the back door has been forced."),
-        "The deadbolt is still thrown.",
-        sw("$friend.first is missing, and her tablet and work bag are gone."),
-        sw("$player.first knows $friend.first would not leave her kitchen like this."),
-    )
+    situation = sw("$friend.first's house is quiet. She and her tablet and work bag are missing.")
     removed_ambient_sentences = (
         sw("A drawer on $friend.first's workstation has $player.first's initials, KMS, newly carved into it."),
         sw("$player.first did not carve them."),
     )
     for payload in captured:
         user_prompt = payload["user"]
-        assert "workstation is across the kitchen from the back door" in user_prompt
-        assert all(sentence in user_prompt for sentence in required_sentences)
+        assert "workstation is across the kitchen" in user_prompt
+        assert situation in user_prompt
         scene_prompt = user_prompt.split("SCENE:\n", 1)[1].split("\n\nCONSTRAINTS:", 1)[0]
         assert all(sentence not in scene_prompt for sentence in removed_ambient_sentences)
         assert "phone" not in scene_prompt.casefold()
+        assert "splinter" not in user_prompt.casefold()
+        assert "still thrown" not in user_prompt.casefold()
         phone_lines = {line.strip() for line in user_prompt.splitlines() if "phone" in line.casefold()}
         assert phone_lines <= {
             sw(

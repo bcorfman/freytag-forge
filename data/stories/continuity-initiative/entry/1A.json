@@ -74,6 +74,12 @@
         "value": "closed"
       },
       {
+        "object": "steaming",
+        "predicate": "wk_axis",
+        "subject": "friend_tea_mug",
+        "value": "steaming"
+      },
+      {
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "hooded_woman",
@@ -173,19 +179,25 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "back_door",
-        "value": "kitchen"
+        "value": "back_hall"
       },
       {
         "object": null,
         "predicate": "wk_parent",
         "subject": "back_door_deadbolt",
-        "value": "kitchen"
+        "value": "back_hall"
       },
       {
         "object": null,
         "predicate": "wk_parent",
         "subject": "back_door_splinters",
-        "value": "kitchen"
+        "value": "back_hall"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "back_hall",
+        "value": "friend_home"
       },
       {
         "object": null,
@@ -281,7 +293,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "friend_reading_glasses",
-        "value": "friend_workstation"
+        "value": "kitchen"
       },
       {
         "object": null,
@@ -365,7 +377,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "manuscript_pages",
-        "value": "friend_workstation"
+        "value": "kitchen"
       },
       {
         "object": null,
@@ -436,6 +448,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "side_yard",
+        "value": "outside_house"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "truck_center_console",
         "value": "player_truck"
       },
@@ -473,7 +491,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "back_door_splinters",
-        "value": "around the back door frame"
+        "value": "around the back door"
       },
       {
         "object": null,
@@ -497,7 +515,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "friend_reading_glasses",
-        "value": "folded on her manuscript pages"
+        "value": "unbroken on the floor beside the manuscript pages"
       },
       {
         "object": null,
@@ -509,7 +527,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "friend_workstation",
-        "value": "across the kitchen from the back door"
+        "value": "across the kitchen"
       },
       {
         "object": null,
@@ -539,7 +557,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "manuscript_pages",
-        "value": "marked in red pen"
+        "value": "in a stack on the floor by the chair, marked in red pen"
       },
       {
         "object": null,
@@ -587,6 +605,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "back_door_splinters",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "back_hall",
         "value": "in"
       },
       {
@@ -683,7 +707,7 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "friend_reading_glasses",
-        "value": "on"
+        "value": "in"
       },
       {
         "object": null,
@@ -767,7 +791,7 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "manuscript_pages",
-        "value": "on"
+        "value": "in"
       },
       {
         "object": null,
@@ -833,6 +857,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "service_level",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "side_yard",
         "value": "in"
       },
       {

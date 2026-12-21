@@ -24,7 +24,6 @@ from tests.story_words import sw_frozen
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 CARD_REVEAL = "k_sl_1a_b_r0"
 POINTER_REVEAL = "k_sl_1a_f_r1"
-KITCHEN_REVEAL = "k_sl_1a_a_r1"
 
 
 class _Response:
@@ -43,6 +42,7 @@ class _Response:
 
 def _state() -> RuntimeState:
     state = RuntimeState.bootstrap(PACKAGE)
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     state.active_event_ids.update({"SL-1A-E", "SL-1A-F"})
     return state
 
@@ -135,9 +135,7 @@ def _engine(
                     payload["user"], ("drawer", sw_frozen("$key_evidence.noun")), status="ambiguous", words="thing"
                 )
             elif reference_mode == "hostile" and "phone" in command.casefold():
-                reference = _reference_for_names(
-                    payload["user"], ("back door",), words=sw_frozen("$friend.first's phone")
-                )
+                reference = _reference_for_names(payload["user"], ("drawer",), words=sw_frozen("$friend.first's phone"))
             elif reference_mode == "hostile":
                 reference = _reference_for_names(payload["user"], ("drawer",), words="truck")
             elif "gap" in command.casefold() or "initials" in command.casefold() or "kms" in command.casefold():
@@ -591,7 +589,7 @@ def test_hostile_reference_proposals_stay_plain_for_both_consumers(
         reference_mode="hostile",
         request_log=request_log,
     )
-    engine.turn("Search the kitchen.")
+    engine.turn("Check the kitchen floor.")
     phone = engine.turn(sw_frozen("Read $friend.first's phone."))
 
     assert phone.selected_knowledge_ids == ("k_sl_1a_j_r1",)
@@ -717,7 +715,7 @@ def test_unrelated_referent_never_resolves(monkeypatch: pytest.MonkeyPatch, sema
     result = engine.turn("Search the kitchen.")
 
     assert first.selected_knowledge_ids == ()
-    assert result.selected_knowledge_ids == (KITCHEN_REVEAL,)
+    assert result.selected_knowledge_ids == ()
     assert not _has_fact(state, "key_evidence_recovered")
 
 
@@ -732,7 +730,7 @@ def test_staged_cue_referent_expires_after_unrelated_turn(monkeypatch: pytest.Mo
     result = engine.turn("Feel in the gap.")
 
     assert first.selected_knowledge_ids == ()
-    assert unrelated.selected_knowledge_ids == (KITCHEN_REVEAL,)
+    assert unrelated.selected_knowledge_ids == ()
     assert result.selected_knowledge_ids == ()
     assert not _has_fact(state, "key_evidence_recovered")
 

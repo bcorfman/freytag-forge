@@ -24,7 +24,7 @@ def _texts(result) -> tuple[str, ...]:
 
 def test_a_cue_with_no_skip_setting_still_comes_control(monkeypatch) -> None:
     _, engine = _engine(monkeypatch)
-    turns = [engine.turn("Wait and observe.") for _ in range(2)]
+    turns = [engine.turn(command) for command in ("Inspect the back door.", "Check the floor.", "Inspect the chair.")]
 
     assert sum(KMS_HINT in _texts(turn) for turn in turns) == 1
 

@@ -72,8 +72,16 @@ def test_1c_alias_and_phase_boundaries_are_narrow() -> None:
     assert error.code == "protected_narration_leak"
 
 
-def test_1a_scene_entry_allows_forced_entry_wording() -> None:
-    _narrate(_scene_state("1A"), "The back door has been forced, and Kristin takes in the splintered lock.")
+def test_1a_scene_entry_allows_the_door_glimpse() -> None:
+    _narrate(_scene_state("1A"), "Kristin sees the back door standing ajar.")
+
+
+def test_1a_forced_entry_wording_is_guarded_until_inspection() -> None:
+    text = "The back door has been forced, and Kristin takes in the splintered lock."
+    state = _scene_state("1A")
+    assert _rejects(state, text).code == "disclosure_guard_leak"
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
+    _narrate(state, text)
 
 
 def test_servers_are_scoped_to_the_hideout_item() -> None:

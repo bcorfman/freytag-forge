@@ -75,7 +75,7 @@ def test_scene_1a_clock_delivers_trailing_patrol_timeline(monkeypatch) -> None:
     deliveries: dict[int, tuple[str, ...]] = {}
     complications: dict[int, str | None] = {}
     for turn in range(1, 14):
-        proposal = engine.turn("Wait and observe.")
+        proposal = engine.turn("Call for Michelle.")
         deliveries[turn] = tuple(segment.text for segment in proposal.segments)
         complications[turn] = state.last_turn_delivery.complication_text
 

@@ -307,8 +307,9 @@ def test_loader_reads_on_assert_effects_and_rejects_bad_world_effects(tmp_path) 
 
 
 @pytest.mark.component
-def test_shipped_package_declares_no_world_effects() -> None:
+def test_shipped_package_declares_expected_world_effects() -> None:
     assert set(PACKAGE.world.fact_effects) == {
+        "friend_tea_cooled",
         "behavioral_experiments_known",
         "key_evidence_recovered",
         "bench_clues_recovered",

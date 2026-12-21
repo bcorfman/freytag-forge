@@ -140,6 +140,21 @@ places:
     parent: service_level
     closes_when: scene_2a_entry_known
     closed_text: Walking back to the freight terminal would break the inspection pretext and bring the guards down on them.
+  back_hall:
+    name: back hall
+    scoped_aliases:
+    - the back hall
+    - mudroom
+    parent: friend_home
+    closes_when: scene_1b_entry_known
+    closed_text: The patrol marked the house. Going back now means being caught there.
+  side_yard:
+    name: side yard
+    scoped_aliases:
+    - the side yard
+    parent: outside_house
+    closes_when: scene_1b_entry_known
+    closed_text: The patrol marked the house. Going back now means being caught there.
 characters:
   player:
     name: Kristin Schweitzer
@@ -267,7 +282,6 @@ items:
     kind: opening
     openable: true
     open: true
-    description: It has been forced. The frame is splintered, so the door no longer latches.
   house_gate:
     name: house gate
     scoped_aliases:
@@ -306,6 +320,11 @@ items:
     scoped_aliases:
     - mug
     - tea
+    axes:
+    - steaming:
+      - lightly steaming
+      faintly warm:
+      - lukewarm
   friend_reading_glasses:
     name: reading glasses
     scoped_aliases:
@@ -330,13 +349,11 @@ items:
     - photograph
     - photo
   back_door_splinters:
-    name: splinters around the back door frame
+    name: back door frame
     aliases:
-    - door splinters
-    - splinters
+    - door frame
     scoped_aliases:
     - frame
-    - door frame
     fixed: true
   back_door_deadbolt:
     name: back door deadbolt
@@ -347,7 +364,6 @@ items:
     - door lock
     fixed: true
     axes: []
-    description: It is still thrown, but with the frame broken it holds nothing.
   truck_radio:
     name: truck radio
     aliases:
@@ -753,7 +769,7 @@ connections:
   outside_to_house:
     from: outside_house
     to: friend_home
-    arrival: $player goes back inside through the forced back door.
+    arrival: $player goes back inside through the front door.
   evacuation_to_facility_escape:
     from: regional_facility
     to: facility_escape
@@ -788,6 +804,37 @@ disclosure_guards:
     - K. M. S
     - K.M.S
     unlock_fact: drawer_initials_found
+  back_door_evidence_guard:
+    terms:
+    - splinter
+    - splinters
+    - splintered
+    - splintering
+    - no longer latches
+    - broken from inside
+    - broken from the inside
+    - broken from within
+    - broke the door from within
+    - forced from inside
+    - forced from the inside
+    - forced from within
+    - forced open from within
+    - door has been forced
+    - door had been forced
+    - door was forced
+    - forced the back door
+    - forced back door
+    - still thrown
+    - remains thrown
+    - split around the deadbolt
+    - staged break-in
+    - staged the break-in
+    - staged a break-in
+    - break-in was staged
+    - staged burglary
+    - look like a break-in
+    - looked like a break-in
+    unlock_fact: back_door_examined
 unplaced_facts:
   false_identities_ready:
     purpose: $player and $theorist have credible technical-inspector identities and a cooling-water/ventilation cover story for entering the facility.

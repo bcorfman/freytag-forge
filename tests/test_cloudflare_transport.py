@@ -56,6 +56,13 @@ def compiled_package(tmp_path: Path):
                 "source/scenes/1A.yaml",
                 f"reveals[sl_1a_{knowledge_id.split('_')[3]}].variants.r{knowledge_id[-1]}.text",
             )
+            if PACKAGE.knowledge_indexes.by_id[knowledge_id].draft_exact_handoff:
+                patch_source(
+                    root,
+                    "source/scenes/1A.yaml",
+                    f"reveals[sl_1a_{knowledge_id.split('_')[3]}].variants.r{knowledge_id[-1]}.draft_exact_handoff",
+                    False,
+                )
         if strip_must_convey:
             for knowledge_id in knowledge_ids:
                 patch_source(root, "source/scenes/1A.match.yaml", f"claims.{knowledge_id}.must_convey", [])
@@ -160,7 +167,7 @@ def test_scene_1a_context_uses_only_authored_physical_evidence() -> None:
 
     assert "facedown" not in frame.situation.casefold()
     assert "blood" not in reveal.statement.casefold()
-    for detail in ("forced entry", "overturned chair", "missing tablet", "work bag"):
+    for detail in ("splinters", "deadbolt", "chair", "missing tablet", "work bag"):
         assert detail in reveal.statement.casefold()
 
 
@@ -2674,10 +2681,10 @@ def test_candidate_prompt_includes_earning_cue_and_a_selected_example(compiled_p
         worker_url="", token="", state=state, prompt_variant={"positive_selection_example": True}
     )
 
-    prompt = provider.assemble_turn_prompt("Search the kitchen for signs of what happened.")
+    prompt = provider.assemble_turn_prompt("Inspect the back door.")
 
     assert (
-        "Earn it when the player searches the kitchen or back door for signs of what happened."
+        "Earn it when the player examines the back door, its frame or its deadbolt."
         in provider._section_user_prompt(prompt["context"])
     )
     assert '"selected_knowledge_ids":["k_sl_1a_a_r1"]' in prompt["system"]
@@ -2748,7 +2755,7 @@ def test_matcher_composes_migrated_reveal_on_the_action_that_earns_it(monkeypatc
 @pytest.mark.parametrize(
     ("candidate_id", "storylet_id", "player_input", "fact_ids"),
     [
-        pytest.param("k_sl_1a_a_r1", "SL-1A-A", "Search the kitchen.", (), id="house-search"),
+        pytest.param("k_sl_1a_a_r1", "SL-1A-A", "Inspect the back door.", (), id="door-inspection"),
         pytest.param(
             "k_sl_1a_c_r1",
             "SL-1A-C",
@@ -2788,8 +2795,8 @@ def test_scene_1a_migrated_reveal_composes_through_engine(
     proposal = RuntimeEngine(state, provider).turn(player_input)
     candidate = PACKAGE.knowledge_indexes.by_id[candidate_id]
 
-    assert proposal.segments[-1].text == candidate.delivery_text
-    assert proposal.segments[-1].grounding_ids[0] == candidate_id
+    segment = next(segment for segment in proposal.segments if segment.text == candidate.delivery_text)
+    assert segment.grounding_ids[0] == candidate_id
     assert proposal.selected_knowledge_ids == (candidate_id,)
     assert provider.model_selected_knowledge_ids == ()
     for effect in candidate.establishes:
