@@ -274,6 +274,4 @@ def test_held_use_package_field_and_entry_snapshots() -> None:
     phone = next(item for item in PACKAGE.world.items if item.id == "friend_phone")
 
     assert phone.use_held is True
-    assert check_entry_snapshots(STORY_ROOT) == [
-        "carry-in gate problem: scene 3A fact case_handed_over consumer k_sl_3a_j_r1 is not supplied"
-    ]
+    assert check_entry_snapshots(STORY_ROOT) == []

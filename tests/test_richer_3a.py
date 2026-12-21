@@ -395,7 +395,7 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
             ),
         ),
         "k_sl_3a_j_r1": (
-            (("friend_reached", True), ("behavioral_experiments_known", True), ("case_handed_over", False)),
+            (("friend_reached", True), ("behavioral_experiments_known", True)),
             (("official_believes", True),),
         ),
         "k_sl_3a_j_r2": (
