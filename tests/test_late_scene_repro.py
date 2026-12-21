@@ -160,8 +160,9 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "grille": "cooling_service_archive_panel",
         "ventilation grille": "cooling_service_archive_panel",
         "seam": "cooling_service_archive_panel",
-        "badges": "inspector_badges",
-        "badge": "inspector_badges",
+        "badge": "tech_badge",
+        "shed": "pump_shed",
+        "pickup": "pump_truck",
         "log": "alarm_log",
         "tablet": "alarm_log",
         "camera": "security_camera",
@@ -237,6 +238,14 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "evidence package": "finale_evidence_package",
         "networks": "national_broadcast_controls",
         "news networks": "national_broadcast_controls",
+    },
+}
+
+EXPECTED_CHARACTER_ALIASES_BY_SCENE = {
+    "2A": {
+        "pump tech": "pump_tech",
+        "tech": "pump_tech",
+        "county tech": "pump_tech",
     },
 }
 
@@ -325,6 +334,16 @@ def _scoped_aliases(scene: object) -> dict[str, str]:
     }
 
 
+def _character_aliases(scene: object) -> dict[str, str]:
+    metadata = scene.metadata  # type: ignore[union-attr]
+    return {
+        alias: character.id
+        for character in PACKAGE.world.npcs
+        if character.id == "pump_tech" and character.id in metadata.character_placements
+        for alias in character.aliases
+    }
+
+
 def test_late_scene_place_and_scoped_alias_declarations_are_characterized() -> None:
     for scene in PACKAGE.scenes:
         scene_id = scene.metadata.scene_id
@@ -355,6 +374,12 @@ def test_late_scene_place_and_scoped_alias_declarations_are_characterized() -> N
                 },
             }
         assert _scoped_aliases(scene) == expected
+
+
+def test_2a_pump_tech_character_aliases_are_characterized() -> None:
+    scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "2A")
+
+    assert _character_aliases(scene) == EXPECTED_CHARACTER_ALIASES_BY_SCENE["2A"]
 
 
 @pytest.mark.parametrize("scene_id", tuple(EXPECTED_PLACE_FORMS_BY_SCENE))

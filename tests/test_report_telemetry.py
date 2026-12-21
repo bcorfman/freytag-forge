@@ -136,7 +136,7 @@ def test_derives_seeded_snapshot_entry_state(tmp_path: Path) -> None:
         story_root=story_root,
     )
     entry = result["replicates"][0]["entry_state"]
-    assert entry["turn_index"] == 43
+    assert entry["turn_index"] == 42
     assert entry["fired_pacing_event_ids"] == [
         "detention_lockdown_3a",
         "friend_tea_cools_1a",
@@ -150,6 +150,7 @@ def test_derives_seeded_snapshot_entry_state(tmp_path: Path) -> None:
         "patrol_returns_1a",
         "player_steadies_1a",
         "pursuit_1b",
+        "tech_found_hidden_2b",
         "watch_with_friend_3a",
     ]
     assert result["replicates"][0]["entry_state_source"] == "derived_snapshot"
