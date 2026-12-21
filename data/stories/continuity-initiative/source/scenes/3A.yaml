@@ -833,8 +833,8 @@ reveals:
     possible_realizations: "- $player shows him his own entry in the copied files.\n- $friend vouches for $player after he has watched her react to the treatment room.\n- $player says the changed word from the radio loop."
     effects: '- May set `official_believes`.'
     completion: '- The official believes $player.'
-    abort: $lines.scene_abort_3a
-    protected_boundary: $lines.mind_control_boundary_3a
+    abort: '$lines.scene_abort_3a'
+    protected_boundary: '$lines.mind_control_boundary_3a'
   variants:
     r1:
       realization_id: SL-3A-J-R1

@@ -156,10 +156,15 @@ claims:
       - cooling-water pressure fault
       - pressure is bleeding
       - return line
-    - - restricted infrastructure corridors
-      - corridors
-    - - ventilation
+    - - real ventilation fault
+      - ventilation fault
+      - ventilation problem
       - vents
+    - - restricted infrastructure corridors
+      - infrastructure corridors
+      - restricted corridor access
+    - - limited console
+      - console
   k_sl_2a_c_r6:
     aliases:
     - restricted corridor access
