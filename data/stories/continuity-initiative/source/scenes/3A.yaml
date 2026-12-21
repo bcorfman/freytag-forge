@@ -28,6 +28,8 @@ items:
 - checkpoint_reader
 - player_watch
 - route_clue
+- records_cabinet
+- records_transfer_slip
 setting: []
 prop_pool: []
 entry: "A partly unsecured detention sector opens onto rows of captives. Secret messages crackle through $secret_channel.plural, and the prisoners move with a discipline no captor has taught them - someone inside has been organizing this long before rescue arrived.\n\n"
@@ -72,7 +74,7 @@ outline:
   - scattered radios
   - secret messages
   - tightening security
-  prose: "$player follows $friend's maintenance route into one partly unsecured detention sector, not a mass release. She expects rows of helpless captives. Instead, $friend speaks into $secret_channel.noun.a, coordinating prisoners through secret messages and sympathetic facility workers.\n\n$friend is beside the captives.\n\nThey are awake. The dose they were given is for the trip, and it wears off in the detention block. $friend says waking them was the easy part. Getting them to trust the announcements took longer.\n\nEach captive wears a plastic intake tag on the wrist, under the long sleeve, put on when they came down the ramp at the freight terminal. Every tag carries a designation and the same onward transfer date, already past. They were all due out before now. They are alive because $friend held them, one ticket at a time, from the medical terminal in the archive; she could reach nothing else. If $player has seen the held transfers, she knows the closing code on the tags, and she knows who wrote the tickets she could not place in 2B. If she freed a cart in 2C, the tags on the cart's captives are the same.\n\nThe $secret_channel.plural are tuned to the facility's own loop, the same ninety seconds that played in the park and at the freight terminal. $friend's secret messages ride inside it and change one word. The captives know the loop by heart, and the guards have stopped hearing it, so it is the one voice upstairs does not listen to. That is how she taught them to trust a voice they could not see. When the loop stops, $friend says, everyone will know.\n\nThe reunion gets one unhurried moment before the purge countdown takes over again. $player and $friend can speak to each other before anyone asks either of them for anything.\n\n$player's choice in 2C shows here. If she freed a cart of captives, they came down with her, and they join $friend's people. If she transmitted the evidence, the upload is still running, the other sectors are sealed, and $friend's route was the only way in.\n\n$friend explains that the facility contains only a fraction of the missing millions. Freeing them will matter only if the broadcast reveals the locations of the remaining sites. $friend points toward the medical level, where the experiment records wait."
+  prose: "$player follows $friend's maintenance route into one partly unsecured detention sector, not a mass release. She expects rows of helpless captives. Instead, $friend speaks into $secret_channel.noun.a, coordinating prisoners through secret messages and sympathetic facility workers.\n\n$friend is beside the captives.\n\nThey are awake. The dose they were given is for the trip, and it wears off in the detention block. $friend says waking them was the easy part. Getting them to trust the announcements took longer.\n\nEach captive wears a plastic intake tag on the wrist, under the long sleeve, put on when they came down the ramp at the freight terminal. Every tag carries a designation and the same onward transfer date, already past. They were all due out before now. They are alive because $friend held them, one ticket at a time, from the medical terminal in the archive; she could reach nothing else. If $player has seen the held transfers, she knows the closing code on the tags, and she knows who wrote the tickets she could not place in 2B. If she freed a cart in 2C, the tags on the cart's captives are the same.\n\nThe $secret_channel.plural are tuned to the facility's own loop, the same ninety seconds that played in the park and at the freight terminal. $friend's secret messages ride inside it and change one word. The captives know the loop by heart, and the guards have stopped hearing it, so it is the one voice upstairs does not listen to. That is how she taught them to trust a voice they could not see. When the loop stops, $friend says, everyone will know.\n\nThe reunion gets one unhurried moment before the purge countdown takes over again. $player and $friend can speak to each other before anyone asks either of them for anything.\n\n$player's choice in 2C shows here. If she freed a cart of captives, they came down with her, and they join $friend's people. If she transmitted the evidence, the upload is still running, the other sectors are sealed, and $friend's route was the only way in.\n\n$friend explains that the facility contains only a fraction of the missing millions. Freeing them will matter only if the broadcast reveals the locations of the remaining sites. $friend lowers her voice: the surface gates need an authorization, and the one man who has it will not give it to her."
 - id: 3A.2
   anchor: scene-3a2--the-experiments
   title: The Experiments
@@ -133,10 +135,7 @@ facts:
     purpose: $player knows selected captives were being conditioned to support $antagonist.first’s public explanation.
   behavioral_experiments_known:
     purpose: $player knows the facility conducted the authored neurological/behavioral experiments.
-    on_assert:
-    - move: detention_medical_records
-      parent: medical_level
-      text: in the medical level
+    on_assert: []
   military_override_codes_available:
     purpose: $player holds the senior official's one-use authorization codes that can release the emergency surface gates once.
     on_assert:
@@ -175,6 +174,8 @@ facts:
     - move: player_watch
       parent: friend
       text: on $friend's wrist, under her sleeve
+  official_believes:
+    purpose: The senior official believes $player is not another of the facility's tests, because she has shown him proof, $friend has vouched for her, or she has said the changed word from the loop.
 placements:
   copied_secret_system_files:
     parent: player
@@ -196,10 +197,17 @@ placements:
   captives:
     parent: detention_level
   senior_official:
-    parent: captives
+    parent: medical_level
+    text: sitting apart from the other prisoners in the treatment room, a headset hanging unused around his neck
   friend:
     parent: detention_level
     text: beside the captives
+  records_cabinet:
+    parent: medical_level
+    text: standing open and empty against the wall of the treatment room
+  records_transfer_slip:
+    parent: medical_level
+    text: 'taped inside the door of the empty cabinet: All C-series treatment files to the executive office, tonight'
 beats:
 - id: override_deadline_3a
   at_turn: 9
@@ -310,7 +318,7 @@ reveals:
       text_when:
       - when:
         - possible_friend_reached
-        text: $friend looks up, goes completely still, and pulls $player into a tight embrace. "You're really here," she says, her voice breaking. When they step apart, $friend's sleeve rides up. $lines.watch_above_tag_3a "When I could finally look at it, I turned it over and knew it was the watch I gave you," $friend says. $lines.watch_closes_3a $lines.unhurried_moment_3a Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. $lines.prisoners_ready_3a $friend points toward the medical level, where the experiment records wait.
+        text: $friend looks up, goes completely still, and pulls $player into a tight embrace. "You're really here," she says, her voice breaking. When they step apart, $friend's sleeve rides up. $lines.watch_above_tag_3a "When I could finally look at it, I turned it over and knew it was the watch I gave you," $friend says. $lines.watch_closes_3a $lines.unhurried_moment_3a Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. $lines.prisoners_ready_3a $lines.medical_point_3a
       - when:
         - possible_friend_unreached
         text: $lines.friend_embrace_3a $lines.friend_greeting_really_3a When they step apart, $player sees the intake tag on $friend's wrist. It is stamped $friend_designation. $lines.unhurried_moment_3a Then she wipes her eyes and explains that freeing this block means little without exposing the other sites. $lines.prisoners_ready_3a $lines.medical_point_3a
@@ -341,19 +349,17 @@ reveals:
   variants:
     r1:
       realization_id: SL-3A-B-R1
-      intent: Corroborate $friend’s account with experiment records, establish that selected released captives were being conditioned for $antagonist.first’s narrative, and leave the framed official's separate revelation for later.
+      intent: 'Show the conditioning at work in the treatment room: a captive repeating the rescue story from a script, so $player sees that the planned survivors were conditioned for $antagonist.first’s narrative. Leave the framed official’s revelation for later.'
       commits:
         behavioral_experiments_known: true
         conditioned_release_plan_known: true
       helps_exit: []
       claim_id: k_sl_3a_b_r1
       says: $lines.conditioning_claim_3a
-      entities:
-      - detention_medical_records
+      entities: []
       reach: []
       relevance:
-        entity_ids:
-        - detention_medical_records
+        entity_ids: []
         priority: 0
       audience:
         kind: public
@@ -363,12 +369,12 @@ reveals:
       repeatable: false
       when:
         friend_reached: true
-      text: $friend shows $player experiment records. $lines.conditioned_story_3a $lines.official_waits_3a
+      text: "$friend stops $player at the door of the treatment room. Headsets hang on the chair backs, and a monitor loops one line: the rescue teams saved us. In the nearest chair a captive says it back, calm and word for word. $player reaches for his shoulder, and $friend catches her wrist. \"Not yet,\" she says. \"He doesn't know he's saying it.\" $lines.conditioned_story_3a $lines.official_waits_3a"
       speaker_text:
         friend: $lines.records_planned_3a $lines.conditioned_speech_3a
         theorist: $lines.records_planned_3a $lines.conditioned_speech_3a
         senior_official: $lines.records_planned_3a $lines.conditioned_speech_3a
-      earn_when: reads the experiment records
+      earn_when: listens to the captive in the treatment chair, reads the monitor script, or asks $friend what the treatment room is for
     r2:
       realization_id: SL-3A-B-R2
       intent: Inspect treatment setup, establish the behavioral-experiment program without claiming guaranteed mind control, without yet resolving how the group will leave the facility.
@@ -390,71 +396,12 @@ reveals:
       repeatable: false
       when:
         friend_reached: true
-      text: $friend shows $player the medical level. The prisoners were subjected to memory, compliance, and resistance experiments. $lines.official_waits_3a
+      text: '$friend shows $player the medical level. The prisoners were subjected to memory, compliance, and resistance experiments. The records cabinet at the end of the room hangs open and empty, and a transfer slip is taped inside its door: all C-series treatment files to the executive office, tonight. $lines.official_waits_3a'
       speaker_text:
         friend: $lines.medical_experiments_speech_3a
         theorist: $lines.medical_experiments_speech_3a
         senior_official: $lines.medical_experiments_speech_3a
       earn_when: enters the medical level
-- id: sl_3a_e
-  storylet_id: SL-3A-E
-  title: The Conditioning Records Confirm the Broadcast Plan
-  guidance:
-    pressure_role: After the medical level is entered, keep the records available as an optional confirmation of the conditioning plan without replaying the medical discovery or changing movement.
-    window:
-      earliest_turn: 0
-      target_turn: 6
-      latest_turn: 7
-    available_while:
-      friend_reached: true
-      behavioral_experiments_known: true
-      conditioned_release_plan_known: false
-    boundaries:
-    - secret_system_phase_two
-  from_outline:
-  - 3A.2
-  notes:
-    available_when: "- $player has reached $friend.\n- $player knows the facility ran behavioral experiments.\n- $player does not yet know the conditioning plan for released captives."
-    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- Detention medical records in the medical level"
-    dramatic_purpose: "- Keep the records as an optional second look after the medical level is entered.\n- Show that the planned survivors were prepared to support $antagonist.first’s story."
-    possible_realizations: "- $player reads the detention medical records with $friend.\n- The records confirm the conditioning plan without replaying the medical-level discovery."
-    effects: "- Sets `conditioned_release_plan_known`.\n- Does not move the group or repeat the medical-level discovery."
-    completion: '- $player understands that the planned survivors were conditioned to support $antagonist.first’s story.'
-    abort: '- The conditioning plan is already known.'
-    protected_boundary: '$lines.mind_control_boundary_3a'
-  variants:
-    r1:
-      realization_id: SL-3A-E-R1
-      intent: $player reads the detention medical records with $friend and confirms that planned survivors were conditioned to support $antagonist.first's story.
-      commits:
-        conditioned_release_plan_known: true
-      helps_exit: []
-      from_outline:
-      - 3A.2
-      claim_id: k_sl_3a_e_r1
-      says: $lines.conditioning_claim_3a
-      entities:
-      - detention_medical_records
-      reach: []
-      relevance:
-        entity_ids:
-        - detention_medical_records
-        priority: 10
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: true
-      repeatable: false
-      when:
-        friend_reached: true
-        behavioral_experiments_known: true
-      text: $friend shows $player experiment records. $lines.conditioned_story_3a $lines.official_waits_3a
-      speaker_text:
-        friend: $lines.records_planned_3a $lines.conditioned_speech_3a
-        theorist: $lines.records_planned_3a $lines.conditioned_speech_3a
-        senior_official: $lines.records_planned_3a $lines.conditioned_speech_3a
-      earn_when: reads the experiment records
 - id: sl_3a_d
   storylet_id: SL-3A-D
   title: The Framed Official's Window
@@ -466,7 +413,7 @@ reveals:
       latest_turn: 9
     available_while:
       friend_reached: true
-      behavioral_experiments_known: true
+      official_believes: true
     boundaries:
     - secret_system_phase_two
   from_outline:
@@ -505,13 +452,13 @@ reveals:
       repeatable: false
       when:
         friend_reached: true
-        behavioral_experiments_known: true
+        official_believes: true
       text: The senior official $antagonist.first framed gives $player one-use authority for the emergency surface gates. It expires when $antagonist.first activates his new authority. $lines.friend_checkpoint_turns_3a
       speaker_text:
         friend: $lines.authorization_opens_3a It expires when $antagonist.first activates his new authority.
         theorist: $lines.authorization_opens_3a It expires when $antagonist.first activates his new authority.
         senior_official: $lines.authorization_opens_3a It expires when $antagonist.first activates his new authority.
-      earn_when: speaks with the senior official
+      earn_when: takes the authorization codes from the senior official, or speaks with the senior official after he believes her
     r2:
       realization_id: SL-3A-D-R2
       intent: The official proves the gate authorization is real with a limited system response, making its approaching expiry visible while the codes stay in $player's hands for the final escape.
@@ -535,7 +482,7 @@ reveals:
       repeatable: false
       when:
         friend_reached: true
-        behavioral_experiments_known: true
+        official_believes: true
       text: The framed official proves the emergency gate authorization is real. The brief panel response shows the one-use code is about to expire. $lines.friend_checkpoint_turns_3a
       speaker_text:
         friend: $lines.panel_expiry_3a
@@ -867,6 +814,114 @@ reveals:
         - badge_craft_noted
         text: $theorist steps up to the reader. $lines.reader_opens_3a $lines.people_watch_reader_3a It is the same ease he showed at the gate.
       earn_when: watches the checkpoint reader
+- id: sl_3a_j
+  storylet_id: SL-3A-J
+  title: One Piece of Paper
+  guidance:
+    pressure_role: Make the framed official a person who has to be won, not a gate that opens when the right room is visited.
+    window:
+      earliest_turn: 0
+      target_turn: 7
+      latest_turn: 9
+    available_while:
+      friend_reached: true
+      behavioral_experiments_known: true
+    boundaries:
+    - secret_system_phase_two
+  from_outline:
+  - 3A.3
+  notes:
+    available_when: "- $player has reached $friend and has seen the treatment room.\n- The senior official does not yet believe $player."
+    participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- The imprisoned senior official\n- The copied $secret_system files"
+    dramatic_purpose: "- Make the official's trust something $player earns three ways.\n- Give the copied files their first real use."
+    possible_realizations: "- $player shows him his own entry in the copied files.\n- $friend vouches for $player after he has watched her react to the treatment room.\n- $player says the changed word from the radio loop."
+    effects: '- May set `official_believes`.'
+    completion: '- The official believes $player.'
+    abort: $lines.scene_abort_3a
+    protected_boundary: $lines.mind_control_boundary_3a
+  variants:
+    r1:
+      realization_id: SL-3A-J-R1
+      intent: $player shows the official his own entry in the copied files, and he believes her.
+      commits:
+        official_believes: true
+      helps_exit: []
+      from_outline:
+      - 3A.3
+      claim_id: k_sl_3a_j_r1
+      says: $player shows the senior official his own entry in the copied files.
+      audience: public
+      entities:
+      - player
+      - senior_official
+      reach:
+      - senior_official
+      relevance:
+        entity_ids:
+        - senior_official
+        priority: 5
+      voiceable: true
+      repeatable: false
+      when:
+        friend_reached: true
+        behavioral_experiments_known: true
+      text: $player puts the copied files in the senior official's hands. "They told the whole country I did this," he says, without turning a page. "Show me one piece of paper that says otherwise." She finds his name in the files and turns the page to him. He reads it twice before he speaks. "Then someone was keeping count," he says.
+      earn_when: shows the senior official his own entry in the copied files, or hands him the copied files
+    r2:
+      realization_id: SL-3A-J-R2
+      intent: $friend vouches for $player after the official has watched her face in the treatment room.
+      commits:
+        official_believes: true
+      helps_exit: []
+      from_outline:
+      - 3A.3
+      claim_id: k_sl_3a_j_r2
+      says: $friend vouches for $player to the senior official.
+      audience: public
+      entities:
+      - player
+      - senior_official
+      reach:
+      - senior_official
+      relevance:
+        entity_ids:
+        - senior_official
+        priority: 5
+      voiceable: true
+      repeatable: false
+      when:
+        friend_reached: true
+        behavioral_experiments_known: true
+      earn_when: asks $friend to vouch for $player to the senior official, or $friend vouches for her
+      text: $friend crouches by the senior official's chair so their eyes are level. "She walked into that room and saw what I see every night," she says. "Look at her face." The senior official studies $player for a long moment. Then he nods once.
+    r3:
+      realization_id: SL-3A-J-R3
+      intent: $player says the changed word from the radio loop, and the official believes her.
+      commits:
+        official_believes: true
+      helps_exit: []
+      from_outline:
+      - 3A.3
+      claim_id: k_sl_3a_j_r3
+      says: $player says the radio loop word to the senior official.
+      audience: public
+      entities:
+      - player
+      - senior_official
+      reach:
+      - senior_official
+      relevance:
+        entity_ids:
+        - senior_official
+        priority: 5
+      voiceable: true
+      repeatable: false
+      when:
+        friend_reached: true
+        behavioral_experiments_known: true
+        radio_loop_known: true
+      text: $player says the changed word from the radio loop, quietly. The senior official's head comes up. "I have heard that word through the wall for weeks," he says. "I thought I was the only one who understood it."
+      earn_when: says the changed word from the radio loop to the senior official
 bridge:
 - id: bridge_3a_command_assault
   kind: bridge
@@ -915,8 +970,8 @@ wants:
   theorist: To get through the locked doors ahead before the guards can regroup.
   senior_official: To get out, and to be believed when he says he was blamed for something he did not do.
 lines:
-  medical_point_3a: $friend points toward the medical level, where the experiment records wait.
-  official_waits_3a: The senior official waits among the government prisoners.
+  medical_point_3a: $friend lowers her voice. "They will rise on your word. But not into a sealed building. The surface gates need an authorization, and the one man down here who has it will not give it to me. He thinks I am another of their tests. They had him in the treatment wing tonight."
+  official_waits_3a: The senior official sits apart in the treatment wing.
   friend_checkpoint_turns_3a: $friend turns toward the prisoners at the checkpoints.
   awake_captives_3a: 'They are awake: the dose they were given is for the trip, and it wears off in the detention block.'
   friend_embrace_then_3a: $friend looks up, goes completely still, and then pulls $player into a tight embrace.
@@ -925,15 +980,15 @@ lines:
   friend_greeting_really_3a: "\"You're really here,\" she says, her voice breaking."
   friend_wipes_3a: Then $friend wipes her eyes and turns back to her secret messages.
   prisoners_ready_3a: The prisoners here are ready to move, she says, and they will go on $player's word once there is a way out.
-  friend_points_3a: She points toward the medical level, where the experiment records wait.
+  friend_points_3a: She lowers her voice. "They will rise on your word. But not into a sealed building. The surface gates need an authorization, and the one man down here who has it will not give it to me. He thinks I am another of their tests. They had him in the treatment wing tonight."
   network_speech_3a: $friend.last's been organizing everyone with secret announcements over the $secret_channel.plural.
   watch_above_tag_3a: $player's watch is on her wrist, above an intake tag stamped $friend_designation.
   unhurried_moment_3a: For one unhurried moment nobody asks anything of either of them.
   network_exposure_speech_3a: $friend.last says freeing this block means little unless we expose the other sites.
   mind_control_boundary_3a: '- Do not invent successful mind control beyond the specific authored methods and goals.'
-  conditioning_claim_3a: $friend shows $player experiment records proving planned "survivors" were conditioned to support $antagonist.first's story.
-  conditioned_story_3a: They prove planned survivors were conditioned to support $antagonist.first's story.
-  records_planned_3a: Those records prove the "survivors" were planned.
+  conditioning_claim_3a: $player watches a conditioned captive repeat the rescue story word for word, taught by a script on a monitor.
+  conditioned_story_3a: The script teaches planned survivors to support $antagonist.first's story.
+  records_planned_3a: That script proves the "survivors" were planned.
   conditioned_speech_3a: They were conditioned to support $antagonist.first's story.
   medical_experiments_speech_3a: The medical level is where they ran memory, compliance, and resistance experiments on the prisoners.
   authorization_opens_3a: That authorization opens the emergency surface gates, but only once.
