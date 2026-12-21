@@ -373,7 +373,8 @@ def test_scene_2a_unrelated_actions_match_neither_evidence_candidate(player_inpu
 def test_scene_2a_c_r5_delivery_text_points_to_the_supervisor_action() -> None:
     item = next(item for item in PACKAGE.knowledge.knowledge if item.id == "k_sl_2a_c_r5")
 
-    assert "shift supervisor grants access" in item.delivery_text
+    assert "He signs them in on his own name" in item.delivery_text
+    assert "restricted infrastructure corridors are open to them" in item.delivery_text
 
 
 def test_authored_handoff_returns_the_projected_candidate_and_delivery() -> None:

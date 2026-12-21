@@ -102,7 +102,7 @@ def test_3a_reunited_statements_project_together_and_shrink_the_scene_prompt() -
             )
         )
     ]
-    assert len(authored_lines) == 6
+    assert len(authored_lines) == 4
     assert all(NEW_A_R1_STATEMENT not in line and NEW_A_R2_STATEMENT not in line for line in authored_lines)
 
 

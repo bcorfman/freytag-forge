@@ -80,12 +80,12 @@ def test_supervisor_warning_fires_at_turn_three_once_and_not_again(monkeypatch: 
     engine = _engine(monkeypatch, state, [_payload() for _ in range(5)])
 
     first = engine.turn("Read the alarm log.")
-    second = engine.turn("Ask Brandon about the badges.")
+    second = engine.turn("Look at the badge reader.")
     assert WARNING not in _texts(first)
     assert WARNING not in _texts(second)
     assert not _has_true_fact(state, "supervisor_impatient")
 
-    third = engine.turn("Inspect the gate.")
+    third = engine.turn("Watch the supervisor.")
     assert state.turn_index - state.scene_entered_at_turn == 3
     assert _texts(third).count(WARNING) == 1
     assert _has_true_fact(state, "supervisor_impatient")
@@ -108,7 +108,7 @@ def test_quick_diagnosis_leaves_before_supervisor_warning(monkeypatch: pytest.Mo
     )
 
     first = engine.turn("Feel the cooling lines at the manifold.")
-    second = engine.turn("Explain the pressure fault and the ventilation problem to the supervisor.")
+    second = engine.turn("Tell the supervisor the pressure is bleeding off the return line.")
 
     assert state.turn_index == 2
     assert state.current_scene_id == "2B"

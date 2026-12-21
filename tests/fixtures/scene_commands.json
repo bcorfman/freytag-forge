@@ -24,5 +24,12 @@
   {"scene": "3A", "true_facts": ["friend_reached", "uprising_prepared", "behavioral_experiments_known"], "command": "Ask Michelle to vouch for me.", "expected": "k_sl_3a_j_r2", "turn_index": 0},
   {"scene": "3A", "true_facts": ["friend_reached", "uprising_prepared", "behavioral_experiments_known", "radio_loop_known"], "command": "Say the changed word to the senior official.", "expected": "k_sl_3a_j_r3", "turn_index": 0},
   {"scene": "2C", "true_facts": ["combined_broadcast_rescue_plan_known"], "command": "Open the stair door.", "expected": "k_sl_2c_i_r1", "turn_index": 0},
-  {"scene": "2C", "true_facts": ["combined_broadcast_rescue_plan_known"], "command": "Force the stair door.", "expected": "k_sl_2c_i_r2", "turn_index": 0}
+  {"scene": "2C", "true_facts": ["combined_broadcast_rescue_plan_known"], "command": "Force the stair door.", "expected": "k_sl_2c_i_r2", "turn_index": 0},
+  {"scene": "2A", "true_facts": [], "command": "Tell the pump tech the supervisor wants him at pump three.", "expected": "k_sl_2a_i_r1", "turn_index": 0},
+  {"scene": "2A", "true_facts": [], "command": "Ask the pump tech to read me the number on the pump.", "expected": "k_sl_2a_i_r2", "turn_index": 0},
+  {"scene": "2A", "true_facts": [], "command": "Take the pump tech's badge.", "expected": "k_sl_2a_i_r2", "turn_index": 0},
+  {"scene": "2A", "true_facts": [], "command": "Knock out the pump tech.", "expected": "k_sl_2a_i_r4", "turn_index": 0},
+  {"scene": "2A", "true_facts": [], "command": "Hide the pump tech in the shed.", "expected": "k_sl_2a_i_r3", "turn_index": 0},
+  {"scene": "2A", "true_facts": [], "command": "Look at the badge reader.", "expected": "k_sl_2a_e_r1", "turn_index": 0},
+  {"scene": "2A", "true_facts": ["manifold_fault_found"], "command": "Tell the supervisor the pressure is bleeding off the return line.", "expected": "k_sl_2a_c_r5", "turn_index": 0}
 ]
