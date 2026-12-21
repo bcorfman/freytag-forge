@@ -343,7 +343,7 @@ reveals:
       repeatable: false
       when:
         broadcast_started: true
-      text: '$antagonist.first cuts into the broadcast and calls them terrorists. $player answers him on air with her own photograph from the $evidence_case.noun: RETAINED, left behind as bait. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
+      text: '$antagonist.first cuts into the broadcast and calls them terrorists. $player answers him on air with her own photograph from the $evidence_case.noun, stamped RETAINED. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
       text_when:
       - when:
         - broadcast_loop_confirmed
