@@ -452,6 +452,7 @@ reveals:
     available_while:
       back_door_examined: false
       patrol_in_house: false
+      patrol_on_scene: false
     boundaries: &id001
     - secret_system_selection_system
     - theorist_history

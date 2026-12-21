@@ -806,19 +806,23 @@ disclosure_guards:
     unlock_fact: drawer_initials_found
   back_door_evidence_guard:
     terms:
-    - splinters around the frame point outward
-    - splinters at the back door point outward
-    - splinters point outward
+    - splinter
+    - splinters
     - splintered outward
     - broken from inside
     - broken from the inside
     - broke the door from within
     - forced from inside
     - forced from the inside
+    - forced open from within
     - bolt is still thrown
     - deadbolt is still thrown
+    - remains thrown
     - split around the deadbolt
     - staged break-in
+    - staged the break-in
+    - staged a break-in
+    - break-in was staged
     unlock_fact: back_door_examined
 unplaced_facts:
   false_identities_ready:
