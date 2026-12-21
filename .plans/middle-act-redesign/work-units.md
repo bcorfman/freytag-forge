@@ -27,11 +27,9 @@ Units are ordered so that the cheapest, clearest wins come first.
 
 | Unit | State |
 | --- | --- |
-| U1 | story edits and green tests done (2026-12-21) |
-| U2 | story edits done and committed; old-test updates running in Ringer |
-| U3 | story edits done and committed; old-test updates running in Ringer |
-| U4 | red tests done; story edits done and committed; old-test updates queued |
-| U5 | story edits done and committed (2B radio beats, 2C leverage line); tests queued |
+| U1 to U5 | story edits and green tests done; full suite green (2026-12-21) |
+| Heist revision (2B heist, 2C case dilemma, act 3 around one case) | story edits, red tests and green tests done; full suite 6177 passed (2026-12-21). Gap rules clean on t_2a_2b, t_2b_2c, t_2c_3a. Not yet played: pacing, whether the swap reads clearly, and the three-way 2C choice against the turn budget need a playthrough |
+| Heist costs (V4) | partly in: ending lines for carts_gone and case_handed_over. Still to do: plate readers in 3B and 3C, the knock-out trust cost in the 3B goodbye, stretching blocks_sealed_late and theorist_hurt_at_relay |
 | Emotional pass | partly in the prose of U1 to U5; the dedicated read-through is still to do |
 
 ## U1: Remove the recited steps and the empty hurry lines (subtractive)
