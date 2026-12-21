@@ -100,6 +100,7 @@
     "tests/test_2c_paths_repro.py": 0.0,
     "tests/test_2c_probe_fixes.py": 0.15,
     "tests/test_2c_turn_one_copy.py": 0.1,
+    "tests/test_middle_act_u1.py": 0.1,
     "tests/test_3a_records_followup.py": 0.8,
     "tests/test_3c_cue_chain.py": 2.47,
     "tests/test_3c_cue_wording.py": 0.0,
