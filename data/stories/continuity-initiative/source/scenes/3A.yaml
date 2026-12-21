@@ -852,9 +852,12 @@ reveals:
       when:
         friend_reached: true
         behavioral_experiments_known: true
-        case_handed_over: false
       text: $player sets the $evidence_case.noun on the table and opens its latch. Among the pages inside, she turns to the senior official's own entry and puts it in his hands. "They told the whole country I did this," he says, and he reads it twice before he speaks again. "Then someone was keeping count."
-      earn_when: shows the senior official his own entry in the $evidence_case.noun, or opens the $evidence_case.noun in front of him
+      earn_when: shows or tells the senior official what his own entry in the $evidence_case.noun says
+      text_when:
+      - when:
+        - case_handed_over
+        text: $player tells him what the $evidence_case.noun held, the case now on $executive's desk, and recites his own entry from memory. "They told the whole country I did this," he says, and he asks her to say it twice. "Then someone was keeping count."
     r2:
       realization_id: SL-3A-J-R2
       intent: $friend vouches for $player after the official has watched her face in the treatment room.
