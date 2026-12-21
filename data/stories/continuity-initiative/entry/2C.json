@@ -907,6 +907,12 @@
       },
       {
         "object": null,
+        "predicate": "wk_parent",
+        "subject": "transfer_stair_door",
+        "value": "purge_chamber"
+      },
+      {
+        "object": null,
         "predicate": "wk_place_text",
         "subject": "broadcast_uplink",
         "value": "at the end of the command corridor"
@@ -1012,6 +1018,12 @@
         "predicate": "wk_place_text",
         "subject": "transfer_carts",
         "value": "at the other end of the command corridor"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "transfer_stair_door",
+        "value": "set into the wall past the transfer carts, its lock a plate with three square notches"
       },
       {
         "object": null,
@@ -1263,6 +1275,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "transfer_carts",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "transfer_stair_door",
         "value": "in"
       },
       {

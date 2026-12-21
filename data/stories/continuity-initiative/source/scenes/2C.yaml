@@ -24,6 +24,8 @@ items:
 - corridor_camera
 - monitor_light
 - cart_tags
+- transfer_stair_door
+- route_clue
 setting: []
 prop_pool: []
 entry: "Guards close the command corridor at both ends. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. She looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first $executive.last. \"$antagonist.first means to kill everyone below us, my people too. Help me remove him, $theorist, and I will give you $friend.\" $player still carries the copied $secret_system files.\n\n"
@@ -178,6 +180,23 @@ facts:
       source_entity: friend
       fallback_text: $friend's route leads to $executive's secured office. The office contains the manual command controls.
       nudge_text: $friend's route crosses the command level, and she wouldn't take a risk like that without a purpose.
+  transfer_door_opened:
+    purpose: $player has opened the notched transfer stair door with the key she carried from the park.
+    delivery:
+      source_kind: observation
+      source_entity: player
+      fallback_text: $player fits the $route_clue.noun into the plate on the stair door. Three square notches take it, and the lock turns without a sound.
+      cue_text: The stair door has a plate with three square notches in it.
+      nudge_text: The plate on the stair door has three square notches. They are the same shape as the $route_clue.noun in $player's pocket.
+  transfer_door_forced:
+    purpose: $theorist has forced the notched transfer stair door with a card, and the lock has tripped an alarm.
+    delivery:
+      source_kind: observation
+      source_entity: theorist
+      fallback_text: $theorist works a card into the seam of the stair door and the lock gives with a crack. Somewhere above them a siren starts.
+      nudge_text: $theorist is already looking at the seam of the stair door, and at the guards behind them.
+  transfer_stairs_reached:
+    purpose: $player and $theorist have gone through the transfer stair door and are on the stairs to the detention levels.
 placements:
   copied_secret_system_files:
     parent: player
@@ -202,6 +221,9 @@ placements:
   corridor_guards:
     parent: purge_chamber
     text: holding both ends of the command corridor
+  transfer_stair_door:
+    parent: purge_chamber
+    text: set into the wall past the transfer carts, its lock a plate with three square notches
 beats:
 - id: purge_window_2c
   at_turn: 5
@@ -489,6 +511,7 @@ reveals:
         combined_broadcast_rescue_plan_known: true
         purge_alarm_active: true
         purge_recovery_ready: true
+        transfer_door_forced: true
       helps_exit:
       - t_2c_3a
       from_outline:
@@ -703,6 +726,85 @@ reveals:
         purge_window_missed: false
       text: Whatever goes out will be seen.
       earn_when: checks the monitor light on the uplink
+- id: sl_2c_i
+  storylet_id: SL-2C-I
+  title: The Notched Door
+  guidance:
+    pressure_role: Turn the $route_clue.noun into the key to the way down, and let a rushed player pay for forcing the lock instead.
+    window:
+      earliest_turn: 0
+      target_turn: 8
+      latest_turn: 12
+    available_while:
+      combined_broadcast_rescue_plan_known: true
+    boundaries:
+    - secret_system_phase_two
+  from_outline:
+  - 2C.5
+  notes:
+    available_when: "- $friend's route is known and the transfer stair door is in reach."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The $route_clue.noun\n- Transfer stair door"
+    dramatic_purpose: "- Give the $route_clue.noun its one use: $friend left it so $player could reach her.\n- Make forcing the lock a real cost, not a dead end."
+    possible_realizations: "- $player fits the $route_clue.noun to the three notches.\n- $theorist forces the lock with a card and trips an alarm."
+    effects: "- May set `transfer_door_opened`.\n- May set `transfer_door_forced`."
+    completion: '- The transfer stair door stands open.'
+    abort: $lines.abort_2c
+    protected_boundary: $lines.protected_boundary_2c
+  variants:
+    r1:
+      realization_id: SL-2C-I-R1
+      intent: $player fits the $route_clue.noun to the three square notches and the transfer stair door opens without an alarm.
+      commits:
+        transfer_door_opened: true
+      helps_exit: []
+      from_outline:
+      - 2C.5
+      claim_id: k_sl_2c_i_r1
+      says: $player opens the transfer stair door with the $route_clue.noun.
+      audience: public
+      entities:
+      - player
+      - route_clue
+      - transfer_stair_door
+      reach:
+      - transfer_stair_door
+      relevance:
+        entity_ids:
+        - transfer_stair_door
+        priority: 5
+      when:
+        combined_broadcast_rescue_plan_known: true
+      earn_when: fits the $route_clue.noun to the notched lock on the transfer stair door, or unlocks the stair door with it
+      voiceable: true
+      repeatable: false
+      text: $player fits the $route_clue.noun into the plate on the stair door. Three square notches take it. The lock turns without a sound, and the door opens on concrete stairs going down. $friend left that $route_clue.noun under a park bench for her to find, and it has been in $player's pocket ever since.
+    r2:
+      realization_id: SL-2C-I-R2
+      intent: $theorist forces the notched lock with a card, and the alarm he trips starts the lockdown early.
+      commits:
+        transfer_door_forced: true
+      helps_exit: []
+      from_outline:
+      - 2C.5
+      claim_id: k_sl_2c_i_r2
+      says: $theorist forces the transfer stair door, and a siren starts somewhere above.
+      audience: public
+      entities:
+      - player
+      - theorist
+      - transfer_stair_door
+      reach:
+      - transfer_stair_door
+      relevance:
+        entity_ids:
+        - transfer_stair_door
+        priority: 5
+      when:
+        combined_broadcast_rescue_plan_known: true
+      earn_when: has $theorist force the transfer stair door, or breaks the lock on it
+      voiceable: true
+      repeatable: false
+      text: $theorist drops to one knee, works a card into the seam of the stair door, and leans. The lock gives with a crack. Somewhere above them a siren starts, thin and far away. "That will have been heard," he says. The door swings open on the stairs.
 bridge:
 - id: bridge_2c_combined_plan
   kind: bridge
@@ -747,6 +849,23 @@ bridge:
     repeatable: false
     commits_subset:
       purge_window_missed: true
+- id: bridge_2c_stairs_opened
+  kind: bridge
+  when:
+  - transfer_door_opened
+  commits:
+    transfer_stairs_reached: true
+  realized_by:
+  - sl_2c_i
+- id: bridge_2c_stairs_forced
+  kind: bridge
+  when:
+  - transfer_door_forced
+  commits:
+    transfer_stairs_reached: true
+  realized_by:
+  - sl_2c_i
+  - sl_2c_e
 incidents:
 - id: i_2c_executive_corridor
   reveal: sl_2c_d
@@ -766,6 +885,7 @@ exit:
   priority: 10
   when_all:
   - combined_broadcast_rescue_plan_known
+  - transfer_stairs_reached
   needs:
   - item: theorist
     relation: exists
@@ -778,6 +898,7 @@ order:
   - SL-2C-C
   - SL-2C-D
   - SL-2C-E
+  - SL-2C-I
   deliveries:
   - purge_clock_started
   - purge_window_missed
@@ -799,6 +920,8 @@ order:
   - k_purge_recovery_ready
   - k_sl_2c_e_route_effects
   - k_purge_window_missed
+  - k_sl_2c_i_r1
+  - k_sl_2c_i_r2
 wants:
   theorist: To hear exactly what is being offered while keeping the guards off $player.
   executive: To win help against the man in charge before he turns on her own people, while giving up little.

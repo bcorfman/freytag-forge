@@ -17,12 +17,13 @@
       "SL-2B-C",
       "SL-2C-C",
       "SL-2C-D",
+      "SL-2C-I",
       "SL-3A-A",
       "SL-3A-B",
       "SL-3A-D",
       "SL-3A-C"
     ],
-    "turns": 42
+    "turns": 43
   },
   "runtime": {
     "active_event_ids": [
@@ -47,6 +48,7 @@
       "SL-2B-C",
       "SL-2C-C",
       "SL-2C-D",
+      "SL-2C-I",
       "SL-3A-A",
       "SL-3A-B",
       "SL-3A-C",
@@ -57,6 +59,7 @@
       "bridge_2a_restricted_access",
       "bridge_2b_archive_crisis",
       "bridge_2c_combined_plan",
+      "bridge_2c_stairs_forced",
       "bridge_3a_command_assault",
       "detention_lockdown_3a",
       "friend_tea_cools_1a",
@@ -73,12 +76,12 @@
       "watch_with_friend_3a"
     ],
     "phase": "climax",
-    "scene_entered_at_turn": 42,
+    "scene_entered_at_turn": 43,
     "staged_cue_fact_id": "human_security_control",
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 42
+    "turn_index": 43
   },
   "scene_id": "3B",
   "schema": 1,
@@ -380,6 +383,12 @@
     {
       "object": null,
       "predicate": "knowledge_narrated",
+      "subject": "k_sl_2c_i_r2",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "knowledge_narrated",
       "subject": "k_sl_3a_a_r2",
       "value": "true"
     },
@@ -567,7 +576,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "2520"
+      "value": "2580"
     },
     {
       "object": null,
@@ -602,6 +611,18 @@
     {
       "object": null,
       "predicate": "theorist_secret_system_role_known",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "transfer_door_forced",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "transfer_stairs_reached",
       "subject": "story",
       "value": "true"
     },

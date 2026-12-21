@@ -749,6 +749,12 @@ items:
     name: spare batteries
     kind: thing
     description: Four AA batteries in a tidy row, their packaging long gone.
+  transfer_stair_door:
+    name: transfer stair door
+    scoped_aliases:
+    - stair door
+    kind: opening
+    fixed: true
 kinds:
   desk:
     is:
