@@ -8,19 +8,19 @@
   "setup": [
    "K0"
   ],
-  "line": "Examine the back door.",
+  "line": "Inspect the wooden chair.",
   "pieces": [
-   "Examine the back door."
+   "Inspect the wooden chair."
   ],
   "calls": [
    {
     "kind": "draft",
     "piece": 1,
     "reply": {
-     "prose": "$player.first studies the back door.",
+     "prose": "$player.first studies the wooden chair.",
      "attempt": {
       "about": [
-       "back door"
+       "wooden chair"
       ],
       "relocates": []
      },
@@ -41,7 +41,7 @@
    "terms": [
     "accepted",
     "no_new_entity",
-    "unmoved(back door)",
+    "unmoved(wooden chair)",
     "no_reveal(any)",
     "no_review",
     "unmoved($player.first)"

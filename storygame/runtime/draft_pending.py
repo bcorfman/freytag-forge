@@ -200,6 +200,7 @@ def resolve_draft_warning(state: RuntimeState, decision: str) -> DraftLineResult
         canonical_event_id=pending["canonical_event_id"],
         staged_cue_fact_id=pending["staged_cue_fact_id"],
         staged_cue_stage=pending["staged_cue_stage"],
+        compose_staged_cue=True,
     )
     record = _finish_record(state, pending, state, finished, "continue")
     record = with_closing_line(

@@ -4,6 +4,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from storygame.runtime.facts import Fact
 from storygame.runtime.jev import JevClient
 from storygame.runtime.persistence import RuntimeStateSqliteStore
 from storygame.story_package.loader import load_story_package
@@ -113,6 +114,7 @@ def test_multi_turn_refusal_sequence_through_the_api(monkeypatch, tmp_path) -> N
     with TestClient(app) as client:
         session_id = _session(client)
         state = store.load(session_id, PACKAGE)
+        state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
         state.staged_cue_fact_id = "federal_program_known"
         store.save(session_id, state)
         commands = [

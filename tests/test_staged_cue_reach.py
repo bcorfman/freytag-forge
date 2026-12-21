@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from storygame.runtime.cloudflare import CloudflareTurnProvider
 from storygame.runtime.contracts import NarrationSegment, TurnProposal
+from storygame.runtime.facts import Fact
 from storygame.runtime.item_facts import ItemFactsProvider
 from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
@@ -114,6 +115,7 @@ def test_cue_without_reach_requirement_is_unchanged() -> None:
 def test_continuity_cue_is_hidden_in_the_truck_but_available_in_the_house() -> None:
     state, provider, engine = _real_boarding_engine()
     package = state.package
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     delivery = next(item for item in package.deliveries if item.fact_id == "federal_program_known")
     state.staged_cue_fact_id = delivery.fact_id
     state.staged_cue_stage = 1
@@ -121,9 +123,10 @@ def test_continuity_cue_is_hidden_in_the_truck_but_available_in_the_house() -> N
     result = engine.turn("Get in.")
 
     assert delivery.cue_text not in result.narration
-    assert state.staged_cue_fact_id == delivery.fact_id
+    assert state.staged_cue_fact_id is None
     assert delivery.fact_id not in state.delivered_cue_ids
 
-    assert world_for(package, state.facts).move("player", "friend_home").ok
+    assert world_for(package, state.facts).move("player", "kitchen").ok
+    engine._activate_pacing()
     proposal = TurnProposal(segments=(NarrationSegment(kind="narration", text="The house is quiet."),))
     assert delivery.cue_text in provider._compose_staged_cue(proposal).narration

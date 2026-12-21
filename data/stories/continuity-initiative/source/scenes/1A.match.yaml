@@ -5,22 +5,24 @@ claims:
     aliases:
     - $friend.lower abduction suspicion
     action_evidence:
-    - - search
+    - - look
       - examine
       - inspect
       - check
-    - - kitchen
-      - back door
-      - forced lock
-      - overturned chair
+      - study
+    - - back door
+      - door frame
+      - frame
+      - back door frame
+      - deadbolt
+      - splinters
     must_convey:
-    - - phone
-    - - tablet
-    - - chair
-    - - door
-      - forced entry
+    - - deadbolt
     - - outward
       - from inside
+    - - chair
+    - - tablet
+      - work bag
     leak_terms:
     - $friend.lower abduction suspicion
     not_yet_known: Whether $friend left of her own will.

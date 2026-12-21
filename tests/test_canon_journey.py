@@ -148,6 +148,7 @@ def _drive(engine: RuntimeEngine, provider: _ScriptedProvider, selection: str | 
         assert world.move("player", "truck_driver_seat").ok
     provider.selected = [selection] if selection else []
     command = {
+        "k_sl_1a_a_r1": "Inspect the back door.",
         "k_sl_1b_d_r1": "Look under the park bench.",
         "k_sl_1b_b_r2": sw("Ask the man about $friend.first."),
         "k_sl_1b_c_r1": "Open the service gate.",

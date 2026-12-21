@@ -268,19 +268,8 @@ def test_overlay_changes_effective_package_hash_and_assembled_prompt(tmp_path) -
     override = {
         "replacements": [
             {
-                "old": (
-                    sw("$friend.first's home is otherwise untouched, but the back door has been forced. ")
-                    + sw(
-                        "The deadbolt is still thrown. $friend.first is missing, and her tablet and work bag are gone. "
-                    )
-                    + sw("$player.first knows $friend.first would not leave her kitchen like this.")
-                ),
-                "new": (
-                    sw("$friend.first's home is otherwise untouched, but the back door has been forced. ")
-                    + sw("The deadbolt is definitely still thrown. $friend.first is missing, and her tablet ")
-                    + "and work bag are gone. "
-                    + sw("$player.first knows $friend.first would not leave her kitchen like this.")
-                ),
+                "old": sw("$friend.first's house is quiet. She and her tablet and work bag are missing."),
+                "new": sw("$friend.first's house is unusually quiet. She and her tablet and work bag are missing."),
             }
         ]
     }
@@ -297,8 +286,8 @@ def test_overlay_changes_effective_package_hash_and_assembled_prompt(tmp_path) -
     )
 
     prompt = prompt_for(overlay, "1A", PLAYER_INPUT, "1A.1")
-    assert "The deadbolt is definitely still thrown." in prompt["user"]
-    assert "The deadbolt is still thrown." not in prompt["user"]
+    assert sw("$friend.first's house is unusually quiet.") in prompt["user"]
+    assert sw("$friend.first's house is quiet.") not in prompt["user"]
 
 
 def test_ledger_rows_round_trip_through_log(tmp_path, capsys) -> None:
@@ -1744,7 +1733,7 @@ def test_a_beat_carries_the_progress_of_the_beats_before_it(monkeypatch) -> None
     scene = prompts["user"].split("SCENE:")[1].split("CONSTRAINTS:")[0]
     constraints = prompts["user"].split("CONSTRAINTS:")[1]
 
-    earlier = "to a removal too deliberate to be looting"
+    earlier = "The splinters at the back door point outward"
     assert earlier in scene, "beat 1A.1's reveal must be established knowledge by beat 1A.4"
     assert "k_sl_1a_a_r1" not in constraints, "an established reveal must not still be offered"
     assert "k_sl_1a_c_r2 in selected_knowledge_ids" in constraints, "1A.4's own reveal stays on offer"

@@ -122,6 +122,7 @@ def test_a_dropped_state_change_needs_no_repair_call() -> None:
 
 def test_a_valid_state_change_still_applies() -> None:
     state = _state()
+    assert world_for(state.package, state.facts).move("player", "back_hall").ok
 
     result = apply_changes(state, (_parsed_change(),))
 

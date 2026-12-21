@@ -13,7 +13,7 @@ from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 HOUSE_ARRIVAL = sw("$player.first steps outside. Her truck is parked at the curb.")
-OUTSIDE_ARRIVAL = sw("$player.first goes back inside through the forced back door.")
+OUTSIDE_ARRIVAL = sw("$player.first goes back inside through the front door.")
 
 
 def provider_must_not_be_called(_command: str) -> dict[str, object]:

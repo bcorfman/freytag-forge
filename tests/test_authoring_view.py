@@ -68,7 +68,9 @@ def test_exported_records_cover_frontend_keys():
     for section in ("canonical_bridge_events", "canonical_resolution_events"):
         assert all(set(item) >= ROUTE_EVENT_KEYS_READ_BY_JS for item in view["routes"][section])
     assert set(legacy["knowledge.yaml"]["knowledge"][0]) <= set(view["knowledge"]["knowledge"][0])
-    assert set(legacy["pacing.yaml"]["events"][0]) <= set(view["pacing"]["events"][0])
+    assert set(legacy["pacing.yaml"]["events"][0]) <= set(
+        next(event for event in view["pacing"]["events"] if event["id"] == "player_steadies_1a")
+    )
     assert set(legacy["pacing.yaml"]["transitions"][0]) <= set(view["pacing"]["transitions"][0])
 
 
