@@ -27,14 +27,14 @@ items:
 - route_clue
 setting: []
 prop_pool: []
-entry: "Guards close the command corridor at both ends. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. She looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first $executive.last. \"$antagonist.first means to kill everyone below us, my people too. Help me remove him, $theorist, and I will give you $friend.\" Her eyes drop to the $evidence_case.noun in $player's arms. \"And that is what he is afraid of,\" she says. \"I would like it on my desk. In return, the carts behind me stay exactly where they are.\""
+entry: "Guards close the command corridor at both ends, and behind them a line of transfer carts waits, captives strapped into every one. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. She looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first $executive.last. \"$antagonist.first means to kill everyone below us, my people too. Help me remove him, $theorist, and I will give you $friend.\" Her eyes drop to the $evidence_case.noun in $player's arms. \"And that is what he is afraid of,\" she says. \"I would like it on my desk. In return, the carts behind me stay exactly where they are.\""
 entry_additions:
 - when:
   - tech_found
   text: $executive glances at her tablet. "Someone put a county technician on the ground at my fence tonight," she says, "and his badge opened my side gate. I have the number. Let us not make this a conversation about that."
 - when:
   - sweep_let_them_walk
-  text: $executive does not look surprised. "The sweep let you walk," she says. "He wanted you to reach me. Let us not waste it."
+  text: $executive does not look surprised. "The sweep let you walk," she says. "$antagonist.first wanted you to reach me. Let us not waste it."
 entry_claims:
 - claim_id: k_scene_2c_entry
   says: $player fears a possible purge. She must choose her next move.
@@ -220,6 +220,8 @@ facts:
       nudge_text: A maintenance tech wheeling a mop bucket passes close and does not look up.
   case_options_seen_2c:
     purpose: $player has weighed handing over, swapping or refusing to give up the $evidence_case.noun.
+  carts_rolling_seen:
+    purpose: The guard at the first cart has been seen with his hand on the latch while $player has not yet chosen.
 placements:
   evidence_case:
     parent: player
@@ -250,14 +252,31 @@ beats:
   sets:
     case_options_seen_2c: true
   say:
-  - text: $player holds the $evidence_case.noun against her chest, and $executive's eyes never leave it. The guard at the first cart has his hand on the latch. If she hands it over, the latch stays shut and the carts stay loaded where they are; the case will be on $executive's desk. If she refuses and keeps it, he pulls the latch and the carts roll. $theorist shifts the empty twin on his shoulder strap, a decoy he took from the audit office, and watches her face. A swap would buy the carts and keep the real case. She has seconds to decide.
+  - text: $player holds the $evidence_case.noun against her chest, and $executive's eyes never leave it. The guard at the first cart has his hand on the latch. If she hands it over, the latch stays shut and the carts stay loaded where they are; the case will be on $executive's desk. If she refuses and keeps it, he pulls the latch and the carts roll. $theorist shifts the empty twin on his shoulder strap, a matching case he must have lifted from the audit desk, and watches her face. A swap would buy the carts and keep the real case. She has seconds to decide.
     verbatim: true
+- id: carts_rolling_2c
+  at_turn: 3
+  sets:
+    carts_rolling_seen: true
+  say:
+  - text: The guard at the first cart looks to $executive. His hand has not left the latch, and the carts will not wait for ever.
+    verbatim: true
+  when:
+    case_kept: false
+    case_handed_over: false
+    case_swapped: false
 - id: purge_window_2c
   at_turn: 5
   sets:
     purge_window_missed: true
   say:
-  - text: The purge alarm forces $player and $theorist out. A maintenance tech brushes past in the stairwell and drops a folded ticket that opens a way forward.
+  - when:
+      case_kept: false
+      case_handed_over: false
+      case_swapped: false
+    text: The purge alarm forces $player and $theorist out. Behind them the guard at the first cart pulls the latch, and the carts roll. A maintenance tech brushes past in the stairwell and drops a folded ticket that opens a way forward.
+    verbatim: true
+  - text: The purge alarm forces $player and $theorist out.
     verbatim: true
   delivers:
   - k_purge_window_missed
@@ -345,14 +364,14 @@ reveals:
       repeatable: false
       when:
         purge_window_missed: false
-      text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist looks at $player, then says, "Yes." The guards stand down, and $executive goes to move against $antagonist.first. $lines.theorist_choice_2c
+      text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist looks at $player, then says, "Yes." The guards stand down, and $executive turns back to $player. $lines.theorist_choice_2c
       text_when:
       - when:
         - theorist_name_kept
-        text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist says, "Yes." He says it coldly and avoids $player's eyes. The guards stand down, and $executive goes to move against $antagonist.first. $lines.theorist_choice_2c
+        text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist says, "Yes." He says it coldly and avoids $player's eyes. The guards stand down, and $executive turns back to $player. $lines.theorist_choice_2c
       - when:
         - theorist_name_erased
-        text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist says, "Yes." He glances at $player as he says it. The guards stand down, and $executive goes to move against $antagonist.first. $lines.theorist_choice_2c
+        text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist says, "Yes." He glances at $player as he says it. The guards stand down, and $executive turns back to $player. $lines.theorist_choice_2c
       earn_when: answers $executive's offer by speaking, bluffing, threatening, refusing, or staying silent
 - id: sl_2c_d
   storylet_id: SL-2C-D
@@ -592,6 +611,7 @@ reveals:
         purge_recovery_ready: true
         transfer_door_forced: true
         route_plan_ready: true
+        carts_gone: true
       helps_exit:
       - t_2c_3a
       from_outline:
@@ -637,6 +657,7 @@ reveals:
           purge_alarm_active: true
           transfer_door_forced: true
           route_plan_ready: true
+          carts_gone: true
 - id: sl_2c_f
   storylet_id: SL-2C-F
   title: The Camera Lets Go
@@ -693,7 +714,7 @@ reveals:
       when:
         purge_window_missed: false
         executive_offer_heard: true
-      text: The corridor camera over the guards swings off $theorist and goes back to its slow sweep. $theorist does not look up.
+      text: The corridor camera over the guards swings off $theorist and goes back to its slow sweep.
       earn_when: looks up at or watches the corridor camera
 - id: sl_2c_g
   storylet_id: SL-2C-G

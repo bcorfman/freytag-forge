@@ -124,8 +124,8 @@ def test_scene_windows_and_storylet_targets_leave_room_for_every_beat() -> None:
         "2A": (7, 8, 11),
         "2B": (8, 10, 15),
         "2C": (8, 9, 16),
-        "3A": (9, 10, 13),
-        "3B": (9, 10, 14),
+        "3A": (12, 13, 16),
+        "3B": (10, 11, 15),
         "3C": (15, 16, 19),
     }
     windows = {window.scene_id: window for window in PACKAGE.pacing.scenes}
@@ -145,7 +145,7 @@ def test_scene_windows_and_storylet_targets_leave_room_for_every_beat() -> None:
             "2A": [1, 2, 2, 2, 2, 2, 3, 6],
             "2B": [1, 5, 6, 6, 6],
             "2C": [1, 6, 6, 6, 8, 13],
-            "3A": [2, 6, 7, 8, 8, 8, 8, 8, 10],
+            "3A": [2, 6, 7, 8, 8, 8, 8, 8, 9, 12],
             "3C": [3, 7, 8, 9, 11, 11, 13, 13, 15],
         }.get(scene_id)
         if expected_targets is None:

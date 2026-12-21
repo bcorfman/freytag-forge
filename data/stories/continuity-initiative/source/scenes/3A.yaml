@@ -6,9 +6,9 @@ freytag_phase: crisis
 situation: 'The detention sector: rows of holding blocks, scattered $secret_channel.plural, and captives who are alert rather than passive. Security is tightening around the lower levels. $friend is beside the captives.'
 pressure: Give the signal that starts the uprising
 turns:
-  min: 9
-  nudge: 10
-  handoff: 13
+  min: 12
+  nudge: 13
+  handoff: 16
 scripted_opening: false
 companions:
 - theorist
@@ -36,13 +36,16 @@ entry: "A partly unsecured detention sector opens onto rows of captives. Secret 
 entry_additions:
 - when:
   - detention_sectors_sealed
-  text: The carts rolled out above, and every other detention sector locked down behind them. This is the one sector still open, and the captives here heard the carts go.
+  text: Every other detention sector locked down above. This is the one sector still open, and the captives here heard it happen.
+- when:
+  - carts_gone
+  text: The carts rolled out above, and the captives here heard them go. $friend has been counting the wheels.
 - when:
   - transfer_door_forced
   text: The siren that started on the stairs is still sounding somewhere above. The captives have heard it too, and they are already looking toward the stairs.
 - when:
   - transfer_door_opened
-  text: $friend sees the small notched piece of metal in $player's hand before she sees anything else. "You kept it," she says, and does not trust her voice with anything more yet.
+  text: $friend sees the small notched piece of metal in $player's hand before she sees anything else. "You kept it," she says.
 entry_claims:
 - claim_id: k_scene_3a_entry
   says: Supporting the uprising is the immediate priority.
@@ -173,6 +176,16 @@ facts:
       text: on $friend's wrist, under her sleeve
   official_believes:
     purpose: The senior official believes $player is not another of the facility's tests, because she has shown him proof, $friend has vouched for her, or she has said the changed word from the loop.
+  signal_window_missed:
+    purpose: The checkpoint window closed before $player gave the signal, and $friend gave it herself.
+  blocks_sealed_late:
+    purpose: Two detention blocks were sealed before the signal came, and the prisoners in them could not be freed.
+  signal_given_by_player:
+    purpose: $player gave the signal herself before the checkpoint window closed.
+  signal_given_after_warning:
+    purpose: $player warned $friend about the expiring codes and then gave the signal before the window closed.
+  signal_recovery_ready:
+    purpose: The missed checkpoint window has lasted long enough for $friend to give the signal herself.
 placements:
   override_codes:
     parent: senior_official
@@ -226,6 +239,40 @@ beats:
     possible_friend_reached: true
   sets:
     watch_with_friend: true
+- id: signal_window_3a
+  at_turn: 11
+  sets:
+    signal_window_missed: true
+  say:
+  - when:
+      signal_given_by_player: false
+      signal_given_after_warning: false
+    text: The window closes. $friend takes the radio out of $player's reach and keys the signal herself.
+    verbatim: true
+  - text: The seconds run out.
+    verbatim: true
+- id: signal_nudge_3a
+  at_turn: 12
+  sets:
+    signal_recovery_ready: true
+  say:
+  - text: $friend is at the radio now, her thumb on the key, and she is not waiting for anyone.
+    verbatim: true
+  when:
+    signal_window_missed: true
+    detention_uprising_started: false
+- id: signal_recovery_3a
+  at_turn: 12
+  sets:
+    detention_uprising_started: true
+    blocks_sealed_late: true
+    friend_reached: true
+    military_override_codes_available: true
+  when:
+    signal_window_missed: true
+    signal_recovery_ready: true
+  delivers:
+  - k_sl_3a_k_r1
 reveals:
 - id: sl_3a_a
   storylet_id: SL-3A-A
@@ -487,8 +534,8 @@ reveals:
     pressure_role: 'Convert the expiring authorization into forward motion: once the codes lose value with $antagonist.first’s new authority, $friend’s prepared disturbances become the only viable route upward.'
     window:
       earliest_turn: 0
-      target_turn: 10
-      latest_turn: 11
+      target_turn: 9
+      latest_turn: 10
     available_while:
       friend_reached: true
       uprising_prepared: true
@@ -512,6 +559,7 @@ reveals:
       intent: $friend hands $player the $secret_channel.noun, and $player gives the signal. The prisoners seize checkpoints and open a fighting route toward the command and broadcast levels.
       commits:
         detention_uprising_started: true
+        signal_given_by_player: true
       helps_exit:
       - t_3a_3b
       claim_id: k_sl_3a_c_r1
@@ -536,12 +584,17 @@ reveals:
         friend: Your signal worked. $lines.prisoners_fighting_3a
         theorist: The signal worked. $lines.prisoners_fighting_3a
         senior_official: The signal worked. $lines.prisoners_fighting_3a
-      earn_when: Players may lead the prisoners to the checkpoints or surface gates.
+      earn_when: gives the signal on the radio after $friend holds it out
+      outcome:
+        id: signal_on_time
+        advantages:
+        - signal_given_by_player
     r2:
       realization_id: SL-3A-C-R2
       intent: $friend hands $player the $secret_channel.noun, and $player gives the signal because the gate authorization is about to expire.
       commits:
         detention_uprising_started: true
+        signal_given_after_warning: true
       helps_exit:
       - t_3a_3b
       claim_id: k_sl_3a_c_r2
@@ -568,6 +621,10 @@ reveals:
         theorist: Dr. $friend.last didn't wait. The authorization was about to expire.
         senior_official: Dr. $friend.last didn't wait. The authorization was about to expire.
       earn_when: warns $friend about expiring codes
+      outcome:
+        id: signal_on_time_warned
+        advantages:
+        - signal_given_after_warning
 - id: sl_3a_f
   storylet_id: SL-3A-F
   title: The Wrist Tags
@@ -913,6 +970,63 @@ reveals:
         radio_loop_known: true
       text: $player says the changed word from the radio loop, quietly. The senior official's head comes up. "I have heard that word through the wall for weeks," he says. "I thought I was the only one who understood it."
       earn_when: says the changed word from the radio loop to the senior official
+- id: sl_3a_k
+  storylet_id: SL-3A-K
+  title: $friend Gives the Signal
+  guidance:
+    pressure_role: Let $friend give the signal herself once the window closes, at the cost of two blocks sealed behind it.
+    window:
+      earliest_turn: 11
+      target_turn: 12
+      latest_turn: 15
+    available_while:
+      signal_window_missed: true
+    boundaries:
+    - secret_system_phase_two
+  from_outline:
+  - 3A.4
+  notes:
+    available_when: '- The checkpoint window has closed without the signal.'
+    participants: "- $friend.first $friend.last\n- $player.first $player.last\n- Prisoners"
+    dramatic_purpose: '- Resolve a stalled signal without erasing the cost: the blocks that sealed first stay shut.'
+    possible_realizations: '- $friend keys the signal herself while the lockdown closes two blocks.'
+    effects: "- Sets `detention_uprising_started`.\n- Sets `blocks_sealed_late`."
+    completion: '- The uprising has started.'
+    abort: '- None in the canonical incident.'
+    protected_boundary: '- The final outcome of the broadcast remains unknown.'
+  variants:
+    r1:
+      realization_id: SL-3A-K-R1
+      intent: $friend gives the signal herself after the window closes, and two blocks stay shut behind it.
+      commits:
+        detention_uprising_started: true
+        blocks_sealed_late: true
+        friend_reached: true
+        military_override_codes_available: true
+      helps_exit:
+      - t_3a_3b
+      from_outline:
+      - 3A.4
+      claim_id: k_sl_3a_k_r1
+      says: $friend gives the signal herself and the uprising starts, but two blocks stay shut.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        signal_window_missed: true
+      text: $friend gives the signal herself, with the gate code she kept back for this. Prisoners seize the checkpoints and open a fighting route upward, but two blocks stay shut behind the lockdown. $friend does not look at $player while she counts them.
+      commits_subset:
+        detention_uprising_started: true
+        blocks_sealed_late: true
+      earn_when: lets $friend give the signal on the radio while the window closes
 bridge:
 - id: bridge_3a_command_assault
   kind: bridge
@@ -947,7 +1061,19 @@ bridge:
     repeatable: false
     commits_subset:
       command_levels_assault_underway: true
-incidents: []
+incidents:
+- id: i_3a_signal
+  reveal: sl_3a_c
+  outcomes:
+  - r1
+  - r2
+  recovery: sl_3a_k
+  missed_window: signal_window_3a
+  observed_by:
+  - k_sl_3a_c_r1
+  - k_sl_3a_c_r2
+  - k_sl_3a_k_r1
+  successor: t_3a_3b
 exit:
   id: t_3a_3b
   to: 3B
