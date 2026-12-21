@@ -181,6 +181,9 @@ def test_the_kitchen_followup_skips_an_already_found_clue(state, earlier_fact, e
         "The splinters fan outward from the frame.",
         "Someone staged the break-in.",
         "The back door was forced open from within the house.",
+        "The frame is splintered, so the door no longer latches.",
+        "The deadbolt was still thrown.",
+        "The back door has been forced.",
     ),
 )
 def test_narrator_cannot_publish_the_unexamined_door_deduction(state, prose):
