@@ -16,18 +16,22 @@ participants:
 - player
 - theorist
 - shift_supervisor
+- pump_tech
 items:
-- route_clue
 - hideout_servers
 - inspection_console
 - facility_gate
 - cooling_manifold
 - cooling_service_archive_panel
-- inspector_badges
 - alarm_log
 - return_line
 - security_camera
 - pressure_gauge
+- tech_badge
+- side_gate_reader
+- pump_shed
+- pump_truck
+- side_gate
 setting:
 - The cooling-service archive panel has a slotted face.
 - The cooling-service archive panel leads directly from the infrastructure corridors into the records archive.
@@ -37,7 +41,7 @@ setting:
 - The cooling-service archive panel has no screen.
 - Using the cooling-service archive panel requires no further credentials.
 prop_pool: []
-entry: "One night in $theorist's hideout has turned years of leaked $federal_program documents into two inspector badges and a work order for a cooling-water fault. Now the badges have to work. $player and $theorist stand at the facility gate while a shift supervisor walks out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he says. \"If there is a fault, show me. The cooling manifold is just inside the gate. Put your hands on the lines, read the gauge, trace the vent, and tell me exactly what is failing.\" $theorist murmurs, \"This is your field, $player. Be precise.\"\n\n"
+entry: "They spent the night in $theorist's hideout arguing out how to get through this gate. What they have is two hi-vis jackets, a work order for a cooling-water fault that $theorist printed, and no badges. $player and $theorist stand at the facility gate while a shift supervisor walks out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he says. \"If there is a fault, show me. The cooling manifold is just inside the gate.\" Down the fence, a county pump tech works alone at a shed with his earbuds in, a badge swinging on his lanyard. $theorist murmurs, \"This is your field, $player. Be precise.\""
 entry_additions:
 - when:
   - possible_friend_reached
@@ -64,7 +68,7 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: "**Setting:** The facility gate, its cooling manifold, and the infrastructure corridors beyond\n\n**Characters:**\n\n* $player.first $player.last\n* $theorist.first $theorist.last\n* The shift supervisor\n\n**Plot:** $player and $theorist arrive at the facility as outside cooling-water inspectors. A doubtful shift supervisor will not accept their paperwork and makes $player prove the fault. The fault is real. $player's Army infrastructure experience, not the forged credentials, gets them inside. Unknown to them, a camera has already marked $theorist."
+brief: "**Setting:** The facility gate, its cooling manifold, and the infrastructure corridors beyond\n\n**Characters:**\n\n* $player.first $player.last\n* $theorist.first $theorist.last\n* The shift supervisor\n\n**Plot:** $player and $theorist arrive at the facility as outside cooling-water inspectors. A doubtful shift supervisor will not accept their paperwork and makes $player prove the fault. The fault is real. $player's Army infrastructure experience, or a badge taken from a county pump tech, gets them inside. Unknown to them, a camera has already marked $theorist."
 outline:
 - id: 2A.1
   anchor: scene-2a1--theorists-hideout
@@ -72,10 +76,9 @@ outline:
   details:
   - abandoned communications center
   - leaked documents
-  - inspector badges
-  - forged work order
+  - work order
   - one night
-  prose: "The scene does not play in the hideout. $theorist's hideout sits inside an abandoned communications center, full of servers, salvaged hardware and years of leaked $federal_program documents. He was preparing for this long before the disappearances, after he tried to expose the program and was dismissed as unstable. In one night there, he and $player built two inspector badges and a work order for a cooling-water fault.\n\nThe hideout is backstory $player can ask $theorist about. It is not a place the player must work through."
+  prose: "The scene does not play in the hideout. $theorist's hideout sits inside an abandoned communications center, full of servers, salvaged hardware and years of leaked $federal_program documents. He was preparing for this long before the disappearances, after he tried to expose the program and was dismissed as unstable. In one night there, he and $player argued out how to get in, and he printed a work order for a cooling-water fault. They have two hi-vis jackets and no badges.\n\nThe hideout is backstory $player can ask $theorist about. It is not a place the player must work through."
 - id: 2A.2
   anchor: scene-2a2--the-infiltration-plan
   title: The Infiltration Plan
@@ -84,10 +87,10 @@ outline:
   - shift supervisor
   - unscheduled inspection
   - cooling-water readings
-  - ventilation readings
-  - inspector badges
+  - county pump tech
+  - side gate
   - alarm log
-  prose: "The scene opens at the facility gate. The facility's cooling-water and ventilation readings have been unstable for weeks, which is why an outside inspection is believable. The plan is simple: get past the gate, reach the infrastructure corridors, and find the records.\n\nA shift supervisor comes out to meet them. He has no record of the inspection and does not trust paperwork he did not ask for. He is the person in the way.\n\nThe badges are good work. If $player asks how they got them right in one night, $theorist says, \"The readers only check three things. I know which three.\" He says it too easily, and he does not say how he knows.\n\nThe supervisor carries a tablet with the alarm log. If $player reads it, the cooling alarm has fired forty times in three weeks, and every one was closed from upstairs as a sensor fault. None carries his name. He reset the gauge himself each time, and each time the pressure came back down. That is why he is angry, and why he wants proof and not paperwork."
+  prose: "The scene opens at the facility gate. The facility's cooling-water and ventilation readings have been unstable for weeks, which is why an outside inspection is believable. The plan is simple: get past the gate, reach the infrastructure corridors, and find the records.\n\nA shift supervisor comes out to meet them. He has no record of the inspection and does not trust paperwork he did not ask for. He is the person in the way.\n\nThe gate reader blinks red at anyone without a badge, and they have none. If $player asks $theorist about it, he says, \"The readers only check three things. A face is not one of them.\" He says it too easily, and he does not say how he knows.\n\nDown the fence, a county pump tech works alone at a shed beside a side gate. That gate has its own reader and no guard. His badge swings on a lanyard, and one badge can take two people through if someone catches the gate before it shuts. How $player gets it from him is up to her: send him off, talk him out of it, or put him on the ground.\n\nThe supervisor carries a tablet with the alarm log. If $player reads it, the cooling alarm has fired forty times in three weeks, and every one was closed from upstairs as a sensor fault. None carries his name. He reset the gauge himself each time, and each time the pressure came back down. That is why he is angry, and why he wants proof and not paperwork."
 - id: 2A.3
   anchor: scene-2a3--entering-the-facility
   title: Entering the Facility
@@ -173,6 +176,22 @@ facts:
       fallback_text: The shift supervisor escorts the inspection team and remains nearby for inspection oversight.
   inspection_recovery_ready:
     purpose: The escorted inspection has lasted long enough for the missed-window recovery to carry them into the corridors.
+  gate_talked_in:
+    purpose: $player has talked the shift supervisor into signing $player and $theorist in under his own badge.
+  badge_taken:
+    purpose: $player has the pump tech's county badge and has used it to take $player and $theorist through the side gate.
+    delivery:
+      source_kind: observation
+      source_entity: player
+      fallback_text: $player holds the county badge to the side-gate reader. It blinks green, and $theorist catches the gate before it swings shut. No supervisor is at their elbow now, only the dark corridors ahead.
+      cue_text: The side-gate reader on its post shows one small red light.
+      nudge_text: The pump tech's county badge is the only badge in sight, and the side-gate reader is the only reader without a guard beside it.
+  tech_knocked_out:
+    purpose: $player knocked the pump tech out to take his badge.
+  tech_hidden:
+    purpose: The unconscious pump tech has been hidden in the pump shed or the county pickup, where he will not be seen from the gate.
+  tech_left_in_open:
+    purpose: The unconscious pump tech was left where the next patrol will find him.
 placements:
   hideout_servers:
     parent: theorist_hideout
@@ -184,9 +203,6 @@ placements:
   cooling_manifold:
     parent: facility_perimeter
     text: just inside the facility gate
-  inspector_badges:
-    parent: player
-    text: clipped to the front of each jacket
   alarm_log:
     parent: facility_perimeter
     text: on the tablet the supervisor carries
@@ -209,6 +225,24 @@ placements:
   pressure_gauge:
     parent: facility_perimeter
     text: a dial on the return line of the cooling manifold
+  pump_tech:
+    parent: facility_perimeter
+    text: working alone at the pump shed down the fence, earbuds in
+  tech_badge:
+    parent: pump_tech
+    text: swinging on a lanyard at his chest
+  side_gate_reader:
+    parent: facility_perimeter
+    text: a card plate on a post by the side gate
+  pump_shed:
+    parent: facility_perimeter
+    text: a low county pump shed at the fence line
+  pump_truck:
+    parent: facility_perimeter
+    text: parked by the shed with its door open
+  side_gate:
+    parent: facility_perimeter
+    text: in the fence beside the pump shed, with a card plate and no guard booth
 beats:
 - id: supervisor_impatience_2a
   at_turn: 3
@@ -348,6 +382,7 @@ reveals:
         restricted_corridor_access: true
         executive_observing_infiltrators: true
         inspection_console_used: true
+        gate_talked_in: true
       helps_exit:
       - t_2a_2b
       from_outline:
@@ -382,7 +417,7 @@ reveals:
       repeatable: false
       when:
         manifold_fault_found: true
-      text: $player proves that the genuine cooling-water pressure fault is real. She finds a ventilation fault. The shift supervisor grants access to the restricted infrastructure corridors. $lines.console_limits_2a $lines.console_cannot_open_2a
+      text: '$player tells him what he has been trying to tell upstairs: the pressure is bleeding off the return line, and the vents are hiding it. He stares at her. "They bury it upstairs," he says. "Every time." He signs them in on his own name, and the restricted infrastructure corridors are open to them. $lines.console_limits_2a $lines.console_cannot_open_2a'
       earn_when: diagnoses the cooling fault at the manifold and explains the pressure and ventilation problem to the shift supervisor
     r6:
       realization_id: SL-2A-C-R6
@@ -392,6 +427,7 @@ reveals:
         executive_observing_infiltrators: true
         inspection_console_used: true
         cover_suspected: true
+        gate_talked_in: true
       helps_exit:
       - t_2a_2b
       from_outline:
@@ -434,7 +470,7 @@ reveals:
   storylet_id: SL-2A-E
   title: The Badge Readers
   guidance:
-    pressure_role: Let $player notice $theorist's precise knowledge of the inspector badges.
+    pressure_role: Let $player notice $theorist's precise knowledge of what the badge readers check.
     window:
       earliest_turn: 0
       target_turn: 2
@@ -449,9 +485,9 @@ reveals:
   - 2A.2
   notes:
     available_when: '- `inspection_window_missed` is false.'
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Inspector badges"
-    dramatic_purpose: '- Let $player notice how easily $theorist understands the forged badges.'
-    possible_realizations: '- $player asks $theorist about the badges or checks them.'
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The badge reader"
+    dramatic_purpose: '- Let $player notice how easily $theorist knows what the badge readers check.'
+    possible_realizations: '- $player asks $theorist about the reader or checks it.'
     effects: '- Sets `badge_craft_noted`.'
     completion: "- $player has noticed $theorist's precise knowledge of the badge readers."
     abort: '$lines.scene_ends_2a'
@@ -470,13 +506,13 @@ reveals:
       entities:
       - player
       - theorist
-      - inspector_badges
+      - side_gate_reader
       reach:
-      - inspector_badges
+      - side_gate_reader
       - theorist
       relevance:
         entity_ids:
-        - inspector_badges
+        - side_gate_reader
         - theorist
         priority: -1
       audience:
@@ -487,13 +523,13 @@ reveals:
       repeatable: false
       when:
         inspection_window_missed: false
-      text: The badges are good work. $theorist says, "The readers only check three things. I know which three." He says it easily, and he does not say how he knows.
-      earn_when: looks closely at the inspector badges or asks $theorist how they were made
+      text: The reader beside the gate blinks red at anyone it does not know. $theorist glances down the fence at the side gate's reader. "They only check three things," he says. "I know which three." He says it easily, and he does not say how he knows.
+      earn_when: looks closely at the badge reader or asks $theorist what the reader checks
 - id: sl_2a_f
   storylet_id: SL-2A-F
   title: The Alarm Log
   guidance:
-    pressure_role: Let $player read the alarm history on the supervisor's tablet.
+    pressure_role: Let $player ask the supervisor about the alarm history behind his anger.
     window:
       earliest_turn: 0
       target_turn: 2
@@ -508,17 +544,17 @@ reveals:
   - 2A.2
   notes:
     available_when: '- `inspection_window_missed` is false.'
-    participants: "- $player.first $player.last\n- The shift supervisor\n- Alarm log"
-    dramatic_purpose: "- Let $player read the history behind the supervisor's anger."
-    possible_realizations: "- $player reads or checks the alarm log on the supervisor's tablet."
+    participants: "- $player.first $player.last\n- The shift supervisor"
+    dramatic_purpose: "- Let $player hear the history behind the supervisor's anger from him."
+    possible_realizations: "- $player asks the supervisor how often the cooling alarm has fired."
     effects: '- Sets `alarm_log_read`.'
-    completion: '- $player has read the cooling alarm history.'
+    completion: '- $player has heard the cooling alarm history.'
     abort: '$lines.scene_ends_2a'
     protected_boundary: "- $lines.undisclosed_history_2a"
   variants:
     r1:
       realization_id: SL-2A-F-R1
-      intent: $player reads the cooling alarm log on the supervisor's tablet.
+      intent: $player asks the shift supervisor how often the cooling alarm has fired.
       commits:
         alarm_log_read: true
       helps_exit: []
@@ -546,8 +582,8 @@ reveals:
       repeatable: false
       when:
         inspection_window_missed: false
-      text: On the tablet, the alarm log shows the cooling alarm firing forty times in three weeks. Every one was closed from upstairs as a sensor fault. None carries the supervisor's name, and he holds the tablet a little tighter while she reads.
-      earn_when: reads or checks the alarm log
+      text: $player asks the supervisor how often the cooling alarm has fired. "Forty times in three weeks," he says, and holds his tablet a little tighter. "Every one closed from upstairs as a sensor fault. Nobody puts a name on it. If that pressure goes," he says, to nobody, "the pumps that keep the lower levels dry go with it."
+      earn_when: asks the shift supervisor how often the cooling alarm has fired, or what the alarm has been doing
 - id: sl_2a_g
   storylet_id: SL-2A-G
   title: The Return Line
@@ -763,6 +799,149 @@ reveals:
           executive_observing_infiltrators: true
           inspection_console_used: true
           cover_suspected: true
+- id: sl_2a_i
+  storylet_id: SL-2A-I
+  title: The Pump Tech's Badge
+  guidance:
+    pressure_role: Give the player a second way past the gate that costs something, and let the player choose a voice, a hand or a fist.
+    window:
+      earliest_turn: 0
+      target_turn: 2
+      latest_turn: 5
+    available_while:
+      inspection_window_missed: false
+    boundaries:
+    - secret_system_selection_system
+    - theorist_history
+    - secret_system_phase_two
+  from_outline:
+  - 2A.2
+  notes:
+    available_when: '- `inspection_window_missed` is false.'
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The county pump tech\n- The county badge\n- Side gate"
+    dramatic_purpose: "- Give $player a way in that does not go through the supervisor.\n- Make taking the badge a choice with a cost."
+    possible_realizations: "- $player sends the pump tech away with a fake call and takes his badge.\n- $player tricks the pump tech into giving up his badge.\n- $player knocks the pump tech out and hides him, or leaves him."
+    effects: "- Sets `badge_taken`.\n- May set `tech_knocked_out`, `tech_hidden` or `tech_left_in_open`."
+    completion: '- $player and $theorist are through the side gate.'
+    abort: '$lines.scene_ends_2a'
+    protected_boundary: "- $lines.undisclosed_history_2a"
+  variants:
+    r1:
+      realization_id: SL-2A-I-R1
+      intent: $player sends the pump tech away on a fake call from the supervisor and takes the badge he leaves behind.
+      commits:
+        badge_taken: true
+      helps_exit: []
+      from_outline:
+      - 2A.2
+      claim_id: k_sl_2a_i_r1
+      says: $player sends the pump tech away on a fake call and takes the badge he leaves behind.
+      audience: public
+      entities:
+      - player
+      - pump_tech
+      - tech_badge
+      reach:
+      - pump_tech
+      - tech_badge
+      relevance:
+        entity_ids:
+        - pump_tech
+        priority: 5
+      voiceable: true
+      repeatable: false
+      when:
+        inspection_window_missed: false
+      text: $player cups a hand to her mouth and calls down the fence that the shift supervisor wants the pump tech at pump three, now. He pulls out one earbud, takes in her hi-vis jacket, and believes her. He peels the lanyard over his head so it will not snag the fence, drops it on the dash of the county pickup, and jogs off into the dark. $player has the county badge in her fist before his footsteps fade.
+      earn_when: tells the pump tech the shift supervisor wants him somewhere else, or sends the pump tech away
+    r2:
+      realization_id: SL-2A-I-R2
+      intent: $player asks the pump tech for a hand and lifts his badge while he is being helpful.
+      commits:
+        badge_taken: true
+      helps_exit: []
+      from_outline:
+      - 2A.2
+      claim_id: k_sl_2a_i_r2
+      says: $player lifts the pump tech's badge while he is helping her.
+      audience: public
+      entities:
+      - player
+      - pump_tech
+      - tech_badge
+      reach:
+      - pump_tech
+      - tech_badge
+      relevance:
+        entity_ids:
+        - pump_tech
+        priority: 5
+      voiceable: true
+      repeatable: false
+      when:
+        inspection_window_missed: false
+      text: $player walks up to the pump tech with the work order in her hand and asks him to read her the number stamped on the pump, because the light is bad and her eyes are tired. He is glad to help. He bends over the housing, and she lifts the lanyard over his head in one easy motion, the way a supply sergeant lifts a key from a hook. "Forty-one," he says, and never looks around.
+      earn_when: asks the pump tech for a hand, or lifts the badge off him while he is busy
+    r3:
+      realization_id: SL-2A-I-R3
+      intent: $player knocks the pump tech out, hides him in the pump shed, and takes his badge.
+      commits:
+        badge_taken: true
+        tech_knocked_out: true
+        tech_hidden: true
+      helps_exit: []
+      from_outline:
+      - 2A.2
+      claim_id: k_sl_2a_i_r3
+      says: $player knocks the pump tech out, hides him in the pump shed, and takes his badge.
+      audience: public
+      entities:
+      - player
+      - pump_tech
+      - tech_badge
+      reach:
+      - pump_tech
+      - tech_badge
+      relevance:
+        entity_ids:
+        - pump_tech
+        priority: 5
+      voiceable: true
+      repeatable: false
+      when:
+        inspection_window_missed: false
+      text: The pump tech has his back to her, bent over a pump. $player does not have time to be good at this. One hard blow behind his ear and he folds without a sound. She drags him by the jacket into the pump shed, shuts the door on his earbuds still playing, and lifts the badge from his neck. $theorist stands very still at the fence. "I didn't come here to hurt anyone," he says, and he does not look at her again until the badge is in the reader.
+      earn_when: hides the pump tech in the pump shed or the pickup, or knocks him out and hides him
+    r4:
+      realization_id: SL-2A-I-R4
+      intent: $player knocks the pump tech out, takes his badge, and leaves him where he fell.
+      commits:
+        badge_taken: true
+        tech_knocked_out: true
+        tech_left_in_open: true
+      helps_exit: []
+      from_outline:
+      - 2A.2
+      claim_id: k_sl_2a_i_r4
+      says: $player knocks the pump tech out and takes his badge, leaving him where he fell.
+      audience: public
+      entities:
+      - player
+      - pump_tech
+      - tech_badge
+      reach:
+      - pump_tech
+      - tech_badge
+      relevance:
+        entity_ids:
+        - pump_tech
+        priority: 5
+      voiceable: true
+      repeatable: false
+      when:
+        inspection_window_missed: false
+      text: One hard blow behind his ear and the pump tech drops beside the county pickup. There is no time to move him. $player takes the badge off his neck and does not look at his face. $theorist stares at the man on the ground. "I didn't come here to hurt anyone," he says, and it is not an argument. It is a note for later.
+      earn_when: knocks out the pump tech and takes his badge
 bridge:
 - id: bridge_2a_restricted_access
   kind: bridge
@@ -804,6 +983,15 @@ bridge:
     repeatable: false
     commits_subset:
       inspection_window_missed: true
+- id: bridge_2a_badge_in
+  kind: bridge
+  when:
+  - badge_taken
+  commits:
+    restricted_corridor_access: true
+    executive_observing_infiltrators: true
+  realized_by:
+  - sl_2a_i
 incidents:
 - id: i_2a_real_leak
   reveal: sl_2a_c
@@ -816,6 +1004,10 @@ incidents:
   - k_sl_2a_b_r1
   - k_sl_2a_c_r5
   - k_sl_2a_c_r6
+  - k_sl_2a_i_r1
+  - k_sl_2a_i_r2
+  - k_sl_2a_i_r3
+  - k_sl_2a_i_r4
   successor: t_2a_2b
 exit:
   id: t_2a_2b
@@ -824,7 +1016,7 @@ exit:
   when_all:
   - restricted_corridor_access
   needs: []
-  bridge: The supervisor leaves them at the inspection console in the infrastructure corridors. Behind it, the cooling-service panel leads into the records archive.
+  bridge: Inside the fence the corridors run on to the inspection console. Behind it, the cooling-service panel leads into the records archive.
 order:
   deliveries:
   - service_level_access_known
@@ -835,6 +1027,7 @@ order:
   - cover_suspected
   - inspection_window_missed
   - supervisor_escorting
+  - badge_taken
   knowledge:
   - k_sl_2a_b_r1
   - k_sl_2a_c_r5
@@ -848,9 +1041,14 @@ order:
   - k_supervisor_escorting
   - k_inspection_recovery_ready
   - k_sl_2a_d_route_effects
+  - k_sl_2a_i_r1
+  - k_sl_2a_i_r2
+  - k_sl_2a_i_r3
+  - k_sl_2a_i_r4
 wants:
   theorist: To get past the gate and on to the records without drawing any eyes to himself.
   shift_supervisor: To see proof of the cooling fault before he lets two unexpected inspectors go any farther.
+  pump_tech: To finish his shift and be left alone with his earbuds in.
 lines:
   fault_found_2a: $player finds the cooling-water pressure fault at the manifold.
   watching_them_2a: $player and $theorist do not learn that $executive is watching them.

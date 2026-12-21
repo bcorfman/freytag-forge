@@ -73,39 +73,25 @@ claims:
     - conditioned release plan known
     action_evidence:
     - - look
-      - search
+      - listen
+      - watch
       - check
       - examine
-      - inspect
-      - read
       - study
-      - find
-      - review
+      - hear
+      - observe
       - scan
-      - open
-      - take
-    - - experiment record
-      - experiment records
-      - medical file
-      - medical files
-      - survivor list
-      - survivor lists
-      - planned survivor
-      - planned survivors
-      - conditioning record
-      - conditioning records
-      - record
-      - records
-      - experiment
-      - experiments
-      - survivor
-      - survivors
-      - conditioning
-      - experiment file
-      - experiment files
-      - medical records
-      - survivor records
-      - conditioning files
+    - - captive
+      - captives
+      - monitor
+      - script
+      - headset
+      - headsets
+      - chair
+      - treatment chair
+      - loop
+      - conditioned captive
+      - rescue story
     must_convey: []
   k_sl_3a_b_r2:
     aliases:
@@ -123,50 +109,31 @@ claims:
       - visit
       - explore
       - tour
+      - read
+      - inspect
+      - examine
+      - open
+      - check
+      - look
+      - review
+      - search
+      - find
     - - medical level
       - the medical level
       - med level
       - the med level
       - $friend
-    must_convey: []
-  k_sl_3a_e_r1:
-    aliases:
-    - conditioned release plan known
-    action_evidence:
-    - - look
-      - search
-      - check
-      - examine
-      - inspect
-      - read
-      - study
-      - find
-      - review
-      - scan
-      - open
-      - take
-    - - experiment record
+      - cabinet
+      - records cabinet
+      - slip
+      - transfer slip
+      - experiment record
       - experiment records
-      - medical file
-      - medical files
-      - survivor list
-      - survivor lists
-      - planned survivor
-      - planned survivors
-      - conditioning record
-      - conditioning records
-      - record
-      - records
-      - experiment
-      - experiments
-      - survivor
-      - survivors
-      - conditioning
-      - experiment file
-      - experiment files
+      - medical record
       - medical records
       - survivor records
-      - conditioning files
+      - records
+      - files
     must_convey: []
   k_sl_3a_d_r1:
     aliases:
@@ -429,6 +396,73 @@ claims:
     aliases:
     - $friend
     - uprising
+  k_sl_3a_j_r1:
+    aliases:
+    - $player shows the senior official his own entry in the copied files.
+    action_evidence:
+    - - show
+      - open
+      - hand
+      - give
+      - put
+      - set
+      - turn
+      - hold up
+      - tell
+      - recite
+      - read
+    - - $evidence_case.noun
+      - case
+      - his entry
+      - his own entry
+      - entry
+    must_convey:
+    - - whole country
+      - did this
+    - - keeping count
+      - own entry
+      - entry
+  k_sl_3a_j_r2:
+    aliases:
+    - $friend vouches for $player to the senior official.
+    action_evidence:
+    - - vouch
+      - speak
+      - say
+      - tell
+      - tell him
+      - argue
+      - ask
+      - plead
+    - - trust
+      - believe
+      - her
+      - vouch
+    must_convey:
+    - - eyes are level
+    - - nods once
+  k_sl_3a_j_r3:
+    aliases:
+    - $player says the radio loop word to the senior official.
+    action_evidence:
+    - - say
+      - whisper
+      - speak
+      - tell
+      - repeat
+      - quote
+      - murmur
+    - - word
+      - loop
+      - changed word
+      - code word
+      - broadcast
+    must_convey:
+    - - word
+      - loop
+    - - through the wall
+      - heard
+      - weeks
 deliveries:
   friend_reached:
     must_convey:

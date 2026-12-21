@@ -26,6 +26,7 @@ from storygame.personas import (
 )
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests import journey_prefix
 from tests.journey_prefix import run as run_with_prefix
 
 # Pins the route through the current story; re-enable with --run-in-flux once the story is locked.
@@ -50,9 +51,53 @@ CHAINS: dict[str, tuple[str, ...]] = {
     "k_sl_1b_a_r1": ("k_sl_1b_d_r1", "k_sl_1b_a_r1"),
     "k_sl_1b_a_r2": ("k_sl_1b_d_r1", "k_sl_1b_a_r2"),
     "k_sl_1b_b_r1": ("k_sl_1b_d_r1", "k_sl_1b_b_r1"),
-    "k_sl_2b_g_r1": ("k_sl_2b_f_r1", "k_sl_2b_g_r1"),
-    "k_sl_2c_g_r1": ("k_sl_2b_f_r1", "k_sl_2c_g_r1"),
+    "k_sl_2a_c_r5": ("k_sl_2a_b_r1", "k_sl_2a_c_r5"),
+    "k_sl_2a_c_r6": ("k_sl_2a_b_r1", "k_sl_2a_c_r6"),
+    "k_sl_2a_g_r1": ("k_sl_2a_b_r1", "k_sl_2a_g_r1"),
+    "k_sl_2b_a_r3": ("k_sl_2a_i_r2", "k_sl_2b_a_r3"),
+    "k_sl_2b_b_r4": ("k_sl_2b_a_r1", "k_sl_2b_b_r4"),
+    "k_sl_2b_b_r5": ("k_sl_2b_a_r1", "k_sl_2b_b_r5"),
+    "k_sl_2b_c_r3": ("k_sl_2b_a_r1", "k_sl_2b_b_r4", "k_sl_2b_c_r3"),
+    "k_sl_2c_d_r3": ("k_sl_2b_a_r1", "k_sl_2b_b_r4", "k_sl_2b_c_r3", "k_sl_2c_c_r1", "k_sl_2c_d_r3"),
+    "k_sl_2c_d_r4": ("k_sl_2b_a_r1", "k_sl_2b_b_r4", "k_sl_2b_c_r3", "k_sl_2c_c_r1", "k_sl_2c_d_r4"),
+    "k_sl_2c_d_r5": ("k_sl_2b_a_r1", "k_sl_2b_b_r4", "k_sl_2b_c_r3", "k_sl_2c_c_r1", "k_sl_2c_d_r5"),
+    "k_sl_2c_g_r1": ("k_sl_2c_c_r1", "k_sl_2c_g_r1"),
+    "k_sl_2c_i_r2": (
+        "k_sl_2b_a_r1",
+        "k_sl_2b_b_r4",
+        "k_sl_2b_c_r3",
+        "k_sl_2c_c_r1",
+        "k_sl_2c_d_r3",
+        "k_sl_2c_i_r2",
+    ),
 }
+
+journey_prefix.ACTION_COMMANDS.update(
+    {
+        "k_sl_1a_l_r2": "Inspect the lake photograph.",
+        "k_sl_2a_b_r1": "Inspect the cooling manifold.",
+        "k_sl_2a_c_r5": (
+            "Diagnose the genuine cooling-water pressure fault and the real ventilation fault to the supervisor."
+        ),
+        "k_sl_2a_c_r6": "Give the supervisor a vague explanation of the cooling pressure fault.",
+        "k_sl_2a_e_r1": "Inspect the badge readers.",
+        "k_sl_2a_f_r1": "Ask the shift supervisor how often the cooling alarm fires.",
+        "k_sl_2a_i_r2": "Take the pump tech's badge.",
+        "k_sl_2a_i_r4": "Hit the pump tech.",
+        "k_sl_2b_a_r1": "Call the audit clerk on her radio.",
+        "k_sl_2b_a_r2": "Tip the binder cart into the aisle.",
+        "k_sl_2b_a_r3": "Walk the county badge past the sweep reader.",
+        "k_sl_2b_b_r4": "Keep the theorist's name on the plate.",
+        "k_sl_2b_b_r5": "Let the theorist scrape his name off the plate.",
+        "k_sl_2b_c_r3": "Write one word back on the note.",
+        "k_sl_2c_c_r1": "Tell Rebecca my answer to her offer.",
+        "k_sl_2c_d_r3": "Refuse the data case.",
+        "k_sl_2c_d_r4": "Hand the data case to Rebecca.",
+        "k_sl_2c_d_r5": "Swap the decoy for the data case.",
+        "k_sl_2c_g_r1": "Ask the captives in the carts what they were told.",
+        "k_sl_2c_i_r2": "Force the stair door.",
+    }
+)
 
 # Named issues N-1 and N-2 were fixed by widening the two bridge activations.
 # Add entries back only for a branch that reaches the exit through a forced scene exit.

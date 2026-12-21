@@ -1,0 +1,214 @@
+# Work units: what changes, in what order
+
+Part of [the middle-act redesign](../middle-act-redesign.md). Read this before
+building any part of it.
+
+## How every unit is built
+
+- **Story source:** edit only through `python -m storygame.story_cli`, then run
+  `python -m storygame.runtime.entry_snapshots write`. Under the repo rule,
+  approved prose goes in directly, with targeted checks and no Ringer worker.
+  Any code or worldkeeper change goes through a one-task Ringer manifest.
+- **One change per unit.** Each unit ships on its own and leaves the game
+  playable.
+- **Per unit:** Claude drafts the prose. The owner approves it. Then: the
+  story CLI, entry snapshots, the targeted tests named below, ruff, and
+  `scripts/gap_rules.py` plus `scripts/branch_report.py` on the touched
+  anchors. Run the full suite once, at the end of the series. Time any new
+  pytest test and report any over 10 seconds.
+- **Plan upkeep:** this file records each unit's status as it lands. Plan
+  updates ride in the unit's own PR.
+- **Tests:** update pinned old-behaviour tests where the change is intended.
+  Add new tests only where they give complete, useful coverage.
+
+Units are ordered so that the cheapest, clearest wins come first.
+
+## Status
+
+| Unit | State |
+| --- | --- |
+| U1 to U5 | story edits and green tests done; full suite green (2026-12-21) |
+| Heist revision (2B heist, 2C case dilemma, act 3 around one case) | story edits, red tests and green tests done; full suite 6177 passed (2026-12-21). Gap rules clean on t_2a_2b, t_2b_2c, t_2c_3a. Not yet played: pacing, whether the swap reads clearly, and the three-way 2C choice against the turn budget need a playthrough |
+| Heist costs (V4) | partly in: ending lines for carts_gone and case_handed_over. Still to do: plate readers in 3B and 3C, the knock-out trust cost in the 3B goodbye, stretching blocks_sealed_late and theorist_hurt_at_relay |
+| Emotional pass | partly in the prose of U1 to U5; the dedicated read-through is still to do |
+
+## U1: Remove the recited steps and the empty hurry lines (subtractive)
+
+- 2A `entry`: drop "Put your hands on the lines, read the gauge, trace the
+  vent, and tell me exactly what is failing." Keep "If there is a fault, show
+  me."
+- 2B `pressure_moments.theorist`: delete the "Two minutes" and "next minute"
+  lines. Keep the third, which is an action.
+- 2C `lines.theorist_choice_2c`: replace it with the theorist's one-sided
+  argument line.
+- 3A `override_deadline_3a`: add `when: {military_override_codes_available: true}`.
+- Each removal ships only with its replacement, so the game stays playable.
+  The 2B "Pull your own file first" pointer is removed in U6, together with
+  the designation search. Michelle's "where the experiment records wait"
+  pointer is removed in U2, together with her problem line and the ungated
+  official.
+- Tests likely touched: `tests/test_scene_wants.py` (pins "Two minutes"),
+  `tests/test_report_telemetry.py` and `tests/test_canon_journey.py` (name
+  `override_deadline_3a`), `tests/fixtures/narration_corpus.json`, and any
+  baseline prompt pin found by grep. Parity fixtures under
+  `tests/fixtures/parity/` are legacy snapshots. Leave them unless a test
+  compares them live.
+
+## U2: Experiment records with a reason, and the official without the hidden gate (3A, 3B)
+
+- Catalog: new fixed things `records_cabinet` and `records_transfer_slip`
+  (3A, in `medical_level`). Give `detention_medical_records` a placement in
+  `executive_office`. Add "experiment records" to its `scoped_aliases`.
+- 3A: remove the `on_assert` move of the records under
+  `behavioral_experiments_known` (3A.yaml:129-132). Place `senior_official` in
+  `medical_level` (the treatment wing). Rework SL-3A-B so the treatment room
+  is seen and heard. Retire SL-3A-E, whose job moves to the slip. Gate SL-3A-D
+  on a new `official_believes`, not on `behavioral_experiments_known`, and add
+  three earn routes (show the copied files, Michelle vouches, the loop word).
+  Add Michelle's problem line to SL-3A-A's text and a `wants.friend` update.
+  Drop "where the experiment records wait" from `lines.medical_point_3a` and
+  `friend_points_3a`. Remove the `senior_official` entries from the SL-3A-A
+  and SL-3A-B `speaker_text`, because he is no longer in the block.
+- 3B: the records on `executive_desk`; optional `records_taken_from_desk`,
+  read by the 3C broadcast-list wording.
+- 3A.match.yaml: evidence for the slip and the cabinet, the official's three
+  routes, and `leak_terms` for "executive office" before the slip is read.
+- Tests likely touched: `tests/test_3a_records_followup.py`,
+  `tests/test_medical_records_alias.py`, `tests/test_richer_3a.py`,
+  `tests/test_speaker_text.py`, `tests/test_late_scene_repro.py`,
+  `tests/test_markdown_story_package.py`, `tests/test_2c_paths_repro.py`;
+  regenerate `.plans/disclosure-matrix.*`.
+
+## U3: The transit token's job (2C, 3A)
+
+- Catalog: new fixed opening `transfer_stair_door`, with a "three square
+  notches" description. `route_clue` moves from 2A `items` to 2C and 3A.
+- 2C: Michelle's ticket text in SL-2C-D and SL-2C-E names the notched key. A
+  new small storylet commits `transfer_door_opened` (uses the token) or, as
+  the fallback, `transfer_door_forced` (the theorist's card). Two bridges
+  commit `transfer_stairs_reached` from either fact. The exit `t_2c_3a` needs
+  `combined_broadcast_rescue_plan_known` and `transfer_stairs_reached`. The
+  purge recovery `sl_2c_e` commits `transfer_door_forced`, so no strand.
+  Check that a bridge may feed an exit fact (as `bridge_2a_restricted_access`
+  does), and that holding the token lets the engine perform the unlock as a
+  prerequisite step.
+- 3A: an `entry_additions` line for `transfer_door_forced`, and a "You kept
+  it." line on the reunion when the token is held.
+- First, verify token custody after 1C-R2 with `scripts/situation_trace.py`.
+- Tests likely touched: `tests/test_world_placements.py`,
+  `tests/test_audit_unbound_item.py`, `tests/test_bench_item_facts.py`,
+  `tests/story_words.py`.
+
+## U4: 2A The Gate rebuild (largest unit)
+
+- Catalog: new character `pump_tech`, with a `conscious` / `unconscious`
+  axis and no `unavailable`. New item `tech_badge` (held by `pump_tech`). New
+  fixed things `pump_truck`, `pump_shed`, `side_gate` and its `side_gate_reader`.
+  Retire `inspector_badges` (the jackets come in by entry text only, or as a
+  new item). Fix the 1C to 2A bridge and 2A `entry`.
+- Name collisions to avoid. Read `docs/world-model-grounding/things.md` and
+  `characters-and-names.md` first. Fix any collision by renaming the fiction.
+  - "van" is taken by `transfer_van`, so say "pump truck".
+  - "reader" is taken by `checkpoint_reader` (3A). Name the new one "side-gate
+    reader", and keep "reader" out of its scoped aliases.
+  - "badge" was `inspector_badges`, which is retired. The new `tech_badge` may
+    take "badge" only after that.
+  - "gate" is taken by `facility_gate`. Use "side gate".
+  - Add at most two new named people per scene (the fun plan's limit).
+- 2B outline 2B.3 says "That is how two badges were forged in one night."
+  Rewrite it as "That is why a stolen badge with the wrong face still passed"
+  (or as the talk-in wording), and carry the same change into SL-2B-E's text.
+- 2A: replace incident `i_2a_real_leak` with outcomes `gate_talked_in` and
+  `badge_taken`, keeping its recovery `sl_2a_d`. New storylets: talk-in, take
+  badge (three earn routes), and hide the tech. SL-2A-E's three-checks line
+  moves to the reader. The supervisor's rant line carries the pumps plant. The
+  console limits line goes to the theorist. The 2A `wants` gain `pump_tech`.
+- `restricted_corridor_access` and `executive_observing_infiltrators` stay as
+  route facts, so 2B and 3A wording are untouched.
+- Tests likely touched: `tests/test_scene_2a_*`,
+  `tests/test_2a_supervisor_impatience.py`,
+  `tests/test_recovery_after_choice.py`,
+  `tests/test_phase1_slice_playthroughs.py`, `tests/test_canon_journey.py`,
+  `tests/test_spine_expected_reveals.py`, `tests/test_incident_loader.py`,
+  `tests/test_branch_report.py`, `tests/test_gap_rules.py`,
+  `tests/test_situation_trace.py`, `tests/test_guard_vocabulary.py`,
+  `tests/test_narration_term_traps.py`, and the place-feed baseline prompts.
+
+## U5: The body is found (2B, 2C)
+
+- 2B: beats `tech_found_open_2b` (turn 1) and `tech_found_hidden_2b` (turn 3),
+  guarded by U4's facts, with `verbatim` radio lines. An `entry_additions`
+  line for each.
+- 2C: `entry_additions` and `text_when` lines for Rebecca's leverage, guarded
+  by `tech_found`.
+- Depends on U4.
+
+## U6: 2B search from Michelle's number, and the sweep count
+
+- 2B `entry` rewrite (designation search). SL-2B-A's `earn_when` widens to
+  "searches for Michelle or her designation, or pulls her own file". The
+  held-transfer text folds into the record.
+- Sweep beats `sweep_far` / `sweep_near` / `sweep_here`, each with a
+  `cover_suspected` variant that starts closer. Stall options: the theorist's
+  bluff (new storylet, sets `theorist_stalled_sweep`) and killing the aisle
+  lights.
+- Recovery `sl_2b_d` gains costs `archive_alarm_raised` and a `stolen_badge`
+  move back to the supervisor. Michelle's reply is handed over as a printout.
+  Verify that the loader accepts a cost on the recovery path.
+- Tests likely touched: `tests/test_scene_wants.py`,
+  `tests/test_recovery_after_choice.py`, the 2B paths in
+  `tests/test_phase1_slice_playthroughs.py`, and `tests/test_branch_report.py`.
+
+## U7: 2C carts clock and its cost
+
+- Beats `carts_rolling_2c` and `carts_gone_2c`, guarded so they stop when a
+  commitment is made. The recovery `sl_2c_e` adds `carts_gone`. The
+  `transfer_carts` placement text gets the hand and the voice. 3A
+  `entry_additions` read `carts_gone`.
+
+## U8: 3A signal incident and the lockdown count
+
+- New incident `i_3a_signal`. Outcomes: Kristin's signal after the codes
+  (SL-3A-C-R1/R2) vs. Michelle's recovery signal. The missed window comes
+  from the lockdown beats. The cost is `blocks_sealed_late`, read by the 3B
+  entry and the 3C ending wording. `detention_lockdown_spreading` gets
+  readers. The gate panel placement text carries the countdown. Fix
+  SL-3A-C-R1's `earn_when` ("gives the signal on the radio").
+- The codes-to-Michelle fallback commits the existing 3C
+  `gate_authorization_with_friend`. Check 3C SL-3C-I/F for any assumption
+  that Kristin holds the codes.
+
+## U9: 3B decoys with the hands, and co-location (lighter pass)
+
+- Place a wall diagnostics box (`corridor_diagnostics_box`, scoped alias
+  "diagnostics box", never "panel": "panel" belongs to the cooling-service
+  archive panel and the gate-status panel), or move `inspection_console`, in
+  `security_corridors`. New fixed `relief_valves`. SL-3B-A gets variants for
+  the valves, the radio feint and the theorist's login (cost
+  `theorist_flagged`). The 3B entry is rewritten to show JANUS waiting.
+- Office chain: the records under Rebecca's signature on `executive_desk`;
+  SL-3B-B earned by taking or handing over the records; the chiming channel on
+  the screen, with a nudge-turn beat in which Charles speaks anyway; the
+  theorist's own confession line, which makes SL-3B-C earned by letting him go
+  or arguing.
+- The `relay_power_failing` reader, the relay-drop beat, and the cost the
+  owner picks in decision 7 (recommended: `theorist_hurt_at_relay`).
+- Tests likely touched: `tests/test_late_scene_repro.py`,
+  `tests/test_scene_2a_corridors.py` (console placement), and the 3B journey
+  tests found by grep for `SL-3B-`.
+
+## U10 (optional, after play): engine support
+
+- A worldkeeper `World` method for the turn a fact was asserted, plus a beat
+  `after:` field. And/or a worldkeeper place query usable in `when:`. Each
+  goes in its own Ringer task, tests-first in `packages/worldkeeper`, with
+  `storygame` only adapting. Do it only if playtests show the approximations
+  in U5 feel mechanical.
+
+## Paid proof
+
+After U1 to U4, and again after U8: one smoke, then a whole-span bench run on
+the blind player, 2A to 3B, with an estimate written before and the actual
+after. Measures: the earned-transition rate (80% bar) and stalled turns per
+scene. Also count turns where the player asked a companion "what now". This
+is a new reading, with no pass bar until the owner sets one.

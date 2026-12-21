@@ -21,6 +21,7 @@ ROOT = Path(__file__).parent.parent
 PACKAGE = load_story_package(ROOT / "data/stories/continuity-initiative")
 CORPUS_PATH = ROOT / "tests/fixtures/narration_corpus.json"
 VERDICTS_PATH = ROOT / "tests/fixtures/narration_corpus_verdicts.json"
+_INTENTIONAL_FROZEN_REJECTIONS = {"1001d5c5b22e": "narration_known_term_leak"}
 
 
 def _scene_order() -> dict[str, int]:
@@ -97,7 +98,7 @@ def test_corpus_scenes_all_have_a_prepared_state() -> None:
 
 
 @pytest.mark.parametrize("scene", sorted({entry["scene"] for entry in load_corpus()}), ids=lambda scene: scene)
-def test_golden_ok_entries_remain_accepted(scene: str) -> None:
+def test_golden_entries_match_the_current_acceptance_contract(scene: str) -> None:
     corpus = load_corpus()
     golden = load_verdicts()
     offenders = []
@@ -107,13 +108,23 @@ def test_golden_ok_entries_remain_accepted(scene: str) -> None:
         if golden[entry["id"]] != "ok":
             continue
         current = verdict(entry)
-        if current != "ok":
+        expected = _INTENTIONAL_FROZEN_REJECTIONS.get(entry["id"], "ok")
+        if current != expected:
             offenders.append(f"{entry['scene']} {entry['id']} {current}: {entry['text'][:80]}")
     assert not offenders, (
         "Narration corpus entries newly rejected:\n"
         + "\n".join(offenders)
         + "\nAn intentional new guard requires regenerating the snapshot in the same change and reviewing the diff."
     )
+
+
+def test_frozen_legacy_rejection_is_pinned_to_the_moved_term_guard() -> None:
+    corpus = {entry["id"]: entry for entry in load_corpus()}
+    verdicts = load_verdicts()
+
+    for entry_id, expected in _INTENTIONAL_FROZEN_REJECTIONS.items():
+        assert verdicts[entry_id] == "ok"
+        assert verdict(corpus[entry_id]) == expected
 
 
 def test_golden_snapshot_is_at_least_90_percent_accepted() -> None:

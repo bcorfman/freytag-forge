@@ -111,25 +111,17 @@ def test_scene_pressure_moments_load_for_2b_2c_and_1a(tmp_path):
                     "He marks his clipboard and turns into the next row, toward them."
                 ),
                 (
-                    "The shift supervisor stops at the end of the aisle and counts the terminals in use under his "
-                    "breath. He frowns at the number and starts over."
+                    "The shift supervisor stops at the end of the aisle and runs the handheld reader along the "
+                    "shelving. It chirps at nothing. He frowns and starts over."
                 ),
             ],
             "theorist": [
-                sw(
-                    "$theorist hooks a chair out of the aisle with his foot so nothing will scrape if they have to "
-                    'move. "Two minutes," he whispers. "Then we go, with it or without it."'
-                ),
-                sw(
-                    "$theorist checks the end of the aisle, then the screen, then the aisle again. "
-                    '"Whatever you are doing," he whispers, "do it in the next minute."'
-                ),
                 sw(
                     "$theorist has stopped whispering. He stands with his back to the shelving and his eyes on the "
                     "gap where the aisle turns, counting the supervisor's steps."
                 ),
             ],
-            "clock": ["Somewhere behind the terminals a door bangs shut. The audit has reached the next row."],
+            "clock": ["Somewhere behind the stacks a door bangs shut. The sweep has reached the next row."],
         },
         "2C": {
             "executive": [
@@ -139,7 +131,10 @@ def test_scene_pressure_moments_load_for_2b_2c_and_1a(tmp_path):
                 )
             ],
             "theorist": [
-                sw("$theorist steps between $player and the nearer guard, close enough to hide her hands from him.")
+                sw(
+                    "$theorist steps between $player and the nearer guard, close enough to hide the empty twin on "
+                    "his strap from him."
+                )
             ],
             "clock": [
                 (

@@ -710,8 +710,8 @@ def test_scripted_provider_uses_persisted_turn_index_and_rejects_request_selecti
             {
                 "opening": {"segments": [{"kind": "narration", "text": "The kitchen settles."}]},
                 "turns": [
-                    {"segments": [{"kind": "narration", "text": "The door opens."}]},
-                    {"segments": [{"kind": "narration", "text": "The drawer yields."}]},
+                    {"segments": [{"kind": "narration", "text": "The light flickers."}]},
+                    {"segments": [{"kind": "narration", "text": "A faint hum continues."}]},
                 ],
             }
         )
@@ -729,8 +729,8 @@ def test_scripted_provider_uses_persisted_turn_index_and_rejects_request_selecti
             json={"session_id": session_id, "player_input": "Inspect the back door.", "provider": "scripted"},
             headers={"X-Freytag-Turn-Provider": "scripted", "X-Freytag-Scripted-Turns": str(script)},
         )
-    assert first.json()["segments"][0]["text"] == "The door opens."
-    assert second.json()["segments"][0]["text"] == "The drawer yields."
+    assert first.json()["segments"][0]["text"] == "The light flickers."
+    assert second.json()["segments"][0]["text"] == "A faint hum continues."
     assert request_selected.status_code == 422
 
 

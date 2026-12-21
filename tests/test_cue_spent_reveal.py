@@ -100,6 +100,13 @@ def test_old_and_new_real_cue_predicates_differ_only_for_spent_rows() -> None:
             True,
             False,
         ),
+        (
+            "2C",
+            "SL-2C-I fired through k_sl_2c_i_r2",
+            "transfer_door_opened",
+            True,
+            False,
+        ),
     }
 
 

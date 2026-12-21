@@ -102,7 +102,7 @@ def test_3a_reunited_statements_project_together_and_shrink_the_scene_prompt() -
             )
         )
     ]
-    assert len(authored_lines) == 6
+    assert len(authored_lines) == 4
     assert all(NEW_A_R1_STATEMENT not in line and NEW_A_R2_STATEMENT not in line for line in authored_lines)
 
 
@@ -275,7 +275,7 @@ def test_3c_effect_knowledge_stays_committed_when_hidden() -> None:
     _establish(state, "k_sl_3c_b_r1")
 
     projection = KnowledgeProjector().project(
-        state, PLAYER_AUDIENCE, sw("Take the portable $evidence_backup.noun from $executive.first.")
+        state, PLAYER_AUDIENCE, sw("Take the portable $evidence_case.noun from $executive.first.")
     )
 
     assert "k_sl_3c_b_r1" in projection.scene_hidden_ids

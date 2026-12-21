@@ -18,16 +18,14 @@ participants:
 - executive
 - theorist
 items:
-- copied_secret_system_files
-- evidence_backup
+- evidence_case
 - drainage_pump_controls
 - emergency_surface_gates
 - emergency_speakers
 - watertight_barrier
-- phase_file
 - national_broadcast_controls
-- finale_evidence_package
 - override_codes
+- broadcast_mast
 setting: []
 prop_pool: []
 entry: "The broadcast chamber lights are steady. $theorist's relay is open. $friend's evidence package is ready to send. Water is entering the outer access level.\n\n"
@@ -60,7 +58,7 @@ outline:
   - behavioral-experiment records
   - $theorist’s confession
   - emergency statement on the emergency speakers
-  prose: "A portable $evidence_backup.noun holding the archive is with $executive in the executive office.\n\n$friend has the evidence package ready at the national broadcast controls.\n\n$player and $friend broadcast:\n\n* Video of the captives\n* $secret_system selection records\n* Locations of the national detention network\n* $antagonist.first and $executive’s planning sessions\n* Evidence of the behavioral experiments\n* $theorist’s confession\n* Instructions for local authorities to verify nearby facilities\n\n$antagonist.first interrupts the transmission and claims they are part of a terrorist organization. This is the climax, and $player answers him first, through her own command. If she timed the loop in 1A, she puts his own emergency statement on air beside a running clock: the same ninety seconds, the same breath before he signs off. The voice the country has trusted is a recording. Otherwise she airs her own RETAINED record, which shows he left her behind as bait. The narration says what goes out, never her words.\n\n$friend follows by displaying live images from multiple facilities where prisoners and sympathetic workers have begun revolting.\n\nAs the broadcast takes the channel, the emergency statement on the facility's emergency speakers stops mid-sentence. This pays off $friend's promise in 3A that everyone will know when it stops. The narration does not restate the promise.\n\nIf $player does nothing, $friend answers him with the live revolts alone.\n\nThe truth can no longer be contained by controlling a single broadcast."
+  prose: "$player carries the $evidence_case.noun into the broadcast chamber, where the broadcast mast waits.\n\n$friend has the cradle open and the line to the mast ready.\n\n$player and $friend broadcast:\n\n* Video of the captives\n* $secret_system selection records\n* Locations of the national detention network\n* $antagonist.first and $executive’s planning sessions\n* Evidence of the behavioral experiments\n* $theorist’s confession\n* Instructions for local authorities to verify nearby facilities\n\n$antagonist.first interrupts the transmission and claims they are part of a terrorist organization. This is the climax, and $player answers him first, through her own command. If she timed the loop in 1A, she puts his own emergency statement on air beside a running clock: the same ninety seconds, the same breath before he signs off. The voice the country has trusted is a recording. Otherwise she airs her own RETAINED record, which shows he left her behind as bait. The narration says what goes out, never her words.\n\n$friend follows by displaying live images from multiple facilities where prisoners and sympathetic workers have begun revolting.\n\nAs the broadcast takes the channel, the emergency statement on the facility's emergency speakers stops mid-sentence. This pays off $friend's promise in 3A that everyone will know when it stops. The narration does not restate the promise.\n\nIf $player does nothing, $friend answers him with the live revolts alone.\n\nThe truth can no longer be contained by controlling a single broadcast."
 - id: 3C.2
   anchor: scene-3c2--the-final-confrontation
   title: The Final Confrontation
@@ -71,7 +69,7 @@ outline:
   - independent networks
   - captured $executive
   - remote command site
-  prose: "$executive attempts to escape with a portable archive containing the identities of corporate and political conspirators.\n\n$executive leaves the executive office with the portable $evidence_backup.noun in her hands.\n\n$player stops her, but she warns that destroying or surrendering the archive may leave innocent people trapped because it also contains prisoner locations.\n\nThe call is $player's. She refuses to destroy it, and on her word $friend transmits copies to several independent networks.\n\n$executive is captured by the prisoners she authorized for experimentation.\n\n$antagonist.first escapes from his remote command site before authorities can locate him, preserving an ongoing threat."
+  prose: "$executive reaches the broadcast chamber behind her guards and lunges for the $evidence_case.noun, which holds the identities of corporate and political conspirators.\n\n$player keeps it from her grip, but she warns that destroying or surrendering the archive may leave innocent people trapped because it also contains prisoner locations.\n\nThe call is $player's. She refuses to destroy it, and on her word $friend transmits copies to several independent networks.\n\n$executive is captured by the prisoners she authorized for experimentation.\n\n$antagonist.first escapes from his remote command site before authorities can locate him, preserving an ongoing threat."
 - id: 3C.3
   anchor: scene-3c3--the-deluge
   title: The Deluge
@@ -93,7 +91,7 @@ outline:
   - rogue officials
   - rescue efforts
   - $secret_system program file from the archive copies
-  prose: "The story ends at dawn, as soon as the evacuation is complete. The ending says plainly what is known. $friend is alive, the captives are out, and $theorist's fate is uncertain; he was last seen holding the relay. It changes with what $player did: whether she held the barrier or gave up the lower levels, whether $executive was captured, whether the archive copies went out, and whether $theorist's name was kept or erased from the $author_record.noun. $antagonist.first is still out there, and the ending says so before it teases anything else.\n\nThe national detention network begins to fracture:\n\n* Some facilities surrender.\n* Others release their prisoners.\n* Several remain under $antagonist.first’s control.\n* Government agencies deny involvement and blame rogue officials.\n* Communities begin organizing independent rescue efforts.\n* Families learn that many of the missing may still be alive.\n\nReports from other detention sites reach the broadcast chamber as families of the missing call for news.\n\n$player’s personal goal is fulfilled when she and $friend are reunited, but neither can return to their former life.\n\n$friend begins publishing the complete $federal_program archive. $player joins teams locating and opening the remaining facilities. $antagonist.first's last remote channel still carries a signal.\n\nOne $secret_system file in the archive copies remains unopened.\n\nIf $player opens it, the final revelation comes from a $secret_system program file from the archive copies. This is an optional epilogue. It never decides whether the rescue counts as finished. The disappearance operation was labeled **Phase One**.\n\nPhase Two was designed not to remove people, but to provoke conflict among those who remained.\n\nThe story closes with $antagonist.first observing the growing unrest from an unknown location. Although his conspiracy has been exposed, he believes the country is still moving toward the collapse he intended—and that frightened people may yet ask him to restore order.\n\nStory summary, for readers. Exposition: $player and $friend’s relationship, the post-disappearance crisis, $friend’s investigation, and the unstable condition of Los Angeles are established. Inciting incident: $player discovers evidence that $friend was abducted and that her disappearance is connected to the $federal_program. Rising action: $player meets $theorist, discovers the secret facility, learns the missing are alive, infiltrates the installation, uncovers $secret_system, and discovers both $theorist’s guilt and $friend’s resistance network. Crisis: $player must seemingly choose between transmitting evidence and rescuing the captives. $friend reveals a dangerous plan capable of accomplishing both. Climax: 3B through the broadcast duel at the start of 3C. $player, $friend, and $theorist seize the emergency broadcast system while the prisoners revolt; $player defeats the facility’s predictive security system, $theorist holds open the communications relay, and $player answers $antagonist.first on air while the loop falls silent. Falling action: the archive and the deluge. The captives escape, $executive is captured, the flooded Los Angeles facility is exposed, and detention centers across the country begin responding to the broadcast. Resolution: $player and $friend reunite and commit themselves to freeing the remaining captives. $antagonist.first escapes, while the discovery of “Phase Two” creates a larger unresolved threat."
+  prose: "The story ends at dawn, as soon as the evacuation is complete. The ending says plainly what is known. $friend is alive, the captives are out, and $theorist's fate is uncertain; he was last seen holding the relay. It changes with what $player did: whether she held the barrier or gave up the lower levels, whether $executive was captured, whether the archive copies went out, and whether $theorist's name was kept on or scraped off the case plate. $antagonist.first is still out there, and the ending says so before it teases anything else.\n\nThe national detention network begins to fracture:\n\n* Some facilities surrender.\n* Others release their prisoners.\n* Several remain under $antagonist.first’s control.\n* Government agencies deny involvement and blame rogue officials.\n* Communities begin organizing independent rescue efforts.\n* Families learn that many of the missing may still be alive.\n\nReports from other detention sites reach the broadcast chamber as families of the missing call for news.\n\n$player’s personal goal is fulfilled when she and $friend are reunited, but neither can return to their former life.\n\n$friend begins publishing the complete $federal_program archive. $player joins teams locating and opening the remaining facilities. $antagonist.first's last remote channel still carries a signal.\n\nOne $secret_system file in the archive copies remains unopened.\n\nIf $player opens it, the final revelation comes from a $secret_system program file from the archive copies. This is an optional epilogue. It never decides whether the rescue counts as finished. The disappearance operation was labeled **Phase One**.\n\nPhase Two was designed not to remove people, but to provoke conflict among those who remained.\n\nThe story closes with $antagonist.first observing the growing unrest from an unknown location. Although his conspiracy has been exposed, he believes the country is still moving toward the collapse he intended—and that frightened people may yet ask him to restore order.\n\nStory summary, for readers. Exposition: $player and $friend’s relationship, the post-disappearance crisis, $friend’s investigation, and the unstable condition of Los Angeles are established. Inciting incident: $player discovers evidence that $friend was abducted and that her disappearance is connected to the $federal_program. Rising action: $player meets $theorist, discovers the secret facility, learns the missing are alive, infiltrates the installation, uncovers $secret_system, and discovers both $theorist’s guilt and $friend’s resistance network. Crisis: $player must seemingly choose between transmitting evidence and rescuing the captives. $friend reveals a dangerous plan capable of accomplishing both. Climax: 3B through the broadcast duel at the start of 3C. $player, $friend, and $theorist seize the emergency broadcast system while the prisoners revolt; $player defeats the facility’s predictive security system, $theorist holds open the communications relay, and $player answers $antagonist.first on air while the loop falls silent. Falling action: the archive and the deluge. The captives escape, $executive is captured, the flooded Los Angeles facility is exposed, and detention centers across the country begin responding to the broadcast. Resolution: $player and $friend reunite and commit themselves to freeing the remaining captives. $antagonist.first escapes, while the discovery of “Phase Two” creates a larger unresolved threat."
 facts:
   truth_no_longer_containable:
     purpose: Enough independently verifiable evidence is public that $antagonist.first cannot contain the conspiracy by controlling one channel.
@@ -102,11 +100,6 @@ facts:
       fallback_text: The national broadcast stays live while $antagonist.first speaks over $friend.
       cue_text: The national broadcast is live. $antagonist.first speaks over $friend while her evidence package waits to be sent.
       nudge_text: $antagonist.first is still calling $friend a terrorist on the live broadcast, and nobody has challenged him. $player feels her anger at a breaking point.
-  evidence_backup_secured:
-    purpose: The portable archive has been recovered from $executive’s sole control.
-    on_assert:
-    - move: evidence_backup
-      parent: player
   archive_contains_prisoner_locations:
     purpose: The recovered archive is known to contain prisoner locations as well as conspirator identities.
   archive_copies_distributed:
@@ -170,13 +163,13 @@ facts:
   facility_collapse_escalating:
     purpose: $antagonist.first's emergency deluge is visibly spreading through the outer access level toward the escape route.
   executive_captured:
-    purpose: $executive has been captured and no longer controls the portable archive or the local operation.
+    purpose: $executive has been captured and no longer controls the $evidence_case.noun or the local operation.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: $executive leaves the executive office with the Portable $evidence_backup.noun.
-      cue_text: $executive is leaving the executive office with the Portable $evidence_backup.noun in her hands.
-      nudge_text: $executive is heading for the door with the $evidence_backup.noun in her hands, and the prisoner locations are on it!
+      fallback_text: $executive lunges for the $evidence_case.noun at the mast and misses it.
+      cue_text: $executive is coming across the broadcast chamber with her guards, her eyes on the $evidence_case.noun.
+      nudge_text: $executive is crossing the broadcast chamber toward the $evidence_case.noun, and the prisoner locations are in it!
   friend_publishing_archive:
     purpose: $friend has begun distributing/publishing the $federal_program archive after the exposure.
   player_joined_rescue_efforts:
@@ -191,12 +184,12 @@ facts:
     - move: override_codes
       parent: friend
       text: in $friend's hand
+  case_secured:
+    purpose: The $evidence_case.noun has stayed in $player's hands, out of $executive's reach.
+    on_assert:
+    - move: evidence_case
+      parent: player
 placements:
-  copied_secret_system_files:
-    parent: player
-  evidence_backup:
-    parent: executive
-    text: with $executive in her hands
   drainage_pump_controls:
     parent: maintenance_network
   emergency_surface_gates:
@@ -213,13 +206,11 @@ placements:
     parent: broadcast_relay
   captives:
     parent: maintenance_network
-  phase_file:
-    parent: player
-    text: among the archive copies
   national_broadcast_controls:
     parent: broadcast_chamber
-  finale_evidence_package:
-    parent: national_broadcast_controls
+  broadcast_mast:
+    parent: broadcast_chamber
+    text: on the roof above the broadcast chamber
 beats:
 - id: collapse_3c
   at_turn: 4
@@ -305,7 +296,7 @@ reveals:
   variants:
     r1:
       realization_id: SL-3C-A-R1
-      intent: Use the already-running national transmission to publish verifiable evidence until the conspiracy can no longer be contained by controlling one channel.
+      intent: $player plugs the $evidence_case.noun into the broadcast mast and the evidence goes out.
       commits:
         national_facility_locations_broadcast: true
         truth_no_longer_containable: true
@@ -325,12 +316,12 @@ reveals:
       repeatable: false
       when:
         broadcast_started: true
-      text: "$player sends $friend's evidence out to independent networks: video of the captives, $secret_system records, planning sessions, and detention locations. $antagonist.first cuts in to call them terrorists, but the files are already out of his reach, and $friend follows them with live revolts from other facilities. $lines.loop_silent_3c $executive is leaving the executive office with the Portable $evidence_backup.noun."
+      text: "$player plugs the $evidence_case.noun into the broadcast mast, and $friend's evidence goes out to independent networks: video of the captives, $secret_system records, planning sessions, and detention locations. $antagonist.first cuts in to call them terrorists, but the files are already out of his reach, and $friend follows them with live revolts from other facilities. $lines.loop_silent_3c $executive is crossing the broadcast chamber with her guards."
       text_when:
       - when:
         - broadcast_loop_confirmed
-        text: '$player sends $friend''s evidence out to independent networks: video of the captives, $secret_system records, planning sessions, detention locations, and one recording of her own: his emergency statement against a running clock: ninety seconds, the same breath before he signs off, and then the same ninety seconds again, word for word. $antagonist.first cuts in to call them terrorists, but the files are already out of his reach, and $friend follows them with live revolts from other facilities. $lines.loop_silent_3c $executive is leaving the executive office with the Portable $evidence_backup.noun.'
-      earn_when: sends the evidence to networks
+        text: '$player plugs the $evidence_case.noun into the broadcast mast, and $friend''s evidence goes out to independent networks: video of the captives, $secret_system records, planning sessions, detention locations, and one recording of her own: his emergency statement against a running clock: ninety seconds, the same breath before he signs off, and then the same ninety seconds again, word for word. $antagonist.first cuts in to call them terrorists, but the files are already out of his reach, and $friend follows them with live revolts from other facilities. $lines.loop_silent_3c $executive is crossing the broadcast chamber with her guards.'
+      earn_when: plugs the $evidence_case.noun into the broadcast mast
     r2:
       realization_id: SL-3C-A-R2
       intent: Counter $antagonist.first’s terrorist claim with live or independently checkable facility evidence until suppression by a single channel is no longer plausible.
@@ -352,17 +343,17 @@ reveals:
       repeatable: false
       when:
         broadcast_started: true
-      text: '$antagonist.first cuts into the broadcast and calls them terrorists. $player answers him on air with her own record from his archive: RETAINED, left behind as bait. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive still holds the Portable $evidence_backup.noun in her hands.'
+      text: '$antagonist.first cuts into the broadcast and calls them terrorists. $player answers him on air with her own photograph from the $evidence_case.noun, stamped RETAINED. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
       text_when:
       - when:
         - broadcast_loop_confirmed
-        text: '$antagonist.first cuts into the broadcast and calls them terrorists. $player answers by putting his own emergency statement on air beside a running clock: ninety seconds, the same breath before he signs off, and then the same ninety seconds again, word for word. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive still holds the Portable $evidence_backup.noun in her hands.'
+        text: '$antagonist.first cuts into the broadcast and calls them terrorists. $player answers by putting his own emergency statement on air beside a running clock: ninety seconds, the same breath before he signs off, and then the same ninety seconds again, word for word. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
       earn_when: answers $antagonist.first's terrorist claim
 - id: sl_3c_b
   storylet_id: SL-3C-B
-  title: $executive’s Archive Cannot Simply Be Destroyed
+  title: $executive Wants the Case
   guidance:
-    pressure_role: Turn $executive’s attempted escape into an information-custody dilemma so disposal is not an easy moral shortcut.
+    pressure_role: Turn $executive's grab for the case into an information-custody dilemma so disposal is not an easy moral shortcut.
     window:
       earliest_turn: 0
       target_turn: 7
@@ -378,22 +369,22 @@ reveals:
     participants: "- $player.first $player.last\n- Dr. $friend.first $friend.last\n- $executive.first $executive.last\n- Portable archive of conspirator identities and prisoner locations"
     dramatic_purpose: "- Turn a chase/capture into an information-custody problem.\n- Prevent “destroy the bad thing” from being an uncomplicated solution because the same archive can save captives."
     possible_realizations: "- $player stops $executive and learns what the archive contains.\n- $executive exploits the mixed contents to bargain.\n- $player refuses to destroy it; on her word $friend sends copies to independent networks rather than leave sole custody with anyone.\n- The archive can be copied to independent networks once capability exists."
-    effects: "- May set `evidence_backup_secured`.\n- May set `archive_contains_prisoner_locations`.\n- May set `archive_copies_distributed`.\n- May set `executive_captured` when the authored confrontation resolves."
+    effects: "- May set `case_secured`.\n- May set `archive_contains_prisoner_locations`.\n- May set `archive_copies_distributed`.\n- May set `executive_captured` when the authored confrontation resolves."
     completion: '- The archive is preserved/distributed in a way that does not strand the prisoners whose locations it contains.'
     abort: '- The archive is destroyed or lost; future-satisfiability rules determine whether this is merely costly or game-breaking based on declared fallbacks.'
     protected_boundary: '- The archive does not automatically contain or reveal Phase Two unless that is explicitly declared elsewhere in the package.'
   variants:
     r1:
       realization_id: SL-3C-B-R1
-      intent: Secure the portable archive and establish that it contains prisoner locations as well as conspirator identities.
+      intent: Keep the $evidence_case.noun from $executive and establish that it contains prisoner locations as well as conspirator identities.
       commits:
-        evidence_backup_secured: true
         archive_contains_prisoner_locations: true
         archive_copies_distributed: true
         executive_captured: true
+        case_secured: true
       helps_exit: []
       claim_id: k_sl_3c_b_r1
-      says: $player stops $executive fleeing with the archive and keeps it whole, and on her word $friend sends its prisoner locations to independent networks.
+      says: $player keeps $executive from taking the $evidence_case.noun and keeps it whole, and on her word $friend sends its prisoner locations to independent networks.
       entities: []
       reach: []
       relevance:
@@ -407,16 +398,16 @@ reveals:
       repeatable: false
       when:
         truth_no_longer_containable: true
-      text: $player takes the Portable $evidence_backup.noun from $executive. It holds the prisoner locations, so $player keeps it whole, and on her word $friend sends copies to independent networks. The drainage pumps need power. $lines.water_rises_3c
-      earn_when: takes the $evidence_backup.noun from $executive
+      text: $player keeps the $evidence_case.noun from $executive's grip. It holds the prisoner locations, so $player keeps it whole, and on her word $friend sends copies to independent networks. The drainage pumps need power. $lines.water_rises_3c
+      earn_when: keeps the $evidence_case.noun from $executive's grip, or stops $executive taking it
     r2:
       realization_id: SL-3C-B-R2
       intent: Duplicate the archive to independent networks rather than leave sole custody with either $executive or the protagonists.
       commits:
-        evidence_backup_secured: true
         archive_copies_distributed: true
         archive_contains_prisoner_locations: true
         executive_captured: true
+        case_secured: true
       helps_exit: []
       claim_id: k_sl_3c_b_r2
       says: The prisoners capture $executive after her archive is copied beyond her reach, while $antagonist.first escapes his remote command site.
@@ -904,12 +895,12 @@ bridge:
   when:
   - truth_no_longer_containable
   commits:
-    evidence_backup_secured: true
     archive_copies_distributed: true
     executive_captured: true
+    case_secured: true
   realized_by:
   - sl_3c_b
-  fallback_text: $player stops $executive from escaping with the portable $evidence_backup.noun. $friend sends copies to independent networks, and the prisoners capture $executive.
+  fallback_text: $player keeps the $evidence_case.noun from $executive's grip. $friend sends copies to independent networks, and the prisoners capture $executive.
 - id: resolution_escape
   kind: resolution
   when:
@@ -1066,7 +1057,13 @@ ending:
   additions:
   - when:
     - barrier_held
-    text: The lower levels stand, and every cart came through.
+    text: The lower levels stand.
+  - when:
+    - carts_gone
+    text: The carts that rolled out of the command corridor never came back.
+  - when:
+    - case_handed_over
+    text: $executive had held the carts until she held the case, and $player remembers what she paid for them.
   - when:
     - lower_levels_lost
     text: The lower levels went under. Everyone who reached the surface lived.

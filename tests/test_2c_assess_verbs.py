@@ -26,9 +26,10 @@ def _matches(knowledge: dict[str, dict], command: str) -> set[str]:
 def test_2c_assess_and_evaluate_verbs_match_unique_reveals() -> None:
     knowledge = _knowledge()
     cases = {
-        "Tell Rebecca my answer to her offer.": {"k_sl_2c_c_r1"},
-        "Head to the broadcast uplink and transmit the copied JANUS files.": {"k_sl_2c_d_r3"},
-        "Reach the transfer carts and rescue the prisoners.": {"k_sl_2c_d_r4"},
+        "Answer Rebecca.": {"k_sl_2c_c_r1"},
+        "Refuse Rebecca's price and keep the case.": {"k_sl_2c_d_r3"},
+        "Hand Rebecca the data case.": {"k_sl_2c_d_r4"},
+        "Let Brandon swap the empty twin for the real case.": {"k_sl_2c_d_r5"},
         "Read the private message and discuss the offer.": set(),
         "Assess the weather.": set(),
         "Weigh my laptop.": set(),
@@ -40,13 +41,14 @@ def test_2c_assess_and_evaluate_verbs_match_unique_reveals() -> None:
 
 def test_2c_action_contract_positives_remain_unique() -> None:
     knowledge = _knowledge()
-    for item_id in ("k_sl_2c_d_r3", "k_sl_2c_d_r4"):
+    for item_id in ("k_sl_2c_d_r3", "k_sl_2c_d_r4", "k_sl_2c_d_r5"):
         for command in (knowledge[item_id].get("action_contract") or {}).get("positive", []):
             assert _matches(knowledge, command) == {item_id}, (item_id, command)
 
 
-def test_2c_edited_items_keep_two_evidence_groups() -> None:
+def test_2c_case_choices_keep_their_authored_evidence_groups() -> None:
     knowledge = _knowledge()
     assert len(knowledge["k_sl_2c_d_r3"]["action_evidence"]) == 2
     assert len(knowledge["k_sl_2c_d_r4"]["action_evidence"]) == 2
+    assert len(knowledge["k_sl_2c_d_r5"]["action_evidence"]) == 2
     assert len(knowledge["k_sl_2c_c_r1"]["action_evidence"]) == 2

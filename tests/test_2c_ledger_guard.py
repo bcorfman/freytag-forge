@@ -26,19 +26,28 @@ class _ScriptedProvider:
         text = "A concrete authored consequence lands."
         if self.selected:
             knowledge = self.package.knowledge_indexes.by_id[self.selected[0]]
-            text = knowledge.delivery_text or knowledge.statement
+            text = (
+                knowledge.statement
+                if knowledge.id == "k_sl_2b_a_r1"
+                else knowledge.delivery_text or knowledge.statement
+            )
         return {
             "segments": [{"kind": "narration", "text": text, "grounding_ids": list(self.selected)}],
             "selected_knowledge_ids": list(self.selected),
         }
 
 
-def _drive(engine: RuntimeEngine, provider: _ScriptedProvider, selection: str | None) -> None:
+def _drive(
+    engine: RuntimeEngine, provider: _ScriptedProvider, selection: str | None, *, command: str | None = None
+) -> None:
     provider.selected = [selection] if selection else []
-    command = {
+    command = command or {
         "k_sl_1b_d_r1": "Look under the park bench.",
         "k_sl_1b_b_r2": "Ask the man about Michelle.",
         "k_sl_1b_c_r1": "Open the service gate.",
+        "k_sl_2b_a_r1": "Call the audit clerk away on her radio.",
+        "k_sl_2b_b_r4": "Tell Brandon to leave his name on the brass plate.",
+        "k_sl_2b_b_r5": "Let Brandon scrape his name off the brass plate.",
     }.get(selection, "Act on the strongest available lead.")
     engine.turn(command)
 
@@ -103,7 +112,7 @@ def test_2b_outcome_blocks_late_audit_recovery(selection: str, expected_fact: st
         _drive(engine, provider, item)
 
     assert state.current_scene_id == "2B"
-    for item in ["k_sl_2b_a_r1", None, None, None, None, None, None, selection]:
+    for item in ["k_sl_2b_a_r1", None, None, None, None, selection]:
         _drive(engine, provider, item)
         facts = _true_facts(state)
         assert "audit_recovery_ready" not in facts

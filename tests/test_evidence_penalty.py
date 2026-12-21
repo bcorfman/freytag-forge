@@ -27,7 +27,7 @@ GAPS = (
 FORCED_DELIVERIES = (("3B", "detention_locations_secured", "evidence_gap_marked_site_list"),)
 EARNED_DELIVERIES = (
     ("2B", "theorist_secret_system_role_known", "secret_system_evidence", "k_sl_2b_b_r4"),
-    ("2C", "evidence_ready_to_transmit", "secret_system_evidence", "k_sl_2c_d_r3"),
+    ("2C", "case_kept", "executive_offer_heard", "k_sl_2c_d_r3"),
     ("3B", "detention_locations_secured", "human_security_control", "k_sl_3b_b_r1"),
 )
 
@@ -192,6 +192,8 @@ def test_earned_delivery_leaves_its_evidence_gap_unset(
 ) -> None:
     state = _state(scene_id)
     state.facts.assert_fact(Fact(predicate=prerequisite, subject="story", value="true"))
+    if knowledge_id == "k_sl_2c_d_r3":
+        state.active_event_ids.add("SL-2C-D")
     if scene_id == "3B":
         state.facts.assert_fact(Fact(predicate="executive_office_reached", subject="story", value="true"))
     if knowledge_id == "k_sl_2c_d_r3":
@@ -199,9 +201,9 @@ def test_earned_delivery_leaves_its_evidence_gap_unset(
         for effect in PACKAGE.knowledge_indexes.by_id["k_sl_2b_b_r4"].establishes:
             state.facts.assert_fact(Fact(predicate=effect.fact_id, subject="story", value=str(effect.value).lower()))
     if knowledge_id == "k_sl_2b_b_r4":
-        state.facts.assert_fact(Fact(predicate="player_file_read", subject="story", value="true"))
+        state.facts.assert_fact(Fact(predicate="case_taken", subject="story", value="true"))
     item = PACKAGE.knowledge_indexes.by_id[knowledge_id]
-    delivery_text = item.delivery_text
+    delivery_text = ". ".join(group[0] for group in item.must_convey) + "." if item.must_convey else item.statement
     engine = RuntimeEngine(
         state,
         lambda _input: {

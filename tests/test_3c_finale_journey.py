@@ -58,14 +58,14 @@ def _start_at_evacuation(state: RuntimeState) -> RuntimeEngine:
     engine._activate_pacing()  # noqa: SLF001 - stage the first real 3C cue.
     engine.turn("Send the evidence package.")
     engine.provider = _provider("k_sl_3c_b_r1")
-    engine.turn(sw("Take the Portable $evidence_backup.noun from $executive.first."))
+    engine.turn(sw("Take the Portable $evidence_case.noun from $executive.first."))
     engine._activate_pacing()  # noqa: SLF001 - expose the incident's evacuation handoff.
     return engine
 
 
 def test_3c_finale_journey_completes_clean_costly_and_missed_recovery() -> None:
     cases = (
-        ("k_sl_3c_c_r1", "Restore the pumps.", "The lower levels stand, and every cart came through."),
+        ("k_sl_3c_c_r1", "Restore the pumps.", "The lower levels stand."),
         (
             "k_sl_3c_c_r2",
             "Give up the lower levels.",

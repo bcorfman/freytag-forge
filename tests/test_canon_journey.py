@@ -70,19 +70,20 @@ UNCLOCKED_JOURNEY = [
     ("k_sl_2b_b_r5", "2B"),
     ("k_sl_2b_c_r3", "2C"),
     ("k_sl_2c_c_r1", "2C"),
+    ("k_sl_2c_d_r3", "2C"),
     (None, "2C"),
     (None, "2C"),
     (None, "2C"),
-    ("k_sl_2c_d_r3", "3A"),
+    ("k_sl_2c_i_r1", "3A"),
     (None, "3A"),
     (None, "3A"),
     (None, "3A"),
     (None, "3A"),
     ("k_sl_3a_a_r1", "3A"),
     ("k_sl_3a_b_r2", "3A"),
+    ("k_sl_3a_j_r1", "3A"),
     ("k_sl_3a_d_r1", "3A"),
-    ("k_sl_3a_c_r1", "3A"),
-    (None, "3B"),
+    ("k_sl_3a_c_r1", "3B"),
     (None, "3B"),
     (None, "3B"),
     (None, "3B"),
@@ -112,6 +113,14 @@ CLOCKED_JOURNEY = [
     for turn_number, (selection, expected_scene) in enumerate(UNCLOCKED_JOURNEY, start=1)
 ]
 
+JOURNEY_COMMANDS = {
+    "k_sl_2b_a_r1": "Call the audit clerk on her radio.",
+    "k_sl_2b_b_r5": "Let the theorist scrape his name off the plate.",
+    "k_sl_2b_c_r3": "Write one word back on the note.",
+    "k_sl_2c_c_r1": "Tell Rebecca my answer to her offer.",
+    "k_sl_2c_d_r3": "Refuse the data case.",
+}
+
 
 class _ScriptedProvider:
     """Return one pre-planned selection per turn without parsing prose."""
@@ -126,7 +135,13 @@ class _ScriptedProvider:
         text = "A concrete authored consequence lands."
         if self.selected:
             knowledge = self.package.knowledge_indexes.by_id[self.selected[0]]
-            text = knowledge.delivery_text or knowledge.statement
+            text = (knowledge.delivery_text or knowledge.statement).replace("one after another", "through the corridor")
+            if self.selected[0].startswith("k_sl_2b_a_"):
+                text = text.replace("left behind as bait", "left behind on purpose")
+            if self.selected[0].startswith("k_sl_2c_d_"):
+                text = text.replace("holding block", "maintenance route").replace(
+                    "one after another", "through the far doors"
+                )
             if self.selected[0] == "k_sl_1a_b_r0":
                 text = sw("A $key_evidence.noun is taped beneath the drawer. $friend.first left it there.")
         return {
@@ -152,6 +167,7 @@ def _drive(engine: RuntimeEngine, provider: _ScriptedProvider, selection: str | 
         "k_sl_1b_d_r1": "Look under the park bench.",
         "k_sl_1b_b_r2": sw("Ask the man about $friend.first."),
         "k_sl_1b_c_r1": "Open the service gate.",
+        **JOURNEY_COMMANDS,
     }.get(selection, "Act on the strongest available lead.")
     engine.turn(command, **kwargs)
 

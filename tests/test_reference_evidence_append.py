@@ -66,12 +66,12 @@ def test_ambiguous_reference_still_asks_without_provider_call() -> None:
         calls.append(command)
         return {"segments": [{"kind": "narration", "text": "The scene continues."}]}
 
-    result = RuntimeEngine(state, provider).turn("Read the next terminal.")
+    result = RuntimeEngine(state, provider).turn("Read the next photo.")
 
     assert isinstance(result, ClarificationTurn)
     assert calls == []
-    assert resolved_reference_names(state, "Read the next terminal.") == ()
-    assert resolve_references(state, "Read the next terminal.").question is not None
+    assert resolved_reference_names(state, "Read the next photo.") == ()
+    assert resolve_references(state, "Read the next photo.").question is not None
 
 
 @pytest.mark.nightly

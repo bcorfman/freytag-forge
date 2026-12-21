@@ -227,6 +227,24 @@ characters:
     name: hooded woman
     aliases: []
     narrator_bio: An unidentified captive on the dock ramp, hooded, head down, and silent.
+  pump_tech:
+    name: County pump tech
+    aliases:
+    - pump tech
+    - tech
+    - county tech
+    narrator_bio: A county water-district technician in his twenties who maintains the pumps outside the facility fence. He works alone at night with earbuds in and a badge swinging on his lanyard, and he is friendly, tired and not paid enough to be a hero.
+    axes:
+    - conscious:
+      - awake
+      unconscious:
+      - knocked out
+  audit_clerk:
+    name: Night clerk
+    aliases:
+    - audit clerk
+    - clerk
+    narrator_bio: An audit clerk in her fifties with a radio at her elbow and twenty years of watching shift changes from the same chair. She answers the radio the moment it crackles and never leaves the case unwatched, but she is not paid to be brave.
 groups:
   captives:
     name: detention captives
@@ -497,11 +515,6 @@ items:
   gate_status_panel:
     name: gate-status panel
     fixed: true
-  evidence_backup:
-    name: Portable $evidence_backup.noun
-    aliases:
-    - $evidence_backup.noun
-    noun: data case
   player_watch:
     name: $player's watch
     hidden: false
@@ -553,12 +566,6 @@ items:
     scoped_aliases:
     - manifold
     fixed: true
-  inspector_badges:
-    name: inspector badges
-    scoped_aliases:
-    - badges
-    - badge
-    fixed: false
   alarm_log:
     name: alarm log
     scoped_aliases:
@@ -573,11 +580,6 @@ items:
     scoped_aliases:
     - camera
     fixed: true
-  broadcast_uplink:
-    name: broadcast uplink
-    scoped_aliases:
-    - uplink
-    fixed: true
   transfer_carts:
     name: transfer carts
     aliases:
@@ -587,13 +589,6 @@ items:
     name: corridor camera
     scoped_aliases:
     - camera
-    fixed: true
-  monitor_light:
-    name: monitor light
-    scoped_aliases:
-    - status light
-    - amber light
-    - light
     fixed: true
   cart_tags:
     name: cart tags
@@ -627,41 +622,24 @@ items:
     - seam
     fixed: true
     openable: true
-  copied_secret_system_files:
-    name: copied $secret_system files
+  evidence_case:
+    name: Steel $evidence_case.noun
     scoped_aliases:
-    - copied files
-    - $secret_system files
-    - $secret_system evidence
+    - case
+    - sealed case
     disclosure: public
+    noun: data case
     owner: player
-  archive_terminals:
-    name: archive terminals
     aliases:
-    - archive terminal
-    fixed: true
-  author_record:
-    name: $author_record.noun
-    scoped_aliases:
-    - access section
-    - build files
-    fixed: true
-    noun: build record
-  transfer_queue:
-    name: transfer queue
-    scoped_aliases:
-    - queue
-    - transfers
-    - held transfers
-    fixed: true
-  medical_terminal:
-    name: medical terminal
-    fixed: true
+    - $evidence_case.noun
+    kind: supporter
+    fixed: false
   detention_medical_records:
     name: detention medical records
     scoped_aliases:
     - medical records
     - survivor records
+    - experiment records
   executive_desk:
     name: executive desk
     aliases:
@@ -699,10 +677,6 @@ items:
     - van
     kind: vehicle
     fixed: true
-  phase_file:
-    name: $secret_system program file
-    scoped_aliases:
-    - file
   kitchen_refrigerator:
     name: refrigerator
     scoped_aliases:
@@ -728,11 +702,6 @@ items:
     - networks
     kind: supporter
     fixed: true
-  finale_evidence_package:
-    name: $friend's evidence package
-    scoped_aliases:
-    - evidence package
-    kind: thing
   drawer_pens:
     name: pens
     kind: thing
@@ -749,6 +718,89 @@ items:
     name: spare batteries
     kind: thing
     description: Four AA batteries in a tidy row, their packaging long gone.
+  transfer_stair_door:
+    name: transfer stair door
+    scoped_aliases:
+    - stair door
+    kind: thing
+    fixed: true
+  records_cabinet:
+    name: records cabinet
+    scoped_aliases:
+    - cabinet
+    kind: thing
+    fixed: true
+  records_transfer_slip:
+    name: transfer slip
+    scoped_aliases:
+    - slip
+    kind: thing
+    fixed: true
+  tech_badge:
+    name: county badge
+    scoped_aliases:
+    - badge
+    kind: thing
+  side_gate_reader:
+    name: side-gate reader
+    kind: thing
+    fixed: true
+  pump_shed:
+    name: pump shed
+    scoped_aliases:
+    - shed
+    kind: thing
+    fixed: true
+  pump_truck:
+    name: county pickup
+    scoped_aliases:
+    - pickup
+    kind: thing
+    fixed: true
+  side_gate:
+    name: side gate
+    kind: thing
+    fixed: true
+  audit_desk:
+    name: audit desk
+    kind: supporter
+    fixed: true
+  binder_cart:
+    name: binder cart
+    kind: thing
+    fixed: true
+    scoped_aliases:
+    - binders
+  sweep_reader:
+    name: handheld reader
+    kind: thing
+    fixed: true
+    scoped_aliases:
+    - sweep reader
+  audit_photo:
+    name: pinned photo
+    kind: thing
+    fixed: true
+  case_plate:
+    name: brass plate
+    kind: thing
+    fixed: true
+    scoped_aliases:
+    - plate
+  decoy_case:
+    name: empty twin
+    aliases:
+    - decoy
+    - twin case
+    - empty case
+    kind: supporter
+    disclosure: public
+  broadcast_mast:
+    name: broadcast mast
+    kind: thing
+    fixed: true
+    scoped_aliases:
+    - mast
 kinds:
   desk:
     is:

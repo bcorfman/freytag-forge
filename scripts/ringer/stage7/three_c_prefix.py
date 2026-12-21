@@ -20,6 +20,14 @@ from tests.test_canon_journey import PACKAGE, UNCLOCKED_JOURNEY, _ScriptedProvid
 SESSION_ID = "stage7-3c-prefix"
 PACKAGE_ROOT = Path(__file__).resolve().parents[3] / "data/stories/continuity-initiative"
 
+JOURNEY_COMMANDS = {
+    "k_sl_2b_a_r1": "Call the audit clerk on her radio.",
+    "k_sl_2b_b_r5": "Let the theorist scrape his name off the plate.",
+    "k_sl_2b_c_r3": "Write one word back on the note.",
+    "k_sl_2c_c_r1": "Tell Rebecca my answer to her offer.",
+    "k_sl_2c_d_r3": "Refuse the data case.",
+}
+
 
 def _journey_package(package):
     """Use the shipped incident contract for frozen arms lacking its files."""
@@ -61,7 +69,7 @@ def _run(package, count: int) -> tuple[RuntimeState, list[str]]:
 
 def _turn(engine: RuntimeEngine, provider: _ScriptedProvider, selection: str | None):
     provider.selected = [selection] if selection else []
-    return engine.turn("Act on the strongest available lead.")
+    return engine.turn(JOURNEY_COMMANDS.get(selection, "Act on the strongest available lead."))
 
 
 def _prefix_count(package) -> int:

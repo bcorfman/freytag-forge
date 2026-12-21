@@ -33,7 +33,7 @@ _FIRST_SHIFT_SUPERVISOR_LINE = (
     "Two aisles over, the shift supervisor reads a badge number aloud and waits. "
     "Nobody answers. He marks his clipboard and turns into the next row, toward them."
 )
-_FIRST_CLOCK_LINE = "Somewhere behind the terminals a door bangs shut. The audit has reached the next row."
+_FIRST_CLOCK_LINE = "Somewhere behind the stacks a door bangs shut. The sweep has reached the next row."
 
 
 def test_an_unsent_pressure_cue_does_not_advance_the_entity_line_index(story_state):

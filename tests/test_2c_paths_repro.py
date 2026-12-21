@@ -1,4 +1,4 @@
-"""Stage 5 characterization of the consolidated 2C commitment route."""
+"""Stage 5 characterization of the consolidated 2C case-choice route."""
 
 from __future__ import annotations
 
@@ -17,9 +17,9 @@ from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
-COPY_REVEALS = {"k_sl_2c_d_r3", "k_sl_2c_d_r4"}
+COPY_REVEALS = {"k_sl_2c_d_r3", "k_sl_2c_d_r4", "k_sl_2c_d_r5"}
 MESSAGE_REVEALS = COPY_REVEALS
-COPY_PATH_FACTS = {"evidence_ready_to_transmit", "executive_office_required_for_broadcast"}
+COPY_PATH_FACTS = {"route_plan_ready", "executive_office_required_for_broadcast"}
 
 
 class _Response:
@@ -111,27 +111,40 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
         "k_sl_2c_d_r3": (
             ("executive_offer_heard",),
             (
+                "case_kept",
+                "detention_sectors_sealed",
+                "carts_gone",
                 "executive_offer_active",
                 "antagonist_split_known",
-                "committed_to_transmit",
-                "detention_sectors_sealed",
                 "purge_clock_started",
-                "evidence_ready_to_transmit",
-                "combined_broadcast_rescue_plan_known",
+                "route_plan_ready",
                 "executive_office_required_for_broadcast",
+                "combined_broadcast_rescue_plan_known",
             ),
         ),
         "k_sl_2c_d_r4": (
             ("executive_offer_heard",),
             (
+                "case_handed_over",
                 "executive_offer_active",
                 "antagonist_split_known",
-                "committed_to_rescue",
-                "evidence_not_transmitted",
                 "purge_clock_started",
-                "evidence_ready_to_transmit",
-                "combined_broadcast_rescue_plan_known",
+                "route_plan_ready",
                 "executive_office_required_for_broadcast",
+                "combined_broadcast_rescue_plan_known",
+            ),
+        ),
+        "k_sl_2c_d_r5": (
+            ("executive_offer_heard",),
+            (
+                "case_swapped",
+                "executive_expects_decoy",
+                "executive_offer_active",
+                "antagonist_split_known",
+                "purge_clock_started",
+                "route_plan_ready",
+                "executive_office_required_for_broadcast",
+                "combined_broadcast_rescue_plan_known",
             ),
         ),
     }
@@ -145,9 +158,8 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
         "k_sl_3a_a_r2": (),
         "k_sl_3a_b_r1": ("friend_reached",),
         "k_sl_3a_b_r2": ("friend_reached",),
-        "k_sl_3a_e_r1": ("friend_reached", "behavioral_experiments_known"),
-        "k_sl_3a_d_r1": ("friend_reached", "behavioral_experiments_known"),
-        "k_sl_3a_d_r2": ("friend_reached", "behavioral_experiments_known"),
+        "k_sl_3a_d_r1": ("friend_reached", "official_believes"),
+        "k_sl_3a_d_r2": ("friend_reached", "official_believes"),
         "k_sl_3a_c_r1": ("friend_reached", "uprising_prepared", "military_override_codes_available"),
         "k_sl_3a_c_r2": (
             "friend_reached",
@@ -163,17 +175,26 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
     assert (pacing.min_turns, pacing.nudge_after_turns, pacing.handoff_after_turns) == (8, 9, 16)
     transition = next(item for item in PACKAGE.pacing.transitions if item.id == "t_2c_3a")
     assert [(item.fact_id, item.equals) for item in transition.triggers] == [
-        ("combined_broadcast_rescue_plan_known", True)
+        ("combined_broadcast_rescue_plan_known", True),
+        ("transfer_stairs_reached", True),
     ]
     assert transition.required_dependencies == ("theorist",)
 
     bridge = next(item for item in PACKAGE.storylet_routes.bridge_events if item.id == "bridge_2c_combined_plan")
     assert bridge.activation.all_facts_true == (
         "purge_clock_started",
-        "evidence_ready_to_transmit",
+        "route_plan_ready",
         "executive_office_required_for_broadcast",
     )
     assert tuple(item.fact_id for item in bridge.operations) == ("combined_broadcast_rescue_plan_known",)
+
+    stairs_opened = next(item for item in PACKAGE.storylet_routes.bridge_events if item.id == "bridge_2c_stairs_opened")
+    assert stairs_opened.activation.all_facts_true == ("transfer_door_opened",)
+    assert tuple(item.fact_id for item in stairs_opened.operations) == ("transfer_stairs_reached",)
+
+    stairs_forced = next(item for item in PACKAGE.storylet_routes.bridge_events if item.id == "bridge_2c_stairs_forced")
+    assert stairs_forced.activation.all_facts_true == ("transfer_door_forced",)
+    assert tuple(item.fact_id for item in stairs_forced.operations) == ("transfer_stairs_reached",)
 
     bridge_3a = next(item for item in PACKAGE.storylet_routes.bridge_events if item.id == "bridge_3a_command_assault")
     assert bridge_3a.activation.all_facts_true == (
