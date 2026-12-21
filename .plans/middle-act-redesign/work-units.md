@@ -27,12 +27,12 @@ Units are ordered so that the cheapest, clearest wins come first.
 
 | Unit | State |
 | --- | --- |
-| U1 | red tests next |
-| U2 | not started |
-| U3 | not started |
-| U4 | not started |
-| U5 | not started |
-| Emotional pass | not started |
+| U1 | story edits and green tests done (2026-12-21) |
+| U2 | story edits done and committed; old-test updates running in Ringer |
+| U3 | story edits done and committed; old-test updates running in Ringer |
+| U4 | red tests done; story edits done and committed; old-test updates queued |
+| U5 | story edits done and committed (2B radio beats, 2C leverage line); tests queued |
+| Emotional pass | partly in the prose of U1 to U5; the dedicated read-through is still to do |
 
 ## U1: Remove the recited steps and the empty hurry lines (subtractive)
 
