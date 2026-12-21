@@ -130,7 +130,7 @@ def test_3a_signal_incident_has_two_outcomes_and_a_recovery() -> None:
 
 
 def test_3a_signal_window_sets_the_missed_signal_fact_after_sl_3a_c() -> None:
-    """The 3A signal-window beat comes after SL-3A-C's window, is verbatim, and records the missed signal."""
+    """The 3A signal-window beat makes Michelle's last call without giving the signal."""
     scene = _source_scene("3A")
     beat = next((beat for beat in scene.get("beats", []) if beat.get("id") == "signal_window_3a"), None)
     reveal = _reveal("3A", "SL-3A-C")
@@ -146,12 +146,14 @@ def test_3a_signal_window_sets_the_missed_signal_fact_after_sl_3a_c() -> None:
     assert say
     assert any(line.get("verbatim") is True for line in say if isinstance(line, Mapping))
     text = _say_text(beat)
-    assert ("michelle" in text or "$friend" in text) and "signal" in text
+    assert "michelle" in text or "$friend" in text
+    assert "radio" in text or "key" in text
+    assert "signal" not in text
     assert beat.get("sets", {}).get("signal_window_missed") is True
 
 
 def test_3a_signal_recovery_is_the_one_michelle_two_block_cost() -> None:
-    """SL-3A-K is one signal-missed recovery that mentions Michelle, the signal, and two shut blocks."""
+    """SL-3A-K is textless; its recovery beat has Michelle give the signal and leave two blocks sealed."""
     reveal = _reveal("3A", "SL-3A-K")
     route = _route("SL-3A-K")
 
@@ -169,9 +171,15 @@ def test_3a_signal_recovery_is_the_one_michelle_two_block_cost() -> None:
     assert (variant.get("when") or {}) == {"signal_window_missed": True}
     assert variant.get("commits", {}).get("detention_uprising_started") is True
     assert variant.get("commits", {}).get("blocks_sealed_late") is True
-    text = str(variant.get("text", "")).casefold()
-    assert ("michelle" in text or "$friend" in text) and "signal" in text
+    assert "text" not in variant
+    assert "earn_when" not in variant
+    assert variant.get("claim_id") == "k_signal_recovery_ready"
+    recovery = next(beat for beat in _source_scene("3A").get("beats", []) if beat.get("id") == "signal_recovery_3a")
+    text = _say_text(recovery)
+    assert "michelle" in text or "$friend" in text
+    assert "keys the signal herself" in text
     assert "two blocks" in text and "shut" in text
+    assert recovery.get("delivers") == ["k_signal_recovery_ready", "k_sl_3a_k_route_effects"]
     assert route.activation_conditions
     assert {condition.fact_id for condition in route.activation_conditions} == {"signal_window_missed"}
     assert all(

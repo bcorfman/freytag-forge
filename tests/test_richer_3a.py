@@ -353,7 +353,9 @@ def test_3a_michelle_handoff_delivery_is_unchanged() -> None:
 
 def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
     entries = _entries()
-    assert {entry_id for entry_id in entries if entry_id.startswith("k_sl_3a_")} == {
+    assert {
+        entry_id for entry_id in entries if entry_id.startswith("k_sl_3a_") and entry_id != "k_sl_3a_k_route_effects"
+    } == {
         "k_sl_3a_a_r1",
         "k_sl_3a_a_r2",
         "k_sl_3a_b_r1",
@@ -369,7 +371,6 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
         "k_sl_3a_j_r1",
         "k_sl_3a_j_r2",
         "k_sl_3a_j_r3",
-        "k_sl_3a_k_r1",
     }
     expected = {
         "k_sl_3a_b_r1": (
@@ -422,10 +423,6 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
                 ("override_codes_deadline_known", True),
             ),
             (("detention_uprising_started", True), ("signal_given_after_warning", True)),
-        ),
-        "k_sl_3a_k_r1": (
-            (("signal_window_missed", True),),
-            (("detention_uprising_started", True), ("blocks_sealed_late", True)),
         ),
     }
     for entry_id, (requires, establishes) in expected.items():

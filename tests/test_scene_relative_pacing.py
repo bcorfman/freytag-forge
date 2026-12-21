@@ -124,7 +124,7 @@ def test_scene_windows_and_storylet_targets_leave_room_for_every_beat() -> None:
         "2A": (7, 8, 11),
         "2B": (8, 10, 15),
         "2C": (8, 9, 16),
-        "3A": (12, 13, 16),
+        "3A": (13, 14, 17),
         "3B": (10, 11, 15),
         "3C": (15, 16, 19),
     }

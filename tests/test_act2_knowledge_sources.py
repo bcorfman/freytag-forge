@@ -48,6 +48,7 @@ def test_storylet_realization_knowledge_sources_cover_exact_operations() -> None
                     [
                         ("assert", "detention_uprising_started", "true"),
                         ("assert", "blocks_sealed_late", "true"),
+                        ("assert", "signal_recovery_ready", "true"),
                     ]
                 )
                 assert set(expected) - set(established) == {
