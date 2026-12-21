@@ -261,7 +261,12 @@ beats:
   sets:
     audit_window_missed: true
   say:
-  - text: The audit sweep reaches the archive stacks. Footsteps are coming down the aisle.
+  - when:
+      theorist_name_kept: false
+      theorist_name_erased: false
+    text: The audit sweep reaches the archive stacks. Footsteps are coming down the aisle.
+    verbatim: true
+  - text: Footsteps are coming down the aisle.
     verbatim: true
   delivers:
   - k_audit_window_missed

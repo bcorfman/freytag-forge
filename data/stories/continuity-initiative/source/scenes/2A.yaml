@@ -259,7 +259,11 @@ beats:
   sets:
     inspection_window_missed: true
   say:
-  - text: The shift supervisor's patience ends. He escorts $player and $theorist in to watch the inspection.
+  - when:
+      restricted_corridor_access: false
+    text: The shift supervisor's patience ends. He escorts $player and $theorist in to watch the inspection.
+    verbatim: true
+  - text: The supervisor checks his watch again.
     verbatim: true
   delivers:
   - k_inspection_window_missed
