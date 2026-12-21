@@ -55,3 +55,56 @@ def red_task(key: str, test_file: str, min_failing: int, spec_body: str) -> dict
         "expect_files": [f"{WORK}/out/{key}.patch"],
         "verified": f"{test_file} has at least {min_failing} tests that fail on assertions only, only that file and the shard durations entry changed, ruff clean.",
     }
+
+
+def green_check(files: list[str], key: str, extra_run: str = "") -> str:
+    listed = " ".join(files)
+    allowed = "|".join(files)
+    return f"""set -eo pipefail
+mkdir -p {WORK}/out
+[ -e .venv ] || ln -s "$(cd "$(git rev-parse --git-common-dir)/.." && pwd)/.venv" .venv
+git add -A
+git diff --cached HEAD > {WORK}/out/{key}.patch
+changed=$(git diff --cached --name-only --diff-filter=ACMR HEAD)
+deleted=$(git diff --cached --name-only --diff-filter=D HEAD)
+[ -z "$deleted" ] || {{ echo "files were deleted: $deleted"; exit 1; }}
+[ -n "$changed" ] || {{ echo "no changes made"; exit 1; }}
+for f in $changed; do
+  case "$f" in {allowed}|tests/shard_durations.json) ;; *) echo "file not allowed: $f (only {listed} and tests/shard_durations.json)"; exit 1;; esac
+done
+for f in $changed; do
+  case "$f" in *.py)
+    before=$(git show HEAD:"$f" 2>/dev/null | grep -c "^ *def test_" || true)
+    after=$(grep -c "^ *def test_" "$f" || true)
+    [ "$after" -ge "$before" ] || {{ echo "$f lost tests: $before -> $after"; exit 1; }}
+    skips=$(git diff --cached HEAD -U0 -- "$f" | grep -E '^\\+' | grep -E 'pytest\\.(mark\\.)?(skip|xfail)' || true)
+    [ -z "$skips" ] || {{ echo "$f adds skip/xfail: $skips"; exit 1; }}
+  ;; esac
+done
+export PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp
+pyfiles=$(git diff --cached --name-only --diff-filter=ACMR HEAD | grep '\\.py$' || true)
+[ -z "$pyfiles" ] || .venv/bin/python -m ruff format --check $pyfiles
+[ -z "$pyfiles" ] || .venv/bin/python -m ruff check $pyfiles
+.venv/bin/python -m pytest -q -p no:cacheprovider -n 0 --tb=short {listed} --durations=5 -rs > {WORK}/out/{key}.txt 2>&1 || {{ tail -80 {WORK}/out/{key}.txt; exit 1; }}
+if grep -qE "skipped|xfailed" {WORK}/out/{key}.txt; then echo "a test was skipped or xfailed"; tail -40 {WORK}/out/{key}.txt; exit 1; fi
+{extra_run}
+echo ok
+"""
+
+
+def green_task(key: str, files: list[str], spec_body: str, timeout_s: int = 2400) -> dict:
+    owned = ", ".join(files)
+    return {
+        "key": key,
+        "task_type": "code-fix",
+        "engine": "codex",
+        "model": "gpt-5.6-luna",
+        "engine_args": ["-c", "model_reasoning_effort=high"],
+        "max_attempts": 2,
+        "timeout_s": timeout_s,
+        "check_timeout_s": 600,
+        "spec": f"{PREAMBLE}\n\nYOUR TASK: update tests to follow an intended story change.\nYou own exactly these test files: {owned}.\n\nRULES FOR EDITING TESTS. Update each failing or outdated test to describe the NEW behaviour; keep its purpose and the strength of its assertions. Never delete a test, never weaken an assertion (no dropping `assert`, no widening an equality into a membership or truthiness check, no skip or xfail), never hide a failure behind a broad try/except. Story text in compiled data has `$name` variables already resolved (for example the theorist's name appears as a real first name), so do not assert on a literal `$theorist` prefix of compiled text; compare against values read the same way neighbouring tests do. Every test must finish in under 10 s.\n\n{spec_body}\n\nRun the owned files when done: PYTHONPATH=$PWD:$PWD/packages/worldkeeper/src TMPDIR=/tmp .venv/bin/python -m pytest -q -p no:cacheprovider -n 0 {' '.join(files)}",
+        "check": green_check(files, key),
+        "expect_files": [f"{WORK}/out/{key}.patch"],
+        "verified": f"Every test in {owned} passes, only those files changed, no test lost, no skip or xfail, ruff clean.",
+    }
