@@ -3,54 +3,52 @@ scene: 2B
 claims:
   k_sl_2b_a_r1:
     aliases:
-    - $player's file read
-    - own file read
+    - clerk called away
+    - false radio call
     action_evidence:
-    - - pull
-      - pull up
-      - open
-      - read
-      - retrieve
-      - check
-      - examine
-      - inspect
-      - search
-      - find
-      - look up
-    - - $player's file
-      - my file
-      - own file
-      - personnel file
-      - her file
-      - own record
-      - my record
+    - - call
+      - radio
+      - page
+      - tell
+      - send
+      - summon
+      - get
+      - lure
+      - draw
+    - - clerk
+      - audit clerk
+      - her radio
+      - on the radio
+      - supervisor wants
     must_convey:
-    - - was bait
-      - $player was bait
-    - - $theorist.first $theorist.last
-      - author
+    - - radio
+      - static
+    - - clerk
   k_sl_2b_c_r3:
     aliases:
     - $friend reply received
     - $friend resistance known
     action_evidence:
-    - - type
-      - write
-      - enter
-      - send
-      - reply
+    - - write
       - answer
-    - - one reply
+      - reply
+      - send
+      - pass
+      - hand
+      - press
+      - scribble
+    - - note
+      - runner
+      - one word
+      - one reply
       - reply
       - message
-      - maintenance line
-      - medical terminal
       - $friend.nickname
       - $friend
+      - word
     must_convey:
     - - $friend
       - $friend.nickname
-      - private phrasing
     - - alive
       - alive inside the facility
       - still alive
@@ -64,66 +62,26 @@ claims:
     aliases:
     - badge checks read
     action_evidence:
-    - - read
+    - - watch
       - look at
       - check
+      - study
+      - read
+      - count
+      - follow
       - examine
       - inspect
-      - study
-      - open
-      - pull up
-    - - $author_record.noun
-      - access section
-      - badge readers
-      - readers
+    - - handheld reader
+      - sweep reader
+      - reader
+      - lights
+      - three lights
       - badge checks
     must_convey:
-    - - badge readers
+    - - reader
     - - three
     - - $theorist
     leak_terms: []
-  k_sl_2b_f_r1:
-    aliases:
-    - held transfers seen
-    action_evidence:
-    - - read
-      - open
-      - check
-      - look at
-      - examine
-      - inspect
-      - study
-      - pull up
-    - - transfer queue
-      - queue
-      - transfers
-      - held transfers
-      - transfer listing
-    must_convey:
-    - - held
-    - - sensor fault
-    - - week
-  k_sl_2b_g_r1:
-    aliases:
-    - ticket header matched
-    action_evidence:
-    - - read
-      - look at
-      - check
-      - compare
-      - examine
-      - inspect
-      - study
-      - match
-    - - maintenance line
-      - ticket header
-      - header
-      - printout
-    must_convey:
-    - - ticket header
-    - - sensor fault
-    - - held transfers
-      - held
   k_audit_recovery_ready:
     aliases:
     - audit recovery ready
@@ -146,35 +104,28 @@ claims:
     - - keep
       - leave
       - refuse
-      - refuse to erase
       - preserve
+      - tell
     - - $theorist's name
       - $theorist.first $theorist.last
-      - author's name
-      - name in the $author_record.noun
       - his name
-      - name in the record
-      - the record
+      - name on the plate
+      - the plate
+      - brass plate
+      - plate
     must_convey:
     - - $secret_system
-      - $secret_system $author_record.noun
+      - architect
       - $theorist.first $theorist.last
-      - built $secret_system
-      - helped write $secret_system
     - - keeps his name
       - name stays
-      - keep $theorist's name
-    - - $secret_system files copied
-      - copied files
-      - $secret_system evidence
+      - leave the plate
+    - - case
     leak_terms:
     - $theorist's name kept
     - $player was bait
     - $secret_system evidence
-    - $player's own file
-    - $player's file
     - predicted to lead investigators to $theorist.last.upper
-    - $secret_system $author_record.noun
     - $theorist.first $theorist.last
     - built $secret_system
     - helped write $secret_system
@@ -184,9 +135,7 @@ claims:
     - keeps his name
     - name stays
     - keep $theorist's name
-    - $secret_system files copied
-    - copied files
-    not_yet_known: What the archive holds on $player.
+    not_yet_known: What the case holds on $player.
   k_sl_2b_b_r5:
     aliases:
     - $theorist's name erased
@@ -198,37 +147,29 @@ claims:
       - permit
       - agree
       - erase
-      - delete
+      - scrape
+      - remove
+      - peel
     - - $theorist's name
       - $theorist.first $theorist.last
-      - author's name
-      - name in the $author_record.noun
       - his name
-      - name in the record
-      - the record
+      - name on the plate
+      - the plate
+      - brass plate
+      - plate
     must_convey:
     - - $secret_system
-      - $secret_system $author_record.noun
+      - architect
       - $theorist.first $theorist.last
-      - built $secret_system
-      - helped write $secret_system
-    - - erase his name
+    - - scrape it off
       - name is gone
-      - delete his name
-    - - $secret_system files copied
-      - copied files
-      - $secret_system evidence
-    - - record now has a gap
-      - development record gap
-      - missing name from the development record
+      - bare
+    - - case
     leak_terms:
     - $theorist's name erased
     - $player was bait
     - $secret_system evidence
-    - $player's own file
-    - $player's file
     - predicted to lead investigators to $theorist.last.upper
-    - $secret_system $author_record.noun
     - $theorist.first $theorist.last
     - built $secret_system
     - helped write $secret_system
@@ -238,12 +179,7 @@ claims:
     - erase his name
     - name is gone
     - delete his name
-    - $secret_system files copied
-    - copied files
-    - record now has a gap
-    - development record gap
-    - missing name from the development record
-    not_yet_known: Who will answer for the $author_record.noun.
+    not_yet_known: Who will answer for the system.
   k_bridge_2b_archive_crisis:
     aliases:
     - archive crisis
@@ -260,17 +196,52 @@ claims:
     - audit window missed
     - audit reaches the stacks
     leak_terms: []
-deliveries:
-  secret_system_evidence:
+  k_sl_2b_a_r2:
+    aliases:
+    - binder cart tipped
+    action_evidence:
+    - - tip
+      - topple
+      - knock over
+      - upset
+      - overturn
+      - kick
+      - shove
+      - spill
+      - tell
+      - have
+      - ask
+    - - binder cart
+      - cart of binders
+      - binders
+      - the cart
     must_convey:
-    - - $player's own file
-      - $player's file
-      - RETAINED
-    - - $secret_system
-      - $secret_system $author_record.noun
-      - $theorist.first $theorist.last
-    - - predicted to lead investigators to $theorist.last
-      - left behind as bait
+    - - binders
+    - - clerk
+  k_sl_2b_a_r3:
+    aliases:
+    - badge walked past the reader
+    action_evidence:
+    - - walk
+      - pass
+      - carry
+      - run
+      - wave
+      - swipe
+      - send
+      - have
+      - tell
+    - - handheld reader
+      - sweep reader
+      - the reader
+      - county badge
+      - tech badge
+      - the badge
+    must_convey:
+    - - reader
+      - chirps
+    - - badge
+deliveries:
   theorist_secret_system_role_known:
     must_convey:
     - - $theorist admits
@@ -295,22 +266,6 @@ deliveries:
     - - lead investigators to $theorist
       - seek $theorist
       - lead investigators to $theorist.last
-  theorist_name_kept:
-    must_convey:
-    - - keep $theorist's name
-      - $theorist's name stays
-      - name remains in the record
-    - - evidence intact
-      - record stays intact
-      - $author_record.noun remains
-  theorist_name_erased:
-    must_convey:
-    - - erase $theorist's name
-      - $theorist's name erased
-      - delete $theorist's name
-    - - development record gap
-      - name is gone from the record
-      - record has a gap
   friend_resistance_known:
     must_convey:
     - - $friend's resistance
@@ -319,19 +274,6 @@ deliveries:
     - - coded maintenance messages
       - hidden resistance
       - sabotage
-  friend_reply_received:
-    must_convey:
-    - - medical terminal
-      - maintenance line
-      - terminal message
-    - - $friend.nickname
-      - $friend
-    - - answers once
-      - replies once
-      - answers $player
-    - - alive
-      - working inside the facility
-      - will send a route
   audit_window_missed:
     must_convey:
     - - audit reaches the stacks
@@ -340,3 +282,48 @@ deliveries:
     - - archive
       - footsteps
       - aisles
+  secret_system_evidence:
+    must_convey:
+    - - photograph
+      - photo
+      - RETAINED
+    - - $secret_system
+      - brass plate
+      - $theorist.first $theorist.last
+    - - left behind as bait
+      - predicted to lead investigators to $theorist.last
+      - left behind on purpose
+  theorist_name_kept:
+    must_convey:
+    - - $theorist's name stays
+      - leave it
+      - keeps his name
+    - - evidence stays intact
+      - evidence intact
+      - plate
+  theorist_name_erased:
+    must_convey:
+    - - scrapes his name off
+      - name is gone
+      - bare
+    - - plate
+      - steel
+  friend_reply_received:
+    must_convey:
+    - - runner
+      - note
+    - - $friend.nickname
+      - $friend
+    - - answers once
+      - answers $player
+    - - alive
+      - working inside the facility
+      - will send a route
+  case_taken:
+    must_convey:
+    - - case
+    - - chain
+  sweep_let_them_walk:
+    must_convey:
+    - - let the woman walk
+    - - radio

@@ -171,13 +171,13 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 15, 3B: 9
 
 - `k_audit_recovery_ready`: **observer_only**
 - `k_sl_2b_a_r1`: **reachable_by_nightly_journey**
+- `k_sl_2b_a_r2`: **reachable_by_nightly_journey**
+- `k_sl_2b_a_r3`: **reachable_by_nightly_journey**
 - `k_sl_2b_b_r4`: **reachable_by_nightly_journey**
 - `k_sl_2b_b_r5`: **reachable_by_nightly_journey**
 - `k_sl_2b_c_r3`: **reachable_by_nightly_journey**
 - `k_sl_2b_d_route_effects`: **observer_only**
 - `k_sl_2b_e_r1`: **reachable_by_nightly_journey**
-- `k_sl_2b_f_r1`: **reachable_by_nightly_journey**
-- `k_sl_2b_g_r1`: **reachable_by_nightly_journey**
 
 ### EARNED EXITS
 
@@ -191,10 +191,11 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 15, 3B: 9
 - `audit_window_2b`: not exercised
 - `audit_nudge_2b`: not exercised
 - `audit_recovery_2b`: not exercised
+- `decision_case_2b`: not exercised
 
 ### ENTRY-STATE CLASSES
 
-- facts: archive_crisis_understood, audit_window_missed, friend_reply_received, held_transfers_seen, player_file_read; journeys: 0
+- facts: archive_crisis_understood, audit_window_missed, badge_taken, case_taken, friend_reply_received; journeys: 0
 
 ### ACTION CLASSES
 
@@ -208,10 +209,10 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 15, 3B: 9
 - `k_sl_2c_c_r1`: **reachable_by_nightly_journey**
 - `k_sl_2c_d_r3`: **reachable_by_nightly_journey**
 - `k_sl_2c_d_r4`: **reachable_by_nightly_journey**
+- `k_sl_2c_d_r5`: **reachable_by_nightly_journey**
 - `k_sl_2c_e_route_effects`: **observer_only**
 - `k_sl_2c_f_r1`: **reachable_by_nightly_journey**
 - `k_sl_2c_g_r1`: **reachable_by_nightly_journey**
-- `k_sl_2c_h_r1`: **reachable_by_nightly_journey**
 - `k_sl_2c_i_r1`: **reachable_by_nightly_journey**
 - `k_sl_2c_i_r2`: **reachable_by_nightly_journey**
 
@@ -221,13 +222,14 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 15, 3B: 9
 
 ### PRESSURE RESPONSES
 
+- `decision_case_2c`: not exercised
 - `purge_window_2c`: not exercised
 - `purge_nudge_2c`: not exercised
 - `purge_recovery_2c`: not exercised
 
 ### ENTRY-STATE CLASSES
 
-- facts: combined_broadcast_rescue_plan_known, executive_offer_heard, held_transfers_seen, purge_window_missed, transfer_stairs_reached; journeys: 0
+- facts: combined_broadcast_rescue_plan_known, executive_offer_heard, purge_window_missed, transfer_stairs_reached; journeys: 0
 
 ### ACTION CLASSES
 

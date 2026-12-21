@@ -401,17 +401,18 @@ claims:
     - $player shows the senior official his own entry in the copied files.
     action_evidence:
     - - show
+      - open
       - hand
       - give
-      - read
-      - point
+      - put
+      - set
       - turn
-      - offer
-    - - files
-      - pages
-      - paper
+      - hold up
+    - - $evidence_case.noun
+      - case
+      - his entry
+      - his own entry
       - entry
-      - name
     must_convey:
     - - whole country
       - did this

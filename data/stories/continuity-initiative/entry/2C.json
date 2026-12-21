@@ -10,17 +10,14 @@
       "SL-1C-A",
       "SL-1C-B",
       "SL-1C-C",
-      "SL-2A-I",
-      "SL-2B-A",
-      "SL-2B-B",
-      "SL-2B-C"
+      "SL-2A-I"
     ],
-    "turns": 30
+    "turns": 35
   },
   "runtime": {
     "active_event_ids": [
       "SL-2C-C",
-      "SL-2C-H"
+      "SL-2C-G"
     ],
     "cue_stages": [],
     "current_scene_id": "2C",
@@ -35,14 +32,16 @@
       "SL-1C-B",
       "SL-1C-C",
       "SL-2A-I",
-      "SL-2B-A",
-      "SL-2B-B",
-      "SL-2B-C",
+      "audit_nudge_2b",
+      "audit_recovery_2b",
+      "audit_window_2b",
       "bridge_1a_actionable_lead",
       "bridge_1b_departure",
       "bridge_1c_infiltration_needed",
       "bridge_2a_badge_in",
       "bridge_2b_archive_crisis",
+      "bridge_2b_missed_window_recovery",
+      "decision_case_2b",
       "friend_tea_cools_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
@@ -56,12 +55,12 @@
       "tech_found_hidden_2b"
     ],
     "phase": "crisis",
-    "scene_entered_at_turn": 30,
+    "scene_entered_at_turn": 35,
     "staged_cue_fact_id": null,
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 30
+    "turn_index": 35
   },
   "scene_id": "2C",
   "schema": 1,
@@ -69,6 +68,24 @@
     {
       "object": null,
       "predicate": "archive_crisis_understood",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "audit_reaches_stacks",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "audit_recovery_ready",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "audit_window_missed",
       "subject": "story",
       "value": "true"
     },
@@ -98,7 +115,13 @@
     },
     {
       "object": null,
-      "predicate": "evidence_gap_development_record",
+      "predicate": "case_options_seen",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "case_taken",
       "subject": "story",
       "value": "true"
     },
@@ -236,24 +259,6 @@
     },
     {
       "object": null,
-      "predicate": "knowledge_narrated",
-      "subject": "k_sl_2b_a_r1",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "knowledge_narrated",
-      "subject": "k_sl_2b_b_r5",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "knowledge_narrated",
-      "subject": "k_sl_2b_c_r3",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "lemon_cake_calendar_read",
       "subject": "story",
       "value": "true"
@@ -297,12 +302,6 @@
     {
       "object": null,
       "predicate": "patrol_return_pressure",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "player_file_read",
       "subject": "story",
       "value": "true"
     },
@@ -382,7 +381,13 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "1800"
+      "value": "2100"
+    },
+    {
+      "object": null,
+      "predicate": "sweep_let_them_walk",
+      "subject": "story",
+      "value": "true"
     },
     {
       "object": null,
@@ -422,7 +427,7 @@
     },
     {
       "object": null,
-      "predicate": "theorist_name_erased",
+      "predicate": "theorist_name_kept",
       "subject": "story",
       "value": "true"
     },
@@ -458,6 +463,12 @@
     },
     {
       "object": "captives_confirmed_alive",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
+      "object": "case_taken",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
@@ -509,12 +520,6 @@
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
-    },
-    {
-      "object": "theorist_name_erased",
-      "predicate": "world_effects_applied",
-      "subject": "story",
-      "value": null
     }
   ],
   "story_id": "continuity_initiative",
@@ -524,6 +529,12 @@
         "object": "captive",
         "predicate": "wk_axis",
         "subject": "antagonist",
+        "value": "free"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "audit_clerk",
         "value": "free"
       },
       {
@@ -667,6 +678,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "audit_clerk",
+        "value": "secret_system_archive"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "back_hall",
         "value": "friend_home"
       },
@@ -685,12 +702,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "broadcast_uplink",
-        "value": "purge_chamber"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "captives",
         "value": "dock_ramp"
       },
@@ -703,13 +714,13 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "coded_clue",
-        "value": "player"
+        "subject": "case_plate",
+        "value": "evidence_case"
       },
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "copied_secret_system_files",
+        "subject": "coded_clue",
         "value": "player"
       },
       {
@@ -727,6 +738,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "decoy_case",
+        "value": "theorist"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "detention_level",
         "value": "regional_facility"
       },
@@ -735,6 +752,12 @@
         "predicate": "wk_parent",
         "subject": "dock_ramp",
         "value": "loading_docks"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "evidence_case",
+        "value": "player"
       },
       {
         "object": null,
@@ -825,12 +848,6 @@
         "predicate": "wk_parent",
         "subject": "medical_level",
         "value": "detention_level"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
-        "subject": "monitor_light",
-        "value": "purge_chamber"
       },
       {
         "object": null,
@@ -931,8 +948,8 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "broadcast_uplink",
-        "value": "at the end of the command corridor"
+        "subject": "audit_clerk",
+        "value": "beside the case in the glass office, a radio at her elbow"
       },
       {
         "object": null,
@@ -945,6 +962,12 @@
         "predicate": "wk_place_text",
         "subject": "cart_tags",
         "value": "on the rails of the transfer carts"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "case_plate",
+        "value": "on the front of the case"
       },
       {
         "object": null,
@@ -963,6 +986,12 @@
         "predicate": "wk_place_text",
         "subject": "corridor_guards",
         "value": "holding both ends of the command corridor"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "decoy_case",
+        "value": "on his shoulder strap, empty"
       },
       {
         "object": null,
@@ -987,12 +1016,6 @@
         "predicate": "wk_place_text",
         "subject": "key_evidence",
         "value": "with Kristin"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
-        "subject": "monitor_light",
-        "value": "burning steady amber beside the one outbound channel on the broadcast uplink"
       },
       {
         "object": null,
@@ -1051,6 +1074,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "audit_clerk",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "back_hall",
         "value": "in"
       },
@@ -1069,12 +1098,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "broadcast_uplink",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "captives",
         "value": "in"
       },
@@ -1087,13 +1110,13 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "coded_clue",
-        "value": "carried_by"
+        "subject": "case_plate",
+        "value": "on"
       },
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "copied_secret_system_files",
+        "subject": "coded_clue",
         "value": "carried_by"
       },
       {
@@ -1111,6 +1134,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "decoy_case",
+        "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "detention_level",
         "value": "in"
       },
@@ -1119,6 +1148,12 @@
         "predicate": "wk_relation",
         "subject": "dock_ramp",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "evidence_case",
+        "value": "carried_by"
       },
       {
         "object": null,
@@ -1208,12 +1243,6 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "medical_level",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "monitor_light",
         "value": "in"
       },
       {

@@ -529,7 +529,7 @@ reveals:
   storylet_id: SL-2A-F
   title: The Alarm Log
   guidance:
-    pressure_role: Let $player read the alarm history on the supervisor's tablet.
+    pressure_role: Let $player ask the supervisor about the alarm history behind his anger.
     window:
       earliest_turn: 0
       target_turn: 2
@@ -544,17 +544,17 @@ reveals:
   - 2A.2
   notes:
     available_when: '- `inspection_window_missed` is false.'
-    participants: "- $player.first $player.last\n- The shift supervisor\n- Alarm log"
-    dramatic_purpose: "- Let $player read the history behind the supervisor's anger."
-    possible_realizations: "- $player reads or checks the alarm log on the supervisor's tablet."
+    participants: "- $player.first $player.last\n- The shift supervisor"
+    dramatic_purpose: "- Let $player hear the history behind the supervisor's anger from him."
+    possible_realizations: "- $player asks the supervisor how often the cooling alarm has fired."
     effects: '- Sets `alarm_log_read`.'
-    completion: '- $player has read the cooling alarm history.'
+    completion: '- $player has heard the cooling alarm history.'
     abort: '$lines.scene_ends_2a'
     protected_boundary: "- $lines.undisclosed_history_2a"
   variants:
     r1:
       realization_id: SL-2A-F-R1
-      intent: $player reads the cooling alarm log on the supervisor's tablet.
+      intent: $player asks the shift supervisor how often the cooling alarm has fired.
       commits:
         alarm_log_read: true
       helps_exit: []
@@ -582,8 +582,8 @@ reveals:
       repeatable: false
       when:
         inspection_window_missed: false
-      text: On the tablet, the alarm log shows the cooling alarm firing forty times in three weeks. Every one was closed from upstairs as a sensor fault. None carries the supervisor's name, and he holds the tablet a little tighter while she reads. "If that pressure goes," he says, to nobody, "the pumps that keep the lower levels dry go with it."
-      earn_when: reads or checks the alarm log
+      text: $player asks the supervisor how often the cooling alarm has fired. "Forty times in three weeks," he says, and holds his tablet a little tighter. "Every one closed from upstairs as a sensor fault. Nobody puts a name on it. If that pressure goes," he says, to nobody, "the pumps that keep the lower levels dry go with it."
+      earn_when: asks the shift supervisor how often the cooling alarm has fired, or what the alarm has been doing
 - id: sl_2a_g
   storylet_id: SL-2A-G
   title: The Return Line

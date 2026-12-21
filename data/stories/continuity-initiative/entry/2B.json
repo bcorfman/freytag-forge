@@ -17,7 +17,7 @@
   "runtime": {
     "active_event_ids": [
       "SL-2B-A",
-      "SL-2B-F"
+      "SL-2B-E"
     ],
     "cue_stages": [],
     "current_scene_id": "2B",
@@ -411,6 +411,12 @@
         "value": "free"
       },
       {
+        "object": "captive",
+        "predicate": "wk_axis",
+        "subject": "audit_clerk",
+        "value": "free"
+      },
+      {
         "object": "open",
         "predicate": "wk_axis",
         "subject": "back_door",
@@ -551,20 +557,32 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "archive_terminals",
+        "subject": "audit_clerk",
         "value": "secret_system_archive"
       },
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "author_record",
+        "subject": "audit_desk",
         "value": "secret_system_archive"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "audit_photo",
+        "value": "audit_desk"
       },
       {
         "object": null,
         "predicate": "wk_parent",
         "subject": "back_hall",
         "value": "friend_home"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "binder_cart",
+        "value": "secret_system_archive"
       },
       {
         "object": null,
@@ -583,6 +601,12 @@
         "predicate": "wk_parent",
         "subject": "captives",
         "value": "dock_ramp"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "case_plate",
+        "value": "evidence_case"
       },
       {
         "object": null,
@@ -607,6 +631,12 @@
         "predicate": "wk_parent",
         "subject": "dock_ramp",
         "value": "loading_docks"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "evidence_case",
+        "value": "audit_desk"
       },
       {
         "object": null,
@@ -695,12 +725,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "medical_terminal",
-        "value": "secret_system_archive"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "neighbor",
         "value": "outside_house"
       },
@@ -773,6 +797,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "sweep_reader",
+        "value": "secret_system_archive"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "tech_badge",
         "value": "pump_tech"
       },
@@ -784,15 +814,27 @@
       },
       {
         "object": null,
-        "predicate": "wk_parent",
-        "subject": "transfer_queue",
-        "value": "secret_system_archive"
+        "predicate": "wk_place_text",
+        "subject": "audit_clerk",
+        "value": "beside the case in the glass office, a radio at her elbow"
       },
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "author_record",
-        "value": "below the personnel records on the archive terminals"
+        "subject": "audit_desk",
+        "value": "behind the glass wall at the end of the stacks"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "audit_photo",
+        "value": "pinned to the blotter under the case"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "binder_cart",
+        "value": "on a crooked wheel at the mouth of the aisle"
       },
       {
         "object": null,
@@ -803,8 +845,20 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "case_plate",
+        "value": "on the front of the case"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "coded_clue",
         "value": "with Kristin"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "evidence_case",
+        "value": "chained to the desk"
       },
       {
         "object": null,
@@ -863,31 +917,43 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "sweep_reader",
+        "value": "in the supervisor's hand, sweeping the aisle ends"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "tech_badge",
         "value": "swinging on a lanyard at his chest"
       },
       {
         "object": null,
-        "predicate": "wk_place_text",
-        "subject": "transfer_queue",
-        "value": "in the transfer listing on the archive terminals"
-      },
-      {
-        "object": null,
         "predicate": "wk_relation",
-        "subject": "archive_terminals",
+        "subject": "audit_clerk",
         "value": "in"
       },
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "author_record",
+        "subject": "audit_desk",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "audit_photo",
+        "value": "on"
       },
       {
         "object": null,
         "predicate": "wk_relation",
         "subject": "back_hall",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "binder_cart",
         "value": "in"
       },
       {
@@ -907,6 +973,12 @@
         "predicate": "wk_relation",
         "subject": "captives",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "case_plate",
+        "value": "on"
       },
       {
         "object": null,
@@ -931,6 +1003,12 @@
         "predicate": "wk_relation",
         "subject": "dock_ramp",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "evidence_case",
+        "value": "on"
       },
       {
         "object": null,
@@ -1019,12 +1097,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "medical_terminal",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "neighbor",
         "value": "in"
       },
@@ -1097,6 +1169,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "sweep_reader",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "tech_badge",
         "value": "carried_by"
       },
@@ -1104,12 +1182,6 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "theorist",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
-        "subject": "transfer_queue",
         "value": "in"
       },
       {

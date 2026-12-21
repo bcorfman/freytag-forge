@@ -3,7 +3,7 @@ scene: 2B
 location: secret_system_archive
 objective: Find the truth in the archive before the audit finds them
 freytag_phase: rising_action
-situation: The facility's restricted records archive, with rows of terminals and a medical terminal tied to the detention levels. An audit sweep is working down the aisles toward $player and $theorist.
+situation: "The facility's audit office at the end of the records archive: a glass-walled room with a steel case chained to the desk. An audit sweep is working down the aisles toward $player and $theorist."
 pressure: Find the truth in the archive before the audit reaches them
 turns:
   min: 8
@@ -17,23 +17,25 @@ participants:
 - theorist
 - friend
 - shift_supervisor
+- audit_clerk
 items:
-- archive_terminals
-- medical_terminal
 - cooling_service_archive_panel
-- author_record
-- transfer_queue
+- evidence_case
+- audit_desk
+- binder_cart
+- sweep_reader
+- audit_photo
+- case_plate
 setting:
 - The cooling-service archive panel connects the infrastructure corridors to the records archive.
-- The cooling-service archive panel opens with a push.
 - $player has already reached the records archive.
-- The archive terminals are available for investigation.
+- The audit office at the end of the stacks holds a steel $evidence_case.noun chained to the audit desk under an audit clerk's eye.
 prop_pool: []
-entry: "$player and $theorist come through the cooling-service panel into the records archive just as the lights come up at the far end. An audit sweep has started. Voices and footsteps are working their way down the aisles toward them. They have a few minutes among the archive terminals. $theorist whispers, \"Use the archive terminals. Pull your own file first. My name may be on whatever you find. If it is, let me delete it before we copy the files, or tell me to leave it. Your call.\"\n\n"
+entry: "$player and $theorist come through the cooling-service panel into the records archive just as the lights come up at the far end. An audit sweep has started. Voices and footsteps are working their way down the aisles toward them. At the end of the stacks, behind a glass wall, a steel case is chained to the audit desk, and a clerk sits beside it with a radio at her elbow. $theorist looks at the case and nowhere else. His hand is already moving the way a man's does for a lock he drew himself."
 entry_additions:
 - when:
   - cover_suspected
-  text: The supervisor logged them at the gate, and the audit sweep has started early because of it. The voices are already close, working down the nearest aisle. $player and $theorist have barely a minute among the archive terminals.
+  text: The supervisor logged them at the gate, and the audit sweep has started early because of it. The voices are already close, working down the nearest aisle. $player and $theorist have barely a minute among the stacks.
 - when:
   - withdrawal_spotted
   text: 'The report from the freight terminal reached the audit office before they did: two unscheduled visitors hid behind the water pallets during a transfer. The sweep is checking every unfamiliar face against it.'
@@ -53,84 +55,85 @@ entry_claims:
     player_visible: true
   voiceable: true
   repeatable: false
-brief: "**Setting:** The facility’s records archive, its stacks and terminals, during an audit sweep\n\n**Characters:**\n\n* $player.first $player.last\n* $theorist.first $theorist.last\n* The shift supervisor, leading the audit\n* Dr. $friend.first $friend.last, through the medical terminal\n\n**Plot:** $player and $theorist reach the archive as an audit sweep begins. One file tells $player that she was left behind as bait and that $theorist built the system that chose the missing. She confronts him in whispers while the audit passes. Then $friend answers her."
+brief: "**Setting:** The facility's audit office at the end of the records archive, during an audit sweep\n\n**Characters:**\n\n* $player.first $player.last\n* $theorist.first $theorist.last\n* The shift supervisor leading the sweep\n* The audit clerk guarding the case\n\n**Pressure:** the sweep is working down the aisles and a handheld reader checks every badge at the aisle ends.\n\n**Goal:** take the steel $evidence_case.noun chained to the audit desk and get out before the sweep reaches the stacks."
 outline:
 - id: 2B.1
   anchor: scene-2b1--the-selection-algorithm
-  title: The Selection Algorithm
+  title: The Audit Office
   details:
   - audit sweep
   - records archive
-  - archive terminals
-  - $player's own file
-  prose: "The audit sweep is the pressure. The shift supervisor and his staff are working down the aisles. If he logged $player and $theorist for a follow-up audit in 2A, the sweep starts closer and moves faster.\n\n$player does not have to search file after file. The first thing she pulls is her own record. It names the system that made it: an artificial-intelligence system called **$secret_system**.\n\n$secret_system analyzed government, financial, medical, employment, education, and communications data to classify every American according to:\n\n* Usefulness to national reconstruction\n* Likelihood of organized resistance\n* Political influence\n* Psychological vulnerability\n* Family and social connections\n* Potential value as leverage over others\n\n$friend was taken because $secret_system predicted that her research and public credibility could unite opposition after the disappearance."
+  - audit office
+  - steel case
+  - audit clerk
+  - handheld reader
+  prose: "The audit sweep is the pressure. The shift supervisor and his staff are working down the aisles with a handheld reader that chirps at any badge it does not know. If he logged $player and $theorist for a follow-up audit in 2A, the sweep starts closer and moves faster. If the pump tech has been found, every unfamiliar badge is a target.\n\nAt the end of the stacks, behind glass, a steel case is chained to the audit desk under the eye of an audit clerk. $theorist built the lock. The clerk is the obstacle. $player can draw her off with a false call on her own radio, have $theorist tip a cart of binders into the aisle, or, if she carries the county badge, have $theorist walk it past the sweep's reader so the clerk watches the reader instead of the case."
 - id: 2B.2
   anchor: scene-2b2--player-was-bait
   title: $player Was Bait
   details:
-  - $player's classification
+  - pinned photograph
   - RETAINED
   - predicted to lead investigators to $theorist.last
-  - anticipated journey
-  - accessible evidence
-  - held transfers
-  prose: "$player's record is short. It reads: **RETAINED — predicted to lead investigators to $theorist.last.upper.**\n\nThe order comes from $antagonist.first, the $loop_voice.office. If $player has heard the emergency statement, she knows that title: it is how the calm voice on the loop signs off. The voice now has a name.\n\nShe was left behind on purpose. $antagonist.first expected her to look for $friend, find $theorist and lead security to his hidden network. Security left parts of $friend's evidence where $player could find them.\n\nThe terminals also list the transfer queue. If $player opens it, dozens of prisoner transfers are being held, each pushed back a week under a maintenance ticket, and every ticket is closed with the same code: sensor fault. It is the excuse the building uses for anything it does not want to look at, the same one that closed the supervisor's forty alarms. Someone is using it on purpose. $player does not know who yet.\n\n$player realizes that every step she has taken may have been anticipated. Directly below her record is the $secret_system $author_record.noun. Its author is $theorist.first $theorist.last."
+  - left behind on purpose
+  prose: "Under the case, pinned to the desk, is a photograph of $player. RETAINED is stamped across it in red, and under the stamp is a title she knows: it is how the calm voice on the emergency statement signs off.\n\nShe was left behind on purpose. $antagonist.first, the $loop_voice.office, expected her to look for $friend, find $theorist and lead security to his hidden network. Security left parts of $friend's evidence where $player could find them. She learns it by looking at what the case was sitting on, not by reading anything.\n\nIf the sweep catches them first, the supervisor's radio says in the calm voice, \"Let the woman walk.\" Being allowed through is the same reveal."
 - id: 2B.3
   anchor: scene-2b3--theorists-role
   title: $theorist’s Role
   details:
-  - $secret_system $author_record.noun
+  - brass plate
   - whispered confrontation
   - the stacks
   - $theorist's request
   - his name
   - the badge readers' three checks
-  prose: "The audit is coming down the aisle. $player confronts $theorist crouched between the shelves, in whispers, while footsteps pass on the other side. A raised voice or a sudden move could give them away.\n\n$theorist admits that he helped write the AI software used to identify people at risk during national emergencies. When he learned that $antagonist.first meant to use it for mass detention and political control, he tried to destroy the project. He failed and fled. $friend knew about his involvement and believed his access was the only way to expose the program.\n\n$player feels betrayed. She suspects he may still be manipulating her to erase evidence of his own guilt.\n\nIf she reads the access section of the $author_record.noun, it lists the three things the badge readers check. They are the three $theorist said he knew at the gate. That is how he knew, at the gate, that no reader would ever look at a face, and it is the sharpest thing she has to say to him. $theorist watches her read and says nothing.\n\nThen $theorist asks for exactly that. Before they copy the files, he wants to delete his name from the $author_record.noun. \"Let me fix this one thing.\"\n\n* If $player refuses, $theorist complies, stung. The evidence stays intact, and trust between them is colder.\n* If $player lets him, trust warms, but his name is gone from the record. Only his own word can prove his role later.\n\nEither way, $player copies the $secret_system files and keeps them with her. If the audit reaches them before she decides, $theorist's name stays."
+  prose: "The sweep is coming down the aisle. $player confronts $theorist crouched between the shelves, in whispers, while footsteps pass on the other side. A raised voice or a sudden move could give them away.\n\n$theorist admits that he helped write the AI software used to identify people at risk during national emergencies, a system called **$secret_system** that sorted every American by usefulness to national reconstruction, likelihood of organized resistance, political influence, psychological vulnerability, family and social connections, and value as leverage over others. When he learned that $antagonist.first meant to use it for mass detention and political control, he tried to destroy the project. He failed and fled. $friend knew about his involvement and believed his access was the only way to expose the program. $friend was taken because $secret_system predicted that her research and public credibility could unite opposition.\n\n$player feels betrayed. She suspects he may still be manipulating her to erase evidence of his own guilt.\n\nA brass plate on the front of the case names $theorist.first $theorist.last as the system's architect. His thumb rests on its edge. He does not ask aloud. He waits for her to look at him.\n\n* If $player tells him to leave the plate, $theorist complies, stung. The evidence stays intact, and trust between them is colder.\n* If $player lets him scrape it off, trust warms, but his name is gone from the case. Only his own word can prove his role later.\n\nEither way, $player carries the case out. If the sweep reaches them before she decides, his name stays."
 - id: 2B.4
   anchor: scene-2b4--friends-hidden-resistance
   title: $friend’s Hidden Resistance
   details:
-  - medical terminal
-  - maintenance line
+  - folded note
   - $friend.nickname
-  - one reply
+  - one word
   - $friend alive
   - the shift supervisor
-  - the ticket header
-  prose: "As they move to leave, the medical terminal in the archive prints a maintenance line. It is in $friend's private phrasing, and it ends with \"$friend.nickname,\" the name only $player uses for her. $friend has been using her access to the medical terminal to alter prisoner classifications, delay transfers and send coded messages through maintenance reports.\n\n$player can type one reply. $friend answers once. She is alive. She is working against the facility from inside. She will send a route when she can. She says nothing about an uprising or the broadcast system.\n\n$friend is not waiting to be rescued. That changes how $player leaves the archive.\n\n$player has reason to doubt a message that finds her. She was left behind as bait. If she has seen the held transfers, she can check the maintenance line against them: it carries the same ticket header and the same closing code, sensor fault. Whoever held the transfers wrote it. This is also how $friend's later messages travel, hidden among the maintenance reports nobody reads.\n\nIf the audit reaches them first, the shift supervisor sees them and does not raise the alarm. He lets them go. He is one of the workers $friend has quietly recruited, though $player does not learn that here."
+  prose: "As they move to leave, a runner from the audit office brushes past and presses a folded note into $player's hand. It is in $friend's private phrasing, and it ends with \"$friend.nickname,\" the name only $player uses for her. $friend has been using her access to alter prisoner classifications, delay transfers and send coded messages through maintenance reports, and the runner is one of the people who carry them.\n\n$player can write one word back. The runner answers for $friend once: she is alive, she is working against the facility from inside, and she will send a route when she can. $friend says nothing about an uprising or the broadcast.\n\n$friend is not waiting to be rescued. That changes how $player leaves the archive.\n\nIf the sweep reaches them first, the shift supervisor sees them and does not raise the alarm. He lets them go. He is one of the workers $friend has quietly recruited, though $player does not learn that here."
 facts:
   secret_system_evidence:
     purpose: $player has secured archive material showing $secret_system classified Americans for detention, leverage, and political control.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: $player pulls her own file first. $lines.file_retained_2b It says she was predicted to lead investigators to $theorist.last. The file names $secret_system. The $author_record.noun below names $theorist.first $theorist.last.
-      nudge_text: The archive terminal is still open, its cursor waiting. $player's own file is the quickest one to pull.
+      fallback_text: $player lifts the case and finds her own photograph pinned under it, RETAINED stamped across it in red. $lines.file_retained_2b The system that made the case is called $secret_system, and its architect's name is on the brass plate.
+      nudge_text: Something is pinned to the blotter under the case, and $player has not looked at it yet.
   badge_checks_read:
-    purpose: $player has read the three checks listed in the $author_record.noun's access section.
+    purpose: $player has watched the three lights on the sweep's handheld reader and knows what a badge reader checks.
     on_assert: []
-  held_transfers_seen:
-    purpose: $player has seen the prisoner transfers held under repeated sensor fault tickets.
-    on_assert: []
-  ticket_header_matched:
-    purpose: $player has matched the maintenance line's ticket header to the held transfers.
-    on_assert: []
-  player_file_read:
-    purpose: $player has pulled and read her own file in the archive.
+  case_taken:
+    purpose: $player has the steel $evidence_case.noun out of the audit office.
+    on_assert:
+    - move: evidence_case
+      parent: player
+      text: with $player
+    delivery:
+      source_kind: observation
+      source_entity: player
+      fallback_text: $player has the steel $evidence_case.noun under her arm. The chain hangs from the desk.
+      nudge_text: The chain on the audit desk is open, and the case is not on it.
   player_was_bait:
     purpose: $player knows $antagonist.first left $friend’s evidence accessible so she would expose $theorist’s hidden network.
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: $player was bait. $player's file says she was left behind as bait, on the order of $antagonist.first, the $loop_voice.office. He expected her to lead investigators to $theorist.
-      nudge_text: $player's file doesn't say taken, or missing. It says RETAINED.
+      fallback_text: $player was bait. The photograph says she was left behind on purpose, on the order of $antagonist.first, the $loop_voice.office. He expected her to lead investigators to $theorist.
+      nudge_text: The photograph doesn't say taken, or missing. It says RETAINED.
   theorist_secret_system_role_known:
     purpose: $player knows $theorist wrote $secret_system AI software to identify threats.
     delivery:
       source_kind: message
       source_entity: theorist
       fallback_text: $lines.theorist_writes_2b $lines.theorist_stops_2b
-      nudge_text: The $author_record.noun just below her file lists $theorist as its author. He hasn't said a word about it.
+      nudge_text: The brass plate on the case names $theorist as its architect. He hasn't said a word about it.
   theorist_claimed_reform_motive:
     purpose: $theorist has claimed he broke with $antagonist.first after learning $secret_system would be used for mass detention/control.
     delivery:
@@ -143,41 +146,31 @@ facts:
     delivery:
       source_kind: message
       source_entity: friend
-      fallback_text: $friend's resistance is active inside the facility. $friend's maintenance reply confirms that her hidden resistance is active inside the facility. Her coded messages have been delaying the program and helping people survive.
-      nudge_text: The maintenance line is signed with the name only $player uses for $friend. It is either her, or someone who wants $player to believe so.
+      fallback_text: $friend's resistance is active inside the facility. Her note confirms that her hidden resistance is active inside the facility. Her coded messages have been delaying the program and helping people survive.
+      nudge_text: The note is in $friend's private phrasing and ends with the name only $player uses for $friend. It is either her, or someone who wants $player to believe so.
   evidence_gap_development_record:
-    purpose: $player missed copying the development record bearing $theorist's name when time ran out.
+    purpose: The brass plate that named $theorist was scraped off before $player carried the case away.
   theorist_name_kept:
-    purpose: $player kept $theorist's name in the $secret_system $author_record.noun.
-    on_assert:
-    - move: copied_secret_system_files
-      parent: player
-      text: with $player
-    - reveal: copied_secret_system_files
+    purpose: $player told $theorist to leave his name on the case's brass plate.
     delivery:
       source_kind: message
       source_entity: theorist
-      fallback_text: $theorist's name stays in the record. $player keeps $theorist's name in the $secret_system $author_record.noun. Evidence intact. The development evidence remains intact.
-      nudge_text: $theorist asked to delete his name from the $author_record.noun before they copy the files. It is still there.
+      fallback_text: $theorist's name stays on the plate. $player tells him to leave it. The evidence stays intact, and his name stays on it.
+      nudge_text: $theorist's thumb is on the edge of the brass plate. He is waiting for her to say something.
   theorist_name_erased:
-    purpose: $player allowed $theorist's name to be erased from the $secret_system $author_record.noun.
-    on_assert:
-    - move: copied_secret_system_files
-      parent: player
-      text: with $player
-    - reveal: copied_secret_system_files
+    purpose: $player let $theorist scrape his name off the case's brass plate.
     delivery:
       source_kind: message
       source_entity: theorist
-      fallback_text: $theorist's name erased from the record. $player lets $theorist erase his name from the $secret_system $author_record.noun. The record has a gap. $lines.development_gap_2b
+      fallback_text: $theorist scrapes his name off the plate. $player lets him. $lines.plate_gap_2b
       nudge_text: He is watching her face, waiting for an answer.
   friend_reply_received:
-    purpose: $friend answered $player once through the medical terminal.
+    purpose: $friend answered $player once through a runner's note.
     delivery:
       source_kind: message
       source_entity: friend
-      fallback_text: $player replies to the maintenance line on the medical terminal. $friend answers once. She is alive and working inside the facility. She will send a route.
-      nudge_text: The cursor on the maintenance line is still blinking, waiting on her reply.
+      fallback_text: $player writes one word on the note and presses it back into the runner's hand. $friend answers once, through the runner. She is alive and working inside the facility. She will send a route.
+      nudge_text: The folded note is still in $player's palm, and the runner is two steps from the aisle.
   audit_window_missed:
     purpose: The archive audit reached the stacks before $player resolved the incident.
     delivery:
@@ -198,22 +191,42 @@ facts:
     purpose: $player knows the name signed on her record belongs to the calm voice on the emergency statement.
   tech_found:
     purpose: The facility has found the pump tech $player took the side-gate badge from, and knows a county badge was used to get in.
+  sweep_let_them_walk:
+    purpose: The sweep caught $player and $theorist and was told to let them go, so $executive knows they were allowed through.
+    delivery:
+      source_kind: message
+      source_entity: shift_supervisor
+      fallback_text: "The shift supervisor's radio answers in the calm voice from the emergency statement: \"Let the woman walk.\" He lowers it, looks straight at $player, and steps aside."
+      nudge_text: The supervisor's radio is still raised, and he has not stopped looking at $player.
+  case_options_seen:
+    purpose: $player has taken stock of the audit office and knows the clerk, the cart and the reader are ways in.
 placements:
-  archive_terminals:
-    parent: secret_system_archive
-  medical_terminal:
-    parent: secret_system_archive
-  author_record:
-    parent: secret_system_archive
-    text: below the personnel records on the archive terminals
-  transfer_queue:
-    parent: secret_system_archive
-    text: in the transfer listing on the archive terminals
   cooling_service_archive_panel:
     parent: infrastructure_corridors
   shift_supervisor:
     parent: secret_system_archive
     text: leading the audit sweep between the archive stacks
+  audit_desk:
+    parent: secret_system_archive
+    text: behind the glass wall at the end of the stacks
+  evidence_case:
+    parent: audit_desk
+    text: chained to the desk
+  binder_cart:
+    parent: secret_system_archive
+    text: on a crooked wheel at the mouth of the aisle
+  sweep_reader:
+    parent: secret_system_archive
+    text: in the supervisor's hand, sweeping the aisle ends
+  audit_photo:
+    parent: audit_desk
+    text: pinned to the blotter under the case
+  case_plate:
+    parent: evidence_case
+    text: on the front of the case
+  audit_clerk:
+    parent: secret_system_archive
+    text: beside the case in the glass office, a radio at her elbow
 beats:
 - id: loop_voice_signed_2b
   at_turn: 1
@@ -223,7 +236,7 @@ beats:
   - text: The title on that order stays with $player. She has heard it at the end of every pass of the emergency statement, in the same calm voice.
     verbatim: true
   when:
-    player_file_read: true
+    case_taken: true
     loop_voice_heard: true
 - id: tech_found_open_2b
   at_turn: 1
@@ -274,12 +287,19 @@ beats:
     theorist_name_erased: false
   delivers:
   - k_audit_recovery_ready
+- id: decision_case_2b
+  at_turn: 2
+  say:
+  - text: $player takes stock of the glass office. The clerk keeps one hand on her radio and answers it the moment it crackles, so a call on that radio would pull her away from the case. At the mouth of the aisle a cart of binders stands on a crooked wheel, and $theorist has not taken his eyes off it. Ahead of the supervisor a handheld reader sweeps each aisle end, chirping at any badge it does not know.
+    verbatim: true
+  sets:
+    case_options_seen: true
 reveals:
 - id: sl_2b_a
   storylet_id: SL-2B-A
-  title: Her Own File
+  title: The Chained Case
   guidance:
-    pressure_role: Let $player's own file expose the bait and $theorist's authorship before he offers the name choice.
+    pressure_role: 'Make the case hard to take: the clerk is the obstacle and the sweep is the clock. Every way past her is a physical or spoken act.'
     window:
       earliest_turn: 0
       target_turn: 1
@@ -293,37 +313,34 @@ reveals:
   - 2B.2
   notes:
     available_when: '- `audit_window_missed` is false.'
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Archive terminals\n- $player's personnel file"
-    dramatic_purpose: '- Let $player pull her own file and learn why she was selected before $theorist offers the name choice.'
-    possible_realizations: "- $player pulls her own file at the archive terminals.\n- The file says she was retained to lead investigators to $theorist.last and names $theorist as an author.\n- $theorist whispers the choice about keeping or erasing his name."
-    effects: '- May set `player_file_read`.'
-    completion: '- $player has pulled and read her own file.'
-    abort: '$lines.abort_2b'
-    protected_boundary: '- The full $secret_system history and the final name choice remain unresolved until the observation is complete.'
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The audit clerk\n- The steel $evidence_case.noun"
+    dramatic_purpose: "- Let $player take the case by an active trick before the sweep arrives.\n- Let her find her own photograph under it."
+    possible_realizations: "- $player draws the clerk off with a false radio call.\n- $theorist tips the binder cart and $player takes the case.\n- $theorist walks the county badge past the sweep's reader to draw the clerk off."
+    effects: '- May set `case_taken`.'
+    completion: '- $player has the case.'
+    abort: $lines.abort_2b
+    protected_boundary: '- The full $secret_system history and the final name choice remain unresolved until the case is out of the office.'
   variants:
     r1:
       realization_id: SL-2B-A-R1
-      intent: $lines.own_file_pull_2b
+      intent: $player draws the clerk off the case with a false radio call and takes it.
       commits:
-        player_file_read: true
+        case_taken: true
       helps_exit: []
       from_outline:
       - 2B.1
       - 2B.2
       claim_id: k_sl_2b_a_r1
-      says: $lines.own_file_pull_2b
-      entities:
+      says: $player draws the clerk off the case with a false radio call and takes it.
+      entities: &id001
       - player
       - theorist
-      - secret_system_archive
-      - archive_terminals
+      - audit_clerk
+      - evidence_case
+      - audit_photo
       reach: []
       relevance:
-        entity_ids:
-        - player
-        - theorist
-        - secret_system_archive
-        - archive_terminals
+        entity_ids: *id001
         priority: 10
       audience:
         kind: public
@@ -333,19 +350,85 @@ reveals:
       repeatable: false
       when:
         audit_window_missed: false
-      text: $player pulls her own file. $lines.file_retained_2b $player was bait. The $author_record.noun for the system names $theorist.first $theorist.last as an author. $theorist whispers, "Let me delete my name from the record before we copy the files. Or tell me to leave it. Your call."
-      earn_when: pulls $player's own file at the archive terminals
+      text: $player ducks behind the shelving and drops her voice into the clipped, tired rasp of the shift supervisor. She calls down the aisle that the audit clerk is wanted at the far stacks, now. The clerk's radio answers with a burst of static. She looks at the case, then at the glass door, and goes. $theorist is at the desk before the door has finished swinging. His thumb finds a seam in the lock he drew himself and the chain falls open without a sound. $player lifts the case. $lines.photo_under_case_2b $lines.file_retained_2b
+      earn_when: calls the audit clerk away on her radio, or tells her the supervisor wants her somewhere else
+    r2:
+      realization_id: SL-2B-A-R2
+      intent: $theorist tips the binder cart into the aisle and $player takes the case while the clerk runs to it.
+      commits:
+        case_taken: true
+      helps_exit: []
+      from_outline:
+      - 2B.1
+      - 2B.2
+      claim_id: k_sl_2b_a_r2
+      says: $theorist tips the binder cart into the aisle and $player takes the case while the clerk runs to it.
+      entities: &id002
+      - player
+      - theorist
+      - audit_clerk
+      - evidence_case
+      - audit_photo
+      - binder_cart
+      reach: []
+      relevance:
+        entity_ids: *id002
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        audit_window_missed: false
+      text: $theorist has been looking at the binder cart the whole time. When $player nods, he hooks a foot under its crooked wheel and tips it. Two hundred pounds of binders hit the floor at the mouth of the aisle, and every head in the archive turns. The clerk is out of the glass office before the first binder stops sliding. $theorist's thumb is already in the seam of the lock he drew himself, and the chain drops. $player lifts the case. $lines.photo_under_case_2b $lines.file_retained_2b
+      earn_when: has $theorist tip over the binder cart, or knocks the cart of binders into the aisle
+    r3:
+      realization_id: SL-2B-A-R3
+      intent: $theorist walks the county badge past the sweep's reader so the clerk watches it, and $player takes the case.
+      commits:
+        case_taken: true
+      helps_exit: []
+      from_outline:
+      - 2B.1
+      - 2B.2
+      claim_id: k_sl_2b_a_r3
+      says: $theorist walks the county badge past the sweep's reader so the clerk watches it, and $player takes the case.
+      entities: &id003
+      - player
+      - theorist
+      - audit_clerk
+      - evidence_case
+      - audit_photo
+      - sweep_reader
+      - tech_badge
+      reach: []
+      relevance:
+        entity_ids: *id003
+        priority: 10
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        audit_window_missed: false
+        badge_taken: true
+      text: $player puts the county badge in $theorist's hand. He walks it down the aisle past the sweep's handheld reader, slowly, the way a man walks who has every right to be there. The reader chirps red. The clerk is on her feet with one hand on her radio, watching it chase a badge it does not know down the stacks. By then $player has the chain off the post and the case in her arms. $lines.photo_under_case_2b $lines.file_retained_2b
+      earn_when: has $theorist walk the county badge past the handheld reader to draw the clerk off
 - id: sl_2b_b
   storylet_id: SL-2B-B
-  title: $theorist’s Name Is in the $author_record.plural.title
+  title: The Plate
   guidance:
-    pressure_role: Turn accumulated suspicion into a confrontation that can occur immediately or after observation, without forcing forgiveness or hostility.
+    pressure_role: Let the brass plate put the name choice in the player's hands before the sweep arrives.
     window:
       earliest_turn: 0
       target_turn: 5
       latest_turn: 7
     available_while:
-      player_file_read: true
+      case_taken: true
     boundaries:
     - secret_system_phase_two
   from_outline:
@@ -353,18 +436,18 @@ reveals:
   - 2B.2
   - 2B.3
   notes:
-    available_when: "- $player and $theorist are in the records archive.\n- The audit sweep is moving through the stacks.\n- `player_file_read` is true."
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The shift supervisor\n- Archive terminals\n- Copied $secret_system files"
-    dramatic_purpose: "- Make one file pull reveal $player’s bait status, $secret_system, and $theorist’s role.\n- Turn the audit into a whispered confrontation."
-    possible_realizations: "- $player pulls her own file first.\n- The record reads, “RETAINED — predicted to lead investigators to $theorist.last.upper.”\n- The $author_record.noun below it names $theorist as $secret_system’s author.\n- $player confronts $theorist between the shelves while the audit passes.\n- $theorist admits that he wrote the software and claims he broke with $antagonist.first.\n- $theorist asks $player to remove his name before they copy the files.\n- $player keeps his name or lets him erase it."
-    effects: "- May set `secret_system_known`.\n- May set `secret_system_evidence`.\n- May set `player_was_bait`.\n- May set `friend_selected_for_resistance_influence`.\n- May set `theorist_secret_system_role_known`.\n- May set `theorist_claimed_reform_motive`.\n- May set `archive_crisis_understood`."
-    completion: '- $player has confronted $theorist and resolved whether his name stays in the $author_record.noun.'
-    abort: '$lines.abort_2b'
-    protected_boundary: '- $friend’s uprising and the broadcast solution remain undisclosed.'
+    available_when: "- $player and $theorist are in the records archive.\n- The sweep is moving through the stacks.\n- `case_taken` is true."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The brass plate\n- The steel $evidence_case.noun"
+    dramatic_purpose: "- Make the plate carry $theorist's authorship and the choice about his name.\n- Turn the sweep into a whispered confrontation."
+    possible_realizations: "- The plate names $theorist as the system's architect.\n- $player tells him to leave it, or lets him scrape it off."
+    effects: '- Sets `theorist_name_kept` or `theorist_name_erased`.'
+    completion: '- $player has resolved whether his name stays on the plate.'
+    abort: $lines.abort_2b
+    protected_boundary: $lines.protected_system_boundary_2b
   variants:
     r4:
       realization_id: SL-2B-B-R4
-      intent: $player keeps $theorist’s name while the single file pull reveals $secret_system, her bait status, and his role.
+      intent: $player lifts the case, learns she was bait, and tells $theorist to leave his name on the plate.
       commits:
         theorist_name_kept: true
         theorist_secret_system_role_known: true
@@ -385,21 +468,21 @@ reveals:
         advantages:
         - theorist_name_kept
       claim_id: k_sl_2b_b_r4
-      says: $player pulls her own $secret_system file first, learns she was bait, and keeps $theorist’s name in the $author_record.noun.
+      says: $player lifts the case, learns she was bait, and keeps $theorist’s name on the plate.
       entities:
       - player
       - theorist
       - secret_system_archive
-      - archive_terminals
-      - copied_secret_system_files
+      - case_plate
+      - evidence_case
       reach: []
       relevance:
         entity_ids:
         - player
         - theorist
         - secret_system_archive
-        - archive_terminals
-        - copied_secret_system_files
+        - case_plate
+        - evidence_case
         priority: 10
       audience:
         kind: public
@@ -408,12 +491,12 @@ reveals:
       voiceable: true
       repeatable: false
       when:
-        player_file_read: true
-      text: The file names the system $secret_system. $lines.theorist_writes_2b $lines.theorist_stops_2b $player keeps his name in the record. The $secret_system files are copied. $player carries the copied files. $lines.maintenance_line_2b Only $player uses that name. $lines.reply_window_2b
-      earn_when: tells $theorist to leave his name in the $author_record.noun
+        case_taken: true
+      text: The brass plate on the front of the case names $theorist.first $theorist.last as the system's architect, and the system is called $secret_system. Her photograph lies face up on the blotter where the case sat. $lines.theorist_writes_2b $lines.theorist_stops_2b $player tells him to leave the plate where it is. The case is hers now, and so is his name. $lines.note_from_runner_2b Only $player uses that name. $lines.note_window_2b
+      earn_when: tells $theorist to leave his name on the brass plate
     r5:
       realization_id: SL-2B-B-R5
-      intent: $player lets $theorist erase his name while the archive preserves the $secret_system evidence and the confrontation.
+      intent: $player lifts the case, learns she was bait, and lets $theorist scrape his name off the plate.
       commits:
         theorist_name_erased: true
         theorist_secret_system_role_known: true
@@ -437,21 +520,21 @@ reveals:
         costs:
         - evidence_gap_development_record
       claim_id: k_sl_2b_b_r5
-      says: $player pulls her own $secret_system file first, learns she was bait, and lets $theorist erase his name from the $author_record.noun.
+      says: $player lifts the case, learns she was bait, and lets $theorist scrape his name off the plate.
       entities:
       - player
       - theorist
       - secret_system_archive
-      - archive_terminals
-      - copied_secret_system_files
+      - case_plate
+      - evidence_case
       reach: []
       relevance:
         entity_ids:
         - player
         - theorist
         - secret_system_archive
-        - archive_terminals
-        - copied_secret_system_files
+        - case_plate
+        - evidence_case
         priority: 10
       audience:
         kind: public
@@ -460,12 +543,12 @@ reveals:
       voiceable: true
       repeatable: false
       when:
-        player_file_read: true
-      text: The file names the system $secret_system. $lines.theorist_writes_2b $lines.theorist_stops_2b $player lets him erase his name from the record. $lines.development_gap_2b The $secret_system files are copied. $player carries the copied files. $lines.maintenance_line_2b Only $player uses that name. $lines.reply_window_2b
-      earn_when: lets $theorist erase his name from the $author_record.noun
+        case_taken: true
+      text: The brass plate on the front of the case names $theorist.first $theorist.last as the system's architect, and the system is called $secret_system. Her photograph lies face up on the blotter where the case sat. $lines.theorist_writes_2b $lines.theorist_stops_2b $player lets him scrape it off. $lines.plate_gap_2b $player carries the case with the bare steel facing her. $lines.note_from_runner_2b Only $player uses that name. $lines.note_window_2b
+      earn_when: lets $theorist scrape his name off the brass plate
 - id: sl_2b_c
   storylet_id: SL-2B-C
-  title: $friend Answers Once
+  title: The Note
   guidance:
     pressure_role: After the whispered confrontation, let a medical-terminal reply show that $friend is alive and active.
     window:
@@ -479,18 +562,18 @@ reveals:
   from_outline:
   - 2B.4
   notes:
-    available_when: "- $player and $theorist have completed the archive discovery.\n- The medical terminal is available."
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Dr. $friend.first $friend.last through the medical terminal\n- Medical terminal"
-    dramatic_purpose: "- Let $friend answer after the betrayal.\n- Show that she is alive and active without revealing the uprising plan."
-    possible_realizations: "- The medical terminal prints a maintenance line in $friend’s private phrasing.\n- The line ends with “$friend.nickname.”\n- $player types one reply.\n- $friend answers once.\n- She says she is alive, active, and will send a route."
-    effects: "- Sets `friend_resistance_known`.\n- Sets `friend_reply_received`.\n- Sets `archive_crisis_understood`."
-    completion: '- $player receives $friend’s single reply.'
-    abort: '$lines.abort_2b'
-    protected_boundary: '$lines.uprising_boundary_2b'
+    available_when: '- `archive_crisis_understood` is true.'
+    participants: "- $player.first $player.last\n- $friend\n- A runner from the audit office"
+    dramatic_purpose: '- Let $friend answer once, through a person, in the name only $player uses.'
+    possible_realizations: "- $player writes one word on the note and presses it back into the runner's hand."
+    effects: "- Sets `friend_resistance_known`.\n- Sets `friend_reply_received`."
+    completion: '- $friend has answered once.'
+    abort: $lines.abort_2b
+    protected_boundary: $lines.uprising_boundary_2b
   variants:
     r3:
       realization_id: SL-2B-C-R3
-      intent: The medical terminal prints $friend’s maintenance line. $player replies once. $friend answers that she is alive and active.
+      intent: $player writes one word back on $friend's note and receives $friend's one answer.
       commits:
         friend_resistance_known: true
         friend_reply_received: true
@@ -500,18 +583,18 @@ reveals:
       from_outline:
       - 2B.4
       claim_id: k_sl_2b_c_r3
-      says: $friend answers $player once through the medical terminal and confirms that she is alive and active inside the facility.
+      says: $player writes one word back on $friend's note and $friend answers once.
       entities:
       - player
       - friend
       - secret_system_archive
-      - medical_terminal
+      - case_plate
       reach: []
       relevance:
         entity_ids:
         - friend
         - secret_system_archive
-        - medical_terminal
+        - case_plate
         priority: 10
       audience:
         kind: public
@@ -521,13 +604,13 @@ reveals:
       repeatable: false
       when:
         secret_system_evidence: true
-      text: $player types one reply to the maintenance line. $friend answers once. She is alive. She is working inside the facility. She will send a route.
-      earn_when: types one reply to the maintenance line on the medical terminal
+      text: "$player writes one word on the back of the note and presses it into the runner's hand. Three aisles on, the runner leans in once more and says it low: $friend is alive, she is working inside the facility, and she will send a route."
+      earn_when: writes one word back on the note, or answers the runner who brought it
 - id: sl_2b_d
   storylet_id: SL-2B-D
-  title: The Audit Reaches the Stacks
+  title: The Sweep Reaches the Stacks
   guidance:
-    pressure_role: Let the audit close the archive choice while the supervisor allows $player and $theorist to leave.
+    pressure_role: Let the sweep close the choice while the supervisor, on a radio order, lets $player and $theorist walk.
     window:
       earliest_turn: 5
       target_turn: 6
@@ -543,17 +626,17 @@ reveals:
   - 2B.4
   notes:
     available_when: '- `audit_window_missed` is true.'
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The shift supervisor\n- Archive terminals\n- Medical terminal\n- Copied $secret_system files"
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The shift supervisor\n- The steel $evidence_case.noun\n- A runner from the audit office"
     dramatic_purpose: '- Complete the archive crisis when the audit closes the normal choice.'
-    possible_realizations: "- The audit reaches the stacks.\n- The shift supervisor sees $player and $theorist but does not raise the alarm.\n- $player keeps $theorist’s name in the $author_record.noun.\n- They leave with the copied $secret_system files.\n- $friend’s maintenance line prints as they leave.\n- $player receives $friend’s one reply."
-    effects: "- Sets `theorist_name_kept`.\n- Sets `secret_system_known`.\n- Sets `secret_system_evidence`.\n- Sets `player_was_bait`.\n- Sets `friend_selected_for_resistance_influence`.\n- Sets `theorist_secret_system_role_known`.\n- Sets `theorist_claimed_reform_motive`.\n- Sets `friend_resistance_known`.\n- Sets `friend_reply_received`.\n- Sets `archive_crisis_understood`."
-    completion: '- $player and $theorist leave the archive with the files and the audit has passed.'
+    possible_realizations: "- The sweep reaches the stacks.\n- The shift supervisor sees $player and $theorist, and his radio says in the calm voice, \"Let the woman walk.\"\n- $player keeps $theorist’s name on the plate.\n- They leave with the case.\n- A runner presses $friend’s note into $player's hand.\n- $player receives $friend’s one answer."
+    effects: "- Sets `theorist_name_kept`.\n- Sets `secret_system_known`.\n- Sets `secret_system_evidence`.\n- Sets `player_was_bait`.\n- Sets `friend_selected_for_resistance_influence`.\n- Sets `theorist_secret_system_role_known`.\n- Sets `theorist_claimed_reform_motive`.\n- Sets `friend_resistance_known`.\n- Sets `friend_reply_received`.\n- Sets `archive_crisis_understood`.\n- Sets `case_taken`.\n- Sets `sweep_let_them_walk`."
+    completion: '- $player and $theorist leave the archive with the case and the sweep has passed.'
     abort: '$lines.abort_2b'
     protected_boundary: '$lines.uprising_boundary_2b'
   variants:
     r1:
       realization_id: SL-2B-D-R1
-      intent: The audit reaches the stacks. $player keeps $theorist’s name, copies the $secret_system files, and receives $friend’s one reply.
+      intent: The sweep reaches the stacks. $player takes the case, keeps $theorist’s name, receives $friend’s one answer, and is let go on a radio order.
       commits:
         theorist_name_kept: true
         secret_system_known: true
@@ -566,6 +649,8 @@ reveals:
         friend_reply_received: true
         archive_crisis_understood: true
         audit_recovery_ready: true
+        case_taken: true
+        sweep_let_them_walk: true
       helps_exit:
       - t_2b_2c
       from_outline:
@@ -614,52 +699,54 @@ reveals:
           friend_resistance_known: true
           friend_reply_received: true
           archive_crisis_understood: true
+          case_taken: true
+          sweep_let_them_walk: true
 - id: sl_2b_e
   storylet_id: SL-2B-E
-  title: The Badge Checks
+  title: The Reader
   guidance:
-    pressure_role: Let $player confirm the three checks $theorist knew at the gate.
+    pressure_role: Let $player see the three checks $theorist knew at the gate on the sweep's own reader.
     window:
       earliest_turn: 0
       target_turn: 6
       latest_turn: 6
     available_while:
       audit_window_missed: false
-      player_file_read: true
+      badge_taken: true
     boundaries:
     - secret_system_phase_two
   from_outline:
   - 2B.3
   notes:
-    available_when: "- `audit_window_missed` is false.\n- `player_file_read` is true."
-    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $author_record.noun.cap\n- Archive terminals"
-    dramatic_purpose: '- Let $player confirm the three checks $theorist knew at the gate.'
-    possible_realizations: '- $player reads the access section of the $author_record.noun or checks what the badge readers check.'
+    available_when: "- `audit_window_missed` is false.\n- `badge_taken` is true."
+    participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- The handheld reader\n- The county badge"
+    dramatic_purpose: '- Let $player watch the three checks happen and see how $theorist knew them at the gate.'
+    possible_realizations: '- $player watches the three lights on the handheld reader as the county badge passes it.'
     effects: '- Sets `badge_checks_read`.'
-    completion: '- $player has read the access section of the $author_record.noun.'
-    abort: '$lines.abort_2b'
-    protected_boundary: '$lines.protected_system_boundary_2b'
+    completion: '- $player has watched the three checks.'
+    abort: $lines.abort_2b
+    protected_boundary: $lines.protected_system_boundary_2b
   variants:
     r1:
       realization_id: SL-2B-E-R1
-      intent: $player reads the access section of the $author_record.noun and confirms the badge checks.
+      intent: $player watches the handheld reader's three lights as the county badge passes it and confirms the badge checks.
       commits:
         badge_checks_read: true
       helps_exit: []
       from_outline:
       - 2B.3
       claim_id: k_sl_2b_e_r1
-      says: The badge readers check exactly the three things $theorist said he knew.
+      says: The handheld reader checks exactly the three things $theorist said he knew.
       entities:
       - player
       - theorist
-      - author_record
-      - archive_terminals
+      - sweep_reader
+      - tech_badge
       reach:
-      - author_record
+      - sweep_reader
       relevance:
         entity_ids:
-        - author_record
+        - sweep_reader
         - theorist
         priority: -1
       audience:
@@ -670,125 +757,9 @@ reveals:
       repeatable: false
       when:
         audit_window_missed: false
-        player_file_read: true
-      text: In the $author_record.noun, the access section lists what the badge readers check. There are three checks, the same three $theorist said he knew at the gate.
-      earn_when: reads the access section of the $author_record.noun, or checks what the badge readers check
-- id: sl_2b_f
-  storylet_id: SL-2B-F
-  title: The Held Transfers
-  guidance:
-    pressure_role: Let $player see the held transfers and the repeated maintenance excuse.
-    window:
-      earliest_turn: 0
-      target_turn: 6
-      latest_turn: 6
-    available_while:
-      audit_window_missed: false
-    boundaries:
-    - secret_system_phase_two
-  from_outline:
-  - 2B.2
-  notes:
-    available_when: '- `audit_window_missed` is false.'
-    participants: "- $player.first $player.last\n- Transfer queue\n- Archive terminals"
-    dramatic_purpose: '- Let $player see the held transfers and the repeated maintenance excuse.'
-    possible_realizations: '- $player opens or reads the transfer queue on the archive terminals.'
-    effects: '- Sets `held_transfers_seen`.'
-    completion: '- $player has read the transfer queue.'
-    abort: '$lines.abort_2b'
-    protected_boundary: '$lines.protected_system_boundary_2b'
-  variants:
-    r1:
-      realization_id: SL-2B-F-R1
-      intent: $player reads the transfer queue on the archive terminals.
-      commits:
-        held_transfers_seen: true
-      helps_exit: []
-      from_outline:
-      - 2B.2
-      claim_id: k_sl_2b_f_r1
-      says: Dozens of prisoner transfers are held under sensor fault tickets.
-      entities:
-      - player
-      - transfer_queue
-      - archive_terminals
-      reach:
-      - transfer_queue
-      relevance:
-        entity_ids:
-        - transfer_queue
-        priority: -1
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: false
-      repeatable: false
-      when:
-        audit_window_missed: false
-      text: Dozens of prisoner transfers sit held in the transfer queue, each pushed back a week under a maintenance ticket. $lines.sensor_fault_excuse_2b $lines.building_excuse_2b
-      earn_when: opens or reads the transfer queue on the archive terminals
-      text_when:
-      - when:
-        - designation_compared
-        text: Dozens of onward transfers sit held in the transfer queue, each pushed back a week under a maintenance ticket. One is for group $designation_group, the group $player watched go down the ramp at the freight terminal; it has not moved since. $lines.sensor_fault_excuse_2b $lines.building_excuse_2b
-- id: sl_2b_g
-  storylet_id: SL-2B-G
-  title: The Ticket Header
-  guidance:
-    pressure_role: Let $player match the maintenance line to the held transfers.
-    window:
-      earliest_turn: 4
-      target_turn: 6
-      latest_turn: 7
-    available_while:
-      archive_crisis_understood: true
-      held_transfers_seen: true
-    boundaries:
-    - secret_system_phase_two
-  from_outline:
-  - 2B.4
-  notes:
-    available_when: "- `archive_crisis_understood` is true.\n- `held_transfers_seen` is true."
-    participants: "- $player.first $player.last\n- Medical terminal\n- Transfer queue"
-    dramatic_purpose: '- Let $player match the maintenance line to the held transfers.'
-    possible_realizations: '- $player reads or compares the maintenance line on the medical terminal with the held transfers.'
-    effects: '- Sets `ticket_header_matched`.'
-    completion: '- $player has matched the maintenance line to the held transfers.'
-    abort: '$lines.abort_2b'
-    protected_boundary: '$lines.protected_system_boundary_2b'
-  variants:
-    r1:
-      realization_id: SL-2B-G-R1
-      intent: $player compares the maintenance line with the held transfers.
-      commits:
-        ticket_header_matched: true
-      helps_exit: []
-      from_outline:
-      - 2B.4
-      claim_id: k_sl_2b_g_r1
-      says: The maintenance line has the same ticket header as the held transfers.
-      entities:
-      - player
-      - medical_terminal
-      - transfer_queue
-      reach:
-      - medical_terminal
-      relevance:
-        entity_ids:
-        - medical_terminal
-        priority: -1
-      audience:
-        kind: public
-        character_ids: []
-        player_visible: true
-      voiceable: false
-      repeatable: false
-      when:
-        archive_crisis_understood: true
-        held_transfers_seen: true
-      text: The maintenance line carries the same ticket header and the same closing code, sensor fault, as the held transfers. Whoever held them wrote this.
-      earn_when: reads or compares the maintenance line on the medical terminal with the held transfers
+        badge_taken: true
+      text: 'The handheld reader chirps three times as the county badge passes it, one light for each check: the same three $theorist said he knew at the gate.'
+      earn_when: watches the three lights on the handheld reader as the badge passes it, or checks what the readers check
 bridge:
 - id: bridge_2b_archive_crisis
   kind: bridge
@@ -841,6 +812,8 @@ bridge:
     friend_resistance_known: true
     friend_reply_received: true
     archive_crisis_understood: true
+    case_taken: true
+    sweep_let_them_walk: true
   realized_by:
   - sl_2b_d
   claim:
@@ -872,6 +845,8 @@ incidents:
   - k_sl_2b_b_r4
   - k_sl_2b_b_r5
   - k_sl_2b_c_r3
+  - k_sl_2b_a_r2
+  - k_sl_2b_a_r3
   successor: t_2b_2c
 exit:
   id: t_2b_2c
@@ -882,7 +857,7 @@ exit:
   needs:
   - item: theorist
     relation: exists
-  bridge: $player and $theorist slip out of the archive with the copied files. In the command corridor beyond, doors are already closing at both ends.
+  bridge: $player and $theorist slip out of the archive with the case under her arm. In the command corridor beyond, doors are already closing at both ends.
 order:
   deliveries:
   - secret_system_evidence
@@ -894,14 +869,16 @@ order:
   - friend_resistance_known
   - friend_reply_received
   - audit_window_missed
+  - case_taken
+  - sweep_let_them_walk
   knowledge:
   - k_sl_2b_a_r1
+  - k_sl_2b_a_r2
+  - k_sl_2b_a_r3
   - k_sl_2b_b_r4
   - k_sl_2b_b_r5
   - k_sl_2b_c_r3
   - k_sl_2b_e_r1
-  - k_sl_2b_f_r1
-  - k_sl_2b_g_r1
   - k_bridge_2b_archive_crisis
   - k_scene_2b_entry
   - k_audit_recovery_ready
@@ -910,24 +887,23 @@ order:
 wants:
   theorist: To get what they came for and be gone before the audit reaches them.
   shift_supervisor: To finish the audit and account for everyone who should not be in the archive.
+  audit_clerk: To keep the case chained to her desk until the sweep reaches the aisle.
 pressure_moments:
   shift_supervisor:
   - Two aisles over, the shift supervisor reads a badge number aloud and waits. Nobody answers. He marks his clipboard and turns into the next row, toward them.
-  - The shift supervisor stops at the end of the aisle and counts the terminals in use under his breath. He frowns at the number and starts over.
+  - The shift supervisor stops at the end of the aisle and runs the handheld reader along the shelving. It chirps at nothing. He frowns and starts over.
   theorist:
   - $theorist has stopped whispering. He stands with his back to the shelving and his eyes on the gap where the aisle turns, counting the supervisor's steps.
   clock:
-  - Somewhere behind the terminals a door bangs shut. The audit has reached the next row.
+  - Somewhere behind the stacks a door bangs shut. The sweep has reached the next row.
 lines:
   abort_2b: '- The scene is no longer `2B`.'
-  own_file_pull_2b: $player pulls and reads her own file in the archive.
-  file_retained_2b: It says she was retained to lead investigators to $theorist.last. The order comes from $antagonist.first, the $loop_voice.office.
+  file_retained_2b: She was left behind as bait, kept here for $theorist to find. The order that left her behind is signed with the title of $antagonist.first, the $loop_voice.office.
   theorist_writes_2b: $theorist admits that he helped write $secret_system.
   theorist_stops_2b: He says he tried to stop it after he learned its purpose.
-  development_gap_2b: The development record now has a gap.
-  maintenance_line_2b: The medical terminal prints a maintenance line that ends with the name $friend.nickname.
-  reply_window_2b: Before the audit reaches the aisle, $player has time to type one reply on the medical terminal.
   uprising_boundary_2b: '- The uprising and broadcast solution remain undisclosed.'
   protected_system_boundary_2b: '- The protected system, $theorist’s past, and $executive’s interest remain undisclosed.'
-  sensor_fault_excuse_2b: Every ticket is closed with the same code, sensor fault.
-  building_excuse_2b: It is the excuse the building uses for anything it does not want to look at, and someone is using it on purpose.
+  photo_under_case_2b: Under the case, pinned to the blotter, is a photograph of $player. RETAINED is stamped across it in red.
+  plate_gap_2b: Where the brass plate was, the steel shows bare.
+  note_from_runner_2b: A runner brushes past and presses a folded note into $player's palm. It ends with the name $friend.nickname.
+  note_window_2b: Before the sweep reaches the aisle, $player has time to write one word on the back and press it into the runner's hand.
