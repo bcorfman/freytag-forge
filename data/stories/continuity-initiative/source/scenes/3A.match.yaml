@@ -408,6 +408,9 @@ claims:
       - set
       - turn
       - hold up
+      - tell
+      - recite
+      - read
     - - $evidence_case.noun
       - case
       - his entry

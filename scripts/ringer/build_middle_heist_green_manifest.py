@@ -133,5 +133,10 @@ def build(name: str, keys: list[str], parallel: int) -> None:
     Path(__file__).with_name(f"{name}-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
+GROUPS["heist-green-gate"] = (
+    ["tests/test_entry_snapshots.py", "tests/test_draft_held_use.py", "tests/test_richer_3a.py", "tests/test_branch_report.py"],
+    "A story fix just removed a bad carry-in gate requirement: SL-3A-J r1 (claim k_sl_3a_j_r1) no longer requires case_handed_over false; a hand-over now selects a text_when variant instead, so the `entry_snapshots check` reports NO gate problem. Four tests still pin the old state. RULES: (1) check_entry_snapshots(...) must be asserted equal to [] and `main(['check', ...])` must return 0 in tests/test_entry_snapshots.py (restored from the main branch version already; only the optional-chain count changes, 5 -> the real count, currently 4 -- confirm it is the four 1C and 2B optional chains, not a required consumer). NEVER write a test that expects a gate problem line to be reported for the real story; a reported problem is a bug. (2) tests/test_draft_held_use.py::test_held_use_package_field_and_entry_snapshots must expect no problems. (3) tests/test_richer_3a.py::test_3a_reveal_ids_and_dependencies_are_unchanged: drop ('case_handed_over', False) from the pinned requirements of k_sl_3a_j_r1. (4) tests/test_branch_report.py::test_real_incident_renders_expected_costs_and_variant: the report no longer says claim k_sl_3a_j_r1 requires case_handed_over; read the real report and pin what it now says about 3A.",
+)
 build("middle-act-heist-green-words", ["heist-green-words"], 1)
-build("middle-act-heist-green", [k for k in GROUPS if k != "heist-green-words"], 3)
+build("middle-act-heist-green", [k for k in GROUPS if k not in ("heist-green-words", "heist-green-gate")], 3)
+build("middle-act-heist-green-gate", ["heist-green-gate"], 1)
