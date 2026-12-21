@@ -241,6 +241,7 @@ def test_the_locksmith_reply_commits_on_the_first_call():
 
 def test_the_coat_reply_is_refused_for_the_named_coat_and_retried_with_the_look_for_it_line():
     state = state_for()
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
     fake = FakeModel(
         [
             {"kind": "draft", "piece": 1, "raw": M3_03_SAMPLE_3_RAW},
@@ -1053,7 +1054,7 @@ def test_unsafe_hidden_prose_is_rejected():
     fake = FakeModel(
         [{"kind": "draft", "piece": 1, "reply": reply(sw("$friend.first's $key_evidence.noun lies here."))}]
     )
-    result = run_draft_line(state, "Examine the back door.", fake, repair_used=True)
+    result = run_draft_line(state, "Check the kitchen floor.", fake, repair_used=True)
     record = result.records[0]
     assert result.published == record.text and record.stop == "piece_failure"
     assert record.refusals[0].step == 10
@@ -1327,6 +1328,7 @@ def test_fixed_repair_drops_other_changes():
 
 def test_fixed_thing_listed_as_moved_with_state_change_publishes_model_prose():
     state = state_for()
+    assert world_for(state.package, state.facts).move("player", "back_hall").ok
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": ["back door"]},
@@ -1339,6 +1341,7 @@ def test_fixed_thing_listed_as_moved_with_state_change_publishes_model_prose():
 
 def test_fixed_thing_operated_in_a_reviewed_first_draft_publishes_fixed_fallback():
     state = state_for()
+    assert world_for(state.package, state.facts).move("player", "back_hall").ok
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": ["back door"]},
@@ -1359,6 +1362,7 @@ def test_fixed_thing_operated_in_a_reviewed_first_draft_publishes_fixed_fallback
 
 def test_fixed_thing_operated_in_the_first_draft_still_falls_back_when_the_repair_moves_it():
     state = state_for()
+    assert world_for(state.package, state.facts).move("player", "back_hall").ok
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": ["back door"]},
@@ -1378,6 +1382,7 @@ def test_fixed_thing_operated_in_the_first_draft_still_falls_back_when_the_repai
 
 def test_fixed_thing_operated_in_the_first_draft_does_not_excuse_another_fixed_thing():
     state = state_for()
+    assert world_for(state.package, state.facts).move("player", "back_hall").ok
     result, before, _ = _fixed_turn(
         state,
         attempt={"about": [], "relocates": ["back door"]},
@@ -1428,6 +1433,7 @@ def test_operated_fixed_ids_reads_only_relocated_things_with_a_state_change_and_
 
 def test_fixed_attempt_repair_relocates_without_a_change():
     state = state_for()
+    assert world_for(state.package, state.facts).move("player", "back_hall").ok
     result, before, _ = _fixed_turn(state, attempt={"about": [], "relocates": ["back door"]})
     _assert_fixed(state, result, before)
 

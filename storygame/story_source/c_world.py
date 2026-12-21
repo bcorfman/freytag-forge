@@ -163,6 +163,7 @@ def build_deliveries(
         data["must_convey"] = ()
         data["costs"] = operations(delivery.get("costs"))
         data["skip_cue_when"] = predicates(delivery.get("skip_cue_when"))
+        data["cue_requires"] = predicates(delivery.get("cue_requires"))
         deliveries.append(FactDelivery.model_validate(data))
     return tuple(deliveries)
 

@@ -22,7 +22,13 @@ def _state() -> RuntimeState:
     package = PACKAGE.model_copy(
         update={
             "deliveries": tuple(
-                delivery.model_copy(update={"escalation_text": "The workstation still holds a lead."})
+                delivery.model_copy(
+                    update={
+                        "escalation_text": "The workstation still holds a lead.",
+                        "cue_requires": (),
+                        "cue_where": None,
+                    }
+                )
                 if delivery.fact_id == FACT_ID
                 else delivery
                 for delivery in PACKAGE.deliveries

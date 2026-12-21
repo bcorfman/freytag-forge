@@ -92,7 +92,7 @@ names and placement text.
 
 A fact's `delivery` record names a `source_kind` and `source_entity`, a
 `fallback_text`, and optional `cue_text`, `escalation_text`, `nudge_text`,
-`skip_cue_when` and `costs`.
+`skip_cue_when`, `cue_requires`, `cue_where` and `costs`.
 
 - `cue_text` is one or two short sentences about a concrete thing the player
   can already see or has been told in that scene. It points toward the missing
@@ -101,6 +101,10 @@ A fact's `delivery` record names a `source_kind` and `source_entity`, a
 - `escalation_text` is a stronger pointer shown later in the same visit if the
   cue goes unanswered; `cue_text` is reused when there is none.
 - `skip_cue_when` suppresses only the first cue while its fact predicates hold.
+- `cue_requires` holds the first cue until its fact predicates match. Use
+  `cue_where` when the player must be in a particular place to receive it.
+  The draft turn publishes a place-bound first cue after the action and any
+  authored beat that lands on the same turn.
 - A fact asserted by a pacing event needs no `cue_text`; its deadline delivery
   remains the path that makes the fact true.
 - `costs` that a delivery charges in an incident scene cannot duplicate that

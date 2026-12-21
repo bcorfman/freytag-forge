@@ -45,6 +45,7 @@ def _state_1a(*, card_recovered: bool) -> RuntimeState:
 
 def test_gap_cue_is_staged_before_the_card_is_found() -> None:
     state = _state_1a(card_recovered=False)
+    state.facts.assert_fact(Fact(predicate="back_door_examined", subject="story", value="true"))
 
     RuntimeEngine(state, lambda _input: {"segments": []})._activate_pacing()
 

@@ -749,6 +749,12 @@ def _commit(context):
     starting = context.starting
     engine = context.engine
     proposal = deepcopy(context.proposal)
+    if context.dropped_addition_fallback is not None:
+        fallback = NarrationSegment(kind="narration", text=context.dropped_addition_fallback)
+        segments = proposal.segments
+        if segments and segments[0].text == context.reply.prose and not segments[0].grounding_ids:
+            segments = segments[1:]
+        proposal = proposal.model_copy(update={"segments": (fallback, *segments)})
     staged_cue_fact_id, staged_cue_stage = starting.staged_cue_fact_id, starting.staged_cue_stage
     canonical_event_id = None
     candidate_facts = starting.facts.clone()
@@ -791,12 +797,9 @@ def _commit(context):
         canonical_event_id=canonical_event_id,
         staged_cue_fact_id=staged_cue_fact_id,
         staged_cue_stage=staged_cue_stage,
+        compose_staged_cue=True,
     )
-    result = _record_commit(context, starting, finished)
-    if context.dropped_addition_fallback is None:
-        return result
-    record = record_update(result.records[-1], {"text": context.dropped_addition_fallback})
-    return DraftLineResult(record.text, (record,))
+    return _record_commit(context, starting, finished)
 
 
 def _new_boarding_lines(state, before):

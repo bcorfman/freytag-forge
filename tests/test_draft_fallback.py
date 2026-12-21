@@ -6,6 +6,7 @@ from storygame.runtime.draft_record import PieceRecord
 from storygame.runtime.draft_scorer import score_line
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine_text import protagonist_name
+from storygame.runtime.world_model import world_for
 from tests.story_words import sw
 from tests.test_draft_turn import reply, state_for
 
@@ -37,6 +38,7 @@ def test_fallback_line_does_not_name_the_goal():
 
 def test_selector_is_two_sided():
     state = state_for()
+    assert world_for(state.package, state.facts).move("player", "back_hall").ok
     visible = "back_door"
     hidden = "park_loudspeaker"
     protagonist = state.package.world.protagonist_id

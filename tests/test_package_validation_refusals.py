@@ -238,21 +238,21 @@ def _package_with(package, **updates: object):
             lambda p: _package_with(
                 p, pacing=p.pacing.model_copy(update={"events": p.pacing.events + (p.pacing.events[0],)})
             ),
-            r"duplicate pacing event ID 'player_steadies_1a'",
+            r"duplicate pacing event ID 'friend_tea_cools_1a'",
         ),
         (
             "event-unknown-scene",
             lambda p: _package_with(
                 p, pacing=p.pacing.model_copy(update={"events": _replace(p.pacing.events, 0, scene_id="missing")})
             ),
-            r"pacing event 'player_steadies_1a' references an unknown scene",
+            r"pacing event 'friend_tea_cools_1a' references an unknown scene",
         ),
         (
             "event-unknown-transition",
             lambda p: _package_with(
                 p, pacing=p.pacing.model_copy(update={"events": _replace(p.pacing.events, 0, transition_id="missing")})
             ),
-            r"pacing event 'player_steadies_1a' references an unknown transition",
+            r"pacing event 'friend_tea_cools_1a' references an unknown transition",
         ),
         (
             "event-unknown-effect",
@@ -268,7 +268,7 @@ def _package_with(package, **updates: object):
                     }
                 ),
             ),
-            r"pacing event 'player_steadies_1a' has an unknown effect predicate",
+            r"pacing event 'friend_tea_cools_1a' has an unknown effect predicate",
         ),
         (
             "event-unknown-guard",
@@ -278,8 +278,8 @@ def _package_with(package, **updates: object):
                     update={
                         "events": _replace(
                             p.pacing.events,
-                            0,
-                            when=(p.pacing.events[0].when[0].model_copy(update={"fact_id": "missing"}),),
+                            1,
+                            when=(p.pacing.events[1].when[0].model_copy(update={"fact_id": "missing"}),),
                         )
                     }
                 ),

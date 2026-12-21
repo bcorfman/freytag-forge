@@ -38,6 +38,8 @@ def test_complication_text_is_accepted_on_event_firing_turn(event, realization) 
 
     for guard in (*event.when, *realization.when):
         state.facts.assert_fact(Fact(predicate=guard.fact_id, subject="story", value=str(guard.equals).lower()))
+    if event.where is not None:
+        assert world_for(PACKAGE, state.facts).move(PACKAGE.world.protagonist_id, event.where).ok
     state.fired_event_ids.update(
         prior.id
         for prior in PACKAGE.pacing.events

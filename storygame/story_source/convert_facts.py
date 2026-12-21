@@ -135,6 +135,10 @@ def _fact_deliveries(
             record["nudge_text"] = delivery.nudge_text
         if delivery.skip_cue_when:
             record["skip_cue_when"] = {item.fact_id: item.equals for item in delivery.skip_cue_when}
+        if delivery.cue_requires:
+            record["cue_requires"] = {item.fact_id: item.equals for item in delivery.cue_requires}
+        if delivery.cue_where is not None:
+            record["cue_where"] = delivery.cue_where
         if delivery.costs:
             record["costs"] = _operations_dict(delivery.costs)
         result[delivery.fact_id] = {"purpose": _purpose(package, delivery.fact_id), "delivery": record}

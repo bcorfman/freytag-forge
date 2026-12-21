@@ -1110,6 +1110,7 @@ def _validate_deliveries(package: StoryPackage) -> None:
 
     scenes = {scene.metadata.scene_id: scene for scene in package.scenes}
     facts = package.fact_ids
+    places = {location.id for location in package.world.locations}
     canonical_events = package.storylet_routes.bridge_events
     player_safe_facts = {
         effect.fact_id
@@ -1136,6 +1137,12 @@ def _validate_deliveries(package: StoryPackage) -> None:
         scene = scenes.get(delivery.scene_id)
         if scene is None:
             raise StoryPackageError(f"delivery for fact '{delivery.fact_id}' references an unknown scene")
+        if delivery.cue_where is not None and delivery.cue_where not in places:
+            raise StoryPackageError(f"delivery for fact '{delivery.fact_id}' references unknown cue location")
+        if unknown := {condition.fact_id for condition in delivery.cue_requires} - facts:
+            raise StoryPackageError(
+                f"delivery for fact '{delivery.fact_id}' has unknown cue requirements: {sorted(unknown)}"
+            )
         if delivery.source_entity_id and delivery.source_entity_id not in scene.metadata.participant_ids:
             raise StoryPackageError(
                 f"delivery for fact '{delivery.fact_id}' names source entity '{delivery.source_entity_id}' "

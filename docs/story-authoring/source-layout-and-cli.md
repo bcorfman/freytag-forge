@@ -36,7 +36,8 @@ Every command takes `--story <id>` (default: the shipped story) and `--json`.
 | `parity` | Compare a source scene with the frozen legacy package fixture |
 
 Addresses look like `scene:1A.entry`, `item:<id>.<field>`,
-`variant:<reveal>/<variant>.<field>` and `catalog:disclosure_guards.<id>`.
+`variant:<reveal>/<variant>.<field>`, `catalog:places.<id>` and
+`catalog:disclosure_guards.<id>`.
 
 ## Scene file
 
