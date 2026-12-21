@@ -417,7 +417,7 @@ reveals:
       repeatable: false
       when:
         manifold_fault_found: true
-      text: '$player tells him what he has been trying to tell upstairs: the pressure is bleeding off the return line, and the vents are hiding it. He stares at her. "They bury it upstairs," he says. "Every time." He signs them in under his own badge, and the restricted infrastructure corridors are open to them. $lines.console_limits_2a $lines.console_cannot_open_2a'
+      text: '$player tells him what he has been trying to tell upstairs: the pressure is bleeding off the return line, and the vents are hiding it. He stares at her. "They bury it upstairs," he says. "Every time." He signs them in on his own name, and the restricted infrastructure corridors are open to them. $lines.console_limits_2a $lines.console_cannot_open_2a'
       earn_when: diagnoses the cooling fault at the manifold and explains the pressure and ventilation problem to the shift supervisor
     r6:
       realization_id: SL-2A-C-R6
@@ -523,7 +523,7 @@ reveals:
       repeatable: false
       when:
         inspection_window_missed: false
-      text: The reader beside the gate blinks red at anyone without a badge. $theorist glances down the fence at the side gate's reader. "They only check three things," he says. "I know which three." He says it easily, and he does not say how he knows.
+      text: The reader beside the gate blinks red at anyone it does not know. $theorist glances down the fence at the side gate's reader. "They only check three things," he says. "I know which three." He says it easily, and he does not say how he knows.
       earn_when: looks closely at the badge reader or asks $theorist what the reader checks
 - id: sl_2a_f
   storylet_id: SL-2A-F
