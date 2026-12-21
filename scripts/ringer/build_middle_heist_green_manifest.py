@@ -140,3 +140,45 @@ GROUPS["heist-green-gate"] = (
 build("middle-act-heist-green-words", ["heist-green-words"], 1)
 build("middle-act-heist-green", [k for k in GROUPS if k not in ("heist-green-words", "heist-green-gate")], 3)
 build("middle-act-heist-green-gate", ["heist-green-gate"], 1)
+
+
+COSTS_BODY = """WHAT CHANGED (already committed under data/stories/continuity-initiative/; read the source yaml to confirm before relying on it):
+- 2C: new beat carts_rolling_2c (turn 3) and fact carts_rolling_seen; every variant of recovery storylet SL-2C-E now also commits carts_gone; the purge_window_2c beat text now ends the carts line ("Behind them the guard at the first cart pulls the latch, and the carts roll.") before the maintenance tech sentence; 3A entry_additions: the detention_sectors_sealed text no longer mentions carts and a new carts_gone entry does.
+- 3A: turns changed from min 9 / nudge 10 / handoff 13 to min 12 / nudge 13 / handoff 16 (a deliberate pacing change so the signal clock has room). SL-3A-C window is now target 9 / latest 10; its r1 earn_when is "gives the signal on the radio after $friend holds it out"; r1 and r2 now commit signal_given_by_player and signal_given_after_warning and declare incident outcomes. New incident i_3a_signal (reveal sl_3a_c, outcomes r1 and r2, recovery storylet SL-3A-K, missed window beat signal_window_3a, successor t_3a_3b). New beats signal_window_3a (turn 11, sets signal_window_missed), signal_nudge_3a (turn 12, sets signal_recovery_ready), signal_recovery_3a (turn 12, sets detention_uprising_started, blocks_sealed_late, friend_reached, military_override_codes_available and delivers k_sl_3a_k_r1). New storylet SL-3A-K (one variant r1, claim k_sl_3a_k_r1 with action_evidence in 3A.match.yaml) and new facts signal_window_missed, signal_recovery_ready, blocks_sealed_late, signal_given_by_player, signal_given_after_warning.
+- 3B: turns changed from min 9 / nudge 10 / handoff 14 to min 10 / nudge 11 / handoff 15. New beat relay_drop_3b (turn 10, when relay_power_failing and relay_open, sets theorist_hurt_at_relay). New entry_additions for theorist_name_kept (the brass plate), blocks_sealed_late, and tech_knocked_out (the badge and the friend's silence).
+- 3C ending additions: blocks_sealed_late and theorist_hurt_at_relay.
+"""
+
+COSTS_GENERAL = GENERAL + """
+Two NEW tests have a spec bug you must fix: tests/test_middle_act_costs.py asserts the literal word "michelle" in the text of the beat signal_window_3a and of the SL-3A-K variant; story prose uses the variable `$friend`, so those two asserts must accept either "michelle" or "$friend" (case-insensitive). Do not change anything else about what those tests require. tests/shard_durations.json needs an entry for tests/test_middle_act_costs.py already (check it exists; keep it).
+"""
+
+GROUPS["costs-green"] = (
+    [
+        "tests/test_middle_act_costs.py",
+        "tests/test_act2_knowledge_sources.py",
+        "tests/test_branch_report.py",
+        "tests/test_incident_loader.py",
+        "tests/test_markdown_story_package.py",
+        "tests/test_pacing_links_story.py",
+        "tests/test_idle_scenes.py",
+        "tests/test_richer_3a.py",
+        "tests/test_report_telemetry.py",
+        "tests/test_scene_relative_pacing.py",
+        "tests/test_story_golden.py",
+        "tests/test_regen_shard_durations.py",
+    ],
+    "Failing now and probable cause: test_act2_knowledge_sources (the new SL-3A-K claims and beats need their knowledge-source mapping), test_branch_report and test_incident_loader (they pin the old incident list: 3A now has a second incident i_3a_signal, 2C recovery now commits carts_gone), test_markdown_story_package (reviewed handoff candidate set gains k_sl_3a_k_r1 and storylet heading counts), test_pacing_links_story (3A and 3B pacing windows changed), test_idle_scenes[2C] (the 2C purge beat text changed), test_richer_3a (reveal ids and dependency pins; AND test_3a_authored_a_turn_does_not_repeat_the_quiet_moment currently fails with 'kristin looks.' instead of the authored line: diagnose whether that is a real story regression caused by the 3A turn or window change; if it is, report it and make NO change to that test), test_report_telemetry (seeded entry turn index), test_scene_relative_pacing (3A and 3B windows and beat turns), test_story_golden (pinned count), test_regen_shard_durations (a duration entry is missing for a new test file: run `python scripts/regen_shard_durations.py --missing-only` only after the other tests pass, else add the entry for tests/test_middle_act_costs.py by hand).",
+)
+GROUPS["costs-green"] = (GROUPS["costs-green"][0], GROUPS["costs-green"][1])
+
+
+def build_costs() -> None:
+    files, body = GROUPS["costs-green"]
+    task = c.green_task("costs-green", files, COSTS_BODY + "\n" + COSTS_GENERAL + "\nYOUR GROUP:\n" + body, timeout_s=3000, flags="--run-in-flux")
+    task["check_timeout_s"] = 1200
+    manifest = {"run_name": "middle-act-costs-green", "workdir": c.WORK, "max_parallel": 1, "worktrees": True, "repo": c.REPO, "tasks": [task]}
+    Path(__file__).with_name("middle-act-costs-green-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+
+build_costs()
