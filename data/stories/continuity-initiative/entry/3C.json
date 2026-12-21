@@ -25,7 +25,7 @@
       "SL-3B-D",
       "SL-3B-C"
     ],
-    "turns": 61
+    "turns": 59
   },
   "runtime": {
     "active_event_ids": [
@@ -72,14 +72,13 @@
       "bridge_2c_stairs_opened",
       "bridge_3a_command_assault",
       "bridge_3b_broadcast",
+      "carts_rolling_2c",
       "decision_case_2b",
       "decision_case_2c",
       "destruction_3b",
-      "detention_lockdown_3a",
       "friend_tea_cools_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
-      "override_deadline_3a",
       "park_lockdown_1b",
       "patrol_arrives_1a",
       "patrol_enters_1a",
@@ -90,17 +89,18 @@
       "purge_recovery_2c",
       "purge_window_2c",
       "pursuit_1b",
+      "relay_drop_3b",
       "relay_power_3b",
       "tech_found_hidden_2b",
       "watch_with_friend_3a"
     ],
     "phase": "resolution",
-    "scene_entered_at_turn": 61,
+    "scene_entered_at_turn": 59,
     "staged_cue_fact_id": "truth_no_longer_containable",
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 61
+    "turn_index": 59
   },
   "scene_id": "3C",
   "schema": 1,
@@ -185,6 +185,12 @@
     },
     {
       "object": null,
+      "predicate": "carts_rolling_seen",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "case_options_seen",
       "subject": "story",
       "value": "true"
@@ -228,12 +234,6 @@
     {
       "object": null,
       "predicate": "detention_locations_secured",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "detention_lockdown_spreading",
       "subject": "story",
       "value": "true"
     },
@@ -701,9 +701,15 @@
     },
     {
       "object": null,
+      "predicate": "signal_given_after_warning",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "3660"
+      "value": "3540"
     },
     {
       "object": null,
@@ -744,6 +750,12 @@
     {
       "object": null,
       "predicate": "theorist_face_known",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "theorist_hurt_at_relay",
       "subject": "story",
       "value": "true"
     },

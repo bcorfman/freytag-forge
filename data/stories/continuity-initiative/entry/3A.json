@@ -48,6 +48,7 @@
       "bridge_2c_missed_window_recovery",
       "bridge_2c_stairs_forced",
       "bridge_2c_stairs_opened",
+      "carts_rolling_2c",
       "decision_case_2b",
       "decision_case_2c",
       "friend_tea_cools_1a",
@@ -128,6 +129,12 @@
     {
       "object": null,
       "predicate": "captives_confirmed_alive",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "carts_rolling_seen",
       "subject": "story",
       "value": "true"
     },

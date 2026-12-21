@@ -6,9 +6,9 @@ freytag_phase: climax
 situation: $secret_system is tracking $player's moves.
 pressure: Reach the broadcast controls
 turns:
-  min: 9
-  nudge: 10
-  handoff: 14
+  min: 10
+  nudge: 11
+  handoff: 15
 scripted_opening: false
 companions:
 - theorist
@@ -42,6 +42,15 @@ entry_additions:
 - when:
   - executive_expects_decoy
   text: $executive's guards are waiting for the case she was promised. $player carries the real one.
+- when:
+  - theorist_name_kept
+  text: The brass plate on the case still carries $theorist's name. Anyone who opens it will read who built this.
+- when:
+  - blocks_sealed_late
+  text: Two detention blocks never opened behind them. $friend has not said their numbers aloud since.
+- when:
+  - tech_knocked_out
+  text: $friend has noticed whose badge is clipped to $player's jacket. She has not asked what happened to the pump tech, and the silence sits between them.
 entry_claims:
 - claim_id: k_scene_3b_entry
   says: $secret_system is tracking $player's group through the security corridors.
@@ -178,6 +187,8 @@ facts:
       source_entity: player
       fallback_text: The $evidence_case.noun is back under $player's arm.
       nudge_text: $player has the $evidence_case.noun with her.
+  theorist_hurt_at_relay:
+    purpose: $theorist burned his hand forcing the relay back open; his confession and his place at the relay are unchanged.
 placements:
   executive_desk:
     parent: executive_office
@@ -211,6 +222,16 @@ beats:
   say:
   - text: $antagonist.first's countermeasures make the relay lights flicker. The open connection will not hold much longer.
     verbatim: false
+- id: relay_drop_3b
+  at_turn: 10
+  sets:
+    theorist_hurt_at_relay: true
+  say:
+  - text: The relay lights drop out once. $theorist forces the housing back open with his bare hand and keeps it there. He does not say that it burned.
+    verbatim: true
+  when:
+    relay_power_failing: true
+    relay_open: true
 reveals:
 - id: sl_3b_a
   storylet_id: SL-3B-A

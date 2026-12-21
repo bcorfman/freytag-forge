@@ -20,7 +20,7 @@
       "SL-3A-D",
       "SL-3A-C"
     ],
-    "turns": 52
+    "turns": 49
   },
   "runtime": {
     "active_event_ids": [
@@ -61,13 +61,12 @@
       "bridge_2c_stairs_forced",
       "bridge_2c_stairs_opened",
       "bridge_3a_command_assault",
+      "carts_rolling_2c",
       "decision_case_2b",
       "decision_case_2c",
-      "detention_lockdown_3a",
       "friend_tea_cools_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
-      "override_deadline_3a",
       "park_lockdown_1b",
       "patrol_arrives_1a",
       "patrol_enters_1a",
@@ -82,12 +81,12 @@
       "watch_with_friend_3a"
     ],
     "phase": "climax",
-    "scene_entered_at_turn": 52,
-    "staged_cue_fact_id": "human_security_control",
+    "scene_entered_at_turn": 49,
+    "staged_cue_fact_id": null,
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 52
+    "turn_index": 49
   },
   "scene_id": "3B",
   "schema": 1,
@@ -160,6 +159,12 @@
     },
     {
       "object": null,
+      "predicate": "carts_rolling_seen",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "case_options_seen",
       "subject": "story",
       "value": "true"
@@ -185,12 +190,6 @@
     {
       "object": null,
       "predicate": "command_levels_assault_underway",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "detention_lockdown_spreading",
       "subject": "story",
       "value": "true"
     },
@@ -592,9 +591,15 @@
     },
     {
       "object": null,
+      "predicate": "signal_given_after_warning",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "3120"
+      "value": "2940"
     },
     {
       "object": null,
