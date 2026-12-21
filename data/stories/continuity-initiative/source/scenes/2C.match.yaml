@@ -229,8 +229,7 @@ claims:
     must_convey:
     - - siren
       - alarm
-    - - card
-      - lock gives
+    - - lock gives
       - lock
 deliveries:
   purge_clock_started:
@@ -311,7 +310,6 @@ deliveries:
       - door
   transfer_door_forced:
     must_convey:
-    - - card
-      - seam
+    - - seam
     - - siren
       - stair door

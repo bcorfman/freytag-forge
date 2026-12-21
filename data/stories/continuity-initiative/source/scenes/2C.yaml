@@ -749,8 +749,8 @@ reveals:
     possible_realizations: "- $player fits the $route_clue.noun to the three notches.\n- $theorist forces the lock with a card and trips an alarm."
     effects: "- May set `transfer_door_opened`.\n- May set `transfer_door_forced`."
     completion: '- The transfer stair door stands open.'
-    abort: $lines.abort_2c
-    protected_boundary: $lines.protected_boundary_2c
+    abort: '$lines.abort_2c'
+    protected_boundary: '$lines.protected_boundary_2c'
   variants:
     r1:
       realization_id: SL-2C-I-R1

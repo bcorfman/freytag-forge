@@ -184,7 +184,7 @@ facts:
       source_kind: observation
       source_entity: player
       fallback_text: $player holds the county badge to the side-gate reader. It blinks green, and $theorist catches the gate before it swings shut. No supervisor is at their elbow now, only the dark corridors ahead.
-      cue_text: The side-gate reader has a card plate and a small red light.
+      cue_text: The side-gate reader on its post shows one small red light.
       nudge_text: The pump tech's county badge is the only badge in sight, and the side-gate reader is the only reader without a guard beside it.
   tech_knocked_out:
     purpose: $player knocked the pump tech out to take his badge.
@@ -417,7 +417,7 @@ reveals:
       repeatable: false
       when:
         manifold_fault_found: true
-      text: '$player tells him what he has been trying to tell upstairs: the pressure is bleeding off the return line, and the vents are hiding it. He stares at her. "They close it as a sensor fault," he says. "Every time." He signs them in under his own badge, and the restricted infrastructure corridors are open to them. $lines.console_limits_2a $lines.console_cannot_open_2a'
+      text: '$player tells him what he has been trying to tell upstairs: the pressure is bleeding off the return line, and the vents are hiding it. He stares at her. "They bury it upstairs," he says. "Every time." He signs them in under his own badge, and the restricted infrastructure corridors are open to them. $lines.console_limits_2a $lines.console_cannot_open_2a'
       earn_when: diagnoses the cooling fault at the manifold and explains the pressure and ventilation problem to the shift supervisor
     r6:
       realization_id: SL-2A-C-R6
@@ -823,8 +823,8 @@ reveals:
     possible_realizations: "- $player sends the pump tech away with a fake call and takes his badge.\n- $player tricks the pump tech into giving up his badge.\n- $player knocks the pump tech out and hides him, or leaves him."
     effects: "- Sets `badge_taken`.\n- May set `tech_knocked_out`, `tech_hidden` or `tech_left_in_open`."
     completion: '- $player and $theorist are through the side gate.'
-    abort: $lines.scene_ends_2a
-    protected_boundary: '- $lines.undisclosed_history_2a'
+    abort: '$lines.scene_ends_2a'
+    protected_boundary: "- $lines.undisclosed_history_2a"
   variants:
     r1:
       realization_id: SL-2A-I-R1
@@ -1048,7 +1048,7 @@ order:
 wants:
   theorist: To get past the gate and on to the records without drawing any eyes to himself.
   shift_supervisor: To see proof of the cooling fault before he lets two unexpected inspectors go any farther.
-  pump_tech: To finish his shift at the pump shed and be left alone with his earbuds in.
+  pump_tech: To finish his shift and be left alone with his earbuds in.
 lines:
   fault_found_2a: $player finds the cooling-water pressure fault at the manifold.
   watching_them_2a: $player and $theorist do not learn that $executive is watching them.
