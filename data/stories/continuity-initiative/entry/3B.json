@@ -82,7 +82,7 @@
     ],
     "phase": "climax",
     "scene_entered_at_turn": 49,
-    "staged_cue_fact_id": null,
+    "staged_cue_fact_id": "human_security_control",
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,

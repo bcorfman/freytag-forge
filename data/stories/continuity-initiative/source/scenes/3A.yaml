@@ -6,9 +6,9 @@ freytag_phase: crisis
 situation: 'The detention sector: rows of holding blocks, scattered $secret_channel.plural, and captives who are alert rather than passive. Security is tightening around the lower levels. $friend is beside the captives.'
 pressure: Give the signal that starts the uprising
 turns:
-  min: 11
-  nudge: 12
-  handoff: 15
+  min: 12
+  nudge: 13
+  handoff: 16
 scripted_opening: false
 companions:
 - theorist
@@ -184,6 +184,8 @@ facts:
     purpose: $player gave the signal herself before the checkpoint window closed.
   signal_given_after_warning:
     purpose: $player warned $friend about the expiring codes and then gave the signal before the window closed.
+  signal_recovery_ready:
+    purpose: The missed checkpoint window has lasted long enough for $friend to give the signal herself.
 placements:
   override_codes:
     parent: senior_official
@@ -244,6 +246,26 @@ beats:
   say:
   - text: The panel runs down to its last numbers. $friend takes the radio out of $player's reach and keys the signal herself.
     verbatim: true
+- id: signal_nudge_3a
+  at_turn: 12
+  sets:
+    signal_recovery_ready: true
+  say:
+  - text: $friend is at the radio now, her thumb on the key, watching the panel run out.
+    verbatim: true
+  when:
+    signal_window_missed: true
+    detention_uprising_started: false
+- id: signal_recovery_3a
+  at_turn: 12
+  sets:
+    detention_uprising_started: true
+    blocks_sealed_late: true
+    friend_reached: true
+    military_override_codes_available: true
+  when:
+    signal_window_missed: true
+    signal_recovery_ready: true
   delivers:
   - k_sl_3a_k_r1
 reveals:
@@ -950,8 +972,8 @@ reveals:
     pressure_role: Let $friend give the signal herself once the window closes, at the cost of two blocks sealed behind it.
     window:
       earliest_turn: 11
-      target_turn: 11
-      latest_turn: 14
+      target_turn: 12
+      latest_turn: 15
     available_while:
       signal_window_missed: true
     boundaries:
@@ -974,6 +996,8 @@ reveals:
       commits:
         detention_uprising_started: true
         blocks_sealed_late: true
+        friend_reached: true
+        military_override_codes_available: true
       helps_exit:
       - t_3a_3b
       from_outline:
@@ -993,7 +1017,7 @@ reveals:
       repeatable: false
       when:
         signal_window_missed: true
-      text: $friend gives the signal herself. Prisoners seize the checkpoints and open a fighting route upward, but two blocks stay shut behind the lockdown. $friend does not look at $player while she counts them.
+      text: $friend takes what is left of the emergency-gate authorization and gives the signal herself. Prisoners seize the checkpoints and open a fighting route upward, but two blocks stay shut behind the lockdown. $friend does not look at $player while she counts them.
       commits_subset:
         detention_uprising_started: true
         blocks_sealed_late: true
