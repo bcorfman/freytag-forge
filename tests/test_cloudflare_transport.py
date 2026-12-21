@@ -2284,12 +2284,30 @@ def test_turn_rules_omit_unplaced_possessive_scene_item() -> None:
 
 
 def test_turn_rules_omit_guarded_placement_after_fact_is_asserted() -> None:
-    archive = next(item for item in PACKAGE.world.items if item.id == "evidence_backup")
-    custom_archive = archive.model_copy(update={"name": sw_frozen("$executive.first's $evidence_backup.noun")})
+    archive = next(item for item in PACKAGE.world.items if item.id == "evidence_case")
+    custom_archive = archive.model_copy(update={"name": sw_frozen("$executive.first's $evidence_case.noun")})
     custom_world = PACKAGE.world.model_copy(
         update={"items": tuple(custom_archive if item.id == archive.id else item for item in PACKAGE.world.items)}
     )
+    scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "3C")
+    metadata = scene.metadata.model_copy(
+        update={
+            "item_ids": (*scene.metadata.item_ids, "evidence_case"),
+            "item_placements": {
+                "evidence_case": ItemPlacement(
+                    placement=sw_frozen("with $executive.first in her hands"), while_fact_false="case_secured"
+                )
+            },
+        }
+    )
     package = PACKAGE.model_copy(update={"world": custom_world})
+    package = package.model_copy(
+        update={
+            "scenes": tuple(
+                scene.model_copy(update={"metadata": metadata}) if item is scene else item for item in package.scenes
+            )
+        }
+    )
     state = RuntimeState.bootstrap(package)
     state.current_scene_id = "3C"
     refusals = apply_scene_placements(package, state.facts, "3C")
@@ -2297,14 +2315,14 @@ def test_turn_rules_omit_guarded_placement_after_fact_is_asserted() -> None:
     provider = CloudflareTurnProvider(worker_url="", token="", state=state)
 
     assert (
-        sw_frozen("$executive.first's $evidence_backup.noun is with $executive.first in her hands.")
+        sw_frozen("$executive.first's $evidence_case.noun is with $executive.first in her hands.")
         in provider._turn_rules()
     )
 
-    state.facts.assert_fact(Fact(predicate="evidence_backup_secured", subject="story", value="true"))
+    state.facts.assert_fact(Fact(predicate="case_secured", subject="story", value="true"))
     apply_world_effects(package, state.facts)
 
-    assert not any(sw_frozen("$executive.first's $evidence_backup.noun") in rule for rule in provider._turn_rules())
+    assert not any(sw_frozen("$executive.first's $evidence_case.noun") in rule for rule in provider._turn_rules())
 
 
 def test_opening_rules_omit_unplaced_memory_card(monkeypatch) -> None:

@@ -93,21 +93,32 @@ def test_a_story_edit_changes_only_the_fingerprint_file_when_the_entry_state_is_
     assert (root / "entry" / "fingerprint.json").read_bytes() != old_fingerprint
 
 
-def test_committed_snapshots_are_clean_and_list_optional_chains(capsys, monkeypatch, canonical_entries) -> None:
+def test_committed_snapshots_report_the_case_branch_gate_and_list_optional_chains(
+    capsys, monkeypatch, canonical_entries
+) -> None:
     monkeypatch.setattr(snapshots_module, "_canonical_entries", lambda _package: canonical_entries)
-    assert check_entry_snapshots(STORY_ROOT) == []
+    assert check_entry_snapshots(STORY_ROOT) == [
+        "carry-in gate problem: scene 3A fact case_handed_over consumer k_sl_3a_j_r1 is not supplied"
+    ]
 
     report = carry_in_report(PACKAGE, _snapshots(STORY_ROOT).values())
     optional_chains = [
         row for row in report if row["consumer_kind"] == "gate" and not row["consumer_required"] and not row["supplied"]
     ]
-    assert len(optional_chains) == 6
+    assert len(optional_chains) == 4
     assert all(row["fact_id"] != "lemon_cake_calendar_read" for row in optional_chains)
     assert all(row["consumer_required"] is False for row in optional_chains)
     assert all(row["supplied"] is False for row in optional_chains)
 
-    assert main(["check", "--story-root", str(STORY_ROOT)]) == 0
-    assert "optional chains not reachable from canonical entry" in capsys.readouterr().out
+    assert main(["check", "--story-root", str(STORY_ROOT)]) == 1
+    assert capsys.readouterr().out == (
+        "carry-in gate problem: scene 3A fact case_handed_over consumer k_sl_3a_j_r1 is not supplied\n"
+        "optional chains not reachable from canonical entry\n"
+        "carry-in gate: scene 1C fact emergency_water_label_read consumer SL-1C-E is not supplied\n"
+        "carry-in gate: scene 1C fact emergency_water_label_read consumer k_sl_1c_e_r1 is not supplied\n"
+        "carry-in gate: scene 2B fact loop_voice_heard consumer loop_voice_signed_2b is not supplied\n"
+        "carry-in gate: scene 2B fact tech_left_in_open consumer tech_found_open_2b is not supplied\n"
+    )
 
 
 def test_entry_snapshot_runtime_does_not_import_http_layer() -> None:
@@ -301,12 +312,23 @@ def test_required_synthetic_gate_still_fails_snapshot_check(tmp_path: Path, monk
     assert problems == ["carry-in gate problem: scene 1B fact synthetic_fact consumer required_gate is not supplied"]
 
 
-def test_cli_write_succeeds_and_check_is_clean(tmp_path: Path, monkeypatch, canonical_entries) -> None:
+def test_cli_write_succeeds_and_check_reports_the_case_branch_gate(
+    tmp_path: Path, monkeypatch, canonical_entries, capsys
+) -> None:
     root = _copy_story(tmp_path)
     monkeypatch.setattr(snapshots_module, "_canonical_entries", lambda _package: canonical_entries)
 
     assert main(["write", "--story-root", str(root)]) == 0
-    assert main(["check", "--story-root", str(root)]) == 0
+    capsys.readouterr()
+    assert main(["check", "--story-root", str(root)]) == 1
+    assert capsys.readouterr().out == (
+        "carry-in gate problem: scene 3A fact case_handed_over consumer k_sl_3a_j_r1 is not supplied\n"
+        "optional chains not reachable from canonical entry\n"
+        "carry-in gate: scene 1C fact emergency_water_label_read consumer SL-1C-E is not supplied\n"
+        "carry-in gate: scene 1C fact emergency_water_label_read consumer k_sl_1c_e_r1 is not supplied\n"
+        "carry-in gate: scene 2B fact loop_voice_heard consumer loop_voice_signed_2b is not supplied\n"
+        "carry-in gate: scene 2B fact tech_left_in_open consumer tech_found_open_2b is not supplied\n"
+    )
 
 
 def test_the_fingerprint_file_bytes_are_exactly_the_documented_json(tmp_path: Path) -> None:

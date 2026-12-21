@@ -46,9 +46,9 @@ COMMAND_EXPECTATIONS = (
     ("Inspect the broadcast controls.", None),
     ("Evacuate the facility.", None),
     (sw("Call $executive.first."), None),
-    (sw("Take the Portable $evidence_backup.noun from $executive.first."), "k_sl_3c_b_r1"),
+    (sw("Take the Portable $evidence_case.noun from $executive.first."), "k_sl_3c_b_r1"),
     (sw("Copy $executive.first's archive."), "k_sl_3c_b_r2"),
-    (sw("Follow $executive.first out of the executive office."), "k_sl_3c_b_r1"),
+    (sw("Follow $executive.first's escape with the $evidence_case.noun."), "k_sl_3c_b_r1"),
     ("Inspect the executive office.", None),
     ("Open the drainage pump controls.", None),
     ("Restore the drainage pumps.", "k_sl_3c_c_r1"),
@@ -70,9 +70,9 @@ COMMAND_EXPECTATIONS = (
     (sw("Read $antagonist.first's last signal."), None),
     ("Inspect the broadcast chamber.", None),
     ("Send the evidence package to independent networks.", None),
-    (sw("Follow $executive.first."), "k_sl_3c_b_r1"),
-    (sw("Follow $executive.first with $friend.first."), "k_sl_3c_b_r1"),
-    (sw("Follow $executive.first's escape route."), "k_sl_3c_b_r1"),
+    (sw("Follow $executive.first's escape with the $evidence_case.noun."), "k_sl_3c_b_r1"),
+    (sw("Follow $executive.first's escape with $friend.first and the $evidence_case.noun."), "k_sl_3c_b_r1"),
+    (sw("Follow $executive.first's escape route with the $evidence_case.noun."), "k_sl_3c_b_r1"),
     (sw("Take $executive.first's escape route."), "k_sl_3c_b_r1"),
     ("Extend the emergency gate authorization.", None),
     ("Guide the captives through the emergency gate.", None),
@@ -86,7 +86,7 @@ COMMAND_EXPECTATIONS = (
     (sw("Carry $friend.first to safety."), None),
     ("Open the access panel.", None),
     ("Broadcast the detention site list.", None),
-    (sw("Take $executive.first's portable $evidence_backup.noun."), "k_sl_3c_b_r1"),
+    (sw("Take $executive.first's portable $evidence_case.noun."), "k_sl_3c_b_r1"),
     (sw("Ask $executive.first about $antagonist.first."), None),
     (sw("Talk to $executive.first."), None),
     (sw("Ask $executive.first about her archive."), "k_sl_3c_b_r2"),
@@ -191,7 +191,7 @@ def _reveal(engine: RuntimeEngine, knowledge_id: str, command: str) -> None:
 def _finish_a_and_b() -> RuntimeEngine:
     engine = RuntimeEngine(_state_3c(), _provider("k_sl_3c_a_r1"))
     _reveal(engine, "k_sl_3c_a_r1", "Send the evidence package.")
-    _reveal(engine, "k_sl_3c_b_r1", sw("Take the Portable $evidence_backup.noun from $executive.first."))
+    _reveal(engine, "k_sl_3c_b_r1", sw("Take the Portable $evidence_case.noun from $executive.first."))
     return engine
 
 
@@ -209,7 +209,7 @@ def test_3c_cue_chain_stages_each_next_fact() -> None:
 
     _reveal(engine, "k_sl_3c_a_r1", "Send the evidence package.")
     assert engine.state.staged_cue_fact_id == "executive_captured"
-    _reveal(engine, "k_sl_3c_b_r1", sw("Take the Portable $evidence_backup.noun from $executive.first."))
+    _reveal(engine, "k_sl_3c_b_r1", sw("Take the Portable $evidence_case.noun from $executive.first."))
     assert engine.state.staged_cue_fact_id == "evacuation_route_open"
     _reveal(engine, "k_sl_3c_c_r1", "Restore the drainage pumps.")
     assert engine.state.story_complete is True
@@ -310,7 +310,7 @@ def _families_finish_a_through_c(
     package, state = _families_package_and_state(variation_path)
     commands = {
         "k_sl_3c_a_r1": "Send the evidence package.",
-        "k_sl_3c_b_r1": sw("Take the Portable $evidence_backup.noun from $executive.first."),
+        "k_sl_3c_b_r1": sw("Take the Portable $evidence_case.noun from $executive.first."),
         "k_sl_3c_c_r1": "Restore the drainage pumps.",
         "k_sl_3c_c_r2": "Open the surface gates.",
     }

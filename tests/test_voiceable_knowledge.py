@@ -302,11 +302,8 @@ def test_real_package_has_exactly_the_non_voiceable_knowledge_items() -> None:
         "k_sl_2a_g_r1",
         "k_sl_2a_h_r1",
         "k_sl_2b_e_r1",
-        "k_sl_2b_f_r1",
-        "k_sl_2b_g_r1",
         "k_sl_2c_f_r1",
         "k_sl_2c_g_r1",
-        "k_sl_2c_h_r1",
         "k_sl_3a_f_r1",
         "k_sl_3a_g_r1",
         "k_sl_3a_h_r1",
@@ -314,7 +311,7 @@ def test_real_package_has_exactly_the_non_voiceable_knowledge_items() -> None:
         "k_sl_3c_i_r1",
     }
     assert non_voiceable == expected
-    assert len(legacy_non_voiceable - non_voiceable) == 1
+    assert len(legacy_non_voiceable - non_voiceable) == 4
     assert non_voiceable - legacy_non_voiceable == {
         "k_sl_1a_m_r1",
         "k_sl_1c_c_reach_her",

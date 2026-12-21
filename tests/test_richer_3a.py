@@ -395,7 +395,7 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
             ),
         ),
         "k_sl_3a_j_r1": (
-            (("friend_reached", True), ("behavioral_experiments_known", True)),
+            (("friend_reached", True), ("behavioral_experiments_known", True), ("case_handed_over", False)),
             (("official_believes", True),),
         ),
         "k_sl_3a_j_r2": (
@@ -664,8 +664,10 @@ def test_watch_gift_is_planted_before_it_pays_off() -> None:
 
 def test_guarded_terms_are_said_only_by_the_variants_that_require_their_facts():
     entries = _entries()
+    wrist_tags = entries["k_sl_3a_f_r1"]
+    assert not wrist_tags.delivery_variants
+    assert "sensor fault" not in wrist_tags.delivery_text.casefold()
     expected = {
-        "k_sl_3a_f_r1": ("held_transfers_seen", "sensor fault"),
         "k_sl_3a_g_r1": ("broadcast_loop_confirmed", "ninety seconds"),
         "k_sl_3a_i_r1": ("badge_craft_noted", "gate"),
     }
