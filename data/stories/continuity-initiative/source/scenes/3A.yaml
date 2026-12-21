@@ -274,9 +274,9 @@ beats:
   say:
   - when:
       official_believes: true
-    text: A runner comes back from the treatment wing at a sprint and presses a folded one-use authorization into $player's hand. The armored teams sealed the wing and the senior official $antagonist.first framed with it; he pushed this through the last gap of the door. It opens the emergency surface gates once, and it dies when $antagonist.first's new authority goes live. "He said he was waiting for you to ask," the runner says.
+    text: A runner comes back from the treatment wing at a sprint and presses a folded one-use authorization into $player's hand. The armored teams sealed the treatment wing around the senior official $antagonist.first framed; he pushed this through the last gap of the door. It opens the emergency surface gates once, and it dies when $antagonist.first's new authority goes live. "He said he was waiting for you to ask," the runner says.
     verbatim: true
-  - text: A runner comes back from the treatment wing at a sprint and presses a folded one-use authorization into $player's hand. The armored teams sealed the wing and the senior official $antagonist.first framed with it; he pushed this through the last gap of the door. It opens the emergency surface gates once, and it dies when $antagonist.first's new authority goes live. "He said you can thank him upstairs," the runner says.
+  - text: A runner comes back from the treatment wing at a sprint and presses a folded one-use authorization into $player's hand. The armored teams sealed the treatment wing around the senior official $antagonist.first framed; he pushed this through the last gap of the door. It opens the emergency surface gates once, and it dies when $antagonist.first's new authority goes live. "He said you can thank him upstairs," the runner says.
     verbatim: true
 - id: signal_window_3a
   at_turn: 11
