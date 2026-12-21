@@ -15,15 +15,15 @@
       "SL-2B-A",
       "SL-2B-B",
       "SL-2B-C",
-      "SL-2C-C",
-      "SL-2C-D",
       "SL-2C-I",
       "SL-3A-A",
+      "SL-3A-G",
       "SL-3A-B",
+      "SL-3A-J",
       "SL-3A-D",
       "SL-3A-C"
     ],
-    "turns": 43
+    "turns": 48
   },
   "runtime": {
     "active_event_ids": [
@@ -46,20 +46,22 @@
       "SL-2B-A",
       "SL-2B-B",
       "SL-2B-C",
-      "SL-2C-C",
-      "SL-2C-D",
       "SL-2C-I",
       "SL-3A-A",
       "SL-3A-B",
       "SL-3A-C",
       "SL-3A-D",
+      "SL-3A-G",
+      "SL-3A-J",
       "bridge_1a_actionable_lead",
       "bridge_1b_departure",
       "bridge_1c_infiltration_needed",
       "bridge_2a_restricted_access",
       "bridge_2b_archive_crisis",
       "bridge_2c_combined_plan",
+      "bridge_2c_missed_window_recovery",
       "bridge_2c_stairs_forced",
+      "bridge_2c_stairs_opened",
       "bridge_3a_command_assault",
       "detention_lockdown_3a",
       "friend_tea_cools_1a",
@@ -72,16 +74,19 @@
       "patrol_leaves_1a",
       "patrol_returns_1a",
       "player_steadies_1a",
+      "purge_nudge_2c",
+      "purge_recovery_2c",
+      "purge_window_2c",
       "pursuit_1b",
       "watch_with_friend_3a"
     ],
     "phase": "climax",
-    "scene_entered_at_turn": 43,
+    "scene_entered_at_turn": 48,
     "staged_cue_fact_id": "human_security_control",
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 43
+    "turn_index": 48
   },
   "scene_id": "3B",
   "schema": 1,
@@ -142,12 +147,6 @@
     },
     {
       "object": null,
-      "predicate": "committed_to_rescue",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "cover_suspected",
       "subject": "story",
       "value": "true"
@@ -172,12 +171,6 @@
     },
     {
       "object": null,
-      "predicate": "evidence_not_transmitted",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "evidence_ready_to_transmit",
       "subject": "story",
       "value": "true"
@@ -191,12 +184,6 @@
     {
       "object": null,
       "predicate": "executive_offer_active",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "executive_offer_heard",
       "subject": "story",
       "value": "true"
     },
@@ -371,19 +358,7 @@
     {
       "object": null,
       "predicate": "knowledge_narrated",
-      "subject": "k_sl_2c_c_r1",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "knowledge_narrated",
-      "subject": "k_sl_2c_d_r4",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "knowledge_narrated",
-      "subject": "k_sl_2c_i_r2",
+      "subject": "k_sl_2c_i_r1",
       "value": "true"
     },
     {
@@ -412,6 +387,18 @@
     },
     {
       "object": null,
+      "predicate": "knowledge_narrated",
+      "subject": "k_sl_3a_g_r1",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "knowledge_narrated",
+      "subject": "k_sl_3a_j_r3",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "lemon_cake_calendar_read",
       "subject": "story",
       "value": "true"
@@ -431,6 +418,12 @@
     {
       "object": null,
       "predicate": "missing_may_be_alive",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "official_believes",
       "subject": "story",
       "value": "true"
     },
@@ -496,13 +489,37 @@
     },
     {
       "object": null,
+      "predicate": "purge_alarm_active",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "purge_clock_started",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
+      "predicate": "purge_recovery_ready",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "purge_window_missed",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "pursuit_closing_in",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "radio_loop_known",
       "subject": "story",
       "value": "true"
     },
@@ -576,7 +593,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "2580"
+      "value": "2880"
     },
     {
       "object": null,
@@ -617,6 +634,12 @@
     {
       "object": null,
       "predicate": "transfer_door_forced",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "transfer_door_opened",
       "subject": "story",
       "value": "true"
     },
@@ -718,6 +741,12 @@
     },
     {
       "object": "possible_friend_reached",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
+      "object": "radio_loop_known",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
@@ -946,7 +975,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "detention_medical_records",
-        "value": "medical_level"
+        "value": "executive_office"
       },
       {
         "object": null,
@@ -1119,6 +1148,18 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "records_cabinet",
+        "value": "medical_level"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "records_transfer_slip",
+        "value": "medical_level"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "route_clue",
         "value": "player"
       },
@@ -1144,7 +1185,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "senior_official",
-        "value": "captives"
+        "value": "medical_level"
       },
       {
         "object": null,
@@ -1198,7 +1239,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "detention_medical_records",
-        "value": "in the medical level"
+        "value": "lying open on the executive desk under her signature"
       },
       {
         "object": null,
@@ -1245,6 +1286,18 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "records_cabinet",
+        "value": "standing open and empty against the wall of the treatment room"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "records_transfer_slip",
+        "value": "taped inside the door of the empty cabinet: All C-series treatment files to the executive office, tonight"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "route_clue",
         "value": "with Kristin"
       },
@@ -1253,6 +1306,12 @@
         "predicate": "wk_place_text",
         "subject": "secret_channel",
         "value": "with Kristin"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "senior_official",
+        "value": "sitting apart from the other prisoners in the treatment room, a headset hanging unused around his neck"
       },
       {
         "object": null,
@@ -1498,6 +1557,18 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "purge_chamber",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "records_cabinet",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "records_transfer_slip",
         "value": "in"
       },
       {

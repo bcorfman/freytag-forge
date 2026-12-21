@@ -662,6 +662,7 @@ items:
     scoped_aliases:
     - medical records
     - survivor records
+    - experiment records
   executive_desk:
     name: executive desk
     aliases:
@@ -754,6 +755,18 @@ items:
     scoped_aliases:
     - stair door
     kind: opening
+    fixed: true
+  records_cabinet:
+    name: records cabinet
+    scoped_aliases:
+    - cabinet
+    kind: thing
+    fixed: true
+  records_transfer_slip:
+    name: transfer slip
+    scoped_aliases:
+    - slip
+    kind: thing
     fixed: true
 kinds:
   desk:

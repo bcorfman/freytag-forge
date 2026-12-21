@@ -25,6 +25,7 @@ items:
 - inspection_console
 - emergency_surface_gates
 - cooling_service_archive_panel
+- detention_medical_records
 setting: []
 prop_pool: []
 entry: "Alarms layer over alarms as the facility fights to predict its attackers. Water-pressure warnings flash on the inspection console while doors open and close in empty service corridors that $secret_system watches move by move.\n\n"
@@ -175,6 +176,9 @@ placements:
     parent: security_corridors
   executive:
     parent: executive_office
+  detention_medical_records:
+    parent: executive_office
+    text: lying open on the executive desk under her signature
 beats:
 - id: destruction_3b
   at_turn: 9

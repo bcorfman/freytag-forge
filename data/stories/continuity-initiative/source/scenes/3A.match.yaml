@@ -129,45 +129,6 @@ claims:
       - the med level
       - $friend
     must_convey: []
-  k_sl_3a_e_r1:
-    aliases:
-    - conditioned release plan known
-    action_evidence:
-    - - look
-      - search
-      - check
-      - examine
-      - inspect
-      - read
-      - study
-      - find
-      - review
-      - scan
-      - open
-      - take
-    - - experiment record
-      - experiment records
-      - medical file
-      - medical files
-      - survivor list
-      - survivor lists
-      - planned survivor
-      - planned survivors
-      - conditioning record
-      - conditioning records
-      - record
-      - records
-      - experiment
-      - experiments
-      - survivor
-      - survivors
-      - conditioning
-      - experiment file
-      - experiment files
-      - medical records
-      - survivor records
-      - conditioning files
-    must_convey: []
   k_sl_3a_d_r1:
     aliases:
     - emergency gate authorization
@@ -429,6 +390,69 @@ claims:
     aliases:
     - $friend
     - uprising
+  k_sl_3a_j_r1:
+    aliases:
+    - $player shows the senior official his own entry in the copied files.
+    action_evidence:
+    - - show
+      - hand
+      - give
+      - read
+      - point
+      - turn
+      - offer
+    - - files
+      - pages
+      - paper
+      - entry
+      - name
+    must_convey:
+    - - whole country
+      - did this
+    - - one piece of paper
+      - paper
+  k_sl_3a_j_r2:
+    aliases:
+    - $friend vouches for $player to the senior official.
+    action_evidence:
+    - - vouch
+      - speak
+      - say
+      - tell
+      - tell him
+      - argue
+      - ask
+      - plead
+    - - trust
+      - believe
+      - her
+      - vouch
+    must_convey:
+    - - her face
+    - - nods once
+      - nods
+  k_sl_3a_j_r3:
+    aliases:
+    - $player says the radio loop word to the senior official.
+    action_evidence:
+    - - say
+      - whisper
+      - speak
+      - tell
+      - repeat
+      - quote
+      - murmur
+    - - word
+      - loop
+      - changed word
+      - code word
+      - broadcast
+    must_convey:
+    - - word
+      - loop
+    - - through the wall
+      - heard
+      - weeks
 deliveries:
   friend_reached:
     must_convey:
