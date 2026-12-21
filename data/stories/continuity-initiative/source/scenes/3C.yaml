@@ -1092,6 +1092,15 @@ ending:
   - when:
     - executive_expects_decoy
     text: $executive opened the empty twin in her office and understood what she had been given. By then the broadcast was already out.
+  - when:
+    - official_left_behind
+    text: The man who pushed the gate authorization through the treatment-wing door was not at the surface gates when they opened. Nobody had a code for his door.
+  - when:
+    - reunion_deferred
+    text: At the surface gates $friend finally gives $player the longer one she promised, and this time neither of them lets go first.
+  - when:
+    - antagonist_framed_officials_known
+    text: The senior official $antagonist.first framed came up through the surface gates with the captives and gave the cameras his own name.
   marker: The story ends here.
 order:
   deliveries:

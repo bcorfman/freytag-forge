@@ -6,9 +6,9 @@ freytag_phase: crisis
 situation: 'The detention sector: rows of holding blocks, scattered $secret_channel.plural, and captives who are alert rather than passive. Security is tightening around the lower levels. $friend is beside the captives.'
 pressure: Give the signal that starts the uprising
 turns:
-  min: 12
-  nudge: 13
-  handoff: 16
+  min: 13
+  nudge: 14
+  handoff: 17
 scripted_opening: false
 companions:
 - theorist
@@ -177,7 +177,7 @@ facts:
   official_believes:
     purpose: The senior official believes $player is not another of the facility's tests, because she has shown him proof, $friend has vouched for her, or she has said the changed word from the loop.
   signal_window_missed:
-    purpose: The checkpoint window closed before $player gave the signal, and $friend gave it herself.
+    purpose: The last call for the signal came and went, and $friend gave it herself.
   blocks_sealed_late:
     purpose: Two detention blocks were sealed before the signal came, and the prisoners in them could not be freed.
   signal_given_by_player:
@@ -186,6 +186,12 @@ facts:
     purpose: $player warned $friend about the expiring codes and then gave the signal before the window closed.
   signal_recovery_ready:
     purpose: The missed checkpoint window has lasted long enough for $friend to give the signal herself.
+  friend_sighted:
+    purpose: $friend has seen $player across the detention floor before they reached each other.
+  official_left_behind:
+    purpose: The framed senior official stayed sealed in the treatment wing so $player could carry his one-use authorization out.
+  reunion_deferred:
+    purpose: $friend and $player met only in the last rush of the lockdown and owe each other a longer reunion.
 placements:
   override_codes:
     parent: senior_official
@@ -226,11 +232,28 @@ beats:
     verbatim: false
   when:
     military_override_codes_available: true
+- id: friend_sees_player_3a
+  at_turn: 3
+  when:
+    friend_reached: false
+  sets:
+    friend_sighted: true
+  say:
+  - text: In the middle of a message the voice on the $secret_channel.plural stops. $friend has stood up among the captives, the $secret_channel.noun forgotten in her hand, staring at $player.
+    verbatim: true
 - id: detention_lockdown_3a
   at_turn: 8
   sets:
     detention_lockdown_spreading: true
   say:
+  - when:
+      friend_reached: false
+    text: Armored teams seal one holding block after another. $friend is still standing among the captives, waiting for $player to cross the floor.
+    verbatim: true
+  - when:
+      military_override_codes_available: false
+    text: Armored teams seal one holding block after another. $friend counts the doors under her breath, and her eyes go past $player to the treatment wing, where the senior official $antagonist.first framed still sits.
+    verbatim: true
   - text: Armored teams seal one holding block after another.
     verbatim: false
 - id: watch_with_friend_3a
@@ -239,6 +262,20 @@ beats:
     possible_friend_reached: true
   sets:
     watch_with_friend: true
+- id: treatment_wing_sealed_3a
+  at_turn: 10
+  when:
+    military_override_codes_available: false
+  sets:
+    military_override_codes_available: true
+    official_left_behind: true
+  say:
+  - when:
+      official_believes: true
+    text: A runner comes back from the treatment wing at a sprint and presses a folded one-use authorization into $player's hand. The armored teams sealed the wing with the senior official $antagonist.first framed still inside; he pushed this through the last gap of the door. It opens the emergency surface gates once, and it dies when $antagonist.first's new authority goes live. "He said he was waiting for you to ask," the runner says.
+    verbatim: true
+  - text: A runner comes back from the treatment wing at a sprint and presses a folded one-use authorization into $player's hand. The armored teams sealed the wing with the senior official $antagonist.first framed still inside; he pushed this through the last gap of the door. It opens the emergency surface gates once, and it dies when $antagonist.first's new authority goes live. "He said you can thank him upstairs," the runner says.
+    verbatim: true
 - id: signal_window_3a
   at_turn: 11
   sets:
@@ -247,9 +284,25 @@ beats:
   - when:
       signal_given_by_player: false
       signal_given_after_warning: false
-    text: The window closes. $friend takes the radio out of $player's reach and keys the signal herself.
+      friend_reached: false
+    text: Another block door booms shut down the row. $friend lifts the $secret_channel.noun, her thumb over the key, and looks straight at $player.
     verbatim: true
-  - text: The seconds run out.
+  - when:
+      signal_given_by_player: false
+      signal_given_after_warning: false
+    text: Another block door booms shut down the row. $friend holds the $secret_channel.noun out to $player and does not lower it. "Every door they close is people we leave behind," she says. "Say the word, or I will."
+    verbatim: true
+  - text: Another block door booms shut down the row.
+    verbatim: true
+- id: reunion_under_fire_3a
+  at_turn: 12
+  when:
+    signal_window_missed: true
+    friend_reached: false
+  sets:
+    reunion_deferred: true
+  say:
+  - text: $friend crosses the holding blocks at a run and reaches $player with the $secret_channel.noun still in her fist. They are reunited for one breath, her free arm locked around $player's neck. "Later," she says. "I owe you a longer one."
     verbatim: true
 - id: signal_nudge_3a
   at_turn: 12
@@ -262,7 +315,7 @@ beats:
     signal_window_missed: true
     detention_uprising_started: false
 - id: signal_recovery_3a
-  at_turn: 12
+  at_turn: 13
   sets:
     detention_uprising_started: true
     blocks_sealed_late: true
@@ -272,7 +325,10 @@ beats:
     signal_window_missed: true
     signal_recovery_ready: true
   delivers:
-  - k_sl_3a_k_r1
+  - k_signal_recovery_ready
+  say:
+  - text: $friend keys the signal herself. Prisoners seize the checkpoints and open a fighting route upward, but two blocks stay shut behind the lockdown. $friend does not look at $player while she counts them.
+    verbatim: true
 reveals:
 - id: sl_3a_a
   storylet_id: SL-3A-A
@@ -506,7 +562,7 @@ reveals:
         override_codes_deadline_known: true
       helps_exit: []
       claim_id: k_sl_3a_d_r2
-      says: The framed official proves the emergency gate authorization is real, but its brief response makes clear that the one-use code is about to expire.
+      says: The senior official $antagonist.first framed proves the emergency gate authorization is real, but its brief response makes clear that the one-use code is about to expire.
       entities: []
       reach: []
       relevance:
@@ -521,7 +577,7 @@ reveals:
       when:
         friend_reached: true
         official_believes: true
-      text: The framed official proves the emergency gate authorization is real. The brief panel response shows the one-use code is about to expire. $lines.friend_checkpoint_turns_3a
+      text: The senior official $antagonist.first framed proves the emergency gate authorization is real. The brief panel response shows the one-use code is about to expire. $lines.friend_checkpoint_turns_3a
       speaker_text:
         friend: $lines.panel_expiry_3a
         theorist: $lines.panel_expiry_3a
@@ -997,36 +1053,52 @@ reveals:
   variants:
     r1:
       realization_id: SL-3A-K-R1
-      intent: $friend gives the signal herself after the window closes, and two blocks stay shut behind it.
+      intent: The signal window closes without the player's signal. $friend gives it herself, and two blocks stay shut behind it.
       commits:
         detention_uprising_started: true
         blocks_sealed_late: true
         friend_reached: true
         military_override_codes_available: true
+        signal_recovery_ready: true
       helps_exit:
       - t_3a_3b
       from_outline:
       - 3A.4
-      claim_id: k_sl_3a_k_r1
-      says: $friend gives the signal herself and the uprising starts, but two blocks stay shut.
+      claim_id: k_signal_recovery_ready
+      says: The signal window closed and the neutral recovery is ready.
       entities: []
       reach: []
       relevance:
         entity_ids: []
         priority: 0
       audience:
-        kind: public
+        kind: world_only
         character_ids: []
-        player_visible: true
+        player_visible: false
       voiceable: true
       repeatable: false
       when:
         signal_window_missed: true
-      text: $friend gives the signal herself, with the gate code she kept back for this. Prisoners seize the checkpoints and open a fighting route upward, but two blocks stay shut behind the lockdown. $friend does not look at $player while she counts them.
       commits_subset:
-        detention_uprising_started: true
-        blocks_sealed_late: true
-      earn_when: lets $friend give the signal on the radio while the window closes
+        signal_recovery_ready: true
+      extra_claims:
+      - claim_id: k_sl_3a_k_route_effects
+        says: The missed signal window carries its route effects.
+        entities: []
+        reach: []
+        relevance:
+          entity_ids: []
+          priority: 0
+        audience:
+          kind: characters
+          character_ids:
+          - antagonist
+          player_visible: false
+        voiceable: true
+        repeatable: false
+        commits_subset:
+          detention_uprising_started: true
+          blocks_sealed_late: true
 bridge:
 - id: bridge_3a_command_assault
   kind: bridge
@@ -1072,7 +1144,8 @@ incidents:
   observed_by:
   - k_sl_3a_c_r1
   - k_sl_3a_c_r2
-  - k_sl_3a_k_r1
+  - k_signal_recovery_ready
+  - k_sl_3a_k_route_effects
   successor: t_3a_3b
 exit:
   id: t_3a_3b
