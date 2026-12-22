@@ -302,7 +302,7 @@ deliveries:
     - - $friend's route
       - folded ticket
     - - holding block
-      - maintenance tech
+      - maintenance worker
   case_kept:
     must_convey:
     - - says no

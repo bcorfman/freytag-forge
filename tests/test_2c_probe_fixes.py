@@ -83,9 +83,9 @@ def test_the_case_route_sentence_is_short_and_complete() -> None:
         assert (
             len(_collapse(entry.delivery_text))
             == {
-                "k_sl_2c_d_r3": 652,
-                "k_sl_2c_d_r4": 541,
-                "k_sl_2c_d_r5": 626,
+                "k_sl_2c_d_r3": 728,
+                "k_sl_2c_d_r4": 617,
+                "k_sl_2c_d_r5": 702,
             }[entry_id]
         )
         assert "folded ticket" in text and "holding block" in text and "secured office" in text, entry_id

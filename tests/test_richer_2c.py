@@ -196,4 +196,6 @@ def test_michelles_second_message_travels_as_a_folded_route_ticket():
         ]
     pacing = {event.id: event for event in PACKAGE.pacing.events}
     first = pacing["purge_window_2c"].realizations[0].text.casefold()
-    assert "maintenance tech" in first and "folded ticket" in first and "sensor fault" not in first
+    assert "carts roll" in first and "sensor fault" not in first
+    nudge = pacing["purge_nudge_2c"].realizations[0].text.casefold()
+    assert "maintenance worker" in nudge and "folded ticket" in nudge and "sensor fault" not in nudge
