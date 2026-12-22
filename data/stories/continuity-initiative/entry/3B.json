@@ -1069,6 +1069,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "executive_office_door",
+        "value": "security_corridors"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "executive_screen",
         "value": "executive_office"
       },
@@ -1357,6 +1363,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "executive_office_door",
+        "value": "at the corridor's end, its badge reader dark"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "friend_photograph",
         "value": "with Kristin"
       },
@@ -1574,6 +1586,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "executive_office",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "executive_office_door",
         "value": "in"
       },
       {

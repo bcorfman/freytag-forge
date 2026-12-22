@@ -88,6 +88,10 @@ claims:
       - walk
       - run
       - head
+      - open
+      - push open
+      - swipe
+      - go through
     - - executive office
       - executive offices
       - executive suite
@@ -122,6 +126,9 @@ claims:
       - the office
       - $friend there
       - through the door
+      - $executive's door
+      - office door
+      - executive office door
     must_convey: []
   k_sl_3b_b_r1:
     aliases:
