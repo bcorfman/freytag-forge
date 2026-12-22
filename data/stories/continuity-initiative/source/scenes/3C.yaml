@@ -28,7 +28,7 @@ items:
 - broadcast_mast
 setting: []
 prop_pool: []
-entry: "The broadcast chamber lights are steady. The relay holds, and the channel is open. Water is entering the outer access level.\n\n"
+entry: "The broadcast chamber lights are steady. The relay holds and the channel is open, but its housing is scorched and a thin smoke hangs under the lights. Water is entering the outer access level.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_3c_entry
@@ -1037,7 +1037,7 @@ bridge:
   - sl_3c_c
   - sl_3c_f
   fallback_text: $friend leads the captives through the maintenance tunnel. $player keeps the drainage pumps and one barrier working. The gate authorization releases the surface gates once, and the flooded Los Angeles facility is lost.
-  delivery_text: The captives have emerged into Los Angeles. News drones, civilians, and local responders begin arriving. $theorist’s voice comes through the emergency speakers. “Reports from other detention sites are reaching the broadcast chamber. Families of the missing are calling there for news.” Then his voice falls silent. Your barrier holds the way from the maintenance network to $executive's executive office open for now. The broadcast chamber remains reachable while the barrier holds.
+  delivery_text: The captives have emerged into Los Angeles. News drones, civilians, and local responders begin arriving. $theorist’s voice comes through the emergency speakers. “Reports from other detention sites are reaching the broadcast chamber. Families of the missing are calling there for news.” $lines.theorist_farewell_3c Then his voice falls silent. Your barrier holds the way from the maintenance network to $executive's executive office open for now. The broadcast chamber remains reachable while the barrier holds.
   claim:
     claim_id: k_resolution_escape
     says: Surviving captives reach the surface after the evacuation route opens.
@@ -1285,3 +1285,4 @@ lines:
   deluge_closes_access_3c: $antagonist.first’s emergency deluge is running, and rising water is closing the outer access level.
   falling_action_dangerous_3c: 'Keep falling action dangerous: $player’s Army infrastructure and operations choices preserve routes while $friend moves people, but no single maneuver guarantees every section survives.'
   loop_silent_3c: Across the facility the emergency speakers cut off the calm voice of the emergency statement mid-sentence, and it does not start again.
+  theorist_farewell_3c: "The emergency speakers crackle, and the calm voice of the emergency statement comes through, the one that signs off as the $loop_voice.office, breath in the same place and all. “Residents are reminded that the broadcast chamber is closed. Do not return to the broadcast chamber.” Then $theorist, hoarse, coughing on the smoke from the relay housing: “That's not $antagonist.first... that's me. He breathes on schedule... I'm breathing whenever I can get it... I'm not kidding about the chamber, $player. Everyone does what that dumb voice says... so I made it say something decent once. $friend... hold on to her. Go up... Find out what home means now... and tell me about it someday.”"

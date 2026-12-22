@@ -914,7 +914,7 @@ reveals:
       text_when:
       - when:
         - badge_craft_noted
-        text: $theorist steps up to the reader. $lines.reader_opens_3a $lines.people_watch_reader_3a It is the same ease he showed at the gate.
+        text: $theorist steps up to the reader. $lines.reader_opens_3a $lines.people_watch_reader_3a It is the same ease he showed at the gate. "Still three," he murmurs. "They never add a fourth. Somebody should have made them add a fourth." He does not look at $player.
       earn_when: watches the checkpoint reader
 - id: sl_3a_j
   storylet_id: SL-3A-J

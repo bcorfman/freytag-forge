@@ -120,6 +120,10 @@ def test_scene_pressure_moments_load_for_2b_2c_and_1a(tmp_path):
                     "$theorist has stopped whispering. He stands with his back to the shelving and his eyes on the "
                     "gap where the aisle turns, counting the supervisor's steps."
                 ),
+                sw(
+                    "$theorist breathes without moving his lips. "
+                    "\"If that thing chirps at us, I'm a pipe. I've been a pipe before.\""
+                ),
             ],
             "clock": ["Somewhere behind the stacks a door bangs shut. The sweep has reached the next row."],
         },
