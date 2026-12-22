@@ -186,6 +186,9 @@ facts:
       fallback_text: $player holds the county badge to the side-gate reader. It blinks green, and $theorist catches the gate before it swings shut. No supervisor is at their elbow now, only the dark corridors ahead.
       cue_text: The side-gate reader on its post shows one small red light.
       nudge_text: The pump tech's county badge is the only badge in sight, and the side-gate reader is the only reader without a guard beside it.
+    on_assert:
+    - move: tech_badge
+      parent: player
   tech_knocked_out:
     purpose: $player knocked the pump tech out to take his badge.
   tech_hidden:

@@ -89,11 +89,15 @@ def _all_strings(value: Any) -> list[str]:
 
 
 def _knowledge_id(storylet_id: str, variant: str) -> str | None:
-    prefix = f"k_{storylet_id.casefold()}_{variant}_"
-    return next(
-        (knowledge_id for knowledge_id in PACKAGE.knowledge_indexes.by_id if knowledge_id.startswith(prefix)),
-        None,
-    )
+    knowledge_id = f"k_{storylet_id.casefold()}_{variant}"
+    return knowledge_id if knowledge_id in PACKAGE.knowledge_indexes.by_id else None
+
+
+def _names(world: Any, entity_id: str) -> set[str]:
+    """Names the world reports plus the scoped aliases the story declares for the entity."""
+    declared = [*PACKAGE.world.items, *PACKAGE.world.locations]
+    scoped = next((entity.scoped_aliases for entity in declared if entity.id == entity_id), ())
+    return {name.casefold() for name in (*world.names(entity_id), *scoped)}
 
 
 def test_3b_catalog_declares_the_route_objects_and_grounding_names() -> None:
@@ -117,12 +121,10 @@ def test_3b_catalog_declares_the_route_objects_and_grounding_names() -> None:
         if item is None:
             return
         assert item.get("fixed") is True or item_id == "marked_site_list"
-        assert set(expected_names) <= {name.casefold() for name in world.names(item_id)}
-    assert "radio" in {name.casefold() for name in world.names("secret_channel")}
-    assert {"records", "signed records", "treatment files"} <= {
-        name.casefold() for name in world.names("detention_medical_records")
-    }
-    assert "office" in {name.casefold() for name in world.names("executive_office")}
+        assert set(expected_names) <= _names(world, item_id)
+    assert "radio" in _names(world, "secret_channel")
+    assert {"records", "signed records", "treatment files"} <= _names(world, "detention_medical_records")
+    assert "office" in _names(world, "executive_office")
     assert places.get("executive_office", {}).get("owner") == "executive"
     assert items.get("tech_badge", {}).get("owner") == "pump_tech"
     assert "A label, not a lock" in str(items.get("case_plate", {}).get("description", ""))
@@ -172,18 +174,19 @@ def test_3b_pacing_and_ladder_beats_have_the_new_turn_contract() -> None:
         "friend_valve_look_3b": 2,
         "theorist_login_offer_3b": 3,
         "theorist_login_used_3b": 4,
-        "office_cue_3b": 6,
-        "records_chime_3b": 7,
+        "office_cue_3b": 5,
+        "records_chime_3b": 6,
+        "relay_aftermath_radio_3b": 6,
+        "relay_aftermath_water_3b": 7,
+        "bargain_fallback_3b": 7,
         "relay_power_3b": 8,
+        "charles_speaks_3b": 9,
         "relay_cost_3b": 9,
-        "bargain_fallback_3b": 10,
-        "charles_speaks_3b": 11,
-        "theorist_offer_3b": 12,
-        "theorist_goes_3b": 13,
+        "theorist_goes_3b": 10,
     }
     beats = scene.get("beats", []) or []
 
-    assert scene.get("turns") == {"min": 7, "nudge": 11, "handoff": 15}
+    assert scene.get("turns") == {"min": 10, "nudge": 11, "handoff": 15}
     assert {beat.get("id"): beat.get("at_turn") for beat in beats} == expected
     assert _beat(scene, "destruction_3b") is None
     assert _beat(scene, "relay_drop_3b") is None
@@ -301,7 +304,7 @@ def test_3b_case_handed_over_at_entry_is_recovered_before_exit() -> None:
 
 
 def test_3b_fast_path_uses_the_decoy_then_the_four_canonical_storylets() -> None:
-    """Selecting the decoy and four canonical storylets exits by turn seven without relay injury."""
+    """Selecting the decoy and four canonical storylets exits at the scene minimum (turn ten) without relay injury."""
     selections = tuple(
         _knowledge_id(storylet_id, variant)
         for storylet_id, variant in (
@@ -316,14 +319,16 @@ def test_3b_fast_path_uses_the_decoy_then_the_four_canonical_storylets() -> None
     assert all(selection is not None for selection in selections)
     if any(selection is None for selection in selections):
         return
+    started = state.turn_index
     for selection in selections:
         provider.selected = (selection,)
         engine.turn("Act on the strongest available lead.")
-        if state.current_scene_id != "3B":
-            break
+    while state.current_scene_id == "3B" and state.turn_index - started < 10:
+        provider.selected = ()
+        engine.turn(STALL_COMMAND)
 
     assert state.current_scene_id != "3B"
-    assert state.turn_index <= 7
+    assert state.turn_index - started <= 10
     assert not _fact(state, "theorist_hurt_at_relay")
 
 

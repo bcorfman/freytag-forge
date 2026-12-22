@@ -55,7 +55,7 @@ def test_override_codes_use_the_one_use_authorization_lexicon() -> None:
         return
 
     facts = RuntimeState.bootstrap(PACKAGE).facts
-    names = set(world_for(PACKAGE, facts).names("override_codes"))
+    names = {*world_for(PACKAGE, facts).names("override_codes"), *item.scoped_aliases}
 
     assert item.name == "one-use authorization"
     assert {
@@ -85,7 +85,8 @@ def test_3a_authorization_commands_match_the_carried_item_and_show_it_to_narrato
     provider.selected = ()
     engine.turn(STALL_COMMAND)
     world = world_for(PACKAGE, state.facts)
-    names = world.names("override_codes")
+    item = next(item for item in PACKAGE.world.items if item.id == "override_codes")
+    names = (*world.names("override_codes"), *item.scoped_aliases)
 
     commands = (
         "Use my one-use authorization on the emergency surface gates.",

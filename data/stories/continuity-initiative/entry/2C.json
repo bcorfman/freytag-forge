@@ -456,6 +456,12 @@
       "value": "true"
     },
     {
+      "object": "badge_taken",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
       "object": "bench_clues_recovered",
       "predicate": "world_effects_applied",
       "subject": "story",
@@ -673,6 +679,12 @@
         "object": "true",
         "predicate": "wk_moved",
         "subject": "officer",
+        "value": null
+      },
+      {
+        "object": "true",
+        "predicate": "wk_moved",
+        "subject": "tech_badge",
         "value": null
       },
       {
@@ -925,7 +937,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "tech_badge",
-        "value": "pump_tech"
+        "value": "player"
       },
       {
         "object": null,

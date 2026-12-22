@@ -75,7 +75,6 @@
       "carts_rolling_2c",
       "decision_case_2b",
       "decision_case_2c",
-      "destruction_3b",
       "friend_tea_cools_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
@@ -89,7 +88,8 @@
       "purge_recovery_2c",
       "purge_window_2c",
       "pursuit_1b",
-      "relay_drop_3b",
+      "relay_aftermath_radio_3b",
+      "relay_aftermath_water_3b",
       "relay_power_3b",
       "tech_found_hidden_2b",
       "watch_with_friend_3a"
@@ -150,6 +150,12 @@
     {
       "object": null,
       "predicate": "back_door_examined",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "badge_burned",
       "subject": "story",
       "value": "true"
     },
@@ -468,7 +474,7 @@
     {
       "object": null,
       "predicate": "knowledge_narrated",
-      "subject": "k_sl_3b_a_r2",
+      "subject": "k_sl_3b_a_r4",
       "value": "true"
     },
     {
@@ -606,6 +612,18 @@
     {
       "object": null,
       "predicate": "radio_loop_known",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "relay_aftermath_radio_given",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "relay_aftermath_water_given",
       "subject": "story",
       "value": "true"
     },
@@ -755,12 +773,6 @@
     },
     {
       "object": null,
-      "predicate": "theorist_hurt_at_relay",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "theorist_identified",
       "subject": "story",
       "value": "true"
@@ -824,6 +836,12 @@
       "predicate": "watch_with_friend",
       "subject": "story",
       "value": "true"
+    },
+    {
+      "object": "badge_taken",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
     },
     {
       "object": "behavioral_experiments_known",
@@ -1094,6 +1112,12 @@
         "value": null
       },
       {
+        "object": "true",
+        "predicate": "wk_moved",
+        "subject": "tech_badge",
+        "value": null
+      },
+      {
         "object": null,
         "predicate": "wk_parent",
         "subject": "audit_clerk",
@@ -1150,8 +1174,8 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "cooling_service_archive_panel",
-        "value": "infrastructure_corridors"
+        "subject": "corridor_diagnostics_box",
+        "value": "security_corridors"
       },
       {
         "object": null,
@@ -1228,6 +1252,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "executive_screen",
+        "value": "executive_office"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "facility_escape",
         "value": "regional_facility"
       },
@@ -1282,12 +1312,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "inspection_console",
-        "value": "infrastructure_corridors"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "intake_bay",
         "value": "service_level"
       },
@@ -1314,6 +1338,12 @@
         "predicate": "wk_parent",
         "subject": "maintenance_network",
         "value": "purge_chamber"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "marked_site_list",
+        "value": "executive_desk"
       },
       {
         "object": null,
@@ -1384,6 +1414,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "relief_valves",
+        "value": "security_corridors"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "route_clue",
         "value": "player"
       },
@@ -1433,7 +1469,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "tech_badge",
-        "value": "pump_tech"
+        "value": "player"
       },
       {
         "object": null,
@@ -1486,6 +1522,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "corridor_diagnostics_box",
+        "value": "on the wall at the junction, the same county make as the gate reader"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "corridor_guards",
         "value": "holding both ends of the command corridor"
       },
@@ -1528,6 +1570,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "marked_site_list",
+        "value": "pinned flat on the desk"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "neighbor",
         "value": "the elderly neighbor from next door, at the fence between the yards"
       },
@@ -1560,6 +1608,12 @@
         "predicate": "wk_place_text",
         "subject": "records_transfer_slip",
         "value": "taped inside the door of the empty cabinet: All C-series treatment files to the executive office, tonight"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "relief_valves",
+        "value": "red valve wheels on the water mains along the wall"
       },
       {
         "object": null,
@@ -1654,7 +1708,7 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "cooling_service_archive_panel",
+        "subject": "corridor_diagnostics_box",
         "value": "in"
       },
       {
@@ -1732,6 +1786,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "executive_screen",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "facility_escape",
         "value": "in"
       },
@@ -1786,12 +1846,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "inspection_console",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "intake_bay",
         "value": "in"
       },
@@ -1818,6 +1872,12 @@
         "predicate": "wk_relation",
         "subject": "maintenance_network",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "marked_site_list",
+        "value": "on"
       },
       {
         "object": null,
@@ -1883,6 +1943,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "records_transfer_slip",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "relief_valves",
         "value": "in"
       },
       {
