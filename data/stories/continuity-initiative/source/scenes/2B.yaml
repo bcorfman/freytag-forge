@@ -314,6 +314,19 @@ beats:
     verbatim: true
   - text: "Before $player can make another move, the shift supervisor turns into their aisle with the handheld reader raised, and his radio answers in the calm voice from the emergency statement: \"Let the woman walk.\" He lowers it and steps aside. In the glass office the clerk takes her hand off her radio and looks away. $theorist works the chain's lock open, and the chain drops from the desk. $player lifts the case. $lines.photo_under_case_2b The order that retained her is signed with the title of $antagonist.first, the $loop_voice.office. She was left here for $theorist to find. His name is on the brass plate, and there is no time to scrape it off. $theorist says it flat and fast, while the rest of the sweep works the next aisle: the system on the plate is his own work. $lines.theorist_stops_2b $lines.note_from_runner_2b Three aisles on, the runner says it low: $friend is alive, she is using her access against them, and she will get word to them."
     verbatim: true
+- id: note_recovery_2b
+  at_turn: 8
+  sets:
+    friend_resistance_known: true
+    friend_reply_received: true
+  when:
+    archive_crisis_understood: true
+    friend_reply_received: false
+  say:
+  - text: 'The runner has not slowed. $player has no time to write, so she closes her fist on the note and holds the runner''s eye, and the runner takes that for an answer. Three aisles on, she says it low: $friend is alive, she is using her access against them, and she will get word to them.'
+    verbatim: true
+  delivers:
+  - k_sl_2b_d_route_effects
 - id: decision_case_2b
   at_turn: 2
   say:
@@ -638,6 +651,7 @@ reveals:
         secret_system_evidence: true
       text: "$player writes one word on the back of the note and presses it into the runner's hand. Three aisles on, the runner leans in once more and says it low: $friend is alive, she is working inside the facility, and she will send a route."
       earn_when: writes one word back on the note, or answers the runner who brought it
+      draft_exact_handoff: true
 - id: sl_2b_d
   storylet_id: SL-2B-D
   title: The Sweep Reaches the Stacks

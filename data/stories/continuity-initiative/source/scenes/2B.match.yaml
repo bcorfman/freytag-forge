@@ -56,6 +56,13 @@ claims:
       - $friend.nickname
       - $friend
       - word
+      - folded note
+      - one word on note
+      - one word on folded note
+      - $friend.nickname on note
+      - $friend.nickname on folded note
+      - word on back of note
+      - back of note
     must_convey:
     - - $friend
       - $friend.nickname
