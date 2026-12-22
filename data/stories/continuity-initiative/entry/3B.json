@@ -12,7 +12,6 @@
       "SL-1C-C",
       "SL-2A-I",
       "SL-2C-C",
-      "SL-2C-I",
       "SL-3A-A",
       "SL-3A-G",
       "SL-3A-B",
@@ -40,7 +39,6 @@
       "SL-1C-C",
       "SL-2A-I",
       "SL-2C-C",
-      "SL-2C-I",
       "SL-3A-A",
       "SL-3A-B",
       "SL-3A-C",
@@ -59,7 +57,6 @@
       "bridge_2c_combined_plan",
       "bridge_2c_missed_window_recovery",
       "bridge_2c_stairs_forced",
-      "bridge_2c_stairs_opened",
       "bridge_3a_command_assault",
       "carts_rolling_2c",
       "decision_case_2b",
@@ -154,6 +151,12 @@
     {
       "object": null,
       "predicate": "captives_confirmed_alive",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "carts_gone",
       "subject": "story",
       "value": "true"
     },
@@ -359,12 +362,6 @@
       "object": null,
       "predicate": "knowledge_narrated",
       "subject": "k_sl_2c_c_r1",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "knowledge_narrated",
-      "subject": "k_sl_2c_i_r1",
       "value": "true"
     },
     {
@@ -669,12 +666,6 @@
     },
     {
       "object": null,
-      "predicate": "transfer_door_opened",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "transfer_stairs_reached",
       "subject": "story",
       "value": "true"
@@ -789,6 +780,12 @@
     },
     {
       "object": "radio_loop_known",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
+      "object": "route_plan_ready",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
@@ -1262,6 +1259,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "route_ticket",
+        "value": "player"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "secret_channel",
         "value": "player"
       },
@@ -1438,6 +1441,12 @@
         "predicate": "wk_place_text",
         "subject": "route_clue",
         "value": "with Kristin"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "route_ticket",
+        "value": "in Kristin's palm"
       },
       {
         "object": null,
@@ -1755,6 +1764,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "route_clue",
+        "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "route_ticket",
         "value": "carried_by"
       },
       {

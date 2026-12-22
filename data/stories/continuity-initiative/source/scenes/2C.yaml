@@ -25,6 +25,7 @@ items:
 - cart_tags
 - transfer_stair_door
 - route_clue
+- route_ticket
 setting: []
 prop_pool: []
 entry: "Guards close the command corridor at both ends, and behind them a line of transfer carts waits, captives strapped into every one. Then a woman in an executive's suit walks between them, unhurried, a tablet under her arm. She looks at $theorist first. \"I wondered when you'd come back,\" says $executive.first $executive.last. \"$antagonist.first means to kill everyone below us, my people too. Help me remove him, $theorist, and I will give you $friend.\" Her eyes drop to the $evidence_case.noun in $player's arms. \"And that is what he is afraid of,\" she says. \"I would like it on my desk. In return, the carts behind me stay exactly where they are.\""
@@ -218,6 +219,10 @@ facts:
       source_entity: friend
       fallback_text: $friend's route into her holding block reaches $player on a folded ticket, dropped by a maintenance tech who does not look down.
       nudge_text: A maintenance tech wheeling a mop bucket passes close and does not look up.
+    on_assert:
+    - move: route_ticket
+      parent: player
+      text: in $player's palm
   case_options_seen_2c:
     purpose: $player has weighed handing over, swapping or refusing to give up the $evidence_case.noun.
   carts_rolling_seen:
@@ -274,9 +279,9 @@ beats:
       case_kept: false
       case_handed_over: false
       case_swapped: false
-    text: The purge alarm forces $player and $theorist out. Behind them the guard at the first cart pulls the latch, and the carts roll. A maintenance tech brushes past in the stairwell and drops a folded ticket that opens a way forward.
+    text: The purge alarm drives $player and $theorist back down the command corridor. Behind them the guard at the first cart pulls the latch, and the carts roll.
     verbatim: true
-  - text: The purge alarm forces $player and $theorist out.
+  - text: The purge alarm starts up along the command corridor.
     verbatim: true
   delivers:
   - k_purge_window_missed
@@ -285,7 +290,7 @@ beats:
   sets:
     purge_alarm_active: true
   say:
-  - text: The purge alarm keeps sounding. The maintenance corridor is open, and the only way on is through it.
+  - text: "The purge alarm keeps sounding. A maintenance worker presses a folded ticket into $player's palm without looking at her. It is in $friend's hand: the way down the stairs behind the notched door. $theorist is already at that door. He forces the seam and leans, and the lock cracks open. Somewhere above them a siren starts."
     verbatim: true
   when:
     purge_window_missed: true
@@ -782,6 +787,8 @@ reveals:
       latest_turn: 12
     available_while:
       combined_broadcast_rescue_plan_known: true
+      transfer_door_forced: false
+      transfer_door_opened: false
     boundaries:
     - secret_system_phase_two
   from_outline:
@@ -877,6 +884,7 @@ bridge:
     purge_alarm_active: true
     transfer_door_forced: true
     route_plan_ready: true
+    carts_gone: true
   realized_by:
   - sl_2c_e
   claim:
@@ -988,4 +996,4 @@ lines:
   office_plan_2c: The route leads on to $executive's secured office, where the broadcast can be started by hand and the detention cells opened.
   abort_2c: '- The scene is no longer `2C`.'
   protected_boundary_2c: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
-  route_ticket_2c: "A maintenance tech wheeling a mop bucket drops a folded ticket by $player's boot and does not look down. It is in $friend's hand: a route into her holding block."
+  route_ticket_2c: "A maintenance worker wheeling a mop bucket presses a folded ticket into $player's palm and does not look up. It is in $friend's hand: a route into her holding block, down the stairs behind the notched door past the carts."

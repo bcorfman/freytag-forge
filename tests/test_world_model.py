@@ -319,6 +319,7 @@ def test_shipped_package_declares_expected_world_effects() -> None:
         "executive_office_reached",
         "military_override_codes_available",
         "case_taken",
+        "route_plan_ready",
         "case_handed_over",
         "case_recovered",
         "case_secured",

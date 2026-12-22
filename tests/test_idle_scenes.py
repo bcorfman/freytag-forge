@@ -28,10 +28,12 @@ EXPECTED_BEATS = {
         "has to stay a whisper.",
     ),
     "2C": (
-        "The purge alarm forces Kristin and Brandon out. Behind them the guard at the first cart pulls the latch, "
-        "and the carts roll. A maintenance tech brushes past in the stairwell and drops a folded ticket that opens "
-        "a way forward.",
-        "The purge alarm keeps sounding. The maintenance corridor is open, and the only way on is through it.",
+        "The purge alarm drives Kristin and Brandon back down the command corridor. Behind them the guard at the "
+        "first cart pulls the latch, and the carts roll.",
+        "The purge alarm keeps sounding. A maintenance worker presses a folded ticket into Kristin's palm without "
+        "looking at her. It is in Michelle's hand: the way down the stairs behind the notched door. Brandon is "
+        "already at that door. He forces the seam and leans, and the lock cracks open. Somewhere above them a siren "
+        "starts.",
     ),
 }
 
