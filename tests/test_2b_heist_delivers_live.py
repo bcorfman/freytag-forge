@@ -37,7 +37,7 @@ def test_taking_the_case_still_shows_the_file_and_who_signed_the_order(claim_id:
 @pytest.mark.parametrize(
     "command, tipped_text",
     [
-        ("Shove the binder cart.", "tips it"),
+        ("Shove the binder cart.", "goes over for good"),
         ("Distract the clerk.", "wanted at the far stacks"),
         ("Use the clerk's radio.", "wanted at the far stacks"),
     ],

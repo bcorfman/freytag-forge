@@ -32,7 +32,7 @@ entry: "Guards close the command corridor at both ends, and behind them a line o
 entry_additions:
 - when:
   - tech_found
-  text: $executive glances at her tablet. "Someone put a county technician on the ground at my fence tonight," she says, "and his badge opened my side gate. I have the number. Let us not make this a conversation about that."
+  text: $executive glances at her tablet. "Someone put a county technician on the ground at my fence tonight, and his badge opened my side gate. Every aisle is reading that badge number aloud. I have not told them whose hands it is in. I would rather not have to."
 - when:
   - sweep_let_them_walk
   text: $executive does not look surprised. "The sweep let you walk," she says. "$antagonist.first wanted you to reach me. Let us not waste it."
