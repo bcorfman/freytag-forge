@@ -673,7 +673,7 @@ reveals:
         uprising_prepared: true
         military_override_codes_available: true
         override_codes_deadline_known: true
-      text: $player warns $friend that the emergency-gate authorization is about to expire. $friend hands $player the $secret_channel.noun, and $player gives the signal because the authorization is about to expire.
+      text: $player warns $friend that the gate authorization is about to expire. $friend hands $player the $secret_channel.noun, and $player gives the signal because the authorization is about to expire.
       speaker_text:
         friend: Good thing we didn't wait. That authorization was about to run out.
         theorist: Dr. $friend.last didn't wait. The authorization was about to expire.
