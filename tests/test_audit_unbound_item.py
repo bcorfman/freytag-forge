@@ -27,6 +27,7 @@ KNOWN_UNBOUND = frozenset(
         ("k_sl_3a_j_r3", "secret_channel"),
         ("k_sl_3b_b_r1", "detention_medical_records"),
         ("k_sl_3b_e_r1", "detention_medical_records"),
+        ("k_sl_3b_b_r3", "marked_site_list"),
         ("k_sl_3b_e_r1", "marked_site_list"),
         ("k_sl_3c_c_r1", "override_codes"),
         ("k_sl_3c_c_r2", "override_codes"),

@@ -723,6 +723,7 @@ def test_authored_handoff_candidates_are_exactly_the_reviewed_set() -> None:
         "k_sl_3b_e_r1",
         "k_sl_3b_b_r1",
         "k_sl_3b_b_r2",
+        "k_sl_3b_b_r3",
         "k_sl_3b_c_r1",
         "k_sl_3b_c_r2",
         "k_sl_3b_d_r1",
