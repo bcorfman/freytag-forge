@@ -37,6 +37,8 @@ def _state() -> RuntimeState:
     )
     state = RuntimeState(package=package, current_scene_id="1A", phase="exposition")
     state._assert_scene_entry_fact("1A")
+    # The backstop would carry an idle player out before the nudge; these tests are about the nudge.
+    state.fired_event_ids.add("card_falls_1a")
     return state
 
 

@@ -212,16 +212,48 @@ claims:
       - search
       - inspect
       - check
+      - feel
+      - reach
+      - feel around
+      - reach up
+      - reach my hand
+      - reach my fingers
+      - run my hand along
+      - run my fingers along
+      - slide my hand
+      - slide my fingers
+      - slip my hand
+      - slip my fingers
+      - put my hand
     - - under
       - beneath
       - underside
       - gap
       - lower edge
       - bottom edge
+      - underneath
+      - underside of
+      - gap under
+      - gap beneath
+      - space under
+      - space beneath
+      - lower edge of
+      - bottom edge of
+      - bottom of
     - - drawer
       - KMS
       - workstation
       - drawer's
+      - desk drawer
+      - workstation drawer
+      - KMS drawer
+      - $friend's drawer
+      - $friend's desk drawer
+      - $friend's workstation drawer
+      - drawer for anything
+      - drawer for something
+      - drawer for card
+      - drawer for it
     must_convey:
     - - $key_evidence.noun
       - card
@@ -257,16 +289,48 @@ claims:
       - search
       - inspect
       - check
+      - feel
+      - reach
+      - feel around
+      - reach up
+      - reach my hand
+      - reach my fingers
+      - run my hand along
+      - run my fingers along
+      - slide my hand
+      - slide my fingers
+      - slip my hand
+      - slip my fingers
+      - put my hand
     - - under
       - beneath
       - underside
       - gap
       - lower edge
       - bottom edge
+      - underneath
+      - underside of
+      - gap under
+      - gap beneath
+      - space under
+      - space beneath
+      - lower edge of
+      - bottom edge of
+      - bottom of
     - - drawer
       - KMS
       - workstation
       - drawer's
+      - desk drawer
+      - workstation drawer
+      - KMS drawer
+      - $friend's drawer
+      - $friend's desk drawer
+      - $friend's workstation drawer
+      - drawer for anything
+      - drawer for something
+      - drawer for card
+      - drawer for it
     must_convey:
     - - $key_evidence.noun
       - card
@@ -596,6 +660,12 @@ claims:
       - carved
       - cuts
     - - initials
+  k_card_fell_1a:
+    aliases:
+    - the card has skidded out from under the drawer
+    action_evidence: []
+    must_convey: []
+    leak_terms: []
 deliveries:
   federal_program_known:
     must_convey:

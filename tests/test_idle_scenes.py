@@ -14,10 +14,31 @@ from storygame.story_package.loader import load_story_package
 ROOT = Path(__file__).parents[1]
 STORY_ROOT = ROOT / "data/stories/continuity-initiative"
 SCENE_IDS = ("1A", "1B", "1C", "2A", "2B", "2C", "3A", "3B", "3C")
-CASES = [(scene_id, None) for scene_id in SCENE_IDS] + [("2B", "theorist_name_kept"), ("2C", "case_swapped")]
+NAME_KEPT_2B = ("case_taken", "archive_crisis_understood", "secret_system_evidence", "theorist_name_kept")
+CASE_SWAPPED_2C = (
+    "case_swapped",
+    "executive_expects_decoy",
+    "executive_offer_active",
+    "antagonist_split_known",
+    "purge_clock_started",
+    "route_plan_ready",
+    "executive_office_required_for_broadcast",
+    "combined_broadcast_rescue_plan_known",
+    "case_decided",
+)
+CASES = [(scene_id, None) for scene_id in SCENE_IDS] + [("2B", NAME_KEPT_2B), ("2C", CASE_SWAPPED_2C)]
 IDLE_PROSE = "Kristin waits and listens."
 
 EXPECTED_BEATS = {
+    "1A": (
+        "A white corner flicks into view in the gap, then the tape drags it out of sight.",
+        "something small and white lies on the floor beneath it.",
+    ),
+    "1B": (
+        "The man across the path keeps glancing at the bench, not at Kristin.",
+        "the man mouths two words at Kristin across the path: under it.",
+        "You walked right past it",
+    ),
     "2A": (
         "The shift supervisor's patience ends. He escorts Kristin and Brandon in to watch the inspection.",
         "The shift supervisor stays close. He tells Kristin to prove what is wrong with the cooling water.",
@@ -39,11 +60,11 @@ EXPECTED_BEATS = {
 
 
 @pytest.mark.parametrize(("scene_id", "extra_fact"), CASES)
-def test_idle_scenes(scene_id: str, extra_fact: str | None, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_idle_scenes(scene_id: str, extra_fact: tuple[str, ...] | None, monkeypatch: pytest.MonkeyPatch) -> None:
     package = load_story_package(STORY_ROOT)
     state = state_from_snapshot(package, load_entry_snapshot(STORY_ROOT, scene_id), STORY_ROOT)
-    if extra_fact is not None:
-        state.facts.assert_fact(Fact(predicate=extra_fact, subject="story", value="true"))
+    for fact in extra_fact or ():
+        state.facts.assert_fact(Fact(predicate=fact, subject="story", value="true"))
 
     handoff_calls = []
     original_prepare_handoff = engine_module.RuntimeEngine._prepare_handoff
@@ -87,8 +108,8 @@ def test_idle_scenes(scene_id: str, extra_fact: str | None, monkeypatch: pytest.
         if state.current_scene_id != starting_scene or state.story_complete:
             break
 
-    assert state.current_scene_id != starting_scene or state.story_complete or len(published_turns) == turn_cap, (
-        f"idle run for {scene_id} neither changed scene, completed, nor reached its cap"
+    assert state.current_scene_id != starting_scene or state.story_complete, (
+        f"idle run for {scene_id} never changed scene or completed within {turn_cap} turns"
     )
 
     if extra_fact is None and scene_id in EXPECTED_BEATS:

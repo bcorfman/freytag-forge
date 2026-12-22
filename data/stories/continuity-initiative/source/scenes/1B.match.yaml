@@ -9,11 +9,26 @@ claims:
       - search
       - inspect
       - check
+      - feel
+      - reach
+      - feel around
+      - reach up
+      - reach my hand
+      - run my hand along
+      - run my fingers along
+      - slide my hand
+      - slip my hand
+      - put my hand
     - - under
       - beneath
       - underside
+      - underneath
+      - underside of
+      - bottom of
     - - park bench
       - bench
+      - bench seat
+      - park bench seat
     must_convey: []
     leak_terms:
     - $route_clue.noun
@@ -104,11 +119,27 @@ claims:
     - - ask
       - question
       - press
+      - talk to
+      - speak to
+      - approach
+      - confront
     - - man
       - watcher
       - stranger
       - him
+      - guy
+      - person
     - - about $friend
+      - about my friend
+      - about her
+      - if knows $friend
+      - if he knows $friend
+      - if he knows my friend
+      - where $friend is
+      - where my friend is
+      - what happened to $friend
+      - what happened to my friend
+      - who $friend is
     must_convey: []
   k_sl_1b_c_r1:
     aliases:
@@ -138,6 +169,17 @@ claims:
       - open
       - unlock
       - pick
+      - go through
+      - enter
+      - escape through
+      - flee through
+      - slip through
+      - head through
+      - run into
+      - duck into
+      - dive into
+      - follow him through
+      - follow him into
     - - service gate
       - secured gate
       - gate
@@ -146,6 +188,12 @@ claims:
       - tunnel
       - $theorist
       - lock
+      - him
+      - man
+      - gate door
+      - storm drain grate
+      - grate
+      - service gate door
     must_convey: []
   k_sl_1b_c_r2:
     aliases:
@@ -236,6 +284,12 @@ claims:
   k_1b_stranger_evasion:
     aliases:
     - stranger
+  k_stranger_took_over_1b:
+    aliases:
+    - the stranger has taken over in the park
+    action_evidence: []
+    must_convey: []
+    leak_terms: []
 deliveries:
   park_pursuit_resolved:
     must_convey:

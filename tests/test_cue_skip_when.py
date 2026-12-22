@@ -42,6 +42,8 @@ def test_the_first_hint_is_skipped_once_the_initials_are_found(monkeypatch) -> N
 
 def test_a_skipped_hint_still_lets_the_late_nudge_come(monkeypatch) -> None:
     state, engine = _engine(monkeypatch)
+    # The backstop would carry an idle player out before the late nudge; this test is about the nudge.
+    state.fired_event_ids.add("card_falls_1a")
     turns = [engine.turn("Open the drawer.")]
     turns.extend(engine.turn("Wait and observe.") for _ in range(13))
 
