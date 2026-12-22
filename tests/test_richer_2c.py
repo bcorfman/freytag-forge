@@ -74,11 +74,11 @@ def test_three_new_optional_storylets_share_their_beats_windows_and_conditions()
     routes = _routes()
     expected = {
         "SL-2C-F": (
-            {("purge_window_missed", False), ("executive_offer_heard", True)},
+            {("purge_window_missed", False)},
             "scene-2c2--the-purge-order",
         ),
         "SL-2C-G": (
-            {("purge_window_missed", False)},
+            {("purge_window_missed", False), ("carts_gone", False)},
             "scene-2c3--evidence-or-rescue",
         ),
     }
@@ -102,7 +102,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         "k_sl_2c_f_r1": (
             "SL-2C-F",
             "corridor_watch_lifted",
-            {("purge_window_missed", False), ("executive_offer_heard", True)},
+            {("purge_window_missed", False)},
             (
                 ["look at", "watch", "check", "examine", "study", "look up at", "glance at"],
                 ["corridor camera", "camera", "lens"],
@@ -114,7 +114,7 @@ def test_the_new_reveals_are_quiet_short_and_exact():
         "k_sl_2c_g_r1": (
             "SL-2C-G",
             "held_carts_known",
-            {("purge_window_missed", False)},
+            {("purge_window_missed", False), ("carts_gone", False)},
             (
                 ["ask", "talk to", "speak to", "question", "whisper to", "listen to", "check on"],
                 ["captives", "people in the carts", "woman in the cart", "prisoners", "carts", "cart"],
@@ -157,29 +157,27 @@ def test_the_cart_captives_can_be_asked_before_the_choice():
     assert handoff is None or handoff.candidate.id != "k_sl_2c_g_r1"
 
 
-def test_the_camera_lets_go_only_after_brandon_has_said_yes():
+def test_the_camera_lets_go_before_and_after_a_case_choice_but_not_after_the_purge_is_missed():
     command = "Look at the camera."
-    state, engine = _engine(true_facts=("executive_offer_heard",))
-    handoff = _handoff(engine, state, command)
-    assert handoff is not None and handoff.candidate.id == "k_sl_2c_f_r1"
-    state, engine = _engine()
+    for facts in ((), ("case_kept",), ("case_handed_over",)):
+        state, engine = _engine(true_facts=facts)
+        handoff = _handoff(engine, state, command)
+        assert handoff is not None and handoff.candidate.id == "k_sl_2c_f_r1", facts
+    state, engine = _engine(true_facts=("purge_window_missed",))
     handoff = _handoff(engine, state, command)
     assert handoff is None or handoff.candidate.id != "k_sl_2c_f_r1"
 
 
-def test_the_case_choice_requires_rebeccas_offer_and_has_three_routes():
+def test_the_case_choice_is_available_without_rebeccas_offer_scene_and_has_three_routes():
     commands = {
         "k_sl_2c_d_r3": "Refuse Rebecca's price and keep the case.",
         "k_sl_2c_d_r4": "Hand Rebecca the data case.",
         "k_sl_2c_d_r5": "Let Brandon swap the empty twin for the real case.",
     }
     for expected_id, command in commands.items():
-        state, engine = _engine(true_facts=("executive_offer_heard",))
-        handoff = _handoff(engine, state, command)
-        assert handoff is not None and handoff.candidate.id == expected_id
         state, engine = _engine()
         handoff = _handoff(engine, state, command)
-        assert handoff is None or handoff.candidate.id != expected_id
+        assert handoff is not None and handoff.candidate.id == expected_id
 
 
 def test_michelles_second_message_travels_as_a_folded_route_ticket():
@@ -196,6 +194,6 @@ def test_michelles_second_message_travels_as_a_folded_route_ticket():
         ]
     pacing = {event.id: event for event in PACKAGE.pacing.events}
     first = pacing["purge_window_2c"].realizations[0].text.casefold()
-    assert "carts roll" in first and "sensor fault" not in first
+    assert "carts lurch" in first and "sensor fault" not in first
     nudge = pacing["purge_nudge_2c"].realizations[0].text.casefold()
     assert "maintenance worker" in nudge and "folded ticket" in nudge and "sensor fault" not in nudge

@@ -225,12 +225,15 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 - `decision_case_2c`: not exercised
 - `carts_rolling_2c`: not exercised
 - `purge_window_2c`: not exercised
+- `purge_alarm_decided_2c`: not exercised
+- `door_cue_decided_2c`: not exercised
+- `door_forced_decided_2c`: not exercised
 - `purge_nudge_2c`: not exercised
 - `purge_recovery_2c`: not exercised
 
 ### ENTRY-STATE CLASSES
 
-- facts: combined_broadcast_rescue_plan_known, executive_offer_heard, purge_window_missed, transfer_door_forced, transfer_door_opened, transfer_stairs_reached; journeys: 0
+- facts: carts_gone, case_handed_over, case_kept, case_swapped, combined_broadcast_rescue_plan_known, purge_window_missed, transfer_door_forced, transfer_door_opened, transfer_stairs_reached; journeys: 0
 
 ### ACTION CLASSES
 

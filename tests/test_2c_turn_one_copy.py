@@ -26,14 +26,13 @@ def _scene_2c_first_turn() -> tuple[RuntimeState, RuntimeEngine]:
     return state, engine
 
 
-def test_transmitting_secret_system_evidence_does_not_offer_2c_d_r3_before_rebecca_hears_an_answer() -> None:
+def test_transmitting_secret_system_evidence_does_not_credit_a_2c_case_choice() -> None:
     state, engine = _scene_2c_first_turn()
 
-    candidates = engine.projector.project(
-        state, "player", "Head to the uplink and transmit the copied JANUS files."
-    ).candidates
+    command = "Head to the uplink and transmit the copied JANUS files."
+    candidates = engine.projector.project(state, "player", command).candidates
 
-    assert "k_sl_2c_d_r3" not in {candidate.id for candidate in candidates}
+    assert uniquely_matched_authored_handoff(command, candidates) is None
 
 
 @pytest.mark.parametrize(

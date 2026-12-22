@@ -110,7 +110,6 @@ claims:
       - hold on to
       - clutch
       - decline
-      - tell
     - - case
       - $evidence_case.noun
       - $executive
@@ -137,7 +136,6 @@ claims:
     - - hand
       - give
       - pass
-      - offer
       - put
       - surrender
       - yield

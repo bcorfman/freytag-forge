@@ -11,7 +11,8 @@
       "SL-1C-B",
       "SL-1C-C",
       "SL-2A-I",
-      "SL-2C-C",
+      "SL-2C-D",
+      "SL-2C-I",
       "SL-3A-A",
       "SL-3A-G",
       "SL-3A-B",
@@ -24,7 +25,7 @@
       "SL-3B-D",
       "SL-3B-C"
     ],
-    "turns": 59
+    "turns": 53
   },
   "runtime": {
     "active_event_ids": [
@@ -43,7 +44,8 @@
       "SL-1C-B",
       "SL-1C-C",
       "SL-2A-I",
-      "SL-2C-C",
+      "SL-2C-D",
+      "SL-2C-I",
       "SL-3A-A",
       "SL-3A-B",
       "SL-3A-C",
@@ -65,13 +67,10 @@
       "bridge_2b_archive_crisis",
       "bridge_2b_missed_window_recovery",
       "bridge_2c_combined_plan",
-      "bridge_2c_missed_window_recovery",
       "bridge_2c_stairs_forced",
       "bridge_3a_command_assault",
       "bridge_3b_broadcast",
-      "carts_rolling_2c",
       "decision_case_2b",
-      "decision_case_2c",
       "friend_tea_cools_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
@@ -81,9 +80,6 @@
       "patrol_leaves_1a",
       "patrol_returns_1a",
       "player_steadies_1a",
-      "purge_nudge_2c",
-      "purge_recovery_2c",
-      "purge_window_2c",
       "pursuit_1b",
       "relay_aftermath_radio_3b",
       "relay_aftermath_water_3b",
@@ -92,12 +88,12 @@
       "watch_with_friend_3a"
     ],
     "phase": "resolution",
-    "scene_entered_at_turn": 59,
+    "scene_entered_at_turn": 53,
     "staged_cue_fact_id": "truth_no_longer_containable",
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 59
+    "turn_index": 53
   },
   "scene_id": "3C",
   "schema": 1,
@@ -188,13 +184,7 @@
     },
     {
       "object": null,
-      "predicate": "carts_gone",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "carts_rolling_seen",
+      "predicate": "case_decided",
       "subject": "story",
       "value": "true"
     },
@@ -206,13 +196,13 @@
     },
     {
       "object": null,
-      "predicate": "case_options_seen_2c",
+      "predicate": "case_recovered",
       "subject": "story",
       "value": "true"
     },
     {
       "object": null,
-      "predicate": "case_recovered",
+      "predicate": "case_swapped",
       "subject": "story",
       "value": "true"
     },
@@ -254,6 +244,12 @@
     },
     {
       "object": null,
+      "predicate": "executive_expects_decoy",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "executive_observing_infiltrators",
       "subject": "story",
       "value": "true"
@@ -261,12 +257,6 @@
     {
       "object": null,
       "predicate": "executive_offer_active",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "executive_offer_heard",
       "subject": "story",
       "value": "true"
     },
@@ -429,7 +419,13 @@
     {
       "object": null,
       "predicate": "knowledge_narrated",
-      "subject": "k_sl_2c_c_r1",
+      "subject": "k_sl_2c_d_r5",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "knowledge_narrated",
+      "subject": "k_sl_2c_i_r2",
       "value": "true"
     },
     {
@@ -578,25 +574,7 @@
     },
     {
       "object": null,
-      "predicate": "purge_alarm_active",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
       "predicate": "purge_clock_started",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "purge_recovery_ready",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "purge_window_missed",
       "subject": "story",
       "value": "true"
     },
@@ -724,7 +702,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "3540"
+      "value": "3180"
     },
     {
       "object": null,
@@ -854,6 +832,12 @@
     },
     {
       "object": "case_recovered",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
+      "object": "case_swapped",
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
@@ -1184,7 +1168,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "decoy_case",
-        "value": "theorist"
+        "value": "executive"
       },
       {
         "object": null,
@@ -1538,7 +1522,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "decoy_case",
-        "value": "on his shoulder strap, empty"
+        "value": "under Rebecca's arm"
       },
       {
         "object": null,

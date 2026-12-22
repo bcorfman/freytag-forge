@@ -23,8 +23,8 @@ def test_loader_rejects_required_reveal_with_unproducible_scene_prerequisite(tmp
     patch_source(
         root / "source",
         "scenes/2C.yaml",
-        "reveals[sl_2c_d].variants.r3.when.evidence_gap_development_record",
-        True,
+        "reveals[sl_2c_d].variants.r3.when",
+        {"evidence_gap_development_record": True},
     )
 
     with pytest.raises(

@@ -126,23 +126,23 @@ def test_loader_documents_unproducible_positive_ledger_gate(tmp_path: Path) -> N
 
     scene_source = root / "source" / "scenes" / "2C.yaml"
     scene = yaml.safe_load(scene_source.read_text(encoding="utf-8"))
-    reveal = next(item for item in scene["reveals"] if item["storylet_id"] == "SL-2C-C")
-    sibling = copy.deepcopy(reveal["variants"]["r1"])
-    sibling["realization_id"] = "SL-2C-C-R2"
-    sibling["claim_id"] = "k_sl_2c_c_r2"
-    sibling["when"] = {**sibling["when"], "theorist_name_erased": True}
-    reveal["variants"]["r2"] = sibling
+    reveal = next(item for item in scene["reveals"] if item["storylet_id"] == "SL-2C-D")
+    sibling = copy.deepcopy(reveal["variants"]["r3"])
+    sibling["realization_id"] = "SL-2C-D-R6"
+    sibling["claim_id"] = "k_sl_2c_d_r6"
+    sibling["when"] = {**sibling.get("when", {}), "theorist_name_erased": True}
+    reveal["variants"]["r6"] = sibling
     scene_source.write_text(yaml.safe_dump(scene, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
     match_source = root / "source" / "scenes" / "2C.match.yaml"
     match = yaml.safe_load(match_source.read_text(encoding="utf-8"))
-    match["claims"]["k_sl_2c_c_r2"] = copy.deepcopy(match["claims"]["k_sl_2c_c_r1"])
+    match["claims"]["k_sl_2c_d_r6"] = copy.deepcopy(match["claims"]["k_sl_2c_d_r3"])
     match_source.write_text(yaml.safe_dump(match, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
     with pytest.raises(
         SourceError,
         match=re.escape(
-            "scene 2C reveal 'k_sl_2c_c_r2' requires 'theorist_name_erased', which scene entry does not guarantee "
+            "scene 2C reveal 'k_sl_2c_d_r6' requires 'theorist_name_erased', which scene entry does not guarantee "
             "and the scene cannot produce"
         ),
     ):
