@@ -87,20 +87,25 @@ def test_3b_login_offer_opens_with_the_key_under_the_mat() -> None:
     assert "\"I left a key under the mat years ago. I'm a little insulted nobody found it. I still have a login" in text
 
 
-def test_the_relay_is_smoking_before_he_coughs() -> None:
-    assert "scorched" in _scene("3C")["entry"] and "thin smoke" in _scene("3C")["entry"]
+def test_the_relay_is_scorched_and_smoked_before_he_coughs() -> None:
+    entry = _scene("3C")["entry"]
+    assert "its housing is scorched black, and the air around it is bitter" in entry
+    assert "smoke" not in entry  # a smoking prop invites a put-it-out chore
+    assert json.dumps(_scene("3C")).count("hoarse and coughing on the fumes from the scorched housing") == 4
     relay = " ".join(s["text"] for s in _beat("3B", "theorist_goes_3b")["say"])
     assert "smoke" in relay
 
 
-def test_3c_farewell_is_a_struggling_voice_set_after_the_choice() -> None:
+def test_3c_farewell_is_a_struggling_voice_shown_on_every_path_in_the_ending() -> None:
     scene = _scene("3C")
     farewell = scene["lines"]["theorist_farewell_3c"]
     assert "the calm voice of the emergency statement" in farewell
+    assert "coughing on the fumes from the scorched relay housing" in farewell
     assert "That's not $antagonist.first... that's me." in farewell
     assert "Everyone does what that dumb voice says" in farewell
     assert "Go up... Find out what home means now... and tell me about it someday." in farewell
     assert farewell.count("...") >= 5
     assert "Kidding" not in farewell and "Mostly" not in farewell
-    text = json.dumps(scene)
-    assert "$lines.theorist_farewell_3c Then his voice falls silent." in text
+    assert farewell.endswith("Then his voice falls silent.")
+    assert scene["ending"]["text"].startswith("$lines.theorist_farewell_3c Dawn finds")
+    assert json.dumps(scene).count("$lines.theorist_farewell_3c") == 1

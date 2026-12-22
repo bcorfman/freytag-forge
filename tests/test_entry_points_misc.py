@@ -118,6 +118,14 @@ def test_story_cli_lock_reports_and_exits(monkeypatch, capsys, as_json, report, 
         (
             lookup._source_ending,
             "story",
+            "The emergency speakers crackle, and the calm voice of the emergency statement comes through, the one "
+            "that signs off as the acting coordinator of the federal emergency response, breath in the same place "
+            "and all. \u201cResidents are reminded that the broadcast chamber is closed. Do not return to the "
+            "broadcast chamber.\u201d Then Brandon, hoarse, coughing on the fumes from the scorched relay housing: "
+            "\u201cThat's not Charles... that's me. He breathes on schedule... I'm breathing whenever I can get it... "
+            "I'm not kidding about the chamber, Kristin. Everyone does what that dumb voice says... so I made it say "
+            "something decent once. Michelle... hold on to her. Go up... Find out what home means now... and tell me "
+            "about it someday.\u201d Then his voice falls silent. "
             "Dawn finds Michelle alive and Kristin reunited with her. The captives are out. Brandon was last seen "
             "holding the relay, and no one knows what happened to him. Charles is still out there. Their old lives "
             "are gone.",
