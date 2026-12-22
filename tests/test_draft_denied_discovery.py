@@ -117,4 +117,4 @@ def test_no_condition_asks_for_what_the_reply_cannot_show():
 
     assert conditions["k_sl_2b_b_r4"] == "tells Brandon to leave his name on the brass plate"
     assert conditions["k_sl_2b_b_r5"] == "lets Brandon scrape his name off the brass plate"
-    assert conditions["k_sl_3b_d_r1"] == ("listens to Charles on the intercom, or hears his remote voice")
+    assert conditions["k_sl_3b_d_r1"] == ("answers or listens to Charles, or hears his remote voice")
