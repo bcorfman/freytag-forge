@@ -215,4 +215,4 @@ after. Measures: the earned-transition rate (80% bar) and stalled turns per
 scene. Also count turns where the player asked a companion "what now". This
 is a new reading, with no pass bar until the owner sets one.
 
-| Remaining five (2026-12-22) | Design `remaining-five-design-2026-12-22.md`. PR A official wording merged as #1003; PR B 3B office door merged as #1004; PR C 2B affordances open; then D 3C ladder, E relief-valve axis, C 2B affordances, D 3C ladder, E relief-valve axis (after a trace) |
+| Remaining five (2026-12-22) | Design `remaining-five-design-2026-12-22.md`. PR A official wording merged as #1003; PR B 3B office door merged as #1004; PR C 2B affordances merged as #1005; PR D 3C ladder open (an idle player now gets Michelle's warning at turn 3, Michelle answering on air at turn 5, Rebecca at the case, the prisoners taking her at turn 7, the pump call; the active path keeps its cues; engine: in a resolution scene a fact a beat also sets keeps its cue); then E relief-valve axis (after a staging trace) |

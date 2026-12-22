@@ -353,6 +353,13 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 ### PRESSURE RESPONSES
 
 - `antagonist_cuts_in_3c`: not exercised
+- `friend_warns_on_air_3c`: not exercised
+- `friend_answers_on_air_3c`: not exercised
+- `executive_reaches_case_3c`: not exercised
+- `executive_reaches_case_late_3c`: not exercised
+- `prisoners_take_executive_3c`: not exercised
+- `pumps_call_3c`: not exercised
+- `pumps_call_late_3c`: not exercised
 - `collapse_3c`: not exercised
 - `evacuation_window_3c`: not exercised
 - `evacuation_recovery_3c`: not exercised
@@ -361,7 +368,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 
 ### ENTRY-STATE CLASSES
 
-- facts: archive_copies_distributed, broadcast_started, captives_reaching_surface, evacuation_complete, evacuation_window_missed, executive_captured, truth_no_longer_containable; journeys: 0
+- facts: archive_copies_distributed, broadcast_started, captives_reaching_surface, evacuation_complete, evacuation_window_missed, executive_captured, executive_taken_by_prisoners_3c, exposure_answered_by_friend_3c, truth_no_longer_containable; journeys: 0
 
 ### ACTION CLASSES
 

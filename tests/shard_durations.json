@@ -502,6 +502,7 @@
     "tests/test_3a_authorization_cue.py": 0.13,
     "tests/test_official_wording.py": 0.41,
     "tests/test_3b_office_door.py": 0.49,
-    "tests/test_2b_affordances.py": 0.45
+    "tests/test_2b_affordances.py": 0.45,
+    "tests/test_3c_post_broadcast_ladder.py": 2.9
   }
 }
