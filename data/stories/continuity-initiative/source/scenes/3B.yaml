@@ -368,9 +368,9 @@ beats:
   - when:
       theorist_hurt_at_relay: true
       theorist_flagged: true
-    text: "$theorist stands at the relay chamber door with his hand flat on the housing. He does not wait to be told. He opens the door and throws the connection loose from $secret_system, and over $player's radio his own voice goes out first: his name, what he built, what it was for. The lockdown finds him in seconds, because $antagonist.first knows exactly where to look. The housing drops once and $theorist forces it back open with his bare hand. He does not say that it burned."
+    text: "$theorist stands at the relay chamber door with his hand flat on the housing. He does not wait to be told. He opens the door and throws the external relay loose, and over $player's radio his own voice goes out first: his name, what he built, what it was for. The lockdown finds him in seconds, because $antagonist.first knows exactly where to look. The housing drops once and $theorist forces it back open with his bare hand. He does not say that it burned."
     verbatim: true
-  - text: "$theorist stands at the relay chamber door with his hand flat on the housing. He does not wait to be told. He opens the door and throws the connection loose from $secret_system, and over $player's radio his own voice goes out first: his name, what he built, what it was for. The housing drops once and $theorist forces it back open with his bare hand. He does not say that it burned."
+  - text: "$theorist stands at the relay chamber door with his hand flat on the housing. He does not wait to be told. He opens the door and throws the external relay loose, and over $player's radio his own voice goes out first: his name, what he built, what it was for. The housing drops once and $theorist forces it back open with his bare hand. He does not say that it burned."
     verbatim: true
 reveals:
 - id: sl_3b_a
