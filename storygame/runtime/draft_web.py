@@ -42,7 +42,11 @@ def _published(result: DraftLineResult) -> str:
     return "\n\n".join(record.text for record in result.records if record.stop != "warning" and record.text)
 
 
-def turn_payload(state: RuntimeState, line: str, model: Callable) -> dict[str, object]:
+def _trace(result: DraftLineResult) -> list[dict[str, object]]:
+    return [record.model_dump(mode="json") for record in result.records]
+
+
+def turn_payload(state: RuntimeState, line: str, model: Callable, *, trace: bool = False) -> dict[str, object]:
     if state.story_complete:
         return _complete_payload(state)
     result = run_draft_line(state, line, model)
@@ -65,6 +69,8 @@ def turn_payload(state: RuntimeState, line: str, model: Callable) -> dict[str, o
         "lines": [text] if text else [],
         "story_complete": state.story_complete,
     }
+    if trace:
+        payload["draft_trace"] = _trace(result)
     if result.question:
         question = state.pending_reference_question
         payload["clarification"] = {
