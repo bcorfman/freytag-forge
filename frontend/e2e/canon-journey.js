@@ -53,7 +53,7 @@ export const scenePrompts = {
   // 2B incident: the player's own file and the record -> the whispered name choice -> the friend's one reply
   "2B": [
     "Pull my file at the archive terminals.",
-    storyText("Keep $theorist.first's name in the $author_record.noun."),
+    "Let the theorist scrape his name off the plate.",
     storyText("Type one reply to $friend.first on the medical terminal."),
     "Study the medical terminal's maintenance line again.",
     "Read the held transfers in the transfer queue.",

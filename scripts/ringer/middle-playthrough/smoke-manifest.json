@@ -1,0 +1,22 @@
+{
+ "run_name": "freytag-middle-playthrough",
+ "workdir": "/home/bcorfman/dev/ringer-work/middle-playthrough-work",
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "smoke-3A",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1700,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check runs one seeded hosted blind-player run of scene 3A on staging, a single replicate, and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_scene.sh 3A smoke-3A",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough/smoke-3A/e2e-blind-player.json"
+   ],
+   "verified": "one replicate of 3A wrote a report"
+  }
+ ]
+}

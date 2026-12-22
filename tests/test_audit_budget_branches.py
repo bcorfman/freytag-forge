@@ -151,7 +151,7 @@ def test_real_package_pins_are_unchanged_control() -> None:
         "2B": {"narration_chars": 5525, "narration_chars_all_alternates": 5620},
         "2C": {"narration_chars": 4808, "narration_chars_all_alternates": 5021},
         "3A": {"narration_chars": 4954, "narration_chars_all_alternates": 4954},
-        "3B": {"narration_chars": 4720, "narration_chars_all_alternates": 4720},
+        "3B": {"narration_chars": 4858, "narration_chars_all_alternates": 4858},
         "3C": {"narration_chars": 4996, "narration_chars_all_alternates": 5068},
     }
     rows = {row["scene_id"]: row for row in report(REAL_PACKAGE)}

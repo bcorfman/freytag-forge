@@ -84,15 +84,15 @@ UNCLOCKED_JOURNEY = [
     ("k_sl_3a_j_r1", "3A"),
     ("k_sl_3a_d_r1", "3A"),
     ("k_sl_3a_c_r1", "3B"),
-    (None, "3B"),
-    (None, "3B"),
-    (None, "3B"),
-    (None, "3B"),
-    (None, "3B"),
     ("k_sl_3b_a_r1", "3B"),
     ("k_sl_3b_e_r1", "3B"),
     ("k_sl_3b_b_r1", "3B"),
     ("k_sl_3b_d_r1", "3B"),
+    (None, "3B"),
+    (None, "3B"),
+    (None, "3B"),
+    (None, "3B"),
+    (None, "3B"),
     ("k_sl_3b_c_r1", "3C"),
     (None, "3C"),
     (None, "3C"),
@@ -119,6 +119,11 @@ JOURNEY_COMMANDS = {
     "k_sl_2b_c_r3": "Write one word back on the note.",
     "k_sl_2c_c_r1": "Tell Rebecca my answer to her offer.",
     "k_sl_2c_d_r3": "Refuse the data case.",
+    "k_sl_3b_a_r1": "Open the relief valves.",
+    "k_sl_3b_e_r1": "Go to the office.",
+    "k_sl_3b_b_r1": "Hand the records to my friend.",
+    "k_sl_3b_d_r1": "Answer the executive screen.",
+    "k_sl_3b_c_r1": "Let the theorist open the relay chamber door.",
 }
 
 
@@ -196,7 +201,7 @@ def test_clocked_canon_journey_reaches_the_resolution_scene() -> None:
     } <= state.fired_event_ids
     assert {"purge_window_2c", "SL-2C-D"} & state.fired_event_ids
     assert "override_deadline_3a" in state.fired_event_ids
-    assert "destruction_3b" in state.fired_event_ids
+    assert "relay_cost_3b" in state.fired_event_ids
     assert state.story_complete is True
     assert Fact(predicate="evacuation_complete", subject="story", value="true") in state.facts.asserted
 

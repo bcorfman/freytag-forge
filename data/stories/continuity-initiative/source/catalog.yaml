@@ -98,6 +98,8 @@ places:
     name: executive office
     parent: regional_facility
     owner: executive
+    scoped_aliases:
+    - office
   broadcast_chamber:
     name: broadcast chamber
     parent: executive_office
@@ -507,11 +509,20 @@ items:
     noun: number sequence
     description: A pencil rubbing of three square notches sits beside a row of numbers. The separate bottom line reads $friend_designation and is underlined twice.
   override_codes:
-    name: emergency override codes
+    name: one-use authorization
     hidden: true
+    aliases:
+    - emergency override codes
+    - override codes
+    scoped_aliases:
+    - authorization
+    - gate authorization
+    - emergency gate authorization
   secret_channel:
     name: $secret_channel.noun
     noun: stolen radio
+    scoped_aliases:
+    - radio
   gate_status_panel:
     name: gate-status panel
     fixed: true
@@ -640,6 +651,9 @@ items:
     - medical records
     - survivor records
     - experiment records
+    - records
+    - signed records
+    - treatment files
   executive_desk:
     name: executive desk
     aliases:
@@ -741,6 +755,7 @@ items:
     scoped_aliases:
     - badge
     kind: thing
+    owner: pump_tech
   side_gate_reader:
     name: side-gate reader
     kind: thing
@@ -787,6 +802,7 @@ items:
     fixed: true
     scoped_aliases:
     - plate
+    description: A brass maker's plate riveted to the lid. A label, not a lock.
   decoy_case:
     name: empty twin
     aliases:
@@ -801,6 +817,39 @@ items:
     fixed: true
     scoped_aliases:
     - mast
+  relief_valves:
+    name: relief valves
+    aliases:
+    - relief valve
+    - pressure-relief valves
+    scoped_aliases:
+    - valves
+    - valve
+    - valve wheels
+    fixed: true
+    description: Red valve wheels on the water mains along the corridor wall, the kind that bleed pressure into the empty service corridors.
+  corridor_diagnostics_box:
+    name: diagnostics box
+    scoped_aliases:
+    - wall box
+    - console
+    - diagnostic box
+    fixed: true
+    description: A gray wall box at the corridor junction, the same county make as the gate reader, with a fault panel and a manual alarm trigger.
+  executive_screen:
+    name: executive screen
+    scoped_aliases:
+    - screen
+    - channel
+    - remote channel
+    fixed: true
+    description: A wall screen in the executive office. It carries a remote channel marked with $antagonist.first's name.
+  marked_site_list:
+    name: marked site list
+    scoped_aliases:
+    - site list
+    - list
+    description: A printed list of detention sites, each one marked in red, pinned flat on the desk.
 kinds:
   desk:
     is:
