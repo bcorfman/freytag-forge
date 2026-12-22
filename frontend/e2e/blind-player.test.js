@@ -594,3 +594,11 @@ test("aggregate reports unseen command rate and Markdown lists unseen commands",
   assert.equal(aggregate(runs).unseen_command_rate, 0.5);
   assert.match(formatMarkdown({ replicates: runs }), /Open the lantern.*unseen: lantern/);
 });
+
+test("turn records carry the draft trace into the turn log", () => {
+  const trace = [{ command: "Shove the cart.", stop: null, refusals: [{ code: "narration_known_term_leak", term: "left behind as bait" }], raw_replies: ["{}"] }];
+  const record = turnRecord({ turn: 1, input: "Shove the cart.", payload: { state: { scene_id: "A" }, draft_trace: trace }, text: "x" });
+  assert.deepEqual(record.draft_trace, trace);
+  assert.deepEqual(turnLog([record])[0].draft_trace, trace);
+  assert.equal("draft_trace" in turnLog([turnRecord({ turn: 2, input: "Wait.", payload: {}, text: "x" })])[0], false);
+});
