@@ -19,7 +19,7 @@ def _cart_variants() -> list[str]:
     for storylet in scene["reveals"]:
         for variant in (storylet.get("variants") or {}).values():
             text = variant.get("text") or ""
-            if "binder cart" in text and "goes over" in text:
+            if "binder cart" in text and "nothing is left standing" in text:
                 texts.append(text)
     return texts
 
@@ -31,6 +31,7 @@ def test_the_cart_beat_finishes_the_job_instead_of_tipping_it_again() -> None:
         assert "puts his shoulder to it and tips it" not in text.replace("$theorist", "he")
         assert "tips it" not in text
         assert "Rocking or upright" in text
+        assert "Binders skid" not in text
 
 
 def test_rebeccas_technician_line_is_leverage_not_an_aside() -> None:
