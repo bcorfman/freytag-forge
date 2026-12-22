@@ -215,4 +215,4 @@ after. Measures: the earned-transition rate (80% bar) and stalled turns per
 scene. Also count turns where the player asked a companion "what now". This
 is a new reading, with no pass bar until the owner sets one.
 
-| Remaining five (2026-12-22) | Design `remaining-five-design-2026-12-22.md`. PR A official wording (3A/3C phrase, Charles bio, treatment-wing alias, SL-3A-D guard) open; then B 3B door, C 2B affordances, D 3C ladder, E relief-valve axis (after a trace) |
+| Remaining five (2026-12-22) | Design `remaining-five-design-2026-12-22.md`. PR A official wording merged as #1003; PR B 3B office door open; then (was B) 3B door, C 2B affordances, D 3C ladder, E relief-valve axis (after a trace) |
