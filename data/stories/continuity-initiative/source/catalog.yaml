@@ -856,6 +856,12 @@ items:
     - site list
     - list
     description: A printed list of detention sites, each one marked in red, pinned flat on the desk.
+  route_ticket:
+    name: folded ticket
+    scoped_aliases:
+    - ticket
+    kind: thing
+    fixed: false
 kinds:
   desk:
     is:
