@@ -70,6 +70,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
     "3A": ("detention level", "medical level", "Los Angeles surface"),
     "3B": (
         "Broadcast relay",
+        "relay",
         "broadcast chamber",
         "security corridors",
         "executive office",
@@ -77,6 +78,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
     ),
     "3C": (
         "Broadcast relay",
+        "relay",
         "executive office",
         "maintenance network",
         "maintenance route",
@@ -175,7 +177,10 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "seam": "cooling_service_archive_panel",
         "case": "evidence_case",
         "sealed case": "evidence_case",
+        "steel case": "evidence_case",
         "binders": "binder_cart",
+        "cart": "binder_cart",
+        "cart of binders": "binder_cart",
         "sweep reader": "sweep_reader",
         "plate": "case_plate",
     },
@@ -190,6 +195,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "stair door": "transfer_stair_door",
         "case": "evidence_case",
         "sealed case": "evidence_case",
+        "steel case": "evidence_case",
     },
     "3A": {
         "tags": "wrist_tags",
@@ -207,6 +213,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "slip": "records_transfer_slip",
         "case": "evidence_case",
         "sealed case": "evidence_case",
+        "steel case": "evidence_case",
         "authorization": "override_codes",
         "gate authorization": "override_codes",
         "emergency gate authorization": "override_codes",
@@ -215,6 +222,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
     "3B": {
         "case": "evidence_case",
         "sealed case": "evidence_case",
+        "steel case": "evidence_case",
         "medical records": "detention_medical_records",
         "survivor records": "detention_medical_records",
         "experiment records": "detention_medical_records",
@@ -242,6 +250,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "captive": "captives",
         "case": "evidence_case",
         "sealed case": "evidence_case",
+        "steel case": "evidence_case",
         "speakers": "emergency_speakers",
         "barrier": "watertight_barrier",
         "networks": "national_broadcast_controls",
