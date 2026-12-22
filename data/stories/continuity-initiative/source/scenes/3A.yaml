@@ -142,7 +142,7 @@ facts:
     delivery:
       source_kind: npc
       source_entity: senior_official
-      fallback_text: The senior official $antagonist.first framed gives $player one-use authorization for the emergency surface gates. It will expire when $antagonist.first activates his new authority, so it creates a narrow escape window rather than a solution.
+      fallback_text: The framed senior official gives $player one-use authorization for the emergency surface gates. It will expire when $antagonist.first activates his new authority, so it creates a narrow escape window rather than a solution.
       cue_text: A prisoner with an official access seal watches the gate-status panel cycle toward expiry.
       nudge_text: The senior official waits among the government prisoners, and he seems to know what the gate panel is for.
   detention_uprising_started:
@@ -251,7 +251,7 @@ beats:
     verbatim: true
   - when:
       military_override_codes_available: false
-    text: Armored teams seal one holding block after another. $friend counts the doors under her breath, and her eyes go past $player to the treatment wing, where the senior official $antagonist.first framed still sits.
+    text: Armored teams seal one holding block after another. $friend counts the doors under her breath, and her eyes go past $player to the treatment wing, where the framed senior official still sits.
     verbatim: true
   - text: Armored teams seal one holding block after another.
     verbatim: false
@@ -271,9 +271,9 @@ beats:
   say:
   - when:
       official_believes: true
-    text: A runner comes back from the treatment wing at a sprint and presses a folded one-use authorization into $player's hand. The armored teams sealed the treatment wing around the senior official $antagonist.first framed; he pushed this through the last gap of the door. It opens the emergency surface gates once, and it dies when $antagonist.first's new authority goes live. "He said he was waiting for you to ask," the runner says.
+    text: A runner comes back from the treatment wing at a sprint and presses a folded one-use authorization into $player's hand. The armored teams sealed the treatment wing around the framed senior official; he pushed this through the last gap of the door. It opens the emergency surface gates once, and it dies when $antagonist.first's new authority goes live. "He said he was waiting for you to ask," the runner says.
     verbatim: true
-  - text: A runner comes back from the treatment wing at a sprint and presses a folded one-use authorization into $player's hand. The armored teams sealed the treatment wing around the senior official $antagonist.first framed; he pushed this through the last gap of the door. It opens the emergency surface gates once, and it dies when $antagonist.first's new authority goes live. "He said you can thank him upstairs," the runner says.
+  - text: A runner comes back from the treatment wing at a sprint and presses a folded one-use authorization into $player's hand. The armored teams sealed the treatment wing around the framed senior official; he pushed this through the last gap of the door. It opens the emergency surface gates once, and it dies when $antagonist.first's new authority goes live. "He said you can thank him upstairs," the runner says.
     verbatim: true
 - id: signal_window_3a
   at_turn: 11
@@ -509,6 +509,7 @@ reveals:
     available_while:
       friend_reached: true
       official_believes: true
+      official_left_behind: false
     boundaries:
     - secret_system_phase_two
   from_outline:
@@ -526,14 +527,14 @@ reveals:
   variants:
     r1:
       realization_id: SL-3A-D-R1
-      intent: $player meets the official $antagonist.first framed, learns why he was hidden here, and receives the one-use emergency surface-gate authorization before $antagonist.first's new authority voids it.
+      intent: $player meets the framed official, learns why he was hidden here, and receives the one-use emergency surface-gate authorization before $antagonist.first's new authority voids it.
       commits:
         military_override_codes_available: true
         antagonist_framed_officials_known: true
         override_codes_deadline_known: true
       helps_exit: []
       claim_id: k_sl_3a_d_r1
-      says: The senior official $antagonist.first framed gives $player one-use authorization for the emergency surface gates, which will expire when $antagonist.first activates his new authority.
+      says: The framed senior official gives $player one-use authorization for the emergency surface gates, which will expire when $antagonist.first activates his new authority.
       entities: []
       reach: []
       relevance:
@@ -548,7 +549,7 @@ reveals:
       when:
         friend_reached: true
         official_believes: true
-      text: The senior official $antagonist.first framed gives $player one-use authority for the emergency surface gates. It expires when $antagonist.first activates his new authority. $lines.friend_checkpoint_turns_3a
+      text: The framed senior official gives $player one-use authority for the emergency surface gates. It expires when $antagonist.first activates his new authority. $lines.friend_checkpoint_turns_3a
       speaker_text:
         friend: $lines.authorization_opens_3a It expires when $antagonist.first activates his new authority.
         theorist: $lines.authorization_opens_3a It expires when $antagonist.first activates his new authority.
@@ -563,7 +564,7 @@ reveals:
         override_codes_deadline_known: true
       helps_exit: []
       claim_id: k_sl_3a_d_r2
-      says: The senior official $antagonist.first framed proves the emergency gate authorization is real, but its brief response makes clear that the one-use code is about to expire.
+      says: The framed senior official proves the emergency gate authorization is real, but its brief response makes clear that the one-use code is about to expire.
       entities: []
       reach: []
       relevance:
@@ -578,7 +579,7 @@ reveals:
       when:
         friend_reached: true
         official_believes: true
-      text: The senior official $antagonist.first framed proves the emergency gate authorization is real. The brief panel response shows the one-use code is about to expire. $lines.friend_checkpoint_turns_3a
+      text: The framed senior official proves the emergency gate authorization is real. The brief panel response shows the one-use code is about to expire. $lines.friend_checkpoint_turns_3a
       speaker_text:
         friend: $lines.panel_expiry_3a
         theorist: $lines.panel_expiry_3a

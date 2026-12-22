@@ -1112,7 +1112,7 @@ ending:
     text: At the surface gates $friend finally gives $player the longer one she promised, and this time neither of them lets go first.
   - when:
     - antagonist_framed_officials_known
-    text: The senior official $antagonist.first framed came up through the surface gates with the captives and gave the cameras his own name.
+    text: The framed senior official came up through the surface gates with the captives and gave the cameras his own name.
   marker: The story ends here.
 order:
   deliveries:
