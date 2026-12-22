@@ -198,6 +198,11 @@ def test_3a_a_statements_change_together_without_changing_their_contracts() -> N
                     "organize",
                     "coordinate",
                     "rescue",
+                    "ask",
+                    "talk to",
+                    "speak to",
+                    "go to",
+                    "call to",
                 ),
                 (
                     sw("$friend.first"),
@@ -219,7 +224,10 @@ def test_3a_a_statements_change_together_without_changing_their_contracts() -> N
                     "detention block",
                 ),
             ),
-            "earn_when": sw("finds $friend.first in detention, frees the captives, or helps $friend.first"),
+            "earn_when": sw(
+                "finds $friend.first in detention, goes to her or speaks to her, "
+                "frees the captives, or helps $friend.first"
+            ),
         },
         "k_sl_3a_a_r2": {
             "delivery_text": A_R2_DELIVERY,
@@ -241,8 +249,8 @@ def test_3a_a_statements_change_together_without_changing_their_contracts() -> N
                     "listen",
                     "hear",
                 ),
+                (sw("$friend.first"),),
                 (
-                    sw("$friend.first"),
                     "other site",
                     "other sites",
                     "the other sites",
