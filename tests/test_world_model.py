@@ -330,6 +330,7 @@ def test_shipped_package_declares_expected_world_effects() -> None:
         "theorist_watches_door",
         "line_broadcast_heard",
         "badge_checks_read",
+        "badge_taken",
         "badge_craft_noted",
         "alarm_log_read",
         "return_line_traced",

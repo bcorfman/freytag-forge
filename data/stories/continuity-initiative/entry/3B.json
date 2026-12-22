@@ -82,7 +82,7 @@
     ],
     "phase": "climax",
     "scene_entered_at_turn": 49,
-    "staged_cue_fact_id": "human_security_control",
+    "staged_cue_fact_id": null,
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
@@ -704,6 +704,12 @@
       "value": "true"
     },
     {
+      "object": "badge_taken",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
+    },
+    {
       "object": "behavioral_experiments_known",
       "predicate": "world_effects_applied",
       "subject": "story",
@@ -960,6 +966,12 @@
         "value": null
       },
       {
+        "object": "true",
+        "predicate": "wk_moved",
+        "subject": "tech_badge",
+        "value": null
+      },
+      {
         "object": null,
         "predicate": "wk_parent",
         "subject": "audit_clerk",
@@ -1010,8 +1022,8 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "cooling_service_archive_panel",
-        "value": "infrastructure_corridors"
+        "subject": "corridor_diagnostics_box",
+        "value": "security_corridors"
       },
       {
         "object": null,
@@ -1076,6 +1088,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "executive_screen",
+        "value": "executive_office"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "facility_escape",
         "value": "regional_facility"
       },
@@ -1130,12 +1148,6 @@
       {
         "object": null,
         "predicate": "wk_parent",
-        "subject": "inspection_console",
-        "value": "infrastructure_corridors"
-      },
-      {
-        "object": null,
-        "predicate": "wk_parent",
         "subject": "intake_bay",
         "value": "service_level"
       },
@@ -1166,8 +1178,20 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "marked_site_list",
+        "value": "executive_desk"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "medical_level",
         "value": "detention_level"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "national_broadcast_controls",
+        "value": "broadcast_chamber"
       },
       {
         "object": null,
@@ -1226,6 +1250,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "relief_valves",
+        "value": "security_corridors"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "route_clue",
         "value": "player"
       },
@@ -1275,7 +1305,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "tech_badge",
-        "value": "pump_tech"
+        "value": "player"
       },
       {
         "object": null,
@@ -1316,6 +1346,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "corridor_diagnostics_box",
+        "value": "on the wall at the junction, the same county make as the gate reader"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "corridor_guards",
         "value": "holding both ends of the command corridor"
       },
@@ -1352,6 +1388,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "marked_site_list",
+        "value": "pinned flat on the desk"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "neighbor",
         "value": "the elderly neighbor from next door, at the fence between the yards"
       },
@@ -1384,6 +1426,12 @@
         "predicate": "wk_place_text",
         "subject": "records_transfer_slip",
         "value": "taped inside the door of the empty cabinet: All C-series treatment files to the executive office, tonight"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "relief_valves",
+        "value": "red valve wheels on the water mains along the wall"
       },
       {
         "object": null,
@@ -1472,7 +1520,7 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "cooling_service_archive_panel",
+        "subject": "corridor_diagnostics_box",
         "value": "in"
       },
       {
@@ -1538,6 +1586,12 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "executive_screen",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "facility_escape",
         "value": "in"
       },
@@ -1592,12 +1646,6 @@
       {
         "object": null,
         "predicate": "wk_relation",
-        "subject": "inspection_console",
-        "value": "in"
-      },
-      {
-        "object": null,
-        "predicate": "wk_relation",
         "subject": "intake_bay",
         "value": "in"
       },
@@ -1628,7 +1676,19 @@
       {
         "object": null,
         "predicate": "wk_relation",
+        "subject": "marked_site_list",
+        "value": "on"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
         "subject": "medical_level",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "national_broadcast_controls",
         "value": "in"
       },
       {
@@ -1683,6 +1743,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "records_transfer_slip",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "relief_valves",
         "value": "in"
       },
       {

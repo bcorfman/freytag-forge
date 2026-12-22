@@ -70,12 +70,10 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
     "3A": ("detention level", "medical level", "Los Angeles surface"),
     "3B": (
         "Broadcast relay",
+        "broadcast chamber",
         "security corridors",
         "executive office",
         "Los Angeles surface",
-        "infrastructure corridors",
-        "restricted infrastructure corridors",
-        "infrastructure corridor",
     ),
     "3C": (
         "Broadcast relay",
@@ -209,6 +207,10 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "slip": "records_transfer_slip",
         "case": "evidence_case",
         "sealed case": "evidence_case",
+        "authorization": "override_codes",
+        "gate authorization": "override_codes",
+        "emergency gate authorization": "override_codes",
+        "radio": "secret_channel",
     },
     "3B": {
         "case": "evidence_case",
@@ -216,6 +218,22 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "medical records": "detention_medical_records",
         "survivor records": "detention_medical_records",
         "experiment records": "detention_medical_records",
+        "records": "detention_medical_records",
+        "signed records": "detention_medical_records",
+        "treatment files": "detention_medical_records",
+        "news networks": "national_broadcast_controls",
+        "networks": "national_broadcast_controls",
+        "valves": "relief_valves",
+        "valve": "relief_valves",
+        "valve wheels": "relief_valves",
+        "wall box": "corridor_diagnostics_box",
+        "console": "corridor_diagnostics_box",
+        "diagnostic box": "corridor_diagnostics_box",
+        "screen": "executive_screen",
+        "channel": "executive_screen",
+        "remote channel": "executive_screen",
+        "site list": "marked_site_list",
+        "list": "marked_site_list",
     },
     "3C": {
         "prisoners": "captives",
@@ -229,6 +247,9 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "networks": "national_broadcast_controls",
         "news networks": "national_broadcast_controls",
         "mast": "broadcast_mast",
+        "authorization": "override_codes",
+        "gate authorization": "override_codes",
+        "emergency gate authorization": "override_codes",
     },
 }
 
@@ -348,22 +369,6 @@ def test_late_scene_place_and_scoped_alias_declarations_are_characterized() -> N
                 "speaker": "park_loudspeaker",
                 "barrier": "checkpoint_barrier",
             }
-        if scene_id == "3B":
-            expected = {
-                **expected,
-                **{
-                    alias: "cooling_service_archive_panel"
-                    for alias in (
-                        "access panel",
-                        "hidden panel",
-                        "concealed panel",
-                        "panel",
-                        "grille",
-                        "ventilation grille",
-                        "seam",
-                    )
-                },
-            }
         assert _scoped_aliases(scene) == expected
 
 
@@ -447,15 +452,27 @@ def test_corridor_place_names_remain_guarded_before_access(scene_id: str) -> Non
             KnowledgeProjector(),
             "Look around.",
         )
-    NarrationSafetyValidator().validate(
-        state,
-        state,
-        ResolvedTurnProposal(
-            segments=(NarrationSegment(kind="narration", text="The infrastructure corridor is quiet."),)
-        ),
-        KnowledgeProjector(),
-        "Look around.",
-    )
+    if scene_id == "2A":
+        NarrationSafetyValidator().validate(
+            state,
+            state,
+            ResolvedTurnProposal(
+                segments=(NarrationSegment(kind="narration", text="The infrastructure corridor is quiet."),)
+            ),
+            KnowledgeProjector(),
+            "Look around.",
+        )
+    else:
+        with pytest.raises(ProposalValidationError):
+            NarrationSafetyValidator().validate(
+                state,
+                state,
+                ResolvedTurnProposal(
+                    segments=(NarrationSegment(kind="narration", text="The infrastructure corridor is quiet."),)
+                ),
+                KnowledgeProjector(),
+                "Look around.",
+            )
 
 
 def test_3a_medical_record_reveal_places_the_entity_and_accepts_its_name(
@@ -532,7 +549,10 @@ EXPECTED_HANDOFF_PLACEMENTS = {
     "3B": {
         "evidence_case": ("player", "carried_by"),
         "executive_desk": ("executive_office", "in"),
-        "inspection_console": ("infrastructure_corridors", "in"),
+        "relief_valves": ("security_corridors", "in"),
+        "corridor_diagnostics_box": ("security_corridors", "in"),
+        "executive_screen": ("executive_office", "in"),
+        "marked_site_list": ("executive_desk", "in"),
         "emergency_surface_gates": ("facility_escape", "in"),
         "theorist": ("security_corridors", "in"),
         "friend": ("security_corridors", "in"),

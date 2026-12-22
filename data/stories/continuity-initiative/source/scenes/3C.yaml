@@ -28,7 +28,7 @@ items:
 - broadcast_mast
 setting: []
 prop_pool: []
-entry: "The broadcast chamber lights are steady. $theorist's relay is open. $friend's evidence package is ready to send. Water is entering the outer access level.\n\n"
+entry: "The broadcast chamber lights are steady. The relay holds, and $friend's evidence is on the air. Water is entering the outer access level.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_3c_entry

@@ -59,11 +59,14 @@ def test_public_park_bench_is_nameable_before_the_card_is_read() -> None:
         _probe("1A", "dead drop")
 
 
-@pytest.mark.parametrize("scene_id", ("2A", "3B"))
-def test_infrastructure_corridor_requires_earned_access(scene_id: str) -> None:
-    _probe(scene_id, "infrastructure corridor")
+def test_infrastructure_corridor_requires_earned_access() -> None:
+    _probe("2A", "infrastructure corridor")
     with pytest.raises(ProposalValidationError, match="infrastructure corridors"):
-        _probe(scene_id, "infrastructure corridors")
+        _probe("2A", "infrastructure corridors")
+
+    for term in ("infrastructure corridor", "infrastructure corridors"):
+        with pytest.raises(ProposalValidationError, match="infrastructure corridor"):
+            _probe("3B", term)
 
 
 def test_inspection_reveal_requires_diagnosis_evidence() -> None:
