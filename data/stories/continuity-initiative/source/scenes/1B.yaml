@@ -190,6 +190,12 @@ facts:
     purpose: $player's trust in $theorist is a durable relationship state across his warning, betrayal, and confession.
   park_lockdown_spreading:
     purpose: Emergency teams are closing the park's paths and service exits around $player and $theorist.
+  stranger_glanced_at_bench:
+    purpose: $player has seen the stranger glance at the bench instead of at her.
+  stranger_mouthed_hint:
+    purpose: $player has seen the stranger mouth two words toward the bench.
+  stranger_took_over_1b:
+    purpose: The stranger has taken over the park, taking the clues from under the bench and leading $player down the storm drain.
 placements:
   park_bench:
     parent: los_angeles_park
@@ -259,6 +265,52 @@ beats:
   say:
   - text: Emergency teams close the footpaths one by one. The service exits are becoming the only way out of the park.
     verbatim: false
+- id: stranger_glances_1b
+  at_turn: 3
+  when:
+    bench_clues_recovered: false
+    theorist_identified: false
+  say:
+  - text: The man across the path keeps glancing at the bench, not at $player.
+    verbatim: true
+  sets:
+    stranger_glanced_at_bench: true
+- id: stranger_mouths_hint_1b
+  at_turn: 5
+  when:
+    bench_clues_recovered: false
+    theorist_identified: false
+  say:
+  - text: 'When the loudspeaker pauses, the man mouths two words at $player across the path: under it.'
+    verbatim: true
+  sets:
+    stranger_mouthed_hint: true
+- id: stranger_takes_over_1b
+  at_turn: 7
+  when:
+    park_pursuit_resolved: false
+  sets:
+    stranger_took_over_1b: true
+  say:
+  - text: Boots pound up the service path. The man is suddenly at $player's elbow, reaching under the bench without looking and coming up with what $friend left there, which he presses into her hands. "You walked right past it," he says. "$lines.theorist_introduction_1b Whatever you think of me, the missing are alive." He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down.
+    verbatim: true
+    when:
+      theorist_identified: false
+      bench_clues_recovered: false
+  - text: Boots pound up the service path. The man is suddenly at $player's elbow, reaching under the bench without looking and coming up with what $friend left there, which he presses into her hands. "You walked right past it," he says. He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down.
+    verbatim: true
+    when:
+      theorist_identified: true
+      bench_clues_recovered: false
+  - text: Boots pound up the service path. The man is suddenly at $player's elbow. "$lines.theorist_introduction_1b Whatever you think of me, the missing are alive." He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down.
+    verbatim: true
+    when:
+      theorist_identified: false
+      bench_clues_recovered: true
+  - text: Boots pound up the service path. The man is suddenly at $player's elbow, nodding at the bench and then at the gate. He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down.
+    verbatim: true
+  delivers:
+  - k_stranger_took_over_1b
 reveals:
 - id: sl_1b_d
   storylet_id: SL-1B-D
@@ -317,6 +369,30 @@ reveals:
       repeatable: false
       text: $player reaches under the bench and comes up with a $route_clue.noun, a handwritten $coded_clue.noun and $friend's photograph. Three square notches bite into the token's edge. On the paper, a pencil rubbing of that edge sits beside a row of numbers. Below it, $friend has underlined $friend_designation twice. $player pockets all three. Across the path the man takes one step toward the bench and stops.
       earn_when: looks, searches, inspects or checks beneath the park bench
+      draft_exact_handoff: true
+    r2:
+      realization_id: SL-1B-D-R2
+      intent: The stranger takes the bench clues himself when the player has not found them.
+      commits:
+        stranger_took_over_1b: true
+      helps_exit: []
+      from_outline:
+      - 1B.1
+      claim_id: k_stranger_took_over_1b
+      says: The stranger has taken over in the park.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: world_only
+        character_ids: []
+        player_visible: false
+      voiceable: true
+      repeatable: false
+      commits_subset:
+        stranger_took_over_1b: true
 - id: sl_1b_a
   storylet_id: SL-1B-A
   title: The Dead Drop Has More Than One Meaning
@@ -535,6 +611,7 @@ reveals:
       repeatable: false
       text: The stranger lowers his voice. "I knew $friend. $lines.theorist_introduction_1b Some of the missing may have survived." He glances past $player toward the service path. $lines.tactical_team_closing_1b $lines.theorist_gate_access_1b He tells $player to follow him.
       earn_when: asks, questions, or presses the man, watcher, or stranger about $friend
+      draft_exact_handoff: true
 - id: sl_1b_c
   storylet_id: SL-1B-C
   title: The Gate Code Gives $theorist Away
@@ -590,6 +667,7 @@ reveals:
         missing_may_be_alive: true
       text: As patrols close in, $theorist opens a secured service gate without looking at its keypad. The storm-drain grate lifts without a sound, its latch freshly oiled. "I oil it every week," he whispers. "Nobody else does. That's how you know a door is yours." He leads $player through it.
       earn_when: follows $theorist, flees or escapes through the service gate, opens or unlocks the gate, or goes into the storm drain or the tunnel
+      draft_exact_handoff: true
     r2:
       realization_id: SL-1B-C-R2
       intent: $player notices $theorist’s practiced system access during the maintenance-route escape and carries that unresolved suspicion forward while the transport route toward the freight terminal becomes clear.
@@ -826,6 +904,21 @@ bridge:
     repeatable: false
     commits_subset:
       transport_route_departure_ready: true
+- id: bridge_1b_stranger_takes_over
+  kind: bridge
+  when:
+  - stranger_took_over_1b
+  commits:
+    theorist_identified: true
+    missing_may_be_alive: true
+    bench_clues_recovered: true
+    transport_route_identified: true
+    theorist_retains_system_access: true
+    park_pursuit_resolved: true
+  realized_by:
+  - sl_1b_a
+  - sl_1b_b
+  - sl_1b_c
 incidents: []
 exit:
   id: t_1b_1c

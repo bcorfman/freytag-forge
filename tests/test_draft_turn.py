@@ -793,6 +793,8 @@ def test_engine_opens_a_container_once_for_two_changes():
 
 def test_opens_line_stays_first_through_a_handoff_nudge():
     state = state_for()
+    # The 1A backstop would end the visit before the nudge; this test is about the nudge.
+    state.fired_event_ids.add("card_falls_1a")
     source_package = state.package
     window = next(item for item in state.package.pacing.scenes if item.scene_id == "1A")
     pacing = state.package.pacing.model_copy(

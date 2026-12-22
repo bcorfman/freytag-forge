@@ -11,7 +11,7 @@ from tests.test_draft_review import _draft, _review
 
 ROOT = Path(__file__).parents[1]
 DISCOVERY = "o:k_sl_1a_b_r0"
-COMMAND = "Run my fingers along the underside of the drawer."
+COMMAND = "Run my fingers slowly along the underside of the drawer."
 
 
 def _state() -> RuntimeState:

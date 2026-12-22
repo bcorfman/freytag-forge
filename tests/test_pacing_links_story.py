@@ -12,6 +12,8 @@ EXPECTED_DECLARATIONS = {
     ("audit_recovery_2b", "k_audit_recovery_ready"),
     ("note_recovery_2b", "k_sl_2b_d_route_effects"),
     ("audit_window_2b", "k_audit_window_missed"),
+    ("card_falls_1a", "k_card_fell_1a"),
+    ("stranger_takes_over_1b", "k_stranger_took_over_1b"),
     ("purge_recovery_2c", "k_purge_recovery_ready"),
     ("purge_nudge_2c", "k_sl_2c_e_route_effects"),
     ("purge_window_2c", "k_purge_window_missed"),

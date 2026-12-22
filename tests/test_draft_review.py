@@ -58,7 +58,7 @@ def test_grant_publishes_delivery_once():
             {"kind": "review", "piece": 1, "reply": _review()},
         ]
     )
-    result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake, repair_used=True)
+    result = run_draft_line(state, "Run my fingers slowly along the underside of the drawer.", fake, repair_used=True)
 
     record = result.records[0]
     assert record.discovery.granted is True
@@ -76,7 +76,7 @@ def test_denied_discovery_publishes_without_delivery():
             {"kind": "review", "piece": 1, "reply": _review("no")},
         ]
     )
-    result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake, repair_used=True)
+    result = run_draft_line(state, "Run my fingers slowly along the underside of the drawer.", fake, repair_used=True)
 
     assert result.published == result.records[0].text
     assert not result.published.startswith("That did not work.")
@@ -105,7 +105,7 @@ def test_review_counts_conflict_in_authored_delivery_quote():
             },
         ]
     )
-    result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake, repair_used=True)
+    result = run_draft_line(state, "Run my fingers slowly along the underside of the drawer.", fake, repair_used=True)
     assert result.records[0].refusals == []
     assert result.records[0].review.conflicts == []
 
@@ -119,7 +119,7 @@ def test_review_transport_error_restores_line():
             {"kind": "error", "piece": 1, "error": "timeout"},
         ]
     )
-    result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake)
+    result = run_draft_line(state, "Run my fingers slowly along the underside of the drawer.", fake)
 
     assert result.records[0].stop == "infrastructure"
     assert result.records[0].line_restored is True
@@ -174,7 +174,7 @@ def test_t11_scores_pass_end_to_end():
             {"kind": "review", "piece": 1, "reply": _review()},
         ]
     )
-    result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake)
+    result = run_draft_line(state, "Run my fingers slowly along the underside of the drawer.", fake)
     after = RuntimeStateSqliteStore._payload(state)
     case = next(
         row

@@ -1873,12 +1873,18 @@ class RuntimeEngine(CanonicalEventMixin):
         true_facts = frozenset(
             fact.predicate for fact in self.state.facts.asserted if str(fact.value).lower() == "true"
         )
+        deliveries = {delivery.fact_id for delivery in self.state.package.deliveries}
         for event in self.state.package.storylet_routes.bridge_events:
             if event.scene_id != self.state.current_scene_id or event.id in self.state.fired_event_ids:
                 continue
             if event.activation.is_satisfied(true_facts):
                 continue
-            return event.activation.minimal_undelivered_facts(true_facts)
+            # A handoff delivers facts; a bridge waiting on a world-only marker (a backstop) has nothing to hand off.
+            pending = tuple(
+                fact_id for fact_id in event.activation.minimal_undelivered_facts(true_facts) if fact_id in deliveries
+            )
+            if pending:
+                return pending
         return ()
 
     def _apply_world_actions(self) -> None:
