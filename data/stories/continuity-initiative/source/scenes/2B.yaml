@@ -369,6 +369,7 @@ reveals:
         audit_window_missed: false
       text: $player ducks behind the shelving and drops her voice into the clipped, tired rasp of the shift supervisor. She calls down the aisle that the audit clerk is wanted at the far stacks, now. The clerk's radio answers with a burst of static. She looks at the case, then at the glass door, and goes. $theorist is at the desk before the door has finished swinging. His thumb finds a seam in the lock he drew himself and the chain falls open without a sound. $player lifts the case. $lines.photo_under_case_2b $lines.file_retained_2b
       earn_when: distracts the clerk, uses or tampers with her radio, calls her away on it, or tells her the supervisor wants her somewhere else
+      draft_exact_handoff: true
     r2:
       realization_id: SL-2B-A-R2
       intent: $theorist tips the binder cart into the aisle and $player takes the case while the clerk runs to it.
@@ -402,6 +403,7 @@ reveals:
         audit_window_missed: false
       text: $theorist has been looking at the binder cart the whole time. When $player nods, he hooks a foot under its wobbling wheel and tips it. Two hundred pounds of binders hit the floor at the mouth of the aisle, and every head in the archive turns. The clerk is out of the glass office before the first binder stops sliding. $theorist's thumb is already in the seam of the lock he drew himself, and the chain drops. $player lifts the case. $lines.photo_under_case_2b $lines.file_retained_2b
       earn_when: pushes, shoves, jostles, tips or knocks over the binder cart, scatters its binders, or has $theorist do it
+      draft_exact_handoff: true
     r3:
       realization_id: SL-2B-A-R3
       intent: $theorist walks the county badge past the sweep's reader so the clerk watches it, and $player takes the case.
