@@ -266,11 +266,18 @@ beats:
     audit_window_missed: true
   say:
   - when:
+      case_taken: false
       theorist_name_kept: false
       theorist_name_erased: false
     text: The audit sweep reaches the archive stacks. Footsteps are coming down the aisle. The clerk is on her feet now, watching the aisle, and nobody is getting near the case while she stands there.
     verbatim: true
-  - text: Footsteps are coming down the aisle. The clerk is on her feet now, watching the aisle, and nobody is getting near the case while she stands there.
+  - when:
+      case_taken: true
+      theorist_name_kept: false
+      theorist_name_erased: false
+    text: The audit sweep reaches the archive stacks. Footsteps turn into the next aisle. $theorist has not moved his thumbnail from the brass plate. He is still waiting for her answer.
+    verbatim: true
+  - text: Footsteps are coming down the aisle. In the glass office the clerk is back at her desk, staring at the empty chain, and her hand goes to her radio.
     verbatim: true
   delivers:
   - k_audit_window_missed
@@ -279,6 +286,10 @@ beats:
   sets:
     audit_reaches_stacks: true
   say:
+  - when:
+      case_taken: true
+    text: The shift supervisor is one aisle over. Every word has to stay a whisper, and $theorist's thumbnail has not left the edge of the plate.
+    verbatim: true
   - text: The shift supervisor is close to the archive stacks. Every word between $player and $theorist has to stay a whisper.
     verbatim: true
   when:
@@ -367,7 +378,7 @@ reveals:
       repeatable: false
       when:
         audit_window_missed: false
-      text: $player ducks behind the shelving and drops her voice into the clipped, tired rasp of the shift supervisor. She calls down the aisle that the audit clerk is wanted at the far stacks, now. The clerk's radio answers with a burst of static. She looks at the case, then at the glass door, and goes. $theorist is at the desk before the door has finished swinging. His thumb finds a seam in the lock he drew himself and the chain falls open without a sound. $player lifts the case. $lines.photo_under_case_2b $lines.file_kept_2b
+      text: $player ducks behind the shelving and drops her voice into the clipped, tired rasp of the shift supervisor. She calls down the aisle that the audit clerk is wanted at the far stacks, now. The clerk's radio answers with a burst of static. She looks at the case, then at the glass door, and goes. $theorist is at the desk before the door has finished swinging. His thumb finds a seam in the lock he drew himself and the chain falls open without a sound. $player lifts the case. $lines.photo_under_case_2b $lines.file_kept_2b $lines.plate_choice_2b
       earn_when: distracts the clerk, uses or tampers with her radio, calls her away on it, or tells her the supervisor wants her somewhere else
       draft_exact_handoff: true
     r2:
@@ -401,7 +412,7 @@ reveals:
       repeatable: false
       when:
         audit_window_missed: false
-      text: $theorist has been looking at the binder cart the whole time. When $player nods, he hooks a foot under its lowest shelf and tips it. Two hundred pounds of binders hit the floor at the mouth of the aisle, and every head in the archive turns. The clerk is out of the glass office before the first binder stops sliding. $theorist's thumb is already in the seam of the lock he drew himself, and the chain drops. $player lifts the case. $lines.photo_under_case_2b $lines.file_kept_2b
+      text: $theorist is already at the binder cart. He puts his shoulder to it and tips it, and whatever is still standing goes over. Binders skid across the mouth of the aisle, and every head in the archive turns. The clerk is out of the glass office before the first binder stops sliding. $theorist's thumb is already in the seam of the lock he drew himself, and the chain drops. $player lifts the case. $lines.photo_under_case_2b $lines.file_kept_2b $lines.plate_choice_2b
       earn_when: pushes, shoves, jostles, tips or knocks over the binder cart, scatters its binders, or has $theorist do it
       draft_exact_handoff: true
     r3:
@@ -437,7 +448,7 @@ reveals:
       when:
         audit_window_missed: false
         badge_taken: true
-      text: $player puts the county badge in $theorist's hand. He walks it down the aisle past the sweep's handheld reader, slowly, the way a man walks who has every right to be there. The reader chirps red. The clerk is on her feet with one hand on her radio, watching it chase a badge it does not know down the stacks. By then $player has the chain off the post and the case in her arms. $lines.photo_under_case_2b $lines.file_kept_2b
+      text: $player puts the county badge in $theorist's hand. He walks it down the aisle past the sweep's handheld reader, slowly, the way a man walks who has every right to be there. The reader chirps red. The clerk is on her feet with one hand on her radio, watching it chase a badge it does not know down the stacks. By then $player has the chain off the post and the case in her arms. $lines.photo_under_case_2b $lines.file_kept_2b $lines.plate_choice_2b
       earn_when: has $theorist walk the county badge past the handheld reader to draw the clerk off
 - id: sl_2b_b
   storylet_id: SL-2B-B
@@ -513,8 +524,8 @@ reveals:
       repeatable: false
       when:
         case_taken: true
-      text: The brass plate on the front of the case names $theorist.first $theorist.last as the system's architect, and the system is called $secret_system. Her photograph lies face up on the blotter where the case sat. $lines.theorist_writes_2b $lines.theorist_stops_2b $player tells him to leave the plate where it is. The case is hers now, and so is his name. $lines.note_from_runner_2b Only $player uses that name. $lines.note_window_2b
-      earn_when: tells $theorist to leave his name on the brass plate
+      text: "The brass plate on the front of the case names $theorist.first $theorist.last as the system's architect, and the system is called $secret_system. Her photograph lies face up on the blotter where the case sat. $lines.theorist_writes_2b $lines.theorist_stops_2b $player shakes her head: leave the plate where it is. The case is hers now, and so is his name. $lines.note_from_runner_2b Only $player uses that name. $lines.note_window_2b"
+      earn_when: tells $theorist to leave his name on the brass plate, or walks off with the case before he can scrape it
     r5:
       realization_id: SL-2B-B-R5
       intent: $player lifts the case, learns she was bait, and lets $theorist scrape his name off the plate.
@@ -929,3 +940,4 @@ lines:
   note_from_runner_2b: A runner brushes past and presses a folded note into $player's palm. It ends with the name $friend.nickname.
   note_window_2b: Before the sweep reaches the aisle, $player has time to write one word on the back and press it into the runner's hand.
   file_kept_2b: She was not lost. She was kept here for $theorist to find. The order that held her here is signed with the title of $antagonist.first, the $loop_voice.office.
+  plate_choice_2b: A brass plate on the front of the case carries $theorist's name. His thumbnail is already under its edge. "Leave my name, or let me scrape it off," he whispers. "Before the sweep gets here."

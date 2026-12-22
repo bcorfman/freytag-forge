@@ -271,6 +271,43 @@ claims:
       - the site list
       - marked list
     must_convey: []
+  k_sl_3b_b_r3:
+    aliases:
+    - detention locations offer known
+    - detention locations secured
+    action_evidence:
+    - - answer
+      - answers
+      - activate
+      - switch on
+      - turn on
+      - turn to
+      - touch
+      - reach for
+      - select
+      - use
+      - open
+      - access
+      - pick up
+      - threaten
+      - inspect
+      - examine
+      - look at
+      - check
+    - - executive screen
+      - screen
+      - chime
+      - the chime
+      - channel
+      - remote channel
+      - $antagonist.first's channel
+      - channel marked $antagonist.first
+      - $antagonist.first's call
+      - his call
+      - $antagonist.first's feed
+      - his feed
+      - feed
+    must_convey: []
   k_sl_3b_d_r1:
     aliases:
     - $antagonist.first.lower abandoned $executive.lower
@@ -311,6 +348,12 @@ claims:
       - pick up
       - take
       - watch
+      - activate
+      - select
+      - switch on
+      - turn on
+      - reach for
+      - touch
     - - remote channel
       - remote channels
       - $antagonist.first's channel
@@ -362,6 +405,10 @@ claims:
       - the chime
       - channel
       - message
+      - screen
+      - feed
+      - his feed
+      - $antagonist.first's feed
     must_convey: []
   k_sl_3b_d_r2:
     aliases:
