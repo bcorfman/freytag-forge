@@ -674,7 +674,7 @@ reveals:
       - when:
         - loop_voice_named
         text: Before $antagonist.first's face settles on the executive screen, $player knows the voice. It is the calm voice of the emergency statement, live this time. He locks down $executive's office. He floods the outer access level.
-      earn_when: answers or listens to $antagonist.first on the executive screen, or hears his remote voice
+      earn_when: answers or listens to $antagonist.first, or hears his remote voice
     r2:
       realization_id: SL-3B-D-R2
       intent: A remote order proves $antagonist.first has chosen to flood the access level rather than lose control of the evidence, leaving $executive trapped with the people she endangered.
