@@ -33,7 +33,7 @@ def code_green(key: str, files: list[str], body: str) -> dict:
     task = c.green_task(key, files, body, timeout_s=2400)
     task["spec"] = task["spec"].replace("YOUR TASK: update tests to follow an intended story change.", "YOUR TASK: make one small engine change so the already-written red tests in tests/test_draft_output_guards.py pass.")
     task["spec"] = task["spec"].replace("You own exactly these test files:", "You own exactly these files:")
-    task["check"] = c.green_check(files, key, extra_run=f".venv/bin/python -m pytest -q -p no:cacheprovider -n 0 --tb=short {TESTS_RUN} > {c.WORK}/out/{key}-all.txt 2>&1 || {{ tail -80 {c.WORK}/out/{key}-all.txt; exit 1; }}")
+    task["check"] = c.green_check(files, key, extra_run=f".venv/bin/python -m pytest -q -p no:cacheprovider -n 8 --tb=short {TESTS_RUN} > {c.WORK}/out/{key}-all.txt 2>&1 || {{ tail -80 {c.WORK}/out/{key}-all.txt; exit 1; }}")
     task["task_type"] = "code-fix"
     task["verified"] = f"{', '.join(files)} changed only; tests/test_draft_output_guards.py and every tests/test_draft_*.py pass; ruff clean."
     return task
