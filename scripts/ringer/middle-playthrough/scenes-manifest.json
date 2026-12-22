@@ -1,0 +1,97 @@
+{
+ "run_name": "freytag-middle-playthrough",
+ "workdir": "/home/bcorfman/dev/ringer-work/middle-playthrough-work",
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "scene-2A",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1700,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check runs one seeded hosted blind-player run of scene 2A on staging, a single replicate, and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_scene.sh 2A scene-2A",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough/scene-2A/e2e-blind-player.json"
+   ],
+   "verified": "one replicate of 2A wrote a report"
+  },
+  {
+   "key": "scene-2B",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1700,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check runs one seeded hosted blind-player run of scene 2B on staging, a single replicate, and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_scene.sh 2B scene-2B",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough/scene-2B/e2e-blind-player.json"
+   ],
+   "verified": "one replicate of 2B wrote a report"
+  },
+  {
+   "key": "scene-2C",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1700,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check runs one seeded hosted blind-player run of scene 2C on staging, a single replicate, and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_scene.sh 2C scene-2C",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough/scene-2C/e2e-blind-player.json"
+   ],
+   "verified": "one replicate of 2C wrote a report"
+  },
+  {
+   "key": "scene-3A",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1700,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check runs one seeded hosted blind-player run of scene 3A on staging, a single replicate, and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_scene.sh 3A scene-3A",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough/scene-3A/e2e-blind-player.json"
+   ],
+   "verified": "one replicate of 3A wrote a report"
+  },
+  {
+   "key": "scene-3B",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1700,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check runs one seeded hosted blind-player run of scene 3B on staging, a single replicate, and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_scene.sh 3B scene-3B",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough/scene-3B/e2e-blind-player.json"
+   ],
+   "verified": "one replicate of 3B wrote a report"
+  },
+  {
+   "key": "scene-3C",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1700,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check runs one seeded hosted blind-player run of scene 3C on staging, a single replicate, and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_scene.sh 3C scene-3C",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough/scene-3C/e2e-blind-player.json"
+   ],
+   "verified": "one replicate of 3C wrote a report"
+  }
+ ]
+}
