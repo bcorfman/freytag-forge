@@ -423,6 +423,7 @@ reveals:
       repeatable: false
       text: $player spins the relief valves open along the corridor wall, and every pressure warning in the facility fires at once. $secret_system cannot tell which emergency is real. Human operators take control. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
       earn_when: opens, turns or spins the relief valves
+      draft_exact_handoff: true
     r2:
       realization_id: SL-3B-A-R2
       intent: Use the radio to send $friend's people to make noise in the wrong wing, so security leaves $secret_system's guidance.
