@@ -28,6 +28,8 @@ claims:
       - clerk's radio
       - the radio
       - radio
+      - night clerk's radio
+      - the night clerk's radio
     must_convey:
     - - radio
       - static
