@@ -97,6 +97,7 @@
     "tests/test_2a_gauge.py": 0.06,
     "tests/test_2a_supervisor_impatience.py": 1.05,
     "tests/test_2b_affordances.py": 0.45,
+    "tests/test_2b_cart_and_badge_tail.py": 0.2,
     "tests/test_2b_delivery_repeat.py": 0.68,
     "tests/test_2b_heist_delivers_live.py": 0.92,
     "tests/test_2b_name_choice_cue.py": 1.81,
