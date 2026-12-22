@@ -26,6 +26,7 @@ items:
 - sweep_reader
 - audit_photo
 - case_plate
+- audit_radio
 setting:
 - The cooling-service archive panel connects the infrastructure corridors to the records archive.
 - $player has already reached the records archive.
@@ -214,7 +215,7 @@ placements:
     text: chained to the desk
   binder_cart:
     parent: secret_system_archive
-    text: on a crooked wheel at the mouth of the aisle
+    text: top-heavy on one wobbling wheel at the mouth of the aisle
   sweep_reader:
     parent: secret_system_archive
     text: in the supervisor's hand, sweeping the aisle ends
@@ -227,6 +228,9 @@ placements:
   audit_clerk:
     parent: secret_system_archive
     text: beside the case in the glass office, a radio at her elbow
+  audit_radio:
+    parent: audit_desk
+    text: at the clerk's elbow
 beats:
 - id: loop_voice_signed_2b
   at_turn: 1
@@ -264,9 +268,9 @@ beats:
   - when:
       theorist_name_kept: false
       theorist_name_erased: false
-    text: The audit sweep reaches the archive stacks. Footsteps are coming down the aisle.
+    text: The audit sweep reaches the archive stacks. Footsteps are coming down the aisle. The clerk is on her feet now, watching the aisle, and nobody is getting near the case while she stands there.
     verbatim: true
-  - text: Footsteps are coming down the aisle.
+  - text: Footsteps are coming down the aisle. The clerk is on her feet now, watching the aisle, and nobody is getting near the case while she stands there.
     verbatim: true
   delivers:
   - k_audit_window_missed
@@ -295,14 +299,14 @@ beats:
   say:
   - when:
       case_taken: true
-    text: 'The shift supervisor turns into their aisle with the handheld reader raised, and his radio answers in the calm voice from the emergency statement: "Let the woman walk." He lowers it and steps aside. $player still has the case under her arm. His name is on the brass plate, and there is no time to scrape it off. $theorist says it flat and fast, while the rest of the sweep works the next aisle: the system on the plate is his own work. $lines.theorist_stops_2b $lines.note_from_runner_2b Three aisles on, the runner says it low: $friend is alive, she is using her access against them, and she will get word to them.'
+    text: 'Before $player can make another move, the shift supervisor turns into their aisle with the handheld reader raised, and his radio answers in the calm voice from the emergency statement: "Let the woman walk." He lowers it and steps aside. $player still has the case under her arm. His name is on the brass plate, and there is no time to scrape it off. $theorist says it flat and fast, while the rest of the sweep works the next aisle: the system on the plate is his own work. $lines.theorist_stops_2b $lines.note_from_runner_2b Three aisles on, the runner says it low: $friend is alive, she is using her access against them, and she will get word to them.'
     verbatim: true
-  - text: "The shift supervisor turns into their aisle with the handheld reader raised, and his radio answers in the calm voice from the emergency statement: \"Let the woman walk.\" He lowers it and steps aside. In the glass office the clerk takes her hand off her radio and looks away. $theorist works the chain's lock open, and the chain drops from the desk. $player lifts the case. $lines.photo_under_case_2b The order that retained her is signed with the title of $antagonist.first, the $loop_voice.office. She was left here for $theorist to find. His name is on the brass plate, and there is no time to scrape it off. $theorist says it flat and fast, while the rest of the sweep works the next aisle: the system on the plate is his own work. $lines.theorist_stops_2b $lines.note_from_runner_2b Three aisles on, the runner says it low: $friend is alive, she is using her access against them, and she will get word to them."
+  - text: "Before $player can make another move, the shift supervisor turns into their aisle with the handheld reader raised, and his radio answers in the calm voice from the emergency statement: \"Let the woman walk.\" He lowers it and steps aside. In the glass office the clerk takes her hand off her radio and looks away. $theorist works the chain's lock open, and the chain drops from the desk. $player lifts the case. $lines.photo_under_case_2b The order that retained her is signed with the title of $antagonist.first, the $loop_voice.office. She was left here for $theorist to find. His name is on the brass plate, and there is no time to scrape it off. $theorist says it flat and fast, while the rest of the sweep works the next aisle: the system on the plate is his own work. $lines.theorist_stops_2b $lines.note_from_runner_2b Three aisles on, the runner says it low: $friend is alive, she is using her access against them, and she will get word to them."
     verbatim: true
 - id: decision_case_2b
   at_turn: 2
   say:
-  - text: $player takes stock of the glass office. The clerk keeps one hand on her radio and answers it the moment it crackles, so a call on that radio would pull her away from the case. At the mouth of the aisle a cart of binders stands on a crooked wheel, and $theorist has not taken his eyes off it. Ahead of the supervisor a handheld reader sweeps each aisle end, chirping at any badge it does not know.
+  - text: $player takes stock of the glass office. The clerk keeps one hand on her radio and answers it the moment it crackles, so a call on that radio would pull her away from the case. At the mouth of the aisle a cart of binders leans on one wobbling wheel, top-heavy enough that one shove would spill it across the aisle, and $theorist has not taken his eyes off it. Ahead of the supervisor a handheld reader sweeps each aisle end, chirping at any badge it does not know.
     verbatim: true
   sets:
     case_options_seen: true
@@ -350,6 +354,7 @@ reveals:
       - audit_clerk
       - evidence_case
       - audit_photo
+      - audit_radio
       reach: []
       relevance:
         entity_ids: *id001
@@ -363,7 +368,7 @@ reveals:
       when:
         audit_window_missed: false
       text: $player ducks behind the shelving and drops her voice into the clipped, tired rasp of the shift supervisor. She calls down the aisle that the audit clerk is wanted at the far stacks, now. The clerk's radio answers with a burst of static. She looks at the case, then at the glass door, and goes. $theorist is at the desk before the door has finished swinging. His thumb finds a seam in the lock he drew himself and the chain falls open without a sound. $player lifts the case. $lines.photo_under_case_2b $lines.file_retained_2b
-      earn_when: calls the audit clerk away on her radio, or tells her the supervisor wants her somewhere else
+      earn_when: distracts the clerk, uses or tampers with her radio, calls her away on it, or tells her the supervisor wants her somewhere else
     r2:
       realization_id: SL-2B-A-R2
       intent: $theorist tips the binder cart into the aisle and $player takes the case while the clerk runs to it.
@@ -382,6 +387,7 @@ reveals:
       - evidence_case
       - audit_photo
       - binder_cart
+      - audit_radio
       reach: []
       relevance:
         entity_ids: *id002
@@ -394,8 +400,8 @@ reveals:
       repeatable: false
       when:
         audit_window_missed: false
-      text: $theorist has been looking at the binder cart the whole time. When $player nods, he hooks a foot under its crooked wheel and tips it. Two hundred pounds of binders hit the floor at the mouth of the aisle, and every head in the archive turns. The clerk is out of the glass office before the first binder stops sliding. $theorist's thumb is already in the seam of the lock he drew himself, and the chain drops. $player lifts the case. $lines.photo_under_case_2b $lines.file_retained_2b
-      earn_when: has $theorist tip over the binder cart, or knocks the cart of binders into the aisle
+      text: $theorist has been looking at the binder cart the whole time. When $player nods, he hooks a foot under its wobbling wheel and tips it. Two hundred pounds of binders hit the floor at the mouth of the aisle, and every head in the archive turns. The clerk is out of the glass office before the first binder stops sliding. $theorist's thumb is already in the seam of the lock he drew himself, and the chain drops. $player lifts the case. $lines.photo_under_case_2b $lines.file_retained_2b
+      earn_when: pushes, shoves, jostles, tips or knocks over the binder cart, scatters its binders, or has $theorist do it
     r3:
       realization_id: SL-2B-A-R3
       intent: $theorist walks the county badge past the sweep's reader so the clerk watches it, and $player takes the case.
@@ -415,6 +421,7 @@ reveals:
       - audit_photo
       - sweep_reader
       - tech_badge
+      - audit_radio
       reach: []
       relevance:
         entity_ids: *id003
