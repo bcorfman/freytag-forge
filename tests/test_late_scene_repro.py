@@ -172,6 +172,9 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "hidden panel": "cooling_service_archive_panel",
         "concealed panel": "cooling_service_archive_panel",
         "panel": "cooling_service_archive_panel",
+        "radio": "audit_radio",
+        "her radio": "audit_radio",
+        "clerk's radio": "audit_radio",
         "grille": "cooling_service_archive_panel",
         "ventilation grille": "cooling_service_archive_panel",
         "seam": "cooling_service_archive_panel",
@@ -540,6 +543,7 @@ EXPECTED_HANDOFF_PLACEMENTS = {
         "sweep_reader": ("secret_system_archive", "in"),
         "audit_photo": ("audit_desk", "in"),
         "case_plate": ("evidence_case", "in"),
+        "audit_radio": ("audit_desk", "in"),
     },
     "2C": {
         "evidence_case": ("player", "carried_by"),

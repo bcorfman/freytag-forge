@@ -15,11 +15,19 @@ claims:
       - get
       - lure
       - draw
+      - distract
+      - trigger
+      - press
+      - use
     - - clerk
       - audit clerk
       - her radio
       - on the radio
       - supervisor wants
+      - desk radio
+      - clerk's radio
+      - the radio
+      - radio
     must_convey:
     - - radio
       - static
@@ -211,6 +219,10 @@ claims:
       - tell
       - have
       - ask
+      - push
+      - jostle
+      - scatter
+      - tip over
     - - binder cart
       - cart of binders
       - binders
