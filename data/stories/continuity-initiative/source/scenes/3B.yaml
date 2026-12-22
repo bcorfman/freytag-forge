@@ -834,7 +834,7 @@ exit:
   when_all:
   - broadcast_started
   needs: []
-  bridge: $player and $friend begin the broadcast while $theorist holds the relay open. The evidence is moving beyond $antagonist.first's control as water rises through the outer access level.
+  bridge: $player and $friend open the national channel while $theorist holds the relay open. Water rises through the outer access level.
 order:
   deliveries:
   - relay_open

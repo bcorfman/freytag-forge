@@ -352,6 +352,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 
 ### PRESSURE RESPONSES
 
+- `antagonist_cuts_in_3c`: not exercised
 - `collapse_3c`: not exercised
 - `evacuation_window_3c`: not exercised
 - `evacuation_recovery_3c`: not exercised
