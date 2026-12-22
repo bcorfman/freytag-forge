@@ -47,7 +47,7 @@ def test_every_heist_text_ends_on_the_plate_choice(claim_id: str) -> None:
 
 def test_the_cart_text_reads_right_whether_or_not_the_cart_already_fell() -> None:
     text = _delivery("k_sl_2b_a_r2")
-    assert "whatever is still standing goes down with it" in text
+    assert "nothing is left standing" in text
     assert "Rocking or upright" in text
     assert "nods" not in text
 
