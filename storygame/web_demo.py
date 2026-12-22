@@ -390,7 +390,12 @@ def create_demo_app(
         require_turn_rate_limit(body, request)
         if draft_mode:
             try:
-                payload = draft_web.turn_payload(state, body.input_text, draft_model)
+                payload = draft_web.turn_payload(
+                    state,
+                    body.input_text,
+                    draft_model,
+                    trace=getenv("FREYTAG_EXPOSE_TURN_TELEMETRY", "") == "1",
+                )
                 store.save(body.session_id, state)
                 payload.update(
                     {"state": _state_summary(state), "delivery": state.last_turn_delivery.model_dump(mode="json")}
