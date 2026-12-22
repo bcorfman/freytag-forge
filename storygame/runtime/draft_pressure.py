@@ -24,6 +24,8 @@ def _clock_line_count(records: Sequence[PieceRecord]) -> int:
 
 
 def _moment_choice(state, record: PieceRecord, earlier: Sequence[PieceRecord]) -> tuple[str, str] | None:
+    if record.transition_cause != "none" or record.story_complete:
+        return None
     cue = _pressure_cue(record)
     if cue is None or record.discovery is not None and record.discovery.granted:
         return None
