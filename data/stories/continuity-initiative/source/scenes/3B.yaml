@@ -261,7 +261,7 @@ beats:
   sets:
     theorist_login_offered: true
   say:
-  - text: $theorist watches a door reader cycle and speaks low. "I still have a login it trusts. One ghost route, and it chases me instead of you. After that it will know exactly who I am."
+  - text: $theorist watches a door reader cycle and speaks low. "I left a key under the mat years ago. I'm a little insulted nobody found it. I still have a login it trusts. One ghost route, and it chases me instead of you. After that it will know exactly who I am."
     verbatim: true
 - id: theorist_login_used_3b
   at_turn: 4
@@ -375,9 +375,9 @@ beats:
   - when:
       theorist_hurt_at_relay: true
       theorist_flagged: true
-    text: "$theorist stands at the relay chamber door with his hand flat on the housing. He does not wait to be told. He opens the door and throws the external relay loose, and over $player's radio his own voice goes out first: his name, what he built, what it was for. The lockdown finds him in seconds, because $antagonist.first knows exactly where to look. The housing drops once and $theorist forces it back open with his bare hand. He does not say that it burned."
+    text: "$theorist stands at the relay chamber door with his hand flat on the housing. He does not wait to be told. He opens the door and throws the external relay loose, and over $player's radio his own voice goes out first: his name, what he built, what it was for. The lockdown finds him in seconds, because $antagonist.first knows exactly where to look. The housing drops once, and a thin smoke starts off the hot metal as $theorist forces it back open with his bare hand. He does not say that it burned."
     verbatim: true
-  - text: "$theorist stands at the relay chamber door with his hand flat on the housing. He does not wait to be told. He opens the door and throws the external relay loose, and over $player's radio his own voice goes out first: his name, what he built, what it was for. The housing drops once and $theorist forces it back open with his bare hand. He does not say that it burned."
+  - text: "$theorist stands at the relay chamber door with his hand flat on the housing. He does not wait to be told. He opens the door and throws the external relay loose, and over $player's radio his own voice goes out first: his name, what he built, what it was for. The housing drops once, and a thin smoke starts off the hot metal as $theorist forces it back open with his bare hand. He does not say that it burned."
     verbatim: true
 reveals:
 - id: sl_3b_a

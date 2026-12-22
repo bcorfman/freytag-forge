@@ -310,8 +310,17 @@ beats:
   say:
   - when:
       case_taken: true
+      stranger_knows_script: true
+    text: 'Before $player can make another move, the shift supervisor turns into their aisle with the handheld reader raised, and his radio answers in the calm voice from the emergency statement: "Let the woman walk." He lowers it and steps aside. $theorist mouths, very quietly, "Not a tape." $player still has the case under her arm. His name is on the brass plate, and there is no time to scrape it off. $theorist says it flat and fast, while the rest of the sweep works the next aisle: the system on the plate is his own work. $lines.theorist_stops_2b $lines.note_from_runner_2b Three aisles on, the runner says it low: $friend is alive, she is using her access against them, and she will get word to them.'
+    verbatim: true
+  - when:
+      case_taken: true
     text: 'Before $player can make another move, the shift supervisor turns into their aisle with the handheld reader raised, and his radio answers in the calm voice from the emergency statement: "Let the woman walk." He lowers it and steps aside. $player still has the case under her arm. His name is on the brass plate, and there is no time to scrape it off. $theorist says it flat and fast, while the rest of the sweep works the next aisle: the system on the plate is his own work. $lines.theorist_stops_2b $lines.note_from_runner_2b Three aisles on, the runner says it low: $friend is alive, she is using her access against them, and she will get word to them.'
     verbatim: true
+  - text: "Before $player can make another move, the shift supervisor turns into their aisle with the handheld reader raised, and his radio answers in the calm voice from the emergency statement: \"Let the woman walk.\" He lowers it and steps aside. $theorist mouths, very quietly, \"Not a tape.\" In the glass office the clerk takes her hand off her radio and looks away. $theorist works the chain's lock open, and the chain drops from the desk. $player lifts the case. $lines.photo_under_case_2b The order that retained her is signed with the title of $antagonist.first, the $loop_voice.office. She was left here for $theorist to find. His name is on the brass plate, and there is no time to scrape it off. $theorist says it flat and fast, while the rest of the sweep works the next aisle: the system on the plate is his own work. $lines.theorist_stops_2b $lines.note_from_runner_2b Three aisles on, the runner says it low: $friend is alive, she is using her access against them, and she will get word to them."
+    verbatim: true
+    when:
+      stranger_knows_script: true
   - text: "Before $player can make another move, the shift supervisor turns into their aisle with the handheld reader raised, and his radio answers in the calm voice from the emergency statement: \"Let the woman walk.\" He lowers it and steps aside. In the glass office the clerk takes her hand off her radio and looks away. $theorist works the chain's lock open, and the chain drops from the desk. $player lifts the case. $lines.photo_under_case_2b The order that retained her is signed with the title of $antagonist.first, the $loop_voice.office. She was left here for $theorist to find. His name is on the brass plate, and there is no time to scrape it off. $theorist says it flat and fast, while the rest of the sweep works the next aisle: the system on the plate is his own work. $lines.theorist_stops_2b $lines.note_from_runner_2b Three aisles on, the runner says it low: $friend is alive, she is using her access against them, and she will get word to them."
     verbatim: true
 - id: note_recovery_2b
@@ -940,6 +949,7 @@ pressure_moments:
   - The shift supervisor stops at the end of the aisle and runs the handheld reader along the shelving. It chirps at nothing. He frowns and starts over.
   theorist:
   - $theorist has stopped whispering. He stands with his back to the shelving and his eyes on the gap where the aisle turns, counting the supervisor's steps.
+  - $theorist breathes without moving his lips. "If that thing chirps at us, I'm a pipe. I've been a pipe before."
   clock:
   - Somewhere behind the stacks a door bangs shut. The sweep has reached the next row.
 lines:

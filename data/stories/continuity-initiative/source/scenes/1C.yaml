@@ -636,7 +636,7 @@ reveals:
       when:
         transfer_window_missed: false
         emergency_water_label_read: true
-      text: The pallets carry the county label on every bottle, and the lot number matches the one on the thermos in the park.
+      text: The pallets carry the county label on every bottle, and the lot number matches the one on the thermos in the park. $theorist reads a bottle twice, lips moving. "County water, on a dock nobody uses. I wrote letters about that water. Four letters. They mailed me a pamphlet on managing stress."
       earn_when: inspects the water pallets, their bottles or their label
 - id: sl_1c_f
   storylet_id: SL-1C-F

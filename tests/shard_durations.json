@@ -490,6 +490,7 @@
     "tests/test_sync_derived.py": 0.51,
     "tests/test_taking.py": 0.02,
     "tests/test_term_ownership.py": 1.13,
+    "tests/test_theorist_voice.py": 0.45,
     "tests/test_three_c_prefix.py": 6.51,
     "tests/test_trailing_pacing_events.py": 14.16,
     "tests/test_traversal.py": 0.26,
