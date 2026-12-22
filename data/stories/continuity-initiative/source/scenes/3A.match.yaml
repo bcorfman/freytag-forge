@@ -24,6 +24,11 @@ claims:
       - organize
       - coordinate
       - rescue
+      - ask
+      - talk to
+      - speak to
+      - go to
+      - call to
     - - $friend
       - $friend's voice
       - radio voice
@@ -60,7 +65,7 @@ claims:
       - listen
       - hear
     - - $friend
-      - other site
+    - - other site
       - other sites
       - the other sites
       - more sites
