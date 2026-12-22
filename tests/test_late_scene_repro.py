@@ -196,7 +196,7 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "case": "evidence_case",
         "sealed case": "evidence_case",
         "steel case": "evidence_case",
-        "ticket": "route_ticket",
+        "route ticket": "route_ticket",
     },
     "3A": {
         "tags": "wrist_tags",

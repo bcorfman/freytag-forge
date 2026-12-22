@@ -859,9 +859,10 @@ items:
   route_ticket:
     name: folded ticket
     scoped_aliases:
-    - ticket
+    - route ticket
     kind: thing
     fixed: false
+    description: "A folded maintenance ticket in $friend's handwriting: the way down the stairs behind the notched door to her holding block."
 kinds:
   desk:
     is:

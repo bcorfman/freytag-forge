@@ -28,8 +28,8 @@ EXPECTED_BEATS = {
         "has to stay a whisper.",
     ),
     "2C": (
-        "The purge alarm drives Claire and Daniel back down the command corridor. Behind them the guard at the "
-        "first cart pulls the latch, and the carts roll.",
+        "The purge alarm sounds along the command corridor, and the guards fall back to the doors. At the far end "
+        "the guard at the first cart pulls the latch, and the carts roll through the far doors.",
         "The purge alarm keeps sounding. A maintenance worker presses a folded ticket into Claire's palm without "
         "looking at her. It is in Josephine's hand: the way down the stairs behind the notched door. Daniel is "
         "already at that door. He forces the seam and leans, and the lock cracks open. Somewhere above them a siren "

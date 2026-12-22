@@ -102,3 +102,24 @@ def test_2c_notched_door_storylet_is_closed_once_the_door_was_forced() -> None:
     control_provider.selected = ("k_sl_2c_i_r1",)
     control_engine.turn(DOOR_COMMAND)
     assert _fact(control, "transfer_door_opened")
+
+
+def test_2b_recovery_does_not_retake_a_case_the_player_already_holds() -> None:
+    """When the player already took the case, the recovery does not narrate lifting it a second time."""
+    state, engine, provider = _start("2B", ("audit_window_missed", "audit_reaches_stacks", "case_taken"))
+    recovery_narration = ""
+
+    for _ in range(14):
+        provider.selected = ()
+        result = engine.turn(STALL_COMMAND)
+        if "audit_recovery_2b" in state.fired_event_ids:
+            recovery_narration = join_narration(result.segments)
+            break
+        if state.current_scene_id != "2B" or state.story_complete:
+            break
+
+    text = recovery_narration.casefold()
+    assert "let the woman walk" in text
+    assert "still has the case under her arm" in text
+    assert "chain drops" not in text
+    assert "lifts the case" not in text
