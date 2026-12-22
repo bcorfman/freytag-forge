@@ -268,7 +268,7 @@ def test_staging_composed_rejection_returns_409(tmp_path, monkeypatch):
     monkeypatch.setattr(
         draft_web,
         "turn_payload",
-        lambda *_args: (_ for _ in ()).throw(ValueError(REJECTED_TURN_MESSAGE)),
+        lambda *_args, **_kwargs: (_ for _ in ()).throw(ValueError(REJECTED_TURN_MESSAGE)),
     )
     with TestClient(app) as client:
         session = _session(client)
@@ -279,7 +279,7 @@ def test_staging_composed_rejection_returns_409(tmp_path, monkeypatch):
 @pytest.mark.parametrize("error", [ValueError("unexpected"), RuntimeError("unexpected")])
 def test_staging_unexpected_draft_errors_return_500(tmp_path, monkeypatch, error):
     app = _app(tmp_path, lambda _request: "unused")
-    monkeypatch.setattr(draft_web, "turn_payload", lambda *_args: (_ for _ in ()).throw(error))
+    monkeypatch.setattr(draft_web, "turn_payload", lambda *_args, **_kwargs: (_ for _ in ()).throw(error))
     with TestClient(app) as client:
         session = _session(client)
         response = client.post("/api/v1/turn", json={"session_id": session["session_id"], "player_input": "No."})
@@ -291,7 +291,7 @@ def test_staging_runtime_state_error_returns_409(tmp_path, monkeypatch):
     monkeypatch.setattr(
         draft_web,
         "turn_payload",
-        lambda *_args: (_ for _ in ()).throw(RuntimeStateError("stale")),
+        lambda *_args, **_kwargs: (_ for _ in ()).throw(RuntimeStateError("stale")),
     )
     with TestClient(app) as client:
         session = _session(client)
@@ -551,3 +551,30 @@ def test_game_break_ending_marker_requires_a_real_ending(tmp_path, monkeypatch, 
         assert "ending_marker" not in response.json()
     else:
         assert response.json()["ending_marker"] == ending.marker
+
+
+def _turn_with_model_reply(tmp_path, monkeypatch, telemetry):
+    if telemetry:
+        monkeypatch.setenv("FREYTAG_EXPOSE_TURN_TELEMETRY", "1")
+    else:
+        monkeypatch.delenv("FREYTAG_EXPOSE_TURN_TELEMETRY", raising=False)
+    model = FakeModel([{"kind": "draft", "piece": 1, "reply": _reply("Draft reply.")}] * 3)
+    with TestClient(_app(tmp_path, model)) as client:
+        session = _session(client)
+        response = client.post("/api/v1/turn", json={"session_id": session["session_id"], "player_input": "Listen."})
+    assert response.status_code == 200
+    return response.json()
+
+
+def test_turn_telemetry_returns_the_draft_trace_of_each_piece(monkeypatch, tmp_path):
+    """A staging replay can see the model's raw reply and any refusal behind a published line."""
+    trace = _turn_with_model_reply(tmp_path, monkeypatch, telemetry=True)["draft_trace"]
+    assert trace
+    first = trace[0]
+    assert first["command"] == "Listen."
+    assert first["raw_replies"]
+    assert "stop" in first and "refusals" in first and "offered" in first and "matched_candidate" in first
+
+
+def test_turn_payload_has_no_draft_trace_without_the_telemetry_flag(monkeypatch, tmp_path):
+    assert "draft_trace" not in _turn_with_model_reply(tmp_path, monkeypatch, telemetry=False)

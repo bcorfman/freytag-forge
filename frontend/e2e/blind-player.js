@@ -242,6 +242,7 @@ export function turnRecord({ turn, input, raw_input = input, profile = "canonica
     prompt: payload.prompt || null,
     attempt_bundle: attemptBundle,
     pacing_replay: payload.pacing_replay ?? null,
+    ...(payload.draft_trace ? { draft_trace: payload.draft_trace } : {}),
     game_break,
   };
 }
@@ -270,7 +271,7 @@ export function bundlesCategory(category) {
 }
 
 export function turnLog(turns = []) {
-  return turns.map(({ turn, input, raw_input = input, profile = "canonical", profile_requested, profile_warning, text, state, pacing_replay, fired_pacing_event_ids, grounding_ids, semantic_match, story_complete, rejected, rejection, attempt_bundle, game_break = null, clarification = null, question_turn = false }) => {
+  return turns.map(({ turn, input, raw_input = input, profile = "canonical", profile_requested, profile_warning, text, state, pacing_replay, draft_trace, fired_pacing_event_ids, grounding_ids, semantic_match, story_complete, rejected, rejection, attempt_bundle, game_break = null, clarification = null, question_turn = false }) => {
     const revealSelection = attempt_bundle && typeof attempt_bundle === "object" && !Array.isArray(attempt_bundle)
       && attempt_bundle.reveal_selection && typeof attempt_bundle.reveal_selection === "object" && !Array.isArray(attempt_bundle.reveal_selection)
       ? attempt_bundle.reveal_selection
@@ -305,6 +306,7 @@ export function turnLog(turns = []) {
       matched_candidate: matchedCandidate,
       transition_cause: attempt_bundle?.transition_cause ?? null,
       outcome: attempt_bundle?.outcome ?? null,
+      ...(draft_trace ? { draft_trace } : {}),
       game_break,
     };
   });
