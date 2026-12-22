@@ -153,10 +153,6 @@ def _start_at_2c() -> tuple[RuntimeState, _ScriptedProvider, RuntimeEngine]:
         "k_sl_2b_a_r1",
         None,
         None,
-        None,
-        None,
-        None,
-        None,
         "k_sl_2b_b_r5",
         "k_sl_2b_c_r3",
     ]:

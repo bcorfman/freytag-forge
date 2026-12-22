@@ -10,6 +10,7 @@ EXPECTED_DECLARATIONS = {
     ("inspection_nudge_2a", "k_supervisor_escorting"),
     ("inspection_recovery_2a", "k_inspection_recovery_ready"),
     ("audit_recovery_2b", "k_audit_recovery_ready"),
+    ("note_recovery_2b", "k_sl_2b_d_route_effects"),
     ("audit_window_2b", "k_audit_window_missed"),
     ("purge_recovery_2c", "k_purge_recovery_ready"),
     ("purge_nudge_2c", "k_sl_2c_e_route_effects"),

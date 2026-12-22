@@ -191,6 +191,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 - `audit_window_2b`: not exercised
 - `audit_nudge_2b`: not exercised
 - `audit_recovery_2b`: not exercised
+- `note_recovery_2b`: not exercised
 - `decision_case_2b`: not exercised
 
 ### ENTRY-STATE CLASSES

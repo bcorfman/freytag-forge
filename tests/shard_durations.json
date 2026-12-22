@@ -100,6 +100,7 @@
     "tests/test_2b_delivery_repeat.py": 0.68,
     "tests/test_2b_heist_delivers_live.py": 0.92,
     "tests/test_2b_name_choice_cue.py": 1.81,
+    "tests/test_2b_note_dead_end.py": 2.1,
     "tests/test_2c_assess_verbs.py": 0.04,
     "tests/test_2c_choice_coherence.py": 2.02,
     "tests/test_2c_ledger_guard.py": 5.52,
