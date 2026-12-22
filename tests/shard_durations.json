@@ -496,6 +496,7 @@
     "tests/test_narrated_name_aliases.py": 0.63,
     "tests/test_silent_recoveries.py": 1.61,
     "tests/test_2c_choice_coherence.py": 2.02,
-    "tests/test_3c_cut_in.py": 2.02
+    "tests/test_3c_cut_in.py": 2.02,
+    "tests/test_3a_reunion_coherence.py": 1.61
   }
 }
