@@ -279,7 +279,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 
 ### ENTRY-STATE CLASSES
 
-- facts: behavioral_experiments_known, command_levels_assault_underway, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, signal_window_missed, uprising_prepared; journeys: 0
+- facts: behavioral_experiments_known, command_levels_assault_underway, friend_reached, lemon_cake_calendar_read, military_override_codes_available, official_believes, official_left_behind, signal_window_missed, uprising_prepared; journeys: 0
 
 ### ACTION CLASSES
 

@@ -499,6 +499,7 @@
     "tests/test_3c_cut_in.py": 2.02,
     "tests/test_3a_reunion_coherence.py": 1.61,
     "tests/test_2a_bridge_console.py": 0.08,
-    "tests/test_3a_authorization_cue.py": 0.13
+    "tests/test_3a_authorization_cue.py": 0.13,
+    "tests/test_official_wording.py": 0.41
   }
 }
