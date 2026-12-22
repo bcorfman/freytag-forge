@@ -230,7 +230,7 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 
 ### ENTRY-STATE CLASSES
 
-- facts: combined_broadcast_rescue_plan_known, executive_offer_heard, purge_window_missed, transfer_stairs_reached; journeys: 0
+- facts: combined_broadcast_rescue_plan_known, executive_offer_heard, purge_window_missed, transfer_door_forced, transfer_door_opened, transfer_stairs_reached; journeys: 0
 
 ### ACTION CLASSES
 
