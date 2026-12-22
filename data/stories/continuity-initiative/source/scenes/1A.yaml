@@ -216,6 +216,10 @@ facts:
     on_assert:
     - set_axis: friend_tea_mug
       value: faintly warm
+  card_glimpsed:
+    purpose: $player has glimpsed a white card in the gap under the drawer.
+  card_fell_1a:
+    purpose: The card has dropped from the sagging drawer and $player has taken it while an officer watched.
 placements:
   key_evidence:
     parent: friend_drawer
@@ -408,6 +412,18 @@ beats:
     patrol_on_scene: true
   trailing: true
   where: friend_home
+- id: card_falls_1a
+  at_turn: 12
+  when:
+    key_evidence_recovered: false
+  sets:
+    card_fell_1a: true
+    patrol_return_pressure: true
+  say:
+  - text: Out front a car door slams, and in the kitchen something clatters. The workstation drawer has sagged open in its frame, and something small and white lies on the floor beneath it. $player gets to it first. An officer is already at the front door, looking straight at her. He keys his radio and reads out a description that is hers. She has it in her pocket before he finishes. In the truck, the files on $friend's laptop name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
+    verbatim: true
+  delivers:
+  - k_card_fell_1a
 - id: patrol_returns_1a
   at_turn: 13
   sets:
@@ -426,19 +442,19 @@ beats:
   say:
   - text: The patrol is checking parked vehicles and speaking to neighbors. The house is no longer the only place under watch.
     verbatim: false
-- id: drawer_gap_returns_1a
-  at_turn: 12
+- id: card_glimpse_1a
+  at_turn: 9
   when:
-    drawer_opened: false
     key_evidence_recovered: false
-    patrol_in_house: false
-  sets:
-    drawer_opened: true
+    patrol_in_house: true
+    drawer_gap_pointed_out: true
   say:
-  - text: With the patrol gone, the kitchen goes quiet. The workstation drawer has crept open an inch, and the dark space beneath it is wide enough for $player's fingers.
+  - text: The slam jars something loose under the drawer. A white corner flicks into view in the gap, then the tape drags it out of sight. The officer is looking at the door, not down.
     verbatim: true
   trailing: true
   where: kitchen
+  sets:
+    card_glimpsed: true
 reveals:
 - id: sl_1a_a
   storylet_id: SL-1A-A
@@ -947,6 +963,7 @@ reveals:
         patrol_in_house: false
       text: $lines.fingers_find_taped_1a She peels it loose. $lines.evidence_pocketed_1a $lines.friend_knew_where_1a $lines.laptop_out_truck_1a
       earn_when: $lines.drawer_search_1a
+      draft_exact_handoff: true
     r2:
       realization_id: SL-1A-E-R2
       intent: $player finds the hidden card while a patrol officer is in the house, and the officer challenges her.
@@ -982,6 +999,31 @@ reveals:
         patrol_in_house: true
       text: $lines.fingers_find_taped_1a She peels it loose, and the tape rasps. $lines.evidence_pocketed_1a $lines.friend_knew_where_1a $lines.laptop_out_truck_1a The officer turns at the sound. "What have you got there?" His hand is already out.
       earn_when: $lines.drawer_search_1a
+      draft_exact_handoff: true
+    r3:
+      realization_id: SL-1A-E-R3
+      intent: The patrol forces the card out of hiding when the player has not found it.
+      commits:
+        card_fell_1a: true
+      helps_exit:
+      - t_1a_1b
+      from_outline:
+      - 1A.1
+      claim_id: k_card_fell_1a
+      says: The card has skidded out from under the drawer.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: world_only
+        character_ids: []
+        player_visible: false
+      voiceable: true
+      repeatable: false
+      commits_subset:
+        card_fell_1a: true
 - id: sl_1a_f
   storylet_id: SL-1A-F
   title: The Drawer Points to the Gap
@@ -1470,6 +1512,20 @@ bridge:
   when:
   - federal_program_known
   commits:
+    friend_lead_actionable: true
+  realized_by:
+  - sl_1a_b
+  - sl_1a_d
+- id: bridge_1a_card_falls
+  kind: bridge
+  when:
+  - card_fell_1a
+  commits:
+    key_evidence_recovered: true
+    federal_program_known: true
+    friend_warning_known: true
+    friend_abduction_suspicion: true
+    player_marked_by_patrol: true
     friend_lead_actionable: true
   realized_by:
   - sl_1a_b

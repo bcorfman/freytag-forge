@@ -454,7 +454,7 @@ def test_denied_discovery_is_not_repaired_or_given_a_hint():
             },
         ]
     )
-    result = run_draft_line(state, "Run my fingers along the underside of the drawer.", fake)
+    result = run_draft_line(state, "Run my fingers slowly along the underside of the drawer.", fake)
     assert len(fake.log) == 2
     assert result.records[0].cues == []
 
