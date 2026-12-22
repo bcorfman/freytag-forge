@@ -25,6 +25,8 @@ claims:
       - put on
       - run
       - relay
+      - plug
+      - plug in
     - - detention-site locations
       - detention site locations
       - captives' video
@@ -44,14 +46,10 @@ claims:
       - $antagonist.first's planning
       - $executive's planning
       - broadcast evidence
-      - national broadcast
-      - national broadcasts
       - independent networks
       - independent network
       - outside networks
       - outside network
-      - public broadcast
-      - public broadcasts
       - evidence package
       - evidence packages
       - detention locations
@@ -67,6 +65,12 @@ claims:
       - detention site map
       - detention-site map
       - detention map
+      - evidence
+      - files
+      - the case
+      - national broadcast controls
+      - broadcast mast
+      - mast
     must_convey: []
   k_sl_3c_a_r2:
     aliases:
@@ -153,6 +157,12 @@ claims:
       - my record
       - retained record
       - retained file
+      - RETAINED photograph
+      - photograph
+      - emergency statement
+      - the truth
+      - $antagonist.first's claim
+      - his claim
     must_convey: []
   k_sl_3c_b_r1:
     aliases:

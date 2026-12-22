@@ -28,7 +28,7 @@ items:
 - broadcast_mast
 setting: []
 prop_pool: []
-entry: "The broadcast chamber lights are steady. The relay holds, and $friend's evidence is on the air. Water is entering the outer access level.\n\n"
+entry: "The broadcast chamber lights are steady. The relay holds, and the channel is open. Water is entering the outer access level.\n\n"
 entry_additions: []
 entry_claims:
 - claim_id: k_scene_3c_entry
@@ -167,7 +167,7 @@ facts:
     delivery:
       source_kind: observation
       source_entity: player
-      fallback_text: $executive lunges for the $evidence_case.noun at the mast and misses it.
+      fallback_text: $executive lunges for the $evidence_case.noun at the broadcast controls and misses it.
       cue_text: $executive is coming across the broadcast chamber with her guards, her eyes on the $evidence_case.noun.
       nudge_text: $executive is crossing the broadcast chamber toward the $evidence_case.noun, and the prisoner locations are in it!
   friend_publishing_archive:
@@ -189,6 +189,8 @@ facts:
     on_assert:
     - move: evidence_case
       parent: player
+  antagonist_on_air_3c:
+    purpose: $antagonist.first has cut into the national broadcast and called them terrorists.
 placements:
   drainage_pump_controls:
     parent: maintenance_network
@@ -212,6 +214,15 @@ placements:
     parent: broadcast_chamber
     text: on the roof above the broadcast chamber
 beats:
+- id: antagonist_cuts_in_3c
+  at_turn: 1
+  sets:
+    antagonist_on_air_3c: true
+  when:
+    truth_no_longer_containable: false
+  say:
+  - text: The national feed stutters, and $antagonist.first's face takes it over, calm as ever. He tells the country that the people in this broadcast chamber are terrorists. The national broadcast controls are still live in front of $player.
+    verbatim: true
 - id: collapse_3c
   at_turn: 4
   sets:
@@ -296,7 +307,7 @@ reveals:
   variants:
     r1:
       realization_id: SL-3C-A-R1
-      intent: $player plugs the $evidence_case.noun into the broadcast mast and the evidence goes out.
+      intent: $player plugs the $evidence_case.noun into the national broadcast controls and the evidence goes out.
       commits:
         national_facility_locations_broadcast: true
         truth_no_longer_containable: true
@@ -316,12 +327,12 @@ reveals:
       repeatable: false
       when:
         broadcast_started: true
-      text: "$player plugs the $evidence_case.noun into the broadcast mast, and $friend's evidence goes out to independent networks: video of the captives, $secret_system records, planning sessions, and detention locations. $antagonist.first cuts in to call them terrorists, but the files are already out of his reach, and $friend follows them with live revolts from other facilities. $lines.loop_silent_3c $executive is crossing the broadcast chamber with her guards."
+      text: "$player plugs the $evidence_case.noun into the national broadcast controls, and $friend's evidence goes out to independent networks: video of the captives, $secret_system records, planning sessions, and detention locations. $antagonist.first is still calling them terrorists, but the files are already out of his reach, and $friend follows them with live revolts from other facilities. $lines.loop_silent_3c $executive is crossing the broadcast chamber with her guards."
       text_when:
       - when:
         - broadcast_loop_confirmed
-        text: '$player plugs the $evidence_case.noun into the broadcast mast, and $friend''s evidence goes out to independent networks: video of the captives, $secret_system records, planning sessions, detention locations, and one recording of her own: his emergency statement against a running clock: ninety seconds, the same breath before he signs off, and then the same ninety seconds again, word for word. $antagonist.first cuts in to call them terrorists, but the files are already out of his reach, and $friend follows them with live revolts from other facilities. $lines.loop_silent_3c $executive is crossing the broadcast chamber with her guards.'
-      earn_when: plugs the $evidence_case.noun into the broadcast mast
+        text: '$player plugs the $evidence_case.noun into the national broadcast controls, and $friend''s evidence goes out to independent networks: video of the captives, $secret_system records, planning sessions, detention locations, and one recording of her own: his emergency statement against a running clock: ninety seconds, the same breath before he signs off, and then the same ninety seconds again, word for word. $antagonist.first is still calling them terrorists, but the files are already out of his reach, and $friend follows them with live revolts from other facilities. $lines.loop_silent_3c $executive is crossing the broadcast chamber with her guards.'
+      earn_when: plugs the $evidence_case.noun into the national broadcast controls or the broadcast mast, or sends the evidence out through them
     r2:
       realization_id: SL-3C-A-R2
       intent: Counter $antagonist.first’s terrorist claim with live or independently checkable facility evidence until suppression by a single channel is no longer plausible.
@@ -343,11 +354,11 @@ reveals:
       repeatable: false
       when:
         broadcast_started: true
-      text: '$antagonist.first cuts into the broadcast and calls them terrorists. $player answers him on air with her own photograph from the $evidence_case.noun, stamped RETAINED. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
+      text: '$antagonist.first is still calling them terrorists. $player answers him on air with her own photograph from the $evidence_case.noun, stamped RETAINED. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
       text_when:
       - when:
         - broadcast_loop_confirmed
-        text: '$antagonist.first cuts into the broadcast and calls them terrorists. $player answers by putting his own emergency statement on air beside a running clock: ninety seconds, the same breath before he signs off, and then the same ninety seconds again, word for word. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
+        text: '$antagonist.first is still calling them terrorists. $player answers by putting his own emergency statement on air beside a running clock: ninety seconds, the same breath before he signs off, and then the same ninety seconds again, word for word. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
       earn_when: answers $antagonist.first's terrorist claim
 - id: sl_3c_b
   storylet_id: SL-3C-B
@@ -1088,9 +1099,10 @@ ending:
     text: Two holding blocks never opened. Those are the names $friend keeps saying aloud.
   - when:
     - theorist_hurt_at_relay
-    text: The last anyone saw of $theorist, his burned hand was still on the relay.
+    text: His burned hand was clamped on the relay.
   - when:
     - executive_expects_decoy
+    - truth_no_longer_containable
     text: $executive opened the empty twin in her office and understood what she had been given. By then the broadcast was already out.
   - when:
     - official_left_behind

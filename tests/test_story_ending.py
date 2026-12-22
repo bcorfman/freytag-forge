@@ -29,6 +29,8 @@ def ending_package(**updates):
 def state_for(package):
     state = RuntimeState(package=package, current_scene_id="3C", phase="resolution")
     state._assert_scene_entry_fact("3C")
+    # The broadcast is already credited, so the 3C opening cut-in beat stays out of these ending tests.
+    state.facts.assert_fact(Fact(predicate="truth_no_longer_containable", subject="story", value="true"))
     return state
 
 
