@@ -225,7 +225,8 @@ def test_3a_a_statements_change_together_without_changing_their_contracts() -> N
                 ),
             ),
             "earn_when": sw(
-                "finds $friend.first in detention, goes to her or speaks to her, frees the captives, or helps $friend.first"
+                "finds $friend.first in detention, goes to her or speaks to her, "
+                "frees the captives, or helps $friend.first"
             ),
         },
         "k_sl_3a_a_r2": {
