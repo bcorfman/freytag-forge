@@ -202,6 +202,8 @@ claims:
       - $executive fleeing
       - $executive's flight
       - her grip
+      - her guards
+      - guards
     must_convey: []
   k_sl_3c_b_r2:
     aliases:

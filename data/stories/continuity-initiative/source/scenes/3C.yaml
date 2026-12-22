@@ -191,6 +191,20 @@ facts:
       parent: player
   antagonist_on_air_3c:
     purpose: $antagonist.first has cut into the national broadcast and called them terrorists.
+  friend_warned_on_air_3c:
+    purpose: $friend has warned that she will answer $antagonist.first herself.
+  exposure_answered_by_friend_3c:
+    purpose: $friend answered $antagonist.first on air because $player did not.
+  executive_at_case_3c:
+    purpose: $executive has her hand on the $evidence_case.noun at the broadcast controls.
+    on_assert:
+    - move: executive
+      parent: broadcast_chamber
+      text: at the broadcast controls
+  pumps_call_given_3c:
+    purpose: $theorist has called the pump and barrier problem over the emergency speakers.
+  executive_taken_by_prisoners_3c:
+    purpose: $executive's own guards stood down and the prisoners took her.
 placements:
   drainage_pump_controls:
     parent: maintenance_network
@@ -222,6 +236,103 @@ beats:
     truth_no_longer_containable: false
   say:
   - text: The national feed stutters, and $antagonist.first's face takes it over, calm as ever. He tells the country that the people in this broadcast chamber are terrorists. The national broadcast controls are still live in front of $player.
+    verbatim: true
+- id: friend_warns_on_air_3c
+  at_turn: 3
+  sets:
+    friend_warned_on_air_3c: true
+  when:
+    truth_no_longer_containable: false
+  say:
+  - text: $friend's hand hovers over the national broadcast controls. "He is calling us terrorists to everyone watching," she says. "Answer him, $player, or I will."
+    verbatim: true
+- id: friend_answers_on_air_3c
+  at_turn: 5
+  sets:
+    truth_no_longer_containable: true
+    exposure_answered_by_friend_3c: true
+  when:
+    truth_no_longer_containable: false
+  say:
+  - text: '$friend stops waiting. She leans past $player to the national broadcast controls and answers $antagonist.first herself with the live revolts alone: facility after facility, prisoners on the catwalks, guards setting down their weapons. $lines.loop_silent_3c $antagonist.first is still talking, but the country is watching the revolts now. $executive is crossing the broadcast chamber with her guards.'
+    verbatim: true
+- id: executive_reaches_case_3c
+  at_turn: 3
+  sets:
+    executive_at_case_3c: true
+  when:
+    truth_no_longer_containable: true
+    executive_at_case_3c: false
+    executive_captured: false
+    exposure_answered_by_friend_3c: false
+  say:
+  - when:
+      executive_expects_decoy: true
+    text: $executive reaches the broadcast controls with two guards at her back, and her hand closes on the handle of the $evidence_case.noun. "You gave me an empty box," she says. "Give me the real one. Everything $antagonist.first did is in there, and so is every place a prisoner is held. Break it and they stay lost." Behind $player, $friend is ready to copy it the moment $player says so.
+    verbatim: true
+  - text: $executive reaches the broadcast controls with two guards at her back, and her hand closes on the handle of the $evidence_case.noun. "Everything $antagonist.first did is in there," she says, "and so is every place a prisoner is held. Break it and they stay lost." Behind $player, $friend is ready to copy it the moment $player says so.
+    verbatim: true
+- id: executive_reaches_case_late_3c
+  at_turn: 6
+  sets:
+    executive_at_case_3c: true
+  when:
+    truth_no_longer_containable: true
+    executive_at_case_3c: false
+    executive_captured: false
+    exposure_answered_by_friend_3c: true
+  say:
+  - when:
+      executive_expects_decoy: true
+    text: $executive reaches the broadcast controls with two guards at her back, and her hand closes on the handle of the $evidence_case.noun. "You gave me an empty box," she says. "Give me the real one. Everything $antagonist.first did is in there, and so is every place a prisoner is held. Break it and they stay lost." Behind $player, $friend is ready to copy it the moment $player says so.
+    verbatim: true
+  - text: $executive reaches the broadcast controls with two guards at her back, and her hand closes on the handle of the $evidence_case.noun. "Everything $antagonist.first did is in there," she says, "and so is every place a prisoner is held. Break it and they stay lost." Behind $player, $friend is ready to copy it the moment $player says so.
+    verbatim: true
+- id: prisoners_take_executive_3c
+  at_turn: 7
+  sets:
+    executive_captured: true
+    archive_contains_prisoner_locations: true
+    archive_copies_distributed: true
+    case_secured: true
+    executive_taken_by_prisoners_3c: true
+  when:
+    executive_at_case_3c: true
+    executive_captured: false
+  say:
+  - text: $executive's guards look past her at the screens, where the revolts are still running, and lower their weapons. Prisoners in grey intake clothes come through the chamber door. The people $executive signed into her experiments take her by the arms, and her hand comes off the $evidence_case.noun. $friend copies it to every independent network she can reach.
+    verbatim: true
+- id: pumps_call_3c
+  at_turn: 5
+  sets:
+    pumps_call_given_3c: true
+  when:
+    executive_captured: true
+    pumps_call_given_3c: false
+    evacuation_complete: false
+    executive_taken_by_prisoners_3c: false
+  say:
+  - when:
+      gate_authorization_with_friend: false
+    text: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already at the maintenance stairs with the first captives behind her. She looks at the gate authorization in $player's hand. Someone has to hold the barrier, and someone has to be at the surface gates.
+    verbatim: true
+  - text: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already at the maintenance stairs with the first captives behind her. The gate authorization is in $friend's pocket. She will be at the surface gates.
+    verbatim: true
+- id: pumps_call_late_3c
+  at_turn: 8
+  sets:
+    pumps_call_given_3c: true
+  when:
+    executive_captured: true
+    pumps_call_given_3c: false
+    evacuation_complete: false
+    executive_taken_by_prisoners_3c: true
+  say:
+  - when:
+      gate_authorization_with_friend: false
+    text: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already at the maintenance stairs with the first captives behind her. She looks at the gate authorization in $player's hand. Someone has to hold the barrier, and someone has to be at the surface gates.
+    verbatim: true
+  - text: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already at the maintenance stairs with the first captives behind her. The gate authorization is in $friend's pocket. She will be at the surface gates.
     verbatim: true
 - id: collapse_3c
   at_turn: 4
@@ -291,6 +402,7 @@ reveals:
       latest_turn: 4
     available_while:
       broadcast_started: true
+      exposure_answered_by_friend_3c: false
     boundaries:
     - secret_system_phase_two
   from_outline:
@@ -338,6 +450,7 @@ reveals:
       intent: Counter $antagonist.first’s terrorist claim with live or independently checkable facility evidence until suppression by a single channel is no longer plausible.
       commits:
         truth_no_longer_containable: true
+        national_facility_locations_broadcast: true
       helps_exit: []
       claim_id: k_sl_3c_a_r2
       says: When $antagonist.first calls them terrorists, $player answers him on air, and $friend's live revolts make the truth impossible to contain.
@@ -354,11 +467,11 @@ reveals:
       repeatable: false
       when:
         broadcast_started: true
-      text: '$antagonist.first is still calling them terrorists. $player answers him on air with her own photograph from the $evidence_case.noun, stamped RETAINED. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
+      text: '$antagonist.first is still calling them terrorists. $player answers him on air with her own photograph from the $evidence_case.noun, stamped RETAINED. Behind it $friend sends the rest out to independent networks: video of the captives, $secret_system records, planning sessions, and detention locations. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
       text_when:
       - when:
         - broadcast_loop_confirmed
-        text: '$antagonist.first is still calling them terrorists. $player answers by putting his own emergency statement on air beside a running clock: ninety seconds, the same breath before he signs off, and then the same ninety seconds again, word for word. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
+        text: '$antagonist.first is still calling them terrorists. $player answers by putting his own emergency statement on air beside a running clock: ninety seconds, the same breath before he signs off, and then the same ninety seconds again, word for word. Behind it $friend sends the rest out to independent networks: video of the captives, $secret_system records, planning sessions, and detention locations. $friend follows with live revolts from facility after facility. $lines.loop_silent_3c The truth is impossible to contain. $executive is crossing the broadcast chamber with her guards.'
       earn_when: answers $antagonist.first's terrorist claim
 - id: sl_3c_b
   storylet_id: SL-3C-B
@@ -371,6 +484,7 @@ reveals:
       latest_turn: 8
     available_while:
       truth_no_longer_containable: true
+      executive_taken_by_prisoners_3c: false
     boundaries:
     - secret_system_phase_two
   from_outline:
@@ -409,8 +523,8 @@ reveals:
       repeatable: false
       when:
         truth_no_longer_containable: true
-      text: $player keeps the $evidence_case.noun from $executive's grip. It holds the prisoner locations, so $player keeps it whole, and on her word $friend sends copies to independent networks. The drainage pumps need power. $lines.water_rises_3c
-      earn_when: keeps the $evidence_case.noun from $executive's grip, or stops $executive taking it
+      text: $player pulls the $evidence_case.noun out of $executive's grip and keeps it whole, because it holds the prisoner locations. On her word $friend sends copies to independent networks. Prisoners in grey intake clothes come through the chamber door behind the guards, and the guards lower their weapons. The people $executive signed into her experiments take her by the arms.
+      earn_when: keeps the $evidence_case.noun from $executive, refuses her, confronts her or her guards, or stops her taking it
     r2:
       realization_id: SL-3C-B-R2
       intent: Duplicate the archive to independent networks rather than leave sole custody with either $executive or the protagonists.
@@ -435,8 +549,8 @@ reveals:
       repeatable: false
       when:
         truth_no_longer_containable: true
-      text: $player copies the archive beyond $executive's reach, and the prisoners capture $executive. $antagonist.first escapes his remote command site.
-      earn_when: copies the archive beyond $executive's reach
+      text: On $player's word $friend copies the archive to independent networks before $executive can pull the case free. Prisoners in grey intake clothes come through the chamber door, and the people $executive signed into her experiments take her by the arms. On the national feed $antagonist.first's channel goes dark.
+      earn_when: copies the archive, or tells $friend to send copies to independent networks
 - id: sl_3c_i
   storylet_id: SL-3C-I
   title: The Gate Authorization Changes Hands
@@ -561,7 +675,7 @@ reveals:
       - when:
         - gate_authorization_with_friend
         text: $player restores the pumps and holds the barrier until the last captive is through. At the surface gates $friend uses the authorization $player gave her, and the gates release once. The lower levels still stand.
-      earn_when: restores the pumps and braces the watertight barrier
+      earn_when: restores power to the drainage pumps, starts them, or holds the watertight barrier
     r2:
       realization_id: SL-3C-C-R2
       intent: Give up the lower levels so the captives can pass, then release the surface gates.
@@ -600,7 +714,7 @@ reveals:
       - when:
         - gate_authorization_with_friend
         text: $lines.lower_levels_water_3c At the surface gates $friend uses the authorization $player gave her, and the gates release once. $theorist remains at the relay.
-      earn_when: gives up the lower levels so the captives can pass
+      earn_when: gives up or seals off the lower levels, or lets the water have them so the captives can pass
 - id: sl_3c_h
   storylet_id: SL-3C-H
   title: The Surge Takes the Choice
@@ -1113,6 +1227,9 @@ ending:
   - when:
     - antagonist_framed_officials_known
     text: The framed senior official came up through the surface gates with the captives and gave the cameras his own name.
+  - when:
+    - exposure_answered_by_friend_3c
+    text: On the air it was $friend, not $player, who answered $antagonist.first.
   marker: The story ends here.
 order:
   deliveries:

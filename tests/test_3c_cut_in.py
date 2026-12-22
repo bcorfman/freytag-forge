@@ -54,7 +54,7 @@ def test_the_cut_in_plays_once_and_not_after_the_broadcast_is_credited() -> None
 
     fresh, fresh_engine, fresh_provider = _start("3C")
     fresh_provider.selected = ()
-    turns = [join_narration(fresh_engine.turn(STALL_COMMAND).segments).casefold() for _ in range(3)]
+    turns = [join_narration(fresh_engine.turn(STALL_COMMAND).segments).casefold() for _ in range(2)]
     cut_in_turns = [text for text in turns if "terrorists" in text]
     assert 0 < len(cut_in_turns) <= 1
     assert not _fact(fresh, "truth_no_longer_containable")

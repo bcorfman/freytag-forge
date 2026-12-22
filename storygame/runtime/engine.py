@@ -1740,7 +1740,10 @@ class RuntimeEngine(CanonicalEventMixin):
         return delivery is None or staged_cue_reveal_is_reachable(self.state, delivery)
 
     def _ranked_cue_fact_ids(self) -> tuple[str, ...]:
-        """Rank missing bridge facts by their earliest eligible source window."""
+        """Rank missing bridge facts by their earliest eligible source window.
+
+        In a resolution scene a fact a beat also sets keeps its cue while a scene reveal can still earn it.
+        """
 
         missing = self._bridge_delivery_fact_ids()
         pacing_fact_ids = {effect.fact_id for event in self.state.package.pacing.events for effect in event.effects}
@@ -1757,9 +1760,11 @@ class RuntimeEngine(CanonicalEventMixin):
                     current = eligible_latest_turns.get(operation.fact_id)
                     if current is None or storylet.latest_turn < current:
                         eligible_latest_turns[operation.fact_id] = storylet.latest_turn
+        # Resolution scenes stage no deadline handoffs: a beat-set fact there keeps its cue while a reveal can earn it.
+        earnable_in_resolution = set() if self._escalation_eligible() else set(eligible_latest_turns)
         return tuple(
             sorted(
-                (fact_id for fact_id in missing if fact_id not in pacing_fact_ids),
+                (fact_id for fact_id in missing if fact_id not in pacing_fact_ids or fact_id in earnable_in_resolution),
                 key=lambda fact_id: (
                     0 if fact_id in eligible_latest_turns else 1,
                     eligible_latest_turns.get(fact_id, 0),

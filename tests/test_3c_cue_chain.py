@@ -239,7 +239,8 @@ def test_resolution_scene_stages_cues_without_staging_deadline_handoff() -> None
     engine = RuntimeEngine(_state_3c(turn_index=window.handoff_after_turns), _provider("k_sl_3c_a_r1"))
     engine._activate_pacing()  # noqa: SLF001 - inspect the staging split.
 
-    assert engine.state.staged_cue_fact_id == "truth_no_longer_containable"
+    # By the handoff turn the post-broadcast ladder has already played, so the next cue is the evacuation one.
+    assert engine.state.staged_cue_fact_id == "evacuation_route_open"
     assert engine.state.staged_handoff_fact_ids == ()
 
 
