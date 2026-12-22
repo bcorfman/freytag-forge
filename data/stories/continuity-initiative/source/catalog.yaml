@@ -789,7 +789,6 @@ items:
   binder_cart:
     name: binder cart
     kind: thing
-    fixed: true
     scoped_aliases:
     - binders
     - cart
@@ -873,6 +872,14 @@ items:
     - executive office door
     fixed: true
     description: A heavy door at the end of the security corridors. Its badge reader went dark when the operators took the doors by hand.
+  audit_radio:
+    name: desk radio
+    kind: thing
+    scoped_aliases:
+    - radio
+    - her radio
+    - clerk's radio
+    fixed: true
 kinds:
   desk:
     is:

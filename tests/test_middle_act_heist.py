@@ -99,12 +99,13 @@ def test_2b_audit_case_catalog_items_and_placements_exist() -> None:
     """2B contains the movable evidence case, fixed audit props, and the audit clerk in their intended places."""
     items = {item.id: item for item in PACKAGE.world.items}
     scene = _scene("2B").metadata
-    fixed_items = {"audit_desk", "binder_cart", "sweep_reader", "audit_photo", "case_plate"}
+    fixed_items = {"audit_desk", "sweep_reader", "audit_photo", "case_plate", "audit_radio"}
 
-    assert {"evidence_case", *fixed_items} <= items.keys()
+    assert {"evidence_case", "binder_cart", *fixed_items} <= items.keys()
     assert items["evidence_case"].fixed is False
+    assert not items["binder_cart"].fixed
     assert all(items[item_id].fixed is True for item_id in fixed_items)
-    assert {"evidence_case", *fixed_items} <= set(scene.item_ids)
+    assert {"evidence_case", "binder_cart", *fixed_items} <= set(scene.item_ids)
     assert "audit_clerk" in scene.participant_ids
     assert "audit_clerk" in scene.character_placements
     assert scene.item_placements.get("evidence_case").parent == "audit_desk"
