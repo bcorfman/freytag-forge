@@ -125,7 +125,8 @@ def test_3c_pacing_collision_spends_event_without_retrying_gap_line() -> None:
 
     state.turn_index = 4
     engine.turn("Keep moving toward the gate.")
-    assert state.last_turn_delivery.complication_text is None
+    # The authored post-broadcast ladder may speak on this turn, but the spent collapse line is never retried.
+    assert collapse.realizations[0].text not in (state.last_turn_delivery.complication_text or "")
     assert "collapse_3c" in state.fired_event_ids
 
 
