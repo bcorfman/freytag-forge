@@ -96,7 +96,7 @@ def test_the_review_request_has_no_story_facts():
         ]
     )
 
-    run_draft_line(state, "Look under the drawer.", fake)
+    run_draft_line(state, "Look closely under the drawer.", fake)
 
     payload = fake.requests[-1].payload
     assert set(payload) == {"instructions", "reply_format", "command", "reply", "condition", "scene"}
@@ -116,7 +116,7 @@ def test_a_denied_discovery_still_runs_the_command():
         ]
     )
 
-    result = run_draft_line(state, "Look under the drawer.", fake)
+    result = run_draft_line(state, "Look closely under the drawer.", fake)
 
     assert state.turn_index == 1
     assert result.records[0].outcome == "committed"
@@ -137,7 +137,7 @@ def test_a_conflict_or_unanswered_verdict_from_the_reviewer_refuses_nothing():
         ]
     )
 
-    result = run_draft_line(state, "Look under the drawer.", fake)
+    result = run_draft_line(state, "Look closely under the drawer.", fake)
 
     assert state.turn_index == 1
     assert result.records[0].outcome == "committed"
@@ -154,7 +154,7 @@ def test_a_reviewer_no_or_uncertain_commits_without_the_discovery():
             ]
         )
 
-        result = run_draft_line(state, "Look under the drawer.", fake)
+        result = run_draft_line(state, "Look closely under the drawer.", fake)
         record = result.records[0]
 
         assert record.outcome == "committed"
@@ -175,7 +175,7 @@ def test_an_unreadable_review_still_runs_the_command():
         ]
     )
 
-    result = run_draft_line(state, "Look under the drawer.", fake)
+    result = run_draft_line(state, "Look closely under the drawer.", fake)
     record = result.records[0]
 
     assert record.outcome == "committed"
@@ -349,7 +349,7 @@ def test_searching_under_the_drawer_does_not_force_the_less_specific_letters_clu
     state = _state()
     fake = FakeModel([{"kind": "draft", "piece": 1, "reply": _draft()}])
 
-    result = run_draft_line(state, "Look under the drawer.", fake)
+    result = run_draft_line(state, "Look closely under the drawer.", fake)
 
     assert LETTERS not in result.published
     assert not state.facts.matching("drawer_initials_found", subject="story")

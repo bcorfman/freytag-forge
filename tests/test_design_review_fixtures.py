@@ -173,6 +173,8 @@ def test_missed_pointer() -> None:
     """Finding 2: a delivered cue receives one stronger authored nudge."""
 
     state = _scene_state("1A")
+    # The backstop would carry an idle player out before the late nudge; this test is about the nudge.
+    state.fired_event_ids.add("card_falls_1a")
     package = PACKAGE.model_copy(
         update={
             "deliveries": tuple(
