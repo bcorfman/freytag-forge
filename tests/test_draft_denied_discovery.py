@@ -115,6 +115,10 @@ def test_no_condition_asks_for_what_the_reply_cannot_show():
     package = load_story_package(ROOT / "data" / "stories" / "continuity-initiative")
     conditions = {item.id: item.earn_when for item in package.knowledge.knowledge if item.earn_when}
 
-    assert conditions["k_sl_2b_b_r4"] == "tells Brandon to leave his name on the brass plate"
+    assert conditions["k_sl_2b_b_r4"] == (
+        "tells Brandon to leave his name on the brass plate, or walks off with the case before he can scrape it"
+    )
     assert conditions["k_sl_2b_b_r5"] == "lets Brandon scrape his name off the brass plate"
-    assert conditions["k_sl_3b_d_r1"] == ("answers or listens to Charles, or hears his remote voice")
+    assert (
+        conditions["k_sl_3b_d_r1"] == "answers, switches on, or listens to Charles's channel, or hears his remote voice"
+    )
