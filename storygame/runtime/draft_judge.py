@@ -55,6 +55,7 @@ from storygame.runtime.draft_types import (
 )
 from storygame.runtime.engine import NarrationSegment, RuntimeEngine
 from storygame.runtime.engine_text import draft_name, fixed_article_name, protagonist_name
+from storygame.runtime.reference_binding import _explicit_names
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE, explain_reveal
 from storygame.runtime.validation import ProposalValidationError
 from storygame.runtime.world_model import world_for
@@ -428,6 +429,21 @@ def _early_stop(prepared, starting, base, raw, parsed, reply, fixed_told=frozens
         if len({item[0] for item in options}) != len(options) or len({item[1].casefold() for item in options}) != len(
             options
         ):
+            return DraftLineResult(
+                "", (clarify_failure(base, raw, parsed, reply.prose, "clarify_invalid", ["clarify"]),)
+            )
+        command = prepared.request.payload["command"]
+        explicit_spans, _ = _explicit_names(starting, command)
+        option_ids = {entity_id for entity_id, _name in options}
+        span_owners: dict[str, set[str]] = {}
+        for start, end, entity_id in explicit_spans:
+            if entity_id in option_ids:
+                span_owners.setdefault(command[start:end].casefold(), set()).add(entity_id)
+        for entity_id, name in options:
+            for match in re.finditer(rf"(?<!\w){re.escape(name)}(?!\w)", command, re.IGNORECASE):
+                span_owners.setdefault(command[match.start() : match.end()].casefold(), set()).add(entity_id)
+        named_options = {entity_id for owners in span_owners.values() if len(owners) == 1 for entity_id in owners}
+        if named_options == option_ids:
             return DraftLineResult(
                 "", (clarify_failure(base, raw, parsed, reply.prose, "clarify_invalid", ["clarify"]),)
             )
