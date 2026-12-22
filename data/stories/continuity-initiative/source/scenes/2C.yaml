@@ -84,7 +84,7 @@ outline:
   - $evidence_case.noun
   - the empty twin
   - $executive's price
-  prose: "Free in the corridor, with the purge running, $player has to act. There is no time to argue it out.\n\n$executive names her price for the carts: the $evidence_case.noun, on her desk. A guard stands at the first cart with his hand on the latch. Along the wall the carts stand loaded and strapped. $theorist carries an empty twin of the case he took from the audit office, and it hangs on his shoulder strap where $player can see it. Nobody tells her what to do. She weighs it herself:\n\n* **Hand it over.** The guard takes his hand off the latch and the carts stay where they are. The case is on $executive's desk, and $player will have to take it back.\n* **Swap.** $theorist gives $executive the empty twin and $player keeps the real case. The carts stay, but $executive expects the case she has been given, and the guards will be waiting for a real one.\n* **Refuse.** $player keeps the case, the guard pulls the latch, the carts roll and the detention sectors seal.\n\nIf she does none of these before the purge alarm sounds, the alarm drives them from the corridor and nothing is gained or lost."
+  prose: "Free in the corridor, with the purge running, $player has to act. There is no time to argue it out.\n\n$executive names her price for the carts: the $evidence_case.noun, on her desk. A guard stands at the first cart with his hand on the latch. Along the wall the carts stand loaded and strapped. $theorist carries an empty twin of the case he took from the audit office, and it hangs on his shoulder strap where $player can see it. Nobody tells her what to do. She weighs it herself:\n\n* **Hand it over.** The guard takes his hand off the latch and the carts stay where they are. The case is on $executive's desk, and $player will have to take it back.\n* **Swap.** $theorist gives $executive the empty twin and $player keeps the real case. The carts stay, but $executive expects the case she has been given, and the guards will be waiting for a real one.\n* **Refuse.** $player keeps the case, the guard pulls the latch, the carts roll and the detention sectors seal.\n\nIf she does none of these before the purge alarm sounds, the alarm drives the guards back, the guard at the first cart pulls the latch and the carts roll, though the sectors stay open."
 - id: 2C.4
   anchor: scene-2c4--living-with-the-choice
   title: Living With the Choice
@@ -105,7 +105,7 @@ outline:
   - emergency broadcast system
   - $executive’s secured office
   - combined mission
-  prose: "$friend's second message arrives through the maintenance people she has recruited: a folded ticket dropped by $player's boot, in $friend's hand, if the corridor still holds, or pressed into her palm in the stairwell if the alarm drove them out first. It marks a route into her partly unsecured holding block. It explains that the broadcast mast can carry the case's contents to the whole country and open the sealed detention sectors at the same time.\n\nThe broadcast can only be started by hand from $executive's secured office.\n\n$friend does not undo $player's choice. She makes the next move bigger than it."
+  prose: "$friend's second message arrives through the maintenance people she has recruited: a folded ticket pressed into $player's palm by a maintenance worker, in $friend's hand. It marks a route into her partly unsecured holding block. It explains that the broadcast mast can carry the case's contents to the whole country and open the sealed detention sectors at the same time.\n\nThe broadcast can only be started by hand from $executive's secured office.\n\n$friend does not undo $player's choice. She makes the next move bigger than it."
 facts:
   purge_clock_started:
     purpose: $antagonist.first has ordered valuable captives transferred and the rest destroyed within hours after $friend corrupts the records.
@@ -140,11 +140,11 @@ facts:
       source_entity: player
       fallback_text: The detention sectors seal behind the carts with a thud felt through the floor.
   purge_window_missed:
-    purpose: The purge alarm forced the group out before $player made a commitment.
+    purpose: The purge alarm sounded before $player made a commitment.
     delivery:
       source_kind: observation
       source_entity: executive
-      fallback_text: The purge alarm forces $player and $theorist out of the command corridor.
+      fallback_text: The purge alarm cuts off the argument in the command corridor before $player has made her choice.
   purge_recovery_ready:
     purpose: The purge alarm has lasted long enough for the neutral route recovery to move the group onward.
   purge_alarm_active:
@@ -217,8 +217,8 @@ facts:
     delivery:
       source_kind: message
       source_entity: friend
-      fallback_text: $friend's route into her holding block reaches $player on a folded ticket, dropped by a maintenance tech who does not look down.
-      nudge_text: A maintenance tech wheeling a mop bucket passes close and does not look up.
+      fallback_text: $friend's route into her holding block reaches $player on a folded ticket, pressed into her palm by a maintenance worker who does not look up.
+      nudge_text: A maintenance worker wheeling a mop bucket passes close and does not look up.
     on_assert:
     - move: route_ticket
       parent: player
@@ -279,7 +279,7 @@ beats:
       case_kept: false
       case_handed_over: false
       case_swapped: false
-    text: The purge alarm drives $player and $theorist back down the command corridor. Behind them the guard at the first cart pulls the latch, and the carts roll.
+    text: The purge alarm sounds along the command corridor, and the guards fall back to the doors. At the far end the guard at the first cart pulls the latch, and the carts roll through the far doors.
     verbatim: true
   - text: The purge alarm starts up along the command corridor.
     verbatim: true
@@ -401,7 +401,7 @@ reveals:
     available_when: "- $player and $theorist are in the command corridor.\n- $executive has come to meet them.\n- `executive_offer_heard` is true."
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance people\n- The $evidence_case.noun\n- The empty twin"
     dramatic_purpose: "- Make $executive's price and the purge one live confrontation.\n- Let $friend widen the choice without erasing its cost."
-    possible_realizations: "- $player hands the $evidence_case.noun over and the carts stay loaded.\n- $theorist slides the empty twin into $executive's hands and $player keeps the real case.\n- $player refuses and the carts roll.\n- A maintenance tech drops $friend's ticket by $player's boot."
+    possible_realizations: "- $player hands the $evidence_case.noun over and the carts stay loaded.\n- $theorist slides the empty twin into $executive's hands and $player keeps the real case.\n- $player refuses and the carts roll.\n- A maintenance worker presses $friend's ticket into $player's palm."
     effects: "- Sets one of `case_kept`, `case_handed_over`, `case_swapped`.\n- Sets `route_plan_ready`.\n- Sets `combined_broadcast_rescue_plan_known`."
     completion: "- $friend's route makes the combined broadcast and rescue plan known."
     abort: $lines.abort_2c
@@ -597,7 +597,7 @@ reveals:
     available_when: '- `purge_window_missed` is false.'
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance network\n- The $evidence_case.noun\n- $executive’s tablet"
     dramatic_purpose: '- Let the purge force the group onto $friend’s route without deciding $player’s commitment.'
-    possible_realizations: "- The purge alarm forces $player and $theorist out of the command corridor before $player has decided what to do with the $evidence_case.noun.\n- $executive’s offer and the purge order remain unresolved behind them.\n- $friend’s route arrives through the maintenance network.\n- It leads toward her holding block and $executive’s secured office.\n- The group learns that the office can broadcast the case's contents and open the detention sectors."
+    possible_realizations: "- The purge alarm sounds and the guards fall back before $player has decided what to do with the $evidence_case.noun.\n- $executive’s offer and the purge order remain unresolved behind them.\n- $friend’s route arrives through the maintenance network.\n- It leads toward her holding block and $executive’s secured office.\n- The group learns that the office can broadcast the case's contents and open the detention sectors."
     effects: "- Sets `executive_offer_active`.\n- Sets `antagonist_split_known`.\n- Sets `purge_clock_started`.\n- Sets `route_plan_ready`.\n- Sets `executive_office_required_for_broadcast`.\n- Sets `combined_broadcast_rescue_plan_known`.\n- Sets `purge_alarm_active`.\n- Does not set `case_kept`, `case_handed_over` or `case_swapped`."
     completion: '- $friend''s route is known and the case has not been given up or refused.'
     abort: '$lines.abort_2c'
@@ -996,4 +996,4 @@ lines:
   office_plan_2c: The route leads on to $executive's secured office, where the broadcast can be started by hand and the detention cells opened.
   abort_2c: '- The scene is no longer `2C`.'
   protected_boundary_2c: '- The uprising, $theorist’s sacrifice, and $antagonist.first’s deluge remain undisclosed.'
-  route_ticket_2c: "A maintenance worker wheeling a mop bucket presses a folded ticket into $player's palm and does not look up. It is in $friend's hand: a route into her holding block, down the stairs behind the notched door past the carts."
+  route_ticket_2c: "A maintenance worker wheeling a mop bucket presses a folded ticket into $player's palm and does not look up. It is in $friend's hand: a route into her holding block, down the stairs behind the notched door at the far end of the corridor."
