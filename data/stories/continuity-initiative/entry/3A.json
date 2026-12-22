@@ -11,10 +11,13 @@
       "SL-1C-B",
       "SL-1C-C",
       "SL-2A-I",
+      "SL-2B-A",
+      "SL-2B-B",
+      "SL-2B-C",
       "SL-2C-D",
       "SL-2C-I"
     ],
-    "turns": 37
+    "turns": 32
   },
   "runtime": {
     "active_event_ids": [
@@ -33,17 +36,16 @@
       "SL-1C-B",
       "SL-1C-C",
       "SL-2A-I",
+      "SL-2B-A",
+      "SL-2B-B",
+      "SL-2B-C",
       "SL-2C-D",
       "SL-2C-I",
-      "audit_nudge_2b",
-      "audit_recovery_2b",
-      "audit_window_2b",
       "bridge_1a_actionable_lead",
       "bridge_1b_departure",
       "bridge_1c_infiltration_needed",
       "bridge_2a_badge_in",
       "bridge_2b_archive_crisis",
-      "bridge_2b_missed_window_recovery",
       "bridge_2c_combined_plan",
       "bridge_2c_stairs_forced",
       "decision_case_2b",
@@ -61,12 +63,12 @@
       "watch_with_friend_3a"
     ],
     "phase": "crisis",
-    "scene_entered_at_turn": 37,
+    "scene_entered_at_turn": 32,
     "staged_cue_fact_id": null,
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 37
+    "turn_index": 32
   },
   "scene_id": "3A",
   "schema": 1,
@@ -80,24 +82,6 @@
     {
       "object": null,
       "predicate": "archive_crisis_understood",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "audit_reaches_stacks",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "audit_recovery_ready",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "audit_window_missed",
       "subject": "story",
       "value": "true"
     },
@@ -152,6 +136,12 @@
     {
       "object": null,
       "predicate": "combined_broadcast_rescue_plan_known",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "evidence_gap_development_record",
       "subject": "story",
       "value": "true"
     },
@@ -308,6 +298,24 @@
     {
       "object": null,
       "predicate": "knowledge_narrated",
+      "subject": "k_sl_2b_a_r3",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "knowledge_narrated",
+      "subject": "k_sl_2b_b_r5",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "knowledge_narrated",
+      "subject": "k_sl_2b_c_r3",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "knowledge_narrated",
       "subject": "k_sl_2c_d_r5",
       "value": "true"
     },
@@ -459,13 +467,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "2220"
-    },
-    {
-      "object": null,
-      "predicate": "sweep_let_them_walk",
-      "subject": "story",
-      "value": "true"
+      "value": "1920"
     },
     {
       "object": null,
@@ -505,7 +507,7 @@
     },
     {
       "object": null,
-      "predicate": "theorist_name_kept",
+      "predicate": "theorist_name_erased",
       "subject": "story",
       "value": "true"
     },
