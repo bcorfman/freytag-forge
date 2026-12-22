@@ -587,6 +587,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "audit_radio",
+        "value": "audit_desk"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "back_hall",
         "value": "friend_home"
       },
@@ -845,8 +851,14 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "audit_radio",
+        "value": "at the clerk's elbow"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "binder_cart",
-        "value": "on a crooked wheel at the mouth of the aisle"
+        "value": "top-heavy on one wobbling wheel at the mouth of the aisle"
       },
       {
         "object": null,
@@ -954,6 +966,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "audit_photo",
+        "value": "on"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "audit_radio",
         "value": "on"
       },
       {
