@@ -1,7 +1,7 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 9, 3C: 13.
+Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 11, 3C: 13.
 
 ## 1A
 
@@ -288,6 +288,8 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 9
 
 - `k_sl_3b_a_r1`: **reachable_by_nightly_journey**
 - `k_sl_3b_a_r2`: **reachable_by_nightly_journey**
+- `k_sl_3b_a_r3`: **reachable_by_nightly_journey**
+- `k_sl_3b_a_r4`: **reachable_by_nightly_journey**
 - `k_sl_3b_b_r1`: **reachable_by_nightly_journey**
 - `k_sl_3b_b_r2`: **reachable_by_nightly_journey**
 - `k_sl_3b_c_r1`: **reachable_by_nightly_journey**
@@ -302,9 +304,18 @@ Realization counts: 1A: 21, 1B: 11, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 9
 
 ### PRESSURE RESPONSES
 
-- `destruction_3b`: not exercised
+- `friend_valve_look_3b`: not exercised
+- `theorist_login_offer_3b`: not exercised
+- `theorist_login_used_3b`: not exercised
+- `office_cue_3b`: not exercised
+- `records_chime_3b`: not exercised
 - `relay_power_3b`: not exercised
-- `relay_drop_3b`: not exercised
+- `relay_cost_3b`: not exercised
+- `relay_aftermath_radio_3b`: not exercised
+- `relay_aftermath_water_3b`: not exercised
+- `bargain_fallback_3b`: not exercised
+- `charles_speaks_3b`: not exercised
+- `theorist_goes_3b`: not exercised
 
 ### ENTRY-STATE CLASSES
 
