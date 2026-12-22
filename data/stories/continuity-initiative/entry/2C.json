@@ -17,6 +17,8 @@
   "runtime": {
     "active_event_ids": [
       "SL-2C-C",
+      "SL-2C-D",
+      "SL-2C-F",
       "SL-2C-G"
     ],
     "cue_stages": [],

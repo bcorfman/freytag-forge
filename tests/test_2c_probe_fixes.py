@@ -83,7 +83,7 @@ def test_the_case_route_sentence_is_short_and_complete() -> None:
         assert (
             len(_collapse(entry.delivery_text))
             == {
-                "k_sl_2c_d_r3": 728,
+                "k_sl_2c_d_r3": 725,
                 "k_sl_2c_d_r4": 617,
                 "k_sl_2c_d_r5": 702,
             }[entry_id]

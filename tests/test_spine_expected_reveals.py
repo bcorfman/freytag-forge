@@ -95,7 +95,7 @@ def test_expected_reveal_ids_are_current_and_scene_specific(monkeypatch, tmp_pat
         "k_sl_2a_i_r3",
         "k_sl_2a_i_r4",
     }
-    assert "k_sl_2c_c_r1" in expected["2C"]
+    assert "k_sl_2c_d_r3" in expected["2C"]
     assert "k_sl_2c_a_r1" not in expected["2C"]
     assert {
         item_id

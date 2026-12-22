@@ -132,8 +132,8 @@ def test_scene_pressure_moments_load_for_2b_2c_and_1a(tmp_path):
             ],
             "theorist": [
                 sw(
-                    "$theorist steps between $player and the nearer guard, close enough to hide the empty twin on "
-                    "his strap from him."
+                    "$theorist steps between $player and the nearer guard and keeps his hands where the guard can see "
+                    "them."
                 )
             ],
             "clock": [
