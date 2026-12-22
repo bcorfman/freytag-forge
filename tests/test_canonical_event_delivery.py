@@ -19,14 +19,7 @@ DELIVERY_TEXT = (
     + sw(
         "$theorist.first’s voice comes through the emergency speakers. “Reports from other detention sites are reaching the "  # noqa: E501
     )
-    + "broadcast chamber. Families of the missing are calling there for news.” "
-    + sw(
-        "The emergency speakers crackle, and the calm voice of the emergency statement comes through, the one that signs off as the acting coordinator of the federal emergency response, breath in the same place and all. "  # noqa: E501
-        "“Residents are reminded that the broadcast chamber is closed. Do not return to the broadcast chamber.” Then $theorist.first, hoarse, coughing on the smoke from the relay housing: "  # noqa: E501
-        "“That's not $antagonist.first... that's me. He breathes on schedule... I'm breathing whenever I can get it... I'm not kidding about the chamber, $player.first. Everyone does what that dumb voice says... so I made it say something decent once. "  # noqa: E501
-        "$friend.first... hold on to her. Go up... Find out what home means now... and tell me about it someday.”"  # noqa: E501
-    )
-    + " Then his voice falls silent. Your "
+    + "broadcast chamber. Families of the missing are calling there for news.” Then his voice falls silent. Your "
     + sw(
         "barrier holds the way from the maintenance network to $executive.first's executive office open for now. The broadcast "  # noqa: E501
     )
