@@ -1161,7 +1161,7 @@ wants:
   theorist: To get through the locked doors ahead before the guards can regroup.
   senior_official: To get out, and to be believed when he says he was blamed for something he did not do.
 lines:
-  medical_point_3a: $friend lowers her voice. "They will rise on your word. But not into a sealed building. The surface gates need an authorization, and the one man down here who has it will not give it to me. He thinks I am another of their tests. They had him in the treatment wing tonight."
+  medical_point_3a: $friend lowers her voice. "They will rise on your word. But not into a sealed building. The surface gates need an authorization, and the one man down here who has it will not give it to me. He thinks I am another of their tests. The armored teams have sealed him in the treatment wing, and I have a runner at his door. Keep the captives ready to move."
   official_waits_3a: The senior official sits apart from the others, a headset hanging unused around his neck. He watches $friend with flat eyes. "Another test," he says. "Bring me one piece of paper that says I am not the man they say I am, and I will listen."
   friend_checkpoint_turns_3a: $friend turns toward the prisoners at the checkpoints.
   awake_captives_3a: 'They are awake: the dose they were given is for the trip, and it wears off in the detention block.'
@@ -1171,7 +1171,7 @@ lines:
   friend_greeting_really_3a: "\"You're really here,\" she says, her voice breaking."
   friend_wipes_3a: Then $friend wipes her eyes and turns back to her secret messages.
   prisoners_ready_3a: The prisoners here are ready to move, she says, and they will go on $player's word once there is a way out.
-  friend_points_3a: She lowers her voice. "They will rise on your word. But not into a sealed building. The surface gates need an authorization, and the one man down here who has it will not give it to me. He thinks I am another of their tests. They had him in the treatment wing tonight."
+  friend_points_3a: She lowers her voice. "They will rise on your word. But not into a sealed building. The surface gates need an authorization, and the one man down here who has it will not give it to me. He thinks I am another of their tests. The armored teams have sealed him in the treatment wing, and I have a runner at his door. Keep the captives ready to move."
   network_speech_3a: $friend.last's been organizing everyone with secret announcements over the $secret_channel.plural.
   watch_above_tag_3a: $player's watch is on her wrist, above an intake tag stamped $friend_designation.
   unhurried_moment_3a: For one unhurried moment nobody asks anything of either of them.
