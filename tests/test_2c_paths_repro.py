@@ -107,9 +107,12 @@ def _continue_3a(state: RuntimeState, engine: RuntimeEngine) -> tuple[tuple[str,
 def test_2c_static_requires_establishes_and_bridges() -> None:
     knowledge = PACKAGE.knowledge_indexes.by_id
     expected_2c = {
-        "k_sl_2c_c_r1": (("purge_window_missed",), ("executive_offer_heard",)),
-        "k_sl_2c_d_r3": (
+        "k_sl_2c_c_r1": (
+            ("purge_window_missed", "case_kept", "case_handed_over", "case_swapped"),
             ("executive_offer_heard",),
+        ),
+        "k_sl_2c_d_r3": (
+            (),
             (
                 "case_kept",
                 "detention_sectors_sealed",
@@ -120,10 +123,11 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
                 "route_plan_ready",
                 "executive_office_required_for_broadcast",
                 "combined_broadcast_rescue_plan_known",
+                "case_decided",
             ),
         ),
         "k_sl_2c_d_r4": (
-            ("executive_offer_heard",),
+            (),
             (
                 "case_handed_over",
                 "executive_offer_active",
@@ -132,10 +136,11 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
                 "route_plan_ready",
                 "executive_office_required_for_broadcast",
                 "combined_broadcast_rescue_plan_known",
+                "case_decided",
             ),
         ),
         "k_sl_2c_d_r5": (
-            ("executive_offer_heard",),
+            (),
             (
                 "case_swapped",
                 "executive_expects_decoy",
@@ -145,6 +150,7 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
                 "route_plan_ready",
                 "executive_office_required_for_broadcast",
                 "combined_broadcast_rescue_plan_known",
+                "case_decided",
             ),
         ),
     }

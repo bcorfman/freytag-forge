@@ -321,6 +321,7 @@ def test_shipped_package_declares_expected_world_effects() -> None:
         "case_taken",
         "route_plan_ready",
         "case_handed_over",
+        "case_swapped",
         "case_recovered",
         "case_secured",
         "possible_friend_reached",

@@ -173,7 +173,7 @@ REJECTIONS = [
     ("recovery reuses outcome storylet", _recovery_reuses_shared_storylet, "SL-2C-D"),
     ("recovery has no extra fact", _recovery_has_no_qualifying_realization, "purge_recovery_ready"),
     ("recovery awards both outcomes", _recovery_awards_both_outcomes, "purge_recovery_ready"),
-    ("recovery misses window activation", _recovery_does_not_require_window, "purge_window_missed"),
+    ("recovery misses window activation", _recovery_does_not_require_window, "does not require missed-window fact"),
 ]
 
 
