@@ -30,6 +30,7 @@ EARNED_DELIVERIES = (
     ("2C", "case_kept", "executive_offer_heard", "k_sl_2c_d_r3"),
     ("3B", "detention_locations_secured", "human_security_control", "k_sl_3b_b_r1"),
 )
+EARNED_DELIVERY_INPUTS = {"k_sl_3b_b_r1": "Hand the records to my friend."}
 
 
 def _state(scene_id: str, *, turn_index: int = 0) -> RuntimeState:
@@ -218,7 +219,7 @@ def test_earned_delivery_leaves_its_evidence_gap_unset(
         },
     )
 
-    engine.turn("Search my room.")
+    engine.turn(EARNED_DELIVERY_INPUTS.get(knowledge_id, "Search my room."))
 
     assert _asserted(state, delivery_id)
     assert not any(_asserted(state, gap_id) for gap_id in GAPS)

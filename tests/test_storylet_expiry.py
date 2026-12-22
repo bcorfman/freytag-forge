@@ -85,22 +85,23 @@ def test_real_package_requires_every_incident_route_storylet() -> None:
 
 
 def test_resolution_scene_stages_cues_but_not_deadline_escalation() -> None:
-    window = next(window for window in PACKAGE.pacing.scenes if window.scene_id == "3B")
-    engine, state = _engine_at("3B", window.handoff_after_turns)
+    """Scene 1B, whose deliveries are not all scheduled beats, shows the resolution-phase handoff rule."""
+    window = next(window for window in PACKAGE.pacing.scenes if window.scene_id == "1B")
+    engine, state = _engine_at("1B", window.handoff_after_turns)
     engine._activate_pacing()  # noqa: SLF001 - exercise the pacing boundary directly.
     assert state.staged_handoff_fact_ids
 
-    scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "3B")
+    scene = next(scene for scene in PACKAGE.scenes if scene.metadata.scene_id == "1B")
     metadata = scene.metadata.model_copy(update={"freytag_phase": "resolution"})
     package = PACKAGE.model_copy(
         update={
             "scenes": tuple(
-                item.model_copy(update={"metadata": metadata}) if item.metadata.scene_id == "3B" else item
+                item.model_copy(update={"metadata": metadata}) if item.metadata.scene_id == "1B" else item
                 for item in PACKAGE.scenes
             )
         }
     )
-    engine, state = _engine_at("3B", window.handoff_after_turns, package=package)
+    engine, state = _engine_at("1B", window.handoff_after_turns, package=package)
 
     engine._activate_pacing()  # noqa: SLF001 - exercise the pacing boundary directly.
 

@@ -245,24 +245,27 @@ def test_3a_exit_and_recovery_keep_the_assault_path_reachable() -> None:
     assert any("detention_uprising_started" in _asserted_facts(realization) for realization in route.realizations)
 
 
-def test_3b_relay_drop_is_a_verbatim_theorist_cost_after_power_failure() -> None:
-    """3B drops the relay after relay_power_3b and names the theorist in a verbatim line."""
+def test_3b_relay_cost_and_opening_are_verbatim_theorist_costs() -> None:
+    """3B opens the relay after power failure and records the injury as a text-less cost."""
     beats = _source_scene("3B").get("beats", [])
     relay_power = next((beat for beat in beats if beat.get("id") == "relay_power_3b"), None)
-    relay_drop = next((beat for beat in beats if beat.get("id") == "relay_drop_3b"), None)
+    relay_cost = next((beat for beat in beats if beat.get("id") == "relay_cost_3b"), None)
+    theorist_goes = next((beat for beat in beats if beat.get("id") == "theorist_goes_3b"), None)
 
     assert relay_power is not None
-    assert relay_drop is not None
-    if relay_power is None or relay_drop is None:
+    assert relay_cost is not None
+    assert theorist_goes is not None
+    if relay_power is None or relay_cost is None or theorist_goes is None:
         return
-    assert relay_drop.get("at_turn", -1) > relay_power.get("at_turn", -1)
-    say = relay_drop.get("say", []) or []
+    assert theorist_goes.get("at_turn", -1) > relay_power.get("at_turn", -1)
+    say = theorist_goes.get("say", []) or []
     assert say
-    assert any(line.get("verbatim") is True for line in say if isinstance(line, Mapping))
-    text = _say_text(relay_drop)
-    assert "theorist" in text and "relay" in text
-    assert (relay_drop.get("when") or {}).get("relay_power_failing") is True
-    assert relay_drop.get("sets", {}).get("theorist_hurt_at_relay") is True
+    assert all(isinstance(line, Mapping) and line.get("verbatim") is True for line in say)
+    text = _say_text(theorist_goes)
+    assert "theorist" in text and "relay chamber" in text
+    assert (relay_cost.get("when") or {}).get("relay_open") is False
+    assert relay_cost.get("sets", {}).get("theorist_hurt_at_relay") is True
+    assert relay_cost.get("say", []) == []
 
 
 def test_3b_relay_cost_does_not_take_the_confession_with_it() -> None:
