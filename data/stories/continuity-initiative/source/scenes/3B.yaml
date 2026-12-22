@@ -29,6 +29,7 @@ items:
 - national_broadcast_controls
 - emergency_surface_gates
 - detention_medical_records
+- executive_office_door
 setting: []
 prop_pool: []
 entry: "Doors slam shut a moment before they reach them. A camera swings to the next junction and waits. $theorist watches it settle. \"It isn't following us. It's waiting for us.\"\n\n$friend looks at the red valve wheels on the wall, then at the radio on $player's belt. \"Then give it somewhere else to wait.\"\n\n$player counts what she has: the relief valves on the water mains, the radio and $friend's people below, the diagnostics box on the wall (the same county make as the gate reader), and $theorist, who keeps watching the door readers. The broadcast controls are in the executive office at the end of these corridors. $secret_system holds every door between.\n\n"
@@ -238,6 +239,9 @@ placements:
     text: pinned flat on the desk
   national_broadcast_controls:
     parent: broadcast_chamber
+  executive_office_door:
+    parent: security_corridors
+    text: at the corridor's end, its badge reader dark
 beats:
 - id: friend_valve_look_3b
   at_turn: 2
@@ -417,7 +421,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player spins the relief valves open along the corridor wall, and every pressure warning in the facility fires at once. $secret_system cannot tell which emergency is real. Human operators take control. At the corridor's end $executive's door stands unwatched, and $friend is already looking at it.
+      text: $player spins the relief valves open along the corridor wall, and every pressure warning in the facility fires at once. $secret_system cannot tell which emergency is real. Human operators take control. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
       earn_when: opens, turns or spins the relief valves
     r2:
       realization_id: SL-3B-A-R2
@@ -439,7 +443,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player keys the radio and sends $friend's people to make noise in the wrong wing. Guards run toward it, and $friend hears her own people draw fire. Security leaves $secret_system's guidance and takes the doors by hand. At the corridor's end $executive's door stands unwatched, and $friend is already looking at it.
+      text: $player keys the radio and sends $friend's people to make noise in the wrong wing. Guards run toward it, and $friend hears her own people draw fire. Security leaves $secret_system's guidance and takes the doors by hand. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
       earn_when: uses the radio to send $friend's people somewhere else
     r3:
       realization_id: SL-3B-A-R3
@@ -461,7 +465,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $theorist keys his old login into the door reader. Every camera swings after the ghost route he makes, and human operators scramble to cover the doors. The system now knows exactly who he is. At the corridor's end $executive's door stands unwatched, and $friend is already looking at it.
+      text: $theorist keys his old login into the door reader. Every camera swings after the ghost route he makes, and human operators scramble to cover the doors. The system now knows exactly who he is. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
       earn_when: asks $theorist to use his old login or old access
     r4:
       realization_id: SL-3B-A-R4
@@ -483,7 +487,7 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player holds the county badge to the diagnostics box and triggers one false alarm after another in the empty service corridors. $secret_system cannot tell which emergency is real. Human operators take control, and the box logs whose badge opened it. At the corridor's end $executive's door stands unwatched, and $friend is already looking at it.
+      text: $player holds the county badge to the diagnostics box and triggers one false alarm after another in the empty service corridors. $secret_system cannot tell which emergency is real. Human operators take control, and the box logs whose badge opened it. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
       earn_when: works the diagnostics box or sends false alarms from it
 - id: sl_3b_e
   storylet_id: SL-3B-E
@@ -532,7 +536,7 @@ reveals:
       when:
         human_security_control: true
       text: $player and $friend enter the executive office. $theorist stays behind in the corridors and holds off the security forces. On the desk the treatment files lie open under $executive's signature, beside the marked site list.
-      earn_when: enters, reaches, goes or proceeds to, or makes their way to the office, or follows $friend there
+      earn_when: enters, reaches, goes or proceeds to, or makes their way to the office, opens or goes through $executive's door, or follows $friend there
 - id: sl_3b_b
   storylet_id: SL-3B-B
   title: $executive Bargains With the Only Thing She Still Has
@@ -834,7 +838,7 @@ exit:
   when_all:
   - broadcast_started
   needs: []
-  bridge: $player and $friend open the national channel while $theorist holds the relay open. Water rises through the outer access level.
+  bridge: $player and $friend open the national channel while $theorist holds the relay open.
 order:
   deliveries:
   - relay_open
@@ -850,7 +854,7 @@ wants:
 lines:
   group_enters_executive_office_in_3b: $player and $friend enter $executive’s office while $theorist holds off security forces.
   executive_screen_remote_channel_in_3b: The executive screen carries a remote channel marked $antagonist.first.
-  executive_office_waits_beyond_corridors_in_3b: The executive office waits at the end of the security corridors, its door unwatched.
+  executive_office_waits_beyond_corridors_in_3b: The executive office waits at the end of the security corridors, its door unwatched and open a hand's width.
   human_security_takes_control_in_3b: $secret_system has been overloaded enough that human security has taken direct control.
   group_reaches_executive_office_in_3b: $player and $friend have reached $executive’s office.
   antagonist_turns_emergency_real_in_3b: $antagonist.first locks down $executive's office, abandons her, and floods the outer access level.
