@@ -489,6 +489,8 @@
     "tests/test_world_placements.py": 5.29,
     "tests/test_world_seats.py": 2.06,
     "tests/test_world_second_package.py": 1.1,
-    "tests/test_3a_no_dead_end.py": 3.89
+    "tests/test_3a_no_dead_end.py": 3.89,
+    "tests/test_3a_authorization_item.py": 0.91,
+    "tests/test_3b_no_dead_end.py": 2.39
   }
 }
