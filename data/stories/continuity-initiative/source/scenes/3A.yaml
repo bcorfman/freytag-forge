@@ -43,9 +43,6 @@ entry_additions:
 - when:
   - transfer_door_forced
   text: The siren that started on the stairs is still sounding somewhere above. The captives have heard it too, and they are already looking toward the stairs.
-- when:
-  - transfer_door_opened
-  text: $friend sees the small notched piece of metal in $player's hand before she sees anything else. "You kept it," she says.
 entry_claims:
 - claim_id: k_scene_3a_entry
   says: Supporting the uprising is the immediate priority.
@@ -382,7 +379,7 @@ reveals:
       speaker_text:
         friend: I've been organizing everyone with secret announcements over our $secret_channel.plural.
         theorist: Dr. $lines.network_speech_3a
-      earn_when: finds $friend in detention, frees the captives, or helps $friend
+      earn_when: finds $friend in detention, goes to her or speaks to her, frees the captives, or helps $friend
       text_when:
       - when:
         - possible_friend_reached
