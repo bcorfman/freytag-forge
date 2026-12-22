@@ -91,6 +91,8 @@ places:
   broadcast_relay:
     name: Broadcast relay
     parent: regional_facility
+    aliases:
+    - relay
   security_corridors:
     name: security corridors
     parent: regional_facility
@@ -638,6 +640,7 @@ items:
     scoped_aliases:
     - case
     - sealed case
+    - steel case
     disclosure: public
     noun: data case
     owner: player
@@ -786,6 +789,8 @@ items:
     fixed: true
     scoped_aliases:
     - binders
+    - cart
+    - cart of binders
   sweep_reader:
     name: handheld reader
     kind: thing
@@ -809,6 +814,7 @@ items:
     - decoy
     - twin case
     - empty case
+    - twin
     kind: supporter
     disclosure: public
   broadcast_mast:

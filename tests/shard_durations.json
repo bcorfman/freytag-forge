@@ -492,6 +492,7 @@
     "tests/test_3a_no_dead_end.py": 3.89,
     "tests/test_3a_authorization_item.py": 0.91,
     "tests/test_3b_no_dead_end.py": 2.39,
-    "tests/test_draft_output_guards.py": 2.86
+    "tests/test_draft_output_guards.py": 2.86,
+    "tests/test_narrated_name_aliases.py": 0.63
   }
 }

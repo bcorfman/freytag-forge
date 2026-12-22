@@ -58,8 +58,8 @@ def test_the_camera_the_cart_tags_and_cases_are_declared_plainly_and_placed_in_2
         assert item_id in _scene().item_ids and item_id in _scene().item_placements, item_id
     assert items["corridor_camera"].scoped_aliases == ("camera",)
     assert items["cart_tags"].scoped_aliases == ("tags", "tag", "cart tag")
-    assert items["evidence_case"].scoped_aliases == ("case", "sealed case")
-    assert items["decoy_case"].aliases == ("decoy", "twin case", "empty case")
+    assert items["evidence_case"].scoped_aliases == ("case", "sealed case", "steel case")
+    assert items["decoy_case"].aliases == ("decoy", "twin case", "empty case", "twin")
     placements = _scene().item_placements
     assert placements["corridor_camera"].text and placements["cart_tags"].text and placements["decoy_case"].text
     assert placements["evidence_case"].text is None
