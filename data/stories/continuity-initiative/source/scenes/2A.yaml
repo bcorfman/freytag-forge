@@ -41,7 +41,7 @@ setting:
 - The cooling-service archive panel has no screen.
 - Using the cooling-service archive panel requires no further credentials.
 prop_pool: []
-entry: "They spent the night in $theorist's hideout arguing out how to get through this gate. What they have is two hi-vis jackets, a work order for a cooling-water fault that $theorist printed, and no badges. $player and $theorist stand at the facility gate while a shift supervisor walks out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he says. \"If there is a fault, show me. The cooling manifold is just inside the gate.\" Down the fence, a county pump tech works alone at a shed with his earbuds in, a badge swinging on his lanyard. $theorist murmurs, \"This is your field, $player. Be precise.\""
+entry: "They spent the night in $theorist's hideout arguing out how to get through this gate. What they have is two hi-vis jackets, a work order for a cooling-water fault that $theorist printed, and no badges. $player and $theorist stand at the facility gate while a shift supervisor walks out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he says. \"If there is a fault, show me. The cooling manifold is just inside the gate.\" Down the fence, a county pump tech works alone at a shed with his earbuds in, a badge swinging on his lanyard. \"If he asks who sent us, the county,\" $theorist breathes. \"If he asks which office, the other one. If he asks a third question, you faint.\" He murmurs, \"This is your field, $player. Be precise.\""
 entry_additions:
 - when:
   - possible_friend_reached

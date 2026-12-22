@@ -588,7 +588,7 @@ reveals:
       when:
         theorist_identified: true
         missing_may_be_alive: true
-      text: As patrols close in, $theorist opens a secured service gate without looking at its keypad. The storm-drain grate lifts without a sound, its latch freshly oiled. He leads $player through it.
+      text: As patrols close in, $theorist opens a secured service gate without looking at its keypad. The storm-drain grate lifts without a sound, its latch freshly oiled. "I oil it every week," he whispers. "Nobody else does. That's how you know a door is yours." He leads $player through it.
       earn_when: follows $theorist, flees or escapes through the service gate, opens or unlocks the gate, or goes into the storm drain or the tunnel
     r2:
       realization_id: SL-1B-C-R2
@@ -735,7 +735,7 @@ reveals:
       repeatable: false
       when:
         theorist_identified: false
-      text: "The loudspeaker on its pole starts the emergency statement again: a man's calm voice that signs off as the $loop_voice.office. The man by the service path mouths the words a half-beat ahead of it. He even takes the breath before the sign-off. When he sees $player watching, he stops."
+      text: "The loudspeaker on its pole starts the emergency statement again: a man's calm voice that signs off as the $loop_voice.office. The man by the service path mouths the words a half-beat ahead of it. He even takes the breath before the sign-off. When he sees $player watching, he stops. He shrugs. \"Same breath, same place, every pass. Everybody says that proves it's a tape. I say he's that disciplined.\""
       earn_when: listens to the loudspeaker or watches the stranger while the broadcast plays
 - id: sl_1b_h
   storylet_id: SL-1B-H
