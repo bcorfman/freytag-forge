@@ -424,7 +424,7 @@ reveals:
       repeatable: false
       when:
         manifold_fault_found: true
-      text: '$player tells him what he has been trying to tell upstairs: the pressure is bleeding off the return line, and the vents are hiding it. He stares at her. "They bury it upstairs," he says. "Every time." He signs them in on his own name, and the restricted infrastructure corridors are open to them. $lines.console_limits_2a $lines.console_cannot_open_2a'
+      text: '$player tells him what he has been trying to tell upstairs: the pressure is bleeding off the return line, and the vents are hiding it. He stares at her. "They bury it upstairs," he says. "Every time." He signs them in on his own name, and the restricted infrastructure corridors are open to them. On the corridor''s inspection console their temporary credentials bring up the water-pressure and door readouts. $lines.console_limits_2a $lines.console_cannot_open_2a'
       earn_when: diagnoses the cooling fault at the manifold and explains the pressure and ventilation problem to the shift supervisor
     r6:
       realization_id: SL-2A-C-R6
@@ -1023,7 +1023,7 @@ exit:
   when_all:
   - restricted_corridor_access
   needs: []
-  bridge: Inside the fence the corridors run on to the inspection console. Behind it, the cooling-service panel leads into the records archive.
+  bridge: Inside the fence the infrastructure corridors lead to a cooling-service panel, and behind it lies the records archive.
 order:
   deliveries:
   - service_level_access_known
