@@ -1760,7 +1760,7 @@ class RuntimeEngine(CanonicalEventMixin):
                     current = eligible_latest_turns.get(operation.fact_id)
                     if current is None or storylet.latest_turn < current:
                         eligible_latest_turns[operation.fact_id] = storylet.latest_turn
-        # Resolution scenes stage no deadline handoffs, so a beat-set fact there keeps its cue while a reveal can earn it.
+        # Resolution scenes stage no deadline handoffs: a beat-set fact there keeps its cue while a reveal can earn it.
         earnable_in_resolution = set() if self._escalation_eligible() else set(eligible_latest_turns)
         return tuple(
             sorted(
