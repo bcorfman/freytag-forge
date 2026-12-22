@@ -866,6 +866,13 @@ items:
     kind: thing
     fixed: false
     description: "A folded maintenance ticket in $friend's handwriting: the way down the stairs behind the notched door to her holding block."
+  executive_office_door:
+    name: office door
+    scoped_aliases:
+    - $executive's door
+    - executive office door
+    fixed: true
+    description: A heavy door at the end of the security corridors. Its badge reader went dark when the operators took the doors by hand.
 kinds:
   desk:
     is:
