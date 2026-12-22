@@ -215,7 +215,7 @@ placements:
     text: chained to the desk
   binder_cart:
     parent: secret_system_archive
-    text: top-heavy on one wobbling wheel at the mouth of the aisle
+    text: stacked high at the mouth of the aisle, ready to spill
   sweep_reader:
     parent: secret_system_archive
     text: in the supervisor's hand, sweeping the aisle ends
@@ -306,7 +306,7 @@ beats:
 - id: decision_case_2b
   at_turn: 2
   say:
-  - text: $player takes stock of the glass office. The clerk keeps one hand on her radio and answers it the moment it crackles, so a call on that radio would pull her away from the case. At the mouth of the aisle a cart of binders leans on one wobbling wheel, top-heavy enough that one shove would spill it across the aisle, and $theorist has not taken his eyes off it. Ahead of the supervisor a handheld reader sweeps each aisle end, chirping at any badge it does not know.
+  - text: $player takes stock of the glass office. The clerk keeps one hand on her radio and answers it the moment it crackles, so a call on that radio would pull her away from the case. At the mouth of the aisle a cart of binders stands stacked high, so top-heavy that one shove would spill it across the aisle, and $theorist has not taken his eyes off it. Ahead of the supervisor a handheld reader sweeps each aisle end, chirping at any badge it does not know.
     verbatim: true
   sets:
     case_options_seen: true
@@ -401,7 +401,7 @@ reveals:
       repeatable: false
       when:
         audit_window_missed: false
-      text: $theorist has been looking at the binder cart the whole time. When $player nods, he hooks a foot under its wobbling wheel and tips it. Two hundred pounds of binders hit the floor at the mouth of the aisle, and every head in the archive turns. The clerk is out of the glass office before the first binder stops sliding. $theorist's thumb is already in the seam of the lock he drew himself, and the chain drops. $player lifts the case. $lines.photo_under_case_2b $lines.file_retained_2b
+      text: $theorist has been looking at the binder cart the whole time. When $player nods, he hooks a foot under its lowest shelf and tips it. Two hundred pounds of binders hit the floor at the mouth of the aisle, and every head in the archive turns. The clerk is out of the glass office before the first binder stops sliding. $theorist's thumb is already in the seam of the lock he drew himself, and the chain drops. $player lifts the case. $lines.photo_under_case_2b $lines.file_retained_2b
       earn_when: pushes, shoves, jostles, tips or knocks over the binder cart, scatters its binders, or has $theorist do it
       draft_exact_handoff: true
     r3:

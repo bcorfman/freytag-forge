@@ -30,7 +30,19 @@ def test_the_binder_cart_can_be_moved_and_the_clerks_radio_is_a_thing() -> None:
 def test_the_cart_is_described_as_something_one_shove_would_spill() -> None:
     scene = load_document(SOURCE / "scenes" / "2B.yaml")
     assert "crooked" not in scene["placements"]["binder_cart"]["text"]
-    assert "wobbling wheel" in _beat(scene, "decision_case_2b")["say"][0]["text"]
+    assert "one shove" in _beat(scene, "decision_case_2b")["say"][0]["text"]
+
+
+def test_no_cart_wording_gives_the_narrator_a_reason_to_say_it_will_not_move() -> None:
+    """Staging replays: the model kept answering a shove with 'it doesn't budge' because of the wheel."""
+    scene = load_document(SOURCE / "scenes" / "2B.yaml")
+    texts = [scene["placements"]["binder_cart"]["text"]]
+    texts += [line["text"] for line in _beat(scene, "decision_case_2b")["say"]]
+    for reveal in scene["reveals"]:
+        for variant in reveal["variants"].values():
+            texts.append(variant.get("text", ""))
+            texts += [item["text"] for item in variant.get("text_when", [])]
+    assert not [text for text in texts if "wheel" in text.casefold()]
 
 
 def test_the_story_says_when_the_window_has_closed_and_the_recovery_hinges_on_a_failed_try() -> None:
