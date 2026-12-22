@@ -425,7 +425,7 @@ reveals:
       repeatable: false
       when:
         audit_window_missed: false
-      text: $theorist is already at the binder cart. He puts his shoulder to it and tips it, and whatever is still standing goes over. Binders skid across the mouth of the aisle, and every head in the archive turns. The clerk is out of the glass office before the first binder stops sliding. $theorist's thumb is already in the seam of the lock he drew himself, and the chain drops. $player lifts the case. $lines.photo_under_case_2b $lines.file_kept_2b $lines.plate_choice_2b
+      text: $theorist is already at the binder cart. Rocking or upright, it goes over for good when he puts his shoulder to it, and whatever is still standing goes down with it. Binders skid across the mouth of the aisle, and every head in the archive turns. The clerk is out of the glass office before the first binder stops sliding. $theorist's thumb is already in the seam of the lock he drew himself, and the chain drops. $player lifts the case. $lines.photo_under_case_2b $lines.file_kept_2b $lines.plate_choice_2b
       earn_when: pushes, shoves, jostles, tips or knocks over the binder cart, scatters its binders, or has $theorist do it
       draft_exact_handoff: true
     r3:
