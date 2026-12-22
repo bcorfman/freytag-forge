@@ -116,6 +116,11 @@ claims:
       - refuse
       - preserve
       - tell
+      - walk out
+      - walk off
+      - walk away
+      - head out
+      - go
     - - $theorist's name
       - $theorist.first $theorist.last
       - his name
@@ -123,6 +128,10 @@ claims:
       - the plate
       - brass plate
       - plate
+      - your name
+      - my name
+      - with the case
+      - with the steel case
     must_convey:
     - - $secret_system
       - architect
@@ -167,6 +176,10 @@ claims:
       - the plate
       - brass plate
       - plate
+      - your name
+      - scrape it off
+      - pry it off
+      - take it off
     must_convey:
     - - $secret_system
       - architect

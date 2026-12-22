@@ -210,6 +210,8 @@ facts:
     purpose: The scene has shown $friend and $theorist looking at the valve wheels and the diagnostics box, so the player's options are on the screen.
   records_chime_given:
     purpose: The scene has shown the treatment files under $executive's signature and the chime on the executive screen.
+  bargain_fallback_given_3b:
+    purpose: The scene has shown $executive pushing the marked site list across the desk without being pressed.
   relay_aftermath_radio_given:
     purpose: The scene has shown $theorist still speaking over the radio after he opened the relay.
   relay_aftermath_water_given:
@@ -289,7 +291,7 @@ beats:
   sets:
     records_chime_given: true
   say:
-  - text: $friend stops at the desk. The treatment files lie open under $executive's signature. On the wall the executive screen chimes, and $executive glances at it and goes pale.
+  - text: $friend stops at the desk. The treatment files lie open under $executive's signature. On the wall the executive screen chimes, a channel marked $antagonist.first. $executive goes pale and puts herself between the screen and $player.
     verbatim: true
 - id: relay_power_3b
   at_turn: 8
@@ -336,6 +338,7 @@ beats:
     detention_locations_offer_known: true
     detention_locations_secured: true
     case_recovered: true
+    bargain_fallback_given_3b: true
   say:
   - when:
       case_handed_over: true
@@ -625,6 +628,38 @@ reveals:
       - when:
         - case_handed_over
         text: $executive offers the detention-site locations. $friend secures them without trusting $executive. $lines.executive_screen_remote_channel_in_3b On the blotter the $evidence_case.noun is waiting where $player left it. $executive says, "Take it. Then see what it buys you." $player lifts it from the desk and puts it back under her arm.
+    r3:
+      realization_id: SL-3B-B-R3
+      intent: $player turns toward the chiming channel before $executive has bargained, and $executive trades the marked site list to keep $antagonist.first out of the room.
+      commits:
+        detention_locations_offer_known: true
+        detention_locations_secured: true
+        case_recovered: true
+      helps_exit: []
+      claim_id: k_sl_3b_b_r3
+      says: $player turns to the chiming executive screen, and $executive trades the marked site list to keep $antagonist.first from hearing them.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: public
+        character_ids: []
+        player_visible: true
+      voiceable: true
+      repeatable: false
+      when:
+        human_security_control: true
+        executive_office_reached: true
+        bargain_fallback_given_3b: false
+      text: $player turns to the executive screen. $executive catches her wrist. "Don't let him in. Not yet." She shoves the marked site list across the desk at $friend. "Every site. Every transfer. Just don't let him hear you're here." $friend takes the list without trusting her. On the wall the chime keeps going.
+      earn_when: reaches for, answers, switches on, or threatens to answer the chiming channel marked $antagonist.first
+      draft_exact_handoff: true
+      text_when:
+      - when:
+        - case_handed_over
+        text: $player turns to the executive screen. $executive catches her wrist. "Don't let him in. Not yet." She shoves the marked site list across the desk at $friend. "Every site. Every transfer. Just don't let him hear you're here." $friend takes the list without trusting her. On the blotter the $evidence_case.noun is waiting where $player left it. $executive says, "Take it. Then see what it buys you." $player lifts it from the desk and puts it back under her arm. On the wall the chime keeps going.
 - id: sl_3b_d
   storylet_id: SL-3B-D
   title: $antagonist.first Makes the Deluge Real
@@ -679,7 +714,8 @@ reveals:
       - when:
         - loop_voice_named
         text: Before $antagonist.first's face settles on the executive screen, $player knows the voice. It is the calm voice of the emergency statement, live this time. He locks down $executive's office. He floods the outer access level.
-      earn_when: answers or listens to $antagonist.first, or hears his remote voice
+      earn_when: answers, switches on, or listens to $antagonist.first's channel, or hears his remote voice
+      draft_exact_handoff: true
     r2:
       realization_id: SL-3B-D-R2
       intent: A remote order proves $antagonist.first has chosen to flood the access level rather than lose control of the evidence, leaving $executive trapped with the people she endangered.
