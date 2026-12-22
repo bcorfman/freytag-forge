@@ -67,7 +67,7 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
         "infrastructure corridor",
     ),
     "2C": ("command levels", "command level", "upper command corridors"),
-    "3A": ("detention level", "medical level", "Los Angeles surface"),
+    "3A": ("detention level", "medical level", "treatment wing", "treatment room", "Los Angeles surface"),
     "3B": (
         "Broadcast relay",
         "relay",
