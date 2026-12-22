@@ -198,6 +198,10 @@ facts:
       source_entity: theorist
       fallback_text: $theorist slides the empty twin from his strap into $executive's hands. The real $evidence_case.noun stays with $player.
       nudge_text: $theorist shifts the empty twin on his shoulder strap. He is looking at $player, not at $executive.
+    on_assert:
+    - move: decoy_case
+      parent: executive
+      text: under $executive's arm
   executive_expects_decoy:
     purpose: $executive believes she holds the real $evidence_case.noun and her guards will be waiting for it.
     delivery:
@@ -227,6 +231,12 @@ facts:
     purpose: $player has weighed handing over, swapping or refusing to give up the $evidence_case.noun.
   carts_rolling_seen:
     purpose: The guard at the first cart has been seen with his hand on the latch while $player has not yet chosen.
+  case_decided:
+    purpose: '$player has made a choice about the $evidence_case.noun: kept it, handed it over, or swapped it.'
+  alarm_decided_seen_2c:
+    purpose: The purge alarm has sounded after $player decided about the $evidence_case.noun.
+  door_cue_seen_2c:
+    purpose: $player has seen the notched plate on the stair door past the carts.
 placements:
   evidence_case:
     parent: player
@@ -257,8 +267,12 @@ beats:
   sets:
     case_options_seen_2c: true
   say:
-  - text: $player holds the $evidence_case.noun against her chest, and $executive's eyes never leave it. The guard at the first cart has his hand on the latch. If she hands it over, the latch stays shut and the carts stay loaded where they are; the case will be on $executive's desk. If she refuses and keeps it, he pulls the latch and the carts roll. $theorist shifts the empty twin on his shoulder strap, a matching case he must have lifted from the audit desk, and watches her face. A swap would buy the carts and keep the real case. She has seconds to decide.
+  - text: $player holds the $evidence_case.noun against her chest, and $executive's eyes never leave it. The guard at the first cart has his hand on the latch. If she hands it over, the latch stays shut and the carts wait loaded at the doors; the case will be on $executive's desk. If she refuses and keeps it, he hauls the latch back and the carts lurch forward. $theorist shifts a matching case on his shoulder strap and watches her face. A swap would buy the carts and keep the real case. She has seconds to decide.
     verbatim: true
+  when:
+    case_kept: false
+    case_handed_over: false
+    case_swapped: false
 - id: carts_rolling_2c
   at_turn: 3
   sets:
@@ -275,16 +289,45 @@ beats:
   sets:
     purge_window_missed: true
   say:
-  - when:
-      case_kept: false
-      case_handed_over: false
-      case_swapped: false
-    text: The purge alarm sounds along the command corridor, and the guards fall back to the doors. At the far end the guard at the first cart pulls the latch, and the carts roll through the far doors.
-    verbatim: true
-  - text: The purge alarm starts up along the command corridor.
+  - text: The purge alarm sounds along the command corridor, and the guards fall back to the doors. At the far end the guard at the first cart hauls the latch back, and the carts lurch through the far doors.
     verbatim: true
   delivers:
   - k_purge_window_missed
+  when:
+    case_kept: false
+    case_handed_over: false
+    case_swapped: false
+- id: purge_alarm_decided_2c
+  at_turn: 5
+  when:
+    case_decided: true
+  say:
+  - text: The purge alarm starts up along the command corridor.
+    verbatim: true
+  sets:
+    alarm_decided_seen_2c: true
+- id: door_cue_decided_2c
+  at_turn: 6
+  when:
+    case_decided: true
+    transfer_door_opened: false
+    transfer_door_forced: false
+  say:
+  - text: A plate set into the wall past the carts has three square notches cut in it.
+    verbatim: true
+  sets:
+    door_cue_seen_2c: true
+- id: door_forced_decided_2c
+  at_turn: 8
+  sets:
+    transfer_door_forced: true
+  when:
+    case_decided: true
+    transfer_door_opened: false
+    transfer_door_forced: false
+  say:
+  - text: $theorist kneels at the notched door beyond the carts, works the seam with a thin strip of metal, and leans. The lock cracks open. Somewhere above them a siren starts, thin and far away. "That will have been heard," he says. The door swings open on the stairs.
+    verbatim: true
 - id: purge_nudge_2c
   at_turn: 6
   sets:
@@ -320,6 +363,9 @@ reveals:
       latest_turn: 2
     available_while:
       purge_window_missed: false
+      case_kept: false
+      case_handed_over: false
+      case_swapped: false
     boundaries:
     - secret_system_phase_two
   from_outline:
@@ -327,7 +373,9 @@ reveals:
   - 2C.2
   - 2C.3
   notes:
-    available_when: '- `purge_window_missed` is false.'
+    available_when: '- `purge_window_missed` is false.
+
+      - No choice about the $evidence_case.noun has been made.'
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- $executive’s tablet\n- Broadcast uplink\n- Transfer carts"
     dramatic_purpose: '- Let $player answer $executive’s offer before the purge order and $theorist’s yes become known.'
     possible_realizations: "- $player answers $executive by speaking, bluffing, threatening, refusing, or staying silent.\n- $executive’s tablet reveals the purge order and that her people are on the list.\n- $theorist says yes.\n- The guards stand down and $theorist identifies the broadcast uplink and transfer carts."
@@ -369,6 +417,9 @@ reveals:
       repeatable: false
       when:
         purge_window_missed: false
+        case_kept: false
+        case_handed_over: false
+        case_swapped: false
       text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist looks at $player, then says, "Yes." The guards stand down, and $executive turns back to $player. $lines.theorist_choice_2c
       text_when:
       - when:
@@ -377,7 +428,7 @@ reveals:
       - when:
         - theorist_name_erased
         text: $lines.executive_offer_2c Her tablet chimes. She reads it, and her face changes. $lines.purge_order_2c $theorist says, "Yes." He glances at $player as he says it. The guards stand down, and $executive turns back to $player. $lines.theorist_choice_2c
-      earn_when: answers $executive's offer by speaking, bluffing, threatening, refusing, or staying silent
+      earn_when: 'speaks to $executive in any way: answers her offer, demands something, bargains, bluffs, threatens, refuses, or stays silent'
 - id: sl_2c_d
   storylet_id: SL-2C-D
   title: The Case Dilemma
@@ -387,8 +438,7 @@ reveals:
       earliest_turn: 0
       target_turn: 13
       latest_turn: 14
-    available_while:
-      executive_offer_heard: true
+    available_while: {}
     boundaries:
     - secret_system_phase_two
   from_outline:
@@ -398,7 +448,7 @@ reveals:
   - 2C.4
   - 2C.5
   notes:
-    available_when: "- $player and $theorist are in the command corridor.\n- $executive has come to meet them.\n- `executive_offer_heard` is true."
+    available_when: "- $player and $theorist are in the command corridor.\n- $executive has come to meet them."
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- $executive.first $executive.last\n- Dr. $friend.first $friend.last through the maintenance people\n- The $evidence_case.noun\n- The empty twin"
     dramatic_purpose: "- Make $executive's price and the purge one live confrontation.\n- Let $friend widen the choice without erasing its cost."
     possible_realizations: "- $player hands the $evidence_case.noun over and the carts stay loaded.\n- $theorist slides the empty twin into $executive's hands and $player keeps the real case.\n- $player refuses and the carts roll.\n- A maintenance worker presses $friend's ticket into $player's palm."
@@ -420,6 +470,7 @@ reveals:
         route_plan_ready: true
         executive_office_required_for_broadcast: true
         combined_broadcast_rescue_plan_known: true
+        case_decided: true
       helps_exit:
       - t_2c_3a
       from_outline:
@@ -444,6 +495,7 @@ reveals:
       - purge_chamber
       - evidence_case
       - transfer_carts
+      - holding_block
       reach: []
       relevance:
         entity_ids:
@@ -454,6 +506,7 @@ reveals:
         - purge_chamber
         - evidence_case
         - transfer_carts
+        - holding_block
         priority: 10
       audience:
         kind: public
@@ -461,10 +514,8 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      when:
-        executive_offer_heard: true
-      text: $player tightens her arms around the $evidence_case.noun. "No." $executive's mouth thins. She lifts two fingers, and the guard at the first cart pulls the latch. The carts roll through the far doors one after another, loaded and strapped, and somewhere below them the detention sectors seal with a thud felt through the floor. $executive does not watch them go. She watches $player. $lines.route_ticket_2c $lines.office_plan_2c
-      earn_when: tells $executive no and keeps the $evidence_case.noun, or refuses to hand it over
+      text: $player tightens her arms around the $evidence_case.noun. "No." $executive's mouth thins. She lifts two fingers, and the guard at the first cart hauls the latch back. The carts roll through the far doors in a line, loaded and strapped, and somewhere below them the detention sectors seal with a thud felt through the floor. $executive does not watch them go. She watches $player. $lines.route_ticket_2c $lines.office_plan_2c
+      earn_when: refuses $executive's price and keeps the $evidence_case.noun, or refuses to hand it over
     r4:
       realization_id: SL-2C-D-R4
       intent: $player gives $executive the $evidence_case.noun for the carts staying put.
@@ -476,6 +527,7 @@ reveals:
         route_plan_ready: true
         executive_office_required_for_broadcast: true
         combined_broadcast_rescue_plan_known: true
+        case_decided: true
       helps_exit:
       - t_2c_3a
       from_outline:
@@ -497,6 +549,7 @@ reveals:
       - purge_chamber
       - evidence_case
       - transfer_carts
+      - holding_block
       reach: []
       relevance:
         entity_ids:
@@ -507,6 +560,7 @@ reveals:
         - purge_chamber
         - evidence_case
         - transfer_carts
+        - holding_block
         priority: 10
       audience:
         kind: public
@@ -514,8 +568,6 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      when:
-        executive_offer_heard: true
       text: $player puts the $evidence_case.noun into $executive's hands. She weighs it, tips her head at the guard at the first cart, and the guard takes his hand off the latch. "They stay where they are," she says. "I do not waste what I hold." $theorist does not look at $player. $lines.route_ticket_2c $lines.office_plan_2c
       earn_when: hands the $evidence_case.noun to $executive, or gives her what she asked for
     r5:
@@ -530,6 +582,7 @@ reveals:
         route_plan_ready: true
         executive_office_required_for_broadcast: true
         combined_broadcast_rescue_plan_known: true
+        case_decided: true
       helps_exit:
       - t_2c_3a
       from_outline:
@@ -554,6 +607,7 @@ reveals:
       - evidence_case
       - decoy_case
       - transfer_carts
+      - holding_block
       reach: []
       relevance:
         entity_ids:
@@ -565,6 +619,7 @@ reveals:
         - evidence_case
         - decoy_case
         - transfer_carts
+        - holding_block
         priority: 10
       audience:
         kind: public
@@ -572,8 +627,6 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      when:
-        executive_offer_heard: true
       text: $player turns to $executive as if to hand the $evidence_case.noun across, and $theorist slides the empty twin from his strap into $executive's hands instead. She takes it without opening it, tips her head at the guard, and the guard takes his hand off the latch. "I will see it opened in my office," she says. The real $evidence_case.noun stays against $player's ribs. $lines.route_ticket_2c $lines.office_plan_2c
       earn_when: swaps the decoy for the real $evidence_case.noun, or has $theorist give $executive the empty twin
 - id: sl_2c_e
@@ -587,6 +640,9 @@ reveals:
       latest_turn: 10
     available_while:
       purge_window_missed: true
+      case_kept: false
+      case_handed_over: false
+      case_swapped: false
     boundaries:
     - secret_system_phase_two
   from_outline:
@@ -674,13 +730,12 @@ reveals:
       latest_turn: 6
     available_while:
       purge_window_missed: false
-      executive_offer_heard: true
     boundaries:
     - secret_system_phase_two
   from_outline:
   - 2C.2
   notes:
-    available_when: "- `purge_window_missed` is false.\n- `executive_offer_heard` is true."
+    available_when: "- `purge_window_missed` is false."
     participants: "- $player.first $player.last\n- $theorist.first $theorist.last\n- Corridor camera"
     dramatic_purpose: '- Let $player notice when the corridor camera stops watching $theorist.'
     possible_realizations: '- $player looks up at or watches the corridor camera.'
@@ -718,7 +773,6 @@ reveals:
       repeatable: false
       when:
         purge_window_missed: false
-        executive_offer_heard: true
       text: The corridor camera over the guards swings off $theorist and goes back to its slow sweep.
       earn_when: looks up at or watches the corridor camera
 - id: sl_2c_g
@@ -732,6 +786,7 @@ reveals:
       latest_turn: 6
     available_while:
       purge_window_missed: false
+      carts_gone: false
     boundaries:
     - secret_system_phase_two
   from_outline:
@@ -774,6 +829,7 @@ reveals:
       repeatable: false
       when:
         purge_window_missed: false
+        carts_gone: false
       text: "A woman in the nearest cart whispers through the strap: they were held below for a week and told tonight's transfer is a release. Nobody believes it. The tag on the rail carries a date that has already passed."
       earn_when: asks the captives in the carts what they were told, or talks to the people in the transfer carts
 - id: sl_2c_i
@@ -986,7 +1042,7 @@ pressure_moments:
   executive:
   - $executive glances at the guard at the far end and lowers her voice. "I can keep them looking at me for one more minute. After that, you are on your own."
   theorist:
-  - $theorist steps between $player and the nearer guard, close enough to hide the empty twin on his strap from him.
+  - $theorist steps between $player and the nearer guard and keeps his hands where the guard can see them.
   clock:
   - A guard's radio crackles at the far end of the corridor. He listens, then starts walking toward them.
 lines:

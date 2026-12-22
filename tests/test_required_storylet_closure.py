@@ -74,7 +74,7 @@ def test_real_package_closes_over_the_three_act_2_incidents() -> None:
     required = required_storylet_ids(PACKAGE)
     route_ids = {storylet.id for storylet in PACKAGE.storylet_routes.storylets}
 
-    # SL-2C-C is the earned 2C observation (executive_offer_heard); only its old argument version was cut.
+    # SL-2C-C is the optional 2C reaction to the offer; the case choice (SL-2C-D) no longer waits for it.
     assert {
         "SL-2A-C",
         "SL-2A-D",
@@ -85,7 +85,8 @@ def test_real_package_closes_over_the_three_act_2_incidents() -> None:
         "SL-2C-D",
         "SL-2C-E",
     } <= route_ids
-    assert {"SL-2A-D", "SL-2B-D", "SL-2C-C", "SL-2C-D", "SL-2C-E"} <= required
+    assert {"SL-2A-D", "SL-2B-D", "SL-2C-D", "SL-2C-E"} <= required
+    assert "SL-2C-C" not in required
     assert not {"SL-2A-A", "SL-2C-A", "SL-2C-B"} & route_ids
 
 
