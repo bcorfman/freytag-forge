@@ -88,6 +88,9 @@ places:
   medical_level:
     name: medical level
     parent: detention_level
+    aliases:
+    - treatment wing
+    - treatment room
   broadcast_relay:
     name: Broadcast relay
     parent: regional_facility
@@ -193,7 +196,7 @@ characters:
     kept_promise_line: $theorist looks at what $player is holding. "Looking at it again will not change it. Keep it the way you said you would."
   antagonist:
     name: Charles Jenkins
-    narrator_bio: A 58-year-old former senior government official with a forceful, disciplined manner and experience directing complex operations. He is $executive.first $executive.last's husband.
+    narrator_bio: A 58-year-old former government official with a forceful, disciplined manner and experience directing complex operations. He is $executive.first $executive.last's husband.
   executive:
     name: Rebecca Jenkins
     aliases:
