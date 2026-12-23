@@ -17,6 +17,7 @@ from storygame.runtime.state import RuntimeState, RuntimeStateError
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
+from tests.refusal_helpers import is_engine_refusal
 from tests.story_words import sw, sw_data
 
 ROOT = Path(__file__).parents[1]
@@ -221,7 +222,7 @@ def test_a_failed_line_with_no_player_named_name_still_says_that_did_not_work():
         ),
         repair_used=True,
     )
-    assert result.published.startswith("That did not work.")
+    assert is_engine_refusal(result.published)
 
 
 def test_the_locksmith_reply_commits_on_the_first_call():
@@ -282,7 +283,7 @@ def assert_refused_piece(setup, changes, expected):
     assert len(result.records) == 1
     record = result.records[0]
     assert result.published == record.text
-    assert result.published.startswith("That did not work.")
+    assert is_engine_refusal(result.published)
     assert record.stop == "piece_failure"
     assert record.outcome == "rejected"
     assert [refusal.model_dump(mode="json") for refusal in record.refusals] == expected

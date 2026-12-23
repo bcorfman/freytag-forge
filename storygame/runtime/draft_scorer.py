@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from storygame.runtime.draft_history import records_from_log
 from storygame.runtime.draft_pacing import stall_count
 from storygame.runtime.draft_record import PieceRecord
+from storygame.runtime.draft_refusal import names_a_thing
 from storygame.runtime.draft_state import UNSCORED, _load, _resolve, score_state_term
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.state import RuntimeState
@@ -397,7 +398,7 @@ def score_line(
                     record.fallback and record.stop == "piece_failure" and record.text and record.text in published
                 ):
                     continue
-                if visible_clause in record.text:
+                if visible_clause in record.text or names_a_thing(record.text, protagonist_name(package)):
                     matched = True
                     break
             if not matched:
