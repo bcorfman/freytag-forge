@@ -90,6 +90,8 @@ EXPECTED_PLACE_FORMS_BY_SCENE = {
     ),
 }
 
+GUARD_SCENES = {"1C", "2C", "3A", "3C"}
+GUARD_ALIASES = ("guard", "corridor guards", "her guards", "armored guards", "armored team", "armored teams")
 EXPECTED_SCOPED_ALIASES_BY_SCENE = {
     "1A": {
         "chair": "workstation_chair",
@@ -188,7 +190,6 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "plate": "case_plate",
     },
     "2C": {
-        "guards": "corridor_guards",
         "guard": "corridor_guards",
         "camera": "corridor_camera",
         "tags": "cart_tags",
@@ -388,6 +389,8 @@ def test_late_scene_place_and_scoped_alias_declarations_are_characterized() -> N
                 "speaker": "park_loudspeaker",
                 "barrier": "checkpoint_barrier",
             }
+        if scene_id in GUARD_SCENES:
+            expected = {**expected, **{alias: "corridor_guards" for alias in GUARD_ALIASES}}
         assert _scoped_aliases(scene) == expected
 
 

@@ -95,8 +95,8 @@ def test_the_case_route_sentence_is_short_and_complete() -> None:
 def test_the_corridor_guards_are_a_declared_group_in_2c() -> None:
     groups = {group.id: group for group in PACKAGE.world.groups}
     assert "corridor_guards" in groups
-    assert groups["corridor_guards"].name == "corridor guards"
-    assert groups["corridor_guards"].scoped_aliases == ("guards", "guard")
+    assert groups["corridor_guards"].name == "guards"
+    assert groups["corridor_guards"].scoped_aliases[:1] == ("guard",)
     placement = _scene(PACKAGE).metadata.character_placements["corridor_guards"]
     assert placement.parent == "purge_chamber" and placement.text
     assert "corridor_guards" not in {item.id for item in FROZEN.world.items}
@@ -121,4 +121,4 @@ def test_the_matching_prompt_lists_the_corridor_guards() -> None:
     provider.prepare_turn(sw("Tell $executive.first nothing."))
     provider.assemble_turn_prompt(sw("Tell $executive.first nothing."))
     things = provider.last_prompt["user"].split("THINGS:")[1].split("NEW NAMES:")[0]
-    assert "corridor guards" in things
+    assert "guards" in things

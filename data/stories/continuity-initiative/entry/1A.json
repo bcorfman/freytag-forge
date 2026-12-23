@@ -94,6 +94,12 @@
       {
         "object": "captive",
         "predicate": "wk_axis",
+        "subject": "messenger_3a",
+        "value": "free"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
         "subject": "neighbor",
         "value": "free"
       },
