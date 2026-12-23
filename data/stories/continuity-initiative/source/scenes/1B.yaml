@@ -255,16 +255,16 @@ beats:
   - when:
       player_marked_by_patrol: true
     text: The pursuers already have a description of $player. They are closing in through the park.
-    verbatim: false
+    verbatim: true
   - text: The pursuers are closing in through the park. The pursuit is not over.
-    verbatim: false
+    verbatim: true
 - id: park_lockdown_1b
   at_turn: 8
   sets:
     park_lockdown_spreading: true
   say:
   - text: Emergency teams close the footpaths one by one. The service exits are becoming the only way out of the park.
-    verbatim: false
+    verbatim: true
 - id: stranger_glances_1b
   at_turn: 3
   when:
