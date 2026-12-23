@@ -293,6 +293,8 @@ beats:
   say:
   - when:
       case_taken: true
+      theorist_name_kept: false
+      theorist_name_erased: false
     text: The shift supervisor is one aisle over. Every word has to stay a whisper, and $theorist's thumbnail has not left the edge of the plate.
     verbatim: true
   - text: The shift supervisor is close to the archive stacks. Every word between $player and $theorist has to stay a whisper.

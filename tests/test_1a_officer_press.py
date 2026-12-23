@@ -17,7 +17,7 @@ COMMAND = "Feel under the drawer."
 WITNESSED_CARD_REVEAL = "k_sl_1a_b_r0w"
 PRESS_TEXT = story_text("beat:officer_presses_1a.say[0].text", package=PACKAGE)
 ACKNOWLEDGING_DEPARTURE_TEXT = story_text("beat:patrol_leaves_1a.say[0].text", package=PACKAGE)
-PLAIN_DEPARTURE_TEXT = "The patrol pulls away from the curb."
+PLAIN_DEPARTURE_TEXT = story_text("beat:patrol_leaves_1a.say[1].text", package=PACKAGE)
 
 
 def _neutral_provider(_command: str) -> dict[str, object]:
@@ -41,6 +41,7 @@ def _state(
     for fact_id, value in (
         ("patrol_on_scene", patrol_on_scene),
         ("patrol_in_house", patrol_in_house),
+        ("officer_entered_house", patrol_in_house),
         ("card_challenged", card_challenged),
         ("officer_demanded_card", officer_demanded_card),
     ):
