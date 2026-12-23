@@ -679,6 +679,7 @@ reveals:
         - gate_authorization_with_friend
         text: $player restores the pumps and holds the barrier until the last captive is through. At the surface gates $friend uses the authorization $player gave her, and the gates release once. The lower levels still stand.
       earn_when: restores power to the drainage pumps, starts them, or holds the watertight barrier
+      draft_exact_handoff: true
     r2:
       realization_id: SL-3C-C-R2
       intent: Give up the lower levels so the captives can pass, then release the surface gates.
