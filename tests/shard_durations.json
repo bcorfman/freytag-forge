@@ -151,6 +151,7 @@
     "tests/test_authoring_view.py": 3.04,
     "tests/test_beat_where_format.py": 5.17,
     "tests/test_beat_where_runtime.py": 2.58,
+    "tests/test_beats_see_this_turns_changes.py": 1.63,
     "tests/test_bench.py": 7.86,
     "tests/test_bench_item_facts.py": 24.6,
     "tests/test_bench_package_canon.py": 1.75,
@@ -408,7 +409,9 @@
     "tests/test_package_audit.py": 3.72,
     "tests/test_package_validation_refusals.py": 4.6,
     "tests/test_package_view_scope.py": 4.39,
+    "tests/test_patrol_and_window_lines.py": 1.7,
     "tests/test_penalty_rubric.py": 0.51,
+    "tests/test_people_in_other_places.py": 2.84,
     "tests/test_persona_escalation.py": 0.01,
     "tests/test_phase1_slice_playthroughs.py": 0.01,
     "tests/test_phase3_evidence.py": 0.45,
@@ -532,8 +535,6 @@
     "tests/test_world_model.py": 2.93,
     "tests/test_world_placements.py": 5.29,
     "tests/test_world_seats.py": 2.06,
-    "tests/test_world_second_package.py": 1.1,
-    "tests/test_beats_see_this_turns_changes.py": 1.63,
-    "tests/test_patrol_and_window_lines.py": 1.7
+    "tests/test_world_second_package.py": 1.1
   }
 }

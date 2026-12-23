@@ -69,6 +69,46 @@ def elsewhere_line(state, missing_name: str) -> str | None:
     return f"{subject} is not in reach. It is {where}."
 
 
+def people_elsewhere_line(state, entity_ids: Sequence[str]) -> str:
+    """Say where named people are when they sit in another reachable place."""
+    world = world_for(state.package, state.facts)
+
+    def subject_name(entity_id: str) -> str:
+        names = world.names(entity_id)
+        article_aliases = [alias for alias in names[1:] if alias.casefold().startswith("the ")]
+        return min(article_aliases, key=len) if article_aliases else bearing_name(state, entity_id)
+
+    names_by_area: dict[str | None, list[str]] = {}
+    place_by_area: dict[str | None, str | None] = {}
+    area_order: list[str | None] = []
+    for entity_id in entity_ids:
+        area_id = world.area(entity_id)
+        if area_id not in names_by_area:
+            names_by_area[area_id] = []
+            place_by_area[area_id] = world.place_text(entity_id)
+            area_order.append(area_id)
+        names_by_area[area_id].append(subject_name(entity_id))
+
+    clauses = []
+    for area_id in area_order:
+        names = names_by_area[area_id]
+        subject = " and ".join(name[:1].upper() + name[1:] for name in names)
+        verb = "is" if len(names) == 1 else "are"
+        area_name = world.name(area_id)
+        place_text = place_by_area[area_id]
+        location = area_name if place_text is None else f"{area_name}, {place_text}"
+        clauses.append(f"{subject} {verb} {location}")
+
+    location_sentence = clauses[0] if len(clauses) == 1 else ", ".join(clauses[:-1]) + ", and " + clauses[-1]
+    protagonist = protagonist_name(state.package)
+    endings = (
+        f"{protagonist} would have to go there to do that.",
+        f"Not from here. {protagonist} would have to go over.",
+        f"From here, {protagonist} could only call out.",
+    )
+    return f"{location_sentence}. {endings[state.turn_index % 3]}"
+
+
 def _command_names(state, command: str | None, entity_id: str) -> bool:
     if not command:
         return False
