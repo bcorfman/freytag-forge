@@ -211,7 +211,7 @@ def test_spent_reveal_never_escalates(monkeypatch) -> None:
     state.cue_stages = (CueStage(fact_id=FACT_ID, stage=1, last_turn=1, visit_entered_at=0),)
     state.turn_index = 13
     state.facts.assert_fact(Fact(predicate="key_evidence_recovered", subject="story", value="true"))
-    state.fired_event_ids.update(("SL-1A-B", "SL-1A-D"))
+    state.fired_event_ids.update(("SL-1A-B", "SL-1A-D", "card_unread_1a"))
     provider = _stubbed_cloudflare_provider(monkeypatch, state, *(["The room remains quiet."] * 30))
     engine = RuntimeEngine(state, provider)
     assert not engine._cue_reveal_available(FACT_ID)

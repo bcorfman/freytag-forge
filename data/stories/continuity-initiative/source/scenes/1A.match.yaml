@@ -666,6 +666,12 @@ claims:
     action_evidence: []
     must_convey: []
     leak_terms: []
+  k_card_read_1a:
+    aliases:
+    - the files from the card have been read in the truck
+    action_evidence: []
+    must_convey: []
+    leak_terms: []
 deliveries:
   federal_program_known:
     must_convey:
