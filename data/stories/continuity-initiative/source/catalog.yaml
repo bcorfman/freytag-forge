@@ -880,6 +880,13 @@ items:
     - her radio
     - clerk's radio
     fixed: true
+  floodwater:
+    name: floodwater
+    scoped_aliases:
+    - water
+    - flood
+    kind: thing
+    fixed: true
 kinds:
   desk:
     is:

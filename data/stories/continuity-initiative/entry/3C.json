@@ -1259,6 +1259,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "floodwater",
+        "value": "maintenance_network"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "freight_terminal",
         "value": "regional_facility"
       },
@@ -1812,6 +1818,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "facility_perimeter",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "floodwater",
         "value": "in"
       },
       {
