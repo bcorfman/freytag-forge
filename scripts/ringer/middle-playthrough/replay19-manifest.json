@@ -1,0 +1,37 @@
+{
+ "run_name": "freytag-middle-playthrough-2",
+ "workdir": "/home/bcorfman/dev/ringer-work/middle-playthrough-2-work",
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "replay19-1B",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 900,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check plays fixed commands in scene 1B on staging and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_scene_replay19.sh 1B replay19-1B",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough-2/replay19-1B/scripted.json"
+   ],
+   "verified": "scripted 1B run wrote a report"
+  },
+  {
+   "key": "replay19-1C",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 900,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check plays fixed commands in scene 1C on staging and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_scene_replay19.sh 1C replay19-1C",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough-2/replay19-1C/scripted.json"
+   ],
+   "verified": "scripted 1C run wrote a report"
+  }
+ ]
+}
