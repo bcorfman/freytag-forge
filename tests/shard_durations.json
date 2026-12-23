@@ -519,6 +519,7 @@
     "tests/test_world_placements.py": 5.29,
     "tests/test_world_seats.py": 2.06,
     "tests/test_world_second_package.py": 1.1,
-    "tests/test_3a_treatment_wing_door_is_a_thing.py": 0.68
+    "tests/test_3a_treatment_wing_door_is_a_thing.py": 0.68,
+    "tests/test_1b_forced_finds.py": 3.4
   }
 }

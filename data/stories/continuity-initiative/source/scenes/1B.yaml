@@ -586,6 +586,7 @@ reveals:
         bench_clues_recovered: true
       text: The man looks from the photograph to $player. "$lines.theorist_introduction_1b The missing people are being moved alive." $lines.tactical_team_closing_1b $lines.theorist_gate_access_1b He tells $player to follow him.
       earn_when: shows, holds up, hands, asks, questions, approaches, or confronts the man, watcher, or stranger with $friend's photograph
+      draft_exact_handoff: true
     r2:
       realization_id: SL-1B-B-R2
       intent: $player questions the man about $friend; $theorist admits he knew her and that the missing may still be alive, but withholds the protected $secret_system role.
@@ -694,6 +695,7 @@ reveals:
         missing_may_be_alive: true
       text: $theorist enters a code no civilian should know, his fingers moving without a glance at the keypad. It gets them clear toward the freight route. $player trusts him less.
       earn_when: asks or tells $theorist to use the gate code or to open the gate
+      draft_exact_handoff: true
 - id: sl_1b_f
   storylet_id: SL-1B-F
   title: Left Behind
