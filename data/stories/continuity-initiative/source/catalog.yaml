@@ -252,6 +252,9 @@ characters:
     - audit clerk
     - clerk
     narrator_bio: An audit clerk in her fifties with a radio at her elbow and twenty years of watching shift changes from the same chair. She answers the radio the moment it crackles and never leaves the case unwatched, but she is not paid to be brave.
+  messenger_3a:
+    name: messenger
+    narrator_bio: A quick, tight-lipped messenger who carries $friend's messages between the captives and the staff who help them, and never stops to explain.
 groups:
   captives:
     name: detention captives
@@ -261,10 +264,14 @@ groups:
     - captives
     - captive
   corridor_guards:
-    name: corridor guards
+    name: guards
     scoped_aliases:
-    - guards
     - guard
+    - corridor guards
+    - her guards
+    - armored guards
+    - armored team
+    - armored teams
 items:
   key_evidence:
     name: $friend's $key_evidence.noun

@@ -202,6 +202,9 @@ facts:
     - move: executive
       parent: broadcast_chamber
       text: at the broadcast controls
+    - move: corridor_guards
+      parent: broadcast_chamber
+      text: at $executive's back
   pumps_call_given_3c:
     purpose: $theorist has called the pump and barrier problem over the emergency speakers.
   executive_taken_by_prisoners_3c:
@@ -230,6 +233,8 @@ placements:
     text: on the roof above the broadcast chamber
   floodwater:
     parent: maintenance_network
+  corridor_guards:
+    parent: executive_office
 beats:
 - id: antagonist_cuts_in_3c
   at_turn: 1

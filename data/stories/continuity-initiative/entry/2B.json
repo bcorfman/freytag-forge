@@ -487,6 +487,12 @@
       {
         "object": "captive",
         "predicate": "wk_axis",
+        "subject": "messenger_3a",
+        "value": "free"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
         "subject": "neighbor",
         "value": "free"
       },
@@ -651,6 +657,12 @@
         "predicate": "wk_parent",
         "subject": "cooling_service_archive_panel",
         "value": "infrastructure_corridors"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "corridor_guards",
+        "value": "dock_ramp"
       },
       {
         "object": null,
@@ -895,6 +907,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "corridor_guards",
+        "value": "walking the captives down the ramp"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "evidence_case",
         "value": "chained to the desk"
       },
@@ -1034,6 +1052,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "cooling_service_archive_panel",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "corridor_guards",
         "value": "in"
       },
       {
