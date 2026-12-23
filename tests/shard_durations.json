@@ -111,6 +111,7 @@
     "tests/test_3a_authorization_cue.py": 0.13,
     "tests/test_3a_authorization_item.py": 0.91,
     "tests/test_3a_no_dead_end.py": 3.89,
+    "tests/test_3a_official_ending_lines_exclusive.py": 1.7,
     "tests/test_3a_records_followup.py": 0.8,
     "tests/test_3a_reunion_coherence.py": 1.61,
     "tests/test_3b_no_dead_end.py": 2.39,
@@ -125,6 +126,7 @@
     "tests/test_3c_kristin_place.py": 0.0,
     "tests/test_3c_phase_one_delivery.py": 0.48,
     "tests/test_3c_post_broadcast_ladder.py": 2.9,
+    "tests/test_3c_pumps_are_forced.py": 2.66,
     "tests/test_absent_thing_rule.py": 0.2,
     "tests/test_act2_knowledge_sources.py": 0.06,
     "tests/test_action_contract.py": 0.57,
@@ -158,6 +160,7 @@
     "tests/test_canon_journey.py": 11.84,
     "tests/test_canonical_entry_path.py": 23.26,
     "tests/test_canonical_event_delivery.py": 1.0,
+    "tests/test_carried_ticket_does_not_lure.py": 0.03,
     "tests/test_carry_matrix.py": 4.9,
     "tests/test_character_short_name.py": 0.04,
     "tests/test_closed_place_travel.py": 0.19,
@@ -239,6 +242,7 @@
     "tests/test_draft_pressure.py": 1.08,
     "tests/test_draft_questions.py": 1.0,
     "tests/test_draft_record.py": 0.31,
+    "tests/test_draft_refusal_lines.py": 0.22,
     "tests/test_draft_remembered.py": 1.0,
     "tests/test_draft_repair.py": 1.8,
     "tests/test_draft_reply.py": 0.5,
@@ -282,6 +286,7 @@
     "tests/test_facility_locks.py": 0.56,
     "tests/test_fact_store_index.py": 0.05,
     "tests/test_failure_report.py": 0.03,
+    "tests/test_fallback_says_where_a_thing_is.py": 0.11,
     "tests/test_fixed_refusal.py": 1.87,
     "tests/test_fixed_thing_marker.py": 0.89,
     "tests/test_fused_segment_repair.py": 1.08,
@@ -513,10 +518,6 @@
     "tests/test_world_model.py": 2.93,
     "tests/test_world_placements.py": 5.29,
     "tests/test_world_seats.py": 2.06,
-    "tests/test_world_second_package.py": 1.1,
-    "tests/test_3c_pumps_are_forced.py": 2.66,
-    "tests/test_fallback_says_where_a_thing_is.py": 0.11,
-    "tests/test_3a_official_ending_lines_exclusive.py": 1.7,
-    "tests/test_carried_ticket_does_not_lure.py": 0.03
+    "tests/test_world_second_package.py": 1.1
   }
 }

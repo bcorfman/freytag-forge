@@ -7,6 +7,7 @@ from storygame.runtime.draft_scorer import score_line
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.world_model import world_for
+from tests.refusal_helpers import is_engine_refusal
 from tests.story_words import sw
 from tests.test_draft_turn import reply, state_for
 
@@ -23,8 +24,8 @@ def test_rejected_piece_publishes_goal_and_visible_thing():
     assert record.stop == "piece_failure"
     assert record.fallback is True
     assert result.published == record.text
-    assert result.published.startswith("That did not work.")
-    assert " can see " in result.published
+    assert is_engine_refusal(result.published)
+    assert "the drawer" in result.published
     assert state.turn_index == 0
 
 
@@ -32,7 +33,7 @@ def test_fallback_line_does_not_name_the_goal():
     state = state_for()
     result = run_draft_line(state, "Examine the back door.", _bad_json, repair_used=True)
 
-    assert result.published == "That did not work. Kristin can see the drawer."
+    assert result.published == "Kristin starts to look closer, and the drawer pulls the eye back."
     assert "Goal" not in result.published
 
 
@@ -184,8 +185,8 @@ def test_bad_addition_search_does_not_use_a_fallback_sentence():
     assert all("glass" in item for item in published)
 
 
-def test_other_failures_keep_the_old_line():
+def test_other_failures_publish_a_line_for_the_verb():
     state = state_for()
     result = run_draft_line(state, "Examine the back door.", _bad_json, repair_used=True)
 
-    assert result.published.startswith("That did not work.")
+    assert is_engine_refusal(result.published)

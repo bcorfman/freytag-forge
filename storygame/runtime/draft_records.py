@@ -196,7 +196,9 @@ def finish_refusal(
         discovery=discovery,
         review=review,
         fallback=fallback,
-        text=fallback_line(fallback_state, offered, missing_name=missing_name) if fallback else "",
+        text=fallback_line(fallback_state, offered, missing_name=missing_name, command=base.get("command"))
+        if fallback
+        else "",
         stopped_by_call_limit=stopped_by_call_limit,
     )
     return PieceRecord(**values)
