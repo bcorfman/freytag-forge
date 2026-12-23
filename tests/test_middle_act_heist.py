@@ -111,16 +111,19 @@ def test_2b_audit_case_catalog_items_and_placements_exist() -> None:
     assert scene.item_placements.get("evidence_case").parent == "audit_desk"
 
 
-def test_2b_case_fact_moves_the_case_and_name_facts_do_not() -> None:
-    """2B declares case_taken as the custody move, while the plate-name facts have no item moves."""
+def test_2b_case_fact_moves_the_case_and_only_the_scrape_moves_the_plate() -> None:
+    """2B declares case_taken as the custody move; only scraping the name moves anything, and only the plate."""
     facts = _source_scene("2B").get("facts", {})
     assert "case_taken" in facts
     case_moves = [operation for operation in facts["case_taken"].get("on_assert", []) if operation.get("move")]
     assert any(
         operation.get("move") == "evidence_case" and operation.get("parent") == "player" for operation in case_moves
     )
-    for fact_id in ("theorist_name_kept", "theorist_name_erased"):
-        assert not any(operation.get("move") for operation in facts.get(fact_id, {}).get("on_assert", []))
+    assert not any(operation.get("move") for operation in facts.get("theorist_name_kept", {}).get("on_assert", []))
+    scrape_moves = [
+        operation for operation in facts["theorist_name_erased"].get("on_assert", []) if operation.get("move")
+    ]
+    assert [operation["move"] for operation in scrape_moves] == ["case_plate"]
 
 
 def test_2b_case_storylet_has_three_routes_and_commits_case_taken() -> None:
