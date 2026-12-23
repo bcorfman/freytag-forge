@@ -273,11 +273,22 @@ claims:
       - look
       - hear
       - study
+      - listen to
+      - look at
+      - pay attention to
+      - keep watching
     - - loudspeaker
       - broadcast
       - stranger
       - man
       - watcher
+      - man across path
+      - stranger across path
+      - man while broadcast plays
+      - stranger while broadcast plays
+      - emergency statement
+      - statement
+      - loudspeaker voice
     must_convey:
     - - loudspeaker
       - broadcast

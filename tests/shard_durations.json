@@ -523,6 +523,7 @@
     "tests/test_1b_forced_finds.py": 3.4,
     "tests/test_forced_finds_have_costs.py": 2.09,
     "tests/test_forced_find_drops_a_denying_lead.py": 2.19,
-    "tests/test_3c_executive_guards_are_a_group.py": 2.19
+    "tests/test_3c_executive_guards_are_a_group.py": 2.19,
+    "tests/test_1b_stranger_script_is_forced.py": 2.25
   }
 }
