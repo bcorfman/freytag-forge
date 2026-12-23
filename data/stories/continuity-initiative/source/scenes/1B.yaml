@@ -818,6 +818,7 @@ reveals:
         theorist_identified: false
       text: "The loudspeaker on its pole starts the emergency statement again: a man's calm voice that signs off as the $loop_voice.office. The man by the service path mouths the words a half-beat ahead of it. He even takes the breath before the sign-off. When he sees $player watching, he stops. He shrugs. \"Same breath, same place, every pass. Everybody says that proves it's a tape. I say he's that disciplined.\""
       earn_when: listens to the loudspeaker or watches the stranger while the broadcast plays
+      draft_exact_handoff: true
 - id: sl_1b_h
   storylet_id: SL-1B-H
   title: The Emergency Water

@@ -1,0 +1,58 @@
+"""Hearing the stranger mouth the loudspeaker's words lands on its plain commands even if the live model ignores them.
+
+Replay 18 and 19 (1B): "Listen to the loudspeaker." and "Watch the stranger." never delivered the stranger's lines,
+so the later "Not a tape" payoff in 2B had no setup.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_turn import run_draft_line
+from storygame.runtime.facts import Fact
+from storygame.story_package.loader import load_story_package
+from tests.scene_harness import scene_engine
+from tests.test_draft_turn import reply
+
+PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
+IGNORED = reply("Kristin glances around and moves on.", attempt={"about": [], "relocates": []})
+
+
+def _has(state, predicate: str) -> bool:
+    return Fact(predicate=predicate, subject="story", value="true") in state.facts.asserted
+
+
+def _run(command: str, facts: tuple[str, ...] = (), turn: int = 1):
+    state, _engine = scene_engine(PACKAGE, "1B", true_facts=facts, turn_index=turn)
+    state.active_event_ids.add("SL-1B-G")
+    model = FakeModel([{"kind": "draft", "piece": 1, "reply": IGNORED}] * 3)
+    return state, run_draft_line(state, command, model, earlier=[], line_index=1)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Listen to the loudspeaker.",
+        "Listen to the broadcast.",
+        "Watch the man.",
+        "Watch the stranger.",
+        "Watch the man while the broadcast plays.",
+        "Look at the man across the path.",
+    ],
+)
+def test_listening_or_watching_lands_the_stranger_mouthing_the_words(command: str) -> None:
+    state, result = _run(command)
+    assert "glances around" not in result.published
+    assert "mouths the words a half-beat ahead" in result.published
+    assert _has(state, "stranger_knows_script")
+    assert _has(state, "loop_voice_heard")
+
+
+@pytest.mark.parametrize("command", ["Listen to the loudspeaker.", "Watch the man."])
+def test_it_does_not_fire_once_the_stranger_is_identified(command: str) -> None:
+    state, result = _run(command, ("theorist_identified",))
+    assert "mouths the words a half-beat ahead" not in result.published
+    assert not _has(state, "stranger_knows_script")
