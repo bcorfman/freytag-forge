@@ -864,7 +864,7 @@ items:
     - route ticket
     kind: thing
     fixed: false
-    description: "A folded maintenance ticket in $friend's handwriting: the way down the stairs behind the notched door to her holding block."
+    description: "A folded maintenance ticket in $friend's handwriting, marking the way down the stairs to her holding block."
   executive_office_door:
     name: office door
     scoped_aliases:
