@@ -17,6 +17,9 @@ class FakeModel:
         index = len(self.log)
         if index >= len(self.calls) and LAST_RETRY_LINES[0] in request.payload.get("instructions", ()):
             # A script with no entry for the last prose-only try leaves it unavailable, so the refusal line stands.
+            self.log.append(
+                {"kind": request.kind, "piece": request.piece, "usable": False, "payload": dict(request.payload)}
+            )
             raise DraftTransportError("no last retry scripted")
         self.requests.append(request)
         if index >= len(self.calls):

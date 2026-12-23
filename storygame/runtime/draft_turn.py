@@ -681,16 +681,20 @@ def _last_retry(prepared, record, second, first_request, model, earlier, calls_u
         handles=first_request.handles,
     )
     try:
-        raw = prose_only(model(request))
+        answer = model(request)
     except DraftTransportError:
-        return second
+        return _with_failed_try(second, [], [model_call(False)])
+    raw = prose_only(answer)
     if raw is None:
-        return second
+        return _with_failed_try(second, [answer] if isinstance(answer, str) else [], [model_call(False)])
     last = _judge_piece(
         prepared, raw, earlier=earlier, draft_calls=[model_call(True)], answered_entity_id=answered_entity_id
     )
-    if isinstance(last, PendingReview) or last.records[-1].fallback:
-        return second
+    if isinstance(last, PendingReview):
+        return _with_failed_try(second, [raw], [model_call(False)])
+    if last.records[-1].fallback:
+        tried = last.records[-1]
+        return _with_failed_try(second, tried.raw_replies, tried.model_calls, tried.refusals)
     kept = record_update(
         last.records[-1],
         {
@@ -700,6 +704,20 @@ def _last_retry(prepared, record, second, first_request, model, earlier, calls_u
         },
     )
     return DraftLineResult(last.published, (kept,), question=last.question)
+
+
+def _with_failed_try(second, raw_replies, model_calls, refusals=()):
+    """Keep the engine's line but show in the log that the last prose-only try was made and failed."""
+    failed = second.records[-1]
+    noted = record_update(
+        failed,
+        {
+            "raw_replies": [*failed.raw_replies, *raw_replies],
+            "refusals": [*failed.refusals, *refusals],
+            "model_calls": [*failed.model_calls, *model_calls],
+        },
+    )
+    return DraftLineResult(second.published, (noted,), question=second.question)
 
 
 def _near_miss(prepared, record, earlier, line_index):
