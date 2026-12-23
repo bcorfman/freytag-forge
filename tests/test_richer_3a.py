@@ -390,7 +390,7 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
             (("behavioral_experiments_known", True),),
         ),
         "k_sl_3a_d_r1": (
-            (("friend_reached", True), ("official_believes", True)),
+            (("friend_reached", True), ("official_believes", True), ("official_left_behind", False)),
             (
                 ("military_override_codes_available", True),
                 ("antagonist_framed_officials_known", True),
@@ -398,7 +398,7 @@ def test_3a_reveal_ids_and_dependencies_are_unchanged() -> None:
             ),
         ),
         "k_sl_3a_d_r2": (
-            (("friend_reached", True), ("official_believes", True)),
+            (("friend_reached", True), ("official_believes", True), ("official_left_behind", False)),
             (
                 ("military_override_codes_available", True),
                 ("antagonist_framed_officials_known", True),
