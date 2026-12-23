@@ -805,12 +805,18 @@ def _commit(context):
     starting = context.starting
     engine = context.engine
     proposal = deepcopy(context.proposal)
+    granted_find = (
+        context.reveal_id is not None and bool(context.delivery_text) and bool((context.discovery or {}).get("granted"))
+    )
     if context.dropped_addition_fallback is not None:
-        fallback = NarrationSegment(kind="narration", text=context.dropped_addition_fallback)
         segments = proposal.segments
         if segments and segments[0].text == context.reply.prose and not segments[0].grounding_ids:
             segments = segments[1:]
-        proposal = proposal.model_copy(update={"segments": (fallback, *segments)})
+        if granted_find:
+            proposal = proposal.model_copy(update={"segments": segments})
+        else:
+            fallback = NarrationSegment(kind="narration", text=context.dropped_addition_fallback)
+            proposal = proposal.model_copy(update={"segments": (fallback, *segments)})
     staged_cue_fact_id, staged_cue_stage = starting.staged_cue_fact_id, starting.staged_cue_stage
     canonical_event_id = None
     candidate_facts = starting.facts.clone()

@@ -29,6 +29,13 @@ PAIRS = [
 ]
 
 
+def _fire_earlier_beats(state, scene, before_turn):
+    """Real play has long fired every line scheduled before this point, so start without that backlog."""
+    state.fired_event_ids |= {
+        event.id for event in PACKAGE.pacing.events if event.scene_id == scene and event.at_turn < before_turn
+    }
+
+
 def _idle_turn(state):
     return run_draft_line(
         state, "Wait.", FakeModel([{"kind": "draft", "piece": 1, "reply": IDLE}] * 3), earlier=[], line_index=1
@@ -38,6 +45,8 @@ def _idle_turn(state):
 @pytest.mark.parametrize(("scene", "facts", "turn", "pair"), PAIRS)
 def test_two_timed_lines_due_together_print_on_consecutive_turns(scene, facts, turn, pair) -> None:
     state, _engine = scene_engine(PACKAGE, scene, true_facts=facts, turn_index=turn)
+    if scene == "3B":
+        _fire_earlier_beats(state, "3B", 6)
     before = set(state.fired_event_ids)
     first = _idle_turn(state)
     fired_first = [event_id for event_id in pair if event_id in state.fired_event_ids - before]
@@ -102,3 +111,17 @@ def test_a_bare_pacing_call_outside_a_turn_still_fires_a_due_line_with_text() ->
     state, engine = scene_engine(PACKAGE, "3A", true_facts=("friend_reached", "uprising_prepared"), turn_index=10)
     engine._activate_pacing()
     assert "treatment_wing_sealed_3a" in state.fired_event_ids
+
+
+def test_a_waiting_line_is_shown_before_later_scheduled_lines() -> None:
+    """records_chime_3b (at_turn 6) waits for after the reply; lines scheduled later must not take its turn."""
+    state, _engine = scene_engine(PACKAGE, "3B", true_facts=("executive_office_reached", "relay_open"), turn_index=6)
+    _fire_earlier_beats(state, "3B", 6)
+    watched = ("records_chime_3b", "relay_aftermath_radio_3b", "bargain_fallback_3b", "relay_power_3b")
+    order = []
+    for _ in range(4):
+        before = set(state.fired_event_ids)
+        _idle_turn(state)
+        order += [event_id for event_id in watched if event_id in state.fired_event_ids - before]
+    assert order[0] == "records_chime_3b", order
+    assert order.index("records_chime_3b") < order.index("relay_power_3b"), order
