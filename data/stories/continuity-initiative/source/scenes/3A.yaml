@@ -245,6 +245,7 @@ beats:
     verbatim: false
   when:
     military_override_codes_available: true
+    override_codes_deadline_known: false
 - id: friend_sees_player_3a
   at_turn: 3
   when:
@@ -338,6 +339,7 @@ beats:
   when:
     signal_window_missed: true
     signal_last_call_given: true
+    detention_uprising_started: false
   delivers:
   - k_signal_recovery_ready
   - k_sl_3a_k_route_effects
@@ -658,7 +660,7 @@ reveals:
         friend: Your signal worked. $lines.prisoners_fighting_3a
         theorist: The signal worked. $lines.prisoners_fighting_3a
         senior_official: The signal worked. $lines.prisoners_fighting_3a
-      earn_when: gives the signal on the radio after $friend holds it out
+      earn_when: gives the signal on the radio, or tells $friend to give it or to free the captives, after $friend holds it out
       outcome:
         id: signal_on_time
         advantages:

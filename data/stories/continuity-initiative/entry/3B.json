@@ -1402,6 +1402,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "evidence_case",
+        "value": "against Kristin's ribs"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "executive_office_door",
         "value": "at the corridor's end, its badge reader dark"
       },

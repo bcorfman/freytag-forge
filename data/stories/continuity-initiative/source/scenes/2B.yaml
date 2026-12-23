@@ -198,11 +198,6 @@ facts:
     purpose: The facility has found the pump tech $player took the side-gate badge from, and knows a county badge was used to get in.
   sweep_let_them_walk:
     purpose: The sweep caught $player and $theorist and was told to let them go, so $executive knows they were allowed through.
-    delivery:
-      source_kind: message
-      source_entity: shift_supervisor
-      fallback_text: "The shift supervisor's radio answers in the calm voice from the emergency statement: \"Let the woman walk.\" He lowers it, looks straight at $player, and steps aside."
-      nudge_text: The supervisor's radio is still raised, and he has not stopped looking at $player.
   case_options_seen:
     purpose: $player has taken stock of the audit office and knows the clerk, the cart and the reader are ways in.
 placements:
@@ -935,7 +930,6 @@ order:
   - friend_reply_received
   - audit_window_missed
   - case_taken
-  - sweep_let_them_walk
   knowledge:
   - k_sl_2b_a_r1
   - k_sl_2b_a_r2
