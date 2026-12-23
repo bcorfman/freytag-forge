@@ -887,6 +887,13 @@ items:
     - flood
     kind: thing
     fixed: true
+  treatment_wing_door:
+    name: treatment-wing door
+    scoped_aliases:
+    - treatment wing door
+    - door to the treatment wing
+    kind: thing
+    fixed: true
 kinds:
   desk:
     is:

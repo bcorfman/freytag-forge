@@ -30,6 +30,7 @@ items:
 - route_clue
 - records_cabinet
 - records_transfer_slip
+- treatment_wing_door
 setting: []
 prop_pool: []
 entry: "A partly unsecured detention sector opens onto rows of captives. Secret messages crackle through $secret_channel.plural, and the prisoners move with a discipline no captor has taught them - someone inside has been organizing this long before rescue arrived.\n\n"
@@ -221,6 +222,9 @@ placements:
   records_transfer_slip:
     parent: medical_level
     text: 'taped inside the door of the empty cabinet: All C-series treatment files to the executive office, tonight'
+  treatment_wing_door:
+    parent: detention_level
+    text: at the far end of the floor, the way to the treatment wing
 beats:
 - id: override_deadline_3a
   at_turn: 9
