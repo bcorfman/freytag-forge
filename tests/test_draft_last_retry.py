@@ -85,6 +85,37 @@ def test_a_third_refusal_still_ends_with_the_engine_line():
     assert result.published.startswith("That did not work.")
 
 
+def test_a_failed_last_retry_is_recorded_so_the_log_shows_what_happened():
+    """Replay 11 showed a fallback with two calls and no trace of the third try."""
+    model = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _bad("Kristin screams.")},
+            {"kind": "draft", "piece": 1, "reply": _bad("Kristin screams again.")},
+            {"kind": "draft", "piece": 1, "raw": "not json at all"},
+        ]
+    )
+
+    record = run_draft_line(state_for(), COMMAND, model).records[0]
+
+    assert len(record.model_calls) == 3
+    assert record.raw_replies[-1] == "not json at all"
+
+
+def test_a_last_retry_the_model_refuses_to_answer_is_recorded_too():
+    model = FakeModel(
+        [
+            {"kind": "draft", "piece": 1, "reply": _bad("Kristin screams.")},
+            {"kind": "draft", "piece": 1, "reply": _bad("Kristin screams again.")},
+            {"kind": "error", "piece": 1, "error": "timed out"},
+        ]
+    )
+
+    record = run_draft_line(state_for(), COMMAND, model).records[0]
+
+    assert len(record.model_calls) == 3
+    assert record.model_calls[-1].usable is False
+
+
 def test_a_clean_first_draft_never_spends_the_extra_call():
     model = _model(reply("Kristin studies the back door."))
 

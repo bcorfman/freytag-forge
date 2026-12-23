@@ -472,11 +472,12 @@ def _t11_result():
 
 
 def _t25_result():
-    model_calls = [{"kind": "draft", "usable": False, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0}] * 2
+    model_calls = [{"kind": "draft", "usable": False, "input_tokens": 0, "output_tokens": 0, "latency_ms": 0}] * 3
     return (
         [record(stop="piece_failure", outcome="rejected", turn_after=0, rejected=True, model_calls=model_calls)],
         "",
         [
+            _call("draft", False),
             _call("draft", False),
             _call("draft", False),
         ],
