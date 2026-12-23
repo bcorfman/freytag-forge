@@ -18,8 +18,8 @@ from tests.story_words import sw
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 ARRIVAL_TEXT = story_text("beat:patrol_arrives_1a.say[0].text", package=PACKAGE)
 ENTERING_TEXT = story_text("beat:patrol_enters_1a.say[0].text", package=PACKAGE)
-LEAVING_TEXT = "The patrol pulls away from the curb."
-RETURNING_TEXT = "The patrol is coming back to the house."
+LEAVING_TEXT = story_text("beat:patrol_leaves_1a.say[1].text", package=PACKAGE)
+RETURNING_TEXT = story_text("beat:patrol_returns_1a.say[0].text", package=PACKAGE)
 DEFAULT_RETURN_TEXT = story_text("beat:patrol_returns_1a.say[2].text", package=PACKAGE)
 
 

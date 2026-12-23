@@ -110,6 +110,12 @@
     },
     {
       "object": null,
+      "predicate": "officer_entered_house",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "patrol_departed",
       "subject": "story",
       "value": "true"
