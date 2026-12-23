@@ -203,6 +203,8 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
     },
     "3A": {
         "tags": "wrist_tags",
+        "treatment wing door": "treatment_wing_door",
+        "door to the treatment wing": "treatment_wing_door",
         "tag": "wrist_tags",
         "wrist tag": "wrist_tags",
         "reader": "checkpoint_reader",
