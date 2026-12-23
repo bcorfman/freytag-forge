@@ -227,7 +227,8 @@ def test_1a_a_player_who_found_the_card_but_never_read_it_still_leaves() -> None
     assert _has(state, "friend_lead_actionable")
     assert _has(state, "federal_program_known")
     assert _has(state, "patrol_return_pressure")
-    assert not _has(state, "player_marked_by_patrol")
+    on_leaving, _texts, _left = _wait_live("1A", FOUND_CARD, 10, left_at)
+    assert not _has(on_leaving, "player_marked_by_patrol")
 
 
 def test_1a_the_unread_card_beat_waits_until_the_player_has_had_time_to_read_it() -> None:

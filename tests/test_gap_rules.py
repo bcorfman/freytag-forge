@@ -208,6 +208,14 @@ def test_no_strand_seeded_defect_and_clean_variant(tmp_path: Path) -> None:
     assert not any(result.subject == "k_sl_1a_d_r1" for result in results)
 
 
+def _drop_patrol_mark_readers(data: dict) -> None:
+    """Keep the seeded copy free of readers, so the fact is declared where it is first set (1A)."""
+
+    data["entry_additions"] = [
+        item for item in data["entry_additions"] if "player_marked_by_patrol" not in item.get("when", [])
+    ]
+
+
 def test_no_producer_seeded_defect_loads_and_clean_variant(tmp_path: Path) -> None:
     package_root = _copy_package(tmp_path)
     assert not run_gap_rules(Path(ROOT), "pursuit_1b", ["no_producer"])
@@ -218,6 +226,7 @@ def test_no_producer_seeded_defect_loads_and_clean_variant(tmp_path: Path) -> No
             f"scenes/{filename}",
             lambda data: _remove_asserted_fact(data, "player_marked_by_patrol"),
         )
+    _edit_source(package_root, "scenes/1C.yaml", _drop_patrol_mark_readers)
 
     assert load_compiled_copy(package_root)
     results = run_gap_rules(package_root, "pursuit_1b", ["no_producer"])
