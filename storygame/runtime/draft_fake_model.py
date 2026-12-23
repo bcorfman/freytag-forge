@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from storygame.runtime.draft_repair import LAST_RETRY_LINES
 from storygame.runtime.draft_turn import DraftRequest, DraftTransportError
 
 
@@ -13,8 +14,11 @@ class FakeModel:
         self.requests: list[DraftRequest] = []
 
     def __call__(self, request: DraftRequest) -> str:
-        self.requests.append(request)
         index = len(self.log)
+        if index >= len(self.calls) and LAST_RETRY_LINES[0] in request.payload.get("instructions", ()):
+            # A script with no entry for the last prose-only try leaves it unavailable, so the refusal line stands.
+            raise DraftTransportError("no last retry scripted")
+        self.requests.append(request)
         if index >= len(self.calls):
             raise AssertionError("fake model called after the case entries")
         entry = self.calls[index]

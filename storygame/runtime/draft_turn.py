@@ -28,8 +28,10 @@ from storygame.runtime.draft_records import (
 from storygame.runtime.draft_remembered import remembered_detail
 from storygame.runtime.draft_repair import (
     MAX_LINE_CALLS,
+    last_retry_payload,
     missing_player_move_names,
     missing_player_named_name,
+    prose_only,
     repair_payload,
 )
 from storygame.runtime.draft_reply import (
@@ -661,7 +663,43 @@ def _repair_once(
         return second.transport_result
     if missing_move_only and second.records[-1].stop in {"piece_failure", "infrastructure"}:
         return first_result
+    second = _last_retry(prepared, record, second, first_request, model, earlier, calls_used, answered_entity_id)
     return _merge_repair(record, second.records[-1], second.published, near_cue, prepared.source_state, second.question)
+
+
+def _last_retry(prepared, record, second, first_request, model, earlier, calls_used, answered_entity_id):
+    """Ask once more for prose only when the repaired draft was also refused, before the engine's own line."""
+    failed = second.records[-1]
+    if not failed.fallback or failed.stop != "piece_failure" or failed.stopped_by_call_limit:
+        return second
+    if calls_used + len(record.model_calls) + len(failed.model_calls) >= MAX_LINE_CALLS:
+        return second
+    request = DraftRequest(
+        kind="draft",
+        piece=first_request.piece,
+        payload=last_retry_payload(first_request.payload),
+        handles=first_request.handles,
+    )
+    try:
+        raw = prose_only(model(request))
+    except DraftTransportError:
+        return second
+    if raw is None:
+        return second
+    last = _judge_piece(
+        prepared, raw, earlier=earlier, draft_calls=[model_call(True)], answered_entity_id=answered_entity_id
+    )
+    if isinstance(last, PendingReview) or last.records[-1].fallback:
+        return second
+    kept = record_update(
+        last.records[-1],
+        {
+            "raw_replies": [*failed.raw_replies, *last.records[-1].raw_replies],
+            "refusals": [*failed.refusals, *last.records[-1].refusals],
+            "model_calls": [*failed.model_calls, *last.records[-1].model_calls],
+        },
+    )
+    return DraftLineResult(last.published, (kept,), question=last.question)
 
 
 def _near_miss(prepared, record, earlier, line_index):

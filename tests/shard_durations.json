@@ -121,6 +121,7 @@
     "tests/test_3c_cut_in.py": 2.02,
     "tests/test_3c_entry_subtraction.py": 0.01,
     "tests/test_3c_finale_journey.py": 0.59,
+    "tests/test_3c_floodwater_is_a_thing.py": 1.22,
     "tests/test_3c_kristin_place.py": 0.0,
     "tests/test_3c_phase_one_delivery.py": 0.48,
     "tests/test_3c_post_broadcast_ladder.py": 2.9,
@@ -217,6 +218,7 @@
     "tests/test_draft_history.py": 2.21,
     "tests/test_draft_insert_and_go.py": 5.73,
     "tests/test_draft_inventing_request.py": 2.76,
+    "tests/test_draft_last_retry.py": 2.75,
     "tests/test_draft_line_cases.py": 4.03,
     "tests/test_draft_lines.py": 0.0,
     "tests/test_draft_live.py": 0.4,
@@ -295,6 +297,7 @@
     "tests/test_held_by_echo.py": 0.09,
     "tests/test_hidden_bench_1b2_capture.py": 0.03,
     "tests/test_hidden_bench_discovery.py": 4.53,
+    "tests/test_hidden_clues_cannot_be_missed.py": 3.8,
     "tests/test_hidden_thing_audit.py": 1.08,
     "tests/test_idle_scenes.py": 7.14,
     "tests/test_impact_report.py": 7.73,
@@ -510,7 +513,6 @@
     "tests/test_world_model.py": 2.93,
     "tests/test_world_placements.py": 5.29,
     "tests/test_world_seats.py": 2.06,
-    "tests/test_world_second_package.py": 1.1,
-    "tests/test_hidden_clues_cannot_be_missed.py": 3.8
+    "tests/test_world_second_package.py": 1.1
   }
 }

@@ -26,6 +26,7 @@ items:
 - national_broadcast_controls
 - override_codes
 - broadcast_mast
+- floodwater
 setting: []
 prop_pool: []
 entry: "The broadcast chamber lights are steady. The relay holds and the channel is open, but its housing is scorched black, and the air around it is bitter. Water is entering the outer access level.\n\n"
@@ -227,6 +228,8 @@ placements:
   broadcast_mast:
     parent: broadcast_chamber
     text: on the roof above the broadcast chamber
+  floodwater:
+    parent: maintenance_network
 beats:
 - id: antagonist_cuts_in_3c
   at_turn: 1
