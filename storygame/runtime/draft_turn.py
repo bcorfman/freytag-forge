@@ -803,7 +803,14 @@ def _merge_repair(record, repaired, published, near_cue, state, question=None):
     if first_missing_name is not None:
         merged = record_update(
             merged,
-            {"text": fallback_line(state, tuple(merged.offered.values()), missing_name=first_missing_name)},
+            {
+                "text": fallback_line(
+                    state,
+                    tuple(merged.offered.values()),
+                    missing_name=first_missing_name,
+                    command=getattr(merged, "command", None),
+                )
+            },
         )
     dropped, flattened = _repair_diff(record, merged)
     merged = record_update(

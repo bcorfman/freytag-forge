@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Collection, Sequence
 
 from storygame.runtime.draft_bearing import bearing_name
 from storygame.runtime.draft_names import elsewhere_entity, known_ids
+from storygame.runtime.draft_refusal import refusal_line
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.world_model import world_for
 
@@ -67,8 +69,42 @@ def elsewhere_line(state, missing_name: str) -> str | None:
     return f"{subject} is not in reach. It is {where}."
 
 
-def fallback_line(state, reveal_ids: Sequence[str], *, not_done: bool = False, missing_name: str | None = None) -> str:
+def _command_names(state, command: str | None, entity_id: str) -> bool:
+    if not command:
+        return False
+    text = command.replace("\u2019", "'").casefold()
+    names = world_for(state.package, state.facts).names(entity_id)
+    return any(re.search(rf"(?<!\w){re.escape(name.casefold())}(?!\w)", text) for name in names)
+
+
+def _refusal_bearing_thing(state, reveal_ids: Sequence[str], command: str | None) -> str | None:
+    """Pick the visible thing for a refusal line, never one the player's command already named."""
+    exclude: set[str] = set()
+    for _ in range(4):
+        thing_id = bearing_thing(state, reveal_ids, exclude=exclude)
+        if thing_id is None or not _command_names(state, command, thing_id):
+            return thing_id
+        exclude.add(thing_id)
+    return None
+
+
+def fallback_line(
+    state,
+    reveal_ids: Sequence[str],
+    *,
+    not_done: bool = False,
+    missing_name: str | None = None,
+    command: str | None = None,
+) -> str:
     """Render the engine-owned line for a rejected or unfinished piece."""
+    if not not_done and missing_name is None:
+        thing_id = _refusal_bearing_thing(state, reveal_ids, command)
+        world = world_for(state.package, state.facts)
+        thing = bearing_name(state, thing_id) if thing_id is not None else None
+        is_person = thing_id is not None and (world.is_a(thing_id, "character") or world.is_a(thing_id, "group"))
+        return refusal_line(
+            protagonist_name(state.package), command, thing, turn=state.turn_index, thing_is_person=is_person
+        )
     prefix = "That part was not done. Type it again." if not_done else "That did not work."
     if missing_name is not None and not not_done:
         located = elsewhere_line(state, missing_name)

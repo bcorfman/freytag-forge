@@ -390,7 +390,9 @@ def _dropped_addition_fallback(base, parsed, refusals):
             break
     if missing_name is None:
         return None
-    return fallback_line(fallback_state, tuple(base.get("offered", {}).values()), missing_name=missing_name)
+    return fallback_line(
+        fallback_state, tuple(base.get("offered", {}).values()), missing_name=missing_name, command=command
+    )
 
 
 def _json_reply(reply, raw):

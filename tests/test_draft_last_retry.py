@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from storygame.runtime.draft_fake_model import FakeModel
 from storygame.runtime.draft_turn import run_draft_line
+from tests.refusal_helpers import is_engine_refusal
 from tests.test_draft_turn import reply, state_for
 
 COMMAND = "Scream at the ceiling until something answers."
@@ -82,7 +83,7 @@ def test_a_third_refusal_still_ends_with_the_engine_line():
     result = run_draft_line(state_for(), COMMAND, model)
 
     assert result.records[0].fallback
-    assert result.published.startswith("That did not work.")
+    assert is_engine_refusal(result.published)
 
 
 def test_a_failed_last_retry_is_recorded_so_the_log_shows_what_happened():
