@@ -167,6 +167,7 @@ def _build_context(prepared, raw, earlier, draft_calls, fixed_told, answered_ent
             handle for handle, reveal_id in prepared.request.handles.items() if reveal_id == forced_discovery
         )
         reply = replace(reply, discovery=forced_handle)
+        reply = replace(reply, additions=_additions_the_changes_use(reply))
     denied_refs = denied_addition_refs(
         reply.prose,
         reply.additions,
@@ -531,6 +532,12 @@ def _apply_reply_changes(
     return result
 
 
+def _additions_the_changes_use(reply):
+    """Keep only the additions a change names, so a lead the authored find replaces leaves no unnarrated thing."""
+    named = {name for change in reply.changes for name in (change.thing, change.to) if name}
+    return tuple(addition for addition in reply.additions if addition.ref in named)
+
+
 def _forced_exact_find(prepared) -> bool:
     forced = prepared.forced_discovery
     return forced is not None and prepared.state.package.knowledge_indexes.by_id[forced].draft_exact_handoff
@@ -600,7 +607,7 @@ def _build_proposal(prepared, starting, base, raw, parsed, reply, engine, change
         use_authored_observation = (
             prepared.forced_discovery == reveal_id
             and item.draft_exact_handoff
-            and not (changes.records or reply.additions or reply.commitments)
+            and not (changes.records or reply.commitments)
         )
     try:
         proposal, projection = _validated_proposal(
