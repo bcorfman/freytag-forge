@@ -532,6 +532,10 @@ reveals:
         inspection_window_missed: false
       text: The reader beside the gate blinks red at anyone it does not know. $theorist glances down the fence at the side gate's reader. "They only check three things," he says. "I know which three." He says it easily, and he does not say how he knows.
       earn_when: looks closely at the badge reader or asks $theorist what the reader checks
+      text_when:
+      - when:
+        - theorist_retains_system_access
+        text: The reader beside the gate blinks red at anyone it does not know. $theorist glances down the fence at the side gate's reader. "They only check three things," he says. "I know which three." He says it easily, and he does not say how he knows. $player thinks of the gate in the park, and the code he never looked down to enter.
 - id: sl_2a_f
   storylet_id: SL-2A-F
   title: The Alarm Log

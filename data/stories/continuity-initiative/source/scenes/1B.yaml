@@ -291,23 +291,24 @@ beats:
     park_pursuit_resolved: false
   sets:
     stranger_took_over_1b: true
+    player_marked_by_patrol: true
   say:
-  - text: Boots pound up the service path. The man is suddenly at $player's elbow, reaching under the bench without looking and coming up with what $friend left there, which he presses into her hands. "You walked right past it," he says. "$lines.theorist_introduction_1b Whatever you think of me, the missing are alive." He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down.
+  - text: Boots pound up the service path. The man is suddenly at $player's elbow, reaching under the bench without looking and coming up with what $friend left there, which he presses into her hands. "You walked right past it," he says. "$lines.theorist_introduction_1b Whatever you think of me, the missing are alive." He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
     verbatim: true
     when:
       theorist_identified: false
       bench_clues_recovered: false
-  - text: Boots pound up the service path. The man is suddenly at $player's elbow, reaching under the bench without looking and coming up with what $friend left there, which he presses into her hands. "You walked right past it," he says. He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down.
+  - text: Boots pound up the service path. The man is suddenly at $player's elbow, reaching under the bench without looking and coming up with what $friend left there, which he presses into her hands. "You walked right past it," he says. He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
     verbatim: true
     when:
       theorist_identified: true
       bench_clues_recovered: false
-  - text: Boots pound up the service path. The man is suddenly at $player's elbow. "$lines.theorist_introduction_1b Whatever you think of me, the missing are alive." He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down.
+  - text: Boots pound up the service path. The man is suddenly at $player's elbow. "$lines.theorist_introduction_1b Whatever you think of me, the missing are alive." He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
     verbatim: true
     when:
       theorist_identified: false
       bench_clues_recovered: true
-  - text: Boots pound up the service path. The man is suddenly at $player's elbow, nodding at the bench and then at the gate. He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down.
+  - text: Boots pound up the service path. The man is suddenly at $player's elbow, nodding at the bench and then at the gate. He crosses to the secured service gate and punches in a code no civilian should know. The storm-drain grate lifts without a sound. $player does not like how well he knows it, but the boots are close, and she follows him down. Just before the grate closes over them, a flashlight finds $player's face, and a patrol radio starts reading out her description.
     verbatim: true
   delivers:
   - k_stranger_took_over_1b
@@ -693,7 +694,7 @@ reveals:
       when:
         theorist_identified: true
         missing_may_be_alive: true
-      text: $theorist enters a code no civilian should know, his fingers moving without a glance at the keypad. It gets them clear toward the freight route. $player trusts him less.
+      text: $theorist enters a code no civilian should know without a glance at the keypad, and it gets them clear toward the freight route. $player does not like how fast his fingers know it.
       earn_when: asks or tells $theorist to use the gate code or to open the gate
       draft_exact_handoff: true
 - id: sl_1b_f

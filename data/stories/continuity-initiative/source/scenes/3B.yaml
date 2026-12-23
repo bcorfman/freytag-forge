@@ -712,6 +712,9 @@ reveals:
       text: $antagonist.first's calm voice comes over the executive screen and locks down $executive's office. He floods the outer access level.
       text_when:
       - when:
+        - false_flood_set
+        text: $antagonist.first speaks on the executive screen. "Saboteurs opened the water mains," he says. "That is what the country will hear by morning." He locks down $executive's office and opens the false flood $player started until it is real.
+      - when:
         - loop_voice_named
         text: Before $antagonist.first's face settles on the executive screen, $player knows the voice. It is the calm voice of the emergency statement, live this time. He locks down $executive's office. He floods the outer access level.
       earn_when: answers, switches on, or listens to $antagonist.first's channel, or hears his remote voice
