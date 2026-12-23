@@ -13,11 +13,13 @@ import pytest
 
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.draft_fake_model import FakeModel
+from storygame.runtime.draft_names import bind_name
 from storygame.runtime.draft_turn import run_draft_line
 from storygame.runtime.facts import Fact
 from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
+from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from tests.scene_harness import scene_engine
 from tests.test_draft_turn import reply
@@ -36,6 +38,15 @@ DRAWER_PHRASES = [
     "Slide my hand under the KMS drawer.",
     "Feel underneath the workstation drawer.",
     "Look at the underside of the drawer.",
+    "Reach beneath the workstation drawer.",
+    "Search beneath the workstation drawer.",
+    "Feel beneath the KMS workstation drawer.",
+    "Look underneath the workstation drawer.",
+    "Run my hand under the workstation drawer.",
+    "Run my fingers beneath the drawer.",
+    "Examine the underside of the workstation drawer.",
+    "Examine the gap beneath the drawer.",
+    "Feel along the underside of the drawer.",
 ]
 BENCH_PHRASES = [
     "Look under the bench.",
@@ -64,6 +75,51 @@ def test_the_card_is_found_even_if_the_model_ignores_the_command(command: str) -
     assert "That did not work" not in result.published
     assert "taped" in result.published
     assert _has(state, "key_evidence_recovered")
+
+
+@pytest.mark.parametrize("command", ["Check under the drawer.", "Reach under the desk drawer."])
+def _invented_object_reply():
+    return reply(
+        "Her fingers brush against something small and metallic.",
+        attempt={"about": ["drawer"], "relocates": []},
+        changes=[{"op": "place", "thing": "small metallic object", "to": "Kristin", "by": "Kristin"}],
+        discovery="o1",
+    )
+
+
+@pytest.mark.parametrize("command", ["Reach beneath the workstation drawer.", "Search beneath the drawer."])
+def test_the_card_is_found_even_if_the_model_invents_an_object_for_the_find(command: str) -> None:
+    """Replay 11, turn 9: the model named the find as a made-up object, both drafts were refused, card missed."""
+    state, _engine = scene_engine(
+        PACKAGE, "1A", true_facts=("patrol_in_house", "patrol_on_scene", "drawer_gap_pointed_out"), turn_index=8
+    )
+    model = FakeModel([{"kind": "draft", "piece": 1, "reply": _invented_object_reply()}] * 2)
+    result = run_draft_line(state, command, model, earlier=[], line_index=1)
+    assert "That did not work" not in result.published
+    assert "taped" in result.published
+    assert "metallic" not in result.published
+    assert _has(state, "key_evidence_recovered")
+
+
+def test_a_valid_change_in_the_same_reply_is_kept_when_only_the_invention_is_dropped() -> None:
+    state, _engine = scene_engine(
+        PACKAGE, "1A", true_facts=("patrol_in_house", "patrol_on_scene", "drawer_gap_pointed_out"), turn_index=8
+    )
+    both = reply(
+        "Her fingers brush against something small and metallic.",
+        attempt={"about": ["drawer"], "relocates": []},
+        changes=[
+            {"op": "place", "thing": "small metallic object", "to": "Kristin", "by": "Kristin"},
+            {"op": "place", "thing": "mug of tea", "to": "Kristin", "by": "Kristin"},
+        ],
+        discovery="o1",
+    )
+    model = FakeModel([{"kind": "draft", "piece": 1, "reply": both}] * 2)
+    result = run_draft_line(state, "Reach beneath the workstation drawer.", model, earlier=[], line_index=1)
+    assert "taped" in result.published
+    assert _has(state, "key_evidence_recovered")
+    mug = bind_name(state, "mug of tea").entity_id
+    assert world_for(state.package, state.facts).holder(mug) == state.package.world.protagonist_id
 
 
 @pytest.mark.parametrize("command", ["Check under the drawer.", "Reach under the desk drawer."])
