@@ -357,7 +357,7 @@ beats:
   sets:
     patrol_on_scene: true
   say:
-  - text: A federal emergency patrol pulls up outside $friend's house. Two officers get out. One walks to the front door. The other looks over the street.
+  - text: A federal emergency patrol pulls up outside $friend's house. An officer gets out, looks the street over once, and walks to the front door.
     verbatim: true
   trailing: true
 - id: patrol_enters_1a
@@ -1333,9 +1333,9 @@ reveals:
   - 1A.4
   notes:
     available_when: "- $player is still at or immediately around the house.\n- The federal emergency patrol has arrived.\n- $friend's recovered warning has established the immediate danger.\n- $player has not openly surrendered $friend’s investigation materials."
-    participants: "- $player.first $player.last\n- Federal emergency patrol officers\n- $friend’s office/work materials\n- Hidden $key_evidence.noun, if currently carried or concealed\n- Reflective gate tape"
+    participants: "- $player.first $player.last\n- Federal emergency patrol officer\n- $friend’s office/work materials\n- Hidden $key_evidence.noun, if currently carried or concealed\n- Reflective gate tape"
     dramatic_purpose: "- Add pressure and force $player to interpret official behavior without requiring a scripted confrontation.\n- Establish that the search is dangerous before the park sequence."
-    possible_realizations: "- $player deflects questions while observing what the officers care about.\n- An officer’s attention to $friend’s research becomes more revealing than the stated welfare-check purpose.\n- $player notices the reflective marker only after the patrol leaves.\n- Open defiance may raise pressure without automatically forcing combat."
+    possible_realizations: "- $player deflects questions while observing what the officer cares about.\n- An officer’s attention to $friend’s research becomes more revealing than the stated welfare-check purpose.\n- $player notices the reflective marker only after the patrol leaves.\n- Open defiance may raise pressure without automatically forcing combat."
     effects: "- May establish `house_marked_for_return` through the marked gate.\n- May set `house_marked_for_return`.\n- May make the official story less credible.\n- May create immediate pressure to leave the house."
     completion: '- The patrol departs or the interaction otherwise resolves without ending the authored story.'
     abort: "- $player is no longer at the house.\n- A larger validated game-break consequence supersedes the storylet."
@@ -1364,8 +1364,8 @@ reveals:
       when:
         friend_warning_known: true
         patrol_in_house: true
-      text: The officers ask about $friend's research and what she found. $officer studies the lake photograph on the refrigerator a moment too long before he asks about her research. This is not a normal welfare check.
-      earn_when: watches or listens while the officers ask about $friend's research
+      text: The officer asks about $friend's research and what she found. He studies the lake photograph on the refrigerator a moment too long. No patrol on a welfare check cares this much about her research.
+      earn_when: watches or listens while the officer asks about $friend's research
     r2:
       realization_id: SL-1A-C-R2
       intent: Notice the gate marker after the patrol leaves, establishing a concrete return threat and a reason to move on.
@@ -1388,7 +1388,7 @@ reveals:
       repeatable: false
       when:
         friend_warning_known: true
-      text: After the patrol leaves, $player finds a strip of reflective tape on the front gate. The officers marked the house. They plan to come back.
+      text: After the patrol leaves, $player finds a strip of reflective tape on the front gate. The patrol marked the house. They plan to come back.
 - id: sl_1a_k
   storylet_id: SL-1A-K
   title: The Street Is Not Clear

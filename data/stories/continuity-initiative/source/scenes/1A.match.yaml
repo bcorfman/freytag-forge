@@ -627,7 +627,7 @@ claims:
     - welfare patrol
     - emergency officers
     - federal patrol
-    not_yet_known: Whether the officers mean to come back.
+    not_yet_known: Whether the patrol means to come back.
   k_sl_1a_k_r1:
     aliases:
     - departure held

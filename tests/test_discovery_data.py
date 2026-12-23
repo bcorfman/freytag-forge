@@ -67,7 +67,7 @@ def test_new_draft_opportunities_follow_their_conditions() -> None:
     opportunities = {row["earn_when"] for row in payload["opportunities"]}
     assert {
         "listens to the emergency broadcast on the truck radio long enough to catch it repeating",
-        sw("watches or listens while the officers ask about $friend.first's research"),
+        sw("watches or listens while the officer asks about $friend.first's research"),
         sw("reads the rest of the files on the $key_evidence.noun"),
     } <= opportunities
 

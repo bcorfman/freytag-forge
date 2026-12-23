@@ -2882,7 +2882,7 @@ def test_authored_handoff_grounds_echoed_prose_on_the_matched_candidate(
             "k_sl_1a_c_r1",
             "SL-1A-C",
             "Listen to the officers ask about her research.",
-            sw_frozen("The officers ask about $friend.full's research."),
+            sw_frozen("The officer asks about $friend.full's research"),
             id="officers",
         ),
         pytest.param(
