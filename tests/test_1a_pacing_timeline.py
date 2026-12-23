@@ -15,9 +15,9 @@ from storygame.story_source.lookup import story_text
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 ARRIVAL_TEXT = story_text("beat:patrol_arrives_1a.say[0].text", package=PACKAGE)
 ENTERING_TEXT = story_text("beat:patrol_enters_1a.say[0].text", package=PACKAGE)
-LEAVING_TEXT = "The patrol pulls away from the curb."
+LEAVING_TEXT = story_text("beat:patrol_leaves_1a.say[1].text", package=PACKAGE)
 NARROWS_TEXT = story_text("beat:home_search_narrows_1a.say[0].text", package=PACKAGE)
-RETURNING_TEXT = "The patrol is coming back to the house."
+RETURNING_TEXT = story_text("beat:patrol_returns_1a.say[0].text", package=PACKAGE)
 
 
 class _Response:

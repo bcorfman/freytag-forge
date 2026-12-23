@@ -224,6 +224,12 @@
     },
     {
       "object": null,
+      "predicate": "officer_entered_house",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "park_lockdown_spreading",
       "subject": "story",
       "value": "true"

@@ -222,6 +222,8 @@ facts:
     purpose: The card has dropped from the sagging drawer and $player has taken it while an officer watched.
   card_read_1a:
     purpose: $player has read the files from $friend's card in the truck.
+  officer_entered_house:
+    purpose: A patrol officer came into $friend's house and was inside it.
 placements:
   key_evidence:
     parent: friend_drawer
@@ -362,6 +364,7 @@ beats:
   at_turn: 7
   sets:
     patrol_in_house: true
+    officer_entered_house: true
   say:
   - text: The front door opens. An officer walks in and heads straight for $friend's workstation.
     verbatim: true
@@ -407,6 +410,11 @@ beats:
     text: The officer's radio crackles with a description that is hers. He backs out through the front door, eyes on her the whole way, and the patrol pulls away from the curb.
     verbatim: true
     elsewhere: The officer comes out of the house as his radio crackles with a description that is hers. He walks to the patrol car with his eyes on her the whole way, and the patrol pulls away from the curb.
+  - when:
+      officer_entered_house: true
+    text: $officer.last's radio crackles. He gives the kitchen one last look, walks out the front door, and the patrol pulls away from the curb.
+    verbatim: true
+    elsewhere: The officer comes out of the house, and the patrol pulls away from the curb.
   - text: $lines.patrol_pulls_away_1a
     verbatim: true
     elsewhere: $lines.patrol_pulls_away_1a
@@ -451,9 +459,9 @@ beats:
   say:
   - when:
       patrol_departed: true
-    text: The patrol is coming back to the house.
+    text: Down the street, the patrol car that left is turning back toward $friend's house.
     verbatim: true
-  - text: A second patrol car pulls up outside. The officer's radio answers it, and he does not take his eyes off $player.
+  - text: A second patrol car pulls up outside $friend's house, and the officer's radio answers it with $player's description.
     verbatim: true
     when:
       patrol_in_house: true
@@ -464,7 +472,7 @@ beats:
   sets:
     home_search_window_narrowing: true
   say:
-  - text: The patrol is checking parked vehicles and speaking to neighbors. The house is no longer the only place under watch.
+  - text: Other patrols are checking parked vehicles down the block.
     verbatim: false
 - id: card_glimpse_1a
   at_turn: 9

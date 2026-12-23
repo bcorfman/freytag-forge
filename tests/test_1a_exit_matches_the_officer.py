@@ -51,4 +51,4 @@ def test_the_patrol_does_not_turn_onto_the_street_while_the_officer_is_inside() 
 
 def test_the_patrol_still_returns_once_the_house_is_empty() -> None:
     text = _published(FREE, turn_index=11, turns=2)
-    assert "The patrol is coming back to the house." in text
+    assert "the patrol car that left is turning back toward" in text
