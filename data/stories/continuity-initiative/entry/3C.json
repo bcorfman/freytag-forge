@@ -74,7 +74,6 @@
       "bridge_3a_command_assault",
       "bridge_3b_broadcast",
       "card_unread_1a",
-      "decision_case_2b",
       "friend_tea_cools_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
@@ -177,12 +176,6 @@
     {
       "object": null,
       "predicate": "case_decided",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "case_options_seen",
       "subject": "story",
       "value": "true"
     },

@@ -1,0 +1,25 @@
+"""The 2B confession is spoken in Brandon's voice, and the bait photograph names who was kept.
+
+Full-run review: the confession read as a summary ("Brandon admits that he helped write JANUS. He says he tried to
+stop it..."), and "She was not lost. She was kept here for Brandon to find" garbled the fact that Kristin was the one
+left free on purpose.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+SOURCE = Path("data/stories/continuity-initiative/source/scenes/2B.yaml").read_text()
+
+
+def test_the_confession_is_in_his_own_voice() -> None:
+    assert "I helped write $secret_system" in SOURCE
+    assert "I tried to stop it" in SOURCE
+    assert "admits that he helped write $secret_system" not in SOURCE
+    assert "He says he tried to stop it" not in SOURCE
+
+
+def test_the_photograph_lines_name_kristin_as_the_one_left_free() -> None:
+    assert "kept here for $theorist to find" not in SOURCE
+    assert "$player was not missed when the others were taken" in SOURCE
+    assert "$player was left behind as bait, free on purpose so she would lead them to $theorist." in SOURCE

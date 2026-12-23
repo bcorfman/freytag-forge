@@ -526,6 +526,11 @@
     "tests/test_3c_executive_guards_are_a_group.py": 2.19,
     "tests/test_1b_stranger_script_is_forced.py": 2.25,
     "tests/test_plate_is_gone_once_scraped.py": 0.16,
-    "tests/test_1a_exit_matches_the_officer.py": 1.62
+    "tests/test_1a_exit_matches_the_officer.py": 1.62,
+    "tests/test_2a_empty_case_is_planted.py": 0.02,
+    "tests/test_2b_case_cue_not_stale.py": 0.39,
+    "tests/test_2b_confession_is_whispered.py": 0.0,
+    "tests/test_3a_brandon_counts_doors.py": 0.0,
+    "tests/test_3b_relay_beat_is_true_either_way.py": 0.0
   }
 }

@@ -32,6 +32,7 @@ items:
 - pump_shed
 - pump_truck
 - side_gate
+- decoy_case
 setting:
 - The cooling-service archive panel has a slotted face.
 - The cooling-service archive panel leads directly from the infrastructure corridors into the records archive.
@@ -41,7 +42,7 @@ setting:
 - The cooling-service archive panel has no screen.
 - Using the cooling-service archive panel requires no further credentials.
 prop_pool: []
-entry: "They spent the night in $theorist's hideout arguing out how to get through this gate. What they have is two hi-vis jackets, a work order for a cooling-water fault that $theorist printed, and no badges. $player and $theorist stand at the facility gate while a shift supervisor walks out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he says. \"If there is a fault, show me. The cooling manifold is just inside the gate.\" Down the fence, a county pump tech works alone at a shed with his earbuds in, a badge swinging on his lanyard. \"If he asks who sent us, the county,\" $theorist breathes. \"If he asks which office, the other one. If he asks a third question, you faint.\" He murmurs, \"This is your field, $player. Be precise.\""
+entry: "They spent the night in $theorist's hideout arguing out how to get through this gate. What they have is two hi-vis jackets, a work order for a cooling-water fault that $theorist printed, an empty steel case on his shoulder strap that he swears is the right model, and no badges. $player and $theorist stand at the facility gate while a shift supervisor walks out to meet them, reading the work order with a frown. \"Nobody scheduled you,\" he says. \"If there is a fault, show me. The cooling manifold is just inside the gate.\" Down the fence, a county pump tech works alone at a shed with his earbuds in, a badge swinging on his lanyard. \"If he asks who sent us, the county,\" $theorist breathes. \"If he asks which office, the other one. If he asks a third question, you faint.\" He murmurs, \"This is your field, $player. Be precise.\""
 entry_additions:
 - when:
   - possible_friend_reached
@@ -246,6 +247,9 @@ placements:
   side_gate:
     parent: facility_perimeter
     text: in the fence beside the pump shed, with a card plate and no guard booth
+  decoy_case:
+    parent: theorist
+    text: on his shoulder strap, empty
 beats:
 - id: supervisor_impatience_2a
   at_turn: 3

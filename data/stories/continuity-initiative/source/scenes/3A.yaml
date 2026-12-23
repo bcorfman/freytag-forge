@@ -265,7 +265,7 @@ beats:
     verbatim: true
   - when:
       military_override_codes_available: false
-    text: Armored teams seal one holding block after another. $friend counts the doors under her breath, and her eyes go past $player to the treatment wing, where the framed senior official still sits.
+    text: Armored teams seal one holding block after another. $friend counts the doors under her breath, and her eyes go past $player to the treatment wing, where the framed senior official still sits. $theorist is counting too. "In order," he says under his breath. "Nobody does anything in order unless somebody wrote it down first."
     verbatim: true
   - text: Armored teams seal one holding block after another.
     verbatim: false
