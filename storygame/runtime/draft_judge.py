@@ -473,15 +473,29 @@ def _apply_reply_changes(
     before_changes = deepcopy(starting)
     auto_board = _automatic_boarding_change(starting, reply, prepared.request.payload["command"])
     changes = (*reply.changes, auto_board) if auto_board is not None else reply.changes
-    result = apply_changes(
-        starting,
-        changes,
-        attempt_about=reply.attempt.about,
-        attempt_relocates=reply.attempt.relocates,
-        fixed_ids=fixed_set,
-        refs={record["ref"]: record["id"] for record in additions.records},
-        answered_entity_id=answered_entity_id,
-    )
+    change_snapshot = starting.snapshot()
+
+    def apply(applied):
+        return apply_changes(
+            starting,
+            applied,
+            attempt_about=reply.attempt.about,
+            attempt_relocates=reply.attempt.relocates,
+            fixed_ids=fixed_set,
+            refs={record["ref"]: record["id"] for record in additions.records},
+            answered_entity_id=answered_entity_id,
+        )
+
+    result = apply(changes)
+    refused = _refused_change_indexes(result.refusals) if _forced_exact_find(prepared) else None
+    if refused:
+        # The authored find owns the world change, so an invention it makes redundant must not hide it.
+        starting.restore_snapshot(change_snapshot)
+        kept = tuple(change for index, change in enumerate(changes) if index not in refused)
+        reply = replace(
+            reply, changes=tuple(change for index, change in enumerate(reply.changes) if index not in refused)
+        )
+        result = apply(kept)
     if result.clarification_options:
         record = clarification_stop(base, result.clarification_options, raw, parsed, reply.prose)
         return DraftLineResult(record.text, (record,), question=result.clarification_options)
@@ -513,6 +527,23 @@ def _apply_reply_changes(
         )
         return DraftLineResult("", (record,))
     return result
+
+
+def _forced_exact_find(prepared) -> bool:
+    forced = prepared.forced_discovery
+    return forced is not None and prepared.state.package.knowledge_indexes.by_id[forced].draft_exact_handoff
+
+
+def _refused_change_indexes(refusals) -> set[int]:
+    """Return the change positions refused, or none when any refusal is about something other than a change."""
+    indexes: set[int] = set()
+    for item in refusals:
+        for field in item["fields"] if isinstance(item, dict) else item.fields:
+            head, _, tail = field.partition(".")
+            if head != "changes" or not tail.split(".")[0].isdigit():
+                return set()
+            indexes.add(int(tail.split(".")[0]))
+    return indexes
 
 
 def _automatic_boarding_change(state, reply, command):
