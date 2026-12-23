@@ -587,6 +587,7 @@ claims:
       - restart
       - run
       - restore power to
+      - reach
     - - pumps
       - drainage pumps
       - drainage pump controls
@@ -597,6 +598,16 @@ claims:
       - pump
       - drainage pump
       - watertight door
+      - barrier controls
+      - maintenance pump controls
+      - maintenance pumps with authorization
+      - maintenance pumps with my authorization
+      - drainage pumps with my authorization
+      - pumps with my authorization
+      - barrier with my authorization
+      - my gate authorization on barrier controls
+      - my gate authorization on barrier
+      - my gate authorization on pump controls
   k_sl_3c_c_r2:
     aliases:
     - evacuation route open

@@ -101,7 +101,7 @@ def test_3c_finale_journey_completes_clean_costly_and_missed_recovery() -> None:
         sw("Dawn finds $friend.first alive and $player.first reunited with her. The captives are out.") in text
         for text in _texts(result)
     )
-    assert "The surge, not a plan, carried the captives out. No one yet knows how many." in _texts(result)
+    assert "The surge, not a plan, carried the captives out, and no one has counted them yet." in _texts(result)
 
 
 def test_3c_gate_authorization_handoff_changes_custody_and_ending_delivery() -> None:
@@ -153,3 +153,10 @@ def test_3c_gate_authorization_handoff_changes_custody_and_ending_delivery() -> 
     result = play(state, "Restore the drainage pumps.", "k_sl_3c_c_r1", sw("$player.first starts the pumps."))
     assert result["story_complete"] is True
     assert sw("$friend.first uses the authorization $player.first gave her") in result["lines"][0]
+
+
+def test_the_collapse_line_points_at_what_the_player_saw_scraped_off() -> None:
+    """Replay: the old line said she "left without a copy of the development record", which she never saw."""
+    source = Path("data/stories/continuity-initiative/source/scenes/3C.yaml").read_text()
+    assert "development record bearing" not in source
+    assert "nothing in it says who built" in source
