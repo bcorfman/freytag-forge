@@ -164,8 +164,8 @@ def test_2c_static_requires_establishes_and_bridges() -> None:
         "k_sl_3a_a_r2": (),
         "k_sl_3a_b_r1": ("friend_reached",),
         "k_sl_3a_b_r2": ("friend_reached",),
-        "k_sl_3a_d_r1": ("friend_reached", "official_believes"),
-        "k_sl_3a_d_r2": ("friend_reached", "official_believes"),
+        "k_sl_3a_d_r1": ("friend_reached", "official_believes", "official_left_behind"),
+        "k_sl_3a_d_r2": ("friend_reached", "official_believes", "official_left_behind"),
         "k_sl_3a_c_r1": ("friend_reached", "uprising_prepared", "military_override_codes_available"),
         "k_sl_3a_c_r2": (
             "friend_reached",
