@@ -1,13 +1,14 @@
 # Nine-scene coverage ledger
 
 Mode: nightly journey contract (journeys not run).
-Realization counts: 1A: 22, 1B: 12, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 12, 3C: 13.
+Realization counts: 1A: 23, 1B: 12, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 12, 3C: 13.
 
 ## 1A
 
 ### STORYLETS
 
 - `k_card_fell_1a`: **observer_only**
+- `k_card_read_1a`: **observer_only**
 - `k_sl_1a_a_r1`: **reachable_by_nightly_journey**
 - `k_sl_1a_b_r0`: **reachable_by_nightly_journey**
 - `k_sl_1a_b_r0w`: **reachable_by_nightly_journey**
@@ -46,6 +47,7 @@ Realization counts: 1A: 22, 1B: 12, 1C: 11, 2A: 14, 2B: 9, 2C: 10, 3A: 17, 3B: 1
 - `officer_rams_drawer_1a`: not exercised
 - `patrol_leaves_1a`: not exercised
 - `card_falls_1a`: not exercised
+- `card_unread_1a`: not exercised
 - `patrol_returns_1a`: not exercised
 - `home_search_narrows_1a`: not exercised
 - `card_glimpse_1a`: not exercised
