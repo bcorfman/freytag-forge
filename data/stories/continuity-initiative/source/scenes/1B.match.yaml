@@ -106,6 +106,17 @@ claims:
       - photograph
       - photo
       - picture
+      - $friend's photograph to
+      - $friend's photo to
+      - my friend's photograph
+      - my friend's photo
+      - my friend's photograph to
+      - my friend's photo to
+      - photograph to
+      - photo to
+      - picture to
+      - photograph in front of
+      - photo in front of
     - - man
       - watcher
       - stranger
@@ -204,12 +215,31 @@ claims:
     - - ask
       - tell
       - get
+      - request
     - - $theorist
     - - gate code
       - access code
       - the code
       - open the gate
       - unlock the gate
+      - for the gate code
+      - for the access code
+      - for the code
+      - to use the gate code
+      - to use the access code
+      - to use the code
+      - to open the gate
+      - to unlock the gate
+      - to open the service gate
+      - for gate code
+      - for access code
+      - for code
+      - to use gate code
+      - to use access code
+      - to use code
+      - to open gate
+      - to unlock gate
+      - to open service gate
     must_convey: []
   k_sl_1b_f_r1:
     aliases:
