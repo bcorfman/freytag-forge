@@ -614,7 +614,7 @@ reveals:
         kind: public
         character_ids: []
         player_visible: true
-      voiceable: false
+      voiceable: true
       repeatable: false
       when:
         truth_no_longer_containable: true
@@ -624,6 +624,7 @@ reveals:
         - possible_friend_reached
         text: $player presses the gate authorization into $friend's hand. $friend's fingers close around it the way they closed around a watch on the dock ramp. When the last captive reaches the surface gates, she will be the one to open them.
       earn_when: hands the gate authorization to $friend
+      draft_exact_handoff: true
 - id: sl_3c_c
   storylet_id: SL-3C-C
   title: Escape While the Facility Comes Apart

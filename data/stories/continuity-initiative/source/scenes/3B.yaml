@@ -473,13 +473,13 @@ reveals:
       earn_when: asks $theorist to use his old login or old access
     r4:
       realization_id: SL-3B-A-R4
-      intent: Work the diagnostics box with the county badge to send false alarms into empty service corridors.
+      intent: Work the diagnostics box to send false alarms into empty service corridors.
       commits:
         human_security_control: true
         badge_burned: true
       helps_exit: []
       claim_id: k_sl_3b_a_r4
-      says: $player sends false alarms from the diagnostics box with the county badge, and the facility logs whose badge it was.
+      says: $player sends false alarms from the diagnostics box, and the facility logs who opened it.
       entities: []
       reach: []
       relevance:
@@ -491,8 +491,12 @@ reveals:
         player_visible: true
       voiceable: true
       repeatable: false
-      text: $player holds the county badge to the diagnostics box and triggers one false alarm after another in the empty service corridors. $secret_system cannot tell which emergency is real. Human operators take control, and the box logs whose badge opened it. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
+      text: $player works the diagnostics box's test menu and fires one false alarm after another into the empty service corridors. $secret_system cannot tell which emergency is real. Human operators take control, and the box logs which hand opened it. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
       earn_when: works the diagnostics box or sends false alarms from it
+      text_when:
+      - when:
+        - badge_taken
+        text: $player holds the county badge to the diagnostics box and triggers one false alarm after another in the empty service corridors. $secret_system cannot tell which emergency is real. Human operators take control, and the box logs whose badge opened it. At the corridor's end $executive's door stands unwatched and open a hand's width, and $friend already has her hand on it.
 - id: sl_3b_e
   storylet_id: SL-3B-E
   title: Reach $executive’s Office
@@ -709,7 +713,7 @@ reveals:
       when:
         human_security_control: true
         detention_locations_secured: true
-      text: $antagonist.first's calm voice comes over the executive screen and locks down $executive's office. He floods the outer access level.
+      text: The screen fills with $antagonist.first's face, as calm as the emergency statement. "You were always going to end up in her office," he says. He locks the office down around all of them and opens the outer access level to the water. $executive stops pretending to bargain.
       text_when:
       - when:
         - false_flood_set
