@@ -167,7 +167,6 @@ claims:
     - $player was bait
     - $secret_system evidence
     - predicted to lead investigators to $theorist.last.upper
-    - $theorist.first $theorist.last
     - built $secret_system
     - helped write $secret_system
     - was bait
@@ -215,7 +214,6 @@ claims:
     - $player was bait
     - $secret_system evidence
     - predicted to lead investigators to $theorist.last.upper
-    - $theorist.first $theorist.last
     - built $secret_system
     - helped write $secret_system
     - was bait

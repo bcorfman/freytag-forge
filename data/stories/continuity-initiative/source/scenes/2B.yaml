@@ -18,6 +18,7 @@ participants:
 - friend
 - shift_supervisor
 - audit_clerk
+- messenger_3a
 items:
 - cooling_service_archive_panel
 - evidence_case
@@ -27,6 +28,7 @@ items:
 - audit_photo
 - case_plate
 - audit_radio
+- reply_note
 setting:
 - The cooling-service archive panel connects the infrastructure corridors to the records archive.
 - $player has already reached the records archive.
@@ -158,6 +160,15 @@ facts:
       source_entity: theorist
       fallback_text: $theorist's name stays on the plate. $player tells him to leave it. The evidence stays intact, and his name stays on it.
       nudge_text: $theorist's thumb is on the edge of the brass plate. He is waiting for her to say something.
+    on_assert:
+    - &id001
+      move: reply_note
+      parent: player
+      text: in $player's palm
+    - &id002
+      move: messenger_3a
+      parent: secret_system_archive
+      text: two steps from the aisle
   theorist_name_erased:
     purpose: $player let $theorist scrape his name off the case's brass plate.
     delivery:
@@ -169,6 +180,8 @@ facts:
     - move: case_plate
       parent: theorist
       text: scraped loose and pocketed
+    - *id001
+    - *id002
   friend_reply_received:
     purpose: $friend answered $player once through a runner's note.
     delivery:
@@ -386,7 +399,7 @@ reveals:
       - 2B.2
       claim_id: k_sl_2b_a_r1
       says: $player draws the clerk off the case with a false radio call and takes it.
-      entities: &id001
+      entities: &id003
       - player
       - theorist
       - audit_clerk
@@ -395,7 +408,7 @@ reveals:
       - audit_radio
       reach: []
       relevance:
-        entity_ids: *id001
+        entity_ids: *id003
         priority: 10
       audience:
         kind: public
@@ -419,7 +432,7 @@ reveals:
       - 2B.2
       claim_id: k_sl_2b_a_r2
       says: $theorist tips the binder cart into the aisle and $player takes the case while the clerk runs to it.
-      entities: &id002
+      entities: &id004
       - player
       - theorist
       - audit_clerk
@@ -429,7 +442,7 @@ reveals:
       - audit_radio
       reach: []
       relevance:
-        entity_ids: *id002
+        entity_ids: *id004
         priority: 10
       audience:
         kind: public
@@ -453,7 +466,7 @@ reveals:
       - 2B.2
       claim_id: k_sl_2b_a_r3
       says: $theorist walks the county badge past the sweep's reader so the clerk watches it, and $player takes the case.
-      entities: &id003
+      entities: &id005
       - player
       - theorist
       - audit_clerk
@@ -464,7 +477,7 @@ reveals:
       - audit_radio
       reach: []
       relevance:
-        entity_ids: *id003
+        entity_ids: *id005
         priority: 10
       audience:
         kind: public

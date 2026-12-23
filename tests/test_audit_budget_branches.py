@@ -145,13 +145,13 @@ def test_real_1a_all_alternates_prompt_omits_the_branch_statement() -> None:
 def test_real_package_pins_are_unchanged_control() -> None:
     pinned = {
         "1A": {"narration_chars": 4825, "narration_chars_all_alternates": 5006},
-        "1B": {"narration_chars": 4892, "narration_chars_all_alternates": 5007},
-        "1C": {"narration_chars": 4064, "narration_chars_all_alternates": 4064},
+        "1B": {"narration_chars": 4965, "narration_chars_all_alternates": 5080},
+        "1C": {"narration_chars": 4137, "narration_chars_all_alternates": 4137},
         "2A": {"narration_chars": 4906, "narration_chars_all_alternates": 5179},
-        "2B": {"narration_chars": 5525, "narration_chars_all_alternates": 5620},
+        "2B": {"narration_chars": 5804, "narration_chars_all_alternates": 5804},
         "2C": {"narration_chars": 4808, "narration_chars_all_alternates": 5021},
-        "3A": {"narration_chars": 5012, "narration_chars_all_alternates": 5012},
-        "3B": {"narration_chars": 4858, "narration_chars_all_alternates": 4858},
+        "3A": {"narration_chars": 5085, "narration_chars_all_alternates": 5085},
+        "3B": {"narration_chars": 4858, "narration_chars_all_alternates": 4904},
         "3C": {"narration_chars": 4996, "narration_chars_all_alternates": 5068},
     }
     rows = {row["scene_id"]: row for row in report(REAL_PACKAGE)}

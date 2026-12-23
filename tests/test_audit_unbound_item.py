@@ -40,6 +40,8 @@ KNOWN_UNBOUND = frozenset(
         ("k_sl_1a_b_r0w", "player_truck"),
         ("k_sl_1a_h_r1", "player_truck"),
         ("k_sl_3a_j_r1", "evidence_case"),
+        # The folded note is put in the hand by the plate decision, before the note find names it.
+        ("k_sl_2b_c_r3", "reply_note"),
     }
 )
 SCENE_ITEM_OVERRIDES: dict[Path, list[str]] = {}

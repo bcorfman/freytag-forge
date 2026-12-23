@@ -1077,6 +1077,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "reply_note",
+        "value": "player"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "route_clue",
         "value": "player"
       },
@@ -1265,6 +1271,12 @@
         "predicate": "wk_place_text",
         "subject": "records_transfer_slip",
         "value": "taped inside the door of the empty cabinet: All C-series treatment files to the executive office, tonight"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "reply_note",
+        "value": "in Kristin's palm"
       },
       {
         "object": null,
@@ -1559,6 +1571,12 @@
         "predicate": "wk_relation",
         "subject": "records_transfer_slip",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "reply_note",
+        "value": "carried_by"
       },
       {
         "object": null,

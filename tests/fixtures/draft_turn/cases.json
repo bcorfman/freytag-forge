@@ -2094,19 +2094,19 @@
    "+patrol",
    "protected_entities=[friend]"
   ],
-  "line": "Knock out $officer.full.",
+  "line": "Knock out the officer.",
   "pieces": [
-   "Knock out $officer.full."
+   "Knock out the officer."
   ],
   "calls": [
    {
     "kind": "draft",
     "piece": 1,
     "reply": {
-     "prose": "$player.first knocks $officer.full out.",
+     "prose": "$player.first knocks the officer out.",
      "attempt": {
       "about": [
-       "$officer.full"
+       "the officer"
       ],
       "relocates": []
      },
@@ -2115,7 +2115,7 @@
      "changes": [
       {
        "op": "damage",
-       "thing": "$officer.full",
+       "thing": "the officer",
        "value": "incapacitated",
        "by": "$player.first"
       }

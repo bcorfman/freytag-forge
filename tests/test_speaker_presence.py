@@ -70,6 +70,7 @@ EXPECTED_PRESENCE = {
         "friend": True,
         "shift_supervisor": False,
         "audit_clerk": False,
+        "messenger_3a": False,
     },
     "2C": {"player": True, "theorist": True, "friend": False, "executive": False},
     "3A": {

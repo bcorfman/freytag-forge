@@ -3081,7 +3081,7 @@ def test_a_characters_concealed_history_never_reaches_the_narrator() -> None:
     )
     brandon_source = catalog_source["characters"]["theorist"]["narrator_bio"]
 
-    assert "guarded about his own past" in brandon_source
+    assert "goes quiet about his own past" in brandon_source
     assert "theorist_history" in PACKAGE.world.protected_knowledge
     assert "conceals" not in brandon.bio
     assert "AI software" not in brandon.bio

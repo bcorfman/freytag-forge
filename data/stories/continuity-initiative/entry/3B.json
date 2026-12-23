@@ -1276,6 +1276,12 @@
       {
         "object": null,
         "predicate": "wk_parent",
+        "subject": "reply_note",
+        "value": "player"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
         "subject": "route_clue",
         "value": "player"
       },
@@ -1482,6 +1488,12 @@
         "predicate": "wk_place_text",
         "subject": "relief_valves",
         "value": "red valve wheels on the water mains along the wall"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "reply_note",
+        "value": "in Kristin's palm"
       },
       {
         "object": null,
@@ -1824,6 +1836,12 @@
         "predicate": "wk_relation",
         "subject": "relief_valves",
         "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "reply_note",
+        "value": "carried_by"
       },
       {
         "object": null,

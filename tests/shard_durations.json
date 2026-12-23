@@ -538,6 +538,7 @@
     "tests/test_world_second_package.py": 1.1,
     "tests/test_1a_one_officer.py": 0.12,
     "tests/test_recovery_beats_respect_earned_outcomes.py": 2.06,
-    "tests/test_swap_and_sweep_facts.py": 0.42
+    "tests/test_swap_and_sweep_facts.py": 0.42,
+    "tests/test_run3_names_and_voice.py": 1.09
   }
 }
