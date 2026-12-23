@@ -313,8 +313,9 @@ def test_single_reveal_strand_seeded_defect_and_clean_variant(tmp_path: Path) ->
         )
         realization["commits"]["drawer_opened"] = realization["commits"].pop("key_evidence_recovered")
         # The backstop bridge also produces the exit fact, so the seeded defect removes that producer too.
-        bridge = next(event for event in data["bridge"] if event["id"] == "bridge_1a_card_falls")
-        bridge["commits"]["drawer_opened"] = bridge["commits"].pop("key_evidence_recovered")
+        for bridge_id in ("bridge_1a_card_falls", "bridge_1a_card_read"):
+            bridge = next(event for event in data["bridge"] if event["id"] == bridge_id)
+            bridge["commits"]["drawer_opened"] = bridge["commits"].pop("key_evidence_recovered")
 
     def restore_exit_fact(data: dict) -> None:
         realization = next(
@@ -324,8 +325,9 @@ def test_single_reveal_strand_seeded_defect_and_clean_variant(tmp_path: Path) ->
             if variant.get("realization_id") == "SL-1A-E-R1"
         )
         realization["commits"]["key_evidence_recovered"] = realization["commits"].pop("drawer_opened")
-        bridge = next(event for event in data["bridge"] if event["id"] == "bridge_1a_card_falls")
-        bridge["commits"]["key_evidence_recovered"] = bridge["commits"].pop("drawer_opened")
+        for bridge_id in ("bridge_1a_card_falls", "bridge_1a_card_read"):
+            bridge = next(event for event in data["bridge"] if event["id"] == bridge_id)
+            bridge["commits"]["key_evidence_recovered"] = bridge["commits"].pop("drawer_opened")
 
     def edit_knowledge(data: dict, fact_id: str) -> None:
         claim = _claim(data, "k_sl_1a_b_r0")

@@ -160,6 +160,31 @@ def test_1a_the_card_beat_does_not_fire_when_the_card_is_already_found() -> None
     assert not any("small and white lies" in text or "white corner" in text for text in texts)
 
 
+FOUND_CARD = ("key_evidence_recovered", "card_challenged", "patrol_departed")
+
+
+def test_1a_a_player_who_found_the_card_but_never_read_it_still_leaves() -> None:
+    """Replay 10: the card was found at turn 10, the laptop was never reachable, and the scene never ended."""
+    state, texts, left_at = _wait_live("1A", FOUND_CARD, 10, 10)
+    assert left_at is not None and left_at <= 8
+    assert any("only thing that can read it" in text for text in texts)
+    assert _has(state, "friend_lead_actionable")
+    assert _has(state, "federal_program_known")
+    assert _has(state, "patrol_return_pressure")
+    assert not _has(state, "player_marked_by_patrol")
+
+
+def test_1a_the_unread_card_beat_waits_until_the_player_has_had_time_to_read_it() -> None:
+    _state, texts, _left = _wait_live("1A", FOUND_CARD, 8, 3)
+    assert not any("only thing that can read it" in text for text in texts)
+
+
+def test_1a_the_unread_card_beat_does_not_fire_once_the_lead_is_known() -> None:
+    facts = (*FOUND_CARD, "federal_program_known", "friend_lead_actionable")
+    _state, texts, _left = _wait_live("1A", facts, 10, 4)
+    assert not any("only thing that can read it" in text for text in texts)
+
+
 def test_1b_the_stranger_and_the_gate_carry_the_scene_out_if_the_player_stalls() -> None:
     state, texts, left_at = _wait_live("1B", (), 0, 16)
     assert left_at is not None and left_at <= 14
