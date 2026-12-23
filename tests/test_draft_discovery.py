@@ -11,6 +11,7 @@ from storygame.runtime.knowledge import KnowledgeProjector
 from storygame.runtime.reveal_eligibility import PLAYER_AUDIENCE
 from storygame.runtime.state import RuntimeState
 from storygame.story_package.loader import load_story_package
+from tests.refusal_helpers import is_engine_refusal
 
 ROOT = Path(__file__).parents[1]
 
@@ -120,7 +121,7 @@ def test_unoffered_handle_is_refused():
     result = run_draft_line(state, "Inspect the drawer.", fake, repair_used=True)
 
     assert result.published == result.records[0].text
-    assert result.published.startswith("That did not work.")
+    assert is_engine_refusal(result.published)
     assert result.records[0].refusals[0].model_dump(mode="json") == {
         "step": 8,
         "code": "unknown_handle",
