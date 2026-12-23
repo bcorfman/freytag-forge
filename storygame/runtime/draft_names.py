@@ -128,6 +128,22 @@ def _listed_name_matches(state, world, entity_id: str, normalized: str) -> bool:
     return _label_key(world.name(entity_id)) == normalized or _label_key(shown) == normalized
 
 
+def elsewhere_entity(state: RuntimeState, name: str) -> str | None:
+    """Return the one visible, non-hidden thing the player named that sits in another reachable place."""
+    if not isinstance(name, str) or not name.strip():
+        return None
+    world = world_for(state.package, state.facts)
+    places = reachable_places(state)[0]
+    here = world.area(state.package.world.protagonist_id)
+    ids = {
+        entity_id
+        for entity_id in world.entity_ids()
+        if (area := world.area(entity_id)) is not None and area in places and area != here
+    }
+    matches = _short_name_ids(state, world, ids, name)
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
 def _short_name_ids(state, world, ids, name: str) -> set[str]:
     if name.casefold().startswith("my "):
         return _my_name_ids(state, world, ids, name[3:])
