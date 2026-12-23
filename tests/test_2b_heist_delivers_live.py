@@ -30,7 +30,7 @@ def test_taking_the_case_does_not_carry_the_bait_line(claim_id: str) -> None:
 @pytest.mark.parametrize("claim_id", ["k_sl_2b_a_r1", "k_sl_2b_a_r2", "k_sl_2b_a_r3"])
 def test_taking_the_case_still_shows_the_file_and_who_signed_the_order(claim_id: str) -> None:
     text = PACKAGE.knowledge_indexes.by_id[claim_id].delivery_text
-    assert "kept here" in text
+    assert "left behind on purpose" in text
     assert "is signed with the title of" in text
 
 

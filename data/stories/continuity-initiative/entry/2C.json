@@ -47,7 +47,6 @@
       "bridge_2a_badge_in",
       "bridge_2b_archive_crisis",
       "card_unread_1a",
-      "decision_case_2b",
       "friend_tea_cools_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
@@ -104,12 +103,6 @@
     {
       "object": null,
       "predicate": "card_read_1a",
-      "subject": "story",
-      "value": "true"
-    },
-    {
-      "object": null,
-      "predicate": "case_options_seen",
       "subject": "story",
       "value": "true"
     },
