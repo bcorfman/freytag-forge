@@ -4,7 +4,7 @@
     "storylets_delivered": [
       "SL-1A-E"
     ],
-    "turns": 15
+    "turns": 13
   },
   "runtime": {
     "active_event_ids": [
@@ -20,6 +20,8 @@
     "fired_event_ids": [
       "SL-1A-E",
       "bridge_1a_actionable_lead",
+      "bridge_1a_card_read",
+      "card_unread_1a",
       "friend_tea_cools_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
@@ -30,12 +32,12 @@
       "player_steadies_1a"
     ],
     "phase": "rising_action",
-    "scene_entered_at_turn": 15,
+    "scene_entered_at_turn": 13,
     "staged_cue_fact_id": "theorist_identified",
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 15
+    "turn_index": 13
   },
   "scene_id": "1B",
   "schema": 1,
@@ -43,6 +45,12 @@
     {
       "object": null,
       "predicate": "back_door_examined",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "card_read_1a",
       "subject": "story",
       "value": "true"
     },
@@ -67,6 +75,12 @@
     {
       "object": null,
       "predicate": "friend_tea_cooled",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "friend_warning_known",
       "subject": "story",
       "value": "true"
     },
@@ -134,7 +148,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "900"
+      "value": "780"
     },
     {
       "object": "friend_tea_cooled",

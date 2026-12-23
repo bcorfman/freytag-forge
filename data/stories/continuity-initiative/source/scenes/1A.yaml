@@ -220,6 +220,8 @@ facts:
     purpose: $player has glimpsed a white card in the gap under the drawer.
   card_fell_1a:
     purpose: The card has dropped from the sagging drawer and $player has taken it while an officer watched.
+  card_read_1a:
+    purpose: $player has read the files from $friend's card in the truck.
 placements:
   key_evidence:
     parent: friend_drawer
@@ -424,6 +426,19 @@ beats:
     verbatim: true
   delivers:
   - k_card_fell_1a
+- id: card_unread_1a
+  at_turn: 12
+  when:
+    key_evidence_recovered: true
+    friend_lead_actionable: false
+  sets:
+    card_read_1a: true
+    patrol_return_pressure: true
+  say:
+  - text: $player stops searching the house. $friend's card is the only lead she has, and the only thing that can read it is the laptop in her truck. She gets to the truck before the patrol comes back and has the files open. They name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
+    verbatim: true
+  delivers:
+  - k_card_read_1a
 - id: patrol_returns_1a
   at_turn: 13
   sets:
@@ -1024,6 +1039,30 @@ reveals:
       repeatable: false
       commits_subset:
         card_fell_1a: true
+    r4:
+      realization_id: SL-1A-E-R4
+      intent: $player reads the files from $friend's card in the truck when she has not read them herself.
+      commits:
+        card_read_1a: true
+      helps_exit:
+      - t_1a_1b
+      from_outline:
+      - 1A.1
+      claim_id: k_card_read_1a
+      says: The files from the card have been read in the truck.
+      entities: []
+      reach: []
+      relevance:
+        entity_ids: []
+        priority: 0
+      audience:
+        kind: world_only
+        character_ids: []
+        player_visible: false
+      voiceable: true
+      repeatable: false
+      commits_subset:
+        card_read_1a: true
 - id: sl_1a_f
   storylet_id: SL-1A-F
   title: The Drawer Points to the Gap
@@ -1526,6 +1565,19 @@ bridge:
     friend_warning_known: true
     friend_abduction_suspicion: true
     player_marked_by_patrol: true
+    friend_lead_actionable: true
+  realized_by:
+  - sl_1a_b
+  - sl_1a_d
+- id: bridge_1a_card_read
+  kind: bridge
+  when:
+  - card_read_1a
+  commits:
+    key_evidence_recovered: true
+    federal_program_known: true
+    friend_warning_known: true
+    friend_abduction_suspicion: true
     friend_lead_actionable: true
   realized_by:
   - sl_1a_b
