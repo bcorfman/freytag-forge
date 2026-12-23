@@ -31,6 +31,13 @@ PUMP_PHRASES = [
     "Restore power to the drainage pumps.",
     "Hold the watertight barrier.",
     "Hold the barrier.",
+    # Full-run replay: a player who has just read the call for the pumps uses the barrier and pump controls by name.
+    "Power the maintenance pumps with my authorization.",
+    "Use my gate authorization on the barrier controls.",
+    "Hold the barrier controls.",
+    "Operate the barrier controls.",
+    "Reach the barrier controls.",
+    "Operate the maintenance pump controls.",
 ]
 
 
@@ -48,7 +55,14 @@ def test_the_pump_step_is_delivered_even_if_the_model_blocks_it(command: str) ->
 
 
 @pytest.mark.parametrize(
-    "command", ["Look at the pumps.", "Inspect the barrier.", "Examine the drainage pump controls."]
+    "command",
+    [
+        "Look at the pumps.",
+        "Inspect the barrier.",
+        "Examine the drainage pump controls.",
+        "Look at the barrier controls.",
+        "Use my gate authorization on the surface gates.",
+    ],
 )
 def test_looking_at_the_pumps_does_not_deliver_the_step(command: str) -> None:
     state, _engine = scene_engine(PACKAGE, "3C", true_facts=READY, turn_index=5)

@@ -544,6 +544,12 @@
       "predicate": "world_effects_applied",
       "subject": "story",
       "value": null
+    },
+    {
+      "object": "theorist_name_erased",
+      "predicate": "world_effects_applied",
+      "subject": "story",
+      "value": null
     }
   ],
   "story_id": "continuity_initiative",
@@ -751,7 +757,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "case_plate",
-        "value": "evidence_case"
+        "value": "theorist"
       },
       {
         "object": null,
@@ -1003,7 +1009,7 @@
         "object": null,
         "predicate": "wk_place_text",
         "subject": "case_plate",
-        "value": "on the front of the case"
+        "value": "scraped loose and pocketed"
       },
       {
         "object": null,
@@ -1147,7 +1153,7 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "case_plate",
-        "value": "on"
+        "value": "carried_by"
       },
       {
         "object": null,

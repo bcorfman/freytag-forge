@@ -353,7 +353,7 @@ beats:
   say:
   - when:
       evidence_gap_development_record: true
-    text: Water seeps under the outer doors. $player left without a copy of the development record bearing $theorist's name.
+    text: Water seeps under the outer doors. With $theorist's name scraped off the case, nothing in it says who built $secret_system.
     verbatim: true
   - text: Water seeps under the outer doors. $antagonist.first's emergency deluge is becoming real.
     verbatim: false
@@ -1207,7 +1207,7 @@ ending:
     text: The lower levels went under. Everyone who reached the surface lived.
   - when:
     - surge_forced_evacuation
-    text: The surge, not a plan, carried the captives out. No one yet knows how many.
+    text: The surge, not a plan, carried the captives out, and no one has counted them yet.
   - when:
     - archive_copies_distributed
     - executive_captured
