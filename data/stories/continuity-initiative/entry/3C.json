@@ -1021,6 +1021,12 @@
       {
         "object": "captive",
         "predicate": "wk_axis",
+        "subject": "messenger_3a",
+        "value": "free"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
         "subject": "neighbor",
         "value": "free"
       },
@@ -1178,7 +1184,7 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "corridor_guards",
-        "value": "purge_chamber"
+        "value": "executive_office"
       },
       {
         "object": null,
@@ -1358,6 +1364,12 @@
         "object": null,
         "predicate": "wk_parent",
         "subject": "medical_level",
+        "value": "detention_level"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "messenger_3a",
         "value": "detention_level"
       },
       {
@@ -1549,12 +1561,6 @@
       {
         "object": null,
         "predicate": "wk_place_text",
-        "subject": "corridor_guards",
-        "value": "holding both ends of the command corridor"
-      },
-      {
-        "object": null,
-        "predicate": "wk_place_text",
         "subject": "decoy_case",
         "value": "under Rebecca's arm"
       },
@@ -1599,6 +1605,12 @@
         "predicate": "wk_place_text",
         "subject": "marked_site_list",
         "value": "pinned flat on the desk"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
+        "subject": "messenger_3a",
+        "value": "waiting near the treatment-wing door"
       },
       {
         "object": null,
@@ -1934,6 +1946,12 @@
         "object": null,
         "predicate": "wk_relation",
         "subject": "medical_level",
+        "value": "in"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "messenger_3a",
         "value": "in"
       },
       {

@@ -363,6 +363,12 @@
       {
         "object": "captive",
         "predicate": "wk_axis",
+        "subject": "messenger_3a",
+        "value": "free"
+      },
+      {
+        "object": "captive",
+        "predicate": "wk_axis",
         "subject": "neighbor",
         "value": "free"
       },
@@ -491,6 +497,12 @@
         "predicate": "wk_parent",
         "subject": "coded_clue",
         "value": "player"
+      },
+      {
+        "object": null,
+        "predicate": "wk_parent",
+        "subject": "corridor_guards",
+        "value": "dock_ramp"
       },
       {
         "object": null,
@@ -741,6 +753,12 @@
       {
         "object": null,
         "predicate": "wk_place_text",
+        "subject": "corridor_guards",
+        "value": "walking the captives down the ramp"
+      },
+      {
+        "object": null,
+        "predicate": "wk_place_text",
         "subject": "friend_photograph",
         "value": "with Kristin"
       },
@@ -851,6 +869,12 @@
         "predicate": "wk_relation",
         "subject": "coded_clue",
         "value": "carried_by"
+      },
+      {
+        "object": null,
+        "predicate": "wk_relation",
+        "subject": "corridor_guards",
+        "value": "in"
       },
       {
         "object": null,
