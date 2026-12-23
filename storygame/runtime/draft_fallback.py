@@ -69,6 +69,19 @@ def elsewhere_line(state, missing_name: str) -> str | None:
     return f"{subject} is not in reach. It is {where}."
 
 
+def people_elsewhere_line(state, entity_ids: Sequence[str]) -> str:
+    """Say where named people are when they sit in another reachable place."""
+    world = world_for(state.package, state.facts)
+    names = tuple(bearing_name(state, entity_id) for entity_id in entity_ids)
+    area_name = world.name(world.area(entity_ids[0]))
+    place_text = world.place_text(entity_ids[0])
+    location = area_name if place_text is None else f"{area_name}, {place_text}"
+    subject = " and ".join(names)
+    verb = "is" if len(names) == 1 else "are"
+    subject = subject[:1].upper() + subject[1:]
+    return f"{subject} {verb} {location}. {protagonist_name(state.package)} would have to go there."
+
+
 def _command_names(state, command: str | None, entity_id: str) -> bool:
     if not command:
         return False

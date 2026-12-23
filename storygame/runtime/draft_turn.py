@@ -10,7 +10,7 @@ from copy import deepcopy
 from storygame.runtime import draft_line
 from storygame.runtime.candidate_matcher import uniquely_matched_authored_handoff
 from storygame.runtime.draft_cue_wiring import build_draft_cue
-from storygame.runtime.draft_fallback import fallback_line
+from storygame.runtime.draft_fallback import fallback_line, people_elsewhere_line
 from storygame.runtime.draft_history import append_records, records_from_log
 from storygame.runtime.draft_judge import finish_review, judge_draft, listed_names_in
 from storygame.runtime.draft_near_miss import near_miss_entity, near_miss_lines
@@ -38,8 +38,14 @@ from storygame.runtime.draft_reply import (
     DraftReply,
     parse_draft_reply,
 )
-from storygame.runtime.draft_request import _build_draft_payload_with_trim, offered_opportunities
+from storygame.runtime.draft_request import (
+    _build_draft_payload_with_trim,
+    _places,
+    _request_scope,
+    offered_opportunities,
+)
 from storygame.runtime.draft_threads import failed_thread_events
+from storygame.runtime.draft_travel import reachable_places
 from storygame.runtime.draft_types import (
     DraftLineResult,
     DraftRequest,
@@ -349,6 +355,57 @@ def _call_limit_result(state: RuntimeState, prepared: PreparedPiece) -> DraftLin
     return DraftLineResult(record.text, (record,))
 
 
+def _people_elsewhere_ids(state: RuntimeState, prepared: PreparedPiece) -> frozenset[str]:
+    world = world_for(state.package, state.facts)
+    protagonist_id = state.package.world.protagonist_id
+    reachable_areas = frozenset(reachable_places(state)[0])
+    reachable_ids = frozenset(entity_id for entity_id in world.entity_ids() if world.area(entity_id) in reachable_areas)
+    reachable_people = frozenset(
+        entity_id for entity_id in reachable_ids if world.is_a(entity_id, "character") or world.is_a(entity_id, "group")
+    )
+    named_people = world.named_in(prepared.piece, reachable_people)
+    elsewhere = world.people_elsewhere(protagonist_id, reachable_people, reachable_areas)
+    named_elsewhere = named_people & elsewhere
+    if not named_elsewhere:
+        return frozenset()
+
+    places, place_ids = _places(state)
+    shown, _reachable_ids, _scene_ids, extra_names, replaced_names = _request_scope(state, world, places, place_ids)
+    named_in_scope = world.named_in(prepared.piece, shown, extra_names=extra_names, replaced_names=replaced_names)
+    if named_in_scope - named_elsewhere:
+        return frozenset()
+    if re.search(
+        r"(?<!\w)(?:go|walk|run|head|step|move|follow|approach|leave|exit|enter|return|drive|climb|cross|open|outside)(?!\w)",
+        prepared.piece,
+        re.IGNORECASE,
+    ):
+        return frozenset()
+    if named_elsewhere & set(world.companions(protagonist_id)):
+        return frozenset()
+    authored_people = frozenset(
+        entity_id
+        for claim_id in prepared.request.handles.values()
+        for entity_id in (
+            *state.package.knowledge_indexes.by_id[claim_id].reach_entity_ids,
+            *state.package.knowledge_indexes.by_id[claim_id].entity_ids,
+        )
+    )
+    if named_elsewhere & authored_people:
+        return frozenset()
+    return frozenset(sorted(named_elsewhere))
+
+
+def _people_elsewhere_result(
+    state: RuntimeState, prepared: PreparedPiece, entity_ids: frozenset[str]
+) -> DraftLineResult:
+    base = deepcopy(prepared.base)
+    base["cues"] = []
+    base["request_trimmed"] = 0
+    record = finish_refusal(base, stop="piece_failure", usable=False, model_calls=[])
+    record = record_update(record, {"text": people_elsewhere_line(state, tuple(entity_ids))})
+    return DraftLineResult(record.text, (record,))
+
+
 def _transport_result(prepared: PreparedPiece) -> DraftLineResult:
     record = finish_refusal(
         deepcopy(prepared.base),
@@ -449,6 +506,8 @@ def _run_piece(
             line_index=line_index,
             piece_index=piece_index,
         )
+    if elsewhere_ids := _people_elsewhere_ids(state, prepared):
+        return _people_elsewhere_result(state, prepared, elsewhere_ids)
     if calls_used >= MAX_LINE_CALLS:
         return _call_limit_result(state, prepared)
     first_request = prepared.request

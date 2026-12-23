@@ -711,9 +711,21 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
                 normalized_name = re.sub(r"\s+", " ", str(name).replace("’", "'")).strip().casefold()
                 if not normalized_name:
                     continue
-                pattern = rf"(?<![\w]){re.escape(normalized_name)}(?:'s)?(?![\w'])"
-                for match in re.finditer(pattern, normalized_text):
-                    occurrences.append((entity_id, match.start(), match.end(), match.start() + len(normalized_name)))
+                variants = [normalized_name]
+                if self._is_a(entity_id, "character") or self._is_a(entity_id, "group"):
+                    words = normalized_name.split(maxsplit=1)
+                    if words and words[0] in {"a", "an", "the"} and len(words) == 2 and len(words[1]) >= 3:
+                        variants.append(words[1])
+                for variant in variants:
+                    plural = (
+                        r"(?P<plural>s|es)?"
+                        if self._is_a(entity_id, "character") or self._is_a(entity_id, "group")
+                        else ""
+                    )
+                    pattern = rf"(?<![\w]){re.escape(variant)}{plural}(?P<possessive>'s)?(?![\w'])"
+                    for match in re.finditer(pattern, normalized_text):
+                        name_end = match.start() + len(variant) + len(match.groupdict().get("plural") or "")
+                        occurrences.append((entity_id, match.start(), match.end(), name_end))
         return frozenset(
             entity_id
             for entity_id, start, end, name_end in occurrences
@@ -725,6 +737,19 @@ class World(MemoryWorldMixin, IncidentalWorldMixin):
                 and not (other_start == start and normalized_text[name_end : name_end + 2] == "'s")
                 for other_id, other_start, other_end, _other_name_end in occurrences
             )
+        )
+
+    def people_elsewhere(self, observer_id, ids, areas) -> frozenset[str]:
+        """Return visible people in the given areas other than the observer's area."""
+        observer_area = self.area(observer_id)
+        return frozenset(
+            entity_id
+            for entity_id in ids
+            if self.exists(entity_id)
+            and (self._is_a(entity_id, "character") or self._is_a(entity_id, "group"))
+            and not self.is_hidden(entity_id)
+            and (area := self.area(entity_id)) in areas
+            and area != observer_area
         )
 
     def with_contents(self, ids, among) -> frozenset[str]:
