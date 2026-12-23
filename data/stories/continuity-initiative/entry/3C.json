@@ -28,7 +28,7 @@
       "SL-3B-D",
       "SL-3B-C"
     ],
-    "turns": 48
+    "turns": 46
   },
   "runtime": {
     "active_event_ids": [
@@ -64,6 +64,7 @@
       "SL-3B-D",
       "SL-3B-E",
       "bridge_1a_actionable_lead",
+      "bridge_1a_card_read",
       "bridge_1b_departure",
       "bridge_1c_infiltration_needed",
       "bridge_2a_badge_in",
@@ -72,6 +73,7 @@
       "bridge_2c_stairs_forced",
       "bridge_3a_command_assault",
       "bridge_3b_broadcast",
+      "card_unread_1a",
       "decision_case_2b",
       "friend_tea_cools_1a",
       "home_search_narrows_1a",
@@ -90,12 +92,12 @@
       "watch_with_friend_3a"
     ],
     "phase": "resolution",
-    "scene_entered_at_turn": 48,
+    "scene_entered_at_turn": 46,
     "staged_cue_fact_id": "truth_no_longer_containable",
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 48
+    "turn_index": 46
   },
   "scene_id": "3C",
   "schema": 1,
@@ -163,6 +165,12 @@
     {
       "object": null,
       "predicate": "captives_confirmed_alive",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "card_read_1a",
       "subject": "story",
       "value": "true"
     },
@@ -331,6 +339,12 @@
     {
       "object": null,
       "predicate": "friend_tea_cooled",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "friend_warning_known",
       "subject": "story",
       "value": "true"
     },
@@ -710,7 +724,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "2880"
+      "value": "2760"
     },
     {
       "object": null,

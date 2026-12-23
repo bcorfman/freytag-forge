@@ -12,7 +12,7 @@
       "SL-1C-C",
       "SL-2A-I"
     ],
-    "turns": 27
+    "turns": 25
   },
   "runtime": {
     "active_event_ids": [
@@ -33,9 +33,11 @@
       "SL-1C-C",
       "SL-2A-I",
       "bridge_1a_actionable_lead",
+      "bridge_1a_card_read",
       "bridge_1b_departure",
       "bridge_1c_infiltration_needed",
       "bridge_2a_badge_in",
+      "card_unread_1a",
       "friend_tea_cools_1a",
       "home_search_narrows_1a",
       "kitchen_walls_after_door_1a",
@@ -48,12 +50,12 @@
       "pursuit_1b"
     ],
     "phase": "rising_action",
-    "scene_entered_at_turn": 27,
+    "scene_entered_at_turn": 25,
     "staged_cue_fact_id": null,
     "staged_cue_stage": 1,
     "staged_handoff_fact_ids": [],
     "story_complete": false,
-    "turn_index": 27
+    "turn_index": 25
   },
   "scene_id": "2B",
   "schema": 1,
@@ -79,6 +81,12 @@
     {
       "object": null,
       "predicate": "captives_confirmed_alive",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "card_read_1a",
       "subject": "story",
       "value": "true"
     },
@@ -127,6 +135,12 @@
     {
       "object": null,
       "predicate": "friend_tea_cooled",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
+      "predicate": "friend_warning_known",
       "subject": "story",
       "value": "true"
     },
@@ -296,7 +310,7 @@
       "object": null,
       "predicate": "story_elapsed_seconds",
       "subject": "story",
-      "value": "1620"
+      "value": "1500"
     },
     {
       "object": null,
