@@ -372,11 +372,37 @@ def _people_elsewhere_ids(state: RuntimeState, prepared: PreparedPiece) -> froze
     places, place_ids = _places(state)
     shown, _reachable_ids, _scene_ids, extra_names, replaced_names = _request_scope(state, world, places, place_ids)
     named_in_scope = world.named_in(prepared.piece, shown, extra_names=extra_names, replaced_names=replaced_names)
+    other_named = named_in_scope - named_elsewhere
+    elsewhere_areas = frozenset(world.area(entity_id) for entity_id in named_elsewhere)
+    named_in_scope = frozenset(
+        entity_id
+        for entity_id in named_in_scope
+        if entity_id not in elsewhere_areas and world.area(entity_id) not in elsewhere_areas
+    )
+    if other_named and re.search(r"(?<!\w)about(?!\w)", prepared.piece, re.IGNORECASE):
+        return frozenset()
     if named_in_scope - named_elsewhere:
         return frozenset()
+
+    command = re.sub(r"^\s*please\b\s*", "", prepared.piece, count=1, flags=re.IGNORECASE)
+    if not re.match(
+        r"(?:ask|question|interrogate|talk|speak|tell|show|give|hand|pass|take|grab|search|frisk|help|push|pull|"
+        r"hit|stop|calm|comfort|hug)(?!\w)",
+        command,
+        re.IGNORECASE,
+    ):
+        return frozenset()
     if re.search(
-        r"(?<!\w)(?:go|walk|run|head|step|move|follow|approach|leave|exit|enter|return|drive|climb|cross|open|outside)(?!\w)",
-        prepared.piece,
+        r"(?<!\w)(?:radio|phone|call|intercom|speaker|speakers|shout|yell|wave|signal|whistle|gesture|watch|"
+        r"look|listen|observe|over\s+the)(?!\w)",
+        command,
+        re.IGNORECASE,
+    ):
+        return frozenset()
+    if re.search(
+        r"(?<!\w)(?:go|walk|run|head|step|move|follow|approach|leave|exit|enter|return|drive|climb|cross|open|lead|"
+        r"guide|join|meet|chase|catch\s+up)(?!\w)",
+        command,
         re.IGNORECASE,
     ):
         return frozenset()
