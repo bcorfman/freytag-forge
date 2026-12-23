@@ -186,7 +186,7 @@ characters:
     - $theorist.first $theorist.last
     unnamed_label: the man watching $player
     named_by: theorist_identified
-    narrator_bio: A 54-year-old former software developer who now lives as an isolated conspiracy researcher estranged from his family. His warnings about a shadow emergency program were widely dismissed before the disappearances. He helps $player, though he is guarded about his own past.
+    narrator_bio: A 54-year-old former software developer who now lives as an isolated conspiracy researcher estranged from his family. His warnings about a shadow emergency program were widely dismissed before the disappearances. He talks fast and sideways, makes dark jokes, and suspects ordinary things, but he goes quiet about his own past. He helps $player.
     axes:
     - conscious:
       - awake
@@ -214,6 +214,8 @@ characters:
     - senior official
     - imprisoned official
     - government prisoner
+    - man in the treatment wing
+    - authorizer
     narrator_bio: A senior government official whom $antagonist.first has publicly blamed for the catastrophe. He is exhausted and observant.
   officer:
     name: Officer Reyes
@@ -223,6 +225,8 @@ characters:
     - the officer
     - $officer.last
     narrator_bio: A young, polite federal patrol officer who works from a printed list and does not like what the list asks of him.
+    unnamed_label: the officer
+    named_by: officer_name_known
   neighbor:
     name: Walt Pruitt
     aliases:
@@ -255,6 +259,9 @@ characters:
   messenger_3a:
     name: messenger
     narrator_bio: A quick, tight-lipped messenger who carries $friend's messages between the captives and the staff who help them, and never stops to explain.
+    scoped_aliases:
+    - runner
+    - the runner
 groups:
   captives:
     name: detention captives
@@ -277,6 +284,8 @@ items:
     name: $friend's $key_evidence.noun
     aliases:
     - $key_evidence.noun
+    - small white object
+    - white object
     fallback_ids:
     - friend_phone
     hidden: true
@@ -728,6 +737,7 @@ items:
     scoped_aliases:
     - news networks
     - networks
+    - broadcast console
     kind: supporter
     fixed: true
   drawer_pens:
@@ -902,6 +912,14 @@ items:
     - door to the treatment wing
     kind: thing
     fixed: true
+  reply_note:
+    name: folded note
+    scoped_aliases:
+    - note
+    - $friend's note
+    kind: thing
+    fixed: false
+    description: A folded note in $friend's private phrasing. It ends with the name only $player uses for her.
 kinds:
   desk:
     is:

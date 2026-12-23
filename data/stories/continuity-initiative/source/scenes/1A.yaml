@@ -224,6 +224,8 @@ facts:
     purpose: $player has read the files from $friend's card in the truck.
   officer_entered_house:
     purpose: A patrol officer came into $friend's house and was inside it.
+  officer_name_known:
+    purpose: $player has learned the patrol officer's name.
 placements:
   key_evidence:
     parent: friend_drawer
@@ -322,7 +324,7 @@ beats:
     patrol_on_scene: false
   trailing: true
   say:
-  - text: $lines.door_deduction_1a
+  - text: $player's eyes go to the back door. $lines.door_deduction_1a
     verbatim: true
 - id: door_from_side_yard_1a
   where: side_yard
@@ -390,7 +392,7 @@ beats:
   sets:
     drawer_gap_pointed_out: true
   say:
-  - text: $officer.last tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for $player's fingers. $officer.last never looks down. Only $player sees it.
+  - text: The officer tugs at the workstation drawer. It sticks. Frustrated, he rams it back into place with the heel of his hand, and it sits high in its frame. A thin gap shows beneath its lower edge, wide enough for $player's fingers. He never looks down. Only $player sees it.
     verbatim: true
   when:
     patrol_in_house: true
@@ -412,7 +414,7 @@ beats:
     elsewhere: The officer comes out of the house as his radio crackles with a description that is hers. He walks to the patrol car with his eyes on her the whole way, and the patrol pulls away from the curb.
   - when:
       officer_entered_house: true
-    text: $officer.last's radio crackles. He gives the kitchen one last look, walks out the front door, and the patrol pulls away from the curb.
+    text: The officer's radio crackles. He gives the kitchen one last look, walks out the front door, and the patrol pulls away from the curb.
     verbatim: true
     elsewhere: The officer comes out of the house, and the patrol pulls away from the curb.
   - text: $lines.patrol_pulls_away_1a
@@ -443,7 +445,7 @@ beats:
     card_read_1a: true
     patrol_return_pressure: true
   say:
-  - text: $player sidesteps the gloved hand and is out the front door before $officer.last can close it. Behind her his radio starts reading out her description. In the truck, $friend's card opens on the laptop. The files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
+  - text: $player sidesteps the gloved hand and is out the front door before the officer can close it. Behind her his radio starts reading out her description. In the truck, $friend's card opens on the laptop. The files name the $federal_program, which was preparing to choose who remains. They also name a bench in the park where $friend traded information.
     verbatim: true
     when:
       officer_demanded_card: true
@@ -904,7 +906,7 @@ reveals:
       repeatable: false
       when:
         patrol_in_house: true
-      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"$lines.text_message_1a\" $officer lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. $player turns the screen toward herself, uneasy."
+      text: "$player enters $friend's passcode, the one she has known for years, and the phone opens on a single text from $friend, sent at 4:07am: \"$lines.text_message_1a\" The officer lowers his printed list. His eyes stay on the phone in her hand, and when she looks up he glances away a moment too slowly. $player turns the screen toward herself, uneasy."
       earn_when: reads $friend's text on her phone while the patrol is present
     r3:
       realization_id: SL-1A-J-R3

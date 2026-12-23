@@ -117,6 +117,8 @@ def test_the_entries_still_guard_every_leak_term_they_guarded_before() -> None:
     frozen = load_legacy_story_package(FROZEN_PACKAGE)
 
     retired_terms = {
+        # The theorist's own name is no longer a leak term: a person is never hidden by his own name (run 3).
+        "brandon corfman",
         "copied files",
         "janus build record",
         "janus files copied",

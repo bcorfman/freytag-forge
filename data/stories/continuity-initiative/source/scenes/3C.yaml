@@ -329,9 +329,9 @@ beats:
   say:
   - when:
       gate_authorization_with_friend: false
-    text: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse and coughing on the fumes from the scorched housing. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already at the maintenance stairs with the first captives behind her. She looks at the gate authorization in $player's hand. Someone has to hold the barrier, and someone has to be at the surface gates.
+    text: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse and coughing on the fumes from the scorched housing. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already leading the first captives toward the barrier. She looks at the gate authorization in $player's hand. Someone has to hold the barrier, and someone has to be at the surface gates.
     verbatim: true
-  - text: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse and coughing on the fumes from the scorched housing. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already at the maintenance stairs with the first captives behind her. The gate authorization is in $friend's pocket. She will be at the surface gates.
+  - text: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse and coughing on the fumes from the scorched housing. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already leading the first captives toward the barrier. The gate authorization is in $friend's pocket. She will be at the surface gates.
     verbatim: true
 - id: pumps_call_late_3c
   at_turn: 8
@@ -345,9 +345,9 @@ beats:
   say:
   - when:
       gate_authorization_with_friend: false
-    text: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse and coughing on the fumes from the scorched housing. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already at the maintenance stairs with the first captives behind her. She looks at the gate authorization in $player's hand. Someone has to hold the barrier, and someone has to be at the surface gates.
+    text: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse and coughing on the fumes from the scorched housing. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already leading the first captives toward the barrier. She looks at the gate authorization in $player's hand. Someone has to hold the barrier, and someone has to be at the surface gates.
     verbatim: true
-  - text: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse and coughing on the fumes from the scorched housing. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already at the maintenance stairs with the first captives behind her. The gate authorization is in $friend's pocket. She will be at the surface gates.
+  - text: The emergency speakers crackle, and $theorist's voice comes through from the relay, hoarse and coughing on the fumes from the scorched housing. "Water's in the maintenance tunnel. The pumps have no power, and the barrier is standing open. Power the pumps and hold the barrier, or seal off the lower levels and let the water have them." $friend is already leading the first captives toward the barrier. The gate authorization is in $friend's pocket. She will be at the surface gates.
     verbatim: true
 - id: collapse_3c
   at_turn: 4
@@ -539,7 +539,7 @@ reveals:
       repeatable: false
       when:
         truth_no_longer_containable: true
-      text: $player pulls the $evidence_case.noun out of $executive's grip and keeps it whole, because it holds the prisoner locations. On her word $friend sends copies to independent networks. Prisoners in grey intake clothes come through the chamber door behind the guards, and the guards lower their weapons. The people $executive signed into her experiments take her by the arms.
+      text: $executive lunges for the $evidence_case.noun. $player pulls it out of her grip and keeps it whole, because it holds the prisoner locations. On her word $friend sends copies to independent networks. Prisoners in grey intake clothes come through the chamber door behind the guards, and the guards lower their weapons. The people $executive signed into her experiments take her by the arms.
       earn_when: keeps the $evidence_case.noun from $executive, refuses her, confronts her or her guards, or stops her taking it
     r2:
       realization_id: SL-3C-B-R2

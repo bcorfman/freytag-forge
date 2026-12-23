@@ -17,6 +17,7 @@ OPENING = sw(
     "$friend's text came in a little after 4:00am, lost among the emergency alerts while $player finished a late-night shift. She missed it by minutes. When she read it, her stomach dropped. Every call back failed, and she told herself what she could: the networks were swamped, the whole city was shouting at once, and a dead line meant nothing by itself. Panic would not get her there any faster. She ran for her truck anyway, and she drove as hard as the streets allowed, past sirens, ambulances, police cars, and intersections blocked for no reason anyone would explain, keeping her hands steady on the wheel and her mind off the worst answers. When she got to $friend's place, she knocked hard. The front door was unlocked, and she let herself in — making herself walk into the kitchen instead of bursting through it."  # noqa: E501
 )  # noqa: E501
 STEADY = story_text("beat:player_steadies_1a.say[0].text", package=PACKAGE)
+DEDUCTION = story_text("claim:k_sl_1a_a_r1.text", package=PACKAGE)
 WITHHELD = [
     "splinter",
     "outward",
@@ -128,7 +129,7 @@ def test_kristin_steadies_event_is_declared() -> None:
         ("friend_abduction_suspicion", True),
     }
     assert event.realizations[0].verbatim is True
-    assert story_text("claim:k_sl_1a_a_r1.text", package=PACKAGE) == STEADY
+    assert f"{sw('$player')}'s eyes go to the back door. {DEDUCTION}" == STEADY
 
 
 def test_kristin_steadies_at_turn_four_when_nothing_earned_it(monkeypatch) -> None:
@@ -148,8 +149,8 @@ def test_examining_the_door_early_earns_the_deduction_and_the_beat_stays_silent_
         engine.turn(command)
         for command in ("Inspect the back door.", "Call for Michelle.", "Check the floor.", "Look at the chair.")
     ]
-    assert _texts(turns[0]).count(STEADY) == 1
-    assert all(STEADY not in _texts(turn) for turn in turns[1:])
+    assert _texts(turns[0]).count(DEDUCTION) == 1
+    assert all(DEDUCTION not in _texts(turn) and STEADY not in _texts(turn) for turn in turns[1:])
     assert _has_fact(state, "back_door_examined", True)
 
 
