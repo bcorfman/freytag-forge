@@ -549,6 +549,7 @@ reveals:
       when:
         friend_reached: true
         official_believes: true
+        official_left_behind: false
       text: The framed senior official gives $player one-use authority for the emergency surface gates. It expires when $antagonist.first activates his new authority. $lines.friend_checkpoint_turns_3a
       speaker_text:
         friend: $lines.authorization_opens_3a It expires when $antagonist.first activates his new authority.
@@ -579,6 +580,7 @@ reveals:
       when:
         friend_reached: true
         official_believes: true
+        official_left_behind: false
       text: The framed senior official proves the emergency gate authorization is real. The brief panel response shows the one-use code is about to expire. $lines.friend_checkpoint_turns_3a
       speaker_text:
         friend: $lines.panel_expiry_3a

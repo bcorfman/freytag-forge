@@ -515,6 +515,7 @@
     "tests/test_world_seats.py": 2.06,
     "tests/test_world_second_package.py": 1.1,
     "tests/test_3c_pumps_are_forced.py": 2.66,
-    "tests/test_fallback_says_where_a_thing_is.py": 0.11
+    "tests/test_fallback_says_where_a_thing_is.py": 0.11,
+    "tests/test_3a_official_ending_lines_exclusive.py": 1.7
   }
 }
