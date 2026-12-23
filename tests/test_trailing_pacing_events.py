@@ -18,7 +18,6 @@ from storygame.story_source.lookup import story_text
 from tests.story_source.helpers import DELETE, compiled_story_copy, patch_source
 
 PACKAGE_DIR = Path(__file__).parents[1] / "data/stories/continuity-initiative"
-LEAVING_TEXT = "The patrol pulls away from the curb."
 COMMANDS = (
     "Turn on the phone.",
     "Unlock the phone.",
@@ -31,6 +30,10 @@ COMMANDS = (
     "Wait and observe.",
     "Wait and observe.",
 )
+
+
+def _leaving_text(package: object) -> str:
+    return story_text("beat:patrol_leaves_1a.say[1].text", package=package)
 
 
 def _arrival_text(package: object) -> str:
@@ -125,8 +128,8 @@ def test_trailing_departure_commits_and_appends_text_once(tmp_path: Path, monkey
     state, _observations, proposals = _run_commands(monkeypatch, package)
     assert world_for(package, state.facts).parent("officer") == "patrol_staging"
     texts = _texts(proposals[9])
-    assert texts.count(LEAVING_TEXT) == 1
-    assert texts[-1] == LEAVING_TEXT
+    assert texts.count(_leaving_text(package)) == 1
+    assert texts[-1] == _leaving_text(package)
     assert "patrol_leaves_1a" in state.fired_event_ids
 
 
@@ -145,7 +148,7 @@ def test_non_trailing_departure_request_sees_post_event_world_control(tmp_path: 
     package = _variant_package(tmp_path, "patrol_leaves_1a", "false", remove_where=True)
     _state, observations, proposals = _run_commands(monkeypatch, package)
     assert observations[10] == "patrol_staging"
-    assert _texts(proposals[9]).count(LEAVING_TEXT) == 1
+    assert _texts(proposals[9]).count(_leaving_text(package)) == 1
 
 
 def test_trailing_arrival_request_sees_pre_event_world(tmp_path: Path, monkeypatch) -> None:
@@ -185,7 +188,7 @@ def test_trailing_event_survives_snapshot_round_trip(tmp_path: Path, monkeypatch
         CloudflareTurnProvider(worker_url="https://worker.example/turn", token="", state=state),
     )
     proposal = engine.turn("Look at the wall calendar.", clock_seconds=1)
-    assert _texts(proposal).count(LEAVING_TEXT) == 0
+    assert _texts(proposal).count(_leaving_text(package)) == 0
 
 
 def test_trailing_flag_is_documented_control() -> None:

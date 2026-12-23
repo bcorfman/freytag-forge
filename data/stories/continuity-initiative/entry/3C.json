@@ -529,6 +529,12 @@
     },
     {
       "object": null,
+      "predicate": "officer_entered_house",
+      "subject": "story",
+      "value": "true"
+    },
+    {
+      "object": null,
       "predicate": "official_believes",
       "subject": "story",
       "value": "true"
