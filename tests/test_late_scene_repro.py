@@ -250,6 +250,8 @@ EXPECTED_SCOPED_ALIASES_BY_SCENE = {
         "list": "marked_site_list",
     },
     "3C": {
+        "water": "floodwater",
+        "flood": "floodwater",
         "prisoners": "captives",
         "prisoner": "captives",
         "captives": "captives",
@@ -576,6 +578,8 @@ EXPECTED_HANDOFF_PLACEMENTS = {
         "detention_medical_records": ("executive_office", "in"),
     },
     "3C": {
+        "water": "floodwater",
+        "flood": "floodwater",
         "evidence_case": ("player", "carried_by"),
         "broadcast_mast": ("broadcast_chamber", "in"),
         "drainage_pump_controls": ("maintenance_network", "in"),

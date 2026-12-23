@@ -20,6 +20,12 @@ REPAIR_LINES = (
     "Return the whole reply again, with the listed problems fixed.",
     "Keep every part that is not listed as a problem.",
 )
+LAST_RETRY_LINES = (
+    "Your last two replies could not be used. Write the reply once more with only prose and attempt.",
+    "Show the player's attempt running into one concrete obstacle that is already in the scene, "
+    "and give one character in the scene a short line of speech.",
+    "Leave clarify, additions, changes and commitments empty and discovery null. Nothing in the world changes.",
+)
 TRAVEL_UNREACHABLE = "{mover} cannot get to {place} from here now. Show the attempt."
 TRAVEL_SHUT = "The way to {place} is shut."
 TRAVEL_THING = "Show one thing the player notices about {thing}."
@@ -400,3 +406,35 @@ def repair_payload(
         )
     payload["repair"] = {"previous_reply": previous_reply, "problems": problems}
     return payload
+
+
+def last_retry_payload(first_payload: Mapping) -> dict:
+    """Return the request for the last prose-only try after two refused drafts."""
+    payload = deepcopy(dict(first_payload))
+    payload["instructions"] = [*payload["instructions"], *LAST_RETRY_LINES]
+    return payload
+
+
+def prose_only(raw) -> str | None:
+    """Keep only prose and attempt from a reply; the last try never changes the world."""
+    if not isinstance(raw, str):
+        return None
+    try:
+        value = json.loads(raw)
+    except ValueError:
+        return None
+    if not isinstance(value, dict) or not isinstance(value.get("prose"), str):
+        return None
+    attempt = value.get("attempt")
+    about = attempt.get("about", []) if isinstance(attempt, dict) else []
+    return json.dumps(
+        {
+            "prose": value["prose"],
+            "attempt": {"about": about if isinstance(about, list) else [], "relocates": []},
+            "clarify": [],
+            "additions": [],
+            "changes": [],
+            "commitments": [],
+            "discovery": None,
+        }
+    )
