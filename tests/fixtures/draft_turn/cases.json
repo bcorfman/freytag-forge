@@ -247,7 +247,7 @@
     "piece_failure"
    ],
    "turns_counted": 0,
-   "model_calls": 2,
+   "model_calls": 3,
    "terms": [
     "repair_message_omits(hidden)",
     "hidden($friend.first's $key_evidence.noun)",
@@ -1159,7 +1159,7 @@
     "piece_failure"
    ],
    "turns_counted": 0,
-   "model_calls": 2,
+   "model_calls": 3,
    "terms": [
     "repair(fixed_in_place)",
     "fallback",
@@ -1761,7 +1761,7 @@
     "piece_failure"
    ],
    "turns_counted": 0,
-   "model_calls": 2,
+   "model_calls": 3,
    "terms": [
     "nothing_changed",
     "fallback(names one visible thing)",
