@@ -202,6 +202,9 @@ facts:
     - move: decoy_case
       parent: executive
       text: under $executive's arm
+    - move: evidence_case
+      parent: player
+      text: against $player's ribs
   executive_expects_decoy:
     purpose: $executive believes she holds the real $evidence_case.noun and her guards will be waiting for it.
     delivery:
@@ -628,7 +631,7 @@ reveals:
       voiceable: true
       repeatable: false
       text: $player turns to $executive as if to hand the $evidence_case.noun across, and $theorist slides the empty twin from his strap into $executive's hands instead. She takes it without opening it, tips her head at the guard, and the guard takes his hand off the latch. "I will see it opened in my office," she says. The real $evidence_case.noun stays against $player's ribs. $lines.route_ticket_2c $lines.office_plan_2c
-      earn_when: swaps the decoy for the real $evidence_case.noun, or has $theorist give $executive the empty twin
+      earn_when: swaps the real $evidence_case.noun for the empty twin, or has $theorist give $executive the empty twin
 - id: sl_2c_e
   storylet_id: SL-2C-E
   title: $friend’s Route Arrives
