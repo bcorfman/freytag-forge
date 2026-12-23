@@ -559,10 +559,19 @@ claims:
       - gate codes
       - codes
       - surface-gate codes
+      - my gate authorization
+      - my authorization
+      - my codes
+      - my gate codes
+      - my override codes
     - - $friend.first
       - $friend.nickname
       - Dr. $friend.last
       - her
+      - to $friend.first
+      - to $friend.nickname
+      - to Dr. $friend.last
+      - to her
     must_convey: []
   k_sl_3c_c_r1:
     aliases:
