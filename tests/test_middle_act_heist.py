@@ -119,11 +119,13 @@ def test_2b_case_fact_moves_the_case_and_only_the_scrape_moves_the_plate() -> No
     assert any(
         operation.get("move") == "evidence_case" and operation.get("parent") == "player" for operation in case_moves
     )
-    assert not any(operation.get("move") for operation in facts.get("theorist_name_kept", {}).get("on_assert", []))
+    note_moves = ["reply_note", "messenger_3a"]
+    kept_moves = [operation["move"] for operation in facts["theorist_name_kept"].get("on_assert", [])]
+    assert kept_moves == note_moves
     scrape_moves = [
         operation for operation in facts["theorist_name_erased"].get("on_assert", []) if operation.get("move")
     ]
-    assert [operation["move"] for operation in scrape_moves] == ["case_plate"]
+    assert [operation["move"] for operation in scrape_moves] == ["case_plate", *note_moves]
 
 
 def test_2b_case_storylet_has_three_routes_and_commits_case_taken() -> None:

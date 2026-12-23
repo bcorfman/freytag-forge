@@ -374,6 +374,7 @@ def test_continuity_package_loads_all_scene_headings_and_storylets() -> None:
         "evidence_gap_development_record",
         "evidence_gap_marked_site_list",
         "national_detention_network_known",
+        "officer_name_known",
         "architects_strategy_known",
         "card_challenged",
         "player_marked_by_patrol",
