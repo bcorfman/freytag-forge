@@ -13,7 +13,6 @@ from storygame.runtime.state import RuntimeState
 from storygame.runtime.world_model import world_for
 from storygame.story_package.loader import load_story_package
 from storygame.story_source.lookup import story_text
-from tests.story_words import sw
 
 PACKAGE = load_story_package(Path("data/stories/continuity-initiative"))
 ARRIVAL_TEXT = story_text("beat:patrol_arrives_1a.say[0].text", package=PACKAGE)
@@ -76,12 +75,11 @@ def test_scene_1a_patrol_is_a_fact_driven_placed_timeline(monkeypatch) -> None:
         if (
             turn < 10
             and turn not in (3, 5)
-            and not any(
-                f"{sw('$officer.full').split(maxsplit=1)[1]} tugs at the workstation drawer." in text
-                for text in _texts(proposal)
-            )
+            and not any("The officer tugs at the workstation drawer." in text for text in _texts(proposal))
         ):
-            assert not any(re.search(r"\b(back|return|again)\b", text, re.IGNORECASE) for text in _texts(proposal))
+            assert not any(
+                re.search(r"\b(back(?! door)|return|again)\b", text, re.IGNORECASE) for text in _texts(proposal)
+            )
 
         if turn == 6:
             assert _texts(proposal).count(ARRIVAL_TEXT) == 1

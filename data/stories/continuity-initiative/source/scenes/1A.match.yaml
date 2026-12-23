@@ -176,6 +176,12 @@ claims:
     - - watching
       - eyes stay
     - - uneasy
+    leak_terms:
+    - $friend's 4:07am text with the patrol present
+    - officer watches phone
+    - Come to the house. Don't call.
+    - single text
+    - eyes stay
   k_sl_1a_j_r3:
     aliases:
     - $player's unanswered calls
