@@ -165,6 +165,10 @@ facts:
       source_entity: theorist
       fallback_text: $theorist scrapes his name off the plate. $player lets him. $lines.plate_gap_2b
       nudge_text: He is watching her face, waiting for an answer.
+    on_assert:
+    - move: case_plate
+      parent: theorist
+      text: scraped loose and pocketed
   friend_reply_received:
     purpose: $friend answered $player once through a runner's note.
     delivery:
