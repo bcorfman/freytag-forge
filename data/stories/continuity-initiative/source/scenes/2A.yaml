@@ -274,6 +274,7 @@ beats:
     verbatim: true
   delivers:
   - k_inspection_window_missed
+  trailing: true
 - id: inspection_nudge_2a
   at_turn: 6
   sets:
