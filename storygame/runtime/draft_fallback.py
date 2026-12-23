@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Collection, Sequence
 
 from storygame.runtime.draft_bearing import bearing_name
-from storygame.runtime.draft_names import known_ids
+from storygame.runtime.draft_names import elsewhere_entity, known_ids
 from storygame.runtime.engine_text import protagonist_name
 from storygame.runtime.world_model import world_for
 
@@ -51,10 +51,29 @@ def bearing_thing(state, reveal_ids: Sequence[str], *, exclude: Collection[str] 
     return None
 
 
+def elsewhere_line(state, missing_name: str) -> str | None:
+    """Say where a named thing is when it sits in another reachable place, instead of denying it."""
+    thing_id = elsewhere_entity(state, missing_name)
+    if thing_id is None:
+        return None
+    world = world_for(state.package, state.facts)
+    where = world.place_text(thing_id)
+    if where is None:
+        return None
+    name = bearing_name(state, thing_id)
+    subject = name[:1].upper() + name[1:]
+    if state.turn_index % 2 == 0:
+        return f"{subject} is {where}."
+    return f"{subject} is not in reach. It is {where}."
+
+
 def fallback_line(state, reveal_ids: Sequence[str], *, not_done: bool = False, missing_name: str | None = None) -> str:
     """Render the engine-owned line for a rejected or unfinished piece."""
     prefix = "That part was not done. Type it again." if not_done else "That did not work."
     if missing_name is not None and not not_done:
+        located = elsewhere_line(state, missing_name)
+        if located is not None:
+            return located
         prefix = (
             f"{protagonist_name(state.package)} finds no {missing_name} here."
             if state.turn_index % 3 == 0
