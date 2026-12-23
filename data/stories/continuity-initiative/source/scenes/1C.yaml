@@ -33,7 +33,13 @@ items:
 setting: []
 prop_pool: []
 entry: The freight terminal is supposed to be empty. The vents are warm, and a fresh set of tire tracks backs straight to the dock ramp. $theorist nods toward the water pallets beside it. "We can see the ramp from there. Check the loading docks first. If this place is still running, I want to know what it's moving."
-entry_additions: []
+entry_additions:
+- when:
+  - player_marked_by_patrol
+  text: Twice on the way here, a passing patrol car was reading out $player's description. "You're famous," $theorist says. "Congratulations. Stay behind the pallets."
+- when:
+  - stranger_took_over_1b
+  text: Since the park, $theorist walks a step ahead of $player and checks every corner before she can, including one that turns out to be a wall.
 entry_claims:
 - claim_id: k_scene_1c_entry
   says: The regional facility is the immediate, dangerous destination.

@@ -303,6 +303,10 @@ beats:
     executive_at_case_3c: true
     executive_captured: false
   say:
+  - when:
+      bargain_fallback_given_3b: true
+    text: $executive's guards look past her at the screens, where the revolts are still running, and lower their weapons. Prisoners in grey intake clothes come through the chamber door. The people $executive signed into her experiments take her by the arms, and her hand comes off the $evidence_case.noun. $executive looks at $friend. "We had a deal." "You gave us a list," $friend says. "That was the deal." $friend copies it to every independent network she can reach.
+    verbatim: true
   - text: $executive's guards look past her at the screens, where the revolts are still running, and lower their weapons. Prisoners in grey intake clothes come through the chamber door. The people $executive signed into her experiments take her by the arms, and her hand comes off the $evidence_case.noun. $friend copies it to every independent network she can reach.
     verbatim: true
 - id: pumps_call_3c
@@ -673,11 +677,11 @@ reveals:
       when:
         truth_no_longer_containable: true
         executive_captured: true
-      text: $player restores the pumps and holds the barrier until the last captive is through. Then she uses the gate authorization herself, and the surface gates release once. The lower levels still stand.
+      text: $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier. She holds it while the captives file past, wet to the knees, until the last one is through. Then she uses the gate authorization herself, and the surface gates release once. The lower levels still stand.
       text_when:
       - when:
         - gate_authorization_with_friend
-        text: $player restores the pumps and holds the barrier until the last captive is through. At the surface gates $friend uses the authorization $player gave her, and the gates release once. The lower levels still stand.
+        text: $player gets the drainage pumps coughing back to life and throws her weight against the watertight barrier. She holds it while the captives file past, wet to the knees, until the last one is through. At the gates $friend uses the authorization $player gave her, and the surface gates release once. The lower levels still stand.
       earn_when: restores power to the drainage pumps, starts them, or holds the watertight barrier
       draft_exact_handoff: true
     r2:
