@@ -33,6 +33,8 @@ def _engine(*, package=None, turns_since_entry: int = 0) -> RuntimeEngine:
     state.phase = scene.metadata.freytag_phase
     state._assert_scene_entry_fact("2A")
     state.turn_index = state.scene_entered_at_turn + turns_since_entry
+    if turns_since_entry >= 3:
+        state.fired_event_ids.add("supervisor_impatience_2a")  # a real run fires it on its own turn
     provider = CountingProvider()
     return RuntimeEngine(state, provider)
 

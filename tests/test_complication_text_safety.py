@@ -38,6 +38,16 @@ def test_complication_text_is_accepted_on_event_firing_turn(event, realization) 
 
     for guard in (*event.when, *realization.when):
         state.facts.assert_fact(Fact(predicate=guard.fact_id, subject="story", value=str(guard.equals).lower()))
+    if event.trailing:
+        # A trailing event picks its text after the turn, so earlier entries must not also match.
+        earlier_entries = event.realizations[: event.realizations.index(realization)]
+        for earlier in earlier_entries:
+            true_now = {fact.predicate for fact in state.facts.asserted if fact.value == "true"}
+            if all((guard.fact_id in true_now) == guard.equals for guard in earlier.when):
+                flipped = earlier.when[-1]
+                state.facts.assert_fact(
+                    Fact(predicate=flipped.fact_id, subject="story", value=str(not flipped.equals).lower())
+                )
     if event.where is not None:
         assert world_for(PACKAGE, state.facts).move(PACKAGE.world.protagonist_id, event.where).ok
     state.fired_event_ids.update(
@@ -61,9 +71,11 @@ def test_complication_text_is_accepted_on_event_firing_turn(event, realization) 
     proposal = engine.turn("Wait and watch the room.")
 
     if event.trailing:
-        assert proposal.segments[0].text != realization.text
-        assert sum(segment.text == realization.text for segment in proposal.segments) == 1
-        assert proposal.segments[-1].text == realization.text
+        assert state.last_turn_delivery.complication_text == realization.text
+        if state.current_scene_id == event.scene_id:
+            assert proposal.segments[0].text != realization.text
+            assert sum(segment.text == realization.text for segment in proposal.segments) == 1
+            assert proposal.segments[-1].text == realization.text
     else:
         assert proposal.segments[0].text == realization.text
 
