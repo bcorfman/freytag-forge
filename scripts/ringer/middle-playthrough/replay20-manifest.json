@@ -1,0 +1,22 @@
+{
+ "run_name": "freytag-middle-playthrough-2",
+ "workdir": "/home/bcorfman/dev/ringer-work/middle-playthrough-2-work",
+ "max_parallel": 1,
+ "tasks": [
+  {
+   "key": "replay21-3A",
+   "task_type": "probe",
+   "engine": "codex",
+   "model": "gpt-5.6-luna",
+   "max_attempts": 1,
+   "timeout_s": 300,
+   "check_timeout_s": 1200,
+   "spec": "Do nothing. Do not edit, create or delete any file, and do not run any command. The check plays fixed commands from scene 2A to scene 3A on staging and records its turns in the shared turn ledger. Reply with the single word: ready.",
+   "check": "bash /home/bcorfman/dev/freytag-middle/scripts/ringer/middle-playthrough/run_scene_replay20.sh 3A replay21-3A",
+   "expect_files": [
+    "/home/bcorfman/dev/ringer-work/middle-playthrough-2/replay21-3A/scripted.json"
+   ],
+   "verified": "the walk wrote a report"
+  }
+ ]
+}
